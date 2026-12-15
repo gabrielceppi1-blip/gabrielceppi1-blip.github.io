@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLM STUDIO</title>
+<meta name="claude:search" content="Site du petit studio de jeux mobiles GLM STUDIO : présentation du jeu Dernier Rempart (défense de tour contre des zombies), adresse de contact et politique de confidentialité du jeu en français et en anglais. Page sombre de crépuscule avec la bannière du jeu, titres arrondis jaunes et boutons orange. Site vitrine, privacy policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1430;--bg2:#121c44;--pn:#18245a;--line:#2b3b7c;--ink:#f2f5ff;--dim:#bcc8ee;--or:#ff7a2a;--gold:#ffc83a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,h3{font-family:"Lilita One",Rubik,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,8vw,52px);color:var(--gold)}
+h2{font-size:clamp(30px,5.5vw,42px);color:var(--gold);margin-bottom:14px}
+h3{font-size:22px;color:#fff;margin:30px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:10px max(5vw,16px);background:var(--bg)}
+nav .logo{font:400 26px "Lilita One",Rubik,sans-serif;color:#fff;text-decoration:none}
+nav div{display:flex;flex-wrap:wrap}
+nav div a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink);text-decoration:none;font-weight:700}
+nav div a:hover{color:var(--gold)}
+header{background:linear-gradient(var(--bg2),var(--bg))}
+header img{display:block;width:100%;max-width:1240px;margin:0 auto;aspect-ratio:1024/500;object-fit:cover;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+header .band{padding-top:8px}
+.lead{font-size:clamp(18px,2.6vw,21px);color:#fff;margin:10px 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border:3px solid #121a3a;border-radius:16px;background:linear-gradient(#ff9d3e,#e8561c);box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -5px 0 rgba(0,0,0,.2),0 4px 0 #121a3a;color:#fff;font:800 18px Rubik,sans-serif;text-decoration:none;text-shadow:0 2px 0 rgba(0,0,0,.35);cursor:pointer}
+.btn.alt{background:linear-gradient(#5b9cf5,#2f64d2)}
+.btn:active{transform:translateY(3px)}
+#jeu{background:var(--bg2)}
+.game{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.game img{width:150px;aspect-ratio:1;border-radius:32px;border:3px solid #121a3a;box-shadow:0 6px 0 #121a3a}
+.pill{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:99px;background:var(--or);color:#fff;font-weight:800;font-size:15px}
+.feat{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 28px}
+.feat li{padding-left:22px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:3px;background:var(--gold)}
+.feat b{color:#fff}
+.note{color:var(--dim);font-size:15px}
+#contact .mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:6px}
+#contact .mail span{font-size:clamp(19px,3.4vw,26px);font-weight:800;overflow-wrap:anywhere;color:#fff}
+#confidentialite,#privacy{background:#f4f1ea;color:#16182a}
+#confidentialite a,#privacy a{color:#a8330b}
+#confidentialite h2,#privacy h2{color:#16182a}
+#confidentialite h3,#privacy h3{color:#16182a}
+.doc{max-width:760px}
+.date{color:#4d5068;font-size:15px}
+.sum{background:#fff;border:2px solid #16182a;border-radius:16px;padding:14px 18px;margin:18px 0 6px}
+.sum ul{margin:6px 0 0;padding-left:20px}
+.doc ul{padding-left:20px;margin:0 0 12px}
+.doc li{margin:4px 0}
+#privacy{border-top:2px solid #d9d3c4}
+footer{padding:26px max(5vw,16px);color:var(--dim);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 22px}
+@media(max-width:520px){.game{grid-template-columns:minmax(0,1fr)}.game img{width:110px;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+</style>
+</head>
+<body id="top">
+<nav aria-label="Menu">
+ <a class="logo" href="#top">GLM STUDIO</a>
+ <div><a href="#jeu">Le jeu</a><a href="#contact">Contact</a><a href="#confidentialite">Confidentialité</a></div>
+</nav>
+
+<header>
+ <img src="banniere.jpg" width="1024" height="500" alt="Le héros au casque jaune tire sur une horde de zombies devant une ville en ruine, au crépuscule">
+ <div class="band"><div class="in">
+  <h1>GLM STUDIO</h1>
+  <p class="lead">Petit studio indépendant de jeux mobiles, basé en France.</p>
+  <div class="btns"><a class="btn" href="#jeu">Découvrir Dernier Rempart</a><a class="btn alt" href="#contact">Nous écrire</a></div>
+ </div></div>
+</header>
+
+<section id="jeu" class="band"><div class="in game">
+ <img src="icone.png" width="512" height="512" alt="Icône du jeu Dernier Rempart">
+ <div>
+  <h2>Dernier Rempart : Zombies TD</h2>
+  <span class="pill">Bientôt sur Google Play</span>
+  <p>Les zombies ont envahi la ville. Il ne reste qu'une tour de conteneurs… et toi. Empile les étages, choisis l'arme de chacun et tiens bon face à des hordes de plus en plus grandes.</p>
+  <ul class="feat">
+   <li><b>Une tour à construire</b> : jusqu'à 5 étages, chacun avec son arme et son blindage.</li>
+   <li><b>5 armes</b> : mitrailleuse, fusil à pompe, lance-flammes, lance-roquettes et Tesla.</li>
+   <li><b>7 sortes de zombies et 4 boss géants</b>, dans 20 lieux de la ville en ruine.</li>
+   <li><b>Un héros à équiper</b>, un cadeau chaque jour et 3 missions quotidiennes.</li>
+  </ul>
+  <p class="note" style="margin-top:16px">Jeu gratuit, avec publicités et achats facultatifs.</p>
+ </div>
+</div></section>
+
+<section id="contact" class="band"><div class="in">
+ <h2>Contact</h2>
+ <p>Une question, un bug, une idée pour le jeu ? Écris-nous :</p>
+ <div class="mail"><span>gabrielceppi1@gmail.com</span><button class="btn alt" type="button" id="copy">Copier l'adresse</button></div>
+</div></section>
+
+<section id="confidentialite" class="band" lang="fr"><div class="in doc">
+ <h2>Politique de confidentialité</h2>
+ <p><b>Jeu : Dernier Rempart : Zombies TD</b><br><span class="date">Dernière mise à jour : 15 décembre 2026</span> · <a href="#privacy">English version</a></p>
+
+ <div class="sum"><b>L'essentiel</b>
+  <ul>
+   <li>Pas de compte : on ne te demande ni nom, ni e-mail, ni numéro de téléphone.</li>
+   <li>Ta progression reste sur ton téléphone. Nous ne la recevons pas.</li>
+   <li>Les publicités sont fournies par Google AdMob, qui collecte certaines données (détails plus bas).</li>
+   <li>Les paiements passent par Google Play : nous ne voyons jamais tes coordonnées bancaires.</li>
+  </ul>
+ </div>
+
+ <h3>1. Qui est responsable</h3>
+ <p>GLM STUDIO, entreprise individuelle (micro-entreprise) établie en France, éditeur du jeu Dernier Rempart : Zombies TD (« le jeu »). Contact : gabrielceppi1@gmail.com.</p>
+
+ <h3>2. Données enregistrées sur ton téléphone</h3>
+ <p>Le jeu enregistre ta progression et tes réglages (niveaux, or, gemmes, améliorations, équipement) uniquement dans la mémoire de ton téléphone. Ces données ne nous sont pas envoyées. Si la sauvegarde automatique d'Android est activée, Android peut en garder une copie dans ton compte Google ; ce service est géré par Google. Désinstaller le jeu efface ces données.</p>
+
+ <h3>3. Publicités (Google AdMob)</h3>
+ <p>Le jeu affiche des publicités : une bannière, des publicités entre deux parties et des publicités récompensées que tu choisis de regarder. Elles sont fournies par Google AdMob. Pour afficher et mesurer ces publicités et lutter contre la fraude, Google peut collecter :</p>
+ <ul>
+  <li>l'identifiant publicitaire de ton appareil ;</li>
+  <li>ton adresse IP et la position approximative qui en découle ;</li>
+  <li>des informations sur l'appareil (modèle, version d'Android, langue) ;</li>
+  <li>tes interactions avec les publicités ;</li>
+  <li>des données de diagnostic et de plantage du kit publicitaire.</li>
+ </ul>
+ <p>Dans l'Espace économique européen, au Royaume-Uni et en Suisse, un message de consentement de Google s'affiche au premier lancement. Tu peux changer ton choix à tout moment avec le bouton « Confidentialité des pubs » dans les réglages du jeu. Si tu refuses, des publicités non personnalisées peuvent quand même s'afficher. Tu peux aussi réinitialiser ou supprimer ton identifiant publicitaire dans les paramètres d'Android.</p>
+ <p>Base légale : ton consentement pour les publicités personnalisées ; l'intérêt légitime de l'éditeur pour les publicités non personnalisées, la sécurité et la lutte contre la fraude.</p>
+ <p>En savoir plus : <a href="https://policies.google.com/technologies/partner-sites">comment Google utilise les données des applis partenaires</a> et <a href="https://policies.google.com/privacy">règles de confidentialité de Google</a>.</p>
+
+ <h3>4. Achats intégrés</h3>
+ <p>Les achats (gemmes, packs) sont traités par Google Play. Nous recevons seulement la confirmation de l'achat (le produit acheté et un numéro de transaction) pour te donner ton objet. Nous ne recevons jamais ton nom, ton adresse ni tes coordonnées bancaires.</p>
+
+ <h3>5. Ce que le jeu ne fait pas</h3>
+ <ul>
+  <li>Il ne demande aucun accès à tes contacts, photos, micro, caméra ou position GPS. La seule autorisation utilisée est l'accès à Internet, pour les publicités et les achats.</li>
+  <li>Il ne vend aucune donnée.</li>
+  <li>Il n'a ni compte en ligne, ni discussion entre joueurs.</li>
+ </ul>
+
+ <h3>6. Enfants</h3>
+ <p>Le jeu ne s'adresse pas aux enfants de moins de 13 ans. Si tu penses qu'un enfant de moins de 13 ans nous a transmis des données, écris-nous et nous ferons le nécessaire.</p>
+
+ <h3>7. Durée de conservation</h3>
+ <p>Les données du jeu restent sur ton téléphone jusqu'à ce que tu désinstalles le jeu. Google conserve les données publicitaires selon ses propres règles.</p>
+
+ <h3>8. Tes droits</h3>
+ <p>Selon le RGPD, tu peux demander l'accès à tes données, leur correction ou leur effacement, en limiter l'utilisation ou t'y opposer. Nous ne gardons nous-mêmes aucune donnée te concernant ; pour les données publicitaires, tu peux aussi t'adresser directement à Google. Écris-nous à gabrielceppi1@gmail.com : nous répondons sous un mois. Tu peux aussi faire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+
+ <h3>9. Sécurité</h3>
+ <p>Les échanges entre le jeu et les services de Google sont chiffrés (HTTPS).</p>
+
+ <h3>10. Modifications</h3>
+ <p>Si cette politique change, nous mettons à jour cette page et la date en haut.</p>
+</div></section>
+
+<section id="privacy" class="band" lang="en"><div class="in doc">
+ <h2>Privacy policy</h2>
+ <p><b>Game: Dernier Rempart: Zombies TD</b><br><span class="date">Last updated: 15 December 2026</span> · <a href="#confidentialite">Version française</a></p>
+ <h3>Who we are</h3>
+ <p>GLM STUDIO, a sole proprietorship based in France, publishes the game. Contact: gabrielceppi1@gmail.com.</p>
+ <h3>Data on your device</h3>
+ <p>We do not ask for your name, email or phone number, and there is no account. Your progress and settings are stored only on your device and are not sent to us. If Android Auto Backup is on, Android may keep a copy in your Google account, managed by Google. Uninstalling the game deletes this data.</p>
+ <h3>Ads (Google AdMob)</h3>
+ <p>The game shows banner ads, ads between games and optional rewarded ads, provided by Google AdMob. To serve and measure ads and prevent fraud, Google may collect your device's advertising ID, your IP address and the approximate location derived from it, device information (model, Android version, language), your interactions with ads, and diagnostic and crash data from the ads kit. In the EEA, the UK and Switzerland, Google's consent message appears on first launch; you can change your choice at any time with the « Confidentialité des pubs » (ad privacy) button in the game's settings. If you decline, non-personalised ads may still be shown. You can reset or delete your advertising ID in Android settings. Legal basis: your consent for personalised ads; our legitimate interest for non-personalised ads, security and fraud prevention. More: <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner apps</a>, <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
+ <h3>In-app purchases</h3>
+ <p>Purchases are processed by Google Play. We only receive the purchase confirmation (product and transaction number) to deliver your item, never your name, address or payment details.</p>
+ <h3>What the game does not do</h3>
+ <p>It requests no access to contacts, photos, microphone, camera or GPS location; its only permission is Internet access, for ads and purchases. It sells no data. It has no online account and no chat.</p>
+ <h3>Children</h3>
+ <p>The game is not directed at children under 13. If you believe a child under 13 has given us data, contact us and we will act on it.</p>
+ <h3>Retention, your rights and changes</h3>
+ <p>Game data stays on your device until you uninstall the game; Google keeps ad data under its own rules. Under the GDPR you may ask to access, correct or erase your data, restrict its use or object to it. We hold no data about you ourselves; for ad data you can also contact Google directly. Write to gabrielceppi1@gmail.com and we will answer within one month. You may also complain to your data protection authority (in France, the <a href="https://www.cnil.fr">CNIL</a>). Data exchanged with Google's services is encrypted (HTTPS). If this policy changes, we update this page and the date above.</p>
+</div></section>
+
+<footer><div class="in">
+ <span>© 2026 GLM STUDIO · France</span>
+ <a href="#confidentialite">Confidentialité</a>
+ <a href="#privacy">Privacy policy</a>
+ <span>gabrielceppi1@gmail.com</span>
+</div></footer>
+
+<script>
+{
+ const b=document.getElementById('copy');
+ b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('gabrielceppi1@gmail.com');b.textContent='Adresse copiée'}
+  catch(e){b.textContent='Sélectionne l\'adresse'}
+  setTimeout(()=>{b.textContent='Copier l\'adresse'},1800);
+ });
+}
+</script>
+</body>
+</html>
