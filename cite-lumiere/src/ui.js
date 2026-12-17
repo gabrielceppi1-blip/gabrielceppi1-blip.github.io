@@ -1,0 +1,768 @@
+'use strict';
+/* ================= Interface ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const NAT = window.CiteNative || null;
+const mini = (id, v, cls) => `<span class="mini${cls ? ' ' + cls : ''}">${ic(id)}${v}</span>`;
+const UI = { cur: null, sell: null, stTab: 'all', bTab: 'res', stoTab: 'offres', wTab: 'villes', world: null };
+
+/* ---------- messages ---------- */
+function toast(msg, icon) {
+  const box = $('#toast');
+  for (const o of box.children) if (o.dataset.m === msg) o.remove(); // pas de doublons empilés
+  const t = document.createElement('div'); t.className = 'tst'; t.dataset.m = msg; t.innerHTML = (icon ? ic(icon) : '') + '<span></span>';
+  t.querySelector('span').textContent = msg;
+  box.appendChild(t); while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => { t.style.transition = 'opacity .3s'; t.style.opacity = 0; setTimeout(() => t.remove(), 320); }, 2300);
+}
+on('toast', m => toast(m));
+
+/* ---------- objets qui volent vers le haut de l'écran ---------- */
+function targetOf(id) {
+  if (id === 'coin') return $('#coinP'); if (id === 'gem') return $('#gemP'); if (id === 'xp') return $('#lvlBtn');
+  return $('#bStock');
+}
+function fly(id, x, y, n, label) {
+  const tg = targetOf(id); if (!tg) return;
+  const r = tg.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+  const k = Math.min(n || 1, 6);
+  for (let i = 0; i < k; i++) {
+    const e = document.createElement('div'); e.className = 'f'; e.innerHTML = svgStr(id, 38);
+    e.style.left = x + 'px'; e.style.top = y + 'px'; $('#fly').appendChild(e);
+    const dx = (Math.random() - .5) * 70, dy = -30 - Math.random() * 40;
+    e.animate([{ transform: 'translate(0,0) scale(.5)' }, { transform: `translate(${dx}px,${dy}px) scale(1.15)`, offset: .3 }, { transform: `translate(${tx - x}px,${ty - y}px) scale(.6)` }],
+      { duration: 750 + i * 70, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = () => { e.remove(); tg.classList.remove('pulse'); void tg.offsetWidth; tg.classList.add('pulse'); if (i === 0) sfx(id === 'coin' ? 'coin' : 'pop'); };
+  }
+  if (label) {
+    const t = document.createElement('div'); t.className = 'ft'; t.textContent = label; t.style.left = x + 'px'; t.style.top = (y - 30) + 'px';
+    $('#fly').appendChild(t); t.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,-50px)', opacity: 0 }], { duration: 1200 }).onfinish = () => t.remove();
+  }
+}
+function flyGot(got, x, y) { got.forEach(([id, n], i) => setTimeout(() => fly(id, x, y, Math.min(n, 5), '+' + fmt(n)), i * 160)); }
+const center = () => [window.innerWidth / 2, window.innerHeight / 2];
+function elCenter(el) { if (!el) return center(); const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+
+/* ---------- barre du haut ---------- */
+let hudSig = '';
+function updHUD() {
+  if (!G) return;
+  const need = xpNext(G.lvl), p = clamp(G.xp / need, 0, 1);
+  const sig = [G.coins | 0, G.gems, G.lvl, G.xp, CITY.pop, Math.round(CITY.happy * 100), JSON.stringify(CITY.util), G.obj, giftReady(), dailyCount(), storageUsed(), chestReady(), G.tax | 0, W.visit ? 1 : 0].join('|');
+  if (sig === hudSig) return; hudSig = sig;
+  $('#lvlN').textContent = G.lvl;
+  $('#xpRing').style.strokeDashoffset = 151 * (1 - p);
+  $('#coinP').innerHTML = ic('coin') + `<span>${fmt(G.coins)}</span><i class="plus">+</i>`;
+  $('#gemP').innerHTML = ic('gem') + `<span>${fmt(G.gems)}</span><i class="plus">+</i>`;
+  $('#popP').innerHTML = ic('pop') + fmt(CITY.pop);
+  $('#hapP').innerHTML = ic(CITY.happy >= .6 ? 'happy' : 'sad') + Math.round(CITY.happy * 100) + ' %';
+  let u = '';
+  [['elec', 'elec'], ['eau', 'eau'], ['dech', 'dech']].forEach(([k, icn]) => { const x = CITY.util[k]; if (x && x.on) u += `<span class="pill${x.d > x.s ? ' bad' : ''}">${ic(icn)}${x.d}/${x.s}</span>`; });
+  $('#util').innerHTML = u;
+  // objectif
+  const o = curObj(), ob = $('#obj');
+  if (!o || W.visit || RD.mode.k !== 'view') ob.classList.add('hide');
+  else {
+    ob.classList.remove('hide');
+    const lock = o.l && G.lvl < o.l, done = !lock && o.ok();
+    ob.classList.toggle('done', done);
+    ob.innerHTML = ic(done ? 'gift' : lock ? 'star' : 'list') + `<span class="tx"><small>${done ? 'TOUCHE POUR TA RÉCOMPENSE' : 'OBJECTIF'}</small>${esc(lock ? 'Atteins le niveau ' + o.l : o.t)}</span>`;
+    RD.hint = !done && !lock && o.hint && BT[o.hint] ? o.hint : null;
+    document.querySelectorAll('.hint').forEach(e => e.classList.remove('hint'));
+    if (!done && !lock && o.hint && !BT[o.hint]) { const e = document.getElementById(o.hint); if (e) e.classList.add('hint'); }
+  }
+  const badge = (sel, n) => { const e = $(sel); let bd = e.querySelector('.badge'); if (n) { if (!bd) { bd = document.createElement('span'); bd.className = 'badge'; e.appendChild(bd); } bd.textContent = n === true ? '!' : n; } else if (bd) bd.remove(); };
+  badge('#bGift', giftReady()); $('#bGift').classList.toggle('glow', giftReady());
+  badge('#bDaily', dailyCount());
+  badge('#bStore', chestReady());
+  badge('#bStock', storageUsed() >= storageCap() ? '!' : 0);
+}
+function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.ok).length + (G.daily.m.every(m => m.ok) && !G.daily.chest ? 1 : 0) : 0; }
+function buildBars() {
+  $('#bGift').innerHTML = ic('gift'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe'); $('#bSet').innerHTML = ic('gear');
+  $('#bBuild').innerHTML = ic('build') + 'Construire'; $('#bRoad').innerHTML = ic('road') + 'Routes';
+  $('#bStock').innerHTML = ic('box') + 'Entrepôt'; $('#bTrade').innerHTML = ic('cart') + 'Échanges';
+  $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
+}
+
+/* ---------- feuille du bas ---------- */
+function openSheet(k, p) { UI.cur = { k, p }; renderSheet(true); $('#sheet').classList.add('on'); RD.sel = p && p.t ? p : null; }
+function closeSheet() { UI.cur = null; $('#sheet').classList.remove('on'); RD.sel = null; UI.sell = null; }
+function renderSheet(reset) {
+  if (!UI.cur) return;
+  const v = VIEWS[UI.cur.k](UI.cur.p);
+  if (!v) { closeSheet(); return; }
+  const body = $('#shB'), top = body.scrollTop;
+  $('#shT').innerHTML = v.t;
+  $('#shTabs').innerHTML = v.tabs ? `<div class="tabs">${v.tabs}</div>` : '';
+  body.innerHTML = v.b;
+  $('#sheet').classList.toggle('tall', !!v.tall);
+  if (!reset) body.scrollTop = top; else body.scrollTop = 0;
+  tickTimers();
+}
+function tickTimers() {
+  let fin = false;
+  document.querySelectorAll('[data-end]').forEach(e => {
+    const left = +e.dataset.end - now();
+    if (left <= 0) { if (!e.dataset.fin) { e.dataset.fin = 1; fin = true; } e.textContent = e.dataset.done || 'Prêt !'; }
+    else e.textContent = fmtT(left);
+  });
+  document.querySelectorAll('[data-pe]').forEach(e => { const s = +e.dataset.ps, en = +e.dataset.pe; e.style.width = clamp((now() - s) / (en - s) * 100, 0, 100) + '%'; });
+  return fin;
+}
+const tabBtn = (a, p, on, icn, label) => `<button class="tab${on ? ' on' : ''}" data-a="${a}" data-p="${p}">${ic(icn)}${label}</button>`;
+function needGrid(rec, mult) {
+  let s = '<div class="need">';
+  for (const k in rec) { const n = rec[k] * (mult || 1), h = has(k); s += `<div class="nd ${h >= n ? 'ok' : 'no'}">${ic(k)}<span>${h}/${n}</span><small>${esc(IT[k].n)}</small></div>`; }
+  return s + '</div>';
+}
+function recMini(rec) { let s = '<div class="rec">'; for (const k in rec) s += `<span class="mini${has(k) < rec[k] ? ' no' : ''}">${ic(k)}${rec[k]}</span>`; return s + '</div>'; }
+
+const VIEWS = {
+  /* ----- usine ----- */
+  factory(b) {
+    let s = '<div class="slots">';
+    b.sl.forEach((sl, i) => {
+      if (!sl) s += `<div class="slot"></div>`;
+      else if (sl.e <= now()) s += `<button class="slot ready" data-a="fcol">${ic(sl.it)}<span class="tm">Prêt !</span></button>`;
+      else s += `<button class="slot busy" data-a="fspeed" data-p="${i}">${ic(sl.it)}<span class="tm" data-end="${sl.e}"></span></button>`;
+    });
+    const c = factorySlotCost(b);
+    if (c) s += `<button class="slot add" data-a="fslot">${ic('plus')}<small>${b.ns + 1 >= 5 ? mini('gem', c) : mini('coin', fmt(c))}</small></button>`;
+    s += '</div>';
+    if (factoryReady(b).length) s += `<button class="btn gr wide" data-a="fcol">${ic('check')}Tout récolter</button>`;
+    s += `<div class="sec">Que veux-tu produire ?</div><div class="grid">`;
+    RAW.forEach(([id]) => {
+      const it = IT[id], lock = it.lvl > G.lvl;
+      s += `<button class="card${lock ? ' lock' : ''}" data-a="fprod" data-p="${id}">${ic(id)}<span>${esc(it.n)}</span><small>${fmtT(dur(it.t))}</small>${lock ? `<span class="lk">Niveau ${it.lvl}</span>` : ''}</button>`;
+    });
+    s += '</div><p class="note">Les usines travaillent même quand le jeu est fermé.</p>';
+    return { t: `${BT[b.t].n}<small>${b.sl.filter(x => x).length}/${b.ns} en production</small>`, b: s + moveBtns(b) };
+  },
+  /* ----- commerce ----- */
+  shop(b) {
+    const d = BT[b.t]; let s = '<div class="sec">File d\'attente</div><div class="slots">';
+    for (let i = 0; i < b.nq; i++) {
+      const q = b.q[i];
+      if (!q) s += `<div class="slot"></div>`;
+      else if (i === 0) { const st = q.e - dur(IT[q.it].t); s += `<button class="slot busy" data-a="sspeed">${ic(q.it)}<span class="tm" data-end="${q.e}"></span></button>`; }
+      else s += `<div class="slot busy" style="opacity:.75">${ic(q.it)}</div>`;
+    }
+    const c = shopSlotCost(b);
+    if (c) s += `<button class="slot add" data-a="sslot">${ic('plus')}<small>${mini('gem', c)}</small></button>`;
+    s += '</div>';
+    if (b.q.length) { const q = b.q[0], st = Math.max(now() - 1, q.e - dur(IT[q.it].t)); s += `<div class="bar"><i data-ps="${st}" data-pe="${q.e}"></i></div>`; }
+    if (b.dn.length) {
+      s += `<div class="sec">Prêt</div><div class="slots">${b.dn.map(it => `<button class="slot ready" data-a="scol">${ic(it)}</button>`).join('')}</div><button class="btn gr wide" data-a="scol">${ic('check')}Tout récolter (${b.dn.length})</button>`;
+    }
+    s += `<div class="sec">Fabriquer</div><div class="grid">`;
+    GOODS.filter(g => g[2] === b.t).forEach(([id]) => {
+      const it = IT[id], lock = it.lvl > G.lvl;
+      s += `<button class="card${lock ? ' lock' : ''}" data-a="sq" data-p="${id}">${ic(id)}<span>${esc(it.n)}</span><small>${fmtT(dur(it.t))}</small>${recMini(it.rec)}${lock ? `<span class="lk">Niveau ${it.lvl}</span>` : ''}</button>`;
+    });
+    s += '</div>';
+    return { t: `${d.n}<small>${b.q.length}/${b.nq} dans la file</small>`, b: s + moveBtns(b) };
+  },
+  /* ----- maison ----- */
+  res(b) {
+    const s0 = b.st || {}, tier = s0.tier || 0;
+    let s = '<div class="chips">';
+    s += chip(s0.conn, 'road', s0.conn ? 'Route' : 'Pas de route');
+    [['elec', 'Électricité'], ['eau', 'Eau'], ['dech', 'Déchets']].forEach(([u, n]) => { if (CITY.util[u] && CITY.util[u].on) s += chip(!(s0.lack && s0.lack[u]), u, n); });
+    [['feu', 'Pompiers', 'pompiers'], ['pol', 'Police', 'police'], ['san', 'Santé', 'clinique']].forEach(([k, n, t]) => { if (BT[t].l <= G.lvl || b.lvl >= SVC_NEED[k]) s += chip(s0.cov && s0.cov[k], k, n); });
+    s += `<span class="chip">${ic('land')}Terrain ${'★'.repeat(tier)}${'☆'.repeat(3 - tier)}</span></div>`;
+    if (b.up) {
+      s += `<div class="ok-box">Travaux en cours… <b data-end="${b.up.e}"></b></div><div class="bar"><i data-ps="${b.up.e - dur(5)}" data-pe="${b.up.e}"></i></div>`;
+    } else if (b.pend) {
+      s += `<div class="row">${ic('coin')}<div class="tx">Les travaux sont finis !<small>Récolte ta récompense.</small></div></div><button class="btn gr wide" data-a="rcol">${mini('coin', fmt(b.pend.c))} ${mini('xp', b.pend.x)} Récolter</button>`;
+    } else if (b.lvl >= RES_MAX) {
+      s += `<div class="ok-box">Ce gratte-ciel est au niveau maximum. Bravo !</div>`;
+    } else {
+      const bl = resBlockers(b);
+      s += `<div class="sec">Pour passer au niveau ${b.lvl + 1}</div>`;
+      bl.forEach(x => s += `<div class="warn">${esc(x.t)}</div>`);
+      if (!b.req) b.req = genReq(b.lvl + 1);
+      s += needGrid(b.req);
+      const m = missing(b.req), nm = Object.keys(m).length;
+      s += `<p class="note">Récompense : ${mini('pop', '+' + (RES_POP[b.lvl + 1] - RES_POP[b.lvl]))} habitants, des pièces et de l'expérience.</p>`;
+      if (!bl.length) s += nm ? `<div class="btns"><button class="btn bl" data-a="rupg">Compléter : ${mini('gem', gemsForMissing(m))}</button></div><p class="note">Il manque des objets : produis-les, ou achète-les au marché mondial.</p>` : `<button class="btn gr wide" data-a="rup">${ic('up')}Améliorer</button>`;
+    }
+    return { t: `${b.lvl ? 'Maison · niveau ' + b.lvl : 'Maison en construction'}<small>${fmt(s0.pop || 0)} habitants</small>`, b: s + moveBtns(b) };
+  },
+  /* ----- mairie ----- */
+  hall() {
+    const t = Math.floor(G.tax);
+    let s = `<div class="row">${ic('coin')}<div class="tx"><span class="big">${fmt(t)}</span> / ${fmt(CITY.cap)}<small>Impôts prêts à récolter</small></div></div>
+    <div class="bar"><i style="width:${clamp(t / CITY.cap * 100, 0, 100)}%"></i></div>
+    <div class="chips"><span class="chip">${ic('pop')}${fmt(CITY.pop)} habitants</span><span class="chip">${ic('happy')}Bonheur ${Math.round(CITY.happy * 100)} %</span><span class="chip">${ic('coin')}${fmt(CITY.rate)} / heure</span></div>
+    <p class="note">Plus tes habitants sont nombreux et heureux (pompiers, police, santé à côté de chez eux), plus ils paient. La caisse se remplit en 4 heures.</p>
+    <button class="btn gr wide" data-a="tax" ${t < 1 ? 'disabled' : ''}>${ic('coin')}Récolter</button>`;
+    return { t: `Mairie de ${esc(G.name)}<small>Niveau ${G.lvl}</small>`, b: s };
+  },
+  /* ----- entrepôt ----- */
+  storage() {
+    const used = storageUsed(), cap = storageCap();
+    let s = `<div class="row">${ic('box')}<div class="tx">${used} / ${cap} places<small>Les objets rares ne prennent pas de place.</small></div></div><div class="bar"><i style="width:${clamp(used / cap * 100, 0, 100)}%;${used >= cap ? 'background:#ff5a5a' : ''}"></i></div>`;
+    const list = Object.values(IT).filter(i => has(i.id) > 0 && (UI.stTab === 'all' || i.cat === UI.stTab)).sort((a, c) => a.ord - c.ord);
+    s += '<div class="grid" style="margin-top:12px">' + (list.length ? list.map(i => `<div class="card">${ic(i.id)}<span>${esc(i.n)}</span><span class="cnt">×${has(i.id)}</span><small>${mini('coin', i.v)}</small></div>`).join('') : '<p class="note">Rien ici pour l\'instant.</p>') + '</div>';
+    const n = storeNeed(G.st), rec = { etagere: n, palette: n, cadenas: n };
+    s += `<div class="sec">Agrandir l'entrepôt (+15 places)</div>${needGrid(rec)}<p class="note">Ces objets se trouvent au hasard en récoltant, en améliorant les maisons et au marché mondial.</p>
+    <button class="btn gr wide" data-a="stUp" ${hasAll(rec) ? '' : 'disabled'}>${ic('up')}Agrandir</button>`;
+    const tabs = [['all', 'box', 'Tout'], ['raw', 'bois', 'Matières'], ['good', 'planche', 'Produits'], ['sp', 'cadenas', 'Rares']].map(([k, i, l]) => tabBtn('stTab', k, UI.stTab === k, i, l)).join('');
+    return { t: `Entrepôt<small>Niveau ${G.st + 1}</small>`, tabs, b: s, tall: 1 };
+  },
+  /* ----- marché ----- */
+  market() {
+    let s = `<p class="note">Mets tes objets en vente. Les autres maires et les marchands les achètent, même quand tu n'es pas là.</p><div class="grid">`;
+    G.mk.list.forEach((l, i) => {
+      s += l.sold ? `<button class="card hot" data-a="mkCol" data-p="${l.id}"><span class="tag">Vendu !</span>${ic(l.it)}<span>×${l.n}</span>${mini('coin', fmt(l.p))}<small>${esc(l.by || '')}</small></button>`
+        : `<button class="card" data-a="mkOpt" data-p="${l.id}">${ic(l.it)}<span>×${l.n}</span>${mini('coin', fmt(l.p))}<small>En vente</small></button>`;
+    });
+    for (let i = G.mk.list.length; i < G.mk.slots; i++) s += `<button class="card" data-a="mkNew">${ic('plus')}<span>Vendre</span><small>Case libre</small></button>`;
+    if (G.mk.slots < MARKET_MAX_SLOTS) s += `<button class="card lock" data-a="mkSlot" style="opacity:1">${ic('lock')}<span>Nouvelle case</span>${mini('gem', marketSlotCost())}</button>`;
+    s += `</div><div class="btns"><button class="btn bl" data-a="glob">${ic('globe')}Marché mondial</button></div>`;
+    return { t: `Ton marché<small>${G.mk.list.length}/${G.mk.slots} cases utilisées</small>`, b: s };
+  },
+  sell() {
+    const u = UI.sell;
+    if (!u || !u.it) {
+      const list = Object.values(IT).filter(i => has(i.id) > 0).sort((a, c) => a.ord - c.ord);
+      let s = '<p class="note">Choisis ce que tu veux vendre.</p><div class="grid">' + (list.length ? list.map(i => `<button class="card" data-a="mkPick" data-p="${i.id}">${ic(i.id)}<span>${esc(i.n)}</span><span class="cnt">×${has(i.id)}</span></button>`).join('') : '<p class="note">Ton entrepôt est vide.</p>') + '</div>';
+      return { t: 'Vendre un objet', b: s };
+    }
+    const it = IT[u.it], base = it.v * u.n, mx = Math.round(base * 2);
+    u.p = clamp(u.p, 1, mx);
+    const pct = Math.round(u.p / base * 100);
+    let s = `<div class="row">${ic(u.it)}<div class="tx">${esc(it.n)}<small>Tu en as ${has(u.it)} · valeur normale ${fmt(it.v)} pièces l'unité</small></div></div>
+    <div class="sec">Quantité</div><div class="stepper"><button class="sbtn" data-a="mkQty" data-p="-1">−</button><span class="v">×${u.n}</span><button class="sbtn" data-a="mkQty" data-p="1">+</button></div>
+    <div class="sec">Prix total</div><div class="stepper"><button class="sbtn" data-a="mkPr" data-p="-1">−</button><span class="v">${ic('coin')}${fmt(u.p)}</span><button class="sbtn" data-a="mkPr" data-p="1">+</button></div>
+    <div class="btns"><button class="btn sm gy" data-a="mkPr" data-p="low">Prix bas</button><button class="btn sm gy" data-a="mkPr" data-p="mid">Normal</button><button class="btn sm gy" data-a="mkPr" data-p="max">Maximum</button></div>
+    <p class="note" style="text-align:center">${pct}% de la valeur normale. ${pct <= 90 ? 'Ça va partir très vite !' : pct <= 120 ? 'Bon prix.' : 'Cher : ça peut prendre du temps.'}</p>
+    <button class="btn gr wide" data-a="mkSell">${ic('sell')}Mettre en vente</button>`;
+    return { t: 'Vendre un objet', b: s };
+  },
+  /* ----- marché mondial ----- */
+  glob() {
+    const online = NET.on;
+    let s = `<div class="chips"><span class="chip ${online ? 'ok' : ''}">${ic('wifi')}${online ? 'En ligne : offres des autres maires' : 'Hors ligne : offres des marchands du port'}</span></div><div class="grid">`;
+    const offers = UI.offers || G.port.offers;
+    if (!offers.length) s += '<p class="note">Chargement…</p>';
+    offers.forEach((o, i) => {
+      s += o.sold ? `<div class="card lock">${ic(o.it)}<span>×${o.n}</span><small>Vendu</small></div>`
+        : `<button class="card" data-a="gbuy" data-p="${i}">${ic(o.it)}<span>×${o.n}</span>${mini('coin', fmt(o.p))}<small>${esc(o.s)}</small></button>`;
+    });
+    s += '</div>';
+    const left = G.port.next - now();
+    s += `<div class="btns"><button class="btn ${left > 0 ? 'bl' : 'gr'}" data-a="grefresh">${left > 0 ? `Nouvelles offres ${mini('gem', 2)}` : 'Nouvelles offres'}</button>${left > 0 ? `<button class="btn ad" data-a="grefreshAd">${ic('play')}Gratuit</button>` : ''}</div>`;
+    if (left > 0) s += `<p class="note" style="text-align:center">Gratuit dans <b data-end="${G.port.next}" data-done="maintenant"></b></p>`;
+    return { t: 'Marché mondial<small>Achète ce qui te manque</small>', b: s };
+  },
+  /* ----- port de commerce ----- */
+  orders() {
+    fillOrders();
+    let s = '<p class="note">Les bateaux attendent ces objets. Livre-les pour gagner de grosses récompenses.</p>';
+    G.orders.forEach((o, i) => {
+      if (o.wait > now()) { s += `<div class="row">${ic('ship')}<div class="tx">Un bateau arrive…<small>dans <b data-end="${o.wait}" data-done="un instant"></b></small></div></div>`; return; }
+      const ok = hasAll(o.need);
+      s += `<div class="row" style="flex-direction:column;align-items:stretch">${needGrid(o.need)}<div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:4px">${mini('coin', fmt(o.c))}${mini('xp', o.x)}${o.sp ? mini(o.sp, '1') : ''}</div>
+      <div class="btns" style="margin-top:6px"><button class="btn gr" data-a="ord" data-p="${i}" ${ok ? '' : 'disabled'}>${ic('ship')}Livrer</button><button class="btn sm rd" data-a="ordSkip" data-p="${i}" style="flex:0">✕</button></div></div>`;
+    });
+    return { t: 'Port de commerce<small>Commandes des bateaux</small>', b: s, tall: 1 };
+  },
+  /* ----- construire ----- */
+  build() {
+    const tabs = CATS.map(([k, n]) => tabBtn('bTab', k, UI.bTab === k, { res: 'home', ind: 'usineI', com: 'cart', util: 'elec', svc: 'feu', parc: 'land', spe: 'star' }[k] === 'usineI' ? 'fer' : { res: 'home', com: 'cart', util: 'elec', svc: 'feu', parc: 'land', spe: 'star' }[k], n)).join('');
+    let s = '<div class="grid">';
+    Object.keys(BT).filter(t => BT[t].cat === UI.bTab && !BT[t].fixed).sort((a, c) => BT[a].l - BT[c].l).forEach(t => {
+      const d = BT[t], lock = d.l > G.lvl, n = countT(t), mx = maxOf(t), full = n >= mx, c = costOf(t);
+      s += `<button class="card${lock || full ? ' lock' : ''}" data-a="bpick" data-p="${t}"><img class="pv" alt="" src="${preview(t)}"><span>${esc(d.n)}</span>${lock ? `<span class="lk">Niveau ${d.l}</span>` : full ? `<span class="lk">${n}/${mx}${t === 'maison' || t === 'usine' ? ' · plus au niveau suivant' : ''}</span>` : mini('coin', fmt(c))}${!lock && !full && mx < 99 ? `<small>${n}/${mx}</small>` : ''}</button>`;
+    });
+    s += '</div>';
+    const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits.', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
+    return { t: 'Construire', tabs, b: `<p class="note">${tip}</p>` + s, tall: 1 };
+  },
+  /* ----- autres bâtiments ----- */
+  info(b) {
+    const d = BT[b.t]; let s = `<p class="note">${esc(d.desc || '')}</p><div class="chips">`;
+    if (d.cat === 'util') s += `<span class="chip">${ic(d.u)}+${d.cap} pour ta ville</span><span class="chip">${ic(d.u)}${CITY.util[d.u].d} utilisés / ${CITY.util[d.u].s}</span>`;
+    if (d.cat === 'svc') s += `<span class="chip">${ic(d.s)}Protège à ${d.r} cases autour</span>`;
+    if (d.cat === 'parc') s += `<span class="chip">${ic('land')}Beauté +${d.b} à ${d.r} cases</span>`;
+    s += chip(b.st && b.st.conn, 'road', b.st && b.st.conn ? 'Relié à la route' : 'Pas relié à la route') + '</div>';
+    if (d.cat === 'util' && !(b.st && b.st.conn)) s += '<div class="warn">Relie-le à une route sinon il ne sert à rien.</div>';
+    return { t: d.n, b: s + moveBtns(b) };
+  },
+  /* ----- terrain ----- */
+  land(k) {
+    const c = landCost(G.land), rec = landRec();
+    const s = `<p class="note">Un nouveau quartier de 8 × 8 cases pour agrandir ta ville.</p><div class="row">${ic('coin')}<div class="tx">${fmt(c)} pièces</div></div>${needGrid(rec)}
+    <p class="note">Piquets, plans et pioches se trouvent au hasard en jouant, et au marché mondial.</p>
+    <button class="btn gr wide" data-a="landBuy" data-p="${k}" ${hasAll(rec) && G.coins >= c ? '' : 'disabled'}>${ic('land')}Acheter ce terrain</button>`;
+    return { t: 'Terrain à vendre', b: s };
+  },
+  /* ----- missions du jour ----- */
+  daily() {
+    dailyCheck();
+    let s = '<p class="note">De nouvelles missions chaque jour. Finis les 3 pour ouvrir le coffre !</p>';
+    G.daily.m.forEach((m, i) => {
+      const rw = m.r.c ? mini('coin', fmt(m.r.c)) : m.r.g ? mini('gem', m.r.g) : mini('cadenas', '×1 rare');
+      s += `<div class="row">${ic(m.ok ? 'check' : 'list')}<div class="tx">${esc(m.t)}<small>${m.p}/${m.n} · ${rw}</small><div class="bar" style="margin-top:5px"><i style="width:${m.p / m.n * 100}%"></i></div></div>${m.ok ? '' : `<button class="btn sm ${m.p >= m.n ? 'gr' : 'gy'}" data-a="dClaim" data-p="${i}" ${m.p >= m.n ? '' : 'disabled'}>Prendre</button>`}</div>`;
+    });
+    const all = G.daily.m.every(m => m.ok);
+    s += `<div class="row" style="${all && !G.daily.chest ? 'background:linear-gradient(#ffd96a,#f0a020);color:#1b2340' : ''}">${ic('gift')}<div class="tx">Coffre du jour<small style="${all && !G.daily.chest ? 'color:#1b2340' : ''}">5 gemmes, 2 objets rares et des pièces</small></div>${G.daily.chest ? ic('check') : `<button class="btn sm ${all ? 'gr' : 'gy'}" data-a="dChest" ${all ? '' : 'disabled'}>Ouvrir</button>`}</div>`;
+    const t = new Date(); t.setHours(24, 0, 0, 0);
+    s += `<p class="note" style="text-align:center">Nouvelles missions dans <b data-end="${t.getTime()}"></b></p>`;
+    return { t: 'Missions du jour', b: s };
+  },
+  /* ----- boutique ----- */
+  store() {
+    const tab = UI.stoTab;
+    const tabs = [['offres', 'gift', 'Offres'], ['gems', 'gem', 'Gemmes'], ['coins', 'coin', 'Pièces'], ['rares', 'cadenas', 'Objets rares']].map(([k, i, l]) => tabBtn('stoTab', k, tab === k, i, l)).join('');
+    let s = '';
+    if (tab === 'offres') {
+      if (!G.shop.starter) s += `<div class="row" style="background:linear-gradient(#ffe48a,#ffb72e);color:#1b2340;flex-wrap:wrap">${ic('gift')}<div class="tx">Pack du nouveau maire<small style="color:#3a2a00">${STARTER.g} gemmes, ${fmt(STARTER.c)} pièces et 12 objets rares. Une seule fois !</small></div><button class="btn gr" data-a="iap" data-p="starter">${price('starter', STARTER.p)}</button></div>`;
+      const cr = chestReady();
+      s += `<div class="row">${ic('box')}<div class="tx">Coffre gratuit<small>${cr ? 'Pièces, parfois des gemmes et des objets rares' : 'Revient dans '}${cr ? '' : `<b data-end="${(G.shop.chest || 0) + CHEST_EVERY}" data-done="un instant"></b>`}</small></div><button class="btn ad" data-a="chest" ${cr ? '' : 'disabled'}>${ic('play')}Ouvrir</button></div>`;
+      const dl = dealOfDay(), got = G.shop.deal === dl.d;
+      s += `<div class="sec">Offre du jour</div><div class="row" style="flex-direction:column;align-items:stretch">${needGrid0(dl.sp)}<button class="btn ${got ? 'gy' : 'gr'}" data-a="deal" ${got ? 'disabled' : ''}>${got ? 'Déjà prise aujourd\'hui' : 'Prendre pour ' + mini('gem', dl.g)}</button></div>`;
+    } else if (tab === 'gems') {
+      s += '<div class="grid">' + PACKS.map(p => `<button class="card${p.hot ? ' hot' : ''}" data-a="iap" data-p="${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}${ic('gem')}<span class="big" style="font-size:22px">${fmt(p.g)}</span><span class="btn sm gr">${price(p.id, p.p)}</span></button>`).join('') + '</div>';
+      s += `<p class="note">${NAT ? 'Paiement sécurisé par Google Play.' : 'Version de test : les achats sont simulés et gratuits.'}</p>`;
+    } else if (tab === 'coins') {
+      s += '<div class="grid">' + coinPacks().map((p, i) => `<button class="card" data-a="coins" data-p="${i}">${ic('coin')}<span class="big" style="font-size:20px">${fmt(p.c)}</span><span class="btn sm bl">${mini('gem', p.g)}</span></button>`).join('') + '</div>';
+    } else {
+      s += '<p class="note">Les objets rares servent à agrandir l\'entrepôt et à acheter des terrains.</p><div class="grid">' + SPECIAL.map(([id, n]) => `<button class="card" data-a="spBuy" data-p="${id}">${ic(id)}<span>${n}</span><span class="cnt">×${has(id)}</span><span class="btn sm bl">${mini('gem', 15)}</span></button>`).join('') + '</div>';
+    }
+    return { t: 'Boutique', tabs, b: s, tall: 1 };
+  },
+  /* ----- villes des autres ----- */
+  world() {
+    const tab = UI.wTab;
+    const tabs = [['villes', 'globe', 'Villes à visiter'], ['top', 'trophy', 'Classement']].map(([k, i, l]) => tabBtn('wTab', k, tab === k, i, l)).join('');
+    let s = `<div class="chips"><span class="chip ${NET.on ? 'ok' : ''}">${ic('wifi')}${NET.on ? 'En ligne' : 'Hors ligne'}</span><span class="chip">${ic('home')}${esc(G.name)}</span></div>`;
+    const L0 = UI.world;
+    if (!NET.on) s += `<p class="note">Le mode en ligne n'est pas encore branché sur cette version. En attendant, visite ces villes de démonstration.</p>`;
+    if (!L0) s += '<p class="note">Chargement…</p>';
+    else if (!L0.length) s += '<p class="note">Aucune ville pour l\'instant.</p>';
+    else L0.forEach((p, i) => {
+      s += `<div class="row lb"><span class="rk">${tab === 'top' ? i + 1 : ic('home')}</span><div class="tx">${esc(p.city || p.name)}<small>${p.name && p.city ? 'Maire : ' + esc(p.name) + ' · ' : ''}niveau ${p.lvl | 0} · ${fmt(p.pop)} habitants</small></div>${p.uid === NET.uid ? '<span class="chip ok">Toi</span>' : `<button class="btn sm bl" data-a="visit" data-p="${i}">${ic('eye')}Visiter</button>`}</div>`;
+    });
+    return { t: 'Villes des autres maires', tabs, b: s, tall: 1 };
+  },
+  /* ----- réglages ----- */
+  settings() {
+    const n = G.set.night;
+    let s = `<div class="sec">Nom de ta ville</div><div style="display:flex;gap:8px"><input class="txt" id="cityName" maxlength="24" value="${esc(G.name)}"><button class="btn gr" data-a="rename">OK</button></div>
+    <div class="sec">Son</div><div class="btns"><button class="btn ${G.set.snd ? 'gr' : 'gy'}" data-a="tSnd">${ic('sound')}Bruitages ${G.set.snd ? 'oui' : 'non'}</button><button class="btn ${G.set.mus ? 'gr' : 'gy'}" data-a="tMus">${ic('music')}Musique ${G.set.mus ? 'oui' : 'non'}</button></div>
+    <div class="sec">Jour et nuit</div><div class="btns">${[['auto', 'clock', 'Heure réelle'], ['jour', 'sun', 'Jour'], ['nuit', 'moon', 'Nuit']].map(([k, i, l]) => `<button class="btn sm ${n === k ? 'gr' : 'gy'}" data-a="tNight" data-p="${k}">${ic(i)}${l}</button>`).join('')}</div>
+    <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
+    ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
+    <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
+    <p class="note">Cité Lumière · GLM STUDIO · version 1.0</p>`;
+    return { t: 'Réglages', b: s, tall: 1 };
+  },
+  /* ----- infos ville ----- */
+  cityinfo() {
+    const u = CITY.util;
+    let s = `<div class="chips"><span class="chip">${ic('pop')}${fmt(CITY.pop)} habitants</span><span class="chip">${ic('happy')}Bonheur ${Math.round(CITY.happy * 100)} %</span><span class="chip">${ic('coin')}${fmt(CITY.rate)} pièces / heure</span></div>`;
+    s += '<div class="sec">Services publics</div>';
+    [['elec', 'Électricité', 'centrale'], ['eau', 'Eau', 'chateau'], ['dech', 'Déchets', 'dechets']].forEach(([k, n, t]) => {
+      const x = u[k]; s += `<div class="row">${ic(k)}<div class="tx">${n}<small>${x && x.on ? `${x.d} utilisés sur ${x.s}${x.d > x.s ? ' : construis un(e) ' + BT[t].n.toLowerCase() + ' !' : ''}` : 'Pas encore nécessaire (niveau ' + UTIL_LVL[k] + ')'}</small></div></div>`;
+    });
+    s += `<p class="note">Le bonheur monte quand les maisons ont des pompiers, la police et une clinique à côté. Les parcs rendent le terrain plus beau : les maisons grandissent plus haut.</p>`;
+    return { t: G.name + '<small>Ta ville en un coup d\'œil</small>', b: s };
+  },
+  lvlinfo() {
+    const need = xpNext(G.lvl);
+    let s = `<div class="row">${ic('xp')}<div class="tx">${fmt(G.xp)} / ${fmt(need)} points d'expérience<small>Gagne de l'expérience en récoltant, en améliorant et en livrant.</small></div></div><div class="bar"><i style="width:${G.xp / need * 100}%"></i></div>`;
+    const un = unlocksAt(G.lvl + 1);
+    if (un.length) s += `<div class="sec">Au niveau ${G.lvl + 1}</div><div class="grid">${un.map(u => `<div class="card">${u.img ? `<img class="pv" alt="" src="${u.img}">` : ic(u.ic)}<span>${esc(u.n)}</span></div>`).join('')}</div>`;
+    return { t: 'Niveau ' + G.lvl, b: s };
+  }
+};
+function needGrid0(rec) { let s = '<div class="need">'; for (const k in rec) s += `<div class="nd">${ic(k)}<span>×${rec[k]}</span><small>${esc(IT[k].n)}</small></div>`; return s + '</div>'; }
+function chip(ok, icn, label) { return `<span class="chip ${ok ? 'ok' : 'no'}">${ic(icn)}${esc(label)}</span>`; }
+function moveBtns(b) { const d = BT[b.t]; return `<div class="btns">${d.fixed && b.t !== 'mairie' ? `<button class="btn sm gy" data-a="move">${ic('move')}Déplacer</button>` : d.fixed ? '' : `<button class="btn sm gy" data-a="move">${ic('move')}Déplacer</button>${['res', 'com', 'ind'].includes(d.cat) ? '' : `<button class="btn sm rd" data-a="demo">${ic('bulldoze')}Détruire</button>`}`}</div>`; }
+function price(id, def) { return (NAT && NAT.prices && NAT.prices[id]) || def; }
+function unlocksAt(l) {
+  const r = [];
+  Object.keys(BT).forEach(t => { if (BT[t].l === l) r.push({ n: BT[t].n, img: preview(t) }); });
+  Object.values(IT).forEach(i => { if (i.lvl === l && i.cat !== 'sp') r.push({ n: i.n, ic: i.id }); });
+  return r;
+}
+const PV = {};
+function preview(t) {
+  if (PV[t]) return PV[t];
+  const d = BT[t], s = t === 'maison' ? getSprite('maison', 1, 5, 0, 1, 0, 2, 2) : getSprite(t, 0, 0, 0, 1, 0, d.w, d.d);
+  try { const u = s.cv.toDataURL(); if (!SPR.pending) PV[t] = u; return u; } catch (e) { return ''; }
+}
+
+/* ---------- fenêtres ---------- */
+function modal(html, cls) { const m = $('#modal'); m.innerHTML = `<div class="pop ${cls || ''}">${html}</div>`; m.classList.add('on'); }
+function closeModal() { $('#modal').classList.remove('on'); $('#modal').innerHTML = ''; UI.mq && UI.mq.length && setTimeout(() => { const f = UI.mq.shift(); f && f(); }, 200); }
+function queueModal(f) { if ($('#modal').classList.contains('on')) (UI.mq = UI.mq || []).push(f); else f(); }
+function confirmBox(title, text, okLabel, fn, cls) {
+  UI.confirmFn = fn;
+  modal(`<h2>${title}</h2><p>${text}</p><div class="btns"><button class="btn gy" data-a="mClose">Annuler</button><button class="btn ${cls || 'gr'}" data-a="mOk">${okLabel}</button></div>`);
+}
+const rewHTML = got => `<div class="rew">${got.map(([id, n]) => `<span class="nd ok">${ic(id)}<span>+${fmt(n)}</span></span>`).join('')}</div>`;
+function showLevelUp(d) {
+  queueModal(() => {
+    const un = unlocksAt(d.lvl);
+    modal(`<div class="burst">${ic('star')}</div><h2>Niveau ${d.lvl} !</h2><p>Ta ville grandit, bravo maire !</p>${rewHTML([['gem', d.gems], ['coin', d.coins]])}
+    ${un.length ? `<div class="sec">Débloqué</div><div class="grid">${un.map(u => `<div class="card">${u.img ? `<img class="pv" alt="" src="${u.img}">` : ic(u.ic)}<span>${esc(u.n)}</span></div>`).join('')}</div>` : ''}
+    <div class="btns"><button class="btn gr" data-a="mClose">Super !</button></div>`);
+    sfx('level'); vib(60);
+    const [x, y] = center(); setTimeout(() => { fly('gem', x, y - 60, 3); fly('coin', x, y - 60, 4); }, 300);
+  });
+}
+on('levelup', showLevelUp);
+function showGift() {
+  const rdy = giftReady();
+  const yd = new Date(Date.now() - 864e5), y = yd.getFullYear() + '-' + String(yd.getMonth() + 1).padStart(2, '0') + '-' + String(yd.getDate()).padStart(2, '0');
+  const cur = rdy ? (G.gift.last === y ? (G.gift.streak + 1) % 7 : 0) : G.gift.streak;
+  const cal = DAILY_GIFT.map((g, i) => { const icn = g.c ? 'coin' : g.g ? 'gem' : 'cadenas'; const v = g.c ? fmt(Math.round(g.c * (1 + G.lvl / 10))) : g.g ? g.g : '×' + g.sp; return `<div class="d ${i < cur || (!rdy && i === cur) ? 'past' : ''} ${i === cur && rdy ? 'now' : ''} ${i === 6 ? 'd7' : ''}">Jour ${i + 1}${ic(icn)}${v}</div>`; }).join('');
+  modal(`<h2>Cadeau du jour</h2><p>Reviens chaque jour : les cadeaux grossissent !</p><div class="cal">${cal}</div>
+  ${rdy ? `<div class="btns"><button class="btn gr" data-a="giftTake">Récupérer</button><button class="btn ad" data-a="giftAd">${ic('play')}×2</button></div>` : `<p class="note">Reviens demain pour le jour ${(cur + 1) % 7 + 1} !</p><div class="btns"><button class="btn gy" data-a="mClose">Fermer</button></div>`}`);
+}
+function askName() {
+  modal(`<div class="burst">${ic('home')}</div><h2>Bienvenue, maire !</h2><p>Comment s'appelle ta ville ?</p><input class="txt" id="firstName" maxlength="24" placeholder="Ma Cité" value=""><div class="btns"><button class="btn gr" data-a="firstName">C'est parti !</button></div>`);
+  setTimeout(() => { const e = $('#firstName'); e && e.focus(); }, 300);
+}
+
+/* ---------- pubs ---------- */
+function watchAd() {
+  if (NAT && NAT.reward) return NAT.reward();
+  return new Promise(res => { const a = $('#adfx'); a.classList.add('on'); let k = 3; $('#adTx').textContent = 'Publicité… ' + k; const t = setInterval(() => { k--; $('#adTx').textContent = 'Publicité… ' + k; if (k <= 0) { clearInterval(t); a.classList.remove('on'); res(true); } }, 1000); });
+}
+function vib(ms) { if (NAT && NAT.vib) NAT.vib(ms); else if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
+
+/* ---------- modes (poser, routes) ---------- */
+function setModebar(msg, btns) {
+  $('#mainbar').classList.add('hide'); $('#rcol').classList.add('hide'); $('#obj').classList.add('hide');
+  $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
+}
+function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
+function startPlace(t, moving) {
+  closeSheet();
+  const d = BT[t], [cx, cy] = center();
+  let [x, y] = s2t(cx, cy - 40);
+  if (moving) { x = moving.x; y = moving.y; }
+  else { // cherche une place libre près du centre, à côté d'une route
+    let best = null, bd = 1e9;
+    for (let j = 0; j < N - d.d; j++) for (let i = 0; i < N - d.w; i++) if (canPlace(t, i, j)) {
+      let road = false; for (let a = i - 1; a <= i + d.w; a++) for (let b = j - 1; b <= j + d.d; b++) if (inMap(a, b) && W.road[idx(a, b)] && W.conn[idx(a, b)]) road = true;
+      const dd = Math.hypot(i - x, j - y) + (road ? 0 : 6); if (dd < bd) { bd = dd; best = [i, j]; }
+    }
+    if (best) [x, y] = best;
+  }
+  RD.mode = { k: 'place', t, x: clamp(x, 0, N - d.w), y: clamp(y, 0, N - d.d), move: moving || null };
+  focusTile(RD.mode.x + d.w / 2, RD.mode.y + d.d / 2);
+  const cost = moving ? '' : ' ' + mini('coin', fmt(costOf(t)));
+  setModebar(`${moving ? 'Glisse le bâtiment à sa nouvelle place' : 'Glisse ' + esc(d.n.toLowerCase()) + ' pour le placer'}`, `<button class="bb rd" data-a="pCancel">${ic('cross')}Annuler</button><button class="bb gr" data-a="pOk" id="pOk">${ic('check')}${moving ? 'Ici' : 'Poser'}${cost}</button>`);
+  updGhost();
+}
+function updGhost() { const m = RD.mode; if (m.k !== 'place') return; const ok = canPlace(m.t, m.x, m.y, m.move ? m.move.id : 0); const b = $('#pOk'); if (b) b.classList.toggle('off', !ok); }
+on('ghost', updGhost);
+function startRoads() {
+  closeSheet(); RD.mode = { k: 'road', erase: false };
+  roadBar();
+}
+function roadBar() {
+  const e = RD.mode.erase;
+  setModebar(e ? 'Glisse le doigt pour effacer des routes ou couper des arbres' : `Glisse le doigt pour tracer des routes (${mini('coin', 10)} la case). Deux doigts pour bouger la carte.`,
+    `<button class="bb ${e ? '' : 'on'}" data-a="rPaint">${ic('road')}Tracer</button><button class="bb ${e ? 'on' : ''}" data-a="rErase">${ic('bulldoze')}Effacer</button><button class="bb gr" data-a="rDone">${ic('check')}Terminé</button>`);
+}
+
+/* ---------- toucher la ville ---------- */
+function openFor(b) {
+  const d = BT[b.t];
+  if (W.visit) { toast(d.n + (b.lvl ? ' · niveau ' + b.lvl : '')); return; }
+  if (b.bt) { toast('Construction en cours…', 'build'); return; }
+  sfx('tap');
+  if (d.cat === 'ind') openSheet('factory', b);
+  else if (d.cat === 'com') openSheet('shop', b);
+  else if (b.t === 'maison') openSheet('res', b);
+  else if (b.t === 'mairie') { if (G.tax >= 1 && !UI.cur) { doTax(b); } openSheet('hall', b); }
+  else if (b.t === 'entrepot') openSheet('storage', b);
+  else if (b.t === 'marche') openSheet('market', b);
+  else if (b.t === 'gare') openSheet('orders', b);
+  else if (b.t === 'panneau') openWorld();
+  else openSheet('info', b);
+}
+function bScreen(b) { const d = BT[b.t], [wx, wy] = t2w(b.x + d.w / 2, b.y + d.d / 2, Math.min(bHeight(b), 140)); return w2s(wx, wy); }
+function doTax(b) { const c = collectTax(); if (c) { const [x, y] = bScreen(b); fly('coin', x, y, 6, '+' + fmt(c)); vib(20); } return c; }
+function collectAt(b) {
+  const d = BT[b.t], [x, y] = bScreen(b);
+  let r = null;
+  if (d.cat === 'ind') r = collectFactory(b);
+  else if (d.cat === 'com') r = collectShop(b);
+  if (r) {
+    r.out.forEach((it, i) => setTimeout(() => fly(it, x, y, 1), i * 90));
+    if (r.out.length) { const xp = r.out.reduce((a, it) => a + (IT[it].cat === 'raw' ? 1 : Math.max(2, Math.round(IT[it].v / 25))), 0); setTimeout(() => fly('xp', x, y, 1, '+' + xp), 150); vib(15); }
+    if (r.sp) setTimeout(() => { fly(r.sp, x, y, 1, IT[r.sp].n + ' !'); toast('Objet rare trouvé : ' + IT[r.sp].n + ' !', r.sp); sfx('rare'); }, 400);
+    if (r.blocked) { toast('Entrepôt plein ! Agrandis-le ou vends des objets.', 'box'); sfx('err'); }
+    afterChange(); return;
+  }
+  if (b.t === 'maison') {
+    if (b.pend) {
+      const g = collectRes(b); if (!g) return;
+      fly('coin', x, y, 5, '+' + fmt(g.c)); setTimeout(() => fly('xp', x, y, 2, '+' + g.x), 200); vib(25);
+      if (g.sp) setTimeout(() => { fly(g.sp, x, y, 1, IT[g.sp].n + ' !'); toast('Objet rare trouvé : ' + IT[g.sp].n + ' !', g.sp); sfx('rare'); }, 450);
+      afterChange(); return;
+    }
+    openSheet('res', b); return;
+  }
+  if (b.t === 'mairie') { doTax(b); afterChange(); return; }
+  openFor(b);
+}
+on('bubble', b => { if (W.visit) return; collectAt(b); });
+on('tapB', b => openFor(b));
+on('land', k => openSheet('land', k));
+on('tapTree', ({ x, y }) => { const r = cutTree(x, y); if (r) { sfx('pop'); const [sx, sy] = w2s(...t2w(x + .5, y + .5, 20)); fly('xp', sx, sy, 1, '+1'); if (typeof r === 'string') { fly(r, sx, sy, 1); toast('Objet rare trouvé : ' + IT[r].n + ' !', r); } afterChange(); } });
+on('treecut', ({ x, y, sp }) => { if (typeof sp === 'string') toast('Objet rare trouvé : ' + IT[sp].n + ' !', sp); afterChange(); });
+on('tapNone', () => { if (UI.cur) closeSheet(); });
+on('sold', l => { toast(`Vendu : ${IT[l.it].n} ×${l.n} !`, 'coin'); sfx('coin'); afterChange(); });
+on('daily', m => { toast('Mission du jour réussie !', 'list'); sfx('rare'); });
+on('done', b => { RD.pops.set(b.id, performance.now()); sfx('done'); if (UI.cur && UI.cur.p === b) renderSheet(); });
+on('sfx', n => sfx(n));
+function afterChange() { hudSig = ''; updHUD(); if (UI.cur) renderSheet(); }
+
+/* ---------- actions des boutons ---------- */
+const P = () => UI.cur && UI.cur.p;
+const ACT = {
+  close: closeSheet, mClose: closeModal,
+  mOk() { const f = UI.confirmFn; UI.confirmFn = null; closeModal(); f && f(); },
+  obj(_, el) {
+    const o = curObj(); if (!o) return;
+    const got = claimObj();
+    if (got) { const [x, y] = elCenter(el); flyGot(got, x, y); sfx('rare'); afterChange(); return; }
+    toast(o.l && G.lvl < o.l ? 'Gagne de l\'expérience pour monter de niveau.' : (o.h || o.t));
+    if (o.hint && BT[o.hint]) { const b = G.bld.find(x => x.t === o.hint); if (b) focusTile(b.x + 1, b.y + 1); }
+  },
+  build() { openSheet('build'); }, bTab(k) { UI.bTab = k; renderSheet(true); },
+  bpick(t) {
+    const d = BT[t];
+    if (d.l > G.lvl) { toast('Débloqué au niveau ' + d.l + '.', 'lock'); return; }
+    if (countT(t) >= maxOf(t)) { toast(t === 'maison' || t === 'usine' ? 'Tu en auras plus au niveau suivant.' : 'Tu as déjà ce bâtiment.', 'lock'); return; }
+    if (G.coins < costOf(t)) { toast('Pas assez de pièces.', 'coin'); sfx('err'); return; }
+    startPlace(t);
+  },
+  pCancel() { endMode(); },
+  pOk() {
+    const m = RD.mode; if (m.k !== 'place') return;
+    if (m.move) { if (moveB(m.move, m.x, m.y)) { RD.pops.set(m.move.id, performance.now()); sfx('build'); endMode(); } else { toast('Impossible ici.'); sfx('err'); } return; }
+    const b = buyBuilding(m.t, m.x, m.y);
+    if (b) { sfx('build'); vib(30); endMode(); RD.pops.set(b.id, performance.now()); if (!b.st.conn && BT[b.t].cat !== 'parc') toast('Pense à le relier à une route !', 'road'); afterChange(); }
+    else { toast(canPlace(m.t, m.x, m.y) ? 'Pas assez de pièces.' : 'Impossible ici : la place doit être libre et à toi.'); sfx('err'); }
+  },
+  roads() { startRoads(); }, rPaint() { RD.mode.erase = false; roadBar(); }, rErase() { RD.mode.erase = true; roadBar(); }, rDone() { endPaint(); endMode(); afterChange(); },
+  storage() { openSheet('storage'); }, stTab(k) { UI.stTab = k; renderSheet(true); },
+  stUp() { if (upgradeStorage()) { sfx('level'); toast('Entrepôt agrandi : ' + storageCap() + ' places !', 'box'); afterChange(); } },
+  trade() {
+    modal(`<h2>Échanges</h2><div class="btns" style="flex-direction:column">
+      <button class="btn bl wide" data-a="goMarket">${ic('cart')}Ton marché</button>
+      <button class="btn bl wide" data-a="goGlob">${ic('globe')}Marché mondial</button>
+      <button class="btn bl wide" data-a="goPort">${ic('ship')}Port de commerce</button></div><div class="btns"><button class="btn gy" data-a="mClose">Fermer</button></div>`);
+  },
+  goMarket() { closeModal(); if (!countT('marche')) { toast(BT.marche.l > G.lvl ? 'Le marché arrive au niveau ' + BT.marche.l + '.' : 'Construis d\'abord le marché (Construire › Spécial).', 'cart'); return; } openSheet('market'); },
+  goGlob() { closeModal(); if (G.lvl < 4) { toast('Le marché mondial ouvre au niveau 4.', 'globe'); return; } openGlob(); },
+  goPort() { closeModal(); if (!countT('gare')) { toast(BT.gare.l > G.lvl ? 'Le port arrive au niveau ' + BT.gare.l + '.' : 'Construis d\'abord le port de commerce (Construire › Spécial).', 'ship'); return; } openSheet('orders'); },
+  // usine
+  fprod(id) {
+    const b = P(), it = IT[id];
+    if (it.lvl > G.lvl) { toast('Débloqué au niveau ' + it.lvl + '.', 'lock'); return; }
+    if (factoryAdd(b, id)) { sfx('pop'); renderSheet(); } else { toast('Toutes les places sont prises.', 'clock'); sfx('err'); }
+  },
+  fcol() { const b = P(); collectAt(b); },
+  fslot() { const b = P(), c = factorySlotCost(b), gem = b.ns + 1 >= 5; confirmBox('Nouvelle place', `Produire une chose de plus en même temps pour ${gem ? mini('gem', c) : mini('coin', fmt(c))} ?`, 'Acheter', () => { if (factoryAddSlot(b)) { sfx('level'); afterChange(); } else { toast(gem ? 'Pas assez de gemmes.' : 'Pas assez de pièces.'); sfx('err'); } }); },
+  fspeed(i) {
+    const b = P(), s = b.sl[+i]; if (!s) return;
+    const c = speedCost(s.e);
+    UI.spd = { b, i: +i, k: 'f' };
+    modal(`<h2>Pressé ?</h2><div class="burst">${ic(s.it)}</div><p>Prêt dans <b data-end="${s.e}"></b></p><div class="btns"><button class="btn bl" data-a="spGem">${mini('gem', c)} Tout de suite</button><button class="btn ad" data-a="spAd">${ic('play')}−30 min</button></div><div class="btns"><button class="btn gy" data-a="mClose">Non merci</button></div>`);
+  },
+  spGem() {
+    const u = UI.spd; closeModal(); if (!u) return;
+    const ok = u.k === 'f' ? speedFactory(u.b, u.i) : speedShop(u.b);
+    if (ok) { sfx('pop'); afterChange(); } else { toast('Pas assez de gemmes.', 'gem'); sfx('err'); }
+  },
+  spAd() {
+    const u = UI.spd; closeModal(); if (!u) return;
+    watchAd().then(ok => {
+      if (!ok) return; const ms = 30 * 60000 / SPEED;
+      if (u.k === 'f') { const s = u.b.sl[u.i]; if (s) s.e = Math.max(now(), s.e - ms); }
+      else u.b.q.forEach(q => q.e = Math.max(now(), q.e - ms)), shopTick(u.b);
+      save(); afterChange();
+    });
+  },
+  // commerce
+  sq(id) {
+    const b = P(), it = IT[id];
+    if (it.lvl > G.lvl) { toast('Débloqué au niveau ' + it.lvl + '.', 'lock'); return; }
+    if (b.q.length >= b.nq) { toast('La file est pleine.', 'clock'); sfx('err'); return; }
+    if (!hasAll(it.rec)) { const m = missing(it.rec); toast('Il manque : ' + Object.keys(m).map(k => IT[k].n + ' ×' + m[k]).join(', ')); sfx('err'); return; }
+    shopAdd(b, id); sfx('pop'); renderSheet();
+  },
+  scol() { collectAt(P()); },
+  sslot() { const b = P(), c = shopSlotCost(b); confirmBox('Place de plus', `Ajouter une place dans la file pour ${mini('gem', c)} ?`, 'Acheter', () => { if (shopAddSlot(b)) { sfx('level'); afterChange(); } else { toast('Pas assez de gemmes.', 'gem'); sfx('err'); } }); },
+  sspeed() {
+    const b = P(); if (!b.q.length) return;
+    UI.spd = { b, k: 's' };
+    modal(`<h2>Pressé ?</h2><div class="burst">${ic(b.q[0].it)}</div><p>Prêt dans <b data-end="${b.q[0].e}"></b></p><div class="btns"><button class="btn bl" data-a="spGem">${mini('gem', speedCost(b.q[0].e))} Tout de suite</button><button class="btn ad" data-a="spAd">${ic('play')}−30 min</button></div><div class="btns"><button class="btn gy" data-a="mClose">Non merci</button></div>`);
+  },
+  // maison
+  rup() { const b = P(); if (upgradeRes(b)) { sfx('build'); vib(30); closeSheet(); afterChange(); } else { toast('Il manque des objets.'); sfx('err'); } },
+  rupg() {
+    const b = P(), g = gemsForMissing(missing(b.req));
+    confirmBox('Compléter', `Acheter les objets qui manquent et améliorer pour ${mini('gem', g)} ?`, 'Oui', () => { if (upgradeRes(b, true)) { sfx('build'); closeSheet(); afterChange(); } else { toast('Pas assez de gemmes.', 'gem'); sfx('err'); } }, 'bl');
+  },
+  rcol() { const b = P(); closeSheet(); collectAt(b); },
+  tax() { const b = G.bld.find(x => x.t === 'mairie'); doTax(b); afterChange(); },
+  move() { const b = P(); if (b) startPlace(b.t, b); },
+  demo() { const b = P(); confirmBox('Détruire ?', `${esc(BT[b.t].n)} sera détruit. Tu récupères un quart du prix.`, 'Détruire', () => { if (demolish(b)) { closeSheet(); sfx('build'); afterChange(); } }, 'rd'); },
+  landBuy(k) { if (buyLand(+k)) { closeSheet(); sfx('level'); vib(40); toast('Nouveau terrain !', 'land'); const bx = (k % NB) * BS + 4, by = (Math.floor(k / NB)) * BS + 4; focusTile(bx, by); afterChange(); } else { toast('Il te manque quelque chose.'); sfx('err'); } },
+  // marché
+  mkNew() { UI.sell = null; UI.cur = { k: 'sell', p: null }; renderSheet(true); },
+  mkPick(id) { const n = Math.min(has(id), IT[id].cat === 'sp' ? 1 : IT[id].v < 30 ? 5 : 2) || 1; UI.sell = { it: id, n, p: IT[id].v * n }; renderSheet(true); },
+  mkQty(d) { const u = UI.sell, ratio = u.p / (IT[u.it].v * u.n); u.n = clamp(u.n + +d, 1, Math.min(10, has(u.it))); u.p = Math.round(IT[u.it].v * u.n * ratio); renderSheet(); },
+  mkPr(d) {
+    const u = UI.sell, base = IT[u.it].v * u.n;
+    if (d === 'low') u.p = Math.round(base * .8); else if (d === 'mid') u.p = base; else if (d === 'max') u.p = Math.round(base * 2);
+    else u.p = Math.round(u.p + +d * Math.max(1, Math.round(base * .05)));
+    renderSheet();
+  },
+  mkSell() {
+    const u = UI.sell, l = marketList(u.it, u.n, u.p);
+    if (!l) { toast('Plus de place au marché.'); sfx('err'); return; }
+    if (NET.on) NET.sellOnline(l);
+    sfx('coin'); UI.sell = null; UI.cur = { k: 'market', p: null }; renderSheet(true); afterChange();
+  },
+  mkCol(id) { const l = G.mk.list.find(x => x.id === +id); if (!l) return; const c = marketCollect(l); if (c) { const [x, y] = center(); fly('coin', x, y, 5, '+' + fmt(c)); } afterChange(); },
+  mkOpt(id) { const l = G.mk.list.find(x => x.id === +id); if (!l) return; UI.mkl = l; confirmBox('Retirer de la vente ?', `${IT[l.it].n} ×${l.n} retournera dans ton entrepôt.`, 'Retirer', async () => { if (l.oid && NET.on) { const r = await NET.cancel(l); if (r === 'sold') { afterChange(); return; } } marketCancel(l); afterChange(); }, 'rd'); },
+  mkSlot() { const c = marketSlotCost(); confirmBox('Nouvelle case', `Une case de vente de plus pour ${mini('gem', c)} ?`, 'Acheter', () => { if (G.gems >= c) { G.gems -= c; G.mk.slots++; save(); sfx('level'); afterChange(); } else { toast('Pas assez de gemmes.', 'gem'); sfx('err'); } }); },
+  glob() { openGlob(); },
+  gbuy(i) {
+    const offers = UI.offers || G.port.offers, o = offers[+i]; if (!o || o.sold) return;
+    if (G.coins < o.p) { toast('Pas assez de pièces.', 'coin'); sfx('err'); return; }
+    if (IT[o.it].cat !== 'sp' && storeFree() < o.n) { toast('Entrepôt plein !', 'box'); sfx('err'); return; }
+    const done = r => { if (r === true) { sfx('coin'); const [x, y] = center(); fly(o.it, x, y, Math.min(o.n, 4), '+' + o.n); afterChange(); } else { toast(r === 'gone' ? 'Trop tard, quelqu\'un l\'a acheté !' : 'Achat impossible.'); o.sold = 1; afterChange(); } };
+    if (o.lid) NET.buy(o).then(done); else done(buyOffer(o));
+  },
+  grefresh() {
+    if (G.port.next > now()) { if (G.gems < 2) { toast('Pas assez de gemmes.', 'gem'); return; } G.gems -= 2; }
+    portRefresh(true); UI.offers = null; openGlob();
+  },
+  grefreshAd() { watchAd().then(ok => { if (ok) { portRefresh(true); UI.offers = null; openGlob(); } }); },
+  // port
+  ord(i) {
+    const o = G.orders[+i], r = deliverOrder(o); if (!r) return;
+    const [x, y] = center(); fly('coin', x, y, 6, '+' + fmt(r.c)); setTimeout(() => fly('xp', x, y, 2, '+' + r.x), 200);
+    if (r.sp) setTimeout(() => { fly(r.sp, x, y, 1, IT[r.sp].n + ' !'); sfx('rare'); }, 400);
+    sfx('ship'); vib(30); afterChange();
+  },
+  ordSkip(i) { confirmBox('Refuser la commande ?', 'Un autre bateau viendra dans quelques minutes.', 'Refuser', () => { skipOrder(G.orders[+i]); afterChange(); }, 'rd'); },
+  // cadeaux, missions
+  gift() { showGift(); },
+  giftTake(_, el) { const got = claimGift(false); closeModal(); if (got) { const [x, y] = center(); flyGot(got, x, y); sfx('rare'); vib(40); afterChange(); } },
+  giftAd() { watchAd().then(ok => { if (!ok) return; const got = claimGift(true); closeModal(); if (got) { const [x, y] = center(); flyGot(got, x, y); sfx('rare'); afterChange(); } }); },
+  daily() { openSheet('daily'); },
+  dClaim(i, el) { const got = claimDaily(G.daily.m[+i]); if (got) { const [x, y] = elCenter(el); flyGot(got, x, y); sfx('rare'); afterChange(); } },
+  dChest(_, el) { const got = claimDailyChest(); if (got) { modal(`<div class="burst">${ic('gift')}</div><h2>Coffre ouvert !</h2>${rewHTML(got)}<div class="btns"><button class="btn gr" data-a="mClose">Génial !</button></div>`); sfx('level'); vib(50); afterChange(); } },
+  // boutique
+  store(tab) { if (tab === 'coins' || tab === 'gems') UI.stoTab = tab; openSheet('store'); }, stoTab(k) { UI.stoTab = k; renderSheet(true); },
+  iap(id) {
+    const fin = got => { if (!got) return; const [x, y] = center(); flyGot(got, x, y); sfx('level'); afterChange(); };
+    if (NAT && NAT.buy) { NAT.buy(id).then(r => { if (r.ok) fin(grantProduct(id)); else if (r.pending) toast('Paiement en attente.'); else if (!r.cancel) toast('Achat impossible pour le moment.'); }); }
+    else { fin(grantProduct(id)); toast('Achat simulé (version de test).'); }
+  },
+  coins(i) { const p = coinPacks()[+i]; if (G.gems < p.g) { toast('Pas assez de gemmes.', 'gem'); UI.stoTab = 'gems'; renderSheet(true); return; } G.gems -= p.g; G.coins += p.c; save(); const [x, y] = center(); fly('coin', x, y, 6, '+' + fmt(p.c)); afterChange(); },
+  spBuy(id) { if (G.gems < 15) { toast('Pas assez de gemmes.', 'gem'); UI.stoTab = 'gems'; renderSheet(true); return; } G.gems -= 15; addItem(id, 1); save(); const [x, y] = center(); fly(id, x, y, 1, '+1'); sfx('pop'); afterChange(); },
+  deal() { const dl = dealOfDay(); if (G.shop.deal === dl.d) return; if (G.gems < dl.g) { toast('Pas assez de gemmes.', 'gem'); return; } G.gems -= dl.g; G.shop.deal = dl.d; for (const k in dl.sp) addItem(k, dl.sp[k]); save(); sfx('level'); const [x, y] = center(); Object.keys(dl.sp).forEach((k, i) => setTimeout(() => fly(k, x, y, dl.sp[k]), i * 150)); afterChange(); },
+  chest() { watchAd().then(ok => { if (!ok) return; const got = openChest(); if (got) { modal(`<div class="burst">${ic('box')}</div><h2>Coffre gratuit</h2>${rewHTML(got)}<div class="btns"><button class="btn gr" data-a="mClose">Merci !</button></div>`); sfx('level'); afterChange(); } }); },
+  // villes
+  world() { openWorld(); }, wTab(k) { UI.wTab = k; UI.world = null; renderSheet(true); loadWorld(); },
+  visit(i) { const p = UI.world && UI.world[+i]; if (p) startVisit(p); },
+  vHome() { endVisit(); }, vLike() { visitLike(); }, vShop() { visitShop(); },
+  // réglages
+  settings() { openSheet('settings'); }, cityinfo() { openSheet('cityinfo'); }, lvlinfo() { openSheet('lvlinfo'); },
+  rename() { const v = ($('#cityName').value || '').trim().slice(0, 24); if (v) { G.name = v; save(); toast('Ta ville s\'appelle ' + v + ' !', 'home'); NET.publish(true); } },
+  firstName() { const v = (($('#firstName') || {}).value || '').trim().slice(0, 24); G.name = v || 'Ma Cité'; save(true); closeModal(); NET.publish(true); setTimeout(showGift, 300); },
+  tSnd() { G.set.snd = G.set.snd ? 0 : 1; save(); renderSheet(); },
+  tMus() { G.set.mus = G.set.mus ? 0 : 1; save(); music(G.set.mus); renderSheet(); },
+  tNight(k) { G.set.night = k; save(); renderSheet(); },
+  privacy() { NAT && NAT.privacy && NAT.privacy(); },
+  reset() { confirmBox('Tout recommencer ?', 'Ta ville sera effacée pour toujours.', 'Effacer', () => { resetGame(); closeSheet(); location.reload(); }, 'rd'); }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = ACT[el.dataset.a]; if (!a) return;
+  if (el.disabled) return;
+  initAudio(); sfx('tap');
+  a(el.dataset.p, el);
+});
+function openGlob() {
+  if (!G.port.offers.length || G.port.next <= now()) portRefresh(true);
+  UI.offers = null; UI.cur = { k: 'glob', p: null }; renderSheet(true); $('#sheet').classList.add('on');
+  if (NET.on) NET.market().then(l => { if (l && l.length) { UI.offers = l.concat(G.port.offers.slice(0, Math.max(0, 9 - l.length))); if (UI.cur && UI.cur.k === 'glob') renderSheet(); } });
+}
+function openWorld() { UI.world = null; openSheet('world'); loadWorld(); }
+function loadWorld() {
+  const tab = UI.wTab;
+  const p = NET.on ? NET.cities(tab) : Promise.resolve(demoList());
+  p.then(l => { UI.world = l || []; if (UI.cur && UI.cur.k === 'world') renderSheet(); }).catch(() => { UI.world = demoList(); if (UI.cur && UI.cur.k === 'world') renderSheet(); });
+}
+
+/* ---------- visite ---------- */
+let homeCam = null;
+async function startVisit(p) {
+  closeSheet();
+  let city;
+  try { city = p.demo ? demoCity(p) : await NET.city(p.uid); } catch (e) { city = null; }
+  if (!city) { toast('Impossible de charger cette ville.'); return; }
+  homeCam = Object.assign({}, RD.cam);
+  W.road = city.w.road; W.occ = city.w.occ; W.tree = city.w.tree; W.blocks = city.w.blocks; W.bld = city.w.bld; W.conn = city.w.conn;
+  W.visit = Object.assign({ uid: p.uid, demo: p.demo }, city, { w: null }); W.ver++;
+  RD.cars = []; RD.parts = []; RD.mode = { k: 'view' };
+  ['#topbar', '#rcol', '#mainbar', '#util', '#obj'].forEach(s => $(s).classList.add('hide'));
+  const v = $('#visit'); v.classList.remove('hide');
+  v.innerHTML = `<button class="rb" data-a="vHome" aria-label="Rentrer">${ic('home')}</button><div class="nm"></div><button class="rb" data-a="vShop" aria-label="Son marché">${ic('cart')}</button><button class="rb" data-a="vLike" aria-label="J'aime">${ic('heart')}</button>`;
+  v.querySelector('.nm').innerHTML = `${esc(city.name)}<small>Niveau ${city.lvl} · ${fmt(city.pop)} habitants${p.demo ? ' · ville de démonstration' : ''}</small>`;
+  const hall = W.bld.find(b => b.t === 'mairie') || { x: 24, y: 24 };
+  RD.cam.z = .8; focusTile(hall.x + 1, hall.y + 1, .8);
+  sfx('ship'); bump('visit');
+}
+function endVisit() {
+  $('#visit').classList.add('hide'); ['#topbar', '#rcol', '#mainbar', '#util'].forEach(s => $(s).classList.remove('hide'));
+  W.road = new Uint8Array(N * N); W.occ = new Int32Array(N * N); W.tree = new Uint8Array(N * N); W.blocks = new Uint8Array(NB * NB); W.conn = new Uint8Array(N * N);
+  rebuildWorld(); recalc(); RD.cars = [];
+  if (homeCam) Object.assign(RD.cam, homeCam); updScale();
+  hudSig = ''; updHUD();
+}
+function visitLike() {
+  const v = W.visit; if (!v) return;
+  const k = 'like:' + (v.uid || v.name);
+  if (G.stats[k]) { toast('Tu aimes déjà cette ville.', 'heart'); return; }
+  G.stats[k] = 1; save(); sfx('rare'); toast('Tu as aimé ' + v.name + ' !', 'heart');
+  if (NET.on && v.uid && !v.demo) NET.like(v.uid);
+  const [x, y] = center(); fly('heart', x, y, 3);
+}
+async function visitShop() {
+  const v = W.visit; if (!v) return;
+  let offers = [];
+  if (v.demo) { const r = rng(v.seed || 1), pool = Object.values(IT).filter(i => i.cat !== 'sp' && i.lvl <= Math.max(G.lvl, 3)); for (let i = 0; i < 6; i++) { const it = pool[Math.floor(r() * pool.length)], n = 1 + Math.floor(r() * 3); offers.push({ it: it.id, n, p: Math.round(it.v * n * (.9 + r() * .4)), s: v.name, sold: (G.stats['vb:' + v.name + i] || 0), vk: 'vb:' + v.name + i }); } }
+  else if (NET.on) offers = await NET.sellerListings(v.uid);
+  UI.offers = offers; UI.cur = { k: 'vshop', p: null }; renderSheet(true); $('#sheet').classList.add('on');
+}
+VIEWS.vshop = () => {
+  const v = W.visit; let s = '<p class="note">Ce que ce maire vend dans son marché.</p><div class="grid">';
+  if (!UI.offers.length) s += '<p class="note">Rien en vente pour l\'instant.</p>';
+  UI.offers.forEach((o, i) => { s += o.sold ? `<div class="card lock">${ic(o.it)}<span>×${o.n}</span><small>Vendu</small></div>` : `<button class="card" data-a="vbuy" data-p="${i}">${ic(o.it)}<span>×${o.n}</span>${mini('coin', fmt(o.p))}</button>`; });
+  return { t: `Marché de ${esc(v ? v.name : '')}`, b: s + '</div>' };
+};
+ACT.vbuy = i => {
+  const o = UI.offers[+i]; if (!o || o.sold) return;
+  if (G.coins < o.p) { toast('Pas assez de pièces.', 'coin'); return; }
+  if (IT[o.it].cat !== 'sp' && storeFree() < o.n) { toast('Ton entrepôt est plein !', 'box'); return; }
+  const fin = r => { if (r === true) { const [x, y] = center(); fly(o.it, x, y, Math.min(o.n, 4), '+' + o.n); sfx('coin'); } else toast('Trop tard, déjà vendu !'); o.sold = 1; renderSheet(); hudSig = ''; updHUD(); };
+  if (o.lid) NET.buy(o).then(fin);
+  else { G.coins -= o.p; addItem(o.it, o.n); if (o.vk) G.stats[o.vk] = 1; bump('buy'); ev('buy'); save(); fin(true); }
+};

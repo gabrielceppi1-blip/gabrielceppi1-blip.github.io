@@ -1,0 +1,55 @@
+{
+  "rules": {
+    "players": {
+      ".read": "auth != null",
+      ".indexOn": ["pop", "ts"],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['city', 'lvl', 'pop', 'ts'])",
+        "city": { ".validate": "newData.isString() && newData.val().length <= 24" },
+        "name": { ".validate": "newData.isString() && newData.val().length <= 24" },
+        "lvl": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 500" },
+        "pop": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000" },
+        "ts": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    },
+    "cities": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['d', 'ts'])",
+        "d": { ".validate": "newData.isString() && newData.val().length < 60000" },
+        "ts": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    },
+    "likes": {
+      "$uid": {
+        ".read": "auth != null",
+        "$liker": {
+          ".write": "auth != null && auth.uid === $liker",
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    },
+    "market": {
+      ".read": "auth != null",
+      ".indexOn": ["ts", "seller"],
+      "$id": {
+        ".write": "auth != null && ((!data.exists() && newData.child('seller').val() === auth.uid && !newData.child('buyer').exists()) || (data.exists() && !newData.exists() && ((data.child('buyer').exists() && (data.child('seller').val() === auth.uid || data.child('buyer').val() === auth.uid)) || data.child('ts').val() < now - 604800000)))",
+        ".validate": "newData.hasChildren(['seller', 'it', 'n', 'p', 'ts'])",
+        "seller": { ".validate": "newData.isString()" },
+        "sname": { ".validate": "newData.isString() && newData.val().length <= 24" },
+        "it": { ".validate": "newData.isString() && newData.val().length <= 12" },
+        "n": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10" },
+        "p": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000" },
+        "ts": { ".validate": "data.exists() ? newData.val() === data.val() : newData.val() === now" },
+        "buyer": {
+          ".write": "auth != null && data.parent().exists() && !data.exists() && newData.isString() && newData.val() === auth.uid"
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
