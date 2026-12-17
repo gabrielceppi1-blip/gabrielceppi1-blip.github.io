@@ -24,7 +24,7 @@ function targetOf(id) {
 }
 function fly(id, x, y, n, label) {
   const tg = targetOf(id); if (!tg) return;
-  const r = tg.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+  const r = tg.getBoundingClientRect(), tx = r.left - RD.ox + r.width / 2, ty = r.top - RD.oy + r.height / 2;
   const k = Math.min(n || 1, 6);
   for (let i = 0; i < k; i++) {
     const e = document.createElement('div'); e.className = 'f'; e.innerHTML = svgStr(id, 38);
@@ -39,8 +39,8 @@ function fly(id, x, y, n, label) {
   }
 }
 function flyGot(got, x, y) { got.forEach(([id, n], i) => setTimeout(() => fly(id, x, y, Math.min(n, 5), '+' + fmt(n)), i * 160)); }
-const center = () => [window.innerWidth / 2, window.innerHeight / 2];
-function elCenter(el) { if (!el) return center(); const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+const center = () => [RD.W / 2, RD.H / 2];
+function elCenter(el) { if (!el) return center(); const r = el.getBoundingClientRect(); return [r.left - RD.ox + r.width / 2, r.top - RD.oy + r.height / 2]; }
 
 /* ---------- barre du haut ---------- */
 let hudSig = '';
@@ -79,8 +79,8 @@ function updHUD() {
 function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.ok).length + (G.daily.m.every(m => m.ok) && !G.daily.chest ? 1 : 0) : 0; }
 function buildBars() {
   $('#bGift').innerHTML = ic('gift'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe'); $('#bSet').innerHTML = ic('gear');
-  $('#bBuild').innerHTML = ic('build') + 'Construire'; $('#bRoad').innerHTML = ic('road') + 'Routes';
-  $('#bStock').innerHTML = ic('box') + 'Entrepôt'; $('#bTrade').innerHTML = ic('cart') + 'Échanges';
+  $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
+  $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
 }
 
@@ -388,12 +388,7 @@ function unlocksAt(l) {
   Object.values(IT).forEach(i => { if (i.lvl === l && i.cat !== 'sp') r.push({ n: i.n, ic: i.id }); });
   return r;
 }
-const PV = {};
-function preview(t) {
-  if (PV[t]) return PV[t];
-  const d = BT[t], s = t === 'maison' ? getSprite('maison', 1, 5, 0, 1, 0, 2, 2) : getSprite(t, 0, 0, 0, 1, 0, d.w, d.d);
-  try { const u = s.cv.toDataURL(); if (!SPR.pending) PV[t] = u; return u; } catch (e) { return ''; }
-}
+function preview(t) { return previewURL(t); }
 
 /* ---------- fenêtres ---------- */
 function modal(html, cls) { const m = $('#modal'); m.innerHTML = `<div class="pop ${cls || ''}">${html}</div>`; m.classList.add('on'); }
@@ -457,7 +452,7 @@ function startPlace(t, moving) {
   RD.mode = { k: 'place', t, x: clamp(x, 0, N - d.w), y: clamp(y, 0, N - d.d), move: moving || null };
   focusTile(RD.mode.x + d.w / 2, RD.mode.y + d.d / 2);
   const cost = moving ? '' : ' ' + mini('coin', fmt(costOf(t)));
-  setModebar(`${moving ? 'Glisse le bâtiment à sa nouvelle place' : 'Glisse ' + esc(d.n.toLowerCase()) + ' pour le placer'}`, `<button class="bb rd" data-a="pCancel">${ic('cross')}Annuler</button><button class="bb gr" data-a="pOk" id="pOk">${ic('check')}${moving ? 'Ici' : 'Poser'}${cost}</button>`);
+  setModebar(`${moving ? 'Glisse le bâtiment à sa nouvelle place' : 'Glisse ' + esc(d.n.toLowerCase()) + ' pour le placer'}`, `<button class="bb rd" data-a="pCancel">${ic('cross')}<span>Annuler</span></button><button class="bb gr" data-a="pOk" id="pOk">${ic('check')}<span>${moving ? 'Ici' : 'Poser'}${cost}</span></button>`);
   updGhost();
 }
 function updGhost() { const m = RD.mode; if (m.k !== 'place') return; const ok = canPlace(m.t, m.x, m.y, m.move ? m.move.id : 0); const b = $('#pOk'); if (b) b.classList.toggle('off', !ok); }
@@ -469,7 +464,7 @@ function startRoads() {
 function roadBar() {
   const e = RD.mode.erase;
   setModebar(e ? 'Glisse le doigt pour effacer des routes ou couper des arbres' : `Glisse le doigt pour tracer des routes (${mini('coin', 10)} la case). Deux doigts pour bouger la carte.`,
-    `<button class="bb ${e ? '' : 'on'}" data-a="rPaint">${ic('road')}Tracer</button><button class="bb ${e ? 'on' : ''}" data-a="rErase">${ic('bulldoze')}Effacer</button><button class="bb gr" data-a="rDone">${ic('check')}Terminé</button>`);
+    `<button class="bb ${e ? '' : 'on'}" data-a="rPaint">${ic('road')}<span>Tracer</span></button><button class="bb ${e ? 'on' : ''}" data-a="rErase">${ic('bulldoze')}<span>Effacer</span></button><button class="bb gr" data-a="rDone">${ic('check')}<span>Terminé</span></button>`);
 }
 
 /* ---------- toucher la ville ---------- */
@@ -488,7 +483,7 @@ function openFor(b) {
   else if (b.t === 'panneau') openWorld();
   else openSheet('info', b);
 }
-function bScreen(b) { const d = BT[b.t], [wx, wy] = t2w(b.x + d.w / 2, b.y + d.d / 2, Math.min(bHeight(b), 140)); return w2s(wx, wy); }
+function bScreen(b) { const d = BT[b.t], [x, y] = toScreen(b.x + d.w / 2, b.y + d.d / 2, Math.min(bHeight(b), 4.5)); return [x, y]; }
 function doTax(b) { const c = collectTax(); if (c) { const [x, y] = bScreen(b); fly('coin', x, y, 6, '+' + fmt(c)); vib(20); } return c; }
 function collectAt(b) {
   const d = BT[b.t], [x, y] = bScreen(b);
@@ -517,7 +512,7 @@ function collectAt(b) {
 on('bubble', b => { if (W.visit) return; collectAt(b); });
 on('tapB', b => openFor(b));
 on('land', k => openSheet('land', k));
-on('tapTree', ({ x, y }) => { const r = cutTree(x, y); if (r) { sfx('pop'); const [sx, sy] = w2s(...t2w(x + .5, y + .5, 20)); fly('xp', sx, sy, 1, '+1'); if (typeof r === 'string') { fly(r, sx, sy, 1); toast('Objet rare trouvé : ' + IT[r].n + ' !', r); } afterChange(); } });
+on('tapTree', ({ x, y }) => { const r = cutTree(x, y); if (r) { sfx('pop'); const [sx, sy] = toScreen(x + .5, y + .5, .5); fly('xp', sx, sy, 1, '+1'); if (typeof r === 'string') { fly(r, sx, sy, 1); toast('Objet rare trouvé : ' + IT[r].n + ' !', r); } afterChange(); } });
 on('treecut', ({ x, y, sp }) => { if (typeof sp === 'string') toast('Objet rare trouvé : ' + IT[sp].n + ' !', sp); afterChange(); });
 on('tapNone', () => { if (UI.cur) closeSheet(); });
 on('sold', l => { toast(`Vendu : ${IT[l.it].n} ×${l.n} !`, 'coin'); sfx('coin'); afterChange(); });
@@ -721,19 +716,19 @@ async function startVisit(p) {
   homeCam = Object.assign({}, RD.cam);
   W.road = city.w.road; W.occ = city.w.occ; W.tree = city.w.tree; W.blocks = city.w.blocks; W.bld = city.w.bld; W.conn = city.w.conn;
   W.visit = Object.assign({ uid: p.uid, demo: p.demo }, city, { w: null }); W.ver++;
-  RD.cars = []; RD.parts = []; RD.mode = { k: 'view' };
+  TR.cars = []; TR.peds = []; RD.mode = { k: 'view' };
   ['#topbar', '#rcol', '#mainbar', '#util', '#obj'].forEach(s => $(s).classList.add('hide'));
   const v = $('#visit'); v.classList.remove('hide');
   v.innerHTML = `<button class="rb" data-a="vHome" aria-label="Rentrer">${ic('home')}</button><div class="nm"></div><button class="rb" data-a="vShop" aria-label="Son marché">${ic('cart')}</button><button class="rb" data-a="vLike" aria-label="J'aime">${ic('heart')}</button>`;
   v.querySelector('.nm').innerHTML = `${esc(city.name)}<small>Niveau ${city.lvl} · ${fmt(city.pop)} habitants${p.demo ? ' · ville de démonstration' : ''}</small>`;
   const hall = W.bld.find(b => b.t === 'mairie') || { x: 24, y: 24 };
-  RD.cam.z = .8; focusTile(hall.x + 1, hall.y + 1, .8);
+  focusTile(hall.x + 1.5, hall.y + 1.5, .8);
   sfx('ship'); bump('visit');
 }
 function endVisit() {
   $('#visit').classList.add('hide'); ['#topbar', '#rcol', '#mainbar', '#util'].forEach(s => $(s).classList.remove('hide'));
   W.road = new Uint8Array(N * N); W.occ = new Int32Array(N * N); W.tree = new Uint8Array(N * N); W.blocks = new Uint8Array(NB * NB); W.conn = new Uint8Array(N * N);
-  rebuildWorld(); recalc(); RD.cars = [];
+  rebuildWorld(); recalc(); TR.cars = []; TR.peds = [];
   if (homeCam) Object.assign(RD.cam, homeCam); updScale();
   hudSig = ''; updHUD();
 }

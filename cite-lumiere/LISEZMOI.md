@@ -1,6 +1,8 @@
 # Cité Lumière (GLM STUDIO)
 
-Jeu de construction de ville en un seul fichier : `index.html`.
+Jeu de construction de ville en 3D, en un seul fichier : `index.html` (il marche aussi sans internet).
+
+Le jeu se joue en vertical, en plein écran. La 3D utilise three.js (licence MIT), rangé dans `vendor/three.min.js` et mis dans `index.html` par `build.py`.
 
 ## Modifier le jeu
 Le code est dans `src/`. Après une modification :

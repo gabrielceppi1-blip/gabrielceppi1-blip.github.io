@@ -1,5 +1,15 @@
 'use strict';
 /* ================= Démarrage ================= */
+// plein écran + portrait (si le téléphone le permet)
+function goFull() {
+  if (NAT) return;
+  try {
+    const d = document.documentElement, rq = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (rq && !document.fullscreenElement) { const r = rq.call(d, { navigationUI: 'hide' }); if (r && r.then) r.then(lockP, () => { }); }
+  } catch (e) { }
+}
+function lockP() { try { const o = screen.orientation; if (o && o.lock) o.lock('portrait').catch(() => { }); } catch (e) { } setTimeout(resize, 300); }
+document.addEventListener('fullscreenchange', () => setTimeout(resize, 120));
 function boot() {
   buildBars();
   resize();
@@ -9,7 +19,7 @@ function boot() {
   const away = catchUp();
   dailyCheck(); fillOrders(); if (!G.port.offers.length) portRefresh(true);
   const hall = G.bld.find(b => b.t === 'mairie');
-  const [wx, wy] = t2w(hall.x + 1.5, hall.y + 2.5); RD.cam.x = wx; RD.cam.y = wy; RD.cam.z = 1; updScale();
+  RD.cam.x = hall.x + 1.5; RD.cam.y = hall.y + 2.5; RD.cam.z = 1; updCam();
   updHUD();
   requestAnimationFrame(frame);
   setInterval(() => {
@@ -20,14 +30,17 @@ function boot() {
   setInterval(() => save(true), 15000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) save(true); else { catchUp(); afterChange(); } });
   window.addEventListener('pagehide', () => save(true));
-  // les icônes dessinées sur les bâtiments (enseignes) une fois chargées
-  Promise.all(Object.values(IMG).map(im => im.decode ? im.decode().catch(() => { }) : 0)).then(() => { clearSprites(); for (const k in PV) delete PV[k]; });
-  const bootEl = $('#boot'); bootEl.style.opacity = 0; setTimeout(() => bootEl.remove(), 450);
-  if (!had) setTimeout(askName, 500);
-  else {
-    if (away > 10 * 60000) setTimeout(() => toast('Bon retour, maire ! Tes usines ont travaillé pendant ton absence.', 'home'), 700);
-    if (giftReady()) setTimeout(showGift, 900);
-  }
+  const bootEl = $('#boot'), go = $('#bootGo');
+  $('#bootLd').classList.add('hide'); go.classList.remove('hide');
+  go.addEventListener('click', () => {
+    goFull(); initAudio(); sfx('pop');
+    bootEl.style.opacity = 0; setTimeout(() => bootEl.remove(), 450);
+    if (!had) setTimeout(askName, 500);
+    else {
+      if (away > 10 * 60000) setTimeout(() => toast('Bon retour, maire ! Tes usines ont travaillé pendant ton absence.', 'home'), 700);
+      if (giftReady()) setTimeout(showGift, 900);
+    }
+  }, { once: true });
   if (NAT) {
     NAT.onBack = () => { if ($('#modal').classList.contains('on')) closeModal(); else if (UI.cur) closeSheet(); else if (RD.mode.k !== 'view') endMode(); else if (W.visit) endVisit(); else NAT.exit && NAT.exit(); };
     NAT.onPause = () => save(true);
