@@ -40,6 +40,17 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 4.2
+- Design plus sobre et plus « pro » : une seule police (Inter), moins de couleurs, boutons plats, barre du bas plus claire.
+- Fiche à gauche dans les menus ronds : on touche un objet et on voit tout de suite ce qu'il consomme (« 2 Bois · tu as 1 »), son temps et le stock.
+- Maisons en boutons ronds : objets demandés autour de la maison, récompense affichée, et un objet manquant t'emmène à l'usine ou au magasin qui le fabrique.
+- Couleurs claires : mairie bleue, usines marron, magasins de toutes les couleurs.
+- Vraie autoroute à 2 × 2 voies : terre-plein central, glissières, grands lampadaires, portique bleu « Centre-ville », elle arrive en courbe à travers les collines puis se resserre en entrant en ville.
+- Les voitures ont un vrai trajet : elles arrivent par l'autoroute, roulent jusqu'à une maison, un magasin ou une usine, rentrent dedans, puis d'autres en ressortent et repartent par l'autoroute. Sur l'autoroute, elles doublent à gauche et se rabattent.
+- Police, pompiers, ambulance, bennes et bus sortent de leur bâtiment et patrouillent.
+- Les pièces et les gemmes défilent dans le compteur quand elles arrivent.
+- Passage de niveau : grand éclat doré avec « NIVEAU X », puis la fenêtre de récompense.
+
 ## Nouveautés 4.0
 - La ville n'est plus une île carrée : grande campagne autour (collines, forêts, rochers, chemins de terre, montagnes au loin), plage avec parasols, phare, et une autoroute avec des voitures qui arrivent en ville sous un panneau « Bienvenue à … ».
 - Écran d'accueil : la ville tourne en 3D derrière le logo, puis la caméra plonge sur la mairie.

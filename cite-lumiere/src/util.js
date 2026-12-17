@@ -9,3 +9,4 @@ function shade(c, k) {
 function mixc(a, b, t) { const A = hexRgb(a), B2 = hexRgb(b); return '#' + A.map((v, i) => Math.round(v + (B2[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
 const lerp = (a, b, t) => a + (b - a) * t;
 const DEG = Math.PI / 180;
+function mixHex(a, b, k) { const x = hexRgb(a), y = hexRgb(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, '0')).join(''); }

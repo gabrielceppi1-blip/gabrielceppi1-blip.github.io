@@ -1,3 +1,4 @@
 Polices Fredoka et Nunito : licence SIL Open Font License 1.1 (libre, peut être incluse dans le jeu).
 Fredoka : Copyright The Fredoka Project Authors. Nunito : Copyright The Nunito Project Authors.
 https://openfontlicense.org
+Inter (https://github.com/rsms/inter) : SIL Open Font License 1.1, voir LICENSE-inter.txt.

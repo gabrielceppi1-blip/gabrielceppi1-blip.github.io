@@ -183,14 +183,16 @@ function syncTrees3D() {
 /* ---------- bâtiments ---------- */
 const BG = new Map(); let bWorld = '';
 /* chaque type de bâtiment a sa couleur : on reconnaît tout d'un coup d'œil */
-const CATI = {
-  res: { n: 'Habitation', c: '#2fbf4f', ic: 'home' }, ind: { n: 'Industrie', c: '#ff8a1f', ic: 'fer' }, com: { n: 'Commerce', c: '#2f86e8', ic: 'cart' },
-  util: { n: 'Service public', c: '#9b5cf0', ic: 'elec' }, svc: { n: 'Sécurité et santé', c: '#ff3b30', ic: 'feu' }, parc: { n: 'Parc et loisirs', c: '#14b8a0', ic: 'land' },
-  cult: { n: 'Loisirs et culture', c: '#ff4fa3', ic: 'music' }, spe: { n: 'Bâtiment spécial', c: '#f5a300', ic: 'star' }
+const CATI = { // une couleur par famille : maisons vertes, usines marron, mairie bleue, chaque boutique la sienne
+  res: { n: 'Habitation', c: '#16a34a', ic: 'home' }, ind: { n: 'Industrie', c: '#8b5a2b', ic: 'fer' }, com: { n: 'Commerce', c: '#db2777', ic: 'cart' },
+  util: { n: 'Service public', c: '#7c3aed', ic: 'elec' }, svc: { n: 'Sécurité et santé', c: '#dc2626', ic: 'feu' }, parc: { n: 'Parc et loisirs', c: '#0d9488', ic: 'land' },
+  cult: { n: 'Loisirs et culture', c: '#c026d3', ic: 'music' }, spe: { n: 'Bâtiment spécial', c: '#d97706', ic: 'star' }
 };
+const CAT_T = { mairie: { n: 'Mairie', c: '#2563eb', ic: 'star' }, panneau: { n: 'Autres villes', c: '#0284c7', ic: 'globe' } };
+function catOfT(t) { const d = BT[t]; if (CAT_T[t]) return CAT_T[t]; const c = CATI[d.cat] || CATI.spe; return d.cat === 'com' && d.col ? { n: c.n, c: d.col, ic: c.ic } : c; }
 const SHORT = { maison: 'Maison', mairie: 'Mairie', entrepot: 'Entrepôt', panneau: 'Autres villes', usine: 'Usine', marche: 'Marché', gare: 'Port', centrale: 'Centrale', chateau: 'Château d\'eau', dechets: 'Déchetterie', solaire: 'Solaire', epuration: 'Usine des eaux', tri: 'Tri', pompiers: 'Pompiers', police: 'Police', clinique: 'Clinique', meubles: 'Meubles', mode: 'Mode', electronique: 'Électronique', granderoue: 'Grande roue', tour: 'Tour Lumière', grandparc: 'Grand parc', banc: 'Banc', bosquet: 'Bosquet', jardin: 'Jardin', kiosque: 'Kiosque', statue: 'Statue', fontaine: 'Fontaine', ecole: 'École', cinema: 'Cinéma', musee: 'Musée', stade: 'Stade', aeroport: 'Aéroport' };
 const shortName = b => SHORT[b.t] || BT[b.t].n;
-const catOf = b => CATI[BT[b.t].cat] || CATI.spe;
+const catOf = b => catOfT(b.t);
 const FRAME = {};
 function frameMat(cat) {
   if (FRAME[cat]) return FRAME[cat];
@@ -287,16 +289,17 @@ function stepParts(dt) {
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const KINDS = ['berline', 'citadine', 'suv', 'utilitaire', 'taxi', 'bus', 'camion', 'police', 'pompiers', 'ambulance', 'poubelle'];
 const BODY_COL = { taxi: ['#f2c230'], bus: ['#2f6db3', '#3f8f4a', '#e8e8e8'], camion: ['#e8e8e8', '#2f6db3', '#c8352e'], police: ['#f2f2f2'], pompiers: ['#c8352e'], ambulance: ['#f2f2f2'], poubelle: ['#e8e8e8'], utilitaire: ['#f2f2f2', '#e8e8e8', '#b8bdc4', '#2f6db3'] };
-const TR = { cars: [], peds: [], ver: -1, M: {}, roads: [] };
+const TR = { cars: [], peds: [], ver: -1, M: {}, roads: [], want: 0, wantT: 0, svc: {} };
+const CAPV = 230;
 (function vehicles() {
-  const cap = 150;
+  const cap = CAPV;
   for (const k of KINDS) {
     const vg = vehGeo(k), body = new THREE.InstancedMesh(vg.b, new THREE.MeshLambertMaterial({ color: '#ffffff' }), cap), det = new THREE.InstancedMesh(vg.d, new THREE.MeshLambertMaterial({ vertexColors: true }), cap);
     const lt = new THREE.InstancedMesh(vg.l, new THREE.MeshBasicMaterial({ vertexColors: true }), cap);
     body.setColorAt(0, _c0.set('#fff')); for (const m of [body, det, lt]) { m.count = 0; m.frustumCulled = false; scene.add(m); }
     TR.M[k] = { body, det, lt, L: vg.L, W: vg.W };
   }
-  const sh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: softDot(), color: '#000', transparent: true, opacity: .42, depthWrite: false }), 300);
+  const sh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: softDot(), color: '#000', transparent: true, opacity: .42, depthWrite: false }), 460);
   sh.count = 0; sh.frustumCulled = false; sh.renderOrder = 1; scene.add(sh); TR.shadow = sh;
   TR.beacon = new THREE.InstancedMesh(new THREE.BoxGeometry(.05, .025, .1), new THREE.MeshBasicMaterial({ color: '#fff' }), 60); TR.beacon.setColorAt(0, _c0.set('#fff')); TR.beacon.count = 0; TR.beacon.frustumCulled = false; scene.add(TR.beacon);
   const pb = mergeGeos([xform(new THREE.CylinderGeometry(.017, .02, .1, 6), 0, .1, 0), xform(new THREE.CylinderGeometry(.008, .008, .06, 4), 0, .03, -.008), xform(new THREE.CylinderGeometry(.008, .008, .06, 4), 0, .03, .008)]);
@@ -341,73 +344,180 @@ function spawnOn(list, isPed) {
 }
 function pickKind() {
   const has = t => W.bld.some(b => b.t === t), pop = W.visit ? W.visit.pop || 0 : CITY.pop, w = [['berline', 30], ['citadine', 22], ['suv', 14], ['utilitaire', 7]];
-  if (pop > 150) w.push(['taxi', 5]); if (pop > 400) w.push(['bus', 4]); if (has('usine') || has('entrepot')) w.push(['camion', 5]);
-  if (has('police')) w.push(['police', 2]); if (has('pompiers')) w.push(['pompiers', 1.2]); if (has('clinique')) w.push(['ambulance', 1.2]); if (has('dechets') || has('tri')) w.push(['poubelle', 1.5]);
+  if (pop > 150) w.push(['taxi', 5]); if (has('usine') || has('entrepot')) w.push(['camion', 5]);
   let s = 0; for (const [, v] of w) s += v; let r = R() * s; for (const [k, v] of w) { if ((r -= v) <= 0) return k; } return 'berline';
+}
+/* ---------- trajets : chaque voiture sort d'un bâtiment (ou de l'autoroute) et va quelque part ---------- */
+const TRIP = { ver: -1, dst: [], F: new Map(), accL: 0, accO: 0, accS: 0, boot: false, visit: null };
+const SVC_K = { police: ['police'], pompiers: ['pompiers'], ambulance: ['clinique'], poubelle: ['dechets', 'tri'], bus: ['mairie'] };
+const isSvcK = k => k in SVC_K, GATE = { gate: 1 };
+const CATW = { res: 3, com: 3, ind: 2, parc: 1.4, cult: 1.4, svc: .8, util: .5, spe: 1.2 };
+const gateI = () => hwGate() + 23 * N, gateOK = () => roadT(hwGate(), 23);
+function tripPrep() {
+  if (TRIP.ver === W.ver) return; TRIP.ver = W.ver; TRIP.F.clear(); TRIP.dst = [];
+  for (const b of W.bld) {
+    const T = BT[b.t]; if (!T || b.t === 'panneau') continue;
+    let best = null, bd = 99;
+    const tryC = (x, y, dir, m) => { if (!roadT(x, y)) return; const v = Math.abs(m) + (roadNb(x, y) >= 3 ? 6 : 0); if (v < bd) { bd = v; best = { i: x + y * N, d: dir, b, cat: T.cat, t: b.t }; } };
+    for (let k = 0; k < T.w; k++) { const m = k - (T.w - 1) / 2; tryC(b.x + k, b.y - 1, 2, m); tryC(b.x + k, b.y + T.d, 0, m + .2); }
+    for (let k = 0; k < T.d; k++) { const m = k - (T.d - 1) / 2; tryC(b.x - 1, b.y + k, 1, m + .1); tryC(b.x + T.w, b.y + k, 3, m + .3); }
+    if (best) TRIP.dst.push(best);
+  }
+  const byB = new Map(TRIP.dst.map(e => [e.b, e]));
+  for (const c of TR.cars) if (c.goal && !c.goal.gate) c.goal = byB.get(c.goal.b) || pickDst(c.kind) || (gateOK() ? GATE : null);
+}
+function tripField(i) {
+  let F = TRIP.F.get(i); if (F) return F;
+  F = new Uint16Array(N * N).fill(65535); const qu = new Int32Array(N * N); let h = 0, t = 0; F[i] = 0; qu[t++] = i;
+  while (h < t) { const c = qu[h++], x = c % N, y = c / N | 0, v = F[c] + 1; for (const [a, b] of DIRS) { const nx = x + a, ny = y + b; if (!roadT(nx, ny)) continue; const k = nx + ny * N; if (F[k] > v) { F[k] = v; qu[t++] = k; } } }
+  TRIP.F.set(i, F); return F;
+}
+function pickDst(kind, not) {
+  const L = TRIP.dst; if (!L.length) return null; const truck = kind === 'camion' || kind === 'utilitaire';
+  let s = 0; const w = L.map(e => { let v = not && e.b === not.b ? 0 : (CATW[e.cat] || 1); if (truck) v *= e.cat === 'ind' ? 3 : e.cat === 'com' ? 2 : e.cat === 'res' ? .2 : .6; s += v; return v; });
+  if (!s) return null; let r = R() * s; for (let k = 0; k < L.length; k++) if ((r -= w[k]) <= 0) return L[k]; return L[L.length - 1];
+}
+function routeOut(c) {
+  const gl = c.goal; if (!gl) return chooseOut(c.x, c.y, c.din);
+  const gi = gl.gate ? gateI() : gl.i, here = c.x + c.y * N;
+  if (here === gi) return gl.gate ? 3 : c.din;
+  const F = tripField(gi); let best = -1, bv = 65535;
+  for (let d = 0; d < 4; d++) { if (d === (c.din + 2) % 4) continue; const nx = c.x + DIRS[d][0], ny = c.y + DIRS[d][1]; if (!roadT(nx, ny)) continue; const v = F[nx + ny * N]; if (v < bv || (v === bv && R() < .5)) { bv = v; best = d; } }
+  if (best < 0 || bv === 65535 || bv > F[here]) { const d = (c.din + 2) % 4, nx = c.x + DIRS[d][0], ny = c.y + DIRS[d][1]; if (roadT(nx, ny) && F[nx + ny * N] < Math.min(bv, F[here] + 1)) return d; }
+  if (best < 0 || bv === 65535) { c.goal = null; c.lost = 0; return chooseOut(c.x, c.y, c.din); }
+  return best;
+}
+function mkCar(kind) { return { kind, col: new THREE.Color(pick(BODY_COL[kind] || COLS.voiture)), L: TR.M[kind].L, vm: (kind === 'bus' || kind === 'camion' ? 1.05 : 1.35) * (.85 + R() * .3), v: 0, st: 0, a: 0 }; }
+// une voiture sort d'un bâtiment et s'engage sur la route
+function emergeAt(e, goal, kind) {
+  const x = e.i % N, y = e.i / N | 0; let dir = -1;
+  if (goal) {
+    const gi = goal.gate ? gateI() : goal.i; if (gi === e.i) return null; const F = tripField(gi); let bv = 65535;
+    for (let d = 0; d < 4; d++) { const nx = x + DIRS[d][0], ny = y + DIRS[d][1]; if (!roadT(nx, ny)) continue; const v = F[nx + ny * N]; if (v < bv) { bv = v; dir = d; } }
+    if (bv === 65535) return null;
+  } else { const o = []; for (let d = 0; d < 4; d++) if (roadT(x + DIRS[d][0], y + DIRS[d][1])) o.push(d); if (o.length) dir = pick(o); }
+  if (dir < 0) return null;
+  for (const o of TR.cars) { if (o.x === x && o.y === y) return null; if (o.dout === dir && o.x === x - DIRS[dir][0] && o.y === y - DIRS[dir][1] && o.t > .3) return null; }
+  const c = mkCar(kind || pickKind()); Object.assign(c, { x, y, din: dir, dout: dir, t: .5, goal, st: 2, a: 0, door: e });
+  TR.cars.push(c); return c;
+}
+// une voiture de l'autoroute arrive en ville
+function cityIn(h) {
+  const gx = hwGate(), x = clamp(Math.floor(-h.s), gx, 47); if (!roadT(x, 23)) return true;
+  for (const o of TR.cars) if (o.x === x && o.y === 23 && (o.din === 1 || o.st) && o.t < .5) return false;
+  const c = mkCar(h.kind); Object.assign(c, { col: h.col, vm: h.vc, v: Math.min(h.v, h.vc), x, y: 23, din: 1, dout: 1, t: clamp(-h.s - x, 0, .9) });
+  c.goal = isSvcK(h.kind) ? null : pickDst(h.kind); c.dout = routeOut(c); TR.cars.push(c); return true;
+}
+// une voiture quitte la ville par l'autoroute
+function cityOut(c) {
+  const s = -c.x;
+  for (const o of WD.cars) if (o.dir > 0 && Math.abs(o.q - .17) < .2 && o.s >= s - .1 && o.s - s < .45 + (o.L + c.L) / 2) return false;
+  const h = hwNew(1, s, c.kind); h.col = c.col; h.v = c.v; h.q = .17; WD.cars.push(h); return true;
+}
+function svcWant(pop) {
+  const n = t => W.bld.filter(b => SVC_K[t].includes(b.t)).length ? 1 : 0;
+  return { police: n('police') * (1 + (pop > 2500)), pompiers: n('pompiers'), ambulance: n('ambulance'), poubelle: n('poubelle') * (1 + (pop > 2000)), bus: pop > 400 ? Math.min(4, 1 + Math.floor(pop / 2500)) : 0 };
 }
 function initTraffic() {
   TR.ver = W.ver; TR.roads = [];
   for (let i = 0; i < N * N; i++) if (W.road[i] && W.blocks[blockOf(i % N, i / N | 0)]) TR.roads.push(i);
   const pop = W.visit ? W.visit.pop || 0 : CITY.pop, R0 = TR.roads.length;
   const wantC = R0 < 3 ? 0 : clamp(Math.round(R0 * .3 + pop / 110), 4, 140), wantP = R0 < 3 ? 0 : clamp(Math.round(R0 * .3 + pop / 70), 4, 160);
-  TR.cars = TR.cars.filter(c => roadT(c.x, c.y)).slice(0, wantC); TR.peds = TR.peds.filter(c => roadT(c.x, c.y)).slice(0, wantP);
-  for (const c of TR.cars.concat(TR.peds)) if (!roadT(c.x + DIRS[c.dout][0], c.y + DIRS[c.dout][1])) c.dout = chooseOut(c.x, c.y, c.din);
-  while (TR.cars.length < wantC) { const o = spawnOn(TR.cars); if (!o) break; o.kind = pickKind(); o.col = new THREE.Color(pick(BODY_COL[o.kind] || COLS.voiture)); o.L = TR.M[o.kind].L; o.vm = (o.kind === 'bus' || o.kind === 'camion' ? 1.05 : 1.35) * (.85 + R() * .3); TR.cars.push(o); }
+  const boot = !TRIP.boot || TRIP.visit !== W.visit; TRIP.boot = true; TRIP.visit = W.visit;
+  if (boot) { TR.cars = []; WD.cars = []; HWC.init = false; }
+  tripPrep();
+  TR.svc = svcWant(pop); let nS = 0; for (const k in TR.svc) nS += TR.svc[k];
+  TR.want = wantC; TR.wantT = Math.max(0, wantC - nS);
+  const keep = {}; TR.cars = TR.cars.filter(c => { if (!roadT(c.x, c.y)) return false; if (isSvcK(c.kind)) { keep[c.kind] = (keep[c.kind] || 0) + 1; return keep[c.kind] <= (TR.svc[c.kind] || 0); } return true; });
+  TR.peds = TR.peds.filter(c => roadT(c.x, c.y)).slice(0, wantP);
+  for (const c of TR.cars) if (!c.st && !roadT(c.x + DIRS[c.dout][0], c.y + DIRS[c.dout][1]) && !(c.goal && c.goal.gate && c.dout === 3)) c.dout = routeOut(c);
+  for (const c of TR.peds) if (!roadT(c.x + DIRS[c.dout][0], c.y + DIRS[c.dout][1])) c.dout = chooseOut(c.x, c.y, c.din);
+  if (boot) { // au chargement, la ville roule déjà
+    let n = 0; while (n < TR.wantT) { const o = spawnOn(TR.cars); if (!o) break; Object.assign(o, mkCar(pickKind())); o.goal = pickDst(o.kind) || (gateOK() ? GATE : null); o.dout = routeOut(o); TR.cars.push(o); n++; }
+    for (const k in TR.svc) for (let j = 0; j < TR.svc[k]; j++) { const o = spawnOn(TR.cars); if (!o) break; Object.assign(o, mkCar(k)); o.goal = null; TR.cars.push(o); }
+  }
   while (TR.peds.length < wantP) { const o = spawnOn(TR.peds, true); if (!o) break; o.col = new THREE.Color().setHSL(R(), .5, .3 + R() * .35); o.vm = .16 + R() * .1; TR.peds.push(o); }
 }
 const _pp = [0, 0, 0], _s3 = new THREE.Vector3();
 function stepTraffic(dt) {
-  if (TR.ver !== W.ver) initTraffic();
+  if (TR.ver !== W.ver || TRIP.visit !== W.visit) initTraffic();
+  tripPrep();
   const t = RD.t, cell = new Map();
+  // de nouvelles voitures sortent des bâtiments
+  if (TRIP.dst.length) {
+    let nT = 0; for (const c of TR.cars) if (!isSvcK(c.kind)) nT++;
+    TRIP.accO += dt * hwRate();
+    if (TRIP.accO >= 1) { TRIP.accO -= 1; if (gateOK()) emergeAt(pick(TRIP.dst), GATE); }
+    if (nT < TR.wantT) { TRIP.accL = Math.min(2, TRIP.accL + dt * Math.max(1.2, TR.wantT / 10)); while (TRIP.accL >= 1) { TRIP.accL -= 1; const e = pickDst(null), g = pickDst('', e); if (e && g) emergeAt(e, g); } }
+    if ((TRIP.accS += dt) > 2) { TRIP.accS = 0; const have = {}; for (const c of TR.cars) if (isSvcK(c.kind)) have[c.kind] = (have[c.kind] || 0) + 1; for (const k in TR.svc) if ((have[k] || 0) < TR.svc[k]) { const L = TRIP.dst.filter(e => SVC_K[k].includes(e.t)); if (L.length) emergeAt(pick(L), null, k); } }
+  }
   for (const c of TR.cars) { const k = c.x + c.y * N; if (!cell.has(k)) cell.set(k, []); cell.get(k).push(c); }
+  let dead = 0;
   for (const c of TR.cars) {
+    if (c.st) { c.a += dt / .9; if (c.a >= 1) { if (c.st === 1) { c.dead = 1; dead++; } else { c.st = 0; c.a = 0; } } continue; }
+    if (!c.goal && !isSvcK(c.kind) && (c.lost = (c.lost || 0) + dt) > 2.5) { c.lost = 0; c.goal = pickDst(c.kind) || (gateOK() ? GATE : null); }
     const len = segLen(c), nx = c.x + DIRS[c.dout][0], ny = c.y + DIRS[c.dout][1];
     let free = 9;
     for (const o of cell.get(c.x + c.y * N) || []) if (o !== c && o.din === c.din && o.t > c.t) free = Math.min(free, (o.t - c.t) * len - (o.L + c.L) / 2);
     for (const o of cell.get(nx + ny * N) || []) if (o.din === c.dout) free = Math.min(free, (1 - c.t) * len + o.t * segLen(o) - (o.L + c.L) / 2);
     let stop = 9;
     if (roadT(nx, ny) && roadNb(nx, ny) === 4 && !lightGreen(nx, ny, c.dout, t) && c.t < .97) stop = (.97 - c.t) * len;
+    const park = c.goal && !c.goal.gate && c.x + c.y * N === c.goal.i;
+    if (park) stop = Math.min(stop, Math.max(0, (.42 - c.t) * len) + .02);
     const room = Math.min(free - .07, stop), target = room < .03 ? 0 : Math.min(c.vm, room * 2.4);
     c.v += (target - c.v) * Math.min(1, dt * (target < c.v ? 6 : 2));
     c.t += Math.max(0, Math.min(c.v * dt, room)) / len;
+    if (park && c.t >= .4) { c.st = 1; c.a = 0; c.v = 0; c.door = c.goal; continue; } // il se gare : il rentre dans le bâtiment
     if (c.t >= 1) {
-      if (!roadT(nx, ny)) { c.t = .999; c.dout = chooseOut(c.x, c.y, c.din); continue; }
-      const over = (c.t - 1) * len; c.x = nx; c.y = ny; c.din = c.dout; c.dout = chooseOut(c.x, c.y, c.din); c.t = over / segLen(c);
+      if (c.goal && c.goal.gate && c.dout === 3 && c.y === 23 && c.x === hwGate()) { if (cityOut(c)) { c.dead = 1; dead++; } else c.t = .999; continue; }
+      if (!roadT(nx, ny)) { c.t = .999; c.dout = routeOut(c); continue; }
+      const over = (c.t - 1) * len; c.x = nx; c.y = ny; c.din = c.dout; c.dout = routeOut(c); c.t = over / segLen(c);
     }
   }
+  if (dead) TR.cars = TR.cars.filter(c => !c.dead);
   for (const p of TR.peds) {
     p.t += p.vm * dt / segLen(p);
     if (p.t >= 1) { const nx = p.x + DIRS[p.dout][0], ny = p.y + DIRS[p.dout][1]; if (!roadT(nx, ny)) { p.t = 0; p.din = p.dout; p.dout = (p.din + 2) % 4; continue; } p.t -= 1; p.x = nx; p.y = ny; p.din = p.dout; p.dout = chooseOut(p.x, p.y, p.din); }
   }
 }
+// position d'une voiture qui entre dans un bâtiment (st 1) ou en sort (st 2) ; renvoie l'échelle
+function carPose(c, out) {
+  const e = c.door, a = c.a, k = a * a * (3 - 2 * a);
+  pathPt(c, .17, c.st === 2 ? .5 : c.t, out);
+  const cx = c.x + .5 + DIRS[e.d][0] * .6, cz = c.y + .5 + DIRS[e.d][1] * .6, yIn = Math.atan2(-DIRS[e.d][1], DIRS[e.d][0]);
+  const turn = (a0, a1, u) => a0 + ((((a1 - a0) % 6.2832) + 9.4248) % 6.2832 - 3.1416) * u;
+  if (c.st === 1) { out[0] += (cx - out[0]) * k; out[1] += (cz - out[1]) * k; out[2] = turn(out[2], yIn, Math.min(1, k * 1.6)); return a < .5 ? 1 : 1 - sstep(.5, 1, a); }
+  const yOut = yIn + Math.PI; out[0] = cx + (out[0] - cx) * k; out[1] = cz + (out[1] - cz) * k; out[2] = turn(yOut, out[2], sstep(.3, 1, a)); return a > .5 ? 1 : sstep(0, .5, a);
+}
 function drawTraffic() {
   const cnt = {}, nt = RD.nv; let ns = 0, nb = 0;
   GLOWS.length = 0;
   for (const k of KINDS) cnt[k] = 0;
-  for (const c of TR.cars) {
+  const camX = RD.cam.x, camZ = RD.cam.y;
+  const put = (c, x, z, yaw, sc, L) => {
     const M2 = TR.M[c.kind], i = cnt[c.kind]++;
-    pathPt(c, .17, c.t, _pp);
-    _m4.compose(_v.set(_pp[0], 0, _pp[1]), _q.setFromEuler(_e.set(0, _pp[2], 0)), _one);
+    _m4.compose(_v.set(x, 0, z), _q.setFromEuler(_e.set(0, yaw, 0)), _s3.set(sc, sc, sc));
     M2.body.setMatrixAt(i, _m4); M2.det.setMatrixAt(i, _m4); M2.lt.setMatrixAt(i, _m4); M2.body.setColorAt(i, c.col);
-    _m4.compose(_v.set(_pp[0], .008, _pp[1]), _q, _s3.set(c.L * 1.25, 1, M2.W * 1.7)); TR.shadow.setMatrixAt(ns++, _m4);
-    const cs = Math.cos(_pp[2]), sn = -Math.sin(_pp[2]);
-    if ((c.kind === 'police' || c.kind === 'pompiers' || c.kind === 'ambulance') && nb < 60) {
+    if (ns < 460) { _m4.compose(_v.set(x, .008, z), _q, _s3.set(L * 1.25 * sc, 1, M2.W * 1.7 * sc)); TR.shadow.setMatrixAt(ns++, _m4); }
+    const cs = Math.cos(yaw), sn = -Math.sin(yaw);
+    if ((c.kind === 'police' || c.kind === 'pompiers' || c.kind === 'ambulance') && nb < 60 && sc > .5) {
       const top = c.kind === 'police' ? .175 : c.kind === 'ambulance' ? .265 : .245, off = c.kind === 'pompiers' ? .22 : c.kind === 'ambulance' ? .12 : -.02;
-      _m4.compose(_v.set(_pp[0] + cs * off, top, _pp[1] + sn * off), _q, _one); TR.beacon.setMatrixAt(nb, _m4);
-      TR.beacon.setColorAt(nb++, _c0.set(((RD.t * 2.5 + c.x * .37) % 1) < .5 ? '#ff2a2a' : '#2a6bff'));
+      _m4.compose(_v.set(x + cs * off, top, z + sn * off), _q, _one); TR.beacon.setMatrixAt(nb, _m4);
+      TR.beacon.setColorAt(nb++, _c0.set(((RD.t * 2.5 + x * .37) % 1) < .5 ? '#ff2a2a' : '#2a6bff'));
     }
-    if (nt > .25) {
-      const f = c.L / 2 + .14;
-      GLOWS.push([_pp[0] + cs * f, .06, _pp[1] + sn * f, .55, .5 * nt, 1, .88, .6], [_pp[0] - cs * c.L / 2, .06, _pp[1] - sn * c.L / 2, .2, .75 * nt, 1, .12, .08]);
-    }
+    if (nt > .25 && sc > .5 && GLOWS.length < 500) { const f = L / 2 + .14; GLOWS.push([x + cs * f, .06, z + sn * f, .55, .5 * nt, 1, .88, .6], [x - cs * L / 2, .06, z - sn * L / 2, .2, .75 * nt, 1, .12, .08]); }
+  };
+  for (const c of TR.cars) {
+    if (cnt[c.kind] >= CAPV) continue;
+    const sc = c.st ? carPose(c, _pp) : (pathPt(c, .17, c.t, _pp), 1);
+    if (sc > .02) put(c, _pp[0], _pp[1], _pp[2], sc, c.L);
   }
   for (const c of WD.cars) { // l'autoroute
-    const M2 = TR.M[c.kind], sc = clamp((WD.end - c.x) / .9, 0, 1); if (sc < .02 || cnt[c.kind] >= 150) continue; const i = cnt[c.kind]++;
-    const z = 23.5 + .2 * c.dir, yaw = c.dir > 0 ? 0 : Math.PI;
-    _m4.compose(_v.set(c.x, 0, z), _q.setFromEuler(_e.set(0, yaw, 0)), _s3.set(sc, sc, sc));
-    M2.body.setMatrixAt(i, _m4); M2.det.setMatrixAt(i, _m4); M2.lt.setMatrixAt(i, _m4); M2.body.setColorAt(i, c.col);
-    if (ns < 300) { _m4.compose(_v.set(c.x, .008, z), _q, _s3.set(M2.L * 1.25 * sc, 1, M2.W * 1.7 * sc)); TR.shadow.setMatrixAt(ns++, _m4); }
-    if (nt > .25 && c.x > -120) { const f = M2.L / 2 + .14; GLOWS.push([c.x + c.dir * f, .06, z, .55, .5 * nt, 1, .88, .6], [c.x - c.dir * M2.L / 2, .06, z, .2, .75 * nt, 1, .12, .08]); }
+    if (cnt[c.kind] >= CAPV) continue;
+    hwAt(c.s, _hp); const nx = -_hp[3], nz = _hp[2], q = c.dir > 0 ? c.q : -c.q, x = _hp[0] + nx * q, z = _hp[1] + nz * q;
+    if (Math.abs(x - camX) + Math.abs(z - camZ) > 280) continue;
+    const lat = c.dir > 0 ? c.dq : -c.dq, hx = _hp[2] * c.dir * Math.max(c.v, .3) + nx * lat, hz = _hp[3] * c.dir * Math.max(c.v, .3) + nz * lat;
+    put(c, x, z, Math.atan2(-hz, hx), 1, c.L);
   }
   for (const k of KINDS) { const M2 = TR.M[k]; M2.body.count = M2.det.count = M2.lt.count = cnt[k]; if (cnt[k]) { M2.body.instanceMatrix.needsUpdate = M2.det.instanceMatrix.needsUpdate = M2.lt.instanceMatrix.needsUpdate = true; M2.body.instanceColor.needsUpdate = true; } }
   TR.shadow.count = ns; TR.shadow.instanceMatrix.needsUpdate = true;
@@ -466,7 +576,7 @@ function planeText() {
   const c = PLANE.cv, x = c.getContext('2d'); x.clearRect(0, 0, 512, 96);
   x.fillStyle = '#fffdf6'; x.beginPath(); x.moveTo(0, 6); x.lineTo(500, 6); x.lineTo(512, 48); x.lineTo(500, 90); x.lineTo(0, 90); x.closePath(); x.fill();
   x.fillStyle = '#e0403a'; x.fillRect(0, 6, 512, 8); x.fillRect(0, 82, 512, 8);
-  x.fillStyle = '#16305e'; let f = 54; x.font = `700 ${f}px Fredoka, sans-serif`; while (x.measureText('★ ' + nm + ' ★').width > 470 && f > 20) { f -= 2; x.font = `700 ${f}px Fredoka, sans-serif`; }
+  x.fillStyle = '#16305e'; let f = 54; x.font = `700 ${f}px Inter, sans-serif`; while (x.measureText('★ ' + nm + ' ★').width > 470 && f > 20) { f -= 2; x.font = `700 ${f}px Inter, sans-serif`; }
   x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('★ ' + nm + ' ★', 250, 50); PLANE.ban.material.map.needsUpdate = true;
 }
 const BIRDS = { n: 9, list: [] };
@@ -663,7 +773,7 @@ function bubbleOf(b) {
   if ((d.cat === 'ind' || d.cat === 'com') && !isDmg(b) && b.st && b.st.conn !== false) {
     const act = d.cat === 'ind' ? b.sl.filter(s => s && s.e > now()) : b.q.slice(0, 1), tn = now();
     if (act.length) { const s = act.reduce((a, c) => a.e < c.e ? a : c), D = dur(IT[s.it].t); return { ic: s.it, k: 'work', p: clamp(1 - (s.e - tn) / D, 0, 1), n: d.cat === 'ind' ? act.length : b.q.length }; }
-    return { ic: 'zzz', k: 'idle' };
+    if (d.cat === 'ind') return { ic: 'zzz', k: 'idle' }; // « zzZ » seulement pour les usines, sinon l'écran déborde
   }
   if (b.t === 'maison') {
     if (b.pend) return { ic: 'coin', k: 'col' };
@@ -675,7 +785,6 @@ function bubbleOf(b) {
   if (b.t === 'marche' && G.mk.list.some(l => l.sold)) return { ic: 'coin', k: 'col' };
   if (b.t === 'gare' && G.orders.some(o => !(o.wait > now()) && hasAll(o.need))) return { ic: 'ship', k: 'col' };
   if (b.t === 'entrepot' && storageUsed() >= storageCap()) return { ic: 'box', k: 'warn' };
-  if (b.t === 'panneau') return { ic: 'globe', k: 'info' };
   if (d.cat !== 'parc' && b.st && b.st.conn === false && b.t !== 'panneau') return { ic: 'road', k: 'warn' };
   return null;
 }
@@ -708,13 +817,13 @@ function drawOverlay() {
         const im = IMG[bb.ic]; if (im && im.complete) c.drawImage(im, -r * .66, -r * .66, r * 1.32, r * 1.32);
         c.lineWidth = 3.5; c.lineCap = 'round'; c.strokeStyle = 'rgba(30,50,80,.18)'; c.beginPath(); c.arc(0, 0, r + 1.5, 0, 7); c.stroke();
         c.strokeStyle = '#33c94a'; c.beginPath(); c.arc(0, 0, r + 1.5, -Math.PI / 2, -Math.PI / 2 + Math.max(.05, bb.p) * Math.PI * 2); c.stroke();
-        if (bb.n > 1) { c.fillStyle = '#2f86e8'; c.beginPath(); c.arc(r * .8, -r * .75, 8, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = '900 10px Nunito,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(bb.n, r * .8, -r * .75 + .5); }
+        if (bb.n > 1) { c.fillStyle = '#2f86e8'; c.beginPath(); c.arc(r * .8, -r * .75, 8, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = '800 10px Inter,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(bb.n, r * .8, -r * .75 + .5); }
       } else {
         c.fillStyle = '#5d6f8c'; c.textAlign = 'center'; c.textBaseline = 'middle';
         const f = Math.round(r * .62), ph = RD.t * 1.6 + b.id;
-        c.font = `900 ${f}px Nunito,sans-serif`; c.fillText('z', -r * .38, r * .18 + Math.sin(ph) * 1.2);
-        c.font = `900 ${Math.round(f * 1.15)}px Nunito,sans-serif`; c.fillText('z', 0, -r * .02 + Math.sin(ph + 1) * 1.2);
-        c.font = `900 ${Math.round(f * 1.35)}px Nunito,sans-serif`; c.fillText('Z', r * .4, -r * .26 + Math.sin(ph + 2) * 1.2);
+        c.font = `800 ${f}px Inter,sans-serif`; c.fillText('z', -r * .38, r * .18 + Math.sin(ph) * 1.2);
+        c.font = `800 ${Math.round(f * 1.15)}px Inter,sans-serif`; c.fillText('z', 0, -r * .02 + Math.sin(ph + 1) * 1.2);
+        c.font = `800 ${Math.round(f * 1.35)}px Inter,sans-serif`; c.fillText('Z', r * .4, -r * .26 + Math.sin(ph + 2) * 1.2);
       }
       c.restore(); RD.bubbles.push({ b, sx, sy, r: r + 8 }); continue;
     }
@@ -724,7 +833,7 @@ function drawOverlay() {
     c.beginPath(); c.arc(0, 0, r, 0, 7); c.moveTo(-6, r - 2); c.lineTo(0, r + 8); c.lineTo(6, r - 2); c.fill();
     c.shadowColor = 'transparent'; c.lineWidth = 2; c.strokeStyle = bb.k === 'col' ? '#2f86e8' : 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(0, 0, r - 1, 0, 7); c.stroke();
     const im = IMG[bb.ic]; if (im && im.complete) c.drawImage(im, -r * .72, -r * .72, r * 1.44, r * 1.44);
-    if (bb.n > 1) { c.fillStyle = '#ff3b30'; c.beginPath(); c.arc(r * .75, -r * .7, 9, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = '900 11px Nunito,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(bb.n, r * .75, -r * .7 + .5); }
+    if (bb.n > 1) { c.fillStyle = '#ff3b30'; c.beginPath(); c.arc(r * .75, -r * .7, 9, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = '800 11px Inter,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(bb.n, r * .75, -r * .7 + .5); }
     c.restore();
     if (bb.k !== 'warn') RD.bubbles.push({ b, sx, sy, r: r + 6 });
   }
@@ -770,9 +879,9 @@ function drawTags(c, z) {
   }
   list.sort((a, b) => a.p - b.p || b.sy - a.sy);
   const fs = clamp(11 * Math.sqrt(z), 10, 13);
-  c.font = `800 ${fs}px Nunito,sans-serif`; c.textBaseline = 'middle'; c.textAlign = 'left';
+  c.font = `700 ${fs}px Inter,sans-serif`; c.textBaseline = 'middle'; c.textAlign = 'left';
   for (const it of list) {
-    const ci = CATI[it.d.cat] || CATI.spe, txt = shortName(it.b), lv = it.d.cat === 'res' ? String(it.b.lvl || 1) : '';
+    const ci = catOf(it.b), txt = shortName(it.b), lv = it.d.cat === 'res' ? String(it.b.lvl || 1) : '';
     const tw = c.measureText(txt).width, h = fs + 9, ic2 = h - 4, w = ic2 + tw + 12 + (lv ? h - 2 : 0);
     const x0 = it.sx - w / 2, y0 = it.sy + 4, rr = { l: x0 - 2, r: x0 + w + 2, t: y0 - 2, b: y0 + h + 2 };
     if (placed.some(q => rr.l < q.r && rr.r > q.l && rr.t < q.b && rr.b > q.t) || underHud(it.sx, y0 + h / 2, w / 2)) continue;

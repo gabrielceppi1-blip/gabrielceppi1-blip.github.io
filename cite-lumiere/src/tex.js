@@ -65,7 +65,7 @@ const FAC = {
   verre3: { wall: '#45546b', pat: 'curtain', glass: 'dark', lit: .65, cool: 1 },
   verre4: { wall: '#9fb6c8', pat: 'curtain', glass: 'silver', lit: .6, cool: 1 },
   maison: { wall: '#f1ead9', pat: 'siding', win: [.26, .24, .48, .46], frame: '#ffffff', glass: 'sky', shut: 1, lit: .5 },
-  usine: { wall: '#94523c', pat: 'brick', win: [.18, .12, .64, .34], frame: '#3a3f46', glass: 'dark', cross: 1, lit: .3 },
+  usine: { wall: '#7d4630', pat: 'brick', win: [.18, .12, .64, .34], frame: '#3a3f46', glass: 'dark', cross: 1, lit: .3 },
   metal: { wall: '#a3adb5', pat: 'metal', lit: 0 },
   vitrine: { wall: '#3b4048', pat: 'shop', glass: 'sky', lit: .9 }
 };
@@ -129,6 +129,9 @@ function roofTex(k) {
   const S = 128, c = mkCanvas(S, S), g = c.getContext('2d'), r = rng(k.length * 13);
   if (k === 'gravier') { g.fillStyle = '#8f9196'; g.fillRect(0, 0, S, S); speckle(g, S, S, .3, 2500, 1.8, 3); }
   else if (k === 'tuiles') { g.fillStyle = '#b5543a'; g.fillRect(0, 0, S, S); for (let y = 0; y < S; y += 8) for (let x = (y / 8 % 2) * 5; x < S; x += 10) { const gr = g.createLinearGradient(x, 0, x + 10, 0); gr.addColorStop(0, shade('#b5543a', .75 + r() * .1)); gr.addColorStop(.5, shade('#c86a4a', 1 + r() * .12)); gr.addColorStop(1, shade('#b5543a', .7)); g.fillStyle = gr; g.fillRect(x, y, 10, 8); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x, y + 7, 10, 1); } }
+  else if (k === 'ardoiseB') { const bc = '#2c5aa8'; g.fillStyle = bc; g.fillRect(0, 0, S, S); for (let y = 0; y < S; y += 6) for (let x = (y / 6 % 2) * 4; x < S; x += 8) { g.fillStyle = shade(bc, .85 + r() * .3); g.fillRect(x, y, 7.4, 5.4); } }
+  else if (k === 'toleR') { const bc = '#7a4a2a'; g.fillStyle = bc; g.fillRect(0, 0, S, S); for (let x = 0; x < S; x += 6) { g.fillStyle = 'rgba(255,220,180,.16)'; g.fillRect(x, 0, 2, S); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x + 3, 0, 2, S); } }
+  else if (k[0] === '#') { g.fillStyle = k; g.fillRect(0, 0, S, S); speckle(g, S, S, .12, 1200, 1.4, 5); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; for (let i = 0; i <= S; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.stroke(); } }
   else if (k === 'ardoise') { g.fillStyle = '#4c5563'; g.fillRect(0, 0, S, S); for (let y = 0; y < S; y += 6) for (let x = (y / 6 % 2) * 4; x < S; x += 8) { g.fillStyle = shade('#4c5563', .85 + r() * .3); g.fillRect(x, y, 7.4, 5.4); } }
   else if (k === 'zinc') { g.fillStyle = '#8796a6'; g.fillRect(0, 0, S, S); for (let x = 0; x < S; x += 8) { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x, 0, 1.5, S); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x + 1.5, 0, 1.5, S); } speckle(g, S, S, .06, 400, 3, 2); }
   else if (k === 'vert') { g.drawImage(patCanvas('lawn'), 0, 0, S, S); }
@@ -143,7 +146,7 @@ function signTex(txt, bg, fg) {
   const c = mkCanvas(256, 64), g = c.getContext('2d');
   g.fillStyle = bg; g.fillRect(0, 0, 256, 64); g.fillStyle = 'rgba(255,255,255,.15)'; g.fillRect(0, 0, 256, 6);
   g.fillStyle = fg || '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  let fs = 40; g.font = `900 ${fs}px Nunito,Rubik,sans-serif`; while (g.measureText(txt).width > 236 && fs > 14) { fs -= 2; g.font = `900 ${fs}px Nunito,Rubik,sans-serif`; }
+  let fs = 40; g.font = `800 ${fs}px Inter,sans-serif`; while (g.measureText(txt).width > 236 && fs > 14) { fs -= 2; g.font = `800 ${fs}px Inter,sans-serif`; }
   g.fillText(txt, 128, 34);
   const t = ctex(c); return (TX[id] = t);
 }

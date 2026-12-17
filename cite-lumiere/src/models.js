@@ -315,15 +315,15 @@ const MOD = {
     B(m, 0, 0, 0, 2.96, .025, 2.96, M.conc2(), patMat('pave'));
     const st = facMat('pierre'), h = 3 * FH;
     B(m, 0, .02, -.45, 2.5, h, 1.3, st, M.conc());
-    Frustum(m, 0, .02 + h, -.45, 2.5, 1.3, .38, .72, roofMat('ardoise'));
+    Frustum(m, 0, .02 + h, -.45, 2.5, 1.3, .38, .72, roofMat('ardoiseB'));
     B(m, 0, .02, .05, .8, h + FH, .8, st, M.conc());
-    Frustum(m, 0, .02 + h + FH, .05, .8, .8, .3, .7, roofMat('ardoise'));
+    Frustum(m, 0, .02 + h + FH, .05, .8, .8, .3, .7, roofMat('ardoiseB'));
     B(m, 0, .32 + h + FH, .05, .3, .3, .3, lam('#e4dccb')); Sph(m, 0, .62 + h + FH, .05, .17, lam('#c9a54a'), 1, .9, 1);
     Cyl(m, 0, .74 + h + FH, .05, .01, .01, .55, M.dark(), 4); m.put(new THREE.PlaneGeometry(.34, .22), texMat('flag', flagTex(), { side: THREE.DoubleSide }), .17, 1.15 + h + FH, .05);
     m.put(new THREE.CircleGeometry(.12, 20), lam('#f4f1e8'), 0, h + FH * .55, .452); m.put(new THREE.CircleGeometry(.1, 20), lam('#2b2b2b'), 0, h + FH * .55, .454);
     for (let i = 0; i < 4; i++) Cyl(m, -.27 + i * .18, .02, .5, .035, .04, h * .8, lam('#efe8da'), 10);
     B(m, 0, .02 + h * .8, .5, .72, .08, .16, lam('#e6dfd0')); B(m, 0, .02, .55, .9, .05, .3, lam('#ddd6c7'));
-    sign(m, 'HÔTEL DE VILLE', '#2b2f36', 0, .02 + h * .8 + .04, .585, .6, 0, '#f2d27a');
+    sign(m, 'HÔTEL DE VILLE', '#1e4fa0', 0, .02 + h * .8 + .04, .585, .6, 0, '#f2d27a');
     for (const x of [-1.15, 1.15]) { tree3(m, x, 1.05, 1.2); bench(m, x * .7, 1.2, 0); }
     m.put(new THREE.CylinderGeometry(.32, .34, .08, 24), lam('#d8d2c3'), 0, .06, 1.05); m.put(new THREE.CircleGeometry(.28, 24), waterMat(), 0, .105, 1.05, 0, -Math.PI / 2);
     Cyl(m, 0, .1, 1.05, .04, .06, .18, lam('#d8d2c3'), 10);
@@ -348,14 +348,14 @@ const MOD = {
   usine(m, o) {
     lot(m, 2, 2, 'asph'); const br = facMat('usine');
     B(m, -.15, .02, -.15, 1.4, .55, 1.3, br, M.conc());
-    for (let i = 0; i < 3; i++) { const z = -.6 + i * .43; m.put(triGeo([[[-.85, 0, z - .21], [.55, 0, z - .21], [.55, .22, z + .21]], [[-.85, 0, z - .21], [.55, .22, z + .21], [-.85, .22, z + .21]]]), roofMat('tole'), 0, .57, 0); B(m, -.15, .57, z + .205, 1.4, .22, .01, M.glass()); }
+    for (let i = 0; i < 3; i++) { const z = -.6 + i * .43; m.put(triGeo([[[-.85, 0, z - .21], [.55, 0, z - .21], [.55, .22, z + .21]], [[-.85, 0, z - .21], [.55, .22, z + .21], [-.85, .22, z + .21]]]), roofMat('toleR'), 0, .57, 0); B(m, -.15, .57, z + .205, 1.4, .22, .01, lam('#3b2a20')); }
     const stripe = texMat('chim', stripeTex('#d8352e', '#f2f2f2'));
     const cg = new THREE.CylinderGeometry(.07, .1, 1.7, 12); const uv = cg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i) * .9, uv.getX(i)); m.put(cg, stripe, .6, .87, -.6);
     m.smoke.push([.6, 1.75, -.6, 'smoke']);
     for (const z of [.2, .62]) { Cyl(m, .72, .02, z, .17, .17, .62, M.metal(), 14); Cone(m, .72, .64, z, .18, .12, M.metal(), 14); }
     B(m, .72, .5, .41, .05, .05, .3, M.dark()); B(m, .25, .3, .55, .6, .04, .04, M.dark());
     B(m, -.5, .02, .78, .5, .2, .2, lam('#e8e8e8')); B(m, -.18, .02, .78, .16, .17, .19, lam('#c8352e'));
-    sign(m, 'USINE', '#3b3f46', -.15, .42, .505, .45, 0, '#ffd34d');
+    sign(m, 'USINE', '#6b3a1f', -.15, .42, .505, .45, 0, '#ffd34d');
   },
   marche(m) {
     lot(m, 2, 2, 'pave'); const col = lam('#3f6e55');
@@ -573,10 +573,11 @@ function mShop(m, o) {
     sign(m, names[t], col, -.1, .34, .31, .7, 0); return;
   }
   const big = t === 'meubles' || t === 'quincaillerie';
-  const wall = facMat(t === 'atelier' ? 'brique2' : t === 'mode' ? 'verre3' : t === 'electronique' ? 'blanc' : big ? 'metal' : 'enduit', t === 'boulangerie' ? '#f3e6c8' : big ? '#c9c6be' : null);
+  const tint = mixHex(col, '#ffffff', .62); // chaque boutique a sa couleur : murs teintés, toit coloré
+  const wall = facMat(t === 'atelier' ? 'brique2' : t === 'mode' ? 'verre3' : big ? 'metal' : 'enduit', t === 'atelier' || t === 'mode' ? null : big ? mixHex(col, '#c9c6be', .55) : tint);
   const W2 = big ? 1.8 : 1.5, D2 = big ? 1.35 : 1.1, h1 = big ? .55 : FH * 1.1, h2 = big ? 0 : FH;
-  B(m, 0, .02, -.2, W2, h1, D2, big ? wall : facMat('vitrine'), M.conc());
-  if (h2) B(m, 0, .02 + h1, -.2, W2, h2, D2, wall, roofMat(t === 'atelier' ? 'tole' : 'gravier'));
+  B(m, 0, .02, -.2, W2, h1, D2, big ? wall : facMat('vitrine'), big ? roofMat(shade(col, .85)) : M.conc());
+  if (h2) B(m, 0, .02 + h1, -.2, W2, h2, D2, wall, roofMat(t === 'atelier' ? 'tole' : shade(col, .85)));
   if (t === 'atelier') Gable(m, 0, .02 + h1 + h2, -.2, W2, D2, .22, roofMat('tuiles'), wall, 0, .03);
   else parapet(m, W2, D2, .02 + h1 + h2, M.conc());
   if (big) { B(m, 0, .02, D2 / 2 - .2 + .01, .8, .32, .02, facMat('vitrine')); }

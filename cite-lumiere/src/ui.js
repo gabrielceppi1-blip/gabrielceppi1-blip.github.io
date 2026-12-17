@@ -24,6 +24,7 @@ function targetOf(id) {
 }
 function fly(id, x, y, n, label) {
   const tg = targetOf(id); if (!tg) return;
+  if (id === 'coin' || id === 'gem') FLYT[id] = Math.max(FLYT[id] || 0, performance.now() + 720);
   const r = tg.getBoundingClientRect(), tx = r.left - RD.ox + r.width / 2, ty = r.top - RD.oy + r.height / 2;
   const k = Math.min(n || 1, 6);
   for (let i = 0; i < k; i++) {
@@ -49,6 +50,24 @@ function elCenter(el) { if (!el) return center(); const r = el.getBoundingClient
 
 /* ---------- barre du haut ---------- */
 let hudSig = '';
+// compteurs qui défilent : ils montent quand les pièces arrivent, ils baissent tout de suite
+const FLYT = {}, CNT = {};
+function setCount(pid, id, v) {
+  const el = $('#' + pid); let c = CNT[pid]; v = Math.floor(v);
+  if (!c || !el.querySelector('span')) { el.innerHTML = ic(id) + `<span>${fmt(v)}</span><i class="plus">+</i>`; CNT[pid] = { id, v, to: v, raf: 0, t0: 0 }; return; }
+  c.to = v;
+  if (v <= c.v) { c.v = v; cancelAnimationFrame(c.raf); c.raf = 0; el.querySelector('span').textContent = fmt(v); return; }
+  if (!c.raf) { c.t0 = performance.now() + 140; c.raf = requestAnimationFrame(() => rollStep(pid)); }
+}
+function rollStep(pid) {
+  const c = CNT[pid], sp = $('#' + pid + ' span'); if (!c || !sp) { if (c) c.raf = 0; return; }
+  const now = performance.now();
+  if (now < Math.max(c.t0, FLYT[c.id] || 0)) { c.raf = requestAnimationFrame(() => rollStep(pid)); return; }
+  const d = c.to - c.v;
+  if (d <= 0) { c.v = c.to; sp.textContent = fmt(c.v); c.raf = 0; const el = $('#' + pid); el.classList.remove('roll'); return; }
+  c.v = Math.min(c.to, c.v + Math.max(1, Math.ceil(d * .13)));
+  sp.textContent = fmt(c.v); $('#' + pid).classList.add('roll'); c.raf = requestAnimationFrame(() => rollStep(pid));
+}
 function updHUD() {
   if (!G) return;
   const need = xpNext(G.lvl), p = clamp(G.xp / need, 0, 1);
@@ -56,8 +75,7 @@ function updHUD() {
   if (sig === hudSig) return; hudSig = sig;
   $('#lvlN').textContent = G.lvl;
   $('#xpRing').style.strokeDashoffset = 151 * (1 - p);
-  $('#coinP').innerHTML = ic('coin') + `<span>${fmt(G.coins)}</span><i class="plus">+</i>`;
-  $('#gemP').innerHTML = ic('gem') + `<span>${fmt(G.gems)}</span><i class="plus">+</i>`;
+  setCount('coinP', 'coin', G.coins); setCount('gemP', 'gem', G.gems);
   $('#popP').innerHTML = ic('pop') + fmt(CITY.pop);
   $('#hapP').innerHTML = ic(CITY.happy >= .6 ? 'happy' : 'sad') + Math.round(CITY.happy * 100) + ' %';
   let u = '';
@@ -360,7 +378,7 @@ const VIEWS = {
     let s = '<div class="grid">';
     Object.keys(BT).filter(t => BT[t].cat === UI.bTab && !BT[t].fixed).sort((a, c) => BT[a].l - BT[c].l).forEach(t => {
       const d = BT[t], lock = d.l > G.lvl, n = countT(t), mx = maxOf(t), full = n >= mx, c = costOf(t);
-      s += `<button class="card bc${lock || full ? ' lock' : ''}" style="--c:${CATI[d.cat].c}" data-a="bpick" data-p="${t}"><img class="pv" alt="" src="${preview(t)}"><span>${esc(d.n)}</span><small class="rl">${esc(roleOf(t))}</small>${lock ? `<span class="lk">Niveau ${d.l}</span>` : full ? `<span class="lk">${n}/${mx}${t === 'maison' || t === 'usine' ? ' · plus au niveau suivant' : ''}</span>` : mini('coin', fmt(c))}${!lock && !full && mx < 99 ? `<small>${n}/${mx}</small>` : ''}</button>`;
+      s += `<button class="card bc${lock || full ? ' lock' : ''}" style="--c:${catOfT(t).c}" data-a="bpick" data-p="${t}"><img class="pv" alt="" src="${preview(t)}"><span>${esc(d.n)}</span><small class="rl">${esc(roleOf(t))}</small>${lock ? `<span class="lk">Niveau ${d.l}</span>` : full ? `<span class="lk">${n}/${mx}${t === 'maison' || t === 'usine' ? ' · plus au niveau suivant' : ''}</span>` : mini('coin', fmt(c))}${!lock && !full && mx < 99 ? `<small>${n}/${mx}</small>` : ''}</button>`;
     });
     s += '</div>';
     const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits.', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
@@ -444,7 +462,7 @@ const VIEWS = {
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
-    <p class="note">Cité Lumière · GLM STUDIO · version 4.0</p>`;
+    <p class="note">Cité Lumière · GLM STUDIO · version 4.2</p>`;
     return { t: 'Réglages', b: s, tall: 1 };
   },
   /* ----- infos ville ----- */
@@ -499,15 +517,29 @@ function screenConfetti() {
     requestAnimationFrame(step);
   })();
 }
+/* grand éclat doré au passage de niveau, avant la fenêtre de récompense */
+function levelFlash(lvl) {
+  const fx = document.createElement('div'); fx.id = 'lvlFx';
+  fx.innerHTML = `<div class="lg"></div><div class="lr"></div><div class="lc"></div><div class="lt"><small>NIVEAU</small><b>${lvl}</b></div>`;
+  document.body.appendChild(fx);
+  const A = (sel, kf, o) => fx.querySelector(sel).animate(kf, Object.assign({ fill: 'forwards' }, o));
+  A('.lg', [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 1500 });
+  A('.lr', [{ opacity: 0, transform: 'translate(-50%,-50%) rotate(0) scale(.6)' }, { opacity: .9, transform: 'translate(-50%,-50%) rotate(25deg) scale(1)', offset: .25 }, { opacity: 0, transform: 'translate(-50%,-50%) rotate(70deg) scale(1.15)' }], { duration: 1500, easing: 'ease-out' });
+  A('.lc', [{ opacity: .9, transform: 'translate(-50%,-50%) scale(.2)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(2.6)' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  A('.lt', [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.12)', offset: .18 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .3 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .78 }, { opacity: 0, transform: 'translate(-50%,-60%) scale(.92)' }], { duration: 1500, easing: 'ease-out' });
+  const f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+  sfx('level'); vib(60); screenConfetti();
+  setTimeout(() => fx.remove(), 1600);
+}
 function showLevelUp(d) {
-  queueModal(() => {
+  levelFlash(d.lvl);
+  setTimeout(() => queueModal(() => {
     const un = unlocksAt(d.lvl);
     modal(`<div class="burst">${ic('star')}</div><h2>Niveau ${d.lvl} !</h2><p>Ta ville grandit, bravo maire !</p>${rewHTML([['gem', d.gems], ['coin', d.coins]])}
     ${un.length ? `<div class="sec">Débloqué</div><div class="grid">${un.map(u => `<div class="card">${u.img ? `<img class="pv" alt="" src="${u.img}">` : ic(u.ic)}<span>${esc(u.n)}</span></div>`).join('')}</div>` : ''}
     <div class="btns"><button class="btn gr" data-a="mClose">Super !</button></div>`);
-    sfx('level'); vib(60); screenConfetti();
     const [x, y] = center(); setTimeout(() => { fly('gem', x, y - 60, 3); fly('coin', x, y - 60, 4); }, 300);
-  });
+  }), 1250);
 }
 on('levelup', showLevelUp);
 function showGift() {
@@ -559,7 +591,7 @@ function startPlace(t, moving) {
   $('#modebar').insertAdjacentHTML('beforeend', `<div id="gBtns"><button class="bb rd" data-a="pCancel" aria-label="Annuler">${ic('cross')}</button><button class="bb gr" data-a="pOk" id="pOk" aria-label="Valider">${ic('check')}</button></div>`);
   updGhost();
 }
-function catDot(t) { const c = (CATI[BT[t].cat] || CATI.spe); return `<i class="cdot" style="background:${c.c}">${ic(c.ic)}</i>`; }
+function catDot(t) { const c = catOfT(t); return `<i class="cdot" style="background:${c.c}">${ic(c.ic)}</i>`; }
 /* pourquoi on peut (ou pas) poser ici : dit clairement au joueur */
 function placeWhy(m) {
   const d = BT[m.t], ig = m.move ? m.move.id : 0;
@@ -613,7 +645,7 @@ function openFor(b) {
   if (b.bt) { toast('Construction en cours…', 'build'); return; }
   sfx('tap');
   if (d.cat === 'ind' || d.cat === 'com') openRad(b);
-  else if (b.t === 'maison') openSheet('res', b);
+  else if (b.t === 'maison') { if (b.pend) collectAt(b); else if (b.lvl >= RES_MAX) openSheet('res', b); else openRad(b); }
   else if (b.t === 'mairie') { if (G.tax >= 1 && !UI.cur) { doTax(b); } openSheet('hall', b); }
   else if (b.t === 'entrepot') openSheet('storage', b);
   else if (b.t === 'marche') openSheet('market', b);
@@ -643,7 +675,7 @@ function collectAt(b) {
       if (g.sp) setTimeout(() => { fly(g.sp, x, y, 1, IT[g.sp].n + ' !'); toast('Objet rare trouvé : ' + IT[g.sp].n + ' !', g.sp); sfx('rare'); }, 450);
       afterChange(); return;
     }
-    openSheet('res', b); return;
+    openFor(b); return;
   }
   if (b.t === 'mairie') { doTax(b); afterChange(); return; }
   openFor(b);
@@ -719,10 +751,17 @@ const ACT = {
   fprod(id, el) {
     const b = P(), it = IT[id];
     if (it.lvl > G.lvl) { toast('Débloqué au niveau ' + it.lvl + '.', 'lock'); return; }
-    if (factoryAdd(b, id)) { sfx('pop'); if (UI.cur.rad) radFly(el, b); renderSheet(); } else { toast('Toutes les places sont prises.', 'clock'); sfx('err'); }
+    if (factoryAdd(b, id)) { sfx('pop'); UI.radSel = id; if (UI.cur.rad) radFly(el, b); renderSheet(); } else { toast('Toutes les places sont prises.', 'clock'); sfx('err'); }
   },
   radNav(dir) { const b = P(), d = BT[b.t], same = G.bld.filter(x => BT[x.t].cat === d.cat && !x.bt).sort((a, c) => a.id - c.id), i = same.indexOf(b); openRad(same[(i + (+dir) + same.length) % same.length]); },
-  radInfo() { const b = P(); openSheet(BT[b.t].cat === 'ind' ? 'factory' : 'shop', b); },
+  radInfo() { const b = P(), c = BT[b.t].cat; openSheet(c === 'ind' ? 'factory' : c === 'res' ? 'res' : 'shop', b); },
+  radBack() { const h = UI.radBack; if (h && G.bld.includes(h)) openRad(h); else closeSheet(); },
+  rneed(id) { // objet demandé par la maison : on va là où il se fabrique
+    const hb = P(), t = makerOf(id), mk = t && G.bld.filter(x => x.t === t && !x.bt)[0];
+    if (hb.req && has(id) >= hb.req[id]) { toast('Tu en as assez : ' + IT[id].n + ' !', id); return; }
+    if (mk) { UI.radHi = id; UI.radBack = hb; openRad(mk, 1); return; }
+    toast(!t ? IT[id].n + ' : achète-le au marché.' : BT[t].l > G.lvl ? `${IT[id].n} se fabrique à « ${BT[t].n} » (niveau ${BT[t].l}).` : `${IT[id].n} : construis d'abord « ${BT[t].n} ».`, id); sfx('err');
+  },
   fcol() { const b = P(); collectAt(b); },
   fslot() { const b = P(), c = factorySlotCost(b), gem = b.ns + 1 >= 5; confirmBox('Nouvelle place', `Produire une chose de plus en même temps pour ${gem ? mini('gem', c) : mini('coin', fmt(c))} ?`, 'Acheter', () => { if (factoryAddSlot(b)) { sfx('level'); afterChange(); } else { toast(gem ? 'Pas assez de gemmes.' : 'Pas assez de pièces.'); sfx('err'); } }); },
   fspeed(i) {
@@ -751,7 +790,9 @@ const ACT = {
     if (it.lvl > G.lvl) { toast('Débloqué au niveau ' + it.lvl + '.', 'lock'); return; }
     if (b.q.length >= b.nq) { toast('La file est pleine.', 'clock'); sfx('err'); return; }
     if (!hasAll(it.rec)) { const m = missing(it.rec); toast('Il manque : ' + Object.keys(m).map(k => IT[k].n + ' ×' + m[k]).join(', ')); sfx('err'); return; }
-    shopAdd(b, id); sfx('pop'); if (UI.cur.rad) radFly(el, b); renderSheet();
+    shopAdd(b, id); sfx('pop'); UI.radSel = id;
+    if (UI.cur.rad && el) { radFly(el, b); const [x, y] = elCenter(el); Object.keys(it.rec).forEach((k, i) => setTimeout(() => floatTx(x, y - 18 - i * 4, '−' + it.rec[k] + ' ' + IT[k].n, '#fca5a5'), i * 220)); }
+    renderSheet();
   },
   scol() { collectAt(P()); },
   sslot() { const b = P(), c = shopSlotCost(b); confirmBox('Place de plus', `Ajouter une place dans la file pour ${mini('gem', c)} ?`, 'Acheter', () => { if (shopAddSlot(b)) { sfx('level'); afterChange(); } else { toast('Pas assez de gemmes.', 'gem'); sfx('err'); } }); },
@@ -938,25 +979,35 @@ function setLabels(on) {
    À gauche : ce qu'on peut fabriquer (on touche pour lancer). À droite : les places de
    production, avec le temps qui reste. En haut : le nom, et ‹ › pour passer au suivant. */
 function radOff() { const r = $('#rad'); if (r) r.classList.add('hide'); document.body.classList.remove('radOn'); }
-function openRad(b) {
+function openRad(b, keep) {
   const d = BT[b.t];
+  if (!keep) { UI.radHi = null; UI.radBack = null; }
+  UI.radSel = UI.radHi || null;
   $('#sheet').classList.remove('on'); UI.sell = null;
-  UI.openT = performance.now(); UI.cur = { k: d.cat === 'ind' ? 'factory' : 'shop', p: b, rad: 1 }; RD.sel = b;
+  UI.openT = performance.now(); UI.cur = { k: d.cat === 'ind' ? 'factory' : d.cat === 'res' ? 'res' : 'shop', p: b, rad: 1 }; RD.sel = b;
   document.body.classList.add('radOn'); const r = $('#rad'); r.classList.remove('hide'); r.classList.add('in'); clearTimeout(UI.radT); UI.radT = setTimeout(() => r.classList.remove('in'), 600);
   RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: b.x + d.w / 2, ty: b.y + d.d / 2 + .3, tz: clamp(RD.cam.z, 1.3, 2), t0: performance.now(), d: 450 };
   renderRad(true);
 }
 const radItems = b => { const ind = BT[b.t].cat === 'ind', all = ind ? RAW.map(r => r[0]) : GOODS.filter(g => g[2] === b.t).map(g => g[0]), open = all.filter(id => IT[id].lvl <= G.lvl), next = all.find(id => IT[id].lvl > G.lvl); return next ? open.concat([next]) : open; };
 function renderRad() {
-  const b = UI.cur.p, d = BT[b.t], ind = d.cat === 'ind', items = radItems(b), SP = 64, SY = ind ? 64 : 76;
+  const b = UI.cur.p, d = BT[b.t], r = d.cat === 'res' ? radHouse(b) : radMaker(b), SP = 64;
+  const same = G.bld.filter(x => BT[x.t].cat === d.cat && !x.bt), nav = same.length > 1 && !UI.radBack;
+  const back = UI.radBack ? `<button class="rnav bk" data-a="radBack" aria-label="Retour à la maison">${ic('home')}</button>` : '';
+  $('#rad').innerHTML = `${r.warn ? `<div class="rad-warn">${ic('sad')}${esc(r.warn)}</div>` : ''}<div class="rad-top" style="--cc:${catOf(b).c}">${back}${nav ? `<button class="rnav" data-a="radNav" data-p="-1" aria-label="Précédent">‹</button>` : ''}<div class="t">${catDot(b.t)}<span>${r.title}<small>${r.sub}</small></span></div>${r.act || ''}<button class="rnav i" data-a="radInfo" aria-label="Détails">i</button>${nav ? `<button class="rnav" data-a="radNav" data-p="1" aria-label="Suivant">›</button>` : ''}<button class="rnav x" data-a="close" aria-label="Fermer">✕</button></div>
+  ${radInfoHTML(b)}<div id="radC" data-sy="${r.sy}" data-cl="${r.cl}" data-cr="${r.cr}">${r.h}</div>`;
+  if (UI.radSel) { const e = $(`#radC .ri[data-p="${UI.radSel}"]`); if (e) e.classList.add('sel'); }
+  tickTimers(); radPos();
+}
+const radXY = (i, n, side, SY) => { const col = Math.floor(i / 3), inCol = Math.min(3, n - col * 3), row = i % 3; return [side * (100 + col * 64), (row - (inCol - 1) / 2) * SY]; };
+function radMaker(b) { // usine ou magasin
+  const d = BT[b.t], ind = d.cat === 'ind', items = radItems(b), SY = ind ? 64 : 76;
   const busy = ind ? b.sl.filter(x => x).length : b.q.length, tot = ind ? b.ns : b.nq;
   let h = '';
   // à gauche : les objets à fabriquer (colonnes de 3)
-  const cols = Math.ceil(items.length / 3);
   items.forEach((id, i) => {
-    const it = IT[id], lock = it.lvl > G.lvl, col = Math.floor(i / 3), inCol = Math.min(3, items.length - col * 3), row = i % 3;
-    const x = -(100 + col * SP), y = (row - (inCol - 1) / 2) * SY, miss = !ind && !lock && !hasAll(it.rec);
-    h += `<button class="ri${lock ? ' lock' : ''}${miss ? ' miss' : ''}" data-a="${ind ? 'fprod' : 'sq'}" data-p="${id}" style="left:${x}px;top:${y}px">${ic(id)}<b>${lock ? 'Niv. ' + it.lvl : fmtT(dur(it.t))}</b>${!ind && !lock ? `<span class="rr">${Object.keys(it.rec).map(k => `<i class="${has(k) >= it.rec[k] ? '' : 'no'}">${ic(k)}${it.rec[k]}</i>`).join('')}</span>` : ''}${lock ? `<em>${ic('lock')}</em>` : ''}</button>`;
+    const it = IT[id], lock = it.lvl > G.lvl, [x, y] = radXY(i, items.length, -1, SY), miss = !ind && !lock && !hasAll(it.rec);
+    h += `<button class="ri${lock ? ' lock' : ''}${miss ? ' miss' : ''}${UI.radHi === id ? ' hi' : ''}" data-a="${ind ? 'fprod' : 'sq'}" data-p="${id}" style="left:${x}px;top:${y}px">${ic(id)}<b>${lock ? 'Niv. ' + it.lvl : fmtT(dur(it.t))}</b>${!ind && !lock ? `<span class="rr">${Object.keys(it.rec).map(k => `<i class="${has(k) >= it.rec[k] ? '' : 'no'}">${ic(k)}${it.rec[k]}</i>`).join('')}</span>` : ''}${lock ? `<em>${ic('lock')}</em>` : ''}</button>`;
   });
   // à droite : les places de production
   const sl = [];
@@ -969,23 +1020,62 @@ function renderRad() {
     if (shopSlotCost(b)) sl.push({ k: 'add', c: shopSlotCost(b), gem: 1 });
   }
   sl.forEach((q, i) => {
-    const col = Math.floor(i / 3), inCol = Math.min(3, sl.length - col * 3), row = i % 3, x = 100 + col * SP, y = (row - (inCol - 1) / 2) * SY, st = `left:${x}px;top:${y}px`;
+    const [x, y] = radXY(i, sl.length, 1, SY), st = `left:${x}px;top:${y}px`;
     if (q.k === 'empty') h += `<div class="rs empty" style="${st}"><b>Libre</b></div>`;
     else if (q.k === 'ready') h += `<button class="rs ready" data-a="${ind ? 'fcol' : 'scol'}" style="${st}">${ic(q.it)}<b>Prêt !</b></button>`;
     else if (q.k === 'busy') h += `<button class="rs busy" data-a="${ind ? 'fspeed' : 'sspeed'}" data-p="${q.i == null ? '' : q.i}" data-s="${q.s}" data-e2="${q.e}" style="${st}">${ic(q.it)}<b data-end="${q.e}"></b></button>`;
     else if (q.k === 'wait') h += `<div class="rs wait" style="${st}">${ic(q.it)}<b>Ensuite</b></div>`;
     else h += `<button class="rs add" data-a="${ind ? 'fslot' : 'sslot'}" style="${st}">${ic('plus')}<b>${q.gem ? mini('gem', q.c) : mini('coin', fmt(q.c))}</b></button>`;
   });
-  const same = G.bld.filter(x => BT[x.t].cat === d.cat && !x.bt);
-  $('#rad').innerHTML = `<div class="rad-top" style="--cc:${catOf(b).c}">${same.length > 1 ? `<button class="rnav" data-a="radNav" data-p="-1" aria-label="Précédent">‹</button>` : ''}<div class="t">${catDot(b.t)}<span>${esc(d.n)}<small>${busy ? busy + '/' + tot + (ind ? ' en production' : ' dans la file') : 'Touche un objet pour le fabriquer'}</small></span></div><button class="rnav i" data-a="radInfo" aria-label="Détails">i</button>${same.length > 1 ? `<button class="rnav" data-a="radNav" data-p="1" aria-label="Suivant">›</button>` : ''}<button class="rnav x" data-a="close" aria-label="Fermer">✕</button></div>
-  <div id="radC" data-sy="${SY}">${h}</div>`;
-  tickTimers(); radPos();
+  const sub = UI.radHi && UI.radBack ? 'Fabrique : ' + esc(IT[UI.radHi].n) : busy ? busy + '/' + tot + (ind ? ' en production' : ' dans la file') : 'Touche un objet pour le fabriquer';
+  return { h, title: esc(d.n), sub, sy: SY, cl: Math.ceil(items.length / 3) * 64 + 76, cr: Math.ceil(sl.length / 3) * 64 + 76 };
 }
+function radHouse(b) { // maison : ce qu'elle demande à gauche, la récompense à droite
+  const pop = (b.st && b.st.pop) || 0, title = b.lvl ? 'Maison · niv. ' + b.lvl : 'Maison';
+  let h = '', sub = fmt(pop) + ' habitants', act = '', warn = '', n = 0;
+  if (b.up) {
+    h += `<div class="rs busy" data-s="${b.up.e - dur(5)}" data-e2="${b.up.e}" style="left:100px;top:0">${ic('build')}<b data-end="${b.up.e}"></b></div>`;
+    sub = b.lvl ? 'Travaux en cours…' : 'Construction en cours…';
+  } else if (b.pend) {
+    h += `<button class="rs ready" data-a="rcol" style="left:100px;top:0">${ic('coin')}<b>Récolter</b></button>`; sub = 'Les travaux sont finis !';
+  } else if (b.lvl >= RES_MAX) sub = 'Niveau maximum, bravo !';
+  else {
+    if (!b.req) { b.req = genReq(b.lvl + 1); save(); }
+    const ks = Object.keys(b.req), bl = resBlockers(b), m = missing(b.req), nm = Object.keys(m).length, to = b.lvl + 1; n = ks.length;
+    ks.forEach((id, i) => {
+      const [x, y] = radXY(i, ks.length, -1, 64), ok = has(id) >= b.req[id];
+      h += `<button class="ri need${ok ? ' ok' : ' no'}" data-a="rneed" data-p="${id}" style="left:${x}px;top:${y}px">${ic(id)}<b>${has(id)}/${b.req[id]}</b>${ok ? `<em>${ic('check')}</em>` : ''}</button>`;
+    });
+    let val = 0; for (const k in b.req) val += IT[k].v * b.req[k];
+    h += `<div class="rw" style="left:66px;top:0"><small>Niveau ${to}</small>${mini('pop', '+' + fmt(RES_POP[to] - RES_POP[b.lvl]))}${mini('coin', fmt(Math.round(val * 1.25 + RES_POP[to] * 2)))}${mini('xp', Math.round(val / 5 + to * 6))}</div>`;
+    if (bl.length) { warn = bl[0].t; act = `<button class="rbig off" disabled>${ic('up')}Améliorer</button>`; }
+    else if (nm) { sub = `Il manque ${nm} objet${nm > 1 ? 's' : ''} · touche-les`; act = `<button class="rbig bl" data-a="rupg">${mini('gem', gemsForMissing(m))}Compléter</button>`; }
+    else { sub = 'Tout est prêt !'; act = `<button class="rbig gr" data-a="rup">${ic('up')}Améliorer</button>`; }
+  }
+  return { h, title, sub, act, warn, sy: 64, cl: Math.ceil(n / 3) * 64 + 76, cr: 190 };
+}
+// la fiche en haut : l'objet touché, ce qu'il consomme (et ce que tu as), le temps
+function radInfoHTML(b) {
+  const id = UI.radSel, d = BT[b.t];
+  if (!id || !IT[id]) return `<div class="rinfo"><div class="hd">${ic('info')}<div class="nm">${d.cat === 'res' ? 'Objets demandés' : 'Fabriquer'}<small>${d.cat === 'res' ? 'Touche un objet : je te montre où le fabriquer.' : 'Touche un objet : tu vois ce qu\'il consomme, puis il se lance.'}</small></div></div></div>`;
+  const it = IT[id], lock = it.lvl > G.lvl, ig = (k, n) => `<span class="ig${has(k) >= n ? '' : ' no'}">${ic(k)}${n} ${esc(IT[k].n)}<small>tu as ${has(k)}</small></span>`;
+  let use;
+  if (d.cat === 'res') { const t = makerOf(id), n = (b.req || {})[id] || 0; use = `La maison en demande :${ig(id, n)}${t ? `<span>Se fabrique à : <b>${esc(BT[t].n)}</b></span>` : ''}`; }
+  else if (lock) use = `<span>Débloqué au niveau <b>${it.lvl}</b></span>`;
+  else if (!it.rec || !Object.keys(it.rec).length) use = '<span>Ne consomme rien : c\'est gratuit.</span>';
+  else use = '<span>Consomme :</span>' + Object.keys(it.rec).map(k => ig(k, it.rec[k])).join('');
+  return `<div class="rinfo"><div class="hd">${ic(id)}<div class="nm">${esc(it.n)}<small>${lock ? 'Bloqué' : '⏱ ' + fmtT(dur(it.t)) + ' · en stock : ' + has(id)}</small></div></div><div class="use">${use}</div></div>`;
+}
+document.addEventListener('pointerdown', e => { // toucher un objet affiche tout de suite sa fiche
+  const el = e.target.closest && e.target.closest('#rad .ri'); if (!el || !UI.cur || !UI.cur.rad) return;
+  UI.radSel = el.dataset.p; const old = $('#rad .rinfo'); if (old) old.outerHTML = radInfoHTML(UI.cur.p);
+  document.querySelectorAll('#radC .ri.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
+}, true);
+const makerOf = id => RAW.some(r => r[0] === id) ? 'usine' : (GOODS.find(g => g[0] === id) || [])[2];
 function radPos() {
   const c = $('#radC'); if (!c || !UI.cur || !UI.cur.rad) return;
   const b = UI.cur.p, d = BT[b.t]; let [x, y] = toScreen(b.x + d.w / 2, b.y + d.d / 2, Math.min(bHeight(b), 3) * .4);
-  const L = c.querySelectorAll('.ri').length, R = c.querySelectorAll('.rs').length, cl = Math.ceil(L / 3) * 64 + 76, cr = Math.ceil(R / 3) * 64 + 76;
-  const sy = +c.dataset.sy || 64; x = clamp(x, cl, RD.W - cr); y = clamp(y, sy + 96, Math.max(sy + 96, RD.H - sy - 112));
+  const cl = (+c.dataset.cl || 140) + 220, cr = +c.dataset.cr || 140, sy = +c.dataset.sy || 64; // 220 : la fiche à gauche x = clamp(x, Math.min(cl, RD.W - cr), RD.W - cr); y = clamp(y, sy + 96, Math.max(sy + 96, RD.H - sy - 112));
   c.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
   const t = now(); c.querySelectorAll('.rs.busy').forEach(e => { const s = +e.dataset.s, f = +e.dataset.e2; e.style.setProperty('--p', clamp((t - s) / Math.max(1, f - s), 0, 1) * 100 + '%'); });
 }

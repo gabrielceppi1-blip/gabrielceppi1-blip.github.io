@@ -19,12 +19,53 @@ function boxD(x, z) { const qx = Math.abs(x - N / 2) - N / 2, qz = Math.abs(z - 
 /* la côte : la mer est à l'est, avec une baie */
 function shoreX(z) { return 58 + 3.5 * Math.sin(z * .05 + .6) + 2 * Math.sin(z * .14 + 2.1) + Math.max(0, -30 - z) * .45 + Math.max(0, z - 110) * .35; }
 const isHW = (x, y) => y === 23 && x < 16 && x >= -1; // l'autoroute qui entre par l'ouest
+/* ---------- tracé de l'autoroute : s = 0 au bord de la carte (x = 0), s grandit vers l'ouest ---------- */
+const HW = (() => {
+  const C = [[8, 23.5], [0, 23.5], [-10, 23.5], [-22, 24.6], [-40, 30], [-62, 38.5], [-88, 42.5], [-115, 37], [-145, 26.5], [-180, 19], [-225, 17.5], [-285, 23], [-360, 29], [-460, 25], [-570, 21], [-720, 21], [-800, 21]];
+  const fx = [], fz = [];
+  for (let i = 1; i < C.length - 2; i++) {
+    const p0 = C[i - 1], p1 = C[i], p2 = C[i + 1], p3 = C[i + 2], n = Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / .1);
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t, f = (a, b, c, d) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3);
+      fx.push(f(p0[0], p1[0], p2[0], p3[0])); fz.push(f(p0[1], p1[1], p2[1], p3[1]));
+    }
+  }
+  fx.push(C[C.length - 2][0]); fz.push(C[C.length - 2][1]);
+  const DS = .25, X = [], Z = [];
+  let acc = 0, want = 0;
+  for (let i = 1; i < fx.length; i++) {
+    const l = Math.hypot(fx[i] - fx[i - 1], fz[i] - fz[i - 1]);
+    while (want <= acc + l) { const u = (want - acc) / l; X.push(fx[i - 1] + (fx[i] - fx[i - 1]) * u); Z.push(fz[i - 1] + (fz[i] - fz[i - 1]) * u); want += DS; }
+    acc += l;
+  }
+  const n = X.length, TX = new Float32Array(n), TZ = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const a = Math.max(0, i - 2), b = Math.min(n - 1, i + 2), dx = X[b] - X[a], dz = Z[b] - Z[a], l = Math.hypot(dx, dz) || 1; TX[i] = dx / l; TZ[i] = dz / l; }
+  // pour la vallée : z du tracé et facteur de pente, tous les 0,5 en x
+  const NT = 1441, ZC = new Float32Array(NT), CF = new Float32Array(NT);
+  for (let k = 0, j = 0; k < NT; k++) { const x = -k * .5; while (j < n - 2 && X[j + 1] > x) j++; const u = clamp((X[j] - x) / ((X[j] - X[j + 1]) || 1), 0, 1); ZC[k] = Z[j] + (Z[j + 1] - Z[j]) * u; CF[k] = Math.abs(TX[j]); }
+  return { X: Float32Array.from(X), Z: Float32Array.from(Z), TX, TZ, n, DS, len: (n - 1) * DS, ZC, CF };
+})();
+const HW_FAR = 330, HW_TAPER = 10;
+/* point du tracé : out = [x, z, tx, tz] (t = sens vers l'extérieur) */
+function hwAt(s, out) {
+  if (s <= 0) { out[0] = -s; out[1] = 23.5; out[2] = -1; out[3] = 0; return out; }
+  const f = Math.min(s / HW.DS, HW.n - 1.001), i = f | 0, u = f - i;
+  out[0] = HW.X[i] + (HW.X[i + 1] - HW.X[i]) * u; out[1] = HW.Z[i] + (HW.Z[i + 1] - HW.Z[i]) * u;
+  const tx = HW.TX[i] + (HW.TX[i + 1] - HW.TX[i]) * u, tz = HW.TZ[i] + (HW.TZ[i + 1] - HW.TZ[i]) * u, l = Math.hypot(tx, tz) || 1;
+  out[2] = tx / l; out[3] = tz / l; return out;
+}
+function hwDist(x, z) {
+  if (x > 0) return 1e9;
+  const f = Math.min(-x * 2, 1439.999), k = f | 0, u = f - k;
+  return Math.abs(z - (HW.ZC[k] + (HW.ZC[k + 1] - HW.ZC[k]) * u)) * (HW.CF[k] + (HW.CF[k + 1] - HW.CF[k]) * u);
+}
+const hwFloor = x => 1.6 + Math.max(0, -x - 6) * .04;
 function worldH(x, z) {
   const d = boxD(x, z), s = x - shoreX(z);
   let up = sstep(8, 60, d) * (1.2 + 17 * Math.pow(fbm(x * .016, z * .016, 3), 1.7));
   up += sstep(70, 190, d) * ridge(x * .009, z * .009, 17) * 34;
   up += sstep(170, 380, d) * ridge(x * .0052, z * .0052, 9) * 100;
-  if (x < 2) up *= sstep(2.2, 14 + Math.max(0, -x) * .05, Math.abs(z - 23.5)); // la vallée de l'autoroute
+  if (x < 1) { const fl = hwFloor(x); up *= sstep(fl, fl + 9 + Math.max(0, -x) * .05, hwDist(x, z)); } // la vallée de l'autoroute
   up *= sstep(2, -22, s);
   let h = -.03 + up;
   if (s > -4.5) h -= (s + 4.5) * .11 + Math.max(0, s) * .3;
@@ -94,7 +135,7 @@ function detailTex() {
   for (let z = -lim; z < N + lim; z += st) for (let x = -lim; x < N + lim; x += st) {
     const jx = x + (hash2(x * 10 | 0, z * 10 | 0, 41) - .5) * st * .9, jz = z + (hash2(x * 10 | 0, z * 10 | 0, 42) - .5) * st * .9, d = boxD(jx, jz);
     if (d < .8) continue;
-    if (jx < 2 && Math.abs(jz - 23.5) < 2.2) continue; // l'autoroute
+    if (hwDist(jx, jz) < hwFloor(jx) + .6) continue; // l'autoroute
     const h = worldH(jx, jz); if (h < .05 && d > 6 || h > 34) continue;
     const fa = forestAmt(jx, jz), keep = d > 36 ? Math.pow(36 / d, 2) : 1, hv = hash2(x * 10 | 0, z * 10 | 0, 43);
     if (hv > (fa * .95 + .02) * keep) continue;
@@ -130,7 +171,7 @@ TREES.rock = new THREE.InstancedMesh(ROCK_G, ROCK_M, 300); TREES.rock.setColorAt
   for (let z = -90; z < N + 90; z += 2.2) for (let x = -90; x < N + 90; x += 2.2) {
     const d = boxD(x, z), hv = hash2(x * 10 | 0, z * 10 | 0, 61); if (d < .8 || hv > .045) continue;
     const jx = x + hash2(x * 10 | 0, z * 10 | 0, 62) * 2, jz = z + hash2(x * 10 | 0, z * 10 | 0, 63) * 2;
-    if (jx < 2 && Math.abs(jz - 23.5) < 2.4) continue; const h = worldH(jx, jz); if (h < .02 && d > 6) continue;
+    if (hwDist(jx, jz) < hwFloor(jx) + 1) continue; const h = worldH(jx, jz); if (h < .02 && d > 6) continue;
     const n = 1 + (hash2(x * 10 | 0, z * 10 | 0, 64) * 3 | 0);
     for (let k = 0; k < n; k++) list.push([jx + (k ? (hash2(k, x * 10 | 0, 65) - .5) * 1.4 : 0), h - .05, jz + (k ? (hash2(k, z * 10 | 0, 66) - .5) * 1.4 : 0), (k ? .7 : 1.3) * (1 + sstep(10, 80, d) * 1.5), hash2(k, x * 7 + z | 0, 67)]);
   }
@@ -159,33 +200,93 @@ TREES.rock = new THREE.InstancedMesh(ROCK_G, ROCK_M, 300); TREES.rock.setColorAt
   Cyl(m, 0, 2.6, 0, .22, .22, .4, glowMat('#fff6c0', '#fff3a0'), 10); Cone(m, 0, 3, 0, .32, .4, lam('#2b3d5c'), 10);
   const g = m.group(); g.position.set(x, y - .1, z); scene.add(g);
 })();
-/* ---------- l'autoroute ---------- */
+/* ---------- l'autoroute : 2 x 2 voies, terre-plein central, glissières ---------- */
+const _hp = [0, 0, 0, 0];
+const hwSs = (s0, s1) => { const a = []; for (let s = s0; s < s1; s += s < 120 ? .4 : s < 320 ? 1 : 3) a.push(s); a.push(s1); return a; };
+function hwGB() { return { p: [], n: [], uv: [], ix: [] }; }
+// bande à plat entre qa(s) < qb(s) (q = décalage à droite du sens « sortie de ville »)
+function hwStrip(G, s0, s1, qa, qb, y, uS, uQ) {
+  const base = G.p.length / 3, S = hwSs(s0, s1);
+  for (const s of S) {
+    hwAt(s, _hp); const nx = -_hp[3], nz = _hp[2], a = qa(s), b = qb(s);
+    G.p.push(_hp[0] + nx * a, y, _hp[1] + nz * a, _hp[0] + nx * b, y, _hp[1] + nz * b); G.n.push(0, 1, 0, 0, 1, 0);
+    G.uv.push(s / uS, uQ ? a / uQ : 0, s / uS, uQ ? b / uQ : 1);
+  }
+  for (let i = 0; i < S.length - 1; i++) { const A = base + i * 2; G.ix.push(A, A + 1, A + 2, A + 1, A + 3, A + 2); }
+}
+// paroi verticale (glissière, séparateur)
+function hwWall(G, s0, s1, q, y0, y1) {
+  const base = G.p.length / 3, S = hwSs(s0, s1);
+  for (const s of S) { hwAt(s, _hp); const nx = -_hp[3], nz = _hp[2], a = q(s), x = _hp[0] + nx * a, z = _hp[1] + nz * a, h = typeof y1 === 'function' ? y1(s) : y1; G.p.push(x, y0, z, x, h, z); G.n.push(nx, 0, nz, nx, 0, nz); G.uv.push(s, 0, s, 1); }
+  for (let i = 0; i < S.length - 1; i++) { const A = base + i * 2; G.ix.push(A, A + 1, A + 2, A + 1, A + 3, A + 2); }
+}
+function hwMesh(G, mat) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(G.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(G.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(G.uv, 2)); g.setIndex(G.ix);
+  const m = new THREE.Mesh(g, mat); m.receiveShadow = true; scene.add(m); return m;
+}
+const hwAW = s => lerp(.33, .9, sstep(0, HW_TAPER, s)); // demi-largeur de chaussée
+const hwMH = s => .1 * sstep(1, HW_TAPER, s); // demi-largeur du terre-plein
 (function highway() {
-  const X0 = -WD.R, L = -X0, c = mkCanvas(128, 128), g = c.getContext('2d');
-  g.fillStyle = g.createPattern(patCanvas('asph'), 'repeat'); g.fillRect(0, 0, 128, 128);
-  g.fillStyle = '#bdb8ad'; g.fillRect(0, 0, 128, 12); g.fillRect(0, 116, 128, 12);
-  g.fillStyle = 'rgba(60,58,52,.6)'; g.fillRect(0, 12, 128, 2); g.fillRect(0, 114, 128, 2);
-  g.fillStyle = 'rgba(255,255,255,.9)'; g.fillRect(0, 19, 128, 3); g.fillRect(0, 106, 128, 3); g.fillRect(0, 62, 64, 4);
-  g.fillStyle = 'rgba(30,32,36,.18)'; g.fillRect(0, 36, 128, 6); g.fillRect(0, 86, 128, 6);
-  const t = ctex(c, true); t.repeat.set(L, 1);
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(L, 1).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: t }));
-  road.position.set(X0 / 2, 0, 23.5); road.receiveShadow = true; scene.add(road);
-  // glissières
-  const rail = lam('#c9ccd1');
-  for (const z of [23.03, 23.97]) { const m = new THREE.Mesh(new THREE.BoxGeometry(L - 8, .04, .02), rail); m.position.set((X0 - 8) / 2, .08, z); scene.add(m); }
-  const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(.02, .09, .02).translate(0, .045, 0), rail, 120); let np = 0;
-  for (let x = -8; x > -128 && np < 118; x -= 2) for (const z of [23.03, 23.97]) { _m4.compose(_v.set(x, 0, z), _q.identity(), _one); posts.setMatrixAt(np++, _m4); }
+  const END = HW.len - 2, FAR = 320, k = s => sstep(0, HW_TAPER, s);
+  // chaussée
+  const A = hwGB(); hwStrip(A, 0, END, s => -hwAW(s), hwAW, .004, 4, 4);
+  hwMesh(A, new THREE.MeshLambertMaterial({ map: ctex(patCanvas('asph'), true) }));
+  // accotements en gravier
+  const V = hwGB(); hwStrip(V, .5, END, s => hwAW(s), s => hwAW(s) + .14, .002, 4, 4); hwStrip(V, .5, END, s => -hwAW(s) - .14, s => -hwAW(s), .002, 4, 4);
+  hwMesh(V, lam('#8d8778'));
+  // terre-plein central + séparateur en béton
+  const Md = hwGB(); hwStrip(Md, 1, END, s => -hwMH(s), hwMH, .006, 4, 0);
+  hwStrip(Md, 3, FAR, () => -.022, () => .022, .075, 4, 0);
+  for (const sg of [-1, 1]) hwWall(Md, 3, FAR, () => sg * .022, .006, s => .006 + .069 * sstep(3, 5, s));
+  hwMesh(Md, new THREE.MeshLambertMaterial({ color: '#c9c4b8', side: THREE.DoubleSide }));
+  // marquages
+  const Ln = hwGB(), w = .016;
+  for (const sg of [-1, 1]) {
+    const qi = s => hwMH(s) + .05 * k(s), qo = s => hwAW(s) - .13 * k(s);
+    if (sg > 0) { hwStrip(Ln, 0, FAR, s => qi(s), s => qi(s) + w, .009, 4, 0); hwStrip(Ln, 0, FAR, s => qo(s) - w, s => qo(s), .009, 4, 0); }
+    else { hwStrip(Ln, 0, FAR, s => -qi(s) - w, s => -qi(s), .009, 4, 0); hwStrip(Ln, 0, FAR, s => -qo(s), s => -qo(s) + w, .009, 4, 0); }
+  }
+  hwMesh(Ln, lam('#eeeee8'));
+  const dc = mkCanvas(64, 4), dg = dc.getContext('2d'); dg.fillStyle = '#fff'; dg.fillRect(0, 0, 38, 4);
+  const dt = ctex(dc, true), Dl = hwGB();
+  hwStrip(Dl, HW_TAPER + 1, FAR, () => .455, () => .475, .009, 1.2, 0); hwStrip(Dl, HW_TAPER + 1, FAR, () => -.475, () => -.455, .009, 1.2, 0);
+  hwMesh(Dl, new THREE.MeshLambertMaterial({ color: '#eeeee8', map: dt, alphaTest: .5 }));
+  // glissières de sécurité
+  const Gr = hwGB(); for (const sg of [-1, 1]) hwWall(Gr, 4, FAR, s => sg * (hwAW(s) + .07), .045, .085);
+  hwMesh(Gr, new THREE.MeshLambertMaterial({ color: '#c3c8ce', side: THREE.DoubleSide }));
+  const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(.018, .085, .018).translate(0, .0425, 0), lam('#9aa0a8'), 300); let np = 0;
+  for (let s = 4; s < 230 && np < 298; s += 1.6) { hwAt(s, _hp); for (const sg of [-1, 1]) { const q = sg * (hwAW(s) + .07); _m4.compose(_v.set(_hp[0] - _hp[3] * q, 0, _hp[1] + _hp[2] * q), _q.identity(), _one); posts.setMatrixAt(np++, _m4); } }
   posts.count = np; scene.add(posts);
-  // lampadaires
-  const pole = new THREE.InstancedMesh(TREES.pole.geometry, TREES.pole.material, 60), head = new THREE.InstancedMesh(TREES.head.geometry, TREES.head.material, 60); let nl = 0;
-  for (let x = -2.5, s = 0; x > -150 && nl < 60; x -= 5, s ^= 1) { _m4.compose(_v.set(x, 0, s ? 23.93 : 23.07), _q.setFromEuler(_e.set(0, s ? Math.PI / 2 : -Math.PI / 2, 0)), _one); pole.setMatrixAt(nl, _m4); head.setMatrixAt(nl++, _m4); }
+  // grands lampadaires sur le terre-plein (deux crosses)
+  const pole = new THREE.InstancedMesh(TREES.pole.geometry, TREES.pole.material, 80), head = new THREE.InstancedMesh(TREES.head.geometry, TREES.head.material, 80); let nl = 0;
+  for (let s = 6; s < 220 && nl < 78; s += 7) {
+    hwAt(s, _hp); const nx = -_hp[3], nz = _hp[2];
+    for (const sg of [-1, 1]) { _m4.compose(_v.set(_hp[0], .07, _hp[1]), _q.setFromEuler(_e.set(0, Math.atan2(-nz * sg, nx * sg), 0)), _s3.set(1.7, 1.7, 1.7)); pole.setMatrixAt(nl, _m4); head.setMatrixAt(nl++, _m4); }
+  }
   pole.count = head.count = nl; pole.castShadow = true; scene.add(pole, head);
+  // portique avec panneaux bleus
+  {
+    const s0 = 17; hwAt(s0, _hp); const nx = -_hp[3], nz = _hp[2], aw = hwAW(s0) + .12, m = new Mdl(), steel = lam('#8e959e');
+    for (const sg of [-1, 1]) Cyl(m, sg * aw, 0, 0, .028, .032, .98, steel, 8);
+    B(m, 0, .88, 0, aw * 2 + .1, .06, .06, steel);
+    const mk = (q, face) => {
+      const c = mkCanvas(512, 200), t = ctex(c), back = lam('#1e4796');
+      B(m, q, .52, 0, .78, .32, .04, back);
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(.76, .3), new THREE.MeshLambertMaterial({ map: t })); pl.position.set(q, .67, face * .022); if (face < 0) pl.rotation.y = Math.PI;
+      return { c, t, pl };
+    };
+    const pin = mk(-.48, -1), pout = mk(.48, 1), g = m.group(); g.add(pin.pl, pout.pl);
+    g.position.set(_hp[0], 0, _hp[1]); g.rotation.y = Math.atan2(-nz, nx); scene.add(g);
+    WD.gantry = [pin, pout];
+  }
   // panneau d'entrée de ville
   const sc = mkCanvas(512, 160), st = ctex(sc), m = new Mdl();
   Cyl(m, -.62, 0, -.03, .025, .025, .88, lam('#5a5f66'), 6); Cyl(m, .62, 0, -.03, .025, .025, .88, lam('#5a5f66'), 6);
   B(m, 0, .4, -.012, 1.5, .48, .03, lam('#e8e8e8'));
   const board = new THREE.Mesh(new THREE.PlaneGeometry(1.44, .44), new THREE.MeshLambertMaterial({ map: st })); board.position.set(0, .64, .006);
-  const sg = m.group(); sg.add(board); sg.position.set(-4.2, 0, 24.75); scene.add(sg);
+  const board2 = board.clone(); board2.position.z = -.034; board2.rotation.y = Math.PI;
+  hwAt(4.2, _hp); const sg = m.group(); sg.add(board, board2); sg.position.set(_hp[0], 0, _hp[1] + 1.32); scene.add(sg);
   WD.sign = { c: sc, t: st };
 })();
 function drawSign() {
@@ -193,24 +294,62 @@ function drawSign() {
   const c = WD.sign.c, g = c.getContext('2d');
   g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 160); g.strokeStyle = '#c8352e'; g.lineWidth = 12; g.strokeRect(10, 10, 492, 140);
   g.fillStyle = '#2b3d5c'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '700 30px Nunito, sans-serif'; g.fillText('Bienvenue à', 256, 48);
-  let fs = 60; g.font = `700 ${fs}px Fredoka, sans-serif`; while (g.measureText(nm).width > 460 && fs > 24) { fs -= 4; g.font = `700 ${fs}px Fredoka, sans-serif`; }
+  g.font = '700 30px Inter, sans-serif'; g.fillText('Bienvenue à', 256, 48);
+  let fs = 60; g.font = `700 ${fs}px Inter, sans-serif`; while (g.measureText(nm).width > 460 && fs > 24) { fs -= 4; g.font = `700 ${fs}px Inter, sans-serif`; }
   g.fillStyle = '#c8352e'; g.fillText(nm, 256, 106); WD.sign.t.needsUpdate = true;
+  if (!WD.gantry) return;
+  const pan = (p, top, big) => {
+    const q = p.c.getContext('2d'); q.fillStyle = '#1f4fa8'; q.fillRect(0, 0, 512, 200); q.strokeStyle = '#fff'; q.lineWidth = 8; q.strokeRect(12, 12, 488, 176);
+    q.fillStyle = '#fff'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '600 34px Inter, sans-serif'; q.fillText(top, 256, 62);
+    let f = 64; q.font = `700 ${f}px Inter, sans-serif`; while (q.measureText(big).width > 440 && f > 26) { f -= 4; q.font = `700 ${f}px Inter, sans-serif`; }
+    q.fillText(big, 256, 132); p.t.needsUpdate = true;
+  };
+  pan(WD.gantry[0], 'Centre-ville', nm); pan(WD.gantry[1], 'Toutes directions', 'Autres villes');
 }
-/* ---------- voitures de l'autoroute (elles entrent et sortent de la ville) ---------- */
-const HWK = ['berline', 'berline', 'citadine', 'citadine', 'suv', 'suv', 'utilitaire', 'camion', 'bus', 'taxi'];
-function hwCar(c, start) {
-  c.kind = pick(HWK); c.col = new THREE.Color(pick(BODY_COL[c.kind] || COLS.voiture)); c.v = (c.kind === 'bus' || c.kind === 'camion' ? 2.1 : 2.7) * (.85 + R() * .3);
-  if (start) c.x = -230 + R() * (230 + WD.end); else c.x = c.dir > 0 ? -235 - R() * 15 : WD.end;
-  return c;
+/* ---------- voitures de l'autoroute : elles arrivent de loin et entrent en ville, ou en sortent ---------- */
+const HWK = ['berline', 'berline', 'berline', 'citadine', 'citadine', 'suv', 'suv', 'utilitaire', 'camion', 'camion', 'taxi'];
+const HWC = { acc: 0, init: false, id: 0 };
+function hwGate() {
+  if (WD.endVer !== W.ver) { WD.endVer = W.ver; let e = 16; for (let x = 15; x >= 0; x--) { if (W.blocks[blockOf(x, 23)]) e = x; else break; } WD.end = e; }
+  return WD.end;
+}
+function hwLaneQ(lane, s) { return s <= 0 ? .17 : lane ? lerp(.17, .61, sstep(2, HW_TAPER + 1, s)) : lerp(.17, .31, sstep(0, HW_TAPER, s)); }
+function hwRate() { return clamp(.22 + (TR.want || 0) * .006, .22, .65); }
+function hwNew(dir, s, kind) {
+  kind = kind || pick(HWK);
+  const big = kind === 'bus' || kind === 'camion', lane = big || R() < .7 ? 1 : 0;
+  return { s, dir, lane, q: hwLaneQ(lane, s), dq: 0, v: 0, vm: (big ? 2.1 : 2.75) * (.9 + R() * .2), vc: (big ? 1.05 : 1.35) * (.85 + R() * .3), kind, col: new THREE.Color(pick(BODY_COL[kind] || COLS.voiture)), L: TR.M[kind].L, lc: R() * 2, id: HWC.id++ };
 }
 function stepHW(dt) {
-  if (WD.endVer !== W.ver) { WD.endVer = W.ver; let e = 16; for (let x = 15; x >= 0; x--) { if (W.blocks[blockOf(x, 23)]) e = x; else break; } WD.end = e; }
-  if (!WD.cars.length) for (let i = 0; i < 18; i++) WD.cars.push(hwCar({ dir: i % 2 ? 1 : -1 }, true));
-  for (const c of WD.cars) {
-    c.x += c.dir * c.v * dt;
-    if (c.dir > 0 && c.x > WD.end - .1 || c.dir < 0 && c.x < -240) hwCar(c);
-    for (const o of WD.cars) if (o !== c && o.dir === c.dir && (o.x - c.x) * c.dir > 0 && (o.x - c.x) * c.dir < .75) { c.x -= c.dir * c.v * dt * .9; break; } // garde ses distances
-  }
   drawSign();
+  if (TR.ver < 0) return;
+  const g = -hwGate(), lam2 = hwRate();
+  if (!HWC.init) { HWC.init = true; for (const dir of [1, -1]) for (let s = 8 + R() * 4; s < HW_FAR; s += 2.75 / lam2 * (.4 + R() * 1.2)) { const c = hwNew(dir, s); c.v = c.vm; WD.cars.push(c); } }
+  if (TRIP.dst.length) HWC.acc += dt * lam2;
+  if (HWC.acc >= 1) { HWC.acc -= 1; const c = hwNew(-1, HW_FAR); if (!WD.cars.some(o => o.dir < 0 && Math.abs(o.q - c.q) < .2 && Math.abs(o.s - c.s) < 2)) { c.v = c.vm; WD.cars.push(c); } }
+  const cars = WD.cars;
+  for (const c of cars) {
+    let gap = 99, lv = 0;
+    for (const o of cars) {
+      if (o === c || o.dir !== c.dir || Math.abs(o.q - c.q) > .2) continue;
+      const d = (o.s - c.s) * c.dir; if (d < 0 || d > 8 || (d === 0 && o.id > c.id)) continue;
+      const gg = d - (o.L + c.L) / 2; if (gg < gap) { gap = gg; lv = o.v; }
+    }
+    const lim = c.s < 0 ? c.vc : c.s < 14 ? lerp(c.vc, c.vm, c.s / 14) : c.vm;
+    let vt = Math.min(lim, Math.max(0, (gap - .12) * 2.2)); if (gap < 1.2) vt = Math.max(0, Math.min(vt, lv + gap - .3));
+    c.v += (vt - c.v) * Math.min(1, dt * (vt < c.v ? 5 : 1.3));
+    c.s += c.dir * c.v * dt;
+    // dépassements : on double à gauche, puis on se rabat à droite
+    c.lc -= dt;
+    if (c.lc <= 0 && c.s > 14 && c.s < HW_FAR - 8) {
+      c.lc = .5; const ot = 1 - c.lane, qo = hwLaneQ(ot, c.s); let ah = 99, bh = 99;
+      for (const o of cars) { if (o === c || o.dir !== c.dir || (o.lane !== ot && Math.abs(o.q - qo) > .2)) continue; const d = (o.s - c.s) * c.dir; if (d >= 0) ah = Math.min(ah, d); else bh = Math.min(bh, -d); }
+      if (c.lane === 1 && gap < 2.4 && lv < c.vm - .25 && ah > 1.8 && ah > gap + .8 && bh > 1.4 && c.kind !== 'camion') { c.lane = 0; c.lc = 3; }
+      else if (c.lane === 0 && ah > 3.5 && bh > 1.5) { c.lane = 1; c.lc = 3; }
+    }
+    const qt = hwLaneQ(c.lane, c.s), q0 = c.q; c.q += (qt - c.q) * Math.min(1, dt * 1.6); c.dq = dt > 0 ? (c.q - q0) / dt : 0;
+    if (c.dir < 0 && c.s <= g) { if (cityIn(c)) c.dead = 1; else { c.s = g; c.v = 0; } }
+    else if (c.dir > 0 && c.s >= HW_FAR) c.dead = 1;
+  }
+  if (cars.some(c => c.dead)) WD.cars = cars.filter(c => !c.dead);
 }

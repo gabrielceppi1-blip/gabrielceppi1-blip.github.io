@@ -10,7 +10,7 @@ assert '</script' not in three.lower()
 # les polices sont mises dans le fichier : le jeu garde son look même sans internet
 import base64, re
 fonts = ''
-for fam, f, w in [('Fredoka', 'fredoka', '300 700'), ('Nunito', 'nunito', '200 1000')]:
+for fam, f, w in [('Fredoka', 'fredoka', '300 700'), ('Nunito', 'nunito', '200 1000'), ('Inter', 'inter', '100 900')]:
     b64 = base64.b64encode((here / 'vendor' / 'fonts' / f'{f}.woff2').read_bytes()).decode()
     fonts += f"@font-face{{font-family:'{fam}';font-style:normal;font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b64}) format('woff2')}}\n"
 html = (src / 'index.src.html').read_text(encoding='utf8')
