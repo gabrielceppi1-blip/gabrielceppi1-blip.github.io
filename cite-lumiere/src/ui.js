@@ -38,6 +38,7 @@ function fly(id, x, y, n, label) {
     $('#fly').appendChild(t); t.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,-50px)', opacity: 0 }], { duration: 1200 }).onfinish = () => t.remove();
   }
 }
+const flyAt = (got, b) => { const [x, y] = b ? bScreen(b) : center(); flyGot(got, x, y); };
 function flyGot(got, x, y) { got.forEach(([id, n], i) => setTimeout(() => fly(id, x, y, Math.min(n, 5), '+' + fmt(n)), i * 160)); }
 const center = () => [RD.W / 2, RD.H / 2];
 function elCenter(el) { if (!el) return center(); const r = el.getBoundingClientRect(); return [r.left - RD.ox + r.width / 2, r.top - RD.oy + r.height / 2]; }
@@ -74,11 +75,12 @@ function updHUD() {
   badge('#bGift', giftReady()); $('#bGift').classList.toggle('glow', giftReady());
   badge('#bDaily', dailyCount());
   badge('#bStore', chestReady());
+  badge('#bEvt', G.wkPrev || passReady() ? '!' : 0);
   badge('#bStock', storageUsed() >= storageCap() ? '!' : 0);
 }
 function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.ok).length + (G.daily.m.every(m => m.ok) && !G.daily.chest ? 1 : 0) : 0; }
 function buildBars() {
-  $('#bGift').innerHTML = ic('gift'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe'); $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
+  $('#bGift').innerHTML = ic('gift'); $('#bEvt').innerHTML = ic('trophy'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe') + '<span>Villes</span>'; $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
   $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
   $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
@@ -140,7 +142,63 @@ function needGrid(rec, mult) {
 }
 function recMini(rec) { let s = '<div class="rec">'; for (const k in rec) s += `<span class="mini${has(k) < rec[k] ? ' no' : ''}">${ic(k)}${rec[k]}</span>`; return s + '</div>'; }
 
+const rewMini = r => (r.c ? mini('coin', fmt(r.c)) : '') + (r.g ? mini('gem', r.g) : '') + (r.x ? mini('xp', r.x) : '') + (r.sp ? mini('cadenas', '×' + r.sp) : '');
+const TASK_IC = { raw: 'pierre', good: 'planche', up: 'up', tax: 'coin', sell: 'sell', order: 'ship', build: 'build', road: 'road', repair: 'repair', fly: 'plane' };
 const VIEWS = {
+  /* ----- bâtiment abîmé ----- */
+  repair(b) {
+    if (!b.dmg) return null;
+    const D = DIS[b.dmg.k], ok = hasAll(b.dmg.need), g = repairGems(b);
+    let s = `<div class="warn">${ic(D.ic)}${esc(BT[b.t].n)} ${D.v}. Il ne sert plus à rien tant qu'il n'est pas réparé.</div>`;
+    s += '<div class="sec">Pour réparer</div>' + needGrid(b.dmg.need);
+    s += `<div class="sec">Récompense</div><div class="rewrow">${rewMini(b.dmg.r)}</div>`;
+    s += `<div class="btns"><button class="btn gr" data-a="repair" ${ok ? '' : 'disabled'}>${ic('repair')}Réparer</button><button class="btn bl" data-a="repairG">${mini('gem', g)}Tout de suite</button></div>`;
+    if (b.dmg.k === 'feu') s += '<p class="note">Astuce : une caserne de pompiers proche éteint les incendies avant qu\'ils fassent des dégâts.</p>';
+    return { t: 'À réparer<small>' + D.n + '</small>', b: s };
+  },
+  /* ----- défi de la semaine et pass du maire ----- */
+  events() {
+    wkCheck(); const p = passCheck(), tab = UI.evTab || 'wk';
+    const tabs = tabBtn('evTab', 'wk', tab === 'wk', 'trophy', 'Défi de la semaine', '#f5a300') + tabBtn('evTab', 'pass', tab === 'pass', 'crown', 'Pass du maire', '#9b5cf0');
+    let s = '';
+    if (tab === 'wk') {
+      const rows = wkBoard(), rk = rows.findIndex(r => r.me) + 1;
+      if (G.wkPrev) s += `<div class="row gold">${ic('trophy')}<div class="tx">Semaine dernière : ${G.wkPrev.rank}${G.wkPrev.rank === 1 ? 'er' : 'e'} !<small>${G.wkPrev.pts} points · ${rewMini(G.wkPrev.r)}</small></div><button class="btn sm gr" data-a="wkPrev">Récupérer</button></div>`;
+      s += `<div class="wkhead">${ic('trophy')}<div class="tx"><b>${G.wk.pts} points</b><small>Tu es ${rk}${rk === 1 ? 'er' : 'e'} sur ${rows.length} · fin dans <b data-end="${G.wk.s + WEEK}"></b></small></div></div>`;
+      s += '<div class="sec">Tâches (3 étoiles chacune)</div>';
+      WK_TASKS.forEach(t => {
+        const lock = t.l && t.l > G.lvl, tier = G.wk.tier[t.k] || 0, done = tier >= WK_TIERS, tg = wkTarget(t, Math.min(tier, WK_TIERS - 1)), pr = done ? tg : Math.min(tg, G.wk.prog[t.k] || 0);
+        s += `<div class="row${lock ? ' lock' : ''}">${ic(TASK_IC[t.k] || 'star')}<div class="tx">${esc(t.t)}<small>${lock ? 'Arrive au niveau ' + t.l : done ? 'Terminé, bravo !' : `${pr}/${tg} · +${wkPts(t, tier)} points`}</small><div class="bar" style="margin-top:5px"><i style="width:${pr / tg * 100}%"></i></div></div><span class="stars">${'★'.repeat(tier)}<i>${'★'.repeat(WK_TIERS - tier)}</i></span></div>`;
+      });
+      s += '<div class="sec">Classement de la semaine</div><div class="board">' + rows.map((r, i) => `<div class="br${r.me ? ' me' : ''}${i < 3 ? ' podium' : ''}"><b>${i + 1}</b><span>${esc(r.n)}</span><em>${r.p}</em></div>`).join('') + '</div>';
+      s += `<p class="note">Fin de semaine : 1er ${mini('gem', 40)} · 2e ${mini('gem', 25)} · 3e ${mini('gem', 15)} · 4e-5e ${mini('gem', 8)} · les autres ${mini('gem', 3)} (et des pièces).</p>`;
+    } else {
+      const l = passLvl(), into = l >= PASS_N ? PASS_STEP : p.pts - l * PASS_STEP;
+      s += `<div class="wkhead pass">${ic('crown')}<div class="tx"><b>Palier ${l} / ${PASS_N}</b><small>${p.pts} points · gagne des points avec le défi, les missions, les réparations et l'avion cargo</small><div class="bar" style="margin-top:6px"><i style="width:${into / PASS_STEP * 100}%"></i></div></div></div>`;
+      if (!p.gold) s += `<div class="row gold">${ic('crown')}<div class="tx">Pass en or<small>Débloque la 2e ligne de récompenses : 100 gemmes au palier 25 !</small></div><button class="btn sm or" data-a="pGold">${mini('gem', PASS_GOLD)}</button></div>`;
+      const cell = (i, gold) => {
+        const arr = gold ? p.o : p.f, got = arr.includes(i), can = i <= l && !got && (!gold || p.gold), r = passRew(i, gold);
+        return `<button class="pc${gold ? ' g' : ''}${got ? ' got' : ''}${can ? ' can' : ''}" data-a="pClaim" data-p="${i}${gold ? 'g' : ''}" ${can ? '' : 'disabled'}>${rewMini(r)}${got ? ic('check') : gold && !p.gold ? ic('lock') : ''}</button>`;
+      };
+      s += '<div class="pass"><div class="pl lbl"><div class="pn"></div><div class="pt">Gratuit</div><div class="pt g">Or</div></div>';
+      for (let i = 1; i <= PASS_N; i++) s += `<div class="pl${i <= l ? ' ok' : ''}"><div class="pn">${i}</div>${cell(i, false)}${cell(i, true)}</div>`;
+      s += '</div>';
+      const e = new Date(); e.setMonth(e.getMonth() + 1, 1); e.setHours(0, 0, 0, 0);
+      s += `<p class="note" style="text-align:center">Nouvelle saison dans <b data-end="${e.getTime()}"></b></p>`;
+    }
+    return { t: 'Défis<small>Chaque semaine et chaque mois</small>', tabs, b: s, tall: 1 };
+  },
+  /* ----- aéroport ----- */
+  airport(b) {
+    const a = airState(); let s = '';
+    if (a.back > now()) s += `<div class="row">${ic('plane')}<div class="tx">L'avion cargo est en vol…<small>Retour dans <b data-end="${a.back}" data-done="un instant"></b></small></div></div>`;
+    else {
+      s += '<p class="note">Remplis les 6 caisses avec tes objets, puis fais décoller l\'avion.</p><div class="crates">' + a.crates.map((c, i) => `<button class="crate${c.ok ? ' ok' : has(c.it) >= c.n ? ' can' : ''}" data-a="airFill" data-p="${i}" ${c.ok || has(c.it) < c.n ? 'disabled' : ''}>${ic(c.it)}<b>${c.ok ? '✓' : has(c.it) + '/' + c.n}</b><small>${esc(IT[c.it].n)}</small></button>`).join('') + '</div>';
+      s += `<div class="sec">Récompense du vol</div><div class="rewrow">${rewMini({ c: a.c, x: a.x, g: a.g, sp: a.sp })}</div>`;
+      s += `<div class="btns"><button class="btn gr" data-a="airGo" ${a.crates.every(c => c.ok) ? '' : 'disabled'}>${ic('plane')}Décoller !</button></div>`;
+    }
+    return { t: 'Aéroport<small>Avion cargo</small>', b: s, tall: 1 };
+  },
   /* ----- usine ----- */
   factory(b) {
     let s = '<div class="slots">';
@@ -381,7 +439,7 @@ const VIEWS = {
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
-    <p class="note">Cité Lumière · GLM STUDIO · version 3.0</p>`;
+    <p class="note">Cité Lumière · GLM STUDIO · version 3.1</p>`;
     return { t: 'Réglages', b: s, tall: 1 };
   },
   /* ----- infos ville ----- */
@@ -509,6 +567,7 @@ function openFor(b) {
   const d = BT[b.t];
   if (W.visit) { toast(d.n + (b.lvl ? ' · niveau ' + b.lvl : '')); return; }
   RD.pops.set(b.id, performance.now());
+  if (b.dmg) { if (isDmg(b)) { sfx('tap'); openSheet('repair', b); } else toast(b.dmg.k === 'feu' ? 'Au feu ! Il brûle encore…' : 'Ça souffle fort…', DIS[b.dmg.k].ic); return; }
   if (b.bt) { toast('Construction en cours…', 'build'); return; }
   sfx('tap');
   if (d.cat === 'ind') openSheet('factory', b);
@@ -518,6 +577,7 @@ function openFor(b) {
   else if (b.t === 'entrepot') openSheet('storage', b);
   else if (b.t === 'marche') openSheet('market', b);
   else if (b.t === 'gare') openSheet('orders', b);
+  else if (b.t === 'aeroport') openSheet('airport', b);
   else if (b.t === 'panneau') openWorld();
   else openSheet('info', b);
 }
@@ -547,7 +607,7 @@ function collectAt(b) {
   if (b.t === 'mairie') { doTax(b); afterChange(); return; }
   openFor(b);
 }
-on('bubble', b => { if (W.visit) return; collectAt(b); });
+on('bubble', b => { if (W.visit) return; if (b.dmg || b.t === 'aeroport') openFor(b); else collectAt(b); });
 on('tapB', b => openFor(b));
 on('land', k => openSheet('land', k));
 on('tapTree', ({ x, y }) => { const r = cutTree(x, y); if (r) { sfx('pop'); const [sx, sy] = toScreen(x + .5, y + .5, .5); fly('xp', sx, sy, 1, '+1'); if (typeof r === 'string') { fly(r, sx, sy, 1); toast('Objet rare trouvé : ' + IT[r].n + ' !', r); } afterChange(); } });
@@ -555,6 +615,18 @@ on('treecut', ({ x, y, sp }) => { if (typeof sp === 'string') toast('Objet rare 
 on('tapNone', () => { if (UI.cur) closeSheet(); });
 on('sold', l => { toast(`Vendu : ${IT[l.it].n} ×${l.n} !`, 'coin'); sfx('coin'); afterChange(); });
 on('daily', m => { toast('Mission du jour réussie !', 'list'); sfx('rare'); });
+on('disaster', e => {
+  if (e.saved) { toast('Les pompiers ont éteint un incendie à temps !', 'feu'); sfx('siren'); const [x, y] = bScreen(e.saved); fly('xp', x, y, 2); afterChange(); return; }
+  const D = DIS[e.k], f = e.list[0];
+  toast(D.n + ' ! ' + (e.list.length > 1 ? e.list.length + ' bâtiments touchés' : f ? shortName(f) + ' est touché' : ''), D.ic);
+  sfx(e.k === 'feu' ? 'siren' : e.k === 'tornade' ? 'wind' : 'thunder'); vib(120);
+  if (f && !UI.cur && RD.mode.k === 'view') { const d = BT[f.t]; RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: f.x + d.w / 2, ty: f.y + d.d / 2, tz: Math.max(RD.cam.z, .9), t0: performance.now(), d: 900 }; }
+  startDisaster(e); afterChange();
+});
+on('wkTask', e => { toast(`Défi : ${e.t.t} ${'★'.repeat(e.tier)} · +${e.p} points`, 'trophy'); sfx('rare'); });
+on('passUp', n => { toast(`Pass du maire : palier ${n} atteint !`, 'crown'); sfx('level'); });
+on('takeoff', () => { startTakeoff(); });
+on('airBack', () => { toast('L\'avion cargo est revenu à l\'aéroport !', 'plane'); afterChange(); });
 on('done', b => { RD.pops.set(b.id, performance.now()); sfx('done'); if (UI.cur && UI.cur.p === b) renderSheet(); });
 on('sfx', n => sfx(n));
 function afterChange() { hudSig = ''; updHUD(); if (UI.cur) renderSheet(); }
@@ -698,6 +770,14 @@ const ACT = {
   giftTake(_, el) { const got = claimGift(false); closeModal(); if (got) { const [x, y] = center(); flyGot(got, x, y); sfx('rare'); vib(40); afterChange(); } },
   giftAd() { watchAd().then(ok => { if (!ok) return; const got = claimGift(true); closeModal(); if (got) { const [x, y] = center(); flyGot(got, x, y); sfx('rare'); afterChange(); } }); },
   daily() { openSheet('daily'); },
+  events() { openSheet('events'); }, evTab(k) { UI.evTab = k; renderSheet(true); },
+  wkPrev() { const got = wkClaimPrev(); if (got) { sfx('rare'); flyAt(got); afterChange(); renderSheet(); } },
+  pClaim(v) { const gold = String(v).endsWith('g'), i = parseInt(v, 10), got = passClaim(i, gold); if (got) { sfx('coin'); flyAt(got); afterChange(); renderSheet(); } },
+  pGold() { if (passCheck().gold) return; if (G.gems < PASS_GOLD) { toast('Il te faut ' + PASS_GOLD + ' gemmes.', 'gem'); sfx('err'); return; } confirmBox('Pass en or', `Débloquer les récompenses en or de ce mois pour ${mini('gem', PASS_GOLD)} ?`, 'Oui !', () => { if (passBuyGold()) { sfx('level'); screenConfetti(); afterChange(); renderSheet(); } }, 'or'); },
+  repair() { const b = P(); const got = repairB(b); if (got) { sfx('fix'); closeSheet(); flyAt(got, b); afterChange(); toast('Réparé ! Comme neuf.', 'repair'); } else { toast('Il manque des objets.'); sfx('err'); } },
+  repairG() { const b = P(), g = repairGems(b); if (G.gems < g) { toast('Pas assez de gemmes.', 'gem'); sfx('err'); return; } const got = repairB(b, true); if (got) { sfx('fix'); closeSheet(); flyAt(got, b); afterChange(); toast('Réparé ! Comme neuf.', 'repair'); } },
+  airFill(v) { if (airFill(+v)) { sfx('pop'); afterChange(); renderSheet(); } },
+  airGo() { const got = airGo(); if (got) { closeSheet(); flyAt(got, G.bld.find(x => x.t === 'aeroport')); afterChange(); toast('Décollage ! Récompenses reçues.', 'plane'); } },
   dClaim(i, el) { const got = claimDaily(G.daily.m[+i]); if (got) { const [x, y] = elCenter(el); flyGot(got, x, y); sfx('rare'); afterChange(); } },
   dChest(_, el) { const got = claimDailyChest(); if (got) { modal(`<div class="burst">${ic('gift')}</div><h2>Coffre ouvert !</h2>${rewHTML(got)}<div class="btns"><button class="btn gr" data-a="mClose">Génial !</button></div>`); sfx('level'); vib(50); afterChange(); } },
   // boutique

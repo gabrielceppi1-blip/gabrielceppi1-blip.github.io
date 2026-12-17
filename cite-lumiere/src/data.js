@@ -88,7 +88,8 @@ const BT = {
   ecole: { n: 'École', cat: 'cult', b: 5, r: 8, tx: 4, w: 2, d: 2, c: 7000, l: 7, inc: 1.3, desc: 'Les familles adorent. Les maisons proches sont plus belles et ta ville gagne plus d\'impôts.' },
   cinema: { n: 'Cinéma', cat: 'cult', b: 7, r: 8, tx: 5, w: 2, d: 2, c: 18000, l: 10, inc: 1.3, desc: 'Sorties du soir garanties. Plus de beauté autour et plus d\'impôts.' },
   musee: { n: 'Musée', cat: 'cult', b: 10, r: 9, tx: 7, w: 3, d: 2, c: 35000, l: 12, inc: 1.3, desc: 'Les touristes arrivent. Beaucoup de beauté autour et plus d\'impôts.' },
-  stade: { n: 'Stade', cat: 'cult', b: 14, r: 11, tx: 10, w: 3, d: 3, c: 70000, l: 15, inc: 1.35, desc: 'Le grand match ! Énorme bonus de beauté et d\'impôts.' }
+  stade: { n: 'Stade', cat: 'cult', b: 14, r: 11, tx: 10, w: 3, d: 3, c: 70000, l: 15, inc: 1.35, desc: 'Le grand match ! Énorme bonus de beauté et d\'impôts.' },
+  aeroport: { n: 'Aéroport', cat: 'spe', w: 4, d: 3, c: 40000, l: 12, max: 1, desc: 'Remplis l\'avion cargo : grosses récompenses à chaque décollage.' }
 };
 const SHOPS = Object.keys(BT).filter(k => BT[k].cat === 'com');
 const CATS = [

@@ -202,7 +202,7 @@ const CATI = {
   util: { n: 'Service public', c: '#9b5cf0', ic: 'elec' }, svc: { n: 'Sécurité et santé', c: '#ff3b30', ic: 'feu' }, parc: { n: 'Parc et loisirs', c: '#14b8a0', ic: 'land' },
   cult: { n: 'Loisirs et culture', c: '#ff4fa3', ic: 'music' }, spe: { n: 'Bâtiment spécial', c: '#f5a300', ic: 'star' }
 };
-const SHORT = { maison: 'Maison', mairie: 'Mairie', entrepot: 'Entrepôt', panneau: 'Autres villes', usine: 'Usine', marche: 'Marché', gare: 'Port', centrale: 'Centrale', chateau: 'Château d\'eau', dechets: 'Déchetterie', solaire: 'Solaire', epuration: 'Usine des eaux', tri: 'Tri', pompiers: 'Pompiers', police: 'Police', clinique: 'Clinique', meubles: 'Meubles', mode: 'Mode', electronique: 'Électronique', granderoue: 'Grande roue', tour: 'Tour Lumière', grandparc: 'Grand parc', banc: 'Banc', bosquet: 'Bosquet', jardin: 'Jardin', kiosque: 'Kiosque', statue: 'Statue', fontaine: 'Fontaine', ecole: 'École', cinema: 'Cinéma', musee: 'Musée', stade: 'Stade' };
+const SHORT = { maison: 'Maison', mairie: 'Mairie', entrepot: 'Entrepôt', panneau: 'Autres villes', usine: 'Usine', marche: 'Marché', gare: 'Port', centrale: 'Centrale', chateau: 'Château d\'eau', dechets: 'Déchetterie', solaire: 'Solaire', epuration: 'Usine des eaux', tri: 'Tri', pompiers: 'Pompiers', police: 'Police', clinique: 'Clinique', meubles: 'Meubles', mode: 'Mode', electronique: 'Électronique', granderoue: 'Grande roue', tour: 'Tour Lumière', grandparc: 'Grand parc', banc: 'Banc', bosquet: 'Bosquet', jardin: 'Jardin', kiosque: 'Kiosque', statue: 'Statue', fontaine: 'Fontaine', ecole: 'École', cinema: 'Cinéma', musee: 'Musée', stade: 'Stade', aeroport: 'Aéroport' };
 const shortName = b => SHORT[b.t] || BT[b.t].n;
 const catOf = b => CATI[BT[b.t].cat] || CATI.spe;
 const FRAME = {};
@@ -510,6 +510,55 @@ function stepSkyLife(dt) {
   }
   BIRDS.m.geometry.attributes.position.needsUpdate = true;
 }
+/* ---------- coups durs : tempête (pluie, éclairs), tornade ---------- */
+const DZ = { storm: null, torn: null };
+(function tornado() {
+  const g = new THREE.Group(), mat = new THREE.MeshLambertMaterial({ color: '#8f8a84', transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide });
+  for (let i = 0; i < 7; i++) { const r0 = .35 + i * .32, m = new THREE.Mesh(new THREE.CylinderGeometry(r0 + .3, r0, .9, 14, 1, true), mat); m.position.y = .45 + i * .85; m.userData.k = i; g.add(m); }
+  g.visible = false; scene.add(g); DZ.tg = g;
+})();
+function startDisaster(e) {
+  if (e.k === 'tempete') DZ.storm = { t0: performance.now(), dur: 9000, next: 600 };
+  if (e.k === 'tornade' && e.path) { DZ.torn = { t0: performance.now(), dur: e.dur || 12000, p: e.path }; DZ.tg.visible = true; }
+  const wx = document.getElementById('wx'); if (wx) wx.className = e.k === 'tempete' ? 'rain' : e.k === 'tornade' ? 'dark' : '';
+}
+function stepDisaster(dt) {
+  const t = performance.now(), wx = document.getElementById('wx');
+  if (DZ.storm) {
+    const k = (t - DZ.storm.t0) / DZ.storm.dur;
+    if (k >= 1) { DZ.storm = null; if (wx && !DZ.torn) wx.className = ''; }
+    else if (t - DZ.storm.t0 > DZ.storm.next) { DZ.storm.next += 1400 + R() * 1800; const fl = document.getElementById('flash'); if (fl) { fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); } sfx('thunder'); }
+  }
+  if (DZ.torn) {
+    const T = DZ.torn, k = (t - T.t0) / T.dur;
+    if (k >= 1) { DZ.torn = null; DZ.tg.visible = false; if (wx && !DZ.storm) wx.className = ''; return; }
+    const x = lerp(T.p[0], T.p[2], k), z = lerp(T.p[1], T.p[3], k), fade = Math.min(1, k * 8, (1 - k) * 8);
+    DZ.tg.position.set(x + Math.sin(t * .003) * .3, 0, z + Math.cos(t * .0027) * .3); DZ.tg.scale.setScalar(.4 + .6 * fade);
+    DZ.tg.children.forEach(m => { m.rotation.y += dt * (6 - m.userData.k * .4); m.position.x = Math.sin(t * .002 + m.userData.k * .7) * .12 * m.userData.k; });
+    for (let i = 0; i < 3; i++) if (R() < dt * 25 && PT3.list.length < PCAP - 60) { const a = R() * 6.28, r = .4 + R() * .8; PT3.list.push({ x: x + Math.cos(a) * r, y: .1 + R() * .6, z: z + Math.sin(a) * r, k: 'dust', t: 0, life: 1.2, vx: -Math.sin(a) * 1.5, vy: .6 + R(), vz: Math.cos(a) * 1.5, s: .5, s1: 1.2, c: [.55, .5, .44] }); }
+  }
+}
+/* ---------- décollage de l'avion cargo ---------- */
+const TKO = { g: null };
+function startTakeoff() {
+  const e = [...BG.values()].find(q => q.b && q.b.t === 'aeroport'); if (!e) return;
+  let src = null; e.g.traverse(o => { if (o.userData && o.userData.airPlane) src = o; }); if (!src) return;
+  TKO.g = src.clone(true); TKO.g.visible = true; TKO.g.userData = {}; TKO.ap = e.g; TKO.t0 = performance.now(); scene.add(TKO.g); sfx('plane');
+}
+const _tv = new THREE.Vector3();
+function stepTakeoff() {
+  if (!TKO.g) return;
+  const s = (performance.now() - TKO.t0) / 1000, ap = TKO.ap;
+  if (s > 11 || !ap.parent) { scene.remove(TKO.g); TKO.g = null; return; }
+  // roule jusqu'à la piste, accélère, puis monte
+  let x, y = .03, z, pitch = 0, yaw = 0;
+  if (s < 1.5) { const k = s / 1.5; x = .2 - k * 1.8; z = .2 + k * .75; yaw = -2.75; }
+  else if (s < 2.5) { x = -1.6; z = .95; yaw = -2.75 * (2.5 - s); }
+  else { const u = s - 2.5; x = -1.6 + u * u * .55; z = .95; if (x > .4) { y = .03 + (x - .4) * .35; pitch = .3; } }
+  _tv.set(x, y, z); ap.localToWorld(_tv); TKO.g.position.copy(_tv);
+  TKO.g.rotation.set(0, ap.rotation.y + yaw, pitch);
+  TKO.g.scale.setScalar(1 + Math.max(0, y - .5) * .08);
+}
 /* plage : parasols et serviettes sur le sable */
 (function beach() {
   const r = rng(77), spots = [], L = N;
@@ -616,7 +665,9 @@ function underHud(x, y, r) { for (const q of HUDR) if (x + r > q.left && x - r <
 function bubbleOf(b) {
   if (W.visit) return null;
   const d = BT[b.t];
+  if (b.dmg && !W.visit) return isDmg(b) ? { ic: 'repair', k: 'dmg' } : { ic: DIS[b.dmg.k].ic, k: 'dmg' };
   if (b.bt || b.up) return null;
+  if (b.t === 'aeroport' && !W.visit) { const a = G.air; if (a && !a.back && a.crates.some(c => !c.ok && has(c.it) >= c.n)) return { ic: 'plane', k: 'col' }; }
   if (d.cat === 'ind') { const r = factoryReady(b); if (r.length) return { ic: r[0].it, n: r.length, k: 'col' }; }
   if (d.cat === 'com' && b.dn.length) return { ic: b.dn[0], n: b.dn.length, k: 'col' };
   if (b.t === 'maison') {
@@ -655,7 +706,7 @@ function drawOverlay() {
   for (const { b, bb, sx, sy, r } of list) {
     c.save(); c.translate(sx, sy);
     c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 6; c.shadowOffsetY = 2;
-    c.fillStyle = bb.k === 'warn' ? '#ff4d4d' : bb.k === 'info' ? '#2f86e8' : '#ffffff';
+    c.fillStyle = bb.k === 'warn' ? '#ff4d4d' : bb.k === 'dmg' ? '#ff8a1f' : bb.k === 'info' ? '#2f86e8' : '#ffffff';
     c.beginPath(); c.arc(0, 0, r, 0, 7); c.moveTo(-6, r - 2); c.lineTo(0, r + 8); c.lineTo(6, r - 2); c.fill();
     c.shadowColor = 'transparent'; c.lineWidth = 2; c.strokeStyle = bb.k === 'col' ? '#2f86e8' : 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(0, 0, r - 1, 0, 7); c.stroke();
     const im = IMG[bb.ic]; if (im && im.complete) c.drawImage(im, -r * .72, -r * .72, r * 1.44, r * 1.44);
@@ -737,7 +788,7 @@ function frame(t) {
   else if (++syncN % 15 === 0) syncBuildings();
   const n = Math.round(nightness() * 20) / 20; if (n !== RD.night) { RD.night = n; applyNight(n); }
   syncOverlay();
-  stepTraffic(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt);
+  stepTraffic(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
   const now2 = performance.now();
   for (const [id, e] of BG) {
     const g = e.g, pop = RD.pops.get(id);
@@ -745,8 +796,13 @@ function frame(t) {
     const ri = RD.rise.get(id);
     if (ri) { const k = (now2 - ri) / 750; if (k >= 1) { RD.rise.delete(id); g.scale.set(1, 1, 1); } else { const q = k - 1, ey = 1 + 2.3 * q * q * q + 1.3 * q * q; g.scale.set(1, Math.max(.04, ey), 1); } RD.dirty = true; }
     const b = e.b;
-    if (g.userData.moving) g.traverse(o => { const u = o.userData; if (!u) return; if (u.spin) o.rotation.z += u.spin * dt; else if (u.jib) o.rotation.y = Math.sin(RD.t * .32 + id * 1.7) * 1.3 + id; else if (u.grow && b) o.scale.y = .1 + .9 * siteProg(b); });
+    if (g.userData.moving) g.traverse(o => { const u = o.userData; if (!u) return; if (u.spin) o.rotation.z += u.spin * dt; else if (u.jib) o.rotation.y = Math.sin(RD.t * .32 + id * 1.7) * 1.3 + id; else if (u.grow && b) o.scale.y = .1 + .9 * siteProg(b); else if (u.airPlane) o.visible = W.visit || !((G.air && G.air.back > now()) || TKO.g); });
     if (!b) continue;
+    if (b.dmg && !W.visit) {
+      const d2 = BT[b.t], burning = b.dmg.k === 'feu' && b.dmg.t > now(), h2 = burning ? Math.min(g.userData.h, 3.5) : .3;
+      if (burning) for (let i = 0; i < 3; i++) if (R() < dt * 14) PT3.list.length < PCAP - 60 && PT3.list.push({ x: b.x + .2 + R() * (d2.w - .4), y: h2 * (.3 + R() * .7), z: b.y + .2 + R() * (d2.d - .4), k: 'fire', t: 0, life: .6 + R() * .5, vx: (R() - .5) * .1, vy: .8 + R() * .6, vz: (R() - .5) * .1, s: .55, s1: .12, c: [1, .4 + R() * .4, .08] });
+      if ((burning || b.dmg.k === 'feu') && R() < dt * (burning ? 5 : 1.2)) PT3.list.length < PCAP - 60 && PT3.list.push({ x: b.x + d2.w / 2 + (R() - .5), y: h2 + .2, z: b.y + d2.d / 2 + (R() - .5), k: 'smoke', t: 0, life: 4, vx: .12, vy: .45, vz: -.05, s: .6, s1: 2.2, c: [.16, .15, .15] });
+    }
     if ((b.bt || b.up) && R() < dt * 1.5) fx(b.x + R() * BT[b.t].w, .1, b.y + R() * BT[b.t].d, 'dust');
     if (g.userData.smoke && g.userData.smoke.length && R() < dt * 2.2 && !b.bt && !b.up) {
       const active = b.t !== 'usine' || (b.sl && b.sl.some(s2 => s2 && s2.e > now()));

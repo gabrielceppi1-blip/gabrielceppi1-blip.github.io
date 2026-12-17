@@ -40,3 +40,12 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 3.0 et 3.1
+- Jeu en horizontal (l'appli Android reste en largeur).
+- Ciel, nuages, mer animée, couchers de soleil, vue au ras des rues.
+- Grues, chantiers qui montent, confettis, avion à banderole, oiseaux, plage.
+- Onglet « Loisirs » : école, cinéma, musée, stade (beauté et impôts en plus).
+- Coups durs dès le niveau 8 : incendie (les pompiers protègent), tempête, tornade. On répare avec des objets ou des gemmes.
+- Défi de la semaine (tâches à 3 étoiles, classement, récompenses le lundi).
+- Pass du maire : 25 paliers par mois, ligne gratuite et ligne en or (120 gemmes).
+- Aéroport (niveau 12) : remplis les 6 caisses de l'avion cargo.

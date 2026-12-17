@@ -284,6 +284,31 @@ function mSite(m, w, d, hf) {
   for (let i = 0; i < 3; i++) B(m, w / 2 - .3 - i * .15, .02, d / 2 - .25, .12, .06, .12, lam(i % 2 ? '#b5543a' : '#c9a36a'));
 }
 
+/* ruines après un coup dur : murs noircis ou cassés, gravats, ruban de sécurité */
+function mRuin(m, w, d, k, sz, r) {
+  B(m, 0, 0, 0, w - .04, .025, d - .04, M.conc2(), patMat('dirt'));
+  const burnt = k === 'feu', wl = lam(burnt ? '#3d3836' : '#b9b2a6'), wl2 = lam(burnt ? '#2a2624' : '#9d968a'), rub = lam(burnt ? '#4a4542' : '#a59e92');
+  const W2 = w * .62, D2 = d * .62, h = .25 + sz * .28;
+  B(m, -W2 / 2 + .04, .02, 0, .08, h, D2, wl, wl2); B(m, 0, .02, -D2 / 2 + .04, W2, h * .8, .08, wl, wl2);
+  B(m, W2 / 2 - .04, .02, -D2 / 4, .08, h * .45, D2 / 2, wl, wl2); B(m, -W2 / 4, .02, D2 / 2 - .04, W2 / 2, h * .35, .08, wl, wl2);
+  for (let i = 0; i < 9; i++) Sph(m, (r() - .5) * W2, .03, (r() - .5) * D2, .08 + r() * .1, rub, 1.3, .55, 1.1, 0);
+  for (let i = 0; i < 3; i++) m.put(new THREE.BoxGeometry(W2 * .7, .04, .05), M.wood(), (r() - .5) * W2 * .5, .1 + r() * .1, (r() - .5) * D2 * .5, r() * 3, 0, (r() - .5) * .8);
+  if (!burnt) m.put(new THREE.PlaneGeometry(W2 * .5, D2 * .4), lam('#2f6db3', { side: THREE.DoubleSide }), W2 * .1, .09, D2 * .1, .3, -Math.PI / 2 + .25);
+  const bar = texMat('bar', stripeTex('#ffffff', '#d8352e'));
+  B(m, 0, .02, d / 2 - .08, w - .2, .05, .015, bar); B(m, 0, .02, -d / 2 + .08, w - .2, .05, .015, bar); B(m, w / 2 - .08, .02, 0, .015, .05, d - .2, bar); B(m, -w / 2 + .08, .02, 0, .015, .05, d - .2, bar);
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) Cone(m, x * (w / 2 - .1), .02, z * (d / 2 - .1), .045, .13, lam('#ff7a1f'), 8);
+  m.h = Math.max(m.h, h + .1);
+}
+/* avion (vers +x) : utilisé à l'aéroport */
+function mPlane(m, s, col) {
+  const wh = lam('#f4f6fa'), cc = lam(col || '#2f86e8'), gl = lam('#2b3d5c');
+  m.put(new THREE.CylinderGeometry(.16 * s, .1 * s, 2 * s, 10), wh, 0, .2 * s, 0, 0, 0, Math.PI / 2);
+  Sph(m, s, .2 * s, 0, .16 * s, wh, 1.3, 1, 1); Sph(m, .82 * s, .28 * s, 0, .1 * s, gl, 1.2, .6, 1.1);
+  B(m, .1 * s, .14 * s, 0, .45 * s, .04 * s, 2.6 * s, cc); B(m, -.92 * s, .25 * s, 0, .3 * s, .5 * s, .04 * s, cc); B(m, -.92 * s, .23 * s, 0, .26 * s, .03 * s, .8 * s, cc);
+  for (const z of [-.55, .55]) m.put(new THREE.CylinderGeometry(.07 * s, .07 * s, .3 * s, 10), M.dark(), .15 * s, .08 * s, z * s, 0, 0, Math.PI / 2);
+  for (const [x, z] of [[.75, 0], [0, -.25], [0, .25]]) Cyl(m, x * s, 0, z * s, .015 * s, .015 * s, .1 * s, M.dark(), 5);
+}
+
 /* ================= Autres bâtiments ================= */
 const MOD = {
   mairie(m) {
@@ -462,6 +487,22 @@ const MOD = {
     m.moving.push(wheel); m.h = Math.max(m.h, cy + R);
     tree3(m, -1.2, 1.1, 1); tree3(m, 1.2, -1.1, 1, 'clair');
   },
+  aeroport(m) {
+    B(m, 0, 0, 0, 3.96, .025, 2.96, M.conc2(), patMat('asph'));
+    B(m, 0, .026, .95, 3.9, .004, .6, lam('#3a3e45')); for (let i = 0; i < 9; i++) B(m, -1.7 + i * .42, .031, .95, .2, .002, .03, M.white());
+    for (const z of [.68, 1.22]) B(m, 0, .031, z, 3.8, .002, .015, lam('#f2b632'));
+    for (const x of [-1.85, 1.85]) for (let i = 0; i < 4; i++) B(m, x, .031, .78 + i * .11, .04, .002, .06, M.white());
+    const gl = facMat('vitrine'), wh = lam('#eef1f5');
+    B(m, -1.05, .02, -.8, 1.6, .5, 1.0, gl, wh); B(m, -1.05, .52, -.75, 1.75, .05, 1.15, wh);
+    sign(m, 'AÉROPORT', '#2f6db3', -1.05, .38, -.295, .8, 0);
+    B(m, .65, .02, -.85, .95, .42, .85, facMat('metal'), roofMat('tole'));
+    Cyl(m, 1.6, .02, -1.1, .08, .11, 1.25, lam('#e8e8ec'), 10); Cyl(m, 1.6, 1.27, -1.1, .22, .16, .2, M.glass(), 10); Cyl(m, 1.6, 1.47, -1.1, .24, .24, .04, M.dark(), 10);
+    Sph(m, 1.6, 1.55, -1.1, .04, glowMat('#ff3b30', '#ff5a4a'), 1, 1, 1, 0);
+    Cyl(m, 1.75, .02, .45, .01, .01, .35, M.metal(), 4); m.put(new THREE.ConeGeometry(.05, .2, 8).rotateZ(Math.PI / 2), lam('#ff7a1f'), 1.84, .35, .45);
+    for (let i = 0; i < 3; i++) parked(m, -1.6 + i * .3, .1, Math.PI / 2, ['#f2f2f2', '#2f6db3', '#c8352e'][i]);
+    const pm = new Mdl(); mPlane(pm, .55, '#e0403a'); const pg = pm.group(); pg.position.set(.2, .03, .2); pg.userData.airPlane = 1; m.moving.push(pg);
+    tree3(m, -1.85, 1.35, .8);
+  },
   ecole(m) {
     lot(m, 2, 2, 'pave'); const wl = facMat('enduit', '#f3d9a4');
     B(m, -.15, .02, -.35, 1.5, 2 * FH, .9, wl, M.conc()); Gable(m, -.15, .02 + 2 * FH, -.35, 1.5, .9, .32, roofMat('tuiles'), wl);
@@ -552,6 +593,7 @@ function mShop(m, o) {
 const TPL = new Map();
 function modelKey(b) {
   const d = BT[b.t];
+  if (b.dmg && b.dmg.t <= now()) return 'ruin' + d.w + 'x' + d.d + '|' + b.dmg.k + '|' + Math.min(3, Math.ceil((b.lvl || 2) / 3));
   if (b.bt || b.up) return 'site' + d.w + 'x' + d.d + '|' + (b.t === 'maison' ? b.lvl + 1 : 0);
   if (b.t === 'maison') return 'res' + b.lvl + '|' + (b.v % 16) + '|' + ((b.st && b.st.tier) || 0);
   if (d.cat === 'com' || d.cat === 'parc') return b.t + '|' + (b.v % 4);
@@ -562,7 +604,8 @@ function buildModel(b) {
   let tpl = TPL.get(key);
   if (!tpl) {
     const d = BT[b.t], m = new Mdl(), o = { t: b.t, lvl: b.lvl, v: b.v % 16, tier: (b.st && b.st.tier) || 0 };
-    if (b.bt || b.up) mSite(m, d.w, d.d, b.t === 'maison' ? RES_FLOORS[Math.min(RES_MAX, b.lvl + 1)] * FH : 1);
+    if (b.dmg && b.dmg.t <= now()) mRuin(m, d.w, d.d, b.dmg.k, Math.min(3, Math.ceil((b.lvl || 2) / 3)), rng(b.id * 13 + 5));
+    else if (b.bt || b.up) mSite(m, d.w, d.d, b.t === 'maison' ? RES_FLOORS[Math.min(RES_MAX, b.lvl + 1)] * FH : 1);
     else if (b.t === 'maison') mRes(m, o);
     else (MOD[b.t] || MOD.panneau)(m, o);
     tpl = m.group(); tpl.userData.key = key; TPL.set(key, tpl);

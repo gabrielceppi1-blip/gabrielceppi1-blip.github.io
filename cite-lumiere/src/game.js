@@ -318,12 +318,12 @@ function recalc() {
   G.bld.forEach(b => { let ok = b.t === 'mairie'; if (!ok) perim(b, (x, y) => { if (conn[idx(x, y)]) ok = true; }); b.st = b.st || {}; b.st.conn = ok; });
   // services publics
   const util = { elec: { s: 0, d: 0, on: G.lvl >= UTIL_LVL.elec }, eau: { s: 0, d: 0, on: G.lvl >= UTIL_LVL.eau }, dech: { s: 0, d: 0, on: G.lvl >= UTIL_LVL.dech } };
-  G.bld.forEach(b => { const d = BT[b.t]; if (d.cat === 'util' && b.st.conn && !b.bt) util[d.u].s += d.cap; });
+  G.bld.forEach(b => { const d = BT[b.t]; if (d.cat === 'util' && b.st.conn && !b.bt && !isDmg(b)) util[d.u].s += d.cap; });
   const homes = G.bld.filter(b => b.t === 'maison').sort((a, c) => a.id - c.id);
   const cx = b => b.x + BT[b.t].w / 2, cy = b => b.y + BT[b.t].d / 2;
-  const svcs = G.bld.filter(b => BT[b.t].cat === 'svc' && b.st.conn);
-  const cult = b => BT[b.t].cat === 'cult' && b.st.conn && !b.bt;
-  const parks = G.bld.filter(b => BT[b.t].cat === 'parc' || cult(b));
+  const svcs = G.bld.filter(b => BT[b.t].cat === 'svc' && b.st.conn && !isDmg(b));
+  const cult = b => BT[b.t].cat === 'cult' && b.st.conn && !b.bt && !isDmg(b);
+  const parks = G.bld.filter(b => (BT[b.t].cat === 'parc' && !isDmg(b)) || cult(b));
   let pop = 0, hap = 0, nh = 0, maxL = 0;
   homes.forEach(b => {
     const s = b.st; s.lack = {}; s.cov = {}; let beauty = 0;
@@ -334,7 +334,7 @@ function recalc() {
     s.beauty = beauty; s.tier = beauty >= LAND_STEP[2] ? 3 : beauty >= LAND_STEP[1] ? 2 : beauty >= LAND_STEP[0] ? 1 : 0;
     if (b.lvl > 0) {
       const ok = s.conn && !Object.keys(s.lack).length;
-      const p = RES_POP[b.lvl] * (1 + .2 * s.tier) * (ok ? 1 : s.conn ? .5 : 0);
+      const p = isDmg(b) ? 0 : RES_POP[b.lvl] * (1 + .2 * s.tier) * (ok ? 1 : s.conn ? .5 : 0);
       s.pop = Math.round(p); pop += s.pop;
       let sv = 0, ns = 0;
       for (const k in SVC_NEED) { const t = { feu: 'pompiers', pol: 'police', san: 'clinique' }[k]; if (BT[t].l <= G.lvl) { ns++; if (s.cov[k]) sv++; } }
@@ -461,6 +461,7 @@ function dailyCheck() {
 }
 function dailyReward(i) { return i === 0 ? { c: 300 + G.lvl * 90 } : i === 1 ? { g: 2 + (G.lvl > 10) } : { sp: 1 }; }
 function ev(k, n) {
+  wkEv(k, n || 1);
   if (!G.daily) return;
   G.daily.m.forEach(m => { if (m.k === k && m.p < m.n) { m.p = Math.min(m.n, m.p + (n || 1)); if (m.p >= m.n) emit('daily', m); } });
 }
@@ -473,7 +474,7 @@ function giveReward(r) {
   if (r.it) for (const k in r.it) { addItem(k, r.it[k]); got.push([k, r.it[k]]); }
   save(); return got;
 }
-function claimDaily(m) { if (m.p < m.n || m.ok) return null; m.ok = 1; return giveReward(m.r); }
+function claimDaily(m) { if (m.p < m.n || m.ok) return null; m.ok = 1; passAdd(15); return giveReward(m.r); }
 function claimDailyChest() { if (!G.daily || G.daily.chest || G.daily.m.some(m => !m.ok)) return null; G.daily.chest = 1; return giveReward({ g: 5, sp: 2, c: 500 + G.lvl * 100 }); }
 
 /* ---------- cadeau du jour ---------- */
@@ -518,6 +519,7 @@ const OBJ = [
   { t: 'Construis une clinique', l: 8, ok: () => countT('clinique') >= 1, r: { g: 5 }, hint: 'bBuild', ty: 'clinique' },
   { t: 'Atteins 5 000 habitants', ok: () => CITY.pop >= 5000, r: { c: 8000, g: 5 } },
   { t: 'Construis une école', l: 7, h: 'Onglet « Loisirs » : plus de beauté et plus d\'impôts.', ok: () => countT('ecole') >= 1, r: { g: 5 }, hint: 'bBuild', ty: 'ecole' },
+  { t: 'Construis l\'aéroport', l: 12, h: 'Remplis l\'avion cargo pour de grosses récompenses.', ok: () => countT('aeroport') >= 1, r: { g: 8 }, hint: 'bBuild', ty: 'aeroport' },
   { t: 'Fais monter une maison au niveau 9', ok: () => CITY.maxRes >= 9, r: { g: 10 } },
   { t: 'Atteins 15 000 habitants', ok: () => CITY.pop >= 15000, r: { c: 25000, g: 10 } },
   { t: 'Construis la grande roue', l: 16, ok: () => countT('granderoue') >= 1, r: { g: 15 } },
@@ -569,6 +571,10 @@ function tick() {
   if (CITY.rate) G.tax = Math.min(CITY.cap, G.tax + CITY.rate * dt / 3600e3 * SPEED);
   npcBuyers(dt);
   if (dailyCheck()) emit('newday');
+  if (disCheck()) ch = true;
+  G.bld.forEach(b => { if (b.dmg && !b.dmg.on && b.dmg.t <= t) { b.dmg.on = 1; ch = true; recalc(); } });
+  if (G.air && G.air.back && G.air.back <= t) { G.air = genAir(); emit('airBack'); ch = true; }
+  wkCheck();
   G.last = t;
   return ch;
 }
@@ -626,4 +632,131 @@ function decodeCity(s) {
   });
   for (let i = 0; i < N * N; i++) { const x = i % N, y = i / N | 0; if (w.blocks[blockOf(x, y)] && !w.road[i] && !w.occ[i] && hash2(x, y, 9) < .06) w.tree[i] = 1; }
   return { w, name: String(o.n || 'Ville').slice(0, 40), lvl: o.l | 0, pop: o.p | 0 };
+}
+
+/* ================= Coups durs : incendie, tempête, tornade ================= */
+const DIS_LVL = 8, AIR_LVL = 12;
+const DIS = { feu: { n: 'Incendie', ic: 'feu', v: 'a brûlé' }, tempete: { n: 'Tempête', ic: 'storm', v: 'a été abîmé par la tempête' }, tornade: { n: 'Tornade', ic: 'tornado', v: 'a été touché par la tornade' } };
+const isDmg = b => !!(b.dmg && b.dmg.t <= now());
+function coveredBy(b, s) { // le bâtiment est-il protégé par ce service ?
+  const d = BT[b.t], cx = b.x + d.w / 2, cy = b.y + d.d / 2;
+  return G.bld.some(v => { const e = BT[v.t]; return e.cat === 'svc' && e.s === s && v.st && v.st.conn && !isDmg(v) && Math.hypot(v.x + e.w / 2 - cx, v.y + e.d / 2 - cy) <= e.r; });
+}
+function dmgNeed() {
+  const pool = Object.values(IT).filter(i => i.cat !== 'sp' && i.lvl <= Math.max(3, G.lvl - 3)), need = {};
+  for (let n = 0; n < 2; n++) { const it = pick(pool); need[it.id] = (need[it.id] || 0) + (it.v < 30 ? 2 + Math.floor(R() * 3) : 1 + Math.floor(R() * 2)); }
+  return need;
+}
+function damage(b, k, delay) {
+  b.dmg = { k, t: now() + delay, need: dmgNeed(), r: { c: 250 + G.lvl * 80, x: 15 + G.lvl * 2, g: R() < .35 ? 1 + Math.floor(R() * 2) : 0 } };
+}
+function disCheck(force) {
+  if (W.visit || (G.lvl < DIS_LVL && !force)) return false;
+  if (!G.dis) { G.dis = { next: now() + 25 * 60000 / SPEED, n: 0 }; return false; }
+  if (!force && now() < G.dis.next) return false;
+  G.dis.next = now() + (2.5 + R() * 2.5) * 3600e3 / SPEED;
+  if (G.bld.filter(b => b.dmg).length >= 4) return false;
+  const pool = G.bld.filter(b => { const d = BT[b.t]; return !d.fixed && !b.bt && !b.up && !b.dmg && d.cat !== 'parc' && b.t !== 'aeroport'; });
+  if (!pool.length) return false;
+  const k = typeof force === 'string' ? force : pick(['feu', 'feu', 'tempete', 'tornade']), ev2 = { k, list: [], saved: null };
+  if (k === 'feu') {
+    const b = pick(pool);
+    if (coveredBy(b, 'feu')) { ev2.saved = b; addXP(10 + G.lvl); }
+    else { damage(b, k, 7000); ev2.list.push(b); }
+  } else if (k === 'tempete') {
+    const n = Math.min(pool.length, 2 + (R() < .4)); for (let i = 0; i < n; i++) { const b = pool.splice(Math.floor(R() * pool.length), 1)[0]; damage(b, k, 2500 + i * 1800); ev2.list.push(b); }
+  } else {
+    const c = pick(pool), cx = c.x + BT[c.t].w / 2, cy = c.y + BT[c.t].d / 2, a = R() * Math.PI * 2, dx = Math.cos(a), dy = Math.sin(a), L = 14;
+    ev2.path = [cx - dx * L, cy - dy * L, cx + dx * L, cy + dy * L]; ev2.dur = 12000;
+    const hits = pool.map(b => { const ex = b.x + BT[b.t].w / 2 - (cx - dx * L), ey = b.y + BT[b.t].d / 2 - (cy - dy * L), u = ex * dx + ey * dy; return { b, u, d: Math.abs(ex * dy - ey * dx) }; })
+      .filter(h => h.d < 2 && h.u > 0 && h.u < 2 * L).sort((p, q) => p.d - q.d).slice(0, 3);
+    hits.forEach(h => { damage(h.b, k, h.u / (2 * L) * ev2.dur); ev2.list.push(h.b); });
+  }
+  G.dis.n++; save(); emit('disaster', ev2); return true;
+}
+function repairGems(b) { return Math.max(3, Math.ceil(G.lvl / 3)); }
+function repairB(b, gems) {
+  if (!b.dmg) return null;
+  if (gems) { const g = repairGems(b); if (G.gems < g) return null; G.gems -= g; }
+  else { if (!hasAll(b.dmg.need)) return null; take(b.dmg.need); }
+  const r = b.dmg.r; delete b.dmg; recalc();
+  bump('repair'); ev('repair'); passAdd(15); const got = giveReward(r); save(); return got;
+}
+
+/* ================= Défi de la semaine ================= */
+const WK_TASKS = [
+  { k: 'raw', t: 'Produis des matières', n: 20, p: 20 },
+  { k: 'good', t: 'Fabrique des produits', n: 8, p: 30, l: 3 },
+  { k: 'up', t: 'Améliore des maisons', n: 3, p: 40 },
+  { k: 'tax', t: 'Récolte les impôts', n: 5, p: 20 },
+  { k: 'sell', t: 'Vends des objets au marché', n: 5, p: 30, l: 4 },
+  { k: 'order', t: 'Livre des commandes au port', n: 3, p: 40, l: 5 },
+  { k: 'build', t: 'Construis des bâtiments', n: 3, p: 25 },
+  { k: 'road', t: 'Construis des routes', n: 15, p: 15 },
+  { k: 'repair', t: 'Répare des bâtiments', n: 2, p: 50, l: DIS_LVL },
+  { k: 'fly', t: 'Fais décoller l\'avion cargo', n: 1, p: 60, l: AIR_LVL }
+];
+const WK_TIERS = 3, WEEK = 7 * 864e5;
+const wkTarget = (t, tier) => Math.ceil(t.n * (1 + tier * .6));
+const wkPts = (t, tier) => Math.round(t.p * (1 + tier * .5));
+const WK_MAX = WK_TASKS.reduce((a, t) => { for (let i = 0; i < WK_TIERS; i++) a += wkPts(t, i); return a; }, 0);
+const RIVALS = ['Port-Soleil', 'Belle-Rive', 'Val-Doré', 'Cap-Azur', 'Mont-Clair', 'Les Tilleuls', 'Bois-Joli', 'Roche-Blanche', 'Pré-Fleuri'];
+function weekStart(t) { const d = new Date(t || now()); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
+function wkReward(rank) { const c = 2000 + G.lvl * 400; return rank === 1 ? { g: 40, c: c * 3 } : rank === 2 ? { g: 25, c: c * 2 } : rank === 3 ? { g: 15, c: c * 2 } : rank <= 5 ? { g: 8, c } : { g: 3, c: Math.round(c / 2) }; }
+function wkBoard(w) { // classement : les autres villes avancent au fil de la semaine
+  w = w || G.wk; const r = rng(w.s / 864e5 | 0), k = clamp((now() - w.s) / WEEK, 0, 1), lv = Math.min(1, .35 + G.lvl / 30);
+  const rows = RIVALS.map((n, i) => { const fin = WK_MAX * lv * (1.02 - i * .1) * (.85 + r() * .3); return { n, p: Math.round(fin * Math.pow(k, .85) * (.92 + .08 * Math.sin(k * 20 + i))) }; });
+  rows.push({ n: G.name || 'Ma Cité', p: w.pts, me: 1 }); rows.sort((a, b) => b.p - a.p || (a.me ? -1 : 1));
+  return rows;
+}
+const wkRank = w => wkBoard(w).findIndex(r => r.me) + 1;
+function wkCheck() {
+  const s = weekStart();
+  if (G.wk && G.wk.s === s) return;
+  if (G.wk && G.wk.pts > 0) { const rk = wkRank(Object.assign({}, G.wk, { s: G.wk.s })); G.wkPrev = { rank: rk, pts: G.wk.pts, r: wkReward(rk) }; }
+  G.wk = { s, pts: 0, prog: {}, tier: {} };
+}
+function wkEv(k, n) {
+  if (!G.wk || W.visit) return; const t = WK_TASKS.find(x => x.k === k); if (!t || (t.l && t.l > G.lvl)) return;
+  G.wk.prog[k] = (G.wk.prog[k] || 0) + n;
+  let tier = G.wk.tier[k] || 0;
+  while (tier < WK_TIERS && G.wk.prog[k] >= wkTarget(t, tier)) { G.wk.prog[k] -= wkTarget(t, tier); const p = wkPts(t, tier); G.wk.pts += p; passAdd(p); tier++; G.wk.tier[k] = tier; emit('wkTask', { t, p, tier }); }
+}
+function wkClaimPrev() { const p = G.wkPrev; if (!p) return null; G.wkPrev = null; const got = giveReward(p.r); save(); return got; }
+
+/* ================= Pass du maire (une saison par mois) ================= */
+const PASS_N = 25, PASS_STEP = 120, PASS_GOLD = 120;
+function passId() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function passCheck() { const id = passId(); if (!G.pass || G.pass.id !== id) G.pass = { id, pts: 0, gold: 0, f: [], o: [] }; return G.pass; }
+function passAdd(n) { if (W.visit) return; const p = passCheck(), before = Math.floor(p.pts / PASS_STEP); p.pts += n; const after = Math.min(PASS_N, Math.floor(p.pts / PASS_STEP)); if (after > before && before < PASS_N) emit('passUp', after); }
+const passLvl = () => Math.min(PASS_N, Math.floor(passCheck().pts / PASS_STEP));
+function passRew(i, gold) { // i : palier 1..25
+  const c = 300 + G.lvl * 60;
+  if (!gold) return i % 5 === 0 ? { g: 5 } : i % 5 === 2 ? { sp: 1 } : i % 5 === 4 ? { x: 30 + G.lvl * 3 } : { c: c * (1 + (i / 10 | 0)) };
+  return i === PASS_N ? { g: 100 } : i % 5 === 0 ? { g: 20 } : i % 3 === 0 ? { sp: 3 } : i % 2 ? { g: 5 } : { c: c * 4 };
+}
+function passClaim(i, gold) {
+  const p = passCheck(), arr = gold ? p.o : p.f;
+  if (i > passLvl() || arr.includes(i) || (gold && !p.gold)) return null;
+  arr.push(i); const got = giveReward(passRew(i, gold)); save(); return got;
+}
+const passReady = () => { const p = passCheck(), l = passLvl(); for (let i = 1; i <= l; i++) if (!p.f.includes(i) || (p.gold && !p.o.includes(i))) return true; return false; };
+function passBuyGold() { const p = passCheck(); if (p.gold || G.gems < PASS_GOLD) return false; G.gems -= PASS_GOLD; p.gold = 1; save(); return true; }
+
+/* ================= Aéroport : l'avion cargo ================= */
+function genAir() {
+  const pool = Object.values(IT).filter(i => i.cat === 'good' && i.lvl <= G.lvl), raw = Object.values(IT).filter(i => i.cat === 'raw' && i.lvl <= G.lvl);
+  const crates = []; let val = 0;
+  for (let i = 0; i < 6; i++) { const it = pick(i < 4 && pool.length ? pool : raw), n = it.v < 30 ? 3 + Math.floor(R() * 3) : 1 + Math.floor(R() * 2); crates.push({ it: it.id, n, ok: 0 }); val += it.v * n; }
+  return { crates, back: 0, c: Math.round(val * 2.2 + 200), x: Math.round(val / 3 + 20), g: 2 + Math.floor(R() * 3), sp: 1 + (R() < .4) };
+}
+function airState() { if (!G.air) G.air = genAir(); return G.air; }
+function airFill(i) {
+  const a = airState(), c = a.crates[i]; if (!c || c.ok || a.back || has(c.it) < c.n) return false;
+  G.items[c.it] -= c.n; c.ok = 1; save(); return true;
+}
+function airGo() {
+  const a = airState(); if (a.back || !a.crates.every(c => c.ok)) return null;
+  const got = giveReward({ c: a.c, x: a.x, g: a.g, sp: a.sp });
+  a.back = now() + 40 * 60000 / Math.min(SPEED, 600); bump('fly'); ev('fly'); passAdd(25); save(); emit('takeoff'); return got;
 }

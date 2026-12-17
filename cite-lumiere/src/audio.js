@@ -18,7 +18,7 @@ function tone(f, t0, dur, type, vol, f2, dest) {
 }
 function noise(t0, dur, vol, freq) {
   const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
-  s.buffer = NOISE; f.type = 'lowpass'; f.frequency.value = freq || 1200;
+  s.buffer = NOISE; s.loop = true; f.type = 'lowpass'; f.frequency.value = freq || 1200;
   g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
   s.connect(f); f.connect(g); g.connect(MG); s.start(t0); s.stop(t0 + dur);
 }
@@ -32,7 +32,12 @@ const SFX = {
   rare: t => [784, 988, 1175, 1568].forEach((f, i) => tone(f, t + i * .06, .3, 'sine', .16)),
   err: t => tone(180, t, .2, 'sawtooth', .1, 120),
   road: t => noise(t, .06, .12, 2500),
-  ship: t => { tone(196, t, .6, 'sawtooth', .07); tone(247, t, .6, 'sawtooth', .05); }
+  ship: t => { tone(196, t, .6, 'sawtooth', .07); tone(247, t, .6, 'sawtooth', .05); },
+  thunder: t => { noise(t, 1.6, .5, 300); noise(t + .05, .4, .35, 1400); tone(55, t, 1.2, 'sine', .3, 35); },
+  siren: t => { for (let i = 0; i < 3; i++) { tone(700, t + i * .5, .25, 'square', .05, 950); tone(950, t + i * .5 + .25, .25, 'square', .05, 700); } },
+  wind: t => { noise(t, 2.5, .25, 500); noise(t + .6, 2, .18, 900); },
+  plane: t => { noise(t, 2.2, .28, 700); tone(110, t, 2, 'sawtooth', .05, 160); },
+  fix: t => { [0, .12, .24].forEach(d => { noise(t + d, .06, .3, 3000); tone(300, t + d, .06, 'square', .06); }); tone(660, t + .4, .15, 'triangle', .14); tone(990, t + .52, .25, 'triangle', .14); }
 };
 const lastS = {};
 function sfx(n) {

@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Cité Lumière">
 <meta name="theme-color" content="#1d6be0">
 <title>Cité Lumière</title>
-<meta name="claude:search" content="Jeu mobile de construction de ville en vraie 3D, en plein écran horizontal (gratuit, en français) : usines qui produisent bois, pierre, fer, commerces qui fabriquent des produits, maisons qui deviennent des gratte-ciel, électricité, eau, pompiers, parcs, marché entre joueurs, commandes du port, cadeaux et missions du jour, boutique de gemmes, visite des villes des autres joueurs. Ombres, jour et nuit avec fenêtres allumées, circulation (voitures, bus, camions, taxis, police, pompiers), piétons, feux rouges, île au milieu de la mer avec bateaux.">
+<meta name="claude:search" content="Jeu mobile de construction de ville en vraie 3D, en plein écran horizontal (gratuit, en français) : usines qui produisent bois, pierre, fer, commerces qui fabriquent des produits, maisons qui deviennent des gratte-ciel, électricité, eau, pompiers, parcs, marché entre joueurs, commandes du port, cadeaux et missions du jour, boutique de gemmes, visite des villes des autres joueurs, école, cinéma, musée et stade, incendies, tempêtes et tornades à réparer, défi de la semaine avec classement, pass du maire, aéroport avec avion cargo. Ombres, jour et nuit avec fenêtres allumées, circulation (voitures, bus, camions, taxis, police, pompiers), piétons, feux rouges, île au milieu de la mer avec bateaux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -244,18 +244,60 @@ input.txt:focus{border-color:var(--b1);outline:0}
 #boot .ld{position:absolute;left:50%;bottom:calc(var(--sb) + 14%);transform:translateX(-50%);width:200px;height:12px;border-radius:6px;background:rgba(255,255,255,.35);overflow:hidden}
 #boot .ld i{display:block;height:100%;width:30%;border-radius:6px;background:#fff;animation:load 1.1s infinite ease-in-out}
 @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+#wx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;background:rgba(14,22,40,.38)}
+#wx.dark{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(60,50,40,.12),rgba(30,26,22,.55))}
+#wx.rain{opacity:1;background:repeating-linear-gradient(105deg,rgba(220,235,255,0) 0 7px,rgba(220,235,255,.3) 7px 8px,rgba(220,235,255,0) 8px 23px),rgba(14,22,40,.4);background-size:60px 160px;animation:rainA .3s linear infinite}
+@keyframes rainA{to{background-position:-18px 160px,0 0}}
+#flash{position:absolute;inset:0;pointer-events:none;background:#fff;opacity:0}
+#flash.on{animation:flashA .55s ease-out}
+@keyframes flashA{0%{opacity:.85}15%{opacity:.1}30%{opacity:.6}100%{opacity:0}}
+.rewrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:16px}
+.rewrow .mini{padding:4px 10px 4px 4px;border-radius:12px;background:#fff;box-shadow:var(--card)}
+.rewrow .mini .ico{width:26px;height:26px}
+.row.gold{background:linear-gradient(#fff3c4,#ffd76a)}
+.row.lock{opacity:.5}
+.stars{color:#ffb400;font-size:17px;letter-spacing:-1px;white-space:nowrap}.stars i{font-style:normal;color:#d3dbe8}
+.wkhead{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:linear-gradient(135deg,#ffcf4a,#ff8a1f);color:#fff;margin:4px 0 6px;box-shadow:var(--card)}
+.wkhead.pass{background:linear-gradient(135deg,#a77bff,#6a3fe0)}
+.wkhead .ico{width:46px;height:46px;flex:none}.wkhead .tx{flex:1}.wkhead b{font:600 22px var(--fd)}.wkhead small{display:block;font-weight:800;font-size:12px;opacity:.95}
+.wkhead .bar{background:rgba(255,255,255,.35)}.wkhead small b{font:inherit}
+.pl.lbl .pn{visibility:hidden}
+.board{display:flex;flex-direction:column;gap:5px}
+.br{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:14px;background:#fff;font-weight:800;box-shadow:var(--card)}
+.br b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e6ecf5;font-size:13px}
+.br.podium b{background:#ffd34d}.br span{flex:1}.br em{font-style:normal;color:var(--b2)}
+.br.me{background:linear-gradient(#e0f0ff,#bfe0ff);outline:2.5px solid #2f86e8}
+.pass{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.pl{flex:none;display:flex;flex-direction:column;gap:6px;width:90px}
+.pl.lbl{width:48px}
+.pn{height:26px;border-radius:13px;background:#dbe3ef;display:grid;place-items:center;font:600 15px var(--fd);color:#5a6a85}
+.pl.ok .pn{background:linear-gradient(#8ee85a,#2fa52a);color:#fff}
+.pt{height:76px;display:grid;place-items:center;font-weight:900;font-size:12px;color:#5a6a85}.pt.g{color:#b07a00}
+.pc{position:relative;height:76px;border-radius:14px;background:#fff;box-shadow:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;padding:2px;border:2.5px solid transparent;color:var(--ink)}
+.pc .mini .ico{width:26px;height:26px}
+.pc.g{background:linear-gradient(#fff6d6,#ffe08a)}
+.pc.can{border-color:#2fa52a;box-shadow:0 0 0 3px rgba(47,165,42,.3),var(--card)}
+.pc.got{opacity:.5}
+.pc>.ico{position:absolute;right:3px;top:3px;width:18px;height:18px}
+.pc:disabled,.crate:disabled{opacity:1;filter:none}
+.pc.got:disabled{opacity:.5}
+.crates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.crate{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;background:linear-gradient(#ecd0a6,#c9955a);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15),var(--card);color:#3b2410;font-weight:900}
+.crate .ico{width:38px;height:38px}.crate small{font-size:11px;font-weight:800}
+.crate.can{outline:3px solid #2fa52a}
+.crate.ok{background:linear-gradient(#b7f09a,#5cc23f);color:#fff}
 #conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 #rot{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0b1633;color:#fff;font:600 22px var(--fd);text-align:center;padding:20px}
 #rot .ph{width:60px;height:100px;border:5px solid #fff;border-radius:14px;animation:turn 2s infinite}
 @keyframes turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 /* petits écrans en hauteur (téléphones couchés) */
-@media (max-height:440px){.pill{height:30px;font-size:15px}.pill .ico{width:23px;height:23px}.money .pill{min-width:112px}#obj .tx{font-size:12.5px}.sh-b{padding:6px 12px 12px}.bhead{margin:2px 0 8px;padding:8px}.bhead .bimg{width:78px;height:58px}.bhead .bimg.lvl{width:58px;height:58px}.sec{margin:10px 2px 6px}}
+@media (max-height:440px){.rcol{gap:6px}.rcol .rb{width:42px;height:42px}.rcol .rb .ico{width:28px;height:28px}.pill{height:30px;font-size:15px}.pill .ico{width:23px;height:23px}.money .pill{min-width:112px}#obj .tx{font-size:12.5px}.sh-b{padding:6px 12px 12px}.bhead{margin:2px 0 8px;padding:8px}.bhead .bimg{width:78px;height:58px}.bhead .bimg.lvl{width:58px;height:58px}.sec{margin:10px 2px 6px}}
 </style>
 </head>
 <body>
 <div id="app">
-<canvas id="cv"></canvas><canvas id="ov"></canvas>
+<canvas id="cv"></canvas><canvas id="ov"></canvas><div id="wx"></div><div id="flash"></div>
 <div id="hud">
  <div class="top" id="topbar">
   <div class="tl">
@@ -271,15 +313,16 @@ input.txt:focus{border-color:var(--b1);outline:0}
  <button id="obj" data-a="obj"></button>
  <div class="rcol" id="rcol">
   <button class="rb" id="bGift" data-a="gift" aria-label="Cadeau du jour"></button>
+  <button class="rb" id="bEvt" data-a="events" aria-label="Défis et pass du maire"></button>
   <button class="rb" id="bDaily" data-a="daily" aria-label="Missions du jour"></button>
   <button class="rb" id="bStore" data-a="store" aria-label="Boutique"></button>
-  <button class="rb" id="bWorld" data-a="world" aria-label="Villes des autres"></button>
  </div>
  <div class="bbar" id="mainbar">
   <button class="bb or" id="bBuild" data-a="build"></button>
   <button class="bb" id="bRoad" data-a="roads"></button>
   <button class="bb" id="bStock" data-a="storage"></button>
   <button class="bb" id="bTrade" data-a="trade"></button>
+  <button class="bb" id="bWorld" data-a="world" aria-label="Villes des autres"></button>
  </div>
  <div id="modebar" class="hide"><div class="msg" id="modeMsg"></div><div class="bbar" id="modeBtns"></div></div>
  <div id="visit" class="hide"></div>
