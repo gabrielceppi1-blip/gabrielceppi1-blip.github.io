@@ -271,11 +271,14 @@ function mRes(m, o) {
 function mSite(m, w, d, hf) {
   B(m, 0, 0, 0, w - .04, .025, d - .04, M.conc2(), patMat('dirt'));
   const ch = Math.max(.3, hf * .35);
-  B(m, 0, .02, 0, w * .55, ch, d * .55, lam('#b9b6ae'), lam('#9d9a93'));
-  B(m, 0, .02, 0, w * .6, ch + .12, d * .6, scaffoldMat());
+  // le bâtiment qui monte (grandit avec l'avancement) et la grue qui tourne
+  const bm = new Mdl(); B(bm, 0, 0, 0, w * .55, ch, d * .55, lam('#b9b6ae'), lam('#9d9a93')); B(bm, 0, 0, 0, w * .6, ch + .12, d * .6, scaffoldMat());
+  const bgp = bm.group(); bgp.position.y = .02; bgp.userData.grow = 1; m.moving.push(bgp);
   const mh = ch + 1.1, mx = -w / 2 + .3, mz = -d / 2 + .3, yl = lam('#f2b632');
-  B(m, mx, .02, mz, .07, mh, .07, yl); B(m, mx + .45, mh, mz, 1.3, .05, .05, yl); B(m, mx - .3, mh, mz, .3, .1, .1, M.conc2());
-  B(m, mx + .1, mh - .1, mz, .1, .1, .1, lam('#e8e8e8')); B(m, mx + .9, mh - .45, mz, .01, .45, .01, M.dark()); B(m, mx + .9, mh - .52, mz, .08, .06, .08, M.wood());
+  B(m, mx, .02, mz, .07, mh, .07, yl); B(m, mx, .02, mz, .22, .08, .22, M.conc2());
+  const jm = new Mdl(); B(jm, .45, 0, 0, 1.3, .05, .05, yl); B(jm, -.3, 0, 0, .3, .1, .1, M.conc2()); B(jm, .1, -.1, 0, .1, .1, .1, lam('#e8e8e8'));
+  B(jm, .9, -.45, 0, .01, .45, .01, M.dark()); B(jm, .9, -.52, 0, .08, .06, .08, M.wood()); Cyl(jm, 0, 0, 0, .012, .012, .2, yl, 4);
+  const jg = jm.group(); jg.position.set(mx, mh, mz); jg.userData.jib = 1; m.moving.push(jg); m.h = Math.max(m.h, mh + .1);
   const t = stripeTex('#ffffff', '#d8352e'), bar = texMat('bar', t);
   B(m, 0, .02, d / 2 - .06, w - .2, .06, .02, bar); B(m, w / 2 - .06, .02, 0, .02, .06, d - .2, bar);
   for (let i = 0; i < 3; i++) B(m, w / 2 - .3 - i * .15, .02, d / 2 - .25, .12, .06, .12, lam(i % 2 ? '#b5543a' : '#c9a36a'));
@@ -458,6 +461,52 @@ const MOD = {
     const cg = cabs.group(); wheel.add(cg); wheel.userData.spin = .12;
     m.moving.push(wheel); m.h = Math.max(m.h, cy + R);
     tree3(m, -1.2, 1.1, 1); tree3(m, 1.2, -1.1, 1, 'clair');
+  },
+  ecole(m) {
+    lot(m, 2, 2, 'pave'); const wl = facMat('enduit', '#f3d9a4');
+    B(m, -.15, .02, -.35, 1.5, 2 * FH, .9, wl, M.conc()); Gable(m, -.15, .02 + 2 * FH, -.35, 1.5, .9, .32, roofMat('tuiles'), wl);
+    B(m, -.15, .02, .1, .22, .27, .02, M.wood()); sign(m, 'ÉCOLE', '#2f6db3', -.15, .5, .112, .62, 0);
+    m.put(new THREE.CircleGeometry(.075, 20), lam('#f4f1e8'), .45, .5, .112); m.put(new THREE.BoxGeometry(.01, .05, .004), M.dark(), .45, .52, .116);
+    B(m, .55, .026, .6, .8, .004, .7, patMat('asph')); B(m, .55, .031, .6, .5, .002, .01, M.white());
+    Cyl(m, .88, .02, .6, .012, .012, .42, M.dark(), 4); B(m, .86, .4, .6, .01, .12, .16, M.white());
+    for (const x of [.28, .5]) { B(m, x, .02, .28, .02, .2, .02, lam('#e84a5f')); B(m, x, .02, .44, .02, .2, .02, lam('#e84a5f')); } B(m, .39, .2, .36, .26, .02, .2, lam('#e84a5f'));
+    Cyl(m, -.85, .02, .45, .008, .008, .7, M.metal(), 4); m.put(new THREE.PlaneGeometry(.26, .17), texMat('flag', flagTex(), { side: THREE.DoubleSide }), -.72, .62, .45);
+    parked(m, -.5, .7, 0, '#f2b632'); tree3(m, -.85, -.8, 1); tree3(m, .8, -.15, .8, 'clair');
+  },
+  cinema(m) {
+    lot(m, 2, 2, 'pave'); const wl = facMat('beton');
+    B(m, 0, .02, -.25, 1.7, 3 * FH, 1.3, wl, roofMat('gravier')); ac(m, -.2, .98, -.4, rng(5));
+    B(m, 0, .02, .41, .5, .26, .01, M.glass()); sign(m, 'CINÉMA', '#c8352e', 0, .7, .412, 1.3, 0);
+    B(m, 0, .3, .55, 1.3, .07, .3, lam('#2b2b35')); B(m, 0, .292, .55, 1.2, .01, .26, glowMat('#fff3c4', '#ffe28a'));
+    B(m, 0, .37, .69, 1.3, .1, .02, glowMat('#ffd34d', '#ffe680'));
+    B(m, -.55, .06, .412, .24, .34, .01, glowMat('#3a7ad8', '#7fb8ff')); B(m, .55, .06, .412, .24, .34, .01, glowMat('#e84a5f', '#ff8aa0'));
+    B(m, 0, .026, .75, .34, .004, .45, lam('#c8352e'));
+    for (const x of [-.25, .25]) { Cyl(m, x, .02, .95, .012, .012, .1, M.metal(), 6); }
+    tree3(m, -.82, .82, .9); tree3(m, .82, .82, .9, 'clair');
+  },
+  musee(m) {
+    B(m, 0, 0, 0, 2.96, .025, 1.96, M.conc2(), patMat('pave')); const st = facMat('pierre'), wh = lam('#efe9dc');
+    B(m, 0, .02, -.35, 2.4, .8, 1.0, st, lam('#e4dccb'));
+    B(m, 0, .02, .3, 2.0, .06, .5, wh); B(m, 0, .02, .5, 2.1, .03, .3, wh);
+    for (let i = 0; i < 6; i++) Cyl(m, -.75 + i * .3, .08, .4, .045, .05, .68, lam('#f4f0e6'), 12);
+    B(m, 0, .76, .25, 1.9, .1, .4, wh); Gable(m, 0, .86, .25, .4, 1.9, .24, wh, wh, Math.PI / 2);
+    sign(m, 'MUSÉE', '#7a5a3a', 0, .81, .452, .6, 0);
+    Sph(m, 0, .82, -.35, .42, lam('#7fb0a6'), 1, .85, 1); Cyl(m, 0, 1.15, -.35, .05, .06, .14, wh, 10); Sph(m, 0, 1.31, -.35, .05, lam('#c9a54a'));
+    m.put(new THREE.CylinderGeometry(.09, .11, .12, 12), lam('#d8d2c3'), -1.2, .08, .65); Sph(m, -1.2, .22, .65, .07, lam('#9a8f7a'), .8, 1.4, .8);
+    tree3(m, 1.2, .65, .9); tree3(m, -1.25, -.75, 1, 'pin'); tree3(m, 1.25, -.75, .9);
+  },
+  stade(m) {
+    B(m, 0, 0, 0, 2.96, .025, 2.96, M.conc2(), patMat('pave'));
+    const sc = .86, ring = (geo) => { geo.scale(1, 1, sc); return geo; };
+    m.put(ring(new THREE.LatheGeometry([[.98, .05], [1.32, .44], [1.4, .44], [1.4, .02]].map(p => new THREE.Vector2(p[0], p[1])), 40)), lam('#c8352e'), 0, .02, 0);
+    m.put(ring(new THREE.CylinderGeometry(1.42, 1.42, .5, 40, 1, true)), lam('#ecebf0', { side: THREE.DoubleSide }), 0, .27, 0);
+    m.put(ring(new THREE.TorusGeometry(1.41, .03, 4, 40).rotateX(Math.PI / 2)), lam('#2f6db3'), 0, .52, 0);
+    const fld = new THREE.CircleGeometry(.99, 40); fld.rotateX(-Math.PI / 2); fld.scale(1, 1, sc); m.put(fld, lam('#4f9a3a'), 0, .04, 0);
+    B(m, 0, .042, 0, 1.2, .003, .74, lam('#5fae48')); for (let i = 0; i < 4; i++) B(m, -.45 + i * .3, .0455, 0, .15, .002, .74, lam('#56a441'));
+    B(m, 0, .048, 0, .01, .002, .74, M.white()); m.put(new THREE.RingGeometry(.12, .135, 24).rotateX(-Math.PI / 2), M.white(), 0, .05, 0);
+    for (const x of [-.6, .6]) B(m, x, .045, 0, .02, .12, .2, M.white());
+    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { Cyl(m, a * 1.3, .02, b * 1.3, .022, .03, 1.15, M.metal(), 6); B(m, a * 1.3, 1.17, b * 1.3, .24, .14, .06, glowMat('#e8e8e8', '#fffbe0'), null, 0, Math.atan2(a, b)); }
+    B(m, 0, .55, -1.18, .7, .26, .05, M.dark()); B(m, 0, .6, -1.15, .6, .16, .01, glowMat('#2a6a3a', '#5cff8a'));
   },
   tour(m) {
     B(m, 0, 0, 0, 1.96, .025, 1.96, M.conc2(), patMat('pave'));

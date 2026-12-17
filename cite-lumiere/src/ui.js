@@ -85,7 +85,14 @@ function buildBars() {
 }
 
 /* ---------- feuille du bas ---------- */
-function openSheet(k, p) { UI.openT = performance.now(); UI.cur = { k, p }; renderSheet(true); $('#sheet').classList.add('on'); RD.sel = p && p.t ? p : null; }
+function openSheet(k, p) { UI.openT = performance.now(); if (p && p.t && BT[p.t] && k !== 'land') setTimeout(() => keepVisible(p), 30); UI.cur = { k, p }; renderSheet(true); $('#sheet').classList.add('on'); RD.sel = p && p.t ? p : null; }
+function keepVisible(b) {
+  const sh = $('#sheet'); if (!sh.classList.contains('on') || sh.classList.contains('tray')) return;
+  const d = BT[b.t], free = RD.W - sh.offsetWidth, [sx, sy] = toScreen(b.x + d.w / 2, b.y + d.d / 2, 0);
+  if (sx > 40 && sx < free - 40 && sy > 90 && sy < RD.H - 60) return;
+  const [ax, az] = groundAt(sx, sy), [bx, bz] = groundAt(free / 2, RD.H * .55);
+  focusTile(RD.cam.x + ax - bx, RD.cam.y + az - bz);
+}
 function closeSheet() { UI.cur = null; $('#sheet').classList.remove('on'); RD.sel = null; UI.sell = null; }
 function renderSheet(reset) {
   if (!UI.cur) return;
@@ -98,7 +105,7 @@ function renderSheet(reset) {
   body.innerHTML = (bp ? bHead(bp) : '') + v.b;
   $('#sheet').style.setProperty('--cc', bp ? catOf(bp).c : '');
   $('#sheet').classList.toggle('bsh', !!bp);
-  $('#sheet').classList.toggle('tall', !!v.tall);
+  $('#sheet').classList.toggle('tall', !!v.tall); $('#sheet').classList.toggle('tray', !!v.tray);
   if (!reset) body.scrollTop = top; else body.scrollTop = 0;
   tickTimers();
 }
@@ -107,6 +114,7 @@ function roleOf(t) {
   if (d.cat === 'util') return `+${d.cap} ${{ elec: 'électricité', eau: 'eau', dech: 'déchets' }[d.u] || ''}`;
   if (d.cat === 'svc') return `Protège à ${d.r} cases`;
   if (d.cat === 'parc') return `Beauté +${d.b} autour`;
+  if (d.cat === 'cult') return `Beauté +${d.b} · impôts +${d.tx} %`;
   return d.desc || '';
 }
 function bHead(b) {
@@ -293,7 +301,7 @@ const VIEWS = {
     });
     s += '</div>';
     const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits.', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
-    return { t: 'Construire', tabs, b: `<p class="note">${tip}</p>` + s, tall: 1 };
+    return { t: 'Construire', tabs, b: `<p class="note">${tip}</p>` + s, tray: 1 };
   },
   /* ----- autres bâtiments ----- */
   info(b) {
@@ -301,6 +309,7 @@ const VIEWS = {
     if (d.cat === 'util') s += `<span class="chip">${ic(d.u)}+${d.cap} pour ta ville</span><span class="chip">${ic(d.u)}${CITY.util[d.u].d} utilisés / ${CITY.util[d.u].s}</span>`;
     if (d.cat === 'svc') s += `<span class="chip">${ic(d.s)}Protège à ${d.r} cases autour</span>`;
     if (d.cat === 'parc') s += `<span class="chip">${ic('land')}Beauté +${d.b} à ${d.r} cases</span>`;
+    if (d.cat === 'cult') s += `<span class="chip">${ic('land')}Beauté +${d.b} à ${d.r} cases</span><span class="chip">${ic('coin')}Impôts +${d.tx} %</span>`;
     s += chip(b.st && b.st.conn, 'road', b.st && b.st.conn ? 'Relié à la route' : 'Pas relié à la route') + '</div>';
     if (d.cat === 'util' && !(b.st && b.st.conn)) s += '<div class="warn">Relie-le à une route sinon il ne sert à rien.</div>';
     return { t: d.n, b: s + moveBtns(b) };
@@ -372,7 +381,7 @@ const VIEWS = {
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
-    <p class="note">Cité Lumière · GLM STUDIO · version 2.1</p>`;
+    <p class="note">Cité Lumière · GLM STUDIO · version 3.0</p>`;
     return { t: 'Réglages', b: s, tall: 1 };
   },
   /* ----- infos ville ----- */
@@ -415,13 +424,25 @@ function confirmBox(title, text, okLabel, fn, cls) {
   modal(`<h2>${title}</h2><p>${text}</p><div class="btns"><button class="btn gy" data-a="mClose">Annuler</button><button class="btn ${cls || 'gr'}" data-a="mOk">${okLabel}</button></div>`);
 }
 const rewHTML = got => `<div class="rew">${got.map(([id, n]) => `<span class="nd ok">${ic(id)}<span>+${fmt(n)}</span></span>`).join('')}</div>`;
+/* pluie de confettis sur tout l'écran (passage de niveau) */
+function screenConfetti() {
+  let c = document.getElementById('conf'); if (!c) { c = document.createElement('canvas'); c.id = 'conf'; document.getElementById('app').appendChild(c); }
+  const W2 = c.width = RD.W, H2 = c.height = RD.H, x = c.getContext('2d'), cols = ['#ff3b4a', '#ffc21f', '#2fbf4f', '#2f86e8', '#9b5cf0', '#ff8a1f', '#ffffff'], P = [];
+  for (let i = 0; i < 140; i++) P.push({ x: W2 / 2 + (Math.random() - .5) * 80, y: H2 * .42, vx: (Math.random() - .5) * 15, vy: -6 - Math.random() * 11, r: Math.random() * 6, vr: (Math.random() - .5) * .4, w: 6 + Math.random() * 6, h: 9 + Math.random() * 7, c: cols[i % cols.length] });
+  const t0 = performance.now();
+  (function step() {
+    const k = (performance.now() - t0) / 3200; x.clearRect(0, 0, W2, H2); if (k >= 1) { c.remove(); return; }
+    for (const p of P) { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.r * 2.3)); x.globalAlpha = Math.min(1, (1 - k) * 3); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+    requestAnimationFrame(step);
+  })();
+}
 function showLevelUp(d) {
   queueModal(() => {
     const un = unlocksAt(d.lvl);
     modal(`<div class="burst">${ic('star')}</div><h2>Niveau ${d.lvl} !</h2><p>Ta ville grandit, bravo maire !</p>${rewHTML([['gem', d.gems], ['coin', d.coins]])}
     ${un.length ? `<div class="sec">Débloqué</div><div class="grid">${un.map(u => `<div class="card">${u.img ? `<img class="pv" alt="" src="${u.img}">` : ic(u.ic)}<span>${esc(u.n)}</span></div>`).join('')}</div>` : ''}
     <div class="btns"><button class="btn gr" data-a="mClose">Super !</button></div>`);
-    sfx('level'); vib(60);
+    sfx('level'); vib(60); screenConfetti();
     const [x, y] = center(); setTimeout(() => { fly('gem', x, y - 60, 3); fly('coin', x, y - 60, 4); }, 300);
   });
 }
@@ -838,7 +859,7 @@ function guideTick() {
       const k = g.tx + '|' + (g.el.dataset.a || g.el.id) + (g.el.dataset.p || ''), er = g.el.getBoundingClientRect();
       if (k !== guideKey) {
         const sb = g.el.closest('.sh-b'), tb = g.el.closest('.tabs');
-        if (sb) { const sr = sb.getBoundingClientRect(); if (er.bottom > sr.bottom - 10 || er.top < sr.top) sb.scrollTop += er.top - sr.top - 24; }
+        if (sb) { const sr = sb.getBoundingClientRect(); if (er.bottom > sr.bottom - 10 || er.top < sr.top) sb.scrollTop += er.top - sr.top - 24; if (er.right > sr.right - 10 || er.left < sr.left) sb.scrollLeft += er.left - sr.left - 30; }
         if (tb) { const tr = tb.getBoundingClientRect(); if (er.right > tr.right - 10 || er.left < tr.left) tb.scrollLeft += er.left - tr.left - 40; }
         guideKey = k; return;
       }

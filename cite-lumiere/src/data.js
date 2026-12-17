@@ -84,12 +84,16 @@ const BT = {
   kiosque: { n: 'Kiosque à musique', cat: 'parc', b: 6, r: 6, w: 2, d: 2, c: 12000, l: 11, inc: 1.12 },
   grandparc: { n: 'Grand parc', cat: 'parc', b: 10, r: 7, w: 3, d: 3, c: 30000, l: 13, inc: 1.15 },
   granderoue: { n: 'Grande roue', cat: 'parc', b: 14, r: 8, w: 3, d: 3, c: 60000, l: 16, inc: 1.2 },
-  tour: { n: 'Tour Lumière', cat: 'parc', b: 22, r: 10, w: 2, d: 2, c: 150000, l: 20, inc: 1.3, desc: 'Le monument de ta ville. Elle brille la nuit.' }
+  tour: { n: 'Tour Lumière', cat: 'parc', b: 22, r: 10, w: 2, d: 2, c: 150000, l: 20, inc: 1.3, desc: 'Le monument de ta ville. Elle brille la nuit.' },
+  ecole: { n: 'École', cat: 'cult', b: 5, r: 8, tx: 4, w: 2, d: 2, c: 7000, l: 7, inc: 1.3, desc: 'Les familles adorent. Les maisons proches sont plus belles et ta ville gagne plus d\'impôts.' },
+  cinema: { n: 'Cinéma', cat: 'cult', b: 7, r: 8, tx: 5, w: 2, d: 2, c: 18000, l: 10, inc: 1.3, desc: 'Sorties du soir garanties. Plus de beauté autour et plus d\'impôts.' },
+  musee: { n: 'Musée', cat: 'cult', b: 10, r: 9, tx: 7, w: 3, d: 2, c: 35000, l: 12, inc: 1.3, desc: 'Les touristes arrivent. Beaucoup de beauté autour et plus d\'impôts.' },
+  stade: { n: 'Stade', cat: 'cult', b: 14, r: 11, tx: 10, w: 3, d: 3, c: 70000, l: 15, inc: 1.35, desc: 'Le grand match ! Énorme bonus de beauté et d\'impôts.' }
 };
 const SHOPS = Object.keys(BT).filter(k => BT[k].cat === 'com');
 const CATS = [
   ['res', 'Maisons'], ['ind', 'Usines'], ['com', 'Commerces'], ['util', 'Énergie, eau'],
-  ['svc', 'Services'], ['parc', 'Parcs'], ['spe', 'Spécial']
+  ['svc', 'Services'], ['parc', 'Parcs'], ['cult', 'Loisirs'], ['spe', 'Spécial']
 ];
 
 /* ---- maisons ---- */

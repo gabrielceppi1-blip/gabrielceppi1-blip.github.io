@@ -94,7 +94,7 @@ function canPlace(t, x, y, ignore) {
 }
 function addB(t, x, y, instant) {
   const d = BT[t], b = { id: G.nid++, t, x, y };
-  if (d.cat === 'res') { b.lvl = 0; b.v = Math.floor(R() * 4096); b.up = { e: now() + (instant ? 0 : dur(6)), to: 1 }; }
+  if (d.cat === 'res') { b.lvl = 0; b.v = Math.floor(R() * 4096); b.up = { s: now(), e: now() + (instant ? 0 : dur(6)), to: 1 }; }
   else if (!instant) b.bt = now() + 2500;
   if (d.cat === 'ind') { b.ns = 2; b.sl = [null, null]; }
   if (d.cat === 'com') { b.nq = 2; b.q = []; b.dn = []; }
@@ -287,7 +287,7 @@ function upgradeRes(b, useGems) {
   let val = 0; for (const k in b.req) val += IT[k].v * b.req[k];
   take(b.req);
   const to = b.lvl + 1;
-  b.up = { e: now() + dur(5), to, c: Math.round(val * 1.25 + RES_POP[to] * 2), x: Math.round(val / 5 + to * 6) };
+  b.up = { s: now(), e: now() + dur(5), to, c: Math.round(val * 1.25 + RES_POP[to] * 2), x: Math.round(val / 5 + to * 6) };
   b.req = null; bump('up'); ev('up'); save(); return true;
 }
 function collectRes(b) {
@@ -322,7 +322,8 @@ function recalc() {
   const homes = G.bld.filter(b => b.t === 'maison').sort((a, c) => a.id - c.id);
   const cx = b => b.x + BT[b.t].w / 2, cy = b => b.y + BT[b.t].d / 2;
   const svcs = G.bld.filter(b => BT[b.t].cat === 'svc' && b.st.conn);
-  const parks = G.bld.filter(b => BT[b.t].cat === 'parc');
+  const cult = b => BT[b.t].cat === 'cult' && b.st.conn && !b.bt;
+  const parks = G.bld.filter(b => BT[b.t].cat === 'parc' || cult(b));
   let pop = 0, hap = 0, nh = 0, maxL = 0;
   homes.forEach(b => {
     const s = b.st; s.lack = {}; s.cov = {}; let beauty = 0;
@@ -342,7 +343,8 @@ function recalc() {
     } else s.pop = 0;
   });
   CITY.pop = pop; CITY.happy = nh ? hap / nh : 1; CITY.util = util; CITY.maxRes = maxL; CITY.nRes = homes.length;
-  CITY.rate = Math.round(pop * 1.2 * (.5 + .5 * CITY.happy) + 30); // pièces par heure
+  CITY.bonus = Math.min(.5, G.bld.reduce((a, b) => a + (cult(b) ? BT[b.t].tx / 100 : 0), 0)); // écoles, cinémas, musées, stades
+  CITY.rate = Math.round((pop * 1.2 * (.5 + .5 * CITY.happy) + 30) * (1 + CITY.bonus)); // pièces par heure
   CITY.cap = Math.max(300, CITY.rate * 4);
   W.ver++;
   emit('city');
@@ -515,6 +517,7 @@ const OBJ = [
   { t: 'Fais monter une maison au niveau 6', ok: () => CITY.maxRes >= 6, r: { g: 5 } },
   { t: 'Construis une clinique', l: 8, ok: () => countT('clinique') >= 1, r: { g: 5 }, hint: 'bBuild', ty: 'clinique' },
   { t: 'Atteins 5 000 habitants', ok: () => CITY.pop >= 5000, r: { c: 8000, g: 5 } },
+  { t: 'Construis une école', l: 7, h: 'Onglet « Loisirs » : plus de beauté et plus d\'impôts.', ok: () => countT('ecole') >= 1, r: { g: 5 }, hint: 'bBuild', ty: 'ecole' },
   { t: 'Fais monter une maison au niveau 9', ok: () => CITY.maxRes >= 9, r: { g: 10 } },
   { t: 'Atteins 15 000 habitants', ok: () => CITY.pop >= 15000, r: { c: 25000, g: 10 } },
   { t: 'Construis la grande roue', l: 16, ok: () => countT('granderoue') >= 1, r: { g: 15 } },

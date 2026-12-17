@@ -8,7 +8,7 @@ function goFull() {
     if (rq && !document.fullscreenElement) { const r = rq.call(d, { navigationUI: 'hide' }); if (r && r.then) r.then(lockP, () => { }); }
   } catch (e) { }
 }
-function lockP() { try { const o = screen.orientation; if (o && o.lock) o.lock('portrait').catch(() => { }); } catch (e) { } setTimeout(resize, 300); }
+function lockP() { try { const o = screen.orientation; if (o && o.lock) o.lock('landscape').catch(() => { }); } catch (e) { } setTimeout(resize, 300); }
 document.addEventListener('fullscreenchange', () => setTimeout(resize, 120));
 function boot() {
   buildBars();
