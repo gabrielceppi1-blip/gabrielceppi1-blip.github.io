@@ -1,0 +1,6 @@
+{
+  "appId": "fr.glmstudio.citelumiere",
+  "appName": "Cité Lumière",
+  "webDir": "www",
+  "android": { "backgroundColor": "#2f8cf0" }
+}

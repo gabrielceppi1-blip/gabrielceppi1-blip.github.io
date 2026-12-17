@@ -78,14 +78,14 @@ function updHUD() {
 }
 function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.ok).length + (G.daily.m.every(m => m.ok) && !G.daily.chest ? 1 : 0) : 0; }
 function buildBars() {
-  $('#bGift').innerHTML = ic('gift'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe'); $('#bSet').innerHTML = ic('gear');
+  $('#bGift').innerHTML = ic('gift'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe'); $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
   $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
   $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
 }
 
 /* ---------- feuille du bas ---------- */
-function openSheet(k, p) { UI.cur = { k, p }; renderSheet(true); $('#sheet').classList.add('on'); RD.sel = p && p.t ? p : null; }
+function openSheet(k, p) { UI.openT = performance.now(); UI.cur = { k, p }; renderSheet(true); $('#sheet').classList.add('on'); RD.sel = p && p.t ? p : null; }
 function closeSheet() { UI.cur = null; $('#sheet').classList.remove('on'); RD.sel = null; UI.sell = null; }
 function renderSheet(reset) {
   if (!UI.cur) return;
@@ -94,10 +94,25 @@ function renderSheet(reset) {
   const body = $('#shB'), top = body.scrollTop;
   $('#shT').innerHTML = v.t;
   $('#shTabs').innerHTML = v.tabs ? `<div class="tabs">${v.tabs}</div>` : '';
-  body.innerHTML = v.b;
+  const bp = UI.cur.p && UI.cur.p.t && BT[UI.cur.p.t] && UI.cur.k !== 'land' ? UI.cur.p : null;
+  body.innerHTML = (bp ? bHead(bp) : '') + v.b;
+  $('#sheet').style.setProperty('--cc', bp ? catOf(bp).c : '');
+  $('#sheet').classList.toggle('bsh', !!bp);
   $('#sheet').classList.toggle('tall', !!v.tall);
   if (!reset) body.scrollTop = top; else body.scrollTop = 0;
   tickTimers();
+}
+function roleOf(t) {
+  const d = BT[t];
+  if (d.cat === 'util') return `+${d.cap} ${{ elec: 'électricité', eau: 'eau', dech: 'déchets' }[d.u] || ''}`;
+  if (d.cat === 'svc') return `Protège à ${d.r} cases`;
+  if (d.cat === 'parc') return `Beauté +${d.b} autour`;
+  return d.desc || '';
+}
+function bHead(b) {
+  const d = BT[b.t], ci = catOf(b), res = d.cat === 'res';
+  return `<div class="bhead" style="--c:${ci.c}">${res ? `<div class="bimg lvl"><b>${b.lvl || 1}</b><small>niveau</small></div>` : `<img class="bimg" alt="" src="${preview(b.t)}">`}
+  <div class="tx"><span class="cat">${ic(ci.ic)}${ci.n}</span><p>${esc(d.desc || roleOf(b.t))}</p></div></div>`;
 }
 function tickTimers() {
   let fin = false;
@@ -109,7 +124,7 @@ function tickTimers() {
   document.querySelectorAll('[data-pe]').forEach(e => { const s = +e.dataset.ps, en = +e.dataset.pe; e.style.width = clamp((now() - s) / (en - s) * 100, 0, 100) + '%'; });
   return fin;
 }
-const tabBtn = (a, p, on, icn, label) => `<button class="tab${on ? ' on' : ''}" data-a="${a}" data-p="${p}">${ic(icn)}${label}</button>`;
+const tabBtn = (a, p, on, icn, label, col) => `<button class="tab${on ? ' on' : ''}" data-a="${a}" data-p="${p}"${col ? ` style="--c:${col}"` : ''}>${ic(icn)}${label}</button>`;
 function needGrid(rec, mult) {
   let s = '<div class="need">';
   for (const k in rec) { const n = rec[k] * (mult || 1), h = has(k); s += `<div class="nd ${h >= n ? 'ok' : 'no'}">${ic(k)}<span>${h}/${n}</span><small>${esc(IT[k].n)}</small></div>`; }
@@ -270,11 +285,11 @@ const VIEWS = {
   },
   /* ----- construire ----- */
   build() {
-    const tabs = CATS.map(([k, n]) => tabBtn('bTab', k, UI.bTab === k, { res: 'home', ind: 'usineI', com: 'cart', util: 'elec', svc: 'feu', parc: 'land', spe: 'star' }[k] === 'usineI' ? 'fer' : { res: 'home', com: 'cart', util: 'elec', svc: 'feu', parc: 'land', spe: 'star' }[k], n)).join('');
+    const tabs = CATS.map(([k, n]) => tabBtn('bTab', k, UI.bTab === k, CATI[k].ic, n, CATI[k].c)).join('');
     let s = '<div class="grid">';
     Object.keys(BT).filter(t => BT[t].cat === UI.bTab && !BT[t].fixed).sort((a, c) => BT[a].l - BT[c].l).forEach(t => {
       const d = BT[t], lock = d.l > G.lvl, n = countT(t), mx = maxOf(t), full = n >= mx, c = costOf(t);
-      s += `<button class="card${lock || full ? ' lock' : ''}" data-a="bpick" data-p="${t}"><img class="pv" alt="" src="${preview(t)}"><span>${esc(d.n)}</span>${lock ? `<span class="lk">Niveau ${d.l}</span>` : full ? `<span class="lk">${n}/${mx}${t === 'maison' || t === 'usine' ? ' · plus au niveau suivant' : ''}</span>` : mini('coin', fmt(c))}${!lock && !full && mx < 99 ? `<small>${n}/${mx}</small>` : ''}</button>`;
+      s += `<button class="card bc${lock || full ? ' lock' : ''}" style="--c:${CATI[d.cat].c}" data-a="bpick" data-p="${t}"><img class="pv" alt="" src="${preview(t)}"><span>${esc(d.n)}</span><small class="rl">${esc(roleOf(t))}</small>${lock ? `<span class="lk">Niveau ${d.l}</span>` : full ? `<span class="lk">${n}/${mx}${t === 'maison' || t === 'usine' ? ' · plus au niveau suivant' : ''}</span>` : mini('coin', fmt(c))}${!lock && !full && mx < 99 ? `<small>${n}/${mx}</small>` : ''}</button>`;
     });
     s += '</div>';
     const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits.', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
@@ -352,11 +367,12 @@ const VIEWS = {
     const n = G.set.night;
     let s = `<div class="sec">Nom de ta ville</div><div style="display:flex;gap:8px"><input class="txt" id="cityName" maxlength="24" value="${esc(G.name)}"><button class="btn gr" data-a="rename">OK</button></div>
     <div class="sec">Son</div><div class="btns"><button class="btn ${G.set.snd ? 'gr' : 'gy'}" data-a="tSnd">${ic('sound')}Bruitages ${G.set.snd ? 'oui' : 'non'}</button><button class="btn ${G.set.mus ? 'gr' : 'gy'}" data-a="tMus">${ic('music')}Musique ${G.set.mus ? 'oui' : 'non'}</button></div>
+    <div class="sec">Noms des bâtiments</div><div class="btns"><button class="btn ${G.set.lbl !== 0 ? 'gr' : 'gy'}" data-a="lbl">${ic('eye')}${G.set.lbl !== 0 ? 'Affichés' : 'Cachés'}</button></div>
     <div class="sec">Jour et nuit</div><div class="btns">${[['auto', 'clock', 'Heure réelle'], ['jour', 'sun', 'Jour'], ['nuit', 'moon', 'Nuit']].map(([k, i, l]) => `<button class="btn sm ${n === k ? 'gr' : 'gy'}" data-a="tNight" data-p="${k}">${ic(i)}${l}</button>`).join('')}</div>
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
-    <p class="note">Cité Lumière · GLM STUDIO · version 1.0</p>`;
+    <p class="note">Cité Lumière · GLM STUDIO · version 2.1</p>`;
     return { t: 'Réglages', b: s, tall: 1 };
   },
   /* ----- infos ville ----- */
@@ -471,6 +487,7 @@ function roadBar() {
 function openFor(b) {
   const d = BT[b.t];
   if (W.visit) { toast(d.n + (b.lvl ? ' · niveau ' + b.lvl : '')); return; }
+  RD.pops.set(b.id, performance.now());
   if (b.bt) { toast('Construction en cours…', 'build'); return; }
   sfx('tap');
   if (d.cat === 'ind') openSheet('factory', b);
@@ -681,6 +698,7 @@ const ACT = {
   settings() { openSheet('settings'); }, cityinfo() { openSheet('cityinfo'); }, lvlinfo() { openSheet('lvlinfo'); },
   rename() { const v = ($('#cityName').value || '').trim().slice(0, 24); if (v) { G.name = v; save(); toast('Ta ville s\'appelle ' + v + ' !', 'home'); NET.publish(true); } },
   firstName() { const v = (($('#firstName') || {}).value || '').trim().slice(0, 24); G.name = v || 'Ma Cité'; save(true); closeModal(); NET.publish(true); setTimeout(showGift, 300); },
+  lbl() { setLabels(G.set.lbl === 0); toast(G.set.lbl ? 'Noms des bâtiments affichés' : 'Noms des bâtiments cachés', 'eye'); if (UI.cur) renderSheet(); },
   tSnd() { G.set.snd = G.set.snd ? 0 : 1; save(); renderSheet(); },
   tMus() { G.set.mus = G.set.mus ? 0 : 1; save(); music(G.set.mus); renderSheet(); },
   tNight(k) { G.set.night = k; save(); renderSheet(); },
@@ -761,3 +779,81 @@ ACT.vbuy = i => {
   if (o.lid) NET.buy(o).then(fin);
   else { G.coins -= o.p; addItem(o.it, o.n); if (o.vk) G.stats[o.vk] = 1; bump('buy'); ev('buy'); save(); fin(true); }
 };
+
+/* ---------- noms des bâtiments ---------- */
+function setLabels(on) {
+  G.set.lbl = on ? 1 : 0; save();
+  for (const [, e] of BG) if (e.g.userData.fm) e.g.userData.fm.visible = on;
+  $('#bLbl').classList.toggle('off', !on); RD.dirty = true;
+}
+
+/* ---------- la main qui montre où toucher (premiers objectifs) ---------- */
+const GUIDE_MAX = 12;
+const ART = { maison: 'ta maison', usine: 'ton usine', mairie: 'la mairie', atelier: 'l\'atelier', marche: 'le marché', gare: 'le port', entrepot: 'l\'entrepôt' };
+function guideTarget() {
+  const o = curObj();
+  if (!o || W.visit || G.obj >= GUIDE_MAX || (o.l && G.lvl < o.l) || o.ok() || !G.name) return null;
+  if ($('#modal').classList.contains('on') || $('#boot')) return null;
+  const el = q => { const e = document.querySelector(q); return e && e.offsetParent !== null && !e.closest('.hide') ? e : null; };
+  const m = RD.mode, cur = UI.cur;
+  if (o.ty) {
+    const d = BT[o.ty];
+    if (m.k === 'place') return m.t === o.ty ? { el: el('#pOk'), tx: 'Glisse-le près d\'une route, puis touche ✓', up: 1 } : null;
+    if (m.k !== 'view') return null;
+    if (cur && cur.k === 'build') {
+      if (UI.bTab !== d.cat) return { el: el(`[data-a=bTab][data-p=${d.cat}]`), tx: 'Ouvre l\'onglet « ' + CATS.find(c => c[0] === d.cat)[1] + ' »' };
+      return { el: el(`[data-a=bpick][data-p=${o.ty}]`), tx: 'Choisis : ' + d.n };
+    }
+    if (cur) return null;
+    return { el: el('#bBuild'), tx: 'Touche « Construire »', up: 1 };
+  }
+  if (o.hint === 'bRoad') {
+    if (m.k === 'road') return { pt: [RD.W * .5, RD.H * .5], drag: 1, tx: 'Glisse le doigt sur l\'herbe pour tracer la route' };
+    if (m.k !== 'view' || cur) return null;
+    return { el: el('#bRoad'), tx: 'Touche « Routes »', up: 1 };
+  }
+  if (o.hint && BT[o.hint]) {
+    if (m.k !== 'view') return null;
+    const bs = G.bld.filter(x => x.t === o.hint && !x.bt); if (!bs.length) return null;
+    if (cur && cur.p && cur.p.t === o.hint) { const e = o.sel && el(o.sel); return e ? { el: e, tx: o.h || o.t } : null; }
+    if (cur) return null;
+    const bb = RD.bubbles.find(q => q.b.t === o.hint);
+    if (bb) return { pt: [bb.sx, bb.sy], tx: 'Touche la bulle' };
+    const b = bs[0], d = BT[b.t], [sx, sy, dz] = toScreen(b.x + d.w / 2, b.y + d.d / 2, Math.min(bHeight(b), 1.5) * .5);
+    if (dz > 1 || sx < 30 || sy < 140 || sx > RD.W - 70 || sy > RD.H - 130) return { focus: b, tx: 'Ton objectif : ' + o.t };
+    return { pt: [sx, sy], tx: 'Touche ' + (ART[o.hint] || shortName(b).toLowerCase()) };
+  }
+  return null;
+}
+let guideKey = '', guideFocus = -1;
+function guideTick() {
+  const h = $('#hand'), tip = $('#handTip'), ring = $('#handRing'); if (!h) return;
+  let g = null; try { g = guideTarget(); } catch (e) { g = null; }
+  let pt = g && g.pt;
+  if (APP.scrollTop || APP.scrollLeft) { APP.scrollTop = 0; APP.scrollLeft = 0; }
+  if (g && g.focus) { if (guideFocus !== G.obj && !RD.anim) { guideFocus = G.obj; const d = BT[g.focus.t]; focusTile(g.focus.x + d.w / 2, g.focus.y + d.d / 2 + .5); } g = null; }
+  if (g && g.el) {
+    if (g.el.closest('#sheet') && performance.now() - (UI.openT || 0) < 350) g = null;
+    else {
+      const k = g.tx + '|' + (g.el.dataset.a || g.el.id) + (g.el.dataset.p || ''), er = g.el.getBoundingClientRect();
+      if (k !== guideKey) {
+        const sb = g.el.closest('.sh-b'), tb = g.el.closest('.tabs');
+        if (sb) { const sr = sb.getBoundingClientRect(); if (er.bottom > sr.bottom - 10 || er.top < sr.top) sb.scrollTop += er.top - sr.top - 24; }
+        if (tb) { const tr = tb.getBoundingClientRect(); if (er.right > tr.right - 10 || er.left < tr.left) tb.scrollLeft += er.left - tr.left - 40; }
+        guideKey = k; return;
+      }
+      pt = [er.left - RD.ox + er.width / 2, er.top - RD.oy + er.height / 2];
+    }
+  }
+  if (!g || !pt) { h.classList.add('hide'); ring.classList.add('hide'); tip.classList.add('hide'); return; }
+  h.classList.remove('hide'); ring.classList.remove('hide'); tip.classList.remove('hide');
+  h.classList.toggle('drag', !!g.drag);
+  h.style.transform = `translate(${pt[0] - 20}px,${pt[1] - 4}px)`;
+  ring.style.left = (pt[0] - 30) + 'px'; ring.style.top = (pt[1] - 30) + 'px';
+  ring.classList.toggle('drag', !!g.drag);
+  if (tip.dataset.t !== g.tx) { tip.textContent = g.tx; tip.dataset.t = g.tx; }
+  const tw = tip.offsetWidth || 200, th = tip.offsetHeight || 40;
+  const above = g.up || pt[1] > RD.H * .62, ty = above ? pt[1] - th - 46 : pt[1] + 92;
+  tip.style.transform = `translate(${clamp(pt[0] - tw / 2, 8, RD.W - tw - 8)}px,${clamp(ty, 70, RD.H - th - 8)}px)`;
+}
+setInterval(guideTick, 120);

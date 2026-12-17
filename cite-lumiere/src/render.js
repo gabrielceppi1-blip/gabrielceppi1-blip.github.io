@@ -159,7 +159,32 @@ function syncTrees3D() {
 
 /* ---------- bâtiments ---------- */
 const BG = new Map(); let bWorld = '';
-const selRing = new THREE.Mesh(new THREE.RingGeometry(.92, 1, 4, 1, Math.PI / 4), new THREE.MeshBasicMaterial({ color: '#ffe46a', transparent: true, opacity: .95, depthWrite: false }));
+/* chaque type de bâtiment a sa couleur : on reconnaît tout d'un coup d'œil */
+const CATI = {
+  res: { n: 'Habitation', c: '#2fbf4f', ic: 'home' }, ind: { n: 'Industrie', c: '#ff8a1f', ic: 'fer' }, com: { n: 'Commerce', c: '#2f86e8', ic: 'cart' },
+  util: { n: 'Service public', c: '#9b5cf0', ic: 'elec' }, svc: { n: 'Sécurité et santé', c: '#ff3b30', ic: 'feu' }, parc: { n: 'Parc et loisirs', c: '#14b8a0', ic: 'land' },
+  spe: { n: 'Bâtiment spécial', c: '#f5a300', ic: 'star' }
+};
+const SHORT = { maison: 'Maison', mairie: 'Mairie', entrepot: 'Entrepôt', panneau: 'Autres villes', usine: 'Usine', marche: 'Marché', gare: 'Port', centrale: 'Centrale', chateau: 'Château d\'eau', dechets: 'Déchetterie', solaire: 'Solaire', epuration: 'Usine des eaux', tri: 'Tri', pompiers: 'Pompiers', police: 'Police', clinique: 'Clinique', meubles: 'Meubles', mode: 'Mode', electronique: 'Électronique', granderoue: 'Grande roue', tour: 'Tour Lumière', grandparc: 'Grand parc', banc: 'Banc', bosquet: 'Bosquet', jardin: 'Jardin', kiosque: 'Kiosque', statue: 'Statue', fontaine: 'Fontaine' };
+const shortName = b => SHORT[b.t] || BT[b.t].n;
+const catOf = b => CATI[BT[b.t].cat] || CATI.spe;
+const FRAME = {};
+function frameMat(cat) {
+  if (FRAME[cat]) return FRAME[cat];
+  if (!FRAME.tex) {
+    const c = mkCanvas(128, 128), g = c.getContext('2d');
+    g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(0, 0, 128, 128);
+    g.strokeStyle = '#fff'; g.lineWidth = 9; g.setLineDash([16, 7]); g.strokeRect(5, 5, 118, 118);
+    FRAME.tex = ctex(c);
+  }
+  return (FRAME[cat] = new THREE.MeshBasicMaterial({ map: FRAME.tex, color: (CATI[cat] || CATI.spe).c, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+}
+function addFrame(g, b) {
+  const d = BT[b.t]; if (b.t === 'panneau') return;
+  const fm = new THREE.Mesh(new THREE.PlaneGeometry(d.w - .06, d.d - .06).rotateX(-Math.PI / 2), frameMat(d.cat));
+  fm.position.y = .045; fm.renderOrder = 2; fm.userData.frame = 1; fm.visible = G.set.lbl !== 0; g.add(fm); g.userData.fm = fm;
+}
+const selRing = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 4, 1, Math.PI / 4), new THREE.MeshBasicMaterial({ color: '#ffe46a', transparent: true, opacity: .95, depthWrite: false }));
 selRing.rotation.x = -Math.PI / 2; selRing.visible = false; selRing.renderOrder = 4; scene.add(selRing);
 function frontRot(b) {
   const d = BT[b.t], cnt = [0, 0, 0, 0]; // +z, +x, -z, -x
@@ -181,7 +206,7 @@ function syncBuildings() {
     if (e) scene.remove(e.g);
     const g = buildModel(b), d = BT[b.t];
     g.position.set(b.x + d.w / 2, 0, b.y + d.d / 2); g.rotation.y = rot; g.userData.bid = b.id;
-    scene.add(g); BG.set(b.id, { g, key, x: b.x, y: b.y, rot, b });
+    addFrame(g, b); scene.add(g); BG.set(b.id, { g, key, x: b.x, y: b.y, rot, b });
     if (e) RD.pops.set(b.id, performance.now());
     RD.dirty = true;
   }
@@ -480,7 +505,7 @@ function bubbleOf(b) {
 function drawOverlay() {
   const c = ox, dpr = RD.dpr, z = RD.cam.z, m = RD.mode;
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, ov.width, ov.height); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  RD.bubbles = []; RD.sales = [];
+  RD.bubbles = []; RD.sales = []; RD.tags = [];
   if (m.k !== 'view') return;
   hudRects();
   const bs = clamp(34 * Math.sqrt(z), 26, 46), list = [];
@@ -519,6 +544,7 @@ function drawOverlay() {
     c.fillStyle = '#16304f'; c.font = '900 11px Nunito,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('À VENDRE', 0, -6);
     c.restore();
   }
+  if (G.set.lbl !== 0) drawTags(c, z);
   if (RD.hint) {
     const b = G.bld.find(x => x.t === RD.hint);
     if (b) {
@@ -528,6 +554,39 @@ function drawOverlay() {
       c.beginPath(); c.moveTo(-11, -26); c.lineTo(11, -26); c.lineTo(11, -8); c.lineTo(20, -8); c.lineTo(0, 12); c.lineTo(-20, -8); c.lineTo(-11, -8); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.stroke();
       c.restore();
     }
+  }
+}
+
+const TAG_PRI = { spe: 0, ind: 1, com: 2, util: 3, svc: 4, parc: 5, res: 6 };
+function drawTags(c, z) {
+  RD.tags = [];
+  if (z < .42) return;
+  const placed = RD.bubbles.map(bb => ({ l: bb.sx - bb.r, r: bb.sx + bb.r, t: bb.sy - bb.r, b: bb.sy + bb.r }));
+  const list = [];
+  for (const b of W.bld) {
+    const d = BT[b.t];
+    if (d.cat === 'res' && z < .75) continue;
+    if ((b.t === 'banc' || b.t === 'bosquet' || b.t === 'fontaine') && z < 1.1) continue;
+    const [sx, sy, dz] = toScreen(b.x + d.w / 2, b.y + d.d / 2, 0); if (dz > 1) continue;
+    if (sx < -60 || sy < -20 || sx > RD.W + 60 || sy > RD.H + 20) continue;
+    list.push({ b, d, sx, sy, p: TAG_PRI[d.cat] });
+  }
+  list.sort((a, b) => a.p - b.p || b.sy - a.sy);
+  const fs = clamp(11 * Math.sqrt(z), 10, 13);
+  c.font = `800 ${fs}px Nunito,sans-serif`; c.textBaseline = 'middle'; c.textAlign = 'left';
+  for (const it of list) {
+    const ci = CATI[it.d.cat] || CATI.spe, txt = shortName(it.b), lv = it.d.cat === 'res' ? String(it.b.lvl || 1) : '';
+    const tw = c.measureText(txt).width, h = fs + 9, ic2 = h - 4, w = ic2 + tw + 12 + (lv ? h - 2 : 0);
+    const x0 = it.sx - w / 2, y0 = it.sy + 4, rr = { l: x0 - 2, r: x0 + w + 2, t: y0 - 2, b: y0 + h + 2 };
+    if (placed.some(q => rr.l < q.r && rr.r > q.l && rr.t < q.b && rr.b > q.t) || underHud(it.sx, y0 + h / 2, w / 2)) continue;
+    placed.push(rr); RD.tags.push({ b: it.b, ...rr });
+    c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 5; c.shadowOffsetY = 1.5;
+    c.fillStyle = 'rgba(255,255,255,.96)'; c.beginPath(); c.roundRect(x0, y0, w, h, h / 2); c.fill(); c.shadowColor = 'transparent';
+    c.fillStyle = ci.c; c.beginPath(); c.arc(x0 + h / 2, y0 + h / 2, ic2 / 2, 0, 7); c.fill();
+    const im = IMG[ci.ic]; if (im && im.complete) { c.drawImage(im, x0 + h / 2 - ic2 * .36, y0 + h / 2 - ic2 * .36, ic2 * .72, ic2 * .72); }
+    c.fillStyle = '#15233f'; c.fillText(txt, x0 + ic2 + 7, y0 + h / 2 + .5);
+    if (lv) { const lx = x0 + w - h / 2 - 1; c.fillStyle = ci.c; c.beginPath(); c.arc(lx, y0 + h / 2, (h - 6) / 2, 0, 7); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(lv, lx, y0 + h / 2 + .5); c.textAlign = 'left'; }
+    c.restore();
   }
 }
 
@@ -561,7 +620,7 @@ function frame(t) {
     }
   }
   const sel = RD.sel && BG.get(RD.sel.id);
-  if (sel) { const d = BT[RD.sel.t], s = 1 + Math.sin(RD.t * 5) * .03; selRing.visible = true; selRing.position.set(sel.g.position.x, .075, sel.g.position.z); selRing.scale.set(d.w * .72 * s, d.d * .72 * s, 1); } else selRing.visible = false;
+  if (sel) { const d = BT[RD.sel.t], s = 1 + Math.sin(RD.t * 5) * .03; selRing.visible = true; selRing.material.color.set(catOf(RD.sel).c); selRing.position.set(sel.g.position.x, .075, sel.g.position.z); selRing.scale.set(d.w * .72 * s, d.d * .72 * s, 1); } else selRing.visible = false;
   stepParts(dt); PT3.pts.material.uniforms.scale.value = RD.H * RD.dpr * .5 / Math.tan(15 * DEG);
   sea.material.map.offset.set(RD.t * .004, RD.t * .002); RD.foam.opacity = .45 + .25 * Math.sin(RD.t * 1.4);
   if (RD.dirty || t - RD.shadowT > 1000) { renderer.shadowMap.needsUpdate = true; RD.dirty = false; RD.shadowT = t; }
@@ -650,6 +709,7 @@ function tap(sx, sy) {
   if (m.k === 'place') { const [tx, ty] = s2t(sx, sy); const d = BT[m.t]; m.x = clamp(tx - Math.floor(d.w / 2), 0, N - d.w); m.y = clamp(ty - Math.floor(d.d / 2), 0, N - d.d); emit('ghost'); return; }
   if (m.k === 'road') return;
   for (const bb of RD.bubbles) if (Math.hypot(sx - bb.sx, sy - bb.sy) < bb.r) { emit('bubble', bb.b); return; }
+  if (RD.tags) for (const q of RD.tags) if (sx > q.l && sx < q.r && sy > q.t - 4 && sy < q.b + 4) { emit('tapB', q.b); return; }
   if (!W.visit) for (const s of RD.sales) if (Math.abs(sx - s.sx) < 42 && sy > s.sy - 28 && sy < s.sy + 24) { emit('land', s.k); return; }
   const b = hitBuilding(sx, sy);
   if (b) { emit('tapB', b); return; }

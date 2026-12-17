@@ -28,3 +28,15 @@ Sans ces deux valeurs, le jeu fonctionne hors ligne avec 4 villes de démonstrat
 
 ## Application Android
 Le jeu appelle `window.CiteNative`. C'est le même pont que `RempartNative` dans Dernier Rempart : pubs récompensées, achats, vibration et bouton retour.
+
+## Faire l'APK Android
+Le dossier `apk/` contient le projet Android (Capacitor). Avec Node 24, Java 21 et le SDK Android :
+
+```
+cd apk
+./faire_apk.sh
+```
+
+Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
+Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
+

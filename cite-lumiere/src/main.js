@@ -16,6 +16,7 @@ function boot() {
   const had = load();
   if (!had) { newGame(); save(true); }
   if (!G.bld.some(b => b.t === 'panneau')) { for (const [x, y] of [[22, 24], [22, 22], [19, 24]]) if (canPlace('panneau', x, y)) { addB('panneau', x, y, true); break; } }
+  $('#bLbl').classList.toggle('off', G.set.lbl === 0);
   const away = catchUp();
   dailyCheck(); fillOrders(); if (!G.port.offers.length) portRefresh(true);
   const hall = G.bld.find(b => b.t === 'mairie');
