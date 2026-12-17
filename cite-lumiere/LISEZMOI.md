@@ -40,6 +40,14 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 4.0
+- La ville n'est plus une île carrée : grande campagne autour (collines, forêts, rochers, chemins de terre, montagnes au loin), plage avec parasols, phare, et une autoroute avec des voitures qui arrivent en ville sous un panneau « Bienvenue à … ».
+- Écran d'accueil : la ville tourne en 3D derrière le logo, puis la caméra plonge sur la mairie.
+- Pose d'un bâtiment plus claire : tout le décor devient blanc, seul le bâtiment reste en couleur avec un cadre jaune (rouge si la place ne va pas), un message dit pourquoi, et les boutons ✕ / ✓ suivent le bâtiment.
+- Bulles au-dessus des usines et des magasins : anneau vert qui avance pendant la fabrication, « zzZ » quand ils ne font rien.
+- Usines et magasins : le décor s'assombrit, les objets à fabriquer s'affichent en ronds à gauche du bâtiment, les places de production à droite, le nom en bas avec ‹ › pour passer au suivant. Le bouton « i » ouvre la fiche complète.
+- Terrains à acheter : petits boutons « + » et une seule ligne pointillée autour de la ville, à la place des panneaux « À VENDRE ».
+
 ## Nouveautés 3.0 et 3.1
 - Jeu en horizontal (l'appli Android reste en largeur).
 - Ciel, nuages, mer animée, couchers de soleil, vue au ras des rues.

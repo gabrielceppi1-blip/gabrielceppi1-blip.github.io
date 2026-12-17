@@ -38,6 +38,10 @@ function fly(id, x, y, n, label) {
     $('#fly').appendChild(t); t.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,-50px)', opacity: 0 }], { duration: 1200 }).onfinish = () => t.remove();
   }
 }
+function floatTx(x, y, txt, col) {
+  const t = document.createElement('div'); t.className = 'ft'; t.textContent = txt; t.style.left = x + 'px'; t.style.top = (y - 30) + 'px'; if (col) t.style.color = col;
+  $('#fly').appendChild(t); t.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,-50px)', opacity: 0 }], { duration: 1300 }).onfinish = () => t.remove();
+}
 const flyAt = (got, b) => { const [x, y] = b ? bScreen(b) : center(); flyGot(got, x, y); };
 function flyGot(got, x, y) { got.forEach(([id, n], i) => setTimeout(() => fly(id, x, y, Math.min(n, 5), '+' + fmt(n)), i * 160)); }
 const center = () => [RD.W / 2, RD.H / 2];
@@ -87,7 +91,7 @@ function buildBars() {
 }
 
 /* ---------- feuille du bas ---------- */
-function openSheet(k, p) { UI.openT = performance.now(); if (p && p.t && BT[p.t] && k !== 'land') setTimeout(() => keepVisible(p), 30); UI.cur = { k, p }; renderSheet(true); $('#sheet').classList.add('on'); RD.sel = p && p.t ? p : null; }
+function openSheet(k, p) { radOff(); UI.openT = performance.now(); if (p && p.t && BT[p.t] && k !== 'land') setTimeout(() => keepVisible(p), 30); UI.cur = { k, p }; renderSheet(true); $('#sheet').classList.add('on'); RD.sel = p && p.t ? p : null; }
 function keepVisible(b) {
   const sh = $('#sheet'); if (!sh.classList.contains('on') || sh.classList.contains('tray')) return;
   const d = BT[b.t], free = RD.W - sh.offsetWidth, [sx, sy] = toScreen(b.x + d.w / 2, b.y + d.d / 2, 0);
@@ -95,9 +99,10 @@ function keepVisible(b) {
   const [ax, az] = groundAt(sx, sy), [bx, bz] = groundAt(free / 2, RD.H * .55);
   focusTile(RD.cam.x + ax - bx, RD.cam.y + az - bz);
 }
-function closeSheet() { UI.cur = null; $('#sheet').classList.remove('on'); RD.sel = null; UI.sell = null; }
+function closeSheet() { UI.cur = null; $('#sheet').classList.remove('on'); RD.sel = null; UI.sell = null; radOff(); }
 function renderSheet(reset) {
   if (!UI.cur) return;
+  if (UI.cur.rad) { renderRad(); return; }
   const v = VIEWS[UI.cur.k](UI.cur.p);
   if (!v) { closeSheet(); return; }
   const body = $('#shB'), top = body.scrollTop;
@@ -439,7 +444,7 @@ const VIEWS = {
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
-    <p class="note">Cité Lumière · GLM STUDIO · version 3.1</p>`;
+    <p class="note">Cité Lumière · GLM STUDIO · version 4.0</p>`;
     return { t: 'Réglages', b: s, tall: 1 };
   },
   /* ----- infos ville ----- */
@@ -527,10 +532,11 @@ function vib(ms) { if (NAT && NAT.vib) NAT.vib(ms); else if (navigator.vibrate) 
 
 /* ---------- modes (poser, routes) ---------- */
 function setModebar(msg, btns) {
+  $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove();
   $('#mainbar').classList.add('hide'); $('#rcol').classList.add('hide'); $('#obj').classList.add('hide');
   $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
 }
-function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
+function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
 function startPlace(t, moving) {
   closeSheet();
   const d = BT[t], [cx, cy] = center();
@@ -545,12 +551,48 @@ function startPlace(t, moving) {
     if (best) [x, y] = best;
   }
   RD.mode = { k: 'place', t, x: clamp(x, 0, N - d.w), y: clamp(y, 0, N - d.d), move: moving || null };
-  focusTile(RD.mode.x + d.w / 2, RD.mode.y + d.d / 2);
-  const cost = moving ? '' : ' ' + mini('coin', fmt(costOf(t)));
-  setModebar(`${moving ? 'Glisse le bâtiment à sa nouvelle place' : 'Glisse ' + esc(d.n.toLowerCase()) + ' pour le placer'}`, `<button class="bb rd" data-a="pCancel">${ic('cross')}<span>Annuler</span></button><button class="bb gr" data-a="pOk" id="pOk">${ic('check')}<span>${moving ? 'Ici' : 'Poser'}${cost}</span></button>`);
+  // la caméra vole jusqu'à la place proposée et s'approche un peu
+  focusTile(RD.mode.x + d.w / 2, RD.mode.y + d.d / 2 + .6, clamp(Math.max(RD.cam.z, 1.5 - Math.max(d.w, d.d) * .08), .9, 1.9));
+  const cost = moving ? '' : ' · ' + mini('coin', fmt(costOf(t)));
+  setModebar(`<span class="pn">${catDot(t)}${esc(moving ? 'Déplacer : ' + d.n : d.n)}${cost}</span><small id="pWhy"></small>`, '');
+  $('#modebar').classList.add('place');
+  $('#modebar').insertAdjacentHTML('beforeend', `<div id="gBtns"><button class="bb rd" data-a="pCancel" aria-label="Annuler">${ic('cross')}</button><button class="bb gr" data-a="pOk" id="pOk" aria-label="Valider">${ic('check')}</button></div>`);
   updGhost();
 }
-function updGhost() { const m = RD.mode; if (m.k !== 'place') return; const ok = canPlace(m.t, m.x, m.y, m.move ? m.move.id : 0); const b = $('#pOk'); if (b) b.classList.toggle('off', !ok); }
+function catDot(t) { const c = (CATI[BT[t].cat] || CATI.spe); return `<i class="cdot" style="background:${c.c}">${ic(c.ic)}</i>`; }
+/* pourquoi on peut (ou pas) poser ici : dit clairement au joueur */
+function placeWhy(m) {
+  const d = BT[m.t], ig = m.move ? m.move.id : 0;
+  for (let j = m.y; j < m.y + d.d; j++) for (let i = m.x; i < m.x + d.w; i++) {
+    if (!tileOpen(i, j)) return ['bad', 'Ce terrain n\'est pas encore à toi'];
+    const k = idx(i, j); if (W.road[k]) return ['bad', 'Pas sur la route !'];
+    if (W.occ[k] && W.occ[k] !== ig) return ['bad', 'Il y a déjà quelque chose ici'];
+  }
+  if (d.cat !== 'parc') {
+    let road = false;
+    for (let a = m.x - 1; a <= m.x + d.w; a++) for (let b = m.y - 1; b <= m.y + d.d; b++) { const side = (a < m.x || a >= m.x + d.w) !== (b < m.y || b >= m.y + d.d); if (side && inMap(a, b) && W.road[idx(a, b)] && W.conn[idx(a, b)]) road = true; }
+    if (!road) return ['warn', 'Mets-le contre une route (sinon il ne marchera pas)'];
+  }
+  return ['ok', 'Bonne place ! Touche ✓ pour valider'];
+}
+function updGhost() {
+  const m = RD.mode; if (m.k !== 'place') return;
+  const [k, tx] = placeWhy(m), b = $('#pOk'), w = $('#pWhy');
+  if (b) b.classList.toggle('off', k === 'bad');
+  if (w) { w.textContent = tx; w.className = 'pw-' + k; }
+}
+/* les boutons ✓ et ✕ suivent le bâtiment, juste à côté de lui */
+function placeBtns() {
+  const m = RD.mode, gb = $('#gBtns'); if (!gb || !OVL.g) return;
+  const d = BT[m.t], h = Math.min(OVL.g.userData.h || 1, 4);
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const [a, b] of [[m.x, m.y], [m.x + d.w, m.y], [m.x, m.y + d.d], [m.x + d.w, m.y + d.d]]) for (const hh of [0, h]) { const [sx, sy] = toScreen(a, b, hh); x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
+  const bw = gb.offsetWidth || 140, bh = gb.offsetHeight || 60;
+  let x = x1 + 8, y = y1 - bh * .8;
+  if (x + bw > RD.W - 70) x = x0 - bw - 8;
+  x = clamp(x, 8, RD.W - bw - 8); y = clamp(y, 64, RD.H - bh - 10);
+  gb.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+}
 on('ghost', updGhost);
 function startRoads() {
   closeSheet(); RD.mode = { k: 'road', erase: false };
@@ -570,8 +612,7 @@ function openFor(b) {
   if (b.dmg) { if (isDmg(b)) { sfx('tap'); openSheet('repair', b); } else toast(b.dmg.k === 'feu' ? 'Au feu ! Il brûle encore…' : 'Ça souffle fort…', DIS[b.dmg.k].ic); return; }
   if (b.bt) { toast('Construction en cours…', 'build'); return; }
   sfx('tap');
-  if (d.cat === 'ind') openSheet('factory', b);
-  else if (d.cat === 'com') openSheet('shop', b);
+  if (d.cat === 'ind' || d.cat === 'com') openRad(b);
   else if (b.t === 'maison') openSheet('res', b);
   else if (b.t === 'mairie') { if (G.tax >= 1 && !UI.cur) { doTax(b); } openSheet('hall', b); }
   else if (b.t === 'entrepot') openSheet('storage', b);
@@ -607,7 +648,7 @@ function collectAt(b) {
   if (b.t === 'mairie') { doTax(b); afterChange(); return; }
   openFor(b);
 }
-on('bubble', b => { if (W.visit) return; if (b.dmg || b.t === 'aeroport') openFor(b); else collectAt(b); });
+on('bubble', b => { if (W.visit) return; const k = (bubbleOf(b) || {}).k; if (b.dmg || b.t === 'aeroport' || k === 'work' || k === 'idle') openFor(b); else collectAt(b); });
 on('tapB', b => openFor(b));
 on('land', k => openSheet('land', k));
 on('tapTree', ({ x, y }) => { const r = cutTree(x, y); if (r) { sfx('pop'); const [sx, sy] = toScreen(x + .5, y + .5, .5); fly('xp', sx, sy, 1, '+1'); if (typeof r === 'string') { fly(r, sx, sy, 1); toast('Objet rare trouvé : ' + IT[r].n + ' !', r); } afterChange(); } });
@@ -655,8 +696,11 @@ const ACT = {
   pOk() {
     const m = RD.mode; if (m.k !== 'place') return;
     if (m.move) { if (moveB(m.move, m.x, m.y)) { RD.pops.set(m.move.id, performance.now()); sfx('build'); endMode(); } else { toast('Impossible ici.'); sfx('err'); } return; }
-    const b = buyBuilding(m.t, m.x, m.y);
-    if (b) { sfx('build'); vib(30); endMode(); RD.pops.set(b.id, performance.now()); if (!b.st.conn && BT[b.t].cat !== 'parc') toast('Pense à le relier à une route !', 'road'); afterChange(); }
+    const c0 = costOf(m.t), b = buyBuilding(m.t, m.x, m.y);
+    if (b) {
+      sfx('build'); vib(30); endMode(); RD.pops.set(b.id, performance.now());
+      const d = BT[b.t]; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; fx(b.x + d.w / 2 + Math.cos(a) * (d.w * .55 + .2), .05, b.y + d.d / 2 + Math.sin(a) * (d.d * .55 + .2), 'dust'); }
+      if (c0 > 0) { const [sx, sy] = bScreen(b); floatTx(sx, sy, '-' + fmt(c0), '#ffd75e'); } if (!b.st.conn && BT[b.t].cat !== 'parc') toast('Pense à le relier à une route !', 'road'); afterChange(); }
     else { toast(canPlace(m.t, m.x, m.y) ? 'Pas assez de pièces.' : 'Impossible ici : la place doit être libre et à toi.'); sfx('err'); }
   },
   roads() { startRoads(); }, rPaint() { RD.mode.erase = false; roadBar(); }, rErase() { RD.mode.erase = true; roadBar(); }, rDone() { endPaint(); endMode(); afterChange(); },
@@ -672,11 +716,13 @@ const ACT = {
   goGlob() { closeModal(); if (G.lvl < 4) { toast('Le marché mondial ouvre au niveau 4.', 'globe'); return; } openGlob(); },
   goPort() { closeModal(); if (!countT('gare')) { toast(BT.gare.l > G.lvl ? 'Le port arrive au niveau ' + BT.gare.l + '.' : 'Construis d\'abord le port de commerce (Construire › Spécial).', 'ship'); return; } openSheet('orders'); },
   // usine
-  fprod(id) {
+  fprod(id, el) {
     const b = P(), it = IT[id];
     if (it.lvl > G.lvl) { toast('Débloqué au niveau ' + it.lvl + '.', 'lock'); return; }
-    if (factoryAdd(b, id)) { sfx('pop'); renderSheet(); } else { toast('Toutes les places sont prises.', 'clock'); sfx('err'); }
+    if (factoryAdd(b, id)) { sfx('pop'); if (UI.cur.rad) radFly(el, b); renderSheet(); } else { toast('Toutes les places sont prises.', 'clock'); sfx('err'); }
   },
+  radNav(dir) { const b = P(), d = BT[b.t], same = G.bld.filter(x => BT[x.t].cat === d.cat && !x.bt).sort((a, c) => a.id - c.id), i = same.indexOf(b); openRad(same[(i + (+dir) + same.length) % same.length]); },
+  radInfo() { const b = P(); openSheet(BT[b.t].cat === 'ind' ? 'factory' : 'shop', b); },
   fcol() { const b = P(); collectAt(b); },
   fslot() { const b = P(), c = factorySlotCost(b), gem = b.ns + 1 >= 5; confirmBox('Nouvelle place', `Produire une chose de plus en même temps pour ${gem ? mini('gem', c) : mini('coin', fmt(c))} ?`, 'Acheter', () => { if (factoryAddSlot(b)) { sfx('level'); afterChange(); } else { toast(gem ? 'Pas assez de gemmes.' : 'Pas assez de pièces.'); sfx('err'); } }); },
   fspeed(i) {
@@ -700,12 +746,12 @@ const ACT = {
     });
   },
   // commerce
-  sq(id) {
+  sq(id, el) {
     const b = P(), it = IT[id];
     if (it.lvl > G.lvl) { toast('Débloqué au niveau ' + it.lvl + '.', 'lock'); return; }
     if (b.q.length >= b.nq) { toast('La file est pleine.', 'clock'); sfx('err'); return; }
     if (!hasAll(it.rec)) { const m = missing(it.rec); toast('Il manque : ' + Object.keys(m).map(k => IT[k].n + ' ×' + m[k]).join(', ')); sfx('err'); return; }
-    shopAdd(b, id); sfx('pop'); renderSheet();
+    shopAdd(b, id); sfx('pop'); if (UI.cur.rad) radFly(el, b); renderSheet();
   },
   scol() { collectAt(P()); },
   sslot() { const b = P(), c = shopSlotCost(b); confirmBox('Place de plus', `Ajouter une place dans la file pour ${mini('gem', c)} ?`, 'Acheter', () => { if (shopAddSlot(b)) { sfx('level'); afterChange(); } else { toast('Pas assez de gemmes.', 'gem'); sfx('err'); } }); },
@@ -833,7 +879,7 @@ async function startVisit(p) {
   try { city = p.demo ? demoCity(p) : await NET.city(p.uid); } catch (e) { city = null; }
   if (!city) { toast('Impossible de charger cette ville.'); return; }
   homeCam = Object.assign({}, RD.cam);
-  W.road = city.w.road; W.occ = city.w.occ; W.tree = city.w.tree; W.blocks = city.w.blocks; W.bld = city.w.bld; W.conn = city.w.conn;
+  W.road = city.w.road; W.occ = city.w.occ; W.tree = city.w.tree; W.blocks = city.w.blocks; W.bld = city.w.bld; W.conn = city.w.conn; for (let x = 0; x < 16; x++) W.road[idx(x, 23)] = 1;
   W.visit = Object.assign({ uid: p.uid, demo: p.demo }, city, { w: null }); W.ver++;
   TR.cars = []; TR.peds = []; RD.mode = { k: 'view' };
   ['#topbar', '#rcol', '#mainbar', '#util', '#obj'].forEach(s => $(s).classList.add('hide'));
@@ -888,6 +934,67 @@ function setLabels(on) {
   $('#bLbl').classList.toggle('off', !on); RD.dirty = true;
 }
 
+/* ---------- usines et magasins : les objets en ronds autour du bâtiment ----------
+   À gauche : ce qu'on peut fabriquer (on touche pour lancer). À droite : les places de
+   production, avec le temps qui reste. En haut : le nom, et ‹ › pour passer au suivant. */
+function radOff() { const r = $('#rad'); if (r) r.classList.add('hide'); document.body.classList.remove('radOn'); }
+function openRad(b) {
+  const d = BT[b.t];
+  $('#sheet').classList.remove('on'); UI.sell = null;
+  UI.openT = performance.now(); UI.cur = { k: d.cat === 'ind' ? 'factory' : 'shop', p: b, rad: 1 }; RD.sel = b;
+  document.body.classList.add('radOn'); const r = $('#rad'); r.classList.remove('hide'); r.classList.add('in'); clearTimeout(UI.radT); UI.radT = setTimeout(() => r.classList.remove('in'), 600);
+  RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: b.x + d.w / 2, ty: b.y + d.d / 2 + .3, tz: clamp(RD.cam.z, 1.3, 2), t0: performance.now(), d: 450 };
+  renderRad(true);
+}
+const radItems = b => { const ind = BT[b.t].cat === 'ind', all = ind ? RAW.map(r => r[0]) : GOODS.filter(g => g[2] === b.t).map(g => g[0]), open = all.filter(id => IT[id].lvl <= G.lvl), next = all.find(id => IT[id].lvl > G.lvl); return next ? open.concat([next]) : open; };
+function renderRad() {
+  const b = UI.cur.p, d = BT[b.t], ind = d.cat === 'ind', items = radItems(b), SP = 64, SY = ind ? 64 : 76;
+  const busy = ind ? b.sl.filter(x => x).length : b.q.length, tot = ind ? b.ns : b.nq;
+  let h = '';
+  // à gauche : les objets à fabriquer (colonnes de 3)
+  const cols = Math.ceil(items.length / 3);
+  items.forEach((id, i) => {
+    const it = IT[id], lock = it.lvl > G.lvl, col = Math.floor(i / 3), inCol = Math.min(3, items.length - col * 3), row = i % 3;
+    const x = -(100 + col * SP), y = (row - (inCol - 1) / 2) * SY, miss = !ind && !lock && !hasAll(it.rec);
+    h += `<button class="ri${lock ? ' lock' : ''}${miss ? ' miss' : ''}" data-a="${ind ? 'fprod' : 'sq'}" data-p="${id}" style="left:${x}px;top:${y}px">${ic(id)}<b>${lock ? 'Niv. ' + it.lvl : fmtT(dur(it.t))}</b>${!ind && !lock ? `<span class="rr">${Object.keys(it.rec).map(k => `<i class="${has(k) >= it.rec[k] ? '' : 'no'}">${ic(k)}${it.rec[k]}</i>`).join('')}</span>` : ''}${lock ? `<em>${ic('lock')}</em>` : ''}</button>`;
+  });
+  // à droite : les places de production
+  const sl = [];
+  if (ind) {
+    b.sl.forEach((x, i) => sl.push(!x ? { k: 'empty' } : x.e <= now() ? { k: 'ready', it: x.it } : { k: 'busy', it: x.it, e: x.e, s: x.e - dur(IT[x.it].t), i }));
+    if (factorySlotCost(b)) sl.push({ k: 'add', c: factorySlotCost(b), gem: b.ns + 1 >= 5 });
+  } else {
+    b.dn.forEach(it => sl.push({ k: 'ready', it }));
+    for (let i = 0; i < b.nq; i++) { const q = b.q[i]; sl.push(!q ? { k: 'empty' } : i === 0 ? { k: 'busy', it: q.it, e: q.e, s: Math.max(now() - 1, q.e - dur(IT[q.it].t)) } : { k: 'wait', it: q.it }); }
+    if (shopSlotCost(b)) sl.push({ k: 'add', c: shopSlotCost(b), gem: 1 });
+  }
+  sl.forEach((q, i) => {
+    const col = Math.floor(i / 3), inCol = Math.min(3, sl.length - col * 3), row = i % 3, x = 100 + col * SP, y = (row - (inCol - 1) / 2) * SY, st = `left:${x}px;top:${y}px`;
+    if (q.k === 'empty') h += `<div class="rs empty" style="${st}"><b>Libre</b></div>`;
+    else if (q.k === 'ready') h += `<button class="rs ready" data-a="${ind ? 'fcol' : 'scol'}" style="${st}">${ic(q.it)}<b>Prêt !</b></button>`;
+    else if (q.k === 'busy') h += `<button class="rs busy" data-a="${ind ? 'fspeed' : 'sspeed'}" data-p="${q.i == null ? '' : q.i}" data-s="${q.s}" data-e2="${q.e}" style="${st}">${ic(q.it)}<b data-end="${q.e}"></b></button>`;
+    else if (q.k === 'wait') h += `<div class="rs wait" style="${st}">${ic(q.it)}<b>Ensuite</b></div>`;
+    else h += `<button class="rs add" data-a="${ind ? 'fslot' : 'sslot'}" style="${st}">${ic('plus')}<b>${q.gem ? mini('gem', q.c) : mini('coin', fmt(q.c))}</b></button>`;
+  });
+  const same = G.bld.filter(x => BT[x.t].cat === d.cat && !x.bt);
+  $('#rad').innerHTML = `<div class="rad-top" style="--cc:${catOf(b).c}">${same.length > 1 ? `<button class="rnav" data-a="radNav" data-p="-1" aria-label="Précédent">‹</button>` : ''}<div class="t">${catDot(b.t)}<span>${esc(d.n)}<small>${busy ? busy + '/' + tot + (ind ? ' en production' : ' dans la file') : 'Touche un objet pour le fabriquer'}</small></span></div><button class="rnav i" data-a="radInfo" aria-label="Détails">i</button>${same.length > 1 ? `<button class="rnav" data-a="radNav" data-p="1" aria-label="Suivant">›</button>` : ''}<button class="rnav x" data-a="close" aria-label="Fermer">✕</button></div>
+  <div id="radC" data-sy="${SY}">${h}</div>`;
+  tickTimers(); radPos();
+}
+function radPos() {
+  const c = $('#radC'); if (!c || !UI.cur || !UI.cur.rad) return;
+  const b = UI.cur.p, d = BT[b.t]; let [x, y] = toScreen(b.x + d.w / 2, b.y + d.d / 2, Math.min(bHeight(b), 3) * .4);
+  const L = c.querySelectorAll('.ri').length, R = c.querySelectorAll('.rs').length, cl = Math.ceil(L / 3) * 64 + 76, cr = Math.ceil(R / 3) * 64 + 76;
+  const sy = +c.dataset.sy || 64; x = clamp(x, cl, RD.W - cr); y = clamp(y, sy + 96, Math.max(sy + 96, RD.H - sy - 112));
+  c.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  const t = now(); c.querySelectorAll('.rs.busy').forEach(e => { const s = +e.dataset.s, f = +e.dataset.e2; e.style.setProperty('--p', clamp((t - s) / Math.max(1, f - s), 0, 1) * 100 + '%'); });
+}
+function radFly(from, b) { // l'objet touché s'envole vers le bâtiment
+  if (!from) return; const id = from.dataset.p, d = BT[b.t], [tx, ty] = toScreen(b.x + d.w / 2, b.y + d.d / 2, Math.min(bHeight(b), 3) * .5), [x, y] = elCenter(from);
+  const e = document.createElement('div'); e.className = 'f'; e.innerHTML = svgStr(id, 38); e.style.left = x + 'px'; e.style.top = y + 'px'; $('#fly').appendChild(e);
+  e.animate([{ transform: 'translate(0,0) scale(1.1)' }, { transform: `translate(${tx - x}px,${ty - y}px) scale(.45)`, opacity: .3 }], { duration: 430, easing: 'cubic-bezier(.5,0,.8,.6)' }).onfinish = () => { e.remove(); RD.pops.set(b.id, performance.now()); };
+}
+
 /* ---------- la main qui montre où toucher (premiers objectifs) ---------- */
 const GUIDE_MAX = 12;
 const ART = { maison: 'ta maison', usine: 'ton usine', mairie: 'la mairie', atelier: 'l\'atelier', marche: 'le marché', gare: 'le port', entrepot: 'l\'entrepôt' };
@@ -899,7 +1006,7 @@ function guideTarget() {
   const m = RD.mode, cur = UI.cur;
   if (o.ty) {
     const d = BT[o.ty];
-    if (m.k === 'place') return m.t === o.ty ? { el: el('#pOk'), tx: 'Glisse-le près d\'une route, puis touche ✓', up: 1 } : null;
+    if (m.k === 'place') return m.t === o.ty && placeWhy(m)[0] === 'ok' ? { el: el('#pOk'), tx: '', notip: 1 } : null;
     if (m.k !== 'view') return null;
     if (cur && cur.k === 'build') {
       if (UI.bTab !== d.cat) return { el: el(`[data-a=bTab][data-p=${d.cat}]`), tx: 'Ouvre l\'onglet « ' + CATS.find(c => c[0] === d.cat)[1] + ' »' };
@@ -947,7 +1054,7 @@ function guideTick() {
     }
   }
   if (!g || !pt) { h.classList.add('hide'); ring.classList.add('hide'); tip.classList.add('hide'); return; }
-  h.classList.remove('hide'); ring.classList.remove('hide'); tip.classList.remove('hide');
+  h.classList.remove('hide'); ring.classList.remove('hide'); tip.classList.toggle('hide', !!g.notip);
   h.classList.toggle('drag', !!g.drag);
   h.style.transform = `translate(${pt[0] - 20}px,${pt[1] - 4}px)`;
   ring.style.left = (pt[0] - 30) + 'px'; ring.style.top = (pt[1] - 30) + 'px';

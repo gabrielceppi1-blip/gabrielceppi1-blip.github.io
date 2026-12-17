@@ -23,7 +23,7 @@ function patCanvas(k) {
   const S = 256, c = mkCanvas(S, S), g = c.getContext('2d'), r = rng(k.length * 17 + 3);
   const blot = (col, a, n, rmin, rmax) => { for (let i = 0; i < n; i++) { const x = r() * S, y = r() * S, rr = rmin + r() * (rmax - rmin); g.fillStyle = col; g.globalAlpha = a * (.4 + r() * .6); for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { g.beginPath(); g.ellipse(x + dx, y + dy, rr, rr * (.6 + r() * .5), r() * 3, 0, 7); g.fill(); } } g.globalAlpha = 1; };
   if (k === 'grass' || k === 'forest' || k === 'lawn') {
-    const base = { grass: '#54903a', forest: '#3f7530', lawn: '#5f9f40' }[k];
+    const base = { grass: '#33711a', forest: '#2a5e1c', lawn: '#4f9a2c' }[k];
     g.fillStyle = base; g.fillRect(0, 0, S, S);
     blot(shade(base, .82), .35, 26, 14, 40); blot(shade(base, 1.18), .3, 26, 10, 34); blot(k === 'forest' ? '#6b5a35' : '#9cc35a', .18, 10, 6, 18);
     speckle(g, S, S, .16, 2600, 2, 11);
@@ -175,7 +175,7 @@ function waterTex() {
 
 /* ---- sol d'un quartier (8 x 8 cases) : herbe, routes, trottoirs ---- */
 const GPX = 64; // pixels par case
-function groundRoadAt(x, y) { return inMap(x, y) && W.road[idx(x, y)] && (W.blocks[blockOf(x, y)] || W.visit); }
+function groundRoadAt(x, y) { if (isHW(x, y)) return true; return inMap(x, y) && W.road[idx(x, y)] && (W.blocks[blockOf(x, y)] || W.visit); }
 function drawRoadTile(g, px, py, x, y) {
   const n = groundRoadAt(x, y - 1), e = groundRoadAt(x + 1, y), s = groundRoadAt(x, y + 1), w = groundRoadAt(x - 1, y);
   const P = GPX, sw = Math.round(P * .17), cnt = n + e + s + w;
@@ -225,13 +225,29 @@ function drawGroundBlock(c, bx, by) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   if (!g.grassPat) { g.grassPat = g.createPattern(patCanvas('grass'), 'repeat'); g.forestPat = g.createPattern(patCanvas('forest'), 'repeat'); g.asphPat = g.createPattern(patCanvas('asph'), 'repeat'); g.walkPat = g.createPattern(patCanvas('walk'), 'repeat'); }
   // décale le motif pour qu'il soit continu d'un quartier à l'autre
-  g.save(); g.translate(-(bx * S) % 256, -(by * S) % 256); g.fillStyle = own ? g.grassPat : g.forestPat; g.fillRect(0, 0, S + 512, S + 512); g.restore();
+  g.save(); g.translate(-(bx * S) % 256, -(by * S) % 256); g.fillStyle = g.grassPat; g.fillRect(0, 0, S + 512, S + 512); g.restore();
   if (own) {
     g.save(); g.scale(P / GPX, P / GPX);
     for (let y = by * BS; y < by * BS + BS; y++) for (let x = bx * BS; x < bx * BS + BS; x++) if (W.road[idx(x, y)]) drawRoadTile(g, (x - bx * BS) * GPX, (y - by * BS) * GPX, x, y);
     g.restore();
   } else {
-    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; g.setLineDash([10, 8]); g.strokeRect(2, 2, S - 4, S - 4); g.setLineDash([]);
+    // terrain à acheter : même herbe que la campagne, un peu plus sombre sous les bois
+    const q = P / 4;
+    for (let j = 0; j < BS * 4; j++) for (let i = 0; i < BS * 4; i++) {
+      const wx = bx * BS + (i + .5) / 4, wz = by * BS + (j + .5) / 4, fa = forestAmt(wx, wz), a = fa * .36, dt = dirtAmt(wx, wz) * (1 - fa);
+      if (a > .01) { g.fillStyle = `rgba(15,40,10,${a.toFixed(3)})`; g.fillRect(i * q, j * q, q, q); }
+      if (dt > .01) { g.fillStyle = `rgba(128,98,58,${(dt * .55).toFixed(3)})`; g.fillRect(i * q, j * q, q, q); }
+    }
+    g.save(); g.scale(P / GPX, P / GPX);
+    for (let y = by * BS; y < by * BS + BS; y++) for (let x = bx * BS; x < bx * BS + BS; x++) if (isHW(x, y)) drawRoadTile(g, (x - bx * BS) * GPX, (y - by * BS) * GPX, x, y);
+    g.restore();
+    // limite de la ville : seulement le long des terrains déjà à toi
+    g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 4; g.setLineDash([14, 10]); g.beginPath();
+    if (ownedBlock(bx - 1, by)) { g.moveTo(2, 0); g.lineTo(2, S); }
+    if (ownedBlock(bx + 1, by)) { g.moveTo(S - 2, 0); g.lineTo(S - 2, S); }
+    if (ownedBlock(bx, by - 1)) { g.moveTo(0, 2); g.lineTo(S, 2); }
+    if (ownedBlock(bx, by + 1)) { g.moveTo(0, S - 2); g.lineTo(S, S - 2); }
+    g.stroke(); g.setLineDash([]);
   }
 }
 /* halos des lampadaires la nuit */

@@ -56,6 +56,7 @@ function rebuildWorld() {
   W.road.fill(0); W.occ.fill(0); W.tree.fill(0); W.blocks.fill(0); W.visit = null;
   G.blocks.forEach(b => W.blocks[b] = 1);
   G.roads.forEach(i => W.road[i] = 1);
+  for (let x = 0; x < 16; x++) W.road[idx(x, 23)] = 1; // l'autoroute
   G.trees.forEach(v => W.tree[v >> 2] = (v & 3) + 1);
   W.bld = G.bld;
   W.bld.forEach(b => stamp(b, b.id));
@@ -135,7 +136,7 @@ function setRoad(x, y, on) {
     if (G.coins < 10) { emit('toast', 'Pas assez de pièces'); return false; }
     G.coins -= 10; W.road[i] = 1; W.tree[i] = 0; G.roads.push(i); bump('road'); ev('road');
   } else {
-    if (!W.road[i]) return false;
+    if (!W.road[i] || isHW(x, y)) return false;
     W.road[i] = 0; G.roads.splice(G.roads.indexOf(i), 1);
   }
   W.ver++; return true;
