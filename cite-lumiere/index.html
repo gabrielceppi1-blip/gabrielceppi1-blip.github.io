@@ -1388,7 +1388,7 @@ function bush(m, x, z, s, mat) { Sph(m, x, .05 * s, z, .09 * s, mat || M.hedge()
 function hedge(m, x, z, w, d) { B(m, x, 0, z, w, .1, d, M.hedge()); }
 function parked(m, x, z, ry, col) { B(m, x, .025, z, .42, .08, .19, lam(col), null, 0, ry); B(m, x - .02 * Math.cos(ry || 0), .1, z + .02 * Math.sin(ry || 0), .24, .06, .17, M.glass(), lam(col), 0, ry); }
 function ac(m, x, y, z, r) { const n = 2 + Math.floor(r() * 3); for (let i = 0; i < n; i++) B(m, x + (r() - .5) * .5, y, z + (r() - .5) * .5, .12 + r() * .1, .07, .1 + r() * .08, M.metal()); }
-function parapet(m, w, d, y, mat) { const t = .03, h = .06; B(m, 0, y, -d / 2 + t / 2, w, h, t, mat); B(m, 0, y, d / 2 - t / 2, w, h, t, mat); B(m, -w / 2 + t / 2, y, 0, t, h, d, mat); B(m, w / 2 - t / 2, y, 0, t, h, d, mat); }
+function parapet(m, w, d, y, mat, z) { const t = .03, h = .06; z = z || 0; B(m, 0, y, z - d / 2 + t / 2, w, h, t, mat); B(m, 0, y, z + d / 2 - t / 2, w, h, t, mat); B(m, -w / 2 + t / 2, y, z, t, h, d, mat); B(m, w / 2 - t / 2, y, z, t, h, d, mat); }
 function tank(m, x, y, z) { for (const [a, b] of [[-.06, -.06], [.06, -.06], [-.06, .06], [.06, .06]]) B(m, x + a, y, z + b, .015, .12, .015, M.dark()); Cyl(m, x, y + .12, z, .09, .09, .16, M.wood(), 10); Cone(m, x, y + .28, z, .1, .06, M.dark(), 10); }
 function lampPost(m, x, z) { Cyl(m, x, 0, z, .012, .015, .32, M.dark(), 6); Sph(m, x, .33, z, .03, glowMat('#e9e2c8', '#fff2c0'), 1, 1, 1, 0); }
 function bench(m, x, z, ry) { B(m, x, .05, z, .2, .02, .07, M.wood(), null, 0, ry); B(m, x, 0, z, .18, .05, .05, M.dark(), null, 0, ry); }
@@ -1903,15 +1903,22 @@ function mZone(m, o) {
   if (t === 'zc') {
     lot(m, 1, 1, 'pave');
     const [nm, sc] = ZSIGN[v % ZSIGN.length];
-    if (lvl <= 2) {
-      const up = lvl, wall = facMat(['enduit', 'pierre', 'brique2'][v % 3], v % 3 === 0 ? COLS.maison[(v + 4) % 10] : null), w = .78, d = .64;
-      B(m, 0, .02, -.08, w, FH * 1.05, d, facMat('vitrine'), M.conc());
-      B(m, 0, .02 + FH * 1.05, -.08, w, up * FH, d, wall, roofMat(lvl === 1 ? 'tuiles' : 'gravier'), ou);
-      if (lvl === 1) Gable(m, 0, .02 + FH * 2.05, -.08, w, d, .18, roofMat('tuiles'), wall, 0, .03);
-      else parapet(m, w, d, .02 + FH * 3.05, lam(shade(sc, 1.6)));
-      B(m, 0, .02 + FH * 1.05 - .02, -.08 + d / 2 + .07, w - .06, .015, .15, texMat('aw' + sc, stripeTex(sc, '#ffffff')));
-      sign(m, nm, sc, 0, .02 + FH * 1.05 + .06, -.08 + d / 2 + .012, .46, 0);
-      for (const x of [-.3, .3]) { Cyl(m, x, .02, .4, .004, .004, .07, M.dark(), 4); B(m, x, .09, .4, .1, .01, .1, lam('#f2f2ee')); }
+    if (lvl <= 2) { // boutique de quartier : façade colorée, devanture, store, toit varié
+      const SHW = ['#e8a19a', '#f0cd6e', '#9fc6de', '#a6d1ad', '#e6b088', '#c4a6d4', '#ee9f74', '#d6c483', '#8fbcc4', '#f2b8c6'];
+      const up = lvl, wc = SHW[(v * 3 + lvl) % SHW.length], wall = v % 5 === 4 ? facMat('brique2') : facMat('enduit', wc);
+      const w = .72 + (v % 3) * .06, d = .62, z0 = -.08, g1 = FH * 1.05, top = .02 + g1 + up * FH;
+      B(m, 0, .02, z0, w, g1, d, facMat('vitrine'), M.conc());
+      B(m, 0, .02 + g1 - .075, z0, w + .03, .075, d + .03, lam(shade(sc, .9))); // bandeau de devanture
+      for (const x of [-w / 2 + .02, w / 2 - .02]) B(m, x, .02, z0 + d / 2 + .006, .04, g1 - .07, .02, lam(shade(sc, .8))); // piliers
+      B(m, 0, .02 + g1, z0, w, up * FH, d, wall, M.conc(), ou);
+      B(m, 0, .02 + g1 + up * FH * .5 - .01, z0 + d / 2 + .006, w * .8, .012, .03, lam('#f4efe6')); // corniche
+      if (lvl === 1) Gable(m, 0, top, z0, w, d, .2, roofMat(v % 2 ? 'ardoise' : 'tuiles'), wall, 0, .035);
+      else if (v % 2 === 0) { Frustum(m, 0, top, z0, w + .02, d + .02, .16, .72, roofMat('zinc')); for (const x of [-.18, .18]) { B(m, x, top + .02, z0 + d / 2 - .06, .1, .12, .06, M.white()); Gable(m, x, top + .14, z0 + d / 2 - .06, .1, .07, .05, roofMat('zinc'), null, Math.PI / 2, .01); } }
+      else { B(m, 0, top, z0, w, .012, d, roofMat('gravier')); parapet(m, w, d, top, lam(shade(wc, .78)), z0); B(m, .14, top + .012, z0 + .04, w * .4, .02, d * .5, roofMat('vert')); Cyl(m, .14, top + .03, z0 + .04, .005, .005, .16, M.dark(), 4); Cone(m, .14, top + .15, z0 + .04, .13, .06, lam(sc), 10); ac(m, -.2, top, z0 - .1, r); }
+      B(m, 0, .02 + g1 - .02, z0 + d / 2 + .08, w - .04, .015, .17, texMat('aw' + sc, stripeTex(sc, '#ffffff')), null, 0, 0); // store rayé
+      sign(m, nm, sc, 0, .02 + g1 + .07, z0 + d / 2 + .012, Math.min(.5, w * .66), 0);
+      if (nm === 'CAFÉ' || nm === 'PIZZA') for (const x of [-.26, .26]) { Cyl(m, x, .02, .4, .05, .05, .05, M.white(), 10); Cyl(m, x, .02, .4, .006, .006, .2, M.dark(), 4); Cone(m, x, .2, .4, .14, .05, lam(sc), 10); }
+      else { for (const x of [-.3, .3]) { Cyl(m, x, .02, .38, .045, .035, .06, lam('#8a5f3c'), 8); Sph(m, x, .11, .38, .05, lam(nm === 'FLEURS' ? '#e84a7f' : '#4f9a48'), 1, .9, 1, 0); } B(m, .1, .02, .4, .07, .1, .03, lam('#2e3238')); }
       return;
     }
     const nf = lvl === 3 ? 3 + (v % 3) : lvl === 4 ? 6 + (v % 3) : 11 + (v % 3), w = lvl === 5 ? .7 : .8 - (v % 2) * .06, d = lvl === 5 ? .66 : .7;
