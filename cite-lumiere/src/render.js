@@ -532,7 +532,7 @@ function stepTraffic(dt) {
 const FOL = { c: null, z: 0, t: 0 }, _fp = [0, 0, 0];
 function carXY(c, out) { if (c.st) carPose(c, out); else pathPt(c, .17, c.t, out); return out; }
 function carAt(sx, sy) {
-  let best = null, bd = 30;
+  let best = null, bd = 40;
   for (const c of TR.cars) { if (c.dead) continue; carXY(c, _fp); const [px, py, dz] = toScreen(_fp[0], _fp[1], .1); if (dz > 1) continue; const d = Math.hypot(px - sx, py - sy); if (d < bd) { bd = d; best = c; } }
   return best;
 }
