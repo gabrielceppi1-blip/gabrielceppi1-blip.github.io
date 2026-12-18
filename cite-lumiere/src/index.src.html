@@ -417,6 +417,20 @@ b{font-weight:700}
 #modebar.place .pn{font:700 16px Inter,sans-serif}
 .cdot{border:0;box-shadow:none;border-radius:7px}
 #gBtns .bb{width:50px;height:50px;border-radius:14px}
+/* zones : barres de demande (habitations, commerces, industries) */
+.rci{position:absolute;top:5px;right:5px;display:flex;align-items:flex-end;gap:2px;height:16px}
+.rci i{width:4px;border-radius:2px 2px 0 0;min-height:2px;background:var(--zc)}
+#zDem{position:absolute;left:calc(var(--sl) + 12px);top:calc(var(--st) + 60px);padding:10px 12px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:600 12px Inter,sans-serif;pointer-events:none}
+#zDem h4{margin:0 0 6px;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1}
+#zDem .zr{display:flex;align-items:center;gap:8px;margin:5px 0}
+#zDem .zr span{width:86px}
+#zDem .zb{position:relative;width:110px;height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+#zDem .zb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--zc)}
+#zDem .zr b{width:58px;text-align:right;font-size:11px}
+#zDem .zr b.lo{color:#fca5a5}
+#zDem p{margin:7px 0 0;max-width:262px;font-weight:500;font-size:11.5px;color:#e2e8f0}
+.zsq{width:22px;height:22px;border-radius:6px;border:2px solid #fff;background:var(--zc)}
+#modeBtns .bb.zon{box-shadow:0 0 0 3px var(--zc),0 1px 3px rgba(0,0,0,.2)}
 /* panneaux */
 #sheet{background:#f3f4f6;border-radius:16px 0 0 16px;box-shadow:-6px 0 24px rgba(0,0,0,.25)}
 #sheet.tray{border-radius:16px 16px 0 0}
@@ -565,6 +579,7 @@ input.txt{border-radius:10px;border:1px solid #d1d5db;font:600 16px Inter,sans-s
  <div class="bbar" id="mainbar">
   <button class="bb or" id="bBuild" data-a="build"></button>
   <button class="bb" id="bRoad" data-a="roads"></button>
+  <button class="bb" id="bZone" data-a="zones"></button>
   <button class="bb" id="bStock" data-a="storage"></button>
   <button class="bb" id="bTrade" data-a="trade"></button>
   <button class="bb" id="bWorld" data-a="world" aria-label="Villes des autres"></button>

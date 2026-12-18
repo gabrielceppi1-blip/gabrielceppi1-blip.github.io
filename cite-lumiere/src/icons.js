@@ -97,6 +97,7 @@ const ICO = {
   people: `<circle cx="24" cy="14" r="8" fill="#ffd8a8" ${S}/><path d="M9 42c0-11 7-18 15-18s15 7 15 18z" fill="#3a8be0" ${S}/>`,
   wifi: `<path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a8 8 0 0 1 12 0" fill="none" ${S}/><circle cx="24" cy="39" r="3" fill="${OL}"/>`,
   sell: `<path d="M6 22L22 6h18v18L24 40z" fill="#ffc83a" ${S}/><circle cx="32" cy="14" r="3.5" fill="#fff" ${S2}/><path d="M17 25l6 6" stroke="#c8860a" stroke-width="3" stroke-linecap="round"/>`,
+  zone: `<path d="M4 4h12v40H4z" fill="#4b5468" ${S}/><path d="M10 8v6M10 20v8M10 34v6" stroke="#ffd34d" stroke-width="2.4" stroke-linecap="round"/><rect x="20" y="5" width="11" height="11" rx="2" fill="#22c55e" ${S2}/><rect x="33" y="5" width="11" height="11" rx="2" fill="#22c55e" ${S2}/><rect x="20" y="19" width="11" height="11" rx="2" fill="#3b82f6" ${S2}/><rect x="33" y="19" width="11" height="11" rx="2" fill="#3b82f6" ${S2}/><rect x="20" y="33" width="11" height="11" rx="2" fill="#eab308" ${S2}/><rect x="33" y="33" width="11" height="11" rx="2" fill="#eab308" ${S2}/>`,
   home: `<path d="M5 22L24 6l19 16" fill="none" ${S}/><path d="M10 20v22h28V20L24 9z" fill="#ffc83a" ${S}/><path d="M20 42V30h8v12" fill="#c8743a" ${S}/>`
 };
 

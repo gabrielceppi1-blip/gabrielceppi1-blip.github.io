@@ -71,9 +71,12 @@ function rollStep(pid) {
 function updHUD() {
   if (!G) return;
   const need = xpNext(G.lvl), p = clamp(G.xp / need, 0, 1);
-  const sig = [G.coins | 0, G.gems, G.lvl, G.xp, CITY.pop, Math.round(CITY.happy * 100), JSON.stringify(CITY.util), G.obj, giftReady(), dailyCount(), storageUsed(), chestReady(), G.tax | 0, W.visit ? 1 : 0].join('|');
+  const D = CITY.dem || { zr: 0, zc: 0, zi: 0 };
+  const sig = [G.coins | 0, G.gems, G.lvl, G.xp, CITY.pop, Math.round(D.zr * 20), Math.round(D.zc * 20), Math.round(D.zi * 20), Math.round(CITY.happy * 100), JSON.stringify(CITY.util), G.obj, giftReady(), dailyCount(), storageUsed(), chestReady(), G.tax | 0, W.visit ? 1 : 0].join('|');
   if (sig === hudSig) return; hudSig = sig;
   $('#lvlN').textContent = G.lvl;
+  document.querySelectorAll('#bZone .rci i').forEach((e, k) => e.style.height = Math.round(2 + 14 * Math.max(0, D[['zr', 'zc', 'zi'][k]])) + 'px');
+  updZDem();
   $('#xpRing').style.strokeDashoffset = 151 * (1 - p);
   setCount('coinP', 'coin', G.coins); setCount('gemP', 'gem', G.gems);
   $('#popP').innerHTML = ic('pop') + fmt(CITY.pop);
@@ -104,6 +107,7 @@ function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.
 function buildBars() {
   $('#bGift').innerHTML = ic('gift'); $('#bEvt').innerHTML = ic('trophy'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe') + '<span>Villes</span>'; $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
   $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
+  $('#bZone').innerHTML = ic('zone') + '<span>Zones</span><b class="rci"><i style="--zc:#22c55e"></i><i style="--zc:#3b82f6"></i><i style="--zc:#eab308"></i></b>';
   $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
 }
@@ -384,6 +388,32 @@ const VIEWS = {
     const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits.', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
     return { t: 'Construire', tabs, b: `<p class="note">${tip}</p>` + s, tray: 1 };
   },
+  /* ----- bâtiment d'une zone peinte ----- */
+  zinfo(b) {
+    if (!G.bld.includes(b)) return null;
+    const s = b.st || {}, t = b.t, lv = b.lvl || 1, cap = zoneCap(b), mx = ZLMAX[t];
+    let h = `<div class="chips">`;
+    h += t === 'zr' ? `<span class="chip">${ic('pop')}${s.pop || 0} habitants</span><span class="chip">${ic(s.hap >= .6 ? 'happy' : 'sad')}${Math.round((s.hap || 0) * 100)} % heureux</span>` : `<span class="chip">${ic('people')}${s.jobs || 0} emplois</span>`;
+    h += `<span class="chip">${ic('land')}Valeur du terrain ${'★'.repeat(s.lv || 0) || '—'}</span>`;
+    if (s.pol > 1) h += `<span class="chip">${ic('dech')}Pollution ${s.pol > 4 ? 'forte' : 'moyenne'}</span>`;
+    h += chip(s.conn, 'road', s.conn ? 'Relié à la route' : 'Pas relié à la route');
+    ['elec', 'eau', 'dech'].forEach(u => { if (CITY.util[u] && CITY.util[u].on) h += chip(!(s.lack && s.lack[u]), u, { elec: 'Électricité', eau: 'Eau', dech: 'Déchets' }[u]); });
+    h += '</div>';
+    const why = [];
+    if (lv < mx) {
+      if (!s.conn) why.push('Relie-le à une route reliée à la mairie.');
+      if (s.lack && Object.keys(s.lack).length) why.push('Il lui manque des services publics (électricité, eau, déchets).');
+      else if (cap <= lv) {
+        const need = { zr: ['feu', 'pol', 'san'], zc: ['pol'], zi: ['feu'] }[t].find(k => { const bt = { feu: 'pompiers', pol: 'police', san: 'clinique' }[k]; return BT[bt].l <= G.lvl && !(s.cov && s.cov[k]); });
+        if (need) why.push({ feu: 'Construis une caserne de pompiers à côté.', pol: 'Construis un commissariat à côté.', san: 'Construis une clinique à côté.' }[need]);
+        else if (t !== 'zi') why.push('Embellis le quartier avec des parcs pour qu\'il grandisse.');
+        else why.push('Monte de niveau pour débloquer de plus grandes usines.');
+        if (t === 'zr' && s.pol > 1.5) why.push('La pollution des usines voisines fait baisser la valeur du terrain.');
+      } else why.push('Il va grandir tout seul quand la demande sera là.');
+    }
+    const p = lv >= mx ? '<p class="note">Taille maximum atteinte.</p>' : `<div class="sec">Pour grandir</div>${why.map(w => `<p class="note">• ${esc(w)}</p>`).join('')}`;
+    return { t: `${ZNAME[t][lv]} <small>niveau ${lv}/${mx}</small>`, b: h + p + `<div class="btns"><button class="btn sm gy" data-a="zRaze">${ic('bulldoze')}Raser</button></div><p class="note">La zone reste peinte : un autre bâtiment repoussera.</p>` };
+  },
   /* ----- autres bâtiments ----- */
   info(b) {
     const d = BT[b.t]; let s = `<p class="note">${esc(d.desc || '')}</p><div class="chips">`;
@@ -565,11 +595,11 @@ function vib(ms) { if (NAT && NAT.vib) NAT.vib(ms); else if (navigator.vibrate) 
 
 /* ---------- modes (poser, routes) ---------- */
 function setModebar(msg, btns) {
-  $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove();
+  $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove();
   $('#mainbar').classList.add('hide'); $('#rcol').classList.add('hide'); $('#obj').classList.add('hide');
   $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
 }
-function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
+function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
 function startPlace(t, moving) {
   closeSheet();
   const d = BT[t], [cx, cy] = center();
@@ -637,6 +667,27 @@ function roadBar() {
     `<button class="bb ${e ? '' : 'on'}" data-a="rPaint">${ic('road')}<span>Tracer</span></button><button class="bb ${e ? 'on' : ''}" data-a="rErase">${ic('bulldoze')}<span>Effacer</span></button><button class="bb gr" data-a="rDone">${ic('check')}<span>Terminé</span></button>`);
 }
 
+/* ---------- zones à peindre ---------- */
+function startZones() {
+  closeSheet(); RD.mode = { k: 'zone', z: UI.zLast || 1 };
+  if (RD.cam.z < 1) focusTile(RD.cam.x, RD.cam.y, 1.15);
+  zoneDist(); zoneBar();
+}
+function zoneBar() {
+  const m = RD.mode, zb = z => `<button class="bb${m.z === z ? ' on zon' : ''}" data-a="zSet" data-p="${z}" style="--zc:${ZT[z].c}"><i class="zsq"></i><span>${ZT[z].n}</span></button>`;
+  setModebar(m.z ? `Glisse le doigt le long des routes pour peindre des <b>${ZT[m.z].n.toLowerCase()}</b>. Les bâtiments poussent tout seuls.` : 'Glisse le doigt pour effacer des zones (les bâtiments dessus disparaissent).',
+    zb(1) + zb(2) + zb(3) + `<button class="bb${m.z === 0 ? ' on' : ''}" data-a="zSet" data-p="0">${ic('bulldoze')}<span>Effacer</span></button><button class="bb" data-a="zBrush">${ic('pen')}<span>${Z.brush === 3 ? 'Large' : 'Précis'}</span></button><button class="bb gr" data-a="zDone">${ic('check')}<span>Terminé</span></button>`);
+  $('#modebar').insertAdjacentHTML('beforeend', '<div id="zDem"></div>'); updZDem();
+}
+function demWord(v) { return v > .66 ? 'Forte' : v > .33 ? 'Moyenne' : v > .05 ? 'Faible' : v > -.25 ? 'Aucune' : 'Trop'; }
+function updZDem() {
+  const e = $('#zDem'); if (!e) return; const D = CITY.dem || { zr: 0, zc: 0, zi: 0 };
+  let h = '<h4>Ce que veut ta ville</h4>';
+  for (const z of [1, 2, 3]) { const t = ZT[z], v = D[t.k]; h += `<div class="zr" style="--zc:${t.c}"><span>${t.n}</span><div class="zb"><i style="width:${Math.round(Math.max(0, v) * 100)}%"></i></div><b class="${v < -.25 ? 'lo' : ''}">${demWord(v)}</b></div>`; }
+  e.innerHTML = h + `<p>${esc(zoneTip())}</p>`;
+}
+on('zones', () => { updZDem(); afterChange(); });
+
 /* ---------- toucher la ville ---------- */
 function openFor(b) {
   const d = BT[b.t];
@@ -645,7 +696,8 @@ function openFor(b) {
   if (b.dmg) { if (isDmg(b)) { sfx('tap'); openSheet('repair', b); } else toast(b.dmg.k === 'feu' ? 'Au feu ! Il brûle encore…' : 'Ça souffle fort…', DIS[b.dmg.k].ic); return; }
   if (b.bt) { toast('Construction en cours…', 'build'); return; }
   sfx('tap');
-  if (d.cat === 'ind' || d.cat === 'com') openRad(b);
+  if (d.z) openSheet('zinfo', b);
+  else if (d.cat === 'ind' || d.cat === 'com') openRad(b);
   else if (b.t === 'maison') { if (b.pend) collectAt(b); else if (b.lvl >= RES_MAX) openSheet('res', b); else openRad(b); }
   else if (b.t === 'mairie') { if (G.tax >= 1 && !UI.cur) { doTax(b); } openSheet('hall', b); }
   else if (b.t === 'entrepot') openSheet('storage', b);
@@ -701,7 +753,7 @@ on('wkTask', e => { toast(`Défi : ${e.t.t} ${'★'.repeat(e.tier)} · +${e.p} p
 on('passUp', n => { toast(`Pass du maire : palier ${n} atteint !`, 'crown'); sfx('level'); });
 on('takeoff', () => { startTakeoff(); });
 on('airBack', () => { toast('L\'avion cargo est revenu à l\'aéroport !', 'plane'); afterChange(); });
-on('done', b => { RD.pops.set(b.id, performance.now()); sfx('done'); if (UI.cur && UI.cur.p === b) renderSheet(); });
+on('done', b => { if (BT[b.t].z) return; RD.pops.set(b.id, performance.now()); sfx('done'); if (UI.cur && UI.cur.p === b) renderSheet(); });
 on('sfx', n => sfx(n));
 function afterChange() { hudSig = ''; updHUD(); if (UI.cur) renderSheet(); }
 
@@ -736,7 +788,9 @@ const ACT = {
       if (c0 > 0) { const [sx, sy] = bScreen(b); floatTx(sx, sy, '-' + fmt(c0), '#ffd75e'); } if (!b.st.conn && BT[b.t].cat !== 'parc') toast('Pense à le relier à une route !', 'road'); afterChange(); }
     else { toast(canPlace(m.t, m.x, m.y) ? 'Pas assez de pièces.' : 'Impossible ici : la place doit être libre et à toi.'); sfx('err'); }
   },
-  roads() { startRoads(); }, rPaint() { RD.mode.erase = false; roadBar(); }, rErase() { RD.mode.erase = true; roadBar(); }, rDone() { endPaint(); endMode(); afterChange(); },
+  roads() { startRoads(); },
+  zones() { startZones(); }, zSet(z) { RD.mode.z = +z; if (+z) UI.zLast = +z; zoneBar(); }, zBrush() { Z.brush = Z.brush === 3 ? 1 : 3; zoneBar(); }, zDone() { endPaint(); endMode(); afterChange(); },
+  zRaze() { const b = P(); if (b && BT[b.t].z) { zoneRemove(b); recalc(); save(); closeSheet(); afterChange(); } }, rPaint() { RD.mode.erase = false; roadBar(); }, rErase() { RD.mode.erase = true; roadBar(); }, rDone() { endPaint(); endMode(); afterChange(); },
   storage() { openSheet('storage'); }, stTab(k) { UI.stTab = k; renderSheet(true); },
   stUp() { if (upgradeStorage()) { sfx('level'); toast('Entrepôt agrandi : ' + storageCap() + ' places !', 'box'); afterChange(); } },
   trade() {
@@ -1088,7 +1142,7 @@ function radFly(from, b) { // l'objet touché s'envole vers le bâtiment
 }
 
 /* ---------- la main qui montre où toucher (premiers objectifs) ---------- */
-const GUIDE_MAX = 12;
+const GUIDE_MAX = 15;
 const ART = { maison: 'ta maison', usine: 'ton usine', mairie: 'la mairie', atelier: 'l\'atelier', marche: 'le marché', gare: 'le port', entrepot: 'l\'entrepôt' };
 function guideTarget() {
   const o = curObj();
@@ -1106,6 +1160,15 @@ function guideTarget() {
     }
     if (cur) return null;
     return { el: el('#bBuild'), tx: 'Touche « Construire »', up: 1 };
+  }
+  if (o.hint === 'bZone') {
+    if (m.k === 'zone') {
+      if (/commerces/.test(o.t) && m.z !== 2 && m.z !== 3) return { el: el('[data-a=zSet][data-p="2"]'), tx: 'Choisis « Commerces »', up: 1 };
+      if (/commerces/.test(o.t) && zoneCount()[2] >= 4 && m.z !== 3) return { el: el('[data-a=zSet][data-p="3"]'), tx: 'Puis « Industries »', up: 1 };
+      return { pt: [RD.W * .5, RD.H * .5], drag: 1, tx: 'Glisse le doigt le long d\'une route' };
+    }
+    if (m.k !== 'view' || cur) return null;
+    return { el: el('#bZone'), tx: 'Touche « Zones »', up: 1 };
   }
   if (o.hint === 'bRoad') {
     if (m.k === 'road') return { pt: [RD.W * .5, RD.H * .5], drag: 1, tx: 'Glisse le doigt sur l\'herbe pour tracer la route' };

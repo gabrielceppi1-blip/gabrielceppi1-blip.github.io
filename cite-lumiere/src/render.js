@@ -195,7 +195,8 @@ const BG = new Map(); let bWorld = '';
 const CATI = { // une couleur par famille : maisons vertes, usines marron, mairie bleue, chaque boutique la sienne
   res: { n: 'Habitation', c: '#16a34a', ic: 'home' }, ind: { n: 'Industrie', c: '#8b5a2b', ic: 'fer' }, com: { n: 'Commerce', c: '#db2777', ic: 'cart' },
   util: { n: 'Service public', c: '#7c3aed', ic: 'elec' }, svc: { n: 'Sécurité et santé', c: '#dc2626', ic: 'feu' }, parc: { n: 'Parc et loisirs', c: '#0d9488', ic: 'land' },
-  cult: { n: 'Loisirs et culture', c: '#c026d3', ic: 'music' }, spe: { n: 'Bâtiment spécial', c: '#d97706', ic: 'star' }
+  cult: { n: 'Loisirs et culture', c: '#c026d3', ic: 'music' }, spe: { n: 'Bâtiment spécial', c: '#d97706', ic: 'star' },
+  zr: { n: 'Zone résidentielle', c: '#22c55e', ic: 'home' }, zc: { n: 'Zone commerciale', c: '#3b82f6', ic: 'cart' }, zi: { n: 'Zone industrielle', c: '#eab308', ic: 'fer' }
 };
 const CAT_T = { mairie: { n: 'Mairie', c: '#2563eb', ic: 'star' }, panneau: { n: 'Autres villes', c: '#0284c7', ic: 'globe' } };
 function catOfT(t) { const d = BT[t]; if (CAT_T[t]) return CAT_T[t]; const c = CATI[d.cat] || CATI.spe; return d.cat === 'com' && d.col ? { n: c.n, c: d.col, ic: c.ic } : c; }
@@ -214,7 +215,7 @@ function frameMat(cat) {
   return (FRAME[cat] = new THREE.MeshBasicMaterial({ map: FRAME.tex, color: (CATI[cat] || CATI.spe).c, transparent: true, opacity: .75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
 }
 function addFrame(g, b) {
-  const d = BT[b.t]; if (b.t === 'panneau') return;
+  const d = BT[b.t]; if (b.t === 'panneau' || d.z) return;
   const fm = new THREE.Mesh(new THREE.PlaneGeometry(d.w - .06, d.d - .06).rotateX(-Math.PI / 2), frameMat(d.cat));
   fm.position.y = .045; fm.renderOrder = 2; fm.userData.frame = 1; fm.visible = G.set.lbl !== 0; g.add(fm); g.userData.fm = fm;
 }
@@ -241,11 +242,48 @@ function syncBuildings() {
     const g = buildModel(b), d = BT[b.t];
     g.position.set(b.x + d.w / 2, 0, b.y + d.d / 2); g.rotation.y = rot; g.userData.bid = b.id;
     addFrame(g, b); scene.add(g); BG.set(b.id, { g, key, x: b.x, y: b.y, rot, b });
-    if (e && e.key.startsWith('site') && !key.startsWith('site')) { RD.rise.set(b.id, performance.now()); RD.pops.delete(b.id); confetti(g.position.x, g.userData.h * .9 + .3, g.position.z, 46); }
+    if (e && e.key === 'zsite' && key !== 'zsite') { RD.rise.set(b.id, performance.now()); RD.pops.delete(b.id); }
+    else if (e && e.key.startsWith('site') && !key.startsWith('site')) { RD.rise.set(b.id, performance.now()); RD.pops.delete(b.id); confetti(g.position.x, g.userData.h * .9 + .3, g.position.z, 46); }
     else if (e) RD.pops.set(b.id, performance.now());
     RD.dirty = true;
   }
   for (const [id, e] of BG) if (!seen.has(id)) { scene.remove(e.g); BG.delete(id); RD.dirty = true; }
+}
+/* ---------- quartiers fusionnés : les petits bâtiments des zones dessinés d'un seul coup par quartier
+   (des centaines de maisons sans ralentir le téléphone) ---------- */
+const ZCH = new Map(); let zchN = 0;
+function zoneChunks() {
+  const by = new Map(), t0 = performance.now();
+  for (const [id, e] of BG) {
+    const b = e.b; if (!b || !BT[b.t] || !BT[b.t].z) continue;
+    if (e.key === 'zsite' || RD.pops.has(id) || RD.rise.has(id)) { e.g.visible = true; continue; }
+    const k = blockOf(b.x, b.y); let L = by.get(k); if (!L) by.set(k, L = []); L.push(e);
+  }
+  const todo = [];
+  for (const k of new Set([...by.keys(), ...ZCH.keys()])) {
+    const L = (by.get(k) || []).sort((a, c) => a.b.id - c.b.id), sig = L.map(e => e.b.id + ':' + e.key + ':' + e.rot).join(','), c = ZCH.get(k);
+    if (c && c.sig === sig) { for (const e of L) e.g.visible = false; c.pend = 0; continue; }
+    for (const e of L) e.g.visible = !(c && c.ids.get(e.b.id) === e.key);
+    // urgent : un bâtiment du bloc a disparu ou changé (sinon on verrait l'ancien) ; sinon on attend que ça se calme
+    let urgent = !c; if (c) for (const [id, key] of c.ids) { const e = BG.get(id); if (!e || e.key !== key) { urgent = true; break; } }
+    if (!urgent) { if (!c.pend) c.pend = t0; if (t0 - c.pend < 1200) continue; }
+    todo.push({ k, L, sig, c, p: c ? (urgent ? 1 : 2) : 0 });
+  }
+  todo.sort((a, b) => a.p - b.p);
+  let n = 0; zchN = todo.length > 1 ? -1 : zchN; // encore du travail : on continue à l'image suivante
+  for (const { k, L, sig, c } of todo) {
+    if (n && performance.now() - t0 > 6) break; n++;
+    if (c) for (const m of c.meshes) { scene.remove(m); m.geometry.dispose(); }
+    if (!L.length) { ZCH.delete(k); continue; }
+    const nc = { sig, meshes: [], ids: new Map(), pend: 0 }, bk = new Map();
+    for (const e of L) {
+      e.g.updateMatrixWorld(true);
+      e.g.traverse(o => { if (!o.isMesh || o.userData.frame) return; let a = bk.get(o.material); if (!a) bk.set(o.material, a = { list: [], cs: o.castShadow }); a.list.push(o.geometry.clone().applyMatrix4(o.matrixWorld)); });
+      e.g.visible = false; nc.ids.set(e.b.id, e.key);
+    }
+    for (const [mat, a] of bk) { const m = new THREE.Mesh(mergeGeos(a.list), mat); m.castShadow = a.cs; m.receiveShadow = true; scene.add(m); nc.meshes.push(m); a.list.forEach(g => g.dispose()); }
+    ZCH.set(k, nc); RD.dirty = true;
+  }
 }
 function bHeight(b) { const e = BG.get(b.id); return e ? e.g.userData.h : 1; }
 
@@ -360,7 +398,7 @@ function pickKind() {
 const TRIP = { ver: -1, dst: [], F: new Map(), accL: 0, accO: 0, accS: 0, boot: false, visit: null };
 const SVC_K = { police: ['police'], pompiers: ['pompiers'], ambulance: ['clinique'], poubelle: ['dechets', 'tri'], bus: ['mairie'] };
 const isSvcK = k => k in SVC_K, GATE = { gate: 1 };
-const CATW = { res: 3, com: 3, ind: 2, parc: 1.4, cult: 1.4, svc: .8, util: .5, spe: 1.2 };
+const CATW = { res: 3, com: 3, ind: 2, parc: 1.4, cult: 1.4, svc: .8, util: .5, spe: 1.2, zr: 1.2, zc: 1.4, zi: 1 };
 const gateI = () => hwGate() + 23 * N, gateOK = () => roadT(hwGate(), 23);
 function tripPrep() {
   if (TRIP.ver === W.ver) return; TRIP.ver = W.ver; TRIP.F.clear(); TRIP.dst = [];
@@ -383,7 +421,7 @@ function tripField(i) {
 }
 function pickDst(kind, not) {
   const L = TRIP.dst; if (!L.length) return null; const truck = kind === 'camion' || kind === 'utilitaire';
-  let s = 0; const w = L.map(e => { let v = not && e.b === not.b ? 0 : (CATW[e.cat] || 1); if (truck) v *= e.cat === 'ind' ? 3 : e.cat === 'com' ? 2 : e.cat === 'res' ? .2 : .6; s += v; return v; });
+  let s = 0; const w = L.map(e => { let v = not && e.b === not.b ? 0 : (CATW[e.cat] || 1); if (truck) v *= e.cat === 'ind' || e.cat === 'zi' ? 3 : e.cat === 'com' || e.cat === 'zc' ? 2 : e.cat === 'res' || e.cat === 'zr' ? .2 : .6; s += v; return v; });
   if (!s) return null; let r = R() * s; for (let k = 0; k < L.length; k++) if ((r -= w[k]) <= 0) return L[k]; return L[L.length - 1];
 }
 function routeOut(c) {
@@ -747,11 +785,11 @@ function syncOverlay() {
       for (let y = Math.floor(cym - d.r - 1); y <= cym + d.r; y++) for (let x = Math.floor(cxm - d.r - 1); x <= cxm + d.r; x++) if (inMap(x, y) && Math.hypot(x + .5 - cxm, y + .5 - cym) <= d.r + (d.cat === 'parc' || d.cat === 'cult' ? 1 : 0) && !(x >= m.x && x < m.x + d.w && y >= m.y && y < m.y + d.d)) rt.push([x, y]);
       const rm = ovMat(d.cat === 'parc' ? '#7dff8a' : d.cat === 'cult' ? '#ff8ac8' : '#6ac8ff'); rm.opacity = .3; rm.depthTest = false; setOv('range', tilesGeo(rt), rm); if (OVL.range) OVL.range.renderOrder = 61;
     } else setOv('range', null);
-    for (const [id, e] of BG) e.g.visible = !(m.move && m.move.id === id);
+    for (const [id, e] of BG) if (!(e.b && BT[e.b.t].z)) e.g.visible = !(m.move && m.move.id === id);
   } else {
     if (OVL.g) { scene.remove(OVL.g); OVL.g = null; OVL.gKey = ''; OVL.gx = OVL.gy = null; }
     setOv('foot', null); setOv('range', null); setOv('edge', null);
-    for (const [, e] of BG) e.g.visible = true;
+    for (const [, e] of BG) if (!(e.b && BT[e.b.t].z)) e.g.visible = true;
   }
   if (m.k === 'road' || m.k === 'place') {
     if (m.k === 'road') setOv('road', m.hx != null && inMap(m.hx, m.hy) ? tilesGeo([[m.hx, m.hy, 1]]) : null, ovMat(m.erase ? '#ff3a3a' : '#ffe23a')); else setOv('road', null);
@@ -762,6 +800,40 @@ function syncOverlay() {
       OVL.grid = new THREE.LineSegments(gg, new THREE.LineBasicMaterial({ color: m.k === 'place' ? '#7a8aa0' : '#ffffff', transparent: true, opacity: m.k === 'place' ? .45 : .35, depthWrite: false })); OVL.grid.userData.k = m.k; if (m.k === 'place') OVL.grid.renderOrder = 55; scene.add(OVL.grid);
     }
   } else { setOv('road', null); if (OVL.grid) { scene.remove(OVL.grid); OVL.grid = null; } }
+}
+
+/* ---------- zones peintes : des cases colorées au sol (vert, bleu, jaune) ---------- */
+const ZOV = { m: null, sig: '', mat: null };
+const ZCOL = [null, [.02, .6, .1], [.04, .25, 1], [1, .6, 0]];
+function zoneOvMat() {
+  if (ZOV.mat) return ZOV.mat;
+  const c = mkCanvas(64, 64), g = c.getContext('2d');
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(0, 0, 64, 64);
+  g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(3, 3, 58, 58);
+  return (ZOV.mat = new THREE.MeshBasicMaterial({ map: ctex(c), vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, fog: false }));
+}
+function syncZoneOv() {
+  const m = RD.mode, zm = m.k === 'zone' && !W.visit, sig = (W.visit ? 'v' : 'h') + W.ver + '|' + Z.ver + '|' + zm;
+  if (sig === ZOV.sig) return; ZOV.sig = sig; RD.dirty = true;
+  if (ZOV.m) { scene.remove(ZOV.m); ZOV.m.geometry.dispose(); ZOV.m = null; }
+  if (W.visit || !W.zone) return;
+  if (zm) zoneDist();
+  const P = [], C = [], U = [], h = .47;
+  const quad = (x, y, c, a) => {
+    const x0 = x + .5 - h, x1 = x + .5 + h, z0 = y + .5 - h, z1 = y + .5 + h;
+    P.push(x0, 0, z0, x0, 0, z1, x1, 0, z1, x0, 0, z0, x1, 0, z1, x1, 0, z0);
+    U.push(0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1);
+    for (let k = 0; k < 6; k++) C.push(c[0], c[1], c[2], a);
+  };
+  for (let i = 0; i < N * N; i++) {
+    const z = W.zone[i], x = i % N, y = i / N | 0;
+    if (z) { const o = W.occ[i]; if (o && !zm) continue; quad(x, y, ZCOL[z], o ? .3 : zm ? .8 : .45); }
+    else if (zm && !W.road[i] && W.zd[i] <= ZDEPTH && !W.occ[i] && tileOpen(x, y)) quad(x, y, [1, 1, 1], .22);
+  }
+  if (!P.length) return;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4));
+  ZOV.m = new THREE.Mesh(g, zoneOvMat()); ZOV.m.position.y = .04; ZOV.m.renderOrder = 3; scene.add(ZOV.m);
 }
 
 /* ---------- bulles au-dessus des bâtiments ---------- */
@@ -776,6 +848,7 @@ function bubbleOf(b) {
   const d = BT[b.t];
   if (b.dmg && !W.visit) return isDmg(b) ? { ic: 'repair', k: 'dmg' } : { ic: DIS[b.dmg.k].ic, k: 'dmg' };
   if (b.bt || b.up) return null;
+  if (d.z) { const s = b.st || {}; if (!s.conn) return { ic: 'road', k: 'warn', z: 1 }; if (s.lack) for (const u of ['elec', 'eau', 'dech']) if (s.lack[u]) return { ic: u, k: 'warn', z: 1 }; return null; }
   if (b.t === 'aeroport' && !W.visit) { const a = G.air; if (a && !a.back && a.crates.some(c => !c.ok && has(c.it) >= c.n)) return { ic: 'plane', k: 'col' }; }
   if (d.cat === 'ind') { const r = factoryReady(b); if (r.length) return { ic: r[0].it, n: r.length, k: 'col' }; }
   if (d.cat === 'com' && b.dn.length) return { ic: b.dn[0], n: b.dn.length, k: 'col' };
@@ -805,9 +878,11 @@ function drawOverlay() {
   if (m.k !== 'view' || RD.boot || (UI.cur && UI.cur.rad)) return; // usine ouverte : rien d'autre par-dessus
   hudRects();
   const bs = clamp(34 * Math.sqrt(z), 26, 46), list = [];
+  let nz = 0;
   for (const b of W.bld) {
     const bb = bubbleOf(b); if (!bb) continue;
-    if (bb.k === 'warn' && z < .75 || (bb.k === 'work' || bb.k === 'idle') && z < .6) continue;
+    if (bb.z && ++nz > 12) continue; // quartiers en panne : quelques alertes suffisent
+    if (bb.k === 'warn' && z < (bb.z ? 1.5 : .75) || (bb.k === 'work' || bb.k === 'idle') && z < .6) continue;
     const d = BT[b.t], h = bHeight(b) + .15;
     const [sx, sy1, dz] = toScreen(b.x + d.w / 2, b.y + d.d / 2, h); if (dz > 1) continue;
     const [, syB] = toScreen(b.x + d.w / 2, b.y + d.d / 2, 0), sy0 = Math.max(sy1, Math.min(syB - 30, 120));
@@ -881,7 +956,7 @@ function drawTags(c, z) {
   const list = [];
   for (const b of W.bld) {
     const d = BT[b.t];
-    if (d.cat === 'res' && z < 2.4) continue;
+    if (d.z || d.cat === 'res' && z < 2.4) continue;
     if ((b.t === 'banc' || b.t === 'bosquet' || b.t === 'fontaine') && z < 1.1) continue;
     const [sx, sy, dz] = toScreen(b.x + d.w / 2, b.y + d.d / 2, 0); if (dz > 1) continue;
     if (sx < -60 || sy < -20 || sx > RD.W + 60 || sy > RD.H + 20) continue;
@@ -924,8 +999,9 @@ function frame(t) {
   if (!G) return;
   if (gVer !== W.ver) { gVer = W.ver; syncGround(); syncTrees3D(); syncBuildings(); }
   else if (++syncN % 15 === 0) syncBuildings();
+  if (++zchN % 6 === 0 || zchN === 0) zoneChunks();
   const n = Math.round(nightness() * 20) / 20; if (n !== RD.night) { RD.night = n; applyNight(n); }
-  syncOverlay();
+  syncOverlay(); syncZoneOv();
   stepTraffic(dt); stepHW(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
   const now2 = performance.now();
   for (const [id, e] of BG) {
@@ -986,7 +1062,7 @@ cv.addEventListener('pointerdown', e => {
     if (m.k === 'place') {
       const [tx, ty] = s2t(sx, sy), d = BT[m.t];
       if (tx >= m.x - 1 && tx <= m.x + d.w && ty >= m.y - 1 && ty <= m.y + d.d) { gest.k = 'ghost'; gest.ox = tx - m.x; gest.oy = ty - m.y; }
-    } else if (m.k === 'road') { gest.k = 'paint'; paintAt(sx, sy); }
+    } else if (m.k === 'road' || m.k === 'zone') { gest.k = 'paint'; paintAt(sx, sy); }
   } else if (PTR.size === 2) {
     const [a, b] = [...PTR.values()];
     if (gest && gest.k === 'paint') endPaint();
@@ -998,7 +1074,7 @@ cv.addEventListener('pointerdown', e => {
 function keepUnder(sx, sy, gx, gy) { for (let i = 0; i < 2; i++) { const [x, z] = groundAt(sx, sy); RD.cam.x += gx - x; RD.cam.y += gy - z; updCam(); } }
 cv.addEventListener('pointermove', e => {
   const [sx, sy] = loc(e), p = PTR.get(e.pointerId);
-  if (!p) { if (RD.mode.k === 'road' && e.pointerType === 'mouse') { const [x, y] = s2t(sx, sy); RD.mode.hx = x; RD.mode.hy = y; } return; }
+  if (!p) { if ((RD.mode.k === 'road' || RD.mode.k === 'zone') && e.pointerType === 'mouse') { const [x, y] = s2t(sx, sy); RD.mode.hx = x; RD.mode.hy = y; } return; }
   p.x = sx; p.y = sy;
   if (!gest) return;
   if (gest.k === 'pinch' && PTR.size >= 2) {
@@ -1035,17 +1111,18 @@ window.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') retu
 let painted = 0;
 function paintAt(sx, sy) {
   const [x, y] = s2t(sx, sy); RD.mode.hx = x; RD.mode.hy = y;
+  if (RD.mode.k === 'zone') { const n = zPainted; zonePaint(x, y, RD.mode.z); if (zPainted > n) emit('sfx', 'tap'); return; }
   if (RD.mode.erase) {
     if (W.road[idx(x, y)] && tileOpen(x, y)) { setRoad(x, y, false); painted++; emit('sfx', 'pop'); }
     else if (W.tree[idx(x, y)] && tileOpen(x, y)) { const r = cutTree(x, y); if (r) emit('treecut', { x, y, sp: r }); }
   } else if (setRoad(x, y, true)) { painted++; emit('sfx', 'road'); }
 }
-function endPaint() { if (painted) { painted = 0; recalc(); save(); emit('roads'); } }
+function endPaint() { if (RD.mode.k === 'zone') { if (zoneEndPaint()) emit('zones'); return; } if (painted) { painted = 0; recalc(); save(); emit('roads'); } }
 function tap(sx, sy) {
   emit('tapAny');
   const m = RD.mode;
   if (m.k === 'place') { const [tx, ty] = s2t(sx, sy); const d = BT[m.t]; m.x = clamp(tx - Math.floor(d.w / 2), 0, N - d.w); m.y = clamp(ty - Math.floor(d.d / 2), 0, N - d.d); emit('ghost'); return; }
-  if (m.k === 'road') return;
+  if (m.k === 'road' || m.k === 'zone') return;
   if (UI.cur && UI.cur.rad) { const hb = hitBuilding(sx, sy); emit(hb ? 'tapB' : 'tapNone', hb); return; } // usine ouverte : toucher ailleurs referme
   for (const bb of RD.bubbles) if (Math.hypot(sx - bb.sx, sy - bb.sy) < bb.r) { emit('bubble', bb.b); return; }
   if (RD.tags) for (const q of RD.tags) if (sx > q.l && sx < q.r && sy > q.t - 4 && sy < q.b + 4) { emit('tapB', q.bld); return; }

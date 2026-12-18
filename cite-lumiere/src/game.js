@@ -36,7 +36,7 @@ function newGame() {
     items: { pierre: 2 }, st: 0, land: 0, blocks: [], roads: [], trees: [], bld: [], nid: 1, tax: 0,
     mk: { slots: MARKET_SLOTS, list: [] }, port: { offers: [], next: 0 }, orders: [], daily: null,
     gift: { last: '', streak: 0 }, stats: {}, obj: 0, set: { snd: 1, mus: 1, night: 'auto' },
-    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1
+    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 2, zn: ''
   };
   START_BLOCKS.forEach(([bx, by]) => G.blocks.push(by * NB + bx));
   for (let x = 16; x < 32; x++) G.roads.push(idx(x, 23));
@@ -60,6 +60,7 @@ function rebuildWorld() {
   G.trees.forEach(v => W.tree[v >> 2] = (v & 3) + 1);
   W.bld = G.bld;
   W.bld.forEach(b => stamp(b, b.id));
+  zoneLoad();
   W.ver++;
 }
 function stamp(b, v) { const d = BT[b.t]; for (let y = b.y; y < b.y + d.d; y++) for (let x = b.x; x < b.x + d.w; x++) W.occ[idx(x, y)] = v; }
@@ -343,9 +344,12 @@ function recalc() {
       hap += h; nh++; maxL = Math.max(maxL, b.lvl);
     } else s.pop = 0;
   });
+  const zc = zoneCity(util, svcs, parks, cx, cy); // les zones peintes
+  CITY.popH = pop; pop += zc.pop; hap += zc.hap; nh += zc.nh; CITY.popZ = zc.pop;
   CITY.pop = pop; CITY.happy = nh ? hap / nh : 1; CITY.util = util; CITY.maxRes = maxL; CITY.nRes = homes.length;
+  zoneDemand(pop, zc.jc, zc.ji, CITY.happy);
   CITY.bonus = Math.min(.5, G.bld.reduce((a, b) => a + (cult(b) ? BT[b.t].tx / 100 : 0), 0)); // écoles, cinémas, musées, stades
-  CITY.rate = Math.round((pop * 1.2 * (.5 + .5 * CITY.happy) + 30) * (1 + CITY.bonus)); // pièces par heure
+  CITY.rate = Math.round((pop * 1.2 * (.5 + .5 * CITY.happy) + zc.jc * 1.6 + zc.ji * 1.3 + 30) * (1 + CITY.bonus)); // pièces par heure
   CITY.cap = Math.max(300, CITY.rate * 4);
   W.ver++;
   emit('city');
@@ -494,7 +498,7 @@ function claimGift(double) {
 
 /* ---------- objectifs (le fil conducteur) ---------- */
 const OBJ = [
-  { t: 'Construis ta première maison', h: 'Touche « Construire », puis choisis une zone résidentielle et pose-la près d\'une route.', ok: () => countT('maison') >= 1, r: { c: 150 }, hint: 'bBuild', ty: 'maison' },
+  { t: 'Construis ta première maison', h: 'Touche « Construire », puis choisis une maison et pose-la près d\'une route.', ok: () => countT('maison') >= 1, r: { c: 150 }, hint: 'bBuild', ty: 'maison' },
   { t: 'Produis du bois à l\'usine', h: 'Touche l\'usine, puis le bois.', ok: () => stat('start') >= 1, r: { c: 100 }, hint: 'usine', sel: '[data-a=fprod][data-p=bois]' },
   { t: 'Récolte ce que l\'usine a produit', h: 'Quand c\'est prêt, une bulle apparaît au-dessus de l\'usine : touche-la.', ok: () => stat('raw') >= 1, r: { x: 10 }, hint: 'usine', sel: '[data-a=fcol]' },
   { t: 'Améliore ta maison', h: 'Touche la maison : elle demande des matières. Donne-les-lui pour qu\'elle grandisse.', ok: () => stat('up') >= 1, r: { c: 300, g: 2 }, hint: 'maison', sel: '[data-a=rup]:not([disabled])' },
@@ -503,6 +507,9 @@ const OBJ = [
   { t: 'Améliore 4 fois tes maisons', ok: () => stat('up') >= 4, r: { g: 3 }, hint: 'maison', sel: '[data-a=rup]:not([disabled])' },
   { t: 'Construis une centrale électrique', l: 2, h: 'Tes maisons ont besoin d\'électricité pour grandir.', ok: () => countT('centrale') >= 1, r: { c: 500 }, hint: 'bBuild', ty: 'centrale' },
   { t: 'Construis 5 routes', h: 'Touche « Routes » puis glisse le doigt sur la carte.', ok: () => stat('road') >= 5, r: { c: 250 }, hint: 'bRoad' },
+  { t: 'Peins une zone d\'habitations', h: 'Touche « Zones », choisis Habitations et glisse le doigt le long d\'une route.', ok: () => zoneCount()[1] >= 6, r: { c: 400 }, hint: 'bZone' },
+  { t: 'Peins des commerces et des industries', h: 'Les barres de demande te disent ce que veut ta ville.', ok: () => zoneCount()[2] >= 4 && zoneCount()[3] >= 4, r: { c: 500, g: 2 }, hint: 'bZone' },
+  { t: 'Fais pousser 10 bâtiments dans tes zones', h: 'Ils poussent tout seuls quand la demande monte. Relie-les à la mairie par la route.', ok: () => G.bld.filter(b => BT[b.t].z && !b.bt).length >= 10, r: { g: 3 } },
   { t: 'Construis l\'atelier', l: 3, h: 'L\'atelier transforme tes matières en produits.', ok: () => countT('atelier') >= 1, r: { c: 500 }, hint: 'bBuild', ty: 'atelier' },
   { t: 'Fabrique 2 planches', h: 'Touche l\'atelier, puis la planche.', ok: () => stat('p_planche') >= 2, r: { x: 30 }, hint: 'atelier', sel: '[data-a=sq][data-p=planche]' },
   { t: 'Construis un château d\'eau', l: 3, ok: () => countT('chateau') >= 1, r: { c: 600 }, hint: 'bBuild', ty: 'chateau' },
@@ -564,12 +571,15 @@ let lastT = now();
 function tick() {
   const t = now(), dt = Math.min(t - lastT, 1000 * 3600 * 48); lastT = t;
   let ch = false;
+  const done = [];
   G.bld.forEach(b => {
-    if (b.bt && b.bt <= t) { b.bt = 0; ch = true; recalc(); emit('done', b); }
+    if (b.bt && b.bt <= t) { b.bt = 0; ch = true; done.push(b); }
     if (b.q && shopTick(b)) ch = true;
-    if (b.t === 'maison' && resTick(b)) { ch = true; recalc(); emit('done', b); }
+    if (b.t === 'maison' && resTick(b)) { ch = true; done.push(b); }
   });
+  if (done.length) { recalc(); done.forEach(b => { if (BT[b.t].z) addXP(1); emit('done', b); }); }
   if (CITY.rate) G.tax = Math.min(CITY.cap, G.tax + CITY.rate * dt / 3600e3 * SPEED);
+  if (zoneTick(dt)) ch = true;
   npcBuyers(dt);
   if (dailyCheck()) emit('newday');
   if (disCheck()) ch = true;
@@ -608,6 +618,7 @@ function load() {
     G = g; G.bld.forEach(b => b.st = {});
     G.set = Object.assign({ snd: 1, mus: 1, night: 'auto' }, G.set || {});
     G.shop = Object.assign({ starter: 0, deal: '', chest: 0 }, G.shop || {});
+    if (!G.ov) { if (G.obj > 8) G.obj += 3; G.ov = 2; } // 5.0 : trois objectifs « zones » ajoutés après les routes
     rebuildWorld(); return true;
   } catch (e) { console.warn('load', e); return false; }
 }
@@ -657,7 +668,7 @@ function disCheck(force) {
   if (!force && now() < G.dis.next) return false;
   G.dis.next = now() + (2.5 + R() * 2.5) * 3600e3 / SPEED;
   if (G.bld.filter(b => b.dmg).length >= 4) return false;
-  const pool = G.bld.filter(b => { const d = BT[b.t]; return !d.fixed && !b.bt && !b.up && !b.dmg && d.cat !== 'parc' && b.t !== 'aeroport'; });
+  const pool = G.bld.filter(b => { const d = BT[b.t]; return !d.fixed && !d.z && !b.bt && !b.up && !b.dmg && d.cat !== 'parc' && b.t !== 'aeroport'; });
   if (!pool.length) return false;
   const k = typeof force === 'string' ? force : pick(['feu', 'feu', 'tempete', 'tornade']), ev2 = { k, list: [], saved: null };
   if (k === 'feu') {

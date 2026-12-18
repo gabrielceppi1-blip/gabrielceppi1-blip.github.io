@@ -56,7 +56,7 @@ const BT = {
   mairie: { n: 'Mairie', cat: 'spe', w: 3, d: 3, fixed: 1, desc: 'Récolte les impôts de tes habitants.' },
   entrepot: { n: 'Entrepôt', cat: 'spe', w: 2, d: 2, fixed: 1, desc: 'Stocke tes matières et tes produits.' },
   panneau: { n: 'Panneau des villes', cat: 'spe', w: 1, d: 1, fixed: 1, desc: 'Va visiter les villes des autres maires.' },
-  maison: { n: 'Zone résidentielle', cat: 'res', w: 2, d: 2, c: 100, l: 1, desc: 'Des habitants s\'installent. Améliore-la pour la faire grandir.' },
+  maison: { n: 'Maison', cat: 'res', w: 2, d: 2, c: 100, l: 1, desc: 'Ta maison à toi : donne-lui des matières pour qu\'elle grandisse.' },
   usine: { n: 'Usine', cat: 'ind', w: 2, d: 2, c: 600, l: 1, desc: 'Produit les matières premières.' },
   atelier: { n: 'Atelier', cat: 'com', w: 2, d: 2, c: 900, l: 3, col: '#c8743a', desc: 'Briques, planches, clous…' },
   jardinerie: { n: 'Jardinerie', cat: 'com', w: 2, d: 2, c: 4000, l: 7, col: '#4fae4a', desc: 'Pousses, pots de fleurs, engrais.' },
@@ -89,7 +89,11 @@ const BT = {
   cinema: { n: 'Cinéma', cat: 'cult', b: 7, r: 8, tx: 5, w: 2, d: 2, c: 18000, l: 10, inc: 1.3, desc: 'Sorties du soir garanties. Plus de beauté autour et plus d\'impôts.' },
   musee: { n: 'Musée', cat: 'cult', b: 10, r: 9, tx: 7, w: 3, d: 2, c: 35000, l: 12, inc: 1.3, desc: 'Les touristes arrivent. Beaucoup de beauté autour et plus d\'impôts.' },
   stade: { n: 'Stade', cat: 'cult', b: 14, r: 11, tx: 10, w: 3, d: 3, c: 70000, l: 15, inc: 1.35, desc: 'Le grand match ! Énorme bonus de beauté et d\'impôts.' },
-  aeroport: { n: 'Aéroport', cat: 'spe', w: 4, d: 3, c: 40000, l: 12, max: 1, desc: 'Remplis l\'avion cargo : grosses récompenses à chaque décollage.' }
+  aeroport: { n: 'Aéroport', cat: 'spe', w: 4, d: 3, c: 40000, l: 12, max: 1, desc: 'Remplis l\'avion cargo : grosses récompenses à chaque décollage.' },
+  // bâtiments qui poussent tout seuls dans les zones peintes (jamais dans le menu Construire)
+  zr: { n: 'Habitations', cat: 'zr', z: 1, w: 1, d: 1, c: 0, l: 999, desc: 'Des habitants se sont installés dans ta zone verte.' },
+  zc: { n: 'Commerces', cat: 'zc', z: 2, w: 1, d: 1, c: 0, l: 999, desc: 'Des commerçants se sont installés dans ta zone bleue.' },
+  zi: { n: 'Industries', cat: 'zi', z: 3, w: 1, d: 1, c: 0, l: 999, desc: 'Des entreprises se sont installées dans ta zone jaune.' }
 };
 const SHOPS = Object.keys(BT).filter(k => BT[k].cat === 'com');
 const CATS = [

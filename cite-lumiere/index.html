@@ -418,6 +418,20 @@ b{font-weight:700}
 #modebar.place .pn{font:700 16px Inter,sans-serif}
 .cdot{border:0;box-shadow:none;border-radius:7px}
 #gBtns .bb{width:50px;height:50px;border-radius:14px}
+/* zones : barres de demande (habitations, commerces, industries) */
+.rci{position:absolute;top:5px;right:5px;display:flex;align-items:flex-end;gap:2px;height:16px}
+.rci i{width:4px;border-radius:2px 2px 0 0;min-height:2px;background:var(--zc)}
+#zDem{position:absolute;left:calc(var(--sl) + 12px);top:calc(var(--st) + 60px);padding:10px 12px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:600 12px Inter,sans-serif;pointer-events:none}
+#zDem h4{margin:0 0 6px;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1}
+#zDem .zr{display:flex;align-items:center;gap:8px;margin:5px 0}
+#zDem .zr span{width:86px}
+#zDem .zb{position:relative;width:110px;height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+#zDem .zb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--zc)}
+#zDem .zr b{width:58px;text-align:right;font-size:11px}
+#zDem .zr b.lo{color:#fca5a5}
+#zDem p{margin:7px 0 0;max-width:262px;font-weight:500;font-size:11.5px;color:#e2e8f0}
+.zsq{width:22px;height:22px;border-radius:6px;border:2px solid #fff;background:var(--zc)}
+#modeBtns .bb.zon{box-shadow:0 0 0 3px var(--zc),0 1px 3px rgba(0,0,0,.2)}
 /* panneaux */
 #sheet{background:#f3f4f6;border-radius:16px 0 0 16px;box-shadow:-6px 0 24px rgba(0,0,0,.25)}
 #sheet.tray{border-radius:16px 16px 0 0}
@@ -566,6 +580,7 @@ input.txt{border-radius:10px;border:1px solid #d1d5db;font:600 16px Inter,sans-s
  <div class="bbar" id="mainbar">
   <button class="bb or" id="bBuild" data-a="build"></button>
   <button class="bb" id="bRoad" data-a="roads"></button>
+  <button class="bb" id="bZone" data-a="zones"></button>
   <button class="bb" id="bStock" data-a="storage"></button>
   <button class="bb" id="bTrade" data-a="trade"></button>
   <button class="bb" id="bWorld" data-a="world" aria-label="Villes des autres"></button>
@@ -674,7 +689,7 @@ const BT = {
   mairie: { n: 'Mairie', cat: 'spe', w: 3, d: 3, fixed: 1, desc: 'Récolte les impôts de tes habitants.' },
   entrepot: { n: 'Entrepôt', cat: 'spe', w: 2, d: 2, fixed: 1, desc: 'Stocke tes matières et tes produits.' },
   panneau: { n: 'Panneau des villes', cat: 'spe', w: 1, d: 1, fixed: 1, desc: 'Va visiter les villes des autres maires.' },
-  maison: { n: 'Zone résidentielle', cat: 'res', w: 2, d: 2, c: 100, l: 1, desc: 'Des habitants s\'installent. Améliore-la pour la faire grandir.' },
+  maison: { n: 'Maison', cat: 'res', w: 2, d: 2, c: 100, l: 1, desc: 'Ta maison à toi : donne-lui des matières pour qu\'elle grandisse.' },
   usine: { n: 'Usine', cat: 'ind', w: 2, d: 2, c: 600, l: 1, desc: 'Produit les matières premières.' },
   atelier: { n: 'Atelier', cat: 'com', w: 2, d: 2, c: 900, l: 3, col: '#c8743a', desc: 'Briques, planches, clous…' },
   jardinerie: { n: 'Jardinerie', cat: 'com', w: 2, d: 2, c: 4000, l: 7, col: '#4fae4a', desc: 'Pousses, pots de fleurs, engrais.' },
@@ -707,7 +722,11 @@ const BT = {
   cinema: { n: 'Cinéma', cat: 'cult', b: 7, r: 8, tx: 5, w: 2, d: 2, c: 18000, l: 10, inc: 1.3, desc: 'Sorties du soir garanties. Plus de beauté autour et plus d\'impôts.' },
   musee: { n: 'Musée', cat: 'cult', b: 10, r: 9, tx: 7, w: 3, d: 2, c: 35000, l: 12, inc: 1.3, desc: 'Les touristes arrivent. Beaucoup de beauté autour et plus d\'impôts.' },
   stade: { n: 'Stade', cat: 'cult', b: 14, r: 11, tx: 10, w: 3, d: 3, c: 70000, l: 15, inc: 1.35, desc: 'Le grand match ! Énorme bonus de beauté et d\'impôts.' },
-  aeroport: { n: 'Aéroport', cat: 'spe', w: 4, d: 3, c: 40000, l: 12, max: 1, desc: 'Remplis l\'avion cargo : grosses récompenses à chaque décollage.' }
+  aeroport: { n: 'Aéroport', cat: 'spe', w: 4, d: 3, c: 40000, l: 12, max: 1, desc: 'Remplis l\'avion cargo : grosses récompenses à chaque décollage.' },
+  // bâtiments qui poussent tout seuls dans les zones peintes (jamais dans le menu Construire)
+  zr: { n: 'Habitations', cat: 'zr', z: 1, w: 1, d: 1, c: 0, l: 999, desc: 'Des habitants se sont installés dans ta zone verte.' },
+  zc: { n: 'Commerces', cat: 'zc', z: 2, w: 1, d: 1, c: 0, l: 999, desc: 'Des commerçants se sont installés dans ta zone bleue.' },
+  zi: { n: 'Industries', cat: 'zi', z: 3, w: 1, d: 1, c: 0, l: 999, desc: 'Des entreprises se sont installées dans ta zone jaune.' }
 };
 const SHOPS = Object.keys(BT).filter(k => BT[k].cat === 'com');
 const CATS = [
@@ -849,6 +868,7 @@ const ICO = {
   people: `<circle cx="24" cy="14" r="8" fill="#ffd8a8" ${S}/><path d="M9 42c0-11 7-18 15-18s15 7 15 18z" fill="#3a8be0" ${S}/>`,
   wifi: `<path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a8 8 0 0 1 12 0" fill="none" ${S}/><circle cx="24" cy="39" r="3" fill="${OL}"/>`,
   sell: `<path d="M6 22L22 6h18v18L24 40z" fill="#ffc83a" ${S}/><circle cx="32" cy="14" r="3.5" fill="#fff" ${S2}/><path d="M17 25l6 6" stroke="#c8860a" stroke-width="3" stroke-linecap="round"/>`,
+  zone: `<path d="M4 4h12v40H4z" fill="#4b5468" ${S}/><path d="M10 8v6M10 20v8M10 34v6" stroke="#ffd34d" stroke-width="2.4" stroke-linecap="round"/><rect x="20" y="5" width="11" height="11" rx="2" fill="#22c55e" ${S2}/><rect x="33" y="5" width="11" height="11" rx="2" fill="#22c55e" ${S2}/><rect x="20" y="19" width="11" height="11" rx="2" fill="#3b82f6" ${S2}/><rect x="33" y="19" width="11" height="11" rx="2" fill="#3b82f6" ${S2}/><rect x="20" y="33" width="11" height="11" rx="2" fill="#eab308" ${S2}/><rect x="33" y="33" width="11" height="11" rx="2" fill="#eab308" ${S2}/>`,
   home: `<path d="M5 22L24 6l19 16" fill="none" ${S}/><path d="M10 20v22h28V20L24 9z" fill="#ffc83a" ${S}/><path d="M20 42V30h8v12" fill="#c8743a" ${S}/>`
 };
 
@@ -1754,11 +1774,126 @@ function mShop(m, o) {
   ac(m, .3, .02 + h1 + h2, -.4, r);
 }
 
+/* ================= Bâtiments des zones peintes (1 case, ils poussent tout seuls) ================= */
+const ZSIGN = [['CAFÉ', '#7a4a2e'], ['ÉPICERIE', '#2f7d4a'], ['PHARMACIE', '#1f8a5a'], ['FLEURS', '#c0407a'], ['PIZZA', '#c8352e'], ['LIBRAIRIE', '#2c4a7a'], ['OPTIQUE', '#3a5a8a'], ['BOUCHERIE', '#9a2a2a']];
+function mZSite(m) {
+  B(m, 0, 0, 0, .96, .025, .96, M.conc2(), patMat('dirt'));
+  B(m, 0, .02, -.05, .6, .16, .5, lam('#b9b6ae'), lam('#9d9a93')); B(m, 0, .02, -.05, .66, .28, .56, scaffoldMat());
+  for (let i = 0; i < 2; i++) B(m, .3 - i * .14, .02, .34, .11, .06, .11, lam(i ? '#b5543a' : '#c9a36a'));
+}
+function balconies(m, x, z, w, n, y0, mat) { for (let f = 1; f < n; f++) B(m, x, y0 + f * FH - .01, z, w, .025, .07, mat); }
+function mZone(m, o) {
+  const t = o.t, lvl = Math.max(1, o.lvl || 1), v = o.v || 0, r = rng(v * 53 + lvl * 7 + (t === 'zr' ? 1 : t === 'zc' ? 2 : 3) * 101), ou = Math.floor(r() * 4) * .25;
+  if (t === 'zr') {
+    if (lvl <= 2) {
+      lot(m, 1, 1, 'lawn');
+      const col = COLS.maison[v % COLS.maison.length], wall = facMat('maison', col), roof = roofMat(v % 3 === 0 ? 'ardoise' : 'tuiles'), h = lvl * FH;
+      const w = lvl === 1 ? .52 : .56, d = lvl === 1 ? .44 : .48;
+      B(m, -.1, .02, -.08, w, h + .02, d, wall, M.conc(), ou);
+      if (v % 2 || lvl === 2) Gable(m, -.1, h + .04, -.08, w, d, .2, roof, wall, 0, .03); else Pyr(m, -.1, h + .04, -.08, w + .08, d + .08, .2, roof);
+      B(m, -.06, .02, d / 2 - .08 + .005, .09, .17, .012, M.wood()); // porte
+      if (lvl === 2) { B(m, .06, h + .1, -.2, .06, .2, .06, lam('#8a5040'), lam('#4a3a32')); B(m, -.22, .02, .2, .22, .03, .12, M.wood()); }
+      B(m, .33, .027, .16, .18, .004, .64, patMat('pave'));
+      if (r() < .7) parked(m, .33, .28, Math.PI / 2, pick2r(r, COLS.voiture));
+      hedge(m, -.06, -.45, .84, .04);
+      tree3(m, -.36, .34, .55 + r() * .2, r() < .5 ? 'clair' : '');
+      if (r() < .5) flowers(m, -.12, .3, .28, .08, r);
+      return;
+    }
+    if (lvl === 3) { // petit immeuble ou maisons de ville
+      lot(m, 1, 1, 'lawn'); B(m, 0, .026, .34, .9, .004, .24, patMat('pave'));
+      if (v % 2) {
+        for (let i = 0; i < 2; i++) {
+          const x = -.2 + i * .4, col = COLS.maison[(v + i * 3) % COLS.maison.length], wall = facMat(i ? 'brique2' : 'enduit', i ? null : col);
+          B(m, x, .02, -.08, .4, 3 * FH, .62, wall, M.conc(), ou + i * .5);
+          Gable(m, x, 3 * FH + .02, -.08, .4, .62, .2, roofMat(i ? 'ardoise' : 'tuiles'), wall, 0, .02);
+          B(m, x, .02, .23 + .005, .08, .17, .012, M.wood());
+        }
+      } else {
+        const wall = facMat(v % 3 ? 'enduit' : 'brique', v % 3 ? COLS.maison[(v + 2) % COLS.maison.length] : null);
+        B(m, 0, .02, -.06, .8, 3 * FH, .64, wall, roofMat('gravier'), ou);
+        parapet(m, .8, .64, 3 * FH + .02, lam('#d8d2c4')); B(m, .18, 3 * FH + .02, -.16, .16, .1, .14, lam('#c9c6be'));
+        B(m, 0, .02, .26 + .005, .14, .2, .012, lam('#3a3f47'));
+        balconies(m, 0, .3, .6, 3, .02, lam('#e8e4dc'));
+      }
+      tree3(m, -.38, .38, .5, 'clair'); return;
+    }
+    // immeubles et tours
+    lot(m, 1, 1, 'pave');
+    const tall = lvl === 5, nf = tall ? 9 : 5, w = tall ? .72 : .84, d = tall ? .66 : .7;
+    const fk = tall ? ['blanc', 'verre4', 'pierre'][v % 3] : ['pierre', 'blanc', 'beton', 'brique'][v % 4];
+    const wall = facMat(fk);
+    B(m, 0, .02, -.04, w, nf * FH, d, wall, roofMat('gravier'), ou);
+    parapet(m, w, d, nf * FH + .02, lam('#cfcac0'));
+    if (fk !== 'verre4') balconies(m, 0, d / 2 - .04 + .03, w * .7, nf, .02, lam('#e8e4dc'));
+    B(m, -.15, nf * FH + .02, -.12, .2, .12, .18, lam('#c9c6be')); ac(m, .15, nf * FH + .02, -.1, r);
+    if (tall) { Cyl(m, .2, nf * FH + .02, .1, .06, .06, .1, M.metal(), 10); }
+    B(m, 0, .02, d / 2 - .04 + .004, .16, .22, .02, lam('#3a3f47'));
+    if (r() < .6) tree3(m, -.4, .4, .45); return;
+  }
+  if (t === 'zc') {
+    lot(m, 1, 1, 'pave');
+    const [nm, sc] = ZSIGN[v % ZSIGN.length];
+    if (lvl <= 2) {
+      const up = lvl, wall = facMat(['enduit', 'pierre', 'brique2'][v % 3], v % 3 === 0 ? COLS.maison[(v + 4) % 10] : null), w = .78, d = .64;
+      B(m, 0, .02, -.08, w, FH * 1.05, d, facMat('vitrine'), M.conc());
+      B(m, 0, .02 + FH * 1.05, -.08, w, up * FH, d, wall, roofMat(lvl === 1 ? 'tuiles' : 'gravier'), ou);
+      if (lvl === 1) Gable(m, 0, .02 + FH * 2.05, -.08, w, d, .18, roofMat('tuiles'), wall, 0, .03);
+      else parapet(m, w, d, .02 + FH * 3.05, lam(shade(sc, 1.6)));
+      B(m, 0, .02 + FH * 1.05 - .02, -.08 + d / 2 + .07, w - .06, .015, .15, texMat('aw' + sc, stripeTex(sc, '#ffffff')));
+      sign(m, nm, sc, 0, .02 + FH * 1.05 + .06, -.08 + d / 2 + .012, .46, 0);
+      for (const x of [-.3, .3]) { Cyl(m, x, .02, .4, .004, .004, .07, M.dark(), 4); B(m, x, .09, .4, .1, .01, .1, lam('#f2f2ee')); }
+      return;
+    }
+    const nf = lvl === 3 ? 3 + (v % 3) : lvl === 4 ? 6 + (v % 3) : 11 + (v % 3), w = lvl === 5 ? .7 : .8 - (v % 2) * .06, d = lvl === 5 ? .66 : .7;
+    const fk = lvl === 3 ? ['bureau', 'pierre', 'brique', 'blanc'][v % 4] : ['verre', 'verre2', 'verre3', 'verre4'][v % 4];
+    const fm = lvl === 3 && fk === 'bureau' ? facMat('bureau', ['#9aa0a8', '#b3a796', '#8e9cab', '#a7b09c'][(v >> 2) % 4]) : facMat(fk);
+    B(m, 0, .02, -.04, w + .04, FH * 1.1, d + .04, facMat('vitrine'), M.conc());
+    B(m, 0, .02 + FH * 1.1, -.04, w, (nf - 1) * FH, d, fm, roofMat('gravier'), ou);
+    if (lvl === 3) B(m, 0, .02 + FH * 1.1 - .02, -.04 + d / 2 + .05, w, .015, .1, texMat('aw' + sc, stripeTex(sc, '#ffffff')));
+    const top = .02 + FH * 1.1 + (nf - 1) * FH;
+    if (lvl === 5) { B(m, 0, top, -.04, w * .7, FH * 1.2, d * .7, facMat(fk), roofMat('gravier'), ou); Cyl(m, 0, top + FH * 1.2, -.04, .012, .012, .35, M.metal(), 4); }
+    else { parapet(m, w, d, top, lam('#9aa3ab')); ac(m, 0, top, -.06, r); }
+    sign(m, nm, sc, 0, .02 + FH * 1.1 + .03, -.04 + d / 2 + .032, .4, 0);
+    return;
+  }
+  // industries
+  lot(m, 1, 1, 'asph');
+  if (lvl === 1) {
+    const wall = facMat('metal', ['#a3adb5', '#b8b2a2', '#8fa3b0'][v % 3]);
+    B(m, -.06, .02, -.12, .74, .3, .56, wall, M.conc());
+    Gable(m, -.06, .32, -.12, .74, .56, .14, roofMat('tole'), wall, 0, .02);
+    B(m, -.06, .02, .16 + .005, .3, .22, .012, lam('#4a5058'));
+    for (let i = 0; i < 3; i++) B(m, .3 - i * .14, .02, .38, .11, .05 + (i % 2) * .05, .11, lam(i % 2 ? '#c9a36a' : '#8a5f3c'));
+    return;
+  }
+  if (lvl === 2) {
+    const wc = ['#c9c6be', '#9fb4c8', '#d8c9a8', '#b5c4b1', '#c4a59a', '#e0ddd5'][v % 6], wall = facMat('metal', wc), dc = ['#2f6db3', '#c8352e', '#3f8f4a', '#e0a43a'][(v >> 1) % 4];
+    const hh = .34 + (v % 3) * .06;
+    B(m, 0, .02, -.1, .86, hh, .66, wall, roofMat(v % 2 ? 'tole' : 'gravier'));
+    B(m, 0, .02, -.1 + .33 - .005, .87, .06, .012, lam(dc)); // bande de couleur
+    for (let i = 0; i < 3; i++) B(m, -.25 + i * .25, hh + .02, -.1, .12, .025, .5, lam('#cfe0ea')); // lanterneaux
+    for (const x of [-.24, .1]) B(m, x, .02, .23 + .005, .22, .24, .012, lam('#5a6068'));
+    B(m, 0, .02, .3, .8, .06, .1, M.conc());
+    if (v % 3) B(m, .32, .02, .4, .14, .1, .12, lam(dc)); else for (let i = 0; i < 2; i++) B(m, -.3 + i * .14, .02, .4, .11, .08, .11, lam('#c9a36a'));
+    return;
+  }
+  const br = facMat('usine');
+  B(m, -.08, .02, -.1, .72, lvl === 3 ? .46 : .55, .66, br, M.conc());
+  for (let i = 0; i < 3; i++) { const z = -.38 + i * .22; m.put(triGeo([[[-.44, 0, z - .11], [.28, 0, z - .11], [.28, .14, z + .11]], [[-.44, 0, z - .11], [.28, .14, z + .11], [-.44, .14, z + .11]]]), roofMat('toleR'), 0, (lvl === 3 ? .46 : .55) + .02, 0); }
+  const chH = lvl === 3 ? 1.05 : 1.4, stripe = texMat('chim', stripeTex('#d8352e', '#f2f2f2'));
+  const cg = new THREE.CylinderGeometry(.04, .06, chH, 10); const uv = cg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i) * .9, uv.getX(i)); m.put(cg, stripe, .38, chH / 2 + .02, -.34);
+  m.smoke.push([.38, chH + .05, -.34, 'smoke']);
+  if (lvl === 4) for (const z of [.05, .3]) { Cyl(m, .38, .02, z, .1, .1, .42, M.metal(), 12); Cone(m, .38, .44, z, .11, .08, M.metal(), 12); }
+  else B(m, .36, .02, .2, .16, .14, .3, lam('#c9a36a'));
+}
+
 /* ---- modèle d'un bâtiment, gardé en mémoire ---- */
 const TPL = new Map();
 function modelKey(b) {
   const d = BT[b.t];
   if (b.dmg && b.dmg.t <= now()) return 'ruin' + d.w + 'x' + d.d + '|' + b.dmg.k + '|' + Math.min(3, Math.ceil((b.lvl || 2) / 3));
+  if (d.z) return b.bt ? 'zsite' : 'z' + b.t + (b.lvl || 1) + '|' + (b.v % 8);
   if (b.bt || b.up) return 'site' + d.w + 'x' + d.d + '|' + (b.t === 'maison' ? b.lvl + 1 : 0);
   if (b.t === 'maison') return 'res' + b.lvl + '|' + (b.v % 16) + '|' + ((b.st && b.st.tier) || 0);
   if (d.cat === 'com' || d.cat === 'parc') return b.t + '|' + (b.v % 4);
@@ -1769,7 +1904,8 @@ function buildModel(b) {
   let tpl = TPL.get(key);
   if (!tpl) {
     const d = BT[b.t], m = new Mdl(), o = { t: b.t, lvl: b.lvl, v: b.v % 16, tier: (b.st && b.st.tier) || 0 };
-    if (b.dmg && b.dmg.t <= now()) mRuin(m, d.w, d.d, b.dmg.k, Math.min(3, Math.ceil((b.lvl || 2) / 3)), rng(b.id * 13 + 5));
+    if (d.z) { if (b.bt) mZSite(m); else mZone(m, { t: b.t, lvl: b.lvl, v: b.v % 8 }); }
+    else if (b.dmg && b.dmg.t <= now()) mRuin(m, d.w, d.d, b.dmg.k, Math.min(3, Math.ceil((b.lvl || 2) / 3)), rng(b.id * 13 + 5));
     else if (b.bt || b.up) mSite(m, d.w, d.d, b.t === 'maison' ? RES_FLOORS[Math.min(RES_MAX, b.lvl + 1)] * FH : 1);
     else if (b.t === 'maison') mRes(m, o);
     else (MOD[b.t] || MOD.panneau)(m, o);
@@ -1862,7 +1998,7 @@ function newGame() {
     items: { pierre: 2 }, st: 0, land: 0, blocks: [], roads: [], trees: [], bld: [], nid: 1, tax: 0,
     mk: { slots: MARKET_SLOTS, list: [] }, port: { offers: [], next: 0 }, orders: [], daily: null,
     gift: { last: '', streak: 0 }, stats: {}, obj: 0, set: { snd: 1, mus: 1, night: 'auto' },
-    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1
+    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 2, zn: ''
   };
   START_BLOCKS.forEach(([bx, by]) => G.blocks.push(by * NB + bx));
   for (let x = 16; x < 32; x++) G.roads.push(idx(x, 23));
@@ -1886,6 +2022,7 @@ function rebuildWorld() {
   G.trees.forEach(v => W.tree[v >> 2] = (v & 3) + 1);
   W.bld = G.bld;
   W.bld.forEach(b => stamp(b, b.id));
+  zoneLoad();
   W.ver++;
 }
 function stamp(b, v) { const d = BT[b.t]; for (let y = b.y; y < b.y + d.d; y++) for (let x = b.x; x < b.x + d.w; x++) W.occ[idx(x, y)] = v; }
@@ -2169,9 +2306,12 @@ function recalc() {
       hap += h; nh++; maxL = Math.max(maxL, b.lvl);
     } else s.pop = 0;
   });
+  const zc = zoneCity(util, svcs, parks, cx, cy); // les zones peintes
+  CITY.popH = pop; pop += zc.pop; hap += zc.hap; nh += zc.nh; CITY.popZ = zc.pop;
   CITY.pop = pop; CITY.happy = nh ? hap / nh : 1; CITY.util = util; CITY.maxRes = maxL; CITY.nRes = homes.length;
+  zoneDemand(pop, zc.jc, zc.ji, CITY.happy);
   CITY.bonus = Math.min(.5, G.bld.reduce((a, b) => a + (cult(b) ? BT[b.t].tx / 100 : 0), 0)); // écoles, cinémas, musées, stades
-  CITY.rate = Math.round((pop * 1.2 * (.5 + .5 * CITY.happy) + 30) * (1 + CITY.bonus)); // pièces par heure
+  CITY.rate = Math.round((pop * 1.2 * (.5 + .5 * CITY.happy) + zc.jc * 1.6 + zc.ji * 1.3 + 30) * (1 + CITY.bonus)); // pièces par heure
   CITY.cap = Math.max(300, CITY.rate * 4);
   W.ver++;
   emit('city');
@@ -2320,7 +2460,7 @@ function claimGift(double) {
 
 /* ---------- objectifs (le fil conducteur) ---------- */
 const OBJ = [
-  { t: 'Construis ta première maison', h: 'Touche « Construire », puis choisis une zone résidentielle et pose-la près d\'une route.', ok: () => countT('maison') >= 1, r: { c: 150 }, hint: 'bBuild', ty: 'maison' },
+  { t: 'Construis ta première maison', h: 'Touche « Construire », puis choisis une maison et pose-la près d\'une route.', ok: () => countT('maison') >= 1, r: { c: 150 }, hint: 'bBuild', ty: 'maison' },
   { t: 'Produis du bois à l\'usine', h: 'Touche l\'usine, puis le bois.', ok: () => stat('start') >= 1, r: { c: 100 }, hint: 'usine', sel: '[data-a=fprod][data-p=bois]' },
   { t: 'Récolte ce que l\'usine a produit', h: 'Quand c\'est prêt, une bulle apparaît au-dessus de l\'usine : touche-la.', ok: () => stat('raw') >= 1, r: { x: 10 }, hint: 'usine', sel: '[data-a=fcol]' },
   { t: 'Améliore ta maison', h: 'Touche la maison : elle demande des matières. Donne-les-lui pour qu\'elle grandisse.', ok: () => stat('up') >= 1, r: { c: 300, g: 2 }, hint: 'maison', sel: '[data-a=rup]:not([disabled])' },
@@ -2329,6 +2469,9 @@ const OBJ = [
   { t: 'Améliore 4 fois tes maisons', ok: () => stat('up') >= 4, r: { g: 3 }, hint: 'maison', sel: '[data-a=rup]:not([disabled])' },
   { t: 'Construis une centrale électrique', l: 2, h: 'Tes maisons ont besoin d\'électricité pour grandir.', ok: () => countT('centrale') >= 1, r: { c: 500 }, hint: 'bBuild', ty: 'centrale' },
   { t: 'Construis 5 routes', h: 'Touche « Routes » puis glisse le doigt sur la carte.', ok: () => stat('road') >= 5, r: { c: 250 }, hint: 'bRoad' },
+  { t: 'Peins une zone d\'habitations', h: 'Touche « Zones », choisis Habitations et glisse le doigt le long d\'une route.', ok: () => zoneCount()[1] >= 6, r: { c: 400 }, hint: 'bZone' },
+  { t: 'Peins des commerces et des industries', h: 'Les barres de demande te disent ce que veut ta ville.', ok: () => zoneCount()[2] >= 4 && zoneCount()[3] >= 4, r: { c: 500, g: 2 }, hint: 'bZone' },
+  { t: 'Fais pousser 10 bâtiments dans tes zones', h: 'Ils poussent tout seuls quand la demande monte. Relie-les à la mairie par la route.', ok: () => G.bld.filter(b => BT[b.t].z && !b.bt).length >= 10, r: { g: 3 } },
   { t: 'Construis l\'atelier', l: 3, h: 'L\'atelier transforme tes matières en produits.', ok: () => countT('atelier') >= 1, r: { c: 500 }, hint: 'bBuild', ty: 'atelier' },
   { t: 'Fabrique 2 planches', h: 'Touche l\'atelier, puis la planche.', ok: () => stat('p_planche') >= 2, r: { x: 30 }, hint: 'atelier', sel: '[data-a=sq][data-p=planche]' },
   { t: 'Construis un château d\'eau', l: 3, ok: () => countT('chateau') >= 1, r: { c: 600 }, hint: 'bBuild', ty: 'chateau' },
@@ -2390,12 +2533,15 @@ let lastT = now();
 function tick() {
   const t = now(), dt = Math.min(t - lastT, 1000 * 3600 * 48); lastT = t;
   let ch = false;
+  const done = [];
   G.bld.forEach(b => {
-    if (b.bt && b.bt <= t) { b.bt = 0; ch = true; recalc(); emit('done', b); }
+    if (b.bt && b.bt <= t) { b.bt = 0; ch = true; done.push(b); }
     if (b.q && shopTick(b)) ch = true;
-    if (b.t === 'maison' && resTick(b)) { ch = true; recalc(); emit('done', b); }
+    if (b.t === 'maison' && resTick(b)) { ch = true; done.push(b); }
   });
+  if (done.length) { recalc(); done.forEach(b => { if (BT[b.t].z) addXP(1); emit('done', b); }); }
   if (CITY.rate) G.tax = Math.min(CITY.cap, G.tax + CITY.rate * dt / 3600e3 * SPEED);
+  if (zoneTick(dt)) ch = true;
   npcBuyers(dt);
   if (dailyCheck()) emit('newday');
   if (disCheck()) ch = true;
@@ -2434,6 +2580,7 @@ function load() {
     G = g; G.bld.forEach(b => b.st = {});
     G.set = Object.assign({ snd: 1, mus: 1, night: 'auto' }, G.set || {});
     G.shop = Object.assign({ starter: 0, deal: '', chest: 0 }, G.shop || {});
+    if (!G.ov) { if (G.obj > 8) G.obj += 3; G.ov = 2; } // 5.0 : trois objectifs « zones » ajoutés après les routes
     rebuildWorld(); return true;
   } catch (e) { console.warn('load', e); return false; }
 }
@@ -2483,7 +2630,7 @@ function disCheck(force) {
   if (!force && now() < G.dis.next) return false;
   G.dis.next = now() + (2.5 + R() * 2.5) * 3600e3 / SPEED;
   if (G.bld.filter(b => b.dmg).length >= 4) return false;
-  const pool = G.bld.filter(b => { const d = BT[b.t]; return !d.fixed && !b.bt && !b.up && !b.dmg && d.cat !== 'parc' && b.t !== 'aeroport'; });
+  const pool = G.bld.filter(b => { const d = BT[b.t]; return !d.fixed && !d.z && !b.bt && !b.up && !b.dmg && d.cat !== 'parc' && b.t !== 'aeroport'; });
   if (!pool.length) return false;
   const k = typeof force === 'string' ? force : pick(['feu', 'feu', 'tempete', 'tornade']), ev2 = { k, list: [], saved: null };
   if (k === 'feu') {
@@ -2586,6 +2733,182 @@ function airGo() {
   const a = airState(); if (a.back || !a.crates.every(c => c.ok)) return null;
   const got = giveReward({ c: a.c, x: a.x, g: a.g, sp: a.sp });
   a.back = now() + 40 * 60000 / Math.min(SPEED, 600); bump('fly'); ev('fly'); passAdd(25); save(); emit('takeoff'); return got;
+}
+
+'use strict';
+/* ================= Zones à peindre : habitations, commerces, industries =================
+ Le joueur peint des cases à côté des routes. Quand la demande est positive, des bâtiments
+ poussent tout seuls, puis grandissent si le quartier est beau, desservi et protégé. */
+const ZT = {
+  1: { k: 'zr', n: 'Habitations', c: '#22c55e', ic: 'home' },
+  2: { k: 'zc', n: 'Commerces', c: '#3b82f6', ic: 'cart' },
+  3: { k: 'zi', n: 'Industries', c: '#eab308', ic: 'fer' }
+};
+const ZOF = { zr: 1, zc: 2, zi: 3 };
+const ZLMAX = { zr: 5, zc: 5, zi: 4 };
+const ZPOP = [0, 8, 18, 34, 60, 95]; // habitants selon le niveau
+const ZJOB = { zc: [0, 5, 12, 24, 40, 64], zi: [0, 8, 16, 30, 48] }; // emplois selon le niveau
+const ZNEED = { zr: [0, 1, 1, 2, 3, 4], zc: [0, 1, 1, 2, 3, 4], zi: [0, 1, 2, 3, 4] }; // électricité / eau / déchets
+const ZDEPTH = 3; // on peut peindre jusqu'à 3 cases d'une route
+const ZNAME = {
+  zr: ['', 'Petite maison', 'Maison familiale', 'Petit immeuble', 'Immeuble', 'Tour d\'habitation'],
+  zc: ['', 'Commerce de quartier', 'Boutiques', 'Bureaux', 'Centre d\'affaires', 'Tour de bureaux'],
+  zi: ['', 'Atelier', 'Entrepôt', 'Usine', 'Grande usine']
+};
+const JOBS_P = { ind: 10, com: 8, util: 4, svc: 6, cult: 6, spe: 6 }; // emplois des bâtiments du joueur
+const Z = { ver: 0, dver: -1, acc: 0, brush: 3 };
+const isZ = b => !!BT[b.t].z;
+
+/* ---- grille des zones (gardée dans la sauvegarde sous forme de texte) ---- */
+function zoneLoad() {
+  if (!W.zone) { W.zone = new Uint8Array(N * N); W.zd = new Uint8Array(N * N); W.zc = new Uint8Array(N * N); }
+  W.zone.fill(0);
+  const s = G && G.zn; if (s && s.length === N * N) for (let i = 0; i < N * N; i++) W.zone[i] = s.charCodeAt(i) - 48;
+  Z.ver++; Z.dver = -1;
+}
+function zoneSave() { let s = ''; for (let i = 0; i < N * N; i++) s += String.fromCharCode(48 + W.zone[i]); G.zn = s; }
+
+/* distance à la route (toutes routes) et à une route reliée à la mairie, à travers les cases libres */
+function zoneDist() {
+  const key = W.ver + '|' + Z.ver; if (Z.dver === key) return; Z.dver = key;
+  const run = (out, ok) => {
+    out.fill(255); const q = new Int32Array(N * N); let h = 0, t = 0;
+    for (let i = 0; i < N * N; i++) if (W.road[i] && ok(i)) { out[i] = 0; q[t++] = i; }
+    while (h < t) {
+      const i = q[h++], x = i % N, y = i / N | 0, v = out[i] + 1; if (v > ZDEPTH) continue;
+      for (const [a, c] of DIRS4) {
+        const X = x + a, Y = y + c; if (!inMap(X, Y)) continue; const j = idx(X, Y);
+        if (out[j] <= v || W.road[j] || !tileOpen(X, Y)) continue;
+        const o = W.occ[j]; if (o) { const b = byId(o); if (!b || !isZ(b)) continue; }
+        out[j] = v; q[t++] = j;
+      }
+    }
+  };
+  run(W.zd, () => true); run(W.zc, i => W.conn[i]);
+}
+const DIRS4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+function zoneOK(x, y) { // peut-on peindre cette case ?
+  if (!inMap(x, y) || !tileOpen(x, y)) return false;
+  const i = idx(x, y); if (W.road[i] || W.zd[i] > ZDEPTH) return false;
+  const o = W.occ[i]; if (o) { const b = byId(o); if (!b || !isZ(b)) return false; }
+  return true;
+}
+
+/* ---- peindre ---- */
+let zPainted = 0;
+function zonePaint(x, y, z) {
+  zoneDist();
+  const r = Z.brush === 3 ? 1 : 0;
+  for (let j = y - r; j <= y + r; j++) for (let i = x - r; i <= x + r; i++) {
+    if (!zoneOK(i, j)) continue;
+    const k = idx(i, j); if (W.zone[k] === z) continue;
+    const o = W.occ[k]; if (o) { const b = byId(o); if (b && isZ(b)) zoneRemove(b); }
+    W.zone[k] = z; zPainted++;
+  }
+  if (zPainted) { Z.ver++; }
+}
+function zoneRemove(b) { stamp(b, 0); G.bld.splice(G.bld.indexOf(b), 1); W.ver++; }
+function zoneEndPaint() { if (!zPainted) return false; zPainted = 0; zoneSave(); recalc(); save(); return true; }
+function zoneCount() { const n = [0, 0, 0, 0]; if (W.zone) for (let i = 0; i < N * N; i++) n[W.zone[i]]++; return n; }
+
+/* ---- croissance ---- */
+function zoneCand(z) {
+  zoneDist();
+  let best = [], bd = 99;
+  for (let i = 0; i < N * N; i++) {
+    if (W.zone[i] !== z || W.occ[i] || W.road[i]) continue;
+    const d = W.zc[i]; if (d > ZDEPTH) continue;
+    const x = i % N, y = i / N | 0; if (!tileOpen(x, y)) continue;
+    if (d < bd) { bd = d; best = [i]; } else if (d === bd) best.push(i);
+  }
+  return best.length ? best[Math.floor(R() * best.length)] : -1;
+}
+function zoneSpawn(t, i) {
+  const x = i % N, y = i / N | 0, b = addB(t, x, y);
+  b.lvl = 1; b.v = Math.floor(R() * 4096); b.zt = now(); b.bt = now() + 1800;
+  return b;
+}
+function zoneCap(b) { // niveau maximum que le quartier permet
+  const s = b.st || {}, tier = s.lv || 0, ok = s.conn && !(s.lack && Object.keys(s.lack).length);
+  if (!ok) return b.lvl;
+  const svcOK = k => { const t = { feu: 'pompiers', pol: 'police', san: 'clinique' }[k]; return BT[t].l > G.lvl || (s.cov && s.cov[k]); };
+  if (b.t === 'zr') { let c = 2 + Math.min(3, tier); if (!svcOK('feu')) c = Math.min(c, 2); if (!svcOK('pol')) c = Math.min(c, 3); if (!svcOK('san')) c = Math.min(c, 4); return c; }
+  if (b.t === 'zc') { let c = 2 + Math.min(3, tier); if (!svcOK('pol')) c = Math.min(c, 3); return c; }
+  let c = 2 + (G.lvl >= 10) + (G.lvl >= 18); if (!svcOK('feu')) c = Math.min(c, 2); return c;
+}
+function zoneStep() {
+  const D = CITY.dem; if (!D) return false;
+  let ch = false;
+  for (const z of [1, 2, 3]) {
+    const t = ZT[z].k, dm = D[t];
+    if (dm > .05 && R() < .3 + dm * .7) { const i = zoneCand(z); if (i >= 0) { zoneSpawn(t, i); ch = true; } }
+    if (dm > -.15 && R() < .4) { // un bâtiment grandit
+      const tn = now(), L = G.bld.filter(b => b.t === t && !b.bt && !b.dmg && b.lvl < ZLMAX[t] && tn - (b.zt || 0) > 40000 / SPEED && b.lvl < zoneCap(b));
+      if (L.length) { const b = L[Math.floor(R() * L.length)]; b.lvl++; b.zt = tn; ch = true; emit('zoneUp', b); }
+    }
+    if (dm < -.6 && R() < .06) { // trop d'offre : un petit bâtiment ferme
+      const L = G.bld.filter(b => b.t === t && !b.bt && b.lvl === 1);
+      if (L.length) { zoneRemove(L[Math.floor(R() * L.length)]); ch = true; }
+    }
+  }
+  if (ch) { syncTrees(); recalc(); }
+  return ch;
+}
+function zoneTick(dt) {
+  if (W.visit || !W.zone) return false;
+  Z.acc = Math.min(Z.acc + dt * SPEED, 60000);
+  let ch = false, n = 0;
+  while (Z.acc >= 1500 && n < 40) { Z.acc -= 1500; n++; if (zoneStep()) ch = true; }
+  return ch;
+}
+
+/* ---- la ville : habitants, emplois, demande (appelé par recalc) ---- */
+function zoneCity(util, svcs, parks, cx, cy) {
+  const zs = G.bld.filter(isZ);
+  Z.dver = -1; zoneDist(); // les bâtiments au fond d'une zone sont desservis par les cases devant eux
+  zs.forEach(b => { b.st = b.st || {}; b.st.conn = W.zc[idx(b.x, b.y)] <= ZDEPTH; });
+  const polS = G.bld.filter(b => b.t === 'zi' || b.t === 'usine' || b.t === 'centrale' || b.t === 'dechets').map(b => ({ x: cx(b), y: cy(b), p: b.t === 'zi' ? .6 + b.lvl * .5 : b.t === 'usine' ? 3 : 2 }));
+  let pop = 0, jc = 0, ji = 0, hap = 0, nh = 0;
+  zs.sort((a, c) => a.id - c.id).forEach(b => {
+    const s = b.st; s.lack = {}; s.cov = {}; let beauty = 0, pol = 0;
+    const lv = b.bt ? 0 : b.lvl || 1;
+    if (lv) for (const u in util) if (util[u].on) { const need = ZNEED[b.t][lv]; if (s.conn && util[u].s - util[u].d >= need) util[u].d += need; else { s.lack[u] = 1; if (s.conn) util[u].d += need; } }
+    svcs.forEach(v => { const d = BT[v.t]; if (Math.hypot(cx(v) - cx(b), cy(v) - cy(b)) <= d.r) s.cov[d.s] = 1; });
+    parks.forEach(p => { const d = BT[p.t]; if (Math.hypot(cx(p) - cx(b), cy(p) - cy(b)) <= d.r + 1) beauty += d.b; });
+    polS.forEach(p => { const d = Math.hypot(p.x - cx(b), p.y - cy(b)); if (d < 5 && d > .1) pol += p.p * (1 - d / 5); });
+    s.beauty = beauty; s.pol = Math.round(pol * 10) / 10;
+    const tier = beauty >= LAND_STEP[2] ? 3 : beauty >= LAND_STEP[1] ? 2 : beauty >= LAND_STEP[0] ? 1 : 0;
+    s.lv = Math.max(0, tier - (b.t === 'zr' ? (pol > 1.5) + (pol > 4) : 0)); s.tier = s.lv;
+    const ok = s.conn && !Object.keys(s.lack).length, f = isDmg(b) || !lv ? 0 : ok ? 1 : s.conn ? .5 : 0;
+    if (b.t === 'zr') {
+      s.pop = Math.round(ZPOP[lv] * (1 + .1 * s.lv) * f); pop += s.pop;
+      let sv = 0, ns = 0; for (const k in SVC_NEED) { const t = { feu: 'pompiers', pol: 'police', san: 'clinique' }[k]; if (BT[t].l <= G.lvl) { ns++; if (s.cov[k]) sv++; } }
+      let h = ns ? .45 + .55 * sv / ns : 1; if (!ok) h *= .5; h = clamp(h + .05 * s.lv - Math.min(.35, pol * .07), 0, 1);
+      if (lv) { hap += h; nh++; } s.hap = h;
+    } else { s.pop = 0; s.jobs = Math.round(ZJOB[b.t][lv] * f); if (b.t === 'zc') jc += s.jobs; else ji += s.jobs; }
+  });
+  return { pop, jc, ji, hap, nh };
+}
+function zoneDemand(pop, jc, ji, happy) {
+  let jp = 0; G.bld.forEach(b => { const d = BT[b.t]; if (!d.z && !b.bt && b.st && b.st.conn) jp += b.t === 'mairie' ? 12 : JOBS_P[d.cat] || 0; });
+  const workers = pop * .5, jobs = jc + ji + jp;
+  const tx = G.tx || {}, tz = k => ((tx[k] == null ? 9 : tx[k]) - 9) * .06; // impôts plus hauts = moins de demande
+  const dR = clamp((jobs * 1.25 + 60 - workers) / Math.max(40, workers * .3) + (happy - .6) * .6 - tz('r'), -1, 1);
+  const dC = clamp((pop * .2 + 10 - jc) / Math.max(12, pop * .06) - tz('c'), -1, 1);
+  const dI = clamp((pop * .15 + jc * .2 + 10 - ji) / Math.max(12, pop * .05) - tz('i'), -1, 1);
+  CITY.jobs = jobs; CITY.workers = Math.round(workers); CITY.jc = jc; CITY.ji = ji; CITY.jp = jp;
+  CITY.dem = { zr: dR, zc: dC, zi: dI };
+}
+function zoneFree(z) { zoneDist(); let n = 0; for (let i = 0; i < N * N; i++) if (W.zone[i] === z && !W.occ[i] && !W.road[i] && W.zc[i] <= ZDEPTH) n++; return n; }
+/* le conseil du moment, en une phrase simple */
+function zoneTip() {
+  const D = CITY.dem; if (!D) return '';
+  const lackU = ['elec', 'eau', 'dech'].find(u => CITY.util[u] && CITY.util[u].on && CITY.util[u].d > CITY.util[u].s);
+  if (lackU) return { elec: 'Il manque de l\'électricité : construis une centrale, sinon tes quartiers ne grandissent plus.', eau: 'Il manque de l\'eau : construis un château d\'eau.', dech: 'Les déchets s\'entassent : construis une déchetterie.' }[lackU];
+  const k = ['zr', 'zc', 'zi'].sort((a, b) => D[b] - D[a])[0], z = ZOF[k], nm = ZT[z].n.toLowerCase();
+  if (D[k] <= .05) return 'Pas de demande pour l\'instant. Ajoute des parcs et des services pour attirer du monde.';
+  if (zoneFree(z) < 3) return `Ta ville réclame des ${nm} : peins-en d'autres le long des routes !`;
+  return `Des ${nm} vont pousser dans tes zones.`;
 }
 
 'use strict';
@@ -2785,7 +3108,8 @@ const BG = new Map(); let bWorld = '';
 const CATI = { // une couleur par famille : maisons vertes, usines marron, mairie bleue, chaque boutique la sienne
   res: { n: 'Habitation', c: '#16a34a', ic: 'home' }, ind: { n: 'Industrie', c: '#8b5a2b', ic: 'fer' }, com: { n: 'Commerce', c: '#db2777', ic: 'cart' },
   util: { n: 'Service public', c: '#7c3aed', ic: 'elec' }, svc: { n: 'Sécurité et santé', c: '#dc2626', ic: 'feu' }, parc: { n: 'Parc et loisirs', c: '#0d9488', ic: 'land' },
-  cult: { n: 'Loisirs et culture', c: '#c026d3', ic: 'music' }, spe: { n: 'Bâtiment spécial', c: '#d97706', ic: 'star' }
+  cult: { n: 'Loisirs et culture', c: '#c026d3', ic: 'music' }, spe: { n: 'Bâtiment spécial', c: '#d97706', ic: 'star' },
+  zr: { n: 'Zone résidentielle', c: '#22c55e', ic: 'home' }, zc: { n: 'Zone commerciale', c: '#3b82f6', ic: 'cart' }, zi: { n: 'Zone industrielle', c: '#eab308', ic: 'fer' }
 };
 const CAT_T = { mairie: { n: 'Mairie', c: '#2563eb', ic: 'star' }, panneau: { n: 'Autres villes', c: '#0284c7', ic: 'globe' } };
 function catOfT(t) { const d = BT[t]; if (CAT_T[t]) return CAT_T[t]; const c = CATI[d.cat] || CATI.spe; return d.cat === 'com' && d.col ? { n: c.n, c: d.col, ic: c.ic } : c; }
@@ -2804,7 +3128,7 @@ function frameMat(cat) {
   return (FRAME[cat] = new THREE.MeshBasicMaterial({ map: FRAME.tex, color: (CATI[cat] || CATI.spe).c, transparent: true, opacity: .75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
 }
 function addFrame(g, b) {
-  const d = BT[b.t]; if (b.t === 'panneau') return;
+  const d = BT[b.t]; if (b.t === 'panneau' || d.z) return;
   const fm = new THREE.Mesh(new THREE.PlaneGeometry(d.w - .06, d.d - .06).rotateX(-Math.PI / 2), frameMat(d.cat));
   fm.position.y = .045; fm.renderOrder = 2; fm.userData.frame = 1; fm.visible = G.set.lbl !== 0; g.add(fm); g.userData.fm = fm;
 }
@@ -2831,11 +3155,48 @@ function syncBuildings() {
     const g = buildModel(b), d = BT[b.t];
     g.position.set(b.x + d.w / 2, 0, b.y + d.d / 2); g.rotation.y = rot; g.userData.bid = b.id;
     addFrame(g, b); scene.add(g); BG.set(b.id, { g, key, x: b.x, y: b.y, rot, b });
-    if (e && e.key.startsWith('site') && !key.startsWith('site')) { RD.rise.set(b.id, performance.now()); RD.pops.delete(b.id); confetti(g.position.x, g.userData.h * .9 + .3, g.position.z, 46); }
+    if (e && e.key === 'zsite' && key !== 'zsite') { RD.rise.set(b.id, performance.now()); RD.pops.delete(b.id); }
+    else if (e && e.key.startsWith('site') && !key.startsWith('site')) { RD.rise.set(b.id, performance.now()); RD.pops.delete(b.id); confetti(g.position.x, g.userData.h * .9 + .3, g.position.z, 46); }
     else if (e) RD.pops.set(b.id, performance.now());
     RD.dirty = true;
   }
   for (const [id, e] of BG) if (!seen.has(id)) { scene.remove(e.g); BG.delete(id); RD.dirty = true; }
+}
+/* ---------- quartiers fusionnés : les petits bâtiments des zones dessinés d'un seul coup par quartier
+   (des centaines de maisons sans ralentir le téléphone) ---------- */
+const ZCH = new Map(); let zchN = 0;
+function zoneChunks() {
+  const by = new Map(), t0 = performance.now();
+  for (const [id, e] of BG) {
+    const b = e.b; if (!b || !BT[b.t] || !BT[b.t].z) continue;
+    if (e.key === 'zsite' || RD.pops.has(id) || RD.rise.has(id)) { e.g.visible = true; continue; }
+    const k = blockOf(b.x, b.y); let L = by.get(k); if (!L) by.set(k, L = []); L.push(e);
+  }
+  const todo = [];
+  for (const k of new Set([...by.keys(), ...ZCH.keys()])) {
+    const L = (by.get(k) || []).sort((a, c) => a.b.id - c.b.id), sig = L.map(e => e.b.id + ':' + e.key + ':' + e.rot).join(','), c = ZCH.get(k);
+    if (c && c.sig === sig) { for (const e of L) e.g.visible = false; c.pend = 0; continue; }
+    for (const e of L) e.g.visible = !(c && c.ids.get(e.b.id) === e.key);
+    // urgent : un bâtiment du bloc a disparu ou changé (sinon on verrait l'ancien) ; sinon on attend que ça se calme
+    let urgent = !c; if (c) for (const [id, key] of c.ids) { const e = BG.get(id); if (!e || e.key !== key) { urgent = true; break; } }
+    if (!urgent) { if (!c.pend) c.pend = t0; if (t0 - c.pend < 1200) continue; }
+    todo.push({ k, L, sig, c, p: c ? (urgent ? 1 : 2) : 0 });
+  }
+  todo.sort((a, b) => a.p - b.p);
+  let n = 0; zchN = todo.length > 1 ? -1 : zchN; // encore du travail : on continue à l'image suivante
+  for (const { k, L, sig, c } of todo) {
+    if (n && performance.now() - t0 > 6) break; n++;
+    if (c) for (const m of c.meshes) { scene.remove(m); m.geometry.dispose(); }
+    if (!L.length) { ZCH.delete(k); continue; }
+    const nc = { sig, meshes: [], ids: new Map(), pend: 0 }, bk = new Map();
+    for (const e of L) {
+      e.g.updateMatrixWorld(true);
+      e.g.traverse(o => { if (!o.isMesh || o.userData.frame) return; let a = bk.get(o.material); if (!a) bk.set(o.material, a = { list: [], cs: o.castShadow }); a.list.push(o.geometry.clone().applyMatrix4(o.matrixWorld)); });
+      e.g.visible = false; nc.ids.set(e.b.id, e.key);
+    }
+    for (const [mat, a] of bk) { const m = new THREE.Mesh(mergeGeos(a.list), mat); m.castShadow = a.cs; m.receiveShadow = true; scene.add(m); nc.meshes.push(m); a.list.forEach(g => g.dispose()); }
+    ZCH.set(k, nc); RD.dirty = true;
+  }
 }
 function bHeight(b) { const e = BG.get(b.id); return e ? e.g.userData.h : 1; }
 
@@ -2950,7 +3311,7 @@ function pickKind() {
 const TRIP = { ver: -1, dst: [], F: new Map(), accL: 0, accO: 0, accS: 0, boot: false, visit: null };
 const SVC_K = { police: ['police'], pompiers: ['pompiers'], ambulance: ['clinique'], poubelle: ['dechets', 'tri'], bus: ['mairie'] };
 const isSvcK = k => k in SVC_K, GATE = { gate: 1 };
-const CATW = { res: 3, com: 3, ind: 2, parc: 1.4, cult: 1.4, svc: .8, util: .5, spe: 1.2 };
+const CATW = { res: 3, com: 3, ind: 2, parc: 1.4, cult: 1.4, svc: .8, util: .5, spe: 1.2, zr: 1.2, zc: 1.4, zi: 1 };
 const gateI = () => hwGate() + 23 * N, gateOK = () => roadT(hwGate(), 23);
 function tripPrep() {
   if (TRIP.ver === W.ver) return; TRIP.ver = W.ver; TRIP.F.clear(); TRIP.dst = [];
@@ -2973,7 +3334,7 @@ function tripField(i) {
 }
 function pickDst(kind, not) {
   const L = TRIP.dst; if (!L.length) return null; const truck = kind === 'camion' || kind === 'utilitaire';
-  let s = 0; const w = L.map(e => { let v = not && e.b === not.b ? 0 : (CATW[e.cat] || 1); if (truck) v *= e.cat === 'ind' ? 3 : e.cat === 'com' ? 2 : e.cat === 'res' ? .2 : .6; s += v; return v; });
+  let s = 0; const w = L.map(e => { let v = not && e.b === not.b ? 0 : (CATW[e.cat] || 1); if (truck) v *= e.cat === 'ind' || e.cat === 'zi' ? 3 : e.cat === 'com' || e.cat === 'zc' ? 2 : e.cat === 'res' || e.cat === 'zr' ? .2 : .6; s += v; return v; });
   if (!s) return null; let r = R() * s; for (let k = 0; k < L.length; k++) if ((r -= w[k]) <= 0) return L[k]; return L[L.length - 1];
 }
 function routeOut(c) {
@@ -3337,11 +3698,11 @@ function syncOverlay() {
       for (let y = Math.floor(cym - d.r - 1); y <= cym + d.r; y++) for (let x = Math.floor(cxm - d.r - 1); x <= cxm + d.r; x++) if (inMap(x, y) && Math.hypot(x + .5 - cxm, y + .5 - cym) <= d.r + (d.cat === 'parc' || d.cat === 'cult' ? 1 : 0) && !(x >= m.x && x < m.x + d.w && y >= m.y && y < m.y + d.d)) rt.push([x, y]);
       const rm = ovMat(d.cat === 'parc' ? '#7dff8a' : d.cat === 'cult' ? '#ff8ac8' : '#6ac8ff'); rm.opacity = .3; rm.depthTest = false; setOv('range', tilesGeo(rt), rm); if (OVL.range) OVL.range.renderOrder = 61;
     } else setOv('range', null);
-    for (const [id, e] of BG) e.g.visible = !(m.move && m.move.id === id);
+    for (const [id, e] of BG) if (!(e.b && BT[e.b.t].z)) e.g.visible = !(m.move && m.move.id === id);
   } else {
     if (OVL.g) { scene.remove(OVL.g); OVL.g = null; OVL.gKey = ''; OVL.gx = OVL.gy = null; }
     setOv('foot', null); setOv('range', null); setOv('edge', null);
-    for (const [, e] of BG) e.g.visible = true;
+    for (const [, e] of BG) if (!(e.b && BT[e.b.t].z)) e.g.visible = true;
   }
   if (m.k === 'road' || m.k === 'place') {
     if (m.k === 'road') setOv('road', m.hx != null && inMap(m.hx, m.hy) ? tilesGeo([[m.hx, m.hy, 1]]) : null, ovMat(m.erase ? '#ff3a3a' : '#ffe23a')); else setOv('road', null);
@@ -3352,6 +3713,40 @@ function syncOverlay() {
       OVL.grid = new THREE.LineSegments(gg, new THREE.LineBasicMaterial({ color: m.k === 'place' ? '#7a8aa0' : '#ffffff', transparent: true, opacity: m.k === 'place' ? .45 : .35, depthWrite: false })); OVL.grid.userData.k = m.k; if (m.k === 'place') OVL.grid.renderOrder = 55; scene.add(OVL.grid);
     }
   } else { setOv('road', null); if (OVL.grid) { scene.remove(OVL.grid); OVL.grid = null; } }
+}
+
+/* ---------- zones peintes : des cases colorées au sol (vert, bleu, jaune) ---------- */
+const ZOV = { m: null, sig: '', mat: null };
+const ZCOL = [null, [.02, .6, .1], [.04, .25, 1], [1, .6, 0]];
+function zoneOvMat() {
+  if (ZOV.mat) return ZOV.mat;
+  const c = mkCanvas(64, 64), g = c.getContext('2d');
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(0, 0, 64, 64);
+  g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(3, 3, 58, 58);
+  return (ZOV.mat = new THREE.MeshBasicMaterial({ map: ctex(c), vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, fog: false }));
+}
+function syncZoneOv() {
+  const m = RD.mode, zm = m.k === 'zone' && !W.visit, sig = (W.visit ? 'v' : 'h') + W.ver + '|' + Z.ver + '|' + zm;
+  if (sig === ZOV.sig) return; ZOV.sig = sig; RD.dirty = true;
+  if (ZOV.m) { scene.remove(ZOV.m); ZOV.m.geometry.dispose(); ZOV.m = null; }
+  if (W.visit || !W.zone) return;
+  if (zm) zoneDist();
+  const P = [], C = [], U = [], h = .47;
+  const quad = (x, y, c, a) => {
+    const x0 = x + .5 - h, x1 = x + .5 + h, z0 = y + .5 - h, z1 = y + .5 + h;
+    P.push(x0, 0, z0, x0, 0, z1, x1, 0, z1, x0, 0, z0, x1, 0, z1, x1, 0, z0);
+    U.push(0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1);
+    for (let k = 0; k < 6; k++) C.push(c[0], c[1], c[2], a);
+  };
+  for (let i = 0; i < N * N; i++) {
+    const z = W.zone[i], x = i % N, y = i / N | 0;
+    if (z) { const o = W.occ[i]; if (o && !zm) continue; quad(x, y, ZCOL[z], o ? .3 : zm ? .8 : .45); }
+    else if (zm && !W.road[i] && W.zd[i] <= ZDEPTH && !W.occ[i] && tileOpen(x, y)) quad(x, y, [1, 1, 1], .22);
+  }
+  if (!P.length) return;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4));
+  ZOV.m = new THREE.Mesh(g, zoneOvMat()); ZOV.m.position.y = .04; ZOV.m.renderOrder = 3; scene.add(ZOV.m);
 }
 
 /* ---------- bulles au-dessus des bâtiments ---------- */
@@ -3366,6 +3761,7 @@ function bubbleOf(b) {
   const d = BT[b.t];
   if (b.dmg && !W.visit) return isDmg(b) ? { ic: 'repair', k: 'dmg' } : { ic: DIS[b.dmg.k].ic, k: 'dmg' };
   if (b.bt || b.up) return null;
+  if (d.z) { const s = b.st || {}; if (!s.conn) return { ic: 'road', k: 'warn', z: 1 }; if (s.lack) for (const u of ['elec', 'eau', 'dech']) if (s.lack[u]) return { ic: u, k: 'warn', z: 1 }; return null; }
   if (b.t === 'aeroport' && !W.visit) { const a = G.air; if (a && !a.back && a.crates.some(c => !c.ok && has(c.it) >= c.n)) return { ic: 'plane', k: 'col' }; }
   if (d.cat === 'ind') { const r = factoryReady(b); if (r.length) return { ic: r[0].it, n: r.length, k: 'col' }; }
   if (d.cat === 'com' && b.dn.length) return { ic: b.dn[0], n: b.dn.length, k: 'col' };
@@ -3395,9 +3791,11 @@ function drawOverlay() {
   if (m.k !== 'view' || RD.boot || (UI.cur && UI.cur.rad)) return; // usine ouverte : rien d'autre par-dessus
   hudRects();
   const bs = clamp(34 * Math.sqrt(z), 26, 46), list = [];
+  let nz = 0;
   for (const b of W.bld) {
     const bb = bubbleOf(b); if (!bb) continue;
-    if (bb.k === 'warn' && z < .75 || (bb.k === 'work' || bb.k === 'idle') && z < .6) continue;
+    if (bb.z && ++nz > 12) continue; // quartiers en panne : quelques alertes suffisent
+    if (bb.k === 'warn' && z < (bb.z ? 1.5 : .75) || (bb.k === 'work' || bb.k === 'idle') && z < .6) continue;
     const d = BT[b.t], h = bHeight(b) + .15;
     const [sx, sy1, dz] = toScreen(b.x + d.w / 2, b.y + d.d / 2, h); if (dz > 1) continue;
     const [, syB] = toScreen(b.x + d.w / 2, b.y + d.d / 2, 0), sy0 = Math.max(sy1, Math.min(syB - 30, 120));
@@ -3471,7 +3869,7 @@ function drawTags(c, z) {
   const list = [];
   for (const b of W.bld) {
     const d = BT[b.t];
-    if (d.cat === 'res' && z < 2.4) continue;
+    if (d.z || d.cat === 'res' && z < 2.4) continue;
     if ((b.t === 'banc' || b.t === 'bosquet' || b.t === 'fontaine') && z < 1.1) continue;
     const [sx, sy, dz] = toScreen(b.x + d.w / 2, b.y + d.d / 2, 0); if (dz > 1) continue;
     if (sx < -60 || sy < -20 || sx > RD.W + 60 || sy > RD.H + 20) continue;
@@ -3514,8 +3912,9 @@ function frame(t) {
   if (!G) return;
   if (gVer !== W.ver) { gVer = W.ver; syncGround(); syncTrees3D(); syncBuildings(); }
   else if (++syncN % 15 === 0) syncBuildings();
+  if (++zchN % 6 === 0 || zchN === 0) zoneChunks();
   const n = Math.round(nightness() * 20) / 20; if (n !== RD.night) { RD.night = n; applyNight(n); }
-  syncOverlay();
+  syncOverlay(); syncZoneOv();
   stepTraffic(dt); stepHW(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
   const now2 = performance.now();
   for (const [id, e] of BG) {
@@ -3576,7 +3975,7 @@ cv.addEventListener('pointerdown', e => {
     if (m.k === 'place') {
       const [tx, ty] = s2t(sx, sy), d = BT[m.t];
       if (tx >= m.x - 1 && tx <= m.x + d.w && ty >= m.y - 1 && ty <= m.y + d.d) { gest.k = 'ghost'; gest.ox = tx - m.x; gest.oy = ty - m.y; }
-    } else if (m.k === 'road') { gest.k = 'paint'; paintAt(sx, sy); }
+    } else if (m.k === 'road' || m.k === 'zone') { gest.k = 'paint'; paintAt(sx, sy); }
   } else if (PTR.size === 2) {
     const [a, b] = [...PTR.values()];
     if (gest && gest.k === 'paint') endPaint();
@@ -3588,7 +3987,7 @@ cv.addEventListener('pointerdown', e => {
 function keepUnder(sx, sy, gx, gy) { for (let i = 0; i < 2; i++) { const [x, z] = groundAt(sx, sy); RD.cam.x += gx - x; RD.cam.y += gy - z; updCam(); } }
 cv.addEventListener('pointermove', e => {
   const [sx, sy] = loc(e), p = PTR.get(e.pointerId);
-  if (!p) { if (RD.mode.k === 'road' && e.pointerType === 'mouse') { const [x, y] = s2t(sx, sy); RD.mode.hx = x; RD.mode.hy = y; } return; }
+  if (!p) { if ((RD.mode.k === 'road' || RD.mode.k === 'zone') && e.pointerType === 'mouse') { const [x, y] = s2t(sx, sy); RD.mode.hx = x; RD.mode.hy = y; } return; }
   p.x = sx; p.y = sy;
   if (!gest) return;
   if (gest.k === 'pinch' && PTR.size >= 2) {
@@ -3625,17 +4024,18 @@ window.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') retu
 let painted = 0;
 function paintAt(sx, sy) {
   const [x, y] = s2t(sx, sy); RD.mode.hx = x; RD.mode.hy = y;
+  if (RD.mode.k === 'zone') { const n = zPainted; zonePaint(x, y, RD.mode.z); if (zPainted > n) emit('sfx', 'tap'); return; }
   if (RD.mode.erase) {
     if (W.road[idx(x, y)] && tileOpen(x, y)) { setRoad(x, y, false); painted++; emit('sfx', 'pop'); }
     else if (W.tree[idx(x, y)] && tileOpen(x, y)) { const r = cutTree(x, y); if (r) emit('treecut', { x, y, sp: r }); }
   } else if (setRoad(x, y, true)) { painted++; emit('sfx', 'road'); }
 }
-function endPaint() { if (painted) { painted = 0; recalc(); save(); emit('roads'); } }
+function endPaint() { if (RD.mode.k === 'zone') { if (zoneEndPaint()) emit('zones'); return; } if (painted) { painted = 0; recalc(); save(); emit('roads'); } }
 function tap(sx, sy) {
   emit('tapAny');
   const m = RD.mode;
   if (m.k === 'place') { const [tx, ty] = s2t(sx, sy); const d = BT[m.t]; m.x = clamp(tx - Math.floor(d.w / 2), 0, N - d.w); m.y = clamp(ty - Math.floor(d.d / 2), 0, N - d.d); emit('ghost'); return; }
-  if (m.k === 'road') return;
+  if (m.k === 'road' || m.k === 'zone') return;
   if (UI.cur && UI.cur.rad) { const hb = hitBuilding(sx, sy); emit(hb ? 'tapB' : 'tapNone', hb); return; } // usine ouverte : toucher ailleurs referme
   for (const bb of RD.bubbles) if (Math.hypot(sx - bb.sx, sy - bb.sy) < bb.r) { emit('bubble', bb.b); return; }
   if (RD.tags) for (const q of RD.tags) if (sx > q.l && sx < q.r && sy > q.t - 4 && sy < q.b + 4) { emit('tapB', q.bld); return; }
@@ -4190,9 +4590,12 @@ function rollStep(pid) {
 function updHUD() {
   if (!G) return;
   const need = xpNext(G.lvl), p = clamp(G.xp / need, 0, 1);
-  const sig = [G.coins | 0, G.gems, G.lvl, G.xp, CITY.pop, Math.round(CITY.happy * 100), JSON.stringify(CITY.util), G.obj, giftReady(), dailyCount(), storageUsed(), chestReady(), G.tax | 0, W.visit ? 1 : 0].join('|');
+  const D = CITY.dem || { zr: 0, zc: 0, zi: 0 };
+  const sig = [G.coins | 0, G.gems, G.lvl, G.xp, CITY.pop, Math.round(D.zr * 20), Math.round(D.zc * 20), Math.round(D.zi * 20), Math.round(CITY.happy * 100), JSON.stringify(CITY.util), G.obj, giftReady(), dailyCount(), storageUsed(), chestReady(), G.tax | 0, W.visit ? 1 : 0].join('|');
   if (sig === hudSig) return; hudSig = sig;
   $('#lvlN').textContent = G.lvl;
+  document.querySelectorAll('#bZone .rci i').forEach((e, k) => e.style.height = Math.round(2 + 14 * Math.max(0, D[['zr', 'zc', 'zi'][k]])) + 'px');
+  updZDem();
   $('#xpRing').style.strokeDashoffset = 151 * (1 - p);
   setCount('coinP', 'coin', G.coins); setCount('gemP', 'gem', G.gems);
   $('#popP').innerHTML = ic('pop') + fmt(CITY.pop);
@@ -4223,6 +4626,7 @@ function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.
 function buildBars() {
   $('#bGift').innerHTML = ic('gift'); $('#bEvt').innerHTML = ic('trophy'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe') + '<span>Villes</span>'; $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
   $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
+  $('#bZone').innerHTML = ic('zone') + '<span>Zones</span><b class="rci"><i style="--zc:#22c55e"></i><i style="--zc:#3b82f6"></i><i style="--zc:#eab308"></i></b>';
   $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
 }
@@ -4503,6 +4907,32 @@ const VIEWS = {
     const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits.', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
     return { t: 'Construire', tabs, b: `<p class="note">${tip}</p>` + s, tray: 1 };
   },
+  /* ----- bâtiment d'une zone peinte ----- */
+  zinfo(b) {
+    if (!G.bld.includes(b)) return null;
+    const s = b.st || {}, t = b.t, lv = b.lvl || 1, cap = zoneCap(b), mx = ZLMAX[t];
+    let h = `<div class="chips">`;
+    h += t === 'zr' ? `<span class="chip">${ic('pop')}${s.pop || 0} habitants</span><span class="chip">${ic(s.hap >= .6 ? 'happy' : 'sad')}${Math.round((s.hap || 0) * 100)} % heureux</span>` : `<span class="chip">${ic('people')}${s.jobs || 0} emplois</span>`;
+    h += `<span class="chip">${ic('land')}Valeur du terrain ${'★'.repeat(s.lv || 0) || '—'}</span>`;
+    if (s.pol > 1) h += `<span class="chip">${ic('dech')}Pollution ${s.pol > 4 ? 'forte' : 'moyenne'}</span>`;
+    h += chip(s.conn, 'road', s.conn ? 'Relié à la route' : 'Pas relié à la route');
+    ['elec', 'eau', 'dech'].forEach(u => { if (CITY.util[u] && CITY.util[u].on) h += chip(!(s.lack && s.lack[u]), u, { elec: 'Électricité', eau: 'Eau', dech: 'Déchets' }[u]); });
+    h += '</div>';
+    const why = [];
+    if (lv < mx) {
+      if (!s.conn) why.push('Relie-le à une route reliée à la mairie.');
+      if (s.lack && Object.keys(s.lack).length) why.push('Il lui manque des services publics (électricité, eau, déchets).');
+      else if (cap <= lv) {
+        const need = { zr: ['feu', 'pol', 'san'], zc: ['pol'], zi: ['feu'] }[t].find(k => { const bt = { feu: 'pompiers', pol: 'police', san: 'clinique' }[k]; return BT[bt].l <= G.lvl && !(s.cov && s.cov[k]); });
+        if (need) why.push({ feu: 'Construis une caserne de pompiers à côté.', pol: 'Construis un commissariat à côté.', san: 'Construis une clinique à côté.' }[need]);
+        else if (t !== 'zi') why.push('Embellis le quartier avec des parcs pour qu\'il grandisse.');
+        else why.push('Monte de niveau pour débloquer de plus grandes usines.');
+        if (t === 'zr' && s.pol > 1.5) why.push('La pollution des usines voisines fait baisser la valeur du terrain.');
+      } else why.push('Il va grandir tout seul quand la demande sera là.');
+    }
+    const p = lv >= mx ? '<p class="note">Taille maximum atteinte.</p>' : `<div class="sec">Pour grandir</div>${why.map(w => `<p class="note">• ${esc(w)}</p>`).join('')}`;
+    return { t: `${ZNAME[t][lv]} <small>niveau ${lv}/${mx}</small>`, b: h + p + `<div class="btns"><button class="btn sm gy" data-a="zRaze">${ic('bulldoze')}Raser</button></div><p class="note">La zone reste peinte : un autre bâtiment repoussera.</p>` };
+  },
   /* ----- autres bâtiments ----- */
   info(b) {
     const d = BT[b.t]; let s = `<p class="note">${esc(d.desc || '')}</p><div class="chips">`;
@@ -4684,11 +5114,11 @@ function vib(ms) { if (NAT && NAT.vib) NAT.vib(ms); else if (navigator.vibrate) 
 
 /* ---------- modes (poser, routes) ---------- */
 function setModebar(msg, btns) {
-  $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove();
+  $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove();
   $('#mainbar').classList.add('hide'); $('#rcol').classList.add('hide'); $('#obj').classList.add('hide');
   $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
 }
-function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
+function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
 function startPlace(t, moving) {
   closeSheet();
   const d = BT[t], [cx, cy] = center();
@@ -4756,6 +5186,27 @@ function roadBar() {
     `<button class="bb ${e ? '' : 'on'}" data-a="rPaint">${ic('road')}<span>Tracer</span></button><button class="bb ${e ? 'on' : ''}" data-a="rErase">${ic('bulldoze')}<span>Effacer</span></button><button class="bb gr" data-a="rDone">${ic('check')}<span>Terminé</span></button>`);
 }
 
+/* ---------- zones à peindre ---------- */
+function startZones() {
+  closeSheet(); RD.mode = { k: 'zone', z: UI.zLast || 1 };
+  if (RD.cam.z < 1) focusTile(RD.cam.x, RD.cam.y, 1.15);
+  zoneDist(); zoneBar();
+}
+function zoneBar() {
+  const m = RD.mode, zb = z => `<button class="bb${m.z === z ? ' on zon' : ''}" data-a="zSet" data-p="${z}" style="--zc:${ZT[z].c}"><i class="zsq"></i><span>${ZT[z].n}</span></button>`;
+  setModebar(m.z ? `Glisse le doigt le long des routes pour peindre des <b>${ZT[m.z].n.toLowerCase()}</b>. Les bâtiments poussent tout seuls.` : 'Glisse le doigt pour effacer des zones (les bâtiments dessus disparaissent).',
+    zb(1) + zb(2) + zb(3) + `<button class="bb${m.z === 0 ? ' on' : ''}" data-a="zSet" data-p="0">${ic('bulldoze')}<span>Effacer</span></button><button class="bb" data-a="zBrush">${ic('pen')}<span>${Z.brush === 3 ? 'Large' : 'Précis'}</span></button><button class="bb gr" data-a="zDone">${ic('check')}<span>Terminé</span></button>`);
+  $('#modebar').insertAdjacentHTML('beforeend', '<div id="zDem"></div>'); updZDem();
+}
+function demWord(v) { return v > .66 ? 'Forte' : v > .33 ? 'Moyenne' : v > .05 ? 'Faible' : v > -.25 ? 'Aucune' : 'Trop'; }
+function updZDem() {
+  const e = $('#zDem'); if (!e) return; const D = CITY.dem || { zr: 0, zc: 0, zi: 0 };
+  let h = '<h4>Ce que veut ta ville</h4>';
+  for (const z of [1, 2, 3]) { const t = ZT[z], v = D[t.k]; h += `<div class="zr" style="--zc:${t.c}"><span>${t.n}</span><div class="zb"><i style="width:${Math.round(Math.max(0, v) * 100)}%"></i></div><b class="${v < -.25 ? 'lo' : ''}">${demWord(v)}</b></div>`; }
+  e.innerHTML = h + `<p>${esc(zoneTip())}</p>`;
+}
+on('zones', () => { updZDem(); afterChange(); });
+
 /* ---------- toucher la ville ---------- */
 function openFor(b) {
   const d = BT[b.t];
@@ -4764,7 +5215,8 @@ function openFor(b) {
   if (b.dmg) { if (isDmg(b)) { sfx('tap'); openSheet('repair', b); } else toast(b.dmg.k === 'feu' ? 'Au feu ! Il brûle encore…' : 'Ça souffle fort…', DIS[b.dmg.k].ic); return; }
   if (b.bt) { toast('Construction en cours…', 'build'); return; }
   sfx('tap');
-  if (d.cat === 'ind' || d.cat === 'com') openRad(b);
+  if (d.z) openSheet('zinfo', b);
+  else if (d.cat === 'ind' || d.cat === 'com') openRad(b);
   else if (b.t === 'maison') { if (b.pend) collectAt(b); else if (b.lvl >= RES_MAX) openSheet('res', b); else openRad(b); }
   else if (b.t === 'mairie') { if (G.tax >= 1 && !UI.cur) { doTax(b); } openSheet('hall', b); }
   else if (b.t === 'entrepot') openSheet('storage', b);
@@ -4820,7 +5272,7 @@ on('wkTask', e => { toast(`Défi : ${e.t.t} ${'★'.repeat(e.tier)} · +${e.p} p
 on('passUp', n => { toast(`Pass du maire : palier ${n} atteint !`, 'crown'); sfx('level'); });
 on('takeoff', () => { startTakeoff(); });
 on('airBack', () => { toast('L\'avion cargo est revenu à l\'aéroport !', 'plane'); afterChange(); });
-on('done', b => { RD.pops.set(b.id, performance.now()); sfx('done'); if (UI.cur && UI.cur.p === b) renderSheet(); });
+on('done', b => { if (BT[b.t].z) return; RD.pops.set(b.id, performance.now()); sfx('done'); if (UI.cur && UI.cur.p === b) renderSheet(); });
 on('sfx', n => sfx(n));
 function afterChange() { hudSig = ''; updHUD(); if (UI.cur) renderSheet(); }
 
@@ -4855,7 +5307,9 @@ const ACT = {
       if (c0 > 0) { const [sx, sy] = bScreen(b); floatTx(sx, sy, '-' + fmt(c0), '#ffd75e'); } if (!b.st.conn && BT[b.t].cat !== 'parc') toast('Pense à le relier à une route !', 'road'); afterChange(); }
     else { toast(canPlace(m.t, m.x, m.y) ? 'Pas assez de pièces.' : 'Impossible ici : la place doit être libre et à toi.'); sfx('err'); }
   },
-  roads() { startRoads(); }, rPaint() { RD.mode.erase = false; roadBar(); }, rErase() { RD.mode.erase = true; roadBar(); }, rDone() { endPaint(); endMode(); afterChange(); },
+  roads() { startRoads(); },
+  zones() { startZones(); }, zSet(z) { RD.mode.z = +z; if (+z) UI.zLast = +z; zoneBar(); }, zBrush() { Z.brush = Z.brush === 3 ? 1 : 3; zoneBar(); }, zDone() { endPaint(); endMode(); afterChange(); },
+  zRaze() { const b = P(); if (b && BT[b.t].z) { zoneRemove(b); recalc(); save(); closeSheet(); afterChange(); } }, rPaint() { RD.mode.erase = false; roadBar(); }, rErase() { RD.mode.erase = true; roadBar(); }, rDone() { endPaint(); endMode(); afterChange(); },
   storage() { openSheet('storage'); }, stTab(k) { UI.stTab = k; renderSheet(true); },
   stUp() { if (upgradeStorage()) { sfx('level'); toast('Entrepôt agrandi : ' + storageCap() + ' places !', 'box'); afterChange(); } },
   trade() {
@@ -5207,7 +5661,7 @@ function radFly(from, b) { // l'objet touché s'envole vers le bâtiment
 }
 
 /* ---------- la main qui montre où toucher (premiers objectifs) ---------- */
-const GUIDE_MAX = 12;
+const GUIDE_MAX = 15;
 const ART = { maison: 'ta maison', usine: 'ton usine', mairie: 'la mairie', atelier: 'l\'atelier', marche: 'le marché', gare: 'le port', entrepot: 'l\'entrepôt' };
 function guideTarget() {
   const o = curObj();
@@ -5225,6 +5679,15 @@ function guideTarget() {
     }
     if (cur) return null;
     return { el: el('#bBuild'), tx: 'Touche « Construire »', up: 1 };
+  }
+  if (o.hint === 'bZone') {
+    if (m.k === 'zone') {
+      if (/commerces/.test(o.t) && m.z !== 2 && m.z !== 3) return { el: el('[data-a=zSet][data-p="2"]'), tx: 'Choisis « Commerces »', up: 1 };
+      if (/commerces/.test(o.t) && zoneCount()[2] >= 4 && m.z !== 3) return { el: el('[data-a=zSet][data-p="3"]'), tx: 'Puis « Industries »', up: 1 };
+      return { pt: [RD.W * .5, RD.H * .5], drag: 1, tx: 'Glisse le doigt le long d\'une route' };
+    }
+    if (m.k !== 'view' || cur) return null;
+    return { el: el('#bZone'), tx: 'Touche « Zones »', up: 1 };
   }
   if (o.hint === 'bRoad') {
     if (m.k === 'road') return { pt: [RD.W * .5, RD.H * .5], drag: 1, tx: 'Glisse le doigt sur l\'herbe pour tracer la route' };

@@ -608,11 +608,126 @@ function mShop(m, o) {
   ac(m, .3, .02 + h1 + h2, -.4, r);
 }
 
+/* ================= Bâtiments des zones peintes (1 case, ils poussent tout seuls) ================= */
+const ZSIGN = [['CAFÉ', '#7a4a2e'], ['ÉPICERIE', '#2f7d4a'], ['PHARMACIE', '#1f8a5a'], ['FLEURS', '#c0407a'], ['PIZZA', '#c8352e'], ['LIBRAIRIE', '#2c4a7a'], ['OPTIQUE', '#3a5a8a'], ['BOUCHERIE', '#9a2a2a']];
+function mZSite(m) {
+  B(m, 0, 0, 0, .96, .025, .96, M.conc2(), patMat('dirt'));
+  B(m, 0, .02, -.05, .6, .16, .5, lam('#b9b6ae'), lam('#9d9a93')); B(m, 0, .02, -.05, .66, .28, .56, scaffoldMat());
+  for (let i = 0; i < 2; i++) B(m, .3 - i * .14, .02, .34, .11, .06, .11, lam(i ? '#b5543a' : '#c9a36a'));
+}
+function balconies(m, x, z, w, n, y0, mat) { for (let f = 1; f < n; f++) B(m, x, y0 + f * FH - .01, z, w, .025, .07, mat); }
+function mZone(m, o) {
+  const t = o.t, lvl = Math.max(1, o.lvl || 1), v = o.v || 0, r = rng(v * 53 + lvl * 7 + (t === 'zr' ? 1 : t === 'zc' ? 2 : 3) * 101), ou = Math.floor(r() * 4) * .25;
+  if (t === 'zr') {
+    if (lvl <= 2) {
+      lot(m, 1, 1, 'lawn');
+      const col = COLS.maison[v % COLS.maison.length], wall = facMat('maison', col), roof = roofMat(v % 3 === 0 ? 'ardoise' : 'tuiles'), h = lvl * FH;
+      const w = lvl === 1 ? .52 : .56, d = lvl === 1 ? .44 : .48;
+      B(m, -.1, .02, -.08, w, h + .02, d, wall, M.conc(), ou);
+      if (v % 2 || lvl === 2) Gable(m, -.1, h + .04, -.08, w, d, .2, roof, wall, 0, .03); else Pyr(m, -.1, h + .04, -.08, w + .08, d + .08, .2, roof);
+      B(m, -.06, .02, d / 2 - .08 + .005, .09, .17, .012, M.wood()); // porte
+      if (lvl === 2) { B(m, .06, h + .1, -.2, .06, .2, .06, lam('#8a5040'), lam('#4a3a32')); B(m, -.22, .02, .2, .22, .03, .12, M.wood()); }
+      B(m, .33, .027, .16, .18, .004, .64, patMat('pave'));
+      if (r() < .7) parked(m, .33, .28, Math.PI / 2, pick2r(r, COLS.voiture));
+      hedge(m, -.06, -.45, .84, .04);
+      tree3(m, -.36, .34, .55 + r() * .2, r() < .5 ? 'clair' : '');
+      if (r() < .5) flowers(m, -.12, .3, .28, .08, r);
+      return;
+    }
+    if (lvl === 3) { // petit immeuble ou maisons de ville
+      lot(m, 1, 1, 'lawn'); B(m, 0, .026, .34, .9, .004, .24, patMat('pave'));
+      if (v % 2) {
+        for (let i = 0; i < 2; i++) {
+          const x = -.2 + i * .4, col = COLS.maison[(v + i * 3) % COLS.maison.length], wall = facMat(i ? 'brique2' : 'enduit', i ? null : col);
+          B(m, x, .02, -.08, .4, 3 * FH, .62, wall, M.conc(), ou + i * .5);
+          Gable(m, x, 3 * FH + .02, -.08, .4, .62, .2, roofMat(i ? 'ardoise' : 'tuiles'), wall, 0, .02);
+          B(m, x, .02, .23 + .005, .08, .17, .012, M.wood());
+        }
+      } else {
+        const wall = facMat(v % 3 ? 'enduit' : 'brique', v % 3 ? COLS.maison[(v + 2) % COLS.maison.length] : null);
+        B(m, 0, .02, -.06, .8, 3 * FH, .64, wall, roofMat('gravier'), ou);
+        parapet(m, .8, .64, 3 * FH + .02, lam('#d8d2c4')); B(m, .18, 3 * FH + .02, -.16, .16, .1, .14, lam('#c9c6be'));
+        B(m, 0, .02, .26 + .005, .14, .2, .012, lam('#3a3f47'));
+        balconies(m, 0, .3, .6, 3, .02, lam('#e8e4dc'));
+      }
+      tree3(m, -.38, .38, .5, 'clair'); return;
+    }
+    // immeubles et tours
+    lot(m, 1, 1, 'pave');
+    const tall = lvl === 5, nf = tall ? 9 : 5, w = tall ? .72 : .84, d = tall ? .66 : .7;
+    const fk = tall ? ['blanc', 'verre4', 'pierre'][v % 3] : ['pierre', 'blanc', 'beton', 'brique'][v % 4];
+    const wall = facMat(fk);
+    B(m, 0, .02, -.04, w, nf * FH, d, wall, roofMat('gravier'), ou);
+    parapet(m, w, d, nf * FH + .02, lam('#cfcac0'));
+    if (fk !== 'verre4') balconies(m, 0, d / 2 - .04 + .03, w * .7, nf, .02, lam('#e8e4dc'));
+    B(m, -.15, nf * FH + .02, -.12, .2, .12, .18, lam('#c9c6be')); ac(m, .15, nf * FH + .02, -.1, r);
+    if (tall) { Cyl(m, .2, nf * FH + .02, .1, .06, .06, .1, M.metal(), 10); }
+    B(m, 0, .02, d / 2 - .04 + .004, .16, .22, .02, lam('#3a3f47'));
+    if (r() < .6) tree3(m, -.4, .4, .45); return;
+  }
+  if (t === 'zc') {
+    lot(m, 1, 1, 'pave');
+    const [nm, sc] = ZSIGN[v % ZSIGN.length];
+    if (lvl <= 2) {
+      const up = lvl, wall = facMat(['enduit', 'pierre', 'brique2'][v % 3], v % 3 === 0 ? COLS.maison[(v + 4) % 10] : null), w = .78, d = .64;
+      B(m, 0, .02, -.08, w, FH * 1.05, d, facMat('vitrine'), M.conc());
+      B(m, 0, .02 + FH * 1.05, -.08, w, up * FH, d, wall, roofMat(lvl === 1 ? 'tuiles' : 'gravier'), ou);
+      if (lvl === 1) Gable(m, 0, .02 + FH * 2.05, -.08, w, d, .18, roofMat('tuiles'), wall, 0, .03);
+      else parapet(m, w, d, .02 + FH * 3.05, lam(shade(sc, 1.6)));
+      B(m, 0, .02 + FH * 1.05 - .02, -.08 + d / 2 + .07, w - .06, .015, .15, texMat('aw' + sc, stripeTex(sc, '#ffffff')));
+      sign(m, nm, sc, 0, .02 + FH * 1.05 + .06, -.08 + d / 2 + .012, .46, 0);
+      for (const x of [-.3, .3]) { Cyl(m, x, .02, .4, .004, .004, .07, M.dark(), 4); B(m, x, .09, .4, .1, .01, .1, lam('#f2f2ee')); }
+      return;
+    }
+    const nf = lvl === 3 ? 3 + (v % 3) : lvl === 4 ? 6 + (v % 3) : 11 + (v % 3), w = lvl === 5 ? .7 : .8 - (v % 2) * .06, d = lvl === 5 ? .66 : .7;
+    const fk = lvl === 3 ? ['bureau', 'pierre', 'brique', 'blanc'][v % 4] : ['verre', 'verre2', 'verre3', 'verre4'][v % 4];
+    const fm = lvl === 3 && fk === 'bureau' ? facMat('bureau', ['#9aa0a8', '#b3a796', '#8e9cab', '#a7b09c'][(v >> 2) % 4]) : facMat(fk);
+    B(m, 0, .02, -.04, w + .04, FH * 1.1, d + .04, facMat('vitrine'), M.conc());
+    B(m, 0, .02 + FH * 1.1, -.04, w, (nf - 1) * FH, d, fm, roofMat('gravier'), ou);
+    if (lvl === 3) B(m, 0, .02 + FH * 1.1 - .02, -.04 + d / 2 + .05, w, .015, .1, texMat('aw' + sc, stripeTex(sc, '#ffffff')));
+    const top = .02 + FH * 1.1 + (nf - 1) * FH;
+    if (lvl === 5) { B(m, 0, top, -.04, w * .7, FH * 1.2, d * .7, facMat(fk), roofMat('gravier'), ou); Cyl(m, 0, top + FH * 1.2, -.04, .012, .012, .35, M.metal(), 4); }
+    else { parapet(m, w, d, top, lam('#9aa3ab')); ac(m, 0, top, -.06, r); }
+    sign(m, nm, sc, 0, .02 + FH * 1.1 + .03, -.04 + d / 2 + .032, .4, 0);
+    return;
+  }
+  // industries
+  lot(m, 1, 1, 'asph');
+  if (lvl === 1) {
+    const wall = facMat('metal', ['#a3adb5', '#b8b2a2', '#8fa3b0'][v % 3]);
+    B(m, -.06, .02, -.12, .74, .3, .56, wall, M.conc());
+    Gable(m, -.06, .32, -.12, .74, .56, .14, roofMat('tole'), wall, 0, .02);
+    B(m, -.06, .02, .16 + .005, .3, .22, .012, lam('#4a5058'));
+    for (let i = 0; i < 3; i++) B(m, .3 - i * .14, .02, .38, .11, .05 + (i % 2) * .05, .11, lam(i % 2 ? '#c9a36a' : '#8a5f3c'));
+    return;
+  }
+  if (lvl === 2) {
+    const wc = ['#c9c6be', '#9fb4c8', '#d8c9a8', '#b5c4b1', '#c4a59a', '#e0ddd5'][v % 6], wall = facMat('metal', wc), dc = ['#2f6db3', '#c8352e', '#3f8f4a', '#e0a43a'][(v >> 1) % 4];
+    const hh = .34 + (v % 3) * .06;
+    B(m, 0, .02, -.1, .86, hh, .66, wall, roofMat(v % 2 ? 'tole' : 'gravier'));
+    B(m, 0, .02, -.1 + .33 - .005, .87, .06, .012, lam(dc)); // bande de couleur
+    for (let i = 0; i < 3; i++) B(m, -.25 + i * .25, hh + .02, -.1, .12, .025, .5, lam('#cfe0ea')); // lanterneaux
+    for (const x of [-.24, .1]) B(m, x, .02, .23 + .005, .22, .24, .012, lam('#5a6068'));
+    B(m, 0, .02, .3, .8, .06, .1, M.conc());
+    if (v % 3) B(m, .32, .02, .4, .14, .1, .12, lam(dc)); else for (let i = 0; i < 2; i++) B(m, -.3 + i * .14, .02, .4, .11, .08, .11, lam('#c9a36a'));
+    return;
+  }
+  const br = facMat('usine');
+  B(m, -.08, .02, -.1, .72, lvl === 3 ? .46 : .55, .66, br, M.conc());
+  for (let i = 0; i < 3; i++) { const z = -.38 + i * .22; m.put(triGeo([[[-.44, 0, z - .11], [.28, 0, z - .11], [.28, .14, z + .11]], [[-.44, 0, z - .11], [.28, .14, z + .11], [-.44, .14, z + .11]]]), roofMat('toleR'), 0, (lvl === 3 ? .46 : .55) + .02, 0); }
+  const chH = lvl === 3 ? 1.05 : 1.4, stripe = texMat('chim', stripeTex('#d8352e', '#f2f2f2'));
+  const cg = new THREE.CylinderGeometry(.04, .06, chH, 10); const uv = cg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i) * .9, uv.getX(i)); m.put(cg, stripe, .38, chH / 2 + .02, -.34);
+  m.smoke.push([.38, chH + .05, -.34, 'smoke']);
+  if (lvl === 4) for (const z of [.05, .3]) { Cyl(m, .38, .02, z, .1, .1, .42, M.metal(), 12); Cone(m, .38, .44, z, .11, .08, M.metal(), 12); }
+  else B(m, .36, .02, .2, .16, .14, .3, lam('#c9a36a'));
+}
+
 /* ---- modèle d'un bâtiment, gardé en mémoire ---- */
 const TPL = new Map();
 function modelKey(b) {
   const d = BT[b.t];
   if (b.dmg && b.dmg.t <= now()) return 'ruin' + d.w + 'x' + d.d + '|' + b.dmg.k + '|' + Math.min(3, Math.ceil((b.lvl || 2) / 3));
+  if (d.z) return b.bt ? 'zsite' : 'z' + b.t + (b.lvl || 1) + '|' + (b.v % 8);
   if (b.bt || b.up) return 'site' + d.w + 'x' + d.d + '|' + (b.t === 'maison' ? b.lvl + 1 : 0);
   if (b.t === 'maison') return 'res' + b.lvl + '|' + (b.v % 16) + '|' + ((b.st && b.st.tier) || 0);
   if (d.cat === 'com' || d.cat === 'parc') return b.t + '|' + (b.v % 4);
@@ -623,7 +738,8 @@ function buildModel(b) {
   let tpl = TPL.get(key);
   if (!tpl) {
     const d = BT[b.t], m = new Mdl(), o = { t: b.t, lvl: b.lvl, v: b.v % 16, tier: (b.st && b.st.tier) || 0 };
-    if (b.dmg && b.dmg.t <= now()) mRuin(m, d.w, d.d, b.dmg.k, Math.min(3, Math.ceil((b.lvl || 2) / 3)), rng(b.id * 13 + 5));
+    if (d.z) { if (b.bt) mZSite(m); else mZone(m, { t: b.t, lvl: b.lvl, v: b.v % 8 }); }
+    else if (b.dmg && b.dmg.t <= now()) mRuin(m, d.w, d.d, b.dmg.k, Math.min(3, Math.ceil((b.lvl || 2) / 3)), rng(b.id * 13 + 5));
     else if (b.bt || b.up) mSite(m, d.w, d.d, b.t === 'maison' ? RES_FLOORS[Math.min(RES_MAX, b.lvl + 1)] * FH : 1);
     else if (b.t === 'maison') mRes(m, o);
     else (MOD[b.t] || MOD.panneau)(m, o);
