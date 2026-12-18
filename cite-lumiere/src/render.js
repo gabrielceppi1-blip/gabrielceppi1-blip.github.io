@@ -986,11 +986,9 @@ function drawOverlay() {
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, px, y0 + h / 2 + .5);
     }
   }
-  const bs = clamp(34 * Math.sqrt(z), 26, 46), list = [];
-  let nz = 0;
+  const bs = clamp(34 * Math.sqrt(z), 26, 46), list = [], zsp = [];
   for (const b of W.bld) {
     const bb = bubbleOf(b); if (!bb) continue;
-    if (bb.z && ++nz > 12) continue; // quartiers en panne : quelques alertes suffisent
     if (bb.k === 'warn' && z < (bb.z ? 1.5 : .75) || (bb.k === 'work' || bb.k === 'idle') && z < .6) continue;
     const d = BT[b.t], h = bHeight(b) + .15;
     const [sx, sy1, dz] = toScreen(b.x + d.w / 2, b.y + d.d / 2, h); if (dz > 1) continue;
@@ -998,6 +996,7 @@ function drawOverlay() {
     if (sx < -40 || sy0 < -40 || sx > RD.W + 40 || sy0 > RD.H + 40) continue;
     const calm = bb.k === 'work' || bb.k === 'idle', sy = sy0 - bs * .45 + Math.sin(RD.t * (calm ? 1.5 : 3) + b.id) * (calm ? 1.5 : 3), r = bb.k === 'warn' ? bs * .32 : calm ? bs * .4 : bs / 2;
     if (underHud(sx, sy, r)) continue;
+    if (bb.z) { if (zsp.length >= 4 || zsp.some(q => Math.hypot(q[0] - sx, q[1] - sy) < 170)) continue; zsp.push([sx, sy]); } // quartiers en panne : quelques alertes espacées suffisent
     list.push({ b, bb, sx, sy, r });
   }
   list.sort((a, b) => a.sy - b.sy);
@@ -1104,10 +1103,11 @@ function drawTags(c, z) {
     if (placed.some(q => rr.l < q.r && rr.r > q.l && rr.t < q.b && rr.b > q.t) || underHud(it.sx, y0 + h / 2, w / 2)) continue;
     placed.push(rr); RD.tags.push({ ...rr, bld: it.b }); shown++;
     c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 5; c.shadowOffsetY = 1.5;
-    c.fillStyle = 'rgba(255,255,255,.96)'; c.beginPath(); c.roundRect(x0, y0, w, h, h / 2); c.fill(); c.shadowColor = 'transparent';
+    c.fillStyle = 'rgba(16,20,26,.84)'; c.beginPath(); c.roundRect(x0, y0, w, h, 6); c.fill(); c.shadowColor = 'transparent';
+    c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1; c.stroke();
     c.fillStyle = ci.c; c.beginPath(); c.arc(x0 + h / 2, y0 + h / 2, ic2 / 2, 0, 7); c.fill();
     const im = IMG[ci.ic]; if (im && im.complete) { c.drawImage(im, x0 + h / 2 - ic2 * .36, y0 + h / 2 - ic2 * .36, ic2 * .72, ic2 * .72); }
-    c.fillStyle = '#15233f'; c.fillText(txt, x0 + ic2 + 7, y0 + h / 2 + .5);
+    c.fillStyle = '#eef2f6'; c.fillText(txt, x0 + ic2 + 7, y0 + h / 2 + .5);
     if (lv) { const lx = x0 + w - h / 2 - 1; c.fillStyle = ci.c; c.beginPath(); c.arc(lx, y0 + h / 2, (h - 6) / 2, 0, 7); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(lv, lx, y0 + h / 2 + .5); c.textAlign = 'left'; }
     c.restore();
   }

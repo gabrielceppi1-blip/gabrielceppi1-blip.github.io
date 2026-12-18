@@ -110,7 +110,44 @@ const ICO = {
 
 /* ---- icônes en HTML et en image (pour le canevas) ---- */
 const svgStr = (id, sz) => `<svg viewBox="0 0 48 48" width="${sz || 48}" height="${sz || 48}" xmlns="http://www.w3.org/2000/svg">${ICO[id] || ICO.info}</svg>`;
-const ic = (id, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 48 48" aria-hidden="true">${ICO[id] || ICO.info}</svg>`;
+/* icônes de l'interface : traits fins d'une seule couleur (style sobre des vrais jeux de gestion).
+   Les objets, l'argent et les diamants gardent leurs icônes en couleur. */
+const LINE = {
+  road: '<path d="M8 3L5 21M16 3l3 18M12 4v3M12 10.5v3M12 17v3"/>',
+  zone: '<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>',
+  map: '<path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  budget: '<path d="M11 4a8.5 8.5 0 1 0 9 9h-9z"/><path d="M14 3.2A8.5 8.5 0 0 1 20.8 10H14z"/>',
+  box: '<path d="M3 8.5L12 4l9 4.5V20H3z"/><path d="M7 20v-7.5h10V20M7 16h10"/>',
+  cart: '<path d="M3 4.5h2.5l2.2 10.5h10.6L20.5 8H6.6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+  globe: '<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.9 3 2.9 14.6 0 17.6M12 3.2c-2.9 3-2.9 14.6 0 17.6"/>',
+  build: '<path d="M5.5 21V4M5.5 4H20M5.5 8.5L10 4M14.5 4v4.5"/><rect x="12" y="8.5" width="5" height="4" rx=".6"/><path d="M3 21h6"/>',
+  gift: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10 4.5 6.5 4.3 6.5 6.4S9.5 8 12 8zM12 8c2-3.5 5.5-3.7 5.5-1.6S14.5 8 12 8z"/>',
+  trophy: '<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5v1.2a3.3 3.3 0 0 0 3.3 3.3M16.5 6h3v1.2a3.3 3.3 0 0 1-3.3 3.3M12 13.5V18M8.5 20h7"/>',
+  list: '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5M8.5 10l1.4 1.4L12.5 9M14.5 10.5h1.5M8.5 15.5l1.4 1.4 2.6-2.4M14.5 16h1.5"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.7 2.4 2.9-.6.6 2.9 2.4 1.7-1.5 2.6 1.5 2.6-2.4 1.7-.6 2.9-2.9-.6L12 21.2l-1.7-2.4-2.9.6-.6-2.9-2.4-1.7L5.9 12 4.4 9.4l2.4-1.7.6-2.9 2.9.6z"/>',
+  eye: '<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  chat: '<path d="M4 5h16v11H9.5L5 19.5V16H4z"/><path d="M8 9.3h8M8 12.3h5"/>',
+  cross: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  check: '<path d="M4.5 12.5l5 5 10-11"/>',
+  move: '<path d="M12 3v18M3 12h18M9.5 5.5L12 3l2.5 2.5M9.5 18.5L12 21l2.5-2.5M5.5 9.5L3 12l2.5 2.5M18.5 9.5L21 12l-2.5 2.5"/>',
+  bulldoze: '<path d="M4 7.5h9V13H4zM13 10h3.5l2.5 3v3H4v-3"/><circle cx="7.5" cy="18.5" r="1.6"/><circle cx="15" cy="18.5" r="1.6"/><path d="M19 16l2.2 3"/>',
+  people: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3.4 2.8-5.4 5.5-5.4s5 2 5.5 5.4"/><circle cx="17" cy="9" r="2.3"/><path d="M15.6 13.7c2.5-.3 4.5 1.4 4.9 4.6"/>',
+  info: '<circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.5M12 7.6v.2"/>',
+  rule: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+  lock: '<rect x="5.5" y="10.5" width="13" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  pen: '<path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5z"/><path d="M14 7l3 3"/>',
+  sound: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  music: '<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+  home: '<path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
+  up: '<path d="M12 20V5M6 11l6-6 6 6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  sell: '<path d="M3.5 12.5l8.3 8.3 9-9V3.5h-8.5z"/><circle cx="16.3" cy="7.7" r="1.4"/>',
+  land: '<path d="M3 18l5.5-8.5 4 5 3-3.5L21 18z"/><path d="M3 20.5h18"/>',
+  play: '<path d="M8 5.5l10.5 6.5L8 18.5z"/>'
+};
+const ic = (id, cls) => LINE[id] ? `<svg class="ico li${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LINE[id]}</svg>`
+  : `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 48 48" aria-hidden="true">${ICO[id] || ICO.info}</svg>`;
 const IMG = {};
 function icoImg(id) {
   if (!IMG[id]) {
