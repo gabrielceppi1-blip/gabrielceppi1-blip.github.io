@@ -693,23 +693,35 @@ function mZone(m, o) {
   }
   // industries
   lot(m, 1, 1, 'asph');
-  if (lvl === 1) {
-    const wall = facMat('metal', ['#a3adb5', '#b8b2a2', '#8fa3b0'][v % 3]);
-    B(m, -.06, .02, -.12, .74, .3, .56, wall, M.conc());
-    Gable(m, -.06, .32, -.12, .74, .56, .14, roofMat('tole'), wall, 0, .02);
-    B(m, -.06, .02, .16 + .005, .3, .22, .012, lam('#4a5058'));
-    for (let i = 0; i < 3; i++) B(m, .3 - i * .14, .02, .38, .11, .05 + (i % 2) * .05, .11, lam(i % 2 ? '#c9a36a' : '#8a5f3c'));
+  const IC = ['#9a6440', '#6d8196', '#a8553a', '#5f7f63', '#b48a52', '#7b6a8f', '#8c8f94', '#4f6f8f'], DC = ['#f0b429', '#e8702a', '#2f6db3', '#d64545', '#3f8f4a'];
+  if (lvl === 1) { // petit atelier : hangar coloré, bureau devant, cour avec palettes
+    const wc = IC[v % IC.length], wall = facMat('metal', wc), dc = DC[(v >> 1) % DC.length];
+    B(m, -.08, .02, -.14, .7, .3, .52, wall, M.conc());
+    Gable(m, -.08, .32, -.14, .7, .52, .13, roofMat(v % 2 ? 'tole' : 'toleR'), wall, 0, .02);
+    B(m, -.2, .02, .12 + .005, .24, .21, .012, lam(dc)); // porte roulante colorée
+    for (let i = 0; i < 4; i++) B(m, -.2, .05 + i * .045, .13 + .005, .23, .006, .004, lam(shade(dc, .75)));
+    const off = facMat('bureau', ['#e8e2d4', '#d9dee4', '#efe6d0'][v % 3]); // petit bureau vitré
+    B(m, .18, .02, .1, .24, FH, .2, off, roofMat('gravier'));
+    B(m, .18, .02 + FH, .1, .26, .02, .22, lam(shade(wc, .8)));
+    sign(m, ['ATELIER', 'MÉCA', 'BOIS', 'MÉTAL', 'TRANSPORTS', 'IMPRIM'][v % 6], dc, .18, .02 + FH * .62, .2 + .006, .2, 0);
+    Cyl(m, -.3, .3, -.28, .025, .025, .22, M.metal(), 8); // conduit
+    for (let i = 0; i < 3; i++) B(m, -.36 + i * .12, .02, .38, .1, .05 + (i % 2) * .05, .1, lam(i % 2 ? '#c9a36a' : '#8a5f3c'));
+    B(m, .3, .02, .38, .16, .1, .1, lam(dc)); // petit chariot
+    B(m, 0, .026, .44, .9, .004, .02, lam('#f2c230')); // marquage au sol
     return;
   }
   if (lvl === 2) {
-    const wc = ['#c9c6be', '#9fb4c8', '#d8c9a8', '#b5c4b1', '#c4a59a', '#e0ddd5'][v % 6], wall = facMat('metal', wc), dc = ['#2f6db3', '#c8352e', '#3f8f4a', '#e0a43a'][(v >> 1) % 4];
+    const wc = IC[(v + 3) % IC.length], wall = facMat('metal', wc), dc = DC[(v >> 1) % DC.length];
     const hh = .34 + (v % 3) * .06;
-    B(m, 0, .02, -.1, .86, hh, .66, wall, roofMat(v % 2 ? 'tole' : 'gravier'));
-    B(m, 0, .02, -.1 + .33 - .005, .87, .06, .012, lam(dc)); // bande de couleur
-    for (let i = 0; i < 3; i++) B(m, -.25 + i * .25, hh + .02, -.1, .12, .025, .5, lam('#cfe0ea')); // lanterneaux
-    for (const x of [-.24, .1]) B(m, x, .02, .23 + .005, .22, .24, .012, lam('#5a6068'));
-    B(m, 0, .02, .3, .8, .06, .1, M.conc());
-    if (v % 3) B(m, .32, .02, .4, .14, .1, .12, lam(dc)); else for (let i = 0; i < 2; i++) B(m, -.3 + i * .14, .02, .4, .11, .08, .11, lam('#c9a36a'));
+    B(m, 0, .02, -.12, .86, hh, .62, wall, roofMat(v % 2 ? 'tole' : 'gravier'));
+    B(m, 0, .02 + hh - .06, -.12 + .31 - .005, .87, .05, .012, lam(dc)); // bande de couleur
+    for (let i = 0; i < 3; i++) B(m, -.25 + i * .25, hh + .02, -.12, .12, .025, .46, lam('#cfe0ea')); // lanterneaux
+    for (const x of [-.26, .02]) { B(m, x, .02, .19 + .005, .22, .24, .012, lam(dc)); for (let i = 0; i < 4; i++) B(m, x, .06 + i * .05, .2 + .005, .21, .006, .004, lam(shade(dc, .75))); }
+    B(m, .3, .02, .14, .22, FH * 1.4, .14, facMat('bureau', '#e3ddd0'), roofMat('gravier')); // bureaux
+    B(m, 0, .02, .3, .8, .06, .1, M.conc()); // quai
+    if (v % 3) { B(m, -.12, .02, .41, .34, .12, .1, lam(['#c8352e', '#2f6db3', '#3f8f4a'][v % 3])); B(m, -.12, .14, .41, .34, .006, .1, lam('#e8e8e8')); } // conteneur
+    else for (let i = 0; i < 2; i++) B(m, -.3 + i * .14, .02, .41, .11, .08, .11, lam('#c9a36a'));
+    if (v % 4 === 1) { Cyl(m, -.34, hh + .02, -.3, .04, .05, .3, lam('#9aa3ab'), 10); m.smoke.push([-.34, hh + .34, -.3, 'smoke']); }
     return;
   }
   const br = facMat('usine');
