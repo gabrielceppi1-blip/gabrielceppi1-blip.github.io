@@ -458,6 +458,7 @@ const VIEWS = {
     let s = `<div class="sec">Nom de ta ville</div><div style="display:flex;gap:8px"><input class="txt" id="cityName" maxlength="24" value="${esc(G.name)}"><button class="btn gr" data-a="rename">OK</button></div>
     <div class="sec">Son</div><div class="btns"><button class="btn ${G.set.snd ? 'gr' : 'gy'}" data-a="tSnd">${ic('sound')}Bruitages ${G.set.snd ? 'oui' : 'non'}</button><button class="btn ${G.set.mus ? 'gr' : 'gy'}" data-a="tMus">${ic('music')}Musique ${G.set.mus ? 'oui' : 'non'}</button></div>
     <div class="sec">Noms des bâtiments</div><div class="btns"><button class="btn ${G.set.lbl !== 0 ? 'gr' : 'gy'}" data-a="lbl">${ic('eye')}${G.set.lbl !== 0 ? 'Affichés' : 'Cachés'}</button></div>
+    <div class="sec">Qualité de l'image</div><div class="btns">${[['auto', 'Auto'], ['haute', 'Haute'], ['moyenne', 'Moyenne'], ['basse', 'Basse']].map(([k, l]) => `<button class="btn sm ${(G.set.gq || 'auto') === k ? 'gr' : 'gy'}" data-a="tGq" data-p="${k}">${l}</button>`).join('')}</div>
     <div class="sec">Jour et nuit</div><div class="btns">${[['auto', 'clock', 'Heure réelle'], ['jour', 'sun', 'Jour'], ['nuit', 'moon', 'Nuit']].map(([k, i, l]) => `<button class="btn sm ${n === k ? 'gr' : 'gy'}" data-a="tNight" data-p="${k}">${ic(i)}${l}</button>`).join('')}</div>
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
@@ -890,6 +891,7 @@ const ACT = {
   tSnd() { G.set.snd = G.set.snd ? 0 : 1; save(); renderSheet(); },
   tMus() { G.set.mus = G.set.mus ? 0 : 1; save(); music(G.set.mus); renderSheet(); },
   tNight(k) { G.set.night = k; save(); renderSheet(); },
+  tGq(k) { setQualityPref(k); renderSheet(); },
   privacy() { NAT && NAT.privacy && NAT.privacy(); },
   reset() { confirmBox('Tout recommencer ?', 'Ta ville sera effacée pour toujours.', 'Effacer', () => { resetGame(); closeSheet(); location.reload(); }, 'rd'); }
 };

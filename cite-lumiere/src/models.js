@@ -27,6 +27,18 @@ function scaffoldMat() {
   return (MT.scaf = new THREE.MeshLambertMaterial({ map: t, transparent: true, alphaTest: .4, side: THREE.DoubleSide }));
 }
 
+/* ---- arbres : feuillage en boules douces, plus sombre dessous (comme une ombre) ---- */
+function treeGeo(kind, trunk) {
+  const parts = [];
+  const blob = (r, x, y, z, sd) => { const g = new THREE.IcosahedronGeometry(r, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + (hash2(Math.round(p.getX(i) * 997), Math.round(p.getY(i) * 991 + p.getZ(i) * 613), sd) - .5) * .22; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * .92, p.getZ(i) * k); } return xform(g, x, y, z); };
+  let y0, y1;
+  if (kind === 'pin') { y0 = .14; y1 = .78; parts.push(xform(new THREE.ConeGeometry(.21, .34, 9), 0, .29, 0), xform(new THREE.ConeGeometry(.16, .3, 9), 0, .47, 0), xform(new THREE.ConeGeometry(.1, .25, 9), 0, .64, 0)); }
+  else { y0 = .2; y1 = .6; parts.push(blob(.19, 0, .4, 0, 1), blob(.14, .1, .32, .07, 2), blob(.13, -.09, .34, -.05, 3), blob(.12, .02, .3, -.11, 4), blob(.11, -.03, .52, .03, 5)); }
+  for (const g of parts) { const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const t = clamp((p.getY(i) - y0) / (y1 - y0), 0, 1), v = .5 + .58 * t * t * (3 - 2 * t); c[i * 3] = v * .96; c[i * 3 + 1] = v; c[i * 3 + 2] = v * .9; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
+  if (trunk) { const tg = xform(new THREE.CylinderGeometry(.022, .034, kind === 'pin' ? .2 : .3, 6, 1, true), 0, kind === 'pin' ? .1 : .15, 0), p = tg.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < c.length; i += 3) { c[i] = .62; c[i + 1] = .42; c[i + 2] = .3; } tg.setAttribute('color', new THREE.BufferAttribute(c, 3)); parts.push(tg); }
+  return mergeGeos(parts);
+}
+const treeCol = (h, pin, out) => out.setHSL(pin ? .3 + h * .06 : .19 + h * .09, pin ? .28 + h * .12 : .34 + h * .2, pin ? .15 + h * .05 : .22 + h * .08);
 /* ---- assemblage : on fusionne toutes les pièces d'un même matériau ---- */
 function mergeGeos(list) {
   let n = 0; for (const g of list) n += g.attributes.position.count;
@@ -100,7 +112,7 @@ function Frustum(m, x, y, z, w, d, h, k, mat) { // toit mansardé (tronc de pyra
 }
 function triGeo(tris) { // liste de triangles [[x,y,z],[x,y,z],[x,y,z], uv?]
   const pos = [], uv = [];
-  for (const t of tris) { for (let i = 0; i < 3; i++) pos.push(...t[i]); uv.push(...(t[3] || [0, 0, 1, 0, .5, 1])); }
+  for (const t of tris) { const u = t[3] || [0, 0, 1, 0, .5, 1]; for (const i of [0, 2, 1]) { pos.push(...t[i]); uv.push(u[i * 2], u[i * 2 + 1]); } } // ordre inversé : faces tournées vers l'extérieur
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g;
 }
 function Gable(m, x, y, z, w, d, h, roof, wall, ry, over) { // toit à deux pans, faîtage selon x
@@ -121,7 +133,7 @@ function Lathe(m, x, y, z, pts, mat, seg) { m.put(new THREE.LatheGeometry(pts.ma
 
 /* ---- petits éléments réutilisés ---- */
 const COLS = {
-  maison: ['#f3ecdc', '#f6e7c1', '#e7eef3', '#f2dcd2', '#e3ead7', '#f4f1ea', '#dfe6ee'],
+  maison: ['#efe3c8', '#e9d2a8', '#e4cdb8', '#f1ebe0', '#dccfb8', '#e8dcc4', '#d9c3a3', '#e6d6c9', '#efe7d4', '#d8d2c4'],
   voiture: ['#f2f2f2', '#1d1f24', '#b8bdc4', '#6c727a', '#1f3a6b', '#a3242a', '#2f6db3', '#d9cfb8', '#2c4a3a', '#7a2135', '#e8e3d6', '#444a52']
 };
 const M = {
@@ -576,10 +588,10 @@ function mShop(m, o) {
   const tint = mixHex(col, '#ffffff', .62); // chaque boutique a sa couleur : murs teintés, toit coloré
   const wall = facMat(t === 'atelier' ? 'brique2' : t === 'mode' ? 'verre3' : big ? 'metal' : 'enduit', t === 'atelier' || t === 'mode' ? null : big ? mixHex(col, '#c9c6be', .55) : tint);
   const W2 = big ? 1.8 : 1.5, D2 = big ? 1.35 : 1.1, h1 = big ? .55 : FH * 1.1, h2 = big ? 0 : FH;
-  B(m, 0, .02, -.2, W2, h1, D2, big ? wall : facMat('vitrine'), big ? roofMat(shade(col, .85)) : M.conc());
-  if (h2) B(m, 0, .02 + h1, -.2, W2, h2, D2, wall, roofMat(t === 'atelier' ? 'tole' : shade(col, .85)));
+  B(m, 0, .02, -.2, W2, h1, D2, big ? wall : facMat('vitrine'), big ? roofMat('gravier') : M.conc());
+  if (h2) B(m, 0, .02 + h1, -.2, W2, h2, D2, wall, roofMat(t === 'atelier' ? 'tole' : 'gravier'));
   if (t === 'atelier') Gable(m, 0, .02 + h1 + h2, -.2, W2, D2, .22, roofMat('tuiles'), wall, 0, .03);
-  else parapet(m, W2, D2, .02 + h1 + h2, M.conc());
+  else parapet(m, W2, D2, .02 + h1 + h2, lam(shade(col, .92))); // rebord de toit à la couleur de la boutique
   if (big) { B(m, 0, .02, D2 / 2 - .2 + .01, .8, .32, .02, facMat('vitrine')); }
   B(m, 0, .02 + h1 - .02, -.2 + D2 / 2 + .09, W2 - .1, .02, .2, texMat('aw' + col, stripeTex(col, '#ffffff')), null, 0, 0);
   sign(m, names[t], col, 0, h2 ? .02 + h1 + h2 * .55 : .02 + h1 - .14, -.2 + D2 / 2 + .012, Math.min(W2 * .7, 1), 0);

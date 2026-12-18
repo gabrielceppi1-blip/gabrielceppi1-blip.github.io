@@ -78,7 +78,7 @@ function forestAmt(x, z) {
   const s = x - shoreX(z);
   return sstep(.43, .56, fbm(x * .03, z * .03, 31)) * sstep(-7, -13, s);
 }
-const WCOL = { grass: new THREE.Color('#33711a'), dry: new THREE.Color('#5c8226'), forest: new THREE.Color('#214d16'), dirt: new THREE.Color('#8a6a42'), alp: new THREE.Color('#6d8a4a'), rock: new THREE.Color('#8b857a'), snow: new THREE.Color('#f2f6fb'), sand: new THREE.Color('#ead7a2'), wet: new THREE.Color('#c4ac78'), deep: new THREE.Color('#5d7a6e') };
+const WCOL = { grass: new THREE.Color('#587436'), dry: new THREE.Color('#7b7c42'), forest: new THREE.Color('#3e5826'), dirt: new THREE.Color('#8a6a42'), alp: new THREE.Color('#6d8a4a'), rock: new THREE.Color('#8b857a'), snow: new THREE.Color('#f2f6fb'), sand: new THREE.Color('#ead7a2'), wet: new THREE.Color('#c4ac78'), deep: new THREE.Color('#5d7a6e') };
 function worldCol(x, z, h, ny, out) {
   const s = x - shoreX(z), fn = fbm(x * .03, z * .03, 21);
   out.copy(WCOL.grass).lerp(WCOL.dry, sstep(.52, .75, fn) * .6).lerp(WCOL.forest, sstep(.4, .2, fn) * .3);
@@ -142,16 +142,13 @@ function detailTex() {
     const sc = (1 + hash2(x * 10 | 0, z * 10 | 0, 44) * .75) * (d > 36 ? Math.sqrt(d / 36) : 1) * (d < 10 ? .85 : 1);
     pts.push([jx, h - .02, jz, sc, hash2(x * 10 | 0, z * 10 | 0, 45) < .45 + sstep(4, 18, h) * .5 ? 1 : 0, hash2(x * 10 | 0, z * 10 | 0, 46)]);
   }
-  const roundG = mergeGeos([xform(new THREE.CylinderGeometry(.03, .045, .3, 5, 1, true), 0, .15, 0), xform(new THREE.IcosahedronGeometry(.24, 0), 0, .44, 0), xform(new THREE.IcosahedronGeometry(.17, 0), .1, .36, .06)]);
-  const pineG = mergeGeos([xform(new THREE.CylinderGeometry(.025, .035, .2, 5, 1, true), 0, .1, 0), xform(new THREE.ConeGeometry(.22, .42, 6), 0, .36, 0), xform(new THREE.ConeGeometry(.16, .34, 6), 0, .58, 0)]);
-  const tint = (g, top) => { const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const t = p.getY(i) > top; c[i * 3] = t ? 1 : .55; c[i * 3 + 1] = t ? 1 : .36; c[i * 3 + 2] = t ? 1 : .22; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; };
-  tint(roundG, .2); tint(pineG, .17);
+  const roundG = treeGeo('', 1), pineG = treeGeo('pin', 1);
   const nR = pts.filter(p => !p[4]).length, nP = pts.length - nR;
   const mR = new THREE.InstancedMesh(roundG, new THREE.MeshLambertMaterial({ vertexColors: true }), Math.max(1, nR)), mP = new THREE.InstancedMesh(pineG, new THREE.MeshLambertMaterial({ vertexColors: true }), Math.max(1, nP));
   let a = 0, b = 0;
   for (const [x, y, z, s, pine, h] of pts) {
     _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(0, h * 6.28, 0)), _s3.set(s, s * (.9 + h * .3), s));
-    _c0.setHSL(.23 + h * .08 + (pine ? .07 : 0), .55 + h * .25, pine ? .13 + h * .05 : .2 + h * .1);
+    treeCol(h, pine, _c0);
     if (pine) { mP.setMatrixAt(b, _m4); mP.setColorAt(b++, _c0); } else { mR.setMatrixAt(a, _m4); mR.setColorAt(a++, _c0); }
   }
   mR.count = a; mP.count = b;

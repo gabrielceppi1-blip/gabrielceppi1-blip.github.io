@@ -17,17 +17,28 @@ function speckle(g, w, h, amp, n, sz, seed) {
     const s = sz * (.4 + r()); g.fillRect(r() * w, r() * h, s, s);
   }
 }
+const sstep2 = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+/* bruit doux qui se répète sans couture (grille de n cases) */
+function tileNoise(S, n, seed) {
+  const G = new Float32Array(n * n); for (let i = 0; i < n * n; i++) G[i] = hash2(i % n, (i / n) | 0, seed);
+  const out = new Float32Array(S * S), sm = t => t * t * (3 - 2 * t);
+  for (let y = 0; y < S; y++) { const fy = y / S * n, y0 = fy | 0, ty = sm(fy - y0), y1 = (y0 + 1) % n; for (let x = 0; x < S; x++) { const fx = x / S * n, x0 = fx | 0, tx = sm(fx - x0), x1 = (x0 + 1) % n; const a = G[y0 * n + x0], b = G[y0 * n + x1], c = G[y1 * n + x0], d = G[y1 * n + x1]; out[y * S + x] = (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty; } }
+  return out;
+}
 /* motifs répétables (herbe, bitume, trottoir…) */
 function patCanvas(k) {
   if (TX['p' + k]) return TX['p' + k];
   const S = 256, c = mkCanvas(S, S), g = c.getContext('2d'), r = rng(k.length * 17 + 3);
   const blot = (col, a, n, rmin, rmax) => { for (let i = 0; i < n; i++) { const x = r() * S, y = r() * S, rr = rmin + r() * (rmax - rmin); g.fillStyle = col; g.globalAlpha = a * (.4 + r() * .6); for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { g.beginPath(); g.ellipse(x + dx, y + dy, rr, rr * (.6 + r() * .5), r() * 3, 0, 7); g.fill(); } } g.globalAlpha = 1; };
   if (k === 'grass' || k === 'forest' || k === 'lawn') {
-    const base = { grass: '#33711a', forest: '#2a5e1c', lawn: '#4f9a2c' }[k];
-    g.fillStyle = base; g.fillRect(0, 0, S, S);
-    blot(shade(base, .82), .35, 26, 14, 40); blot(shade(base, 1.18), .3, 26, 10, 34); blot(k === 'forest' ? '#6b5a35' : '#9cc35a', .18, 10, 6, 18);
-    speckle(g, S, S, .16, 2600, 2, 11);
-    if (k !== 'forest') { for (let i = 0; i < 60; i++) { g.fillStyle = r() < .5 ? 'rgba(255,255,220,.5)' : 'rgba(255,240,140,.45)'; g.fillRect(r() * S, r() * S, 1.6, 1.6); } }
+    const base = { grass: [88, 116, 54], forest: [62, 88, 38], lawn: [96, 128, 58] }[k], dry = [128, 126, 70], dark = [52, 72, 34];
+    const n1 = tileNoise(S, 4, 11 + k.length), n2 = tileNoise(S, 9, 23 + k.length), n3 = tileNoise(S, 24, 37), n4 = tileNoise(S, 64, 41), im = g.createImageData(S, S), D = im.data;
+    for (let i = 0; i < S * S; i++) {
+      const a = n1[i] * .55 + n2[i] * .3 + n3[i] * .15, dk = sstep2(.58, .3, a) * .55, dr = sstep2(.55, .78, n2[i] * .6 + n1[i] * .4) * (k === 'forest' ? .2 : .45), f = .9 + n4[i] * .2;
+      for (let c = 0; c < 3; c++) D[i * 4 + c] = ((base[c] * (1 - dr) + dry[c] * dr) * (1 - dk) + dark[c] * dk) * f;
+      D[i * 4 + 3] = 255;
+    }
+    g.putImageData(im, 0, 0); speckle(g, S, S, .1, 3000, 1.5, 11);
   } else if (k === 'asph') {
     g.fillStyle = '#50545b'; g.fillRect(0, 0, S, S); speckle(g, S, S, .22, 5000, 1.6, 5); blot('#3e4248', .25, 12, 8, 30);
   } else if (k === 'walk') {
@@ -56,22 +67,22 @@ const FAC = {
   brique: { wall: '#9a4b36', pat: 'brick', win: [.24, .2, .52, .56], frame: '#efe6d8', glass: 'sky', sill: 1, cross: 1, lit: .45 },
   brique2: { wall: '#b06a48', pat: 'brick', win: [.24, .2, .52, .56], frame: '#f3efe6', glass: 'sky', sill: 1, cross: 1, lit: .45 },
   pierre: { wall: '#e2d5b9', pat: 'stone', win: [.27, .12, .46, .72], frame: '#f2ece0', glass: 'sky', sill: 1, cross: 1, balc: 1, lit: .5 },
-  enduit: { wall: '#ece6da', pat: 'plaster', win: [.26, .2, .48, .54], frame: '#ffffff', glass: 'sky', sill: 1, shut: 1, lit: .45 },
+  enduit: { wall: '#ece6da', pat: 'plaster', win: [.3, .22, .4, .5], frame: '#ffffff', glass: 'sky', sill: 1, shut: 1, lit: .45 },
   blanc: { wall: '#eeeeea', pat: 'plaster', win: [.12, .22, .76, .5], frame: '#5a6068', glass: 'sky', band: '#d8d6d0', lit: .5 },
   beton: { wall: '#b4b2ab', pat: 'panel', win: [.1, .24, .8, .46], frame: '#3a3f46', glass: 'dark', band: '#9d9b94', lit: .5 },
   bureau: { wall: '#9aa0a8', pat: 'panel', win: [.06, .16, .88, .66], frame: '#2c3138', glass: 'sky', lit: .62, cool: 1 },
-  verre: { wall: '#3d7fb0', pat: 'curtain', glass: 'sky', lit: .6, cool: 1 },
-  verre2: { wall: '#3f948f', pat: 'curtain', glass: 'teal', lit: .6, cool: 1 },
+  verre: { wall: '#50708c', pat: 'curtain', glass: 'sky', lit: .6, cool: 1 },
+  verre2: { wall: '#4f7d7a', pat: 'curtain', glass: 'teal', lit: .6, cool: 1 },
   verre3: { wall: '#45546b', pat: 'curtain', glass: 'dark', lit: .65, cool: 1 },
   verre4: { wall: '#9fb6c8', pat: 'curtain', glass: 'silver', lit: .6, cool: 1 },
-  maison: { wall: '#f1ead9', pat: 'siding', win: [.26, .24, .48, .46], frame: '#ffffff', glass: 'sky', shut: 1, lit: .5 },
+  maison: { wall: '#f1ead9', pat: 'siding', win: [.31, .26, .38, .42], frame: '#ffffff', glass: 'sky', shut: 1, lit: .5 },
   usine: { wall: '#7d4630', pat: 'brick', win: [.18, .12, .64, .34], frame: '#3a3f46', glass: 'dark', cross: 1, lit: .3 },
   metal: { wall: '#a3adb5', pat: 'metal', lit: 0 },
   vitrine: { wall: '#3b4048', pat: 'shop', glass: 'sky', lit: .9 }
 };
 function glassFill(g, x, y, w, h, kind, r) {
   const gr = g.createLinearGradient(x, y, x + w * .3, y + h);
-  const C = { sky: ['#cfe6f7', '#7ea6c8', '#3f5f80'], dark: ['#58708a', '#2a3a4c', '#18222e'], teal: ['#bfeae4', '#5fa8a2', '#2b5f5c'], silver: ['#e8f1f8', '#a7bccd', '#6c8297'] }[kind] || ['#cfe6f7', '#7ea6c8', '#3f5f80'];
+  const C = { sky: ['#b4c6d4', '#62788c', '#2e3d4c'], dark: ['#56687a', '#2a3846', '#18212b'], teal: ['#a9d2cd', '#4f8c88', '#24504e'], silver: ['#dde7ef', '#98aebf', '#5f7487'] }[kind] || ['#b4c6d4', '#62788c', '#2e3d4c'];
   gr.addColorStop(0, C[0]); gr.addColorStop(.45, C[1]); gr.addColorStop(1, C[2]);
   g.fillStyle = gr; g.fillRect(x, y, w, h);
   if (r() < .35) { g.fillStyle = 'rgba(240,225,200,.55)'; g.fillRect(x, y, w, h * (.25 + r() * .3)); } // rideaux
@@ -129,7 +140,7 @@ function roofTex(k) {
   const S = 128, c = mkCanvas(S, S), g = c.getContext('2d'), r = rng(k.length * 13);
   if (k === 'gravier') { g.fillStyle = '#8f9196'; g.fillRect(0, 0, S, S); speckle(g, S, S, .3, 2500, 1.8, 3); }
   else if (k === 'tuiles') { g.fillStyle = '#b5543a'; g.fillRect(0, 0, S, S); for (let y = 0; y < S; y += 8) for (let x = (y / 8 % 2) * 5; x < S; x += 10) { const gr = g.createLinearGradient(x, 0, x + 10, 0); gr.addColorStop(0, shade('#b5543a', .75 + r() * .1)); gr.addColorStop(.5, shade('#c86a4a', 1 + r() * .12)); gr.addColorStop(1, shade('#b5543a', .7)); g.fillStyle = gr; g.fillRect(x, y, 10, 8); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x, y + 7, 10, 1); } }
-  else if (k === 'ardoiseB') { const bc = '#2c5aa8'; g.fillStyle = bc; g.fillRect(0, 0, S, S); for (let y = 0; y < S; y += 6) for (let x = (y / 6 % 2) * 4; x < S; x += 8) { g.fillStyle = shade(bc, .85 + r() * .3); g.fillRect(x, y, 7.4, 5.4); } }
+  else if (k === 'ardoiseB') { const bc = '#3e5f8c'; g.fillStyle = bc; g.fillRect(0, 0, S, S); for (let y = 0; y < S; y += 6) for (let x = (y / 6 % 2) * 4; x < S; x += 8) { g.fillStyle = shade(bc, .85 + r() * .3); g.fillRect(x, y, 7.4, 5.4); } }
   else if (k === 'toleR') { const bc = '#7a4a2a'; g.fillStyle = bc; g.fillRect(0, 0, S, S); for (let x = 0; x < S; x += 6) { g.fillStyle = 'rgba(255,220,180,.16)'; g.fillRect(x, 0, 2, S); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x + 3, 0, 2, S); } }
   else if (k[0] === '#') { g.fillStyle = k; g.fillRect(0, 0, S, S); speckle(g, S, S, .12, 1200, 1.4, 5); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; for (let i = 0; i <= S; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.stroke(); } }
   else if (k === 'ardoise') { g.fillStyle = '#4c5563'; g.fillRect(0, 0, S, S); for (let y = 0; y < S; y += 6) for (let x = (y / 6 % 2) * 4; x < S; x += 8) { g.fillStyle = shade('#4c5563', .85 + r() * .3); g.fillRect(x, y, 7.4, 5.4); } }
@@ -261,8 +272,8 @@ function drawGlowBlock(c, bx, by) {
   let any = false;
   for (let y = by * BS; y < by * BS + BS; y++) for (let x = bx * BS; x < bx * BS + BS; x++) if (W.road[idx(x, y)]) {
     for (const p of roadProps(x, y)) if (p.k === 'lampe' || p.k === 'feu') {
-      const cx = (p.x - bx * BS) * P, cy = (p.y - by * BS) * P, rr = P * .95;
-      const gr = g.createRadialGradient(cx, cy, 0, cx, cy, rr); gr.addColorStop(0, 'rgba(255,205,130,.85)'); gr.addColorStop(.5, 'rgba(255,190,110,.3)'); gr.addColorStop(1, 'rgba(255,180,100,0)');
+      const cx = (p.x - bx * BS) * P, cy = (p.y - by * BS) * P, rr = P * .62;
+      const gr = g.createRadialGradient(cx, cy, 0, cx, cy, rr); gr.addColorStop(0, 'rgba(255,196,120,.8)'); gr.addColorStop(.45, 'rgba(255,170,90,.28)'); gr.addColorStop(1, 'rgba(255,160,80,0)');
       g.fillStyle = gr; g.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); any = true;
     }
   }
