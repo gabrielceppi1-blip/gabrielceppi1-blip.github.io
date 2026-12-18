@@ -40,6 +40,18 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 5.0
+- Image plus réaliste : lumière douce, ombres, reflets sur l'eau, effet « maquette », réglage de qualité.
+- Bâtiments détaillés, rues vivantes (arbres, lampadaires, piétons), petites usines refaites.
+- Zones à peindre (habitations, commerces, industrie) : les bâtiments poussent seuls selon la demande.
+- Cartes d'info : bonheur, pollution, électricité, eau, déchets, circulation.
+- Mairie : budget avec curseurs d'impôts et de dépenses, 9 règles à activer, quartiers avec un nom (renommables).
+- Horloge de la ville (jour et nuit), pause, vitesse ×1 / ×2 / ×3.
+- Messages des habitants, et possibilité de suivre une voiture en la touchant.
+
+## Nouveautés 4.5
+- Première version avec le nouveau rendu (sans les zones).
+
 ## Nouveautés 4.2
 - Design plus sobre et plus « pro » : une seule police (Inter), moins de couleurs, boutons plats, barre du bas plus claire.
 - Fiche à gauche dans les menus ronds : on touche un objet et on voit tout de suite ce qu'il consomme (« 2 Bois · tu as 1 »), son temps et le stock.
