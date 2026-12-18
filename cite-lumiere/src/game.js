@@ -320,7 +320,7 @@ function recalc() {
   G.bld.forEach(b => { let ok = b.t === 'mairie'; if (!ok) perim(b, (x, y) => { if (conn[idx(x, y)]) ok = true; }); b.st = b.st || {}; b.st.conn = ok; });
   // services publics
   const util = { elec: { s: 0, d: 0, on: G.lvl >= UTIL_LVL.elec }, eau: { s: 0, d: 0, on: G.lvl >= UTIL_LVL.eau }, dech: { s: 0, d: 0, on: G.lvl >= UTIL_LVL.dech } };
-  G.bld.forEach(b => { const d = BT[b.t]; if (d.cat === 'util' && b.st.conn && !b.bt && !isDmg(b)) util[d.u].s += d.cap; });
+  G.bld.forEach(b => { const d = BT[b.t]; if (d.cat === 'util' && b.st.conn && !b.bt && !isDmg(b)) util[d.u].s += Math.round(d.cap * capK()); });
   const homes = G.bld.filter(b => b.t === 'maison').sort((a, c) => a.id - c.id);
   const cx = b => b.x + BT[b.t].w / 2, cy = b => b.y + BT[b.t].d / 2;
   const svcs = G.bld.filter(b => BT[b.t].cat === 'svc' && b.st.conn && !isDmg(b));
@@ -330,9 +330,9 @@ function recalc() {
   homes.forEach(b => {
     const s = b.st; s.lack = {}; s.cov = {}; let beauty = 0;
     const lv = Math.max(b.lvl, 1);
-    for (const u in util) if (util[u].on) { const need = resNeed(lv); if (s.conn && util[u].s - util[u].d >= need) util[u].d += need; else { s.lack[u] = 1; if (s.conn) util[u].d += need; } }
-    svcs.forEach(v => { const d = BT[v.t]; if (Math.hypot(cx(v) - cx(b), cy(v) - cy(b)) <= d.r) s.cov[d.s] = 1; });
-    parks.forEach(p => { const d = BT[p.t]; if (Math.hypot(cx(p) - cx(b), cy(p) - cy(b)) <= d.r + 1) beauty += d.b; });
+    for (const u in util) if (util[u].on) { const need = resNeed(lv) * needK(u); if (s.conn && util[u].s - util[u].d >= need) util[u].d += need; else { s.lack[u] = 1; if (s.conn) util[u].d += need; } }
+    svcs.forEach(v => { const d = BT[v.t]; if (Math.hypot(cx(v) - cx(b), cy(v) - cy(b)) <= svcR(d)) s.cov[d.s] = 1; });
+    parks.forEach(p => { const d = BT[p.t]; if (Math.hypot(cx(p) - cx(b), cy(p) - cy(b)) <= d.r + 1) beauty += d.b * parcK(); });
     s.beauty = beauty; s.tier = beauty >= LAND_STEP[2] ? 3 : beauty >= LAND_STEP[1] ? 2 : beauty >= LAND_STEP[0] ? 1 : 0;
     if (b.lvl > 0) {
       const ok = s.conn && !Object.keys(s.lack).length;
@@ -346,10 +346,10 @@ function recalc() {
   });
   const zc = zoneCity(util, svcs, parks, cx, cy); // les zones peintes
   CITY.popH = pop; pop += zc.pop; hap += zc.hap; nh += zc.nh; CITY.popZ = zc.pop;
-  CITY.pop = pop; CITY.happy = nh ? hap / nh : 1; CITY.util = util; CITY.maxRes = maxL; CITY.nRes = homes.length;
-  zoneDemand(pop, zc.jc, zc.ji, CITY.happy);
+  CITY.pop = pop; CITY.happy = clamp((nh ? hap / nh : 1) + cityHappyAdj(), 0, 1); CITY.util = util; CITY.maxRes = maxL; CITY.nRes = homes.length;
+  zoneDemand(pop, zc.jc, zc.ji, CITY.happy); cityDemAdj(CITY.dem);
   CITY.bonus = Math.min(.5, G.bld.reduce((a, b) => a + (cult(b) ? BT[b.t].tx / 100 : 0), 0)); // écoles, cinémas, musées, stades
-  CITY.rate = Math.round((pop * 1.2 * (.5 + .5 * CITY.happy) + zc.jc * 1.6 + zc.ji * 1.3 + 30) * (1 + CITY.bonus)); // pièces par heure
+  cityMoney(pop, CITY.happy, zc.jc, zc.ji); // pièces par heure : impôts moins entretien et règles
   CITY.cap = Math.max(300, CITY.rate * 4);
   W.ver++;
   emit('city');
@@ -652,7 +652,7 @@ const DIS = { feu: { n: 'Incendie', ic: 'feu', v: 'a brûlé' }, tempete: { n: '
 const isDmg = b => !!(b.dmg && b.dmg.t <= now());
 function coveredBy(b, s) { // le bâtiment est-il protégé par ce service ?
   const d = BT[b.t], cx = b.x + d.w / 2, cy = b.y + d.d / 2;
-  return G.bld.some(v => { const e = BT[v.t]; return e.cat === 'svc' && e.s === s && v.st && v.st.conn && !isDmg(v) && Math.hypot(v.x + e.w / 2 - cx, v.y + e.d / 2 - cy) <= e.r; });
+  return G.bld.some(v => { const e = BT[v.t]; return e.cat === 'svc' && e.s === s && v.st && v.st.conn && !isDmg(v) && Math.hypot(v.x + e.w / 2 - cx, v.y + e.d / 2 - cy) <= svcR(e); });
 }
 function dmgNeed() {
   const pool = Object.values(IT).filter(i => i.cat !== 'sp' && i.lvl <= Math.max(3, G.lvl - 3)), need = {};
@@ -674,6 +674,7 @@ function disCheck(force) {
   if (k === 'feu') {
     const b = pick(pool);
     if (coveredBy(b, 'feu')) { ev2.saved = b; addXP(10 + G.lvl); }
+    else if (polOn('alarme') && R() < .5) { ev2.saved = b; ev2.alarm = 1; addXP(5); }
     else { damage(b, k, 7000); ev2.list.push(b); }
   } else if (k === 'tempete') {
     const n = Math.min(pool.length, 2 + (R() < .4)); for (let i = 0; i < n; i++) { const b = pool.splice(Math.floor(R() * pool.length), 1)[0]; damage(b, k, 2500 + i * 1800); ev2.list.push(b); }

@@ -469,7 +469,7 @@ function initTraffic() {
   TR.ver = W.ver; TR.roads = [];
   for (let i = 0; i < N * N; i++) if (W.road[i] && W.blocks[blockOf(i % N, i / N | 0)]) TR.roads.push(i);
   const pop = W.visit ? W.visit.pop || 0 : CITY.pop, R0 = TR.roads.length;
-  const wantC = R0 < 3 ? 0 : clamp(Math.round(R0 * .3 + pop / 110), 4, 140), wantP = R0 < 3 ? 0 : clamp(Math.round(R0 * .3 + pop / 70), 4, 160);
+  const vk = polOn('velo'), wantC = R0 < 3 ? 0 : clamp(Math.round((R0 * .3 + pop / 110) * (vk ? .72 : 1)), 4, 140), wantP = R0 < 3 ? 0 : clamp(Math.round((R0 * .3 + pop / 70) * (vk ? 1.25 : 1)), 4, 160);
   const boot = !TRIP.boot || TRIP.visit !== W.visit; TRIP.boot = true; TRIP.visit = W.visit;
   if (boot) { TR.cars = []; WD.cars = []; HWC.init = false; }
   tripPrep();
@@ -781,8 +781,8 @@ function syncOverlay() {
     const fm = ovMat(ok ? '#38e05a' : '#ff3a3a'); fm.opacity = .42; fm.depthTest = false; setOv('foot', tilesGeo(ft), fm); OVL.foot.renderOrder = 61;
     const bm = new THREE.MeshBasicMaterial({ color: ok ? '#ffd84a' : '#ff3a3a', transparent: true, depthTest: false, depthWrite: false }); setOv('edge', borderGeo(m.x, m.y, d.w, d.d, .09), bm); OVL.edge.renderOrder = 62; OVL.edge.position.y = .09;
     if (d.r) {
-      const rt = [], cxm = m.x + d.w / 2, cym = m.y + d.d / 2;
-      for (let y = Math.floor(cym - d.r - 1); y <= cym + d.r; y++) for (let x = Math.floor(cxm - d.r - 1); x <= cxm + d.r; x++) if (inMap(x, y) && Math.hypot(x + .5 - cxm, y + .5 - cym) <= d.r + (d.cat === 'parc' || d.cat === 'cult' ? 1 : 0) && !(x >= m.x && x < m.x + d.w && y >= m.y && y < m.y + d.d)) rt.push([x, y]);
+      const rt = [], cxm = m.x + d.w / 2, cym = m.y + d.d / 2, R2 = d.cat === 'svc' ? svcR(d) : d.r;
+      for (let y = Math.floor(cym - R2 - 1); y <= cym + R2; y++) for (let x = Math.floor(cxm - R2 - 1); x <= cxm + R2; x++) if (inMap(x, y) && Math.hypot(x + .5 - cxm, y + .5 - cym) <= R2 + (d.cat === 'parc' || d.cat === 'cult' ? 1 : 0) && !(x >= m.x && x < m.x + d.w && y >= m.y && y < m.y + d.d)) rt.push([x, y]);
       const rm = ovMat(d.cat === 'parc' ? '#7dff8a' : d.cat === 'cult' ? '#ff8ac8' : '#6ac8ff'); rm.opacity = .3; rm.depthTest = false; setOv('range', tilesGeo(rt), rm); if (OVL.range) OVL.range.renderOrder = 61;
     } else setOv('range', null);
     for (const [id, e] of BG) if (!(e.b && BT[e.b.t].z)) e.g.visible = !(m.move && m.move.id === id);
@@ -855,7 +855,7 @@ function infoCompute(k) {
   const B2 = W.bld, isRes = b => b.t === 'maison' || b.t === 'zr';
   let tip = '';
   const polAt = (() => {
-    const src = B2.filter(b => b.t === 'zi' || b.t === 'usine' || b.t === 'centrale' || b.t === 'dechets').map(b => [cx(b), cy(b), b.t === 'zi' ? .6 + (b.lvl || 1) * .5 : b.t === 'usine' ? 3 : 2]);
+    const src = B2.filter(b => b.t === 'zi' || b.t === 'usine' || b.t === 'centrale' || b.t === 'dechets').map(b => [cx(b), cy(b), b.t === 'zi' ? (.6 + (b.lvl || 1) * .5) * indPolK() : b.t === 'usine' ? 3 * indPolK() : 2]);
     return (x, y) => { let p = 0; for (const [a, c, s] of src) { const d = Math.hypot(a - x, c - y); if (d < 5) p += s * (1 - d / 5); } return p + INFO.heat[idx(Math.min(N - 1, x | 0), Math.min(N - 1, y | 0))] * .25; };
   })();
   if (k === 'traf') {
@@ -871,7 +871,7 @@ function infoCompute(k) {
     const parks = B2.filter(b => BT[b.t].cat === 'parc' || BT[b.t].cat === 'cult');
     for (let i = 0; i < N * N; i++) {
       if (!own(i) || W.road[i]) continue; const x = i % N + .5, y = (i / N | 0) + .5; let be = 0;
-      for (const p of parks) { const d = BT[p.t]; if (Math.hypot(cx(p) - x, cy(p) - y) <= d.r + 1) be += d.b; }
+      for (const p of parks) { const d = BT[p.t]; if (Math.hypot(cx(p) - x, cy(p) - y) <= d.r + 1) be += d.b * parcK(); }
       const v = clamp(.18 + be / 14 - polAt(x, y) * .08, 0, 1); V[i] = v; set(i, lerp3(GR_BAD, v), 200);
     }
     tip = parks.length ? 'Les parcs, fontaines et écoles font monter la valeur : les quartiers verts grandissent plus haut.' : 'Pose des parcs : la valeur du terrain monte et les immeubles grandissent.';
@@ -884,7 +884,7 @@ function infoCompute(k) {
     let miss = 0;
     for (let i = 0; i < N * N; i++) {
       if (!own(i) || W.road[i]) continue; const x = i % N + .5, y = (i / N | 0) + .5, got = new Set();
-      for (const b of sv) { const d = BT[b.t]; if (Math.hypot(cx(b) - x, cy(b) - y) <= d.r) got.add(d.s); }
+      for (const b of sv) { const d = BT[b.t]; if (Math.hypot(cx(b) - x, cy(b) - y) <= svcR(d)) got.add(d.s); }
       const n = kinds.filter(q => got.has(q)).length, v = kinds.length ? n / kinds.length : 1; V[i] = v; set(i, lerp3(GR_BAD, v), 190);
     }
     for (const b of B2) if (isRes(b) && b.st && kinds.some(q => !(b.st.cov && b.st.cov[q]))) miss++;
@@ -952,6 +952,7 @@ function drawOverlay() {
   RD.bubbles = []; RD.sales = []; RD.tags = [];
   if (m.k !== 'view' || RD.boot || (UI.cur && UI.cur.rad)) return; // usine ouverte : rien d'autre par-dessus
   hudRects();
+  if (z < 1.05 && !W.visit) drawDists(c, z);
   const bs = clamp(34 * Math.sqrt(z), 26, 46), list = [];
   let nz = 0;
   for (const b of W.bld) {
@@ -1024,6 +1025,27 @@ function drawOverlay() {
 }
 
 const TAG_PRI = { spe: 0, ind: 1, com: 2, util: 3, svc: 4, parc: 5, res: 6 };
+/* noms des quartiers, visibles quand on regarde la ville de loin */
+let DCACHE = { t: 0, L: [] };
+function drawDists(c, z) {
+  if (performance.now() - DCACHE.t > 3000) DCACHE = { t: performance.now(), L: distStats().filter(d => d.n >= 4) };
+  const a = clamp((1.05 - z) / .2, 0, 1); if (a <= 0 || !DCACHE.L.length) return;
+  const fs = clamp(17 * Math.sqrt(z / .8), 12, 19);
+  c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.globalAlpha = a;
+  if ('letterSpacing' in c) c.letterSpacing = '1.5px';
+  const done = [];
+  for (const d of DCACHE.L) {
+    const bx = d.i % NB, by = d.i / NB | 0, [sx, sy, dz] = toScreen(bx * BS + BS / 2, by * BS + BS / 2, 1.4); if (dz > 1) continue;
+    if (sx < -90 || sy < -30 || sx > RD.W + 90 || sy > RD.H + 30 || underHud(sx, sy, 40)) continue;
+    const t1 = d.name.toUpperCase(), t2 = d.pop ? fmt(d.pop) + ' hab.' : d.jobs ? fmt(d.jobs) + ' emplois' : '';
+    c.font = `800 ${fs}px Inter,sans-serif`;
+    const w = c.measureText(t1).width / 2 + 6, rr = { l: sx - w, r: sx + w, t: sy - fs * .7, b: sy + fs * 1.5 };
+    if (done.some(q => rr.l < q.r && rr.r > q.l && rr.t < q.b && rr.b > q.t)) continue; // deux noms ne se chevauchent jamais
+    done.push(rr); c.lineWidth = 4.5; c.strokeStyle = 'rgba(15,23,42,.6)'; c.strokeText(t1, sx, sy); c.fillStyle = '#fff'; c.fillText(t1, sx, sy);
+    if (t2) { c.font = `600 ${fs * .68}px Inter,sans-serif`; c.lineWidth = 3.5; c.strokeText(t2, sx, sy + fs * .95); c.fillStyle = '#e2e8f0'; c.fillText(t2, sx, sy + fs * .95); }
+  }
+  c.restore();
+}
 function drawTags(c, z) {
   RD.tags = [];
   if (z < 1.2) return; // vue de loin : pas d'étiquettes, la ville reste lisible

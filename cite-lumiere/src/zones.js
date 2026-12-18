@@ -112,6 +112,7 @@ function zoneStep() {
     if (dm < -.6 && R() < .06) { // trop d'offre : un petit bâtiment ferme
       const L = G.bld.filter(b => b.t === t && !b.bt && b.lvl === 1);
       if (L.length) { zoneRemove(L[Math.floor(R() * L.length)]); ch = true; }
+      else { const H = G.bld.filter(b => b.t === t && !b.bt && b.lvl > 1); if (H.length) { const b = H[Math.floor(R() * H.length)]; b.lvl--; b.zt = now(); ch = true; } } // des gens s'en vont
     }
   }
   if (ch) { syncTrees(); recalc(); }
@@ -130,14 +131,14 @@ function zoneCity(util, svcs, parks, cx, cy) {
   const zs = G.bld.filter(isZ);
   Z.dver = -1; zoneDist(); // les bâtiments au fond d'une zone sont desservis par les cases devant eux
   zs.forEach(b => { b.st = b.st || {}; b.st.conn = W.zc[idx(b.x, b.y)] <= ZDEPTH; });
-  const polS = G.bld.filter(b => b.t === 'zi' || b.t === 'usine' || b.t === 'centrale' || b.t === 'dechets').map(b => ({ x: cx(b), y: cy(b), p: b.t === 'zi' ? .6 + b.lvl * .5 : b.t === 'usine' ? 3 : 2 }));
+  const polS = G.bld.filter(b => b.t === 'zi' || b.t === 'usine' || b.t === 'centrale' || b.t === 'dechets').map(b => ({ x: cx(b), y: cy(b), p: b.t === 'zi' ? (.6 + b.lvl * .5) * indPolK() : b.t === 'usine' ? 3 * indPolK() : 2 }));
   let pop = 0, jc = 0, ji = 0, hap = 0, nh = 0;
   zs.sort((a, c) => a.id - c.id).forEach(b => {
     const s = b.st; s.lack = {}; s.cov = {}; let beauty = 0, pol = 0;
     const lv = b.bt ? 0 : b.lvl || 1;
-    if (lv) for (const u in util) if (util[u].on) { const need = ZNEED[b.t][lv]; if (s.conn && util[u].s - util[u].d >= need) util[u].d += need; else { s.lack[u] = 1; if (s.conn) util[u].d += need; } }
-    svcs.forEach(v => { const d = BT[v.t]; if (Math.hypot(cx(v) - cx(b), cy(v) - cy(b)) <= d.r) s.cov[d.s] = 1; });
-    parks.forEach(p => { const d = BT[p.t]; if (Math.hypot(cx(p) - cx(b), cy(p) - cy(b)) <= d.r + 1) beauty += d.b; });
+    if (lv) for (const u in util) if (util[u].on) { const need = ZNEED[b.t][lv] * needK(u); if (s.conn && util[u].s - util[u].d >= need) util[u].d += need; else { s.lack[u] = 1; if (s.conn) util[u].d += need; } }
+    svcs.forEach(v => { const d = BT[v.t]; if (Math.hypot(cx(v) - cx(b), cy(v) - cy(b)) <= svcR(d)) s.cov[d.s] = 1; });
+    parks.forEach(p => { const d = BT[p.t]; if (Math.hypot(cx(p) - cx(b), cy(p) - cy(b)) <= d.r + 1) beauty += d.b * parcK(); });
     polS.forEach(p => { const d = Math.hypot(p.x - cx(b), p.y - cy(b)); if (d < 5 && d > .1) pol += p.p * (1 - d / 5); });
     s.beauty = beauty; s.pol = Math.round(pol * 10) / 10;
     const tier = beauty >= LAND_STEP[2] ? 3 : beauty >= LAND_STEP[1] ? 2 : beauty >= LAND_STEP[0] ? 1 : 0;
@@ -155,7 +156,7 @@ function zoneCity(util, svcs, parks, cx, cy) {
 function zoneDemand(pop, jc, ji, happy) {
   let jp = 0; G.bld.forEach(b => { const d = BT[b.t]; if (!d.z && !b.bt && b.st && b.st.conn) jp += b.t === 'mairie' ? 12 : JOBS_P[d.cat] || 0; });
   const workers = pop * .5, jobs = jc + ji + jp;
-  const tx = G.tx || {}, tz = k => ((tx[k] == null ? 9 : tx[k]) - 9) * .06; // impôts plus hauts = moins de demande
+  const tz = taxDem; // impôts plus hauts = moins de demande
   const dR = clamp((jobs * 1.25 + 60 - workers) / Math.max(40, workers * .3) + (happy - .6) * .6 - tz('r'), -1, 1);
   const dC = clamp((pop * .2 + 10 - jc) / Math.max(12, pop * .06) - tz('c'), -1, 1);
   const dI = clamp((pop * .15 + jc * .2 + 10 - ji) / Math.max(12, pop * .05) - tz('i'), -1, 1);

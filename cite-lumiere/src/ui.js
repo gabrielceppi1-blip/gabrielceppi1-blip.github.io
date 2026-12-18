@@ -82,7 +82,7 @@ function updHUD() {
   $('#popP').innerHTML = ic('pop') + fmt(CITY.pop);
   $('#hapP').innerHTML = ic(CITY.happy >= .6 ? 'happy' : 'sad') + Math.round(CITY.happy * 100) + ' %';
   let u = '';
-  [['elec', 'elec'], ['eau', 'eau'], ['dech', 'dech']].forEach(([k, icn]) => { const x = CITY.util[k]; if (x && x.on) u += `<span class="pill${x.d > x.s ? ' bad' : ''}">${ic(icn)}${x.d}/${x.s}</span>`; });
+  [['elec', 'elec'], ['eau', 'eau'], ['dech', 'dech']].forEach(([k, icn]) => { const x = CITY.util[k]; if (x && x.on) u += `<span class="pill${x.d > x.s ? ' bad' : ''}">${ic(icn)}${Math.ceil(x.d - .01)}/${Math.round(x.s)}</span>`; });
   $('#util').innerHTML = u;
   // objectif
   const o = curObj(), ob = $('#obj');
@@ -107,7 +107,7 @@ function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.
 function buildBars() {
   $('#bGift').innerHTML = ic('gift'); $('#bEvt').innerHTML = ic('trophy'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe') + '<span>Villes</span>'; $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
   $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
-  $('#bMap').innerHTML = ic('map') + '<span>Cartes</span>';
+  $('#bMap').innerHTML = ic('map') + '<span>Cartes</span>'; $('#bBud').innerHTML = ic('budget') + '<span>Budget</span>';
   $('#bZone').innerHTML = ic('zone') + '<span>Zones</span><b class="rci"><i style="--zc:#22c55e"></i><i style="--zc:#3b82f6"></i><i style="--zc:#eab308"></i></b>';
   $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
@@ -125,13 +125,14 @@ function keepVisible(b) {
 function closeSheet() { UI.cur = null; $('#sheet').classList.remove('on'); RD.sel = null; UI.sell = null; radOff(); }
 function renderSheet(reset) {
   if (!UI.cur) return;
+  if (!reset && UI.dragR && performance.now() - UI.dragR < 2000) return; // on ne casse pas un curseur qu'on fait glisser
   if (UI.cur.rad) { renderRad(); return; }
   const v = VIEWS[UI.cur.k](UI.cur.p);
   if (!v) { closeSheet(); return; }
   const body = $('#shB'), top = body.scrollTop;
   $('#shT').innerHTML = v.t;
   $('#shTabs').innerHTML = v.tabs ? `<div class="tabs">${v.tabs}</div>` : '';
-  const bp = UI.cur.p && UI.cur.p.t && BT[UI.cur.p.t] && UI.cur.k !== 'land' ? UI.cur.p : null;
+  const bp = !v.nohead && UI.cur.p && UI.cur.p.t && BT[UI.cur.p.t] && UI.cur.k !== 'land' ? UI.cur.p : null;
   body.innerHTML = (bp ? bHead(bp) : '') + v.b;
   $('#sheet').style.setProperty('--cc', bp ? catOf(bp).c : '');
   $('#sheet').classList.toggle('bsh', !!bp);
@@ -141,8 +142,8 @@ function renderSheet(reset) {
 }
 function roleOf(t) {
   const d = BT[t];
-  if (d.cat === 'util') return `+${d.cap} ${{ elec: 'électricité', eau: 'eau', dech: 'déchets' }[d.u] || ''}`;
-  if (d.cat === 'svc') return `Protège à ${d.r} cases`;
+  if (d.cat === 'util') return `+${Math.round(d.cap * capK())} ${{ elec: 'électricité', eau: 'eau', dech: 'déchets' }[d.u] || ''}`;
+  if (d.cat === 'svc') return `Protège à ${Math.round(svcR(d))} cases`;
   if (d.cat === 'parc') return `Beauté +${d.b} autour`;
   if (d.cat === 'cult') return `Beauté +${d.b} · impôts +${d.tx} %`;
   return d.desc || '';
@@ -299,13 +300,21 @@ const VIEWS = {
   },
   /* ----- mairie ----- */
   hall() {
-    const t = Math.floor(G.tax);
-    let s = `<div class="row">${ic('coin')}<div class="tx"><span class="big">${fmt(t)}</span> / ${fmt(CITY.cap)}<small>Impôts prêts à récolter</small></div></div>
-    <div class="bar"><i style="width:${clamp(t / CITY.cap * 100, 0, 100)}%"></i></div>
-    <div class="chips"><span class="chip">${ic('pop')}${fmt(CITY.pop)} habitants</span><span class="chip">${ic('happy')}Bonheur ${Math.round(CITY.happy * 100)} %</span><span class="chip">${ic('coin')}${fmt(CITY.rate)} / heure</span></div>
-    <p class="note">Plus tes habitants sont nombreux et heureux (pompiers, police, santé à côté de chez eux), plus ils paient. La caisse se remplit en 4 heures.</p>
-    <button class="btn gr wide" data-a="tax" ${t < 1 ? 'disabled' : ''}>${ic('coin')}Récolter</button>`;
-    return { t: `Mairie de ${esc(G.name)}<small>Niveau ${G.lvl}</small>`, b: s };
+    const tab = UI.hTab || 'caisse', T = [['caisse', 'coin', 'Caisse'], ['budget', 'budget', 'Budget'], ['regles', 'rule', 'Règles'], ['quart', 'map', 'Quartiers']];
+    const tabs = T.map(([k, i, l]) => tabBtn('hTab', k, tab === k, i, l)).join('');
+    let s = '';
+    if (tab === 'caisse') {
+      const t = Math.floor(G.tax);
+      s = `<div class="row">${ic('coin')}<div class="tx"><span class="big">${fmt(t)}</span> / ${fmt(CITY.cap)}<small>Impôts prêts à récolter</small></div></div>
+      <div class="bar"><i style="width:${clamp(t / CITY.cap * 100, 0, 100)}%"></i></div>
+      <div class="chips"><span class="chip">${ic('pop')}${fmt(CITY.pop)} habitants</span><span class="chip">${ic('happy')}Bonheur ${Math.round(CITY.happy * 100)} %</span><span class="chip">${ic('coin')}${fmt(CITY.rate)} / heure</span></div>
+      ${CITY.net < 0 ? `<div class="warn">Ta ville dépense plus qu'elle ne gagne : la caisse ne se remplit plus. Va dans Budget.</div>` : ''}
+      <p class="note">Plus tes habitants sont nombreux et heureux, plus ils paient. Règle les impôts et les dépenses dans l'onglet Budget. La caisse se remplit en 4 heures.</p>
+      <button class="btn gr wide" data-a="tax" ${t < 1 ? 'disabled' : ''}>${ic('coin')}Récolter</button>`;
+    } else if (tab === 'budget') s = budgetView();
+    else if (tab === 'regles') s = rulesView();
+    else s = distView();
+    return { t: `Mairie de ${esc(G.name)}<small>Niveau ${G.lvl}</small>`, tabs, b: s, tall: tab !== 'caisse' ? 1 : 0, nohead: tab !== 'caisse' ? 1 : 0 };
   },
   /* ----- entrepôt ----- */
   storage() {
@@ -418,7 +427,7 @@ const VIEWS = {
   /* ----- autres bâtiments ----- */
   info(b) {
     const d = BT[b.t]; let s = `<p class="note">${esc(d.desc || '')}</p><div class="chips">`;
-    if (d.cat === 'util') s += `<span class="chip">${ic(d.u)}+${d.cap} pour ta ville</span><span class="chip">${ic(d.u)}${CITY.util[d.u].d} utilisés / ${CITY.util[d.u].s}</span>`;
+    if (d.cat === 'util') s += `<span class="chip">${ic(d.u)}+${Math.round(d.cap * capK())} pour ta ville</span><span class="chip">${ic(d.u)}${Math.ceil(CITY.util[d.u].d - .01)} utilisés / ${Math.round(CITY.util[d.u].s)}</span>`;
     if (d.cat === 'svc') s += `<span class="chip">${ic(d.s)}Protège à ${d.r} cases autour</span>`;
     if (d.cat === 'parc') s += `<span class="chip">${ic('land')}Beauté +${d.b} à ${d.r} cases</span>`;
     if (d.cat === 'cult') s += `<span class="chip">${ic('land')}Beauté +${d.b} à ${d.r} cases</span><span class="chip">${ic('coin')}Impôts +${d.tx} %</span>`;
@@ -503,7 +512,7 @@ const VIEWS = {
     let s = `<div class="chips"><span class="chip">${ic('pop')}${fmt(CITY.pop)} habitants</span><span class="chip">${ic('happy')}Bonheur ${Math.round(CITY.happy * 100)} %</span><span class="chip">${ic('coin')}${fmt(CITY.rate)} pièces / heure</span></div>`;
     s += '<div class="sec">Services publics</div>';
     [['elec', 'Électricité', 'centrale'], ['eau', 'Eau', 'chateau'], ['dech', 'Déchets', 'dechets']].forEach(([k, n, t]) => {
-      const x = u[k]; s += `<div class="row">${ic(k)}<div class="tx">${n}<small>${x && x.on ? `${x.d} utilisés sur ${x.s}${x.d > x.s ? ' : construis un(e) ' + BT[t].n.toLowerCase() + ' !' : ''}` : 'Pas encore nécessaire (niveau ' + UTIL_LVL[k] + ')'}</small></div></div>`;
+      const x = u[k]; s += `<div class="row">${ic(k)}<div class="tx">${n}<small>${x && x.on ? `${Math.ceil(x.d - .01)} utilisés sur ${Math.round(x.s)}${x.d > x.s ? ' : construis un(e) ' + BT[t].n.toLowerCase() + ' !' : ''}` : 'Pas encore nécessaire (niveau ' + UTIL_LVL[k] + ')'}</small></div></div>`;
     });
     s += `<p class="note">Le bonheur monte quand les maisons ont des pompiers, la police et une clinique à côté. Les parcs rendent le terrain plus beau : les maisons grandissent plus haut.</p>`;
     return { t: G.name + '<small>Ta ville en un coup d\'œil</small>', b: s };
@@ -728,7 +737,7 @@ function openFor(b) {
   if (d.z) openSheet('zinfo', b);
   else if (d.cat === 'ind' || d.cat === 'com') openRad(b);
   else if (b.t === 'maison') { if (b.pend) collectAt(b); else if (b.lvl >= RES_MAX) openSheet('res', b); else openRad(b); }
-  else if (b.t === 'mairie') { if (G.tax >= 1 && !UI.cur) { doTax(b); } openSheet('hall', b); }
+  else if (b.t === 'mairie') { if (G.tax >= 1 && !UI.cur) { doTax(b); } UI.hTab = 'caisse'; openSheet('hall', b); }
   else if (b.t === 'entrepot') openSheet('storage', b);
   else if (b.t === 'marche') openSheet('market', b);
   else if (b.t === 'gare') openSheet('orders', b);
@@ -771,7 +780,7 @@ on('tapNone', () => { if (UI.cur) closeSheet(); });
 on('sold', l => { toast(`Vendu : ${IT[l.it].n} ×${l.n} !`, 'coin'); sfx('coin'); afterChange(); });
 on('daily', m => { toast('Mission du jour réussie !', 'list'); sfx('rare'); });
 on('disaster', e => {
-  if (e.saved) { toast('Les pompiers ont éteint un incendie à temps !', 'feu'); sfx('siren'); const [x, y] = bScreen(e.saved); fly('xp', x, y, 2); afterChange(); return; }
+  if (e.saved) { toast(e.alarm ? 'Un détecteur de fumée a sonné : incendie évité !' : 'Les pompiers ont éteint un incendie à temps !', 'feu'); sfx('siren'); const [x, y] = bScreen(e.saved); fly('xp', x, y, 2); afterChange(); return; }
   const D = DIS[e.k], f = e.list[0];
   toast(D.n + ' ! ' + (e.list.length > 1 ? e.list.length + ' bâtiments touchés' : f ? shortName(f) + ' est touché' : ''), D.ic);
   sfx(e.k === 'feu' ? 'siren' : e.k === 'tornade' ? 'wind' : 'thunder'); vib(120);
@@ -1249,3 +1258,69 @@ function guideTick() {
   tip.style.transform = `translate(${clamp(pt[0] - tw / 2, 8, RD.W - tw - 8)}px,${clamp(ty, 70, RD.H - th - 8)}px)`;
 }
 setInterval(guideTick, 120);
+
+/* ---------- mairie : budget, règles, quartiers ---------- */
+const sgn = n => (n < 0 ? '−' : '+') + fmt(Math.abs(n));
+function budgetView() {
+  const I = CITY.inc || {}, E = CITY.exp || {};
+  let s = `<div class="bsum"><div><small>Recettes</small><b class="pos" id="bIn">${sgn(CITY.tin || 0)}</b></div><div><small>Dépenses</small><b class="neg" id="bOut">−${fmt(CITY.tout || 0)}</b></div><div><small>Solde par heure</small><b id="bNet" class="${CITY.net < 0 ? 'neg' : 'pos'}">${sgn(CITY.net || 0)}</b></div></div>`;
+  s += `<div class="warn" id="bWarn"${CITY.net < 0 ? '' : ' hidden'}>Ta ville perd de l'argent : la caisse ne se remplit plus. Monte un peu les impôts ou baisse des dépenses.</div>`;
+  s += '<div class="sec">Impôts</div>';
+  TAXK.forEach(([k, n, icn, col]) => {
+    s += `<div class="brow">${ic(icn)}<div class="bx"><div class="bt"><span>${n}</span><b id="tv_${k}">${taxOf(k)} %</b></div><input type="range" class="rng" min="0" max="20" step="1" value="${taxOf(k)}" data-r="tx" data-k="${k}" style="--c:${col}" aria-label="Impôts ${n}"><small id="ti_${k}">Rapporte ${fmt(I[k] || 0)} / heure</small></div></div>`;
+  });
+  s += '<p class="note">Impôts hauts : plus d\'argent, mais moins de gens veulent venir et les habitants râlent. Impôts bas : ta ville attire du monde.</p><div class="sec">Dépenses</div>';
+  BUDK.forEach(([k, n, icn, d]) => {
+    s += `<div class="brow">${ic(icn)}<div class="bx"><div class="bt"><span>${n}</span><b id="bv_${k}">${budOf(k)} %</b></div><input type="range" class="rng" min="50" max="150" step="5" value="${budOf(k)}" data-r="bud" data-k="${k}" aria-label="Budget ${n}"><small id="bc_${k}">Coûte ${fmt(E[k] || 0)} / heure</small><small>${d}</small></div></div>`;
+  });
+  s += `<button class="row" data-a="hTab" data-p="regles">${ic('rule')}<div class="tx">Règles de la ville<small id="bc_pol">Coûtent ${fmt(E.pol || 0)} / heure</small></div></button>`;
+  return s;
+}
+function budLive() {
+  recalc();
+  const I = CITY.inc, E = CITY.exp, t = (id, v) => { const e = $('#' + id); if (e) e.textContent = v; };
+  t('bIn', sgn(CITY.tin)); t('bOut', '−' + fmt(CITY.tout));
+  const nb = $('#bNet'); if (nb) { nb.textContent = sgn(CITY.net); nb.className = CITY.net < 0 ? 'neg' : 'pos'; }
+  const w = $('#bWarn'); if (w) w.hidden = CITY.net >= 0;
+  TAXK.forEach(([k]) => { t('tv_' + k, taxOf(k) + ' %'); t('ti_' + k, 'Rapporte ' + fmt(I[k]) + ' / heure'); });
+  BUDK.forEach(([k]) => { t('bv_' + k, budOf(k) + ' %'); t('bc_' + k, 'Coûte ' + fmt(E[k]) + ' / heure'); });
+  hudSig = ''; updHUD();
+}
+document.addEventListener('input', e => {
+  const r = e.target.closest && e.target.closest('input.rng'); if (!r) return;
+  UI.dragR = performance.now();
+  const before = r.dataset.r === 'tx' ? taxOf(r.dataset.k) : budOf(r.dataset.k);
+  if (r.dataset.r === 'tx') setTax(r.dataset.k, +r.value); else setBud(r.dataset.k, +r.value);
+  if ((r.dataset.r === 'tx' ? taxOf(r.dataset.k) : budOf(r.dataset.k)) !== before) { budLive(); sfx('tap'); }
+});
+document.addEventListener('change', e => { const r = e.target.closest && e.target.closest('input.rng'); if (!r) return; UI.dragR = 0; save(); });
+function rulesView() {
+  let s = '<p class="note">Des règles pour toute la ville. Chacune coûte un peu chaque heure, selon le nombre d\'habitants. Tu peux les arrêter quand tu veux.</p>';
+  POLS.forEach(p => {
+    const lock = G.lvl < p.l, on = polOn(p.k);
+    s += `<button class="row pol${on ? ' on' : ''}${lock ? ' lock' : ''}" data-a="polT" data-p="${p.k}">${ic(lock ? 'lock' : p.ic)}<div class="tx">${p.n}<small>${p.d}</small><small class="pcost">${lock ? 'Se débloque au niveau ' + p.l : 'Coûte ' + fmt(polCost(p)) + ' / heure'}</small></div><span class="tgl"><i></i></span></button>`;
+  });
+  return s;
+}
+function distView() {
+  const L = distStats();
+  if (!L.length) return '<p class="note">Construis et peins des zones : tes quartiers apparaîtront ici.</p>';
+  let s = '<p class="note">Chaque bloc de ta ville est un quartier. Donne-leur un nom ! Dézoome sur la carte pour voir les noms.</p>';
+  L.forEach(d => {
+    const st = '★'.repeat(1 + Math.round(d.lv)) + '☆'.repeat(Math.max(0, 3 - Math.round(d.lv)));
+    s += `<div class="row dist"><div class="tx"><span class="dn">${esc(d.name)}</span><small>${d.kind || 'Quartier'}</small><div class="chips">${d.pop ? `<span class="chip">${ic('pop')}${fmt(d.pop)}</span>` : ''}${d.jobs ? `<span class="chip">${ic('fer')}${fmt(d.jobs)} emplois</span>` : ''}${d.hap >= 0 ? `<span class="chip">${ic(d.hap >= .6 ? 'happy' : 'sad')}${Math.round(d.hap * 100)} %</span>` : ''}<span class="chip" title="Valeur du terrain">${ic('land')}${st}</span>${d.pol > 1.5 ? `<span class="chip">${ic('smog')}Pollué</span>` : ''}</div></div><div class="dbtn"><button class="btn gy sm" data-a="dGo" data-p="${d.i}" aria-label="Voir">${ic('eye')}</button><button class="btn gy sm" data-a="dRen" data-p="${d.i}" aria-label="Renommer">${ic('pen')}</button></div></div>`;
+  });
+  return s;
+}
+Object.assign(ACT, {
+  hTab(k) { UI.hTab = k; renderSheet(true); $('#shB').scrollTop = 0; },
+  budget() { UI.hTab = 'budget'; openSheet('hall', G.bld.find(b => b.t === 'mairie')); },
+  polT(k) {
+    const p = POLS.find(x => x.k === k); if (!p) return;
+    if (G.lvl < p.l) { toast('Se débloque au niveau ' + p.l + '.', 'lock'); sfx('err'); return; }
+    togglePol(k); toast(polOn(k) ? p.n + ' : c\'est parti !' : p.n + ' : arrêté.', p.ic); if (polOn(k)) sfx('pop'); afterChange();
+  },
+  dGo(i) { i = +i; closeSheet(); const bx = i % NB, by = i / NB | 0; RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: bx * BS + BS / 2, ty: by * BS + BS / 2, tz: 1.15, t0: performance.now(), d: 900 }; },
+  dRen(i) { modal(`<div class="burst">${ic('map')}</div><h2>Nom du quartier</h2><input class="txt" id="dName" maxlength="22" value="${esc(distName(+i))}"><div class="btns"><button class="btn gy" data-a="mClose">Annuler</button><button class="btn gr" data-a="dRenOk" data-p="${+i}">Renommer</button></div>`); setTimeout(() => { const e = $('#dName'); if (e) { e.focus(); e.select(); } }, 250); },
+  dRenOk(i) { renameDist(+i, ($('#dName') || {}).value); closeModal(); toast('Nouveau nom : ' + distName(+i), 'map'); DCACHE.t = 0; renderSheet(); },
+});
