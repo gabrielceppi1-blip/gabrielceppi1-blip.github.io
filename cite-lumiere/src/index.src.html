@@ -434,6 +434,30 @@ b{font-weight:700}
 /* cartes d'info */
 #infoLeg{position:absolute;left:calc(var(--sl) + 12px);top:calc(var(--st) + 60px);width:280px;padding:10px 12px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:600 12px Inter,sans-serif;pointer-events:none}
 body.mapsOn #obj,body.mapsOn #util{visibility:hidden}
+#clockW{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:2px;height:36px;padding:0 3px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:700 13px Inter,sans-serif;pointer-events:auto;white-space:nowrap}
+#clockW .sp{width:25px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#cbd5e1;padding:0}
+#clockW .sp.on{background:#fff;color:#111827}
+#clockW .sp svg{width:14px;height:14px;fill:currentColor}
+#clockW .ck{display:flex;align-items:center;gap:3px;padding:0 2px 0 4px;min-width:72px;font-variant-numeric:tabular-nums}
+#clockW .ck .ico{width:17px;height:17px}
+#clockW.paused .ck{color:#fbbf24}
+#clockW .fd{position:relative;width:30px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0}
+#clockW .fd .ico{width:22px;height:22px}
+#clockW .badge.hide{display:none}
+#feedB{position:absolute;left:calc(var(--sl) + 10px);top:calc(var(--st) + 200px);max-width:min(330px,42%);display:flex;align-items:flex-start;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(255,255,255,.96);color:#111827;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:left;font:500 13px Inter,sans-serif;line-height:1.3}
+#feedB.in{animation:fdIn .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fdIn{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+#feedB .tx b,.msg .tx b{display:block;font-weight:700;font-size:12.5px}
+.av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px Inter,sans-serif}
+.av .ico{width:20px;height:20px}
+.msg{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.msg .tx{flex:1}.msg .tx small{color:var(--sub);font-size:11px;font-weight:600}.msg p{margin:3px 0 0;font-size:13.5px;line-height:1.35}
+#fol{position:absolute;left:calc(var(--sl) + 10px);bottom:calc(var(--sb) + 84px);display:flex;align-items:center;gap:9px;padding:8px 8px 8px 9px;border-radius:14px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.25);color:#fff;font:500 12.5px Inter,sans-serif;max-width:min(420px,60%)}
+#fol .av{width:36px;height:36px}
+#fol .tx{flex:1;min-width:0;line-height:1.3}#fol .tx b{display:block;font-weight:700;font-size:14px}#fol .tx small{display:block;color:#cbd5e1;font-size:11.5px}
+#fol .fb{flex:none;height:38px;min-width:38px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;gap:4px;font:700 12px Inter,sans-serif}
+#fol .fb .ico{width:20px;height:20px}#fol .fb.x{font-size:16px;justify-content:center}
+body.radOn #clockW,body.radOn #feedB,body.radOn #fol{visibility:hidden}
 .bsum{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6px;margin-bottom:8px}
 .bsum>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .bsum small{display:block;color:var(--sub);font-size:11px;font-weight:600}
@@ -458,7 +482,7 @@ button.row{width:100%;text-align:left;color:var(--ink);font:inherit;font-weight:
 .dist{align-items:flex-start}.dist .dn{font:700 16px Inter,sans-serif}
 .dist .chips{margin-top:6px;flex-wrap:wrap}
 .dbtn{display:flex;flex-direction:column;gap:6px}
-.btn.sm{min-height:38px;width:42px;padding:0}.btn.sm .ico{width:22px;height:22px}
+.dbtn .btn{min-height:38px;width:42px;padding:0}.dbtn .btn .ico{width:22px;height:22px}
 #infoLeg h4{margin:0 0 7px;font:700 14px Inter,sans-serif}
 #infoLeg .gb{height:10px;border-radius:5px}
 #infoLeg .gl{display:flex;justify-content:space-between;margin-top:3px;font-size:11px;color:#cbd5e1}
@@ -596,12 +620,15 @@ input.txt{border-radius:10px;border:1px solid #d1d5db;font:600 16px Inter,sans-s
    <button class="lvl" id="lvlBtn" aria-label="Niveau"><svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="none" stroke="rgba(9,20,46,.55)" stroke-width="7"/><circle id="xpRing" cx="27" cy="27" r="24" fill="none" stroke="#5ee04a" stroke-width="5" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="151"/></svg><span class="n" id="lvlN">1</span></button>
    <div class="stats"><button class="pill sm" id="popP"></button><button class="pill sm" id="hapP"></button></div>
   </div>
+  <div id="clockW"></div>
   <div class="tr"><div class="money">
    <button class="pill" id="coinP" data-a="store" data-p="coins"></button>
    <button class="pill" id="gemP" data-a="store" data-p="gems"></button>
   </div><div class="tbtn"><button class="rb hide" id="bLbl" data-a="lbl" aria-label="Noms des bâtiments"></button><button class="rb" id="bSet" data-a="settings" aria-label="Réglages"></button></div></div>
  </div>
  <div id="util"></div>
+ <button id="feedB" class="hide" data-a="feed"></button>
+ <div id="fol" class="hide"></div>
  <button id="obj" data-a="obj"></button>
  <div class="rcol" id="rcol">
   <button class="rb" id="bGift" data-l="Cadeau" data-a="gift" aria-label="Cadeau du jour"></button>

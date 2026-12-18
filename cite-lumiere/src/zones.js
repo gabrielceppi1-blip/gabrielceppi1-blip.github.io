@@ -120,7 +120,7 @@ function zoneStep() {
 }
 function zoneTick(dt) {
   if (W.visit || !W.zone) return false;
-  Z.acc = Math.min(Z.acc + dt * SPEED, 60000);
+  Z.acc = Math.min(Z.acc + dt * SPEED * SIM.k, 60000);
   let ch = false, n = 0;
   while (Z.acc >= 1500 && n < 40) { Z.acc -= 1500; n++; if (zoneStep()) ch = true; }
   return ch;

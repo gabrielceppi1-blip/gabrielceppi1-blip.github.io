@@ -35,8 +35,8 @@ function newGame() {
     v: 1, t0: now(), last: now(), coins: 3000, gems: 30, xp: 0, lvl: 1, name: 'Ma Cité', mayor: '',
     items: { pierre: 2 }, st: 0, land: 0, blocks: [], roads: [], trees: [], bld: [], nid: 1, tax: 0,
     mk: { slots: MARKET_SLOTS, list: [] }, port: { offers: [], next: 0 }, orders: [], daily: null,
-    gift: { last: '', streak: 0 }, stats: {}, obj: 0, set: { snd: 1, mus: 1, night: 'auto' },
-    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 2, zn: ''
+    gift: { last: '', streak: 0 }, stats: {}, obj: 0, set: { snd: 1, mus: 1, night: 'ville' },
+    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 3, zn: ''
   };
   START_BLOCKS.forEach(([bx, by]) => G.blocks.push(by * NB + bx));
   for (let x = 16; x < 32; x++) G.roads.push(idx(x, 23));
@@ -580,6 +580,7 @@ function tick() {
   if (done.length) { recalc(); done.forEach(b => { if (BT[b.t].z) addXP(1); emit('done', b); }); }
   if (CITY.rate) G.tax = Math.min(CITY.cap, G.tax + CITY.rate * dt / 3600e3 * SPEED);
   if (zoneTick(dt)) ch = true;
+  clockTick(dt); const fm = feedTick(dt); if (fm) emit('feed', fm);
   npcBuyers(dt);
   if (dailyCheck()) emit('newday');
   if (disCheck()) ch = true;
@@ -619,6 +620,7 @@ function load() {
     G.set = Object.assign({ snd: 1, mus: 1, night: 'auto' }, G.set || {});
     G.shop = Object.assign({ starter: 0, deal: '', chest: 0 }, G.shop || {});
     if (!G.ov) { if (G.obj > 8) G.obj += 3; G.ov = 2; } // 5.0 : trois objectifs « zones » ajoutés après les routes
+    if (G.ov < 3) { if (G.set.night === 'auto') G.set.night = 'ville'; G.ov = 3; } // 5.0 : le jour et la nuit suivent l'heure de la ville
     rebuildWorld(); return true;
   } catch (e) { console.warn('load', e); return false; }
 }

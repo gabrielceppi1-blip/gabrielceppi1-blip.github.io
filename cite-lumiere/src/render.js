@@ -70,7 +70,7 @@ function toScreen(x, y, h) { _pv.set(x, h || 0, y).project(camera); return [(_pv
 function nightness() {
   const m = G && G.set.night;
   if (m === 'jour') return 0; if (m === 'nuit') return 1;
-  const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+  const d = new Date(), h = m === 'ville' && !W.visit ? clkH() : d.getHours() + d.getMinutes() / 60;
   if (h >= 20.5 || h < 6) return 1;
   if (h >= 18.5) return (h - 18.5) / 2;
   if (h < 7.5) return 1 - (h - 6) / 1.5;
@@ -528,6 +528,29 @@ function stepTraffic(dt) {
   }
 }
 // position d'une voiture qui entre dans un bâtiment (st 1) ou en sort (st 2) ; renvoie l'échelle
+/* suivre une voiture : la caméra roule avec elle */
+const FOL = { c: null, z: 0, t: 0 }, _fp = [0, 0, 0];
+function carXY(c, out) { if (c.st) carPose(c, out); else pathPt(c, .17, c.t, out); return out; }
+function carAt(sx, sy) {
+  let best = null, bd = 30;
+  for (const c of TR.cars) { if (c.dead) continue; carXY(c, _fp); const [px, py, dz] = toScreen(_fp[0], _fp[1], .1); if (dz > 1) continue; const d = Math.hypot(px - sx, py - sy); if (d < bd) { bd = d; best = c; } }
+  return best;
+}
+function startFollow(c) { FOL.c = c; FOL.z = Math.max(RD.cam.z, 2); FOL.t = 0; RD.anim = null; }
+function stopFollow(arrived) { const c = FOL.c; FOL.c = null; emit('followEnd', arrived ? c : null); }
+function randomCar() {
+  const L = TR.cars.filter(c => !c.dead && !c.st && c.goal && !c.goal.gate && Math.hypot(c.x - RD.cam.x, c.y - RD.cam.y) < 14);
+  return L.length ? pick(L) : TR.cars.find(c => !c.dead && !c.st) || null;
+}
+function stepFollow(dt) {
+  const c = FOL.c; if (!c) return;
+  if (c.dead || !TR.cars.includes(c)) { stopFollow(true); return; }
+  carXY(c, _fp); FOL.t += dt;
+  const k = 1 - Math.exp(-dt * (FOL.t < 1 ? 7 : 5));
+  RD.cam.x += (_fp[0] - RD.cam.x) * k; RD.cam.y += (_fp[1] - RD.cam.y) * k;
+  if (FOL.t < 1.5 && !RD.pinch) RD.cam.z += (FOL.z - RD.cam.z) * k;
+  updCam(); RD.dirty = true;
+}
 function carPose(c, out) {
   const e = c.door, a = c.a, k = a * a * (3 - 2 * a);
   pathPt(c, .17, c.st === 2 ? .5 : c.t, out);
@@ -814,6 +837,7 @@ function zoneOvMat() {
 }
 function syncZoneOv() {
   const m = RD.mode, zm = m.k === 'zone' && !W.visit, sig = (W.visit ? 'v' : 'h') + W.ver + '|' + Z.ver + '|' + zm;
+  if (ZOV.m) { const op = zm ? 1 : 1 - (RD.nv || 0) * .6; if (ZOV.m.material.opacity !== op) { ZOV.m.material.opacity = op; RD.dirty = true; } } // la nuit, les zones vides se font discrètes
   if (sig === ZOV.sig) return; ZOV.sig = sig; RD.dirty = true;
   if (ZOV.m) { scene.remove(ZOV.m); ZOV.m.geometry.dispose(); ZOV.m = null; }
   if (W.visit || !W.zone) return;
@@ -827,7 +851,7 @@ function syncZoneOv() {
   };
   for (let i = 0; i < N * N; i++) {
     const z = W.zone[i], x = i % N, y = i / N | 0;
-    if (z) { const o = W.occ[i]; if (o && !zm) continue; quad(x, y, ZCOL[z], o ? .3 : zm ? .8 : .45); }
+    if (z) { const o = W.occ[i]; if (o && !zm) continue; quad(x, y, ZCOL[z], o ? .3 : zm ? .8 : .32); }
     else if (zm && !W.road[i] && W.zd[i] <= ZDEPTH && !W.occ[i] && tileOpen(x, y)) quad(x, y, [1, 1, 1], .22);
   }
   if (!P.length) return;
@@ -953,6 +977,15 @@ function drawOverlay() {
   if (m.k !== 'view' || RD.boot || (UI.cur && UI.cur.rad)) return; // usine ouverte : rien d'autre par-dessus
   hudRects();
   if (z < 1.05 && !W.visit) drawDists(c, z);
+  if (FOL.c) { // l'étiquette au-dessus de la voiture suivie
+    carXY(FOL.c, _fp); const [px, py, dz] = toScreen(_fp[0], _fp[1], .35);
+    if (dz < 1) {
+      const t = (FOL.c.nm || '').split(' ')[0] || 'Ici', fs = 13; c.font = `700 ${fs}px Inter,sans-serif`; const w = c.measureText(t).width + 18, h = 24, y0 = py - 34 + Math.sin(RD.t * 4) * 2;
+      c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 6; c.fillStyle = '#2563eb'; c.beginPath(); c.roundRect(px - w / 2, y0, w, h, 12); c.fill();
+      c.beginPath(); c.moveTo(px - 6, y0 + h - 1); c.lineTo(px, y0 + h + 7); c.lineTo(px + 6, y0 + h - 1); c.fill(); c.restore();
+      c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, px, y0 + h / 2 + .5);
+    }
+  }
   const bs = clamp(34 * Math.sqrt(z), 26, 46), list = [];
   let nz = 0;
   for (const b of W.bld) {
@@ -1099,7 +1132,8 @@ function frame(t) {
   if (++zchN % 6 === 0 || zchN === 0) zoneChunks();
   const n = Math.round(nightness() * 20) / 20; if (n !== RD.night) { RD.night = n; applyNight(n); }
   syncOverlay(); syncZoneOv(); syncInfo(dt);
-  stepTraffic(dt); stepHW(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
+  for (let s2 = 0; s2 < SIM.k; s2++) { stepTraffic(dt); stepHW(dt); } // pause : tout s'arrête ; x2, x3 : la ville va plus vite
+  stepFollow(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
   const now2 = performance.now();
   for (const [id, e] of BG) {
     const g = e.g, pop = RD.pops.get(id);
@@ -1185,7 +1219,7 @@ cv.addEventListener('pointermove', e => {
   }
   const dx = sx - gest.x0, dy = sy - gest.y0;
   gest.moved = Math.max(gest.moved, Math.hypot(dx, dy));
-  if (gest.k === 'pan') { if (gest.moved > 6) keepUnder(sx, sy, gest.gx, gest.gy); }
+  if (gest.k === 'pan') { if (gest.moved > 6) { if (FOL.c) stopFollow(); keepUnder(sx, sy, gest.gx, gest.gy); } }
   else if (gest.k === 'ghost') { const [tx, ty] = s2t(sx, sy); RD.mode.x = clamp(tx - gest.ox, 0, N - BT[RD.mode.t].w); RD.mode.y = clamp(ty - gest.oy, 0, N - BT[RD.mode.t].d); emit('ghost'); }
   else if (gest.k === 'paint') paintAt(sx, sy);
 });
@@ -1224,6 +1258,7 @@ function tap(sx, sy) {
   if (UI.cur && UI.cur.rad) { const hb = hitBuilding(sx, sy); emit(hb ? 'tapB' : 'tapNone', hb); return; } // usine ouverte : toucher ailleurs referme
   for (const bb of RD.bubbles) if (Math.hypot(sx - bb.sx, sy - bb.sy) < bb.r) { emit('bubble', bb.b); return; }
   if (RD.tags) for (const q of RD.tags) if (sx > q.l && sx < q.r && sy > q.t - 4 && sy < q.b + 4) { emit('tapB', q.bld); return; }
+  if (!W.visit && m.k === 'view') { const c = carAt(sx, sy); if (c) { emit('follow', c); return; } }
   if (!W.visit) for (const s of RD.sales) if (Math.hypot(sx - s.sx, sy - s.sy) < 28) { emit('land', s.k); return; }
   const b = hitBuilding(sx, sy);
   if (b) { emit('tapB', b); return; }

@@ -103,6 +103,8 @@ const ICO = {
   budget: `<circle cx="22" cy="26" r="17" fill="#5cb2ff" ${S}/><path d="M22 26V9a17 17 0 0 1 17 17z" fill="#ffc83a" ${S}/><path d="M22 26l-12 12" stroke="#1b2340" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="38" r="7" fill="#ffd34d" ${S2}/><path d="M38 35v6" stroke="#b07a10" stroke-width="2" stroke-linecap="round"/>`,
   rule: `<rect x="9" y="5" width="28" height="38" rx="4" fill="#fff" ${S}/><path d="M15 14h16M15 21h16M15 28h9" stroke="#9aa3b4" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="35" r="8" fill="#22c55e" ${S2}/><path d="M30.5 35l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   bike: `<circle cx="12" cy="31" r="8" fill="#fff" ${S}/><circle cx="36" cy="31" r="8" fill="#fff" ${S}/><path d="M12 31l7-13h13l4 13M19 18l6 13H12M28 12h6M25 31l7-13" fill="none" stroke="#e84a5f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`,
+  chat: `<path d="M6 7h36a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H21l-9 8v-8H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#5cb2ff" ${S}/><circle cx="15" cy="20.5" r="2.7" fill="#fff"/><circle cx="24" cy="20.5" r="2.7" fill="#fff"/><circle cx="33" cy="20.5" r="2.7" fill="#fff"/>`,
+  car: `<path d="M5 31l4-10c1-2.5 2.5-3.5 5-3.5h20c2.5 0 4 1 5 3.5l4 10v6H5z" fill="#e84a5f" ${S}/><path d="M13 21h22l3 8H10z" fill="#bfe3ff" ${S2}/><circle cx="14" cy="37" r="4.6" fill="#1b2340"/><circle cx="34" cy="37" r="4.6" fill="#1b2340"/><circle cx="14" cy="37" r="1.8" fill="#cbd5e1"/><circle cx="34" cy="37" r="1.8" fill="#cbd5e1"/>`,
   home: `<path d="M5 22L24 6l19 16" fill="none" ${S}/><path d="M10 20v22h28V20L24 9z" fill="#ffc83a" ${S}/><path d="M20 42V30h8v12" fill="#c8743a" ${S}/>`
 };
 

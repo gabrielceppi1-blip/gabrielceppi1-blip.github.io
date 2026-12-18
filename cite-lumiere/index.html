@@ -435,6 +435,30 @@ b{font-weight:700}
 /* cartes d'info */
 #infoLeg{position:absolute;left:calc(var(--sl) + 12px);top:calc(var(--st) + 60px);width:280px;padding:10px 12px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:600 12px Inter,sans-serif;pointer-events:none}
 body.mapsOn #obj,body.mapsOn #util{visibility:hidden}
+#clockW{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:2px;height:36px;padding:0 3px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:700 13px Inter,sans-serif;pointer-events:auto;white-space:nowrap}
+#clockW .sp{width:25px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#cbd5e1;padding:0}
+#clockW .sp.on{background:#fff;color:#111827}
+#clockW .sp svg{width:14px;height:14px;fill:currentColor}
+#clockW .ck{display:flex;align-items:center;gap:3px;padding:0 2px 0 4px;min-width:72px;font-variant-numeric:tabular-nums}
+#clockW .ck .ico{width:17px;height:17px}
+#clockW.paused .ck{color:#fbbf24}
+#clockW .fd{position:relative;width:30px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0}
+#clockW .fd .ico{width:22px;height:22px}
+#clockW .badge.hide{display:none}
+#feedB{position:absolute;left:calc(var(--sl) + 10px);top:calc(var(--st) + 200px);max-width:min(330px,42%);display:flex;align-items:flex-start;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(255,255,255,.96);color:#111827;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:left;font:500 13px Inter,sans-serif;line-height:1.3}
+#feedB.in{animation:fdIn .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fdIn{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+#feedB .tx b,.msg .tx b{display:block;font-weight:700;font-size:12.5px}
+.av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px Inter,sans-serif}
+.av .ico{width:20px;height:20px}
+.msg{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.msg .tx{flex:1}.msg .tx small{color:var(--sub);font-size:11px;font-weight:600}.msg p{margin:3px 0 0;font-size:13.5px;line-height:1.35}
+#fol{position:absolute;left:calc(var(--sl) + 10px);bottom:calc(var(--sb) + 84px);display:flex;align-items:center;gap:9px;padding:8px 8px 8px 9px;border-radius:14px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.25);color:#fff;font:500 12.5px Inter,sans-serif;max-width:min(420px,60%)}
+#fol .av{width:36px;height:36px}
+#fol .tx{flex:1;min-width:0;line-height:1.3}#fol .tx b{display:block;font-weight:700;font-size:14px}#fol .tx small{display:block;color:#cbd5e1;font-size:11.5px}
+#fol .fb{flex:none;height:38px;min-width:38px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;gap:4px;font:700 12px Inter,sans-serif}
+#fol .fb .ico{width:20px;height:20px}#fol .fb.x{font-size:16px;justify-content:center}
+body.radOn #clockW,body.radOn #feedB,body.radOn #fol{visibility:hidden}
 .bsum{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6px;margin-bottom:8px}
 .bsum>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .bsum small{display:block;color:var(--sub);font-size:11px;font-weight:600}
@@ -459,7 +483,7 @@ button.row{width:100%;text-align:left;color:var(--ink);font:inherit;font-weight:
 .dist{align-items:flex-start}.dist .dn{font:700 16px Inter,sans-serif}
 .dist .chips{margin-top:6px;flex-wrap:wrap}
 .dbtn{display:flex;flex-direction:column;gap:6px}
-.btn.sm{min-height:38px;width:42px;padding:0}.btn.sm .ico{width:22px;height:22px}
+.dbtn .btn{min-height:38px;width:42px;padding:0}.dbtn .btn .ico{width:22px;height:22px}
 #infoLeg h4{margin:0 0 7px;font:700 14px Inter,sans-serif}
 #infoLeg .gb{height:10px;border-radius:5px}
 #infoLeg .gl{display:flex;justify-content:space-between;margin-top:3px;font-size:11px;color:#cbd5e1}
@@ -597,12 +621,15 @@ input.txt{border-radius:10px;border:1px solid #d1d5db;font:600 16px Inter,sans-s
    <button class="lvl" id="lvlBtn" aria-label="Niveau"><svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="none" stroke="rgba(9,20,46,.55)" stroke-width="7"/><circle id="xpRing" cx="27" cy="27" r="24" fill="none" stroke="#5ee04a" stroke-width="5" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="151"/></svg><span class="n" id="lvlN">1</span></button>
    <div class="stats"><button class="pill sm" id="popP"></button><button class="pill sm" id="hapP"></button></div>
   </div>
+  <div id="clockW"></div>
   <div class="tr"><div class="money">
    <button class="pill" id="coinP" data-a="store" data-p="coins"></button>
    <button class="pill" id="gemP" data-a="store" data-p="gems"></button>
   </div><div class="tbtn"><button class="rb hide" id="bLbl" data-a="lbl" aria-label="Noms des bâtiments"></button><button class="rb" id="bSet" data-a="settings" aria-label="Réglages"></button></div></div>
  </div>
  <div id="util"></div>
+ <button id="feedB" class="hide" data-a="feed"></button>
+ <div id="fol" class="hide"></div>
  <button id="obj" data-a="obj"></button>
  <div class="rcol" id="rcol">
   <button class="rb" id="bGift" data-l="Cadeau" data-a="gift" aria-label="Cadeau du jour"></button>
@@ -909,6 +936,8 @@ const ICO = {
   budget: `<circle cx="22" cy="26" r="17" fill="#5cb2ff" ${S}/><path d="M22 26V9a17 17 0 0 1 17 17z" fill="#ffc83a" ${S}/><path d="M22 26l-12 12" stroke="#1b2340" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="38" r="7" fill="#ffd34d" ${S2}/><path d="M38 35v6" stroke="#b07a10" stroke-width="2" stroke-linecap="round"/>`,
   rule: `<rect x="9" y="5" width="28" height="38" rx="4" fill="#fff" ${S}/><path d="M15 14h16M15 21h16M15 28h9" stroke="#9aa3b4" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="35" r="8" fill="#22c55e" ${S2}/><path d="M30.5 35l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   bike: `<circle cx="12" cy="31" r="8" fill="#fff" ${S}/><circle cx="36" cy="31" r="8" fill="#fff" ${S}/><path d="M12 31l7-13h13l4 13M19 18l6 13H12M28 12h6M25 31l7-13" fill="none" stroke="#e84a5f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`,
+  chat: `<path d="M6 7h36a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H21l-9 8v-8H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#5cb2ff" ${S}/><circle cx="15" cy="20.5" r="2.7" fill="#fff"/><circle cx="24" cy="20.5" r="2.7" fill="#fff"/><circle cx="33" cy="20.5" r="2.7" fill="#fff"/>`,
+  car: `<path d="M5 31l4-10c1-2.5 2.5-3.5 5-3.5h20c2.5 0 4 1 5 3.5l4 10v6H5z" fill="#e84a5f" ${S}/><path d="M13 21h22l3 8H10z" fill="#bfe3ff" ${S2}/><circle cx="14" cy="37" r="4.6" fill="#1b2340"/><circle cx="34" cy="37" r="4.6" fill="#1b2340"/><circle cx="14" cy="37" r="1.8" fill="#cbd5e1"/><circle cx="34" cy="37" r="1.8" fill="#cbd5e1"/>`,
   home: `<path d="M5 22L24 6l19 16" fill="none" ${S}/><path d="M10 20v22h28V20L24 9z" fill="#ffc83a" ${S}/><path d="M20 42V30h8v12" fill="#c8743a" ${S}/>`
 };
 
@@ -2037,8 +2066,8 @@ function newGame() {
     v: 1, t0: now(), last: now(), coins: 3000, gems: 30, xp: 0, lvl: 1, name: 'Ma Cité', mayor: '',
     items: { pierre: 2 }, st: 0, land: 0, blocks: [], roads: [], trees: [], bld: [], nid: 1, tax: 0,
     mk: { slots: MARKET_SLOTS, list: [] }, port: { offers: [], next: 0 }, orders: [], daily: null,
-    gift: { last: '', streak: 0 }, stats: {}, obj: 0, set: { snd: 1, mus: 1, night: 'auto' },
-    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 2, zn: ''
+    gift: { last: '', streak: 0 }, stats: {}, obj: 0, set: { snd: 1, mus: 1, night: 'ville' },
+    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 3, zn: ''
   };
   START_BLOCKS.forEach(([bx, by]) => G.blocks.push(by * NB + bx));
   for (let x = 16; x < 32; x++) G.roads.push(idx(x, 23));
@@ -2582,6 +2611,7 @@ function tick() {
   if (done.length) { recalc(); done.forEach(b => { if (BT[b.t].z) addXP(1); emit('done', b); }); }
   if (CITY.rate) G.tax = Math.min(CITY.cap, G.tax + CITY.rate * dt / 3600e3 * SPEED);
   if (zoneTick(dt)) ch = true;
+  clockTick(dt); const fm = feedTick(dt); if (fm) emit('feed', fm);
   npcBuyers(dt);
   if (dailyCheck()) emit('newday');
   if (disCheck()) ch = true;
@@ -2621,6 +2651,7 @@ function load() {
     G.set = Object.assign({ snd: 1, mus: 1, night: 'auto' }, G.set || {});
     G.shop = Object.assign({ starter: 0, deal: '', chest: 0 }, G.shop || {});
     if (!G.ov) { if (G.obj > 8) G.obj += 3; G.ov = 2; } // 5.0 : trois objectifs « zones » ajoutés après les routes
+    if (G.ov < 3) { if (G.set.night === 'auto') G.set.night = 'ville'; G.ov = 3; } // 5.0 : le jour et la nuit suivent l'heure de la ville
     rebuildWorld(); return true;
   } catch (e) { console.warn('load', e); return false; }
 }
@@ -2898,7 +2929,7 @@ function zoneStep() {
 }
 function zoneTick(dt) {
   if (W.visit || !W.zone) return false;
-  Z.acc = Math.min(Z.acc + dt * SPEED, 60000);
+  Z.acc = Math.min(Z.acc + dt * SPEED * SIM.k, 60000);
   let ch = false, n = 0;
   while (Z.acc >= 1500 && n < 40) { Z.acc -= 1500; n++; if (zoneStep()) ch = true; }
   return ch;
@@ -3038,6 +3069,80 @@ function distKind(s) {
 function renameDist(i, v) { v = String(v || '').trim().slice(0, 22); G.dn = G.dn || {}; if (v) G.dn[i] = v; else delete G.dn[i]; save(); }
 
 'use strict';
+/* ================= Le temps qui passe et les habitants qui parlent ================= */
+const SIM = { k: 1 }; // vitesse de la ville : 0 = pause, 1, 2 ou 3
+const CLK_RATE = 1.5; // minutes de la ville par seconde réelle : une journée dure 16 minutes
+function clockTick(dt) { G.clk = (G.clk == null ? 8 * 60 : G.clk) + Math.min(dt, 5000) / 1000 * CLK_RATE * SIM.k; }
+const clkM = () => (G && G.clk != null ? G.clk : 480);
+const clkDay = () => Math.floor(clkM() / 1440) + 1;
+const clkH = () => (clkM() % 1440) / 60;
+const clkHM = () => { const m = Math.floor(clkM() % 1440); return String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+
+/* ---------- le fil des habitants ---------- */
+const FNAMES = ['Léa', 'Hugo', 'Chloé', 'Lucas', 'Emma', 'Nathan', 'Inès', 'Louis', 'Jade', 'Gabriel', 'Manon', 'Arthur', 'Sarah', 'Jules', 'Camille', 'Adam', 'Zoé', 'Paul', 'Alice', 'Noah', 'Lina', 'Tom', 'Rose', 'Sacha', 'Yasmine', 'Théo', 'Anaïs', 'Mehdi', 'Clara', 'Enzo', 'Nora', 'Malik', 'Lou', 'Ibrahim', 'Eva', 'Kenzo'];
+// « à Les Saules » -> « aux Saules », « de Le Port » -> « du Port »
+const aN = n => /^Les /.test(n) ? 'aux ' + n.slice(4) : /^Le /.test(n) ? 'au ' + n.slice(3) : /^La /.test(n) ? 'à la ' + n.slice(3) : /^L'/.test(n) ? 'à l\'' + n.slice(2) : 'à ' + n;
+const deN = n => /^Les /.test(n) ? 'des ' + n.slice(4) : /^Le /.test(n) ? 'du ' + n.slice(3) : /^La /.test(n) ? 'de la ' + n.slice(3) : /^L'/.test(n) ? 'de l\'' + n.slice(2) : (/^[AEIOUYÉÈÂ]/i.test(n) ? 'd\'' : 'de ') + n;
+const cap = t => t[0].toUpperCase() + t.slice(1);
+const someone = () => pick(FNAMES) + ' ' + 'BCDFGHLMNPRST'[Math.floor(R() * 13)] + '.';
+const FEED = { t: 12000, unread: 0 };
+function feedPick() {
+  const c = [], add = (w, x) => c.push([w, x]);
+  const D = CITY.dem || {}, U = CITY.util || {}, city = G.name || 'ma ville', L = distStats(), dn = () => L.length ? pick(L).name : city;
+  const sadD = L.filter(d => d.hap >= 0 && d.hap < .5), polD = L.filter(d => d.pol > 1.5);
+  const UM = { elec: () => `Encore une coupure de courant ${aN(dn())}. On fait comment pour charger nos téléphones ?`, eau: () => `Plus une goutte d'eau au robinet ${aN(dn())}. Il faut un château d'eau !`, dech: () => `Les poubelles débordent ${aN(dn())}. Ça ne sent pas bon du tout.` };
+  for (const u in UM) if (U[u] && U[u].on && U[u].d > U[u].s) add(6, UM[u]());
+  if (polD.length) add(4, `On respire mal ${aN(pick(polD).name)} : les usines sont trop près des maisons.`);
+  if (sadD.length) add(3, `${cap(aN(pick(sadD).name))}, on n'a ni pompiers, ni police, ni clinique à côté. Ça m'inquiète.`);
+  if (D.zc > .5) add(3, 'Il n\'y a presque aucun magasin près de chez moi. Qui ouvre une boutique ?');
+  if (D.zi > .5) add(2, 'Les magasins manquent de marchandises : il faudrait plus d\'industries.');
+  if (D.zr > .5) add(3, `Tout le monde veut habiter ${aN(city)} ! Il faut plus de logements.`);
+  if (CITY.workers > (CITY.jobs || 0) * 1.15 + 20) add(3, 'Je cherche du travail depuis des semaines… Il n\'y a pas assez d\'emplois.');
+  let hot = 0; if (typeof INFO !== 'undefined') for (let i = 0; i < N * N; i++) if (INFO.heat[i] > 1.2) hot++;
+  if (hot > 6) add(3, 'Encore coincé dans les bouchons ce matin. Il faut d\'autres routes !');
+  if (taxOf('r') >= 13) add(4, 'Les impôts sont beaucoup trop chers. Je pense à déménager.');
+  if (taxOf('r') <= 5) add(2, `Des impôts aussi bas ? Je reste ${aN(city)} pour toujours !`);
+  if (CITY.net < 0) add(3, 'Il paraît que la mairie dépense plus qu\'elle ne gagne…');
+  if (polOn('velo')) add(1, 'J\'adore les pistes cyclables, je vais au travail à vélo maintenant !');
+  if (polOn('filtre')) add(1, 'L\'air est bien plus pur depuis les filtres sur les usines.');
+  if (polOn('recy')) add(1, 'Je trie mes déchets maintenant. C\'est simple et c\'est utile.');
+  if (polOn('jardin')) add(1, 'Les jardins fleuris de la ville sont magnifiques.');
+  if (CITY.happy > .75) add(2, `${dn()}, c'est vraiment le plus beau quartier ${deN(city)}.`);
+  const h = clkH();
+  if (h >= 20 || h < 6) add(1.2, `Les lumières ${deN(city)} la nuit, c'est magique.`); else if (h < 9.5) add(1.2, 'Un bon café et c\'est parti pour la journée !'); else if (h > 17) add(1, 'Enfin fini le travail. Une balade au parc avant de rentrer ?');
+  add(1, `Belle journée ${aN(city)} aujourd'hui !`); add(.8, `Qui vient au marché ${deN(dn())} samedi ?`); add(.5, 'Quelqu\'un a vu mon chat ? Il est roux avec une tache blanche.');
+  add(.6, `Je viens d'emménager ${aN(dn())}. Les voisins sont adorables !`);
+  const last = G.feed && G.feed.length ? G.feed[G.feed.length - 1].x : '';
+  for (let k = 0; k < 4; k++) { let s = 0; for (const [w] of c) s += w; let r = R() * s; for (const [w, x] of c) if ((r -= w) <= 0) { if (x !== last) return x; break; } }
+  return c[c.length - 1][1];
+}
+function feedTick(dt) {
+  if (W.visit || !SIM.k || (CITY.pop || 0) < 15) return null;
+  FEED.t -= dt * SIM.k; if (FEED.t > 0) return null;
+  FEED.t = (35 + R() * 40) * 1000;
+  const m = { n: someone(), x: feedPick(), d: clkDay(), h: clkHM() };
+  G.feed = (G.feed || []).slice(-29); G.feed.push(m); FEED.unread++;
+  return m;
+}
+/* ---------- qui est dans cette voiture ? ---------- */
+const VEH = { pompiers: 'Camion de pompiers', police: 'Voiture de police', ambulance: 'Ambulance', poubelle: 'Camion-poubelle', bus: 'Bus de la ville', camion: 'Camion de livraison', utilitaire: 'Camionnette', taxi: 'Taxi' };
+function carStory(c) {
+  if (!c.nm) c.nm = someone();
+  const veh = VEH[c.kind], g = c.goal;
+  if (c.kind === 'pompiers' || c.kind === 'police' || c.kind === 'ambulance') return { n: veh, why: 'Patrouille dans la ville', to: '' };
+  if (c.kind === 'poubelle') return { n: veh, why: 'Ramasse les poubelles', to: '' };
+  if (c.kind === 'bus') return { n: veh, why: 'Emmène les habitants', to: '' };
+  let why = 'Se promène en ville', to = '';
+  if (g && g.gate) { why = 'Quitte la ville par l\'autoroute'; }
+  else if (g && g.b) {
+    const b = g.b, d = BT[b.t], cat = d.cat;
+    to = shortName(b) + ' · ' + distName(distOf(b));
+    why = c.kind === 'camion' || c.kind === 'utilitaire' ? 'Livre des marchandises' : cat === 'res' || cat === 'zr' ? 'Rentre à la maison' : cat === 'com' || cat === 'zc' ? 'Va faire les courses' : cat === 'parc' ? 'Va se promener' : cat === 'cult' ? 'Va se divertir' : b.t === 'mairie' ? 'A rendez-vous à la mairie' : 'Va au travail';
+  }
+  return { n: veh ? veh + ' · ' + c.nm : c.nm, why, to };
+}
+
+'use strict';
 /* ================= Affichage 3D de la ville ================= */
 THREE.ColorManagement.legacyMode = false;
 const cv = document.getElementById('cv'), ov = document.getElementById('ov'), ox = ov.getContext('2d'), APP = document.getElementById('app');
@@ -3109,7 +3214,7 @@ function toScreen(x, y, h) { _pv.set(x, h || 0, y).project(camera); return [(_pv
 function nightness() {
   const m = G && G.set.night;
   if (m === 'jour') return 0; if (m === 'nuit') return 1;
-  const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+  const d = new Date(), h = m === 'ville' && !W.visit ? clkH() : d.getHours() + d.getMinutes() / 60;
   if (h >= 20.5 || h < 6) return 1;
   if (h >= 18.5) return (h - 18.5) / 2;
   if (h < 7.5) return 1 - (h - 6) / 1.5;
@@ -3567,6 +3672,29 @@ function stepTraffic(dt) {
   }
 }
 // position d'une voiture qui entre dans un bâtiment (st 1) ou en sort (st 2) ; renvoie l'échelle
+/* suivre une voiture : la caméra roule avec elle */
+const FOL = { c: null, z: 0, t: 0 }, _fp = [0, 0, 0];
+function carXY(c, out) { if (c.st) carPose(c, out); else pathPt(c, .17, c.t, out); return out; }
+function carAt(sx, sy) {
+  let best = null, bd = 30;
+  for (const c of TR.cars) { if (c.dead) continue; carXY(c, _fp); const [px, py, dz] = toScreen(_fp[0], _fp[1], .1); if (dz > 1) continue; const d = Math.hypot(px - sx, py - sy); if (d < bd) { bd = d; best = c; } }
+  return best;
+}
+function startFollow(c) { FOL.c = c; FOL.z = Math.max(RD.cam.z, 2); FOL.t = 0; RD.anim = null; }
+function stopFollow(arrived) { const c = FOL.c; FOL.c = null; emit('followEnd', arrived ? c : null); }
+function randomCar() {
+  const L = TR.cars.filter(c => !c.dead && !c.st && c.goal && !c.goal.gate && Math.hypot(c.x - RD.cam.x, c.y - RD.cam.y) < 14);
+  return L.length ? pick(L) : TR.cars.find(c => !c.dead && !c.st) || null;
+}
+function stepFollow(dt) {
+  const c = FOL.c; if (!c) return;
+  if (c.dead || !TR.cars.includes(c)) { stopFollow(true); return; }
+  carXY(c, _fp); FOL.t += dt;
+  const k = 1 - Math.exp(-dt * (FOL.t < 1 ? 7 : 5));
+  RD.cam.x += (_fp[0] - RD.cam.x) * k; RD.cam.y += (_fp[1] - RD.cam.y) * k;
+  if (FOL.t < 1.5 && !RD.pinch) RD.cam.z += (FOL.z - RD.cam.z) * k;
+  updCam(); RD.dirty = true;
+}
 function carPose(c, out) {
   const e = c.door, a = c.a, k = a * a * (3 - 2 * a);
   pathPt(c, .17, c.st === 2 ? .5 : c.t, out);
@@ -3853,6 +3981,7 @@ function zoneOvMat() {
 }
 function syncZoneOv() {
   const m = RD.mode, zm = m.k === 'zone' && !W.visit, sig = (W.visit ? 'v' : 'h') + W.ver + '|' + Z.ver + '|' + zm;
+  if (ZOV.m) { const op = zm ? 1 : 1 - (RD.nv || 0) * .6; if (ZOV.m.material.opacity !== op) { ZOV.m.material.opacity = op; RD.dirty = true; } } // la nuit, les zones vides se font discrètes
   if (sig === ZOV.sig) return; ZOV.sig = sig; RD.dirty = true;
   if (ZOV.m) { scene.remove(ZOV.m); ZOV.m.geometry.dispose(); ZOV.m = null; }
   if (W.visit || !W.zone) return;
@@ -3866,7 +3995,7 @@ function syncZoneOv() {
   };
   for (let i = 0; i < N * N; i++) {
     const z = W.zone[i], x = i % N, y = i / N | 0;
-    if (z) { const o = W.occ[i]; if (o && !zm) continue; quad(x, y, ZCOL[z], o ? .3 : zm ? .8 : .45); }
+    if (z) { const o = W.occ[i]; if (o && !zm) continue; quad(x, y, ZCOL[z], o ? .3 : zm ? .8 : .32); }
     else if (zm && !W.road[i] && W.zd[i] <= ZDEPTH && !W.occ[i] && tileOpen(x, y)) quad(x, y, [1, 1, 1], .22);
   }
   if (!P.length) return;
@@ -3992,6 +4121,15 @@ function drawOverlay() {
   if (m.k !== 'view' || RD.boot || (UI.cur && UI.cur.rad)) return; // usine ouverte : rien d'autre par-dessus
   hudRects();
   if (z < 1.05 && !W.visit) drawDists(c, z);
+  if (FOL.c) { // l'étiquette au-dessus de la voiture suivie
+    carXY(FOL.c, _fp); const [px, py, dz] = toScreen(_fp[0], _fp[1], .35);
+    if (dz < 1) {
+      const t = (FOL.c.nm || '').split(' ')[0] || 'Ici', fs = 13; c.font = `700 ${fs}px Inter,sans-serif`; const w = c.measureText(t).width + 18, h = 24, y0 = py - 34 + Math.sin(RD.t * 4) * 2;
+      c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 6; c.fillStyle = '#2563eb'; c.beginPath(); c.roundRect(px - w / 2, y0, w, h, 12); c.fill();
+      c.beginPath(); c.moveTo(px - 6, y0 + h - 1); c.lineTo(px, y0 + h + 7); c.lineTo(px + 6, y0 + h - 1); c.fill(); c.restore();
+      c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, px, y0 + h / 2 + .5);
+    }
+  }
   const bs = clamp(34 * Math.sqrt(z), 26, 46), list = [];
   let nz = 0;
   for (const b of W.bld) {
@@ -4138,7 +4276,8 @@ function frame(t) {
   if (++zchN % 6 === 0 || zchN === 0) zoneChunks();
   const n = Math.round(nightness() * 20) / 20; if (n !== RD.night) { RD.night = n; applyNight(n); }
   syncOverlay(); syncZoneOv(); syncInfo(dt);
-  stepTraffic(dt); stepHW(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
+  for (let s2 = 0; s2 < SIM.k; s2++) { stepTraffic(dt); stepHW(dt); } // pause : tout s'arrête ; x2, x3 : la ville va plus vite
+  stepFollow(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
   const now2 = performance.now();
   for (const [id, e] of BG) {
     const g = e.g, pop = RD.pops.get(id);
@@ -4224,7 +4363,7 @@ cv.addEventListener('pointermove', e => {
   }
   const dx = sx - gest.x0, dy = sy - gest.y0;
   gest.moved = Math.max(gest.moved, Math.hypot(dx, dy));
-  if (gest.k === 'pan') { if (gest.moved > 6) keepUnder(sx, sy, gest.gx, gest.gy); }
+  if (gest.k === 'pan') { if (gest.moved > 6) { if (FOL.c) stopFollow(); keepUnder(sx, sy, gest.gx, gest.gy); } }
   else if (gest.k === 'ghost') { const [tx, ty] = s2t(sx, sy); RD.mode.x = clamp(tx - gest.ox, 0, N - BT[RD.mode.t].w); RD.mode.y = clamp(ty - gest.oy, 0, N - BT[RD.mode.t].d); emit('ghost'); }
   else if (gest.k === 'paint') paintAt(sx, sy);
 });
@@ -4263,6 +4402,7 @@ function tap(sx, sy) {
   if (UI.cur && UI.cur.rad) { const hb = hitBuilding(sx, sy); emit(hb ? 'tapB' : 'tapNone', hb); return; } // usine ouverte : toucher ailleurs referme
   for (const bb of RD.bubbles) if (Math.hypot(sx - bb.sx, sy - bb.sy) < bb.r) { emit('bubble', bb.b); return; }
   if (RD.tags) for (const q of RD.tags) if (sx > q.l && sx < q.r && sy > q.t - 4 && sy < q.b + 4) { emit('tapB', q.bld); return; }
+  if (!W.visit && m.k === 'view') { const c = carAt(sx, sy); if (c) { emit('follow', c); return; } }
   if (!W.visit) for (const s of RD.sales) if (Math.hypot(sx - s.sx, sy - s.sy) < 28) { emit('land', s.k); return; }
   const b = hitBuilding(sx, sy);
   if (b) { emit('tapB', b); return; }
@@ -4826,7 +4966,7 @@ function updHUD() {
   $('#hapP').innerHTML = ic(CITY.happy >= .6 ? 'happy' : 'sad') + Math.round(CITY.happy * 100) + ' %';
   let u = '';
   [['elec', 'elec'], ['eau', 'eau'], ['dech', 'dech']].forEach(([k, icn]) => { const x = CITY.util[k]; if (x && x.on) u += `<span class="pill${x.d > x.s ? ' bad' : ''}">${ic(icn)}${Math.ceil(x.d - .01)}/${Math.round(x.s)}</span>`; });
-  $('#util').innerHTML = u;
+  $('#util').innerHTML = u; updClock();
   // objectif
   const o = curObj(), ob = $('#obj');
   if (!o || W.visit || RD.mode.k !== 'view') ob.classList.add('hide');
@@ -4850,7 +4990,7 @@ function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.
 function buildBars() {
   $('#bGift').innerHTML = ic('gift'); $('#bEvt').innerHTML = ic('trophy'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe') + '<span>Villes</span>'; $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
   $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
-  $('#bMap').innerHTML = ic('map') + '<span>Cartes</span>'; $('#bBud').innerHTML = ic('budget') + '<span>Budget</span>';
+  buildClock(); $('#bMap').innerHTML = ic('map') + '<span>Cartes</span>'; $('#bBud').innerHTML = ic('budget') + '<span>Budget</span>';
   $('#bZone').innerHTML = ic('zone') + '<span>Zones</span><b class="rci"><i style="--zc:#22c55e"></i><i style="--zc:#3b82f6"></i><i style="--zc:#eab308"></i></b>';
   $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
@@ -5242,7 +5382,7 @@ const VIEWS = {
     <div class="sec">Son</div><div class="btns"><button class="btn ${G.set.snd ? 'gr' : 'gy'}" data-a="tSnd">${ic('sound')}Bruitages ${G.set.snd ? 'oui' : 'non'}</button><button class="btn ${G.set.mus ? 'gr' : 'gy'}" data-a="tMus">${ic('music')}Musique ${G.set.mus ? 'oui' : 'non'}</button></div>
     <div class="sec">Noms des bâtiments</div><div class="btns"><button class="btn ${G.set.lbl !== 0 ? 'gr' : 'gy'}" data-a="lbl">${ic('eye')}${G.set.lbl !== 0 ? 'Affichés' : 'Cachés'}</button></div>
     <div class="sec">Qualité de l'image</div><div class="btns">${[['auto', 'Auto'], ['haute', 'Haute'], ['moyenne', 'Moyenne'], ['basse', 'Basse']].map(([k, l]) => `<button class="btn sm ${(G.set.gq || 'auto') === k ? 'gr' : 'gy'}" data-a="tGq" data-p="${k}">${l}</button>`).join('')}</div>
-    <div class="sec">Jour et nuit</div><div class="btns">${[['auto', 'clock', 'Heure réelle'], ['jour', 'sun', 'Jour'], ['nuit', 'moon', 'Nuit']].map(([k, i, l]) => `<button class="btn sm ${n === k ? 'gr' : 'gy'}" data-a="tNight" data-p="${k}">${ic(i)}${l}</button>`).join('')}</div>
+    <div class="sec">Jour et nuit</div><div class="btns">${[['ville', 'clock', 'Heure de la ville'], ['auto', 'clock', 'Heure réelle'], ['jour', 'sun', 'Jour'], ['nuit', 'moon', 'Nuit']].map(([k, i, l]) => `<button class="btn sm ${n === k ? 'gr' : 'gy'}" data-a="tNight" data-p="${k}">${ic(i)}${l}</button>`).join('')}</div>
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
@@ -5348,6 +5488,7 @@ function vib(ms) { if (NAT && NAT.vib) NAT.vib(ms); else if (navigator.vibrate) 
 
 /* ---------- modes (poser, routes) ---------- */
 function setModebar(msg, btns) {
+  if (FOL.c) stopFollow(); $('#feedB').classList.add('hide');
   $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); const il = $('#infoLeg'); if (il) il.remove(); $('#modeBtns').classList.remove('maps'); document.body.classList.remove('mapsOn');
   $('#mainbar').classList.add('hide'); $('#rcol').classList.add('hide'); $('#obj').classList.add('hide');
   $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
@@ -6051,7 +6192,7 @@ function distView() {
   let s = '<p class="note">Chaque bloc de ta ville est un quartier. Donne-leur un nom ! Dézoome sur la carte pour voir les noms.</p>';
   L.forEach(d => {
     const st = '★'.repeat(1 + Math.round(d.lv)) + '☆'.repeat(Math.max(0, 3 - Math.round(d.lv)));
-    s += `<div class="row dist"><div class="tx"><span class="dn">${esc(d.name)}</span><small>${d.kind || 'Quartier'}</small><div class="chips">${d.pop ? `<span class="chip">${ic('pop')}${fmt(d.pop)}</span>` : ''}${d.jobs ? `<span class="chip">${ic('fer')}${fmt(d.jobs)} emplois</span>` : ''}${d.hap >= 0 ? `<span class="chip">${ic(d.hap >= .6 ? 'happy' : 'sad')}${Math.round(d.hap * 100)} %</span>` : ''}<span class="chip" title="Valeur du terrain">${ic('land')}${st}</span>${d.pol > 1.5 ? `<span class="chip">${ic('smog')}Pollué</span>` : ''}</div></div><div class="dbtn"><button class="btn gy sm" data-a="dGo" data-p="${d.i}" aria-label="Voir">${ic('eye')}</button><button class="btn gy sm" data-a="dRen" data-p="${d.i}" aria-label="Renommer">${ic('pen')}</button></div></div>`;
+    s += `<div class="row dist"><div class="tx"><span class="dn">${esc(d.name)}</span><small>${d.kind || 'Quartier'}</small><div class="chips">${d.pop ? `<span class="chip">${ic('pop')}${fmt(d.pop)}</span>` : ''}${d.jobs ? `<span class="chip">${ic('fer')}${fmt(d.jobs)} emplois</span>` : ''}${d.hap >= 0 ? `<span class="chip">${ic(d.hap >= .6 ? 'happy' : 'sad')}${Math.round(d.hap * 100)} %</span>` : ''}<span class="chip" title="Valeur du terrain">${ic('land')}${st}</span>${d.pol > 1.5 ? `<span class="chip">${ic('smog')}Pollué</span>` : ''}</div></div><div class="dbtn"><button class="btn gy" data-a="dGo" data-p="${d.i}" aria-label="Voir">${ic('eye')}</button><button class="btn gy" data-a="dRen" data-p="${d.i}" aria-label="Renommer">${ic('pen')}</button></div></div>`;
   });
   return s;
 }
@@ -6066,6 +6207,54 @@ Object.assign(ACT, {
   dGo(i) { i = +i; closeSheet(); const bx = i % NB, by = i / NB | 0; RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: bx * BS + BS / 2, ty: by * BS + BS / 2, tz: 1.15, t0: performance.now(), d: 900 }; },
   dRen(i) { modal(`<div class="burst">${ic('map')}</div><h2>Nom du quartier</h2><input class="txt" id="dName" maxlength="22" value="${esc(distName(+i))}"><div class="btns"><button class="btn gy" data-a="mClose">Annuler</button><button class="btn gr" data-a="dRenOk" data-p="${+i}">Renommer</button></div>`); setTimeout(() => { const e = $('#dName'); if (e) { e.focus(); e.select(); } }, 250); },
   dRenOk(i) { renameDist(+i, ($('#dName') || {}).value); closeModal(); toast('Nouveau nom : ' + distName(+i), 'map'); DCACHE.t = 0; renderSheet(); },
+});
+
+/* ---------- l'heure, la vitesse, le fil des habitants, suivre une voiture ---------- */
+const SPG = ['<svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>', '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>', '<svg viewBox="0 0 16 16"><path d="M1 3l7 5-7 5zM8 3l7 5-7 5z"/></svg>', '<svg viewBox="0 0 21 16"><path d="M0 3l7 5-7 5zM7 3l7 5-7 5zM14 3l7 5-7 5z"/></svg>'];
+const avCol = n => `hsl(${[...(n || '?')].reduce((a, ch) => a + ch.charCodeAt(0) * 7, 0) % 360} 62% 46%)`;
+function buildClock() {
+  $('#clockW').innerHTML = SPG.map((s, k) => `<button class="sp" data-a="spd" data-p="${k}" aria-label="${['Pause', 'Vitesse normale', 'Vitesse x2', 'Vitesse x3'][k]}">${s}</button>`).join('') + '<span class="ck" id="clkT"></span><button class="fd" data-a="feed" aria-label="Ce que disent les habitants">' + ic('chat') + '<b class="badge hide" id="feedN"></b></button>';
+  clkSig = ''; updClock();
+}
+let clkSig = '';
+function updClock() {
+  if (!$('#clkT')) return;
+  const h = clkH(), night = h >= 20 || h < 6.5, sig = SIM.k + '|' + clkHM() + '|' + FEED.unread;
+  if (sig === clkSig) return; clkSig = sig;
+  document.querySelectorAll('#clockW .sp').forEach((b, k) => b.classList.toggle('on', k === SIM.k));
+  $('#clockW').classList.toggle('paused', !SIM.k);
+  $('#clkT').innerHTML = ic(night ? 'moon' : 'sun') + `<span>${SIM.k ? 'J' + clkDay() + ' · ' + clkHM() : 'Pause'}</span>`;
+  const n = $('#feedN'); n.textContent = FEED.unread > 9 ? '9+' : FEED.unread; n.classList.toggle('hide', !FEED.unread);
+  if (FOL.c) folPanel(FOL.c);
+}
+on('feed', m => {
+  updClock();
+  if (RD.mode.k !== 'view' || UI.cur || W.visit || document.body.classList.contains('radOn')) return;
+  const e = $('#feedB');
+  e.innerHTML = `<span class="av" style="background:${avCol(m.n)}">${esc(m.n[0])}</span><span class="tx"><b>${esc(m.n)}</b>${esc(m.x)}</span>`;
+  e.classList.remove('hide', 'in'); void e.offsetWidth; e.classList.add('in');
+  clearTimeout(UI.feedT); UI.feedT = setTimeout(() => e.classList.add('hide'), 7000);
+});
+VIEWS.feed = () => {
+  FEED.unread = 0; setTimeout(updClock, 0);
+  const L = (G.feed || []).slice().reverse();
+  let s = `<button class="btn bl wide" data-a="folRand">${ic('car')}Suivre un habitant au hasard</button><p class="note">Tu peux aussi toucher n'importe quelle voiture dans la ville pour la suivre.</p>`;
+  s += L.length ? L.map(m => `<div class="msg"><span class="av" style="background:${avCol(m.n)}">${esc(m.n[0])}</span><div class="tx"><b>${esc(m.n)}</b><small>Jour ${m.d} · ${m.h}</small><p>${esc(m.x)}</p></div></div>`).join('') : '<p class="note">Personne n\'a encore rien dit. Attends un peu…</p>';
+  return { t: `Ce que disent les habitants<small>${esc(G.name)}</small>`, b: s, tall: 1 };
+};
+let folSig = '';
+function folPanel(c, done) {
+  const s = carStory(c), sig = s.n + s.why + s.to + (done ? 1 : 0); if (sig === folSig) return; folSig = sig;
+  $('#fol').innerHTML = `<span class="av" style="background:${avCol(c.nm)}">${ic('car')}</span><div class="tx"><b>${esc(s.n)}</b><span>${done ? 'Est arrivé à destination !' : esc(s.why)}</span>${s.to ? `<small>${esc(s.to)}</small>` : ''}</div><button class="fb" data-a="folRand" aria-label="Suivre une autre voiture">${ic('car')}<span>Autre</span></button><button class="fb x" data-a="folStop" aria-label="Arrêter de suivre">✕</button>`;
+  $('#fol').classList.remove('hide');
+}
+on('follow', c => { if (UI.cur) closeSheet(); clearTimeout(UI.folT); startFollow(c); folSig = ''; folPanel(c); sfx('pop'); });
+on('followEnd', c => { clearTimeout(UI.folT); if (c) { folSig = ''; folPanel(c, 1); UI.folT = setTimeout(() => { if (!FOL.c) $('#fol').classList.add('hide'); }, 5000); } else $('#fol').classList.add('hide'); });
+Object.assign(ACT, {
+  spd(k) { SIM.k = +k; clkSig = ''; updClock(); if (!SIM.k) toast('Pause : la ville s\'arrête. Les usines continuent.', 'clock'); },
+  feed() { openSheet('feed'); },
+  folRand() { const c = randomCar(); if (!c) { toast('Aucune voiture en ville pour l\'instant.', 'car'); return; } emit('follow', c); },
+  folStop() { stopFollow(); },
 });
 
 'use strict';

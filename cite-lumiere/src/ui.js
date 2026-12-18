@@ -83,7 +83,7 @@ function updHUD() {
   $('#hapP').innerHTML = ic(CITY.happy >= .6 ? 'happy' : 'sad') + Math.round(CITY.happy * 100) + ' %';
   let u = '';
   [['elec', 'elec'], ['eau', 'eau'], ['dech', 'dech']].forEach(([k, icn]) => { const x = CITY.util[k]; if (x && x.on) u += `<span class="pill${x.d > x.s ? ' bad' : ''}">${ic(icn)}${Math.ceil(x.d - .01)}/${Math.round(x.s)}</span>`; });
-  $('#util').innerHTML = u;
+  $('#util').innerHTML = u; updClock();
   // objectif
   const o = curObj(), ob = $('#obj');
   if (!o || W.visit || RD.mode.k !== 'view') ob.classList.add('hide');
@@ -107,7 +107,7 @@ function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.
 function buildBars() {
   $('#bGift').innerHTML = ic('gift'); $('#bEvt').innerHTML = ic('trophy'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe') + '<span>Villes</span>'; $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
   $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
-  $('#bMap').innerHTML = ic('map') + '<span>Cartes</span>'; $('#bBud').innerHTML = ic('budget') + '<span>Budget</span>';
+  buildClock(); $('#bMap').innerHTML = ic('map') + '<span>Cartes</span>'; $('#bBud').innerHTML = ic('budget') + '<span>Budget</span>';
   $('#bZone').innerHTML = ic('zone') + '<span>Zones</span><b class="rci"><i style="--zc:#22c55e"></i><i style="--zc:#3b82f6"></i><i style="--zc:#eab308"></i></b>';
   $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
@@ -499,7 +499,7 @@ const VIEWS = {
     <div class="sec">Son</div><div class="btns"><button class="btn ${G.set.snd ? 'gr' : 'gy'}" data-a="tSnd">${ic('sound')}Bruitages ${G.set.snd ? 'oui' : 'non'}</button><button class="btn ${G.set.mus ? 'gr' : 'gy'}" data-a="tMus">${ic('music')}Musique ${G.set.mus ? 'oui' : 'non'}</button></div>
     <div class="sec">Noms des bâtiments</div><div class="btns"><button class="btn ${G.set.lbl !== 0 ? 'gr' : 'gy'}" data-a="lbl">${ic('eye')}${G.set.lbl !== 0 ? 'Affichés' : 'Cachés'}</button></div>
     <div class="sec">Qualité de l'image</div><div class="btns">${[['auto', 'Auto'], ['haute', 'Haute'], ['moyenne', 'Moyenne'], ['basse', 'Basse']].map(([k, l]) => `<button class="btn sm ${(G.set.gq || 'auto') === k ? 'gr' : 'gy'}" data-a="tGq" data-p="${k}">${l}</button>`).join('')}</div>
-    <div class="sec">Jour et nuit</div><div class="btns">${[['auto', 'clock', 'Heure réelle'], ['jour', 'sun', 'Jour'], ['nuit', 'moon', 'Nuit']].map(([k, i, l]) => `<button class="btn sm ${n === k ? 'gr' : 'gy'}" data-a="tNight" data-p="${k}">${ic(i)}${l}</button>`).join('')}</div>
+    <div class="sec">Jour et nuit</div><div class="btns">${[['ville', 'clock', 'Heure de la ville'], ['auto', 'clock', 'Heure réelle'], ['jour', 'sun', 'Jour'], ['nuit', 'moon', 'Nuit']].map(([k, i, l]) => `<button class="btn sm ${n === k ? 'gr' : 'gy'}" data-a="tNight" data-p="${k}">${ic(i)}${l}</button>`).join('')}</div>
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
@@ -605,6 +605,7 @@ function vib(ms) { if (NAT && NAT.vib) NAT.vib(ms); else if (navigator.vibrate) 
 
 /* ---------- modes (poser, routes) ---------- */
 function setModebar(msg, btns) {
+  if (FOL.c) stopFollow(); $('#feedB').classList.add('hide');
   $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); const il = $('#infoLeg'); if (il) il.remove(); $('#modeBtns').classList.remove('maps'); document.body.classList.remove('mapsOn');
   $('#mainbar').classList.add('hide'); $('#rcol').classList.add('hide'); $('#obj').classList.add('hide');
   $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
@@ -1308,7 +1309,7 @@ function distView() {
   let s = '<p class="note">Chaque bloc de ta ville est un quartier. Donne-leur un nom ! Dézoome sur la carte pour voir les noms.</p>';
   L.forEach(d => {
     const st = '★'.repeat(1 + Math.round(d.lv)) + '☆'.repeat(Math.max(0, 3 - Math.round(d.lv)));
-    s += `<div class="row dist"><div class="tx"><span class="dn">${esc(d.name)}</span><small>${d.kind || 'Quartier'}</small><div class="chips">${d.pop ? `<span class="chip">${ic('pop')}${fmt(d.pop)}</span>` : ''}${d.jobs ? `<span class="chip">${ic('fer')}${fmt(d.jobs)} emplois</span>` : ''}${d.hap >= 0 ? `<span class="chip">${ic(d.hap >= .6 ? 'happy' : 'sad')}${Math.round(d.hap * 100)} %</span>` : ''}<span class="chip" title="Valeur du terrain">${ic('land')}${st}</span>${d.pol > 1.5 ? `<span class="chip">${ic('smog')}Pollué</span>` : ''}</div></div><div class="dbtn"><button class="btn gy sm" data-a="dGo" data-p="${d.i}" aria-label="Voir">${ic('eye')}</button><button class="btn gy sm" data-a="dRen" data-p="${d.i}" aria-label="Renommer">${ic('pen')}</button></div></div>`;
+    s += `<div class="row dist"><div class="tx"><span class="dn">${esc(d.name)}</span><small>${d.kind || 'Quartier'}</small><div class="chips">${d.pop ? `<span class="chip">${ic('pop')}${fmt(d.pop)}</span>` : ''}${d.jobs ? `<span class="chip">${ic('fer')}${fmt(d.jobs)} emplois</span>` : ''}${d.hap >= 0 ? `<span class="chip">${ic(d.hap >= .6 ? 'happy' : 'sad')}${Math.round(d.hap * 100)} %</span>` : ''}<span class="chip" title="Valeur du terrain">${ic('land')}${st}</span>${d.pol > 1.5 ? `<span class="chip">${ic('smog')}Pollué</span>` : ''}</div></div><div class="dbtn"><button class="btn gy" data-a="dGo" data-p="${d.i}" aria-label="Voir">${ic('eye')}</button><button class="btn gy" data-a="dRen" data-p="${d.i}" aria-label="Renommer">${ic('pen')}</button></div></div>`;
   });
   return s;
 }
@@ -1323,4 +1324,52 @@ Object.assign(ACT, {
   dGo(i) { i = +i; closeSheet(); const bx = i % NB, by = i / NB | 0; RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: bx * BS + BS / 2, ty: by * BS + BS / 2, tz: 1.15, t0: performance.now(), d: 900 }; },
   dRen(i) { modal(`<div class="burst">${ic('map')}</div><h2>Nom du quartier</h2><input class="txt" id="dName" maxlength="22" value="${esc(distName(+i))}"><div class="btns"><button class="btn gy" data-a="mClose">Annuler</button><button class="btn gr" data-a="dRenOk" data-p="${+i}">Renommer</button></div>`); setTimeout(() => { const e = $('#dName'); if (e) { e.focus(); e.select(); } }, 250); },
   dRenOk(i) { renameDist(+i, ($('#dName') || {}).value); closeModal(); toast('Nouveau nom : ' + distName(+i), 'map'); DCACHE.t = 0; renderSheet(); },
+});
+
+/* ---------- l'heure, la vitesse, le fil des habitants, suivre une voiture ---------- */
+const SPG = ['<svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>', '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>', '<svg viewBox="0 0 16 16"><path d="M1 3l7 5-7 5zM8 3l7 5-7 5z"/></svg>', '<svg viewBox="0 0 21 16"><path d="M0 3l7 5-7 5zM7 3l7 5-7 5zM14 3l7 5-7 5z"/></svg>'];
+const avCol = n => `hsl(${[...(n || '?')].reduce((a, ch) => a + ch.charCodeAt(0) * 7, 0) % 360} 62% 46%)`;
+function buildClock() {
+  $('#clockW').innerHTML = SPG.map((s, k) => `<button class="sp" data-a="spd" data-p="${k}" aria-label="${['Pause', 'Vitesse normale', 'Vitesse x2', 'Vitesse x3'][k]}">${s}</button>`).join('') + '<span class="ck" id="clkT"></span><button class="fd" data-a="feed" aria-label="Ce que disent les habitants">' + ic('chat') + '<b class="badge hide" id="feedN"></b></button>';
+  clkSig = ''; updClock();
+}
+let clkSig = '';
+function updClock() {
+  if (!$('#clkT')) return;
+  const h = clkH(), night = h >= 20 || h < 6.5, sig = SIM.k + '|' + clkHM() + '|' + FEED.unread;
+  if (sig === clkSig) return; clkSig = sig;
+  document.querySelectorAll('#clockW .sp').forEach((b, k) => b.classList.toggle('on', k === SIM.k));
+  $('#clockW').classList.toggle('paused', !SIM.k);
+  $('#clkT').innerHTML = ic(night ? 'moon' : 'sun') + `<span>${SIM.k ? 'J' + clkDay() + ' · ' + clkHM() : 'Pause'}</span>`;
+  const n = $('#feedN'); n.textContent = FEED.unread > 9 ? '9+' : FEED.unread; n.classList.toggle('hide', !FEED.unread);
+  if (FOL.c) folPanel(FOL.c);
+}
+on('feed', m => {
+  updClock();
+  if (RD.mode.k !== 'view' || UI.cur || W.visit || document.body.classList.contains('radOn')) return;
+  const e = $('#feedB');
+  e.innerHTML = `<span class="av" style="background:${avCol(m.n)}">${esc(m.n[0])}</span><span class="tx"><b>${esc(m.n)}</b>${esc(m.x)}</span>`;
+  e.classList.remove('hide', 'in'); void e.offsetWidth; e.classList.add('in');
+  clearTimeout(UI.feedT); UI.feedT = setTimeout(() => e.classList.add('hide'), 7000);
+});
+VIEWS.feed = () => {
+  FEED.unread = 0; setTimeout(updClock, 0);
+  const L = (G.feed || []).slice().reverse();
+  let s = `<button class="btn bl wide" data-a="folRand">${ic('car')}Suivre un habitant au hasard</button><p class="note">Tu peux aussi toucher n'importe quelle voiture dans la ville pour la suivre.</p>`;
+  s += L.length ? L.map(m => `<div class="msg"><span class="av" style="background:${avCol(m.n)}">${esc(m.n[0])}</span><div class="tx"><b>${esc(m.n)}</b><small>Jour ${m.d} · ${m.h}</small><p>${esc(m.x)}</p></div></div>`).join('') : '<p class="note">Personne n\'a encore rien dit. Attends un peu…</p>';
+  return { t: `Ce que disent les habitants<small>${esc(G.name)}</small>`, b: s, tall: 1 };
+};
+let folSig = '';
+function folPanel(c, done) {
+  const s = carStory(c), sig = s.n + s.why + s.to + (done ? 1 : 0); if (sig === folSig) return; folSig = sig;
+  $('#fol').innerHTML = `<span class="av" style="background:${avCol(c.nm)}">${ic('car')}</span><div class="tx"><b>${esc(s.n)}</b><span>${done ? 'Est arrivé à destination !' : esc(s.why)}</span>${s.to ? `<small>${esc(s.to)}</small>` : ''}</div><button class="fb" data-a="folRand" aria-label="Suivre une autre voiture">${ic('car')}<span>Autre</span></button><button class="fb x" data-a="folStop" aria-label="Arrêter de suivre">✕</button>`;
+  $('#fol').classList.remove('hide');
+}
+on('follow', c => { if (UI.cur) closeSheet(); clearTimeout(UI.folT); startFollow(c); folSig = ''; folPanel(c); sfx('pop'); });
+on('followEnd', c => { clearTimeout(UI.folT); if (c) { folSig = ''; folPanel(c, 1); UI.folT = setTimeout(() => { if (!FOL.c) $('#fol').classList.add('hide'); }, 5000); } else $('#fol').classList.add('hide'); });
+Object.assign(ACT, {
+  spd(k) { SIM.k = +k; clkSig = ''; updClock(); if (!SIM.k) toast('Pause : la ville s\'arrête. Les usines continuent.', 'clock'); },
+  feed() { openSheet('feed'); },
+  folRand() { const c = randomCar(); if (!c) { toast('Aucune voiture en ville pour l\'instant.', 'car'); return; } emit('follow', c); },
+  folStop() { stopFollow(); },
 });
