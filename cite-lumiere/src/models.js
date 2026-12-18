@@ -34,11 +34,11 @@ function treeGeo(kind, trunk) {
   let y0, y1;
   if (kind === 'pin') { y0 = .14; y1 = .78; parts.push(xform(new THREE.ConeGeometry(.21, .34, 9), 0, .29, 0), xform(new THREE.ConeGeometry(.16, .3, 9), 0, .47, 0), xform(new THREE.ConeGeometry(.1, .25, 9), 0, .64, 0)); }
   else { y0 = .2; y1 = .6; parts.push(blob(.19, 0, .4, 0, 1), blob(.14, .1, .32, .07, 2), blob(.13, -.09, .34, -.05, 3), blob(.12, .02, .3, -.11, 4), blob(.11, -.03, .52, .03, 5)); }
-  for (const g of parts) { const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const t = clamp((p.getY(i) - y0) / (y1 - y0), 0, 1), v = .5 + .58 * t * t * (3 - 2 * t); c[i * 3] = v * .96; c[i * 3 + 1] = v; c[i * 3 + 2] = v * .9; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
+  for (const g of parts) { const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const t = clamp((p.getY(i) - y0) / (y1 - y0), 0, 1), v = .52 + .42 * t * t * (3 - 2 * t); c[i * 3] = v * .95; c[i * 3 + 1] = v; c[i * 3 + 2] = v * .86; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
   if (trunk) { const tg = xform(new THREE.CylinderGeometry(.022, .034, kind === 'pin' ? .2 : .3, 6, 1, true), 0, kind === 'pin' ? .1 : .15, 0), p = tg.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < c.length; i += 3) { c[i] = .62; c[i + 1] = .42; c[i + 2] = .3; } tg.setAttribute('color', new THREE.BufferAttribute(c, 3)); parts.push(tg); }
   return mergeGeos(parts);
 }
-const treeCol = (h, pin, out) => out.setHSL(pin ? .3 + h * .06 : .19 + h * .09, pin ? .28 + h * .12 : .34 + h * .2, pin ? .15 + h * .05 : .22 + h * .08);
+const treeCol = (h, pin, out) => out.setHSL(pin ? .3 + h * .06 : .2 + h * .08, pin ? .3 + h * .12 : .42 + h * .2, pin ? .14 + h * .05 : .19 + h * .07);
 /* ---- assemblage : on fusionne toutes les pièces d'un même matériau ---- */
 function mergeGeos(list) {
   let n = 0; for (const g of list) n += g.attributes.position.count;
@@ -179,6 +179,8 @@ function mRes(m, o) {
     } else {
       B(m, -.15, .02, -.2, 1.15, 2 * FH + .04, .85, wall, M.conc(), ou);
       Gable(m, -.15, 2 * FH + .06, -.2, 1.15, .85, .34, roof, wall);
+      B(m, .2, 2 * FH + .14, -.42, .09, .34, .09, lam('#8a5040'), lam('#4a3a32')); // cheminée
+      B(m, -.4, 2 * FH + .04, .06, .17, .19, .15, wall, null, ou); Pyr(m, -.4, 2 * FH + .23, .06, .22, .2, .09, roof); // lucarne
       B(m, .62, .02, -.05, .42, .3, .55, wall, roofMat('gravier'), ou); B(m, .62, .02, .23, .32, .2, .01, lam('#e8e8e8'));
       B(m, -.3, .02, .27, .5, .03, .14, M.wood()); // terrasse
       B(m, .62, .03, .6, .34, .01, .7, patMat('pave')); parked(m, .62, .6, Math.PI / 2, pick2r(r, COLS.voiture));
@@ -193,7 +195,10 @@ function mRes(m, o) {
     for (let i = 0; i < 3; i++) {
       const x = -.58 + i * .58, col = COLS.maison[(v + i * 3) % COLS.maison.length], wall = facMat(i === 1 ? 'brique2' : 'enduit', i === 1 ? null : col);
       B(m, x, .02, -.15, .56, 3 * FH, .9, wall, M.conc(), ou + i * .25);
-      Gable(m, x, 3 * FH + .02, -.15, .56, .9, .28, roofMat(i === 1 ? 'ardoise' : 'tuiles'), wall, 0, .02);
+      const rf = roofMat(i === 1 ? 'ardoise' : 'tuiles');
+      Gable(m, x, 3 * FH + .02, -.15, .56, .9, .28, rf, wall, 0, .02);
+      B(m, x + .17, 3 * FH + .1, -.38, .07, .26, .07, lam(i === 1 ? '#7a4a3a' : '#9a5a44'), lam('#3a3230')); // cheminée
+      if ((v + i) % 3) { B(m, x - .05, 3 * FH + .01, .09, .16, .17, .13, wall, null, ou + .5); Pyr(m, x - .05, 3 * FH + .18, .09, .2, .17, .08, rf); } // lucarne
       B(m, x, .02, .31, .13, .2, .02, M.wood()); flowers(m, x + .15, .45, .18, .08, r);
     }
     tree3(m, .8, .75, 1); tree3(m, -.85, .78, .9, 'clair'); return;
@@ -204,7 +209,8 @@ function mRes(m, o) {
     const wall = facMat(pal(['brique', 'brique2', 'enduit']), null), h = fl * FH;
     B(m, 0, .02, -.15, 1.55, h, 1.1, wall, roofMat('gravier'), ou); parapet(m, 1.55, 1.1, h + .02, M.conc());
     for (let f = 1; f < fl; f++) for (const x of [-.45, 0, .45]) { B(m, x, .02 + f * FH - .02, .43, .32, .025, .12, M.conc()); B(m, x, .02 + f * FH, .485, .32, .08, .01, phong('#9cc3dc', { opacity: .5, transparent: true })); }
-    ac(m, .2, h + .02, -.2, r); tree3(m, -.75, .72, 1); tree3(m, .7, .75, .9, 'clair'); bench(m, 0, .78); return;
+    ac(m, .2, h + .02, -.2, r); B(m, -.45, h + .02, -.4, .32, .2, .26, M.conc(), roofMat('gravier')); Cyl(m, -.55, h + .22, -.45, .008, .008, .35, M.metal(), 4);
+    tree3(m, -.75, .72, 1); tree3(m, .7, .75, .9, 'clair'); bench(m, 0, .78); return;
   }
   if (lvl === 5) { // immeuble en pierre à la française, toit en zinc
     lot(m, 2, 2, 'pave');

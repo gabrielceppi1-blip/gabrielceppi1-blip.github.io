@@ -78,11 +78,11 @@ function forestAmt(x, z) {
   const s = x - shoreX(z);
   return sstep(.43, .56, fbm(x * .03, z * .03, 31)) * sstep(-7, -13, s);
 }
-const WCOL = { grass: new THREE.Color('#587436'), dry: new THREE.Color('#7b7c42'), forest: new THREE.Color('#3e5826'), dirt: new THREE.Color('#8a6a42'), alp: new THREE.Color('#6d8a4a'), rock: new THREE.Color('#8b857a'), snow: new THREE.Color('#f2f6fb'), sand: new THREE.Color('#ead7a2'), wet: new THREE.Color('#c4ac78'), deep: new THREE.Color('#5d7a6e') };
-function worldCol(x, z, h, ny, out) {
+const WCOL = { grass: new THREE.Color('#587436'), dry: new THREE.Color('#737a40'), forest: new THREE.Color('#3e5826'), dirt: new THREE.Color('#8a6a42'), alp: new THREE.Color('#6d8a4a'), rock: new THREE.Color('#8b857a'), snow: new THREE.Color('#f2f6fb'), sand: new THREE.Color('#ead7a2'), wet: new THREE.Color('#c4ac78'), deep: new THREE.Color('#5d7a6e') };
+function worldCol(x, z, h, ny, out, nf) { // nf : sol de ville (pas d'ombre de forêt)
   const s = x - shoreX(z), fn = fbm(x * .03, z * .03, 21);
-  out.copy(WCOL.grass).lerp(WCOL.dry, sstep(.52, .75, fn) * .6).lerp(WCOL.forest, sstep(.4, .2, fn) * .3);
-  const fa = forestAmt(x, z); out.lerp(WCOL.forest, fa * .7 * sstep(.5, 3, boxD(x, z))); out.lerp(WCOL.dirt, dirtAmt(x, z) * (1 - fa) * .6);
+  out.copy(WCOL.grass).lerp(WCOL.dry, sstep(.52, .75, fn) * .5).lerp(WCOL.forest, sstep(.4, .2, fn) * .3);
+  const fa = nf ? 0 : forestAmt(x, z); out.lerp(WCOL.forest, fa * .7); out.lerp(WCOL.dirt, dirtAmt(x, z) * (1 - fa) * .6);
   if (h > 6) out.lerp(WCOL.alp, sstep(6, 30, h) * .7);
   out.lerp(WCOL.rock, Math.max(sstep(.86, .62, ny) * sstep(1, 4, h), sstep(30, 48, h)));
   out.lerp(WCOL.snow, sstep(50, 60, h + fn * 14) * (ny > .5 ? 1 : .35));
@@ -101,7 +101,20 @@ function detailTex() {
     for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rr); gr.addColorStop(0, dark ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x + dx - rr, y + dy - rr, rr * 2, rr * 2); }
   }
   speckle(g, S, S, .2, 3500, 2, 13);
-  return ctex(c, true, true);
+  WD.detC = c; return ctex(c, true, true);
+}
+/* même texture pour le sol de la ville : multiplicateur préparé (pas de couture avec la campagne) */
+function detailMul() {
+  if (WD.detM) return WD.detM;
+  const S = 256, src = WD.detC.getContext('2d').getImageData(0, 0, S, S).data, c = mkCanvas(S, S), g = c.getContext('2d'), im = g.createImageData(S, S), D = im.data;
+  for (let i = 0; i < S * S * 4; i += 4) { const v = Math.round(255 * Math.pow(Math.min(1, src[i] / 255 / (.816 * 1.25)), 1 / 2.2)); D[i] = D[i + 1] = D[i + 2] = v; D[i + 3] = 255; }
+  g.putImageData(im, 0, 0); return (WD.detM = c);
+}
+const _cg = new THREE.Color();
+function groundBase(bx, by, own) { // couleurs de la campagne aux coins des quarts de case, éclaircies de 25 % (compensées par le multiplicateur)
+  const n = 33, c = mkCanvas(n, n), g = c.getContext('2d'), im = g.createImageData(n, n), D = im.data, s = v => Math.round(255 * Math.min(1, v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = bx * BS + i * BS / (n - 1), z = by * BS + j * BS / (n - 1), k = (j * n + i) * 4; worldCol(x, z, 0, 1, _cg, own); D[k] = s(_cg.r * 1.25); D[k + 1] = s(_cg.g * 1.25); D[k + 2] = s(_cg.b * 1.25); D[k + 3] = 255; }
+  g.putImageData(im, 0, 0); return c;
 }
 /* ---------- le terrain ---------- */
 (function terrain() {
@@ -160,7 +173,7 @@ const ROCK_G = (() => { const g = new THREE.IcosahedronGeometry(.3, 0); g.transl
 const ROCK_M = new THREE.MeshLambertMaterial({ color: '#fff', flatShading: true });
 function rockAt(m, i, x, y, z, s, h) {
   _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(h * .4, h * 9, h * .3)), _s3.set(s * (1 + h * .8), s * (.55 + h * .5), s * (1 + (1 - h) * .5)));
-  m.setMatrixAt(i, _m4); m.setColorAt(i, _c0.setHSL(.08 + h * .05, .05 + h * .05, .27 + h * .12));
+  m.setMatrixAt(i, _m4); m.setColorAt(i, _c0.setHSL(.08 + h * .05, .05 + h * .05, .2 + h * .09));
 }
 TREES.rock = new THREE.InstancedMesh(ROCK_G, ROCK_M, 300); TREES.rock.setColorAt(0, _c0.set('#fff')); TREES.rock.count = 0; TREES.rock.castShadow = TREES.rock.receiveShadow = true; scene.add(TREES.rock);
 (function rocks() {

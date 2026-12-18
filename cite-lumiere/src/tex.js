@@ -238,20 +238,16 @@ function drawGroundBlock(c, bx, by) {
   const g = c.getContext('2d'), k = by * NB + bx, own = W.visit ? !!W.blocks[k] : !!W.blocks[k], S = c.width, P = S / BS;
   g.setTransform(1, 0, 0, 1, 0, 0);
   if (!g.grassPat) { g.grassPat = g.createPattern(patCanvas('grass'), 'repeat'); g.forestPat = g.createPattern(patCanvas('forest'), 'repeat'); g.asphPat = g.createPattern(patCanvas('asph'), 'repeat'); g.walkPat = g.createPattern(patCanvas('walk'), 'repeat'); }
-  // décale le motif pour qu'il soit continu d'un quartier à l'autre
-  g.save(); g.translate(-(bx * S) % 256, -(by * S) % 256); g.fillStyle = g.grassPat; g.fillRect(0, 0, S + 512, S + 512); g.restore();
+  // herbe : la même couleur et le même grain que la campagne autour (aucune couture)
+  g.imageSmoothingEnabled = true; g.drawImage(groundBase(bx, by, own), -S / 64, -S / 64, S * 33 / 32, S * 33 / 32);
+  if (!g.detPat) g.detPat = g.createPattern(detailMul(), 'repeat');
+  g.save(); g.globalCompositeOperation = 'multiply'; g.setTransform(7 * P / 256, 0, 0, -7 * P / 256, -P * bx * BS, -P * by * BS); g.fillStyle = g.detPat; g.fillRect(-1e5, -1e5, 2e5, 2e5); g.restore();
   if (own) {
     g.save(); g.scale(P / GPX, P / GPX);
     for (let y = by * BS; y < by * BS + BS; y++) for (let x = bx * BS; x < bx * BS + BS; x++) if (W.road[idx(x, y)]) drawRoadTile(g, (x - bx * BS) * GPX, (y - by * BS) * GPX, x, y);
     g.restore();
   } else {
-    // terrain à acheter : même herbe que la campagne, un peu plus sombre sous les bois
-    const q = P / 4;
-    for (let j = 0; j < BS * 4; j++) for (let i = 0; i < BS * 4; i++) {
-      const wx = bx * BS + (i + .5) / 4, wz = by * BS + (j + .5) / 4, fa = forestAmt(wx, wz), a = fa * .36, dt = dirtAmt(wx, wz) * (1 - fa);
-      if (a > .01) { g.fillStyle = `rgba(15,40,10,${a.toFixed(3)})`; g.fillRect(i * q, j * q, q, q); }
-      if (dt > .01) { g.fillStyle = `rgba(128,98,58,${(dt * .55).toFixed(3)})`; g.fillRect(i * q, j * q, q, q); }
-    }
+    // terrain à acheter : l'herbe vient déjà de la campagne (bois, chemins de terre)
     g.save(); g.scale(P / GPX, P / GPX);
     for (let y = by * BS; y < by * BS + BS; y++) for (let x = bx * BS; x < bx * BS + BS; x++) if (isHW(x, y)) drawRoadTile(g, (x - bx * BS) * GPX, (y - by * BS) * GPX, x, y);
     g.restore();
