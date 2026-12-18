@@ -40,6 +40,16 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 5.1
+
+- **Matières photo** : murs, toits, routes et herbe ont un vrai grain (textures libres CC0 de Poly Haven, mélangées à nos dessins).
+- **Immeubles moins cubiques** : immeubles en L, tours d'angle, attiques en retrait, rez-de-chaussée vitrés, corniches, tours de bureaux étagées.
+- **Ombres au pied des bâtiments** et lumière plus naturelle (moins délavée).
+- **Arbres plus naturels** (feuillages en grappes, verts moins criards).
+- **Menus sombres semi-transparents**, façon jeu de gestion, avec des icônes fines.
+- **Déplacer en restant appuyé** : appui long sur un bâtiment (mairie comprise) pour le déplacer du doigt. Les quartiers gardent leur nom.
+- **Écran plus propre** : étiquettes de carte discrètes, au plus 4 alertes de zone à l'écran.
+
 ## Nouveautés 5.0
 - Image plus réaliste : lumière douce, ombres, reflets sur l'eau, effet « maquette », réglage de qualité.
 - Bâtiments détaillés, rues vivantes (arbres, lampadaires, piétons), petites usines refaites.
