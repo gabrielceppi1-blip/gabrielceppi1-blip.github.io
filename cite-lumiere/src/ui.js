@@ -107,6 +107,7 @@ function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.
 function buildBars() {
   $('#bGift').innerHTML = ic('gift'); $('#bEvt').innerHTML = ic('trophy'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe') + '<span>Villes</span>'; $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
   $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
+  $('#bMap').innerHTML = ic('map') + '<span>Cartes</span>';
   $('#bZone').innerHTML = ic('zone') + '<span>Zones</span><b class="rci"><i style="--zc:#22c55e"></i><i style="--zc:#3b82f6"></i><i style="--zc:#eab308"></i></b>';
   $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
@@ -595,11 +596,11 @@ function vib(ms) { if (NAT && NAT.vib) NAT.vib(ms); else if (navigator.vibrate) 
 
 /* ---------- modes (poser, routes) ---------- */
 function setModebar(msg, btns) {
-  $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove();
+  $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); const il = $('#infoLeg'); if (il) il.remove(); $('#modeBtns').classList.remove('maps'); document.body.classList.remove('mapsOn');
   $('#mainbar').classList.add('hide'); $('#rcol').classList.add('hide'); $('#obj').classList.add('hide');
   $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
 }
-function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
+function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); const il = $('#infoLeg'); if (il) il.remove(); $('#modeBtns').classList.remove('maps'); document.body.classList.remove('mapsOn'); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
 function startPlace(t, moving) {
   closeSheet();
   const d = BT[t], [cx, cy] = center();
@@ -687,6 +688,34 @@ function updZDem() {
   e.innerHTML = h + `<p>${esc(zoneTip())}</p>`;
 }
 on('zones', () => { updZDem(); afterChange(); });
+
+/* ---------- cartes d'info ---------- */
+const MAPS = [
+  ['traf', 'Circulation', 'speed', 'linear-gradient(90deg,#22c55e,#facc15,#ef4444,#7f1d1d)', 'Fluide', 'Bouchons'],
+  ['pol', 'Pollution', 'smog', 'linear-gradient(90deg,rgba(250,204,21,.35),#d97706,#78350f)', 'Un peu', 'Beaucoup'],
+  ['val', 'Terrain', 'land', 'linear-gradient(90deg,#dc2626,#f59e0b,#facc15,#22c55e)', 'Pas cher', 'Très cher'],
+  ['hap', 'Bonheur', 'happy', 'linear-gradient(90deg,#dc2626,#f59e0b,#facc15,#22c55e)', 'Malheureux', 'Heureux'],
+  ['svc', 'Services', 'feu', 'linear-gradient(90deg,#dc2626,#f59e0b,#facc15,#22c55e)', 'Pas protégé', 'Tout est là'],
+  ['net', 'Réseaux', 'elec', 'linear-gradient(90deg,#ef4444 0 50%,#22c55e 50% 100%)', 'Coupé', 'Branché']
+];
+function startMaps(k) { closeSheet(); RD.mode = { k: 'info', m: k || UI.mapLast || 'traf' }; mapBar(); }
+function mapBar() {
+  const m = RD.mode, M2 = MAPS.find(x => x[0] === m.m);
+  setModebar('Touche une case pour voir sa valeur. Deux doigts pour bouger la carte.', MAPS.map(([k, n, icn]) => `<button class="bb${m.m === k ? ' on' : ''}" data-a="mSet" data-p="${k}">${ic(icn)}<span>${n}</span></button>`).join('') + `<button class="bb gr" data-a="mDone">${ic('check')}<span>Terminé</span></button>`);
+  $('#modeBtns').classList.add('maps'); document.body.classList.add('mapsOn');
+  $('#modebar').insertAdjacentHTML('beforeend', `<div id="infoLeg"><h4>${ic(M2[2])} ${M2[1]}</h4><div class="gb" style="background:${M2[3]}"></div><div class="gl"><span>${M2[4]}</span><span>${M2[5]}</span></div><p id="infoTip">${esc(INFO.k === m.m ? INFO.tip : '…')}</p></div>`);
+  INFO.t = 0;
+}
+on('infoTip', t => { const e = $('#infoTip'); if (e && e.textContent !== t) e.textContent = t; });
+on('infoTap', ({ x, y }) => {
+  const k = RD.mode.m, v = infoAt(x, y);
+  if (v < 0) { toast(k === 'traf' || k === 'net' && !W.occ[idx(x, y)] ? 'Pas de route ici.' : k === 'hap' ? 'Personne n\'habite ici.' : 'Rien à mesurer ici.', 'info'); return; }
+  const w = k === 'traf' ? (v > 1.2 ? 'Bouchons !' : v > .5 ? 'Circulation chargée' : 'Circulation fluide') :
+    k === 'pol' ? (v > 4 ? 'Pollution très forte' : v > 1.5 ? 'Pollution forte' : v > .3 ? 'Un peu de pollution' : 'Air pur') :
+    k === 'val' ? 'Valeur du terrain : ' + Math.round(v * 100) + ' %' : k === 'hap' ? 'Bonheur : ' + Math.round(v * 100) + ' %' :
+    k === 'svc' ? (v >= 1 ? 'Protégé par tous les services' : v > 0 ? 'Protégé en partie' : 'Aucun service ici') : v ? 'Tout est branché' : 'Pas branché !';
+  toast(w, MAPS.find(m => m[0] === k)[2]);
+});
 
 /* ---------- toucher la ville ---------- */
 function openFor(b) {
@@ -789,7 +818,7 @@ const ACT = {
     else { toast(canPlace(m.t, m.x, m.y) ? 'Pas assez de pièces.' : 'Impossible ici : la place doit être libre et à toi.'); sfx('err'); }
   },
   roads() { startRoads(); },
-  zones() { startZones(); }, zSet(z) { RD.mode.z = +z; if (+z) UI.zLast = +z; zoneBar(); }, zBrush() { Z.brush = Z.brush === 3 ? 1 : 3; zoneBar(); }, zDone() { endPaint(); endMode(); afterChange(); },
+  zones() { startZones(); }, maps() { startMaps(); }, mSet(k) { RD.mode.m = k; UI.mapLast = k; mapBar(); }, mDone() { endMode(); afterChange(); }, zSet(z) { RD.mode.z = +z; if (+z) UI.zLast = +z; zoneBar(); }, zBrush() { Z.brush = Z.brush === 3 ? 1 : 3; zoneBar(); }, zDone() { endPaint(); endMode(); afterChange(); },
   zRaze() { const b = P(); if (b && BT[b.t].z) { zoneRemove(b); recalc(); save(); closeSheet(); afterChange(); } }, rPaint() { RD.mode.erase = false; roadBar(); }, rErase() { RD.mode.erase = true; roadBar(); }, rDone() { endPaint(); endMode(); afterChange(); },
   storage() { openSheet('storage'); }, stTab(k) { UI.stTab = k; renderSheet(true); },
   stUp() { if (upgradeStorage()) { sfx('level'); toast('Entrepôt agrandi : ' + storageCap() + ' places !', 'box'); afterChange(); } },

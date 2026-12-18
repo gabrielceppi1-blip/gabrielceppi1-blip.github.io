@@ -340,7 +340,7 @@ function recalc() {
       s.pop = Math.round(p); pop += s.pop;
       let sv = 0, ns = 0;
       for (const k in SVC_NEED) { const t = { feu: 'pompiers', pol: 'police', san: 'clinique' }[k]; if (BT[t].l <= G.lvl) { ns++; if (s.cov[k]) sv++; } }
-      let h = ns ? .4 + .6 * sv / ns : 1; if (!ok) h *= .5; h = Math.min(1, h + .05 * s.tier);
+      let h = ns ? .4 + .6 * sv / ns : 1; if (!ok) h *= .5; h = Math.min(1, h + .05 * s.tier); s.hap = h;
       hap += h; nh++; maxL = Math.max(maxL, b.lvl);
     } else s.pop = 0;
   });

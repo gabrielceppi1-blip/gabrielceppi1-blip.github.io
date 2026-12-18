@@ -836,6 +836,81 @@ function syncZoneOv() {
   ZOV.m = new THREE.Mesh(g, zoneOvMat()); ZOV.m.position.y = .04; ZOV.m.renderOrder = 3; scene.add(ZOV.m);
 }
 
+/* ---------- cartes d'info : circulation, pollution, valeur du terrain, bonheur, services, réseaux ---------- */
+const INFO = { m: null, tex: null, data: new Uint8Array(N * N * 4), t: 0, k: '', heat: new Float32Array(N * N), v: new Float32Array(N * N), tip: '' };
+function infoMesh() {
+  if (INFO.m) return INFO.m;
+  INFO.tex = new THREE.DataTexture(INFO.data, N, N, THREE.RGBAFormat); INFO.tex.encoding = THREE.sRGBEncoding; INFO.tex.magFilter = THREE.LinearFilter; INFO.tex.minFilter = THREE.LinearFilter;
+  INFO.m = new THREE.Mesh(new THREE.PlaneGeometry(N, N).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: INFO.tex, transparent: true, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+  INFO.m.position.set(N / 2, .07, N / 2); INFO.m.renderOrder = 51; INFO.m.visible = false; scene.add(INFO.m); return INFO.m;
+}
+const lerp3 = (st, v) => { v = clamp(v, 0, 1) * (st.length - 1); const i = Math.min(st.length - 2, Math.floor(v)), f = v - i, a = st[i], b = st[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; };
+const GR_BAD = [[220, 38, 38], [245, 158, 11], [250, 204, 21], [34, 197, 94]]; // rouge -> vert
+const GR_POL = [[250, 204, 21], [217, 119, 6], [120, 53, 15]];
+const GR_TRAF = [[34, 197, 94], [250, 204, 21], [239, 68, 68], [127, 29, 29]];
+function infoCompute(k) {
+  const D = INFO.data, V = INFO.v; D.fill(0); V.fill(-1);
+  const set = (i, c, a) => { const x = i % N, y = i / N | 0, o = ((N - 1 - y) * N + x) * 4; D[o] = c[0]; D[o + 1] = c[1]; D[o + 2] = c[2]; D[o + 3] = a; };
+  const cx = b => b.x + BT[b.t].w / 2, cy = b => b.y + BT[b.t].d / 2, own = i => tileOpen(i % N, i / N | 0);
+  const B2 = W.bld, isRes = b => b.t === 'maison' || b.t === 'zr';
+  let tip = '';
+  const polAt = (() => {
+    const src = B2.filter(b => b.t === 'zi' || b.t === 'usine' || b.t === 'centrale' || b.t === 'dechets').map(b => [cx(b), cy(b), b.t === 'zi' ? .6 + (b.lvl || 1) * .5 : b.t === 'usine' ? 3 : 2]);
+    return (x, y) => { let p = 0; for (const [a, c, s] of src) { const d = Math.hypot(a - x, c - y); if (d < 5) p += s * (1 - d / 5); } return p + INFO.heat[idx(Math.min(N - 1, x | 0), Math.min(N - 1, y | 0))] * .25; };
+  })();
+  if (k === 'traf') {
+    let hot = 0;
+    for (let i = 0; i < N * N; i++) if (W.road[i] && own(i)) { const h = INFO.heat[i]; V[i] = h; if (h > 1.2) hot++; set(i, lerp3(GR_TRAF, h / 1.8), 235); }
+    tip = hot > 6 ? 'Des bouchons en rouge : ajoute des routes pour donner d\'autres chemins aux voitures.' : 'La circulation est fluide.';
+  } else if (k === 'pol') {
+    let worst = 0;
+    for (let i = 0; i < N * N; i++) { if (!own(i)) continue; const p = polAt(i % N + .5, (i / N | 0) + .5); V[i] = p; worst = Math.max(worst, p); if (p > .25) set(i, lerp3(GR_POL, p / 5), Math.min(225, 70 + p * 45)); }
+    const sick = B2.filter(b => isRes(b) && polAt(cx(b), cy(b)) > 1.5).length;
+    tip = sick ? `${sick} habitation${sick > 1 ? 's' : ''} respire${sick > 1 ? 'nt' : ''} la fumée des usines : éloigne les industries des maisons.` : worst > .3 ? 'Les fumées restent loin des maisons. Bravo !' : 'L\'air est pur partout.';
+  } else if (k === 'val') {
+    const parks = B2.filter(b => BT[b.t].cat === 'parc' || BT[b.t].cat === 'cult');
+    for (let i = 0; i < N * N; i++) {
+      if (!own(i) || W.road[i]) continue; const x = i % N + .5, y = (i / N | 0) + .5; let be = 0;
+      for (const p of parks) { const d = BT[p.t]; if (Math.hypot(cx(p) - x, cy(p) - y) <= d.r + 1) be += d.b; }
+      const v = clamp(.18 + be / 14 - polAt(x, y) * .08, 0, 1); V[i] = v; set(i, lerp3(GR_BAD, v), 200);
+    }
+    tip = parks.length ? 'Les parcs, fontaines et écoles font monter la valeur : les quartiers verts grandissent plus haut.' : 'Pose des parcs : la valeur du terrain monte et les immeubles grandissent.';
+  } else if (k === 'hap') {
+    let sad = 0;
+    for (const b of B2) { if (!isRes(b) || b.bt) continue; const h = b.st && b.st.hap != null ? b.st.hap : 1, d = BT[b.t]; if (h < .5) sad++; for (let y = b.y; y < b.y + d.d; y++) for (let x = b.x; x < b.x + d.w; x++) { V[idx(x, y)] = h; set(idx(x, y), lerp3(GR_BAD, (h - .3) / .7), 175); } }
+    tip = sad ? `${sad} habitation${sad > 1 ? 's sont' : ' est'} malheureuse${sad > 1 ? 's' : ''} : il leur manque des services ou de l'air pur.` : 'Tes habitants sont heureux !';
+  } else if (k === 'svc') {
+    const sv = B2.filter(b => BT[b.t].cat === 'svc' && b.st && b.st.conn), kinds = ['feu', 'pol', 'san'].filter(s2 => BT[{ feu: 'pompiers', pol: 'police', san: 'clinique' }[s2]].l <= G.lvl);
+    let miss = 0;
+    for (let i = 0; i < N * N; i++) {
+      if (!own(i) || W.road[i]) continue; const x = i % N + .5, y = (i / N | 0) + .5, got = new Set();
+      for (const b of sv) { const d = BT[b.t]; if (Math.hypot(cx(b) - x, cy(b) - y) <= d.r) got.add(d.s); }
+      const n = kinds.filter(q => got.has(q)).length, v = kinds.length ? n / kinds.length : 1; V[i] = v; set(i, lerp3(GR_BAD, v), 190);
+    }
+    for (const b of B2) if (isRes(b) && b.st && kinds.some(q => !(b.st.cov && b.st.cov[q]))) miss++;
+    tip = !kinds.length ? 'Les services se débloquent au niveau 4.' : miss ? `${miss} habitation${miss > 1 ? 's ne sont' : ' n\'est'} pas protégée${miss > 1 ? 's' : ''} : pompiers, police ou clinique trop loin.` : 'Toute ta ville est protégée.';
+  } else if (k === 'net') {
+    let bad = 0;
+    for (let i = 0; i < N * N; i++) if (W.road[i] && own(i)) { V[i] = W.conn[i] ? 1 : 0; set(i, W.conn[i] ? [56, 189, 248] : [239, 68, 68], W.conn[i] ? 140 : 220); }
+    for (const b of B2) { if (b.bt || b.t === 'panneau') continue; const s2 = b.st || {}, d = BT[b.t], ok = s2.conn !== false && !(s2.lack && Object.keys(s2.lack).length); if (!ok) bad++; for (let y = b.y; y < b.y + d.d; y++) for (let x = b.x; x < b.x + d.w; x++) { V[idx(x, y)] = ok ? 1 : 0; set(idx(x, y), ok ? [34, 197, 94] : [239, 68, 68], ok ? 150 : 235); } }
+    const lu = ['elec', 'eau', 'dech'].find(u => CITY.util[u] && CITY.util[u].on && CITY.util[u].d > CITY.util[u].s);
+    tip = lu ? { elec: 'Pas assez d\'électricité : construis des centrales.', eau: 'Pas assez d\'eau : construis des châteaux d\'eau.', dech: 'Trop de déchets : construis des déchetteries.' }[lu] : bad ? `${bad} bâtiment${bad > 1 ? 's' : ''} en rouge : relie-les à une route reliée à la mairie.` : 'Tout est branché : eau, électricité, déchets et routes.';
+  }
+  INFO.tip = tip; INFO.tex.needsUpdate = true;
+}
+function syncInfo(dt) {
+  // circulation : on mesure en continu où roulent les voitures (moyenne glissante)
+  const H = INFO.heat, kd = Math.exp(-dt / 6); for (let i = 0; i < N * N; i++) H[i] *= kd;
+  for (const c of TR.cars) if (inMap(c.x, c.y)) H[idx(c.x, c.y)] += dt / 6;
+  const on = RD.mode.k === 'info' && !W.visit;
+  if (!on) { if (INFO.m && INFO.m.visible) { INFO.m.visible = false; RD.dirty = true; } return; }
+  const m = infoMesh(), k = RD.mode.m;
+  m.material.depthTest = !(k === 'hap' || k === 'net');
+  INFO.t -= dt; if (INFO.t <= 0 || INFO.k !== k) { INFO.t = .6; INFO.k = k; infoCompute(k); emit('infoTip', INFO.tip); }
+  m.visible = true; RD.dirty = true;
+}
+function infoAt(x, y) { return inMap(x, y) ? INFO.v[idx(x, y)] : -1; }
+
 /* ---------- bulles au-dessus des bâtiments ---------- */
 let HUDR = [], HUDT = 0;
 function hudRects() {
@@ -1001,7 +1076,7 @@ function frame(t) {
   else if (++syncN % 15 === 0) syncBuildings();
   if (++zchN % 6 === 0 || zchN === 0) zoneChunks();
   const n = Math.round(nightness() * 20) / 20; if (n !== RD.night) { RD.night = n; applyNight(n); }
-  syncOverlay(); syncZoneOv();
+  syncOverlay(); syncZoneOv(); syncInfo(dt);
   stepTraffic(dt); stepHW(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
   const now2 = performance.now();
   for (const [id, e] of BG) {
@@ -1024,8 +1099,8 @@ function frame(t) {
     }
   }
   { // voile : blanc pour poser un bâtiment, sombre (avec un trou de lumière) quand une usine est ouverte
-    const U2 = WASH.material.uniforms, wa = U2.a, rad = typeof UI !== 'undefined' && UI.cur && UI.cur.rad && RD.mode.k === 'view', tgt = RD.mode.k === 'place' ? .62 : rad ? .62 : 0;
-    if (RD.mode.k === 'place') { U2.col.value.setRGB(.92, .94, .96); U2.hr.value = 0; }
+    const U2 = WASH.material.uniforms, wa = U2.a, rad = typeof UI !== 'undefined' && UI.cur && UI.cur.rad && RD.mode.k === 'view', tgt = RD.mode.k === 'place' ? .62 : rad ? .62 : RD.mode.k === 'info' ? .55 : 0;
+    if (RD.mode.k === 'place' || RD.mode.k === 'info') { U2.col.value.setRGB(.9, .91, .93); U2.hr.value = 0; }
     else if (rad) { U2.col.value.setRGB(.01, .03, .08); const b = UI.cur.p, d = BT[b.t], [hx, hy] = toScreen(b.x + d.w / 2, b.y + d.d / 2, Math.min(bHeight(b), 3) * .4); U2.cen.value.set(hx * RD.dpr, (RD.H - hy) * RD.dpr); U2.hr.value = Math.max(d.w, d.d) * 17 * RD.cam.z * RD.dpr; }
     if (Math.abs(wa.value - tgt) > .004) { wa.value += (tgt - wa.value) * Math.min(1, dt * 9); RD.dirty = true; } else wa.value = tgt; WASH.visible = wa.value > .01;
   }
@@ -1123,6 +1198,7 @@ function tap(sx, sy) {
   const m = RD.mode;
   if (m.k === 'place') { const [tx, ty] = s2t(sx, sy); const d = BT[m.t]; m.x = clamp(tx - Math.floor(d.w / 2), 0, N - d.w); m.y = clamp(ty - Math.floor(d.d / 2), 0, N - d.d); emit('ghost'); return; }
   if (m.k === 'road' || m.k === 'zone') return;
+  if (m.k === 'info') { const [x, y] = s2t(sx, sy); emit('infoTap', { x, y }); return; }
   if (UI.cur && UI.cur.rad) { const hb = hitBuilding(sx, sy); emit(hb ? 'tapB' : 'tapNone', hb); return; } // usine ouverte : toucher ailleurs referme
   for (const bb of RD.bubbles) if (Math.hypot(sx - bb.sx, sy - bb.sy) < bb.r) { emit('bubble', bb.b); return; }
   if (RD.tags) for (const q of RD.tags) if (sx > q.l && sx < q.r && sy > q.t - 4 && sy < q.b + 4) { emit('tapB', q.bld); return; }

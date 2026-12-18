@@ -432,6 +432,14 @@ b{font-weight:700}
 #zDem p{margin:7px 0 0;max-width:262px;font-weight:500;font-size:11.5px;color:#e2e8f0}
 .zsq{width:22px;height:22px;border-radius:6px;border:2px solid #fff;background:var(--zc)}
 #modeBtns .bb.zon{box-shadow:0 0 0 3px var(--zc),0 1px 3px rgba(0,0,0,.2)}
+/* cartes d'info */
+#infoLeg{position:absolute;left:calc(var(--sl) + 12px);top:calc(var(--st) + 60px);width:280px;padding:10px 12px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:600 12px Inter,sans-serif;pointer-events:none}
+body.mapsOn #obj,body.mapsOn #util{visibility:hidden}
+#infoLeg h4{margin:0 0 7px;font:700 14px Inter,sans-serif}
+#infoLeg .gb{height:10px;border-radius:5px}
+#infoLeg .gl{display:flex;justify-content:space-between;margin-top:3px;font-size:11px;color:#cbd5e1}
+#infoLeg p{margin:7px 0 0;font-weight:500;font-size:12px;color:#f1f5f9}
+#modeBtns.maps .bb{width:62px}
 /* panneaux */
 #sheet{background:#f3f4f6;border-radius:16px 0 0 16px;box-shadow:-6px 0 24px rgba(0,0,0,.25)}
 #sheet.tray{border-radius:16px 16px 0 0}
@@ -581,6 +589,7 @@ input.txt{border-radius:10px;border:1px solid #d1d5db;font:600 16px Inter,sans-s
   <button class="bb or" id="bBuild" data-a="build"></button>
   <button class="bb" id="bRoad" data-a="roads"></button>
   <button class="bb" id="bZone" data-a="zones"></button>
+  <button class="bb" id="bMap" data-a="maps"></button>
   <button class="bb" id="bStock" data-a="storage"></button>
   <button class="bb" id="bTrade" data-a="trade"></button>
   <button class="bb" id="bWorld" data-a="world" aria-label="Villes des autres"></button>
@@ -869,6 +878,8 @@ const ICO = {
   wifi: `<path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a8 8 0 0 1 12 0" fill="none" ${S}/><circle cx="24" cy="39" r="3" fill="${OL}"/>`,
   sell: `<path d="M6 22L22 6h18v18L24 40z" fill="#ffc83a" ${S}/><circle cx="32" cy="14" r="3.5" fill="#fff" ${S2}/><path d="M17 25l6 6" stroke="#c8860a" stroke-width="3" stroke-linecap="round"/>`,
   zone: `<path d="M4 4h12v40H4z" fill="#4b5468" ${S}/><path d="M10 8v6M10 20v8M10 34v6" stroke="#ffd34d" stroke-width="2.4" stroke-linecap="round"/><rect x="20" y="5" width="11" height="11" rx="2" fill="#22c55e" ${S2}/><rect x="33" y="5" width="11" height="11" rx="2" fill="#22c55e" ${S2}/><rect x="20" y="19" width="11" height="11" rx="2" fill="#3b82f6" ${S2}/><rect x="33" y="19" width="11" height="11" rx="2" fill="#3b82f6" ${S2}/><rect x="20" y="33" width="11" height="11" rx="2" fill="#eab308" ${S2}/><rect x="33" y="33" width="11" height="11" rx="2" fill="#eab308" ${S2}/>`,
+  map: `<path d="M5 10l12-5 14 5 12-5v33l-12 5-14-5-12 5z" fill="#bfe3a8" ${S}/><path d="M17 5v33M31 10v33" ${S2} fill="none"/><path d="M8 26c5-4 9 2 14-1s7-6 12-3" stroke="#3a8be0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="36" cy="17" r="3.5" fill="#e84a5f" ${S2}/>`,
+  smog: `<path d="M10 34c-5 0-7-7-2-9 0-7 9-9 12-4 3-6 13-5 13 2 6-1 9 6 4 10z" fill="#9aa1ab" ${S}/><path d="M14 40h22M18 44h14" stroke="#6b717a" stroke-width="3" stroke-linecap="round"/>`,
   home: `<path d="M5 22L24 6l19 16" fill="none" ${S}/><path d="M10 20v22h28V20L24 9z" fill="#ffc83a" ${S}/><path d="M20 42V30h8v12" fill="#c8743a" ${S}/>`
 };
 
@@ -2302,7 +2313,7 @@ function recalc() {
       s.pop = Math.round(p); pop += s.pop;
       let sv = 0, ns = 0;
       for (const k in SVC_NEED) { const t = { feu: 'pompiers', pol: 'police', san: 'clinique' }[k]; if (BT[t].l <= G.lvl) { ns++; if (s.cov[k]) sv++; } }
-      let h = ns ? .4 + .6 * sv / ns : 1; if (!ok) h *= .5; h = Math.min(1, h + .05 * s.tier);
+      let h = ns ? .4 + .6 * sv / ns : 1; if (!ok) h *= .5; h = Math.min(1, h + .05 * s.tier); s.hap = h;
       hap += h; nh++; maxL = Math.max(maxL, b.lvl);
     } else s.pop = 0;
   });
@@ -3749,6 +3760,81 @@ function syncZoneOv() {
   ZOV.m = new THREE.Mesh(g, zoneOvMat()); ZOV.m.position.y = .04; ZOV.m.renderOrder = 3; scene.add(ZOV.m);
 }
 
+/* ---------- cartes d'info : circulation, pollution, valeur du terrain, bonheur, services, réseaux ---------- */
+const INFO = { m: null, tex: null, data: new Uint8Array(N * N * 4), t: 0, k: '', heat: new Float32Array(N * N), v: new Float32Array(N * N), tip: '' };
+function infoMesh() {
+  if (INFO.m) return INFO.m;
+  INFO.tex = new THREE.DataTexture(INFO.data, N, N, THREE.RGBAFormat); INFO.tex.encoding = THREE.sRGBEncoding; INFO.tex.magFilter = THREE.LinearFilter; INFO.tex.minFilter = THREE.LinearFilter;
+  INFO.m = new THREE.Mesh(new THREE.PlaneGeometry(N, N).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: INFO.tex, transparent: true, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+  INFO.m.position.set(N / 2, .07, N / 2); INFO.m.renderOrder = 51; INFO.m.visible = false; scene.add(INFO.m); return INFO.m;
+}
+const lerp3 = (st, v) => { v = clamp(v, 0, 1) * (st.length - 1); const i = Math.min(st.length - 2, Math.floor(v)), f = v - i, a = st[i], b = st[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; };
+const GR_BAD = [[220, 38, 38], [245, 158, 11], [250, 204, 21], [34, 197, 94]]; // rouge -> vert
+const GR_POL = [[250, 204, 21], [217, 119, 6], [120, 53, 15]];
+const GR_TRAF = [[34, 197, 94], [250, 204, 21], [239, 68, 68], [127, 29, 29]];
+function infoCompute(k) {
+  const D = INFO.data, V = INFO.v; D.fill(0); V.fill(-1);
+  const set = (i, c, a) => { const x = i % N, y = i / N | 0, o = ((N - 1 - y) * N + x) * 4; D[o] = c[0]; D[o + 1] = c[1]; D[o + 2] = c[2]; D[o + 3] = a; };
+  const cx = b => b.x + BT[b.t].w / 2, cy = b => b.y + BT[b.t].d / 2, own = i => tileOpen(i % N, i / N | 0);
+  const B2 = W.bld, isRes = b => b.t === 'maison' || b.t === 'zr';
+  let tip = '';
+  const polAt = (() => {
+    const src = B2.filter(b => b.t === 'zi' || b.t === 'usine' || b.t === 'centrale' || b.t === 'dechets').map(b => [cx(b), cy(b), b.t === 'zi' ? .6 + (b.lvl || 1) * .5 : b.t === 'usine' ? 3 : 2]);
+    return (x, y) => { let p = 0; for (const [a, c, s] of src) { const d = Math.hypot(a - x, c - y); if (d < 5) p += s * (1 - d / 5); } return p + INFO.heat[idx(Math.min(N - 1, x | 0), Math.min(N - 1, y | 0))] * .25; };
+  })();
+  if (k === 'traf') {
+    let hot = 0;
+    for (let i = 0; i < N * N; i++) if (W.road[i] && own(i)) { const h = INFO.heat[i]; V[i] = h; if (h > 1.2) hot++; set(i, lerp3(GR_TRAF, h / 1.8), 235); }
+    tip = hot > 6 ? 'Des bouchons en rouge : ajoute des routes pour donner d\'autres chemins aux voitures.' : 'La circulation est fluide.';
+  } else if (k === 'pol') {
+    let worst = 0;
+    for (let i = 0; i < N * N; i++) { if (!own(i)) continue; const p = polAt(i % N + .5, (i / N | 0) + .5); V[i] = p; worst = Math.max(worst, p); if (p > .25) set(i, lerp3(GR_POL, p / 5), Math.min(225, 70 + p * 45)); }
+    const sick = B2.filter(b => isRes(b) && polAt(cx(b), cy(b)) > 1.5).length;
+    tip = sick ? `${sick} habitation${sick > 1 ? 's' : ''} respire${sick > 1 ? 'nt' : ''} la fumée des usines : éloigne les industries des maisons.` : worst > .3 ? 'Les fumées restent loin des maisons. Bravo !' : 'L\'air est pur partout.';
+  } else if (k === 'val') {
+    const parks = B2.filter(b => BT[b.t].cat === 'parc' || BT[b.t].cat === 'cult');
+    for (let i = 0; i < N * N; i++) {
+      if (!own(i) || W.road[i]) continue; const x = i % N + .5, y = (i / N | 0) + .5; let be = 0;
+      for (const p of parks) { const d = BT[p.t]; if (Math.hypot(cx(p) - x, cy(p) - y) <= d.r + 1) be += d.b; }
+      const v = clamp(.18 + be / 14 - polAt(x, y) * .08, 0, 1); V[i] = v; set(i, lerp3(GR_BAD, v), 200);
+    }
+    tip = parks.length ? 'Les parcs, fontaines et écoles font monter la valeur : les quartiers verts grandissent plus haut.' : 'Pose des parcs : la valeur du terrain monte et les immeubles grandissent.';
+  } else if (k === 'hap') {
+    let sad = 0;
+    for (const b of B2) { if (!isRes(b) || b.bt) continue; const h = b.st && b.st.hap != null ? b.st.hap : 1, d = BT[b.t]; if (h < .5) sad++; for (let y = b.y; y < b.y + d.d; y++) for (let x = b.x; x < b.x + d.w; x++) { V[idx(x, y)] = h; set(idx(x, y), lerp3(GR_BAD, (h - .3) / .7), 175); } }
+    tip = sad ? `${sad} habitation${sad > 1 ? 's sont' : ' est'} malheureuse${sad > 1 ? 's' : ''} : il leur manque des services ou de l'air pur.` : 'Tes habitants sont heureux !';
+  } else if (k === 'svc') {
+    const sv = B2.filter(b => BT[b.t].cat === 'svc' && b.st && b.st.conn), kinds = ['feu', 'pol', 'san'].filter(s2 => BT[{ feu: 'pompiers', pol: 'police', san: 'clinique' }[s2]].l <= G.lvl);
+    let miss = 0;
+    for (let i = 0; i < N * N; i++) {
+      if (!own(i) || W.road[i]) continue; const x = i % N + .5, y = (i / N | 0) + .5, got = new Set();
+      for (const b of sv) { const d = BT[b.t]; if (Math.hypot(cx(b) - x, cy(b) - y) <= d.r) got.add(d.s); }
+      const n = kinds.filter(q => got.has(q)).length, v = kinds.length ? n / kinds.length : 1; V[i] = v; set(i, lerp3(GR_BAD, v), 190);
+    }
+    for (const b of B2) if (isRes(b) && b.st && kinds.some(q => !(b.st.cov && b.st.cov[q]))) miss++;
+    tip = !kinds.length ? 'Les services se débloquent au niveau 4.' : miss ? `${miss} habitation${miss > 1 ? 's ne sont' : ' n\'est'} pas protégée${miss > 1 ? 's' : ''} : pompiers, police ou clinique trop loin.` : 'Toute ta ville est protégée.';
+  } else if (k === 'net') {
+    let bad = 0;
+    for (let i = 0; i < N * N; i++) if (W.road[i] && own(i)) { V[i] = W.conn[i] ? 1 : 0; set(i, W.conn[i] ? [56, 189, 248] : [239, 68, 68], W.conn[i] ? 140 : 220); }
+    for (const b of B2) { if (b.bt || b.t === 'panneau') continue; const s2 = b.st || {}, d = BT[b.t], ok = s2.conn !== false && !(s2.lack && Object.keys(s2.lack).length); if (!ok) bad++; for (let y = b.y; y < b.y + d.d; y++) for (let x = b.x; x < b.x + d.w; x++) { V[idx(x, y)] = ok ? 1 : 0; set(idx(x, y), ok ? [34, 197, 94] : [239, 68, 68], ok ? 150 : 235); } }
+    const lu = ['elec', 'eau', 'dech'].find(u => CITY.util[u] && CITY.util[u].on && CITY.util[u].d > CITY.util[u].s);
+    tip = lu ? { elec: 'Pas assez d\'électricité : construis des centrales.', eau: 'Pas assez d\'eau : construis des châteaux d\'eau.', dech: 'Trop de déchets : construis des déchetteries.' }[lu] : bad ? `${bad} bâtiment${bad > 1 ? 's' : ''} en rouge : relie-les à une route reliée à la mairie.` : 'Tout est branché : eau, électricité, déchets et routes.';
+  }
+  INFO.tip = tip; INFO.tex.needsUpdate = true;
+}
+function syncInfo(dt) {
+  // circulation : on mesure en continu où roulent les voitures (moyenne glissante)
+  const H = INFO.heat, kd = Math.exp(-dt / 6); for (let i = 0; i < N * N; i++) H[i] *= kd;
+  for (const c of TR.cars) if (inMap(c.x, c.y)) H[idx(c.x, c.y)] += dt / 6;
+  const on = RD.mode.k === 'info' && !W.visit;
+  if (!on) { if (INFO.m && INFO.m.visible) { INFO.m.visible = false; RD.dirty = true; } return; }
+  const m = infoMesh(), k = RD.mode.m;
+  m.material.depthTest = !(k === 'hap' || k === 'net');
+  INFO.t -= dt; if (INFO.t <= 0 || INFO.k !== k) { INFO.t = .6; INFO.k = k; infoCompute(k); emit('infoTip', INFO.tip); }
+  m.visible = true; RD.dirty = true;
+}
+function infoAt(x, y) { return inMap(x, y) ? INFO.v[idx(x, y)] : -1; }
+
 /* ---------- bulles au-dessus des bâtiments ---------- */
 let HUDR = [], HUDT = 0;
 function hudRects() {
@@ -3914,7 +4000,7 @@ function frame(t) {
   else if (++syncN % 15 === 0) syncBuildings();
   if (++zchN % 6 === 0 || zchN === 0) zoneChunks();
   const n = Math.round(nightness() * 20) / 20; if (n !== RD.night) { RD.night = n; applyNight(n); }
-  syncOverlay(); syncZoneOv();
+  syncOverlay(); syncZoneOv(); syncInfo(dt);
   stepTraffic(dt); stepHW(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
   const now2 = performance.now();
   for (const [id, e] of BG) {
@@ -3937,8 +4023,8 @@ function frame(t) {
     }
   }
   { // voile : blanc pour poser un bâtiment, sombre (avec un trou de lumière) quand une usine est ouverte
-    const U2 = WASH.material.uniforms, wa = U2.a, rad = typeof UI !== 'undefined' && UI.cur && UI.cur.rad && RD.mode.k === 'view', tgt = RD.mode.k === 'place' ? .62 : rad ? .62 : 0;
-    if (RD.mode.k === 'place') { U2.col.value.setRGB(.92, .94, .96); U2.hr.value = 0; }
+    const U2 = WASH.material.uniforms, wa = U2.a, rad = typeof UI !== 'undefined' && UI.cur && UI.cur.rad && RD.mode.k === 'view', tgt = RD.mode.k === 'place' ? .62 : rad ? .62 : RD.mode.k === 'info' ? .55 : 0;
+    if (RD.mode.k === 'place' || RD.mode.k === 'info') { U2.col.value.setRGB(.9, .91, .93); U2.hr.value = 0; }
     else if (rad) { U2.col.value.setRGB(.01, .03, .08); const b = UI.cur.p, d = BT[b.t], [hx, hy] = toScreen(b.x + d.w / 2, b.y + d.d / 2, Math.min(bHeight(b), 3) * .4); U2.cen.value.set(hx * RD.dpr, (RD.H - hy) * RD.dpr); U2.hr.value = Math.max(d.w, d.d) * 17 * RD.cam.z * RD.dpr; }
     if (Math.abs(wa.value - tgt) > .004) { wa.value += (tgt - wa.value) * Math.min(1, dt * 9); RD.dirty = true; } else wa.value = tgt; WASH.visible = wa.value > .01;
   }
@@ -4036,6 +4122,7 @@ function tap(sx, sy) {
   const m = RD.mode;
   if (m.k === 'place') { const [tx, ty] = s2t(sx, sy); const d = BT[m.t]; m.x = clamp(tx - Math.floor(d.w / 2), 0, N - d.w); m.y = clamp(ty - Math.floor(d.d / 2), 0, N - d.d); emit('ghost'); return; }
   if (m.k === 'road' || m.k === 'zone') return;
+  if (m.k === 'info') { const [x, y] = s2t(sx, sy); emit('infoTap', { x, y }); return; }
   if (UI.cur && UI.cur.rad) { const hb = hitBuilding(sx, sy); emit(hb ? 'tapB' : 'tapNone', hb); return; } // usine ouverte : toucher ailleurs referme
   for (const bb of RD.bubbles) if (Math.hypot(sx - bb.sx, sy - bb.sy) < bb.r) { emit('bubble', bb.b); return; }
   if (RD.tags) for (const q of RD.tags) if (sx > q.l && sx < q.r && sy > q.t - 4 && sy < q.b + 4) { emit('tapB', q.bld); return; }
@@ -4626,6 +4713,7 @@ function dailyCount() { return G.daily ? G.daily.m.filter(m => m.p >= m.n && !m.
 function buildBars() {
   $('#bGift').innerHTML = ic('gift'); $('#bEvt').innerHTML = ic('trophy'); $('#bDaily').innerHTML = ic('list'); $('#bStore').innerHTML = ic('gem'); $('#bWorld').innerHTML = ic('globe') + '<span>Villes</span>'; $('#bSet').innerHTML = ic('gear'); $('#bLbl').innerHTML = ic('eye');
   $('#bBuild').innerHTML = ic('build') + '<span>Construire</span>'; $('#bRoad').innerHTML = ic('road') + '<span>Routes</span>';
+  $('#bMap').innerHTML = ic('map') + '<span>Cartes</span>';
   $('#bZone').innerHTML = ic('zone') + '<span>Zones</span><b class="rci"><i style="--zc:#22c55e"></i><i style="--zc:#3b82f6"></i><i style="--zc:#eab308"></i></b>';
   $('#bStock').innerHTML = ic('box') + '<span>Entrepôt</span>'; $('#bTrade').innerHTML = ic('cart') + '<span>Échanges</span>';
   $('#popP').dataset.a = 'cityinfo'; $('#hapP').dataset.a = 'cityinfo'; $('#lvlBtn').dataset.a = 'lvlinfo';
@@ -5114,11 +5202,11 @@ function vib(ms) { if (NAT && NAT.vib) NAT.vib(ms); else if (navigator.vibrate) 
 
 /* ---------- modes (poser, routes) ---------- */
 function setModebar(msg, btns) {
-  $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove();
+  $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); const il = $('#infoLeg'); if (il) il.remove(); $('#modeBtns').classList.remove('maps'); document.body.classList.remove('mapsOn');
   $('#mainbar').classList.add('hide'); $('#rcol').classList.add('hide'); $('#obj').classList.add('hide');
   $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
 }
-function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
+function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); const il = $('#infoLeg'); if (il) il.remove(); $('#modeBtns').classList.remove('maps'); document.body.classList.remove('mapsOn'); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
 function startPlace(t, moving) {
   closeSheet();
   const d = BT[t], [cx, cy] = center();
@@ -5206,6 +5294,34 @@ function updZDem() {
   e.innerHTML = h + `<p>${esc(zoneTip())}</p>`;
 }
 on('zones', () => { updZDem(); afterChange(); });
+
+/* ---------- cartes d'info ---------- */
+const MAPS = [
+  ['traf', 'Circulation', 'speed', 'linear-gradient(90deg,#22c55e,#facc15,#ef4444,#7f1d1d)', 'Fluide', 'Bouchons'],
+  ['pol', 'Pollution', 'smog', 'linear-gradient(90deg,rgba(250,204,21,.35),#d97706,#78350f)', 'Un peu', 'Beaucoup'],
+  ['val', 'Terrain', 'land', 'linear-gradient(90deg,#dc2626,#f59e0b,#facc15,#22c55e)', 'Pas cher', 'Très cher'],
+  ['hap', 'Bonheur', 'happy', 'linear-gradient(90deg,#dc2626,#f59e0b,#facc15,#22c55e)', 'Malheureux', 'Heureux'],
+  ['svc', 'Services', 'feu', 'linear-gradient(90deg,#dc2626,#f59e0b,#facc15,#22c55e)', 'Pas protégé', 'Tout est là'],
+  ['net', 'Réseaux', 'elec', 'linear-gradient(90deg,#ef4444 0 50%,#22c55e 50% 100%)', 'Coupé', 'Branché']
+];
+function startMaps(k) { closeSheet(); RD.mode = { k: 'info', m: k || UI.mapLast || 'traf' }; mapBar(); }
+function mapBar() {
+  const m = RD.mode, M2 = MAPS.find(x => x[0] === m.m);
+  setModebar('Touche une case pour voir sa valeur. Deux doigts pour bouger la carte.', MAPS.map(([k, n, icn]) => `<button class="bb${m.m === k ? ' on' : ''}" data-a="mSet" data-p="${k}">${ic(icn)}<span>${n}</span></button>`).join('') + `<button class="bb gr" data-a="mDone">${ic('check')}<span>Terminé</span></button>`);
+  $('#modeBtns').classList.add('maps'); document.body.classList.add('mapsOn');
+  $('#modebar').insertAdjacentHTML('beforeend', `<div id="infoLeg"><h4>${ic(M2[2])} ${M2[1]}</h4><div class="gb" style="background:${M2[3]}"></div><div class="gl"><span>${M2[4]}</span><span>${M2[5]}</span></div><p id="infoTip">${esc(INFO.k === m.m ? INFO.tip : '…')}</p></div>`);
+  INFO.t = 0;
+}
+on('infoTip', t => { const e = $('#infoTip'); if (e && e.textContent !== t) e.textContent = t; });
+on('infoTap', ({ x, y }) => {
+  const k = RD.mode.m, v = infoAt(x, y);
+  if (v < 0) { toast(k === 'traf' || k === 'net' && !W.occ[idx(x, y)] ? 'Pas de route ici.' : k === 'hap' ? 'Personne n\'habite ici.' : 'Rien à mesurer ici.', 'info'); return; }
+  const w = k === 'traf' ? (v > 1.2 ? 'Bouchons !' : v > .5 ? 'Circulation chargée' : 'Circulation fluide') :
+    k === 'pol' ? (v > 4 ? 'Pollution très forte' : v > 1.5 ? 'Pollution forte' : v > .3 ? 'Un peu de pollution' : 'Air pur') :
+    k === 'val' ? 'Valeur du terrain : ' + Math.round(v * 100) + ' %' : k === 'hap' ? 'Bonheur : ' + Math.round(v * 100) + ' %' :
+    k === 'svc' ? (v >= 1 ? 'Protégé par tous les services' : v > 0 ? 'Protégé en partie' : 'Aucun service ici') : v ? 'Tout est branché' : 'Pas branché !';
+  toast(w, MAPS.find(m => m[0] === k)[2]);
+});
 
 /* ---------- toucher la ville ---------- */
 function openFor(b) {
@@ -5308,7 +5424,7 @@ const ACT = {
     else { toast(canPlace(m.t, m.x, m.y) ? 'Pas assez de pièces.' : 'Impossible ici : la place doit être libre et à toi.'); sfx('err'); }
   },
   roads() { startRoads(); },
-  zones() { startZones(); }, zSet(z) { RD.mode.z = +z; if (+z) UI.zLast = +z; zoneBar(); }, zBrush() { Z.brush = Z.brush === 3 ? 1 : 3; zoneBar(); }, zDone() { endPaint(); endMode(); afterChange(); },
+  zones() { startZones(); }, maps() { startMaps(); }, mSet(k) { RD.mode.m = k; UI.mapLast = k; mapBar(); }, mDone() { endMode(); afterChange(); }, zSet(z) { RD.mode.z = +z; if (+z) UI.zLast = +z; zoneBar(); }, zBrush() { Z.brush = Z.brush === 3 ? 1 : 3; zoneBar(); }, zDone() { endPaint(); endMode(); afterChange(); },
   zRaze() { const b = P(); if (b && BT[b.t].z) { zoneRemove(b); recalc(); save(); closeSheet(); afterChange(); } }, rPaint() { RD.mode.erase = false; roadBar(); }, rErase() { RD.mode.erase = true; roadBar(); }, rDone() { endPaint(); endMode(); afterChange(); },
   storage() { openSheet('storage'); }, stTab(k) { UI.stTab = k; renderSheet(true); },
   stUp() { if (upgradeStorage()) { sfx('level'); toast('Entrepôt agrandi : ' + storageCap() + ' places !', 'box'); afterChange(); } },
