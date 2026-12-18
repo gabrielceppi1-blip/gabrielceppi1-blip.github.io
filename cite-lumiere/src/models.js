@@ -95,7 +95,17 @@ function pick3(g, mis) {
   const r = new THREE.BufferGeometry(); r.setAttribute('position', new THREE.BufferAttribute(pos, 3)); r.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); r.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return r;
 }
 // B : boîte posée au sol en (x, y, z) = centre du bas
+/* ombre douce au sol autour du pied des bâtiments (occlusion ambiante) */
+function aoMat() {
+  if (MT.ao) return MT.ao;
+  const S = 64, c = mkCanvas(S, S), g = c.getContext('2d');
+  g.filter = 'blur(6px)'; g.fillStyle = '#fff'; g.fillRect(13, 13, S - 26, S - 26);
+  if (!g.getImageData(32, 4, 1, 1).data[0] && !g.getImageData(32, 32, 1, 1).data[0]) { g.filter = 'none'; const gr = g.createRadialGradient(32, 32, 8, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, S, S); }
+  const t = new THREE.CanvasTexture(c);
+  return (MT.ao = new THREE.MeshBasicMaterial({ color: 0x1a1d14, alphaMap: t, transparent: true, opacity: .5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+}
 function B(m, x, y, z, w, h, d, side, top, ou, ry) {
+  if (y <= .035 && h >= .14 && w >= .15 && d >= .15 && side && !side.transparent && !m.noAO) { const pg = new THREE.PlaneGeometry(w + .24, d + .24); pg.rotateX(-Math.PI / 2); m.put(pg, aoMat(), x, .031, z, ry); }
   const fac = side && side.userData && side.userData.fac;
   const g = boxGeo(w, h, d, fac, ou);
   if (!top || top === side) { m.put(pick3(g, [0, 1, 2, 4, 5]), side, x, y + h / 2, z, ry); }
@@ -137,7 +147,7 @@ const COLS = {
   voiture: ['#f2f2f2', '#1d1f24', '#b8bdc4', '#6c727a', '#1f3a6b', '#a3242a', '#2f6db3', '#d9cfb8', '#2c4a3a', '#7a2135', '#e8e3d6', '#444a52']
 };
 const M = {
-  trunk: () => lam('#6b4a2f'), leaf: () => lam('#4f8f37'), leaf2: () => lam('#3f7d33'), leaf3: () => lam('#6aa845'), hedge: () => lam('#3f7a30'),
+  trunk: () => lam('#6b4a2f'), leaf: () => lam('#4c7a34'), leaf2: () => lam('#3f6c31'), leaf3: () => lam('#5f8f40'), hedge: () => lam('#3d6a2f'),
   conc: () => lam('#c9c6be'), conc2: () => lam('#a9a7a0'), dark: () => lam('#3a3f47'), white: () => lam('#f2f2ee'), metal: () => lam('#9aa3ab'),
   wood: () => lam('#8a5f3c'), black: () => lam('#22252a'), glass: () => phong('#6f9cc4', { shininess: 90 }), red: () => lam('#c8352e'), yellow: () => lam('#f2b632'), green: () => lam('#3f8f4a')
 };
@@ -145,9 +155,11 @@ function lot(m, w, d, kind) { B(m, 0, 0, 0, w - .04, .025, d - .04, M.conc2(), p
 function tree3(m, x, z, s, kind) {
   s = s || 1;
   if (kind === 'pin') { Cyl(m, x, 0, z, .025 * s, .035 * s, .2 * s, M.trunk(), 6); Cone(m, x, .12 * s, z, .2 * s, .38 * s, M.leaf2(), 8); Cone(m, x, .32 * s, z, .14 * s, .3 * s, M.leaf2(), 8); return; }
-  Cyl(m, x, 0, z, .025 * s, .035 * s, .22 * s, M.trunk(), 6);
-  Sph(m, x, .36 * s, z, .2 * s, kind === 'clair' ? M.leaf3() : M.leaf(), 1, .9, 1);
-  Sph(m, x + .07 * s, .3 * s, z + .05 * s, .13 * s, M.leaf2());
+  // feuillu en grappes (même forme que les arbres de la carte), vert naturel et non plus « bonbon »
+  const TG = MT.treeG || (MT.treeG = treeGeo('', true)), hv = hash2(Math.round(x * 97), Math.round(z * 89), 7);
+  const col = kind === 'clair' ? ['#6a8a3c', '#7a9444', '#5f8a3e'][Math.floor(hv * 3)] : ['#4d6e2c', '#56722f', '#466b33'][Math.floor(hv * 3)];
+  const mat = MT['tv' + col] || (MT['tv' + col] = new THREE.MeshLambertMaterial({ color: col, vertexColors: true }));
+  const k = s * .92; m.put(TG.clone(), mat, x, 0, z, hv * 6.28, 0, 0, [k, k * (.92 + hv * .2), k]);
 }
 function bush(m, x, z, s, mat) { Sph(m, x, .05 * s, z, .09 * s, mat || M.hedge(), 1.2, .8, 1.2, 0); }
 function hedge(m, x, z, w, d) { B(m, x, 0, z, w, .1, d, M.hedge()); }
@@ -615,6 +627,13 @@ function mZSite(m) {
   B(m, 0, .02, -.05, .6, .16, .5, lam('#b9b6ae'), lam('#9d9a93')); B(m, 0, .02, -.05, .66, .28, .56, scaffoldMat());
   for (let i = 0; i < 2; i++) B(m, .3 - i * .14, .02, .34, .11, .06, .11, lam(i ? '#b5543a' : '#c9a36a'));
 }
+/* corps d'immeuble : murs, corniche en saillie, acrotère, édicule et clims sur le toit */
+function bodyCap(m, x, z, w, d, y0, h, wall, trim, ou, r, bare) {
+  B(m, x, y0, z, w, h, d, wall, roofMat('gravier'), ou);
+  const yt = y0 + h; B(m, x, yt - .012, z, w + .045, .03, d + .045, trim);
+  const t = .025; for (const [dx, dz, ww, dd] of [[0, -d / 2 + t / 2, w, t], [0, d / 2 - t / 2, w, t], [-w / 2 + t / 2, 0, t, d], [w / 2 - t / 2, 0, t, d]]) B(m, x + dx, yt + .018, z + dz, ww, .05, dd, trim);
+  if (!bare && w > .3 && d > .3) { B(m, x - w * .2, yt + .018, z - d * .15, Math.min(.2, w * .35), .1, Math.min(.16, d * .3), lam('#bdb9b0')); ac(m, x + w * .12, yt + .018, z + d * .05, r); }
+}
 function balconies(m, x, z, w, n, y0, mat) { for (let f = 1; f < n; f++) B(m, x, y0 + f * FH - .01, z, w, .025, .07, mat); }
 function mZone(m, o) {
   const t = o.t, lvl = Math.max(1, o.lvl || 1), v = o.v || 0, r = rng(v * 53 + lvl * 7 + (t === 'zr' ? 1 : t === 'zc' ? 2 : 3) * 101), ou = Math.floor(r() * 4) * .25;
@@ -652,17 +671,33 @@ function mZone(m, o) {
       }
       tree3(m, -.38, .38, .5, 'clair'); return;
     }
-    // immeubles et tours
+    // immeubles et tours : socle vitré, corps en L / avec attique / tour d'angle, corniches, toit équipé
     lot(m, 1, 1, 'pave');
-    const tall = lvl === 5, nf = tall ? 9 : 5, w = tall ? .72 : .84, d = tall ? .66 : .7;
-    const fk = tall ? ['blanc', 'verre4', 'pierre'][v % 3] : ['pierre', 'blanc', 'beton', 'brique'][v % 4];
-    const wall = facMat(fk);
-    B(m, 0, .02, -.04, w, nf * FH, d, wall, roofMat('gravier'), ou);
-    parapet(m, w, d, nf * FH + .02, lam('#cfcac0'));
-    if (fk !== 'verre4') balconies(m, 0, d / 2 - .04 + .03, w * .7, nf, .02, lam('#e8e4dc'));
-    B(m, -.15, nf * FH + .02, -.12, .2, .12, .18, lam('#c9c6be')); ac(m, .15, nf * FH + .02, -.1, r);
-    if (tall) { Cyl(m, .2, nf * FH + .02, .1, .06, .06, .1, M.metal(), 10); }
-    B(m, 0, .02, d / 2 - .04 + .004, .16, .22, .02, lam('#3a3f47'));
+    const tall = lvl === 5, nf = tall ? 9 : 5, z0 = -.04, shape = tall ? 3 : v % 3;
+    const fk = tall ? ['blanc', 'verre4', 'pierre'][v % 3] : ['pierre', 'blanc', 'beton', 'brique', 'enduit'][v % 5];
+    const wall = facMat(fk, fk === 'enduit' ? ['#d6c3a2', '#c7b69e', '#d2b597', '#b8c0c2'][(v >> 2) % 4] : null);
+    const trim = lam(fk === 'brique' ? '#e4ddd0' : fk === 'beton' ? '#8f8d87' : fk === 'verre4' ? '#5d6670' : '#efe9de');
+    const W1 = tall ? .74 : .86, D1 = tall ? .68 : .72, g1 = FH * 1.05, y1 = .02 + g1;
+    B(m, 0, .02, z0, W1 + .03, g1, D1 + .03, facMat('vitrine'), M.conc()); // rez-de-chaussée vitré
+    B(m, 0, y1 - .03, z0, W1 + .07, .03, D1 + .07, trim); // bandeau au-dessus des vitrines
+    B(m, 0, y1, z0 + D1 / 2 + .07, .26, .014, .12, trim); // auvent de l'entrée
+    if (shape === 1) { // en L : une aile haute, une aile plus basse devant
+      const wa = W1 * .56, wb = W1 - wa, db = D1 * .62;
+      bodyCap(m, -W1 / 2 + wa / 2, z0, wa, D1, y1, (nf - 1) * FH, wall, trim, ou, r);
+      bodyCap(m, W1 / 2 - wb / 2, z0 + D1 / 2 - db / 2, wb, db, y1, (nf - 2) * FH, wall, trim, ou + .5, r);
+      balconies(m, -W1 / 2 + wa / 2, z0 + D1 / 2 + .03, wa * .8, nf, .02, trim);
+    } else if (shape === 2) { // barre + tour d'angle plus haute
+      bodyCap(m, 0, z0, W1, D1, y1, (nf - 1) * FH, wall, trim, ou, r);
+      bodyCap(m, W1 / 2 - .13, z0 + D1 / 2 - .13, .28, .28, y1, nf * FH, facMat(fk === 'brique' ? 'pierre' : 'brique2'), trim, ou, r, 1);
+      balconies(m, -.12, z0 + D1 / 2 + .03, W1 * .5, nf, .02, trim);
+    } else { // barre avec attique en retrait (ou tour à couronne)
+      const hb = (nf - (tall ? 3 : 2)) * FH, ht = (tall ? 2 : 1) * FH;
+      bodyCap(m, 0, z0, W1, D1, y1, hb, wall, trim, ou, r, 1);
+      bodyCap(m, 0, z0 - .03, W1 - .16, D1 - .18, y1 + hb + .03, ht, wall, trim, ou, r);
+      if (fk !== 'verre4') balconies(m, 0, z0 + D1 / 2 + .03, W1 * .7, nf - (tall ? 2 : 1), .02, trim);
+      if (tall) { Cyl(m, .16, y1 + hb + ht + .06, -.1, .055, .055, .12, M.metal(), 10); Cyl(m, -.18, y1 + hb + ht + .06, -.06, .006, .006, .4, M.dark(), 4); }
+    }
+    if (fk === 'pierre' || fk === 'enduit' || fk === 'brique') for (const x of [-W1 / 2 + .015, W1 / 2 - .015]) B(m, x, y1, z0 + D1 / 2 + .012, .035, (shape === 1 && x > 0 ? nf - 2 : nf - 1) * FH, .02, trim); // chaînes d'angle
     if (r() < .6) tree3(m, -.4, .4, .45); return;
   }
   if (t === 'zc') {
@@ -686,16 +721,30 @@ function mZone(m, o) {
       else { for (const x of [-.3, .3]) { Cyl(m, x, .02, .38, .045, .035, .06, lam('#8a5f3c'), 8); Sph(m, x, .11, .38, .05, lam(nm === 'FLEURS' ? '#e84a7f' : '#4f9a48'), 1, .9, 1, 0); } B(m, .1, .02, .4, .07, .1, .03, lam('#2e3238')); }
       return;
     }
-    const nf = lvl === 3 ? 3 + (v % 3) : lvl === 4 ? 6 + (v % 3) : 11 + (v % 3), w = lvl === 5 ? .7 : .8 - (v % 2) * .06, d = lvl === 5 ? .66 : .7;
+    const nf = lvl === 3 ? 3 + (v % 3) : lvl === 4 ? 6 + (v % 3) : 11 + (v % 3), w = lvl === 5 ? .7 : .8 - (v % 2) * .06, d = lvl === 5 ? .66 : .7, z0 = -.04;
     const fk = lvl === 3 ? ['bureau', 'pierre', 'brique', 'blanc'][v % 4] : ['verre', 'verre2', 'verre3', 'verre4'][v % 4];
     const fm = lvl === 3 && fk === 'bureau' ? facMat('bureau', ['#9aa0a8', '#b3a796', '#8e9cab', '#a7b09c'][(v >> 2) % 4]) : facMat(fk);
-    B(m, 0, .02, -.04, w + .04, FH * 1.1, d + .04, facMat('vitrine'), M.conc());
-    B(m, 0, .02 + FH * 1.1, -.04, w, (nf - 1) * FH, d, fm, roofMat('gravier'), ou);
-    if (lvl === 3) B(m, 0, .02 + FH * 1.1 - .02, -.04 + d / 2 + .05, w, .015, .1, texMat('aw' + sc, stripeTex(sc, '#ffffff')));
-    const top = .02 + FH * 1.1 + (nf - 1) * FH;
-    if (lvl === 5) { B(m, 0, top, -.04, w * .7, FH * 1.2, d * .7, facMat(fk), roofMat('gravier'), ou); Cyl(m, 0, top + FH * 1.2, -.04, .012, .012, .35, M.metal(), 4); }
-    else { parapet(m, w, d, top, lam('#9aa3ab')); ac(m, 0, top, -.06, r); }
-    sign(m, nm, sc, 0, .02 + FH * 1.1 + .03, -.04 + d / 2 + .032, .4, 0);
+    const trim = lam(lvl === 3 ? (fk === 'brique' ? '#e4ddd0' : '#d9d4ca') : ['#3d4550', '#55606b', '#2f353d', '#7d8893'][v % 4]);
+    const g1 = FH * 1.1, y1 = .02 + g1;
+    B(m, 0, .02, z0, w + .04, g1, d + .04, facMat('vitrine'), M.conc());
+    B(m, 0, y1 - .03, z0, w + .08, .03, d + .08, trim); // bandeau
+    if (lvl === 3) {
+      B(m, 0, y1 - .02, z0 + d / 2 + .05, w, .015, .1, texMat('aw' + sc, stripeTex(sc, '#ffffff')));
+      bodyCap(m, 0, z0, w, d, y1, (nf - 1) * FH, fm, trim, ou, r);
+      for (const x of [-w / 2 + .015, w / 2 - .015]) B(m, x, y1, z0 + d / 2 + .012, .035, (nf - 1) * FH, .02, trim);
+    } else {
+      // tour de bureaux : socle, fût, retrait en haut, arêtes et couronne
+      const hb = (nf - 1 - (lvl === 5 ? 3 : 2)) * FH, ht = (lvl === 5 ? 3 : 2) * FH, wt = w - .12, dt = d - .12;
+      B(m, 0, y1, z0, w, hb, d, fm, roofMat('gravier'), ou);
+      B(m, 0, y1 + hb, z0, w + .03, .035, d + .03, trim); // terrasse du retrait
+      B(m, 0, y1 + hb + .035, z0, wt, ht, dt, fm, roofMat('gravier'), ou);
+      for (const [a, c] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { B(m, a * (w / 2 - .012), y1, z0 + c * (d / 2 - .012), .03, hb, .03, trim); B(m, a * (wt / 2 - .012), y1 + hb + .035, z0 + c * (dt / 2 - .012), .03, ht, .03, trim); }
+      const top = y1 + hb + .035 + ht;
+      B(m, 0, top, z0, wt + .02, .05, dt + .02, trim); B(m, -.06, top + .05, z0 - .02, wt * .5, .12, dt * .45, lam('#9aa3ab'));
+      if (lvl === 5) Cyl(m, .1, top + .17, z0, .012, .012, .4, M.metal(), 4); else ac(m, .12, top + .05, z0 + .08, r);
+      for (let i = 0; i < 2; i++) B(m, -w * .25 + i * w * .5, .02 + .3, z0 + d / 2 + .06, .02, .02, .02, M.dark()); // appliques
+    }
+    sign(m, nm, sc, 0, y1 + .03, z0 + d / 2 + .032, .4, 0);
     return;
   }
   // industries

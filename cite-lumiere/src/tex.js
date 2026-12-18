@@ -8,8 +8,11 @@ function ctex(c, rep, lin) {
   if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   if (!lin) t.encoding = THREE.sRGBEncoding;
   t.anisotropy = MAXANI;
+  (c.__t || (c.__t = [])).push(t);
   return t;
 }
+/* dessiné avant l'arrivée des photos : on redessine dès qu'elles sont là */
+function photoLate(c, redraw) { if (PHOTO.ok) return; PHOTO.ready.then(() => { redraw(); for (const t of c.__t || []) t.needsUpdate = true; }); }
 function speckle(g, w, h, amp, n, sz, seed) {
   const r = rng(seed || 7);
   for (let i = 0; i < n; i++) {
@@ -28,37 +31,40 @@ function tileNoise(S, n, seed) {
 /* motifs répétables (herbe, bitume, trottoir…) */
 function patCanvas(k) {
   if (TX['p' + k]) return TX['p' + k];
-  const S = 256, c = mkCanvas(S, S), g = c.getContext('2d'), r = rng(k.length * 17 + 3);
+  const c = mkCanvas(256, 256); patDraw(k, c); photoLate(c, () => patDraw(k, c));
+  return (TX['p' + k] = c);
+}
+function patDraw(k, c) {
+  const S = 256, g = c.getContext('2d'), r = rng(k.length * 17 + 3);
   const blot = (col, a, n, rmin, rmax) => { for (let i = 0; i < n; i++) { const x = r() * S, y = r() * S, rr = rmin + r() * (rmax - rmin); g.fillStyle = col; g.globalAlpha = a * (.4 + r() * .6); for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { g.beginPath(); g.ellipse(x + dx, y + dy, rr, rr * (.6 + r() * .5), r() * 3, 0, 7); g.fill(); } } g.globalAlpha = 1; };
   if (k === 'grass' || k === 'forest' || k === 'lawn') {
-    const base = { grass: [88, 116, 54], forest: [62, 88, 38], lawn: [96, 128, 58] }[k], dry = [128, 126, 70], dark = [52, 72, 34];
+    const base = { grass: [86, 108, 54], forest: [60, 82, 40], lawn: [90, 116, 58] }[k], dry = [128, 126, 70], dark = [52, 72, 34];
     const n1 = tileNoise(S, 4, 11 + k.length), n2 = tileNoise(S, 9, 23 + k.length), n3 = tileNoise(S, 24, 37), n4 = tileNoise(S, 64, 41), im = g.createImageData(S, S), D = im.data;
     for (let i = 0; i < S * S; i++) {
       const a = n1[i] * .55 + n2[i] * .3 + n3[i] * .15, dk = sstep2(.58, .3, a) * .55, dr = sstep2(.55, .78, n2[i] * .6 + n1[i] * .4) * (k === 'forest' ? .2 : .45), f = .9 + n4[i] * .2;
       for (let c = 0; c < 3; c++) D[i * 4 + c] = ((base[c] * (1 - dr) + dry[c] * dr) * (1 - dk) + dark[c] * dk) * f;
       D[i * 4 + 3] = 255;
     }
-    g.putImageData(im, 0, 0); speckle(g, S, S, .1, 3000, 1.5, 11);
+    g.putImageData(im, 0, 0); speckle(g, S, S, .06, 2000, 1.5, 11); photoGrain(g, 'grass', 0, 0, S, S, 128, .75);
   } else if (k === 'asph') {
-    g.fillStyle = '#50545b'; g.fillRect(0, 0, S, S); speckle(g, S, S, .22, 5000, 1.6, 5); blot('#3e4248', .25, 12, 8, 30);
+    g.fillStyle = '#4d5157'; g.fillRect(0, 0, S, S); blot('#3e4248', .25, 12, 8, 30); photoGrain(g, 'asph', 0, 0, S, S, 128, .55); speckle(g, S, S, .12, 3000, 1.4, 5);
   } else if (k === 'walk') {
-    g.fillStyle = '#cbc6bb'; g.fillRect(0, 0, S, S); speckle(g, S, S, .12, 2000, 2, 9);
-    g.strokeStyle = 'rgba(90,85,75,.28)'; g.lineWidth = 1.2; for (let i = 0; i <= S; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke(); }
+    g.fillStyle = '#c4bfb4'; g.fillRect(0, 0, S, S); photoGrain(g, 'pave', 0, 0, S, S, 128, .9); speckle(g, S, S, .06, 1000, 2, 9);
+    g.strokeStyle = 'rgba(90,85,75,.22)'; g.lineWidth = 1.2; for (let i = 0; i <= S; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke(); }
   } else if (k === 'sand') {
     g.fillStyle = '#e7d3a0'; g.fillRect(0, 0, S, S); blot('#d8c088', .3, 20, 10, 30); speckle(g, S, S, .2, 3000, 1.5, 4);
   } else if (k === 'pave') {
     g.fillStyle = '#c9c3b6'; g.fillRect(0, 0, S, S);
     for (let y = 0; y < S; y += 16) for (let x = 0; x < S; x += 16) { g.fillStyle = shade('#c9c3b6', .9 + r() * .18); g.fillRect(x + 1, y + 1, 14, 14); }
-    speckle(g, S, S, .1, 1500, 1.5, 6);
+    photoGrain(g, 'pave', 0, 0, S, S, 128, .7); speckle(g, S, S, .06, 1000, 1.5, 6);
   } else if (k === 'gravel') {
-    g.fillStyle = '#b9ac93'; g.fillRect(0, 0, S, S); speckle(g, S, S, .35, 6000, 2.2, 8);
+    g.fillStyle = '#b3a78f'; g.fillRect(0, 0, S, S); photoGrain(g, 'gravel', 0, 0, S, S, 96, 1); speckle(g, S, S, .2, 3000, 2.2, 8);
   } else if (k === 'dirt') {
-    g.fillStyle = '#9b7a52'; g.fillRect(0, 0, S, S); blot('#7e6040', .35, 20, 8, 30); speckle(g, S, S, .25, 4000, 2, 2);
+    g.fillStyle = '#9b7a52'; g.fillRect(0, 0, S, S); blot('#7e6040', .35, 20, 8, 30); photoGrain(g, 'gravel', 0, 0, S, S, 128, .8); speckle(g, S, S, .15, 2000, 2, 2);
   } else if (k === 'parking') {
-    g.fillStyle = '#5a5e64'; g.fillRect(0, 0, S, S); speckle(g, S, S, .2, 4000, 1.6, 3);
+    g.fillStyle = '#55595f'; g.fillRect(0, 0, S, S); photoGrain(g, 'asph', 0, 0, S, S, 128, 1);
     g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 2.5; for (let x = 0; x < S; x += 32) { g.beginPath(); g.moveTo(x, 10); g.lineTo(x, 90); g.moveTo(x, 166); g.lineTo(x, 246); g.stroke(); }
   }
-  return (TX['p' + k] = c);
 }
 function patTex(k, rep) { const key = 'pt' + k; if (TX[key]) return TX[key]; const t = ctex(patCanvas(k), true); if (rep) t.repeat.set(rep, rep); return (TX[key] = t); }
 
@@ -66,16 +72,16 @@ function patTex(k, rep) { const key = 'pt' + k; if (TX[key]) return TX[key]; con
 const FAC = {
   brique: { wall: '#9a4b36', pat: 'brick', win: [.24, .2, .52, .56], frame: '#efe6d8', glass: 'sky', sill: 1, cross: 1, lit: .45 },
   brique2: { wall: '#b06a48', pat: 'brick', win: [.24, .2, .52, .56], frame: '#f3efe6', glass: 'sky', sill: 1, cross: 1, lit: .45 },
-  pierre: { wall: '#e2d5b9', pat: 'stone', win: [.27, .12, .46, .72], frame: '#f2ece0', glass: 'sky', sill: 1, cross: 1, balc: 1, lit: .5 },
-  enduit: { wall: '#ece6da', pat: 'plaster', win: [.3, .22, .4, .5], frame: '#ffffff', glass: 'sky', sill: 1, shut: 1, lit: .45 },
-  blanc: { wall: '#eeeeea', pat: 'plaster', win: [.12, .22, .76, .5], frame: '#5a6068', glass: 'sky', band: '#d8d6d0', lit: .5 },
+  pierre: { wall: '#d9cbaf', pat: 'stone', win: [.27, .12, .46, .72], frame: '#f2ece0', glass: 'sky', sill: 1, cross: 1, balc: 1, lit: .5 },
+  enduit: { wall: '#e3dccd', pat: 'plaster', win: [.3, .22, .4, .5], frame: '#ffffff', glass: 'sky', sill: 1, shut: 1, lit: .45 },
+  blanc: { wall: '#e2e0da', pat: 'plaster', win: [.12, .22, .76, .5], frame: '#5a6068', glass: 'sky', band: '#d8d6d0', lit: .5 },
   beton: { wall: '#b4b2ab', pat: 'panel', win: [.1, .24, .8, .46], frame: '#3a3f46', glass: 'dark', band: '#9d9b94', lit: .5 },
   bureau: { wall: '#9aa0a8', pat: 'panel', win: [.06, .16, .88, .66], frame: '#2c3138', glass: 'sky', lit: .62, cool: 1 },
   verre: { wall: '#50708c', pat: 'curtain', glass: 'sky', lit: .6, cool: 1 },
   verre2: { wall: '#4f7d7a', pat: 'curtain', glass: 'teal', lit: .6, cool: 1 },
   verre3: { wall: '#45546b', pat: 'curtain', glass: 'dark', lit: .65, cool: 1 },
   verre4: { wall: '#9fb6c8', pat: 'curtain', glass: 'silver', lit: .6, cool: 1 },
-  maison: { wall: '#f1ead9', pat: 'siding', win: [.31, .26, .38, .42], frame: '#ffffff', glass: 'sky', shut: 1, lit: .5 },
+  maison: { wall: '#e9e1cf', pat: 'siding', win: [.31, .26, .38, .42], frame: '#ffffff', glass: 'sky', shut: 1, lit: .5 },
   usine: { wall: '#7d4630', pat: 'brick', win: [.18, .12, .64, .34], frame: '#3a3f46', glass: 'dark', cross: 1, lit: .3 },
   metal: { wall: '#a3adb5', pat: 'metal', lit: 0 },
   vitrine: { wall: '#3b4048', pat: 'shop', glass: 'sky', lit: .9 }
@@ -104,6 +110,9 @@ function facadeTex(key, col) {
   else if (F.pat === 'panel') { speckle(g, S, S, .08, 1500, 2, 5); g.fillStyle = 'rgba(0,0,0,.18)'; for (let i = 0; i < S; i += Cl) { g.fillRect(i, 0, 1.5, S); g.fillRect(0, i, S, 1.5); } }
   else if (F.pat === 'siding') { for (let y = 0; y < S; y += 5.33) { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(0, y, S, 1.2); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, y + 1.2, S, 1); } }
   else if (F.pat === 'metal') { for (let x = 0; x < S; x += 6) { g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(x, 0, 2, S); g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(x + 3, 0, 2, S); } speckle(g, S, S, .08, 800, 3, 6); }
+  // grain photo du matériau + salissures douces (plus de mur « carton » tout lisse)
+  const GR = { brick: ['brick', 64, .85], stone: ['stucco', 128, .8], plaster: ['plaster', 128, .95], panel: ['concrete', 128, .9], siding: ['plaster', 128, .5], metal: ['iron', 64, .7] }[F.pat];
+  if (GR) { photoGrain(g, GR[0], 0, 0, S, S, GR[1], GR[2]); photoGrain(g, 'concrete', 0, 0, S, S, 256, .45, 'soft-light'); }
   for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
     const x0 = i * Cl, y0 = j * Cl;
     if (F.pat === 'curtain') {
@@ -128,6 +137,8 @@ function facadeTex(key, col) {
     glassFill(g, X, Y, Wd, Ht, F.glass, r);
     if (F.cross) { g.fillStyle = F.frame; g.fillRect(X + Wd / 2 - 1.2, Y, 2.4, Ht); g.fillRect(X, Y + Ht * .38, Wd, 2.2); }
     if (F.sill) { g.fillStyle = shade(F.frame, .9); g.fillRect(X - 4, Y + Ht + 2, Wd + 8, 3.5); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(X - 4, Y + Ht + 5.5, Wd + 8, 1.5); }
+    if (F.pat !== 'metal') { const sy = Y + Ht + (F.sill ? 7 : 3), sg = g.createLinearGradient(0, sy, 0, sy + 20); sg.addColorStop(0, 'rgba(45,38,30,.16)'); sg.addColorStop(1, 'rgba(45,38,30,0)'); g.fillStyle = sg; g.fillRect(X + Wd * .1, sy, Wd * .8, 20); } // coulures sous les fenêtres
+    g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(X, Y, Wd, 2.5); g.fillRect(X, Y, 2, Ht); // ombre de l'embrasure (fenêtre en retrait)
     if (F.balc && (j === 1 || j === 3)) { g.fillStyle = '#2b2b2e'; g.fillRect(x0 + 2, Y + Ht - 10, Cl - 4, 2); for (let k = x0 + 4; k < x0 + Cl - 2; k += 3.2) g.fillRect(k, Y + Ht - 10, 1, 11); g.fillRect(x0 + 2, Y + Ht + 1, Cl - 4, 2); }
     if (r() < F.lit) { const lc = F.cool ? ['#fff1d0', '#ffffff'] : ['#ffc46a', '#ffe0a0']; const lg = ge.createLinearGradient(0, Y, 0, Y + Ht); lg.addColorStop(0, lc[1]); lg.addColorStop(1, lc[0]); ge.fillStyle = lg; ge.globalAlpha = .6 + r() * .4; ge.fillRect(X, Y, Wd, Ht); ge.globalAlpha = 1; }
   }
@@ -149,6 +160,8 @@ function roofTex(k) {
   else if (k === 'tole') { g.fillStyle = '#9aa3ab'; g.fillRect(0, 0, S, S); for (let x = 0; x < S; x += 6) { g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x, 0, 2, S); g.fillStyle = 'rgba(0,0,0,.15)'; g.fillRect(x + 3, 0, 2, S); } }
   else if (k === 'solaire') { g.fillStyle = '#1d3358'; g.fillRect(0, 0, S, S); g.strokeStyle = 'rgba(180,200,230,.5)'; g.lineWidth = 1; for (let i = 0; i <= S; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke(); } const gr = g.createLinearGradient(0, 0, S, S); gr.addColorStop(0, 'rgba(255,255,255,.18)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, S, S); }
   else if (k === 'helipad') { g.fillStyle = '#5b6068'; g.fillRect(0, 0, S, S); g.strokeStyle = '#ffd34d'; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 48, 0, 7); g.stroke(); g.fillStyle = '#fff'; g.font = '900 60px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('H', 64, 68); }
+  const RG = { gravier: ['gravel', 64, 1], tuiles: ['tiles', 64, .75], ardoise: ['slate', 64, .75], ardoiseB: ['slate', 32, .35], zinc: ['iron', 64, .45], tole: ['iron', 64, .55], toleR: ['iron', 64, .55] }[k] || (k[0] === '#' ? ['concrete', 128, .6] : null);
+  if (RG) photoGrain(g, RG[0], 0, 0, S, S, RG[1], RG[2]);
   return (TX[id] = ctex(c, true));
 }
 /* ---- enseignes ---- */

@@ -60,7 +60,7 @@ function togglePol(k) {
 
 /* ---------- quartiers : un bloc de 8 x 8 cases = un quartier ---------- */
 const DNAMES = ['Le Centre', 'Les Tilleuls', 'Bellevue', 'Le Moulin', 'Les Coteaux', 'La Gare', 'Les Acacias', 'Le Port', 'La Colline', 'Les Prés', 'Beauséjour', 'Les Glycines', 'Les Vignes', 'Le Lac', 'Les Pins', 'Montplaisir', 'Les Roses', 'La Source', 'Le Parc', 'Les Hauts', 'Les Jardins', 'Bel-Air', 'La Fontaine', 'Les Charmes', 'Le Marais', 'Les Lilas', 'Le Belvédère', 'Les Platanes', 'La Prairie', 'Le Clos', 'Les Érables', 'Les Mûriers', 'La Forge', 'Les Cerisiers', 'Les Saules', 'Le Verger'];
-function hallBlock() { const h = G.bld.find(b => b.t === 'mairie'); return h ? ((h.y + 1) / BS | 0) * NB + ((h.x + 1) / BS | 0) : 14; }
+function hallBlock() { if (G.hb0 != null) return G.hb0; const h = G.bld.find(b => b.t === 'mairie'); const k = h ? ((h.y + 1) / BS | 0) * NB + ((h.x + 1) / BS | 0) : 14; if (h) G.hb0 = k; return k; } // noms figés : déplacer la mairie ne renomme pas les quartiers
 function distName(i) { if (G.dn && G.dn[i]) return G.dn[i]; const n = DNAMES.length; return DNAMES[(((i - hallBlock()) * 7) % n + n) % n]; }
 function distOf(b) { const d = BT[b.t]; return (Math.floor(b.y + d.d / 2) / BS | 0) * NB + (Math.floor(b.x + d.w / 2) / BS | 0); }
 function distStats() {

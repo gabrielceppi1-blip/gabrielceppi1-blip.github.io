@@ -94,14 +94,18 @@ function worldCol(x, z, h, ny, out, nf) { // nf : sol de ville (pas d'ombre de f
 }
 /* texture de détail (gris, multipliée par la couleur du sol) */
 function detailTex() {
-  const S = 256, c = mkCanvas(S, S), g = c.getContext('2d'), r = rng(91);
+  const c = mkCanvas(256, 256); detailDraw(c); WD.detC = c;
+  photoLate(c, () => { detailDraw(c); WD.detM = null; });
+  return ctex(c, true, true);
+}
+function detailDraw(c) {
+  const S = 256, g = c.getContext('2d'), r = rng(91);
   g.fillStyle = '#d0d0d0'; g.fillRect(0, 0, S, S);
   for (let i = 0; i < 60; i++) {
     const x = r() * S, y = r() * S, rr = 8 + r() * 30, a = .05 + r() * .07, dark = r() < .5;
     for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rr); gr.addColorStop(0, dark ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x + dx - rr, y + dy - rr, rr * 2, rr * 2); }
   }
-  speckle(g, S, S, .2, 3500, 2, 13);
-  WD.detC = c; return ctex(c, true, true);
+  speckle(g, S, S, .12, 2500, 2, 13); photoGrain(g, 'grass', 0, 0, S, S, 128, .8);
 }
 /* même texture pour le sol de la ville : multiplicateur préparé (pas de couture avec la campagne) */
 function detailMul() {

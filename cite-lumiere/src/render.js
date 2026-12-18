@@ -25,8 +25,8 @@ MAXANI = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#9fd3f5'); scene.fog = new THREE.Fog('#9fd3f5', 80, 220);
 const camera = new THREE.PerspectiveCamera(30, 1, .3, 700);
-const hemi = new THREE.HemisphereLight('#c4dcf5', '#7d7a62', .78); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#fff1dc', 1.35); sun.castShadow = true;
+const hemi = new THREE.HemisphereLight('#c4dcf5', '#7d7a62', .52); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff1dc', 1.75); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
 scene.add(sun, sun.target);
 const SUN_DIR = new THREE.Vector3(-.5, .92, .78).normalize();
@@ -742,8 +742,8 @@ function applyNight(n) {
   scene.background.copy(SKY_D).lerp(_c0.set('#ffb27a'), ss * .7).lerp(SKY_N, Math.max(0, n * 1.25 - .25)); scene.fog.color.copy(scene.background);
   SKY.mat.uniforms.hor.value.copy(scene.background); SKY.mat.uniforms.top.value.set('#4a86c8').lerp(_c0.set('#5a4a9a'), ss * .6).lerp(_c0.set('#070d22'), n);
   SKY.mat.uniforms.sunC.value.set(ss > .2 ? '#ff9a50' : '#fff2cc'); SKY.mat.uniforms.n.value = n; sea.material.uniforms.n.value = n * .9;
-  sun.intensity = lerp(1.35, .3, n); sun.color.set(n > .6 ? '#8fa6dc' : ss > .3 ? '#ffb27e' : '#fff1dc');
-  hemi.intensity = lerp(.78, .5, n); hemi.color.set(n > .5 ? '#5068a0' : '#c4dcf5'); hemi.groundColor.set(n > .5 ? '#22242c' : '#7d7a62');
+  sun.intensity = lerp(1.75, .3, n); sun.color.set(n > .6 ? '#8fa6dc' : ss > .3 ? '#ffb27e' : '#fff1dc');
+  hemi.intensity = lerp(.52, .5, n); hemi.color.set(n > .5 ? '#5068a0' : '#c4dcf5'); hemi.groundColor.set(n > .5 ? '#22242c' : '#7d7a62');
   for (const m of NIGHT_MATS) m.emissiveIntensity = n * (m.userData.glass ? .9 : 1.25);
   for (const k in FRAME) if (FRAME[k].isMaterial) { const f = FRAME[k]; f.userData.c0 = f.userData.c0 || f.color.clone(); f.color.copy(f.userData.c0).multiplyScalar(lerp(1, .2, n)); }
   for (const m of GLOW_MATS) m.color.copy(m.userData.day).lerp(m.userData.night, n);
@@ -1190,12 +1190,14 @@ cv.addEventListener('pointerdown', e => {
   if (PTR.size === 1) {
     const m = RD.mode, g0 = groundAt(sx, sy);
     gest = { k: 'pan', x0: sx, y0: sy, t0: performance.now(), moved: 0, gx: g0[0], gy: g0[1] };
+    if (m.k === 'view' && !W.visit) gest.lp = setTimeout(() => longPress(sx, sy), 430);
     if (m.k === 'place') {
       const [tx, ty] = s2t(sx, sy), d = BT[m.t];
       if (tx >= m.x - 1 && tx <= m.x + d.w && ty >= m.y - 1 && ty <= m.y + d.d) { gest.k = 'ghost'; gest.ox = tx - m.x; gest.oy = ty - m.y; }
     } else if (m.k === 'road' || m.k === 'zone') { gest.k = 'paint'; paintAt(sx, sy); }
   } else if (PTR.size === 2) {
     const [a, b] = [...PTR.values()];
+    if (gest && gest.lp) clearTimeout(gest.lp);
     if (gest && gest.k === 'paint') endPaint();
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, gm = groundAt(mx, my);
     gest = { k: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, a0: Math.atan2(b.y - a.y, b.x - a.x), z0: RD.cam.z, r0: RD.cam.rot, gx: gm[0], gy: gm[1], moved: 99 };
@@ -1219,6 +1221,7 @@ cv.addEventListener('pointermove', e => {
   }
   const dx = sx - gest.x0, dy = sy - gest.y0;
   gest.moved = Math.max(gest.moved, Math.hypot(dx, dy));
+  if (gest.lp && gest.moved > 10) { clearTimeout(gest.lp); gest.lp = 0; }
   if (gest.k === 'pan') { if (gest.moved > 6) { if (FOL.c) stopFollow(); keepUnder(sx, sy, gest.gx, gest.gy); } }
   else if (gest.k === 'ghost') { const [tx, ty] = s2t(sx, sy); RD.mode.x = clamp(tx - gest.ox, 0, N - BT[RD.mode.t].w); RD.mode.y = clamp(ty - gest.oy, 0, N - BT[RD.mode.t].d); emit('ghost'); }
   else if (gest.k === 'paint') paintAt(sx, sy);
@@ -1228,9 +1231,18 @@ function upPtr(e) {
   PTR.delete(e.pointerId);
   if (gest && gest.k === 'pinch') { if (PTR.size === 0) { gest = null; RD.pinch = false; } else if (PTR.size === 1) { const p = [...PTR.values()][0], g0 = groundAt(p.x, p.y); gest = { k: 'pan', x0: p.x, y0: p.y, t0: 0, moved: 99, gx: g0[0], gy: g0[1] }; } return; }
   if (!gest) return;
-  const g = gest; gest = null;
+  const g = gest; gest = null; if (g.lp) clearTimeout(g.lp);
   if (g.k === 'paint') { endPaint(); return; }
   if (g.moved < 10 && performance.now() - g.t0 < 600) { const [sx, sy] = loc(e); tap(sx, sy); }
+}
+/* rester appuyé sur un bâtiment : il se soulève et suit le doigt */
+function longPress(sx, sy) {
+  const g = gest; if (!g || g.k !== 'pan' || g.moved > 10 || PTR.size !== 1 || RD.mode.k !== 'view' || W.visit) return;
+  g.lp = 0; const b = hitBuilding(sx, sy); if (!b) return;
+  if (BT[b.t].z) { toast('Les immeubles des zones poussent tout seuls : on ne peut pas les déplacer.', 'zone'); return; }
+  startPlace(b.t, b, true);
+  const [tx, ty] = s2t(sx, sy); g.k = 'ghost'; g.ox = clamp(tx - b.x, -1, BT[b.t].w); g.oy = clamp(ty - b.y, -1, BT[b.t].d); g.t0 = 0; g.moved = 99;
+  try { navigator.vibrate && navigator.vibrate(25); } catch (e) { } sfx('pop'); emit('ghost');
 }
 cv.addEventListener('pointerup', upPtr); cv.addEventListener('pointercancel', upPtr);
 cv.addEventListener('wheel', e => {

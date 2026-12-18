@@ -527,7 +527,7 @@ const VIEWS = {
 };
 function needGrid0(rec) { let s = '<div class="need">'; for (const k in rec) s += `<div class="nd">${ic(k)}<span>×${rec[k]}</span><small>${esc(IT[k].n)}</small></div>`; return s + '</div>'; }
 function chip(ok, icn, label) { return `<span class="chip ${ok ? 'ok' : 'no'}">${ic(icn)}${esc(label)}</span>`; }
-function moveBtns(b) { const d = BT[b.t]; return `<div class="btns">${d.fixed && b.t !== 'mairie' ? `<button class="btn sm gy" data-a="move">${ic('move')}Déplacer</button>` : d.fixed ? '' : `<button class="btn sm gy" data-a="move">${ic('move')}Déplacer</button>${['res', 'com', 'ind'].includes(d.cat) ? '' : `<button class="btn sm rd" data-a="demo">${ic('bulldoze')}Détruire</button>`}`}</div>`; }
+function moveBtns(b) { const d = BT[b.t]; return `<div class="btns">${d.fixed ? `<button class="btn sm gy" data-a="move">${ic('move')}Déplacer</button>` : `<button class="btn sm gy" data-a="move">${ic('move')}Déplacer</button>${['res', 'com', 'ind'].includes(d.cat) ? '' : `<button class="btn sm rd" data-a="demo">${ic('bulldoze')}Détruire</button>`}`}</div>`; }
 function price(id, def) { return (NAT && NAT.prices && NAT.prices[id]) || def; }
 function unlocksAt(l) {
   const r = [];
@@ -611,7 +611,7 @@ function setModebar(msg, btns) {
   $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
 }
 function endMode() { RD.mode = { k: 'view' }; $('#modebar').classList.add('hide'); $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); const il = $('#infoLeg'); if (il) il.remove(); $('#modeBtns').classList.remove('maps'); document.body.classList.remove('mapsOn'); $('#mainbar').classList.remove('hide'); $('#rcol').classList.remove('hide'); hudSig = ''; updHUD(); }
-function startPlace(t, moving) {
+function startPlace(t, moving, noFly) {
   closeSheet();
   const d = BT[t], [cx, cy] = center();
   let [x, y] = s2t(cx, cy - 40);
@@ -626,7 +626,7 @@ function startPlace(t, moving) {
   }
   RD.mode = { k: 'place', t, x: clamp(x, 0, N - d.w), y: clamp(y, 0, N - d.d), move: moving || null };
   // la caméra vole jusqu'à la place proposée et s'approche un peu
-  focusTile(RD.mode.x + d.w / 2, RD.mode.y + d.d / 2 + .6, clamp(Math.max(RD.cam.z, 1.5 - Math.max(d.w, d.d) * .08), .9, 1.9));
+  if (!noFly) focusTile(RD.mode.x + d.w / 2, RD.mode.y + d.d / 2 + .6, clamp(Math.max(RD.cam.z, 1.5 - Math.max(d.w, d.d) * .08), .9, 1.9));
   const cost = moving ? '' : ' · ' + mini('coin', fmt(costOf(t)));
   setModebar(`<span class="pn">${catDot(t)}${esc(moving ? 'Déplacer : ' + d.n : d.n)}${cost}</span><small id="pWhy"></small>`, '');
   $('#modebar').classList.add('place');
