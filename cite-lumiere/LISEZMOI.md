@@ -40,6 +40,20 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 5.6
+
+- **Image plus claire et plus gaie** : ciel bleu, herbe plus verte, ombres moins dures, couleurs plus vives le jour.
+- **Routes arrondies** : virages en courbe, trottoirs avec bordure blanche, ligne au milieu qui suit le virage,
+  passages piétons aux carrefours. **Parcelles** en dalle arrondie avec un rebord clair.
+- **Bâtiments plus gais** : façades crème, pêche, menthe, bleu ciel ; volets et portes colorés (formes inchangées).
+- **Menus refaits** : thème clair, boutons ronds en relief, fiches blanches arrondies, bouton Construire orange.
+- **Usines et commerces** : les produits en arc de bulles rondes autour du bâtiment, la production dans un plateau
+  en bas (Libre, en cours avec anneau de progression, prêt à récolter, + pour une place de plus), bouton « Tout ».
+- **Caméra** : le zoom s'arrête à hauteur des toits.
+- **Ville crédible sans perdre d'IPS** : police, pompiers et ambulances patrouillent autour de leur caserne,
+  des habitants vont à pied à la mairie, à l'école, au marché et dans les commerces.
+- Le suivi de voiture avec un nom est retiré.
+
 ## Nouveautés 5.5
 
 - **Tous les bâtiments principaux refaits dans Blender** (scripts dans `blender/`, faits pour ce jeu) : maisons et villas,
