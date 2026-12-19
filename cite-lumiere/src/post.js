@@ -47,7 +47,7 @@ const POST = { q: 'haute', lvl: 2, rt: {}, mats: {}, W: 0, H: 0 };
   ].join('\n'), { tD: { value: null }, px: { value: new THREE.Vector2() }, near: { value: 1 }, far: { value: 100 }, tanH: { value: new THREE.Vector2(1, 1) }, rad: { value: .55 } });
   // image finale : flou maquette, halo, tons (ACES), étalonnage, vignette
   POST.mats.comp = mk([
-    'uniform sampler2D tS;uniform sampler2D tQ;uniform sampler2D tE;uniform sampler2D tB;uniform sampler2D tA;uniform float aoK;uniform float dbg;uniform float expo;uniform float bloom;uniform float tilt;uniform float tTop;uniform float tBot;uniform float sat;uniform float con;uniform float vig;uniform float asp;uniform float warm;uniform float fx;varying vec2 vUv;',
+    'uniform sampler2D tS;uniform sampler2D tQ;uniform sampler2D tE;uniform sampler2D tB;uniform sampler2D tA;uniform float aoK;uniform float dbg;uniform float expo;uniform float bloom;uniform float tilt;uniform float tTop;uniform float tBot;uniform float sat;uniform float con;uniform float vig;uniform float asp;uniform float warm;uniform float fx;uniform float lift;varying vec2 vUv;',
     'vec3 rrt(vec3 v){vec3 a=v*(v+.0245786)-.000090537;vec3 b=v*(.983729*v+.4329510)+.238081;return a/b;}',
     'vec3 aces(vec3 c){const mat3 I=mat3(vec3(.59719,.07600,.02840),vec3(.35458,.90834,.13383),vec3(.04823,.01566,.83777));const mat3 O=mat3(vec3(1.60475,-.10208,-.00327),vec3(-.53108,1.10813,-.07276),vec3(-.07367,-.00605,1.07602));c*=expo/.6;c=I*c;c=rrt(c);c=O*c;return clamp(c,0.,1.);}',
     'vec3 srgb(vec3 c){return mix(pow(c,vec3(.41666))*1.055-vec3(.055),c*12.92,vec3(lessThanEqual(c,vec3(.0031308))));}',
@@ -55,11 +55,11 @@ const POST = { q: 'haute', lvl: 2, rt: {}, mats: {}, W: 0, H: 0 };
     'void main(){vec3 c=texture2D(tS,vUv).rgb;c*=mix(1.,texture2D(tA,vUv).r,aoK);',
     ' if(fx>.5){float m=smoothstep(tTop,tTop+.22,vUv.y)+smoothstep(tBot,tBot-.16,vUv.y);c=mix(c,texture2D(tQ,vUv).rgb,clamp(m,0.,1.)*tilt);',
     '  c+=(texture2D(tB,vUv).rgb*.55+texture2D(tE,vUv).rgb*.9)*bloom;}',
-    ' c=srgb(aces(c));float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5;',
+    ' c=srgb(aces(c));c=c+(1.-c)*c*lift;float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5;',
     ' c*=mix(vec3(.97,.99,1.04),vec3(1.03+warm,1.,.965-warm*.5),smoothstep(.05,.9,l));',
     ' vec2 q=(vUv-.5)*vec2(asp,1.);c*=1.-vig*smoothstep(.35,1.05,length(q));',
     ' c+=(hash(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(clamp(c,0.,1.),1.);if(dbg>.5)gl_FragColor=vec4(texture2D(tA,vUv).rrr,1.);}'
-  ].join('\n'), { tS: { value: null }, tQ: { value: null }, tE: { value: null }, tB: { value: null }, tA: { value: null }, aoK: { value: 0 }, dbg: { value: 0 }, expo: { value: 1.1 }, bloom: { value: .55 }, tilt: { value: .7 }, tTop: { value: .8 }, tBot: { value: .1 }, sat: { value: 1 }, con: { value: 1 }, vig: { value: .22 }, asp: { value: 1 }, warm: { value: 0 }, fx: { value: 1 } });
+  ].join('\n'), { tS: { value: null }, tQ: { value: null }, tE: { value: null }, tB: { value: null }, tA: { value: null }, aoK: { value: 0 }, dbg: { value: 0 }, expo: { value: 1.1 }, bloom: { value: .55 }, tilt: { value: .7 }, tTop: { value: .8 }, tBot: { value: .1 }, sat: { value: 1 }, con: { value: 1 }, vig: { value: .22 }, asp: { value: 1 }, warm: { value: 0 }, fx: { value: 1 }, lift: { value: 0 } });
 })();
 function postSize() {
   if (!GFX.post) return;
@@ -98,14 +98,14 @@ function renderFrame() {
     M.blur.uniforms.t.value = r.A2.texture; M.blur.uniforms.dir.value.set(0, 1 / r.A.height); postPass(M.blur, r.A);
   }
   const U = M.comp.uniforms, z = RD.cam.z, el = RD.el || 1;
-  U.tA.value = r.A.texture; U.dbg.value = POST.dbg ? 1 : 0; U.aoK.value = aoOn ? lerp(.85, .5, RD.nv) : 0;
+  U.tA.value = r.A.texture; U.dbg.value = POST.dbg ? 1 : 0; U.aoK.value = aoOn ? lerp(.55, .45, RD.nv) : 0;
   U.tS.value = r.S.texture; U.tQ.value = r.Q.texture; U.tE.value = r.E.texture; U.tB.value = r.B.texture; U.fx.value = fxOn ? 1 : 0;
   U.expo.value = renderer.toneMappingExposure;
-  U.bloom.value = lerp(.38, 1, RD.nv);
+  U.bloom.value = lerp(.3, 1, RD.nv);
   // flou maquette : plus fort quand la caméra est basse (le haut de l'écran est loin)
-  U.tilt.value = POST.lvl > 1 && RD.mode.k !== 'place' ? clamp(.3 + (1.05 - el) * .8, .3, .72) : 0;
+  U.tilt.value = POST.lvl > 1 && RD.mode.k !== 'place' ? clamp(.12 + (1.05 - el) * .45, .12, .38) : 0;
   U.tTop.value = lerp(.88, .74, clamp((1.05 - el) / .6, 0, 1)); U.tBot.value = .05;
-  U.sat.value = lerp(.97, .9, RD.nv); U.con.value = 1.1; U.warm.value = .012 * (1 - RD.nv); U.vig.value = lerp(.2, .34, RD.nv);
+  U.sat.value = lerp(1.15, .95, RD.nv); U.con.value = lerp(.98, 1.08, RD.nv); U.warm.value = .01 * (1 - RD.nv); U.vig.value = lerp(.05, .28, RD.nv); U.lift.value = .22 * (1 - RD.nv);
   postPass(M.comp, null);
 }
 /* qualité : auto / haute / moyenne / basse / économie (auto seulement : image réduite, sans ombres) */

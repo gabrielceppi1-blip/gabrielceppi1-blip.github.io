@@ -78,7 +78,7 @@ function forestAmt(x, z) {
   const s = x - shoreX(z);
   return sstep(.43, .56, fbm(x * .03, z * .03, 31)) * sstep(-7, -13, s);
 }
-const WCOL = { grass: new THREE.Color('#587436'), dry: new THREE.Color('#737a40'), forest: new THREE.Color('#3e5826'), dirt: new THREE.Color('#8a6a42'), alp: new THREE.Color('#6d8a4a'), rock: new THREE.Color('#8b857a'), snow: new THREE.Color('#f2f6fb'), sand: new THREE.Color('#ead7a2'), wet: new THREE.Color('#c4ac78'), deep: new THREE.Color('#5d7a6e') };
+const WCOL = { grass: new THREE.Color('#68973a'), dry: new THREE.Color('#82923f'), forest: new THREE.Color('#4a6e2a'), dirt: new THREE.Color('#8a6a42'), alp: new THREE.Color('#6d8a4a'), rock: new THREE.Color('#8b857a'), snow: new THREE.Color('#f2f6fb'), sand: new THREE.Color('#ead7a2'), wet: new THREE.Color('#c4ac78'), deep: new THREE.Color('#5d7a6e') };
 function worldCol(x, z, h, ny, out, nf) { // nf : sol de ville (pas d'ombre de forêt)
   const s = x - shoreX(z), fn = fbm(x * .03, z * .03, 21);
   out.copy(WCOL.grass).lerp(WCOL.dry, sstep(.52, .75, fn) * .5).lerp(WCOL.forest, sstep(.4, .2, fn) * .3);

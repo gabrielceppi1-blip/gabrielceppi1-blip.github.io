@@ -454,12 +454,7 @@ body.mapsOn #obj,body.mapsOn #util{visibility:hidden}
 .av .ico{width:20px;height:20px}
 .msg{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
 .msg .tx{flex:1}.msg .tx small{color:var(--sub);font-size:11px;font-weight:600}.msg p{margin:3px 0 0;font-size:13.5px;line-height:1.35}
-#fol{position:absolute;left:calc(var(--sl) + 10px);bottom:calc(var(--sb) + 84px);display:flex;align-items:center;gap:9px;padding:8px 8px 8px 9px;border-radius:14px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.25);color:#fff;font:500 12.5px Inter,sans-serif;max-width:min(420px,60%)}
-#fol .av{width:36px;height:36px}
-#fol .tx{flex:1;min-width:0;line-height:1.3}#fol .tx b{display:block;font-weight:700;font-size:14px}#fol .tx small{display:block;color:#cbd5e1;font-size:11.5px}
-#fol .fb{flex:none;height:38px;min-width:38px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;gap:4px;font:700 12px Inter,sans-serif}
-#fol .fb .ico{width:20px;height:20px}#fol .fb.x{font-size:16px;justify-content:center}
-body.radOn #clockW,body.radOn #feedB,body.radOn #fol{visibility:hidden}
+body.radOn #clockW,body.radOn #feedB{visibility:hidden}
 .bsum{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6px;margin-bottom:8px}
 .bsum>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .bsum small{display:block;color:var(--sub);font-size:11px;font-weight:600}
@@ -716,7 +711,7 @@ input.txt:focus{border-color:var(--ac)}
 #feedB p,#feedB .tx{color:var(--tx)}
 #clockW{border-radius:10px;background:var(--dk);border:1px solid var(--dl)}
 #clockW .sp.on{background:var(--ac);color:#fff}
-#fol{border-radius:10px;background:var(--dk);border:1px solid var(--dl)}
+
 .br b{background:var(--dk3)}.br em{color:#8fb8ff}
 .pc.can{color:#86e0a8}
 .pn,.pt{color:var(--tx2)}
@@ -783,7 +778,6 @@ body.lite{--glass:rgba(14,20,32,.86);--dk:rgba(15,19,25,.93)}
  </div>
  <div id="util"></div>
  <button id="feedB" class="hide" data-a="feed"></button>
- <div id="fol" class="hide"></div>
  <button id="obj" data-a="obj"></button>
  <div class="rcol" id="rcol">
   <button class="rb" id="bGift" data-l="Cadeau" data-a="gift" aria-label="Cadeau du jour"></button>

@@ -606,7 +606,7 @@ function vib(ms) { if (NAT && NAT.vib) NAT.vib(ms); else if (navigator.vibrate) 
 
 /* ---------- modes (poser, routes) ---------- */
 function setModebar(msg, btns) {
-  if (FOL.c) stopFollow(); $('#feedB').classList.add('hide');
+  $('#feedB').classList.add('hide');
   $('#modebar').classList.remove('place'); const gb = $('#gBtns'); if (gb) gb.remove(); const zd = $('#zDem'); if (zd) zd.remove(); const il = $('#infoLeg'); if (il) il.remove(); $('#modeBtns').classList.remove('maps'); document.body.classList.remove('mapsOn');
   $('#mainbar').classList.add('hide'); $('#rcol').classList.add('hide'); $('#obj').classList.add('hide');
   $('#modebar').classList.remove('hide'); $('#modeMsg').innerHTML = msg; $('#modeBtns').innerHTML = btns;
@@ -1081,7 +1081,7 @@ function openRad(b, keep) {
   $('#sheet').classList.remove('on'); UI.sell = null;
   UI.openT = performance.now(); UI.cur = { k: d.cat === 'ind' ? 'factory' : d.cat === 'res' ? 'res' : 'shop', p: b, rad: 1 }; RD.sel = b;
   document.body.classList.add('radOn'); const r = $('#rad'); r.classList.remove('hide'); r.classList.add('in'); clearTimeout(UI.radT); UI.radT = setTimeout(() => r.classList.remove('in'), 600);
-  const mk = d.cat !== 'res', tz = mk ? clamp(RD.cam.z, 2.3, 2.9) : clamp(RD.cam.z, 1.3, 2), sh = mk ? 34 / tz * Math.tan(camera.fov * DEG / 2) * camera.aspect * .42 : 0; // usine, commerce : décalé à gauche du panneau
+  const mk = d.cat !== 'res', tz = mk ? clamp(RD.cam.z, 2.3, ZMAX) : clamp(RD.cam.z, 1.3, 2), sh = mk ? 34 / tz * Math.tan(camera.fov * DEG / 2) * camera.aspect * .42 : 0; // usine, commerce : décalé à gauche du panneau
   RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: b.x + d.w / 2 + Math.cos(RD.cam.rot) * sh, ty: b.y + d.d / 2 + .3 - Math.sin(RD.cam.rot) * sh, tz, t0: performance.now(), d: 450 };
   if (Math.hypot(RD.anim.tx - RD.cam.x, RD.anim.ty - RD.cam.y) > .6) sfx('whoosh');
   renderRad(true);
@@ -1383,7 +1383,6 @@ function updClock() {
   $('#clockW').classList.toggle('paused', !SIM.k);
   $('#clkT').innerHTML = ic(night ? 'moon' : 'sun') + `<span>${SIM.k ? 'J' + clkDay() + ' · ' + clkHM() : 'Pause'}</span>`;
   const n = $('#feedN'); n.textContent = FEED.unread > 9 ? '9+' : FEED.unread; n.classList.toggle('hide', !FEED.unread);
-  if (FOL.c) folPanel(FOL.c);
 }
 on('feed', m => {
   updClock();
@@ -1396,21 +1395,10 @@ on('feed', m => {
 VIEWS.feed = () => {
   FEED.unread = 0; setTimeout(updClock, 0);
   const L = (G.feed || []).slice().reverse();
-  let s = `<button class="btn bl wide" data-a="folRand">${ic('car')}Suivre un habitant au hasard</button><p class="note">Tu peux aussi toucher n'importe quelle voiture dans la ville pour la suivre.</p>`;
-  s += L.length ? L.map(m => `<div class="msg"><span class="av" style="background:${avCol(m.n)}">${esc(m.n[0])}</span><div class="tx"><b>${esc(m.n)}</b><small>Jour ${m.d} · ${m.h}</small><p>${esc(m.x)}</p></div></div>`).join('') : '<p class="note">Personne n\'a encore rien dit. Attends un peu…</p>';
+  let s = L.length ? L.map(m => `<div class="msg"><span class="av" style="background:${avCol(m.n)}">${esc(m.n[0])}</span><div class="tx"><b>${esc(m.n)}</b><small>Jour ${m.d} · ${m.h}</small><p>${esc(m.x)}</p></div></div>`).join('') : '<p class="note">Personne n\'a encore rien dit. Attends un peu…</p>';
   return { t: `Ce que disent les habitants<small>${esc(G.name)}</small>`, b: s, tall: 1 };
 };
-let folSig = '';
-function folPanel(c, done) {
-  const s = carStory(c), sig = s.n + s.why + s.to + (done ? 1 : 0); if (sig === folSig) return; folSig = sig;
-  $('#fol').innerHTML = `<span class="av" style="background:${avCol(c.nm)}">${ic('car')}</span><div class="tx"><b>${esc(s.n)}</b><span>${done ? 'Est arrivé à destination !' : esc(s.why)}</span>${s.to ? `<small>${esc(s.to)}</small>` : ''}</div><button class="fb" data-a="folRand" aria-label="Suivre une autre voiture">${ic('car')}<span>Autre</span></button><button class="fb x" data-a="folStop" aria-label="Arrêter de suivre">✕</button>`;
-  $('#fol').classList.remove('hide');
-}
-on('follow', c => { if (UI.cur) closeSheet(); clearTimeout(UI.folT); startFollow(c); folSig = ''; folPanel(c); sfx('pop'); });
-on('followEnd', c => { clearTimeout(UI.folT); if (c) { folSig = ''; folPanel(c, 1); UI.folT = setTimeout(() => { if (!FOL.c) $('#fol').classList.add('hide'); }, 5000); } else $('#fol').classList.add('hide'); });
 Object.assign(ACT, {
   spd(k) { SIM.k = +k; clkSig = ''; updClock(); if (!SIM.k) toast('Pause : la ville s\'arrête. Les usines continuent.', 'clock'); },
   feed() { openSheet('feed'); },
-  folRand() { const c = randomCar(); if (!c) { toast('Aucune voiture en ville pour l\'instant.', 'car'); return; } emit('follow', c); },
-  folStop() { stopFollow(); },
 });

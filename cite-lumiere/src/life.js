@@ -54,20 +54,3 @@ function feedTick(dt) {
   G.feed = (G.feed || []).slice(-29); G.feed.push(m); FEED.unread++;
   return m;
 }
-/* ---------- qui est dans cette voiture ? ---------- */
-const VEH = { pompiers: 'Camion de pompiers', police: 'Voiture de police', ambulance: 'Ambulance', poubelle: 'Camion-poubelle', bus: 'Bus de la ville', camion: 'Camion de livraison', utilitaire: 'Camionnette', taxi: 'Taxi' };
-function carStory(c) {
-  if (!c.nm) c.nm = someone();
-  const veh = VEH[c.kind], g = c.goal;
-  if (c.kind === 'pompiers' || c.kind === 'police' || c.kind === 'ambulance') return { n: veh, why: 'Patrouille dans la ville', to: '' };
-  if (c.kind === 'poubelle') return { n: veh, why: 'Ramasse les poubelles', to: '' };
-  if (c.kind === 'bus') return { n: veh, why: 'Emmène les habitants', to: '' };
-  let why = 'Se promène en ville', to = '';
-  if (g && g.gate) { why = 'Quitte la ville par l\'autoroute'; }
-  else if (g && g.b) {
-    const b = g.b, d = BT[b.t], cat = d.cat;
-    to = shortName(b) + ' · ' + distName(distOf(b));
-    why = c.kind === 'camion' || c.kind === 'utilitaire' ? 'Livre des marchandises' : cat === 'res' || cat === 'zr' ? 'Rentre à la maison' : cat === 'com' || cat === 'zc' ? 'Va faire les courses' : cat === 'parc' ? 'Va se promener' : cat === 'cult' ? 'Va se divertir' : b.t === 'mairie' ? 'A rendez-vous à la mairie' : 'Va au travail';
-  }
-  return { n: veh ? veh + ' · ' + c.nm : c.nm, why, to };
-}

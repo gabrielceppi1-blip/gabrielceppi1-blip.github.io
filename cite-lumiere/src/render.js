@@ -6,7 +6,7 @@ const RD = {
   W: 0, H: 0, dpr: 1, dmax: 2, ox: 0, oy: 0, cam: { x: 24, y: 24, z: 1, rot: Math.PI / 4 }, mode: { k: 'view' }, bubbles: [], sales: [],
   pops: new Map(), rise: new Map(), drops: new Map(), shake: null, sel: null, hint: null, t: 0, pinch: false, anim: null, cars: [], parts: [], night: -1, nv: 0, dirty: true, shadowT: 0
 };
-const ZMIN = .3, ZMAX = 3.4, _c0 = new THREE.Color(), SEA_Y0 = -.28;
+const ZMIN = .3, ZMAX = 3.1, _c0 = new THREE.Color(), SEA_Y0 = -.28;
 /* ombre douce au pied des murs : les façades s'assombrissent près du sol */
 (function wallAO() {
   const V = '\nvarying float vAoY;varying float vAoN;\n', vb = '#include <project_vertex>\n{vec4 aw=vec4(transformed,1.);vec3 an=objectNormal;\n#ifdef USE_INSTANCING\naw=instanceMatrix*aw;an=mat3(instanceMatrix)*an;\n#endif\naw=modelMatrix*aw;vAoY=aw.y;vAoN=normalize(mat3(modelMatrix)*an).y;}';
@@ -35,7 +35,7 @@ const SUN_DIR = new THREE.Vector3(-.56, .8, .74).normalize();
 function updCam() {
   const c = RD.cam; c.z = clamp(c.z, ZMIN, ZMAX);
   c.x = clamp(c.x, -2, N + 2); c.y = clamp(c.y, -2, N + 2);
-  const dist = 34 / c.z, el = (c.z <= 2.2 ? lerp(60, 38, Math.pow((c.z - ZMIN) / (2.2 - ZMIN), 1.5)) : lerp(38, 12, Math.pow((c.z - 2.2) / (ZMAX - 2.2), .8))) * DEG;
+  const dist = 34 / c.z, el = (c.z <= 2.2 ? lerp(60, 38, Math.pow((c.z - ZMIN) / (2.2 - ZMIN), 1.5)) : lerp(38, 33, Math.pow((c.z - 2.2) / (ZMAX - 2.2), .8))) * DEG;
   RD.el = el;
   camera.position.set(c.x + Math.sin(c.rot) * Math.cos(el) * dist, Math.sin(el) * dist, c.y + Math.cos(c.rot) * Math.cos(el) * dist);
   camera.lookAt(c.x, el < .5 ? (.5 - el) * 1.6 : 0, c.y);
@@ -98,7 +98,7 @@ function envUpdate(n, ss) {
   const U = ENV.mat.uniforms, k = lerp(1, .32, n);
   U.top.value.set('#5d93cf').lerp(_c0.set('#20284a'), n).multiplyScalar(1.15 * k);
   U.hor.value.set('#d3e2ee').lerp(_c0.set('#ffb98a'), ss * .5).lerp(_c0.set('#2a3352'), n).multiplyScalar(1.1 * k);
-  U.gnd.value.set('#57533f').multiplyScalar(.75 * k);
+  U.gnd.value.set('#7d7a5c').multiplyScalar(.9 * k);
   U.sunC.value.set(ss > .2 ? '#ff9a50' : '#fff0d0').multiplyScalar(1 - n);
   const rt = ENV.pm.fromScene(ENV.sc, 0, .1, 100);
   if (ENV.rt) ENV.rt.dispose(); ENV.rt = rt; scene.environment = rt.texture;
@@ -448,9 +448,26 @@ function pickKind() {
   let s = 0; for (const [, v] of w) s += v; let r = R() * s; for (const [k, v] of w) { if ((r -= v) <= 0) return k; } return 'berline';
 }
 /* ---------- trajets : chaque voiture sort d'un bâtiment (ou de l'autoroute) et va quelque part ---------- */
-const TRIP = { ver: -1, dst: [], F: new Map(), accL: 0, accO: 0, accS: 0, boot: false, visit: null };
+const TRIP = { ver: -1, dst: [], hot: [], F: new Map(), accL: 0, accO: 0, accS: 0, boot: false, visit: null };
 const SVC_K = { police: ['police'], pompiers: ['pompiers'], ambulance: ['clinique'], poubelle: ['dechets', 'tri'], bus: ['mairie'] };
-const isSvcK = k => k in SVC_K, GATE = { gate: 1 };
+const isSvcK = k => k in SVC_K, GATE = { gate: 1 }, PATROL = { police: 1, pompiers: 1, ambulance: 1 };
+function svcHome(k) { const L = TRIP.dst.filter(e => SVC_K[k].includes(e.t)); return L.length ? pick(L) : null; }
+// prochain point de ronde (pas de stationnement), ou retour au poste au bout d'un moment
+function svcNext(c) {
+  const h = c.home; if (!h) return null;
+  if (c.pat > 50) return h;
+  if (!h.wps) { const hx = h.i % N, hy = h.i / N | 0; h.wps = TR.roads.filter(i => { const dx = i % N - hx, dy = (i / N | 0) - hy; return i !== h.i && dx * dx + dy * dy < 70 && dx * dx + dy * dy > 6; }).sort(() => R() - .5).slice(0, 5).map(i => ({ i, way: 1 })); }
+  const here = c.x + c.y * N, L = h.wps.filter(w => w !== c.goal && w.i !== here); return L.length ? pick(L) : h;
+}
+const HOT = { mairie: 4, marche: 2, ecole: 2, cinema: 1, musee: 1, stade: 1, grandparc: 1, clinique: 1 };
+function pedOut(p) {
+  if (!p.h) return chooseOut(p.x, p.y, p.din);
+  const here = p.x + p.y * N; if (here === p.h.i) { p.h = null; p.rest = 12 + R() * 25; return chooseOut(p.x, p.y, p.din); }
+  if (R() < .25) return chooseOut(p.x, p.y, p.din);
+  const F = tripField(p.h.i); let best = -1, bv = 65535;
+  for (let d = 0; d < 4; d++) { const nx = p.x + DIRS[d][0], ny = p.y + DIRS[d][1]; if (!roadT(nx, ny)) continue; const v = F[nx + ny * N]; if (v < bv) { bv = v; best = d; } }
+  return best < 0 || bv === 65535 ? chooseOut(p.x, p.y, p.din) : best;
+}
 const CATW = { res: 3, com: 3, ind: 2, parc: 1.4, cult: 1.4, svc: .8, util: .5, spe: 1.2, zr: 1.2, zc: 1.4, zi: 1 };
 const gateI = () => hwGate() + 23 * N, gateOK = () => roadT(hwGate(), 23);
 function tripPrep() {
@@ -463,8 +480,13 @@ function tripPrep() {
     for (let k = 0; k < T.d; k++) { const m = k - (T.d - 1) / 2; tryC(b.x - 1, b.y + k, 1, m + .1); tryC(b.x + T.w, b.y + k, 3, m + .3); }
     if (best) TRIP.dst.push(best);
   }
+  TRIP.hot = []; for (const e of TRIP.dst) { const w = HOT[e.t] || (e.cat === 'com' || e.cat === 'zc' ? 1 : 0); for (let k = 0; k < w; k++) TRIP.hot.push(e); }
+  for (const p of TR.peds) p.h = null;
   const byB = new Map(TRIP.dst.map(e => [e.b, e]));
-  for (const c of TR.cars) if (c.goal && !c.goal.gate) c.goal = byB.get(c.goal.b) || pickDst(c.kind) || (gateOK() ? GATE : null);
+  for (const c of TR.cars) {
+    if (c.home) { c.home = byB.get(c.home.b) || null; if (c.goal && c.goal.way) c.goal = null; }
+    if (c.goal && !c.goal.gate && !c.goal.way) c.goal = byB.get(c.goal.b) || (isSvcK(c.kind) ? null : pickDst(c.kind) || (gateOK() ? GATE : null));
+  }
 }
 function tripField(i) {
   let F = TRIP.F.get(i); if (F) return F;
@@ -480,6 +502,7 @@ function pickDst(kind, not) {
 function routeOut(c) {
   const gl = c.goal; if (!gl) return chooseOut(c.x, c.y, c.din);
   const gi = gl.gate ? gateI() : gl.i, here = c.x + c.y * N;
+  if (gl.way && here === gi) { c.goal = svcNext(c); return routeOut(c); }
   if (here === gi) return gl.gate ? 3 : c.din;
   const F = tripField(gi); let best = -1, bv = 65535;
   for (let d = 0; d < 4; d++) { if (d === (c.din + 2) % 4) continue; const nx = c.x + DIRS[d][0], ny = c.y + DIRS[d][1]; if (!roadT(nx, ny)) continue; const v = F[nx + ny * N]; if (v < bv || (v === bv && R() < .5)) { bv = v; best = d; } }
@@ -534,7 +557,7 @@ function initTraffic() {
   for (const c of TR.peds) if (!roadT(c.x + DIRS[c.dout][0], c.y + DIRS[c.dout][1])) c.dout = chooseOut(c.x, c.y, c.din);
   if (boot) { // au chargement, la ville roule déjà
     let n = 0; while (n < TR.wantT) { const o = spawnOn(TR.cars); if (!o) break; Object.assign(o, mkCar(pickKind())); o.goal = pickDst(o.kind) || (gateOK() ? GATE : null); o.dout = routeOut(o); TR.cars.push(o); n++; }
-    for (const k in TR.svc) for (let j = 0; j < TR.svc[k]; j++) { const o = spawnOn(TR.cars); if (!o) break; Object.assign(o, mkCar(k)); o.goal = null; TR.cars.push(o); }
+    for (const k in TR.svc) for (let j = 0; j < TR.svc[k]; j++) { const o = spawnOn(TR.cars); if (!o) break; Object.assign(o, mkCar(k)); o.goal = null; if (PATROL[k]) { o.home = svcHome(k); o.pat = 0; o.goal = svcNext(o); o.dout = routeOut(o); } TR.cars.push(o); }
   }
   while (TR.peds.length < wantP) { const o = spawnOn(TR.peds, true); if (!o) break; o.col = new THREE.Color().setHSL(R(), .5, .3 + R() * .35); o.vm = .16 + R() * .1; TR.peds.push(o); }
 }
@@ -549,20 +572,21 @@ function stepTraffic(dt) {
     TRIP.accO += dt * hwRate();
     if (TRIP.accO >= 1) { TRIP.accO -= 1; if (gateOK()) emergeAt(pick(TRIP.dst), GATE); }
     if (nT < TR.wantT) { TRIP.accL = Math.min(2, TRIP.accL + dt * Math.max(1.2, TR.wantT / 10)); while (TRIP.accL >= 1) { TRIP.accL -= 1; const e = pickDst(null), g = pickDst('', e); if (e && g) emergeAt(e, g); } }
-    if ((TRIP.accS += dt) > 2) { TRIP.accS = 0; const have = {}; for (const c of TR.cars) if (isSvcK(c.kind)) have[c.kind] = (have[c.kind] || 0) + 1; for (const k in TR.svc) if ((have[k] || 0) < TR.svc[k]) { const L = TRIP.dst.filter(e => SVC_K[k].includes(e.t)); if (L.length) emergeAt(pick(L), null, k); } }
+    if ((TRIP.accS += dt) > 2) { TRIP.accS = 0; const have = {}; for (const c of TR.cars) if (isSvcK(c.kind)) have[c.kind] = (have[c.kind] || 0) + 1; for (const k in TR.svc) if ((have[k] || 0) < TR.svc[k]) { const L = TRIP.dst.filter(e => SVC_K[k].includes(e.t)); if (L.length) { const e = pick(L), c = emergeAt(e, null, k); if (c && PATROL[k]) { c.home = e; c.pat = 0; c.goal = svcNext(c); } } } }
   }
   for (const c of TR.cars) { const k = c.x + c.y * N; if (!cell.has(k)) cell.set(k, []); cell.get(k).push(c); }
   let dead = 0;
   for (const c of TR.cars) {
     if (c.st) { c.a += dt / .9; if (c.a >= 1) { if (c.st === 1) { c.dead = 1; dead++; } else { c.st = 0; c.a = 0; } } continue; }
-    if (!c.goal && !isSvcK(c.kind) && (c.lost = (c.lost || 0) + dt) > 2.5) { c.lost = 0; c.goal = pickDst(c.kind) || (gateOK() ? GATE : null); }
+    if (c.home) c.pat += dt;
+    if (!c.goal && (c.lost = (c.lost || 0) + dt) > 2.5) { c.lost = 0; c.goal = c.home ? svcNext(c) : isSvcK(c.kind) ? null : pickDst(c.kind) || (gateOK() ? GATE : null); }
     const len = segLen(c), nx = c.x + DIRS[c.dout][0], ny = c.y + DIRS[c.dout][1];
     let free = 9;
     for (const o of cell.get(c.x + c.y * N) || []) if (o !== c && o.din === c.din && o.t > c.t) free = Math.min(free, (o.t - c.t) * len - (o.L + c.L) / 2);
     for (const o of cell.get(nx + ny * N) || []) if (o.din === c.dout) free = Math.min(free, (1 - c.t) * len + o.t * segLen(o) - (o.L + c.L) / 2);
     let stop = 9;
     if (roadT(nx, ny) && roadNb(nx, ny) === 4 && !lightGreen(nx, ny, c.dout, t) && c.t < .97) stop = (.97 - c.t) * len;
-    const park = c.goal && !c.goal.gate && c.x + c.y * N === c.goal.i;
+    const park = c.goal && !c.goal.gate && !c.goal.way && c.x + c.y * N === c.goal.i;
     if (park) stop = Math.min(stop, Math.max(0, (.42 - c.t) * len) + .02);
     const room = Math.min(free - .07, stop), target = room < .03 ? 0 : Math.min(c.vm, room * 2.4);
     c.v += (target - c.v) * Math.min(1, dt * (target < c.v ? 6 : 2));
@@ -577,33 +601,11 @@ function stepTraffic(dt) {
   if (dead) TR.cars = TR.cars.filter(c => !c.dead);
   for (const p of TR.peds) {
     p.t += p.vm * dt / segLen(p);
-    if (p.t >= 1) { const nx = p.x + DIRS[p.dout][0], ny = p.y + DIRS[p.dout][1]; if (!roadT(nx, ny)) { p.t = 0; p.din = p.dout; p.dout = (p.din + 2) % 4; continue; } p.t -= 1; p.x = nx; p.y = ny; p.din = p.dout; p.dout = chooseOut(p.x, p.y, p.din); }
+    if (p.t >= 1) { const nx = p.x + DIRS[p.dout][0], ny = p.y + DIRS[p.dout][1]; if (!roadT(nx, ny)) { p.t = 0; p.din = p.dout; p.dout = (p.din + 2) % 4; continue; } p.t -= 1; p.x = nx; p.y = ny; p.din = p.dout; p.dout = pedOut(p); }
+    if (!p.h && TRIP.hot.length && (p.rest = (p.rest || 0) - dt) < 0) { p.rest = 0; if (R() < .6) p.h = pick(TRIP.hot); else p.rest = 20; }
   }
 }
 // position d'une voiture qui entre dans un bâtiment (st 1) ou en sort (st 2) ; renvoie l'échelle
-/* suivre une voiture : la caméra roule avec elle */
-const FOL = { c: null, z: 0, t: 0 }, _fp = [0, 0, 0];
-function carXY(c, out) { if (c.st) carPose(c, out); else pathPt(c, .17, c.t, out); return out; }
-function carAt(sx, sy) {
-  let best = null, bd = 40;
-  for (const c of TR.cars) { if (c.dead) continue; carXY(c, _fp); const [px, py, dz] = toScreen(_fp[0], _fp[1], .1); if (dz > 1) continue; const d = Math.hypot(px - sx, py - sy); if (d < bd) { bd = d; best = c; } }
-  return best;
-}
-function startFollow(c) { FOL.c = c; FOL.z = Math.max(RD.cam.z, 2); FOL.t = 0; RD.anim = null; }
-function stopFollow(arrived) { const c = FOL.c; FOL.c = null; emit('followEnd', arrived ? c : null); }
-function randomCar() {
-  const L = TR.cars.filter(c => !c.dead && !c.st && c.goal && !c.goal.gate && Math.hypot(c.x - RD.cam.x, c.y - RD.cam.y) < 14);
-  return L.length ? pick(L) : TR.cars.find(c => !c.dead && !c.st) || null;
-}
-function stepFollow(dt) {
-  const c = FOL.c; if (!c) return;
-  if (c.dead || !TR.cars.includes(c)) { stopFollow(true); return; }
-  carXY(c, _fp); FOL.t += dt;
-  const k = 1 - Math.exp(-dt * (FOL.t < 1 ? 7 : 5));
-  RD.cam.x += (_fp[0] - RD.cam.x) * k; RD.cam.y += (_fp[1] - RD.cam.y) * k;
-  if (FOL.t < 1.5 && !RD.pinch) RD.cam.z += (FOL.z - RD.cam.z) * k;
-  updCam(); RD.dirty = true;
-}
 function carPose(c, out) {
   const e = c.door, a = c.a, k = a * a * (3 - 2 * a);
   pathPt(c, .17, c.st === 2 ? .5 : c.t, out);
@@ -788,20 +790,20 @@ function stepTakeoff() {
   TKO.g.scale.setScalar(1 + Math.max(0, y - .5) * .08);
 }
 /* ---------- jour et nuit ---------- */
-const SKY_D = new THREE.Color('#b9d6ec'), SKY_N = new THREE.Color('#16223f');
+const SKY_D = new THREE.Color('#bfe2fb'), SKY_N = new THREE.Color('#16223f');
 function applyNight(n) {
   RD.nv = n;
   const ss = Math.sin(Math.min(1, n * 1.6) * Math.PI); // coucher de soleil
   scene.background.copy(SKY_D).lerp(_c0.set('#ffb27a'), ss * .7).lerp(SKY_N, Math.max(0, n * 1.25 - .25)); scene.fog.color.copy(scene.background);
-  SKY.mat.uniforms.hor.value.copy(scene.background); SKY.mat.uniforms.top.value.set('#4a86c8').lerp(_c0.set('#5a4a9a'), ss * .6).lerp(_c0.set('#070d22'), n);
+  SKY.mat.uniforms.hor.value.copy(scene.background); SKY.mat.uniforms.top.value.set('#3f97ea').lerp(_c0.set('#5a4a9a'), ss * .6).lerp(_c0.set('#070d22'), n);
   SKY.mat.uniforms.sunC.value.set(ss > .2 ? '#ff9a50' : '#fff2cc'); SKY.mat.uniforms.n.value = n; sea.material.uniforms.n.value = n * .9;
   sun.intensity = lerp(1.75, .3, n); sun.color.set(n > .6 ? '#8fa6dc' : ss > .3 ? '#ffb27e' : '#fff1dc');
-  hemi.intensity = lerp(0, .55, n); envUpdate(n, ss); hemi.color.set(n > .5 ? '#5068a0' : '#c4dcf5'); hemi.groundColor.set(n > .5 ? '#22242c' : '#7d7a62');
+  hemi.intensity = lerp(.42, .55, n); envUpdate(n, ss); hemi.color.set(n > .5 ? '#5068a0' : '#d6e8fa'); hemi.groundColor.set(n > .5 ? '#22242c' : '#a2a682');
   for (const m of NIGHT_MATS) m.emissiveIntensity = n * (m.userData.glass ? .9 : 1.25);
   for (const k in FRAME) if (FRAME[k].isMaterial) { const f = FRAME[k]; f.userData.c0 = f.userData.c0 || f.color.clone(); f.color.copy(f.userData.c0).multiplyScalar(lerp(1, .2, n)); }
   for (const m of GLOW_MATS) m.color.copy(m.userData.day).lerp(m.userData.night, n);
   for (const B2 of GB) { B2.gm.visible = n > .05 && B2.glow; B2.gm.material.opacity = n * .7; }
-  renderer.toneMappingExposure = lerp(.86, 1.2, n);
+  renderer.toneMappingExposure = lerp(.98, 1.2, n);
   RD.dirty = true;
 }
 
@@ -1030,15 +1032,6 @@ function drawOverlay() {
   if (m.k !== 'view' || RD.boot || (UI.cur && UI.cur.rad)) return; // usine ouverte : rien d'autre par-dessus
   hudRects();
   if (z < 1.05 && !W.visit) drawDists(c, z);
-  if (FOL.c) { // l'étiquette au-dessus de la voiture suivie
-    carXY(FOL.c, _fp); const [px, py, dz] = toScreen(_fp[0], _fp[1], .35);
-    if (dz < 1) {
-      const t = (FOL.c.nm || '').split(' ')[0] || 'Ici', fs = 13; c.font = `700 ${fs}px Inter,sans-serif`; const w = c.measureText(t).width + 18, h = 24, y0 = py - 34 + Math.sin(RD.t * 4) * 2;
-      c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 6; c.fillStyle = '#2563eb'; c.beginPath(); c.roundRect(px - w / 2, y0, w, h, 12); c.fill();
-      c.beginPath(); c.moveTo(px - 6, y0 + h - 1); c.lineTo(px, y0 + h + 7); c.lineTo(px + 6, y0 + h - 1); c.fill(); c.restore();
-      c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, px, y0 + h / 2 + .5);
-    }
-  }
   const bs = clamp(34 * Math.sqrt(z), 26, 46), list = [], zsp = [];
   for (const b of W.bld) {
     const bb = bubbleOf(b); if (!bb) continue;
@@ -1201,7 +1194,7 @@ function frame(t) {
   const n = Math.round(nightness() * 20) / 20; if (n !== RD.night) { RD.night = n; applyNight(n); }
   syncOverlay(); syncZoneOv(); syncInfo(dt);
   for (let s2 = 0; s2 < SIM.k; s2++) { stepTraffic(dt); stepHW(dt); } // pause : tout s'arrête ; x2, x3 : la ville va plus vite
-  stepFollow(dt); drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
+  drawTraffic(); stepBoats(dt); stepSkyLife(dt); stepDisaster(dt); stepTakeoff(dt);
   const now2 = performance.now();
   for (const [id, e] of BG) {
     const g = e.g, pop = RD.pops.get(id);
@@ -1294,7 +1287,7 @@ cv.addEventListener('pointermove', e => {
   const dx = sx - gest.x0, dy = sy - gest.y0;
   gest.moved = Math.max(gest.moved, Math.hypot(dx, dy));
   if (gest.lp && gest.moved > 10) { clearTimeout(gest.lp); gest.lp = 0; }
-  if (gest.k === 'pan') { if (gest.moved > 6) { if (FOL.c) stopFollow(); keepUnder(sx, sy, gest.gx, gest.gy); } }
+  if (gest.k === 'pan') { if (gest.moved > 6) { keepUnder(sx, sy, gest.gx, gest.gy); } }
   else if (gest.k === 'ghost') { const [tx, ty] = s2t(sx, sy); RD.mode.x = clamp(tx - gest.ox, 0, N - BT[RD.mode.t].w); RD.mode.y = clamp(ty - gest.oy, 0, N - BT[RD.mode.t].d); emit('ghost'); }
   else if (gest.k === 'paint') paintAt(sx, sy);
 });
@@ -1342,7 +1335,6 @@ function tap(sx, sy) {
   if (UI.cur && UI.cur.rad) { const hb = hitBuilding(sx, sy); emit(hb ? 'tapB' : 'tapNone', hb); return; } // usine ouverte : toucher ailleurs referme
   for (const bb of RD.bubbles) if (Math.hypot(sx - bb.sx, sy - bb.sy) < bb.r) { emit('bubble', bb.b); return; }
   if (RD.tags) for (const q of RD.tags) if (sx > q.l && sx < q.r && sy > q.t - 4 && sy < q.b + 4) { emit('tapB', q.bld); return; }
-  if (!W.visit && m.k === 'view') { const c = carAt(sx, sy); if (c) { emit('follow', c); return; } }
   if (!W.visit) for (const s of RD.sales) if (Math.hypot(sx - s.sx, sy - s.sy) < 28) { emit('land', s.k); return; }
   const b = hitBuilding(sx, sy);
   if (b) { emit('tapB', b); return; }
