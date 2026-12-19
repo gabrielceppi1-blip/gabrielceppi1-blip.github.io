@@ -468,6 +468,17 @@ function mPlane(m, s, col) {
 const MOD = {
   mairie(m) {
     B(m, 0, 0, 0, 2.96, .025, 2.96, M.conc2(), patMat('pave'));
+    if (ASSET.ok && putAsset(m, 'mairie', 0, .02, -.6, 0, 2)) { // hôtel de ville modélisé dans Blender
+      m.put(new THREE.CircleGeometry(.074, 24), lam('#c9a54a'), 0, 1.375, .219); m.put(new THREE.CircleGeometry(.062, 24), lam('#f4f1e8'), 0, 1.375, .221); // horloge du fronton
+      B(m, 0, 1.375, .223, .006, .05, .003, M.dark()); B(m, .015, 1.372, .224, .034, .005, .003, M.dark());
+      Cyl(m, 0, 2.49, -.7, .008, .008, .45, M.dark(), 4); m.put(new THREE.PlaneGeometry(.3, .2), texMat('flag', flagTex(), { side: THREE.DoubleSide }), .155, 2.84, -.7);
+      sign(m, 'HÔTEL DE VILLE', '#1e4fa0', 0, .5, .405, .56, 0, '#f2d27a');
+      for (const x of [-1.15, 1.15]) { tree3(m, x, 1.05, 1.2); bench(m, x * .7, 1.2, 0); }
+      m.put(new THREE.CylinderGeometry(.32, .34, .08, 24), lam('#d8d2c3'), 0, .06, 1.05); m.put(new THREE.CircleGeometry(.28, 24), waterMat(), 0, .105, 1.05, 0, -Math.PI / 2);
+      Cyl(m, 0, .1, 1.05, .04, .06, .18, lam('#d8d2c3'), 10);
+      for (const x of [-1.35, 1.35]) lampPost(m, x, .6);
+      return;
+    }
     const st = facMat('pierre'), h = 3 * FH;
     B(m, 0, .02, -.45, 2.5, h, 1.3, st, M.conc());
     Frustum(m, 0, .02 + h, -.45, 2.5, 1.3, .38, .72, roofMat('ardoiseB'));
@@ -486,6 +497,12 @@ const MOD = {
   },
   entrepot(m) {
     lot(m, 2, 2, 'asph'); const met = facMat('metal', '#a9b4bd');
+    if (ASSET.ok && putAsset(m, 'depot', 0, .02, 0, 0, 0, null, { cladi: '#a9b4bd', rdoor: '#7d8790' })) { // entrepôt modélisé dans Blender
+      sign(m, 'ENTREPÔT', '#2c5b8a', 0, .52, .356, .48, 0);
+      for (let i = 0; i < 3; i++) B(m, .75, .02 + i * .07, .7 - (i % 2) * .05, .2, .06, .16, M.wood());
+      B(m, -.6, .02, .72, .45, .2, .2, lam('#f2f2f2')); B(m, -.3, .02, .72, .14, .16, .19, lam('#2f6db3'));
+      return;
+    }
     B(m, 0, .02, -.25, 1.75, .55, 1.2, met, roofMat('tole'));
     Gable(m, 0, .57, -.25, 1.75, 1.2, .14, roofMat('tole'), met, 0, .03);
     for (let i = 0; i < 3; i++) { B(m, -.55 + i * .55, .05, .355, .36, .34, .02, lam('#7d8790')); B(m, -.55 + i * .55, .02, .4, .44, .05, .1, M.conc2()); }
@@ -613,6 +630,11 @@ const MOD = {
   },
   pompiers(m) {
     lot(m, 2, 2, 'asph'); const br = facMat('brique');
+    if (ASSET.ok && putAsset(m, 'firest', 0, .02, 0, 0, 0, null, { rdoor: '#b8322c' })) { // caserne modélisée dans Blender
+      sign(m, 'POMPIERS', '#b8322c', -.1, .46, .373, .5, 0);
+      B(m, -.1, .02, .75, .7, .2, .24, lam('#c8352e')); B(m, -.1, .22, .75, .6, .03, .1, M.metal());
+      return;
+    }
     B(m, -.1, .02, -.2, 1.5, 2 * FH + .05, 1.1, br, roofMat('gravier')); parapet(m, 1.5, 1.1, 2 * FH + .07, lam('#e8e2d6'));
     for (let i = 0; i < 3; i++) B(m, -.6 + i * .5, .02, .355, .36, .32, .02, lam('#b8322c'));
     B(m, .78, .02, -.55, .3, 1.15, .3, br, roofMat('gravier'));
@@ -621,6 +643,11 @@ const MOD = {
   },
   police(m) {
     lot(m, 2, 2, 'asph'); const wl = facMat('blanc');
+    if (ASSET.ok && putAsset(m, 'police', 0, .02, 0, 0, 0, null, { band: '#1f3a8a', offw: '#f1f1ee' })) { // commissariat modélisé dans Blender
+      sign(m, 'POLICE', '#1f3a8a', -.095, .375, .362, .4, 0);
+      parked(m, -.5, .75, 0, '#f2f2f2'); parked(m, .4, .75, 0, '#1f3a8a');
+      return;
+    }
     B(m, -.1, .02, -.2, 1.55, 2 * FH + .05, 1.1, wl, roofMat('gravier')); B(m, -.1, .02 + FH * 1.05, .355, 1.55, .08, .02, lam('#1f3a8a'));
     parapet(m, 1.55, 1.1, 2 * FH + .07, M.conc()); sign(m, 'POLICE', '#1f3a8a', -.1, .58, .356, .6, 0);
     parked(m, -.45, .75, 0, '#f2f2f2'); parked(m, .35, .75, 0, '#1f3a8a');
@@ -628,6 +655,14 @@ const MOD = {
   },
   clinique(m) {
     lot(m, 2, 2, 'pave'); const wl = facMat('blanc');
+    if (ASSET.ok && putAsset(m, 'clinic', 0, .02, 0, 0, 0, null, { band: '#2fa84f', offw: '#f4f5f2' })) { // clinique modélisée dans Blender
+      B(m, -.2, 1.02, -.05, .8, .05, .8, M.dark(), roofMat('helipad'));
+      const cr = glowMat('#2fa84f', '#5cff7a'); B(m, .55, .7, .462, .12, .04, .01, cr); B(m, .55, .66, .462, .04, .12, .01, cr);
+      sign(m, 'CLINIQUE', '#2fa84f', 0, .345, .818, .5, 0);
+      B(m, -.62, .02, .78, .42, .19, .19, lam('#f2f2f2')); B(m, -.62, .12, .875, .42, .03, .005, lam('#d8352e'));
+      tree3(m, .75, .75, .9);
+      return;
+    }
     B(m, 0, .02, -.15, 1.6, 3 * FH, 1.2, wl, roofMat('gravier'));
     B(m, 0, .02 + 3 * FH, -.15, .8, .03, .8, M.dark(), roofMat('helipad'));
     const cr = glowMat('#2fa84f', '#5cff7a'); B(m, .55, .7, .455, .12, .04, .01, cr); B(m, .55, .66, .455, .04, .12, .01, cr);
@@ -693,6 +728,15 @@ const MOD = {
   },
   ecole(m) {
     lot(m, 2, 2, 'pave'); const wl = facMat('enduit', '#f3d9a4');
+    if (ASSET.ok && putAsset(m, 'school', 0, .02, 0, 0, 1, null, { render: '#f3d9a4' })) { // école modélisée dans Blender
+      sign(m, 'ÉCOLE', '#2f6db3', -.15, .41, .153, .44, 0);
+      B(m, .55, .026, .6, .8, .004, .7, patMat('asph')); B(m, .55, .031, .6, .5, .002, .01, M.white());
+      Cyl(m, .88, .02, .6, .012, .012, .42, M.dark(), 4); B(m, .86, .4, .6, .01, .12, .16, M.white());
+      for (const x of [.28, .5]) { B(m, x, .02, .28, .02, .2, .02, lam('#e84a5f')); B(m, x, .02, .44, .02, .2, .02, lam('#e84a5f')); } B(m, .39, .2, .36, .26, .02, .2, lam('#e84a5f'));
+      Cyl(m, -.85, .02, .45, .008, .008, .7, M.metal(), 4); m.put(new THREE.PlaneGeometry(.26, .17), texMat('flag', flagTex(), { side: THREE.DoubleSide }), -.72, .62, .45);
+      parked(m, -.5, .7, 0, '#f2b632'); tree3(m, -.7, -.9, 1); tree3(m, .8, -.15, .8, 'clair');
+      return;
+    }
     B(m, -.15, .02, -.35, 1.5, 2 * FH, .9, wl, M.conc()); Gable(m, -.15, .02 + 2 * FH, -.35, 1.5, .9, .32, roofMat('tuiles'), wl);
     B(m, -.15, .02, .1, .22, .27, .02, M.wood()); sign(m, 'ÉCOLE', '#2f6db3', -.15, .5, .112, .62, 0);
     m.put(new THREE.CircleGeometry(.075, 20), lam('#f4f1e8'), .45, .5, .112); m.put(new THREE.BoxGeometry(.01, .05, .004), M.dark(), .45, .52, .116);

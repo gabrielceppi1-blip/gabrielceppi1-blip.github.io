@@ -142,7 +142,7 @@ def townrow(n=2, Wu=4.0, D=6.2, floors=3, seed=0):
     return 0
 
 # ---------------- immeuble en pierre de taille, toit mansardé (léger : pas de chanfreins sur les petites pièces) ----------------
-def haussmann(W=8.6, D=7.2, nfl=4, bf=3, bs=2, pedi=True, shops=True, balc=None, GH=3.9, FHM=3.2, dormers=True, chims=2):
+def haussmann(W=8.6, D=7.2, nfl=4, bf=3, bs=2, pedi=True, shops=True, balc=None, GH=3.9, FHM=3.2, dormers=True, chims=2, civic=False):
     """façade à travées, rez-de-chaussée à refends et arcades, balcons filants, corniche, mansarde à lucarnes"""
     H = GH + nfl * FHM; balc = (0, nfl - 1) if balc is None else balc
     for name, F in facades(-W / 2, W / 2, -D / 2, D / 2):
@@ -155,7 +155,7 @@ def haussmann(W=8.6, D=7.2, nfl=4, bf=3, bs=2, pedi=True, shops=True, balc=None,
             top = b1 - (a1 - a0) / 2
             if name == 'front' and i == nb // 2:  # porte cochère en bois
                 e = -REV + .05; F.box('door', a0, a1, 0, top, e - .08, e, back=True); poly('door', half_disc(F, a0, a1, top, e, 8))
-            elif shops or name == 'front':
+            elif shops or (name == 'front' and not civic):
                 F.box('shop', a0, a1, 0, .5, -REV + .02, -REV + .12, back=True); casement(F, a0, a1, .5, b1, 'shop', arch=True, transom=False)
             else:
                 casement(F, a0, a1, .9, b1, 'frame', arch=True)
@@ -615,3 +615,192 @@ def usine_big():
     tube('c_7d848b', (5.0, 7.2, 9.0), (2.7, 5.0, 6.0), .22)
     tube('c_d0a030', (x1, 6.2, 3.0), (5.0 - 1.25, 6.4, 3.0), .2); tube('c_5a7f9a', (x1, 6.6, 2.4), (8.0 - 1.25, 6.8, 2.4), .16)
     box('c_3a3f45', 4.9, 5.1, 5.1, 5.3, 0, 8.8)
+
+
+# ---------------- mairie et services ----------------
+def cornice(x0, x1, y0, y1, H, skip_back=False):
+    for (ov, z0, z1) in [(.06, H, H + .14), (.16, H + .14, H + .24), (.34, H + .24, H + .36), (.42, H + .36, H + .52)]:
+        box('stone', x0 - ov, x1 + ov, y0 - ov, y1 + (0 if skip_back else ov), z0, z1)
+
+def mairie():
+    """hôtel de ville (3x3) : corps à mansarde, avant-corps à fronton, portique à colonnes, perron, beffroi à dôme"""
+    W, D, GH, FHM = 25.0, 13.0, 4.4, 3.8
+    haussmann(W, D, 2, 7, 4, pedi=True, shops=False, balc=(), GH=GH, FHM=FHM, dormers=True, chims=0, civic=True)
+    H = GH + 2 * FHM; y0 = -D / 2; bay = W / 7
+    # avant-corps (3 travées du milieu, 1,2 m en saillie)
+    ax0, ax1, ay0 = -1.5 * bay, 1.5 * bay, y0 - 1.2
+    for name, F in facades(ax0, ax1, ay0, y0):
+        if name == 'back': continue
+        if name == 'front':
+            ops = [((i + .5) * bay - .9, (i + .5) * bay + .9, 0, GH - .5, True) for i in range(3)]
+            wall(F, 'rustic', 0, GH, ops, ARC=8)
+            for i, (a0, a1, b0, b1, _) in enumerate(ops):
+                top = b1 - (a1 - a0) / 2; e = -REV + .05
+                if i == 1: F.box('door', a0, a1, 0, top, e - .08, e, back=True); poly('door', half_disc(F, a0, a1, top, e, 8))
+                else: casement(F, a0, a1, 0, b1, 'frame', arch=True, transom=False)
+            band(F, GH - .05, GH + .22, .14, 'stone')
+            for f in range(2):
+                z = GH + f * FHM
+                ops = [((i + .5) * bay - .75, (i + .5) * bay + .75, z + .25, z + (3.0 if f == 0 else 2.4), f == 0) for i in range(3)]
+                wall(F, 'stone', z, z + FHM, ops)
+                for (a0, a1, b0, b1, ar) in ops:
+                    casement(F, a0, a1, b0, b1, 'frame', arch=ar)
+                    if not ar: surround(F, a0, a1, b0, b1, 'stone', w=.16, p=.05, sill=True)
+                for k in range(4):  # pilastres
+                    a = k * bay; a = min(max(a, .3), F.L - .3); F.box('stone', a - .3, a + .3, z, z + FHM, 0, .12)
+                band(F, z + .02, z + .22, .08, 'stone')
+        else:
+            wall(F, 'rustic', 0, GH, []); wall(F, 'stone', GH, H, [])
+    cornice(ax0, ax1, ay0, y0, H, skip_back=True)
+    zb = H + .52; zt = zb + 2.6
+    slab('stone', [(ax0 - .42, ay0 - .45, zb), (ax1 + .42, ay0 - .45, zb), (0, ay0 - .45, zt)], 1.7)
+    poly('c_e3dccb', [(ax0 + .6, ay0 - .47, zb + .25), (ax1 - .6, ay0 - .47, zb + .25), (0, ay0 - .47, zt - .45)])  # tympan
+    for sx in (-1, 1):  # corniche rampante
+        p0, p1 = Vector((sx * (ax1 + .55), ay0 - .55, zb - .05)), Vector((0, ay0 - .55, zt + .12))
+        d = (p1 - p0).normalized(); n = Vector((0, 0, 1)) - d * d.z; n.normalize()
+        pts = [p0, p1, p1 + Vector((0, 1.9, 0)), p0 + Vector((0, 1.9, 0))]
+        if sx > 0: pts = pts[::-1]
+        slab('stone', pts if sx < 0 else pts, .22)
+    # portique : soubassement, perron, quatre colonnes, entablement avec balustrade
+    py0 = ay0 - 2.3
+    box('stone', ax0 + .2, ax1 - .2, py0, ay0, 0, 1.0)
+    for k in range(4): box('stone', ax0 + .6 + k * .3, ax1 - .6 - k * .3, py0 - 1.4 + k * .35, py0, 0, .25 * (k + 1))
+    for k in range(4):
+        x = ax0 + .9 + k * (ax1 - ax0 - 1.8) / 3
+        box('stone', x - .5, x + .5, py0 + .3, py0 + 1.3, 1.0, 1.3)
+        cyl('stone', x, py0 + .8, 1.3, GH - .2, .38, 12, r2=.33, caps=False)
+        box('stone', x - .48, x + .48, py0 + .32, py0 + 1.28, GH - .2, GH + .05)
+    box('stone', ax0 + .1, ax1 - .1, py0, ay0, GH + .05, GH + .75)
+    box('stone', ax0, ax1, py0 - .1, ay0, GH + .75, GH + .9)
+    S.RL.append((Vector((ax0 + .1, py0 - .05, GH + .9)), Vector((ax1 - .1, py0 - .05, GH + .9)), .9, 1))
+    # beffroi à dôme au milieu du toit
+    bx, by, bw = 0.0, 1.0, 1.9; ZB = H + .52; zt0 = ZB + 3.8 + 1.4
+    for name, F in facades(bx - bw, bx + bw, by - bw, by + bw):
+        ops = [(bw - .65, bw + .65, zt0 + .3, zt0 + 2.6, True)]
+        wall(F, 'stone', ZB, zt0 + 3.2, ops, ARC=8)
+        e = -REV + .08; F.box('c_3a3f45', ops[0][0], ops[0][1], ops[0][2], ops[0][3] - .65, e - .05, e, back=True)
+        for k in range(5): F.box('c_4a4f55', ops[0][0], ops[0][1], ops[0][2] + .2 + k * .32, ops[0][2] + .28 + k * .32, e, e + .06)
+        F.box('stone', -.12, F.L + .12, zt0 - .2, zt0 + .05, 0, .12)
+        for a in (.0, F.L - .35): F.box('stone', a, a + .35, ZB, zt0 + 3.2, 0, .1)
+    zc = zt0 + 3.2
+    box('stone', bx - bw - .3, bx + bw + .3, by - bw - .3, by + bw + .3, zc, zc + .35)
+    cyl('mansard', bx, by, zc + .35, zc + 2.2, bw + .05, 16, r2=.55)
+    cyl('stone', bx, by, zc + 2.2, zc + 3.0, .5, 8)
+    cyl('mansard', bx, by, zc + 3.0, zc + 3.5, .62, 8, r2=.05)
+    cyl('c_c9a54a', bx, by, zc + 3.5, zc + 3.8, .12, 6)
+
+def firestation():
+    """caserne de pompiers (2x2) : brique, trois grandes portes rouges, étage de bureaux, tour de séchage"""
+    x0, x1, y0, y1, GH, H = -8.5, 6.5, -3.5, 7.5, 4.4, 7.8
+    for name, F in facades(x0, x1, y0, y1):
+        if name == 'front':
+            doors = [(.7, 4.3), (5.7, 9.3), (10.7, 14.3)]
+            ops = [(a, b, 0, 3.8, False) for a, b in doors]
+            wall(F, 'brickw', 0, GH, ops, rev=.3)
+            for a, b in doors:
+                roller(F, a, b, 0, 3.8, coffre=False)
+                for k in range(4): glass(F, a + .2 + k * (b - a - .4) / 4 + .05, a + .2 + (k + 1) * (b - a - .4) / 4 - .05, 2.5, 2.95, -.25)
+                F.box('stone', a - .25, b + .25, 3.8, 4.15, 0, .1)
+                for aa in (a - .35, b): F.box('stone', aa, aa + .35, 0, 3.8, 0, .1)
+        else:
+            nw = 2 if name in ('left', 'right') else 4
+            ops = [((i + .5) * F.L / nw - .6, (i + .5) * F.L / nw + .6, 1.0, 2.9, False) for i in range(nw)]
+            if name == 'right': ops[0] = (1.6, 2.6, 0, 2.4, False)
+            wall(F, 'brickw', 0, GH, ops)
+            for o in ops:
+                if o[2] == 0: pdoor(F, o[0], o[1], o[2], o[3])
+                else: casement(F, o[0], o[1], o[2], o[3], 'frame', transom=False); F.box('stone', o[0] - .08, o[1] + .08, o[2] - .1, o[2], 0, .12); F.box('stone', o[0] - .15, o[1] + .15, o[3], o[3] + .25, 0, .06)
+        band(F, GH - .05, GH + .25, .12, 'stone')
+        nw = 6 if name in ('front', 'back') else 4
+        ops = [((i + .5) * F.L / nw - .55, (i + .5) * F.L / nw + .55, GH + .6, GH + 2.5, False) for i in range(nw)]
+        wall(F, 'brickw', GH + .25, H, ops)
+        for o in ops:
+            casement(F, o[0], o[1], o[2], o[3], 'frame', transom=False)
+            F.box('stone', o[0] - .08, o[1] + .08, o[2] - .1, o[2], 0, .12); F.box('stone', o[0] - .15, o[1] + .15, o[3], o[3] + .25, 0, .06)
+        F.box('stone', -.06, F.L + .06, 0, .4, 0, .06)
+    flat_roof(x0, x1, y0, y1, H, 'roofm', 'stone', ph=.55, pt=.25)
+    ac_unit(-5.0, 4.0, H); ac_unit(-2.5, 5.5, H)
+    # tour de séchage des tuyaux
+    tx0, tx1, ty0, ty1, TH = 6.3, 9.3, 4.0, 7.0, 11.5
+    for name, F in facades(tx0, tx1, ty0, ty1):
+        ops = [(F.L / 2 - .35, F.L / 2 + .35, 2.0 + k * 3.0, 3.4 + k * 3.0, False) for k in range(2)] + [(F.L / 2 - .7, F.L / 2 + .7, TH - 2.4, TH - .6, True)]
+        wall(F, 'brickw', 0, TH, ops)
+        for o in ops[:2]: casement(F, o[0], o[1], o[2], o[3], 'frame', transom=False, mullion=False)
+        e = -REV + .08; F.box('c_3a3f45', ops[2][0], ops[2][1], ops[2][2], ops[2][3] - .7, e - .05, e, back=True)
+        band(F, GH - .05, GH + .25, .12, 'stone'); F.box('stone', -.06, F.L + .06, 0, .4, 0, .06)
+    box('stone', tx0 - .25, tx1 + .25, ty0 - .25, ty1 + .25, TH, TH + .3)
+    hip_roof(tx0, tx1, ty0, ty1, TH + .3, 1.4, .2, .1, 'roofm', None)
+    tube('metal', (7.8, 5.5, TH + 1.7), (7.8, 5.5, TH + 3.0), .04, 6)
+
+def police_station():
+    """commissariat (2x2) : bureaux blancs sur deux niveaux, bandeau bleu, entrée sous auvent, mât d'antenne"""
+    x0, x1, y0, y1 = -8.75, 6.75, -3.5, 7.5
+    H = office_block(x0, x1, y0, y1, 2, FHo=3.3, winf=('front', 'right', 'left', 'back'), door=('front', 7.0, 8.6), cap='band')
+    for name, F in facades(x0, x1, y0, y1):
+        F.box('band', -.08 if name in ('front', 'back') else 0, F.L + (.08 if name in ('front', 'back') else 0), 3.35, 3.75, 0, .08)
+        if name == 'front':
+            F.box('c_d9dcdf', 6.4, 6.7, 0, 3.35, 0, .35); F.box('c_d9dcdf', 8.9, 9.2, 0, 3.35, 0, .35)  # portail d'entrée
+            for k in range(3): F.box('socle', 6.2 - k * .3, 9.4 + k * .3, 0, .3 - k * .1, 0, .5 + k * .45)
+    tube('c_9aa3ab', (4.5, 5.5, H), (4.5, 5.5, H + 5.5), .1, 6)
+    for z in (H + 2.5, H + 4.2): box('c_9aa3ab', 4.1, 4.9, 5.45, 5.55, z, z + .08)
+    ac_unit(-5.5, 4.5, H); ac_unit(-3.0, 4.5, H); box('c_c9ccd0', -1.0, 1.4, 2.0, 4.0, H, H + 1.6)
+
+def clinic():
+    """clinique (2x2) : trois niveaux blancs, bandeaux vitrés, grand auvent de dépose, bandeau vert, locaux techniques"""
+    x0, x1, y0, y1 = -8.0, 8.0, -4.5, 7.5
+    H = office_block(x0, x1, y0, y1, 3, FHo=3.2, winf=('front', 'right', 'left', 'back'), door=('front', 7.0, 9.0), cap='band')
+    F = facades(x0, x1, y0, y1)[0][1]
+    for f in range(3):  # bandeaux en béton blanc entre les fenêtres
+        z = .3 + f * 3.2; F.box('c_f2f2ef', -.05, F.L + .05, z + .55, z + .85, 0, .12)
+    box('c_eceeee', -3.5, 3.5, y0 - 3.6, y0, 3.1, 3.45)  # auvent
+    box('band', -3.55, 3.55, y0 - 3.65, y0 - 3.4, 2.95, 3.5)
+    for x in (-3.1, 3.1): cyl('c_d9dcdf', x, y0 - 3.2, 0, 3.1, .16, 8, caps=False)
+    box('c_c9ccd0', 3.0, 6.5, 2.0, 6.5, H, H + 2.2)
+    for x in (4.0, 5.5): cyl('c_9aa3ab', x, 1.6, H, H + .9, .35, 10)
+    ac_unit(-5.0, 5.5, H); ac_unit(-6.6, 5.5, H)
+
+def school():
+    """école (2x2) : deux niveaux enduits, grandes fenêtres, toit de tuiles, entrée à fronton, clocheton"""
+    x0, x1, y0, y1 = -9.0, 6.0, -1.0, 8.0
+    H = house_body(x0, x1, y0, y1, 2, front_door=True, door_a=2, wallm='render', shut=False, sides=2, back=5, front=5)
+    pitch = math.radians(33); over = .5; h = ((y1 - y0) / 2) * math.tan(pitch)
+    gable_roof(x0, x1, y0, y1, H, h, over, .14, 'roof', 'fascia', gable_wall='render')
+    gutters(x0, x1, y0, y1, H - over * math.tan(pitch), over)
+    for name, F in facades(x0, x1, y0, y1):
+        band(F, .45 + FHH - .05, .45 + FHH + .12, .08, 'trim')
+        for a in (0, F.L - .4): F.box('trim', a, a + .4, .45, H, 0, .06)
+    # entrée à fronton
+    cx = (x0 + x1) / 2; F = facades(x0, x1, y0, y1)[0][1]; a = cx - x0
+    F.box('trim', a - 1.3, a - .9, .45, 3.1, 0, .35); F.box('trim', a + .9, a + 1.3, .45, 3.1, 0, .35)
+    F.box('trim', a - 1.5, a + 1.5, 3.1, 3.45, 0, .45)
+    slab('trim', [(cx - 1.6, y0 - .46, 3.45), (cx + 1.6, y0 - .46, 3.45), (cx, y0 - .46, 4.3)], .45)
+    # clocheton sur le faîtage
+    ym = (y0 + y1) / 2; zr = H + h
+    box('trim', cx - .7, cx + .7, ym - .7, ym + .7, zr - .6, zr + 1.3)
+    for name, Fc in facades(cx - .7, cx + .7, ym - .7, ym + .7): Fc.box('c_3a3f45', .35, 1.05, zr + .3, zr + 1.1, -.02, .0)
+    cyl('roof', cx, ym, zr + 1.3, zr + 2.4, 1.05, 4, r2=.02)
+
+def depot():
+    """entrepôt (2x2) : grande halle en tôle à deux pans, trois portes de quai, quai continu"""
+    x0, x1, y0, y1, H = -8.75, 8.75, -3.5, 8.5, 6.0
+    for name, F in facades(x0, x1, y0, y1):
+        if name == 'front':
+            docks = [(1.45, 5.05), (6.95, 10.55), (12.45, 16.05)]
+            ops = [(a, b, .6, 4.0, False) for a, b in docks]
+            wall(F, 'cladi', 0, H, ops, rev=.3)
+            for a, b in docks:
+                roller(F, a, b, .6, 4.0, coffre=False)
+                for (p0, p1, q0, q1) in ((a - .18, a, .6, 4.2), (b, b + .18, .6, 4.2), (a, b, 4.0, 4.2)): F.box('c_1f2124', p0, p1, q0, q1, 0, .22)
+            F.box('socle', .8, 16.7, 0, .6, 0, 1.1)
+        elif name in ('left', 'right'):
+            ops = [(1.0, F.L - 1.0, 4.0, 4.9, False)]; wall(F, 'cladi', 0, H, ops, rev=.18); steelwin(F, ops[0][0], ops[0][1], 4.0, 4.9, 8, 1)
+            plinth_segs(F, [], h=.6)
+        else:
+            wall(F, 'cladi', 0, H, []); plinth_segs(F, [], h=.6)
+    h, over = 1.5, .25
+    gable_roof(x0, x1, y0, y1, H, h, over, .14, 'roofi', 'c_3b4046', gable_wall='cladi')
+    zl = H - over * h / ((y1 - y0) / 2); ym = (y0 + y1) / 2
+    ind_gutters(x0, x1, [(y0 - over, -1), (y1 + over, 1)], zl, [(x0 + .2, y0 - .1), (x1 - .2, y0 - .1)])
+    nrm = Vector((0, -h, ym - y0)).normalized() * .03
+    for xa in (-7.0, -2.0, 3.0):
+        poly('skyl', [Vector((xx, y0 + s_ * (ym - y0), H + s_ * h)) + nrm for (xx, s_) in ((xa, .25), (xa + 3.0, .25), (xa + 3.0, .75), (xa, .75))])
