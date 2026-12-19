@@ -4,27 +4,26 @@
 const FH = .32, BW = .3;
 const MT = {}, NIGHT_MATS = [], GLOW_MATS = [];
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _one = new THREE.Vector3(1, 1, 1);
-function lam(col, o) { const k = 'l' + col + (o ? JSON.stringify(o) : ''); return MT[k] || (MT[k] = new THREE.MeshLambertMaterial(Object.assign({ color: col }, o || {}))); }
-function phong(col, o) { const k = 'p' + col + (o ? JSON.stringify(o) : ''); return MT[k] || (MT[k] = new THREE.MeshPhongMaterial(Object.assign({ color: col, shininess: 60, specular: 0x667788 }, o || {}))); }
+function lam(col, o) { const k = 'l' + col + (o ? JSON.stringify(o) : ''); return MT[k] || (MT[k] = new LMat(Object.assign({ color: col }, o || {}))); }
+function phong(col, o) { const k = 'p' + col + (o ? JSON.stringify(o) : ''); return MT[k] || (MT[k] = new PMat(Object.assign({ color: col, shininess: 60, specular: 0x667788 }, o || {}))); }
 function facMat(key, col) {
   const k = 'F' + key + (col || ''); if (MT[k]) return MT[k];
   const t = facadeTex(key, col), glass = key.startsWith('verre') || key === 'vitrine';
-  const m = glass ? new THREE.MeshPhongMaterial({ map: t.map, emissive: 0xffffff, emissiveMap: t.emi, emissiveIntensity: 0, specular: 0x8a9bb0, shininess: 80 })
-    : new THREE.MeshLambertMaterial({ map: t.map, emissive: 0xffffff, emissiveMap: t.emi, emissiveIntensity: 0 });
+  const m = new LMat({ map: t.map, normalMap: t.nor, roughnessMap: t.rough, roughness: 1, emissive: 0xffffff, emissiveMap: t.emi, emissiveIntensity: 0, envMapIntensity: glass ? 1.6 : 1.25 });
   m.userData.fac = 1; m.userData.glass = glass; NIGHT_MATS.push(m); return (MT[k] = m);
 }
-function roofMat(k) { const id = 'R' + k; return MT[id] || (MT[id] = new THREE.MeshLambertMaterial({ map: roofTex(k) })); }
-function patMat(k) { const id = 'P' + k; return MT[id] || (MT[id] = new THREE.MeshLambertMaterial({ map: patTex(k) })); }
-function texMat(id, tex, o) { return MT[id] || (MT[id] = new THREE.MeshLambertMaterial(Object.assign({ map: tex }, o || {}))); }
+function roofMat(k) { const id = 'R' + k; if (MT[id]) return MT[id]; const t = roofTex(k); return (MT[id] = new LMat({ map: t, normalMap: t.userData && t.userData.nor, roughness: k === 'zinc' || k === 'tole' || k === 'toleR' || k === 'solaire' ? .45 : .88, metalness: k === 'zinc' || k === 'tole' ? .35 : 0 })); }
+function patMat(k) { const id = 'P' + k; return MT[id] || (MT[id] = new LMat({ map: patTex(k) })); }
+function texMat(id, tex, o) { return MT[id] || (MT[id] = new LMat(Object.assign({ map: tex }, o || {}))); }
 function glowMat(day, night) { const k = 'G' + day + night; if (MT[k]) return MT[k]; const m = new THREE.MeshBasicMaterial({ color: day }); m.userData.day = new THREE.Color(day); m.userData.night = new THREE.Color(night); GLOW_MATS.push(m); return (MT[k] = m); }
-function waterMat() { return MT.water || (MT.water = new THREE.MeshPhongMaterial({ color: 0x4aa6d8, specular: 0xffffff, shininess: 90, map: waterTex() })); }
+function waterMat() { return MT.water || (MT.water = new PMat({ color: 0x4aa6d8, specular: 0xffffff, shininess: 90, map: waterTex() })); }
 function scaffoldMat() {
   if (MT.scaf) return MT.scaf;
   const c = mkCanvas(64, 64), g = c.getContext('2d');
   g.strokeStyle = '#c9cdd2'; g.lineWidth = 3; g.strokeRect(1, 1, 62, 62); g.beginPath(); g.moveTo(0, 32); g.lineTo(64, 32); g.moveTo(0, 0); g.lineTo(64, 64); g.stroke();
   g.fillStyle = 'rgba(240,120,40,.95)'; g.fillRect(0, 28, 64, 5);
   const t = ctex(c, true);
-  return (MT.scaf = new THREE.MeshLambertMaterial({ map: t, transparent: true, alphaTest: .4, side: THREE.DoubleSide }));
+  return (MT.scaf = new LMat({ map: t, transparent: true, alphaTest: .4, side: THREE.DoubleSide }));
 }
 
 /* ---- arbres : feuillage en boules douces, plus sombre dessous (comme une ombre) ---- */
@@ -143,12 +142,12 @@ function Lathe(m, x, y, z, pts, mat, seg) { m.put(new THREE.LatheGeometry(pts.ma
 
 /* ---- petits éléments réutilisés ---- */
 const COLS = {
-  maison: ['#efe3c8', '#e9d2a8', '#e4cdb8', '#f1ebe0', '#dccfb8', '#e8dcc4', '#d9c3a3', '#e6d6c9', '#efe7d4', '#d8d2c4'],
+  maison: ['#dccaa6', '#d3b98f', '#ccb29c', '#ddd4c3', '#c4b293', '#d4c3a3', '#c7a882', '#cdb9aa', '#d9cdb2', '#c1b9a8'],
   voiture: ['#f2f2f2', '#1d1f24', '#b8bdc4', '#6c727a', '#1f3a6b', '#a3242a', '#2f6db3', '#d9cfb8', '#2c4a3a', '#7a2135', '#e8e3d6', '#444a52']
 };
 const M = {
   trunk: () => lam('#6b4a2f'), leaf: () => lam('#4c7a34'), leaf2: () => lam('#3f6c31'), leaf3: () => lam('#5f8f40'), hedge: () => lam('#3d6a2f'),
-  conc: () => lam('#c9c6be'), conc2: () => lam('#a9a7a0'), dark: () => lam('#3a3f47'), white: () => lam('#f2f2ee'), metal: () => lam('#9aa3ab'),
+  conc: () => lam('#c9c6be'), conc2: () => lam('#a9a7a0'), dark: () => lam('#3a3f47'), white: () => lam('#f2f2ee'), metal: () => lam('#7d848b', { roughness: .5, metalness: .3 }),
   wood: () => lam('#8a5f3c'), black: () => lam('#22252a'), glass: () => phong('#6f9cc4', { shininess: 90 }), red: () => lam('#c8352e'), yellow: () => lam('#f2b632'), green: () => lam('#3f8f4a')
 };
 function lot(m, w, d, kind) { B(m, 0, 0, 0, w - .04, .025, d - .04, M.conc2(), patMat(kind || 'pave')); }
@@ -158,7 +157,7 @@ function tree3(m, x, z, s, kind) {
   // feuillu en grappes (même forme que les arbres de la carte), vert naturel et non plus « bonbon »
   const TG = MT.treeG || (MT.treeG = treeGeo('', true)), hv = hash2(Math.round(x * 97), Math.round(z * 89), 7);
   const col = kind === 'clair' ? ['#6a8a3c', '#7a9444', '#5f8a3e'][Math.floor(hv * 3)] : ['#4d6e2c', '#56722f', '#466b33'][Math.floor(hv * 3)];
-  const mat = MT['tv' + col] || (MT['tv' + col] = new THREE.MeshLambertMaterial({ color: col, vertexColors: true }));
+  const mat = MT['tv' + col] || (MT['tv' + col] = new LMat({ color: col, vertexColors: true, map: leafTex(), alphaTest: .5, side: THREE.DoubleSide }));
   const k = s * .92; m.put(TG.clone(), mat, x, 0, z, hv * 6.28, 0, 0, [k, k * (.92 + hv * .2), k]);
 }
 function bush(m, x, z, s, mat) { Sph(m, x, .05 * s, z, .09 * s, mat || M.hedge(), 1.2, .8, 1.2, 0); }
@@ -676,7 +675,7 @@ function mZone(m, o) {
     const tall = lvl === 5, nf = tall ? 9 : 5, z0 = -.04, shape = tall ? 3 : v % 3;
     const fk = tall ? ['blanc', 'verre4', 'pierre'][v % 3] : ['pierre', 'blanc', 'beton', 'brique', 'enduit'][v % 5];
     const wall = facMat(fk, fk === 'enduit' ? ['#d6c3a2', '#c7b69e', '#d2b597', '#b8c0c2'][(v >> 2) % 4] : null);
-    const trim = lam(fk === 'brique' ? '#e4ddd0' : fk === 'beton' ? '#8f8d87' : fk === 'verre4' ? '#5d6670' : '#efe9de');
+    const trim = lam(fk === 'brique' ? '#bdb3a3' : fk === 'beton' ? '#8f8d87' : fk === 'verre4' ? '#5d6670' : '#b9b1a3');
     const W1 = tall ? .74 : .86, D1 = tall ? .68 : .72, g1 = FH * 1.05, y1 = .02 + g1;
     B(m, 0, .02, z0, W1 + .03, g1, D1 + .03, facMat('vitrine'), M.conc()); // rez-de-chaussée vitré
     B(m, 0, y1 - .03, z0, W1 + .07, .03, D1 + .07, trim); // bandeau au-dessus des vitrines
@@ -724,7 +723,7 @@ function mZone(m, o) {
     const nf = lvl === 3 ? 3 + (v % 3) : lvl === 4 ? 6 + (v % 3) : 11 + (v % 3), w = lvl === 5 ? .7 : .8 - (v % 2) * .06, d = lvl === 5 ? .66 : .7, z0 = -.04;
     const fk = lvl === 3 ? ['bureau', 'pierre', 'brique', 'blanc'][v % 4] : ['verre', 'verre2', 'verre3', 'verre4'][v % 4];
     const fm = lvl === 3 && fk === 'bureau' ? facMat('bureau', ['#9aa0a8', '#b3a796', '#8e9cab', '#a7b09c'][(v >> 2) % 4]) : facMat(fk);
-    const trim = lam(lvl === 3 ? (fk === 'brique' ? '#e4ddd0' : '#d9d4ca') : ['#3d4550', '#55606b', '#2f353d', '#7d8893'][v % 4]);
+    const trim = lam(lvl === 3 ? (fk === 'brique' ? '#bdb3a3' : '#b5afa5') : ['#3d4550', '#55606b', '#2f353d', '#7d8893'][v % 4]);
     const g1 = FH * 1.1, y1 = .02 + g1;
     B(m, 0, .02, z0, w + .04, g1, d + .04, facMat('vitrine'), M.conc());
     B(m, 0, y1 - .03, z0, w + .08, .03, d + .08, trim); // bandeau

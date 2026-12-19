@@ -10,3 +10,17 @@ function mixc(a, b, t) { const A = hexRgb(a), B2 = hexRgb(b); return '#' + A.map
 const lerp = (a, b, t) => a + (b - a) * t;
 const DEG = Math.PI / 180;
 function mixHex(a, b, k) { const x = hexRgb(a), y = hexRgb(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, '0')).join(''); }
+/* matériaux « physiques » : la lumière est calculée à chaque pixel, les vitres et les toits
+   reflètent le ciel. Mêmes réglages que les anciens matériaux, pour tout remplacer d'un coup. */
+class LMat extends THREE.MeshStandardMaterial {
+  constructor(p) { p = Object.assign({ roughness: .9, metalness: 0 }, p || {}); delete p.reflectivity; delete p.combine; super(p); albedoCap(this.color); }
+}
+/* aucune peinture réelle ne renvoie toute la lumière : on adoucit les blancs trop purs (sinon tout paraît en carton) */
+function albedoCap(c) { const L = .2126 * c.r + .7152 * c.g + .0722 * c.b; if (L > .45) c.multiplyScalar((.45 + (L - .45) * .4) / L); return c; }
+class PMat extends THREE.MeshStandardMaterial {
+  constructor(p) {
+    p = Object.assign({}, p || {}); const sh = p.shininess == null ? 30 : p.shininess; delete p.shininess; delete p.specular;
+    if (p.roughness == null) p.roughness = Math.min(.9, Math.max(.06, 1 - sh / 100)); if (p.metalness == null) p.metalness = 0;
+    super(p); albedoCap(this.color);
+  }
+}

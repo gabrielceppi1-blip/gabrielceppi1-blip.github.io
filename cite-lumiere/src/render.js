@@ -29,7 +29,7 @@ const hemi = new THREE.HemisphereLight('#c4dcf5', '#7d7a62', .52); scene.add(hem
 const sun = new THREE.DirectionalLight('#fff1dc', 1.75); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
 scene.add(sun, sun.target);
-const SUN_DIR = new THREE.Vector3(-.5, .92, .78).normalize();
+const SUN_DIR = new THREE.Vector3(-.56, .8, .74).normalize();
 
 /* ---------- caméra ---------- */
 function updCam() {
@@ -77,6 +77,28 @@ function nightness() {
   return 0;
 }
 
+/* reflets : un petit ciel flouté sert de lumière d'ambiance et se reflète dans les vitres et les toits */
+const ENV = { n: -1 };
+function envUpdate(n, ss) {
+  if (Math.abs(n - ENV.n) < .04 && ENV.rt) return; ENV.n = n;
+  if (!ENV.sc) {
+    ENV.pm = new THREE.PMREMGenerator(renderer); ENV.sc = new THREE.Scene();
+    ENV.mat = new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, depthTest: false,
+      uniforms: { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, gnd: { value: new THREE.Color() }, sunC: { value: new THREE.Color() }, sunD: { value: SUN_DIR.clone() } },
+      vertexShader: 'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'uniform vec3 top;uniform vec3 hor;uniform vec3 gnd;uniform vec3 sunC;uniform vec3 sunD;varying vec3 vD;void main(){vec3 d=normalize(vD);vec3 c=d.y>0.?mix(hor,top,pow(d.y,.55)):mix(hor*.6,gnd,smoothstep(0.,.25,-d.y));float s=max(dot(d,normalize(sunD)),0.);c+=sunC*(pow(s,64.)*6.+pow(s,6.)*.35);gl_FragColor=vec4(c,1.);}'
+    });
+    ENV.sc.add(new THREE.Mesh(new THREE.SphereGeometry(10, 48, 24), ENV.mat));
+  }
+  const U = ENV.mat.uniforms, k = lerp(1, .16, n);
+  U.top.value.set('#5d93cf').lerp(_c0.set('#20284a'), n).multiplyScalar(1.15 * k);
+  U.hor.value.set('#d3e2ee').lerp(_c0.set('#ffb98a'), ss * .5).lerp(_c0.set('#2a3352'), n).multiplyScalar(1.1 * k);
+  U.gnd.value.set('#57533f').multiplyScalar(.75 * k);
+  U.sunC.value.set(ss > .2 ? '#ff9a50' : '#fff0d0').multiplyScalar(1 - n);
+  const rt = ENV.pm.fromScene(ENV.sc, 0, .1, 100);
+  if (ENV.rt) ENV.rt.dispose(); ENV.rt = rt; scene.environment = rt.texture;
+}
 /* ---------- l'île, la mer, le sol ---------- */
 /* ciel : dégradé, couleurs du coucher de soleil, étoiles la nuit */
 const SKY = {};
@@ -116,7 +138,7 @@ const GB = []; // sol par quartier
 (function ground() {
   for (let by = 0; by < NB; by++) for (let bx = 0; bx < NB; bx++) {
     const c = mkCanvas(512, 512), t = ctex(c);
-    const me = new THREE.Mesh(new THREE.PlaneGeometry(BS, BS), new THREE.MeshLambertMaterial({ map: t })); me.rotation.x = -Math.PI / 2; me.position.set(bx * BS + BS / 2, 0, by * BS + BS / 2); me.receiveShadow = true; scene.add(me);
+    const me = new THREE.Mesh(new THREE.PlaneGeometry(BS, BS), new LMat({ map: t })); me.rotation.x = -Math.PI / 2; me.position.set(bx * BS + BS / 2, 0, by * BS + BS / 2); me.receiveShadow = true; scene.add(me);
     const gc = mkCanvas(256, 256), gt = ctex(gc);
     const gm = new THREE.Mesh(new THREE.PlaneGeometry(BS, BS), new THREE.MeshBasicMaterial({ map: gt, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
     gm.rotation.x = -Math.PI / 2; gm.position.set(bx * BS + BS / 2, .012, by * BS + BS / 2); gm.visible = false; gm.renderOrder = 2; scene.add(gm);
@@ -147,8 +169,8 @@ const TREES = {};
   const crownG = treeGeo(''), pineG = treeGeo('pin');
   const cap = 2600;
   TREES.trunk = new THREE.InstancedMesh(trunkG, lam('#6b4a2f'), cap);
-  TREES.crown = new THREE.InstancedMesh(crownG, new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true }), cap);
-  TREES.pine = new THREE.InstancedMesh(pineG, new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true }), cap);
+  TREES.crown = new THREE.InstancedMesh(crownG, new LMat({ color: '#ffffff', vertexColors: true, map: leafTex(), alphaTest: .5, side: THREE.DoubleSide }), cap);
+  TREES.pine = new THREE.InstancedMesh(pineG, new LMat({ color: '#ffffff', vertexColors: true, map: leafTex('pin'), alphaTest: .5, side: THREE.DoubleSide }), cap);
   for (const k of ['trunk', 'crown', 'pine']) { TREES[k].castShadow = true; TREES[k].receiveShadow = true; TREES[k].count = 0; scene.add(TREES[k]); }
   TREES.crown.setColorAt(0, _c0.set('#fff')); TREES.pine.setColorAt(0, _c0);
   const lampPole = mergeGeos([xform(new THREE.CylinderGeometry(.011, .015, .42, 6), 0, .21, 0), xform(new THREE.BoxGeometry(.13, .012, .012), .06, .42, 0)]);
@@ -341,7 +363,7 @@ const CAPV = 230;
 (function vehicles() {
   const cap = CAPV;
   for (const k of KINDS) {
-    const vg = vehGeo(k), body = new THREE.InstancedMesh(vg.b, new THREE.MeshLambertMaterial({ color: '#ffffff' }), cap), det = new THREE.InstancedMesh(vg.d, new THREE.MeshLambertMaterial({ vertexColors: true }), cap);
+    const vg = vehGeo(k), body = new THREE.InstancedMesh(vg.b, new LMat({ color: '#ffffff' }), cap), det = new THREE.InstancedMesh(vg.d, new LMat({ vertexColors: true }), cap);
     const lt = new THREE.InstancedMesh(vg.l, new THREE.MeshBasicMaterial({ vertexColors: true }), cap);
     body.setColorAt(0, _c0.set('#fff')); for (const m of [body, det, lt]) { m.count = 0; m.frustumCulled = false; scene.add(m); }
     TR.M[k] = { body, det, lt, L: vg.L, W: vg.W };
@@ -350,7 +372,7 @@ const CAPV = 230;
   sh.count = 0; sh.frustumCulled = false; sh.renderOrder = 1; scene.add(sh); TR.shadow = sh;
   TR.beacon = new THREE.InstancedMesh(new THREE.BoxGeometry(.05, .025, .1), new THREE.MeshBasicMaterial({ color: '#fff' }), 60); TR.beacon.setColorAt(0, _c0.set('#fff')); TR.beacon.count = 0; TR.beacon.frustumCulled = false; scene.add(TR.beacon);
   const pb = mergeGeos([xform(new THREE.CylinderGeometry(.017, .02, .1, 6), 0, .1, 0), xform(new THREE.CylinderGeometry(.008, .008, .06, 4), 0, .03, -.008), xform(new THREE.CylinderGeometry(.008, .008, .06, 4), 0, .03, .008)]);
-  TR.pb = new THREE.InstancedMesh(pb, new THREE.MeshLambertMaterial({ color: '#fff' }), 200); TR.ph = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.018, 0).translate(0, .17, 0), lam('#e0b48f'), 200);
+  TR.pb = new THREE.InstancedMesh(pb, new LMat({ color: '#fff' }), 200); TR.ph = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.018, 0).translate(0, .17, 0), lam('#e0b48f'), 200);
   TR.pb.setColorAt(0, _c0.set('#fff'));
   for (const m of [TR.pb, TR.ph]) { m.count = 0; m.frustumCulled = false; scene.add(m); }
 })();
@@ -688,7 +710,7 @@ function stepSkyLife(dt) {
 /* ---------- coups durs : tempête (pluie, éclairs), tornade ---------- */
 const DZ = { storm: null, torn: null };
 (function tornado() {
-  const g = new THREE.Group(), mat = new THREE.MeshLambertMaterial({ color: '#8f8a84', transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide });
+  const g = new THREE.Group(), mat = new LMat({ color: '#8f8a84', transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide });
   for (let i = 0; i < 7; i++) { const r0 = .35 + i * .32, m = new THREE.Mesh(new THREE.CylinderGeometry(r0 + .3, r0, .9, 14, 1, true), mat); m.position.y = .45 + i * .85; m.userData.k = i; g.add(m); }
   g.visible = false; scene.add(g); DZ.tg = g;
 })();
@@ -743,12 +765,12 @@ function applyNight(n) {
   SKY.mat.uniforms.hor.value.copy(scene.background); SKY.mat.uniforms.top.value.set('#4a86c8').lerp(_c0.set('#5a4a9a'), ss * .6).lerp(_c0.set('#070d22'), n);
   SKY.mat.uniforms.sunC.value.set(ss > .2 ? '#ff9a50' : '#fff2cc'); SKY.mat.uniforms.n.value = n; sea.material.uniforms.n.value = n * .9;
   sun.intensity = lerp(1.75, .3, n); sun.color.set(n > .6 ? '#8fa6dc' : ss > .3 ? '#ffb27e' : '#fff1dc');
-  hemi.intensity = lerp(.52, .5, n); hemi.color.set(n > .5 ? '#5068a0' : '#c4dcf5'); hemi.groundColor.set(n > .5 ? '#22242c' : '#7d7a62');
+  hemi.intensity = lerp(0, .25, n); envUpdate(n, ss); hemi.color.set(n > .5 ? '#5068a0' : '#c4dcf5'); hemi.groundColor.set(n > .5 ? '#22242c' : '#7d7a62');
   for (const m of NIGHT_MATS) m.emissiveIntensity = n * (m.userData.glass ? .9 : 1.25);
   for (const k in FRAME) if (FRAME[k].isMaterial) { const f = FRAME[k]; f.userData.c0 = f.userData.c0 || f.color.clone(); f.color.copy(f.userData.c0).multiplyScalar(lerp(1, .2, n)); }
   for (const m of GLOW_MATS) m.color.copy(m.userData.day).lerp(m.userData.night, n);
   for (const B2 of GB) { B2.gm.visible = n > .05 && B2.glow; B2.gm.material.opacity = n * .7; }
-  renderer.toneMappingExposure = lerp(1, 1.3, n);
+  renderer.toneMappingExposure = lerp(.86, 1.2, n);
   RD.dirty = true;
 }
 

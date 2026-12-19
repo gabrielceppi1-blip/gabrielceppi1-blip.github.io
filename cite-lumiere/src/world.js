@@ -101,17 +101,18 @@ function detailTex() {
 function detailDraw(c) {
   const S = 256, g = c.getContext('2d'), r = rng(91);
   g.fillStyle = '#d0d0d0'; g.fillRect(0, 0, S, S);
-  for (let i = 0; i < 60; i++) {
-    const x = r() * S, y = r() * S, rr = 8 + r() * 30, a = .05 + r() * .07, dark = r() < .5;
-    for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rr); gr.addColorStop(0, dark ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x + dx - rr, y + dy - rr, rr * 2, rr * 2); }
+  if (PHOTO.img.grassC) g.drawImage(PHOTO.img.grassC, 0, 0, S, S); // vraie herbe photographiée (touffes, terre, brins)
+  for (let i = 0; i < 70; i++) {
+    const x = r() * S, y = r() * S, rr = 8 + r() * 34, a = .06 + r() * .1, dark = r() < .55;
+    for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rr); gr.addColorStop(0, dark ? `rgba(20,30,0,${a})` : `rgba(255,250,200,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x + dx - rr, y + dy - rr, rr * 2, rr * 2); }
   }
-  speckle(g, S, S, .12, 2500, 2, 13); photoGrain(g, 'grass', 0, 0, S, S, 128, .8);
+  if (!PHOTO.img.grassC) { speckle(g, S, S, .12, 2500, 2, 13); photoGrain(g, 'grass', 0, 0, S, S, 128, .8); }
 }
 /* même texture pour le sol de la ville : multiplicateur préparé (pas de couture avec la campagne) */
 function detailMul() {
   if (WD.detM) return WD.detM;
   const S = 256, src = WD.detC.getContext('2d').getImageData(0, 0, S, S).data, c = mkCanvas(S, S), g = c.getContext('2d'), im = g.createImageData(S, S), D = im.data;
-  for (let i = 0; i < S * S * 4; i += 4) { const v = Math.round(255 * Math.pow(Math.min(1, src[i] / 255 / (.816 * 1.25)), 1 / 2.2)); D[i] = D[i + 1] = D[i + 2] = v; D[i + 3] = 255; }
+  for (let i = 0; i < S * S * 4; i += 4) { for (let k = 0; k < 3; k++) D[i + k] = Math.round(255 * Math.pow(Math.min(1, src[i + k] / 255 / (.816 * 1.25)), 1 / 2.2)); D[i + 3] = 255; }
   g.putImageData(im, 0, 0); return (WD.detM = c);
 }
 const _cg = new THREE.Color();
@@ -135,7 +136,7 @@ function groundBase(bx, by, own) { // couleurs de la campagne aux coins des quar
   const nr = geo.attributes.normal.array, gain = 1 / .816;
   for (let v = 0; v < nv; v++) { worldCol(pos[v * 3], pos[v * 3 + 2], pos[v * 3 + 1], nr[v * 3 + 1], _c0); col[v * 3] = _c0.r * gain; col[v * 3 + 1] = _c0.g * gain; col[v * 3 + 2] = _c0.b * gain; }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const me = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, map: detailTex() }));
+  const me = new THREE.Mesh(geo, new LMat({ vertexColors: true, map: detailTex() }));
   me.receiveShadow = true; me.frustumCulled = false; scene.add(me); WD.terrain = me;
   // profondeur de la mer (pour la couleur et l'écume)
   const DS = 256, DR = 300, data = new Uint8Array(DS * DS * 4);
@@ -161,7 +162,7 @@ function groundBase(bx, by, own) { // couleurs de la campagne aux coins des quar
   }
   const roundG = treeGeo('', 1), pineG = treeGeo('pin', 1);
   const nR = pts.filter(p => !p[4]).length, nP = pts.length - nR;
-  const mR = new THREE.InstancedMesh(roundG, new THREE.MeshLambertMaterial({ vertexColors: true }), Math.max(1, nR)), mP = new THREE.InstancedMesh(pineG, new THREE.MeshLambertMaterial({ vertexColors: true }), Math.max(1, nP));
+  const mR = new THREE.InstancedMesh(roundG, new LMat({ vertexColors: true }), Math.max(1, nR)), mP = new THREE.InstancedMesh(pineG, new LMat({ vertexColors: true }), Math.max(1, nP));
   let a = 0, b = 0;
   for (const [x, y, z, s, pine, h] of pts) {
     _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(0, h * 6.28, 0)), _s3.set(s, s * (.9 + h * .3), s));
@@ -174,7 +175,7 @@ function groundBase(bx, by, own) { // couleurs de la campagne aux coins des quar
 })();
 /* ---------- rochers ---------- */
 const ROCK_G = (() => { const g = new THREE.IcosahedronGeometry(.3, 0); g.translate(0, .1, 0); return g; })();
-const ROCK_M = new THREE.MeshLambertMaterial({ color: '#fff', flatShading: true });
+const ROCK_M = new LMat({ color: '#fff', flatShading: true });
 function rockAt(m, i, x, y, z, s, h) {
   _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(h * .4, h * 9, h * .3)), _s3.set(s * (1 + h * .8), s * (.55 + h * .5), s * (1 + (1 - h) * .5)));
   m.setMatrixAt(i, _m4); m.setColorAt(i, _c0.setHSL(.08 + h * .05, .05 + h * .05, .2 + h * .09));
@@ -201,8 +202,8 @@ TREES.rock = new THREE.InstancedMesh(ROCK_G, ROCK_M, 300); TREES.rock.setColorAt
   }
   const n = spots.length, cols = ['#e8433a', '#f2b632', '#2f86e8', '#2fbf4f', '#ff7eb6', '#ffffff', '#9b5cf0'];
   const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(.014, .014, .6, 5).translate(0, .3, 0), lam('#e8e8e8'), n);
-  const top = new THREE.InstancedMesh(new THREE.ConeGeometry(.38, .17, 8, 1, true).translate(0, .62, 0), new THREE.MeshLambertMaterial({ color: '#fff', side: THREE.DoubleSide }), n);
-  const tow = new THREE.InstancedMesh(new THREE.BoxGeometry(.22, .012, .44), new THREE.MeshLambertMaterial({ color: '#fff' }), n);
+  const top = new THREE.InstancedMesh(new THREE.ConeGeometry(.38, .17, 8, 1, true).translate(0, .62, 0), new LMat({ color: '#fff', side: THREE.DoubleSide }), n);
+  const tow = new THREE.InstancedMesh(new THREE.BoxGeometry(.22, .012, .44), new LMat({ color: '#fff' }), n);
   spots.forEach(([x, y, z], i) => {
     _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(0, 0, (r() - .5) * .2)), _one); pole.setMatrixAt(i, _m4); top.setMatrixAt(i, _m4); top.setColorAt(i, _c0.set(cols[i % cols.length]));
     _m4.compose(_v.set(x + .2, y + .01, z + .15), _q.setFromEuler(_e.set(0, r() * 3, 0)), _one); tow.setMatrixAt(i, _m4); tow.setColorAt(i, _c0.set(cols[(i + 3) % cols.length]));
@@ -245,7 +246,7 @@ const hwMH = s => .1 * sstep(1, HW_TAPER, s); // demi-largeur du terre-plein
   const END = HW.len - 2, FAR = 320, k = s => sstep(0, HW_TAPER, s);
   // chaussée
   const A = hwGB(); hwStrip(A, 0, END, s => -hwAW(s), hwAW, .004, 4, 4);
-  hwMesh(A, new THREE.MeshLambertMaterial({ map: ctex(patCanvas('asph'), true) }));
+  hwMesh(A, new LMat({ map: ctex(patCanvas('asph'), true) }));
   // accotements en gravier
   const V = hwGB(); hwStrip(V, .5, END, s => hwAW(s), s => hwAW(s) + .14, .002, 4, 4); hwStrip(V, .5, END, s => -hwAW(s) - .14, s => -hwAW(s), .002, 4, 4);
   hwMesh(V, lam('#8d8778'));
@@ -253,7 +254,7 @@ const hwMH = s => .1 * sstep(1, HW_TAPER, s); // demi-largeur du terre-plein
   const Md = hwGB(); hwStrip(Md, 1, END, s => -hwMH(s), hwMH, .006, 4, 0);
   hwStrip(Md, 3, FAR, () => -.022, () => .022, .075, 4, 0);
   for (const sg of [-1, 1]) hwWall(Md, 3, FAR, () => sg * .022, .006, s => .006 + .069 * sstep(3, 5, s));
-  hwMesh(Md, new THREE.MeshLambertMaterial({ color: '#c9c4b8', side: THREE.DoubleSide }));
+  hwMesh(Md, new LMat({ color: '#c9c4b8', side: THREE.DoubleSide }));
   // marquages
   const Ln = hwGB(), w = .016;
   for (const sg of [-1, 1]) {
@@ -265,10 +266,10 @@ const hwMH = s => .1 * sstep(1, HW_TAPER, s); // demi-largeur du terre-plein
   const dc = mkCanvas(64, 4), dg = dc.getContext('2d'); dg.fillStyle = '#fff'; dg.fillRect(0, 0, 38, 4);
   const dt = ctex(dc, true), Dl = hwGB();
   hwStrip(Dl, HW_TAPER + 1, FAR, () => .455, () => .475, .009, 1.2, 0); hwStrip(Dl, HW_TAPER + 1, FAR, () => -.475, () => -.455, .009, 1.2, 0);
-  hwMesh(Dl, new THREE.MeshLambertMaterial({ color: '#eeeee8', map: dt, alphaTest: .5 }));
+  hwMesh(Dl, new LMat({ color: '#eeeee8', map: dt, alphaTest: .5 }));
   // glissières de sécurité
   const Gr = hwGB(); for (const sg of [-1, 1]) hwWall(Gr, 4, FAR, s => sg * (hwAW(s) + .07), .045, .085);
-  hwMesh(Gr, new THREE.MeshLambertMaterial({ color: '#c3c8ce', side: THREE.DoubleSide }));
+  hwMesh(Gr, new LMat({ color: '#c3c8ce', side: THREE.DoubleSide }));
   const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(.018, .085, .018).translate(0, .0425, 0), lam('#9aa0a8'), 300); let np = 0;
   for (let s = 4; s < 230 && np < 298; s += 1.6) { hwAt(s, _hp); for (const sg of [-1, 1]) { const q = sg * (hwAW(s) + .07); _m4.compose(_v.set(_hp[0] - _hp[3] * q, 0, _hp[1] + _hp[2] * q), _q.identity(), _one); posts.setMatrixAt(np++, _m4); } }
   posts.count = np; scene.add(posts);
@@ -287,7 +288,7 @@ const hwMH = s => .1 * sstep(1, HW_TAPER, s); // demi-largeur du terre-plein
     const mk = (q, face) => {
       const c = mkCanvas(512, 200), t = ctex(c), back = lam('#1e4796');
       B(m, q, .52, 0, .78, .32, .04, back);
-      const pl = new THREE.Mesh(new THREE.PlaneGeometry(.76, .3), new THREE.MeshLambertMaterial({ map: t })); pl.position.set(q, .67, face * .022); if (face < 0) pl.rotation.y = Math.PI;
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(.76, .3), new LMat({ map: t })); pl.position.set(q, .67, face * .022); if (face < 0) pl.rotation.y = Math.PI;
       return { c, t, pl };
     };
     const pin = mk(-.48, -1), pout = mk(.48, 1), g = m.group(); g.add(pin.pl, pout.pl);
@@ -298,7 +299,7 @@ const hwMH = s => .1 * sstep(1, HW_TAPER, s); // demi-largeur du terre-plein
   const sc = mkCanvas(512, 160), st = ctex(sc), m = new Mdl();
   Cyl(m, -.62, 0, -.03, .025, .025, .88, lam('#5a5f66'), 6); Cyl(m, .62, 0, -.03, .025, .025, .88, lam('#5a5f66'), 6);
   B(m, 0, .4, -.012, 1.5, .48, .03, lam('#e8e8e8'));
-  const board = new THREE.Mesh(new THREE.PlaneGeometry(1.44, .44), new THREE.MeshLambertMaterial({ map: st })); board.position.set(0, .64, .006);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(1.44, .44), new LMat({ map: st })); board.position.set(0, .64, .006);
   const board2 = board.clone(); board2.position.z = -.034; board2.rotation.y = Math.PI;
   hwAt(4.2, _hp); const sg = m.group(); sg.add(board, board2); sg.position.set(_hp[0], 0, _hp[1] + 1.32); scene.add(sg);
   WD.sign = { c: sc, t: st };
