@@ -40,6 +40,19 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 5.5
+
+- **Tous les bâtiments principaux refaits dans Blender** (scripts dans `blender/`, faits pour ce jeu) : maisons et villas,
+  maisons de ville, immeubles en pierre à mansarde (3 variantes), tours d'habitation et de bureaux en modules empilés,
+  boutiques et magasins, ateliers, entrepôts, usines à sheds (brique ou tôle, avec silos), grande usine,
+  mairie (fronton, colonnes, beffroi à dôme), caserne de pompiers, commissariat, clinique, école, entrepôt.
+  Formes arrondies et profondes, ombres douces calculées dans Blender, matières sans couture faites dans Blender
+  (pierre, enduit, brique, tuiles, ardoise, zinc, béton, tôle ondulée). Aucune image ni aucun modèle d'un autre jeu.
+- **Toucher un bâtiment** : il rebondit comme de la gelée, une onde de couleur part au sol, quelques étincelles, petit son.
+- **Poser un bâtiment** : il tombe du ciel, rebondit, soulève de la poussière, avec un « boum » et une petite secousse.
+- **Plus fluide sur tablette** (depuis 5.4.1) : forêt allégée, qualité qui baisse toute seule, niveau « Économie ».
+- Les autres bâtiments (parcs, gare, aéroport, stade…) gardent leurs modèles d'avant.
+
 ## Nouveautés 5.4
 
 - **Usines en vraie 3D** : grand hall en bardage métal, toit en dents de scie vitré, quais de chargement avec camions,
