@@ -732,10 +732,9 @@ on('infoTap', ({ x, y }) => {
 function openFor(b) {
   const d = BT[b.t];
   if (W.visit) { toast(d.n + (b.lvl ? ' · niveau ' + b.lvl : '')); return; }
-  RD.pops.set(b.id, performance.now());
+  tapFx(b);
   if (b.dmg) { if (isDmg(b)) { sfx('tap'); openSheet('repair', b); } else toast(b.dmg.k === 'feu' ? 'Au feu ! Il brûle encore…' : 'Ça souffle fort…', DIS[b.dmg.k].ic); return; }
   if (b.bt) { toast('Construction en cours…', 'build'); return; }
-  sfx('tap');
   if (d.z) openSheet('zinfo', b);
   else if (d.cat === 'ind' || d.cat === 'com') openRad(b);
   else if (b.t === 'maison') { if (b.pend) collectAt(b); else if (b.lvl >= RES_MAX) openSheet('res', b); else openRad(b); }
@@ -820,11 +819,10 @@ const ACT = {
   pCancel() { endMode(); },
   pOk() {
     const m = RD.mode; if (m.k !== 'place') return;
-    if (m.move) { if (moveB(m.move, m.x, m.y)) { RD.pops.set(m.move.id, performance.now()); sfx('build'); endMode(); } else { toast('Impossible ici.'); sfx('err'); } return; }
+    if (m.move) { if (moveB(m.move, m.x, m.y)) { dropIn(m.move, .9); endMode(); } else { toast('Impossible ici.'); sfx('err'); } return; }
     const c0 = costOf(m.t), b = buyBuilding(m.t, m.x, m.y);
     if (b) {
-      sfx('build'); vib(30); endMode(); RD.pops.set(b.id, performance.now());
-      const d = BT[b.t]; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; fx(b.x + d.w / 2 + Math.cos(a) * (d.w * .55 + .2), .05, b.y + d.d / 2 + Math.sin(a) * (d.d * .55 + .2), 'dust'); }
+      endMode(); dropIn(b);
       if (c0 > 0) { const [sx, sy] = bScreen(b); floatTx(sx, sy, '-' + fmt(c0), '#ffd75e'); } if (!b.st.conn && BT[b.t].cat !== 'parc') toast('Pense à le relier à une route !', 'road'); afterChange(); }
     else { toast(canPlace(m.t, m.x, m.y) ? 'Pas assez de pièces.' : 'Impossible ici : la place doit être libre et à toi.'); sfx('err'); }
   },
@@ -1085,6 +1083,7 @@ function openRad(b, keep) {
   document.body.classList.add('radOn'); const r = $('#rad'); r.classList.remove('hide'); r.classList.add('in'); clearTimeout(UI.radT); UI.radT = setTimeout(() => r.classList.remove('in'), 600);
   const mk = d.cat !== 'res', tz = mk ? clamp(RD.cam.z, 2.3, 2.9) : clamp(RD.cam.z, 1.3, 2), sh = mk ? 34 / tz * Math.tan(camera.fov * DEG / 2) * camera.aspect * .42 : 0; // usine, commerce : décalé à gauche du panneau
   RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: b.x + d.w / 2 + Math.cos(RD.cam.rot) * sh, ty: b.y + d.d / 2 + .3 - Math.sin(RD.cam.rot) * sh, tz, t0: performance.now(), d: 450 };
+  if (Math.hypot(RD.anim.tx - RD.cam.x, RD.anim.ty - RD.cam.y) > .6) sfx('whoosh');
   renderRad(true);
 }
 const radItems = b => { const ind = BT[b.t].cat === 'ind', all = ind ? RAW.map(r => r[0]) : GOODS.filter(g => g[2] === b.t).map(g => g[0]), open = all.filter(id => IT[id].lvl <= G.lvl), next = all.find(id => IT[id].lvl > G.lvl); return next ? open.concat([next]) : open; };

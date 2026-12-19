@@ -23,7 +23,11 @@ function noise(t0, dur, vol, freq) {
   s.connect(f); f.connect(g); g.connect(MG); s.start(t0); s.stop(t0 + dur);
 }
 const SFX = {
-  tap: t => tone(880, t, .05, 'triangle', .08),
+  tap: t => { tone(1180, t, .03, 'square', .035); tone(700, t, .05, 'triangle', .07); },
+  sel: t => { tone(560, t, .09, 'triangle', .16, 920); tone(1120, t + .035, .11, 'sine', .06, 1500); noise(t, .03, .08, 4000); },
+  fall: t => { noise(t, .3, .05, 900); tone(900, t, .26, 'sine', .04, 300); },
+  thud: t => { tone(110, t, .4, 'sine', .55, 42); noise(t, .28, .45, 420); noise(t + .02, .12, .2, 1600); tone(520, t + .14, .1, 'triangle', .06, 700); },
+  whoosh: t => { noise(t, .32, .1, 1400); tone(300, t, .3, 'sine', .03, 600); },
   pop: t => tone(520, t, .1, 'sine', .25, 980),
   coin: t => { tone(1318, t, .09, 'square', .07); tone(1760, t + .07, .22, 'square', .07); },
   build: t => { noise(t, .25, .35, 600); tone(140, t, .25, 'sine', .4, 60); tone(660, t + .12, .15, 'triangle', .12, 880); },

@@ -4,7 +4,7 @@ THREE.ColorManagement.legacyMode = false;
 const cv = document.getElementById('cv'), ov = document.getElementById('ov'), ox = ov.getContext('2d'), APP = document.getElementById('app');
 const RD = {
   W: 0, H: 0, dpr: 1, dmax: 2, ox: 0, oy: 0, cam: { x: 24, y: 24, z: 1, rot: Math.PI / 4 }, mode: { k: 'view' }, bubbles: [], sales: [],
-  pops: new Map(), rise: new Map(), sel: null, hint: null, t: 0, pinch: false, anim: null, cars: [], parts: [], night: -1, nv: 0, dirty: true, shadowT: 0
+  pops: new Map(), rise: new Map(), drops: new Map(), shake: null, sel: null, hint: null, t: 0, pinch: false, anim: null, cars: [], parts: [], night: -1, nv: 0, dirty: true, shadowT: 0
 };
 const ZMIN = .3, ZMAX = 3.4, _c0 = new THREE.Color(), SEA_Y0 = -.28;
 /* ombre douce au pied des murs : les façades s'assombrissent près du sol */
@@ -246,6 +246,31 @@ function addFrame(g, b) {
   const fm = new THREE.Mesh(new THREE.PlaneGeometry(d.w - .06, d.d - .06).rotateX(-Math.PI / 2), frameMat(d.cat));
   fm.position.y = .045; fm.renderOrder = 2; fm.userData.frame = 1; fm.visible = G.set.lbl !== 0; g.add(fm); g.userData.fm = fm;
 }
+/* ---------- retours de toucher : onde au sol, étincelles, rebond, chute avec poussière et tremblement ---------- */
+const RIPS = [0, 1, 2, 3].map(() => { const r = new THREE.Mesh(new THREE.RingGeometry(.84, 1, 48), new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0, depthWrite: false })); r.rotation.x = -Math.PI / 2; r.renderOrder = 5; r.visible = false; r.userData.t0 = 0; scene.add(r); return r; });
+let ripN = 0;
+function ripple(x, z, size, col, delay) {
+  const r = RIPS[ripN++ % RIPS.length]; r.position.set(x, .07, z); r.material.color.set(col || '#ffe46a'); r.userData = { t0: performance.now() + (delay || 0), size }; r.visible = false; RD.dirty = true;
+}
+function sparks(x, y, z, n, col) {
+  for (let i = 0; i < (n || 10); i++) { if (PT3.list.length >= PCAP - 40) return; const a = R() * 6.283, sp = .25 + R() * .45; PT3.list.push({ x: x + Math.cos(a) * .15, y, z: z + Math.sin(a) * .15, k: 'spark', t: 0, life: .55 + R() * .45, vx: Math.cos(a) * sp, vy: .7 + R() * .9, vz: Math.sin(a) * sp, s: .34, s1: .08, c: col || [1, .93, .62] }); }
+}
+function tapFx(b) { // toucher un bâtiment : il rebondit comme de la gelée, une onde part au sol, quelques étincelles
+  const d = BT[b.t], cx = b.x + d.w / 2, cz = b.y + d.d / 2, col = catOf(b).c, h = Math.min(bHeight(b), 3);
+  RD.pops.set(b.id, performance.now());
+  ripple(cx, cz, Math.max(d.w, d.d) * .72, col); ripple(cx, cz, Math.max(d.w, d.d) * .72, col, 120);
+  sparks(cx, h + .1, cz, 14);
+  sfx('sel'); vib(8);
+}
+function dropIn(b, hgt) { RD.drops.set(b.id, { t0: performance.now(), h: hgt || 1.6, hit: 0 }); RD.pops.delete(b.id); sfx('fall'); }
+function landFx(b) { // le bâtiment touche le sol : poussière, boum, petite secousse, rebond
+  const d = BT[b.t], cx = b.x + d.w / 2, cz = b.y + d.d / 2;
+  for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283; fx(cx + Math.cos(a) * (d.w * .55 + .15), .05, cz + Math.sin(a) * (d.d * .55 + .15), 'dust'); }
+  ripple(cx, cz, Math.max(d.w, d.d) * .8, '#f4e7c8');
+  RD.pops.set(b.id, performance.now()); RD.shake = { t0: performance.now(), a: .05 + .02 * Math.max(d.w, d.d) };
+  sfx('thud'); vib(35);
+}
+const bounceOut = k => k < 1 / 2.75 ? 7.5625 * k * k : k < 2 / 2.75 ? 7.5625 * (k -= 1.5 / 2.75) * k + .75 : k < 2.5 / 2.75 ? 7.5625 * (k -= 2.25 / 2.75) * k + .9375 : 7.5625 * (k -= 2.625 / 2.75) * k + .984375;
 const selRing = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 4, 1, Math.PI / 4), new THREE.MeshBasicMaterial({ color: '#ffe46a', transparent: true, opacity: .95, depthWrite: false }));
 selRing.rotation.x = -Math.PI / 2; selRing.visible = false; selRing.renderOrder = 4; scene.add(selRing);
 function frontRot(b) {
@@ -350,7 +375,7 @@ function stepParts(dt) {
     if (p.k === 'conf') { p.vy -= 4.2 * dt; p.vx *= .98; p.vz *= .98; if (p.y < .05) { p.y = .05; p.vy = 0; p.vx = p.vz = 0; } }
     p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const k = p.t / p.life;
     P[i * 3] = p.x; P[i * 3 + 1] = p.y; P[i * 3 + 2] = p.z; S[i] = lerp(p.s, p.s1, k);
-    A[i] = p.k === 'conf' ? Math.min(1, (1 - k) * 4) : (p.k === 'dust' ? .5 : p.k === 'smoke' ? .45 : .42) * Math.sin(Math.min(1, k * 1.3) * Math.PI) * (1 - k * .3);
+    A[i] = p.k === 'conf' ? Math.min(1, (1 - k) * 4) : p.k === 'spark' ? (1 - k) * (1 - k) : (p.k === 'dust' ? .5 : p.k === 'smoke' ? .45 : .42) * Math.sin(Math.min(1, k * 1.3) * Math.PI) * (1 - k * .3);
     const c = p.c ? p.c : p.k === 'dust' ? [.72, .6, .45] : p.k === 'smoke' ? [lerp(.5, .2, nt), lerp(.5, .22, nt), lerp(.53, .3, nt)] : [lerp(.95, .3, nt), lerp(.95, .33, nt), lerp(.97, .42, nt)];
     C[i * 3] = c[0] * c[0]; C[i * 3 + 1] = c[1] * c[1]; C[i * 3 + 2] = c[2] * c[2]; i++; // couleurs en lumière réelle
   }
@@ -1180,7 +1205,9 @@ function frame(t) {
   const now2 = performance.now();
   for (const [id, e] of BG) {
     const g = e.g, pop = RD.pops.get(id);
-    if (pop) { const k = (now2 - pop) / 450; if (k >= 1) { RD.pops.delete(id); g.scale.set(1, 1, 1); } else { const s = 1 + Math.sin(k * Math.PI) * .1; g.scale.set(s, s, s); } RD.dirty = true; }
+    if (pop) { const k = (now2 - pop) / 650; if (k >= 1) { RD.pops.delete(id); g.scale.set(1, 1, 1); } else { const w = Math.exp(-4.5 * k) * Math.sin(k * Math.PI * 3.4), sx = 1 + .075 * w; g.scale.set(sx, 1 - .13 * w, sx); } RD.dirty = true; }
+    const dr = RD.drops.get(id);
+    if (dr) { const k = (now2 - dr.t0) / 700; if (k >= 1) { RD.drops.delete(id); g.position.y = 0; } else { g.position.y = (1 - bounceOut(k)) * dr.h; if (!dr.hit && k > .36) { dr.hit = 1; if (e.b) landFx(e.b); } } RD.dirty = true; }
     const ri = RD.rise.get(id);
     if (ri) { const k = (now2 - ri) / 750; if (k >= 1) { RD.rise.delete(id); g.scale.set(1, 1, 1); } else { const q = k - 1, ey = 1 + 2.3 * q * q * q + 1.3 * q * q; g.scale.set(1, Math.max(.04, ey), 1); } RD.dirty = true; }
     const b = e.b;
@@ -1204,6 +1231,8 @@ function frame(t) {
     if (Math.abs(wa.value - tgt) > .004) { wa.value += (tgt - wa.value) * Math.min(1, dt * 9); RD.dirty = true; } else wa.value = tgt; WASH.visible = wa.value > .01;
   }
   if (OVL.g && RD.gPop) { const k = (performance.now() - RD.gPop) / 260; if (k >= 1) { RD.gPop = 0; OVL.g.scale.set(1, 1, 1); } else { const sc = 1 + Math.sin(k * Math.PI) * .07; OVL.g.scale.set(sc, sc, sc); } }
+  for (const r of RIPS) { const u = r.userData; if (!u.t0) continue; const k = (now2 - u.t0) / 620; if (k < 0) continue; if (k >= 1) { u.t0 = 0; r.visible = false; continue; } const s = u.size * (.6 + .9 * (1 - (1 - k) * (1 - k))); r.visible = true; r.scale.set(s, s, 1); r.material.opacity = .85 * (1 - k); }
+  if (RD.shake) { const k = (now2 - RD.shake.t0) / 380; updCam(); if (k >= 1) RD.shake = null; else { const a = RD.shake.a * (1 - k) * (1 - k); camera.position.y += Math.sin(k * 48) * a; camera.position.x += Math.sin(k * 37 + 1) * a * .5; } }
   const sel = RD.sel && BG.get(RD.sel.id);
   if (sel) { const d = BT[RD.sel.t], s = 1 + Math.sin(RD.t * 5) * .03; selRing.visible = true; selRing.material.color.set(catOf(RD.sel).c); selRing.position.set(sel.g.position.x, .075, sel.g.position.z); selRing.scale.set(d.w * .72 * s, d.d * .72 * s, 1); } else selRing.visible = false;
   stepParts(dt); PT3.pts.material.uniforms.scale.value = RD.H * RD.dpr * .5 / Math.tan(15 * DEG);
