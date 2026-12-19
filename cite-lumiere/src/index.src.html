@@ -435,6 +435,8 @@ b{font-weight:700}
 #infoLeg{position:absolute;left:calc(var(--sl) + 12px);top:calc(var(--st) + 60px);width:280px;padding:10px 12px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:600 12px Inter,sans-serif;pointer-events:none}
 body.mapsOn #obj,body.mapsOn #util{visibility:hidden}
 #clockW{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:2px;height:36px;padding:0 3px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:700 13px Inter,sans-serif;pointer-events:auto;white-space:nowrap}
+#fpsW{position:absolute;left:50%;top:41px;transform:translateX(-50%);padding:3px 9px;border-radius:9px;background:rgba(10,13,18,.72);color:#e8edf3;font:700 12px Inter,sans-serif;white-space:nowrap;pointer-events:none;display:none;font-variant-numeric:tabular-nums}
+#fpsW.on{display:block}#fpsW b{font-weight:800}#fpsW i{font-style:normal;color:#9aa6b4;font-weight:600}
 #clockW .sp{width:25px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#cbd5e1;padding:0}
 #clockW .sp.on{background:#fff;color:#111827}
 #clockW .sp svg{width:14px;height:14px;fill:currentColor}
@@ -733,6 +735,7 @@ input.txt:focus{border-color:var(--ac)}
    <div class="stats"><button class="pill sm" id="popP"></button><button class="pill sm" id="hapP"></button></div>
   </div>
   <div id="clockW"></div>
+  <div id="fpsW"></div>
   <div class="tr"><div class="money">
    <button class="pill" id="coinP" data-a="store" data-p="coins"></button>
    <button class="pill" id="gemP" data-a="store" data-p="gems"></button>

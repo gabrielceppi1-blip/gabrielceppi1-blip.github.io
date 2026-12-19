@@ -436,6 +436,8 @@ b{font-weight:700}
 #infoLeg{position:absolute;left:calc(var(--sl) + 12px);top:calc(var(--st) + 60px);width:280px;padding:10px 12px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:600 12px Inter,sans-serif;pointer-events:none}
 body.mapsOn #obj,body.mapsOn #util{visibility:hidden}
 #clockW{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:2px;height:36px;padding:0 3px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff;font:700 13px Inter,sans-serif;pointer-events:auto;white-space:nowrap}
+#fpsW{position:absolute;left:50%;top:41px;transform:translateX(-50%);padding:3px 9px;border-radius:9px;background:rgba(10,13,18,.72);color:#e8edf3;font:700 12px Inter,sans-serif;white-space:nowrap;pointer-events:none;display:none;font-variant-numeric:tabular-nums}
+#fpsW.on{display:block}#fpsW b{font-weight:800}#fpsW i{font-style:normal;color:#9aa6b4;font-weight:600}
 #clockW .sp{width:25px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#cbd5e1;padding:0}
 #clockW .sp.on{background:#fff;color:#111827}
 #clockW .sp svg{width:14px;height:14px;fill:currentColor}
@@ -734,6 +736,7 @@ input.txt:focus{border-color:var(--ac)}
    <div class="stats"><button class="pill sm" id="popP"></button><button class="pill sm" id="hapP"></button></div>
   </div>
   <div id="clockW"></div>
+  <div id="fpsW"></div>
   <div class="tr"><div class="money">
    <button class="pill" id="coinP" data-a="store" data-p="coins"></button>
    <button class="pill" id="gemP" data-a="store" data-p="gems"></button>
@@ -3530,10 +3533,14 @@ function updCam() {
   camera.lookAt(c.x, el < .5 ? (.5 - el) * 1.6 : 0, c.y);
   camera.near = Math.max(.3, dist * .1); camera.far = dist * 8 + 1000; camera.updateProjectionMatrix();
   scene.fog.near = dist * 2 + 25; scene.fog.far = dist * 4 + 430; if (SKY.m) { SKY.m.position.copy(camera.position); }
-  const r = dist * .62 + 8, sc = sun.shadow.camera; // l'ombre suit la vue
-  sun.target.position.set(c.x, 0, c.y); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 90);
-  sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 20; sc.far = 200; sc.updateProjectionMatrix();
-  RD.dirty = true;
+  // l'ombre suit la vue, par petits sauts : on ne recalcule les ombres que si la zone couverte change (plus fluide quand on se déplace)
+  const r = Math.ceil((dist * .62 + 9) / 3) * 3, sx = Math.round(c.x / 2) * 2, sy = Math.round(c.y / 2) * 2, sc = sun.shadow.camera;
+  if (r !== RD.shR || sx !== RD.shX || sy !== RD.shY) {
+    RD.shR = r; RD.shX = sx; RD.shY = sy;
+    sun.target.position.set(sx, 0, sy); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 90);
+    sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 20; sc.far = 200; sc.updateProjectionMatrix();
+    RD.dirty = true;
+  }
 }
 const updScale = updCam;
 function focusTile(x, y, z) { const c = RD.cam; RD.anim = { fx: c.x, fy: c.y, fz: c.z, tx: x, ty: y, tz: z || c.z, t0: performance.now(), d: 500 }; }
@@ -4625,12 +4632,27 @@ function drawTags(c, z) {
   }
 }
 
+/* ---------- compteur d'images par seconde (IPS) ---------- */
+const FPS = { n: 0, t0: 0, el: null, worst: 0 };
+function fpsTick(t) {
+  if (!G || G.set.fps === false) { if (FPS.el && FPS.el.classList.contains('on')) FPS.el.classList.remove('on'); return; }
+  if (!FPS.el) { FPS.el = document.getElementById('fpsW'); if (!FPS.el) return; }
+  if (!FPS.t0) FPS.t0 = t;
+  FPS.n++; FPS.worst = Math.max(FPS.worst, t - (FPS.last || t)); FPS.last = t;
+  if (t - FPS.t0 >= 1000) {
+    const f = Math.round(FPS.n * 1000 / (t - FPS.t0)), c = f >= 50 ? '#4ade80' : f >= 30 ? '#fbbf24' : '#f87171';
+    const q = { haute: 'Haute', moyenne: 'Moyenne', basse: 'Basse' }[POST.q] || POST.q, au = !G.set.gq || G.set.gq === 'auto';
+    FPS.el.innerHTML = `<b style="color:${c}">${f} IPS</b> <i>· ${q}${au ? ' (auto)' : ''} · ${Math.round(RD.dpr * 10) / 10}x</i>`;
+    FPS.el.classList.add('on'); FPS.n = 0; FPS.t0 = t; FPS.worst = 0;
+  }
+}
 /* ---------- boucle d'affichage ---------- */
 let lastF = performance.now(), syncN = 0, gVer = -1;
 function frame(t) {
   requestAnimationFrame(frame);
   const raw = t - lastF, dt = Math.min(.05, raw / 1000); lastF = t; RD.t += dt;
   if (raw < 500 && !document.hidden) { RD.ft = (RD.ft || 16) * .97 + raw * .03; RD.fn = (RD.fn || 0) + 1; autoQuality(); }
+  fpsTick(t);
   if (RD.anim) {
     const a = RD.anim, k = Math.min(1, (t - a.t0) / a.d), e = 1 - Math.pow(1 - k, 3);
     RD.cam.x = a.fx + (a.tx - a.fx) * e; RD.cam.y = a.fy + (a.ty - a.fy) * e; RD.cam.z = a.fz + (a.tz - a.fz) * e;
@@ -5794,11 +5816,12 @@ const VIEWS = {
     <div class="sec">Son</div><div class="btns"><button class="btn ${G.set.snd ? 'gr' : 'gy'}" data-a="tSnd">${ic('sound')}Bruitages ${G.set.snd ? 'oui' : 'non'}</button><button class="btn ${G.set.mus ? 'gr' : 'gy'}" data-a="tMus">${ic('music')}Musique ${G.set.mus ? 'oui' : 'non'}</button></div>
     <div class="sec">Noms des bâtiments</div><div class="btns"><button class="btn ${G.set.lbl !== 0 ? 'gr' : 'gy'}" data-a="lbl">${ic('eye')}${G.set.lbl !== 0 ? 'Affichés' : 'Cachés'}</button></div>
     <div class="sec">Qualité de l'image</div><div class="btns">${[['auto', 'Auto'], ['haute', 'Haute'], ['moyenne', 'Moyenne'], ['basse', 'Basse']].map(([k, l]) => `<button class="btn sm ${(G.set.gq || 'auto') === k ? 'gr' : 'gy'}" data-a="tGq" data-p="${k}">${l}</button>`).join('')}</div>
+    <div class="sec">Compteur d'images (IPS)</div><div class="btns"><button class="btn ${G.set.fps !== false ? 'gr' : 'gy'}" data-a="tFps">${ic('eye')}${G.set.fps !== false ? 'Affiché' : 'Caché'}</button></div>
     <div class="sec">Jour et nuit</div><div class="btns">${[['ville', 'clock', 'Heure de la ville'], ['auto', 'clock', 'Heure réelle'], ['jour', 'sun', 'Jour'], ['nuit', 'moon', 'Nuit']].map(([k, i, l]) => `<button class="btn sm ${n === k ? 'gr' : 'gy'}" data-a="tNight" data-p="${k}">${ic(i)}${l}</button>`).join('')}</div>
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
-    <p class="note">Cité Lumière · GLM STUDIO · version 5.2</p>`;
+    <p class="note">Cité Lumière · GLM STUDIO · version 5.2.1</p>`;
     return { t: 'Réglages', b: s, tall: 1 };
   },
   /* ----- infos ville ----- */
@@ -6280,6 +6303,7 @@ const ACT = {
   tMus() { G.set.mus = G.set.mus ? 0 : 1; save(); music(G.set.mus); renderSheet(); },
   tNight(k) { G.set.night = k; save(); renderSheet(); },
   tGq(k) { setQualityPref(k); renderSheet(); },
+  tFps() { G.set.fps = G.set.fps === false; save(); renderSheet(); },
   privacy() { NAT && NAT.privacy && NAT.privacy(); },
   reset() { confirmBox('Tout recommencer ?', 'Ta ville sera effacée pour toujours.', 'Effacer', () => { resetGame(); closeSheet(); location.reload(); }, 'rd'); }
 };

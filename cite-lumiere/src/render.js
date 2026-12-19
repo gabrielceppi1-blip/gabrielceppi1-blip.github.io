@@ -41,10 +41,14 @@ function updCam() {
   camera.lookAt(c.x, el < .5 ? (.5 - el) * 1.6 : 0, c.y);
   camera.near = Math.max(.3, dist * .1); camera.far = dist * 8 + 1000; camera.updateProjectionMatrix();
   scene.fog.near = dist * 2 + 25; scene.fog.far = dist * 4 + 430; if (SKY.m) { SKY.m.position.copy(camera.position); }
-  const r = dist * .62 + 8, sc = sun.shadow.camera; // l'ombre suit la vue
-  sun.target.position.set(c.x, 0, c.y); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 90);
-  sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 20; sc.far = 200; sc.updateProjectionMatrix();
-  RD.dirty = true;
+  // l'ombre suit la vue, par petits sauts : on ne recalcule les ombres que si la zone couverte change (plus fluide quand on se déplace)
+  const r = Math.ceil((dist * .62 + 9) / 3) * 3, sx = Math.round(c.x / 2) * 2, sy = Math.round(c.y / 2) * 2, sc = sun.shadow.camera;
+  if (r !== RD.shR || sx !== RD.shX || sy !== RD.shY) {
+    RD.shR = r; RD.shX = sx; RD.shY = sy;
+    sun.target.position.set(sx, 0, sy); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 90);
+    sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 20; sc.far = 200; sc.updateProjectionMatrix();
+    RD.dirty = true;
+  }
 }
 const updScale = updCam;
 function focusTile(x, y, z) { const c = RD.cam; RD.anim = { fx: c.x, fy: c.y, fz: c.z, tx: x, ty: y, tz: z || c.z, t0: performance.now(), d: 500 }; }
@@ -1136,12 +1140,27 @@ function drawTags(c, z) {
   }
 }
 
+/* ---------- compteur d'images par seconde (IPS) ---------- */
+const FPS = { n: 0, t0: 0, el: null, worst: 0 };
+function fpsTick(t) {
+  if (!G || G.set.fps === false) { if (FPS.el && FPS.el.classList.contains('on')) FPS.el.classList.remove('on'); return; }
+  if (!FPS.el) { FPS.el = document.getElementById('fpsW'); if (!FPS.el) return; }
+  if (!FPS.t0) FPS.t0 = t;
+  FPS.n++; FPS.worst = Math.max(FPS.worst, t - (FPS.last || t)); FPS.last = t;
+  if (t - FPS.t0 >= 1000) {
+    const f = Math.round(FPS.n * 1000 / (t - FPS.t0)), c = f >= 50 ? '#4ade80' : f >= 30 ? '#fbbf24' : '#f87171';
+    const q = { haute: 'Haute', moyenne: 'Moyenne', basse: 'Basse' }[POST.q] || POST.q, au = !G.set.gq || G.set.gq === 'auto';
+    FPS.el.innerHTML = `<b style="color:${c}">${f} IPS</b> <i>· ${q}${au ? ' (auto)' : ''} · ${Math.round(RD.dpr * 10) / 10}x</i>`;
+    FPS.el.classList.add('on'); FPS.n = 0; FPS.t0 = t; FPS.worst = 0;
+  }
+}
 /* ---------- boucle d'affichage ---------- */
 let lastF = performance.now(), syncN = 0, gVer = -1;
 function frame(t) {
   requestAnimationFrame(frame);
   const raw = t - lastF, dt = Math.min(.05, raw / 1000); lastF = t; RD.t += dt;
   if (raw < 500 && !document.hidden) { RD.ft = (RD.ft || 16) * .97 + raw * .03; RD.fn = (RD.fn || 0) + 1; autoQuality(); }
+  fpsTick(t);
   if (RD.anim) {
     const a = RD.anim, k = Math.min(1, (t - a.t0) / a.d), e = 1 - Math.pow(1 - k, 3);
     RD.cam.x = a.fx + (a.tx - a.fx) * e; RD.cam.y = a.fy + (a.ty - a.fy) * e; RD.cam.z = a.fz + (a.tz - a.fz) * e;
