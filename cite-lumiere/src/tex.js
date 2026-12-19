@@ -99,8 +99,44 @@ const FAC = {
   maison: { wall: '#d8c9ac', pat: 'siding', win: [.31, .26, .38, .42], frame: '#ffffff', glass: 'sky', shut: 1, lit: .5 },
   usine: { wall: '#7d4630', pat: 'brick', win: [.18, .12, .64, .34], frame: '#3a3f46', glass: 'dark', cross: 1, lit: .3 },
   metal: { wall: '#a3adb5', pat: 'metal', lit: 0 },
-  vitrine: { wall: '#3b4048', pat: 'shop', glass: 'sky', lit: .9 }
+  vitrine: { wall: '#3b4048', pat: 'shop', glass: 'sky', lit: .9 },
+  // façades en vraies photos (ambientCG, CC0) : nb travées et nf étages sur l'image ; pr / pc = où tombe le milieu du mur entre deux étages / deux fenêtres (en part d'étage / de travée, depuis le haut / la gauche de l'image)
+  pBrique: { ph: 'F018A', nb: 6, nf: 6, pr: .52, pc: .5, wall: '#8c4632', lit: .45, fb: 'brique', gain: .92 },
+  pBrique2: { ph: 'F020A', nb: 6, nf: 6, pr: .52, pc: .5, wall: '#8a5a48', lit: .45, fb: 'brique2', gain: .92 },
+  pBeton: { ph: 'F019A', nb: 6, nf: 6, pr: .52, pc: .5, wall: '#8d8b86', lit: .5, fb: 'beton', gain: .95 },
+  pBureau: { ph: 'F025A', nb: 12, nf: 12, pr: 0, pc: 0, wall: '#808389', lit: .6, cool: 1, fb: 'bureau', gain: 1.05 },
+  pVerre: { ph: 'F006', nb: 14, nf: 8, pr: 0, pc: 0, wall: '#8fa8a8', lit: .6, cool: 1, mask: 'lum', glass: 1, fb: 'verre4', gain: .9 },
+  pTour1: { ph: 'F021A', nb: 16, nf: 12, pr: 0, pc: 0, wall: '#8a8170', lit: .5, fb: 'verre', gain: 1 },
+  pTour2: { ph: 'F022A', nb: 12, nf: 12, pr: 0, pc: 0, wall: '#6e6058', lit: .5, fb: 'verre3', gain: 1.05 },
+  pTour3: { ph: 'F024A', nb: 8, nf: 12, pr: 0, pc: 0, wall: '#73777d', lit: .5, cool: 1, fb: 'verre2', gain: 1.05 }
 };
+/* façade photo : couleur, relief et brillance viennent de la photo ; les fenêtres allumées la nuit sont déduites de la photo
+   (les vitres sont les zones lisses de la carte de brillance), une fenêtre sur deux environ, au hasard */
+function facPhotoTex(key, F, col) {
+  const P = PHOTO.img, ci = P[F.ph + '_c'], ni = P[F.ph + '_n'], ri = P[F.ph + '_r'];
+  if (!ci || !ni || !ri) return null;
+  const mk = (im, lin) => { const t = new THREE.Texture(im); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (!lin) t.encoding = THREE.sRGBEncoding; t.anisotropy = MAXANI; t.needsUpdate = true; return t; };
+  const S = 256, e = mkCanvas(S, S), ge = e.getContext('2d');
+  ge.drawImage(F.mask === 'lum' ? ci : ri, 0, 0, S, S);
+  const d = ge.getImageData(0, 0, S, S), a = d.data, r = rng(key.length * 131 + 7);
+  const pf = S / F.nf, pb = S / F.nb, lit = {};
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const o = (y * S + x) * 4, v = (a[o] * .3 + a[o + 1] * .55 + a[o + 2] * .15) / 255;
+    const m = F.mask === 'lum' ? clamp((.62 - v) / .12, 0, 1) : clamp((.34 - v) / .12, 0, 1);
+    const j = Math.floor(y / pf - F.pr), i = Math.floor(x / pb - F.pc), k = ((j % F.nf) + F.nf) % F.nf * 64 + ((i % F.nb) + F.nb) % F.nb;
+    let L = lit[k]; if (L === undefined) { L = lit[k] = r() < F.lit ? [r() < .08 ? [150, 180, 255] : F.cool && r() < .6 ? [255, 240, 215] : [255, 190, 110], .28 + r() * .42] : 0; }
+    if (!L || !m) { a[o] = a[o + 1] = a[o + 2] = 0; continue; }
+    const g = m * L[1] * (.75 + .25 * (1 - (y / pf - F.pr - j))); // un peu plus clair en bas de la fenêtre (lampes, sol éclairé)
+    a[o] = L[0][0] * g; a[o + 1] = L[0][1] * g; a[o + 2] = L[0][2] * g; a[o + 3] = 255;
+  }
+  ge.putImageData(d, 0, 0);
+  const T = { map: mk(ci), nor: mk(ni, true), rough: mk(ri, true), emi: ctex(e, true), photo: true, gain: F.gain || 1 };
+  // une image = nf étages en hauteur ; en largeur on garde les vraies proportions de la photo
+  const ry = 4 / F.nf, rx = ry * BW / FH, oy = ((-F.pr / F.nf) % 1 + 1) % 1, ox = F.pc / F.nb;
+  for (const t of [T.map, T.nor, T.rough, T.emi]) { t.repeat.set(rx, ry); t.offset.set(ox, oy); }
+  if (col) { const c = new THREE.Color(col), w = new THREE.Color(F.wall); T.tint = new THREE.Color(clamp(c.r / w.r, .6, 1.5), clamp(c.g / w.g, .6, 1.5), clamp(c.b / w.b, .6, 1.5)).lerp(new THREE.Color(1, 1, 1), .4); }
+  return T;
+}
 function glassFill(g, x, y, w, h, kind, r) {
   const gr = g.createLinearGradient(x, y, x + w * .3, y + h);
   const C = { sky: ['#7d8d99', '#46525d', '#232b33'], dark: ['#4a5560', '#262f38', '#151b21'], teal: ['#6f8f8b', '#3a5f5c', '#1d3534'], silver: ['#a6b0b8', '#6d7b86', '#414c56'] }[kind] || ['#7d8d99', '#46525d', '#232b33'];
@@ -112,6 +148,7 @@ function glassFill(g, x, y, w, h, kind, r) {
 function facadeTex(key, col) {
   const id = 'f' + key + (col || '');
   if (TX[id]) return TX[id];
+  if (FAC[key].ph) return (TX[id] = facPhotoTex(key, FAC[key], col) || facadeTex(FAC[key].fb, col));
   const F = Object.assign({}, FAC[key]); if (col) F.wall = col;
   const S = 256, Cl = 64, c = mkCanvas(S, S), g = c.getContext('2d'), e = mkCanvas(S, S), ge = e.getContext('2d');
   // relief (hauteurs : 128 = mur, plus clair = en saillie, plus sombre = en creux) et rugosité (clair = mat, sombre = lisse et brillant)

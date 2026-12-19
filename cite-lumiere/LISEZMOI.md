@@ -40,6 +40,15 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 5.3
+
+- **Façades en vraies photos** sur les immeubles, les bureaux et les tours : briques, béton, verre, avec le relief et les reflets des vitres
+  (textures Facade006, 018A, 019A, 020A, 021A, 022A, 024A, 025A d'ambientCG, licence CC0, ambientcg.com).
+- Les étages et les fenêtres tombent juste : balcons et corniches s'alignent sur les étages de la photo.
+- **La nuit**, les fenêtres allumées suivent les vraies fenêtres de la photo (lumière chaude, froide ou bleutée d'écran).
+- **Toits équipés** : clims à ventilateur, gaines, aérations, cages d'escalier, verrières, antennes.
+- Compteur d'images par seconde (IPS) en haut de l'écran, à masquer dans Réglages (5.2.1).
+
 ## Nouveautés 5.2
 
 - **Nouveau rendu réaliste** : la lumière est calculée à chaque pixel, les vitres et les voitures reflètent le ciel.

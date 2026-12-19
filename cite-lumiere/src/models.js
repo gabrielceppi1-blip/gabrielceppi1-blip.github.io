@@ -8,8 +8,9 @@ function lam(col, o) { const k = 'l' + col + (o ? JSON.stringify(o) : ''); retur
 function phong(col, o) { const k = 'p' + col + (o ? JSON.stringify(o) : ''); return MT[k] || (MT[k] = new PMat(Object.assign({ color: col, shininess: 60, specular: 0x667788 }, o || {}))); }
 function facMat(key, col) {
   const k = 'F' + key + (col || ''); if (MT[k]) return MT[k];
-  const t = facadeTex(key, col), glass = key.startsWith('verre') || key === 'vitrine';
+  const t = facadeTex(key, col), glass = key.startsWith('verre') || key === 'vitrine' || key === 'pVerre';
   const m = new LMat({ map: t.map, normalMap: t.nor, roughnessMap: t.rough, roughness: 1, emissive: 0xffffff, emissiveMap: t.emi, emissiveIntensity: 0, envMapIntensity: glass ? 1.6 : 1.25 });
+  if (t.photo) { m.color.setScalar(t.gain); if (t.tint) m.color.multiply(t.tint); } // la photo a déjà ses vraies couleurs
   m.userData.fac = 1; m.userData.glass = glass; NIGHT_MATS.push(m); return (MT[k] = m);
 }
 function roofMat(k) { const id = 'R' + k; if (MT[id]) return MT[id]; const t = roofTex(k); return (MT[id] = new LMat({ map: t, normalMap: t.userData && t.userData.nor, roughness: k === 'zinc' || k === 'tole' || k === 'toleR' || k === 'solaire' ? .45 : .88, metalness: k === 'zinc' || k === 'tole' ? .35 : 0 })); }
@@ -163,7 +164,32 @@ function tree3(m, x, z, s, kind) {
 function bush(m, x, z, s, mat) { Sph(m, x, .05 * s, z, .09 * s, mat || M.hedge(), 1.2, .8, 1.2, 0); }
 function hedge(m, x, z, w, d) { B(m, x, 0, z, w, .1, d, M.hedge()); }
 function parked(m, x, z, ry, col) { B(m, x, .025, z, .42, .08, .19, lam(col), null, 0, ry); B(m, x - .02 * Math.cos(ry || 0), .1, z + .02 * Math.sin(ry || 0), .24, .06, .17, M.glass(), lam(col), 0, ry); }
-function ac(m, x, y, z, r) { const n = 2 + Math.floor(r() * 3); for (let i = 0; i < n; i++) B(m, x + (r() - .5) * .5, y, z + (r() - .5) * .5, .12 + r() * .1, .07, .1 + r() * .08, M.metal()); }
+function ac(m, x, y, z, r) { const n = 2 + Math.floor(r() * 3); for (let i = 0; i < n; i++) acUnit(m, x + (r() - .5) * .5, y, z + (r() - .5) * .5, r); }
+/* ---- équipements de toit (comme sur les vrais immeubles) : clims à ventilateur, gaines, cheminées d'aération, verrières, antennes ---- */
+function acUnit(m, x, y, z, r) { // groupe de clim : caisson, grille sombre et ventilateur rond sur le dessus
+  const w = .1 + r() * .05, d = .07 + r() * .03, h = .045 + r() * .02;
+  B(m, x, y, z, w + .01, .008, d + .01, M.dark());
+  B(m, x, y + .008, z, w, h, d, M.metal());
+  Cyl(m, x - w * .22, y + .008 + h, z, d * .36, d * .36, .006, M.dark(), 6); Cyl(m, x + w * .22, y + .008 + h, z, d * .36, d * .36, .006, M.dark(), 6);
+}
+function roofKit(m, x, y, z, w, d, r, big) {
+  if (w < .25 || d < .25) return;
+  const gx = (k) => x + (r() - .5) * w * k, gz = (k) => z + (r() - .5) * d * k;
+  // cage d'escalier / ascenseur avec sa porte et son petit toit
+  const sw = Math.min(.2, w * .32), sd = Math.min(.16, d * .28), sx = x - w * .22, sz = z - d * .2, sh = big ? .13 : .1;
+  B(m, sx, y, sz, sw, sh, sd, M.conc(), M.conc2()); B(m, sx, y + sh, sz, sw + .02, .012, sd + .02, M.conc2());
+  B(m, sx + sw * .2, y, sz + sd / 2 + .002, .04, .075, .004, M.dark());
+  // clims
+  const n = (big ? 3 : 2) + Math.floor(r() * 2); for (let i = 0; i < n; i++) acUnit(m, x + w * (.05 + r() * .3), y, z + (r() - .5) * d * .6, r);
+  // gaine d'aération qui court sur le toit
+  const gy = y + .02; B(m, x + w * .05, gy, z + d * .3, w * .5, .025, .025, M.metal()); B(m, x - w * .2, y, z + d * .3, .025, .02, .025, M.dark());
+  // champignons d'aération
+  for (let i = 0; i < 2 + Math.floor(r() * 3); i++) { const vx = gx(.7), vz = gz(.7); Cyl(m, vx, y, vz, .012, .012, .05, M.metal(), 5); Cyl(m, vx, y + .05, vz, .022, .02, .012, M.metal(), 5); }
+  // verrière (un ou deux lanterneaux)
+  for (let i = 0, n = r() < .5 ? 1 : 2; i < n; i++) { const kx = x + w * .2, kz = z - d * .22 + i * .13; B(m, kx, y, kz, .14, .025, .1, M.conc()); B(m, kx, y + .025, kz, .12, .012, .08, M.glass()); }
+  // antenne / parabole
+  if (big || r() < .4) { const ax = x - w * .35, az = z + d * .32; Cyl(m, ax, y, az, .005, .006, big ? .3 : .16, M.dark(), 4); Sph(m, ax + .05, y + .05, az - .05, .03, M.conc(), 1, 1, .35, 0); }
+}
 function parapet(m, w, d, y, mat, z) { const t = .03, h = .06; z = z || 0; B(m, 0, y, z - d / 2 + t / 2, w, h, t, mat); B(m, 0, y, z + d / 2 - t / 2, w, h, t, mat); B(m, -w / 2 + t / 2, y, z, t, h, d, mat); B(m, w / 2 - t / 2, y, z, t, h, d, mat); }
 function tank(m, x, y, z) { for (const [a, b] of [[-.06, -.06], [.06, -.06], [-.06, .06], [.06, .06]]) B(m, x + a, y, z + b, .015, .12, .015, M.dark()); Cyl(m, x, y + .12, z, .09, .09, .16, M.wood(), 10); Cone(m, x, y + .28, z, .1, .06, M.dark(), 10); }
 function lampPost(m, x, z) { Cyl(m, x, 0, z, .012, .015, .32, M.dark(), 6); Sph(m, x, .33, z, .03, glowMat('#e9e2c8', '#fff2c0'), 1, 1, 1, 0); }
@@ -217,10 +243,10 @@ function mRes(m, o) {
   const fl = RES_FLOORS[lvl];
   if (lvl === 4) {
     lot(m, 2, 2, 'pave'); B(m, 0, .025, .7, 1.9, .005, .5, patMat('lawn'));
-    const wall = facMat(pal(['brique', 'brique2', 'enduit']), null), h = fl * FH;
+    const wall = facMat(pal(['pBrique', 'pBeton', 'enduit', 'pBrique']), null), h = fl * FH;
     B(m, 0, .02, -.15, 1.55, h, 1.1, wall, roofMat('gravier'), ou); parapet(m, 1.55, 1.1, h + .02, M.conc());
     for (let f = 1; f < fl; f++) for (const x of [-.45, 0, .45]) { B(m, x, .02 + f * FH - .02, .43, .32, .025, .12, M.conc()); B(m, x, .02 + f * FH, .485, .32, .08, .01, phong('#9cc3dc', { opacity: .5, transparent: true })); }
-    ac(m, .2, h + .02, -.2, r); B(m, -.45, h + .02, -.4, .32, .2, .26, M.conc(), roofMat('gravier')); Cyl(m, -.55, h + .22, -.45, .008, .008, .35, M.metal(), 4);
+    roofKit(m, 0, h + .02, -.15, 1.45, 1.0, r, false);
     tree3(m, -.75, .72, 1); tree3(m, .7, .75, .9, 'clair'); bench(m, 0, .78); return;
   }
   if (lvl === 5) { // immeuble en pierre à la française, toit en zinc
@@ -242,30 +268,30 @@ function mRes(m, o) {
   if (podium) { B(m, 0, .02, 0, 1.85, FH * 1.15, 1.85, facMat('vitrine'), roofMat('gravier'), ou); B(m, 0, .02 + FH * 1.15, 0, 1.85, FH * .85, 1.85, facMat(tier >= 2 ? 'bureau' : 'beton'), roofMat(tier >= 2 ? 'vert' : 'gravier'), ou); }
   const y0 = .02 + pod * FH, H = h - pod * FH;
   if (lvl === 6) {
-    const wall = facMat(tier >= 1 ? 'blanc' : 'beton');
+    const wall = facMat(tier >= 1 ? 'blanc' : 'pBeton');
     B(m, 0, .02, -.1, 1.65, h, 1.15, wall, roofMat('gravier'), ou);
     for (let f = 1; f < fl; f++) { B(m, 0, .02 + f * FH - .025, .5, 1.6, .025, .14, M.white()); B(m, 0, .02 + f * FH, .565, 1.6, .07, .008, phong('#a9cfe6', { opacity: .45, transparent: true })); }
-    parapet(m, 1.65, 1.15, h + .02, M.conc()); B(m, .4, h + .02, -.3, .3, .2, .25, M.conc()); ac(m, -.3, h + .02, -.2, r);
+    parapet(m, 1.65, 1.15, h + .02, M.conc()); roofKit(m, 0, h + .02, -.1, 1.55, 1.05, r, true);
     B(m, 0, .025, .8, 1.6, .005, .3, patMat('parking')); parked(m, -.5, .8, 0, pick2r(r, COLS.voiture)); parked(m, .4, .8, Math.PI, pick2r(r, COLS.voiture));
     return;
   }
   if (lvl === 7) {
-    const wall = facMat(pal(tier >= 2 ? ['bureau', 'blanc'] : ['brique', 'beton', 'brique2']));
+    const wall = facMat(pal(tier >= 2 ? ['pBureau', 'pTour3'] : ['pBrique', 'pBeton', 'pBrique2']));
     B(m, 0, y0, 0, 1.3, H, 1.3, wall, roofMat(tier >= 2 ? 'vert' : 'gravier'), ou);
     parapet(m, 1.3, 1.3, y0 + H, M.conc());
     if (tier < 2) tank(m, .3, y0 + H, .3); else { tree3(m, .35, .35, .5); B(m, 0, y0 + H, 0, .5, .02, .5, M.wood()); }
     B(m, -.3, y0 + H, -.3, .3, .22, .3, M.conc()); return;
   }
   if (lvl === 8) {
-    const wall = facMat(pal(tier >= 2 ? ['verre4', 'bureau'] : ['bureau', 'beton']));
+    const wall = facMat(pal(tier >= 2 ? ['pVerre', 'pBureau'] : ['pTour3', 'pBeton']));
     const h1 = H * .7;
     B(m, 0, y0, 0, 1.4, h1, 1.25, wall, roofMat('gravier'), ou);
     B(m, 0, y0 + h1, 0, 1.1, H - h1, .95, wall, roofMat('gravier'), ou);
-    parapet(m, 1.1, .95, y0 + H, M.conc()); B(m, 0, y0 + H, 0, .4, .25, .35, M.conc()); Cyl(m, .3, y0 + H, .2, .01, .01, .6, M.metal(), 4);
+    parapet(m, 1.1, .95, y0 + H, M.conc()); roofKit(m, 0, y0 + H, 0, 1.0, .85, r, true);
     return;
   }
   if (lvl === 9) {
-    const wall = facMat(pal(['verre', 'verre2', 'verre4']));
+    const wall = facMat(pal(['pTour1', 'pVerre', 'pTour2']));
     B(m, 0, y0, 0, 1.35, H, 1.35, wall, roofMat('gravier'), ou);
     for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) B(m, a * .66, y0, b * .66, .08, H + .1, .08, lam('#d6d1c4'));
     B(m, 0, y0 + H, 0, 1.2, .2, 1.2, lam('#d6d1c4'), roofMat('gravier'));
@@ -273,16 +299,16 @@ function mRes(m, o) {
     return;
   }
   if (lvl === 10) {
-    const wall = facMat(pal(['verre', 'verre3', 'verre2']));
+    const wall = facMat(pal(['pTour2', 'pTour3', 'verre3']));
     const a = H * .62, b = H * .25, c = H - a - b;
     B(m, 0, y0, 0, 1.45, a, 1.45, wall, roofMat('gravier'), ou);
     B(m, 0, y0 + a, 0, 1.2, b, 1.2, wall, roofMat('gravier'), ou);
     B(m, 0, y0 + a + b, 0, .95, c, .95, wall, roofMat(tier >= 2 ? 'helipad' : 'gravier'), ou);
     B(m, 0, y0 + a - .03, 0, 1.5, .05, 1.5, M.conc()); B(m, 0, y0 + a + b - .03, 0, 1.25, .05, 1.25, M.conc());
-    if (tier < 2) ac(m, 0, y0 + H, 0, r); return;
+    if (tier < 2) roofKit(m, 0, y0 + H, 0, .85, .85, r, true); return;
   }
   if (lvl === 11) {
-    const wall = facMat(pal(['verre3', 'verre', 'verre4']));
+    const wall = facMat(pal(['pVerre', 'pTour1', 'verre4']));
     Cyl(m, 0, y0, 0, .72, .76, H * .85, wall, 8);
     Cyl(m, 0, y0 + H * .85, 0, .58, .72, H * .1, wall, 8);
     Cyl(m, 0, y0 + H * .95, 0, .4, .58, H * .05, M.conc(), 8);
@@ -290,7 +316,7 @@ function mRes(m, o) {
     return;
   }
   // niveau 12 : très grande tour à étages décalés
-  const wall = facMat(pal(['verre2', 'verre3', 'verre'])), segs = [[1.55, .34], [1.3, .28], [1.05, .22], [.8, .16]];
+  const wall = facMat(pal(['pTour2', 'pTour1', 'pVerre'])), segs = [[1.55, .34], [1.3, .28], [1.05, .22], [.8, .16]];
   let y = y0;
   segs.forEach(([s, k], i) => { const hh = H * k; B(m, 0, y, 0, s, hh, s, wall, roofMat('gravier'), ou, i % 2 ? Math.PI / 4 : 0); B(m, 0, y + hh - .02, 0, s + .06, .05, s + .06, M.conc(), null, 0, i % 2 ? Math.PI / 4 : 0); y += hh; });
   Cyl(m, 0, y, 0, .015, .08, 2.6, lam('#c9ccd2'), 8); Sph(m, 0, y + 2.62, 0, .05, glowMat('#d33', '#ff3030'), 1, 1, 1, 0);
@@ -631,7 +657,7 @@ function bodyCap(m, x, z, w, d, y0, h, wall, trim, ou, r, bare) {
   B(m, x, y0, z, w, h, d, wall, roofMat('gravier'), ou);
   const yt = y0 + h; B(m, x, yt - .012, z, w + .045, .03, d + .045, trim);
   const t = .025; for (const [dx, dz, ww, dd] of [[0, -d / 2 + t / 2, w, t], [0, d / 2 - t / 2, w, t], [-w / 2 + t / 2, 0, t, d], [w / 2 - t / 2, 0, t, d]]) B(m, x + dx, yt + .018, z + dz, ww, .05, dd, trim);
-  if (!bare && w > .3 && d > .3) { B(m, x - w * .2, yt + .018, z - d * .15, Math.min(.2, w * .35), .1, Math.min(.16, d * .3), lam('#bdb9b0')); ac(m, x + w * .12, yt + .018, z + d * .05, r); }
+  if (!bare && w > .3 && d > .3) roofKit(m, x, yt + .018, z, w - .06, d - .06, r, h > 6 * FH);
 }
 function balconies(m, x, z, w, n, y0, mat) { for (let f = 1; f < n; f++) B(m, x, y0 + f * FH - .01, z, w, .025, .07, mat); }
 function mZone(m, o) {
@@ -673,9 +699,9 @@ function mZone(m, o) {
     // immeubles et tours : socle vitré, corps en L / avec attique / tour d'angle, corniches, toit équipé
     lot(m, 1, 1, 'pave');
     const tall = lvl === 5, nf = tall ? 9 : 5, z0 = -.04, shape = tall ? 3 : v % 3;
-    const fk = tall ? ['blanc', 'verre4', 'pierre'][v % 3] : ['pierre', 'blanc', 'beton', 'brique', 'enduit'][v % 5];
+    const fk = tall ? ['pTour2', 'pVerre', 'pTour1', 'pierre'][v % 4] : ['pierre', 'pBrique', 'pBeton', 'pBrique2', 'enduit'][v % 5], ph = fk[0] === 'p' && fk !== 'pierre', vit = fk === 'pVerre';
     const wall = facMat(fk, fk === 'enduit' ? ['#d6c3a2', '#c7b69e', '#d2b597', '#b8c0c2'][(v >> 2) % 4] : null);
-    const trim = lam(fk === 'brique' ? '#bdb3a3' : fk === 'beton' ? '#8f8d87' : fk === 'verre4' ? '#5d6670' : '#b9b1a3');
+    const trim = lam(fk === 'pBrique' || fk === 'pBrique2' ? '#a9a196' : fk === 'pBeton' ? '#8f8d87' : ph ? '#5d6670' : '#b9b1a3');
     const W1 = tall ? .74 : .86, D1 = tall ? .68 : .72, g1 = FH * 1.05, y1 = .02 + g1;
     B(m, 0, .02, z0, W1 + .03, g1, D1 + .03, facMat('vitrine'), M.conc()); // rez-de-chaussée vitré
     B(m, 0, y1 - .03, z0, W1 + .07, .03, D1 + .07, trim); // bandeau au-dessus des vitrines
@@ -687,13 +713,13 @@ function mZone(m, o) {
       balconies(m, -W1 / 2 + wa / 2, z0 + D1 / 2 + .03, wa * .8, nf, .02, trim);
     } else if (shape === 2) { // barre + tour d'angle plus haute
       bodyCap(m, 0, z0, W1, D1, y1, (nf - 1) * FH, wall, trim, ou, r);
-      bodyCap(m, W1 / 2 - .13, z0 + D1 / 2 - .13, .28, .28, y1, nf * FH, facMat(fk === 'brique' ? 'pierre' : 'brique2'), trim, ou, r, 1);
+      bodyCap(m, W1 / 2 - .13, z0 + D1 / 2 - .13, .28, .28, y1, nf * FH, facMat(fk === 'pBrique2' ? 'pBeton' : 'pBrique2'), trim, ou, r, 1);
       balconies(m, -.12, z0 + D1 / 2 + .03, W1 * .5, nf, .02, trim);
     } else { // barre avec attique en retrait (ou tour à couronne)
       const hb = (nf - (tall ? 3 : 2)) * FH, ht = (tall ? 2 : 1) * FH;
       bodyCap(m, 0, z0, W1, D1, y1, hb, wall, trim, ou, r, 1);
       bodyCap(m, 0, z0 - .03, W1 - .16, D1 - .18, y1 + hb + .03, ht, wall, trim, ou, r);
-      if (fk !== 'verre4') balconies(m, 0, z0 + D1 / 2 + .03, W1 * .7, nf - (tall ? 2 : 1), .02, trim);
+      if (!vit) balconies(m, 0, z0 + D1 / 2 + .03, W1 * .7, nf - (tall ? 2 : 1), .02, trim);
       if (tall) { Cyl(m, .16, y1 + hb + ht + .06, -.1, .055, .055, .12, M.metal(), 10); Cyl(m, -.18, y1 + hb + ht + .06, -.06, .006, .006, .4, M.dark(), 4); }
     }
     if (fk === 'pierre' || fk === 'enduit' || fk === 'brique') for (const x of [-W1 / 2 + .015, W1 / 2 - .015]) B(m, x, y1, z0 + D1 / 2 + .012, .035, (shape === 1 && x > 0 ? nf - 2 : nf - 1) * FH, .02, trim); // chaînes d'angle
@@ -721,9 +747,9 @@ function mZone(m, o) {
       return;
     }
     const nf = lvl === 3 ? 3 + (v % 3) : lvl === 4 ? 6 + (v % 3) : 11 + (v % 3), w = lvl === 5 ? .7 : .8 - (v % 2) * .06, d = lvl === 5 ? .66 : .7, z0 = -.04;
-    const fk = lvl === 3 ? ['bureau', 'pierre', 'brique', 'blanc'][v % 4] : ['verre', 'verre2', 'verre3', 'verre4'][v % 4];
+    const fk = lvl === 3 ? ['bureau', 'pierre', 'pBrique', 'pBeton'][v % 4] : ['pVerre', 'pBureau', 'pTour3', 'pTour1'][v % 4];
     const fm = lvl === 3 && fk === 'bureau' ? facMat('bureau', ['#9aa0a8', '#b3a796', '#8e9cab', '#a7b09c'][(v >> 2) % 4]) : facMat(fk);
-    const trim = lam(lvl === 3 ? (fk === 'brique' ? '#bdb3a3' : '#b5afa5') : ['#3d4550', '#55606b', '#2f353d', '#7d8893'][v % 4]);
+    const trim = lam(lvl === 3 ? (fk === 'pBrique' ? '#a9a196' : '#b5afa5') : ['#3d4550', '#55606b', '#2f353d', '#7d8893'][v % 4]);
     const g1 = FH * 1.1, y1 = .02 + g1;
     B(m, 0, .02, z0, w + .04, g1, d + .04, facMat('vitrine'), M.conc());
     B(m, 0, y1 - .03, z0, w + .08, .03, d + .08, trim); // bandeau
@@ -739,8 +765,7 @@ function mZone(m, o) {
       B(m, 0, y1 + hb + .035, z0, wt, ht, dt, fm, roofMat('gravier'), ou);
       for (const [a, c] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { B(m, a * (w / 2 - .012), y1, z0 + c * (d / 2 - .012), .03, hb, .03, trim); B(m, a * (wt / 2 - .012), y1 + hb + .035, z0 + c * (dt / 2 - .012), .03, ht, .03, trim); }
       const top = y1 + hb + .035 + ht;
-      B(m, 0, top, z0, wt + .02, .05, dt + .02, trim); B(m, -.06, top + .05, z0 - .02, wt * .5, .12, dt * .45, lam('#9aa3ab'));
-      if (lvl === 5) Cyl(m, .1, top + .17, z0, .012, .012, .4, M.metal(), 4); else ac(m, .12, top + .05, z0 + .08, r);
+      B(m, 0, top, z0, wt + .02, .05, dt + .02, trim); roofKit(m, 0, top + .05, z0, wt - .04, dt - .04, r, lvl === 5);
       for (let i = 0; i < 2; i++) B(m, -w * .25 + i * w * .5, .02 + .3, z0 + d / 2 + .06, .02, .02, .02, M.dark()); // appliques
     }
     sign(m, nm, sc, 0, y1 + .03, z0 + d / 2 + .032, .4, 0);
