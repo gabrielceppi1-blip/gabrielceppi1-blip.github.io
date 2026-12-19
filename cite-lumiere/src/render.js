@@ -171,6 +171,7 @@ const TREES = {};
 (function trees() {
   const trunkG = new THREE.CylinderGeometry(.025, .035, .24, 6); trunkG.translate(0, .12, 0);
   const crownG = treeGeo(''), pineG = treeGeo('pin');
+  TREES.hi = [crownG, pineG]; TREES.lo = [treeGeo('', 0, 1), treeGeo('pin', 0, 1)]; // arbres légers pour les réglages bas
   const cap = 2600;
   TREES.trunk = new THREE.InstancedMesh(trunkG, lam('#6b4a2f'), cap);
   TREES.crown = new THREE.InstancedMesh(crownG, new LMat({ color: '#ffffff', vertexColors: true, map: leafTex(), alphaTest: .5, side: THREE.DoubleSide }), cap);
@@ -1149,8 +1150,8 @@ function fpsTick(t) {
   FPS.n++; FPS.worst = Math.max(FPS.worst, t - (FPS.last || t)); FPS.last = t;
   if (t - FPS.t0 >= 1000) {
     const f = Math.round(FPS.n * 1000 / (t - FPS.t0)), c = f >= 50 ? '#4ade80' : f >= 30 ? '#fbbf24' : '#f87171';
-    const q = { haute: 'Haute', moyenne: 'Moyenne', basse: 'Basse' }[POST.q] || POST.q, au = !G.set.gq || G.set.gq === 'auto';
-    FPS.el.innerHTML = `<b style="color:${c}">${f} IPS</b> <i>· ${q}${au ? ' (auto)' : ''} · ${Math.round(RD.dpr * 10) / 10}x</i>`;
+    const q = { haute: 'Haute', moyenne: 'Moyenne', basse: 'Basse', eco: 'Économie' }[POST.q] || POST.q, au = !G.set.gq || G.set.gq === 'auto';
+    FPS.el.innerHTML = `<b style="color:${c}">${f} IPS</b> <i>· ${q}${au ? ' (auto)' : ''} · ${Math.round(RD.dpr * 100) / 100}x</i>`;
     FPS.el.classList.add('on'); FPS.n = 0; FPS.t0 = t; FPS.worst = 0;
   }
 }
@@ -1159,7 +1160,7 @@ let lastF = performance.now(), syncN = 0, gVer = -1;
 function frame(t) {
   requestAnimationFrame(frame);
   const raw = t - lastF, dt = Math.min(.05, raw / 1000); lastF = t; RD.t += dt;
-  if (raw < 500 && !document.hidden) { RD.ft = (RD.ft || 16) * .97 + raw * .03; RD.fn = (RD.fn || 0) + 1; autoQuality(); }
+  autoQuality(t, raw);
   fpsTick(t);
   if (RD.anim) {
     const a = RD.anim, k = Math.min(1, (t - a.t0) / a.d), e = 1 - Math.pow(1 - k, 3);

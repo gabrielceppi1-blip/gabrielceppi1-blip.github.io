@@ -160,17 +160,21 @@ function groundBase(bx, by, own) { // couleurs de la campagne aux coins des quar
     const sc = (1 + hash2(x * 10 | 0, z * 10 | 0, 44) * .75) * (d > 36 ? Math.sqrt(d / 36) : 1) * (d < 10 ? .85 : 1);
     pts.push([jx, h - .02, jz, sc, hash2(x * 10 | 0, z * 10 | 0, 45) < .45 + sstep(4, 18, h) * .5 ? 1 : 0, hash2(x * 10 | 0, z * 10 | 0, 46)]);
   }
-  const roundG = treeGeo('', 1), pineG = treeGeo('pin', 1);
-  const nR = pts.filter(p => !p[4]).length, nP = pts.length - nR;
-  const mR = new THREE.InstancedMesh(roundG, new LMat({ vertexColors: true }), Math.max(1, nR)), mP = new THREE.InstancedMesh(pineG, new LMat({ vertexColors: true }), Math.max(1, nP));
-  let a = 0, b = 0;
-  for (const [x, y, z, s, pine, h] of pts) {
-    _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(0, h * 6.28, 0)), _s3.set(s, s * (.9 + h * .3), s));
-    treeCol(h, pine, _c0);
-    if (pine) { mP.setMatrixAt(b, _m4); mP.setColorAt(b++, _c0); } else { mR.setMatrixAt(a, _m4); mR.setColorAt(a++, _c0); }
+  // arbres légers, rangés par carrés de 24 cases : un carré hors de l'écran n'est pas dessiné (gros gain sur tablette)
+  const roundG = treeGeo('', 1, 1), pineG = treeGeo('pin', 1, 1), mat = new LMat({ vertexColors: true }), CS = 24, cells = new Map();
+  for (const p of pts) { const k = Math.floor(p[0] / CS) + ',' + Math.floor(p[2] / CS); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
+  const share = (g, sph) => { const n = new THREE.BufferGeometry(); for (const k in g.attributes) n.setAttribute(k, g.attributes[k]); n.setIndex(g.index); n.boundingSphere = sph; return n; };
+  WD.forest = [];
+  for (const list of cells.values()) {
+    const bb = new THREE.Box3(); for (const [x, y, z, s] of list) bb.expandByPoint(_v.set(x, y, z)).expandByPoint(_v.set(x, y + s * .9, z));
+    const sph = bb.getBoundingSphere(new THREE.Sphere()); sph.radius += 1.5;
+    for (const pine of [0, 1]) {
+      const L = list.filter(p => p[4] === pine); if (!L.length) continue;
+      const m = new THREE.InstancedMesh(share(pine ? pineG : roundG, sph), mat, L.length); let i = 0;
+      for (const [x, y, z, s, , h] of L) { _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(0, h * 6.28, 0)), _s3.set(s, s * (.9 + h * .3), s)); treeCol(h, pine, _c0); m.setMatrixAt(i, _m4); m.setColorAt(i++, _c0); }
+      m.frustumCulled = true; scene.add(m); WD.forest.push(m);
+    }
   }
-  mR.count = a; mP.count = b;
-  for (const m of [mR, mP]) { m.frustumCulled = false; scene.add(m); }
   WD.trees = pts.length;
 })();
 /* ---------- rochers ---------- */

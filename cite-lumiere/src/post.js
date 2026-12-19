@@ -108,20 +108,37 @@ function renderFrame() {
   U.sat.value = lerp(.97, .9, RD.nv); U.con.value = 1.1; U.warm.value = .012 * (1 - RD.nv); U.vig.value = lerp(.2, .34, RD.nv);
   postPass(M.comp, null);
 }
-/* qualité : auto / haute / moyenne / basse */
+/* qualité : auto / haute / moyenne / basse / économie (auto seulement : image réduite, sans ombres) */
+const QSTEPS = ['haute', 'moyenne', 'basse', 'eco'];
 function setQuality(q, auto) {
-  POST.q = q; POST.lvl = q === 'basse' ? 0 : q === 'moyenne' ? 1 : 2; PXK.value = POST.lvl > 1 ? 1 : 0;
-  RD.dmax = q === 'basse' ? 1 : q === 'moyenne' ? 1.5 : 2;
-  if (sun.shadow.map) { const s = q === 'basse' ? 1024 : 2048; if (sun.shadow.mapSize.x !== s) { sun.shadow.mapSize.set(s, s); sun.shadow.map.dispose(); sun.shadow.map = null; } }
+  POST.q = q; POST.lvl = q === 'basse' || q === 'eco' ? 0 : q === 'moyenne' ? 1 : 2; PXK.value = POST.lvl > 1 ? 1 : 0;
+  RD.dmax = q === 'eco' ? .75 : q === 'basse' ? 1 : q === 'moyenne' ? 1.25 : 2;
+  const sh = q !== 'eco'; if (sun.castShadow !== sh) { sun.castShadow = sh; renderer.shadowMap.needsUpdate = true; }
+  if (TREES.lo) { const g = POST.lvl === 0 ? TREES.lo : TREES.hi; TREES.crown.geometry = g[0]; TREES.pine.geometry = g[1]; }
+  if (sun.shadow.map) { const s = q === 'haute' ? 2048 : 1024; if (sun.shadow.mapSize.x !== s) { sun.shadow.mapSize.set(s, s); sun.shadow.map.dispose(); sun.shadow.map = null; } }
   if (!auto && G) { G.set.gq = 'auto' === q ? 'auto' : q; save(); }
-  RD.fn = 0; resize();
+  RD.aq0 = 0; RD.aqSkip = 1; resize(); liteUI();
 }
-function setQualityPref(k) { if (!G) return; G.set.gq = k; save(); setQuality(k === 'auto' ? 'haute' : k, true); }
-/* auto : si le téléphone rame, on baisse d'un cran */
-function autoQuality() {
-  if (RD.fn > 200 && RD.ft > 30) {
-    RD.fn = 0; if (G && G.set.gq && G.set.gq !== 'auto') return;
-    const q = POST.q === 'haute' ? 'moyenne' : POST.q === 'moyenne' ? 'basse' : null;
-    if (q) setQuality(q, true);
-  }
+/* au démarrage : ordinateur → haute ; téléphone ou tablette → moyenne ; puce graphique modeste → basse */
+function startQuality() {
+  let gpu = ''; try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); gpu = String(e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch (e) { }
+  POST.gpu = gpu;
+  const mob = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  const weak = /SwiftShader|llvmpipe|Software|Mali-(4|T|G3|G5)|PowerVR|Adreno \(TM\) ([1-5]\d\d|6[0-3]\d)\b/i.test(gpu);
+  return weak ? 'basse' : mob ? 'moyenne' : 'haute';
+}
+/* sur téléphone et tablette, ou dès que la qualité baisse : panneaux sans flou d'arrière-plan */
+function liteUI() { document.body.classList.toggle('lite', /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || POST.lvl < 2); }
+function setQualityPref(k) { if (!G) return; G.set.gq = k; save(); setQuality(k === 'auto' ? startQuality() : k, true); }
+/* auto : on mesure le temps réel par image sur 2,5 s (même quand c'est très lent) ; si ça rame, on baisse — d'un coup si c'est catastrophique */
+function autoQuality(t, raw) {
+  if (G && G.set.gq && G.set.gq !== 'auto') return;
+  if (document.hidden || raw > 3000) { RD.aq0 = 0; return; } // appli en pause ou chargement
+  if (!RD.aq0) { RD.aq0 = t; RD.aqn = 0; return; }
+  RD.aqn++; const el = t - RD.aq0; if (el < 2500) return;
+  const ms = el / RD.aqn; RD.aq0 = t; RD.aqn = 0; RD.aqMs = ms;
+  if (RD.aqSkip) { RD.aqSkip = 0; return; } // juste après un changement : les shaders se recompilent
+  if (ms < 36) return;
+  const i = QSTEPS.indexOf(POST.q), n = Math.min(QSTEPS.length - 1, i + (ms > 140 ? 2 : 1));
+  if (n > i) setQuality(QSTEPS[n], true);
 }

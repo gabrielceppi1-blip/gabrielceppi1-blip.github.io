@@ -761,6 +761,9 @@ input.txt:focus{border-color:var(--ac)}
 #rad .fc.hi{border-color:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.5)}
 #rad .rc{display:flex;flex-wrap:wrap;gap:4px}#rad .rc em{display:flex;align-items:center;gap:2px;padding:1px 6px 1px 2px;border-radius:7px;background:rgba(255,255,255,.08);font:700 12px var(--fd);font-style:normal}
 #rad .rc em .ico{width:16px;height:16px}#rad .rc em small{font-weight:500;color:var(--tx2)}#rad .rc em.no{background:rgba(239,68,68,.18);color:#fca5a5}#rad .rc em.ok{color:#bbf7d0}
+/* téléphone / tablette : pas de flou derrière les panneaux (très coûteux au-dessus de la 3D), fonds un peu plus opaques */
+body.lite *,body.lite *::before,body.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.lite{--glass:rgba(14,20,32,.86);--dk:rgba(15,19,25,.93)}
 </style>
 </head>
 <body>
@@ -1647,14 +1650,16 @@ function scaffoldMat() {
 }
 
 /* ---- arbres : feuillage en boules douces, plus sombre dessous (comme une ombre) ---- */
-function treeGeo(kind, trunk) {
+function treeGeo(kind, trunk, lod) { // lod : version légère pour les forêts lointaines (6 fois moins de triangles)
   const parts = [];
-  const blob = (r, x, y, z, sd) => { const g = new THREE.IcosahedronGeometry(r, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + (hash2(Math.round(p.getX(i) * 997), Math.round(p.getY(i) * 991 + p.getZ(i) * 613), sd) - .5) * .22; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * .92, p.getZ(i) * k); } return xform(g, x, y, z); };
+  const blob = (r, x, y, z, sd) => { const g = new THREE.IcosahedronGeometry(r * (lod ? 1.08 : 1), lod ? 0 : 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + (hash2(Math.round(p.getX(i) * 997), Math.round(p.getY(i) * 991 + p.getZ(i) * 613), sd) - .5) * .22; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * .92, p.getZ(i) * k); } return xform(g, x, y, z); };
   let y0, y1;
-  if (kind === 'pin') { y0 = .14; y1 = .78; parts.push(xform(new THREE.ConeGeometry(.21, .34, 9), 0, .29, 0), xform(new THREE.ConeGeometry(.16, .3, 9), 0, .47, 0), xform(new THREE.ConeGeometry(.1, .25, 9), 0, .64, 0)); }
+  const cs = lod ? 6 : 9;
+  if (kind === 'pin') { y0 = .14; y1 = .78; parts.push(xform(new THREE.ConeGeometry(.21, .34, cs, 1, !!lod), 0, .29, 0), xform(new THREE.ConeGeometry(.16, .3, cs, 1, !!lod), 0, .47, 0), xform(new THREE.ConeGeometry(.1, .25, cs, 1, !!lod), 0, .64, 0)); }
+  else if (lod) { y0 = .2; y1 = .6; parts.push(blob(.2, 0, .42, 0, 1), blob(.15, .1, .32, .07, 2), blob(.14, -.09, .33, -.06, 3)); }
   else { y0 = .2; y1 = .6; parts.push(blob(.19, 0, .4, 0, 1), blob(.14, .1, .32, .07, 2), blob(.13, -.09, .34, -.05, 3), blob(.12, .02, .3, -.11, 4), blob(.11, -.03, .52, .03, 5)); }
   for (const g of parts) { const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const t = clamp((p.getY(i) - y0) / (y1 - y0), 0, 1), v = .52 + .42 * t * t * (3 - 2 * t); c[i * 3] = v * .95; c[i * 3 + 1] = v; c[i * 3 + 2] = v * .86; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
-  if (trunk) { const tg = xform(new THREE.CylinderGeometry(.022, .034, kind === 'pin' ? .2 : .3, 6, 1, true), 0, kind === 'pin' ? .1 : .15, 0), p = tg.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < c.length; i += 3) { c[i] = .62; c[i + 1] = .42; c[i + 2] = .3; } tg.setAttribute('color', new THREE.BufferAttribute(c, 3)); parts.push(tg); }
+  if (trunk) { const tg = xform(new THREE.CylinderGeometry(.022, .034, kind === 'pin' ? .2 : .3, lod ? 4 : 6, 1, true), 0, kind === 'pin' ? .1 : .15, 0), p = tg.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < c.length; i += 3) { c[i] = .62; c[i + 1] = .42; c[i + 2] = .3; } tg.setAttribute('color', new THREE.BufferAttribute(c, 3)); parts.push(tg); }
   return mergeGeos(parts);
 }
 const treeCol = (h, pin, out) => out.setHSL(pin ? .3 + h * .06 : .2 + h * .08, pin ? .3 + h * .12 : .42 + h * .2, pin ? .14 + h * .05 : .19 + h * .07);
@@ -4060,6 +4065,7 @@ const TREES = {};
 (function trees() {
   const trunkG = new THREE.CylinderGeometry(.025, .035, .24, 6); trunkG.translate(0, .12, 0);
   const crownG = treeGeo(''), pineG = treeGeo('pin');
+  TREES.hi = [crownG, pineG]; TREES.lo = [treeGeo('', 0, 1), treeGeo('pin', 0, 1)]; // arbres légers pour les réglages bas
   const cap = 2600;
   TREES.trunk = new THREE.InstancedMesh(trunkG, lam('#6b4a2f'), cap);
   TREES.crown = new THREE.InstancedMesh(crownG, new LMat({ color: '#ffffff', vertexColors: true, map: leafTex(), alphaTest: .5, side: THREE.DoubleSide }), cap);
@@ -5038,8 +5044,8 @@ function fpsTick(t) {
   FPS.n++; FPS.worst = Math.max(FPS.worst, t - (FPS.last || t)); FPS.last = t;
   if (t - FPS.t0 >= 1000) {
     const f = Math.round(FPS.n * 1000 / (t - FPS.t0)), c = f >= 50 ? '#4ade80' : f >= 30 ? '#fbbf24' : '#f87171';
-    const q = { haute: 'Haute', moyenne: 'Moyenne', basse: 'Basse' }[POST.q] || POST.q, au = !G.set.gq || G.set.gq === 'auto';
-    FPS.el.innerHTML = `<b style="color:${c}">${f} IPS</b> <i>· ${q}${au ? ' (auto)' : ''} · ${Math.round(RD.dpr * 10) / 10}x</i>`;
+    const q = { haute: 'Haute', moyenne: 'Moyenne', basse: 'Basse', eco: 'Économie' }[POST.q] || POST.q, au = !G.set.gq || G.set.gq === 'auto';
+    FPS.el.innerHTML = `<b style="color:${c}">${f} IPS</b> <i>· ${q}${au ? ' (auto)' : ''} · ${Math.round(RD.dpr * 100) / 100}x</i>`;
     FPS.el.classList.add('on'); FPS.n = 0; FPS.t0 = t; FPS.worst = 0;
   }
 }
@@ -5048,7 +5054,7 @@ let lastF = performance.now(), syncN = 0, gVer = -1;
 function frame(t) {
   requestAnimationFrame(frame);
   const raw = t - lastF, dt = Math.min(.05, raw / 1000); lastF = t; RD.t += dt;
-  if (raw < 500 && !document.hidden) { RD.ft = (RD.ft || 16) * .97 + raw * .03; RD.fn = (RD.fn || 0) + 1; autoQuality(); }
+  autoQuality(t, raw);
   fpsTick(t);
   if (RD.anim) {
     const a = RD.anim, k = Math.min(1, (t - a.t0) / a.d), e = 1 - Math.pow(1 - k, 3);
@@ -5375,17 +5381,21 @@ function groundBase(bx, by, own) { // couleurs de la campagne aux coins des quar
     const sc = (1 + hash2(x * 10 | 0, z * 10 | 0, 44) * .75) * (d > 36 ? Math.sqrt(d / 36) : 1) * (d < 10 ? .85 : 1);
     pts.push([jx, h - .02, jz, sc, hash2(x * 10 | 0, z * 10 | 0, 45) < .45 + sstep(4, 18, h) * .5 ? 1 : 0, hash2(x * 10 | 0, z * 10 | 0, 46)]);
   }
-  const roundG = treeGeo('', 1), pineG = treeGeo('pin', 1);
-  const nR = pts.filter(p => !p[4]).length, nP = pts.length - nR;
-  const mR = new THREE.InstancedMesh(roundG, new LMat({ vertexColors: true }), Math.max(1, nR)), mP = new THREE.InstancedMesh(pineG, new LMat({ vertexColors: true }), Math.max(1, nP));
-  let a = 0, b = 0;
-  for (const [x, y, z, s, pine, h] of pts) {
-    _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(0, h * 6.28, 0)), _s3.set(s, s * (.9 + h * .3), s));
-    treeCol(h, pine, _c0);
-    if (pine) { mP.setMatrixAt(b, _m4); mP.setColorAt(b++, _c0); } else { mR.setMatrixAt(a, _m4); mR.setColorAt(a++, _c0); }
+  // arbres légers, rangés par carrés de 24 cases : un carré hors de l'écran n'est pas dessiné (gros gain sur tablette)
+  const roundG = treeGeo('', 1, 1), pineG = treeGeo('pin', 1, 1), mat = new LMat({ vertexColors: true }), CS = 24, cells = new Map();
+  for (const p of pts) { const k = Math.floor(p[0] / CS) + ',' + Math.floor(p[2] / CS); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
+  const share = (g, sph) => { const n = new THREE.BufferGeometry(); for (const k in g.attributes) n.setAttribute(k, g.attributes[k]); n.setIndex(g.index); n.boundingSphere = sph; return n; };
+  WD.forest = [];
+  for (const list of cells.values()) {
+    const bb = new THREE.Box3(); for (const [x, y, z, s] of list) bb.expandByPoint(_v.set(x, y, z)).expandByPoint(_v.set(x, y + s * .9, z));
+    const sph = bb.getBoundingSphere(new THREE.Sphere()); sph.radius += 1.5;
+    for (const pine of [0, 1]) {
+      const L = list.filter(p => p[4] === pine); if (!L.length) continue;
+      const m = new THREE.InstancedMesh(share(pine ? pineG : roundG, sph), mat, L.length); let i = 0;
+      for (const [x, y, z, s, , h] of L) { _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(0, h * 6.28, 0)), _s3.set(s, s * (.9 + h * .3), s)); treeCol(h, pine, _c0); m.setMatrixAt(i, _m4); m.setColorAt(i++, _c0); }
+      m.frustumCulled = true; scene.add(m); WD.forest.push(m);
+    }
   }
-  mR.count = a; mP.count = b;
-  for (const m of [mR, mP]) { m.frustumCulled = false; scene.add(m); }
   WD.trees = pts.length;
 })();
 /* ---------- rochers ---------- */
@@ -5694,22 +5704,39 @@ function renderFrame() {
   U.sat.value = lerp(.97, .9, RD.nv); U.con.value = 1.1; U.warm.value = .012 * (1 - RD.nv); U.vig.value = lerp(.2, .34, RD.nv);
   postPass(M.comp, null);
 }
-/* qualité : auto / haute / moyenne / basse */
+/* qualité : auto / haute / moyenne / basse / économie (auto seulement : image réduite, sans ombres) */
+const QSTEPS = ['haute', 'moyenne', 'basse', 'eco'];
 function setQuality(q, auto) {
-  POST.q = q; POST.lvl = q === 'basse' ? 0 : q === 'moyenne' ? 1 : 2; PXK.value = POST.lvl > 1 ? 1 : 0;
-  RD.dmax = q === 'basse' ? 1 : q === 'moyenne' ? 1.5 : 2;
-  if (sun.shadow.map) { const s = q === 'basse' ? 1024 : 2048; if (sun.shadow.mapSize.x !== s) { sun.shadow.mapSize.set(s, s); sun.shadow.map.dispose(); sun.shadow.map = null; } }
+  POST.q = q; POST.lvl = q === 'basse' || q === 'eco' ? 0 : q === 'moyenne' ? 1 : 2; PXK.value = POST.lvl > 1 ? 1 : 0;
+  RD.dmax = q === 'eco' ? .75 : q === 'basse' ? 1 : q === 'moyenne' ? 1.25 : 2;
+  const sh = q !== 'eco'; if (sun.castShadow !== sh) { sun.castShadow = sh; renderer.shadowMap.needsUpdate = true; }
+  if (TREES.lo) { const g = POST.lvl === 0 ? TREES.lo : TREES.hi; TREES.crown.geometry = g[0]; TREES.pine.geometry = g[1]; }
+  if (sun.shadow.map) { const s = q === 'haute' ? 2048 : 1024; if (sun.shadow.mapSize.x !== s) { sun.shadow.mapSize.set(s, s); sun.shadow.map.dispose(); sun.shadow.map = null; } }
   if (!auto && G) { G.set.gq = 'auto' === q ? 'auto' : q; save(); }
-  RD.fn = 0; resize();
+  RD.aq0 = 0; RD.aqSkip = 1; resize(); liteUI();
 }
-function setQualityPref(k) { if (!G) return; G.set.gq = k; save(); setQuality(k === 'auto' ? 'haute' : k, true); }
-/* auto : si le téléphone rame, on baisse d'un cran */
-function autoQuality() {
-  if (RD.fn > 200 && RD.ft > 30) {
-    RD.fn = 0; if (G && G.set.gq && G.set.gq !== 'auto') return;
-    const q = POST.q === 'haute' ? 'moyenne' : POST.q === 'moyenne' ? 'basse' : null;
-    if (q) setQuality(q, true);
-  }
+/* au démarrage : ordinateur → haute ; téléphone ou tablette → moyenne ; puce graphique modeste → basse */
+function startQuality() {
+  let gpu = ''; try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); gpu = String(e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch (e) { }
+  POST.gpu = gpu;
+  const mob = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  const weak = /SwiftShader|llvmpipe|Software|Mali-(4|T|G3|G5)|PowerVR|Adreno \(TM\) ([1-5]\d\d|6[0-3]\d)\b/i.test(gpu);
+  return weak ? 'basse' : mob ? 'moyenne' : 'haute';
+}
+/* sur téléphone et tablette, ou dès que la qualité baisse : panneaux sans flou d'arrière-plan */
+function liteUI() { document.body.classList.toggle('lite', /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || POST.lvl < 2); }
+function setQualityPref(k) { if (!G) return; G.set.gq = k; save(); setQuality(k === 'auto' ? startQuality() : k, true); }
+/* auto : on mesure le temps réel par image sur 2,5 s (même quand c'est très lent) ; si ça rame, on baisse — d'un coup si c'est catastrophique */
+function autoQuality(t, raw) {
+  if (G && G.set.gq && G.set.gq !== 'auto') return;
+  if (document.hidden || raw > 3000) { RD.aq0 = 0; return; } // appli en pause ou chargement
+  if (!RD.aq0) { RD.aq0 = t; RD.aqn = 0; return; }
+  RD.aqn++; const el = t - RD.aq0; if (el < 2500) return;
+  const ms = el / RD.aqn; RD.aq0 = t; RD.aqn = 0; RD.aqMs = ms;
+  if (RD.aqSkip) { RD.aqSkip = 0; return; } // juste après un changement : les shaders se recompilent
+  if (ms < 36) return;
+  const i = QSTEPS.indexOf(POST.q), n = Math.min(QSTEPS.length - 1, i + (ms > 140 ? 2 : 1));
+  if (n > i) setQuality(QSTEPS[n], true);
 }
 
 'use strict';
@@ -6218,7 +6245,7 @@ const VIEWS = {
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
-    <p class="note">Cité Lumière · GLM STUDIO · version 5.4</p>`;
+    <p class="note">Cité Lumière · GLM STUDIO · version 5.4.1</p>`;
     return { t: 'Réglages', b: s, tall: 1 };
   },
   /* ----- infos ville ----- */
@@ -7392,7 +7419,7 @@ function boot() {
   if (!had) { newGame(); save(true); }
   if (!G.bld.some(b => b.t === 'panneau')) { for (const [x, y] of [[22, 24], [22, 22], [19, 24]]) if (canPlace('panneau', x, y)) { addB('panneau', x, y, true); break; } }
   $('#bLbl').classList.toggle('off', G.set.lbl === 0);
-  if (G.set.gq && G.set.gq !== 'auto') setQuality(G.set.gq, true);
+  setQuality(G.set.gq && G.set.gq !== 'auto' ? G.set.gq : startQuality(), true);
   const away = catchUp();
   dailyCheck(); fillOrders(); if (!G.port.offers.length) portRefresh(true);
   const hall = G.bld.find(b => b.t === 'mairie'), home = { x: hall.x + 1, y: hall.y + 2.6, z: 1.55, rot: Math.PI / 4 };

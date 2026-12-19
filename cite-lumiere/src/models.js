@@ -60,14 +60,16 @@ function scaffoldMat() {
 }
 
 /* ---- arbres : feuillage en boules douces, plus sombre dessous (comme une ombre) ---- */
-function treeGeo(kind, trunk) {
+function treeGeo(kind, trunk, lod) { // lod : version légère pour les forêts lointaines (6 fois moins de triangles)
   const parts = [];
-  const blob = (r, x, y, z, sd) => { const g = new THREE.IcosahedronGeometry(r, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + (hash2(Math.round(p.getX(i) * 997), Math.round(p.getY(i) * 991 + p.getZ(i) * 613), sd) - .5) * .22; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * .92, p.getZ(i) * k); } return xform(g, x, y, z); };
+  const blob = (r, x, y, z, sd) => { const g = new THREE.IcosahedronGeometry(r * (lod ? 1.08 : 1), lod ? 0 : 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + (hash2(Math.round(p.getX(i) * 997), Math.round(p.getY(i) * 991 + p.getZ(i) * 613), sd) - .5) * .22; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * .92, p.getZ(i) * k); } return xform(g, x, y, z); };
   let y0, y1;
-  if (kind === 'pin') { y0 = .14; y1 = .78; parts.push(xform(new THREE.ConeGeometry(.21, .34, 9), 0, .29, 0), xform(new THREE.ConeGeometry(.16, .3, 9), 0, .47, 0), xform(new THREE.ConeGeometry(.1, .25, 9), 0, .64, 0)); }
+  const cs = lod ? 6 : 9;
+  if (kind === 'pin') { y0 = .14; y1 = .78; parts.push(xform(new THREE.ConeGeometry(.21, .34, cs, 1, !!lod), 0, .29, 0), xform(new THREE.ConeGeometry(.16, .3, cs, 1, !!lod), 0, .47, 0), xform(new THREE.ConeGeometry(.1, .25, cs, 1, !!lod), 0, .64, 0)); }
+  else if (lod) { y0 = .2; y1 = .6; parts.push(blob(.2, 0, .42, 0, 1), blob(.15, .1, .32, .07, 2), blob(.14, -.09, .33, -.06, 3)); }
   else { y0 = .2; y1 = .6; parts.push(blob(.19, 0, .4, 0, 1), blob(.14, .1, .32, .07, 2), blob(.13, -.09, .34, -.05, 3), blob(.12, .02, .3, -.11, 4), blob(.11, -.03, .52, .03, 5)); }
   for (const g of parts) { const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const t = clamp((p.getY(i) - y0) / (y1 - y0), 0, 1), v = .52 + .42 * t * t * (3 - 2 * t); c[i * 3] = v * .95; c[i * 3 + 1] = v; c[i * 3 + 2] = v * .86; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
-  if (trunk) { const tg = xform(new THREE.CylinderGeometry(.022, .034, kind === 'pin' ? .2 : .3, 6, 1, true), 0, kind === 'pin' ? .1 : .15, 0), p = tg.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < c.length; i += 3) { c[i] = .62; c[i + 1] = .42; c[i + 2] = .3; } tg.setAttribute('color', new THREE.BufferAttribute(c, 3)); parts.push(tg); }
+  if (trunk) { const tg = xform(new THREE.CylinderGeometry(.022, .034, kind === 'pin' ? .2 : .3, lod ? 4 : 6, 1, true), 0, kind === 'pin' ? .1 : .15, 0), p = tg.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < c.length; i += 3) { c[i] = .62; c[i + 1] = .42; c[i + 2] = .3; } tg.setAttribute('color', new THREE.BufferAttribute(c, 3)); parts.push(tg); }
   return mergeGeos(parts);
 }
 const treeCol = (h, pin, out) => out.setHSL(pin ? .3 + h * .06 : .2 + h * .08, pin ? .3 + h * .12 : .42 + h * .2, pin ? .14 + h * .05 : .19 + h * .07);
