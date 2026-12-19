@@ -2,6 +2,7 @@
 # Les noms de matière sont des « rôles » : le jeu choisit la vraie matière et la couleur selon la variante
 # (wall = mur enduit/brique/pierre, roof = tuiles/ardoise, shut = volets, trim = encadrements, frame = menuiseries…).
 import math, random
+from mathutils import Vector
 from blib import *
 
 FHH = 2.9  # hauteur d'étage d'une maison
@@ -139,3 +140,83 @@ def townrow(n=2, Wu=4.0, D=6.2, floors=3, seed=0):
         gable_roof(xc - .6, xc + .6, yb, yb + 2.0, zb + 1.0, .5, .12, .07, 'roof' if i % 2 == 0 else 'roof2', None, gable_wall=wm, axis='y')
         chimney(x0 + .45 if i % 2 else x1 - .45, .3, H, H + .22 + h + .6, .5, .9, 'chim', 'trim', 2)
     return 0
+
+# ---------------- immeuble en pierre de taille, toit mansardé (léger : pas de chanfreins sur les petites pièces) ----------------
+def haussmann(W=8.6, D=7.2, nfl=4, bf=3, bs=2, pedi=True, shops=True, balc=None, GH=3.9, FHM=3.2, dormers=True, chims=2):
+    """façade à travées, rez-de-chaussée à refends et arcades, balcons filants, corniche, mansarde à lucarnes"""
+    H = GH + nfl * FHM; balc = (0, nfl - 1) if balc is None else balc
+    for name, F in facades(-W / 2, W / 2, -D / 2, D / 2):
+        main = name in ('front', 'back'); nb = bf if main else bs; bay = F.L / nb
+        ops = []
+        for i in range(nb):
+            c = (i + .5) * bay; w2 = min(1.0, bay * .36); ops.append((c - w2, c + w2, 0.0, GH - .55, True))
+        wall(F, 'rustic', 0, GH, ops, ARC=8)
+        for i, (a0, a1, b0, b1, ar) in enumerate(ops):
+            top = b1 - (a1 - a0) / 2
+            if name == 'front' and i == nb // 2:  # porte cochère en bois
+                e = -REV + .05; F.box('door', a0, a1, 0, top, e - .08, e, back=True); poly('door', half_disc(F, a0, a1, top, e, 8))
+            elif shops or name == 'front':
+                F.box('shop', a0, a1, 0, .5, -REV + .02, -REV + .12, back=True); casement(F, a0, a1, .5, b1, 'shop', arch=True, transom=False)
+            else:
+                casement(F, a0, a1, .9, b1, 'frame', arch=True)
+                F.box('rustic', a0, a1, 0, .9, -REV, -REV + .01, back=True)
+            F.box('stone', (a0 + a1) / 2 - .14, (a0 + a1) / 2 + .14, b1 - .1, b1 + .28, 0, .07)  # clé d'arc
+        band(F, GH - .05, GH + .22, .14, 'stone')
+        for f in range(nfl):
+            z = GH + f * FHM; noble = f == 0 and pedi; filant = f in balc
+            ops = [((i + .5) * bay - .62, (i + .5) * bay + .62, z + .22, z + .22 + (2.45 if f == 0 else 2.3), False) for i in range(nb)]
+            wall(F, 'stone', z, z + FHM, ops)
+            for (a0, a1, b0, b1, _) in ops:
+                casement(F, a0, a1, b0, b1, 'frame')
+                surround(F, a0, a1, b0, b1, 'stone', w=.16, p=.045, sill=False)
+                if noble:  # fronton sur consoles
+                    F.box('stone', a0 - .3, a1 + .3, b1 + .16, b1 + .3, 0, .22)
+                    for a in (a0 - .26, a1 + .16): F.box('stone', a, a + .1, b1 - .1, b1 + .16, 0, .16)
+                else: F.box('stone', a0 - .22, a1 + .22, b1 + .16, b1 + .26, 0, .12)
+                if not (filant and main):  # balconnet
+                    F.box('stone', a0 - .08, a1 + .08, b0 - .12, b0, 0, .18); railing(F, a0 - .05, a1 + .05, b0, .16, .85, .14)
+            if filant and main:  # balcon filant sur consoles
+                F.box('stone', -.25, F.L + .25, z + .05, z + .22, 0, .85)
+                for i in range(nb + 1):
+                    a = min(max(i * bay, .3), F.L - .3); F.box('stone', a - .06, a + .06, z - .35, z + .05, 0, .6)
+                railing(F, -.25, F.L + .25, z + .22, .83, .95, .0)
+            band(F, z + .02, z + .22, .07, 'stone')
+        par = 0 if abs(F.u.x) > .5 else 1  # chaînes d'angle
+        for k in range(int((H - GH - .3) / .55)):
+            z0 = GH + .24 + k * .55; lng = .62 if (k + par) % 2 else .4
+            F.quad('stone', 0, lng, z0, z0 + .5, .03); F.quad('stone', F.L - lng, F.L, z0, z0 + .5, .03)
+    for (ov, z0, z1) in [(.06, H, H + .14), (.16, H + .14, H + .24), (.34, H + .24, H + .36), (.42, H + .36, H + .52)]:
+        box('stone', -W / 2 - ov, W / 2 + ov, -D / 2 - ov, D / 2 + ov, z0, z1)
+    for name, F in facades(-W / 2, W / 2, -D / 2, D / 2):  # modillons
+        n = int(F.L / 1.0)
+        for k in range(n): a = (k + .5) * F.L / n; F.box('stone', a - .07, a + .07, H + .02, H + .24, 0, .3)
+    # mansarde
+    ZB = H + .52; I0 = .12; MH, MI, TH, TI = 2.9, .95, .9, min(1.9, D / 2 - .95 - .3)
+    ring = lambda z, ins: [(-W / 2 + ins, -D / 2 + ins, z), (W / 2 - ins, -D / 2 + ins, z), (W / 2 - ins, D / 2 - ins, z), (-W / 2 + ins, D / 2 - ins, z)]
+    r0, r1, r2 = ring(ZB, I0), ring(ZB + MH, MI), ring(ZB + MH + TH, MI + TI)
+    for k in range(4):
+        j = (k + 1) % 4; poly('mansard', [r0[k], r0[j], r1[j], r1[k]]); poly('mansard', [r1[k], r1[j], r2[j], r2[k]])
+    poly('mansard', r2)
+    for k in range(4):
+        j = (k + 1) % 4; a, b = Vector(r1[k]), Vector(r1[j])
+        box('metal', min(a.x, b.x) - .05, max(a.x, b.x) + .05, min(a.y, b.y) - .05, max(a.y, b.y) + .05, ZB + MH - .06, ZB + MH + .06)
+    if dormers:
+        for name, F in facades(-W / 2, W / 2, -D / 2, D / 2):
+            main = name in ('front', 'back'); nb = bf if main else bs; bay = F.L / nb
+            for i in range(nb):
+                c = (i + .5) * bay; w2 = .55; e = -(I0 + .03); z0, z1 = ZB + .25, ZB + 2.05
+                Fl = Fac(F.P(c - w2, 0, e), F.u, F.n, 2 * w2)
+                wall(Fl, 'stone', z0, z1, [(w2 - .36, w2 + .36, z0 + .25, z1 - .15, True)], ARC=6)
+                casement(Fl, w2 - .36, w2 + .36, z0 + .25, z1 - .15, 'frame', arch=True, transom=False)
+                F.box('mansard', c - w2 - .04, c - w2, z0, z1, e - 1.7, e); F.box('mansard', c + w2, c + w2 + .04, z0, z1, e - 1.7, e)
+                F.box('stone', c - w2 - .1, c + w2 + .1, z1, z1 + .14, e - 1.7, e + .1)
+                pa, pb = F.P(c - w2 - .12, 0, e + .12), F.P(c + w2 + .12, 0, e - 1.7)
+                gable_roof(min(pa.x, pb.x), max(pa.x, pb.x), min(pa.y, pb.y), max(pa.y, pb.y), z1 + .14, .45, 0, .06, 'mansard', None, gable_wall='mansard', axis='y' if abs(F.u.x) > .5 else 'x')
+                F.box('stone', c - .45, c + .45, z0 + .15, z0 + .25, e, e + .12)
+    for sx in (-1, 1):  # souches de cheminée sur les murs mitoyens
+        for k in range(chims):
+            yy = -D / 2 + D * (k + .5) / chims; x0 = sx * (W / 2 - .75); zt = ZB + MH + TH + .45
+            box('chim', x0 - .24, x0 + .24, yy - .62, yy + .62, ZB + 1.2, zt)
+            box('stone', x0 - .29, x0 + .29, yy - .67, yy + .67, zt, zt + .12)
+            for q in range(4): cyl('pot', x0, yy - .45 + q * .3, zt + .12, zt + .45 + random.random() * .12, .085, 6, caps=False)
+    box('metal', -.6, .6, -.4, .4, ZB + MH + TH, ZB + MH + TH + .45)

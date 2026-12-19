@@ -71,6 +71,7 @@ function railTex() { // garde-corps en fonte : barreaux, cercles et volutes
 }
 /* « habillage » : chaque modèle donne des rôles (mur, toit, volets…) ; la variante choisit la vraie matière et la couleur */
 const HOUSE_WALL = ['#f1e4cb', '#e9d2ab', '#f4f0e8', '#e6c7a2', '#dcd6ca', '#efdcc0', '#e9d0c2', '#e2e2d6'];
+const STONE_TINT = ['#ffffff', '#f7ecd9', '#eae7e1', '#fbf1e4'];
 const ROOF_AGE = ['#ffffff', '#e9e0da', '#f2e6dc', '#ddd6d2'];
 const SHUT_COL = ['#617d6c', '#41617c', '#7f322c', '#ebe8e1', '#30493a', '#8b9ba1', '#6b4b33', '#4f6f90'];
 const DOOR_COL = ['#4a2d1c', '#2e4a5f', '#6b2a24', '#33473a', '#1f2328', '#7a5a3c'];
@@ -90,6 +91,9 @@ function skin(mat, v) {
     case 'gutter': return { c: '#8d9296', m: .35 };
     case 'garage': return { c: '#ebe8e1' };
     case 'shop': return { c: SHOP_COL[v % 4] };
+    case 'stone': case 'rustic': return { t: mat, c: STONE_TINT[v % 4] };
+    case 'mansard': return { t: v % 3 === 2 ? 'ardoise' : 'zinc' };
+    case 'metal': return { c: '#6f7a84', m: .3 };
   }
   if (TILE_SRC[mat]) return { t: mat };
   if (mat.startsWith('c_')) return { c: '#' + mat.slice(2) };

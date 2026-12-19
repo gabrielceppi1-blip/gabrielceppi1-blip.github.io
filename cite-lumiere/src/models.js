@@ -336,6 +336,7 @@ function mRes(m, o) {
   }
   if (lvl === 5) { // immeuble en pierre à la française, toit en zinc
     lot(m, 2, 2, 'pave');
+    if (ASSET.ok && putAsset(m, 'hauss5', 0, .02, -.05, 0, v + tier)) { tree3(m, -.8, .85, .8); return; }
     const ston = facMat(tier >= 1 ? 'pierre' : 'enduit', tier >= 1 ? null : '#e9dcc4'), h0 = 1.2 * FH, h1 = (fl - 1) * FH;
     B(m, 0, .02, -.05, 1.75, h0, 1.45, facMat('vitrine'), M.conc(), ou);
     B(m, 0, .02 + h0, -.05, 1.75, h1, 1.45, ston, M.conc(), ou);
@@ -839,7 +840,7 @@ function mZone(m, o) {
     }
     // immeubles et tours : socle vitré, corps en L / avec attique / tour d'angle, corniches, toit équipé
     lot(m, 1, 1, 'pave');
-    if (lvl === 4 && ASSET.ok && putAsset(m, 'hauss4', 0, .02, -.04, 0, v)) return; // immeuble en pierre modélisé dans Blender
+    if (lvl === 4 && ASSET.ok && putAsset(m, v % 2 ? 'hauss4b' : 'hauss4', 0, .02, -.04, 0, v >> 1)) return; // immeuble en pierre modélisé dans Blender
     const tall = lvl === 5, nf = tall ? 9 : 5, z0 = -.04, shape = tall ? 3 : v % 3;
     const fk = tall ? ['pTour2', 'pVerre', 'pTour1', 'pierre'][v % 4] : ['pierre', 'pBrique', 'pBeton', 'pBrique2', 'enduit'][v % 5], ph = fk[0] === 'p' && fk !== 'pierre', vit = fk === 'pVerre';
     const wall = facMat(fk, fk === 'enduit' ? ['#d6c3a2', '#c7b69e', '#d2b597', '#b8c0c2'][(v >> 2) % 4] : null);

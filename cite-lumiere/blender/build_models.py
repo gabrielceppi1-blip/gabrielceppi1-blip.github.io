@@ -15,6 +15,10 @@ MODELS = {
     'villa2': lambda: R.house(10.0, 8.0, 2, 'gable', garage=True, porch=True, dormer=True),
     'row2': lambda: R.townrow(2, 4.0, 6.2, 3),
     'row3': lambda: R.townrow(3, 5.6, 9.0, 3),
+    # immeubles en pierre (zones vertes niveau 4 ; immeuble 2x2 du joueur)
+    'hauss4': lambda: R.haussmann(8.6, 7.2, 4, 3, 2),
+    'hauss4b': lambda: R.haussmann(8.6, 7.4, 5, 3, 2, pedi=False, balc=(1, 4), GH=3.6, FHM=3.0),
+    'hauss5': lambda: R.haussmann(17.0, 13.0, 5, 6, 4, balc=(0, 4), chims=3),
 }
 
 if __name__ == '__main__':

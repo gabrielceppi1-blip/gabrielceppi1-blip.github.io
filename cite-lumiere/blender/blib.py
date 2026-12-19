@@ -137,34 +137,40 @@ def railing(F, a0, a1, z, e, h=0.95, sides=0.0, kind=0):
         S.RL.append((F.P(a0, z, e - sides), F.P(a0, z, e), h, kind)); S.RL.append((F.P(a1, z, e), F.P(a1, z, e - sides), h, kind))
 
 def casement(F, a0, a1, b0, b1, mat='frame', arch=False, transom=True, mullion=True, rev=None, t=0.07):
-    """menuiserie dans l'embrasure : cadre, montant, imposte, vitres"""
-    R = REV if rev is None else rev; e = -R + 0.07; d = 0.06
+    """menuiserie dans l'embrasure : cadre, montant, imposte (bandes plates, légères), vitres un peu en retrait"""
+    R = REV if rev is None else rev; e = -R + 0.07
     top = b1 - (a1 - a0) / 2 if arch else b1
-    F.box(mat, a0, a1, b0, b0 + t, e - d, e, back=True)
-    F.box(mat, a0, a0 + t, b0, top, e - d, e, back=True); F.box(mat, a1 - t, a1, b0, top, e - d, e, back=True)
-    F.box(mat, a0, a1, top - t, top, e - d, e, back=True)
+    strips = [(a0, a1, b0, b0 + t), (a0, a0 + t, b0, top), (a1 - t, a1, b0, top), (a0, a1, top - t, top)]
     am = (a0 + a1) / 2; zt = b0 + (top - b0) * 0.74 if transom else top
-    if mullion: F.box(mat, am - t / 2, am + t / 2, b0, zt, e - d, e, back=True)
-    if transom: F.box(mat, a0, a1, zt - t / 2, zt + t / 2, e - d, e, back=True)
-    ge = e - d * .6; cell = random.randrange(16)
+    if mullion: strips.append((am - t / 2, am + t / 2, b0 + t, zt))
+    if transom: strips.append((a0 + t, a1 - t, zt - t / 2, zt + t / 2))
+    for (x0, x1, z0, z1) in strips: F.quad(mat, x0, x1, z0, z1, e)
+    ge = e - .04; cell = random.randrange(16)
     rows = [(b0 + t, zt - t / 2), (zt + t / 2, top - t)] if transom else [(b0 + t, top - t)]
     for ri, (z0, z1) in enumerate(rows):
         cols = [(a0 + t, am - t / 2), (am + t / 2, a1 - t)] if mullion and ri == 0 else [(a0 + t, a1 - t)]
         for x0, x1 in cols: glass(F, x0, x1, z0, z1, ge, cell)
     if arch:
-        glass_poly(half_disc(F, a0, a1, top, ge), cell)
+        glass_poly(half_disc(F, a0, a1, top, ge, 8), cell)
+        arc = half_disc(F, a0, a1, top, e + .002, 8); inner = half_disc(F, a0 + t, a1 - t, top, e + .002, 8)
+        for k in range(len(arc) - 1): quad(mat, inner[k], arc[k], arc[k + 1], inner[k + 1])
 
 def surround(F, a0, a1, b0, b1, mat, w=0.15, p=0.045, sill=True):
-    F.box(mat, a0 - w, a0, b0, b1 + w, 0, p); F.box(mat, a1, a1 + w, b0, b1 + w, 0, p); F.box(mat, a0 - w, a1 + w, b1, b1 + w, 0, p)
+    """encadrement : anneau plat en saillie + ses côtés extérieurs (pas de faces cachées)"""
+    A0, A1, B1 = a0 - w, a1 + w, b1 + w
+    for (x0, x1, z0, z1) in ((A0, a0, b0, B1), (a1, A1, b0, B1), (a0, a1, b1, B1)): F.quad(mat, x0, x1, z0, z1, p)
+    quad(mat, F.P(A0, b0, 0), F.P(A0, b0, p), F.P(A0, B1, p), F.P(A0, B1, 0))
+    quad(mat, F.P(A1, b0, p), F.P(A1, b0, 0), F.P(A1, B1, 0), F.P(A1, B1, p))
+    quad(mat, F.P(A0, B1, 0), F.P(A0, B1, p), F.P(A1, B1, p), F.P(A1, B1, 0))
     if sill: F.box(mat, a0 - w - .05, a1 + w + .05, b0 - .1, b0, 0, p + .07)
 
 def shutters(F, a0, a1, b0, b1, mat='shut', open_=True):
-    """volets battants ouverts contre le mur, à lames"""
+    """volets battants ouverts contre le mur : panneau + deux traverses"""
     w = (a1 - a0) / 2
-    for s in (-1, 1):
-        x0 = a0 - w - .02 if s < 0 else a1 + .02
+    for s_ in (-1, 1):
+        x0 = a0 - w - .02 if s_ < 0 else a1 + .02
         F.box(mat, x0, x0 + w, b0, b1, 0, .035)
-        for k in range(1, 3): F.box(mat, x0, x0 + w, b0 + (b1 - b0) * k / 3 - .02, b0 + (b1 - b0) * k / 3 + .02, .035, .05)
+        for k in range(1, 3): F.quad(mat, x0 + .03, x0 + w - .03, b0 + (b1 - b0) * k / 3 - .025, b0 + (b1 - b0) * k / 3 + .025, .045)
 
 def window(F, a0, a1, b0, b1, mat='frame', **kw):
     casement(F, a0, a1, b0, b1, mat, **kw)
@@ -253,6 +259,8 @@ def _obj(name, names):
         for p in tmp.polygons: p.material_index = idx
         bm.from_mesh(tmp); bpy.data.meshes.remove(tmp)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0005)
+    # fusionne les faces dans un même plan (murs découpés en cases) : beaucoup moins de triangles
+    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(.5), use_dissolve_boundaries=False, verts=bm.verts[:], edges=bm.edges[:], delimit={'MATERIAL'})
     bm.to_mesh(me); bm.free(); return ob
 
 def finish(out, ts=1024, ao_dist=2.2, samples=96, smooth_angle=35, ground=True, extra=None):
