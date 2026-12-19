@@ -131,6 +131,7 @@ TILES = {
     'plaster': (lambda: plaster('plaster', '#f2efe9', 3.0, 3.0), 3.0, 3.0),
     'brick': (lambda: masonry('brick', '#9c4f35', 2.3, 1.5, .23, .075, .012, .6, grime=.3, var=.72, mortrgb='#b9ab98'), 2.3, 1.5),
     'tuile': (lambda: canal('tuile', '#a65c42', 2.1, 2.04, .21, .34), 2.1, 2.04),
+    'beton': (lambda: masonry('beton', '#d2cfc8', 3.0, 3.0, 1.5, .75, .004, .3, grime=.4, var=.96, mortrgb='#aaa79f', offset=0), 3.0, 3.0),
     'ardoise': (lambda: masonry('ardoise', '#4a525c', 2.4, 1.8, .3, .2, .004, .5, grime=.25, var=.86, mortrgb='#2c3036', rows=.2), 2.4, 1.8),
 }
 ONLY = sys.argv[2:]

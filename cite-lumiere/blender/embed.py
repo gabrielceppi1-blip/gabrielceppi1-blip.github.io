@@ -17,7 +17,7 @@ for k in sorted(os.listdir(MD)):
     bio = io.BytesIO(); im.save(bio, 'JPEG', quality=80, optimize=True)
     A[k] = {'bin': b64(os.path.join(d, 'model.bin')), 'meta': meta, 'ao': 'data:image/jpeg;base64,' + base64.b64encode(bio.getvalue()).decode()}
     print(k, 'tris', tris, 'ombre', len(bio.getvalue()) // 1024, 'Ko')
-SIZES = {'stone': (2.7, 2.08), 'rustic': (2.7, 2.0), 'chim': (1.8, 1.6), 'zinc': (2.2, 2.0), 'plaster': (3.0, 3.0), 'brick': (2.3, 1.5), 'tuile': (2.1, 2.04), 'ardoise': (2.4, 1.8)}
+SIZES = {'stone': (2.7, 2.08), 'rustic': (2.7, 2.0), 'chim': (1.8, 1.6), 'zinc': (2.2, 2.0), 'plaster': (3.0, 3.0), 'brick': (2.3, 1.5), 'tuile': (2.1, 2.04), 'ardoise': (2.4, 1.8), 'beton': (3.0, 3.0)}
 T = {}
 for k, (w, h) in SIZES.items():
     T[k] = {'c': 'data:image/jpeg;base64,' + b64(os.path.join(TD, k + '_c.jpg')), 'n': 'data:image/jpeg;base64,' + b64(os.path.join(TD, k + '_n.jpg')), 'w': w, 'h': h}

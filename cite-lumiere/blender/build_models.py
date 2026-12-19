@@ -19,7 +19,13 @@ MODELS = {
     'hauss4': lambda: R.haussmann(8.6, 7.2, 4, 3, 2),
     'hauss4b': lambda: R.haussmann(8.6, 7.4, 5, 3, 2, pedi=False, balc=(1, 4), GH=3.6, FHM=3.0),
     'hauss5': lambda: R.haussmann(17.0, 13.0, 5, 6, 4, balc=(0, 4), chims=3),
+    # tours : modules empilés par le jeu
+    'tRbase': R.tower_res_base, 'tRmid': R.tower_res_mid, 'tRtop': lambda: R.tower_top(False),
+    'shop1': lambda: R.shop(7.6, 6.2, 1, 'gable'), 'shop2': lambda: R.shop(7.6, 6.2, 2, 'flat'),
+    'store': lambda: R.store(15.0, 11.0, False), 'storeB': lambda: R.store(18.0, 13.5, True),
+    'tObase': R.office_base, 'tOmid': R.office_mid, 'tOtop': lambda: R.tower_top(True),
 }
+NOGROUND = {'tRmid', 'tOmid', 'tRtop', 'tOtop'}
 
 if __name__ == '__main__':
     out = sys.argv[1]; names = sys.argv[2:]
@@ -27,4 +33,4 @@ if __name__ == '__main__':
     for k in names:
         reset(hash(k) % 1000)
         MODELS[k]()
-        finish(os.path.join(out, k))
+        finish(os.path.join(out, k), ground=k not in NOGROUND)

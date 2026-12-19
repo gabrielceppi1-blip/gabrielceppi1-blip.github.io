@@ -71,6 +71,8 @@ function railTex() { // garde-corps en fonte : barreaux, cercles et volutes
 }
 /* « habillage » : chaque modèle donne des rôles (mur, toit, volets…) ; la variante choisit la vraie matière et la couleur */
 const HOUSE_WALL = ['#f1e4cb', '#e9d2ab', '#f4f0e8', '#e6c7a2', '#dcd6ca', '#efdcc0', '#e9d0c2', '#e2e2d6'];
+const TOWER_WALL = ['#f2f0ea', '#e6e2d8', '#d9dcdc', '#efe4d2', '#e9d9c9', '#dfe2e6'];
+const CONC_TINT = ['#ffffff', '#eeeae2', '#e3e5e6'];
 const STONE_TINT = ['#ffffff', '#f7ecd9', '#eae7e1', '#fbf1e4'];
 const ROOF_AGE = ['#ffffff', '#e9e0da', '#f2e6dc', '#ddd6d2'];
 const SHUT_COL = ['#617d6c', '#41617c', '#7f322c', '#ebe8e1', '#30493a', '#8b9ba1', '#6b4b33', '#4f6f90'];
@@ -94,24 +96,45 @@ function skin(mat, v) {
     case 'stone': case 'rustic': return { t: mat, c: STONE_TINT[v % 4] };
     case 'mansard': return { t: v % 3 === 2 ? 'ardoise' : 'zinc' };
     case 'metal': return { c: '#6f7a84', m: .3 };
+    case 'shopw': return { t: 'plaster', c: HOUSE_WALL[v % 8] };
+    case 'shopc': return { c: '#2f3a44' };
+    case 'clad': return { t: 'beton', c: '#dcdad4' };
+    case 'wallt': return { t: 'plaster', c: TOWER_WALL[v % 6] };
+    case 'conc': return { t: 'beton', c: CONC_TINT[v % 3] };
+    case 'roofm': return { t: 'beton', c: '#8e8c87' };
+    case 'balg': return { c: '#8fa7b5', m: .5, r: .15 };
+    case 'spand': return { c: ['#476070', '#565c55', '#43526a'][v % 3], m: .45, r: .2 };
+    case 'mull': return { c: ['#c9ced3', '#3b3d40', '#a89f92'][v % 3], m: .6, r: .35 };
   }
   if (TILE_SRC[mat]) return { t: mat };
   if (mat.startsWith('c_')) return { c: '#' + mat.slice(2) };
   return { c: ASSET_COL[mat] || '#999' };
 }
 const TILE_LOOK = { zinc: [.5, .18, .9], ardoise: [.72, .04, .45], tuile: [.85, 0, .5], plaster: [.92, 0, .6], brick: [.9, 0, .6] };
-function assetMat(key, mat, v) {
-  const S = mat === 'glass' || mat === 'rail' ? null : skin(mat, v), id = 'A' + key + mat + (S ? (S.t || '') + (S.c || '') : ''); if (MT[id]) return MT[id];
+function assetMat(key, mat, v, over) {
+  let S = mat === 'glass' || mat === 'rail' ? null : skin(mat, v);
+  if (S && over && over[mat]) S = { t: S.t, c: over[mat], m: S.m, r: S.r };
+  const id = 'A' + key + mat + (S ? (S.t || '') + (S.c || '') : mat === 'glass' ? v % 3 : ''); if (MT[id]) return MT[id];
   let m;
-  if (mat === 'glass') { m = new LMat({ color: '#33404c', roughness: .05, metalness: .2, envMapIntensity: 2.2, emissive: 0xffffff, emissiveMap: glassPal(), emissiveIntensity: 0 }); m.userData.glass = 1; NIGHT_MATS.push(m); }
+  if (mat === 'glass') { const off = key[0] === 't' && key[1] === 'O'; m = new LMat({ color: off ? ['#3e5d70', '#4a5a52', '#3a4a66'][v % 3] : '#33404c', roughness: off ? .03 : .05, metalness: off ? .35 : .2, envMapIntensity: off ? 2.8 : 2.2, emissive: 0xffffff, emissiveMap: glassPal(), emissiveIntensity: 0 }); m.userData.glass = 1; NIGHT_MATS.push(m); }
   else if (mat === 'rail') m = new LMat({ color: '#1e2124', map: railTex(), alphaTest: .5, side: THREE.DoubleSide, roughness: .45, metalness: .5 });
   else if (S.t) { const L = TILE_LOOK[S.t] || [.88, 0, .8]; m = aoAll(new LMat({ color: S.c || '#fff', map: tileTex(S.t), normalMap: tileTex(S.t, 1), normalScale: new THREE.Vector2(.8, .8), roughness: L[0], metalness: L[1], aoMap: aoTex(key), aoMapIntensity: .9, envMapIntensity: L[2] })); }
-  else m = aoAll(new LMat({ color: S.c, roughness: mat === 'frame' ? .45 : .6, metalness: S.m || 0, aoMap: aoTex(key), aoMapIntensity: .95 }));
+  else m = aoAll(new LMat({ color: S.c, roughness: S.r != null ? S.r : mat === 'frame' ? .45 : .6, metalness: S.m || 0, aoMap: aoTex(key), aoMapIntensity: .95 }));
   return (MT[id] = m);
 }
 /* pose un modèle Blender dans un modèle du jeu (même repère : 1 = une case) */
-function putAsset(m, key, x, y, z, ry, v) {
+function putAsset(m, key, x, y, z, ry, v, s, over) {
   const parts = ASSET.geo[key]; if (!parts) return false;
-  for (const p of parts) m.put(p.g.clone(), assetMat(key, p.mat, v || 0), x, y, z, ry || 0);
+  for (const p of parts) m.put(p.g.clone(), assetMat(key, p.mat, v || 0, over), x, y, z, ry || 0, 0, 0, s);
   return true;
 }
+/* tour en modules Blender : socle (hall), étages empilés, couronnement ; le module fait 1,2 case de côté, on l'étire */
+const TMOD = 1.2;
+function towerSeg(m, fam, x, z, y, nf, w, d, v, rot, base, top) {
+  const s = [w / TMOD, 1, d / TMOD], k = 't' + fam;
+  if (base) { putAsset(m, k + 'base', x, y, z, rot, v, s); y += .46; nf -= 1.5; }
+  for (let i = 0; i < Math.round(nf); i++, y += FH) putAsset(m, k + 'mid', x, y, z, rot, v, s);
+  if (top) putAsset(m, k + 'top', x, y, z, rot, v, s);
+  return y;
+}
+function towerOK() { return ASSET.ok && ASSET.geo.tRmid && ASSET.geo.tOmid; }

@@ -351,6 +351,20 @@ function mRes(m, o) {
   const h = fl * FH;
   const podium = lvl >= 7, pod = podium ? 2 : 0;
   lot(m, 2, 2, 'pave');
+  if (towerOK()) { // tours modélisées dans Blender : socle, étages empilés, retraits, couronnement
+    const fam = lvl >= 10 || tier >= 2 || (v + tier) % 3 === 0 ? 'O' : 'R', Q = Math.PI / 4;
+    if (lvl === 6) {
+      towerSeg(m, 'R', 0, -.1, .02, fl, 1.65, 1.15, v + tier, 0, true, true);
+      B(m, 0, .025, .8, 1.6, .005, .3, patMat('parking')); parked(m, -.5, .8, 0, pick2r(r, COLS.voiture)); parked(m, .4, .8, Math.PI, pick2r(r, COLS.voiture));
+      return;
+    }
+    const segs = { 7: [[1.3, 1, 0]], 8: [[1.4, .7, 0], [1.1, .3, 0]], 9: [[1.35, 1, 0]], 10: [[1.45, .62, 0], [1.2, .25, 0], [.95, .13, 0]], 11: [[1.4, .85, 0], [1.05, .15, Q]], 12: [[1.55, .34, 0], [1.3, .28, Q], [1.05, .22, 0], [.8, .16, Q]] }[lvl];
+    let y = towerSeg(m, fam, 0, 0, .02, 1.5, 1.85, 1.85, v + tier, 0, true, true); // socle commercial
+    const nf = fl - 2;
+    segs.forEach(([w, k, rt], i) => { y = towerSeg(m, fam, 0, 0, y, Math.max(1, Math.round(nf * k)), w, w, v + tier, rt, false, true); y += .06; });
+    if (lvl >= 11) { Cyl(m, 0, y, 0, .015, .08, 2.2, lam('#c9ccd2'), 8); Sph(m, 0, y + 2.22, 0, .05, glowMat('#d33', '#ff3030'), 1, 1, 1, 0); }
+    return;
+  }
   if (podium) { B(m, 0, .02, 0, 1.85, FH * 1.15, 1.85, facMat('vitrine'), roofMat('gravier'), ou); B(m, 0, .02 + FH * 1.15, 0, 1.85, FH * .85, 1.85, facMat(tier >= 2 ? 'bureau' : 'beton'), roofMat(tier >= 2 ? 'vert' : 'gravier'), ou); }
   const y0 = .02 + pod * FH, H = h - pod * FH;
   if (lvl === 6) {
@@ -737,6 +751,14 @@ function mShop(m, o) {
   }
   const big = t === 'meubles' || t === 'quincaillerie';
   const tint = mixHex(col, '#ffffff', .62); // chaque boutique a sa couleur : murs teintés, toit coloré
+  if (t !== 'atelier' && ASSET.ok && putAsset(m, big ? 'storeB' : 'store', 0, .02, -.2, 0, o.v || 0, null, { shopw: tint, shopc: shade(col, .8), clad: mixHex(col, '#e4e2dc', .78) })) { // magasin modélisé dans Blender
+    if (big) sign(m, names[t], col, 0, .535, .495, 1, 0);
+    else { B(m, 0, .262, .44, 1.4, .012, .17, texMat('aw' + col, stripeTex(col, '#ffffff')), null, 0, 0); sign(m, names[t], col, 0, .36, .373, .6, 0); }
+    if (t === 'boulangerie') for (const x of [-.4, .4]) { Cyl(m, x, .02, .66, .08, .08, .01, M.white(), 10); Cyl(m, x, .03, .66, .01, .01, .1, M.dark(), 4); Cyl(m, x, .13, .66, .1, .1, .015, M.white(), 12); }
+    if (!big) { tree3(m, -.82, .8, .8, 'clair'); parked(m, .45, .78, 0, pick2r(r, COLS.voiture)); }
+    else { B(m, 0, .025, .8, 1.9, .005, .36, patMat('parking')); parked(m, -.4, .8, 0, pick2r(r, COLS.voiture)); parked(m, .5, .8, Math.PI, pick2r(r, COLS.voiture)); }
+    return;
+  }
   const wall = facMat(t === 'atelier' ? 'brique2' : t === 'mode' ? 'verre3' : big ? 'metal' : 'enduit', t === 'atelier' || t === 'mode' ? null : big ? mixHex(col, '#c9c6be', .55) : tint);
   const W2 = big ? 1.8 : 1.5, D2 = big ? 1.35 : 1.1, h1 = big ? .55 : FH * 1.1, h2 = big ? 0 : FH;
   B(m, 0, .02, -.2, W2, h1, D2, big ? wall : facMat('vitrine'), big ? roofMat('gravier') : M.conc());
@@ -841,6 +863,7 @@ function mZone(m, o) {
     // immeubles et tours : socle vitré, corps en L / avec attique / tour d'angle, corniches, toit équipé
     lot(m, 1, 1, 'pave');
     if (lvl === 4 && ASSET.ok && putAsset(m, v % 2 ? 'hauss4b' : 'hauss4', 0, .02, -.04, 0, v >> 1)) return; // immeuble en pierre modélisé dans Blender
+    if (lvl === 5 && towerOK()) { const fam = v % 3 ? 'R' : 'O'; towerSeg(m, fam, 0, -.04, .02, 9, .76, .7, v, 0, true, true); return; } // tour modélisée dans Blender
     const tall = lvl === 5, nf = tall ? 9 : 5, z0 = -.04, shape = tall ? 3 : v % 3;
     const fk = tall ? ['pTour2', 'pVerre', 'pTour1', 'pierre'][v % 4] : ['pierre', 'pBrique', 'pBeton', 'pBrique2', 'enduit'][v % 5], ph = fk[0] === 'p' && fk !== 'pierre', vit = fk === 'pVerre';
     const wall = facMat(fk, fk === 'enduit' ? ['#d6c3a2', '#c7b69e', '#d2b597', '#b8c0c2'][(v >> 2) % 4] : null);
@@ -874,6 +897,13 @@ function mZone(m, o) {
     if (lvl <= 2) { // boutique de quartier : façade colorée, devanture, store, toit varié
       const SHW = ['#e8a19a', '#f0cd6e', '#9fc6de', '#a6d1ad', '#e6b088', '#c4a6d4', '#ee9f74', '#d6c483', '#8fbcc4', '#f2b8c6'];
       const up = lvl, wc = SHW[(v * 3 + lvl) % SHW.length], wall = v % 5 === 4 ? facMat('brique2') : facMat('enduit', wc);
+      if (ASSET.ok && putAsset(m, lvl === 1 ? 'shop1' : 'shop2', 0, .02, -.08, 0, v, null, { shopw: mixHex(wc, '#ffffff', .35), shopc: shade(sc, .78) })) { // boutique modélisée dans Blender
+        B(m, 0, .262, .32, .7, .012, .17, texMat('aw' + sc, stripeTex(sc, '#ffffff')), null, 0, 0); // store rayé
+        sign(m, nm, sc, 0, .357, .253, .5, 0);
+        if (nm === 'CAFÉ' || nm === 'PIZZA') for (const x of [-.26, .26]) { Cyl(m, x, .02, .42, .05, .05, .05, M.white(), 10); Cyl(m, x, .02, .42, .006, .006, .2, M.dark(), 4); Cone(m, x, .2, .42, .14, .05, lam(sc), 10); }
+        else { for (const x of [-.3, .3]) { Cyl(m, x, .02, .4, .045, .035, .06, lam('#8a5f3c'), 8); Sph(m, x, .11, .4, .05, lam(nm === 'FLEURS' ? '#e84a7f' : '#4f9a48'), 1, .9, 1, 0); } }
+        return;
+      }
       const w = .72 + (v % 3) * .06, d = .62, z0 = -.08, g1 = FH * 1.05, top = .02 + g1 + up * FH;
       B(m, 0, .02, z0, w, g1, d, facMat('vitrine'), M.conc());
       B(m, 0, .02 + g1 - .075, z0, w + .03, .075, d + .03, lam(shade(sc, .9))); // bandeau de devanture
@@ -890,6 +920,12 @@ function mZone(m, o) {
       return;
     }
     const nf = lvl === 3 ? 3 + (v % 3) : lvl === 4 ? 6 + (v % 3) : 11 + (v % 3), w = lvl === 5 ? .7 : .8 - (v % 2) * .06, d = lvl === 5 ? .66 : .7, z0 = -.04;
+    if (towerOK()) { // immeuble de bureaux modélisé dans Blender : hall, étages, retrait en haut
+      const fam = lvl === 3 && v % 2 ? 'R' : 'O';
+      if (lvl === 3) towerSeg(m, fam, 0, z0, .02, nf, w, d, v, 0, true, true);
+      else { const k = lvl === 5 ? 3 : 2, y = towerSeg(m, fam, 0, z0, .02, nf - k, w, d, v, 0, true, true); towerSeg(m, fam, 0, z0, y + .05, k, w - .14, d - .14, v, 0, false, true); }
+      sign(m, nm, sc, 0, .43, z0 + d / 2 + (fam === 'R' ? 2 * d / 12 + .006 : .012), .32, 0); return;
+    }
     const fk = lvl === 3 ? ['bureau', 'pierre', 'pBrique', 'pBeton'][v % 4] : ['pVerre', 'pBureau', 'pTour3', 'pTour1'][v % 4];
     const fm = lvl === 3 && fk === 'bureau' ? facMat('bureau', ['#9aa0a8', '#b3a796', '#8e9cab', '#a7b09c'][(v >> 2) % 4]) : facMat(fk);
     const trim = lam(lvl === 3 ? (fk === 'pBrique' ? '#a9a196' : '#b5afa5') : ['#3d4550', '#55606b', '#2f353d', '#7d8893'][v % 4]);

@@ -220,3 +220,176 @@ def haussmann(W=8.6, D=7.2, nfl=4, bf=3, bs=2, pedi=True, shops=True, balc=None,
             box('stone', x0 - .29, x0 + .29, yy - .67, yy + .67, zt, zt + .12)
             for q in range(4): cyl('pot', x0, yy - .45 + q * .3, zt + .12, zt + .45 + random.random() * .12, .085, 6, caps=False)
     box('metal', -.6, .6, -.4, .4, ZB + MH + TH, ZB + MH + TH + .45)
+
+# ---------------- tours en modules empilables (le jeu empile socle + N étages + couronnement, et étire en largeur) ----------------
+TL = 12.0   # côté du module (m) ; le jeu l'étire pour chaque tour
+TFH = 3.2   # hauteur d'étage = celle du jeu
+
+def tower_res_mid():
+    """étage courant d'une tour d'habitation : nez de dalle, baies, balcons en saillie avec garde-corps vitré"""
+    L = TL / 2
+    for name, F in facades(-L, L, -L, L):
+        nb = 4; bay = F.L / nb; ops, kinds = [], []
+        for i in range(nb):
+            c = (i + .5) * bay
+            if name in ('front', 'back') and i % 2 == 1: ops.append((c - .8, c + .8, .25, 2.75, False)); kinds.append('door')
+            else: ops.append((c - .8, c + .8, .95, 2.75, False)); kinds.append('win')
+        wall(F, 'wallt', .25, TFH, ops, rev=.16)
+        F.box('conc', -.02, F.L + .02, 0, .25, 0, .06)  # nez de dalle
+        for (a0, a1, b0, b1, _), k in zip(ops, kinds):
+            casement(F, a0, a1, b0, b1, 'frame', transom=False, rev=.16, t=.06)
+            if k == 'door':  # balcon
+                F.box('conc', a0 - .55, a1 + .55, .02, .2, 0, 1.3)
+                F.box('balg', a0 - .55, a1 + .55, .2, 1.2, 1.26, 1.3)
+                for a in (a0 - .55, a1 + .51): F.box('balg', a, a + .04, .2, 1.2, 0, 1.3)
+                F.box('metal', a0 - .57, a1 + .57, 1.2, 1.25, 1.24, 1.32)
+            else: F.box('conc', a0 - .05, a1 + .05, b0 - .08, b0, 0, .08)
+
+def tower_res_base():
+    """socle d'une tour d'habitation : hall vitré, piliers, auvent d'entrée"""
+    L = TL / 2; H0 = 4.6
+    box('base', -L - .05, L + .05, -L - .05, L + .05, 0, .3)
+    for name, F in facades(-L, L, -L, L):
+        nb = 4; bay = F.L / nb
+        ops = [((i + .5) * bay - 1.15, (i + .5) * bay + 1.15, .3, 3.6, False) for i in range(nb)]
+        wall(F, 'conc', .3, H0, ops, rev=.3)
+        for (a0, a1, b0, b1, _) in ops: casement(F, a0, a1, b0, b1, 'shop', transom=True, rev=.3, t=.08)
+        F.box('conc', -.05, F.L + .05, H0 - .35, H0, 0, .12)
+        if name == 'front':
+            F.box('metal', bay * 1.2, bay * 2.8, 3.75, 3.9, 0, 2.2); F.box('shop', bay * 1.3, bay * 2.7, 3.9, 4.3, 1.9, 2.0)
+            for a in (bay * 1.25, bay * 2.75): F.box('metal', a - .06, a + .06, .3, 3.75, 2.0, 2.12)
+
+def tower_top(office=False):
+    """couronnement : toit, acrotère, local technique, climatiseurs, réservoir / antennes"""
+    L = TL / 2
+    flat_roof(-L, L, -L, L, 0, 'roofm', 'conc' if not office else 'mull', ph=.9 if office else .55, pt=.25)
+    box('wallt' if not office else 'mull', -2.2, 1.8, -1.0, 2.4, 0, 3.0)
+    box('roofm', -2.35, 1.95, -1.15, 2.55, 3.0, 3.15)
+    for (x, y) in ((3.2, -3.2), (3.2, -1.6), (-3.6, -3.4)): ac_unit(x, y, 0)
+    if office:
+        for k in range(2): cyl('metal', 3.5 + k * .9, 3.3, 0, 6 + k * 2, .06, 6, caps=False)
+    else:
+        cyl('metal', 3.4, 3.2, 0, 2.4, .9, 12); cyl('roofm', 3.4, 3.2, 2.4, 2.7, .95, 12, r2=.2)
+        for (dx, dy) in ((.6, .6), (-.6, .6), (.6, -.6), (-.6, -.6)): box('metal', 3.4 + dx - .04, 3.4 + dx + .04, 3.2 + dy - .04, 3.2 + dy + .04, 0, .3)
+
+def office_mid():
+    """étage de bureaux : mur-rideau (vitrage pleine largeur), allège sombre, meneaux verticaux en saillie"""
+    L = TL / 2; n = 8
+    for name, F in facades(-L, L, -L, L):
+        F.quad('spand', 0, F.L, 0, .85, -.08)
+        for i in range(n):
+            a0, a1 = i * F.L / n, (i + 1) * F.L / n
+            glass(F, a0, a1, .85, TFH, -.12)
+        quad('spand', F.P(0, .85, -.08), F.P(0, .85, -.12), F.P(F.L, .85, -.12), F.P(F.L, .85, -.08))
+        for i in range(n + 1):
+            a = i * F.L / n; w = .09 if 0 < i < n else .2
+            a0, a1 = max(0, a - w), min(F.L, a + w)
+            F.quad('mull', a0, a1, 0, TFH, .1)
+            if a0 > 0: quad('mull', F.P(a0, 0, -.12), F.P(a0, 0, .1), F.P(a0, TFH, .1), F.P(a0, TFH, -.12))
+            if a1 < F.L: quad('mull', F.P(a1, 0, .1), F.P(a1, 0, -.12), F.P(a1, TFH, -.12), F.P(a1, TFH, .1))
+        F.quad('mull', 0, F.L, -.0, .1, .1)
+
+def office_base():
+    """hall de bureaux double hauteur : grands vitrages, piliers, marquise"""
+    L = TL / 2; H0 = 4.6
+    box('base', -L - .05, L + .05, -L - .05, L + .05, 0, .3)
+    for name, F in facades(-L, L, -L, L):
+        n = 4
+        for i in range(n):
+            a0, a1 = i * F.L / n + .25, (i + 1) * F.L / n - .25
+            glass(F, a0, a1, .3, H0 - .5, -.6)
+            for k in range(1, 3): F.quad('mull', a0 + (a1 - a0) * k / 3 - .04, a0 + (a1 - a0) * k / 3 + .04, .3, H0 - .5, -.58)
+            F.quad('mull', a0, a1, 2.9, 2.98, -.58)
+        for i in range(n + 1):
+            a = i * F.L / n; F.box('conc', max(0, a - .25), min(F.L, a + .25), .3, H0, -.6 if 0 < i < n else -.6, .05)
+        F.box('spand', 0, F.L, H0 - .5, H0, -.6, .05)
+        quad('spand', F.P(0, H0 - .5, -.6), F.P(F.L, H0 - .5, -.6), F.P(F.L, H0 - .5, .05), F.P(0, H0 - .5, .05))
+        if name == 'front':
+            F.box('metal', F.L * .3, F.L * .7, 3.6, 3.75, 0, 2.6)
+    box('conc', -L + .5, L - .5, -L + .5, L - .5, .3, H0 - .5, cull=((0, 0, 1), (0, 0, -1)))
+
+# ---------------- commerces ----------------
+def shopfront(F, a0, a1, z0=0.0, GH=3.7, door=True):
+    """devanture : piliers et bandeau d'enseigne de la couleur de la boutique, vitrine sur soubassement, porte"""
+    F.box('shopc', a0, a0 + .35, z0, GH - .6, 0, .12); F.box('shopc', a1 - .35, a1, z0, GH - .6, 0, .12)
+    F.box('shopc', a0 - .05, a1 + .05, GH - .65, GH, 0, .2)   # bandeau (l'enseigne du jeu se pose dessus)
+    F.box('shopc', a0 + .35, a1 - .35, z0, z0 + .55, -.12, 0)  # soubassement
+    w = a1 - a0 - .7; m = (a0 + a1) / 2
+    if door:
+        F.box('door', m - .5, m + .5, z0, z0 + 2.4, -.2, -.14, back=True)
+        F.quad('shopc', m - .55, m + .55, z0 + 2.4, z0 + 2.5, -.12)
+        for (x0, x1) in ((a0 + .35, m - .55), (m + .55, a1 - .35)):
+            F.quad('shopc', x0, x1, z0 + .55, z0 + .62, -.12); glass(F, x0 + .03, x1 - .03, z0 + .62, GH - .7, -.16)
+            F.quad('shopc', (x0 + x1) / 2 - .03, (x0 + x1) / 2 + .03, z0 + .62, GH - .7, -.12)
+        F.quad('shopc', m - .55, m + .55, z0 + 2.5, GH - .65, -.12)
+    else:
+        glass(F, a0 + .38, a1 - .38, z0 + .62, GH - .7, -.16)
+    F.quad('wall', a0 + .35, a1 - .35, GH - .7, GH - .65, -.14)
+
+def shop(W=7.6, D=6.2, up=1, roof='gable'):
+    """boutique de quartier : rez-de-chaussée commerçant, logement au-dessus, toit à deux pans ou terrasse"""
+    GH = 3.7; H = GH + up * FHH; x0, x1, y0, y1 = -W / 2, W / 2, -D / 2, D / 2
+    for name, F in facades(x0, x1, y0, y1):
+        if name == 'front':
+            wall(F, 'shopw', GH, H, [((i + .5) * F.L / 3 - .55, (i + .5) * F.L / 3 + .55, GH + f * FHH + .8, GH + f * FHH + 2.25, False) for f in range(up) for i in range(3)])
+            shopfront(F, 0, F.L, 0, GH)
+            for f in range(up):
+                for i in range(3):
+                    c = (i + .5) * F.L / 3; a0, a1, b0, b1 = c - .55, c + .55, GH + f * FHH + .8, GH + f * FHH + 2.25
+                    casement(F, a0, a1, b0, b1, 'frame'); surround(F, a0, a1, b0, b1, 'trim', w=.12, p=.04); shutters(F, a0, a1, b0, b1)
+        else:
+            n = 2 if F.L > 6 else 1
+            ops = [((i + .5) * F.L / n - .5, (i + .5) * F.L / n + .5, GH + f * FHH + .8, GH + f * FHH + 2.2, False) for f in range(up) for i in range(n)]
+            ops += [((i + .5) * F.L / n - .5, (i + .5) * F.L / n + .5, 1.0, 2.6, False) for i in range(n)] if name == 'back' else []
+            wall(F, 'shopw', 0, H, ops)
+            for (a0, a1, b0, b1, _) in ops: casement(F, a0, a1, b0, b1, 'frame', transom=False); F.box('trim', a0 - .06, a1 + .06, b0 - .08, b0, 0, .1)
+        band(F, GH, GH + .14, .06, 'trim')
+    box('base', x0 - .03, x1 + .03, y0 - .03, y1 + .03, 0, .12, cull=((0, -1, 0),))
+    if roof == 'gable':
+        box('trim', x0 - .1, x1 + .1, y0 - .1, y1 + .1, H, H + .18)
+        h = D / 2 * math.tan(math.radians(36)); gable_roof(x0, x1, y0, y1, H + .18, h, .25, .12, 'roof', 'fascia', gable_wall='shopw')
+        chimney(x1 - 1.0, .6, H, H + h + .6, .5, .7, 'chim', 'trim', 2)
+    else:
+        box('trim', x0 - .12, x1 + .12, y0 - .12, y1 + .12, H, H + .2)
+        flat_roof(x0, x1, y0, y1, H + .2, 'roofm', 'trim', ph=.6, pt=.22)
+        ac_unit(1.6, 1.2, H + .2); ac_unit(-1.8, 1.6, H + .2)
+        box('shopw', -1.0, .4, .4, 2.2, H + .2, H + 2.4); box('roofm', -1.1, .5, .3, 2.3, H + 2.4, H + 2.5)
+
+def store(W=15.0, D=11.0, big=False):
+    """grand magasin 2x2 : longue devanture ou boîte commerciale bardée avec entrée vitrée"""
+    x0, x1, y0, y1 = -W / 2, W / 2, -D / 2, D / 2
+    if big:
+        H = 5.6
+        for name, F in facades(x0, x1, y0, y1):
+            F.quad('clad', 0, F.L, .3, H)
+            for k in range(1, int(F.L / 1.2)): F.quad('mull', k * F.L / int(F.L / 1.2) - .02, k * F.L / int(F.L / 1.2) + .02, .3, H, .02)
+            F.box('shopc', -.05, F.L + .05, H - .9, H, 0, .15)
+            if name == 'front':
+                a0, a1 = F.L * .3, F.L * .7
+                F.box('base', a0 - .1, a1 + .1, .3, 4.0, 0, .05)
+                glass(F, a0, a1, .3, 3.9, .06)
+                for k in range(1, 6): F.quad('mull', a0 + (a1 - a0) * k / 6 - .03, a0 + (a1 - a0) * k / 6 + .03, .3, 3.9, .08)
+                F.quad('mull', a0, a1, 2.6, 2.66, .08)
+                F.box('shopc', a0 - .3, a1 + .3, 3.95, 4.25, 0, 1.6)
+        box('base', x0 - .05, x1 + .05, y0 - .05, y1 + .05, 0, .3)
+        flat_roof(x0, x1, y0, y1, H, 'roofm', 'shopc', ph=.5, pt=.2)
+        for (x, y) in ((-4, 2), (-1, 3), (3, 2.5), (5, -2)): ac_unit(x, y, H)
+        return
+    GH = 3.7; H = GH + FHH
+    for name, F in facades(x0, x1, y0, y1):
+        if name == 'front':
+            n = 4; bw = F.L / n
+            wall(F, 'shopw', GH, H, [((i + .5) * bw - .7, (i + .5) * bw + .7, GH + .8, GH + 2.3, False) for i in range(n)])
+            for i in range(n): shopfront(F, i * bw + .05, (i + 1) * bw - .05, 0, GH, door=(i in (1, 2)))
+            for i in range(n):
+                c = (i + .5) * bw; casement(F, c - .7, c + .7, GH + .8, GH + 2.3, 'frame'); surround(F, c - .7, c + .7, GH + .8, GH + 2.3, 'trim', w=.12, p=.04)
+        else:
+            n = max(1, int(F.L / 3.6))
+            ops = [((i + .5) * F.L / n - .55, (i + .5) * F.L / n + .55, GH + .8, GH + 2.2, False) for i in range(n)]
+            wall(F, 'shopw', 0, H, ops)
+            for (a0, a1, b0, b1, _) in ops: casement(F, a0, a1, b0, b1, 'frame', transom=False)
+        band(F, GH, GH + .14, .06, 'trim')
+    box('base', x0 - .03, x1 + .03, y0 - .03, y1 + .03, 0, .12, cull=((0, -1, 0),))
+    box('trim', x0 - .12, x1 + .12, y0 - .12, y1 + .12, H, H + .2)
+    flat_roof(x0, x1, y0, y1, H + .2, 'roofm', 'trim', ph=.6, pt=.22)
+    for (x, y) in ((-4, 2), (2, 3), (5, -1.5)): ac_unit(x, y, H + .2)

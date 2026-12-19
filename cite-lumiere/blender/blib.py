@@ -235,7 +235,9 @@ def flat_roof(x0, x1, y0, y1, z, mat, cap, ph=.45, pt=.2):
     poly(mat, [(x0 + pt, y0 + pt, z), (x1 - pt, y0 + pt, z), (x1 - pt, y1 - pt, z), (x0 + pt, y1 - pt, z)])
     for (a, b, c, d) in ((x0, x1, y0, y0 + pt), (x0, x1, y1 - pt, y1), (x0, x0 + pt, y0 + pt, y1 - pt), (x1 - pt, x1, y0 + pt, y1 - pt)):
         box(cap, a, b, c, d, z - .02, z + ph)
-    box(cap, x0 - .04, x1 + .04, y0 - .04, y1 + .04, z + ph, z + ph + .06)
+    e = .05  # couvertine : un anneau un peu plus large que le muret (pas une plaque sur tout le toit)
+    for (a, b, c, d) in ((x0 - e, x1 + e, y0 - e, y0 + pt + e), (x0 - e, x1 + e, y1 - pt - e, y1 + e), (x0 - e, x0 + pt + e, y0 + pt + e, y1 - pt - e), (x1 - pt - e, x1 + e, y0 + pt + e, y1 - pt - e)):
+        box(cap, a, b, c, d, z + ph, z + ph + .06)
 
 def chimney(x, y, z0, z1, w, d, mat, cap, pots=2, potmat='pot'):
     box(mat, x - w / 2, x + w / 2, y - d / 2, y + d / 2, z0, z1)
