@@ -32,7 +32,7 @@ ASSET.ready = (async () => {
     for (const k in TILE_SRC) { const T = TILE_SRC[k]; T.ci = await loadImg(T.c); T.ni = await loadImg(T.n); }
     for (const k in ASSET_SRC) {
       const S = ASSET_SRC[k], buf = await inflateRaw(b64u8(S.bin));
-      ASSET.geo[k] = S.meta.map(p => ({ mat: p.mat, tile: p.tile, g: assetPart(buf, p) }));
+      ASSET.geo[k] = (S.meta.parts || S.meta).map(p => ({ mat: p.mat, tile: p.tile, g: assetPart(buf, p) }));
       ASSET.ao[k] = await loadImg(S.ao);
     }
     ASSET.ok = true;
@@ -69,13 +69,40 @@ function railTex() { // garde-corps en fonte : barreaux, cercles et volutes
   g.lineWidth = 2.5; for (const x of [16, 48, 80, 112]) { g.beginPath(); g.moveTo(x, 9); g.lineTo(x, 100); g.stroke(); }
   const t = ctex(c, true); return (TX.rail2 = t);
 }
+/* « habillage » : chaque modèle donne des rôles (mur, toit, volets…) ; la variante choisit la vraie matière et la couleur */
+const HOUSE_WALL = ['#f1e4cb', '#e9d2ab', '#f4f0e8', '#e6c7a2', '#dcd6ca', '#efdcc0', '#e9d0c2', '#e2e2d6'];
+const ROOF_AGE = ['#ffffff', '#e9e0da', '#f2e6dc', '#ddd6d2'];
+const SHUT_COL = ['#617d6c', '#41617c', '#7f322c', '#ebe8e1', '#30493a', '#8b9ba1', '#6b4b33', '#4f6f90'];
+const DOOR_COL = ['#4a2d1c', '#2e4a5f', '#6b2a24', '#33473a', '#1f2328', '#7a5a3c'];
+function skin(mat, v) {
+  switch (mat) {
+    case 'wall': return v % 5 === 3 ? { t: 'brick' } : { t: 'plaster', c: HOUSE_WALL[v % 8] };
+    case 'wall2': return { t: 'brick' };
+    case 'render': return { t: 'plaster', c: HOUSE_WALL[v % 8] };
+    case 'roof': return v % 3 === 0 ? { t: 'ardoise' } : { t: 'tuile', c: ROOF_AGE[v % 4] };
+    case 'roof2': return v % 3 === 0 ? { t: 'tuile', c: ROOF_AGE[(v + 1) % 4] } : { t: 'ardoise' };
+    case 'trim': return { t: 'stone', c: '#f6f2ea' };
+    case 'base': return { t: 'rustic', c: '#bcb2a1' };
+    case 'chim': return v % 2 ? { t: 'brick' } : { t: 'plaster', c: HOUSE_WALL[(v + 3) % 8] };
+    case 'shut': return { c: SHUT_COL[v % 8] };
+    case 'door': return { c: DOOR_COL[v % 6] };
+    case 'fascia': case 'post': return { c: '#f1ede5' };
+    case 'gutter': return { c: '#8d9296', m: .35 };
+    case 'garage': return { c: '#ebe8e1' };
+    case 'shop': return { c: SHOP_COL[v % 4] };
+  }
+  if (TILE_SRC[mat]) return { t: mat };
+  if (mat.startsWith('c_')) return { c: '#' + mat.slice(2) };
+  return { c: ASSET_COL[mat] || '#999' };
+}
+const TILE_LOOK = { zinc: [.5, .18, .9], ardoise: [.72, .04, .45], tuile: [.85, 0, .5], plaster: [.92, 0, .6], brick: [.9, 0, .6] };
 function assetMat(key, mat, v) {
-  const id = 'A' + key + mat + (mat === 'shop' ? v % 4 : ''); if (MT[id]) return MT[id];
+  const S = mat === 'glass' || mat === 'rail' ? null : skin(mat, v), id = 'A' + key + mat + (S ? (S.t || '') + (S.c || '') : ''); if (MT[id]) return MT[id];
   let m;
   if (mat === 'glass') { m = new LMat({ color: '#33404c', roughness: .05, metalness: .2, envMapIntensity: 2.2, emissive: 0xffffff, emissiveMap: glassPal(), emissiveIntensity: 0 }); m.userData.glass = 1; NIGHT_MATS.push(m); }
   else if (mat === 'rail') m = new LMat({ color: '#1e2124', map: railTex(), alphaTest: .5, side: THREE.DoubleSide, roughness: .45, metalness: .5 });
-  else if (TILE_SRC[mat]) m = aoAll(new LMat({ map: tileTex(mat), normalMap: tileTex(mat, 1), normalScale: new THREE.Vector2(.8, .8), roughness: mat === 'zinc' ? .5 : .88, metalness: mat === 'zinc' ? .18 : 0, aoMap: aoTex(key), aoMapIntensity: .9, envMapIntensity: mat === 'zinc' ? .9 : .8 }));
-  else m = aoAll(new LMat({ color: mat === 'shop' ? SHOP_COL[v % 4] : ASSET_COL[mat] || '#999', roughness: mat === 'frame' ? .45 : .6, aoMap: aoTex(key), aoMapIntensity: .95 }));
+  else if (S.t) { const L = TILE_LOOK[S.t] || [.88, 0, .8]; m = aoAll(new LMat({ color: S.c || '#fff', map: tileTex(S.t), normalMap: tileTex(S.t, 1), normalScale: new THREE.Vector2(.8, .8), roughness: L[0], metalness: L[1], aoMap: aoTex(key), aoMapIntensity: .9, envMapIntensity: L[2] })); }
+  else m = aoAll(new LMat({ color: S.c, roughness: mat === 'frame' ? .45 : .6, metalness: S.m || 0, aoMap: aoTex(key), aoMapIntensity: .95 }));
   return (MT[id] = m);
 }
 /* pose un modèle Blender dans un modèle du jeu (même repère : 1 = une case) */

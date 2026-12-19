@@ -1,0 +1,26 @@
+# Cité Lumière : fabrique les modèles listés (chacun dans OUT/nom/). usage : python build_models.py OUT nom1 nom2…  (ou « all »)
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blib
+from blib import reset, finish
+import recipes as R
+
+MODELS = {
+    # maisons des zones vertes (case 1x1) et maison du joueur (2x2)
+    'house1': lambda: R.house(6.0, 5.0, 1, 'gable', porch=True),
+    'house1h': lambda: R.house(6.0, 5.0, 1, 'hip', porch=True),
+    'house2': lambda: R.house(5.8, 5.0, 2, 'gable', garage=True, porch=True),
+    'house2h': lambda: R.house(5.8, 5.0, 2, 'hip', garage=True, porch=True),
+    'villa1': lambda: R.house(9.5, 7.5, 1, 'gable', porch=True, dormer=True),
+    'villa2': lambda: R.house(10.0, 8.0, 2, 'gable', garage=True, porch=True, dormer=True),
+    'row2': lambda: R.townrow(2, 4.0, 6.2, 3),
+    'row3': lambda: R.townrow(3, 5.6, 9.0, 3),
+}
+
+if __name__ == '__main__':
+    out = sys.argv[1]; names = sys.argv[2:]
+    if names == ['all']: names = list(MODELS)
+    for k in names:
+        reset(hash(k) % 1000)
+        MODELS[k]()
+        finish(os.path.join(out, k))

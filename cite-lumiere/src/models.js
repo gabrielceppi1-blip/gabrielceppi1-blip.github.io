@@ -272,6 +272,20 @@ function mRes(m, o) {
   const pal = (a) => a[(v + tier) % a.length];
   if (lvl <= 2) {
     lot(m, 2, 2, 'lawn');
+    if (ASSET.ok && putAsset(m, lvl === 1 ? 'villa1' : 'villa2', lvl === 1 ? -.2 : -.15, .02, -.2, 0, v + tier)) { // maison modélisée dans Blender
+      if (lvl === 1) {
+        B(m, -.2, .026, .65, .14, .004, .7, patMat('pave'));
+        B(m, .55, .03, .25, .3, .01, 1.4, patMat('pave')); parked(m, .55, .45, Math.PI / 2, pick2r(r, COLS.voiture));
+        hedge(m, -.1, -.93, 1.75, .06); hedge(m, -.93, 0, .06, 1.8);
+        tree3(m, -.65, .65, 1.1, r() < .5 ? 'clair' : ''); if (r() < .6) tree3(m, .2, -.78, .9); flowers(m, -.55, .34, .3, .12, r);
+      } else {
+        B(m, .5, .03, .57, .28, .01, .86, patMat('pave')); parked(m, .5, .62, Math.PI / 2, pick2r(r, COLS.voiture));
+        if (tier >= 2) { B(m, -.35, .0, .68, .55, .035, .32, lam('#e9e5dc')); B(m, -.35, .01, .68, .48, .03, .25, phong('#3fb2e0', { shininess: 120 })); }
+        else flowers(m, -.45, .5, .5, .14, r);
+        hedge(m, 0, -.93, 1.8, .06); tree3(m, -.78, .72, 1.2); tree3(m, .2, -.78, 1, 'clair');
+      }
+      return;
+    }
     const col = pal(COLS.maison), wall = facMat('maison', col), roof = roofMat(r() < .6 ? 'tuiles' : 'ardoise');
     const trim = lam(v % 4 === 1 ? '#3d4a3f' : '#efece4');
     if (lvl === 1) {
@@ -299,6 +313,7 @@ function mRes(m, o) {
   }
   if (lvl === 3) { // maisons de ville mitoyennes
     lot(m, 2, 2, 'lawn'); B(m, 0, .025, .55, 1.9, .005, .5, patMat('pave'));
+    if (ASSET.ok && putAsset(m, 'row3', 0, .02, -.15, 0, v + tier)) { for (let i = 0; i < 3; i++) flowers(m, -.58 + i * .58 + .17, .45, .16, .07, r); tree3(m, .82, .78, 1); tree3(m, -.86, .8, .9, 'clair'); return; }
     for (let i = 0; i < 3; i++) {
       const x = -.58 + i * .58, col = COLS.maison[(v + i * 3) % COLS.maison.length], wall = facMat(i === 1 ? 'brique2' : 'enduit', i === 1 ? null : col);
       B(m, x, .02, -.15, .56, 3 * FH, .9, wall, M.conc(), ou + i * .25);
@@ -774,6 +789,15 @@ function mZone(m, o) {
   if (t === 'zr') {
     if (lvl <= 2) {
       lot(m, 1, 1, 'lawn');
+      if (ASSET.ok && putAsset(m, lvl === 1 ? (v % 2 ? 'house1' : 'house1h') : (v % 2 ? 'house2' : 'house2h'), lvl === 1 ? -.1 : -.14, .02, lvl === 1 ? -.08 : -.1, 0, v)) { // maison modélisée dans Blender
+        const zf = (lvl === 1 ? -.08 : -.1) + .25 + .13, gx = .29, gz = lvl === 1 ? .2 : .09;
+        B(m, lvl === 1 ? -.1 : -.14, .026, (zf + .5) / 2, .1, .004, .5 - zf, patMat('pave')); // allée jusqu'au trottoir
+        if (lvl === 1) B(m, .33, .027, .16, .18, .004, .64, patMat('pave')); else B(m, gx, .027, (gz + .5) / 2, .24, .004, .5 - gz, patMat('pave'));
+        if (r() < .7) parked(m, lvl === 1 ? .33 : gx, lvl === 1 ? .28 : .32, Math.PI / 2, pick2r(r, COLS.voiture));
+        hedge(m, -.06, -.45, .84, .04); tree3(m, -.38, .36, .5 + r() * .2, r() < .5 ? 'clair' : '');
+        if (r() < .5) flowers(m, .06, .4, .12, .07, r);
+        return;
+      }
       const col = COLS.maison[v % COLS.maison.length], wall = facMat('maison', col), roof = roofMat(v % 3 === 0 ? 'ardoise' : 'tuiles'), h = lvl * FH;
       const w = lvl === 1 ? .52 : .56, d = lvl === 1 ? .44 : .48;
       const trim = lam(v % 4 === 1 ? '#3d4a3f' : '#efece4'), zf = -.08 + d / 2;
@@ -796,6 +820,7 @@ function mZone(m, o) {
     }
     if (lvl === 3) { // petit immeuble ou maisons de ville
       lot(m, 1, 1, 'lawn'); B(m, 0, .026, .34, .9, .004, .24, patMat('pave'));
+      if (v % 2 && ASSET.ok && putAsset(m, 'row2', 0, .02, -.08, 0, v)) { tree3(m, -.4, .4, .45, 'clair'); return; }
       if (v % 2) {
         for (let i = 0; i < 2; i++) {
           const x = -.2 + i * .4, col = COLS.maison[(v + i * 3) % COLS.maison.length], wall = facMat(i ? 'brique2' : 'enduit', i ? null : col);

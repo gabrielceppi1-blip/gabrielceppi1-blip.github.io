@@ -38,13 +38,14 @@ def mix(nt, a, b, fac, mode):
     mx = N(nt, 'ShaderNodeMix', data_type='RGBA', blend_type=mode); mx.inputs[0].default_value = fac
     nt.links.new(a, mx.inputs[6]); nt.links.new(b, mx.inputs[7]); return mx.outputs[2]
 
-def masonry(name, col, tw, th, bw, rh, mort, bump, grime=.35, mortcol=.8, var=.94):
+def masonry(name, col, tw, th, bw, rh, mort, bump, grime=.35, mortcol=.8, var=.94, mortrgb=None, offset=.5, rows=None):
     m, nt, bs, tc = base(name)
     sp = N(nt, 'ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs[0])
     cb = N(nt, 'ShaderNodeCombineXYZ'); nt.links.new(sp.outputs[0], cb.inputs[0]); nt.links.new(sp.outputs[2], cb.inputs[1])
-    br = N(nt, 'ShaderNodeTexBrick', offset=.5, offset_frequency=2, squash=1.0, squash_frequency=2)
+    br = N(nt, 'ShaderNodeTexBrick', offset=offset, offset_frequency=2, squash=1.0, squash_frequency=2)
     c = lin(col)
-    br.inputs['Color1'].default_value = (*c, 1); br.inputs['Color2'].default_value = (*(x * var for x in c), 1); br.inputs['Mortar'].default_value = (*(x * mortcol for x in c), 1)
+    br.inputs['Color1'].default_value = (*c, 1); br.inputs['Color2'].default_value = (*(x * var for x in c), 1)
+    br.inputs['Mortar'].default_value = (*(lin(mortrgb) if mortrgb else (x * mortcol for x in c)), 1)
     br.inputs['Scale'].default_value = 1; br.inputs['Mortar Size'].default_value = mort; br.inputs['Mortar Smooth'].default_value = .25
     br.inputs['Brick Width'].default_value = bw; br.inputs['Row Height'].default_value = rh; br.inputs['Bias'].default_value = 0
     nt.links.new(cb.outputs[0], br.inputs['Vector'])
@@ -54,6 +55,52 @@ def masonry(name, col, tw, th, bw, rh, mort, bump, grime=.35, mortcol=.8, var=.9
     nt.links.new(c2, bs.inputs['Base Color'])
     bp = N(nt, 'ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = .02
     h = N(nt, 'ShaderNodeMath', operation='ADD'); nt.links.new(br.outputs['Fac'], h.inputs[0]); nt.links.new(n2.outputs['Fac'], h.inputs[1])
+    if rows:  # recouvrement des rangs (ardoises, tuiles) : rampe qui monte dans chaque rang
+        wv = N(nt, 'ShaderNodeTexWave', wave_type='BANDS', bands_direction='Z', wave_profile='SAW')
+        wv.inputs['Scale'].default_value = (2 * math.pi / 20) / rows; wv.inputs['Distortion'].default_value = 0
+        nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+        h2 = N(nt, 'ShaderNodeMath', operation='MULTIPLY_ADD'); nt.links.new(wv.outputs['Fac'], h2.inputs[0]); h2.inputs[1].default_value = -1.4; nt.links.new(h.outputs[0], h2.inputs[2]); h = h2
+        dk = N(nt, 'ShaderNodeMapRange'); dk.inputs['From Min'].default_value = .8; dk.inputs['From Max'].default_value = 1; dk.inputs['To Min'].default_value = 1; dk.inputs['To Max'].default_value = .5
+        nt.links.new(wv.outputs['Fac'], dk.inputs['Value'])
+        c3 = mix(nt, c2, dk.outputs[0], 1, 'MULTIPLY'); nt.links.new(c3, bs.inputs['Base Color'])
+    nt.links.new(h.outputs[0] if hasattr(h, 'outputs') else h, bp.inputs['Height']); nt.links.new(bp.outputs[0], bs.inputs['Normal'])
+    return m
+
+def plaster(name, col, tw, th):
+    """enduit presque blanc (teinté dans le jeu) : taches douces, grain fin, coulures légères"""
+    m, nt, bs, tc = base(name)
+    n1 = torus_noise(nt, tc, tw, th, 1.1, 6); n2 = torus_noise(nt, tc, tw, th, 22, 4, .7)
+    mx = N(nt, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mx.inputs[0].default_value = .22; mx.inputs[6].default_value = (*lin(col), 1)
+    nt.links.new(n1.outputs['Fac'], mx.inputs[7])
+    c2 = mix(nt, mx.outputs[2], n2.outputs['Fac'], .1, 'OVERLAY'); nt.links.new(c2, bs.inputs['Base Color'])
+    bp = N(nt, 'ShaderNodeBump'); bp.inputs['Strength'].default_value = .35; bp.inputs['Distance'].default_value = .01
+    nt.links.new(n2.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs[0], bs.inputs['Normal'])
+    return m
+
+def canal(name, col, tw, th, cw, rh):
+    """tuiles canal : ondulation en colonnes, rangs qui se recouvrent, chaque tuile un peu différente"""
+    m, nt, bs, tc = base(name)
+    sp = N(nt, 'ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs[0])
+    cb = N(nt, 'ShaderNodeCombineXYZ'); nt.links.new(sp.outputs[0], cb.inputs[0]); nt.links.new(sp.outputs[2], cb.inputs[1])
+    br = N(nt, 'ShaderNodeTexBrick', offset=0, offset_frequency=2, squash=1.0, squash_frequency=2)
+    c = lin(col)
+    br.inputs['Color1'].default_value = (*c, 1); br.inputs['Color2'].default_value = (*(x * .78 for x in c), 1); br.inputs['Mortar'].default_value = (*(x * .5 for x in c), 1)
+    br.inputs['Scale'].default_value = 1; br.inputs['Mortar Size'].default_value = .002; br.inputs['Bias'].default_value = 0
+    br.inputs['Brick Width'].default_value = cw; br.inputs['Row Height'].default_value = rh
+    nt.links.new(cb.outputs[0], br.inputs['Vector'])
+    wx = N(nt, 'ShaderNodeTexWave', wave_type='BANDS', bands_direction='X', wave_profile='SIN'); wx.inputs['Scale'].default_value = (2 * math.pi / 20) / cw; wx.inputs['Distortion'].default_value = 0
+    wz = N(nt, 'ShaderNodeTexWave', wave_type='BANDS', bands_direction='Z', wave_profile='SAW'); wz.inputs['Scale'].default_value = (2 * math.pi / 20) / rh; wz.inputs['Distortion'].default_value = 0
+    for w_ in (wx, wz): nt.links.new(tc.outputs['Object'], w_.inputs['Vector'])
+    n1 = torus_noise(nt, tc, tw, th, 1.0, 6); n2 = torus_noise(nt, tc, tw, th, 14, 4)
+    c1 = mix(nt, br.outputs['Color'], n1.outputs['Fac'], .55, 'MULTIPLY')
+    sh = N(nt, 'ShaderNodeMapRange'); sh.inputs['From Min'].default_value = 0; sh.inputs['From Max'].default_value = 1; sh.inputs['To Min'].default_value = .62; sh.inputs['To Max'].default_value = 1.08
+    nt.links.new(wx.outputs['Fac'], sh.inputs['Value'])
+    c2 = mix(nt, c1, sh.outputs[0], 1, 'MULTIPLY')
+    dk = N(nt, 'ShaderNodeMapRange'); dk.inputs['From Min'].default_value = .78; dk.inputs['From Max'].default_value = 1; dk.inputs['To Min'].default_value = 1; dk.inputs['To Max'].default_value = .42
+    nt.links.new(wz.outputs['Fac'], dk.inputs['Value'])
+    c3 = mix(nt, c2, dk.outputs[0], 1, 'MULTIPLY'); c4 = mix(nt, c3, n2.outputs['Fac'], .12, 'OVERLAY'); nt.links.new(c4, bs.inputs['Base Color'])
+    h = N(nt, 'ShaderNodeMath', operation='SUBTRACT'); nt.links.new(wx.outputs['Fac'], h.inputs[0]); nt.links.new(wz.outputs['Fac'], h.inputs[1])
+    bp = N(nt, 'ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = .05
     nt.links.new(h.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs[0], bs.inputs['Normal'])
     return m
 
@@ -81,9 +128,15 @@ TILES = {
     'rustic': (lambda: masonry('rustic', '#d5c7ac', 2.7, 2.0, 1.35, .5, .03, 1.0, mortcol=.62), 2.7, 2.0),
     'chim': (lambda: masonry('chim', '#cfbba0', 1.8, 1.6, .9, .4, .01, .4, grime=.45), 1.8, 1.6),
     'zinc': (lambda: zinc('zinc', '#7b8188', 2.2, 2.0, .55), 2.2, 2.0),
+    'plaster': (lambda: plaster('plaster', '#f2efe9', 3.0, 3.0), 3.0, 3.0),
+    'brick': (lambda: masonry('brick', '#9c4f35', 2.3, 1.5, .23, .075, .012, .6, grime=.3, var=.72, mortrgb='#b9ab98'), 2.3, 1.5),
+    'tuile': (lambda: canal('tuile', '#a65c42', 2.1, 2.04, .21, .34), 2.1, 2.04),
+    'ardoise': (lambda: masonry('ardoise', '#4a525c', 2.4, 1.8, .3, .2, .004, .5, grime=.25, var=.86, mortrgb='#2c3036', rows=.2), 2.4, 1.8),
 }
+ONLY = sys.argv[2:]
 w = bpy.data.worlds.new('W'); sc.world = w
 for name, (mk, tw, th) in TILES.items():
+    if ONLY and name not in ONLY: continue
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     bpy.ops.mesh.primitive_plane_add(size=1); p = bpy.context.object
     p.rotation_euler = (math.pi / 2, 0, 0); p.scale = (tw, th, 1); p.location = (tw / 2, 0, th / 2)
