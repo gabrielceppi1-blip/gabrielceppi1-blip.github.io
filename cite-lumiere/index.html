@@ -1254,11 +1254,11 @@ const FAC = {
 };
 function glassFill(g, x, y, w, h, kind, r) {
   const gr = g.createLinearGradient(x, y, x + w * .3, y + h);
-  const C = { sky: ['#b4c6d4', '#62788c', '#2e3d4c'], dark: ['#56687a', '#2a3846', '#18212b'], teal: ['#a9d2cd', '#4f8c88', '#24504e'], silver: ['#dde7ef', '#98aebf', '#5f7487'] }[kind] || ['#b4c6d4', '#62788c', '#2e3d4c'];
+  const C = { sky: ['#7d8d99', '#46525d', '#232b33'], dark: ['#4a5560', '#262f38', '#151b21'], teal: ['#6f8f8b', '#3a5f5c', '#1d3534'], silver: ['#a6b0b8', '#6d7b86', '#414c56'] }[kind] || ['#7d8d99', '#46525d', '#232b33'];
   gr.addColorStop(0, C[0]); gr.addColorStop(.45, C[1]); gr.addColorStop(1, C[2]);
   g.fillStyle = gr; g.fillRect(x, y, w, h);
   if (r() < .35) { g.fillStyle = 'rgba(240,225,200,.55)'; g.fillRect(x, y, w, h * (.25 + r() * .3)); } // rideaux
-  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(x + w * .15, y + h); g.lineTo(x + w * .55, y); g.lineTo(x + w * .75, y); g.lineTo(x + w * .35, y + h); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.moveTo(x + w * .15, y + h); g.lineTo(x + w * .55, y); g.lineTo(x + w * .75, y); g.lineTo(x + w * .35, y + h); g.fill(); // le vrai reflet vient du ciel
 }
 function facadeTex(key, col) {
   const id = 'f' + key + (col || '');
@@ -1289,7 +1289,7 @@ function facadeTex(key, col) {
     if (F.pat === 'curtain') {
       glassFill(g, x0, y0, Cl, Cl, F.glass, r); H(x0, y0, Cl, Cl, 70); R(x0, y0, Cl, Cl, 14);
       g.fillStyle = shade(F.wall, .55); g.fillRect(x0, y0 + Cl - 9, Cl, 9); H(x0, y0 + Cl - 9, Cl, 9, 120); R(x0, y0 + Cl - 9, Cl, 9, 60); // allège entre étages
-      g.fillStyle = 'rgba(30,40,50,.55)'; g.fillRect(x0, y0, 2, Cl); g.fillRect(x0 + Cl / 2, y0, 1.2, Cl - 9); H(x0, y0, 2.5, Cl, 170); H(x0 + Cl / 2, y0, 1.6, Cl - 9, 150); R(x0, y0, 2.5, Cl, 90);
+      g.fillStyle = 'rgba(30,40,50,.6)'; g.fillRect(x0, y0, 2, Cl); for (const fx of [.25, .5, .75]) g.fillRect(x0 + Cl * fx, y0, 1, Cl - 9); H(x0, y0, 2.5, Cl, 170); for (const fx of [.25, .5, .75]) H(x0 + Cl * fx, y0, 1.4, Cl - 9, 150); R(x0, y0, 2.5, Cl, 90);
       for (let h = 0; h < 2; h++) if (r() < F.lit) { const lg = ge.createLinearGradient(0, y0, 0, y0 + Cl); lg.addColorStop(0, r() < .3 ? '#e8f0ff' : '#ffe2b0'); lg.addColorStop(1, '#b8864a'); ge.fillStyle = lg; ge.globalAlpha = .35 + r() * .5; ge.fillRect(x0 + 2 + h * Cl / 2, y0 + 2, Cl / 2 - 3, Cl - 12); ge.globalAlpha = 1; }
       continue;
     }
@@ -2304,45 +2304,74 @@ function cloneDeep(t) { const g = t.clone(true); g.traverse(o => { if (o.userDat
 
 /* ================= Véhicules (dessinés une fois, répétés en masse) ================= */
 function vehParts(kind) {
-  // longueur selon x (avant = +x). Couleurs : 'B' = couleur de carrosserie, sinon couleur fixe
-  const P = [], box = (l, h, w, x, y, z, c, layer) => P.push({ g: new THREE.BoxGeometry(l, h, w), x, y: y + h / 2, z: z || 0, c, layer: layer || (c === 'B' ? 'b' : 'd') });
-  const wheels = (L, W2) => { for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(.085, .065, .035, sx * L * .3, 0, sz * W2 * .45, '#18191c'); };
-  const lights = (L, W2, y) => { for (const sz of [-1, 1]) { box(.01, .025, .04, L / 2 + .002, y, sz * W2 * .32, '#fff6d8', 'l'); box(.01, .025, .04, -L / 2 - .002, y, sz * W2 * .32, '#ff2a2a', 'l'); } };
+  // longueur selon x (avant = +x). Couleurs : 'B' = couleur de carrosserie, 'G' = vitres, sinon couleur fixe
+  const P = [], box = (l, h, w, x, y, z, c, layer) => P.push({ g: new THREE.BoxGeometry(l, h, w), x, y: y + h / 2, z: z || 0, c, layer: layer || (c === 'B' ? 'b' : c === 'G' ? 'g' : 'd') });
+  // profil de côté extrudé avec des arêtes arrondies : capot, pare-brise incliné, toit, coffre
+  const ext = (pts, w, bev, c, layer) => {
+    const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: Math.max(.002, w - 2 * bev), bevelEnabled: bev > 0, bevelThickness: bev, bevelSize: bev * .7, bevelSegments: 2, curveSegments: 3 });
+    g.translate(0, 0, -Math.max(.002, w - 2 * bev) / 2); g.computeVertexNormals();
+    P.push({ g, x: 0, y: 0, z: 0, c, layer: layer || (c === 'B' ? 'b' : c === 'G' ? 'g' : 'd') });
+  };
+  const rbox = (l, h, w, x, y, c, bev) => ext([[x - l / 2, y], [x + l / 2, y], [x + l / 2, y + h], [x - l / 2, y + h]], w, bev || .012, c);
+  const wheels = (L, W2, r, xs) => {
+    for (const sx of xs || [-L * .3, L * .3]) for (const sz of [-1, 1]) {
+      P.push({ g: new THREE.CylinderGeometry(r, r, .032, 12).rotateX(Math.PI / 2), x: sx, y: r, z: sz * W2 * .43, c: '#141518', layer: 'd' });
+      P.push({ g: new THREE.CylinderGeometry(r * .55, r * .55, .034, 8).rotateX(Math.PI / 2), x: sx, y: r, z: sz * W2 * .43, c: '#9aa0a8', layer: 'd' });
+    }
+  };
+  const lights = (L, W2, y) => { for (const sz of [-1, 1]) { box(.01, .022, .036, L / 2 + .002, y, sz * W2 * .32, '#fff6d8', 'l'); box(.01, .022, .036, -L / 2 - .002, y, sz * W2 * .32, '#ff2a2a', 'l'); } };
   let L = .44, W2 = .19;
-  if (kind === 'bus') { L = 1.0; W2 = .25; box(L, .27, W2, 0, .03, 0, 'B'); box(L - .06, .08, W2 + .006, -.01, .15, 0, '#26313d'); box(.01, .16, W2 * .9, L / 2 + .001, .1, 0, '#26313d'); wheels(L, W2); lights(L, W2, .06); }
-  else if (kind === 'camion' || kind === 'poubelle') {
-    L = .75; W2 = .23; box(.2, .22, W2, L / 2 - .1, .03, 0, 'B'); box(.012, .09, W2 * .9, L / 2 + .002, .14, 0, '#26313d');
-    if (kind === 'camion') box(.52, .3, W2 + .01, -.12, .05, 0, '#eceae4'); else box(.52, .27, W2 + .01, -.12, .05, 0, '#3f8f4a');
-    wheels(L, W2); box(.085, .065, .035, -.3, 0, W2 * .45, '#18191c'); lights(L, W2, .07);
+  if (kind === 'bus') {
+    L = 1.0; W2 = .25; rbox(L, .27, W2, 0, .035, 'B', .02); box(L - .08, .09, W2 + .006, -.01, .15, 0, 'G'); box(.012, .17, W2 * .9, L / 2 + .004, .1, 0, 'G'); box(L * .9, .012, W2 * .8, 0, .307, 0, '#c9ccd2');
+    wheels(L, W2, .045, [-L * .32, L * .3]); lights(L, W2, .06);
+  } else if (kind === 'camion' || kind === 'poubelle') {
+    L = .75; W2 = .23;
+    ext([[L / 2 - .2, .035], [L / 2, .035], [L / 2, .17], [L / 2 - .03, .25], [L / 2 - .2, .25]], W2, .014, 'B');
+    box(.012, .08, W2 * .86, L / 2 - .012, .15, 0, 'G'); box(.1, .07, W2 + .004, L / 2 - .1, .16, 0, 'G');
+    if (kind === 'camion') rbox(.52, .3, W2 + .01, -.12, .05, '#e6e3dc', .012); else rbox(.52, .27, W2 + .01, -.12, .05, '#3f8f4a', .016);
+    wheels(L, W2, .042, [-.3, -.18, L * .3]); lights(L, W2, .07);
   } else if (kind === 'pompiers') {
-    L = .72; W2 = .23; box(L, .2, W2, 0, .03, 0, 'B'); box(.2, .1, W2 + .005, L / 2 - .12, .15, 0, '#26313d'); box(.5, .03, .08, -.1, .24, 0, '#c9ccd2'); wheels(L, W2); lights(L, W2, .07);
+    L = .72; W2 = .23; rbox(L, .2, W2, 0, .035, 'B', .016); box(.2, .1, W2 + .005, L / 2 - .12, .15, 0, 'G'); box(.5, .03, .08, -.1, .24, 0, '#c9ccd2');
+    wheels(L, W2, .042); lights(L, W2, .07);
   } else if (kind === 'utilitaire' || kind === 'ambulance') {
-    L = .5; W2 = .2; box(L, .22, W2, 0, .03, 0, 'B'); box(.12, .08, W2 + .006, L / 2 - .1, .14, 0, '#26313d'); box(.012, .08, W2 * .9, L / 2 + .002, .14, 0, '#26313d');
-    if (kind === 'ambulance') box(L - .04, .03, W2 + .008, 0, .1, 0, '#d8352e');
-    wheels(L, W2); lights(L, W2, .07);
+    L = .5; W2 = .2;
+    ext([[-L / 2, .035], [L / 2, .035], [L / 2, .11], [L / 2 - .07, .2], [L / 2 - .12, .24], [-L / 2, .24]], W2, .014, 'B');
+    ext([[L / 2 - .02, .12], [L / 2 - .075, .195], [L / 2 - .12, .225], [L / 2 - .15, .225], [L / 2 - .15, .12]], W2 + .006, .004, 'G');
+    if (kind === 'ambulance') box(L - .04, .03, W2 + .01, -.01, .1, 0, '#d8352e');
+    wheels(L, W2, .04); lights(L, W2, .07);
   } else {
     const suv = kind === 'suv', hatch = kind === 'citadine';
     L = suv ? .46 : hatch ? .38 : .44; W2 = suv ? .2 : .185;
-    const lo = suv ? .09 : .07, gh = suv ? .065 : .055, cl = L * (hatch ? .55 : .5), cx = hatch ? -.03 : -.02;
-    box(L, lo, W2, 0, .03, 0, 'B');
-    box(cl, gh, W2 * .86, cx, .03 + lo, 0, '#26313d');
-    box(cl * .88, .014, W2 * .84, cx, .03 + lo + gh, 0, 'B');
-    if (kind === 'taxi') box(.08, .03, .05, cx, .044 + lo + gh, 0, '#ffd34d');
-    if (kind === 'police') { box(L - .02, .02, W2 + .006, 0, .055, 0, '#1f3a8a'); }
-    wheels(L, W2); lights(L, W2, .05);
+    const h = L / 2, yb = suv ? .125 : .1, yr = suv ? .19 : .155, g0 = .035;
+    // caisse : bas de caisse, capot plongeant, coffre (sauf citadine et 4x4 : hayon droit)
+    const body = hatch ? [[-h, g0], [h, g0], [h, .07], [h * .72, .094], [h * .42, yb], [-h, yb], [-h, .07]]
+      : suv ? [[-h, g0], [h, g0], [h, .09], [h * .78, .112], [h * .5, yb], [-h, yb], [-h, .08]]
+        : [[-h, g0], [h, g0], [h, .068], [h * .7, .09], [h * .4, yb], [-h * .62, yb], [-h * .95, .096], [-h, .07]];
+    ext(body, W2, .013, 'B');
+    // vitres : pare-brise et lunette inclinés
+    const gh = hatch ? [[-h * .96, yb - .004], [h * .4, yb - .004], [h * .1, yr], [-h * .88, yr]]
+      : suv ? [[-h * .97, yb - .004], [h * .48, yb - .004], [h * .25, yr], [-h * .95, yr]]
+        : [[-h * .62, yb - .004], [h * .4, yb - .004], [h * .1, yr], [-h * .38, yr]];
+    ext(gh, W2 * .9, .006, 'G');
+    const rf = [[gh[3][0] + .006, yr - .004], [gh[2][0] - .006, yr - .004], [gh[2][0] - .012, yr + .01], [gh[3][0] + .012, yr + .01]];
+    ext(rf, W2 * .86, .004, 'B');
+    if (kind === 'taxi') box(.07, .028, .05, (gh[2][0] + gh[3][0]) / 2, yr + .01, 0, '#ffd34d');
+    if (kind === 'police') box(L - .03, .02, W2 + .008, 0, .062, 0, '#1f3a8a');
+    wheels(L, W2, suv ? .042 : .037); lights(L, W2, .055);
   }
   return { P, L, W: W2 };
 }
 const VEH_GEO = {};
 function vehGeo(kind) {
   if (VEH_GEO[kind]) return VEH_GEO[kind];
-  const { P, L, W: W2 } = vehParts(kind), out = { b: [], d: [], l: [] }, col = new THREE.Color();
+  const { P, L, W: W2 } = vehParts(kind), out = { b: [], d: [], l: [], g: [] }, col = new THREE.Color();
   for (const p of P) {
     const g = xform(p.g, p.x, p.y, p.z);
-    if (p.layer !== 'b') { col.set(p.c); const a = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < a.length; i += 3) { a[i] = col.r; a[i + 1] = col.g; a[i + 2] = col.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); }
+    if (p.layer !== 'b' && p.layer !== 'g') { col.set(p.c); const a = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < a.length; i += 3) { a[i] = col.r; a[i + 1] = col.g; a[i + 2] = col.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); }
     out[p.layer].push(g);
   }
-  return (VEH_GEO[kind] = { b: mergeGeos(out.b), d: mergeGeos(out.d), l: out.l.length ? mergeGeos(out.l) : null, L, W: W2 });
+  return (VEH_GEO[kind] = { b: mergeGeos(out.b), d: mergeGeos(out.d), g: mergeGeos(out.g), l: out.l.length ? mergeGeos(out.l) : null, L, W: W2 });
 }
 
 'use strict';
@@ -3551,7 +3580,7 @@ function envUpdate(n, ss) {
     });
     ENV.sc.add(new THREE.Mesh(new THREE.SphereGeometry(10, 48, 24), ENV.mat));
   }
-  const U = ENV.mat.uniforms, k = lerp(1, .16, n);
+  const U = ENV.mat.uniforms, k = lerp(1, .32, n);
   U.top.value.set('#5d93cf').lerp(_c0.set('#20284a'), n).multiplyScalar(1.15 * k);
   U.hor.value.set('#d3e2ee').lerp(_c0.set('#ffb98a'), ss * .5).lerp(_c0.set('#2a3352'), n).multiplyScalar(1.1 * k);
   U.gnd.value.set('#57533f').multiplyScalar(.75 * k);
@@ -3823,10 +3852,11 @@ const CAPV = 230;
 (function vehicles() {
   const cap = CAPV;
   for (const k of KINDS) {
-    const vg = vehGeo(k), body = new THREE.InstancedMesh(vg.b, new LMat({ color: '#ffffff' }), cap), det = new THREE.InstancedMesh(vg.d, new LMat({ vertexColors: true }), cap);
+    const vg = vehGeo(k), body = new THREE.InstancedMesh(vg.b, TR.paint || (TR.paint = new LMat({ color: '#ffffff', roughness: .32, metalness: .25, envMapIntensity: 1.4 })), cap), det = new THREE.InstancedMesh(vg.d, new LMat({ vertexColors: true, roughness: .7 }), cap);
+    const gl = new THREE.InstancedMesh(vg.g, TR.glassM || (TR.glassM = new LMat({ color: '#2a3440', roughness: .06, metalness: .1, envMapIntensity: 2 })), cap);
     const lt = new THREE.InstancedMesh(vg.l, new THREE.MeshBasicMaterial({ vertexColors: true }), cap);
-    body.setColorAt(0, _c0.set('#fff')); for (const m of [body, det, lt]) { m.count = 0; m.frustumCulled = false; scene.add(m); }
-    TR.M[k] = { body, det, lt, L: vg.L, W: vg.W };
+    body.setColorAt(0, _c0.set('#fff')); for (const m of [body, det, lt, gl]) { m.count = 0; m.frustumCulled = false; scene.add(m); }
+    TR.M[k] = { body, det, lt, gl, L: vg.L, W: vg.W };
   }
   const sh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: softDot(), color: '#000', transparent: true, opacity: .42, depthWrite: false }), 460);
   sh.count = 0; sh.frustumCulled = false; sh.renderOrder = 1; scene.add(sh); TR.shadow = sh;
@@ -4049,7 +4079,7 @@ function drawTraffic() {
   const put = (c, x, z, yaw, sc, L) => {
     const M2 = TR.M[c.kind], i = cnt[c.kind]++;
     _m4.compose(_v.set(x, 0, z), _q.setFromEuler(_e.set(0, yaw, 0)), _s3.set(sc, sc, sc));
-    M2.body.setMatrixAt(i, _m4); M2.det.setMatrixAt(i, _m4); M2.lt.setMatrixAt(i, _m4); M2.body.setColorAt(i, c.col);
+    M2.body.setMatrixAt(i, _m4); M2.det.setMatrixAt(i, _m4); M2.lt.setMatrixAt(i, _m4); M2.gl.setMatrixAt(i, _m4); M2.body.setColorAt(i, c.col);
     if (ns < 460) { _m4.compose(_v.set(x, .008, z), _q, _s3.set(L * 1.25 * sc, 1, M2.W * 1.7 * sc)); TR.shadow.setMatrixAt(ns++, _m4); }
     const cs = Math.cos(yaw), sn = -Math.sin(yaw);
     if ((c.kind === 'police' || c.kind === 'pompiers' || c.kind === 'ambulance') && nb < 60 && sc > .5) {
@@ -4071,7 +4101,7 @@ function drawTraffic() {
     const lat = c.dir > 0 ? c.dq : -c.dq, hx = _hp[2] * c.dir * Math.max(c.v, .3) + nx * lat, hz = _hp[3] * c.dir * Math.max(c.v, .3) + nz * lat;
     put(c, x, z, Math.atan2(-hz, hx), 1, c.L);
   }
-  for (const k of KINDS) { const M2 = TR.M[k]; M2.body.count = M2.det.count = M2.lt.count = cnt[k]; if (cnt[k]) { M2.body.instanceMatrix.needsUpdate = M2.det.instanceMatrix.needsUpdate = M2.lt.instanceMatrix.needsUpdate = true; M2.body.instanceColor.needsUpdate = true; } }
+  for (const k of KINDS) { const M2 = TR.M[k]; M2.body.count = M2.det.count = M2.lt.count = M2.gl.count = cnt[k]; if (cnt[k]) { M2.body.instanceMatrix.needsUpdate = M2.det.instanceMatrix.needsUpdate = M2.lt.instanceMatrix.needsUpdate = M2.gl.instanceMatrix.needsUpdate = true; M2.body.instanceColor.needsUpdate = true; } }
   TR.shadow.count = ns; TR.shadow.instanceMatrix.needsUpdate = true;
   TR.beacon.count = nb; if (nb) { TR.beacon.instanceMatrix.needsUpdate = true; TR.beacon.instanceColor.needsUpdate = true; }
   let np = 0;
@@ -4225,7 +4255,7 @@ function applyNight(n) {
   SKY.mat.uniforms.hor.value.copy(scene.background); SKY.mat.uniforms.top.value.set('#4a86c8').lerp(_c0.set('#5a4a9a'), ss * .6).lerp(_c0.set('#070d22'), n);
   SKY.mat.uniforms.sunC.value.set(ss > .2 ? '#ff9a50' : '#fff2cc'); SKY.mat.uniforms.n.value = n; sea.material.uniforms.n.value = n * .9;
   sun.intensity = lerp(1.75, .3, n); sun.color.set(n > .6 ? '#8fa6dc' : ss > .3 ? '#ffb27e' : '#fff1dc');
-  hemi.intensity = lerp(0, .25, n); envUpdate(n, ss); hemi.color.set(n > .5 ? '#5068a0' : '#c4dcf5'); hemi.groundColor.set(n > .5 ? '#22242c' : '#7d7a62');
+  hemi.intensity = lerp(0, .55, n); envUpdate(n, ss); hemi.color.set(n > .5 ? '#5068a0' : '#c4dcf5'); hemi.groundColor.set(n > .5 ? '#22242c' : '#7d7a62');
   for (const m of NIGHT_MATS) m.emissiveIntensity = n * (m.userData.glass ? .9 : 1.25);
   for (const k in FRAME) if (FRAME[k].isMaterial) { const f = FRAME[k]; f.userData.c0 = f.userData.c0 || f.color.clone(); f.color.copy(f.userData.c0).multiplyScalar(lerp(1, .2, n)); }
   for (const m of GLOW_MATS) m.color.copy(m.userData.day).lerp(m.userData.night, n);
@@ -4249,7 +4279,7 @@ function previewURL(t) {
     const h = Math.max(.6, g.userData.h), s = Math.max(d.w, d.d, h * .9);
     pvScene.add(g); const dist = s * 2.6;
     pvCam.position.set(dist * .62, h * .55 + dist * .55, dist * .62); pvCam.lookAt(0, h * .38, 0);
-    const old = renderer.getRenderTarget(); renderer.setRenderTarget(pvRT); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(pvScene, pvCam);
+    pvScene.environment = scene.environment; const old = renderer.getRenderTarget(); renderer.setRenderTarget(pvRT); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(pvScene, pvCam);
     const px = new Uint8Array(240 * 180 * 4); renderer.readRenderTargetPixels(pvRT, 0, 0, 240, 180, px); renderer.setRenderTarget(old); renderer.setClearColor(0x000000, 1);
     pvScene.remove(g); RD.night = -1;
     const c = mkCanvas(240, 180), cx = c.getContext('2d'), im = cx.createImageData(240, 180);
@@ -5768,7 +5798,7 @@ const VIEWS = {
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
-    <p class="note">Cité Lumière · GLM STUDIO · version 5.1</p>`;
+    <p class="note">Cité Lumière · GLM STUDIO · version 5.2</p>`;
     return { t: 'Réglages', b: s, tall: 1 };
   },
   /* ----- infos ville ----- */

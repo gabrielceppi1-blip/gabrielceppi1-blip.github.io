@@ -103,11 +103,11 @@ const FAC = {
 };
 function glassFill(g, x, y, w, h, kind, r) {
   const gr = g.createLinearGradient(x, y, x + w * .3, y + h);
-  const C = { sky: ['#b4c6d4', '#62788c', '#2e3d4c'], dark: ['#56687a', '#2a3846', '#18212b'], teal: ['#a9d2cd', '#4f8c88', '#24504e'], silver: ['#dde7ef', '#98aebf', '#5f7487'] }[kind] || ['#b4c6d4', '#62788c', '#2e3d4c'];
+  const C = { sky: ['#7d8d99', '#46525d', '#232b33'], dark: ['#4a5560', '#262f38', '#151b21'], teal: ['#6f8f8b', '#3a5f5c', '#1d3534'], silver: ['#a6b0b8', '#6d7b86', '#414c56'] }[kind] || ['#7d8d99', '#46525d', '#232b33'];
   gr.addColorStop(0, C[0]); gr.addColorStop(.45, C[1]); gr.addColorStop(1, C[2]);
   g.fillStyle = gr; g.fillRect(x, y, w, h);
   if (r() < .35) { g.fillStyle = 'rgba(240,225,200,.55)'; g.fillRect(x, y, w, h * (.25 + r() * .3)); } // rideaux
-  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(x + w * .15, y + h); g.lineTo(x + w * .55, y); g.lineTo(x + w * .75, y); g.lineTo(x + w * .35, y + h); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.moveTo(x + w * .15, y + h); g.lineTo(x + w * .55, y); g.lineTo(x + w * .75, y); g.lineTo(x + w * .35, y + h); g.fill(); // le vrai reflet vient du ciel
 }
 function facadeTex(key, col) {
   const id = 'f' + key + (col || '');
@@ -138,7 +138,7 @@ function facadeTex(key, col) {
     if (F.pat === 'curtain') {
       glassFill(g, x0, y0, Cl, Cl, F.glass, r); H(x0, y0, Cl, Cl, 70); R(x0, y0, Cl, Cl, 14);
       g.fillStyle = shade(F.wall, .55); g.fillRect(x0, y0 + Cl - 9, Cl, 9); H(x0, y0 + Cl - 9, Cl, 9, 120); R(x0, y0 + Cl - 9, Cl, 9, 60); // allège entre étages
-      g.fillStyle = 'rgba(30,40,50,.55)'; g.fillRect(x0, y0, 2, Cl); g.fillRect(x0 + Cl / 2, y0, 1.2, Cl - 9); H(x0, y0, 2.5, Cl, 170); H(x0 + Cl / 2, y0, 1.6, Cl - 9, 150); R(x0, y0, 2.5, Cl, 90);
+      g.fillStyle = 'rgba(30,40,50,.6)'; g.fillRect(x0, y0, 2, Cl); for (const fx of [.25, .5, .75]) g.fillRect(x0 + Cl * fx, y0, 1, Cl - 9); H(x0, y0, 2.5, Cl, 170); for (const fx of [.25, .5, .75]) H(x0 + Cl * fx, y0, 1.4, Cl - 9, 150); R(x0, y0, 2.5, Cl, 90);
       for (let h = 0; h < 2; h++) if (r() < F.lit) { const lg = ge.createLinearGradient(0, y0, 0, y0 + Cl); lg.addColorStop(0, r() < .3 ? '#e8f0ff' : '#ffe2b0'); lg.addColorStop(1, '#b8864a'); ge.fillStyle = lg; ge.globalAlpha = .35 + r() * .5; ge.fillRect(x0 + 2 + h * Cl / 2, y0 + 2, Cl / 2 - 3, Cl - 12); ge.globalAlpha = 1; }
       continue;
     }

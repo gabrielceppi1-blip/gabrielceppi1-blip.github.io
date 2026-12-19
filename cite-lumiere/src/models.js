@@ -820,43 +820,72 @@ function cloneDeep(t) { const g = t.clone(true); g.traverse(o => { if (o.userDat
 
 /* ================= Véhicules (dessinés une fois, répétés en masse) ================= */
 function vehParts(kind) {
-  // longueur selon x (avant = +x). Couleurs : 'B' = couleur de carrosserie, sinon couleur fixe
-  const P = [], box = (l, h, w, x, y, z, c, layer) => P.push({ g: new THREE.BoxGeometry(l, h, w), x, y: y + h / 2, z: z || 0, c, layer: layer || (c === 'B' ? 'b' : 'd') });
-  const wheels = (L, W2) => { for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(.085, .065, .035, sx * L * .3, 0, sz * W2 * .45, '#18191c'); };
-  const lights = (L, W2, y) => { for (const sz of [-1, 1]) { box(.01, .025, .04, L / 2 + .002, y, sz * W2 * .32, '#fff6d8', 'l'); box(.01, .025, .04, -L / 2 - .002, y, sz * W2 * .32, '#ff2a2a', 'l'); } };
+  // longueur selon x (avant = +x). Couleurs : 'B' = couleur de carrosserie, 'G' = vitres, sinon couleur fixe
+  const P = [], box = (l, h, w, x, y, z, c, layer) => P.push({ g: new THREE.BoxGeometry(l, h, w), x, y: y + h / 2, z: z || 0, c, layer: layer || (c === 'B' ? 'b' : c === 'G' ? 'g' : 'd') });
+  // profil de côté extrudé avec des arêtes arrondies : capot, pare-brise incliné, toit, coffre
+  const ext = (pts, w, bev, c, layer) => {
+    const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: Math.max(.002, w - 2 * bev), bevelEnabled: bev > 0, bevelThickness: bev, bevelSize: bev * .7, bevelSegments: 2, curveSegments: 3 });
+    g.translate(0, 0, -Math.max(.002, w - 2 * bev) / 2); g.computeVertexNormals();
+    P.push({ g, x: 0, y: 0, z: 0, c, layer: layer || (c === 'B' ? 'b' : c === 'G' ? 'g' : 'd') });
+  };
+  const rbox = (l, h, w, x, y, c, bev) => ext([[x - l / 2, y], [x + l / 2, y], [x + l / 2, y + h], [x - l / 2, y + h]], w, bev || .012, c);
+  const wheels = (L, W2, r, xs) => {
+    for (const sx of xs || [-L * .3, L * .3]) for (const sz of [-1, 1]) {
+      P.push({ g: new THREE.CylinderGeometry(r, r, .032, 12).rotateX(Math.PI / 2), x: sx, y: r, z: sz * W2 * .43, c: '#141518', layer: 'd' });
+      P.push({ g: new THREE.CylinderGeometry(r * .55, r * .55, .034, 8).rotateX(Math.PI / 2), x: sx, y: r, z: sz * W2 * .43, c: '#9aa0a8', layer: 'd' });
+    }
+  };
+  const lights = (L, W2, y) => { for (const sz of [-1, 1]) { box(.01, .022, .036, L / 2 + .002, y, sz * W2 * .32, '#fff6d8', 'l'); box(.01, .022, .036, -L / 2 - .002, y, sz * W2 * .32, '#ff2a2a', 'l'); } };
   let L = .44, W2 = .19;
-  if (kind === 'bus') { L = 1.0; W2 = .25; box(L, .27, W2, 0, .03, 0, 'B'); box(L - .06, .08, W2 + .006, -.01, .15, 0, '#26313d'); box(.01, .16, W2 * .9, L / 2 + .001, .1, 0, '#26313d'); wheels(L, W2); lights(L, W2, .06); }
-  else if (kind === 'camion' || kind === 'poubelle') {
-    L = .75; W2 = .23; box(.2, .22, W2, L / 2 - .1, .03, 0, 'B'); box(.012, .09, W2 * .9, L / 2 + .002, .14, 0, '#26313d');
-    if (kind === 'camion') box(.52, .3, W2 + .01, -.12, .05, 0, '#eceae4'); else box(.52, .27, W2 + .01, -.12, .05, 0, '#3f8f4a');
-    wheels(L, W2); box(.085, .065, .035, -.3, 0, W2 * .45, '#18191c'); lights(L, W2, .07);
+  if (kind === 'bus') {
+    L = 1.0; W2 = .25; rbox(L, .27, W2, 0, .035, 'B', .02); box(L - .08, .09, W2 + .006, -.01, .15, 0, 'G'); box(.012, .17, W2 * .9, L / 2 + .004, .1, 0, 'G'); box(L * .9, .012, W2 * .8, 0, .307, 0, '#c9ccd2');
+    wheels(L, W2, .045, [-L * .32, L * .3]); lights(L, W2, .06);
+  } else if (kind === 'camion' || kind === 'poubelle') {
+    L = .75; W2 = .23;
+    ext([[L / 2 - .2, .035], [L / 2, .035], [L / 2, .17], [L / 2 - .03, .25], [L / 2 - .2, .25]], W2, .014, 'B');
+    box(.012, .08, W2 * .86, L / 2 - .012, .15, 0, 'G'); box(.1, .07, W2 + .004, L / 2 - .1, .16, 0, 'G');
+    if (kind === 'camion') rbox(.52, .3, W2 + .01, -.12, .05, '#e6e3dc', .012); else rbox(.52, .27, W2 + .01, -.12, .05, '#3f8f4a', .016);
+    wheels(L, W2, .042, [-.3, -.18, L * .3]); lights(L, W2, .07);
   } else if (kind === 'pompiers') {
-    L = .72; W2 = .23; box(L, .2, W2, 0, .03, 0, 'B'); box(.2, .1, W2 + .005, L / 2 - .12, .15, 0, '#26313d'); box(.5, .03, .08, -.1, .24, 0, '#c9ccd2'); wheels(L, W2); lights(L, W2, .07);
+    L = .72; W2 = .23; rbox(L, .2, W2, 0, .035, 'B', .016); box(.2, .1, W2 + .005, L / 2 - .12, .15, 0, 'G'); box(.5, .03, .08, -.1, .24, 0, '#c9ccd2');
+    wheels(L, W2, .042); lights(L, W2, .07);
   } else if (kind === 'utilitaire' || kind === 'ambulance') {
-    L = .5; W2 = .2; box(L, .22, W2, 0, .03, 0, 'B'); box(.12, .08, W2 + .006, L / 2 - .1, .14, 0, '#26313d'); box(.012, .08, W2 * .9, L / 2 + .002, .14, 0, '#26313d');
-    if (kind === 'ambulance') box(L - .04, .03, W2 + .008, 0, .1, 0, '#d8352e');
-    wheels(L, W2); lights(L, W2, .07);
+    L = .5; W2 = .2;
+    ext([[-L / 2, .035], [L / 2, .035], [L / 2, .11], [L / 2 - .07, .2], [L / 2 - .12, .24], [-L / 2, .24]], W2, .014, 'B');
+    ext([[L / 2 - .02, .12], [L / 2 - .075, .195], [L / 2 - .12, .225], [L / 2 - .15, .225], [L / 2 - .15, .12]], W2 + .006, .004, 'G');
+    if (kind === 'ambulance') box(L - .04, .03, W2 + .01, -.01, .1, 0, '#d8352e');
+    wheels(L, W2, .04); lights(L, W2, .07);
   } else {
     const suv = kind === 'suv', hatch = kind === 'citadine';
     L = suv ? .46 : hatch ? .38 : .44; W2 = suv ? .2 : .185;
-    const lo = suv ? .09 : .07, gh = suv ? .065 : .055, cl = L * (hatch ? .55 : .5), cx = hatch ? -.03 : -.02;
-    box(L, lo, W2, 0, .03, 0, 'B');
-    box(cl, gh, W2 * .86, cx, .03 + lo, 0, '#26313d');
-    box(cl * .88, .014, W2 * .84, cx, .03 + lo + gh, 0, 'B');
-    if (kind === 'taxi') box(.08, .03, .05, cx, .044 + lo + gh, 0, '#ffd34d');
-    if (kind === 'police') { box(L - .02, .02, W2 + .006, 0, .055, 0, '#1f3a8a'); }
-    wheels(L, W2); lights(L, W2, .05);
+    const h = L / 2, yb = suv ? .125 : .1, yr = suv ? .19 : .155, g0 = .035;
+    // caisse : bas de caisse, capot plongeant, coffre (sauf citadine et 4x4 : hayon droit)
+    const body = hatch ? [[-h, g0], [h, g0], [h, .07], [h * .72, .094], [h * .42, yb], [-h, yb], [-h, .07]]
+      : suv ? [[-h, g0], [h, g0], [h, .09], [h * .78, .112], [h * .5, yb], [-h, yb], [-h, .08]]
+        : [[-h, g0], [h, g0], [h, .068], [h * .7, .09], [h * .4, yb], [-h * .62, yb], [-h * .95, .096], [-h, .07]];
+    ext(body, W2, .013, 'B');
+    // vitres : pare-brise et lunette inclinés
+    const gh = hatch ? [[-h * .96, yb - .004], [h * .4, yb - .004], [h * .1, yr], [-h * .88, yr]]
+      : suv ? [[-h * .97, yb - .004], [h * .48, yb - .004], [h * .25, yr], [-h * .95, yr]]
+        : [[-h * .62, yb - .004], [h * .4, yb - .004], [h * .1, yr], [-h * .38, yr]];
+    ext(gh, W2 * .9, .006, 'G');
+    const rf = [[gh[3][0] + .006, yr - .004], [gh[2][0] - .006, yr - .004], [gh[2][0] - .012, yr + .01], [gh[3][0] + .012, yr + .01]];
+    ext(rf, W2 * .86, .004, 'B');
+    if (kind === 'taxi') box(.07, .028, .05, (gh[2][0] + gh[3][0]) / 2, yr + .01, 0, '#ffd34d');
+    if (kind === 'police') box(L - .03, .02, W2 + .008, 0, .062, 0, '#1f3a8a');
+    wheels(L, W2, suv ? .042 : .037); lights(L, W2, .055);
   }
   return { P, L, W: W2 };
 }
 const VEH_GEO = {};
 function vehGeo(kind) {
   if (VEH_GEO[kind]) return VEH_GEO[kind];
-  const { P, L, W: W2 } = vehParts(kind), out = { b: [], d: [], l: [] }, col = new THREE.Color();
+  const { P, L, W: W2 } = vehParts(kind), out = { b: [], d: [], l: [], g: [] }, col = new THREE.Color();
   for (const p of P) {
     const g = xform(p.g, p.x, p.y, p.z);
-    if (p.layer !== 'b') { col.set(p.c); const a = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < a.length; i += 3) { a[i] = col.r; a[i + 1] = col.g; a[i + 2] = col.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); }
+    if (p.layer !== 'b' && p.layer !== 'g') { col.set(p.c); const a = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < a.length; i += 3) { a[i] = col.r; a[i + 1] = col.g; a[i + 2] = col.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); }
     out[p.layer].push(g);
   }
-  return (VEH_GEO[kind] = { b: mergeGeos(out.b), d: mergeGeos(out.d), l: out.l.length ? mergeGeos(out.l) : null, L, W: W2 });
+  return (VEH_GEO[kind] = { b: mergeGeos(out.b), d: mergeGeos(out.d), g: mergeGeos(out.g), l: out.l.length ? mergeGeos(out.l) : null, L, W: W2 });
 }

@@ -40,6 +40,17 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 5.2
+
+- **Nouveau rendu réaliste** : la lumière est calculée à chaque pixel, les vitres et les voitures reflètent le ciel.
+- **Coins sombres** (occlusion ambiante) entre les murs, le sol et les toits, ombres plus longues, couleurs moins « jouet ».
+- **Relief** sur les façades (fenêtres en creux, appuis en saillie, briques) et sur les toits.
+- **Toits-terrasses sombres** avec membrane et taches, comme en vrai.
+- **Herbe photographiée** (sparse_grass, Poly Haven, CC0).
+- **Arbres ajourés** : feuillage fait de centaines de feuilles, on voit à travers.
+- **Voitures profilées** : capot, pare-brise incliné, vraies roues, vitres brillantes.
+- La nuit garde ses fenêtres allumées et ses lampadaires.
+
 ## Nouveautés 5.1
 
 - **Matières photo** : murs, toits, routes et herbe ont un vrai grain (textures libres CC0 de Poly Haven, mélangées à nos dessins).

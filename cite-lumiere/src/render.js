@@ -91,7 +91,7 @@ function envUpdate(n, ss) {
     });
     ENV.sc.add(new THREE.Mesh(new THREE.SphereGeometry(10, 48, 24), ENV.mat));
   }
-  const U = ENV.mat.uniforms, k = lerp(1, .16, n);
+  const U = ENV.mat.uniforms, k = lerp(1, .32, n);
   U.top.value.set('#5d93cf').lerp(_c0.set('#20284a'), n).multiplyScalar(1.15 * k);
   U.hor.value.set('#d3e2ee').lerp(_c0.set('#ffb98a'), ss * .5).lerp(_c0.set('#2a3352'), n).multiplyScalar(1.1 * k);
   U.gnd.value.set('#57533f').multiplyScalar(.75 * k);
@@ -363,10 +363,11 @@ const CAPV = 230;
 (function vehicles() {
   const cap = CAPV;
   for (const k of KINDS) {
-    const vg = vehGeo(k), body = new THREE.InstancedMesh(vg.b, new LMat({ color: '#ffffff' }), cap), det = new THREE.InstancedMesh(vg.d, new LMat({ vertexColors: true }), cap);
+    const vg = vehGeo(k), body = new THREE.InstancedMesh(vg.b, TR.paint || (TR.paint = new LMat({ color: '#ffffff', roughness: .32, metalness: .25, envMapIntensity: 1.4 })), cap), det = new THREE.InstancedMesh(vg.d, new LMat({ vertexColors: true, roughness: .7 }), cap);
+    const gl = new THREE.InstancedMesh(vg.g, TR.glassM || (TR.glassM = new LMat({ color: '#2a3440', roughness: .06, metalness: .1, envMapIntensity: 2 })), cap);
     const lt = new THREE.InstancedMesh(vg.l, new THREE.MeshBasicMaterial({ vertexColors: true }), cap);
-    body.setColorAt(0, _c0.set('#fff')); for (const m of [body, det, lt]) { m.count = 0; m.frustumCulled = false; scene.add(m); }
-    TR.M[k] = { body, det, lt, L: vg.L, W: vg.W };
+    body.setColorAt(0, _c0.set('#fff')); for (const m of [body, det, lt, gl]) { m.count = 0; m.frustumCulled = false; scene.add(m); }
+    TR.M[k] = { body, det, lt, gl, L: vg.L, W: vg.W };
   }
   const sh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: softDot(), color: '#000', transparent: true, opacity: .42, depthWrite: false }), 460);
   sh.count = 0; sh.frustumCulled = false; sh.renderOrder = 1; scene.add(sh); TR.shadow = sh;
@@ -589,7 +590,7 @@ function drawTraffic() {
   const put = (c, x, z, yaw, sc, L) => {
     const M2 = TR.M[c.kind], i = cnt[c.kind]++;
     _m4.compose(_v.set(x, 0, z), _q.setFromEuler(_e.set(0, yaw, 0)), _s3.set(sc, sc, sc));
-    M2.body.setMatrixAt(i, _m4); M2.det.setMatrixAt(i, _m4); M2.lt.setMatrixAt(i, _m4); M2.body.setColorAt(i, c.col);
+    M2.body.setMatrixAt(i, _m4); M2.det.setMatrixAt(i, _m4); M2.lt.setMatrixAt(i, _m4); M2.gl.setMatrixAt(i, _m4); M2.body.setColorAt(i, c.col);
     if (ns < 460) { _m4.compose(_v.set(x, .008, z), _q, _s3.set(L * 1.25 * sc, 1, M2.W * 1.7 * sc)); TR.shadow.setMatrixAt(ns++, _m4); }
     const cs = Math.cos(yaw), sn = -Math.sin(yaw);
     if ((c.kind === 'police' || c.kind === 'pompiers' || c.kind === 'ambulance') && nb < 60 && sc > .5) {
@@ -611,7 +612,7 @@ function drawTraffic() {
     const lat = c.dir > 0 ? c.dq : -c.dq, hx = _hp[2] * c.dir * Math.max(c.v, .3) + nx * lat, hz = _hp[3] * c.dir * Math.max(c.v, .3) + nz * lat;
     put(c, x, z, Math.atan2(-hz, hx), 1, c.L);
   }
-  for (const k of KINDS) { const M2 = TR.M[k]; M2.body.count = M2.det.count = M2.lt.count = cnt[k]; if (cnt[k]) { M2.body.instanceMatrix.needsUpdate = M2.det.instanceMatrix.needsUpdate = M2.lt.instanceMatrix.needsUpdate = true; M2.body.instanceColor.needsUpdate = true; } }
+  for (const k of KINDS) { const M2 = TR.M[k]; M2.body.count = M2.det.count = M2.lt.count = M2.gl.count = cnt[k]; if (cnt[k]) { M2.body.instanceMatrix.needsUpdate = M2.det.instanceMatrix.needsUpdate = M2.lt.instanceMatrix.needsUpdate = M2.gl.instanceMatrix.needsUpdate = true; M2.body.instanceColor.needsUpdate = true; } }
   TR.shadow.count = ns; TR.shadow.instanceMatrix.needsUpdate = true;
   TR.beacon.count = nb; if (nb) { TR.beacon.instanceMatrix.needsUpdate = true; TR.beacon.instanceColor.needsUpdate = true; }
   let np = 0;
@@ -765,7 +766,7 @@ function applyNight(n) {
   SKY.mat.uniforms.hor.value.copy(scene.background); SKY.mat.uniforms.top.value.set('#4a86c8').lerp(_c0.set('#5a4a9a'), ss * .6).lerp(_c0.set('#070d22'), n);
   SKY.mat.uniforms.sunC.value.set(ss > .2 ? '#ff9a50' : '#fff2cc'); SKY.mat.uniforms.n.value = n; sea.material.uniforms.n.value = n * .9;
   sun.intensity = lerp(1.75, .3, n); sun.color.set(n > .6 ? '#8fa6dc' : ss > .3 ? '#ffb27e' : '#fff1dc');
-  hemi.intensity = lerp(0, .25, n); envUpdate(n, ss); hemi.color.set(n > .5 ? '#5068a0' : '#c4dcf5'); hemi.groundColor.set(n > .5 ? '#22242c' : '#7d7a62');
+  hemi.intensity = lerp(0, .55, n); envUpdate(n, ss); hemi.color.set(n > .5 ? '#5068a0' : '#c4dcf5'); hemi.groundColor.set(n > .5 ? '#22242c' : '#7d7a62');
   for (const m of NIGHT_MATS) m.emissiveIntensity = n * (m.userData.glass ? .9 : 1.25);
   for (const k in FRAME) if (FRAME[k].isMaterial) { const f = FRAME[k]; f.userData.c0 = f.userData.c0 || f.color.clone(); f.color.copy(f.userData.c0).multiplyScalar(lerp(1, .2, n)); }
   for (const m of GLOW_MATS) m.color.copy(m.userData.day).lerp(m.userData.night, n);
@@ -789,7 +790,7 @@ function previewURL(t) {
     const h = Math.max(.6, g.userData.h), s = Math.max(d.w, d.d, h * .9);
     pvScene.add(g); const dist = s * 2.6;
     pvCam.position.set(dist * .62, h * .55 + dist * .55, dist * .62); pvCam.lookAt(0, h * .38, 0);
-    const old = renderer.getRenderTarget(); renderer.setRenderTarget(pvRT); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(pvScene, pvCam);
+    pvScene.environment = scene.environment; const old = renderer.getRenderTarget(); renderer.setRenderTarget(pvRT); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(pvScene, pvCam);
     const px = new Uint8Array(240 * 180 * 4); renderer.readRenderTargetPixels(pvRT, 0, 0, 240, 180, px); renderer.setRenderTarget(old); renderer.setClearColor(0x000000, 1);
     pvScene.remove(g); RD.night = -1;
     const c = mkCanvas(240, 180), cx = c.getContext('2d'), im = cx.createImageData(240, 180);
