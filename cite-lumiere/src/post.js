@@ -110,7 +110,7 @@ function renderFrame() {
 }
 /* qualité : auto / haute / moyenne / basse */
 function setQuality(q, auto) {
-  POST.q = q; POST.lvl = q === 'basse' ? 0 : q === 'moyenne' ? 1 : 2;
+  POST.q = q; POST.lvl = q === 'basse' ? 0 : q === 'moyenne' ? 1 : 2; PXK.value = POST.lvl > 1 ? 1 : 0;
   RD.dmax = q === 'basse' ? 1 : q === 'moyenne' ? 1.5 : 2;
   if (sun.shadow.map) { const s = q === 'basse' ? 1024 : 2048; if (sun.shadow.mapSize.x !== s) { sun.shadow.mapSize.set(s, s); sun.shadow.map.dispose(); sun.shadow.map = null; } }
   if (!auto && G) { G.set.gq = 'auto' === q ? 'auto' : q; save(); }

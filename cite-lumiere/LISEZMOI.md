@@ -40,6 +40,17 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 5.4
+
+- **Usines en vraie 3D** : grand hall en bardage métal, toit en dents de scie vitré, quais de chargement avec camions,
+  silos, tuyaux, tapis roulant, cheminée en béton qui fume, bureaux sur le côté.
+- **Nouvelle fenêtre des usines et des commerces** : à gauche ce qui est en cours (barre de progression, bouton Accélérer,
+  Récolter), à droite tout ce qu'on peut fabriquer avec la recette (ce qu'on a / ce qu'il faut, en rouge si ça manque).
+- **Fenêtres en creux** : en qualité « haute », les fenêtres des façades ont de la profondeur quand la caméra tourne.
+- **Immeubles sculptés** : balcons avec garde-corps en fer, avancées vitrées sur plusieurs étages, corniches à deux niveaux.
+- **Maisons détaillées** : toits qui dépassent avec une vraie épaisseur, perron avec auvent et poteaux, garage avec porte,
+  cheminées, et les voitures garées ont la même forme que celles qui roulent.
+
 ## Nouveautés 5.3
 
 - **Façades en vraies photos** sur les immeubles, les bureaux et les tours : briques, béton, verre, avec le relief et les reflets des vitres

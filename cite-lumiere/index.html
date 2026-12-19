@@ -1593,11 +1593,43 @@ const MT = {}, NIGHT_MATS = [], GLOW_MATS = [];
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _one = new THREE.Vector3(1, 1, 1);
 function lam(col, o) { const k = 'l' + col + (o ? JSON.stringify(o) : ''); return MT[k] || (MT[k] = new LMat(Object.assign({ color: col }, o || {}))); }
 function phong(col, o) { const k = 'p' + col + (o ? JSON.stringify(o) : ''); return MT[k] || (MT[k] = new PMat(Object.assign({ color: col, shininess: 60, specular: 0x667788 }, o || {}))); }
+/* ---- fenêtres en creux : la façade est plate, mais un petit calcul par pixel (« parallaxe ») creuse les vitres :
+   quand la caméra tourne, le bord du mur cache une partie de la vitre et l'embrasure apparaît, comme en vrai.
+   La profondeur vient de la carte de brillance (les vitres sont lisses). Seulement en qualité haute. */
+const PXK = { value: 1 };
+function parallaxify(m, depth, lo, hi) {
+  m.extensions = Object.assign(m.extensions || {}, { derivatives: true });
+  m.customProgramCacheKey = () => 'fac-px';
+  m.onBeforeCompile = sh => {
+    sh.uniforms.pxK = PXK; sh.uniforms.pxD = { value: depth }; sh.uniforms.pxT = { value: new THREE.Vector2(lo, hi) };
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', `uniform float pxK; uniform float pxD; uniform vec2 pxT;
+float pxDepth(vec2 uv) { return 1. - smoothstep(pxT.x, pxT.y, texture2D(roughnessMap, uv).g); }
+void main() {
+  vec2 pUv = vUv; float pAO = 1.;
+  if (pxK * pxD > 0.) {
+    vec3 p = -vViewPosition, dp1 = dFdx(p), dp2 = dFdy(p); vec2 du1 = dFdx(vUv), du2 = dFdy(vUv);
+    vec3 N = normalize(vNormal), V = normalize(vViewPosition);
+    vec3 a1 = cross(dp2, N), a2 = cross(N, dp1); float D = dot(dp1, a1);
+    if (abs(D) > 1e-12) {
+      vec3 gu = (a1 * du1.x + a2 * du2.x) / D, gv = (a1 * du1.y + a2 * du2.y) / D;
+      float fade = 1. - smoothstep(30., 70., length(vViewPosition));
+      vec2 st = vec2(dot(gu, V), dot(gv, V)) / max(dot(N, V), .3) * pxD * pxK * fade * .125;
+      float d = 0., h = pxDepth(pUv);
+      for (int i = 0; i < 8; i++) { if (d >= h) break; pUv -= st; d += .125; h = pxDepth(pUv); }
+      pAO = (d > .2 && h < d - .1) ? .62 : 1. - d * .14; // côté de l'embrasure dans l'ombre, fond un peu plus sombre
+    }
+  }
+#define vUv pUv
+`).replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= pAO;');
+  };
+}
 function facMat(key, col) {
   const k = 'F' + key + (col || ''); if (MT[k]) return MT[k];
   const t = facadeTex(key, col), glass = key.startsWith('verre') || key === 'vitrine' || key === 'pVerre';
   const m = new LMat({ map: t.map, normalMap: t.nor, roughnessMap: t.rough, roughness: 1, emissive: 0xffffff, emissiveMap: t.emi, emissiveIntensity: 0, envMapIntensity: glass ? 1.6 : 1.25 });
   if (t.photo) { m.color.setScalar(t.gain); if (t.tint) m.color.multiply(t.tint); } // la photo a déjà ses vraies couleurs
+  const ph = key[0] === 'p' && key !== 'pierre', cur = FAC[key] && FAC[key].pat === 'curtain';
+  if (key !== 'pVerre' && key !== 'metal') parallaxify(m, ph ? .05 : cur ? .018 : .032, ph ? .13 : .08, ph ? .28 : .3);
   m.userData.fac = 1; m.userData.glass = glass; NIGHT_MATS.push(m); return (MT[k] = m);
 }
 function roofMat(k) { const id = 'R' + k; if (MT[id]) return MT[id]; const t = roofTex(k); return (MT[id] = new LMat({ map: t, normalMap: t.userData && t.userData.nor, roughness: k === 'zinc' || k === 'tole' || k === 'toleR' || k === 'solaire' ? .45 : .88, metalness: k === 'zinc' || k === 'tole' ? .35 : 0 })); }
@@ -1712,7 +1744,7 @@ function triGeo(tris) { // liste de triangles [[x,y,z],[x,y,z],[x,y,z], uv?]
   for (const t of tris) { const u = t[3] || [0, 0, 1, 0, .5, 1]; for (const i of [0, 2, 1]) { pos.push(...t[i]); uv.push(u[i * 2], u[i * 2 + 1]); } } // ordre inversé : faces tournées vers l'extérieur
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g;
 }
-function Gable(m, x, y, z, w, d, h, roof, wall, ry, over) { // toit à deux pans, faîtage selon x
+function Gable(m, x, y, z, w, d, h, roof, wall, ry, over, fas) { // toit à deux pans, faîtage selon x
   const o = over == null ? .05 : over, a = w / 2 + o, b = d / 2 + o, c = d / 2, hw = w / 2;
   const sl = Math.hypot(b, h);
   const slopes = triGeo([
@@ -1724,6 +1756,11 @@ function Gable(m, x, y, z, w, d, h, roof, wall, ry, over) { // toit à deux pans
     const k = 1 / (4 * BW), kv = 1 / (4 * FH);
     const ends = triGeo([[[-hw, 0, c], [-hw, 0, -c], [-hw, h * c / b, 0], [0, 0, 2 * c * k, 0, c * k, h * kv]], [[hw, 0, -c], [hw, 0, c], [hw, h * c / b, 0], [0, 0, 2 * c * k, 0, c * k, h * kv]]]);
     m.put(ends, wall, x, y, z, ry);
+  }
+  if (fas) { // planches de rive : le toit a une vraie épaisseur et dépasse des murs
+    const t = Math.atan2(h, b);
+    for (const sz of [-1, 1]) B(m, x, y - .026, z + sz * b, 2 * a + .012, .03, .014, fas);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) m.put(new THREE.BoxGeometry(.016, .03, sl + .012), fas, x + sx * a, y + h / 2 - .012, z + sz * b / 2, 0, sz * t);
   }
 }
 function Lathe(m, x, y, z, pts, mat, seg) { m.put(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg || 20), mat, x, y, z); }
@@ -1750,7 +1787,12 @@ function tree3(m, x, z, s, kind) {
 }
 function bush(m, x, z, s, mat) { Sph(m, x, .05 * s, z, .09 * s, mat || M.hedge(), 1.2, .8, 1.2, 0); }
 function hedge(m, x, z, w, d) { B(m, x, 0, z, w, .1, d, M.hedge()); }
-function parked(m, x, z, ry, col) { B(m, x, .025, z, .42, .08, .19, lam(col), null, 0, ry); B(m, x - .02 * Math.cos(ry || 0), .1, z + .02 * Math.sin(ry || 0), .24, .06, .17, M.glass(), lam(col), 0, ry); }
+function parked(m, x, z, ry, col) { // la même voiture (capot, pare-brise, roues) que celles qui roulent
+  const vg = vehGeo('berline'), k = .42 / vg.L, S = [k, k, k];
+  const paint = MT['pk' + col] || (MT['pk' + col] = new LMat({ color: col, roughness: .32, metalness: .25, envMapIntensity: 1.4 }));
+  const det = MT.pkd || (MT.pkd = new LMat({ vertexColors: true, roughness: .7 })), gl = MT.pkg || (MT.pkg = new LMat({ color: '#2a3440', roughness: .06, metalness: .1, envMapIntensity: 2 }));
+  m.put(vg.b.clone(), paint, x, .026, z, ry, 0, 0, S); m.put(vg.d.clone(), det, x, .026, z, ry, 0, 0, S); m.put(vg.g.clone(), gl, x, .026, z, ry, 0, 0, S);
+}
 function ac(m, x, y, z, r) { const n = 2 + Math.floor(r() * 3); for (let i = 0; i < n; i++) acUnit(m, x + (r() - .5) * .5, y, z + (r() - .5) * .5, r); }
 /* ---- équipements de toit (comme sur les vrais immeubles) : clims à ventilateur, gaines, cheminées d'aération, verrières, antennes ---- */
 function acUnit(m, x, y, z, r) { // groupe de clim : caisson, grille sombre et ventilateur rond sur le dessus
@@ -1785,6 +1827,27 @@ function flowers(m, x, z, w, d, r) { B(m, x, 0, z, w, .04, d, lam('#6b4a2f')); c
 const pick2r = (r, a) => a[Math.floor(r() * a.length)];
 function sign(m, txt, bg, x, y, z, w, ry, fg) { const g = new THREE.PlaneGeometry(w, w / 4); m.put(g, texMat('sg' + txt + bg, signTex(txt, bg, fg)), x, y, z, ry); }
 
+/* ---- maisons : socle, planches d'angle, bandeau, perron avec auvent, porte de garage ---- */
+function garageMat() {
+  if (MT.garage) return MT.garage; const c = mkCanvas(64, 64), g = c.getContext('2d');
+  g.fillStyle = '#e9e7e1'; g.fillRect(0, 0, 64, 64);
+  for (let y = 0; y < 64; y += 16) { g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(0, y, 64, 1.5); g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(0, y + 1.5, 64, 1); for (let x = 4; x < 64; x += 15) { g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(x, y + 4, 11, 9); } }
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, 64, 2); g.fillRect(0, 0, 2, 64); g.fillRect(62, 0, 2, 64);
+  return (MT.garage = new LMat({ map: ctex(c), roughness: .6 }));
+}
+function houseBody(m, x, z, w, d, h, wall, trim, ou, fl) { // h = hauteur des murs (sans le toit)
+  B(m, x, .02, z, w + .026, .05, d + .026, M.conc2()); // soubassement
+  B(m, x, .02, z, w, h + .02, d, wall, M.conc(), ou);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(m, x + sx * (w / 2 - .006), .07, z + sz * (d / 2 - .006), .02, h - .05, .02, trim); // planches d'angle
+  for (let f = 1; f < (fl || 1); f++) B(m, x, .02 + f * FH, z, w + .012, .016, d + .012, trim); // bandeau entre étages
+}
+function porch(m, x, zf, w, trim, roof) { // perron, deux poteaux et un auvent au-dessus de la porte (façade avant en zf)
+  B(m, x, .02, zf + .055, w, .04, .11, M.conc()); B(m, x, .02, zf + .125, w * .6, .02, .04, M.conc());
+  B(m, x, .06, zf + .004, .1, .185, .01, trim); B(m, x, .06, zf + .008, .08, .17, .01, M.wood()); // cadre + porte
+  for (const sx of [-1, 1]) B(m, x + sx * (w / 2 - .014), .06, zf + .095, .018, .17, .018, trim);
+  B(m, x, .23, zf + .06, w + .02, .022, .13, trim, roof);
+}
+function chimney2(m, x, y, z, h, col) { B(m, x, y, z, .07, h, .07, lam(col || '#8a5040'), lam('#3a3230')); B(m, x, y + h, z, .09, .018, .09, lam('#6f6a64')); }
 /* ================= Zones résidentielles : de la petite maison au gratte-ciel ================= */
 function mRes(m, o) {
   const { lvl, v, tier } = o, r = rng(v * 131 + lvl * 17 + tier * 7 + 1), ou = Math.floor(r() * 4) * .25;
@@ -1792,21 +1855,23 @@ function mRes(m, o) {
   if (lvl <= 2) {
     lot(m, 2, 2, 'lawn');
     const col = pal(COLS.maison), wall = facMat('maison', col), roof = roofMat(r() < .6 ? 'tuiles' : 'ardoise');
+    const trim = lam(v % 4 === 1 ? '#3d4a3f' : '#efece4');
     if (lvl === 1) {
-      B(m, -.2, .02, -.2, .95, FH + .04, .75, wall, M.conc(), ou);
-      if (r() < .5) Pyr(m, -.2, FH + .06, -.2, 1.05, .85, .32, roof); else Gable(m, -.2, FH + .06, -.2, .95, .75, .3, roof, wall);
-      B(m, -.05, .02, .17, .14, .2, .02, M.wood());
-      B(m, -.45, FH + .1, -.35, .08, .25, .08, lam('#8a5040'));
+      houseBody(m, -.2, -.2, .95, .75, FH + .04, wall, trim, ou, 1);
+      if (r() < .5) { Pyr(m, -.2, FH + .06, -.2, 1.11, .91, .32, roof); B(m, -.2, FH + .03, -.2, 1.105, .03, .905, trim); } else Gable(m, -.2, FH + .06, -.2, .95, .75, .3, roof, wall, 0, .08, trim);
+      porch(m, -.05, .175, .24, trim, roof);
+      chimney2(m, -.45, FH + .1, -.35, .25);
       B(m, .55, .03, .25, .3, .01, 1.4, patMat('pave')); parked(m, .55, .45, Math.PI / 2, pick2r(r, COLS.voiture));
       hedge(m, -.1, -.93, 1.75, .06); hedge(m, -.93, 0, .06, 1.8);
-      tree3(m, -.6, .6, 1.1, r() < .5 ? 'clair' : ''); if (r() < .6) tree3(m, .2, -.75, .9); flowers(m, -.25, .3, .5, .12, r);
+      tree3(m, -.6, .6, 1.1, r() < .5 ? 'clair' : ''); if (r() < .6) tree3(m, .2, -.75, .9); flowers(m, -.45, .32, .3, .12, r);
     } else {
-      B(m, -.15, .02, -.2, 1.15, 2 * FH + .04, .85, wall, M.conc(), ou);
-      Gable(m, -.15, 2 * FH + .06, -.2, 1.15, .85, .34, roof, wall);
-      B(m, .2, 2 * FH + .14, -.42, .09, .34, .09, lam('#8a5040'), lam('#4a3a32')); // cheminée
+      houseBody(m, -.15, -.2, 1.15, .85, 2 * FH + .04, wall, trim, ou, 2);
+      Gable(m, -.15, 2 * FH + .06, -.2, 1.15, .85, .34, roof, wall, 0, .08, trim);
+      chimney2(m, .2, 2 * FH + .14, -.42, .34); // cheminée
+      porch(m, -.05, .225, .26, trim, roof);
       B(m, -.4, 2 * FH + .04, .06, .17, .19, .15, wall, null, ou); Pyr(m, -.4, 2 * FH + .23, .06, .22, .2, .09, roof); // lucarne
-      B(m, .62, .02, -.05, .42, .3, .55, wall, roofMat('gravier'), ou); B(m, .62, .02, .23, .32, .2, .01, lam('#e8e8e8'));
-      B(m, -.3, .02, .27, .5, .03, .14, M.wood()); // terrasse
+      B(m, .62, .02, -.05, .42, .3, .55, wall, null, ou); Gable(m, .62, .32, -.05, .42, .55, .12, roof, wall, 0, .05, trim); // garage
+      B(m, .62, .02, .227, .32, .21, .008, garageMat()); B(m, .62, .23, .226, .35, .02, .01, trim);
       B(m, .62, .03, .6, .34, .01, .7, patMat('pave')); parked(m, .62, .6, Math.PI / 2, pick2r(r, COLS.voiture));
       if (tier >= 2) { B(m, -.35, .0, .65, .55, .035, .32, lam('#e9e5dc')); B(m, -.35, .01, .65, .48, .03, .25, phong('#3fb2e0', { shininess: 120 })); }
       else flowers(m, -.4, .62, .6, .15, r);
@@ -2264,11 +2329,28 @@ function mZSite(m) {
 /* corps d'immeuble : murs, corniche en saillie, acrotère, édicule et clims sur le toit */
 function bodyCap(m, x, z, w, d, y0, h, wall, trim, ou, r, bare) {
   B(m, x, y0, z, w, h, d, wall, roofMat('gravier'), ou);
-  const yt = y0 + h; B(m, x, yt - .012, z, w + .045, .03, d + .045, trim);
+  const yt = y0 + h; B(m, x, yt - .012, z, w + .045, .03, d + .045, trim); B(m, x, yt - .03, z, w + .022, .018, d + .022, trim);
   const t = .025; for (const [dx, dz, ww, dd] of [[0, -d / 2 + t / 2, w, t], [0, d / 2 - t / 2, w, t], [-w / 2 + t / 2, 0, t, d], [w / 2 - t / 2, 0, t, d]]) B(m, x + dx, yt + .018, z + dz, ww, .05, dd, trim);
   if (!bare && w > .3 && d > .3) roofKit(m, x, yt + .018, z, w - .06, d - .06, r, h > 6 * FH);
 }
-function balconies(m, x, z, w, n, y0, mat) { for (let f = 1; f < n; f++) B(m, x, y0 + f * FH - .01, z, w, .025, .07, mat); }
+function railMat() { // garde-corps à barreaux (les vides sont vraiment transparents)
+  if (MT.rail) return MT.rail;
+  const c = mkCanvas(64, 32), g = c.getContext('2d');
+  g.fillStyle = '#2b2f35'; g.fillRect(0, 0, 64, 4); g.fillRect(0, 27, 64, 3); for (let x = 2; x < 64; x += 6) g.fillRect(x, 0, 1.8, 32);
+  return (MT.rail = new LMat({ map: ctex(c, true), alphaTest: .5, side: THREE.DoubleSide, roughness: .5, metalness: .4 }));
+}
+function scaleUV(g, a, b) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * a, uv.getY(i) * b); return g; }
+function rail(m, x, y, z, w, d, ry) { // devant et sur les côtés d'un balcon
+  const h = .055, k = 1 / .16;
+  m.put(scaleUV(new THREE.PlaneGeometry(w, h), w * k, 1), railMat(), x, y + h / 2, z + d / 2, ry);
+  for (const s of [-1, 1]) m.put(scaleUV(new THREE.PlaneGeometry(d, h), d * k, 1), railMat(), x + s * w / 2, y + h / 2, z, Math.PI / 2);
+}
+function balconies(m, x, z, w, n, y0, mat) { // dalle en saillie + garde-corps, un par étage
+  for (let f = 1; f < n; f++) { const y = y0 + f * FH; B(m, x, y - .012, z + .012, w, .022, .095, mat); rail(m, x, y + .01, z + .012, w - .008, .09); }
+}
+function oriel(m, x, z, w, y, h, wall, trim, ou) { // bow-window : avancée vitrée sur plusieurs étages
+  B(m, x, y - .018, z + .04, w + .02, .018, .09, trim); B(m, x, y, z + .035, w, h, .07, wall, null, ou); B(m, x, y + h, z + .04, w + .02, .022, .09, trim);
+}
 function mZone(m, o) {
   const t = o.t, lvl = Math.max(1, o.lvl || 1), v = o.v || 0, r = rng(v * 53 + lvl * 7 + (t === 'zr' ? 1 : t === 'zc' ? 2 : 3) * 101), ou = Math.floor(r() * 4) * .25;
   if (t === 'zr') {
@@ -2276,15 +2358,22 @@ function mZone(m, o) {
       lot(m, 1, 1, 'lawn');
       const col = COLS.maison[v % COLS.maison.length], wall = facMat('maison', col), roof = roofMat(v % 3 === 0 ? 'ardoise' : 'tuiles'), h = lvl * FH;
       const w = lvl === 1 ? .52 : .56, d = lvl === 1 ? .44 : .48;
-      B(m, -.1, .02, -.08, w, h + .02, d, wall, M.conc(), ou);
-      if (v % 2 || lvl === 2) Gable(m, -.1, h + .04, -.08, w, d, .2, roof, wall, 0, .03); else Pyr(m, -.1, h + .04, -.08, w + .08, d + .08, .2, roof);
-      B(m, -.06, .02, d / 2 - .08 + .005, .09, .17, .012, M.wood()); // porte
-      if (lvl === 2) { B(m, .06, h + .1, -.2, .06, .2, .06, lam('#8a5040'), lam('#4a3a32')); B(m, -.22, .02, .2, .22, .03, .12, M.wood()); }
+      const trim = lam(v % 4 === 1 ? '#3d4a3f' : '#efece4'), zf = -.08 + d / 2;
+      houseBody(m, -.1, -.08, w, d, h, wall, trim, ou, lvl);
+      if (v % 2 || lvl === 2) Gable(m, -.1, h + .04, -.08, w, d, .2, roof, wall, 0, .07, trim);
+      else { Pyr(m, -.1, h + .04, -.08, w + .14, d + .14, .2, roof); B(m, -.1, h + .012, -.08, w + .135, .03, d + .135, trim); }
+      porch(m, -.06, zf, .2, trim, roof);
+      B(m, -.06, .026, (zf + .15 + .5) / 2, .09, .004, .5 - zf - .15, patMat('pave')); // allée jusqu'au trottoir
+      if (lvl === 2) {
+        chimney2(m, .06, h + .1, -.2, .2);
+        B(m, .33, .02, -.22, .2, .25, .32, wall, null, ou); Gable(m, .33, .27, -.22, .2, .32, .08, roof, wall, 0, .035, trim); // garage
+        B(m, .33, .02, -.057, .15, .18, .006, garageMat());
+      }
       B(m, .33, .027, .16, .18, .004, .64, patMat('pave'));
       if (r() < .7) parked(m, .33, .28, Math.PI / 2, pick2r(r, COLS.voiture));
       hedge(m, -.06, -.45, .84, .04);
       tree3(m, -.36, .34, .55 + r() * .2, r() < .5 ? 'clair' : '');
-      if (r() < .5) flowers(m, -.12, .3, .28, .08, r);
+      if (r() < .5) flowers(m, .1, .36, .12, .08, r);
       return;
     }
     if (lvl === 3) { // petit immeuble ou maisons de ville
@@ -2319,16 +2408,16 @@ function mZone(m, o) {
       const wa = W1 * .56, wb = W1 - wa, db = D1 * .62;
       bodyCap(m, -W1 / 2 + wa / 2, z0, wa, D1, y1, (nf - 1) * FH, wall, trim, ou, r);
       bodyCap(m, W1 / 2 - wb / 2, z0 + D1 / 2 - db / 2, wb, db, y1, (nf - 2) * FH, wall, trim, ou + .5, r);
-      balconies(m, -W1 / 2 + wa / 2, z0 + D1 / 2 + .03, wa * .8, nf, .02, trim);
+      balconies(m, -W1 / 2 + wa / 2, z0 + D1 / 2, wa * .8, nf, y1 - FH, trim);
     } else if (shape === 2) { // barre + tour d'angle plus haute
       bodyCap(m, 0, z0, W1, D1, y1, (nf - 1) * FH, wall, trim, ou, r);
       bodyCap(m, W1 / 2 - .13, z0 + D1 / 2 - .13, .28, .28, y1, nf * FH, facMat(fk === 'pBrique2' ? 'pBeton' : 'pBrique2'), trim, ou, r, 1);
-      balconies(m, -.12, z0 + D1 / 2 + .03, W1 * .5, nf, .02, trim);
+      balconies(m, -.12, z0 + D1 / 2, W1 * .5, nf, y1 - FH, trim);
     } else { // barre avec attique en retrait (ou tour à couronne)
       const hb = (nf - (tall ? 3 : 2)) * FH, ht = (tall ? 2 : 1) * FH;
       bodyCap(m, 0, z0, W1, D1, y1, hb, wall, trim, ou, r, 1);
       bodyCap(m, 0, z0 - .03, W1 - .16, D1 - .18, y1 + hb + .03, ht, wall, trim, ou, r);
-      if (!vit) balconies(m, 0, z0 + D1 / 2 + .03, W1 * .7, nf - (tall ? 2 : 1), .02, trim);
+      if (!vit) { balconies(m, 0, z0 + D1 / 2, W1 * .36, nf - (tall ? 2 : 1), y1 - FH, trim); for (const s of [-1, 1]) oriel(m, s * (W1 / 2 - .13), z0 + D1 / 2, .2, y1 + FH, hb - 2 * FH, wall, trim, ou + .25); }
       if (tall) { Cyl(m, .16, y1 + hb + ht + .06, -.1, .055, .055, .12, M.metal(), 10); Cyl(m, -.18, y1 + hb + ht + .06, -.06, .006, .006, .4, M.dark(), 4); }
     }
     if (fk === 'pierre' || fk === 'enduit' || fk === 'brique') for (const x of [-W1 / 2 + .015, W1 / 2 - .015]) B(m, x, y1, z0 + D1 / 2 + .012, .035, (shape === 1 && x > 0 ? nf - 2 : nf - 1) * FH, .02, trim); // chaînes d'angle
@@ -5511,7 +5600,7 @@ function renderFrame() {
 }
 /* qualité : auto / haute / moyenne / basse */
 function setQuality(q, auto) {
-  POST.q = q; POST.lvl = q === 'basse' ? 0 : q === 'moyenne' ? 1 : 2;
+  POST.q = q; POST.lvl = q === 'basse' ? 0 : q === 'moyenne' ? 1 : 2; PXK.value = POST.lvl > 1 ? 1 : 0;
   RD.dmax = q === 'basse' ? 1 : q === 'moyenne' ? 1.5 : 2;
   if (sun.shadow.map) { const s = q === 'basse' ? 1024 : 2048; if (sun.shadow.mapSize.x !== s) { sun.shadow.mapSize.set(s, s); sun.shadow.map.dispose(); sun.shadow.map = null; } }
   if (!auto && G) { G.set.gq = 'auto' === q ? 'auto' : q; save(); }
@@ -6033,7 +6122,7 @@ const VIEWS = {
     <div class="sec">En ligne</div><p class="note">${NET.on ? 'Connecté. Ton numéro de maire : ' + esc((NET.uid || '').slice(0, 8)) : 'Le mode en ligne n\'est pas branché sur cette version.'}</p>
     ${NAT && NAT.privacyRequired ? `<button class="btn gy" data-a="privacy">Confidentialité des pubs</button>` : ''}
     <div class="sec">Partie</div><button class="btn rd" data-a="reset">Recommencer à zéro</button>
-    <p class="note">Cité Lumière · GLM STUDIO · version 5.3</p>`;
+    <p class="note">Cité Lumière · GLM STUDIO · version 5.4</p>`;
     return { t: 'Réglages', b: s, tall: 1 };
   },
   /* ----- infos ville ----- */
