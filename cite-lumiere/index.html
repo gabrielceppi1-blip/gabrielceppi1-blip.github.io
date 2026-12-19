@@ -2906,7 +2906,7 @@ function aoAll(m) { // l'ombre douce de Blender assombrit aussi la lumière du s
   m.customProgramCacheKey = () => 'aoAll'; return m;
 }
 const ASSET_COL = { frame: '#ece8de', door: '#4a2d1c', pot: '#b8643f', zincD: '#6f7a84' };
-const SHOP_COL = ['#1f3b30', '#1d1f22', '#5a1e22', '#22344f'];
+const SHOP_COL = ['#2f7a55', '#2b4f7e', '#b23a30', '#c98b3a'];
 function glassPal() { // 16 vitres : certaines allumées le soir (chaud, froid, lueur bleue d'écran)
   if (TX.gpal) return TX.gpal; const c = mkCanvas(16, 1), g = c.getContext('2d'), r = rng(77);
   for (let i = 0; i < 16; i++) { const v = r(); g.fillStyle = v < .5 ? '#000' : v < .62 ? '#7fa2ff' : v < .8 ? '#ffe8c4' : '#ffc27a'; g.fillRect(i, 0, 1, 1); }
@@ -2923,13 +2923,13 @@ function railTex() { // garde-corps en fonte : barreaux, cercles et volutes
   const t = ctex(c, true); return (TX.rail2 = t);
 }
 /* « habillage » : chaque modèle donne des rôles (mur, toit, volets…) ; la variante choisit la vraie matière et la couleur */
-const HOUSE_WALL = ['#f1e4cb', '#e9d2ab', '#f4f0e8', '#e6c7a2', '#dcd6ca', '#efdcc0', '#e9d0c2', '#e2e2d6'];
-const TOWER_WALL = ['#f2f0ea', '#e6e2d8', '#d9dcdc', '#efe4d2', '#e9d9c9', '#dfe2e6'];
+const HOUSE_WALL = ['#f7e3b5', '#f4cfa8', '#fbf6ec', '#d3e6dc', '#f2d2c8', '#f6e9c9', '#d9e5f0', '#efd8a6'];
+const TOWER_WALL = ['#f7f5ef', '#efe6d4', '#e2eaf0', '#f4e2cf', '#e8efe3', '#f2ece2'];
 const CONC_TINT = ['#ffffff', '#eeeae2', '#e3e5e6'];
-const STONE_TINT = ['#ffffff', '#f7ecd9', '#eae7e1', '#fbf1e4'];
-const ROOF_AGE = ['#ffffff', '#e9e0da', '#f2e6dc', '#ddd6d2'];
-const SHUT_COL = ['#617d6c', '#41617c', '#7f322c', '#ebe8e1', '#30493a', '#8b9ba1', '#6b4b33', '#4f6f90'];
-const DOOR_COL = ['#4a2d1c', '#2e4a5f', '#6b2a24', '#33473a', '#1f2328', '#7a5a3c'];
+const STONE_TINT = ['#fffaf0', '#ffe2bd', '#eef0f2', '#ffe0d2'];
+const ROOF_AGE = ['#ffffff', '#ffe6d6', '#fff0e4', '#f6e2d8'];
+const SHUT_COL = ['#5b9a74', '#3f78b5', '#c2473b', '#f2efe7', '#2f7a5a', '#7fa6c0', '#d9a03b', '#4a86c8'];
+const DOOR_COL = ['#7a4a2a', '#2f6aa0', '#b23a30', '#2f7a55', '#3a3f47', '#c98b3a'];
 function skin(mat, v) {
   switch (mat) {
     case 'wall': return v % 5 === 3 ? { t: 'brick' } : { t: 'plaster', c: HOUSE_WALL[v % 8] };
