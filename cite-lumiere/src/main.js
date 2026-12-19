@@ -59,4 +59,4 @@ function boot() {
   window.CITE = { G: () => G, W, CITY, RD, tick, recalc, save };
 }
 const fontsReady = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
-Promise.all([fontsReady, Promise.race([PHOTO.ready, new Promise(r => setTimeout(r, 3000))])]).then(boot).catch(e => { console.error(e); boot(); });
+Promise.all([fontsReady, Promise.race([PHOTO.ready, new Promise(r => setTimeout(r, 3000))]), Promise.race([ASSET.ready, new Promise(r => setTimeout(r, 6000))])]).then(boot).catch(e => { console.error(e); boot(); });

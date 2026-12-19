@@ -75,17 +75,20 @@ const treeCol = (h, pin, out) => out.setHSL(pin ? .3 + h * .06 : .2 + h * .08, p
 function mergeGeos(list) {
   let n = 0; for (const g of list) n += g.attributes.position.count;
   const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), hasCol = list.some(g => g.attributes.color), col = hasCol ? new Float32Array(n * 3) : null;
+  const uv2 = list.some(g => g.attributes.uv2) ? new Float32Array(n * 2) : null;
   let o = 0;
   for (const g of list) {
     const c = g.attributes.position.count;
     pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3);
     if (g.attributes.uv) uv.set(g.attributes.uv.array, o * 2);
+    if (uv2 && g.attributes.uv2) uv2.set(g.attributes.uv2.array, o * 2);
     if (col) { if (g.attributes.color) col.set(g.attributes.color.array, o * 3); else col.fill(1, o * 3, (o + c) * 3); }
     o += c;
   }
   const r = new THREE.BufferGeometry();
   r.setAttribute('position', new THREE.BufferAttribute(pos, 3)); r.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); r.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   if (col) r.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  if (uv2) r.setAttribute('uv2', new THREE.BufferAttribute(uv2, 2));
   r.computeBoundingSphere(); r.computeBoundingBox(); return r;
 }
 function xform(geo, x, y, z, ry, rx, rz, s) {
@@ -809,6 +812,7 @@ function mZone(m, o) {
     }
     // immeubles et tours : socle vitré, corps en L / avec attique / tour d'angle, corniches, toit équipé
     lot(m, 1, 1, 'pave');
+    if (lvl === 4 && ASSET.ok && putAsset(m, 'hauss4', 0, .02, -.04, 0, v)) return; // immeuble en pierre modélisé dans Blender
     const tall = lvl === 5, nf = tall ? 9 : 5, z0 = -.04, shape = tall ? 3 : v % 3;
     const fk = tall ? ['pTour2', 'pVerre', 'pTour1', 'pierre'][v % 4] : ['pierre', 'pBrique', 'pBeton', 'pBrique2', 'enduit'][v % 5], ph = fk[0] === 'p' && fk !== 'pierre', vit = fk === 'pVerre';
     const wall = facMat(fk, fk === 'enduit' ? ['#d6c3a2', '#c7b69e', '#d2b597', '#b8c0c2'][(v >> 2) % 4] : null);
