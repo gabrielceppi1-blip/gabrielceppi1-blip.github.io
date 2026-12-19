@@ -50,6 +50,13 @@ def cyl(mat, x, y, z0, z1, r, seg=8, r2=None, caps=True):
     bm = bmx(mat)
     bmesh.ops.create_cone(bm, cap_ends=caps, segments=seg, radius1=r, radius2=r if r2 is None else r2, depth=z1 - z0, matrix=Matrix.Translation((x, y, (z0 + z1) / 2)))
 
+def tube(mat, p0, p1, r, seg=8, caps=True):
+    """cylindre entre deux points (tuyaux, passerelles)"""
+    p0, p1 = Vector(p0), Vector(p1); d = p1 - p0
+    q = Vector((0, 0, 1)).rotation_difference(d.normalized())
+    M = Matrix.Translation((p0 + p1) / 2) @ q.to_matrix().to_4x4()
+    bmesh.ops.create_cone(bmx(mat), cap_ends=caps, segments=seg, radius1=r, radius2=r, depth=d.length, matrix=M)
+
 def slab(mat, top, t):
     """dalle épaisse : polygone du dessus (sens trigo vu du dessus/extérieur) + épaisseur t vers l'intérieur"""
     top = [V3(p) for p in top]

@@ -23,6 +23,8 @@ MODELS = {
     'tRbase': R.tower_res_base, 'tRmid': R.tower_res_mid, 'tRtop': lambda: R.tower_top(False),
     'shop1': lambda: R.shop(7.6, 6.2, 1, 'gable'), 'shop2': lambda: R.shop(7.6, 6.2, 2, 'flat'),
     'store': lambda: R.store(15.0, 11.0, False), 'storeB': lambda: R.store(18.0, 13.5, True),
+    # industrie : atelier, entrepôt, usines à sheds (brique / tôle + silos), grande usine 2x2
+    'ind1': R.workshop, 'ind2': R.warehouse, 'ind3': lambda: R.factory(True, 3.8, 1.5, False), 'ind4': lambda: R.factory(False, 4.4, 1.4, True), 'usineB': R.usine_big,
     'tObase': R.office_base, 'tOmid': R.office_mid, 'tOtop': lambda: R.tower_top(True),
 }
 NOGROUND = {'tRmid', 'tOmid', 'tRtop', 'tOtop'}

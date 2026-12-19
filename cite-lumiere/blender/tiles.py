@@ -122,6 +122,25 @@ def zinc(name, col, tw, th, per):
     nt.links.new(mr.outputs[0], dk.inputs[0]); nt.links.new(dk.outputs[2], bs.inputs['Base Color'])
     return m
 
+def ribbed(name, col, tw, th, per):
+    """bardage en tôle nervurée : nervures trapézoïdales verticales, salissures douces, coulures sous les nervures"""
+    m, nt, bs, tc = base(name)
+    wv = N(nt, 'ShaderNodeTexWave', wave_type='BANDS', bands_direction='X', wave_profile='SIN')
+    wv.inputs['Scale'].default_value = (2 * math.pi / 20) / per; wv.inputs['Distortion'].default_value = 0
+    nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+    tr = N(nt, 'ShaderNodeMapRange'); tr.inputs['From Min'].default_value = .3; tr.inputs['From Max'].default_value = .7; tr.clamp = True
+    nt.links.new(wv.outputs['Fac'], tr.inputs['Value'])  # profil trapézoïdal : plats en haut et en bas, flancs raides
+    n1 = torus_noise(nt, tc, tw, th, 1.0, 6); n2 = torus_noise(nt, tc, tw, th, 16, 4, .6)
+    mx = N(nt, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mx.inputs[0].default_value = .3; mx.inputs[6].default_value = (*lin(col), 1)
+    nt.links.new(n1.outputs['Fac'], mx.inputs[7])
+    sh = N(nt, 'ShaderNodeMapRange'); sh.inputs['To Min'].default_value = .8; sh.inputs['To Max'].default_value = 1.0
+    nt.links.new(tr.outputs[0], sh.inputs['Value'])
+    c2 = mix(nt, mx.outputs[2], sh.outputs[0], 1, 'MULTIPLY'); c3 = mix(nt, c2, n2.outputs['Fac'], .1, 'OVERLAY')
+    nt.links.new(c3, bs.inputs['Base Color'])
+    bp = N(nt, 'ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = .04
+    nt.links.new(tr.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs[0], bs.inputs['Normal'])
+    return m
+
 TILES = {
     # nom : (matériau, largeur, hauteur en mètres)
     'stone': (lambda: masonry('stone', '#dccfb5', 2.7, 2.08, 1.35, .52, .006, .35), 2.7, 2.08),
@@ -132,6 +151,7 @@ TILES = {
     'brick': (lambda: masonry('brick', '#9c4f35', 2.3, 1.5, .23, .075, .012, .6, grime=.3, var=.72, mortrgb='#b9ab98'), 2.3, 1.5),
     'tuile': (lambda: canal('tuile', '#a65c42', 2.1, 2.04, .21, .34), 2.1, 2.04),
     'beton': (lambda: masonry('beton', '#d2cfc8', 3.0, 3.0, 1.5, .75, .004, .3, grime=.4, var=.96, mortrgb='#aaa79f', offset=0), 3.0, 3.0),
+    'tole': (lambda: ribbed('tole', '#e6e8ea', 2.0, 2.0, .25), 2.0, 2.0),
     'ardoise': (lambda: masonry('ardoise', '#4a525c', 2.4, 1.8, .3, .2, .004, .5, grime=.25, var=.86, mortrgb='#2c3036', rows=.2), 2.4, 1.8),
 }
 ONLY = sys.argv[2:]

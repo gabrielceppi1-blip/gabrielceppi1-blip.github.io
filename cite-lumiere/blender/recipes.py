@@ -393,3 +393,225 @@ def store(W=15.0, D=11.0, big=False):
     box('trim', x0 - .12, x1 + .12, y0 - .12, y1 + .12, H, H + .2)
     flat_roof(x0, x1, y0, y1, H + .2, 'roofm', 'trim', ph=.6, pt=.22)
     for (x, y) in ((-4, 2), (2, 3), (5, -1.5)): ac_unit(x, y, H + .2)
+
+# ---------------- industrie ----------------
+# rôles : cladi = bardage en tôle (teinté par le jeu), roofi = couverture en tôle, rdoor/rdoor2 = portes sectionnelles,
+# band = bandeau de couleur, socle = béton, offw = enduit des bureaux, brickw = brique d'usine, skyl = lanterneaux, silo = tôle claire
+STEEL = 'c_2d3238'
+
+def steelwin(F, a0, a1, b0, b1, nx=3, nz=2, mat=STEEL, t=.07, rev=.18):
+    """fenêtre d'atelier : grille de profilés acier devant une seule vitre"""
+    e = -rev + .05
+    for k in range(nx + 1):
+        a = a0 + (a1 - a0) * k / nx; F.quad(mat, max(a0, a - t / 2), min(a1, a + t / 2), b0, b1, e)
+    for k in range(nz + 1):
+        z = b0 + (b1 - b0) * k / nz; F.quad(mat, a0, a1, max(b0, z - t / 2), min(b1, z + t / 2), e + .006)
+    glass(F, a0, a1, b0, b1, e - .03)
+
+def roller(F, a0, a1, b0, b1, mat='rdoor', rev=.3, coffre=True):
+    """porte sectionnelle : panneau à lames en relief, coffre au-dessus"""
+    e = -rev + .02
+    F.quad(mat, a0, a1, b0, b1, e)
+    n = max(3, int((b1 - b0) / .5))
+    for k in range(1, n):
+        z = b0 + (b1 - b0) * k / n; F.box(mat, a0, a1, z - .03, z + .03, e, e + .03)
+    if coffre: F.box('c_3a3f45', a0 - .12, a1 + .12, b1, b1 + .32, 0, .14)
+
+def pdoor(F, a0, a1, b0, b1, rev=.2):
+    e = -rev + .04; F.box('pdoor', a0, a1, b0, b1, e - .04, e, back=True)
+    F.box('c_3a3f45', a0 - .3, a1 + .3, b1 + .05, b1 + .15, 0, .9)  # petit auvent
+
+def plinth_segs(F, gaps, h=.4, mat='socle', p=.05):
+    """soubassement en béton le long de la façade, interrompu aux portes"""
+    a = 0.0
+    for g0, g1 in sorted(gaps) + [(F.L, F.L)]:
+        if g0 - a > .05: F.box(mat, a, g0, 0, h, 0, p)
+        a = max(a, g1)
+
+def sawtooth(x0, x1, y0, y1, zb, n, h, roof='roofi', endw='cladi', t=.12, over=.15):
+    """toit en sheds : pans de tôle qui montent vers l'arrière (visibles depuis la rue), verrières verticales tournées vers +y, noues avec chéneau"""
+    tw = (y1 - y0) / n; W = x1 - x0
+    for i in range(n):
+        ya, yb = y0 + i * tw, y0 + (i + 1) * tw; zh = zb + h
+        slab(roof, [(x0 - over, ya, zb), (x1 + over, ya, zb), (x1 + over, yb, zh), (x0 - over, yb, zh)], t)
+        glass_poly([(x1, yb, zb), (x0, yb, zb), (x0, yb, zh - t), (x1, yb, zh - t)])
+        nm = max(2, int(W / 1.2))
+        for k in range(1, nm): xx = x0 + W * k / nm; quad(STEEL, (xx + .04, yb + .03, zb), (xx - .04, yb + .03, zb), (xx - .04, yb + .03, zh - t), (xx + .04, yb + .03, zh - t))
+        zm = zb + (h - t) * .5
+        quad(STEEL, (x1, yb + .035, zm - .035), (x0, yb + .035, zm - .035), (x0, yb + .035, zm + .035), (x1, yb + .035, zm + .035))
+        poly(endw, [(x0, ya, zb), (x0, yb, zh), (x0, yb, zb)]); poly(endw, [(x1, ya, zb), (x1, yb, zb), (x1, yb, zh)])
+        if i < n - 1: box('gutter', x0 - over, x1 + over, yb - .12, yb + .12, zb - .02, zb + .08)
+
+def office_block(x0, x1, y0, y1, floors, FHo=3.1, wallm='offw', winf=('front', 'right'), door=None, skip=(), plinth=.3, roof='roofm', cap='trim'):
+    """petits bureaux : bandeaux de fenêtres, porte vitrée avec auvent, toit plat"""
+    H = plinth + floors * FHo
+    box('socle', x0 - .03, x1 + .03, y0 - .03, y1 + .03, 0, plinth)
+    for name, F in facades(x0, x1, y0, y1):
+        if name in skip: continue
+        ops = []
+        if name in winf:
+            for f in range(floors):
+                z = plinth + f * FHo
+                segs = [(.35, F.L - .35)]
+                if door and name == door[0] and f == 0:
+                    ops.append((door[1], door[2], plinth, plinth + 2.3, False)); segs = [(.35, door[1] - .4), (door[2] + .4, F.L - .35)]
+                for s0, s1 in segs:
+                    if s1 - s0 > .7: ops.append((s0, s1, z + .9, z + 2.3, False))
+        wall(F, wallm, plinth, H, ops, rev=.16)
+        for (a0, a1, b0, b1, _) in ops:
+            if b0 <= plinth + .01:
+                e = -.12; glass(F, a0 + .08, a1 - .08, b0, b1 - .08, e - .02)
+                for (p0, p1, q0, q1) in ((a0, a0 + .08, b0, b1), (a1 - .08, a1, b0, b1), (a0, a1, b1 - .08, b1), ((a0 + a1) / 2 - .03, (a0 + a1) / 2 + .03, b0, b1)): F.quad(STEEL, p0, p1, q0, q1, e)
+                F.box('c_3a3f45', a0 - .5, a1 + .5, b1 + .25, b1 + .4, 0, 1.3)
+            else:
+                steelwin(F, a0, a1, b0, b1, nx=max(1, round((a1 - a0) / 1.2)), nz=1, mat='c_3b4046', rev=.16)
+        band(F, H - .02, H + .0, .0, cap)
+    flat_roof(x0, x1, y0, y1, H, roof, cap, ph=.45, pt=.18)
+    return H
+
+def ind_gutters(x0, x1, ys, z, pipes=()):
+    for yy, s in ys:
+        box('gutter', x0 - .2, x1 + .2, yy + s * .05, yy + s * .25, z - .18, z - .04) if s > 0 else box('gutter', x0 - .2, x1 + .2, yy - .25, yy - .05, z - .18, z - .04)
+    for (x, y) in pipes: box('gutter', x - .06, x + .06, y - .06, y + .06, .1, z - .1)
+
+def workshop():
+    """petit atelier (1 case) : hangar à deux pans en tôle, grande porte, bureau accolé"""
+    x0, x1, y0, y1, H = -4.2, 2.0, -1.0, 4.2, 3.4
+    for name, F in facades(x0, x1, y0, y1):
+        if name == 'front':
+            ops = [(.6, 3.8, 0, 3.0, False), (4.5, 5.4, 0, 2.2, False)]
+            wall(F, 'cladi', 0, H, ops, rev=.3)
+            roller(F, .6, 3.8, 0, 3.0); pdoor(F, 4.5, 5.4, 0, 2.2)
+            plinth_segs(F, [(.6, 3.8), (4.5, 5.4)])
+        elif name == 'right':
+            ops = [(3.0, 4.6, 2.0, 2.9, False)]; wall(F, 'cladi', 0, H, ops, rev=.18); steelwin(F, 3.0, 4.6, 2.0, 2.9, 2, 1); plinth_segs(F, [])
+        elif name == 'left':
+            ops = [(.8, 2.3, 2.0, 2.9, False), (2.9, 4.4, 2.0, 2.9, False)]; wall(F, 'cladi', 0, H, ops, rev=.18)
+            for o in ops: steelwin(F, o[0], o[1], o[2], o[3], 2, 1)
+            plinth_segs(F, [])
+        else:
+            ops = [(1.0, 2.6, 2.0, 2.9, False), (3.6, 5.2, 2.0, 2.9, False)]; wall(F, 'cladi', 0, H, ops, rev=.18)
+            for o in ops: steelwin(F, o[0], o[1], o[2], o[3], 2, 1)
+            plinth_segs(F, [])
+        F.box('band', -.05 if name in ('front', 'back') else 0, F.L + (.05 if name in ('front', 'back') else 0), H - .35, H - .05, 0, .05)
+    h, over = 1.25, .35
+    gable_roof(x0, x1, y0, y1, H, h, over, .12, 'roofi', 'c_3b4046', gable_wall='cladi')
+    zl = H - over * h / ((y1 - y0) / 2); ym = (y0 + y1) / 2
+    ind_gutters(x0, x1, [(y0 - over, -1), (y1 + over, 1)], zl, [(x0 + .15, y0 - .1), (x1 - 2.6, y0 - .1)])
+    # lanterneaux translucides sur le pan avant
+    nrm = Vector((0, -h, ym - y0)).normalized() * .03
+    for xa in (-3.4, -1.2):
+        pts = []
+        for (xx, s) in ((xa, .2), (xa + 1.0, .2), (xa + 1.0, .8), (xa, .8)):
+            pts.append(Vector((xx, y0 + s * (ym - y0), H + s * h)) + nrm)
+        poly('skyl', pts)
+    cyl('metal', -2.8, 3.0, 3.7, 4.9, .2, 10); cyl('c_3b4046', -2.8, 3.0, 4.9, 5.05, .3, 10)
+    # bureau accolé à droite
+    office_block(2.45, 4.75, -1.9, 1.3, 1, FHo=3.0, winf=('front', 'right'), door=('front', 1.2, 2.0))
+    ac_unit(3.7, .2, 3.3)
+
+def warehouse():
+    """entrepôt (1 case) : grand volume en tôle, quai de chargement, lanterneaux, bureaux sur deux niveaux"""
+    x0, x1, y0, y1, H = -4.4, 2.4, -1.6, 4.4, 4.4
+    for name, F in facades(x0, x1, y0, y1):
+        if name == 'front':
+            ops = [(.6, 3.0, 1.1, 3.9, False), (3.4, 5.8, 1.1, 3.9, False), (6.0, 6.7, 0, 2.2, False)]
+            wall(F, 'cladi', 0, H, ops, rev=.3)
+            for (a0, a1, b0, b1, _) in ops[:2]:
+                roller(F, a0, a1, b0, b1, coffre=False)
+                for (p0, p1, q0, q1) in ((a0 - .18, a0, b0, b1 + .2), (a1, a1 + .18, b0, b1 + .2), (a0, a1, b1, b1 + .2)): F.box('c_1f2124', p0, p1, q0, q1, 0, .22)
+                for aa in (a0 + .25, a1 - .45): F.box('c_1f2124', aa, aa + .2, .7, 1.05, -.0, .2)
+            pdoor(F, 6.0, 6.7, 0, 2.2)
+            F.box('socle', .2, 6.2 - .4, 0, 1.1, 0, 1.2)  # quai
+        elif name == 'left':
+            ops = [(.4, 5.6, 2.9, 3.7, False)]; wall(F, 'cladi', 0, H, ops, rev=.18); steelwin(F, .4, 5.6, 2.9, 3.7, 5, 1); plinth_segs(F, [])
+        else:
+            wall(F, 'cladi', 0, H, [], rev=.18); plinth_segs(F, [])
+        F.box('band', -.06 if name in ('front', 'back') else 0, F.L + (.06 if name in ('front', 'back') else 0), H - .9, H - .25, 0, .06)
+    flat_roof(x0, x1, y0, y1, H, 'roofi', 'cladi', ph=.35, pt=.15)
+    for xa in (-3.4, -1.3, .8):
+        box('skyl', xa - .5, xa + .5, -.2, 3.2, H, H + .35)
+    ind_gutters(x0, x1, [], H, [(x0 + .1, y0 - .1), (x1 - .2, y0 - .1)])
+    for (x, y) in ((x0 + .1, y0 - .1), (x1 - .2, y0 - .1)): box('gutter', x - .06, x + .06, y - .06, y + .06, .1, H + .2)
+    office_block(2.4, 4.6, -1.6, 2.0, 2, FHo=3.0, winf=('front', 'right'), door=('front', .55, 1.45), skip=('left',))
+    ac_unit(3.5, .8, .3 + 6.0)
+
+def factory(brick=True, H=3.8, h=1.5, silos=False):
+    """usine à sheds (1 case) : murs en brique ou en tôle, verrières, porte de quai ; bureaux ou silos à droite"""
+    x0, x1, y0, y1 = -4.4, 2.8, -2.0, 4.4
+    W = 'brickw' if brick else 'cladi'
+    for name, F in facades(x0, x1, y0, y1):
+        if name == 'front':
+            if brick:
+                ops = [(.6, 3.4, 0, 3.2, False), (4.0, 5.2, .9, 3.0, False), (5.6, 6.8, .9, 3.0, False)]
+            else:
+                ops = [(.5, 3.3, .4, 3.4, False), (3.8, 6.9, 1.8, 2.8, False)]
+            wall(F, W, 0, H, ops, rev=.3)
+            roller(F, ops[0][0], ops[0][1], ops[0][2], ops[0][3])
+            for o in ops[1:]: steelwin(F, o[0], o[1], o[2], o[3], 3 if o[1] - o[0] < 2 else 6, 2 if brick else 1, rev=.3)
+            if not brick: F.box('socle', .2, 3.6, 0, .4, 0, 1.0)
+            plinth_segs(F, [(ops[0][0], ops[0][1])] if brick else [(.2, 3.6)], h=.5)
+        else:
+            n = 3 if name in ('left', 'right') else 2
+            spots = [(.6 + i * 2.0, 1.8 + i * 2.0) for i in range(n)]
+            if name == 'right' and not silos: spots = [(2.6, 3.8), (4.6, 5.8)]
+            ops = [(a, b, 1.0, 3.0, False) for a, b in spots] if brick else [(a, b, 2.0, 3.0, False) for a, b in spots]
+            wall(F, W, 0, H, ops, rev=.25)
+            for o in ops: steelwin(F, o[0], o[1], o[2], o[3], 2, 2 if brick else 1, rev=.25)
+            plinth_segs(F, [], h=.5)
+        if brick: F.box('socle', -.08, F.L + .08, H - .35, H, 0, .08)
+        else: F.box('band', -.06 if name in ('front', 'back') else 0, F.L + (.06 if name in ('front', 'back') else 0), H - .8, H - .25, 0, .06)
+    sawtooth(x0, x1, y0, y1, H, 3, h, endw=W)
+    for (x, y) in ((x0 + .1, y0 - .12), (x1 - .1, y0 - .12)): box('gutter', x - .06, x + .06, y - .06, y + .06, .1, H + .1)
+    box('gutter', x0 - .15, x1 + .15, y1 - .02, y1 + .22, H - .1, H + .05)
+    if silos:
+        silo(3.75, -.4, .85, 5.2); silo(3.75, -2.75, .7, 4.2)
+        box('metal', 3.6, 3.9, -2.75, -.4, 4.1, 4.2)  # passerelle
+        tube('c_d0a030', (x1, -.4, 3.0), (2.95, -.4, 3.0), .14); tube('c_7d848b', (3.75, -.4, 5.5), (2.0, -.4, H + h * .4), .1)
+        tube('c_7d848b', (x1, -1.6, 2.4), (3.75, -2.1, 2.4), .09)
+    else:
+        office_block(2.8, 4.8, -2.4, -.2, 1, FHo=3.0, winf=('front', 'right'), door=('front', .9, 1.7), skip=('left',))
+        ac_unit(3.8, -1.3, 3.3)
+
+def silo(x, y, r, h, mat='silo'):
+    """silo en tôle : socle béton, cerclages, toit conique, trappe, échelle"""
+    cyl('socle', x, y, 0, .35, r + .18, 16)
+    cyl(mat, x, y, .35, h, r, 16, caps=False)
+    for k in (.3, .55, .8): cyl('c_5c636b', x, y, h * k, h * k + .1, r + .04, 16, caps=False)
+    cyl(mat, x, y, h, h + r * .55, r + .06, 16, r2=.14)
+    cyl('c_3a3f45', x, y, h + r * .55, h + r * .55 + .2, .16, 8)
+    box('c_3a3f45', x - .15, x + .15, y - r - .08, y - r + .02, .5, h + .1)
+
+def usine_big():
+    """grande usine (2x2 cases) : atelier à sheds, quais, bureaux sur deux étages, trois silos reliés par des tuyaux"""
+    x0, x1, y0, y1, H = -9.2, 3.2, -2.4, 8.4, 4.2
+    for name, F in facades(x0, x1, y0, y1):
+        if name == 'front':
+            docks = [(1.0, 3.0), (3.8, 5.8), (6.6, 8.6)]
+            ops = [(a, b, .5, 2.8, False) for a, b in docks] + [(9.4, 10.3, 0, 2.2, False)] + [(.6, 12.0, 3.25, 3.85, False)]
+            wall(F, 'cladi', 0, H, ops, rev=.3)
+            for i, (a, b) in enumerate(docks):
+                roller(F, a, b, .5, 2.8, 'rdoor2' if i == 2 else 'rdoor', coffre=False)
+                for (p0, p1, q0, q1) in ((a - .18, a, .5, 3.0), (b, b + .18, .5, 3.0), (a, b, 2.8, 3.0)): F.box('c_1f2124', p0, p1, q0, q1, 0, .22)
+            pdoor(F, 9.4, 10.3, 0, 2.2)
+            steelwin(F, .6, 12.0, 3.25, 3.85, 10, 1)
+            F.box('socle', .5, 9.1, 0, .5, 0, 1.0)  # quai
+        elif name == 'left':
+            ops = [(.6, 10.2, 2.6, 3.4, False)]; wall(F, 'cladi', 0, H, ops, rev=.2); steelwin(F, .6, 10.2, 2.6, 3.4, 8, 1)
+        elif name == 'right':
+            ops = [(.6, 4.6, 2.6, 3.4, False)]; wall(F, 'cladi', 0, H, ops, rev=.2); steelwin(F, .6, 4.6, 2.6, 3.4, 4, 1)
+        else:
+            wall(F, 'cladi', 0, H, [], rev=.2)
+        F.box('socle', -.1 if name in ('front', 'back') else 0, F.L + (.1 if name in ('front', 'back') else 0), 0, .8 if name != 'front' else .5, 0, .1) if name != 'front' else plinth_segs(F, [(.5, 9.1), (9.4, 10.3)], h=.5)
+        F.box('band', -.06 if name in ('front', 'back') else 0, F.L + (.06 if name in ('front', 'back') else 0), H - .45, H - .05, 0, .06)
+    sawtooth(x0, x1, y0, y1, H, 4, 1.7)
+    for (x, y) in ((x0 + .1, y0 - .12), (x1 - .1, y0 - .12)): box('gutter', x - .07, x + .07, y - .07, y + .07, .1, H + .1)
+    # bureaux
+    Ho = office_block(3.3, 9.1, -6.1, -1.5, 2, FHo=3.2, wallm='conc', winf=('front', 'left', 'right'), door=('front', 1.4, 2.4))
+    for (x, y) in ((5.0, -4.6), (7.4, -3.0)): ac_unit(x, y, Ho)
+    # silos, passerelle et tuyaux
+    for (x, y, r, h) in ((5.0, 7.2, 1.3, 7.8), (8.0, 7.2, 1.3, 7.8), (6.5, 4.2, 1.1, 6.2)): silo(x, y, r, h)
+    box('metal', 5.0, 8.0, 7.0, 7.4, 7.6, 7.75); box('metal', 6.3, 6.7, 4.2, 7.2, 6.0, 6.15)
+    tube('c_7d848b', (5.0, 7.2, 9.0), (2.7, 5.0, 6.0), .22)
+    tube('c_d0a030', (x1, 6.2, 3.0), (5.0 - 1.25, 6.4, 3.0), .2); tube('c_5a7f9a', (x1, 6.6, 2.4), (8.0 - 1.25, 6.8, 2.4), .16)
+    box('c_3a3f45', 4.9, 5.1, 5.1, 5.3, 0, 8.8)

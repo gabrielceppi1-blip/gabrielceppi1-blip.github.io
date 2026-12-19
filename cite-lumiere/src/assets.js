@@ -105,12 +105,23 @@ function skin(mat, v) {
     case 'balg': return { c: '#8fa7b5', m: .5, r: .15 };
     case 'spand': return { c: ['#476070', '#565c55', '#43526a'][v % 3], m: .45, r: .2 };
     case 'mull': return { c: ['#c9ced3', '#3b3d40', '#a89f92'][v % 3], m: .6, r: .35 };
+    // industrie
+    case 'cladi': return { t: 'tole', c: ['#9a6440', '#6d8196', '#a8553a', '#5f7f63', '#b48a52', '#7b6a8f', '#8c8f94', '#4f6f8f'][v % 8] };
+    case 'roofi': return { t: 'tole', c: v % 2 ? '#8d8178' : '#9ba2a9' };
+    case 'rdoor': case 'band': return { c: ['#f0b429', '#e8702a', '#2f6db3', '#d64545', '#3f8f4a'][v % 5], r: .5 };
+    case 'rdoor2': return { c: '#3a6fb0', r: .5 };
+    case 'socle': return { t: 'beton', c: '#bdb9b1' };
+    case 'offw': return { t: 'plaster', c: ['#e8e2d4', '#d9dee4', '#efe6d0'][v % 3] };
+    case 'brickw': return { t: 'brick' };
+    case 'skyl': return { c: '#cfe0ea', r: .25, m: .1 };
+    case 'silo': return { t: 'tole', c: '#d2d6da' };
+    case 'pdoor': return { c: '#4f5a63', r: .5 };
   }
   if (TILE_SRC[mat]) return { t: mat };
   if (mat.startsWith('c_')) return { c: '#' + mat.slice(2) };
   return { c: ASSET_COL[mat] || '#999' };
 }
-const TILE_LOOK = { zinc: [.5, .18, .9], ardoise: [.72, .04, .45], tuile: [.85, 0, .5], plaster: [.92, 0, .6], brick: [.9, 0, .6] };
+const TILE_LOOK = { tole: [.5, .3, .9], zinc: [.5, .18, .9], ardoise: [.72, .04, .45], tuile: [.85, 0, .5], plaster: [.92, 0, .6], brick: [.9, 0, .6] };
 function assetMat(key, mat, v, over) {
   let S = mat === 'glass' || mat === 'rail' ? null : skin(mat, v);
   if (S && over && over[mat]) S = { t: S.t, c: over[mat], m: S.m, r: S.r };

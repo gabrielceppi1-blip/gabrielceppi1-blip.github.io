@@ -502,6 +502,17 @@ const MOD = {
   },
   usine(m, o) { // grande usine : atelier à toit en sheds, bureaux, silos, cheminée en béton, quais de chargement
     lot(m, 2, 2, 'asph');
+    if (ASSET.ok && putAsset(m, 'usineB', 0, .02, 0, 0, (o && o.v) || 0, null, { cladi: '#8f9ba5', rdoor: '#d9a23a', band: '#2b3440' })) { // grande usine modélisée dans Blender
+      const hx = -.3, zf = .24;
+      semi(m, hx - .42, zf + .36, '#c8352e'); semi(m, hx + .14, zf + .38, '#2f6db3');
+      for (let i = 0; i < 5; i++) B(m, hx - .64 + i * .32, .026, zf + .64, .008, .002, .3, lam('#f2c230'));
+      sign(m, 'USINE', '#2b3440', hx, .4, zf + .014, .42, 0, '#ffd34d');
+      chimney(m, -.78, -.82, 1.55, .085);
+      B(m, -.86, .02, .62, .2, .12, .16, lam('#9aa3ab'), M.dark()); for (let i = 0; i < 3; i++) Cyl(m, -.92 + i * .06, .14, .62, .012, .012, .07, lam('#e8e2d4'), 6);
+      for (let i = 0; i < 3; i++) for (let k = 0; k < 2 - (i % 2); k++) B(m, .3 + i * .11, .02 + k * .05, .84, .09, .045, .09, lam(k ? '#c9a36a' : '#8a5f3c'));
+      B(m, .8, .02, .86, .3, .14, .12, lam('#3f8f4a'), lam('#367a40'));
+      return;
+    }
     const wall = facMat('metal', '#8f9ba5'), hx = -.3, hz = -.3, hw = 1.24, hd = 1.08, hh = .42, zf = hz + hd / 2;
     B(m, hx, .02, hz, hw + .012, .09, hd + .012, M.conc2()); // soubassement en béton
     B(m, hx, .02, hz, hw, hh, hd, wall, M.conc());
@@ -955,6 +966,13 @@ function mZone(m, o) {
   const IC = ['#9a6440', '#6d8196', '#a8553a', '#5f7f63', '#b48a52', '#7b6a8f', '#8c8f94', '#4f6f8f'], DC = ['#f0b429', '#e8702a', '#2f6db3', '#d64545', '#3f8f4a'];
   if (lvl === 1) { // petit atelier : hangar coloré, bureau devant, cour avec palettes
     const wc = IC[v % IC.length], wall = facMat('metal', wc), dc = DC[(v >> 1) % DC.length];
+    if (ASSET.ok && putAsset(m, 'ind1', 0, .02, 0, 0, v, null, { cladi: wc, rdoor: dc, band: shade(wc, .72) })) { // atelier modélisé dans Blender
+      sign(m, ['ATELIER', 'MÉCA', 'BOIS', 'MÉTAL', 'TRANSPORTS', 'IMPRIM'][v % 6], dc, .36, .375, .19 + .012, .2, 0);
+      for (let i = 0; i < 3; i++) B(m, -.44 + i * .1, .02, .33, .085, .045 + (i % 2) * .045, .085, lam(i % 2 ? '#c9a36a' : '#8a5f3c'));
+      B(m, -.06, .02, .3, .13, .09, .09, lam(dc)); B(m, -.06, .11, .3, .1, .04, .07, M.dark()); // petit chariot
+      B(m, 0, .026, .44, .9, .004, .02, lam('#f2c230'));
+      return;
+    }
     B(m, -.08, .02, -.14, .7, .3, .52, wall, M.conc());
     Gable(m, -.08, .32, -.14, .7, .52, .13, roofMat(v % 2 ? 'tole' : 'toleR'), wall, 0, .02);
     B(m, -.2, .02, .12 + .005, .24, .21, .012, lam(dc)); // porte roulante colorée
@@ -972,6 +990,13 @@ function mZone(m, o) {
   if (lvl === 2) {
     const wc = IC[(v + 3) % IC.length], wall = facMat('metal', wc), dc = DC[(v >> 1) % DC.length];
     const hh = .34 + (v % 3) * .06;
+    if (ASSET.ok && putAsset(m, 'ind2', 0, .02, 0, 0, v, [1, [.92, 1, 1.1][v % 3], 1], { cladi: wc, rdoor: dc, band: dc })) { // entrepôt modélisé dans Blender
+      if (v % 3) { B(m, -.2, .02, .42, .34, .12, .1, lam(['#c8352e', '#2f6db3', '#3f8f4a'][v % 3])); B(m, -.2, .14, .42, .34, .006, .1, lam('#e8e8e8')); }
+      else for (let i = 0; i < 2; i++) B(m, -.34 + i * .14, .02, .41, .11, .08, .11, lam('#c9a36a'));
+      if (v % 4 === 1) { const yt = .02 + .44 * [.92, 1, 1.1][v % 3]; Cyl(m, -.34, yt, -.3, .04, .05, .3, lam('#9aa3ab'), 10); m.smoke.push([-.34, yt + .32, -.3, 'smoke']); }
+      B(m, 0, .026, .46, .9, .004, .02, lam('#f2c230'));
+      return;
+    }
     B(m, 0, .02, -.12, .86, hh, .62, wall, roofMat(v % 2 ? 'tole' : 'gravier'));
     B(m, 0, .02 + hh - .06, -.12 + .31 - .005, .87, .05, .012, lam(dc)); // bande de couleur
     for (let i = 0; i < 3; i++) B(m, -.25 + i * .25, hh + .02, -.12, .12, .025, .46, lam('#cfe0ea')); // lanterneaux
@@ -985,6 +1010,13 @@ function mZone(m, o) {
   }
   // usines de zone : atelier à sheds, quai, cheminée en béton, silos pour les plus grandes
   const hh = lvl === 3 ? .36 : .44, wall = lvl === 3 ? facMat('usine') : facMat('metal', IC[(v + 5) % IC.length]), dc = DC[v % DC.length];
+  if (ASSET.ok && putAsset(m, lvl === 3 ? 'ind3' : 'ind4', 0, .02, 0, 0, v, null, { cladi: IC[(v + 5) % IC.length], rdoor: dc, band: dc })) { // usine à sheds modélisée dans Blender
+    chimney(m, .37, -.36, lvl === 3 ? .95 : 1.25, .045);
+    if (lvl === 3) for (let i = 0; i < 2; i++) B(m, .02 + i * .11, .02, .38, .09, .05 + i * .04, .09, lam(i ? '#c9a36a' : '#8a5f3c'));
+    else { B(m, -.12, .02, .4, .3, .12, .1, lam(['#c8352e', '#2f6db3', '#3f8f4a'][v % 3])); B(m, -.12, .14, .4, .3, .006, .1, lam('#e8e8e8')); }
+    B(m, 0, .026, .46, .9, .004, .02, lam('#f2c230'));
+    return;
+  }
   B(m, -.08, .02, -.1, .735, .07, .675, M.conc2());
   B(m, -.08, .02, -.1, .72, hh, .66, wall, M.conc());
   B(m, -.08, .02 + hh, -.1, .74, .02, .68, M.dark());
