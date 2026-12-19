@@ -1083,11 +1083,14 @@ function openRad(b, keep) {
   $('#sheet').classList.remove('on'); UI.sell = null;
   UI.openT = performance.now(); UI.cur = { k: d.cat === 'ind' ? 'factory' : d.cat === 'res' ? 'res' : 'shop', p: b, rad: 1 }; RD.sel = b;
   document.body.classList.add('radOn'); const r = $('#rad'); r.classList.remove('hide'); r.classList.add('in'); clearTimeout(UI.radT); UI.radT = setTimeout(() => r.classList.remove('in'), 600);
-  RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: b.x + d.w / 2, ty: b.y + d.d / 2 + .3, tz: clamp(RD.cam.z, 1.3, 2), t0: performance.now(), d: 450 };
+  const mk = d.cat !== 'res', tz = mk ? clamp(RD.cam.z, 2.3, 2.9) : clamp(RD.cam.z, 1.3, 2), sh = mk ? 34 / tz * Math.tan(camera.fov * DEG / 2) * camera.aspect * .42 : 0; // usine, commerce : décalé à gauche du panneau
+  RD.anim = { fx: RD.cam.x, fy: RD.cam.y, fz: RD.cam.z, tx: b.x + d.w / 2 + Math.cos(RD.cam.rot) * sh, ty: b.y + d.d / 2 + .3 - Math.sin(RD.cam.rot) * sh, tz, t0: performance.now(), d: 450 };
   renderRad(true);
 }
 const radItems = b => { const ind = BT[b.t].cat === 'ind', all = ind ? RAW.map(r => r[0]) : GOODS.filter(g => g[2] === b.t).map(g => g[0]), open = all.filter(id => IT[id].lvl <= G.lvl), next = all.find(id => IT[id].lvl > G.lvl); return next ? open.concat([next]) : open; };
 function renderRad() {
+  const b0 = UI.cur.p, d0 = BT[b0.t];
+  if (d0.cat !== 'res') { $('#rad').innerHTML = makerPanel(b0); tickTimers(); const h = $('#rad .fc.hi'); if (h) h.scrollIntoView({ block: 'nearest' }); return; }
   const b = UI.cur.p, d = BT[b.t], r = d.cat === 'res' ? radHouse(b) : radMaker(b), SP = 64;
   const same = G.bld.filter(x => BT[x.t].cat === d.cat && !x.bt), nav = same.length > 1 && !UI.radBack;
   const back = UI.radBack ? `<button class="rnav bk" data-a="radBack" aria-label="Retour à la maison">${ic('home')}</button>` : '';
@@ -1126,6 +1129,43 @@ function radMaker(b) { // usine ou magasin
   });
   const sub = UI.radHi && UI.radBack ? 'Fabrique : ' + esc(IT[UI.radHi].n) : busy ? busy + '/' + tot + (ind ? ' en production' : ' dans la file') : 'Touche un objet pour le fabriquer';
   return { h, title: esc(d.n), sub, sy: SY, cl: Math.ceil(items.length / 3) * 64 + 76, cr: Math.ceil(sl.length / 3) * 64 + 76 };
+}
+/* ---------- usines et commerces : un panneau clair à droite, comme dans un vrai jeu de gestion ----------
+   En haut : le bâtiment et son état. Puis la chaîne de production : une ligne par place, avec une barre
+   de temps et un bouton (accélérer ou récolter). Puis le catalogue : nom, durée, stock, ce que ça consomme. */
+function makerPanel(b) {
+  const d = BT[b.t], ind = d.cat === 'ind', items = radItems(b), t = now();
+  const busy = ind ? b.sl.filter(x => x).length : b.q.length, tot = ind ? b.ns : b.nq;
+  const same = G.bld.filter(x => BT[x.t].cat === d.cat && !x.bt), nav = same.length > 1 && !UI.radBack;
+  const L = (cls, id, title, sub, right, a, p) => `<${a ? 'button' : 'div'} class="fl ${cls}"${a ? ` data-a="${a}"${p != null ? ` data-p="${p}"` : ''}` : ''}><i class="fi">${ic(id)}</i><div class="ft"><b>${title}</b>${sub}</div>${right || ''}</${a ? 'button' : 'div'}>`;
+  const bar = (s, e) => `<div class="pb"><i data-ps="${s}" data-pe="${e}"></i></div><small class="tm">${ic('clock')}<span data-end="${e}"></span></small>`;
+  let rows = '', ready = 0;
+  if (ind) b.sl.forEach((s, i) => {
+    if (!s) rows += L('empty', 'plus', 'Place libre', '<small>Choisis un produit à droite</small>');
+    else if (s.e <= t) { ready++; rows += L('ready', s.it, esc(IT[s.it].n), '<small>Terminé !</small>', `<span class="fb gr">${ic('check')}Récolter</span>`, 'fcol'); }
+    else rows += L('busy', s.it, esc(IT[s.it].n), bar(s.e - dur(IT[s.it].t), s.e), `<button class="fb" data-a="fspeed" data-p="${i}">${ic('speed')}Accélérer</button>`);
+  });
+  else {
+    b.dn.forEach(it => { ready++; rows += L('ready', it, esc(IT[it].n), '<small>Terminé !</small>', `<span class="fb gr">${ic('check')}Récolter</span>`, 'scol'); });
+    for (let i = 0; i < b.nq; i++) {
+      const q = b.q[i];
+      if (!q) rows += L('empty', 'plus', 'Place libre', '<small>Choisis un objet à droite</small>');
+      else if (i === 0) rows += L('busy', q.it, esc(IT[q.it].n), bar(Math.max(t - 1, q.e - dur(IT[q.it].t)), q.e), `<button class="fb" data-a="sspeed">${ic('speed')}Accélérer</button>`);
+      else rows += L('wait', q.it, esc(IT[q.it].n), '<small>En attente : démarre ensuite</small>');
+    }
+  }
+  const c = ind ? factorySlotCost(b) : shopSlotCost(b);
+  if (c) rows += L('add', 'plus', 'Ajouter une place', '<small>1 production de plus</small>', `<span class="fb">${!ind || b.ns + 1 >= 5 ? mini('gem', c) : mini('coin', fmt(c))}</span>`, ind ? 'fslot' : 'sslot');
+  let cat = '';
+  items.forEach(id => {
+    const it = IT[id], lock = it.lvl > G.lvl, rec = it.rec && Object.keys(it.rec).length ? it.rec : null, miss = !ind && !lock && rec && !hasAll(it.rec);
+    const recH = rec && !lock ? `<span class="rc">${Object.keys(rec).map(k => `<em class="${has(k) >= rec[k] ? 'ok' : 'no'}">${ic(k)}${has(k)}<small>/${rec[k]}</small></em>`).join('')}</span>` : '';
+    cat += `<button class="fc${lock ? ' lock' : ''}${miss ? ' miss' : ''}${UI.radHi === id ? ' hi' : ''}" data-a="${ind ? 'fprod' : 'sq'}" data-p="${id}"><i class="fi">${ic(id)}</i><div class="ft"><b>${esc(it.n)}</b><small>${lock ? 'Débloqué au niveau ' + it.lvl : fmtT(dur(it.t)) + ' · stock ' + has(id)}</small>${recH}</div><span class="go">${lock ? ic('lock') : miss ? 'Manque' : ic('play')}</span></button>`;
+  });
+  const back = UI.radBack ? `<button class="fx" data-a="radBack" aria-label="Retour à la maison">${ic('home')}</button>` : '';
+  return `<div class="fpan" style="--cc:${catOf(b).c}"><div class="fh">${back}<img class="fimg" alt="" src="${preview(b.t)}"><div class="fn"><b>${esc(d.n)}</b><small>${busy}/${tot} ${ind ? 'en production' : 'dans la file'}${ready ? ` · <em>${ready} prêt${ready > 1 ? 's' : ''}</em>` : ''}</small></div>${nav ? `<button class="fx" data-a="radNav" data-p="-1" aria-label="Précédent">‹</button><button class="fx" data-a="radNav" data-p="1" aria-label="Suivant">›</button>` : ''}<button class="fx" data-a="radInfo" aria-label="Détails">${ic('info')}</button><button class="fx x" data-a="close" aria-label="Fermer">✕</button></div>
+  <div class="fbody"><div class="fcol1"><div class="fsec">Production<small>${ind ? 'Les usines travaillent même jeu fermé' : 'Fabriqué dans l\'ordre de la file'}</small></div>${rows}${ready > 1 ? `<button class="fbig" data-a="${ind ? 'fcol' : 'scol'}">${ic('check')}Tout récolter (${ready})</button>` : ''}</div>
+  <div class="fcol2"><div class="fsec">${ind ? 'Que veux-tu produire ?' : 'Que veux-tu fabriquer ?'}<small>Touche pour lancer</small></div><div class="fcat">${cat}</div></div></div></div>`;
 }
 function radHouse(b) { // maison : ce qu'elle demande à gauche, la récompense à droite
   const pop = (b.st && b.st.pop) || 0, title = b.lvl ? 'Maison · niv. ' + b.lvl : 'Maison';

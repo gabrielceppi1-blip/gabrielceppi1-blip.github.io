@@ -400,17 +400,39 @@ const MOD = {
     Sph(m, 0, .66, 0, .1, phong('#3a8be0'), 1, 1, 1, 2); Sph(m, .03, .68, .05, .06, lam('#4fae4a'), 1, .6, 1, 1);
     flowers(m, .3, .3, .25, .2, rng(4));
   },
-  usine(m, o) {
-    lot(m, 2, 2, 'asph'); const br = facMat('usine');
-    B(m, -.15, .02, -.15, 1.4, .55, 1.3, br, M.conc());
-    for (let i = 0; i < 3; i++) { const z = -.6 + i * .43; m.put(triGeo([[[-.85, 0, z - .21], [.55, 0, z - .21], [.55, .22, z + .21]], [[-.85, 0, z - .21], [.55, .22, z + .21], [-.85, .22, z + .21]]]), roofMat('toleR'), 0, .57, 0); B(m, -.15, .57, z + .205, 1.4, .22, .01, lam('#3b2a20')); }
-    const stripe = texMat('chim', stripeTex('#d8352e', '#f2f2f2'));
-    const cg = new THREE.CylinderGeometry(.07, .1, 1.7, 12); const uv = cg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i) * .9, uv.getX(i)); m.put(cg, stripe, .6, .87, -.6);
-    m.smoke.push([.6, 1.75, -.6, 'smoke']);
-    for (const z of [.2, .62]) { Cyl(m, .72, .02, z, .17, .17, .62, M.metal(), 14); Cone(m, .72, .64, z, .18, .12, M.metal(), 14); }
-    B(m, .72, .5, .41, .05, .05, .3, M.dark()); B(m, .25, .3, .55, .6, .04, .04, M.dark());
-    B(m, -.5, .02, .78, .5, .2, .2, lam('#e8e8e8')); B(m, -.18, .02, .78, .16, .17, .19, lam('#c8352e'));
-    sign(m, 'USINE', '#6b3a1f', -.15, .42, .505, .45, 0, '#ffd34d');
+  usine(m, o) { // grande usine : atelier à toit en sheds, bureaux, silos, cheminée en béton, quais de chargement
+    lot(m, 2, 2, 'asph');
+    const wall = facMat('metal', '#8f9ba5'), hx = -.3, hz = -.3, hw = 1.24, hd = 1.08, hh = .42, zf = hz + hd / 2;
+    B(m, hx, .02, hz, hw + .012, .09, hd + .012, M.conc2()); // soubassement en béton
+    B(m, hx, .02, hz, hw, hh, hd, wall, M.conc());
+    for (const zz of [hz - hd / 2 - .004, zf + .004]) B(m, hx, .27, zz, hw * .92, .07, .006, M.glass()); // bandeaux vitrés
+    B(m, hx - hw / 2 - .004, .27, hz, .006, .07, hd * .9, M.glass()); B(m, hx + hw / 2 + .004, .27, hz - .2, .006, .07, hd * .5, M.glass());
+    B(m, hx, .02 + hh, hz, hw + .03, .025, hd + .03, M.dark()); // acrotère
+    Sawtooth(m, hx, .045 + hh, hz, hw, hd, 4, .17, roofMat('tole'), wall);
+    // quais de chargement en façade
+    B(m, hx, .02, zf + .05, hw * .78, .05, .1, M.conc2());
+    for (const [i, dx] of [-.42, -.14, .14].entries()) dockDoor(m, hx + dx, .07, zf, .2, .22, ['#d9a23a', '#d9a23a', '#3a6fb0'][i]);
+    semi(m, hx - .42, zf + .34, '#c8352e'); semi(m, hx + .14, zf + .36, '#2f6db3');
+    for (let i = 0; i < 5; i++) B(m, hx - .64 + i * .32, .026, zf + .62, .008, .002, .3, lam('#f2c230')); // marquages au sol
+    sign(m, 'USINE', '#2b3440', hx, .37, zf + .012, .42, 0, '#ffd34d');
+    // bureaux sur deux étages, entrée avec auvent
+    const ox = .62, oz = .38, ow = .58, od = .46, oh = 2 * FH;
+    B(m, ox, .02, oz, ow, oh, od, facMat('pBeton'), roofMat('gravier'));
+    B(m, ox, .02 + oh - .01, oz, ow + .04, .03, od + .04, M.conc()); for (const [dx, dz, ww, dd] of [[0, -od / 2 + .015, ow, .03], [0, od / 2 - .015, ow, .03], [-ow / 2 + .015, 0, .03, od], [ow / 2 - .015, 0, .03, od]]) B(m, ox + dx, .04 + oh, oz + dz, ww, .05, dd, M.conc());
+    B(m, ox - .1, .02 + FH * .62, oz + od / 2 + .07, .3, .02, .14, M.dark()); for (const s of [-1, 1]) Cyl(m, ox - .1 + s * .13, .02, oz + od / 2 + .13, .008, .008, FH * .62, M.metal(), 6);
+    acUnit(m, ox + .12, .04 + oh, oz - .05, rng(7)); acUnit(m, ox - .1, .04 + oh, oz + .08, rng(8));
+    // silos reliés à l'atelier par un convoyeur et des tuyaux
+    const sm = lam('#b9bdc2', { roughness: .45, metalness: .35 });
+    silo(m, .5, -.72, .13, .78, sm); silo(m, .8, -.72, .13, .78, sm); silo(m, .65, -.42, .11, .62, sm);
+    pipe(m, .5, .9, -.72, hx + hw / 2 - .05, .6, -.5, .022, lam('#7d848b'));
+    B(m, .5 + .0, .02, -.52, .04, .88, .04, M.dark());
+    pipe(m, hx + hw / 2, .3, -.62, .52, .3, -.62, .02, lam('#d0a030')); pipe(m, hx + hw / 2, .24, -.66, .78, .24, -.66, .016, lam('#5a7f9a'));
+    // cheminée et poste électrique
+    chimney(m, -.78, -.82, 1.55, .085);
+    B(m, -.86, .02, .62, .2, .12, .16, lam('#9aa3ab'), M.dark()); for (let i = 0; i < 3; i++) Cyl(m, -.92 + i * .06, .14, .62, .012, .012, .07, lam('#e8e2d4'), 6);
+    // palettes et conteneur dans la cour
+    for (let i = 0; i < 3; i++) for (let k = 0; k < 2 - (i % 2); k++) B(m, .3 + i * .11, .02 + k * .05, .82, .09, .045, .09, lam(k ? '#c9a36a' : '#8a5f3c'));
+    B(m, .78, .02, .86, .34, .14, .12, lam('#3f8f4a'), lam('#367a40'));
   },
   marche(m) {
     lot(m, 2, 2, 'pave'); const col = lam('#3f6e55');
@@ -804,14 +826,79 @@ function mZone(m, o) {
     if (v % 4 === 1) { Cyl(m, -.34, hh + .02, -.3, .04, .05, .3, lam('#9aa3ab'), 10); m.smoke.push([-.34, hh + .34, -.3, 'smoke']); }
     return;
   }
-  const br = facMat('usine');
-  B(m, -.08, .02, -.1, .72, lvl === 3 ? .46 : .55, .66, br, M.conc());
-  for (let i = 0; i < 3; i++) { const z = -.38 + i * .22; m.put(triGeo([[[-.44, 0, z - .11], [.28, 0, z - .11], [.28, .14, z + .11]], [[-.44, 0, z - .11], [.28, .14, z + .11], [-.44, .14, z + .11]]]), roofMat('toleR'), 0, (lvl === 3 ? .46 : .55) + .02, 0); }
-  const chH = lvl === 3 ? 1.05 : 1.4, stripe = texMat('chim', stripeTex('#d8352e', '#f2f2f2'));
-  const cg = new THREE.CylinderGeometry(.04, .06, chH, 10); const uv = cg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i) * .9, uv.getX(i)); m.put(cg, stripe, .38, chH / 2 + .02, -.34);
-  m.smoke.push([.38, chH + .05, -.34, 'smoke']);
-  if (lvl === 4) for (const z of [.05, .3]) { Cyl(m, .38, .02, z, .1, .1, .42, M.metal(), 12); Cone(m, .38, .44, z, .11, .08, M.metal(), 12); }
-  else B(m, .36, .02, .2, .16, .14, .3, lam('#c9a36a'));
+  // usines de zone : atelier à sheds, quai, cheminée en béton, silos pour les plus grandes
+  const hh = lvl === 3 ? .36 : .44, wall = lvl === 3 ? facMat('usine') : facMat('metal', IC[(v + 5) % IC.length]), dc = DC[v % DC.length];
+  B(m, -.08, .02, -.1, .735, .07, .675, M.conc2());
+  B(m, -.08, .02, -.1, .72, hh, .66, wall, M.conc());
+  B(m, -.08, .02 + hh, -.1, .74, .02, .68, M.dark());
+  Sawtooth(m, -.08, .04 + hh, -.1, .72, .66, 3, .12, roofMat(v % 2 ? 'tole' : 'toleR'), wall);
+  B(m, -.08, .2, .23 + .004, .62, .05, .006, M.glass()); // bandeau vitré
+  B(m, -.24, .02, .29, .26, .04, .08, M.conc2()); dockDoor(m, -.24, .06, .23, .2, .16, dc);
+  chimney(m, .37, -.36, lvl === 3 ? .95 : 1.25, .045);
+  if (lvl === 4) {
+    const sm = lam('#b9bdc2', { roughness: .45, metalness: .35 });
+    silo(m, .37, .04, .085, .52, sm); silo(m, .37, .27, .07, .42, sm);
+    pipe(m, .28, .3, .04, .37 - .085, .3, .04, .016, lam('#d0a030')); pipe(m, .37, .56, .04, .2, .5, -.1, .014, lam('#7d848b'));
+  } else {
+    B(m, .3, .02, .2, .2, FH, .16, facMat('bureau', '#e3ddd0'), roofMat('gravier')); B(m, .3, .02 + FH, .2, .22, .02, .18, M.conc());
+    for (let i = 0; i < 2; i++) B(m, .06 + i * .11, .02, .4, .09, .05 + i * .04, .09, lam(i ? '#c9a36a' : '#8a5f3c'));
+  }
+  B(m, 0, .026, .45, .9, .004, .02, lam('#f2c230'));
+}
+
+/* ================= Pièces d'industrie (usines, zones jaunes) ================= */
+function glazeMat() { // verrière d'atelier : verre bleuté et montants sombres, un peu allumée la nuit
+  if (MT.glaze) return MT.glaze;
+  const c = mkCanvas(64, 32), g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 32);
+  gr.addColorStop(0, '#8fa6b8'); gr.addColorStop(1, '#3f5262'); g.fillStyle = gr; g.fillRect(0, 0, 64, 32);
+  g.fillStyle = '#262c33'; for (let x = 0; x < 64; x += 8) g.fillRect(x, 0, 1.6, 32); g.fillRect(0, 15, 64, 1.4); g.fillRect(0, 0, 64, 2); g.fillRect(0, 30, 64, 2);
+  const m = new LMat({ map: ctex(c, true), roughness: .15, envMapIntensity: 1.6, emissive: 0xffc070, emissiveIntensity: 0 });
+  m.userData.glass = 1; NIGHT_MATS.push(m); return (MT.glaze = m);
+}
+/* toit en dents de scie (sheds) : pans de tôle et verrières verticales tournées vers l'avant (+z) */
+function Sawtooth(m, x, y, z, w, d, n, h, roof, wall) {
+  const x0 = -w / 2, x1 = w / 2, tw = d / n, sl = Math.hypot(tw, h), U = w * 8, s = [], gl = [], en = [];
+  for (let i = 0; i < n; i++) {
+    const z0 = -d / 2 + i * tw, z1 = z0 + tw;
+    s.push([[x0, 0, z0], [x1, 0, z0], [x1, h, z1], [0, 0, w * 3, 0, w * 3, sl * 3]], [[x0, 0, z0], [x1, h, z1], [x0, h, z1], [0, 0, w * 3, sl * 3, 0, sl * 3]]);
+    gl.push([[x0, 0, z1], [x1, h, z1], [x1, 0, z1], [0, 0, U, 1, U, 0]], [[x0, 0, z1], [x0, h, z1], [x1, h, z1], [0, 0, 0, 1, U, 1]]);
+    en.push([[x1, 0, z0], [x1, 0, z1], [x1, h, z1], [0, 0, tw * 3, 0, tw * 3, h * 3]], [[x0, 0, z0], [x0, h, z1], [x0, 0, z1], [0, 0, tw * 3, h * 3, tw * 3, 0]]);
+  }
+  m.put(triGeo(s), roof, x, y, z); m.put(triGeo(gl), glazeMat(), x, y, z); m.put(triGeo(en), wall || roof, x, y, z);
+}
+function chimney(m, x, z, h, r0) { // cheminée en béton : bagues sombres, balisage rouge et blanc, fumée
+  const rt = r0 * .7, R = y => r0 - (r0 - rt) * y / h, con = lam('#b5afa5');
+  Cyl(m, x, .02, z, rt, r0, h, con, 12);
+  for (const k of [.3, .55, .78]) Cyl(m, x, .02 + h * k, z, R(h * k) + .006, R(h * k) + .006, .014, M.dark(), 12);
+  Cyl(m, x, h - .12, z, R(h - .12) + .004, R(h - .12) + .004, .06, M.red(), 12); Cyl(m, x, h - .06, z, R(h - .06) + .004, R(h - .06) + .004, .06, M.white(), 12);
+  Cyl(m, x, h + .02, z, rt + .008, rt + .008, .02, M.black(), 12);
+  m.smoke.push([x, h + .08, z, 'smoke']);
+}
+function silo(m, x, z, r, h, mat) { // silo métallique cerclé, toit conique, échelle
+  Cyl(m, x, .02, z, r, r, h, mat, 14);
+  for (const k of [.22, .48, .74]) Cyl(m, x, .02 + h * k, z, r + .006, r + .006, .012, M.dark(), 14);
+  Cone(m, x, .02 + h, z, r + .012, r * .55, mat, 14); Cyl(m, x, .02 + h + r * .55, z, .02, .02, .03, M.dark(), 6);
+  B(m, x, .02, z + r + .008, .022, h, .006, M.dark());
+}
+function pipe(m, x0, y0, z0, x1, y1, z1, r, mat) { // tuyau ou convoyeur droit entre deux points
+  const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, L = Math.hypot(dx, dy, dz), g = new THREE.CylinderGeometry(r, r, L, 8);
+  g.rotateZ(-Math.PI / 2 + Math.atan2(dy, Math.hypot(dx, dz)));
+  m.put(g, mat, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, -Math.atan2(dz, dx));
+}
+function dockDoor(m, x, y, z, w, h, col) { // porte de quai : cadre sombre, porte à lames, butoirs
+  B(m, x, y, z + .003, w + .03, h + .02, .006, M.black());
+  B(m, x, y, z + .007, w, h, .006, lam(col));
+  for (let i = 1; i < 6; i++) B(m, x, y + h * i / 6, z + .011, w - .01, .005, .002, lam(shade(col, .72)));
+  for (const s of [-1, 1]) B(m, x + s * (w / 2 - .02), y + .015, z + .02, .02, .04, .02, M.black());
+}
+function semi(m, x, z, col) { // semi-remorque garée à quai (avant vers +z)
+  B(m, x, .045, z - .02, .1, .03, .4, M.black());
+  B(m, x, .075, z - .03, .13, .16, .4, lam('#ecebe6'), lam('#d9d7d0'));
+  for (const zz of [-.18, -.1]) { B(m, x - .055, .02, z + zz, .025, .05, .05, M.black()); B(m, x + .055, .02, z + zz, .025, .05, .05, M.black()); }
+  B(m, x, .02, z + .245, .12, .045, .1, M.black());
+  B(m, x, .055, z + .25, .13, .15, .1, lam(col), lam(shade(col, .85)));
+  B(m, x, .13, z + .301, .11, .05, .004, M.glass());
+  for (const zz of [.22, .27]) { B(m, x - .06, .02, z + zz, .02, .045, .045, M.black()); B(m, x + .06, .02, z + zz, .02, .045, .045, M.black()); }
 }
 
 /* ---- modèle d'un bâtiment, gardé en mémoire ---- */
