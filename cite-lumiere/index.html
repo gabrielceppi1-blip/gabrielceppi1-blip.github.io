@@ -1261,10 +1261,10 @@ function patDraw(k, c) {
     }
     g.putImageData(im, 0, 0); speckle(g, S, S, .06, 2000, 1.5, 11); photoGrain(g, 'grass', 0, 0, S, S, 128, .75);
   } else if (k === 'asph') {
-    g.fillStyle = '#4d5157'; g.fillRect(0, 0, S, S); blot('#3e4248', .25, 12, 8, 30); photoGrain(g, 'asph', 0, 0, S, S, 128, .55); speckle(g, S, S, .12, 3000, 1.4, 5);
+    g.fillStyle = '#545961'; g.fillRect(0, 0, S, S); blot('#4a4f57', .18, 12, 8, 30); photoGrain(g, 'asph', 0, 0, S, S, 128, .3); speckle(g, S, S, .08, 2000, 1.2, 5);
   } else if (k === 'walk') {
-    g.fillStyle = '#c4bfb4'; g.fillRect(0, 0, S, S); photoGrain(g, 'pave', 0, 0, S, S, 128, .9); speckle(g, S, S, .06, 1000, 2, 9);
-    g.strokeStyle = 'rgba(90,85,75,.22)'; g.lineWidth = 1.2; for (let i = 0; i <= S; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke(); }
+    g.fillStyle = '#d9d5cb'; g.fillRect(0, 0, S, S); photoGrain(g, 'pave', 0, 0, S, S, 128, .6); speckle(g, S, S, .04, 1000, 2, 9);
+    g.strokeStyle = 'rgba(90,85,75,.14)'; g.lineWidth = 1.2; for (let i = 0; i <= S; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke(); }
   } else if (k === 'sand') {
     g.fillStyle = '#e7d3a0'; g.fillRect(0, 0, S, S); blot('#d8c088', .3, 20, 10, 30); speckle(g, S, S, .2, 3000, 1.5, 4);
   } else if (k === 'pave') {
@@ -1496,43 +1496,55 @@ function waterTex() {
 /* ---- sol d'un quartier (8 x 8 cases) : herbe, routes, trottoirs ---- */
 const GPX = 64; // pixels par case
 function groundRoadAt(x, y) { if (isHW(x, y)) return true; return inMap(x, y) && W.road[idx(x, y)] && (W.blocks[blockOf(x, y)] || W.visit); }
+/* contour d'une case de route, rentré de e pixels : coins extérieurs arrondis (virages, impasses),
+   coins intérieurs en quart de cercle (bordures de carrefour). e = 0 : trottoir, e = sw : chaussée */
+function roadPath(g, P, e, n, ee, s, w) {
+  const R = P / 2, open = [w, n, ee, s, w], pts = [], A = 7;
+  for (let c = 0; c < 4; c++) { // coins : haut-gauche, haut-droit, bas-droit, bas-gauche
+    const a = open[c], b = open[c + 1], loc = [];
+    if (a && b) for (let k = 0; k <= A; k++) { const t = Math.PI / 2 * (1 - k / A); loc.push([e * Math.cos(t), e * Math.sin(t)]); }
+    else if (!a && !b) for (let k = 0; k <= A; k++) { const t = Math.PI * (1 + .5 * k / A), r = R - e; loc.push([R + r * Math.cos(t), R + r * Math.sin(t)]); }
+    else loc.push(a ? [0, e] : [e, 0]);
+    for (const [x0, y0] of loc) { let x1 = x0, y1 = y0; for (let k = 0; k < c; k++) { const t = x1; x1 = P - y1; y1 = t; } pts.push(x1, y1); }
+  }
+  g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.closePath();
+}
 function drawRoadTile(g, px, py, x, y) {
   const n = groundRoadAt(x, y - 1), e = groundRoadAt(x + 1, y), s = groundRoadAt(x, y + 1), w = groundRoadAt(x - 1, y);
-  const P = GPX, sw = Math.round(P * .17), cnt = n + e + s + w;
+  const P = GPX, sw = Math.round(P * .17), cnt = n + e + s + w, R = P / 2;
   g.save(); g.translate(px, py);
-  g.fillStyle = g.walkPat; g.fillRect(0, 0, P, P);
-  g.fillStyle = g.asphPat;
-  g.fillRect(sw, sw, P - 2 * sw, P - 2 * sw);
-  if (n) g.fillRect(sw, 0, P - 2 * sw, sw); if (s) g.fillRect(sw, P - sw, P - 2 * sw, sw);
-  if (w) g.fillRect(0, sw, sw, P - 2 * sw); if (e) g.fillRect(P - sw, sw, sw, P - 2 * sw);
-  // bordures de trottoir
-  g.fillStyle = 'rgba(60,58,52,.55)';
-  if (!n) g.fillRect(sw, sw - 1.5, P - 2 * sw, 1.5); if (!s) g.fillRect(sw, P - sw, P - 2 * sw, 1.5);
-  if (!w) g.fillRect(sw - 1.5, sw, 1.5, P - 2 * sw); if (!e) g.fillRect(P - sw, sw, 1.5, P - 2 * sw);
-  if (n) { g.fillRect(sw - 1.5, 0, 1.5, sw); g.fillRect(P - sw, 0, 1.5, sw); } if (s) { g.fillRect(sw - 1.5, P - sw, 1.5, sw); g.fillRect(P - sw, P - sw, 1.5, sw); }
-  if (w) { g.fillRect(0, sw - 1.5, sw, 1.5); g.fillRect(0, P - sw, sw, 1.5); } if (e) { g.fillRect(P - sw, sw - 1.5, sw, 1.5); g.fillRect(P - sw, P - sw, sw, 1.5); }
-  // usure des voies
-  g.fillStyle = 'rgba(30,32,36,.18)';
-  if (n || s) { g.fillRect(P * .3, n ? 0 : sw, 5, P - (n ? 0 : sw) - (s ? 0 : sw)); g.fillRect(P * .62, n ? 0 : sw, 5, P - (n ? 0 : sw) - (s ? 0 : sw)); }
-  if (e || w) { g.fillRect(w ? 0 : sw, P * .3, P - (w ? 0 : sw) - (e ? 0 : sw), 5); g.fillRect(w ? 0 : sw, P * .62, P - (w ? 0 : sw) - (e ? 0 : sw), 5); }
-  // marquages
-  g.fillStyle = 'rgba(255,255,255,.85)';
-  if (cnt === 2 && n && s) { for (let k = (y * P) % 20; k < P; k += 20) g.fillRect(P / 2 - 1.2, k - 20 + 20, 2.4, 10); }
-  else if (cnt === 2 && e && w) { for (let k = (x * P) % 20; k < P; k += 20) g.fillRect(k, P / 2 - 1.2, 10, 2.4); }
-  else if (cnt >= 3) {
-    const zebra = (vert, a0) => { for (let k = sw + 3; k < P - sw - 3; k += 7) vert ? g.fillRect(k, a0, 4, 9) : g.fillRect(a0, k, 9, 4); };
-    if (n) zebra(true, 1); if (s) zebra(true, P - 10); if (w) zebra(false, 1); if (e) zebra(false, P - 10);
-  } else if (cnt === 1) { // impasse : petit rond-point de demi-tour
-    g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(n || s ? sw + 4 : (w ? sw + 2 : P - sw - 4), n || s ? (n ? P - sw - 4 : sw + 2) : sw + 4, n || s ? P - 2 * sw - 8 : 2, n || s ? 2 : P - 2 * sw - 8);
+  // trottoir clair, liseré plus foncé côté pelouse
+  g.fillStyle = 'rgba(120,124,112,.55)'; roadPath(g, P, 0, n, e, s, w); g.fill();
+  g.fillStyle = g.walkPat; roadPath(g, P, 1.6, n, e, s, w); g.fill();
+  // bordure blanche, puis la chaussée
+  g.fillStyle = '#eceae4'; roadPath(g, P, sw - 2.6, n, e, s, w); g.fill();
+  g.fillStyle = g.asphPat; roadPath(g, P, sw, n, e, s, w); g.fill();
+  const straight = cnt === 2 && ((n && s) || (e && w)), turn = cnt === 2 && !straight;
+  // usure des voies (lignes droites)
+  if (straight) {
+    g.fillStyle = 'rgba(30,32,36,.14)';
+    if (n) { g.fillRect(P * .3, 0, 5, P); g.fillRect(P * .62, 0, 5, P); } else { g.fillRect(0, P * .3, P, 5); g.fillRect(0, P * .62, P, 5); }
   }
-  if (cnt >= 1 && hash2(x, y, 9) < .25) { g.fillStyle = 'rgba(25,25,28,.6)'; g.beginPath(); g.arc(P * .45, P * .55, 3.2, 0, 7); g.fill(); }
+  // marquages
+  g.fillStyle = 'rgba(255,255,255,.88)'; g.strokeStyle = 'rgba(255,255,255,.88)';
+  if (straight && n) { for (let k = (y * P) % 20; k < P; k += 20) g.fillRect(R - 1.2, k, 2.4, 10); }
+  else if (straight) { for (let k = (x * P) % 20; k < P; k += 20) g.fillRect(k, R - 1.2, 10, 2.4); }
+  else if (turn) { // virage : ligne pointillée courbe, centrée sur le coin intérieur
+    const cx = e ? P : 0, cy = n ? 0 : P, mid = Math.atan2(R - cy, R - cx); g.lineWidth = 2.4; g.setLineDash([10, 10]);
+    g.beginPath(); g.arc(cx, cy, R, mid - Math.PI / 4, mid + Math.PI / 4);
+    g.stroke(); g.setLineDash([]);
+  } else if (cnt >= 3) {
+    const zebra = (vert, a0) => { for (let k = sw + 4; k < P - sw - 4; k += 7) vert ? g.fillRect(k, a0, 4, 9) : g.fillRect(a0, k, 9, 4); };
+    if (n) zebra(true, 1); if (s) zebra(true, P - 10); if (w) zebra(false, 1); if (e) zebra(false, P - 10);
+  }
+  if (cnt >= 1 && hash2(x, y, 9) < .2) { g.fillStyle = 'rgba(25,25,28,.45)'; g.beginPath(); g.arc(P * .45, P * .55, 3, 0, 7); g.fill(); }
   g.restore();
 }
 /* emplacement des lampadaires (et arbres d'alignement) sur une case de route */
 function roadProps(x, y) {
   const n = groundRoadAt(x, y - 1), e = groundRoadAt(x + 1, y), s = groundRoadAt(x, y + 1), w = groundRoadAt(x - 1, y), cnt = n + e + s + w;
   const out = [];
-  if (cnt >= 3) { if (cnt === 4) out.push({ k: 'feu', x: x + .12, y: y + .12, r: 0 }, { k: 'feu', x: x + .88, y: y + .88, r: Math.PI }); return out; }
+  if (cnt >= 3) { if (cnt === 4) out.push({ k: 'feu', x: x + .1, y: y + .1, r: 0 }, { k: 'feu', x: x + .9, y: y + .9, r: Math.PI }); return out; }
   const ns = (n || s) && !(e || w), ew = (e || w) && !(n || s);
   if (!ns && !ew) return out;
   const side = hash2(x, y, 3) < .5 ? .1 : .9, alt = (x + y) % 2;
@@ -1777,7 +1789,22 @@ const M = {
   conc: () => lam('#c9c6be'), conc2: () => lam('#a9a7a0'), dark: () => lam('#3a3f47'), white: () => lam('#f2f2ee'), metal: () => lam('#7d848b', { roughness: .5, metalness: .3 }),
   wood: () => lam('#8a5f3c'), black: () => lam('#22252a'), glass: () => phong('#6f9cc4', { shininess: 90 }), red: () => lam('#c8352e'), yellow: () => lam('#f2b632'), green: () => lam('#3f8f4a')
 };
-function lot(m, w, d, kind) { B(m, 0, 0, 0, w - .04, .025, d - .04, M.conc2(), patMat(kind || 'pave')); }
+/* parcelle : dalle aux coins arrondis, bordure claire, pelouse ou pavés au milieu */
+function rrShape(w, d, r) {
+  const s = new THREE.Shape(), x = w / 2 - r, y = d / 2 - r;
+  s.moveTo(-x, -d / 2); s.lineTo(x, -d / 2); s.absarc(x, -y, r, -Math.PI / 2, 0); s.lineTo(w / 2, y); s.absarc(x, y, r, 0, Math.PI / 2);
+  s.lineTo(-x, d / 2); s.absarc(-x, y, r, Math.PI / 2, Math.PI); s.lineTo(-w / 2, -y); s.absarc(-x, -y, r, Math.PI, Math.PI * 1.5); return s;
+}
+function lot(m, w, d, kind) {
+  const W2 = w - .04, D2 = d - .04, r = Math.min(.17, W2 * .15), key = 'lot' + w + 'x' + d;
+  if (!MT[key]) {
+    const b = new THREE.ExtrudeGeometry(rrShape(W2, D2, r), { depth: .025, bevelEnabled: false, curveSegments: 5 }); b.rotateX(-Math.PI / 2);
+    const t = new THREE.ShapeGeometry(rrShape(W2 - .07, D2 - .07, r - .035), 5); t.rotateX(-Math.PI / 2);
+    MT[key] = [b, t];
+  }
+  m.put(MT[key][0].clone(), MT.lotB || (MT.lotB = lam('#e2ded4')), 0, 0, 0);
+  m.put(MT[key][1].clone(), patMat(kind || 'pave'), 0, .0262, 0);
+}
 function tree3(m, x, z, s, kind) {
   s = s || 1;
   if (kind === 'pin') { Cyl(m, x, 0, z, .025 * s, .035 * s, .2 * s, M.trunk(), 6); Cone(m, x, .12 * s, z, .2 * s, .38 * s, M.leaf2(), 8); Cone(m, x, .32 * s, z, .14 * s, .3 * s, M.leaf2(), 8); return; }

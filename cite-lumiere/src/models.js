@@ -193,7 +193,22 @@ const M = {
   conc: () => lam('#c9c6be'), conc2: () => lam('#a9a7a0'), dark: () => lam('#3a3f47'), white: () => lam('#f2f2ee'), metal: () => lam('#7d848b', { roughness: .5, metalness: .3 }),
   wood: () => lam('#8a5f3c'), black: () => lam('#22252a'), glass: () => phong('#6f9cc4', { shininess: 90 }), red: () => lam('#c8352e'), yellow: () => lam('#f2b632'), green: () => lam('#3f8f4a')
 };
-function lot(m, w, d, kind) { B(m, 0, 0, 0, w - .04, .025, d - .04, M.conc2(), patMat(kind || 'pave')); }
+/* parcelle : dalle aux coins arrondis, bordure claire, pelouse ou pavés au milieu */
+function rrShape(w, d, r) {
+  const s = new THREE.Shape(), x = w / 2 - r, y = d / 2 - r;
+  s.moveTo(-x, -d / 2); s.lineTo(x, -d / 2); s.absarc(x, -y, r, -Math.PI / 2, 0); s.lineTo(w / 2, y); s.absarc(x, y, r, 0, Math.PI / 2);
+  s.lineTo(-x, d / 2); s.absarc(-x, y, r, Math.PI / 2, Math.PI); s.lineTo(-w / 2, -y); s.absarc(-x, -y, r, Math.PI, Math.PI * 1.5); return s;
+}
+function lot(m, w, d, kind) {
+  const W2 = w - .04, D2 = d - .04, r = Math.min(.17, W2 * .15), key = 'lot' + w + 'x' + d;
+  if (!MT[key]) {
+    const b = new THREE.ExtrudeGeometry(rrShape(W2, D2, r), { depth: .025, bevelEnabled: false, curveSegments: 5 }); b.rotateX(-Math.PI / 2);
+    const t = new THREE.ShapeGeometry(rrShape(W2 - .07, D2 - .07, r - .035), 5); t.rotateX(-Math.PI / 2);
+    MT[key] = [b, t];
+  }
+  m.put(MT[key][0].clone(), MT.lotB || (MT.lotB = lam('#e2ded4')), 0, 0, 0);
+  m.put(MT[key][1].clone(), patMat(kind || 'pave'), 0, .0262, 0);
+}
 function tree3(m, x, z, s, kind) {
   s = s || 1;
   if (kind === 'pin') { Cyl(m, x, 0, z, .025 * s, .035 * s, .2 * s, M.trunk(), 6); Cone(m, x, .12 * s, z, .2 * s, .38 * s, M.leaf2(), 8); Cone(m, x, .32 * s, z, .14 * s, .3 * s, M.leaf2(), 8); return; }
