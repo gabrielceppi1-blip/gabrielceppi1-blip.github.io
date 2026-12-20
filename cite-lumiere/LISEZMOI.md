@@ -40,6 +40,20 @@ cd apk
 Il faut aussi la clé de signature (`cle-cite-lumiere.jks` + `keystore.properties`) dans `apk/`.
 Elle n'est pas sur GitHub : garde-la bien, elle sert à faire les mises à jour sans perdre la partie des joueurs.
 
+## Nouveautés 5.7
+
+- **Modèles 3D d'artiste** : maisons, immeubles, tours, commerces, usines, services (police, pompiers, clinique,
+  école), château d'eau, centrale, déchets et voitures viennent des packs gratuits de **Kenney** (City Kit
+  Suburban, Commercial, Industrial, Roads, Car Kit). Couleurs de façades à la française, auvents à la couleur
+  de chaque enseigne, jardinières et arbres sur les parcelles.
+- **Routes du pack Kenney** : virages, carrefours avec passages piétons, culs-de-sac arrondis.
+- **Plus rien ne se construit tout seul** : le joueur pose lui-même ses maisons et ses commerces.
+  Les zones à peindre sont retirées (les anciennes parties sont nettoyées au chargement).
+- **Demande de commerces** : un nouveau commerce demande 100 habitants de plus par commerce déjà posé ;
+  la carte du menu affiche la demande et explique quand il en manque.
+
+Crédits : modèles 3D de Kenney (www.kenney.nl), licence CC0 (domaine public, utilisation commerciale libre).
+
 ## Nouveautés 5.6
 
 - **Image plus claire et plus gaie** : ciel bleu, herbe plus verte, ombres moins dures, couleurs plus vives le jour.

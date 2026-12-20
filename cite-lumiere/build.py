@@ -2,7 +2,7 @@
 import pathlib
 here = pathlib.Path(__file__).parent
 src = here / 'src'
-order = ['util', 'data', 'icons', 'photo', 'tex', 'models', 'assetdata', 'assets', 'game', 'zones', 'budget', 'life', 'render', 'world', 'post', 'ui', 'net', 'audio', 'main']
+order = ['util', 'data', 'icons', 'photo', 'tex', 'models', 'assetdata', 'assets', 'kenney', 'kit', 'game', 'zones', 'budget', 'life', 'render', 'world', 'post', 'ui', 'net', 'audio', 'main']
 three = (here / 'vendor' / 'three.min.js').read_text(encoding='utf8')
 js = '\n'.join((src / f'{n}.js').read_text(encoding='utf8') for n in order)
 assert '</script' not in js.lower(), 'balise script dans le code'

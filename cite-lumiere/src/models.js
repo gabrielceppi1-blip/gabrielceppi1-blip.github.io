@@ -1158,18 +1158,23 @@ function modelKey(b) {
   if (b.bt || b.up) return 'site' + d.w + 'x' + d.d + '|' + (b.t === 'maison' ? b.lvl + 1 : 0);
   if (b.t === 'maison') return 'res' + b.lvl + '|' + (b.v % 16) + '|' + ((b.st && b.st.tier) || 0);
   if (d.cat === 'com' || d.cat === 'parc') return b.t + '|' + (b.v % 4);
+  if (b.t === 'usine') return 'usine|' + (b.id % 3);
   return b.t;
 }
 function buildModel(b) {
   const key = modelKey(b);
   let tpl = TPL.get(key);
   if (!tpl) {
-    const d = BT[b.t], m = new Mdl(), o = { t: b.t, lvl: b.lvl, v: b.v % 16, tier: (b.st && b.st.tier) || 0 };
+    let m = new Mdl(); const d = BT[b.t], o = { t: b.t, lvl: b.lvl, v: b.v % 16, tier: (b.st && b.st.tier) || 0 };
     if (d.z) { if (b.bt) mZSite(m); else mZone(m, { t: b.t, lvl: b.lvl, v: b.v % 8 }); }
     else if (b.dmg && b.dmg.t <= now()) mRuin(m, d.w, d.d, b.dmg.k, Math.min(3, Math.ceil((b.lvl || 2) / 3)), rng(b.id * 13 + 5));
     else if (b.bt || b.up) mSite(m, d.w, d.d, b.t === 'maison' ? RES_FLOORS[Math.min(RES_MAX, b.lvl + 1)] * FH : 1);
-    else if (b.t === 'maison') mRes(m, o);
-    else (MOD[b.t] || MOD.panneau)(m, o);
+    else { // modèle de Kenney si on en a un, sinon l'ancien
+      const km = new Mdl(); if (b.t === 'usine') o.v = b.id;
+      if (kitModel(km, b, o)) m = km;
+      else if (b.t === 'maison') mRes(m, o);
+      else (MOD[b.t] || MOD.panneau)(m, o);
+    }
     tpl = m.group(); tpl.userData.key = key; TPL.set(key, tpl);
   }
   const g = tpl.userData.moving ? cloneDeep(tpl) : tpl.clone();

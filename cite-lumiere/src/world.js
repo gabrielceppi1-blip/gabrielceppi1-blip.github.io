@@ -102,6 +102,7 @@ function detailDraw(c) {
   const S = 256, g = c.getContext('2d'), r = rng(91);
   g.fillStyle = '#d0d0d0'; g.fillRect(0, 0, S, S);
   if (PHOTO.img.grassC) g.drawImage(PHOTO.img.grassC, 0, 0, S, S); // vraie herbe photographiée (touffes, terre, brins)
+  if (PHOTO.img.grassC) { g.fillStyle = 'rgba(208,208,208,.55)'; g.fillRect(0, 0, S, S); } // 5.7 : herbe plus douce, qui va avec les modèles de Kenney
   for (let i = 0; i < 70; i++) {
     const x = r() * S, y = r() * S, rr = 8 + r() * 34, a = .06 + r() * .1, dark = r() < .55;
     for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rr); gr.addColorStop(0, dark ? `rgba(20,30,0,${a})` : `rgba(255,250,200,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x + dx - rr, y + dy - rr, rr * 2, rr * 2); }

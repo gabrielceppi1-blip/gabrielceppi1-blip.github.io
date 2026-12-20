@@ -298,6 +298,7 @@ function roadPath(g, P, e, n, ee, s, w) {
 function drawRoadTile(g, px, py, x, y) {
   const n = groundRoadAt(x, y - 1), e = groundRoadAt(x + 1, y), s = groundRoadAt(x, y + 1), w = groundRoadAt(x - 1, y);
   const P = GPX, sw = Math.round(P * .17), cnt = n + e + s + w, R = P / 2;
+  if (KIT.ok && KIT.road && kRoadTile(g, px, py, n, e, s, w)) return;
   g.save(); g.translate(px, py);
   // trottoir clair, liseré plus foncé côté pelouse
   g.fillStyle = 'rgba(120,124,112,.55)'; roadPath(g, P, 0, n, e, s, w); g.fill();
