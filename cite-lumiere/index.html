@@ -762,6 +762,7 @@ body.lite{--dk:rgba(255,255,255,.98)}
 /* haut de l'écran */
 .pill{height:34px;border-radius:17px;background:#fff;border:0;box-shadow:var(--rel);color:var(--tx);font-weight:700;-webkit-backdrop-filter:none;backdrop-filter:none}
 .pill .ico.li{color:var(--ac)}
+#bZone{display:none!important}
 #coinP.roll span{color:#c2620a}#gemP.roll span{color:#0f8a5f}
 .plus{width:24px;height:24px;border-radius:12px;background:var(--grn);box-shadow:0 2px 0 #1f7f2a;color:#fff}
 .lvl .n{background:var(--blu);border:3px solid #fff;color:#fff;box-shadow:var(--rel)}
@@ -3164,7 +3165,7 @@ function newGame() {
     items: { pierre: 2 }, st: 0, land: 0, blocks: [], roads: [], trees: [], bld: [], nid: 1, tax: 0,
     mk: { slots: MARKET_SLOTS, list: [] }, port: { offers: [], next: 0 }, orders: [], daily: null,
     gift: { last: '', streak: 0 }, stats: {}, obj: 0, set: { snd: 1, mus: 1, night: 'ville' },
-    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 3, zn: ''
+    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 4, zn: ''
   };
   START_BLOCKS.forEach(([bx, by]) => G.blocks.push(by * NB + bx));
   for (let x = 16; x < 32; x++) G.roads.push(idx(x, 23));
@@ -3211,6 +3212,11 @@ function maxOf(t) {
   return 99;
 }
 
+/* commerces : le premier est libre, les suivants demandent des habitants (la « demande » de la ville) */
+const COM_POP = 100;
+function comNeed() { return G.bld.filter(b => BT[b.t] && BT[b.t].cat === 'com').length * COM_POP; }
+function comDem() { return (CITY.pop || 0) >= comNeed(); }
+
 /* ---------- pose et déplacement ---------- */
 function canPlace(t, x, y, ignore) {
   const d = BT[t];
@@ -3237,6 +3243,7 @@ function buyBuilding(t, x, y) {
   const c = costOf(t);
   if (G.coins < c) return false;
   if (countT(t) >= maxOf(t) || BT[t].l > G.lvl || !canPlace(t, x, y)) return false;
+  if (BT[t].cat === 'com' && !comDem()) return false;
   G.coins -= c;
   const b = addB(t, x, y);
   syncTrees(); recalc(); addXP(Math.max(2, Math.round(Math.sqrt(c) / 3)));
@@ -3635,9 +3642,9 @@ const OBJ = [
   { t: 'Améliore 4 fois tes maisons', ok: () => stat('up') >= 4, r: { g: 3 }, hint: 'maison', sel: '[data-a=rup]:not([disabled])' },
   { t: 'Construis une centrale électrique', l: 2, h: 'Tes maisons ont besoin d\'électricité pour grandir.', ok: () => countT('centrale') >= 1, r: { c: 500 }, hint: 'bBuild', ty: 'centrale' },
   { t: 'Construis 5 routes', h: 'Touche « Routes » puis glisse le doigt sur la carte.', ok: () => stat('road') >= 5, r: { c: 250 }, hint: 'bRoad' },
-  { t: 'Peins une zone d\'habitations', h: 'Touche « Zones », choisis Habitations et glisse le doigt le long d\'une route.', ok: () => zoneCount()[1] >= 6, r: { c: 400 }, hint: 'bZone' },
-  { t: 'Peins des commerces et des industries', h: 'Les barres de demande te disent ce que veut ta ville.', ok: () => zoneCount()[2] >= 4 && zoneCount()[3] >= 4, r: { c: 500, g: 2 }, hint: 'bZone' },
-  { t: 'Fais pousser 10 bâtiments dans tes zones', h: 'Ils poussent tout seuls quand la demande monte. Relie-les à la mairie par la route.', ok: () => G.bld.filter(b => BT[b.t].z && !b.bt).length >= 10, r: { g: 3 } },
+  { t: 'Construis 4 maisons', h: 'Chaque maison posée amène des habitants (et des impôts).', ok: () => countT('maison') >= 4, r: { c: 400 }, hint: 'bBuild', ty: 'maison' },
+  { t: 'Fais monter une maison au niveau 3', h: 'Plus tes maisons sont grandes, plus ta ville réclame de commerces.', ok: () => CITY.maxRes >= 3, r: { c: 500, g: 2 }, hint: 'maison', sel: '[data-a=rup]:not([disabled])' },
+  { t: 'Atteins 150 habitants', h: 'Pose et agrandis tes maisons.', ok: () => CITY.pop >= 150, r: { g: 3 } },
   { t: 'Construis l\'atelier', l: 3, h: 'L\'atelier transforme tes matières en produits.', ok: () => countT('atelier') >= 1, r: { c: 500 }, hint: 'bBuild', ty: 'atelier' },
   { t: 'Fabrique 2 planches', h: 'Touche l\'atelier, puis la planche.', ok: () => stat('p_planche') >= 2, r: { x: 30 }, hint: 'atelier', sel: '[data-a=sq][data-p=planche]' },
   { t: 'Construis un château d\'eau', l: 3, ok: () => countT('chateau') >= 1, r: { c: 600 }, hint: 'bBuild', ty: 'chateau' },
@@ -3749,6 +3756,7 @@ function load() {
     G.shop = Object.assign({ starter: 0, deal: '', chest: 0 }, G.shop || {});
     if (!G.ov) { if (G.obj > 8) G.obj += 3; G.ov = 2; } // 5.0 : trois objectifs « zones » ajoutés après les routes
     if (G.ov < 3) { if (G.set.night === 'auto') G.set.night = 'ville'; G.ov = 3; } // 5.0 : le jour et la nuit suivent l'heure de la ville
+    if (G.ov < 4) { G.bld = G.bld.filter(b => BT[b.t] && !BT[b.t].z); G.zn = ''; G.ov = 4; } // 5.7 : plus de bâtiments qui poussent tout seuls
     rebuildWorld(); return true;
   } catch (e) { console.warn('load', e); return false; }
 }
@@ -4025,6 +4033,7 @@ function zoneStep() {
   return ch;
 }
 function zoneTick(dt) {
+  return false; // 5.7 : rien ne pousse tout seul, le joueur pose ses bâtiments
   if (W.visit || !W.zone) return false;
   Z.acc = Math.min(Z.acc + dt * SPEED * SIM.k, 60000);
   let ch = false, n = 0;
@@ -6483,11 +6492,11 @@ const VIEWS = {
     const tabs = CATS.map(([k, n]) => tabBtn('bTab', k, UI.bTab === k, CATI[k].ic, n, CATI[k].c)).join('');
     let s = '<div class="grid">';
     Object.keys(BT).filter(t => BT[t].cat === UI.bTab && !BT[t].fixed).sort((a, c) => BT[a].l - BT[c].l).forEach(t => {
-      const d = BT[t], lock = d.l > G.lvl, n = countT(t), mx = maxOf(t), full = n >= mx, c = costOf(t);
-      s += `<button class="card bc${lock || full ? ' lock' : ''}" style="--c:${catOfT(t).c}" data-a="bpick" data-p="${t}"><img class="pv" alt="" src="${preview(t)}"><span>${esc(d.n)}</span><small class="rl">${esc(roleOf(t))}</small>${lock ? `<span class="lk">Niveau ${d.l}</span>` : full ? `<span class="lk">${n}/${mx}${t === 'maison' || t === 'usine' ? ' · plus au niveau suivant' : ''}</span>` : mini('coin', fmt(c))}${!lock && !full && mx < 99 ? `<small>${n}/${mx}</small>` : ''}</button>`;
+      const d = BT[t], lock = d.l > G.lvl, n = countT(t), mx = maxOf(t), full = n >= mx, c = costOf(t), nd = !lock && !full && d.cat === 'com' && !comDem();
+      s += `<button class="card bc${lock || full || nd ? ' lock' : ''}" style="--c:${catOfT(t).c}" data-a="bpick" data-p="${t}"><img class="pv" alt="" src="${preview(t)}"><span>${esc(d.n)}</span><small class="rl">${esc(roleOf(t))}</small>${lock ? `<span class="lk">Niveau ${d.l}</span>` : nd ? `<span class="lk">Demande : ${fmt(CITY.pop || 0)}/${fmt(comNeed())} hab.</span>` : full ? `<span class="lk">${n}/${mx}${t === 'maison' || t === 'usine' ? ' · plus au niveau suivant' : ''}</span>` : mini('coin', fmt(c))}${!lock && !full && mx < 99 ? `<small>${n}/${mx}</small>` : ''}</button>`;
     });
     s += '</div>';
-    const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits.', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
+    const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits. Le premier est libre ; pour en ouvrir un autre, ta ville doit avoir assez d\'habitants (la demande).', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
     return { t: 'Construire', tabs, b: `<p class="note">${tip}</p>` + s, tray: 1 };
   },
   /* ----- bâtiment d'une zone peinte ----- */
@@ -6905,6 +6914,7 @@ const ACT = {
     const d = BT[t];
     if (d.l > G.lvl) { toast('Débloqué au niveau ' + d.l + '.', 'lock'); return; }
     if (countT(t) >= maxOf(t)) { toast(t === 'maison' || t === 'usine' ? 'Tu en auras plus au niveau suivant.' : 'Tu as déjà ce bâtiment.', 'lock'); return; }
+    if (d.cat === 'com' && !comDem()) { toast(`Pas encore de demande : il faut ${fmt(comNeed())} habitants pour un nouveau commerce (tu en as ${fmt(CITY.pop || 0)}).`, 'lock'); return; }
     if (G.coins < costOf(t)) { toast('Pas assez de pièces.', 'coin'); sfx('err'); return; }
     startPlace(t);
   },

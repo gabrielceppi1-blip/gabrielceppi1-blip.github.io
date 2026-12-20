@@ -36,7 +36,7 @@ function newGame() {
     items: { pierre: 2 }, st: 0, land: 0, blocks: [], roads: [], trees: [], bld: [], nid: 1, tax: 0,
     mk: { slots: MARKET_SLOTS, list: [] }, port: { offers: [], next: 0 }, orders: [], daily: null,
     gift: { last: '', streak: 0 }, stats: {}, obj: 0, set: { snd: 1, mus: 1, night: 'ville' },
-    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 3, zn: ''
+    shop: { starter: 0, deal: '', chest: 0 }, seenLvl: 1, ov: 4, zn: ''
   };
   START_BLOCKS.forEach(([bx, by]) => G.blocks.push(by * NB + bx));
   for (let x = 16; x < 32; x++) G.roads.push(idx(x, 23));
@@ -83,6 +83,11 @@ function maxOf(t) {
   return 99;
 }
 
+/* commerces : le premier est libre, les suivants demandent des habitants (la « demande » de la ville) */
+const COM_POP = 100;
+function comNeed() { return G.bld.filter(b => BT[b.t] && BT[b.t].cat === 'com').length * COM_POP; }
+function comDem() { return (CITY.pop || 0) >= comNeed(); }
+
 /* ---------- pose et déplacement ---------- */
 function canPlace(t, x, y, ignore) {
   const d = BT[t];
@@ -109,6 +114,7 @@ function buyBuilding(t, x, y) {
   const c = costOf(t);
   if (G.coins < c) return false;
   if (countT(t) >= maxOf(t) || BT[t].l > G.lvl || !canPlace(t, x, y)) return false;
+  if (BT[t].cat === 'com' && !comDem()) return false;
   G.coins -= c;
   const b = addB(t, x, y);
   syncTrees(); recalc(); addXP(Math.max(2, Math.round(Math.sqrt(c) / 3)));
@@ -507,9 +513,9 @@ const OBJ = [
   { t: 'Améliore 4 fois tes maisons', ok: () => stat('up') >= 4, r: { g: 3 }, hint: 'maison', sel: '[data-a=rup]:not([disabled])' },
   { t: 'Construis une centrale électrique', l: 2, h: 'Tes maisons ont besoin d\'électricité pour grandir.', ok: () => countT('centrale') >= 1, r: { c: 500 }, hint: 'bBuild', ty: 'centrale' },
   { t: 'Construis 5 routes', h: 'Touche « Routes » puis glisse le doigt sur la carte.', ok: () => stat('road') >= 5, r: { c: 250 }, hint: 'bRoad' },
-  { t: 'Peins une zone d\'habitations', h: 'Touche « Zones », choisis Habitations et glisse le doigt le long d\'une route.', ok: () => zoneCount()[1] >= 6, r: { c: 400 }, hint: 'bZone' },
-  { t: 'Peins des commerces et des industries', h: 'Les barres de demande te disent ce que veut ta ville.', ok: () => zoneCount()[2] >= 4 && zoneCount()[3] >= 4, r: { c: 500, g: 2 }, hint: 'bZone' },
-  { t: 'Fais pousser 10 bâtiments dans tes zones', h: 'Ils poussent tout seuls quand la demande monte. Relie-les à la mairie par la route.', ok: () => G.bld.filter(b => BT[b.t].z && !b.bt).length >= 10, r: { g: 3 } },
+  { t: 'Construis 4 maisons', h: 'Chaque maison posée amène des habitants (et des impôts).', ok: () => countT('maison') >= 4, r: { c: 400 }, hint: 'bBuild', ty: 'maison' },
+  { t: 'Fais monter une maison au niveau 3', h: 'Plus tes maisons sont grandes, plus ta ville réclame de commerces.', ok: () => CITY.maxRes >= 3, r: { c: 500, g: 2 }, hint: 'maison', sel: '[data-a=rup]:not([disabled])' },
+  { t: 'Atteins 150 habitants', h: 'Pose et agrandis tes maisons.', ok: () => CITY.pop >= 150, r: { g: 3 } },
   { t: 'Construis l\'atelier', l: 3, h: 'L\'atelier transforme tes matières en produits.', ok: () => countT('atelier') >= 1, r: { c: 500 }, hint: 'bBuild', ty: 'atelier' },
   { t: 'Fabrique 2 planches', h: 'Touche l\'atelier, puis la planche.', ok: () => stat('p_planche') >= 2, r: { x: 30 }, hint: 'atelier', sel: '[data-a=sq][data-p=planche]' },
   { t: 'Construis un château d\'eau', l: 3, ok: () => countT('chateau') >= 1, r: { c: 600 }, hint: 'bBuild', ty: 'chateau' },
@@ -621,6 +627,7 @@ function load() {
     G.shop = Object.assign({ starter: 0, deal: '', chest: 0 }, G.shop || {});
     if (!G.ov) { if (G.obj > 8) G.obj += 3; G.ov = 2; } // 5.0 : trois objectifs « zones » ajoutés après les routes
     if (G.ov < 3) { if (G.set.night === 'auto') G.set.night = 'ville'; G.ov = 3; } // 5.0 : le jour et la nuit suivent l'heure de la ville
+    if (G.ov < 4) { G.bld = G.bld.filter(b => BT[b.t] && !BT[b.t].z); G.zn = ''; G.ov = 4; } // 5.7 : plus de bâtiments qui poussent tout seuls
     rebuildWorld(); return true;
   } catch (e) { console.warn('load', e); return false; }
 }

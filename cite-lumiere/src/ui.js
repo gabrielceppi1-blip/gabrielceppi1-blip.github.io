@@ -391,11 +391,11 @@ const VIEWS = {
     const tabs = CATS.map(([k, n]) => tabBtn('bTab', k, UI.bTab === k, CATI[k].ic, n, CATI[k].c)).join('');
     let s = '<div class="grid">';
     Object.keys(BT).filter(t => BT[t].cat === UI.bTab && !BT[t].fixed).sort((a, c) => BT[a].l - BT[c].l).forEach(t => {
-      const d = BT[t], lock = d.l > G.lvl, n = countT(t), mx = maxOf(t), full = n >= mx, c = costOf(t);
-      s += `<button class="card bc${lock || full ? ' lock' : ''}" style="--c:${catOfT(t).c}" data-a="bpick" data-p="${t}"><img class="pv" alt="" src="${preview(t)}"><span>${esc(d.n)}</span><small class="rl">${esc(roleOf(t))}</small>${lock ? `<span class="lk">Niveau ${d.l}</span>` : full ? `<span class="lk">${n}/${mx}${t === 'maison' || t === 'usine' ? ' · plus au niveau suivant' : ''}</span>` : mini('coin', fmt(c))}${!lock && !full && mx < 99 ? `<small>${n}/${mx}</small>` : ''}</button>`;
+      const d = BT[t], lock = d.l > G.lvl, n = countT(t), mx = maxOf(t), full = n >= mx, c = costOf(t), nd = !lock && !full && d.cat === 'com' && !comDem();
+      s += `<button class="card bc${lock || full || nd ? ' lock' : ''}" style="--c:${catOfT(t).c}" data-a="bpick" data-p="${t}"><img class="pv" alt="" src="${preview(t)}"><span>${esc(d.n)}</span><small class="rl">${esc(roleOf(t))}</small>${lock ? `<span class="lk">Niveau ${d.l}</span>` : nd ? `<span class="lk">Demande : ${fmt(CITY.pop || 0)}/${fmt(comNeed())} hab.</span>` : full ? `<span class="lk">${n}/${mx}${t === 'maison' || t === 'usine' ? ' · plus au niveau suivant' : ''}</span>` : mini('coin', fmt(c))}${!lock && !full && mx < 99 ? `<small>${n}/${mx}</small>` : ''}</button>`;
     });
     s += '</div>';
-    const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits.', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
+    const tip = { res: 'Les maisons accueillent tes habitants. Pose-les près d\'une route.', ind: 'Les usines produisent les matières premières.', com: 'Les commerces transforment les matières en produits. Le premier est libre ; pour en ouvrir un autre, ta ville doit avoir assez d\'habitants (la demande).', util: 'Sans électricité, eau et ramassage des déchets, les maisons ne grandissent plus.', svc: 'Chaque service protège les maisons autour de lui.', parc: 'Les parcs font monter la valeur du terrain : les maisons à côté deviennent des tours de verre.', spe: 'Bâtiments spéciaux.' }[UI.bTab];
     return { t: 'Construire', tabs, b: `<p class="note">${tip}</p>` + s, tray: 1 };
   },
   /* ----- bâtiment d'une zone peinte ----- */
@@ -813,6 +813,7 @@ const ACT = {
     const d = BT[t];
     if (d.l > G.lvl) { toast('Débloqué au niveau ' + d.l + '.', 'lock'); return; }
     if (countT(t) >= maxOf(t)) { toast(t === 'maison' || t === 'usine' ? 'Tu en auras plus au niveau suivant.' : 'Tu as déjà ce bâtiment.', 'lock'); return; }
+    if (d.cat === 'com' && !comDem()) { toast(`Pas encore de demande : il faut ${fmt(comNeed())} habitants pour un nouveau commerce (tu en as ${fmt(CITY.pop || 0)}).`, 'lock'); return; }
     if (G.coins < costOf(t)) { toast('Pas assez de pièces.', 'coin'); sfx('err'); return; }
     startPlace(t);
   },

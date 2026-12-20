@@ -119,6 +119,7 @@ function zoneStep() {
   return ch;
 }
 function zoneTick(dt) {
+  return false; // 5.7 : rien ne pousse tout seul, le joueur pose ses bâtiments
   if (W.visit || !W.zone) return false;
   Z.acc = Math.min(Z.acc + dt * SPEED * SIM.k, 60000);
   let ch = false, n = 0;
