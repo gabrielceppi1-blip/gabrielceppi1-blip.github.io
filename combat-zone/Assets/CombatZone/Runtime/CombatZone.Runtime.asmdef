@@ -1,0 +1,6 @@
+{
+    "name": "CombatZone.Runtime",
+    "rootNamespace": "CombatZone",
+    "references": ["Unity.InputSystem"],
+    "autoReferenced": true
+}

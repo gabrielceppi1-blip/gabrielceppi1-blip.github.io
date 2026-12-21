@@ -1,0 +1,7 @@
+{
+    "name": "CombatZone.Editor",
+    "rootNamespace": "CombatZone.EditorTools",
+    "references": ["CombatZone.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}
