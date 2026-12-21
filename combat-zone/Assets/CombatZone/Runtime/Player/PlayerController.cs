@@ -2,51 +2,42 @@ using UnityEngine;
 
 namespace CombatZone
 {
-    /// <summary>
-    /// Offline player: reads input, runs movement and weapon at 60 ticks per second, and draws
-    /// the view smoothly between ticks.
-    /// </summary>
-    [RequireComponent(typeof(CharacterController))]
+    /// <summary>Local player: turns the input into commands and draws the first-person view.</summary>
+    [RequireComponent(typeof(CombatActor))]
     public class PlayerController : MonoBehaviour
     {
-        private const float TickTime = 1f / 60f;
         private const float MaxPitch = 88f;
-        private const float FallLimit = -20f;
 
-        public MovementConfig Movement;
-        public PlayerWeapon Weapon;
         public Camera View;
+        // Only set in the training scene, where the player may go back to the start at any time.
+        public TrainingDirector Training;
         public float MouseSensitivity = 0.08f;
         public float StickSpeed = 190f;
         public float FieldOfView = 80f;
 
+        private CombatActor actor;
         private PlayerInputReader input;
-        private UnityMotorWorld world;
-        private MotorState current;
-        private MotorState previous;
-        private Vector3 spawn;
-        private float spawnYaw;
         private float yaw;
         private float pitch;
         private int tick;
 
-        public MotorState Motor
+        public CombatActor Actor
         {
-            get { return current; }
+            get { return actor; }
         }
 
         public bool Paused { get; private set; }
 
+        public bool ScoreboardHeld
+        {
+            get { return input.ScoreboardHeld; }
+        }
+
         private void Awake()
         {
-            Time.fixedDeltaTime = TickTime;
-            world = new UnityMotorWorld(GetComponent<CharacterController>());
+            actor = GetComponent<CombatActor>();
+            actor.Spawned += OnSpawned;
             input = new PlayerInputReader();
-            spawn = transform.position;
-            spawnYaw = yaw = transform.eulerAngles.y;
-            // The view yaw is applied to the camera only; the body stays upright and unrotated.
-            transform.rotation = Quaternion.identity;
-            Respawn();
         }
 
         private void OnEnable()
@@ -59,16 +50,18 @@ namespace CombatZone
         {
             input.Disable();
             SetCursorLocked(false);
+            Time.timeScale = 1f;
         }
 
         private void OnDestroy()
         {
+            actor.Spawned -= OnSpawned;
             input.Dispose();
         }
 
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused)
+            if (!focused && input != null)
             {
                 SetPaused(true);
             }
@@ -81,55 +74,46 @@ namespace CombatZone
                 SetPaused(!Paused);
             }
 
-            if (!Paused)
-            {
-                input.Poll();
-                UpdateLook();
-
-                if (input.RespawnPressed)
-                {
-                    Respawn();
-                }
-            }
-        }
-
-        private void FixedUpdate()
-        {
             if (Paused)
             {
                 return;
             }
 
-            Vector2 recoil = Weapon.State.Recoil;
-            PlayerCommand cmd = new PlayerCommand
+            input.Poll();
+            if (actor.Alive)
+            {
+                UpdateLook();
+            }
+
+            if (Training != null && input.RespawnPressed)
+            {
+                Training.Respawn();
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            Vector2 recoil = actor.Weapon.State.Recoil;
+            actor.Step(new PlayerCommand
             {
                 Tick = tick++,
                 Move = input.Move,
                 Yaw = yaw + recoil.x,
                 Pitch = Mathf.Clamp(pitch - recoil.y, -MaxPitch, MaxPitch),
                 Buttons = input.ReadButtons()
-            };
-
-            previous = current;
-            PlayerMotor.Step(ref current, cmd, Movement.Settings, world, TickTime);
-            Weapon.Step(cmd, current, TickTime);
-
-            if (current.Position.y < FallLimit)
-            {
-                Respawn();
-            }
+            });
         }
 
         private void LateUpdate()
         {
-            float blend = Paused ? 1f : Mathf.Clamp01((Time.time - Time.fixedTime) / TickTime);
-            Vector3 feet = Vector3.Lerp(previous.Position, current.Position, blend);
-            float eye = Mathf.Lerp(previous.EyeHeight, current.EyeHeight, blend);
-
-            Vector2 recoil = Weapon.State.Recoil;
+            PlayerWeapon weapon = actor.Weapon;
+            Vector2 recoil = weapon.State.Recoil;
             float viewPitch = Mathf.Clamp(pitch - recoil.y, -MaxPitch, MaxPitch);
+
+            // After an elimination, the view stays where the player fell.
+            actor.GetSmoothed(out Vector3 feet, out float eye);
             View.transform.SetPositionAndRotation(feet + Vector3.up * eye, Quaternion.Euler(viewPitch, yaw + recoil.x, 0f));
-            View.fieldOfView = Mathf.Lerp(FieldOfView, Weapon.Stats.AimFieldOfView, Weapon.State.AimBlend);
+            View.fieldOfView = Mathf.Lerp(FieldOfView, weapon.Stats.AimFieldOfView, weapon.State.AimBlend);
         }
 
         private void UpdateLook()
@@ -137,24 +121,23 @@ namespace CombatZone
             // Mouse counts are already "per frame"; a stick gives a speed, so it needs the frame time.
             Vector2 look = input.MouseLook * MouseSensitivity + input.StickLook * (StickSpeed * Time.deltaTime);
             look *= View.fieldOfView / FieldOfView;
-            look = Weapon.AbsorbRecoil(look);
+            look = actor.Weapon.AbsorbRecoil(look);
             yaw = Mathf.Repeat(yaw + look.x, 360f);
             pitch = Mathf.Clamp(pitch - look.y, -MaxPitch, MaxPitch);
         }
 
-        private void Respawn()
+        private void OnSpawned(CombatActor spawned)
         {
-            current = previous = MotorState.Create(spawn, Movement.Settings);
-            world.Teleport(spawn);
-            yaw = spawnYaw;
+            yaw = spawned.SpawnYaw;
             pitch = 0f;
             input.ClearTaps();
-            Weapon.Refill();
         }
 
         private void SetPaused(bool paused)
         {
             Paused = paused;
+            // Offline only: the whole match waits. Online, pausing will just open the menu.
+            Time.timeScale = paused ? 0f : 1f;
             input.ClearTaps();
             SetCursorLocked(!paused);
         }

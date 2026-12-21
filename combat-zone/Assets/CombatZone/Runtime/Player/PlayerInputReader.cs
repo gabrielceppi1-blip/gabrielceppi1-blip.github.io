@@ -16,6 +16,7 @@ namespace CombatZone
         private readonly InputAction stickLook;
         private readonly InputAction pause;
         private readonly InputAction respawn;
+        private readonly InputAction scoreboard;
         private readonly InputAction[] actions;
         private readonly PlayerButtons[] flags;
 
@@ -34,6 +35,8 @@ namespace CombatZone
             stickLook = map.AddAction("StickLook", InputActionType.Value, "<Gamepad>/rightStick");
             pause = Button("Pause", "<Keyboard>/escape", "<Gamepad>/start");
             respawn = Button("Respawn", "<Keyboard>/t", "<Gamepad>/select");
+
+            scoreboard = Button("Scoreboard", "<Keyboard>/tab", "<Gamepad>/dpad/up");
 
             actions = new[]
             {
@@ -77,6 +80,11 @@ namespace CombatZone
         public bool RespawnPressed
         {
             get { return respawn.WasPressedThisFrame(); }
+        }
+
+        public bool ScoreboardHeld
+        {
+            get { return scoreboard.IsPressed(); }
         }
 
         public void Enable()

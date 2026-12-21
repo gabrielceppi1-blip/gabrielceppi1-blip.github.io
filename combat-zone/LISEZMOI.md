@@ -1,15 +1,18 @@
-# COMBAT ZONE : étape 1
+# COMBAT ZONE : étapes 1 et 2
 
-FPS original, 2071. Cette étape est **hors ligne** : déplacements, une arme (« Braise 71 »), une map en cubes (« Cour des Citernes »).
+FPS original, 2071. Tout est **hors ligne** pour l'instant.
+
+- **Étape 1** : déplacements, une arme (« Braise 71 »), une map en cubes (« Cour des Citernes »).
+- **Étape 2** : match par équipe contre des bots, score, manches.
 
 ## Installer (ordinateur PC ou Mac)
 
-1. Dans **Unity Hub > Installs**, installe **Unity 6.3 LTS** (6000.3.x).
-2. **Projects > New project** : version 6000.3, modèle **Universal 3D**, nom `CombatZone`. Clique sur **Create project**.
+1. Dans **Unity Hub > Installs**, installe **Unity 6.7 LTS** (6000.7.x).
+2. **Projects > New project** : version 6000.7, modèle **Universal 3D**, nom `CombatZone`. Clique sur **Create project**.
 3. Copie le dossier `Assets/CombatZone` de ce kit dans le dossier `Assets` du projet créé.
 4. Reviens dans Unity et attends la fin du chargement.
 5. **Edit > Project Settings > Player > Other Settings > Active Input Handling** : choisis **Input System Package (New)**. Accepte le redémarrage si Unity le demande.
-6. Menu du haut : **Combat Zone > Construire la scène de l'étape 1**.
+6. Menu du haut : **Combat Zone**, puis **étape 1 (entraînement)** ou **étape 2 (match 3 contre 3)**.
 7. Appuie sur **Play** (le triangle), puis clique dans l'image.
 
 ## Touches
@@ -24,10 +27,11 @@ FPS original, 2071. Cette étape est **hors ligne** : déplacements, une arme (�
 | Tyrolienne | E | Bouton du haut |
 | Tirer / viser | Clic gauche / droit | Gâchettes |
 | Recharger | R | Bouton de gauche |
-| Revenir au départ | T | Select |
+| Revenir au départ (entraînement) | T | Select |
+| Tableau des scores (match) | Tab | Croix haut |
 | Pause | Échap | Start |
 
-## Test à faire (5 minutes)
+## Test de l'étape 1 (5 minutes)
 
 1. **Sprint** : cours tout droit. La vitesse en haut à gauche monte à 7,6 m/s.
 2. **Glissade** : en sprint, maintiens C devant le portique orange, face au départ. Tu passes dessous. Debout, tu es bloqué.
@@ -37,11 +41,24 @@ FPS original, 2071. Cette étape est **hors ligne** : déplacements, une arme (�
 6. **Rampe** : à droite du départ, monte puis redescends en glissant. Tu accélères.
 7. **Tir** : va au muret orange du fond. Vide un chargeur sur un mur : le recul monte, part à droite, puis à gauche, toujours pareil. Vise la tête orange des cibles : le repère de touche devient orange.
 
-Dis-moi ce qui paraît trop lent, trop rapide ou bizarre.
+## Test de l'étape 2 (10 minutes)
+
+Règles : 3 contre 3, manches de 3 minutes. La première équipe à 15 éliminations gagne la manche. 2 manches gagnées = match gagné. Retour en jeu après 3 secondes. La vie remonte après 5 secondes sans dégât.
+
+1. **Départ** : compte à rebours de 3 secondes. Tu peux regarder, pas bouger ni tirer.
+2. **Bots** : tes alliés sont turquoise avec leur nom et « [BOT] ». Les rivaux sont orange.
+3. **Tir** : touche un rival, sa vie baisse. Touche un allié : rien ne se passe.
+4. **Score** : chaque élimination ajoute un point et une ligne en haut à droite.
+5. **Élimination** : laisse-toi toucher. Tu reviens au bout de 3 secondes.
+6. **Tableau** : maintiens Tab.
+7. **Fin** : joue jusqu'à la fin d'une manche, puis du match. Un nouveau match démarre tout seul.
+8. **Bots bloqués ?** Regarde s'ils montent la rampe et la citerne, et s'ils prennent la tyrolienne.
+
+Dis-moi si les bots sont trop forts ou trop faibles, et ce qui paraît bizarre.
 
 ## Régler sans coder
 
-Après l'étape 6, les réglages sont dans `Assets/CombatZone/Data` : `Deplacements` (vitesses, saut, glissade…) et `Arme_Braise71` (dégâts, cadence, recul…). Reconstruire la scène ne les efface pas.
+Une fois une scène construite, les réglages sont dans `Assets/CombatZone/Data` : `Deplacements` (vitesses, saut, glissade…) et `Arme_Braise71` (dégâts, cadence, recul…), `Match` (durée, score, manches), `Bot_Facile`, `Bot_Normal` et `Bot_Difficile`. Pour changer le niveau d'un bot, clique dessus dans la scène et change **Config** dans **Bot Controller**. Reconstruire la scène ne les efface pas.
 
 ## Si ça bloque
 
@@ -58,19 +75,21 @@ Après l'étape 6, les réglages sont dans `Assets/CombatZone/Data` : `Deplaceme
 Assets/CombatZone
 ├── Runtime
 │   ├── Movement   règles de déplacement, réglages, lien avec la physique Unity
-│   ├── Player     touches, caméra, boucle à 60 calculs par seconde
+│   ├── Player     joueur et bots : vie, touches, caméra
+│   ├── Match      score, manches, retours en jeu
+│   ├── Bots       décisions des bots, chemins
 │   ├── Weapons    règles de l'arme, tirs, dégâts, effets et sons provisoires
 │   ├── World      plan de la map, tyrolienne, cibles
 │   └── UI         affichage de test
-├── Editor         construction automatique de la scène
+├── Editor         construction automatique des scènes
 └── Tests          tests automatiques (Window > General > Test Runner > EditMode)
 ```
 Créés par le menu : `Scenes`, `Materials`, `Data`.
 
 ## Vérifié et non vérifié
 
-**Vérifié, hors de Unity** : les règles de déplacement et de l'arme passent les tests automatiques, dans un monde simplifié fait de boîtes droites. Le parcours d'escalade, le portique et la tyrolienne de la map sont faisables dans ce monde.
+**Vérifié, hors de Unity** : les règles de déplacement et de l'arme passent les tests automatiques, dans un monde simplifié fait de boîtes droites. Le score, les manches et les bots aussi. Les bots savent parcourir tous les chemins de la map, sauf la rampe qui n'existe pas dans ce monde. Sur 8 manches simulées entre bots normaux, les deux camps sont à égalité (213 éliminations contre 215).
 
 **Pas testé** : rien n'a été ouvert, compilé ni lancé dans Unity. Restent donc à vérifier la physique réelle, la rampe, la scène construite par le menu, la caméra, les touches, la manette, l'affichage, les sons, les sensations et la fluidité.
 
-**Pas inclus** : les 3 accessoires par arme et les 7 autres armes, le tactile, les bots et le réseau. Les mouvements sont déjà calculés par pas fixes et rejouables, ce qui prépare la prédiction client de l'étape 4.
+**Pas inclus** : les 3 accessoires par arme et les 7 autres armes, le tactile, la capture de la Zone et le réseau. Les mouvements sont déjà calculés par pas fixes et rejouables, ce qui prépare la prédiction client de l'étape 4.

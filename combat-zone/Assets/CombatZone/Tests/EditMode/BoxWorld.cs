@@ -22,7 +22,7 @@ namespace CombatZone.Tests
 
         public Vector3 Position { get; private set; }
 
-        public static BoxWorld FromLayout()
+        public static BoxWorld FromLayout(bool match = false)
         {
             BoxWorld world = new BoxWorld
             {
@@ -34,6 +34,14 @@ namespace CombatZone.Tests
             foreach (GreyboxBox box in GreyboxLayout.Boxes)
             {
                 if (box.SlopeX == 0f)
+                {
+                    world.Add(box.Center, box.Size);
+                }
+            }
+
+            if (match)
+            {
+                foreach (GreyboxBox box in GreyboxLayout.MatchBoxes)
                 {
                     world.Add(box.Center, box.Size);
                 }
@@ -61,6 +69,32 @@ namespace CombatZone.Tests
         public bool Overlaps(Vector3 feet, float tall)
         {
             return Hit(feet, tall) >= 0;
+        }
+
+        /// <summary>True when a box stands between the two points.</summary>
+        public bool Blocked(Vector3 from, Vector3 to)
+        {
+            Vector3 d = to - from;
+            for (int i = 0; i < mins.Count; i++)
+            {
+                float enter = 0f;
+                float exit = 1f;
+                for (int axis = 0; axis < 3 && enter <= exit; axis++)
+                {
+                    float speed = Mathf.Abs(d[axis]) < 1e-6f ? 1e-6f : d[axis];
+                    float a = (mins[i][axis] - from[axis]) / speed;
+                    float b = (maxs[i][axis] - from[axis]) / speed;
+                    enter = Mathf.Max(enter, Mathf.Min(a, b));
+                    exit = Mathf.Min(exit, Mathf.Max(a, b));
+                }
+
+                if (enter <= exit)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public MoveResult Move(Vector3 delta)

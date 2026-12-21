@@ -8,6 +8,8 @@ namespace CombatZone
         public Vector3 Point;
         public Vector3 Direction;
         public bool Critical;
+        // Null when nobody is responsible, for example after a fall.
+        public CombatActor Attacker;
     }
 
     public interface IDamageable

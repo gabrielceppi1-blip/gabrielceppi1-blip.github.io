@@ -12,6 +12,7 @@ namespace CombatZone
         private const float TracerTime = 0.05f;
         private const float ImpactTime = 1.5f;
         private const int SampleRate = 44100;
+        private const float HearingDistance = 70f;
 
         public Material TracerMaterial;
         public Material ImpactMaterial;
@@ -45,7 +46,7 @@ namespace CombatZone
             reloadClip = Synthesise("Reload", 0.05f, 320f, 0.5f, 90f);
         }
 
-        public void PlayShot(Vector3 from, Vector3 to, bool impact)
+        public void PlayShot(Vector3 from, Vector3 to, bool impact, bool local)
         {
             tracers[next].SetPosition(0, from);
             tracers[next].SetPosition(1, to);
@@ -60,7 +61,15 @@ namespace CombatZone
             }
 
             next = (next + 1) % PoolSize;
-            source.PlayOneShot(shotClip, 0.5f);
+            source.PlayOneShot(shotClip, local ? 0.5f : 0.4f * Closeness(from));
+        }
+
+        private static float Closeness(Vector3 position)
+        {
+            Camera view = Camera.main;
+            float distance = view != null ? (view.transform.position - position).magnitude : 0f;
+            float closeness = Mathf.Clamp01(1f - distance / HearingDistance);
+            return closeness * closeness;
         }
 
         public void PlayHit(bool critical)
