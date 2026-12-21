@@ -1,9 +1,10 @@
-# COMBAT ZONE : étapes 1 et 2
+# COMBAT ZONE : étapes 1 à 3
 
 FPS original, 2071. Tout est **hors ligne** pour l'instant.
 
 - **Étape 1** : déplacements, une arme (« Braise 71 »), une map en cubes (« Cour des Citernes »).
 - **Étape 2** : match par équipe contre des bots, score, manches.
+- **Étape 3** : écran tactile avec boutons déplaçables, 3 niveaux graphiques, résolution qui s'adapte pour viser 60 images/s.
 
 ## Installer (ordinateur PC ou Mac)
 
@@ -56,6 +57,14 @@ Règles : 3 contre 3, manches de 3 minutes. La première équipe à 15 éliminat
 
 Dis-moi si les bots sont trop forts ou trop faibles, et ce qui paraît bizarre.
 
+## Test de l'étape 3 (téléphone)
+
+À faire une fois que l'étape 2 marche sur l'ordinateur. Il faut le module Android ou iOS dans Unity Hub, puis **File > Build Profiles > Build And Run**.
+
+- Pouce gauche : bouger. Pousse loin pour sprinter. Pouce droit : regarder. Le bouton TIR permet aussi de viser en glissant.
+- Touche le chrono en haut pour la pause : déplacer les boutons, les remettre, changer les graphismes.
+- Vérifie les images par seconde affichées en haut à gauche, pendant un match complet.
+
 ## Régler sans coder
 
 Une fois une scène construite, les réglages sont dans `Assets/CombatZone/Data` : `Deplacements` (vitesses, saut, glissade…) et `Arme_Braise71` (dégâts, cadence, recul…), `Match` (durée, score, manches), `Bot_Facile`, `Bot_Normal` et `Bot_Difficile`. Pour changer le niveau d'un bot, clique dessus dans la scène et change **Config** dans **Bot Controller**. Reconstruire la scène ne les efface pas.
@@ -88,8 +97,8 @@ Créés par le menu : `Scenes`, `Materials`, `Data`.
 
 ## Vérifié et non vérifié
 
-**Vérifié, hors de Unity** : les règles de déplacement et de l'arme passent les tests automatiques, dans un monde simplifié fait de boîtes droites. Le score, les manches et les bots aussi. Les bots savent parcourir tous les chemins de la map, sauf la rampe qui n'existe pas dans ce monde. Sur 8 manches simulées entre bots normaux, les deux camps sont à égalité (213 éliminations contre 215).
+**Vérifié, hors de Unity** : les règles de déplacement et de l'arme passent les tests automatiques, dans un monde simplifié fait de boîtes droites. Le score, les manches, les bots et les règles du tactile aussi. Les bots savent parcourir tous les chemins de la map, sauf la rampe qui n'existe pas dans ce monde. Sur 8 manches simulées entre bots normaux, les deux camps sont à égalité (213 éliminations contre 215).
 
-**Pas testé** : rien n'a été ouvert, compilé ni lancé dans Unity. Restent donc à vérifier la physique réelle, la rampe, la scène construite par le menu, la caméra, les touches, la manette, l'affichage, les sons, les sensations et la fluidité.
+**Pas testé** : rien n'a été ouvert, compilé ni lancé dans Unity. Restent donc à vérifier la physique réelle, la rampe, la scène construite par le menu, la caméra, les touches, la manette, le tactile, les niveaux graphiques, l'affichage, les sons, les sensations et la fluidité.
 
-**Pas inclus** : les 3 accessoires par arme et les 7 autres armes, le tactile, la capture de la Zone et le réseau. Les mouvements sont déjà calculés par pas fixes et rejouables, ce qui prépare la prédiction client de l'étape 4.
+**Pas inclus** : les 3 accessoires par arme et les 7 autres armes, la capture de la Zone et le réseau. Les mouvements sont déjà calculés par pas fixes et rejouables, ce qui prépare la prédiction client de l'étape 4.

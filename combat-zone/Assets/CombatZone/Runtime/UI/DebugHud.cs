@@ -3,8 +3,8 @@ using UnityEngine;
 namespace CombatZone
 {
     /// <summary>
-    /// Test display for steps 1 and 2. IMGUI allocates memory each frame, so it will be replaced
-    /// by a real interface before the mobile step.
+    /// Test display. It only runs when drawing, without layout, to stay light on phones.
+    /// The final interface comes in step 7.
     /// </summary>
     public class DebugHud : MonoBehaviour
     {
@@ -31,8 +31,18 @@ namespace CombatZone
             smoothedFrame = Mathf.Lerp(smoothedFrame, Time.unscaledDeltaTime, 0.05f);
         }
 
+        private void Awake()
+        {
+            useGUILayout = false;
+        }
+
         private void OnGUI()
         {
+            if (Event.current.type != EventType.Repaint)
+            {
+                return;
+            }
+
             CreateStyles();
             float scale = Screen.height / 1080f;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
@@ -49,7 +59,10 @@ namespace CombatZone
                 GUI.Label(new Rect(30f, 96f, 700f, 40f), "Cibles couchées : " + TrainingTarget.Knockouts, left);
             }
 
-            GUI.Label(new Rect(30f, 940f, 1200f, 120f), Help + (Match == null ? "T : revenir au départ" : "Tab : tableau des scores"), left);
+            if (Player.Touch == null || !Player.Touch.Active)
+            {
+                GUI.Label(new Rect(30f, 940f, 1200f, 120f), Help + (Match == null ? "T : revenir au départ" : "Tab : tableau des scores"), left);
+            }
 
             string ammo = weapon.Reloading ? "RECHARGEMENT" : weapon.Ammo + " / " + actor.Weapon.Stats.MagazineSize;
             GUI.Label(new Rect(width - 630f, 930f, 600f, 40f), "Vie : " + Mathf.CeilToInt(actor.Health), right);

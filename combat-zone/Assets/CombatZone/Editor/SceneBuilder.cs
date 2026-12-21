@@ -151,6 +151,10 @@ namespace CombatZone.EditorTools
                 }
             }
 
+            // Hidden objects behind walls are then skipped while playing.
+            StaticOcclusionCulling.Compute();
+            EditorSceneManager.SaveScene(scene, path);
+
             EditorBuildSettings.scenes = scenes.ToArray();
             AssetDatabase.SaveAssets();
             Debug.Log("Combat Zone : scène prête. Appuie sur Play.");
@@ -248,6 +252,13 @@ namespace CombatZone.EditorTools
 
         private static void BuildHud(PlayerController player, MatchDirector match)
         {
+            GraphicsLevels graphics = new GameObject("Graphismes").AddComponent<GraphicsLevels>();
+            graphics.View = player.View;
+            TouchScreen touch = new GameObject("Ecran tactile").AddComponent<TouchScreen>();
+            touch.Player = player;
+            touch.Graphics = graphics;
+            player.Touch = touch;
+
             DebugHud hud = new GameObject("Affichage de test").AddComponent<DebugHud>();
             hud.Player = player;
             hud.Match = match;

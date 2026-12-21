@@ -11,7 +11,10 @@ namespace CombatZone
         public Camera View;
         // Only set in the training scene, where the player may go back to the start at any time.
         public TrainingDirector Training;
+        public TouchScreen Touch;
         public float MouseSensitivity = 0.08f;
+        // Degrees for a finger movement of one screen height.
+        public float TouchSensitivity = 170f;
         public float StickSpeed = 190f;
         public float FieldOfView = 80f;
 
@@ -38,6 +41,14 @@ namespace CombatZone
             actor = GetComponent<CombatActor>();
             actor.Spawned += OnSpawned;
             input = new PlayerInputReader();
+        }
+
+        private void Start()
+        {
+            if (Touch != null && Touch.Active)
+            {
+                input.Touch = Touch.Controls;
+            }
         }
 
         private void OnEnable()
@@ -119,7 +130,8 @@ namespace CombatZone
         private void UpdateLook()
         {
             // Mouse counts are already "per frame"; a stick gives a speed, so it needs the frame time.
-            Vector2 look = input.MouseLook * MouseSensitivity + input.StickLook * (StickSpeed * Time.deltaTime);
+            Vector2 look = input.MouseLook * MouseSensitivity + input.StickLook * (StickSpeed * Time.deltaTime)
+                + input.TouchLook * TouchSensitivity;
             look *= View.fieldOfView / FieldOfView;
             look = actor.Weapon.AbsorbRecoil(look);
             yaw = Mathf.Repeat(yaw + look.x, 360f);
@@ -131,6 +143,11 @@ namespace CombatZone
             yaw = spawned.SpawnYaw;
             pitch = 0f;
             input.ClearTaps();
+        }
+
+        public void TogglePause()
+        {
+            SetPaused(!Paused);
         }
 
         private void SetPaused(bool paused)

@@ -6,7 +6,7 @@ namespace CombatZone
 {
     /// <summary>
     /// Keyboard, mouse and gamepad. Key bindings follow the physical position of the keys:
-    /// "w" is the Z key on a French keyboard. Touch controls come in step 3.
+    /// "w" is the Z key on a French keyboard. Touch is added when a TouchScreen is active.
     /// </summary>
     public sealed class PlayerInputReader : IDisposable
     {
@@ -22,6 +22,7 @@ namespace CombatZone
 
         // Taps shorter than a simulation tick are remembered until the next tick reads them.
         private PlayerButtons tapped;
+        private PlayerButtons touchBefore;
 
         public PlayerInputReader()
         {
@@ -56,9 +57,22 @@ namespace CombatZone
             };
         }
 
+        /// <summary>Null when there is no touch screen in use.</summary>
+        public TouchControls Touch { get; set; }
+
         public Vector2 Move
         {
-            get { return Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f); }
+            get
+            {
+                Vector2 value = move.ReadValue<Vector2>();
+                return Vector2.ClampMagnitude(Touch != null ? value + Touch.Move : value, 1f);
+            }
+        }
+
+        /// <summary>Finger movement since the last frame, in screen heights.</summary>
+        public Vector2 TouchLook
+        {
+            get { return Touch != null ? Touch.LookDelta : Vector2.zero; }
         }
 
         /// <summary>Mouse movement since the last frame, in counts.</summary>
@@ -113,12 +127,23 @@ namespace CombatZone
                     tapped |= flags[i];
                 }
             }
+
+            if (Touch != null)
+            {
+                tapped |= Touch.Held & ~touchBefore;
+                touchBefore = Touch.Held;
+            }
         }
 
         /// <summary>Call once per simulation tick.</summary>
         public PlayerButtons ReadButtons()
         {
             PlayerButtons buttons = tapped;
+            if (Touch != null)
+            {
+                buttons |= Touch.Held;
+            }
+
             tapped = PlayerButtons.None;
 
             for (int i = 0; i < actions.Length; i++)
