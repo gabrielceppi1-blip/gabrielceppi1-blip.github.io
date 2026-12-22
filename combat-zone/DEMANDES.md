@@ -109,3 +109,4 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] À la fin : jeu distribuable, PC, téléphones et Apple ensemble
 - **PRIORITÉ (message du 22/12)** : jouer avec un ami qui vient avec son PC, puis lui expliquer comment faire étape par étape.
 - **PRIORITÉ (22/12, suite)** : lui donner directement le HTML pour jouer avec son ami ; et la version téléphone (APK ou HTML mobile), le plus simple possible, pour faire tester aux collègues.
+- 22/12, 16 h 45 : envoyés, CombatZone.html (PC) et CombatZone.apk (Android). Jeu à deux par code à 5 lettres : BR en équipe, BR l'un contre l'autre, zombies ; testé PC + PC et PC + page téléphone (pas encore sur de vrais appareils). Restent : Insurrection 24/7 et ses deux cartes, vrai squelette, graphismes, voitures bâchées, comptes en ligne, iPhone.
