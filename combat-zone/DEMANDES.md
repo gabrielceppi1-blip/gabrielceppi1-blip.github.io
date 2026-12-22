@@ -132,3 +132,8 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] Vraies améliorations d'armes : **canon long, canon court, types de munitions**…, pas juste un silencieux.
 - [ ] **Atouts** (avantages à choisir avant la partie).
 - [ ] « Qu'il ressemble à BO2 / MW3 2011 avec les graphismes 2025 ». Dire le temps prévu à chaque étape.
+
+## 22 décembre (nuit) — ordre donné
+- [ ] Bruitages refaits : avion, saut, ouverture du parachute, atterrissage (gratuits, faits par le jeu).
+- [ ] **Échap** en pleine partie ouvre le menu, dans TOUS les modes, et ferme aussi tout ce qui est ouvert (shop, carte, sac). Jamais obligé d'appuyer sur E ou M.
+- [ ] Lui envoyer le HTML dès que c'est prêt, puis enchaîner DIRECTEMENT sur une chasse aux bugs approfondie, dans cet ordre : 1. Battle Royale 2. Zombies 3. toutes les autres cartes 4. le code et les menus. Portes, escaliers, collisions, tout, et tout réparer.

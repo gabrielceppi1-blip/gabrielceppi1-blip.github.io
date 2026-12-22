@@ -25,6 +25,8 @@ death(o,sec=3){if(go)return;hold=false;since=performance.now();put('mort',body(o
 final(o,then,sec=8){hold=true;since=performance.now();put(o.won?'gagne':'perdu',body(o,sec)+`<div class="suite">${phone?'Touche l’écran':'Clique'} pour continuer</div>`);go=then;clock=setTimeout(next,sec*1000)},
 clear(){go=null;hold=false;clearTimeout(clock);e.style.display='none';e.innerHTML='';n.className=''},
 count(t){n.textContent=t;n.className='';void n.offsetWidth;n.className='la'},
+/** Escape: nothing stays above the menu; at the end of a match it goes on at once. */
+leave(){if(go)next();else if(e.className==='debut'||hold){hold=false;clearTimeout(clock);e.style.display='none';e.innerHTML=''}n.className=''},
 get hold(){return hold},
 /** The world slows down for a second when one falls. */
 get pace(){return e.className==='mort'&&e.style.opacity==='1'&&performance.now()-since<1100?.35:1}}}

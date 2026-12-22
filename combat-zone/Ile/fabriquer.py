@@ -50,6 +50,7 @@ pic(O + "/Textures/Gants_col.png", "gants.webp", 2048, 90); pic(O + "/Textures/G
 files.update({f"menu_{n}.webp": f"{D}/../menu/{n}.webp" for n in ("depot", "m4", "akm", "ksr", "pistolet", "zombies")})
 files.update({f"lum_{n}.webp": f"{O}/lum_{n}.webp" for n in ("cabane", "maison", "baraque", "etage", "caserne", "immeuble", "residence")})
 files.update({n: f"{D}/../pers/{n}" for n in sorted(os.listdir(D + "/../pers"))})
+files.update({n + ".mp3": os.path.join(os.path.dirname(os.path.abspath(__file__)), "sons", n + ".mp3") for n in "avion saut chute voile toile atterrit atterrit_herbe".split()})
 files.update({n + ".mp3": f"{E}/sons/{n}.mp3" for n in "tir0 tir1 tir2 tir5 pompe recharge recharge0 pas0 pas1 pas2 pas3 herbe0 herbe1".split()})
 V = D + "/vignettes"; files.update({n: f"{V}/{n}" for n in sorted(os.listdir(V))} if os.path.isdir(V) else {})
 # One element for each file: the browser never has to hold them all as one program, and each is let go once read.

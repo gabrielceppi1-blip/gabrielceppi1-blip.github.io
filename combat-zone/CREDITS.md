@@ -180,3 +180,15 @@ Rue_Test : immeubles, escaliers de secours, voitures bâchées, poteaux, mobilie
 - OpenGameArt : M4A1 (m4a1-assault-rifle), AKM (akm), fusil de précision (sniper-rifle-ksr-29), pick-up (soviet-military-off-road-vehicle), conteneur (container-0), gabions (hesco-box, par Nobiax / yughues)
 - Poly Haven : pistolet, arbres, buissons, rochers, meubles, textures de sol et de murs
 - Faits pour ce jeu : l'île, les maisons, le hangar, l'entrepôt, le cargo, les grues, les héliports, les roues, les douilles et les balles
+
+## Armes ajoutées (CC BY, Sketchfab)
+- « HK MP5 (9mm submachine gun) » : quick_loop
+- « SMG_H&K UMP » : NanouJune
+- « Sniper » : DJMaesen
+- « SCAR L » : Daniel Abeleira
+- « Aug A3 M1with Aimpoint micro T2 » : Al
+- « Shotgun- Benelli M90 (XM1014) » : Nayo 3D
+
+## Programmes libres
+- three.js (MIT)
+- PeerJS (MIT)
