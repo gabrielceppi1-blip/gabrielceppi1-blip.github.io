@@ -19,6 +19,7 @@ namespace CombatZone.EditorTools
         private const string Root = "Assets/CombatZone";
         private const string TrainingPath = Root + "/Scenes/Etape1_Entrainement.unity";
         private const string MatchPath = Root + "/Scenes/Etape2_Match.unity";
+        private const string SignalPath = Root + "/Scenes/Etape5_DernierSignal.unity";
         private const int IgnoreRaycastLayer = 2;
 
         private static readonly string[] AllyNames = { "Dune", "Silex", "Mistral", "Quartz" };
@@ -37,6 +38,7 @@ namespace CombatZone.EditorTools
             }
 
             BuildMap(GreyboxLayout.Boxes);
+            BuildZipline();
             BuildTargets();
             ShotEffects effects = BuildEffects();
             PlayerController player = BuildPlayer(effects, GreyboxLayout.Spawn, 0f);
@@ -68,6 +70,7 @@ namespace CombatZone.EditorTools
 
             BuildMap(GreyboxLayout.Boxes);
             BuildMap(GreyboxLayout.MatchBoxes);
+            BuildZipline();
             ShotEffects effects = BuildEffects();
 
             // Three difficulties are created; choose one per bot in its BotController.
@@ -83,17 +86,164 @@ namespace CombatZone.EditorTools
             actors.Add(player.GetComponent<CombatActor>());
             for (int i = 1; i < teamSize; i++)
             {
-                actors.Add(BuildBot(AllyNames[i - 1], 0, i, effects, normal, match));
+                actors.Add(BuildBot(AllyNames[i - 1], 0, GreyboxLayout.TeamSpawns(0)[i], i, effects, normal, match));
             }
 
             for (int i = 0; i < teamSize; i++)
             {
-                actors.Add(BuildBot(RivalNames[i], 1, i, effects, normal, match));
+                actors.Add(BuildBot(RivalNames[i], 1, GreyboxLayout.TeamSpawns(1)[i], i, effects, normal, match));
             }
 
             match.Actors = actors.ToArray();
             BuildHud(player, match);
             Finish(scene, MatchPath);
+        }
+
+        [MenuItem("Combat Zone/Construire la scène de l'étape 5 (battle royale, 10 bots)")]
+        public static void BuildSignal()
+        {
+            if (!Begin(SignalPath, out Scene scene))
+            {
+                return;
+            }
+
+            SignalConfig config = GetData<SignalConfig>("DernierSignal");
+            SignalMap map = new SignalMap(config.MapSeed);
+            ShotEffects effects = BuildEffects();
+            BotConfig bots = GetData<BotConfig>("Bot_Normal");
+            RenderSettings.fogStartDistance = 60f;
+            RenderSettings.fogEndDistance = 420f;
+
+            SignalDirector director = new GameObject("Dernier Signal").AddComponent<SignalDirector>();
+            director.Config = config;
+            Vector3 waiting = new Vector3(0f, 130f, 0f);
+            PlayerController player = BuildPlayer(effects, waiting, 0f);
+            director.Player = player;
+
+            // Three teams, sorted: 4 (with the player), 4 and 3.
+            string[] names = { "Dune", "Silex", "Mistral", "Ocre", "Cobalt", "Vertige", "Ferraille", "Quartz", "Zénith", "Braisier" };
+            List<CombatActor> actors = new List<CombatActor> { player.GetComponent<CombatActor>() };
+            for (int i = 0; i < names.Length; i++)
+            {
+                actors.Add(BuildBot(names[i], (i + 1) / 4, waiting, i + 1, effects, bots, director));
+            }
+
+            foreach (CombatActor actor in actors)
+            {
+                // Health comes from items in this mode.
+                actor.RegenerationSpeed = 0f;
+            }
+
+            director.Actors = actors.ToArray();
+            BuildSignalVisuals(director, map);
+            BuildTiles(map, player.View);
+            BuildHud(player, null);
+            SignalHud hud = new GameObject("Affichage battle royale").AddComponent<SignalHud>();
+            hud.Director = director;
+            hud.Player = player;
+            Finish(scene, SignalPath);
+        }
+
+        private static void BuildSignalVisuals(SignalDirector director, SignalMap map)
+        {
+            Transform parent = director.transform;
+            director.NeutralBeam = neon;
+            director.ActiveBeam = spark;
+
+            director.Pods = new Transform[3];
+            for (int i = 0; i < director.Pods.Length; i++)
+            {
+                GameObject pod = Cube("Capsule " + (i + 1), parent, Vector3.zero, new Vector3(3.4f, 2.4f, 3.4f), Paint(i == 0 ? GreyboxColor.Turquoise : GreyboxColor.Orange));
+                Object.DestroyImmediate(pod.GetComponent<Collider>());
+                pod.SetActive(false);
+                director.Pods[i] = pod.transform;
+            }
+
+            director.LootModels = new Transform[40];
+            for (int i = 0; i < director.LootModels.Length; i++)
+            {
+                GameObject loot = Cube("Butin", parent, Vector3.zero, Vector3.one * 0.4f, spark);
+                Object.DestroyImmediate(loot.GetComponent<Collider>());
+                loot.SetActive(false);
+                director.LootModels[i] = loot.transform;
+            }
+
+            director.Rings = new LineRenderer[4];
+            for (int i = 0; i < director.Rings.Length; i++)
+            {
+                LineRenderer ring = Line("Tempete", parent, spark, 3f);
+                ring.positionCount = 96;
+                ring.loop = true;
+                director.Rings[i] = ring;
+            }
+
+            director.Beams = new LineRenderer[SignalMap.Districts.Length];
+            for (int i = 0; i < director.Beams.Length; i++)
+            {
+                Vector3 foot = map.Node(map.Nearest(SignalMap.Districts[i].Center));
+                LineRenderer beam = Line("Antenne " + SignalMap.Districts[i].Name, parent, neon, 0.8f);
+                beam.SetPosition(0, foot);
+                beam.SetPosition(1, foot + Vector3.up * 120f);
+                director.Beams[i] = beam;
+            }
+
+            director.FinalBeam = Line("Derniere antenne", parent, spark, 3f);
+            director.FinalBeam.enabled = false;
+        }
+
+        private static LineRenderer Line(string name, Transform parent, Material material, float width)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent);
+            LineRenderer line = go.AddComponent<LineRenderer>();
+            line.sharedMaterial = material;
+            line.positionCount = 2;
+            line.startWidth = line.endWidth = width;
+            line.shadowCastingMode = ShadowCastingMode.Off;
+            return line;
+        }
+
+        /// <summary>Visible boxes are grouped by tile; collisions are kept apart and always active.</summary>
+        private static void BuildTiles(SignalMap map, Camera view)
+        {
+            Transform solid = new GameObject("Collisions").transform;
+            MapStreamer streamer = new GameObject("Decor").AddComponent<MapStreamer>();
+            Dictionary<Vector2Int, GameObject> tiles = new Dictionary<Vector2Int, GameObject>();
+            List<Vector3> centers = new List<Vector3>();
+            List<GameObject> list = new List<GameObject>();
+
+            foreach (GreyboxBox box in map.Boxes)
+            {
+                GameObject wall = new GameObject(box.Name);
+                wall.transform.SetParent(solid);
+                wall.transform.position = box.Center;
+                wall.AddComponent<BoxCollider>().size = box.Size;
+
+                Transform parent = streamer.transform;
+                // The floor and the cliffs around the map are always visible.
+                if (box.Size.x < 200f && box.Size.z < 200f)
+                {
+                    Vector2Int key = new Vector2Int(Mathf.FloorToInt(box.Center.x / MapStreamer.TileSize), Mathf.FloorToInt(box.Center.z / MapStreamer.TileSize));
+                    if (!tiles.TryGetValue(key, out GameObject tile))
+                    {
+                        tile = new GameObject("Morceau " + key.x + " " + key.y);
+                        tile.transform.SetParent(streamer.transform);
+                        tiles[key] = tile;
+                        list.Add(tile);
+                        centers.Add(new Vector3((key.x + 0.5f) * MapStreamer.TileSize, 0f, (key.y + 0.5f) * MapStreamer.TileSize));
+                    }
+
+                    parent = tile.transform;
+                }
+
+                GameObject visual = Cube(box.Name, parent, box.Center, box.Size, Paint(box.Color));
+                Object.DestroyImmediate(visual.GetComponent<Collider>());
+                visual.isStatic = true;
+            }
+
+            streamer.View = view;
+            streamer.Tiles = list.ToArray();
+            streamer.Centers = centers.ToArray();
         }
 
         private static bool Begin(string path, out Scene scene)
@@ -134,7 +284,6 @@ namespace CombatZone.EditorTools
             spark = GetMaterial("NeonOrange", new Color(1f, 0.45f, 0.12f), true);
 
             BuildLight();
-            BuildZipline();
             return true;
         }
 
@@ -143,7 +292,7 @@ namespace CombatZone.EditorTools
             EditorSceneManager.SaveScene(scene, path);
 
             List<EditorBuildSettingsScene> scenes = new List<EditorBuildSettingsScene>();
-            foreach (string known in new[] { MatchPath, TrainingPath })
+            foreach (string known in new[] { MatchPath, TrainingPath, SignalPath })
             {
                 if (File.Exists(known))
                 {
@@ -151,9 +300,12 @@ namespace CombatZone.EditorTools
                 }
             }
 
-            // Hidden objects behind walls are then skipped while playing.
-            StaticOcclusionCulling.Compute();
-            EditorSceneManager.SaveScene(scene, path);
+            // Hidden objects behind walls are then skipped while playing. The large map uses tiles instead.
+            if (path != SignalPath)
+            {
+                StaticOcclusionCulling.Compute();
+                EditorSceneManager.SaveScene(scene, path);
+            }
 
             EditorBuildSettings.scenes = scenes.ToArray();
             AssetDatabase.SaveAssets();
@@ -285,10 +437,10 @@ namespace CombatZone.EditorTools
             return controller;
         }
 
-        private static CombatActor BuildBot(string name, int team, int index, ShotEffects effects, BotConfig config, MatchDirector match)
+        private static CombatActor BuildBot(string name, int team, Vector3 position, int index, ShotEffects effects, BotConfig config, BattleDirector match)
         {
             Transform pivot = new GameObject("Visee " + name).transform;
-            CombatActor actor = BuildActor(name, GreyboxLayout.TeamSpawns(team)[index], effects, pivot);
+            CombatActor actor = BuildActor(name, position, effects, pivot);
             pivot.SetParent(actor.transform);
             actor.IsBot = true;
             actor.Team = team;

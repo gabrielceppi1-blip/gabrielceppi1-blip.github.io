@@ -14,6 +14,8 @@ namespace CombatZone.Tests
 
         private readonly List<Vector3> mins = new List<Vector3>();
         private readonly List<Vector3> maxs = new List<Vector3>();
+        private readonly Dictionary<long, List<int>> cells = new Dictionary<long, List<int>>();
+        private static readonly List<int> Empty = new List<int>();
         private float height = 1.8f;
 
         public bool HasZipline;
@@ -54,6 +56,34 @@ namespace CombatZone.Tests
         {
             mins.Add(center - size * 0.5f);
             maxs.Add(center + size * 0.5f);
+            int index = mins.Count - 1;
+            for (int x = Cell(mins[index].x - 1f); x <= Cell(maxs[index].x + 1f); x++)
+            {
+                for (int z = Cell(mins[index].z - 1f); z <= Cell(maxs[index].z + 1f); z++)
+                {
+                    if (!cells.TryGetValue(Key(x, z), out List<int> list))
+                    {
+                        cells[Key(x, z)] = list = new List<int>();
+                    }
+
+                    list.Add(index);
+                }
+            }
+        }
+
+        private static int Cell(float v)
+        {
+            return (int)System.Math.Floor(v / 25f);
+        }
+
+        private static long Key(int x, int z)
+        {
+            return x * 100000L + z;
+        }
+
+        private List<int> Near(int x, int z)
+        {
+            return cells.TryGetValue(Key(x, z), out List<int> list) ? list : Empty;
         }
 
         public void Teleport(Vector3 position)
@@ -74,8 +104,24 @@ namespace CombatZone.Tests
         /// <summary>True when a box stands between the two points.</summary>
         public bool Blocked(Vector3 from, Vector3 to)
         {
+            for (int x = Cell(Mathf.Min(from.x, to.x)); x <= Cell(Mathf.Max(from.x, to.x)); x++)
+            {
+                for (int z = Cell(Mathf.Min(from.z, to.z)); z <= Cell(Mathf.Max(from.z, to.z)); z++)
+                {
+                    if (Blocked(from, to, Near(x, z)))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private bool Blocked(Vector3 from, Vector3 to, List<int> candidates)
+        {
             Vector3 d = to - from;
-            for (int i = 0; i < mins.Count; i++)
+            foreach (int i in candidates)
             {
                 float enter = 0f;
                 float exit = 1f;
@@ -136,7 +182,7 @@ namespace CombatZone.Tests
             for (float reach = 0f; reach <= Radius + 0.45f; reach += 0.02f)
             {
                 Vector3 p = low + forward * reach;
-                for (int i = 0; i < mins.Count; i++)
+                foreach (int i in Near(Cell(p.x), Cell(p.z)))
                 {
                     if (!Inside(p, i))
                     {
@@ -199,7 +245,7 @@ namespace CombatZone.Tests
 
         private int Hit(Vector3 feet, float tall)
         {
-            for (int i = 0; i < mins.Count; i++)
+            foreach (int i in Near(Cell(feet.x), Cell(feet.z)))
             {
                 if (feet.x + Radius > mins[i].x && feet.x - Radius < maxs[i].x
                     && feet.z + Radius > mins[i].z && feet.z - Radius < maxs[i].z

@@ -7,9 +7,10 @@ namespace CombatZone
     public class BotController : MonoBehaviour
     {
         private const int LookEveryTicks = 6;
+        private const int GuideEveryTicks = 60;
 
         public BotConfig Config;
-        public MatchDirector Match;
+        public BattleDirector Match;
         public int Seed;
 
         private CombatActor actor;
@@ -20,7 +21,7 @@ namespace CombatZone
         private void Awake()
         {
             actor = GetComponent<CombatActor>();
-            brain = new BotBrain(Config.Settings, new NavGraph(GreyboxLayout.Nodes, GreyboxLayout.Links), Seed);
+            brain = new BotBrain(Config.Settings, Match.CreateNavMap(), Seed);
             actor.Spawned += OnSpawned;
             actor.Damaged += OnDamaged;
             // Bots do not all look around during the same tick.
@@ -46,6 +47,11 @@ namespace CombatZone
                 target = FindTarget();
             }
 
+            if (tick % GuideEveryTicks == 0)
+            {
+                Match.Guide(actor, brain);
+            }
+
             BotSenses senses = new BotSenses
             {
                 Motor = actor.Motor,
@@ -54,7 +60,9 @@ namespace CombatZone
                 TargetPoint = target != null ? target.ChestPosition : Vector3.zero
             };
 
-            actor.Step(brain.Think(senses, tick, CombatActor.TickTime));
+            PlayerCommand cmd = brain.Think(senses, tick, CombatActor.TickTime);
+            cmd.Buttons |= Match.ExtraButtons(actor, brain.InFight);
+            actor.Step(cmd);
         }
 
         private CombatActor FindTarget()

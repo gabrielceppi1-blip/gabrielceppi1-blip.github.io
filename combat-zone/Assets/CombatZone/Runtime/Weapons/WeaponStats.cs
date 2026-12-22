@@ -43,6 +43,16 @@ namespace CombatZone
             get { return 60f / RoundsPerMinute; }
         }
 
+        /// <summary>Rarity makes a weapon more comfortable, never more powerful per bullet.</summary>
+        public WeaponStats ForRarity(int rarity)
+        {
+            WeaponStats copy = (WeaponStats)MemberwiseClone();
+            copy.MagazineSize += 6 * rarity;
+            copy.ReloadTime *= 1f - 0.12f * rarity;
+            copy.HipSpread *= 1f - 0.15f * rarity;
+            return copy;
+        }
+
         public float DamageAt(float distance)
         {
             return Mathf.Lerp(Damage, MinDamage, Mathf.InverseLerp(FalloffStart, FalloffEnd, distance));

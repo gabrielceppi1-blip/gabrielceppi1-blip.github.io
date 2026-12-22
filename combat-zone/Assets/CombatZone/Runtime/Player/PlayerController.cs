@@ -23,6 +23,7 @@ namespace CombatZone
         private float yaw;
         private float pitch;
         private int tick;
+        private bool menuOpen;
 
         public CombatActor Actor
         {
@@ -30,6 +31,11 @@ namespace CombatZone
         }
 
         public bool Paused { get; private set; }
+
+        public bool MapHeld
+        {
+            get { return input.MapHeld; }
+        }
 
         public bool ScoreboardHeld
         {
@@ -85,7 +91,7 @@ namespace CombatZone
                 SetPaused(!Paused);
             }
 
-            if (Paused)
+            if (Paused || menuOpen)
             {
                 return;
             }
@@ -145,6 +151,14 @@ namespace CombatZone
             input.ClearTaps();
         }
 
+        /// <summary>Frees the mouse for a menu without pausing the game.</summary>
+        public void SetMenuOpen(bool open)
+        {
+            menuOpen = open;
+            input.ClearTaps();
+            SetCursorLocked(!open && !Paused);
+        }
+
         public void TogglePause()
         {
             SetPaused(!Paused);
@@ -156,7 +170,7 @@ namespace CombatZone
             // Offline only: the whole match waits. Online, pausing will just open the menu.
             Time.timeScale = paused ? 0f : 1f;
             input.ClearTaps();
-            SetCursorLocked(!paused);
+            SetCursorLocked(!paused && !menuOpen);
         }
 
         private static void SetCursorLocked(bool locked)

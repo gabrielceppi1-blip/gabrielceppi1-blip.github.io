@@ -54,14 +54,14 @@ namespace CombatZone
 
             GUI.Label(new Rect(30f, 24f, 700f, 40f), "Vitesse : " + motor.HorizontalSpeed.ToString("0.0") + " m/s    " + ModeName(motor.Mode), left);
             GUI.Label(new Rect(30f, 60f, 700f, 40f), "Images/s : " + Mathf.RoundToInt(1f / smoothedFrame), left);
-            if (Match == null)
+            if (Player.Training != null)
             {
                 GUI.Label(new Rect(30f, 96f, 700f, 40f), "Cibles couchées : " + TrainingTarget.Knockouts, left);
             }
 
             if (Player.Touch == null || !Player.Touch.Active)
             {
-                GUI.Label(new Rect(30f, 940f, 1200f, 120f), Help + (Match == null ? "T : revenir au départ" : "Tab : tableau des scores"), left);
+                GUI.Label(new Rect(30f, 940f, 1200f, 120f), Help + (Player.Training != null ? "T : revenir au départ" : Match != null ? "Tab : tableau des scores" : "M : carte    H : soin    G : impulsion"), left);
             }
 
             string ammo = weapon.Reloading ? "RECHARGEMENT" : weapon.Ammo + " / " + actor.Weapon.Stats.MagazineSize;

@@ -26,8 +26,18 @@ namespace CombatZone
         }
     }
 
+    /// <summary>What a bot needs to find its way.</summary>
+    public interface INavMap
+    {
+        int Count { get; }
+        Vector3 Node(int index);
+        int Nearest(Vector3 point);
+        NavLinkKind KindOf(int from, int to);
+        bool FindPath(int start, int goal, List<int> path);
+    }
+
     /// <summary>Walkable points and the links between them, with a shortest-path search.</summary>
-    public class NavGraph
+    public class NavGraph : INavMap
     {
         private readonly Vector3[] nodes;
         private readonly NavLink[] links;

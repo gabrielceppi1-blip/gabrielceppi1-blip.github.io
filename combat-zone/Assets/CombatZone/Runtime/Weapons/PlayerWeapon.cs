@@ -18,12 +18,14 @@ namespace CombatZone
         private readonly RaycastHit[] hits = new RaycastHit[16];
         private WeaponState state;
         private float kick;
+        // Set by the battle royale when a better weapon is found.
+        private WeaponStats stats;
 
         public CombatActor Owner { get; set; }
 
         public WeaponStats Stats
         {
-            get { return Data.Stats; }
+            get { return stats ?? Data.Stats; }
         }
 
         public WeaponState State
@@ -38,6 +40,15 @@ namespace CombatZone
         private void Awake()
         {
             state = WeaponState.Create(Stats);
+        }
+
+        public void SetStats(WeaponStats value)
+        {
+            if (stats != value)
+            {
+                stats = value;
+                Refill();
+            }
         }
 
         public void Refill()

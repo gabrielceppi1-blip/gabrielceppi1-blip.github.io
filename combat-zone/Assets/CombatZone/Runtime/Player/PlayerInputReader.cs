@@ -17,6 +17,7 @@ namespace CombatZone
         private readonly InputAction pause;
         private readonly InputAction respawn;
         private readonly InputAction scoreboard;
+        private readonly InputAction showMap;
         private readonly InputAction[] actions;
         private readonly PlayerButtons[] flags;
 
@@ -39,6 +40,9 @@ namespace CombatZone
 
             scoreboard = Button("Scoreboard", "<Keyboard>/tab", "<Gamepad>/dpad/up");
 
+            // "semicolon" is the M key on a French keyboard, "m" is the one on the others.
+            showMap = Button("Map", "<Keyboard>/semicolon", "<Keyboard>/m", "<Gamepad>/dpad/right");
+
             actions = new[]
             {
                 Button("Jump", "<Keyboard>/space", "<Gamepad>/buttonSouth"),
@@ -47,13 +51,16 @@ namespace CombatZone
                 Button("Use", "<Keyboard>/e", "<Gamepad>/buttonNorth"),
                 Button("Fire", "<Mouse>/leftButton", "<Gamepad>/rightTrigger"),
                 Button("Aim", "<Mouse>/rightButton", "<Gamepad>/leftTrigger"),
-                Button("Reload", "<Keyboard>/r", "<Gamepad>/buttonWest")
+                Button("Reload", "<Keyboard>/r", "<Gamepad>/buttonWest"),
+                Button("Heal", "<Keyboard>/h", "<Gamepad>/dpad/down"),
+                Button("Gadget", "<Keyboard>/g", "<Gamepad>/rightShoulder")
             };
 
             flags = new[]
             {
                 PlayerButtons.Jump, PlayerButtons.Sprint, PlayerButtons.Slide, PlayerButtons.Use,
-                PlayerButtons.Fire, PlayerButtons.Aim, PlayerButtons.Reload
+                PlayerButtons.Fire, PlayerButtons.Aim, PlayerButtons.Reload,
+                PlayerButtons.Heal, PlayerButtons.Gadget
             };
         }
 
@@ -99,6 +106,11 @@ namespace CombatZone
         public bool ScoreboardHeld
         {
             get { return scoreboard.IsPressed(); }
+        }
+
+        public bool MapHeld
+        {
+            get { return showMap.IsPressed(); }
         }
 
         public void Enable()

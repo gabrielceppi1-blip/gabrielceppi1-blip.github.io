@@ -13,7 +13,9 @@ namespace CombatZone
         Use = 1 << 3,
         Fire = 1 << 4,
         Aim = 1 << 5,
-        Reload = 1 << 6
+        Reload = 1 << 6,
+        Heal = 1 << 7,
+        Gadget = 1 << 8
     }
 
     /// <summary>

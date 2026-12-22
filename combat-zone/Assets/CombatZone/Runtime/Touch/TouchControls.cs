@@ -41,7 +41,9 @@ namespace CombatZone
                     new TouchButton("SAUT", PlayerButtons.Jump, 0.14f, 0.72f, 0.08f),
                     new TouchButton("GLISSE", PlayerButtons.Slide, 0.25f, 0.89f, 0.07f),
                     new TouchButton("RECH.", PlayerButtons.Reload, 0.5f, 0.88f, 0.06f),
-                    new TouchButton("ACTION", PlayerButtons.Use, 0.36f, 0.42f, 0.06f)
+                    new TouchButton("ACTION", PlayerButtons.Use, 0.36f, 0.42f, 0.06f),
+                    new TouchButton("SOIN", PlayerButtons.Heal, 0.62f, 0.9f, 0.05f),
+                    new TouchButton("GADGET", PlayerButtons.Gadget, 0.5f, 0.74f, 0.05f)
                 }
             };
         }

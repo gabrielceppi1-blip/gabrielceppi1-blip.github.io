@@ -25,7 +25,7 @@ namespace CombatZone
         private const float AimDownSightsDistance = 14f;
 
         private readonly BotSettings settings;
-        private readonly NavGraph graph;
+        private readonly INavMap graph;
         private readonly System.Random random;
         private readonly List<int> path = new List<int>();
 
@@ -43,8 +43,9 @@ namespace CombatZone
         private float stuckClock;
         private Vector3 stuckOrigin;
         private float freeLeft;
+        private int objective = -1;
 
-        public BotBrain(BotSettings settings, NavGraph graph, int seed)
+        public BotBrain(BotSettings settings, INavMap graph, int seed)
         {
             this.settings = settings;
             this.graph = graph;
@@ -80,6 +81,23 @@ namespace CombatZone
         {
             graph.FindPath(from, goal, path);
             pathIndex = 0;
+        }
+
+        public bool InFight
+        {
+            get { return visibleFor > 0f; }
+        }
+
+        /// <summary>Gives the bot a place to go to and stay at, instead of patrolling.</summary>
+        public void SetObjective(Vector3 point)
+        {
+            int node = graph.Nearest(point);
+            if (node != objective)
+            {
+                objective = node;
+                path.Clear();
+                pathIndex = 0;
+            }
         }
 
         public bool HasPath
@@ -249,6 +267,14 @@ namespace CombatZone
                 ChooseGoal(position);
             }
 
+            if (!HasPath)
+            {
+                // At the objective: stay there and look around.
+                stuckClock = 0f;
+                Turn(yaw + 60f, 0f, dt * 0.3f);
+                return;
+            }
+
             NavLinkKind kind = pathIndex > 0 ? graph.KindOf(path[pathIndex - 1], path[pathIndex]) : NavLinkKind.Walk;
             Vector3 d = graph.Node(path[pathIndex]) - position;
             Vector3 direction = new Vector3(d.x, 0f, d.z).normalized;
@@ -299,8 +325,21 @@ namespace CombatZone
         private void ChooseGoal(Vector3 position)
         {
             int from = graph.Nearest(position);
-            int goal = investigate && sinceSeen < settings.MemoryTime ? graph.Nearest(lastKnown) : random.Next(graph.Count);
+            int goal = investigate && sinceSeen < settings.MemoryTime ? graph.Nearest(lastKnown)
+                : objective >= 0 ? objective : random.Next(graph.Count);
             investigate = false;
+            pathIndex = 0;
+
+            if (goal == from && goal == objective)
+            {
+                path.Clear();
+                if (!Arrived(position, graph.Node(goal)))
+                {
+                    path.Add(goal);
+                }
+
+                return;
+            }
 
             if (goal == from)
             {

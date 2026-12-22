@@ -45,6 +45,8 @@ namespace CombatZone
         }
 
         public float Health { get; private set; }
+        public float Armor { get; private set; }
+        public PlayerButtons LastButtons { get; private set; }
         public bool Alive { get; private set; }
         // During the countdown, the player can look around but not move or shoot.
         public bool Frozen { get; set; }
@@ -78,6 +80,8 @@ namespace CombatZone
             SpawnYaw = yaw = facing;
             pitch = 0f;
             Health = MaxHealth;
+            Armor = 0f;
+            LastButtons = PlayerButtons.None;
             sinceDamage = 0f;
             Alive = true;
             Weapon.Refill();
@@ -98,6 +102,7 @@ namespace CombatZone
                 cmd.Buttons = PlayerButtons.None;
             }
 
+            LastButtons = cmd.Buttons;
             yaw = cmd.Yaw;
             pitch = cmd.Pitch;
             previous = current;
@@ -123,7 +128,9 @@ namespace CombatZone
                 return false;
             }
 
-            Health -= info.Amount;
+            float absorbed = Mathf.Min(Armor, info.Amount);
+            Armor -= absorbed;
+            Health -= info.Amount - absorbed;
             sinceDamage = 0f;
             Damaged?.Invoke(this, info);
 
@@ -134,6 +141,31 @@ namespace CombatZone
 
             Eliminate(info);
             return true;
+        }
+
+        public void Restore(float health, float armor)
+        {
+            Health = Mathf.Min(MaxHealth, Health + health);
+            Armor += armor;
+        }
+
+        /// <summary>The storm ignores plates.</summary>
+        public void TakeStormDamage(float amount)
+        {
+            Health -= amount;
+            sinceDamage = 0f;
+            if (Health <= 0f)
+            {
+                Eliminate(new DamageInfo { Amount = amount });
+            }
+        }
+
+        /// <summary>"Impulsion" gadget: a leap in the direction of the view.</summary>
+        public void Boost()
+        {
+            current.Velocity += PlayerMotor.Forward(yaw) * 9f;
+            current.Velocity.y = 9f;
+            current.Mode = MotorMode.Air;
         }
 
         /// <summary>Feet and eye position, smoothed between two simulation ticks.</summary>

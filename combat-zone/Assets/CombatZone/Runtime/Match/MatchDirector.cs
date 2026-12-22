@@ -4,7 +4,7 @@ using UnityEngine;
 namespace CombatZone
 {
     /// <summary>Links the match rules to the scene: spawns, respawns, score and event feed.</summary>
-    public class MatchDirector : MonoBehaviour
+    public class MatchDirector : BattleDirector
     {
         public struct FeedLine
         {
@@ -24,7 +24,6 @@ namespace CombatZone
         private const int FeedSize = 5;
 
         public MatchConfig Config;
-        public CombatActor[] Actors;
 
         private readonly List<Line> lines = new List<Line>();
         private readonly List<FeedLine> feed = new List<FeedLine>();
@@ -88,6 +87,11 @@ namespace CombatZone
             {
                 RespawnActors();
             }
+        }
+
+        public override INavMap CreateNavMap()
+        {
+            return new NavGraph(GreyboxLayout.Nodes, GreyboxLayout.Links);
         }
 
         public Line FindLine(CombatActor actor)
