@@ -23,7 +23,7 @@ import {network} from './reseau.js';
 import {world,bytes,picture,v3,SUN,FOG} from './monde.js';
 const $=i=>document.getElementById(i),F=window.FICHIERS,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const step=async(t,p)=>{$('texte').textContent=t;$('barre').style.width=p+'%';await new Promise(r=>setTimeout(r,12))};
-const phone=/[?&#]tel/.test(location.href)||matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;
+const phone=!!window.CZ_TEL;
 
 async function start(){
 const C=account();await C.ready;const opt=C.a.options;
@@ -208,7 +208,7 @@ addEventListener('mousedown',e=>{if(on()&&BR.G.shop){if(!e.button)BR.MK.click()}
 addEventListener('wheel',e=>{if(!on())return;if(BR.G.shop){BR.MK.turn(e.deltaY>0?1:-1);return}if(ride)dist=clamp(dist+Math.sign(e.deltaY),4,14);else if(BR.G.on)BR.other();else take((ARMS.indexOf(arm)+(e.deltaY>0?1:ARMS.length-1))%ARMS.length)});
 /** Among the dead nobody flies away: the helicopters of the island are put aside. */
 const parked=[];function fleet(yes){if(!yes){for(let i=cars.length;i--;){const c=cars[i];if(c.kind!=='helico')continue;if(ride===c)leave();cars.splice(i,1);const k=W.movers.indexOf(c.e);if(k>=0)W.movers.splice(k,1);scene.remove(c.o,c.blob);parked.push(c)}}else while(parked.length){const c=parked.pop();cars.push(c);W.movers.push(c.e);scene.add(c.o,c.blob)}}
-function begin(m,g=MENU.classe[0],carte){sound();if(m&&away&&!MODES.some(o=>o.id===m)){BR.stop();mode='menu';if(phone)playing=true;else grabMouse();started=true;travelTo(null).then(()=>{if(started)begin(m,g)});return}if(m)$('menu').blur();if(phone){playing=true;show(true);document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{}),()=>{})}else grabMouse();if(m){watched=null;paused=false;if(!away)fleet(true)}if(m==='sol'){BR.stop();arm=ARMS[g];land()}else if(MODES.some(o=>o.id===m)){BR.stop();mode='menu';const id=CARTES.some(k=>k.id===carte)?carte:CARTES[0].id;started=true;travelTo(id).then(()=>{if(!started)return;mode='sol';BR.begin(false,false,m)});return}else if(m==='survie'){BR.stop();fleet(false);arm=ARMS[0];land(...START[Math.random()*START.length|0]);BR.begin(false,true)}else if(m){BR.stop();board();BR.begin(m==='duo')}}
+function begin(m,g=MENU.classe[0],carte){sound();if(m&&away&&!MODES.some(o=>o.id===m)){BR.stop();mode='menu';if(phone)playing=true;else grabMouse();started=true;travelTo(null).then(()=>{if(started)begin(m,g)});return}if(m)$('menu').blur();if(phone){playing=true;show(true);try{document.documentElement.requestFullscreen?.()?.then?.(()=>screen.orientation?.lock?.('landscape')?.catch?.(()=>{}),()=>{})}catch{}}else grabMouse();if(m){watched=null;paused=false;if(!away)fleet(true)}if(m==='sol'){BR.stop();arm=ARMS[g];land()}else if(MODES.some(o=>o.id===m)){BR.stop();mode='menu';const id=CARTES.some(k=>k.id===carte)?carte:CARTES[0].id;started=true;travelTo(id).then(()=>{if(!started)return;mode='sol';BR.begin(false,false,m)});return}else if(m==='survie'){BR.stop();fleet(false);arm=ARMS[0];land(...START[Math.random()*START.length|0]);BR.begin(false,true)}else if(m){BR.stop();board();BR.begin(m==='duo')}}
 const START=[[30,-61,3.1],[60,-24,1],[-184,146,0],[200,186,2]];
 let started=false;
 /** After Escape the browser refuses the mouse for about a second: keep asking until it gives it back. */
