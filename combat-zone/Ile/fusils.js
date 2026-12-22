@@ -12,6 +12,9 @@ export const ARMS=[
  {n:'VP-45',m:'pm',mag:'pm_chargeur',stock:'pm_crosse',extra:'pm_poignee',iron3:'pm_mire',grip:[-.108,-.055,.30],hand:['poing',.166,-.078,.018],well:[.03,-.2],muzzle:[.246,.005],port:[.085,.004],rail:[.03,.0265],side:[.13,.0,.028],under:0,opt:'opt_holo',cal:'9',size:33,wait:.055,auto:1,snd:'tir1',rate:1.22,up:.0046,wob:.0042,wide:.016,zoom:20,load:1.9,mob:.85},
  {n:'SG-12',m:'pompe',pump:'pompe_garde',grip:[-.088,-.072,.34],hand:['garde',.335,-.024,.024],well:[.06,-.05],muzzle:[.641,.0],port:[.08,.006],rail:[.075,.0235],side:[.46,-.024,.024],under:null,opt:'opt_point',cal:'12',size:7,wait:.92,shell:1,shot:9,snd:'tir5',rate:1.25,up:.030,wob:.009,wide:.034,spread:.030,zoom:14,load:.55,mob:.60},
  {n:'MG-5',m:'mg',mag:'mg_chargeur',grip:[-.105,-.095,.42],hand:['garde',.235,.0,.040],well:[.068,-.09],muzzle:[.619,.043],port:[.07,.03],rail:[.0,.0845],side:[.42,.02,.030],under:[.27,-.034],opt:'opt_holo',cal:'556',size:100,wait:.072,auto:1,snd:'tir2',rate:1.12,up:.0056,wob:.0062,wide:.030,zoom:22,load:4.6,mob:.2,hipz:-.06,hipy:-.02}];
+const LIST=ARMS;
+/** Fresh weapons, for a display that must not touch those of the player. */
+const RAW=ARMS.map(a=>({...a}));export const spare=()=>RAW.map(a=>({...a}));
 /** Every piece of a weapon as it lies on the ground or hangs on a soldier: [asset, x, y, z]. */
 export const pieces=a=>[[a.m],...['mag','slide','bolt','pump','stock','extra','iron3'].filter(k=>a[k]&&!(k==='iron3'&&a.opt)).map(k=>[a[k]]),...a.drum?[[a.drum,0,a.axis,0]]:[],...a.opt?[a.opt==='ksr_lunette'?[a.opt]:[a.opt,0,a.rail[1],-a.rail[0]]]:[]];
 /** What a weapon found on the island already carries, from its rarity. */
@@ -61,7 +64,7 @@ function grab(side,p,f,n,off,c){const F=b1.copy(f).normalize(),P=b2.copy(n).addS
   // Rest: fingers -z, thumb +y, palm +x (left) or -x (right).
   m2.makeBasis(V(0,0,1),V(0,1,0),V(side>0?-1:1,0,0)).transpose();const q=new T.Quaternion().setFromRotationMatrix(m1.multiply(m2));return{w:p.clone().addScaledVector(F,-.093).addScaledVector(P,-off),q,c}}
 const mix=(a,b,k,o)=>{o.w.copy(a.w).lerp(b.w,k);o.q.copy(a.q).slerp(b.q,k);o.a=a.c;o.b=b.c;o.k=k;return o};
-export function arsenal({single,gants,material,group,reticle=true}){
+export function arsenal({single,gants,material,group,reticle=true,arms:ARMS=LIST}){
 const G=gants?gloves(gants.info,gants.raw,material):null;if(G)for(const k in G)group.add(G[k].o);
 const at=(o,p,z=0)=>{o.position.set(0,p[1],-p[0]);return o},parts={};
 const ring=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{h:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float h;void main(){float r=length(u),w=fwidth(r)*1.2,d=1.-smoothstep(.035,.035+w,r),c=h*(1.-smoothstep(.022,.022+w,abs(r-.52))),t=h*(1.-smoothstep(.02,.02+w,min(abs(u.x),abs(u.y))))*step(.52,r)*step(r,.68);float k=max(d,max(c,t));gl_FragColor=vec4(vec3(7.,.42,.16)*k,k);}'});

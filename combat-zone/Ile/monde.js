@@ -10,8 +10,8 @@ export const json=n=>JSON.parse(new TextDecoder().decode(bytes(n)));
 const TINTS=[[1,1,1],[1,.93,.84],[.88,.95,1],[1,.86,.80],[.90,.97,.86]];
 export const SUN=v3(-.696,.616,.37).normalize(),FOG=new T.Color(.50,.565,.64);
 
-export async function world(gl,scene,phone,step){
-const temps={value:0},sizes=phone?.5:1;
+export async function world(gl,scene,phone,step,opt={}){
+const temps={value:0},sizes=phone?.5:[.3,.55,1][opt.textures??2];
 // ---------- Heights ----------
 const Hq=new Uint16Array(bytes('hauteur.bin').buffer),N=897,H=new Float32Array(N*N);for(let i=0;i<H.length;i++)H[i]=Hq[i]/65535*54-9;
 /** Height of the ground at x, z (south is +z). */
@@ -72,7 +72,7 @@ await Promise.all(names.map(async n=>{const d=all[n],m=new T.MeshStandardMateria
   const weapon=/^(Arme|Gants)/.test(n),glass=d.verre&&!/fence|shrub/.test(n);
   if(/^Vitrage/.test(n))Object.assign(m,{color:new T.Color(.10,.14,.15),roughness:.04,transparent:true,opacity:.34,depthWrite:false,envMapIntensity:2.2});else if(glass)Object.assign(m,{color:new T.Color(.016,.02,.023),roughness:.07,envMapIntensity:1.25});else if(/aircon.*02$/.test(n))m.color.setRGB(.03,.03,.03);
   else{if(d.couleur)m.map=await tex(d.couleur,true,{full:weapon});if(d.teinte)m.color.setRGB(...d.teinte)}
-  if(d.relief&&!glass&&(!phone||weapon))m.normalMap=await tex(d.relief,0,{full:weapon});
+  if(d.relief&&!glass&&(!phone||weapon)){m.normalMap=await tex(d.relief,0,{full:weapon});m.normalScale.set(1,-1)}
   if(d.rugosite_metal&&!glass&&(!phone||weapon)){m.roughnessMap=await tex(d.rugosite_metal);m.roughness=1;if(/_arm_/.test(d.rugosite_metal)){m.metalnessMap=m.roughnessMap;m.metalness=1}}else if(!d.couleur)m.metalness=d.metal??0;else m.metalness=Math.min(.3,m.metalness);
   if(/^CoffeeTable/.test(n)){m.map=null;m.color.setRGB(.13,.075,.04)}if(/^Conteneur|Tole|barrel/.test(n)&&phone)m.roughness=.7;
   if(/shrub|chainlink/.test(n))m.side=T.DoubleSide;if(/fence_wire/.test(n)){m.transparent=true;m.depthWrite=false;m.alphaTest=.06;m.metalness=.2}
@@ -140,7 +140,7 @@ function everything(){for(const c of chunks)c.levels.forEach((l,i)=>l.object.vis
 // ---------- Roads and bridges ----------
 await step('Routes et ponts…',74);
 const segs=[],cells=new Map;
-{const asphalt=new T.MeshStandardMaterial({map:await tex('route.webp',true),roughness:.93,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});if(!phone){asphalt.normalMap=await tex('route_relief.webp',0)}
+{const asphalt=new T.MeshStandardMaterial({map:await tex('route.webp',true),roughness:.93,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});if(!phone){asphalt.normalMap=await tex('route_relief.webp',0);asphalt.normalScale.set(1,-1)}
  asphalt.onBeforeCompile=s=>{s.uniforms.ombre={value:ombre};s.uniforms.d1={value:terre};s.vertexShader=VW(s.vertexShader).replace('varying vec3 vW;','varying vec3 vW;attribute float bord;varying float vB;').replace('#include <project_vertex>','vB=bord;\n#include <project_vertex>');s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D ombre,d1;varying float vB;','').replace('#include <map_fragment>',`#include <map_fragment>
    {vec3 d=texture2D(d1,vW.xz*.27).rgb;float n=dot(d,vec3(1.3));float e=abs(vB);diffuseColor.rgb*=1.25;if(e<1.5)diffuseColor.a=smoothstep(1.,.86,e+(n-.3)*.22);diffuseColor.rgb=mix(diffuseColor.rgb,d*1.1,smoothstep(.72,.98,e+(n-.3)*.3)*.6);}`)};
  PL.routes.forEach((r,ri)=>{const P=[],Q=[],U=[],B=[],X=[],S=[];let dist=0;const f=PL.ponts[ri];

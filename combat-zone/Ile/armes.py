@@ -97,7 +97,17 @@ O = ready("6df0ae09"); mt = memo({"Body": "Arme TK50 a", "Slider_Parts": "Arme T
 put("lourd", [o for o in O if o not in slide + mag + no], M, mt, 12000, 700); put("lourd_culasse", slide, M, mt, 2572, 200); put("lourd_chargeur", mag, M, mt, 552, 60); _m.clear()
 # --- RX-6: revolver, its drum turns and swings out ---
 O = ready("038416d7"); mt = memo({"gun_diffuse": "Arme RX6", "Cartridge": "Arme RX6 balles"}, words=9); M = S(.00098) @ turn(180) @ T((0, -69, -33)); drum = [o for o in O if o.name.startswith(("Cyl", "Cartridge"))]
-put("revolver", [o for o in O if o not in drum], M, mt, 5000, 700); put("revolver_barillet", drum, S(.00098) @ turn(180) @ T((0, -69, -46.1)), mt, 2700, 160); _m.clear()
+put("revolver", [o for o in O if o not in drum], M, mt, 5000, 700); one = next(o for o in drum if o.name.startswith("Cartridge001")); six = []      # the model has five chambers: a new drum, with six
+for i in range(6): q = one.copy(); q.data = one.data.copy(); scene.collection.objects.link(q); q.matrix_world = T((0, 0, 46.1)) @ Matrix.Rotation(i * math.pi / 3, 4, "Y") @ T((0, 0, -13.7)) @ S(.86) @ T((0, -45, -33.23)) @ T((0, 0, 0)) @ one.matrix_world; q.matrix_world = T((0, 44.4, 0)) @ q.matrix_world; six.append(q)
+A = put("revolver_barillet", six, S(.00098) @ turn(180) @ T((0, -69, -46.1)), mt, 1700, 120); steel, K = pbr("Arme barillet", (.045, .046, .05), rough=.34, metal=.9), 48
+ring = lambda y, r, cut: [((r - cut * max(0, math.cos(6 * t + math.pi)) ** 1.5) * math.cos(t + math.pi / 2), y, (r - cut * max(0, math.cos(6 * t + math.pi)) ** 1.5) * math.sin(t + math.pi / 2)) for t in (k * 2 * math.pi / K for k in range(K))]
+Y = [(-.0045, .0205, 0), (-.0035, .0217, 0), (.017, .0217, 0), (.022, .0217, .0034), (.051, .0217, .0042), (.0525, .0208, .0036)]; L6 = [ring(*v) for v in Y]
+for layer in ("near", "far"):
+    for p, q in zip(L6, L6[1:]):
+        for k in range(K): A.poly([q[k], q[(k + 1) % K], p[(k + 1) % K], p[k]], steel, .1, layer, False)
+    for k in range(K): A.poly([(0, Y[-1][0], 0), L6[-1][(k + 1) % K], L6[-1][k]], steel, .1, layer, False); A.poly([(0, Y[0][0], 0), L6[0][k], L6[0][(k + 1) % K]], steel, .1, layer, False)
+    for i in range(6):      # the mouths of the chambers, dark
+        t0 = i * math.pi / 3 + math.pi / 2 * 3; cx, cz = .0137 * math.cos(t0), .0137 * math.sin(t0); A.poly([(cx + .0052 * math.cos(t), .0527, cz + .0052 * math.sin(t)) for t in (-k * math.pi / 6 for k in range(12))], noir, .1, layer, False); _m.clear()
 # --- Attachments: each one stands on its rail at the origin, or starts at the muzzle ---
 F = ready("e96a0197"); put("compensateur", [o for o in F if o.name.startswith("SB100_low")], Matrix.Diagonal((4.6e-5, 3.0e-5, 4.6e-5, 1)) @ T((0, 1005, 0)), memo({"SB100_Mat": "Arme compensateur"}), 400); O = [o for o in F if o.name.startswith("ATS5")]; put("silencieux", O, Matrix.Diagonal((6.1e-5, 6.1e-5, 6.1e-5, 1)) @ T((0, 1509, 852.5)), memo({"ATS5_Mat": "Arme silencieux a", "ATS5_Mat_2": "Arme silencieux b"}, words=25), 1200, 120)
 O = [o for o in ready("cc0295f7") if "07" not in o.name]; put("opt_holo", O, S(.00098) @ turn(180) @ T((1.6, 10, 18.9)), memo({"01_-_Default": "Arme holo"}, words=41), 2600, 160); _m.clear()

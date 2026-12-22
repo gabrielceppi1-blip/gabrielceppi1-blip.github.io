@@ -13,6 +13,156 @@ Ressources gratuites. Celles de la partie « À citer » doivent toujours être 
 - « Mutant » par Deko (mastodonte)
 - Mouvements des personnages : Microsoft Rocketbox (licence MIT, © 2020 Microsoft)
 
+### Décor, véhicules, train et armes (Sketchfab, CC Attribution, modifiés)
+
+- « Dirty car » par 3D Error 404
+- « A pile of sand » par 3dhdscan
+- « A pile of clay » par 3dhdscan
+- « Watch tower » par _SeF_
+- « military obstacle » par _SeF_
+- « Shopping Cart » par AdrianXY
+- « Trash Can | PROP | FREE | Agustin Honnun » par Agustín Hönnun
+- « Low Poly | Dumpsters » par Anna Denisova
+- « Military Truck 1/2 Ton » par Arion Digital
+- « Old Car - VAZ 2107 » par Arkady Gribachev
+- « Fishing boat » par Aurélien Duval
+- « Fisher boat » par Batuhan13
+- « Trash can » par bazz4r
+- « Street Lamp » par bez_glaza
+- « Bus Stop » par bloooob
+- « Gloves for fps game » par bobeer
+- « Farm House » par BoredPain666
+- « Cash Register » par bretzel44
+- « Ural 4320 » par Brout
+- « destroyed house » par chanmagomed
+- « Rusty Old Newspaper Vending Machine » par chrisg4919
+- « High Caliber Revolver » par Comrade1280
+- « AK74M Assault Rifle » par creationwasteland
+- « House of Kruglov » par D.U.H
+- « Med-Kit » par d880
+- « Military Tent » par dark-minaz
+- « Vintage Wind Turbine - GameAsset - Free Download » par David Falke
+- « Mutant » par Deko
+- « Zombie » par DJMaesen
+- « Garbage bags » par DJMaesen
+- « Wooden Fence » par DmitriyGDS
+- « Barn with mini-shop (old age) » par Dorin.Stoica
+- « Desert Eagle .50AE » par drcrazzie
+- « Modern Bench 1 » par Elasta Kristya
+- « SAMW: Packaged Super Store Products » par Erikherca
+- « Sandbags » par Evan
+- « American fire hydrant » par Fayruso
+- « Western Town House 1 » par Fearless Astro Star
+- « M67 Fragmentation Grenade » par FJH
+- « White Silver Green Residence » par Francesco Coldesina
+- « Hay Bales » par FrodoUndead
+- « Old Caffee Vending Machine » par gorzi
+- « zombie » par Gowo.Stoyanov
+- « Stone Bridge » par Gravity Jack
+- « Chiesa San Carlo » par Gulio Leone
+- « Scaffolding » par Gunnar Correa
+- « KRSV VECTOR » par h1ggs
+- « Wooden house (House in the woods project) » par Helindu
+- « Street phone » par Henry VIII
+- « Old Industrial Building » par Hrvoje Wächter
+- « Beretta M9A1 » par Hung Do
+- « Bench » par Jamie McFarlane
+- « Remington 870 Tactical Shotgun » par Johan Pindeville
+- « Floating Parasol Sunshade Patio Umbrella » par k3v1nc0
+- « [CC0] Garbage Bin - Ready to Unity HDRP » par karlwirbelwind
+- « Trash Can 02 » par katykate
+- « Barrels » par katykate
+- « M249 Machine Gun » par Kendrick Russell
+- « Street Light » par KloWorks
+- « Warehouse Storage Racking FBX Low Poly FREE » par Lady Lion Studios
+- « Tractor » par le0tard
+- « Generic Water Tower [Free Asset Pack] » par Lex713
+- « Abandoned house » par Linker_34
+- « lighthouse » par Lora
+- « Bordeaux Flat 2 corner [France] » par Lost Gecko
+- « Bordeaux Flat 1 corner [France] » par Lost Gecko
+- « Nivelles House 9 [Belgium] » par Lost Gecko
+- « Forklift Truck » par louis-muir
+- « St. Guevroc Chapel » par Loïc Norgeot
+- « Trash Can » par Lyskilde
+- « Bicycle » par Lyskilde
+- « Farm House » par MaX3Dd
+- « Military Weapons Container » par MeshSlinger
+- « FPS Red Dot Sight (Game Model) » par Michael Makivic
+- « Holographic Sight (Game Model) » par Michael Makivic
+- « Bus Stop USSR » par Milionna
+- « Gas Station USSR » par Milionna
+- « Phone Booth » par Mouch
+- « Construction site Collection » par Mr. Max
+- « Modular industrial building » par Niko_Forest1889
+- « Old vilage house_LOD_0 » par Nikolay Fedorov
+- « Traffic Cones » par NotAnotherApocalypticCo.
+- « destroyed Bus 01 » par o0ozexo0o
+- « Small price car » par Oliv1e
+- « Zombie Walk Test » par OSCAR CREATIVO
+- « Coffee Cart » par Outlier Spa
+- « Fishing boat » par Pabooklas
+- « Sniper rifle GameReady Free » par pashtetuser
+- « woodfence » par pasquill
+- « Silencers Pack 1 » par Pedro Belthori
+- « Store Shelves » par Peter_D
+- « Broadcast tower (Game ready) » par PT34
+- « FREE Tactical grip » par r4m
+- « Warehouse Building » par rajibkc
+- « Rusty Kiosk 01 » par randombug
+- « Military Truck » par Raphael Escamilla
+- « Park Bench » par RBG_illustrations
+- « M725 Military Ambulance » par Renafox
+- « Reliant K Car » par Renafox
+- « Graffiti Van Template » par Renafox
+- « Pirozhok Scan Retopo (Free Scan) » par Renafox
+- « Free Burned Police Cars » par Renafox
+- « Church - Abandoned » par reramil
+- « Garbage Bin » par Rob Ortiz
+- « Bulldozer » par RobbyHollister
+- « Greenhouse Victorian » par Ryoce
+- « Building Soviet Post-Soviet | Здание Хрущевка » par SeffUwU
+- « Tractor » par selfie 3D scan
+- « Abandoned Carousel » par sergeilihandristov
+- « Abandoned children's slide » par sergeilihandristov
+- « Abandoned Playground » par sergeilihandristov
+- « Rusty Soviet Slide » par shtran
+- « Simple WC Hayes Grade Crossing Signal » par Signalrenders
+- « Industrial train Dr14 » par Simon Pasi
+- « 8x Scope » par Skabl
+- « VAZ-2104 FREE » par sMoKi
+- « S.W.A.T. Operator » par SpatialNeglect
+- « FSB Operator » par SpatialNeglect
+- « AR-15 style rifle » par SpatialNeglect
+- « House » par SpatialNeglect
+- « Gas station » par suvorovtim
+- « Railway Bridge 76m » par Szakal
+- « Dumpster (Old and weathered) » par thethieme
+- « Game Ready Loot Crate - Free Asset » par Tom F
+- « Old Paper & Cardboard Boxes » par TooManyDemons
+- « Barrels! » par TooManyDemons
+- « Dumpster » par txnomod
+- « Guard Rail » par tylerlherring
+- « Bunker » par Uragan27
+- « Vintage Bicycle » par VladNeko
+- « Building | Container | Metal » par YadroGames
+- « Post-Apocalyptic | House | Dirty | Old | Wooden » par YadroGames
+- « Low | Farm | Assembly | Dirty | House | Poor » par YadroGames
+- « Abandoned | Building | Shop | Old | House » par YadroGames
+- « Old | Street | Fences | Pack » par YadroGames
+- « Shanty | Mansion | Wooden » par YadroGames
+- « Old | House | Wooden | Enterable | Rusty » par YadroGames
+- « Shanty | House | Building | Enterable » par YadroGames
+- « Low | House | Building | Apocalypse | Dirty » par YadroGames
+- « Old house » par yanix
+- « Graffiti Railway Tank » par Yaroslav Dubovikov
+- « dumpster » par YJ_
+- « Old Russian house » par Yury Misiyuk
+- « Old house » par Yury Misiyuk
+- « SWAT Police Van » par Zack_Hawley
+- « Trash can » par zevs
+- « Freight train car » par Вячеслав
+
 ## Libres (CC0)
 
 - Textures, ciel, arbres, rochers et une partie du mobilier : Poly Haven (polyhaven.com)
