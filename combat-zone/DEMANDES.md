@@ -145,3 +145,9 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [x] IA et joueurs ne naissent plus dans un bâtiment fermé (murs fins)
 - [x] Tente militaire ouverte des deux côtés ; portes, escaliers et couloirs revérifiés
 - [x] Échap ouvre le menu dans tous les modes ; bouton LANCER et arsenal réparés sur petit écran
+
+## Pour la v1.3 (demandé le 22/12)
+- [ ] Mode zombies : s'inspirer des modes survie / opérations spéciales de MW 2019 et MW3 2011 (rythme, armurerie, vagues, objectifs) ; nos propres noms, cartes et sons.
+- [ ] Battle Royale : s'inspirer uniquement de Call of Duty Mobile.
+- [ ] Captures d'écran que le joueur doit envoyer pour le shop zombies : adapter.
+- [ ] Steam : version Windows (.exe) à fabriquer, autre nom de jeu, frais de 100 $.

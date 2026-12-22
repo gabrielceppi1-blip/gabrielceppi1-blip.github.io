@@ -232,6 +232,7 @@ function grabMouse(){const id=++asking,end=performance.now()+4000,again=()=>{if(
 addEventListener('beforeunload',e=>{if(started&&!cz.free){e.preventDefault();e.returnValue=''}});
 function show(p){if(p)V.rest();$('menu').style.display=p?'none':'block';$('ath').style.display=p?'block':'none';if(phone)$('tactile').style.display=p?'block':'none';if(p){started=true;paused=false}else{SC.leave();if(BR.G.shop)BR.shop(null);if(big){big=false;$('carte').className=''}paused=started;for(const k in keys)keys[k]=0;MENU.pause(started)}}
 /** The back key of the phone, or the application put aside: true if a match was running. */
+addEventListener('czfin',()=>audio?.suspend());
 window.czBack=()=>window.czPause()||MENU.back();
 window.czPause=()=>{if(!phone||!playing)return false;playing=false;show(false);return true};
 /** Escape always gives the menu: the browser lets the mouse go by itself, and here is every other case. */
@@ -380,7 +381,7 @@ const finish=new ShaderPass({uniforms:{tDiffuse:{value:null},px:{value:new T.Vec
   fragmentShader:`varying vec2 u;uniform sampler2D tDiffuse;uniform vec2 px;uniform float net,con,sat,gra,tt;void main(){vec3 c=texture2D(tDiffuse,u).rgb;
    if(net>.01){vec3 a=texture2D(tDiffuse,u+vec2(px.x,0.)).rgb,b=texture2D(tDiffuse,u-vec2(px.x,0.)).rgb,d=texture2D(tDiffuse,u+vec2(0.,px.y)).rgb,e=texture2D(tDiffuse,u-vec2(0.,px.y)).rgb,lo=min(c,min(min(a,b),min(d,e))),hi=max(c,max(max(a,b),max(d,e)));vec3 w=sqrt(clamp(min(lo,1.-hi)/max(hi,vec3(1e-3)),0.,1.))*(-.20*net);c=clamp((c+(a+b+d+e)*w)/(1.+4.*w),0.,1.);}
    float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,1.16*sat);c=(c-.5)*1.12*con+.5;c*=mix(vec3(.96,1.,1.04),vec3(1.03,1.,.96),smoothstep(.15,.7,g));vec2 d=(u-.5)*vec2(1.,.9);c*=1.-.45*dot(d,d);c+=(fract(sin(dot(gl_FragCoord.xy+tt,vec2(12.98,78.2)))*43758.5)-.5)*(.004+.026*gra);gl_FragColor=vec4(c,1.);}`});
-const SD=SUN.clone().normalize(),levels=()=>({coins:quality>0?.9:0,lueur:NIGHT.on?.34:.16,seuil:NIGHT.on?1.1:2.1,rayons:quality>1&&opt.rendu>1&&!NIGHT.on&&mode!=='menu'?.34*(1-.4*light):0,soleil:SD});
+const SD=SUN.clone().normalize(),levels=()=>({coins:quality>0?.9:0,lueur:NIGHT.on?.34:.16,seuil:NIGHT.on?1.1:2.1,rayons:quality>1&&opt.rendu>1&&!NIGHT.on&&mode!=='menu'?.085*(1-.4*light):0,soleil:SD});
 function setQuality(q){quality=q;const w=innerWidth,h=innerHeight,p=phone?Math.min(devicePixelRatio,2.6)*[.42,.56,.72][q]:Math.min(devicePixelRatio,1.5)*[.65,.85,1][q]*opt.echelle;gl.setPixelRatio(p);gl.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   W.detail=phone?[{near:30,big:42,inner:20,tree:22,prop:22,cull:.55},{near:36,big:50,inner:24,tree:28,prop:26,cull:.65},{near:44,big:60,inner:28,tree:34,prop:30,cull:.75}][q]:[{near:42,big:60,inner:28,tree:34,prop:30,cull:.7},{near:60,big:80,inner:34,tree:48,prop:42,cull:.9},{near:85,big:115,inner:42,tree:64,prop:56,cull:1.1}][q];{const d={...W.detail};const f=Number.isFinite(opt.loin)&&opt.loin>0?opt.loin:1;for(const k in d)d[k]*=f;W.detail=d}
   {const[n,l]=(phone?[[900,26],[1500,30],[2400,36]]:[[3500,44],[9000,60],[17000,76]])[q];W.grass(Math.round(n*opt.herbe),l)}finish.uniforms.px.value.set(1/(w*p),1/(h*p));Object.entries({net:'nettete',con:'contraste',sat:'couleurs',gra:'grain'}).forEach(([k,o])=>finish.uniforms[k].value=opt[o]);
