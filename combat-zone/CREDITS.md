@@ -9,3 +9,5 @@ Toutes ces ressources sont libres (CC0) : aucun paiement, aucune mention obligat
 Faits pour ce jeu dans Blender : soldat, armes, mains, véhicules, avion, parachute, boutique, façades, balcons, toits.
 
 Bibliothèque d'affichage de la version d'essai : three.js (licence MIT).
+
+Rue_Test : immeubles, escaliers de secours, voitures bâchées, poteaux, mobilier et ciel de Poly Haven (CC0).
