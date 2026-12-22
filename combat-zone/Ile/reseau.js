@@ -71,6 +71,7 @@ function hear(o){const G=g.BR.G;switch(o.k){
  case'colisouvert':{const c=g.BR.CH.drops.find(c=>c.nid===o.i);if(c)c.open=true;break}
  case'boum':if(G.on)g.boomFrom(v3(...o.p),o.r,o.d,person(o.b));break;
  case'grenade':if(G.on)g.ghostNade(v3(...o.p),v3(...o.v),o.t);break;
+ case'renfort':if(G.on)g.BR.K.ghost(o);break;case'renfortfin':if(G.on)g.BR.K.off(o);break;
  case'crache':if(G.on)g.BR.SV.acidFrom(v3(...o.p),v3(...o.v));break;
  case'auto':{const c=car(o.i);if(c){c.other=0;c.dirty=6;N.force=true;g.wreck(c,o.d,N.other);N.force=false}break}
  case'helico':{const h=g.BR.SV.sky[o.i];if(h?.on)g.BR.SV.hurtHeli(h,o.d,N.other);break}
