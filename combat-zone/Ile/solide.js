@@ -25,6 +25,8 @@ export class Solid{
         const qx=ox-ax,qy=oy-ay,qz=oz-az,t=(qx*nx+qy*ny+qz*nz)*g;if(t<0||t>=best*D)continue;const v=-(dx*(qy*z2-qz*y2)+dy*(qz*x2-qx*z2)+dz*(qx*y2-qy*x2))*g;if(v<0)continue;const w=-(dx*(y1*qz-z1*qy)+dy*(z1*qx-x1*qz)+dz*(x1*qy-y1*qx))*g;if(w<0||v+w>D)continue;best=t/D;hit=j;if(any)return true}}
     return hit<0?false:{distance:best,triangle:this.get(hit)}}
   get(j){const f=this.f;a.fromArray(f,j);b.fromArray(f,j+3);c.fromArray(f,j+6);return tri}
+  /** Is there a triangle closer than r to a point? */
+  near(p,r){const{box:X,node:N}=this;let sp=0;stack[sp++]=0;while(sp){const m=stack[--sp],i=m*6;if(X[i]>p.x+r||X[i+3]<p.x-r||X[i+1]>p.y+r||X[i+4]<p.y-r||X[i+2]>p.z+r||X[i+5]<p.z-r)continue;const k=N[m*2+1];if(!k){stack[sp++]=N[m*2];stack[sp++]=m+1}else for(let j=0;j<k;j++){this.get((N[m*2]+j)*9).closestPointToPoint(p,P);if(P.distanceToSquared(p)<r*r)return true}}return false}
   /** How far a capsule must be pushed to be free: {normal, depth}. */
   capsuleIntersect(cap){const{box:X,node:N}=this,r=cap.radius,x0=Math.min(cap.start.x,cap.end.x)-r,x1=Math.max(cap.start.x,cap.end.x)+r,y0=Math.min(cap.start.y,cap.end.y)-r,y1=Math.max(cap.start.y,cap.end.y)+r,z0=Math.min(cap.start.z,cap.end.z)-r,z1=Math.max(cap.start.z,cap.end.z)+r;let sp=0,n=0;stack[sp++]=0;
     while(sp){const m=stack[--sp],i=m*6;if(X[i]>x1||X[i+3]<x0||X[i+1]>y1||X[i+4]<y0||X[i+2]>z1||X[i+5]<z0)continue;const k=N[m*2+1];if(!k){stack[sp++]=N[m*2];stack[sp++]=m+1}else for(let j=0;j<k;j++)found[n++]=(N[m*2]+j)*9}

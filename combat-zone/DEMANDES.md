@@ -110,3 +110,10 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - **PRIORITÉ (message du 22/12)** : jouer avec un ami qui vient avec son PC, puis lui expliquer comment faire étape par étape.
 - **PRIORITÉ (22/12, suite)** : lui donner directement le HTML pour jouer avec son ami ; et la version téléphone (APK ou HTML mobile), le plus simple possible, pour faire tester aux collègues.
 - 22/12, 16 h 45 : envoyés, CombatZone.html (PC) et CombatZone.apk (Android). Jeu à deux par code à 5 lettres : BR en équipe, BR l'un contre l'autre, zombies ; testé PC + PC et PC + page téléphone (pas encore sur de vrais appareils). Restent : Insurrection 24/7 et ses deux cartes, vrai squelette, graphismes, voitures bâchées, comptes en ligne, iPhone.
+- 22/12 soir, après sa partie :
+  - [ ] Écran de début de partie (image de la carte), écran de mort, écran de fin : rien ne doit être instantané
+  - [ ] Cartes tirées au hasard, pas choisies
+  - [ ] Zombies : réanimation à acheter à l'armurerie
+  - [ ] Hangars : portes mal faites (île, zombies, petites cartes) ; textures ratées
+  - [ ] On traverse des murs ou des objets : tout contrôler
+  - [ ] PRIORITÉ : la map du Battle Royale contrôlée bâtiment par bâtiment (dedans, dehors, portes, murs traversés) et corrigée, même si c'est long

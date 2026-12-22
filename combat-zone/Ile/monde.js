@@ -128,13 +128,24 @@ function geometry(p,bin,baked){const g=new T.BufferGeometry(),q=new Uint16Array(
 const A={};for(const f of files)for(const n in f.D.assets)A[n]={...f.D.assets[n],bin:f.bin,name:n};
 /** A single object that moves: vehicle, weapon. */
 function single(n,layer='near',kind='air'){const o=new T.Group;for(const p of A[n].parts[layer]??A[n].parts.near)o.add(new T.Mesh(geometry(p,A[n].bin),material(p.m,kind,n)));return o}
-const solid={};
-function octree(a){const c=a.col;if(!c.n)return null;if(solid[a.name])return solid[a.name];const f=new Float32Array(a.bin,c.p,c.n*9),g=new Float32Array(c.n*9);let n=0,r=0;const lo=v3(1e9,1e9,1e9),hi=v3(-1e9,-1e9,-1e9),t=new T.Triangle;for(let i=0;i<c.n*9;i+=9){[t.a,t.b,t.c].forEach((q,k)=>{q.set(f[i+k*3],f[i+k*3+2],-f[i+k*3+1]);r=Math.max(r,Math.hypot(q.x,q.z));lo.min(q);hi.max(q);q.toArray(g,n+k*3)});if(t.getArea()>1e-6)n+=9}return solid[a.name]={o:new Solid(g.slice(0,n)),r,lo:lo.y,hi:hi.y,box:new T.Box3(lo,hi)}}
 /** What stops a bullet: exactly what one sees, from both sides. Made the first time a bullet comes near. */
 const CLEAR=/^(Vitrage|Feuilles|Loin)|shrub|searsia|wire/;
 function skinOf(n){const a=A[n];if(a.vue!==undefined)return a.vue;const L=['near','in','meuble'].flatMap(l=>a.parts[l]??[]).filter(p=>!CLEAR.test(p.m));if(!L.length)return a.vue=null;let N=0;for(const p of L)N+=p.i;const f=new Float32Array(N*3);let k=0;
   for(const p of L){const q=new Uint16Array(a.bin,p.p,p.n*4),X=p.w?new Uint32Array(a.bin,p.x,p.i):new Uint16Array(a.bin,p.x,p.i);for(let i=0;i<p.i;i++){const j=X[i]*4;f[k++]=q[j]/65535*p.sz[0]+p.mn[0];f[k++]=q[j+2]/65535*p.sz[2]+p.mn[2];f[k++]=-(q[j+1]/65535*p.sz[1]+p.mn[1])}}
   return a.vue=new Solid(f,true)}
+const solid={};
+/** Things whose rough box did not follow the picture: one bumps into exactly what one sees. */
+const EXACT=/^(halle|minoterie|manufacture|antenne|eolienne|chateau_eau|car_brule|bulldozer|camion|camion_armee|chariot|chariot_cafe|tente|tracteur|tracteur_rouge|rayonnage|benne|benne_usee|benne_noire|benne_verte|benne_pleine|barrage|feu_passage|barriere_ville|betonniere|voiture|auto_\w+|break_\w+|fourgon|fourgon_noir|camionnette|ambulance|bateau_peche|tonneaux|fontaine|monument|barriere|barriere_\w+|bac_\w+|machine_cafe|cartons|telephone|cabine_tel|distributeur|vieille_station|tuyaux)$/;
+const both=(f,i,out)=>{for(const o of[0,3,6,0,6,3])out.push(f[i+o],f[i+o+1],f[i+o+2])};
+/** The triangles of an object: those made to bump into, and those one sees but that nobody had thought of (beds, desks, rails). */
+function octree(a){const c=a.col;if(!c.n)return null;if(solid[a.name])return solid[a.name];const v=skinOf(a.name),exact=v&&EXACT.test(a.name),f=new Float32Array(a.bin,c.p,c.n*9),g=new Float32Array(c.n*9);let n=0;const t=new T.Triangle;if(!exact)for(let i=0;i<c.n*9;i+=9){[t.a,t.b,t.c].forEach((q,k)=>{q.set(f[i+k*3],f[i+k*3+2],-f[i+k*3+1]);q.toArray(g,n+k*3)});if(t.getArea()>1e-6)n+=9}
+  let o=exact?null:new Solid(g.slice(0,n));if(v){const more=[];if(exact)for(let i=0;i<v.f.length;i+=9)both(v.f,i,more);else missing(o,v.f,more);if(more.length){const old=o?.f??[],m=new Float32Array(old.length+more.length);m.set(old);m.set(more,old.length);o=new Solid(m)}}
+  let r=0;const lo=v3(1e9,1e9,1e9),hi=v3(-1e9,-1e9,-1e9),q=v3();for(let i=0;i<o.f.length;i+=3){q.fromArray(o.f,i);r=Math.max(r,Math.hypot(q.x,q.z));lo.min(q);hi.max(q)}return solid[a.name]={o,r,lo:lo.y,hi:hi.y,box:new T.Box3(lo,hi)}}
+/** What is seen more than a hand away from all that stops. */
+function missing(o,f,out){const A=v3(),B=v3(),C=v3(),P=v3(),N=v3(),ab=v3(),ac=v3();
+  for(let i=0;i<f.length;i+=9){A.fromArray(f,i);B.fromArray(f,i+3);C.fromArray(f,i+6);N.crossVectors(ab.subVectors(B,A),ac.subVectors(C,A));if(N.length()<8e-4)continue;
+    let k=0;for(const[x,y]of SPOTS){P.copy(A).addScaledVector(ab,x).addScaledVector(ac,y);if(!o.near(P,.13)&&++k>2)break}if(k>2)both(f,i,out)}}
+const SPOTS=[[1/3,1/3],[.1,.1],[.8,.1],[.1,.8]];
 const HOUSE=/^(pont_rail|tunnel|chalet|isba|manoir|villa|ferme_|longere|mairie|grange|auvent|bricole|chapelle|phare|eolienne|serre|bunker|kiosque|navire|place|fontaine|kiosque_musique|shop|centre|depot|garage|commerce|controle|cabanon|epicerie|guet|chateau|antenne|manufacture|halle|minoterie|vieille|immeuble|residence|prefa|chantier|station|eglise|usine|cheminee|silo|chalutier|cabane|maison|etage|baraque|caserne|entrepot|hangar|cargo|grue|mirador|quai|heliport)/,TREE=/^(sapin|arbre)/,CELL=16;let grid=new Map,solids=[],kinds=[];const m4=new T.Matrix4,q4=new T.Quaternion,UP=v3(0,1,0);
 const shapes={},shape=(p,a,b)=>shapes[a.name+p.p]??=geometry(p,a.bin,b),cols={};
 /** Puts the objects of a map in the world. */

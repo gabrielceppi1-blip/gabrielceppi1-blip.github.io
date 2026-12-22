@@ -46,14 +46,14 @@ const SERIE={3:['DRONE',()=>c.CH().launch(AI.player)],5:['LARGAGE',()=>{const q=
 function fell(a,by,head){score(by,a);c.feed(by?.player?'Toi':by?.name??'',a.name,head,by?rec(by)?.team===0:0,a.team===0);if(V.bomb?.by===a)V.bomb={x:a.x,y:a.y,z:a.z,by:null};if(a.arm&&G.items.length<16){const y=W.under(a.x,a.y+.6,a.z,3);c.drop({k:'arme',a:a.arm.i,lv:0,n:a.arm.size},a.x+.3,y,a.z)}
  if(by?.player){G.kills++;V.streak++;V.best=Math.max(V.best,V.streak);c.event('kills');if(head)c.event('tetes');c.tone(1240,.12,.25);const s=SERIE[V.streak];if(s){s[1]();c.say(`SÉRIE DE ${V.streak} · ${s[0]}`,3)}else c.say((head?'TÊTE · ':'ÉLIMINÉ · ')+a.name,1.5)}
  if(V.mode!=='rd'&&a.rec)a.rec.back=R(2.5,4)}
-function died(why,by){score(by,AI.player);c.feed(by?.player?'Toi':by?.name??'',"Toi",0,by?.team===0,true);V.streak=0;G.deaths++;if(V.bomb?.by?.player)V.bomb={x:AI.player.x,y:AI.player.y,z:AI.player.z,by:null};G.slots=[null,null];G.busy=null;c.arm();c.fallen(W.under(body.start.x,body.start.y+.3,body.start.z,30));G.dead=V.mode==='rd'?1e9:3.5;V.killer=by;c.say(by&&!by.player?'Éliminé par '+by.name:why,3);if(V.mode==='rd')V.look=1.8}
+function died(why,by){score(by,AI.player);c.feed(by?.player?'Toi':by?.name??'',"Toi",0,by?.team===0,true);V.streak=0;G.deaths++;if(V.bomb?.by?.player)V.bomb={x:AI.player.x,y:AI.player.y,z:AI.player.z,by:null};G.slots=[null,null];G.busy=null;c.arm();c.fallen(W.under(body.start.x,body.start.y+.3,body.start.z,30));G.dead=V.mode==='rd'?1e9:3.5;V.killer=by;c.death({up:V.mode==='rd'?'PLUS DE VIE POUR CETTE MANCHE':'RETOUR DANS 3 SECONDES',t:'Éliminé',p:[by&&!by.player?'par '+by.name:why]},V.mode==='rd'?1.8:3);if(V.mode==='rd')V.look=1.8}
 // ---------- Each moment ----------
 const box=v3();
 function tick(dt){const p=AI.player;V.safe=Math.max(0,(V.safe??0)-dt);
  // Nobody leaves the map.
  if(!G.dead&&c.mode!=='missile'){const f=K().edge,x=body.start.x,z=body.start.z,d=f(x,z)+.55;if(d>0){const gx=f(x+.2,z)-f(x-.2,z),gz=f(x,z+.2)-f(x,z-.2),l=Math.hypot(gx,gz)||1;body.translate(box.set(-gx/l*d,0,-gz/l*d))}}
  if(G.busy?.k==='bombe'&&(Math.hypot(p.x-G.busy.x,p.z-G.busy.z)>.7||!p.alive))G.busy=null;
- if(V.phase==='pret'){V.wait-=dt;if(!G.dead){const b=body.start;V.at??=[b.x,b.z];if(Math.hypot(b.x-V.at[0],b.z-V.at[1])>2.5)body.translate(box.set(V.at[0]-b.x,0,V.at[1]-b.z).multiplyScalar(.2))}if(V.wait<=0){V.phase='jeu';V.at=null;c.tone(1046,.2,.5)}else if((V.wait+dt|0)!==(V.wait|0)&&V.wait<3)c.tone(660,.12,.1);return}
+ if(V.phase==='pret'){V.wait-=dt;if(!G.dead){const b=body.start;V.at??=[b.x,b.z];if(Math.hypot(b.x-V.at[0],b.z-V.at[1])>2.5)body.translate(box.set(V.at[0]-b.x,0,V.at[1]-b.z).multiplyScalar(.2))}if(V.wait<=0){V.phase='jeu';V.at=null;c.count('GO');c.tone(1046,.2,.5)}else if((V.wait+dt|0)!==(V.wait|0)&&V.wait<3){c.tone(660,.12,.1);c.count(Math.ceil(V.wait))}return}
  if(V.phase==='bilan'){for(const a of AI.actors){a.target=null;a.free=1}V.wait-=dt;if(V.wait<=0)close();return}
  if(G.dead&&V.mode==='rd'&&V.look>0&&(V.look-=dt)<=0)c.watch();
  if(G.dead&&V.mode!=='rd'){G.dead-=dt;if(G.dead<=0){me(false)}}
@@ -63,7 +63,7 @@ function tick(dt){const p=AI.player;V.safe=Math.max(0,(V.safe??0)-dt);
  V.t-=dt;for(const r of V.P)if(r.back>0&&(r.back-=dt)<=0){r.a=null;bot(r,false)}
  if(V.mode==='mme'){if(V.us>=V.goal||V.them>=V.goal||V.t<=0)end(V.us>V.them,V.us===V.them)}else{const b=ranks()[0];if(b.k>=V.goal||V.t<=0)end(b.me)}}
 const ranks=()=>V.P.slice().sort((a,b)=>b.k-a.k||a.d-b.d||(a.me?-1:1));
-function end(won,tie){V.won=!!won;V.tie=tie;V.phase='bilan';V.wait=6;G.busy=null;for(const a of AI.actors){a.path=null;a.target=null;a.wx=a.wz=0}c.say(tie?'ÉGALITÉ':won?'VICTOIRE':'DÉFAITE',6);c.tone(won?660:220,.2,.5);if(won)setTimeout(()=>c.tone(880,.2,.7),220)}
+function end(won,tie){V.won=!!won;V.tie=tie;V.phase='bilan';V.wait=4;G.busy=null;for(const a of AI.actors){a.path=null;a.target=null;a.wx=a.wz=0}c.say(tie?'ÉGALITÉ':won?'VICTOIRE':'DÉFAITE',6);c.tone(won?660:220,.2,.5);if(won)setTimeout(()=>c.tone(880,.2,.7),220)}
 function close(){const p=V.P[0],L=ranks();c.finish({title:V.tie?'ÉGALITÉ':V.won?'VICTOIRE':'DÉFAITE',won:V.won,mode:MODES.find(m=>m.id===V.mode).t,score:V.mode==='melee'?(L.indexOf(p)+1)+(L[0]===p?'er':'e'):V.us+' à '+V.them,kills:p.k,why:`${K().K.t} · ${p.k} éliminé${p.k>1?'s':''}, ${p.d} mort${p.d>1?'s':''} · meilleure série : ${V.best}`,bonus:(V.extra??0)+V.best*20})}
 function stop(){V.on=false;V.extra=0;V.phase='';AI.S.arene=null;bomb.visible=false;document.body.classList.remove('arene');for(const i of['match','reperes','tableau'])$(i).style.display='none'}
 // ---------- Screen ----------
