@@ -13,9 +13,9 @@ export const SUN=v3(-.696,.616,.37).normalize(),FOG=new T.Color(.50,.565,.64);
 export async function world(gl,scene,phone,step){
 const temps={value:0},sizes=phone?.5:1;
 // ---------- Heights ----------
-const Hq=new Uint16Array(bytes('hauteur.bin').buffer),N=513,H=new Float32Array(N*N);for(let i=0;i<H.length;i++)H[i]=Hq[i]/65535*22-9;
+const Hq=new Uint16Array(bytes('hauteur.bin').buffer),N=641,H=new Float32Array(N*N);for(let i=0;i<H.length;i++)H[i]=Hq[i]/65535*30-9;
 /** Height of the ground at x, z (south is +z). */
-const terrain=(x,z)=>{const c=Math.min(Math.max(x+256,0),511.99),r=Math.min(Math.max(z+256,0),511.99),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(H[k]*(1-b)+H[k+1]*b)*(1-a)+(H[k+N]*(1-b)+H[k+N+1]*b)*a};
+const terrain=(x,z)=>{const c=Math.min(Math.max(x+320,0),639.99),r=Math.min(Math.max(z+320,0),639.99),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(H[k]*(1-b)+H[k+1]*b)*(1-a)+(H[k+N]*(1-b)+H[k+N+1]*b)*a};
 const half=new Uint16Array(N*N);for(let i=0;i<half.length;i++)half[i]=T.DataUtils.toHalfFloat(H[i]);
 const hauteur=new T.DataTexture(half,N,N,T.RedFormat,T.HalfFloatType);hauteur.minFilter=hauteur.magFilter=T.LinearFilter;hauteur.needsUpdate=true;
 // ---------- Pictures ----------
@@ -34,29 +34,29 @@ const FR=(s,head,ao)=>s.replace('#include <common>','#include <common>\nvarying 
 await step('Relief de l’île…',10);
 const ground=new T.MeshStandardMaterial({roughness:.96,metalness:0});
 ground.onBeforeCompile=s=>{Object.assign(s.uniforms,{sol:{value:sol},ombre:{value:ombre},g1:{value:herbe},g2:{value:herbe2},d1:{value:terre},s1:{value:sable},r1:{value:roche},dn:{value:terreN}});s.vertexShader=VW(s.vertexShader);
-  s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D sol,ombre,g1,g2,d1,s1,r1,dn;float dirtK;',`{float o=texture2D(ombre,(vW.xz+256.5)/513.).r;reflectedLight.indirectDiffuse*=o*o;reflectedLight.directDiffuse*=mix(.72,1.,o);}`)
-  .replace('#include <map_fragment>',`{vec2 w=vW.xz;vec3 k=texture2D(sol,(w+256.5)/513.).rgb;float n=texture2D(g1,w*.021).g,far=smoothstep(12.,70.,length(vViewPosition));
+  s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D sol,ombre,g1,g2,d1,s1,r1,dn;float dirtK;',`{float o=texture2D(ombre,(vW.xz+320.5)/641.).r;reflectedLight.indirectDiffuse*=o*o;reflectedLight.directDiffuse*=mix(.72,1.,o);}`)
+  .replace('#include <map_fragment>',`{vec2 w=vW.xz;vec3 k=texture2D(sol,(w+320.5)/641.).rgb;float n=texture2D(g1,w*.021).g,far=smoothstep(12.,70.,length(vViewPosition));
     vec3 a=texture2D(g1,w*.29).rgb,b=texture2D(g2,w*.23+.4).rgb;a=mix(a,texture2D(g1,w*.067).rgb*1.05,.35+.4*far);vec3 c=mix(a,b,smoothstep(.07,.17,n));c*=.82+1.5*n;
     vec3 d=mix(texture2D(d1,w*.27).rgb,texture2D(d1,w*.071).rgb,.3+.4*far)*vec3(.92,.96,.86);vec3 e=mix(texture2D(s1,w*.21).rgb,texture2D(s1,w*.047).rgb,.4)*vec3(1.08,1.02,.92);vec3 f=mix(texture2D(r1,w*.11+vW.y*.09).rgb,texture2D(r1,vec2(w.x+w.y,vW.y*1.4)*.13).rgb,.6);
     float lum=dot(a,vec3(.33))*2.2;dirtK=smoothstep(.32,.62,k.r+(.35-lum)*.5);c=mix(c,d,dirtK);c=mix(c,e,smoothstep(.3,.6,k.g+(lum-.3)*.3));c=mix(c,f,smoothstep(.35,.65,k.b));
     c*=mix(.52,1.,smoothstep(-.05,.45,vW.y));c=mix(c,c*vec3(.35,.55,.55),smoothstep(0.,-3.,vW.y));diffuseColor.rgb=c;}`)
   .replace('#include <normal_fragment_maps>',phone?'':`{vec3 q=texture2D(dn,vW.xz*.27).xyz*2.-1.;q.xy*=.7*(1.-smoothstep(10.,60.,length(vViewPosition)));vec3 up=normal,sx=normalize((viewMatrix*vec4(1.,0.,0.,0.)).xyz-up*dot(up,(viewMatrix*vec4(1.,0.,0.,0.)).xyz)),sz=cross(sx,up);normal=normalize(up*q.z+sx*q.x+sz*q.y);}`)};
 const chunks=[];
-for(let a=0;a<8;a++)for(let b=0;b<8;b++){let top=-9;for(let i=0;i<=64;i+=2)for(let j=0;j<=64;j+=2)top=Math.max(top,H[(a*64+i)*N+b*64+j]);if(top<-6)continue;
-  const lod=new T.LOD;for(const[st,d]of[[phone?2:1,0],[phone?4:2,phone?50:75],[phone?8:4,phone?110:170]]){const n=64/st,P=[],Q=[],X=[],at=(i,j,drop)=>{const r=a*64+i,c=b*64+j,k=r*N+c,h=H[k],hx=(H[Math.min(k+1,N*N-1)]-H[Math.max(k-1,0)])/2,hz=(H[Math.min(k+N,N*N-1)]-H[Math.max(k-N,0)])/2,l=Math.hypot(hx,1,hz);P.push(c-256,h-drop,r-256);Q.push(-hx/l*127,127/l,-hz/l*127)};
+for(let a=0;a<10;a++)for(let b=0;b<10;b++){let top=-9;for(let i=0;i<=64;i+=2)for(let j=0;j<=64;j+=2)top=Math.max(top,H[(a*64+i)*N+b*64+j]);if(top<-6)continue;
+  const lod=new T.LOD;for(const[st,d]of[[phone?2:1,0],[phone?4:2,phone?50:75],[phone?8:4,phone?110:170]]){const n=64/st,P=[],Q=[],X=[],at=(i,j,drop)=>{const r=a*64+i,c=b*64+j,k=r*N+c,h=H[k],hx=(H[Math.min(k+1,N*N-1)]-H[Math.max(k-1,0)])/2,hz=(H[Math.min(k+N,N*N-1)]-H[Math.max(k-N,0)])/2,l=Math.hypot(hx,1,hz);P.push(c-320,h-drop,r-320);Q.push(-hx/l*127,127/l,-hz/l*127)};
     for(let i=0;i<=n;i++)for(let j=0;j<=n;j++)at(i*st,j*st,0);
     for(let i=0;i<n;i++)for(let j=0;j<n;j++){const k=i*(n+1)+j;X.push(k,k+n+1,k+1,k+1,k+n+1,k+n+2)}
     // Skirt: hides the gaps between levels.
     const ring=[];for(let i=0;i<n;i++)ring.push([0,i]);for(let i=0;i<n;i++)ring.push([i,n]);for(let i=n;i>0;i--)ring.push([n,i]);for(let i=n;i>0;i--)ring.push([i,0]);const base=P.length/3;ring.forEach(([i,j])=>at(i*st,j*st,1.6));ring.forEach(([i,j],q)=>{const p=ring[(q+1)%ring.length],k=i*(n+1)+j,l=p[0]*(n+1)+p[1],m=base+q,o=base+(q+1)%ring.length;X.push(k,l,m,l,o,m)});
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(Q.map(Math.round)),3,true));g.setIndex(X);g.computeBoundingSphere();const o=new T.Mesh(g,ground);o.receiveShadow=true;o.castShadow=st===(phone?4:2);o.userData.lod=st;lod.addLevel(o,d)}
-  lod.levels.forEach(l=>{l.object.position.set(0,0,0)});lod.autoUpdate=false;lod.userData.c=v3(b*64-224,0,a*64-224);scene.add(lod);chunks.push(lod)}
+  lod.levels.forEach(l=>{l.object.position.set(0,0,0)});lod.autoUpdate=false;lod.userData.c=v3(b*64-288,0,a*64-288);scene.add(lod);chunks.push(lod)}
 // ---------- Sea, river and lake ----------
 const waves=(()=>{const S=256,d=new Uint8Array(S*S*4),R=Array.from({length:26},()=>{const a=(Math.random()*9-4.5)|0,b=(Math.random()*9-4.5)|0,l=Math.hypot(a,b)||1;return[a||1,b,Math.random()*6.3,1/(l**.8)]});
   for(let i=0;i<S;i++)for(let j=0;j<S;j++){let x=0,y=0;for(const[a,b,p,w]of R){const c=Math.cos((a*j+b*i)/S*6.28318+p)*w;x+=c*a;y+=c*b}const k=(i*S+j)*4;d[k]=128+x*7;d[k+1]=128+y*7;d[k+2]=255;d[k+3]=255}
   const t=new T.DataTexture(d,S,S);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=phone?1:8;t.needsUpdate=true;return t})();
 const water=new T.MeshStandardMaterial({color:0xffffff,roughness:.09,metalness:0,transparent:true,envMapIntensity:1.15});
 water.onBeforeCompile=s=>{Object.assign(s.uniforms,{sol:{value:hauteur},on:{value:waves},temps});s.vertexShader=VW(s.vertexShader);
-  s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D sol,on;uniform float temps;','').replace('#include <map_fragment>',`vec2 w=vW.xz;float fond=max(abs(w.x),abs(w.y))<255.5?-texture2D(sol,(w+256.5)/513.).r:9.,loin=length(vViewPosition);
+  s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D sol,on;uniform float temps;','').replace('#include <map_fragment>',`vec2 w=vW.xz;float fond=max(abs(w.x),abs(w.y))<319.5?-texture2D(sol,(w+320.5)/641.).r:9.,loin=length(vViewPosition);
     vec2 r1=texture2D(on,w*.115+vec2(temps*.030,temps*.018)).xy-.5,r2=texture2D(on,w*.047-vec2(temps*.013,temps*.021)).xy-.5,r3=texture2D(on,w*.011+vec2(temps*.004)).xy-.5;
     {float d=max(0.,fond);vec3 c=mix(vec3(.10,.17,.15),vec3(.018,.075,.095),smoothstep(.1,2.4,d));c=mix(c,vec3(.008,.036,.058),smoothstep(2.,8.5,d));float bord=smoothstep(.42,.05,d+r1.x*.5+.10*sin(temps*.9+w.x*.12+w.y*.09));c=mix(c,vec3(.62,.66,.66),bord*.55);diffuseColor=vec4(c,smoothstep(-.05,.22,fond)*mix(.72,.985,smoothstep(.1,2.6,d))+.02*smoothstep(3.,6.,d));}`)
    .replace('#include <normal_fragment_maps>',`{vec2 q=(r1*.55+r2*.75+r3*.8)*mix(.62,.16,smoothstep(10.,220.,loin));normal=normalize((viewMatrix*vec4(q.x,1.,q.y,0.)).xyz);}`)};
@@ -152,15 +152,17 @@ function road(x,z){const c=cells.get(Math.floor(x/8)*4096+Math.floor(z/8));if(!c
 function floor(x,z,y){const h=terrain(x,z),r=road(x,z);return r&&y>r.h-.9&&(r.b||Math.abs(r.h-h)<.4)?Math.max(h,r.h):h}
 // Electric wires, and the cable of the zip line.
 {const P=[];for(const[a,b]of PL.fils)for(const s of[-.85,0,.85]){const f=(p,t)=>{const r=p[3]*Math.PI/180;return v3(p[0]-Math.sin(r)*s,p[2]+5.75,-(p[1]+Math.cos(r)*s))},p=f(a),q=f(b);for(let i=0;i<10;i++)for(const j of[i,i+1]){const t=j/10,w=p.clone().lerp(q,t);w.y-=1.1*4*t*(1-t);P.push(w.x,w.y,w.z)}}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));scene.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x111111})))}
-const cranes=PL.grues.map(([x,y,z,a,h])=>{const r=a*Math.PI/180,p=(lx,ly,lz)=>v3(x+lx*Math.cos(r)-ly*Math.sin(r),z+lz,-(y+lx*Math.sin(r)+ly*Math.cos(r)));return{hook:p(0,-4.35,h+2.62),stand:p(0,-3.2,h+.05),yaw:r+Math.PI}});
-{const[a,b]=cranes.map(c=>c.hook),c=new T.QuadraticBezierCurve3(a,a.clone().lerp(b,.5).add(v3(0,-1.6,0)),b),o=new T.Mesh(new T.TubeGeometry(c,40,.03,5),new T.MeshStandardMaterial({color:0x15161a,roughness:.5,metalness:.6}));scene.add(o);cranes.line=c}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));const m=new T.LineBasicMaterial({color:0x1a1a1a,transparent:true,depthWrite:false});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>','#include <fog_fragment>\ngl_FragColor.a*=smoothstep(130.,35.,vFogDepth);')};scene.add(new T.LineSegments(g,m))}
+const cranes=PL.grues.map(([x,y,z,a,h])=>{const r=a*Math.PI/180,p=(lx,ly,lz)=>v3(x+lx*Math.cos(r)-ly*Math.sin(r),z+lz,-(y+lx*Math.sin(r)+ly*Math.cos(r)));return{hook:p(0,-4.35,h+2.62),stand:p(0,-3.2,h+.05),foot:p(3.9,-1,0),lift:p(3.95,0,0),up:p(3.3,2.6,h+.05),h,mid:v3(x,z,-y),yaw:r+Math.PI}});
+for(let i=0;i<cranes.length;i+=2){const[a,b]=[cranes[i].hook,cranes[i+1].hook],c=new T.QuadraticBezierCurve3(a,a.clone().lerp(b,.5).add(v3(0,-1.6,0)),b),o=new T.Mesh(new T.TubeGeometry(c,40,.03,5),new T.MeshStandardMaterial({color:0x15161a,roughness:.5,metalness:.6}));scene.add(o);cranes[i].line=c;cranes[i+1].line=c;cranes[i].to=i+1;cranes[i+1].to=i}
+// A rope on the side of each crane: up in a few seconds.
+for(const c of cranes){const o=new T.Mesh(new T.CylinderGeometry(.022,.022,c.h+1.6,6).translate(0,(c.h+1.6)/2,0),new T.MeshStandardMaterial({color:0xd8a020,roughness:.7}));o.position.copy(c.lift);scene.add(o);const w=new T.Mesh(new T.CylinderGeometry(.5,.55,.12,16),new T.MeshStandardMaterial({color:0xc98a1a,roughness:.6,metalness:.3}));w.position.copy(c.lift).add(v3(0,.40,0));scene.add(w)}
 // ---------- Grass: blades follow the player, all in the graphics card ----------
 let blades;function grass(count,size){if(blades){scene.remove(blades);blades.geometry.dispose()}if(!count)return;const P=[],C=[],X=[],R=k=>Math.random()*k;
  for(let b=0;b<7;b++){const a=R(6.28),r=.05+R(.17),x=Math.cos(a)*r,z=Math.sin(a)*r,h=.16+R(.20),w=.008+R(.007),t=R(6.28),dx=Math.cos(t)*w,dz=Math.sin(t)*w,l=.05+R(.12),lx=Math.cos(a)*l,lz=Math.sin(a)*l,k=P.length/3;P.push(x-dx,-.03,z-dz,x+dx,-.03,z+dz,x-dx*.7+lx*.35,h*.62,z-dz*.7+lz*.35,x+dx*.7+lx*.35,h*.62,z+dz*.7+lz*.35,x+lx,h,z+lz);const v=.8+R(.4);for(const e of[.42,.42,.85,.85,1.15])C.push(e*v);X.push(k,k+1,k+2,k+1,k+3,k+2,k+2,k+3,k+4)}
  const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('teinte',new T.Float32BufferAttribute(C,1));g.setAttribute('normal',new T.Float32BufferAttribute(P.map((_,i)=>i%3===1?1:0),3));g.setIndex(X);const o=new Float32Array(count*4);for(let i=0;i<count;i++)o.set([Math.random()*size,Math.random()*size,Math.random()*6.28,.7+Math.random()*.8],i*4);g.setAttribute('place',new T.InstancedBufferAttribute(o,4));g.instanceCount=count;
  const m=new T.MeshStandardMaterial({roughness:.9,side:T.DoubleSide,envMapIntensity:.5});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{temps,sol:{value:sol},haut:{value:hauteur},g1:{value:herbe},oeil:eye,ombre:{value:ombre}});
-  s.vertexShader='uniform sampler2D sol,haut,g1,ombre;uniform vec3 oeil;uniform float temps;attribute vec4 place;attribute float teinte;varying vec3 vC;\n'+s.vertexShader.replace('#include <begin_vertex>',`float L=${size.toFixed(1)};vec2 w=mod(place.xy-oeil.xz+L*.5,L)-L*.5+oeil.xz,u=(w+256.5)/513.;vec3 k=texture2D(sol,u).rgb;float n=texture2D(g1,w*.021).g,d=length(w-oeil.xz),y=texture2D(haut,u).r,s0=place.w*smoothstep(L*.5,L*.36,d)*smoothstep(.5,.2,k.r)*smoothstep(.4,.15,k.g)*smoothstep(.5,.2,k.b)*step(.5,y)*(.75+3.*n);float c0=cos(place.z),s1=sin(place.z);
+  s.vertexShader='uniform sampler2D sol,haut,g1,ombre;uniform vec3 oeil;uniform float temps;attribute vec4 place;attribute float teinte;varying vec3 vC;\n'+s.vertexShader.replace('#include <begin_vertex>',`float L=${size.toFixed(1)};vec2 w=mod(place.xy-oeil.xz+L*.5,L)-L*.5+oeil.xz,u=(w+320.5)/641.;vec3 k=texture2D(sol,u).rgb;float n=texture2D(g1,w*.021).g,d=length(w-oeil.xz),y=texture2D(haut,u).r,s0=place.w*smoothstep(L*.5,L*.36,d)*smoothstep(.5,.2,k.r)*smoothstep(.4,.15,k.g)*smoothstep(.5,.2,k.b)*step(.5,y)*(.75+3.*n);float c0=cos(place.z),s1=sin(place.z);
     vec3 transformed=vec3(position.x*c0-position.z*s1,position.y,position.x*s1+position.z*c0)*s0;float q=position.y*position.y*s0;transformed.x+=q*(1.1*sin(temps*1.7+w.x*.6+w.y*.4)+.5);transformed.z+=q*.8*cos(temps*1.4+w.y*.7);if(s0<.08)transformed=vec3(0.,-50.,0.);transformed+=vec3(w.x,y,w.y);float o=texture2D(ombre,u).r;vC=mix(vec3(.082,.125,.034),vec3(.165,.185,.062),fract(place.x*7.3)*.8)*teinte*(.35+.65*o);`).replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(vec3(sin(place.z)*.35,1.,cos(place.z)*.35));');
   s.fragmentShader='varying vec3 vC;\n'+s.fragmentShader.replace('#include <map_fragment>','diffuseColor.rgb=vC;').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};m.customProgramCacheKey=()=>'herbe'+size;
  blades=new T.Mesh(g,m);blades.frustumCulled=false;blades.receiveShadow=true;scene.add(blades)}
@@ -182,4 +184,4 @@ function shot(ray,max=900,skip,local){let best=null,far=max;const test=e=>{const
 const dr=new T.Ray(v3(),v3(0,-1,0));
 /** Height of the first floor under a point, objects included. */
 function under(x,y,z,max=3,skip){const g=floor(x,z,y);dr.origin.set(x,y,z);const h=shot(dr,max,skip,true);return h&&h.normal.y>.2?Math.max(g,y-h.distance):g}
-return{get blades(){return blades},A,PL,terrain,floor,under,touch,shot,choose,everything,single,octree,movers,cranes,grass,eye,temps,tex,base,material,set detail(d){D=d},sea,H}}
+return{get blades(){return blades},A,PL,terrain,floor,under,touch,shot,choose,everything,single,octree,movers,cranes,cranesMid:c=>c.mid,grass,eye,temps,tex,base,material,set detail(d){D=d},sea,H}}

@@ -210,7 +210,8 @@ for x, y, z, k in ((-12, -15, 0, 2.4), (-9.6, -15.2, 0, 2.4), (-11, -15, 1.36, 2
 # --- Tower crane, stairs inside the mast ---
 def crane(name, levels, m):
     A = Asset(name); r = 2.2; H = levels * 3
-    A.box((-3.4, -3.4, -1.5), (3.4, 3.4, .35), beton, 3, "snwet")
+    A.box((-3.4, -3.4, -1.5), (3.4, 3.4, .35), beton, 3, "snwet"); A.poly([(-1.9, -6.2, -1.1), (1.2, -6.2, -1.1), (1.2, -3.4, .35), (-1.9, -3.4, .35)], beton, 3); A.poly([(1.2, -6.2, -1.1), (1.2, -3.4, -1.1), (1.2, -3.4, .35)], beton, 3); A.poly([(-1.9, -3.4, -1.1), (-1.9, -6.2, -1.1), (-1.9, -3.4, .35)], beton, 3)
+    A.box((-2.35, -2.42, 2.5), (.1, -2.36, 3.15), jaune, 1, "snwetb", col=False)
     for x in (-r, r):
         for y in (-r, r): A.bar((x, y, .35), (x, y, H + 4.5), .13, m, col=False); A.hull((x - .13, y - .13, 0), (x + .13, y + .13, H + 4.5))
     for l in range(levels):
@@ -250,7 +251,65 @@ def crane(name, levels, m):
     for y in (J * .62, -C + .6): A.bar((0, 0, h + 5), (0, y, h + (1.4 if y > 0 else 0)), .035, cable)
     A.bar((0, 21, h), (0, 21, h - 13), .02, cable); A.box((-.25, 20.7, h - 13.8), (.25, 21.3, h - 13), jaune, 1)
     print("GRUE", name, "plateforme", H)
-crane("grue_haute", 10, jaune); crane("grue_basse", 7, rouge)
+crane("grue_haute", 10, jaune); crane("grue_basse", 7, rouge); crane("grue_geante", 15, rouge)
+# --- Factory: a hall with a saw-tooth roof, machines, a gallery all around, a furnace ---
+def tube(A, a, b, r, m, n=14, layers="near far", col=False, metres=2., caps=True, r2=None):
+    """A round pipe, tank or chimney between two points."""
+    a, b = Vector(a), Vector(b); u = (b - a).normalized(); s = u.cross(Vector((0, 0, 1)) if abs(u.z) < .9 else Vector((1, 0, 0))).normalized(); t = u.cross(s); r2 = r if r2 is None else r2; L = (b - a).length
+    c = lambda i, p, k: p + (s * math.cos(2 * math.pi * i / n) + t * math.sin(2 * math.pi * i / n)) * k
+    for i in range(n):
+        q = [c(i, a, r), c(i + 1, a, r), c(i + 1, b, r2), c(i, b, r2)]; w = 2 * math.pi * r / metres
+        A.poly(q, m, metres, layers, col, uv=[(w * i / n, 0), (w * (i + 1) / n, 0), (w * (i + 1) / n, L / metres), (w * i / n, L / metres)])
+    if caps: A.poly([c(i, b, r2) for i in range(n)], m, metres, layers, col); A.poly([c(i, a, r) for i in range(n)][::-1], m, metres, layers, False)
+A = hall("usine", 44, 26, 8.6, SKINS[2], 3., [("s", -12, 5, 4.6), ("s", 12, 5, 4.6), ("e", 0, 5, 4.6)], dict(s=8, n=8, e=4, w=4), 0, tole, [("n", -10), ("n", 12), ("w", 5)])
+for s, x0, x1 in ((-1, -21.6, 21.6), (1, -21.6, 21.6)):
+    y0, y1 = sorted((s * 9.6, s * 12.6)); A.box((x0, y0, 3.95), (x1, y1, 4.1), grille, 2, "snwetb")
+    [A.rail((a, s * 9.6, 4.1), (b, s * 9.6, 4.1), 1.05, jaune) for a, b in (((x0, -1.2), (1.2, 13.4), (14.95, x1)) if s < 0 else ((x0, -14.95), (-13.4, -1.2), (1.2, x1)))]
+    for i in range(9): A.box((-21.4 + i * 5.3, s * 9.8 - .1, 0), (-21.2 + i * 5.3, s * 9.8 + .1, 3.95), acier, 1, "snwe")
+A.box((-1.2, -9.6, 3.95), (1.2, 9.6, 4.1), grille, 2, "snwetb"); A.rail((-1.2, -9.6, 4.1), (-1.2, 9.6, 4.1), 1.05, jaune); A.rail((1.2, -9.6, 4.1), (1.2, 9.6, 4.1), 1.05, jaune)
+p, L, s, e = flight(A, 21.3, -8.8, 0, -6.4, 0, 22, 4.1, 1.5, grille); A.rail(p + s, p + s + L + e, 1.05, jaune); A.rail(p - s, p - s + L + e, 1.05, jaune)
+A.box((13.4, -9.6, 3.95), (14.95, -8.05, 4.1), grille, 2, "snwetb"); A.rail((13.4, -9.6, 4.1), (13.4, -8.05, 4.1), 1.05, jaune); A.rail((13.4, -8.05, 4.1), (14.95, -8.05, 4.1), 1.05, jaune)
+p, L, s, e = flight(A, -21.3, 8.8, 0, 6.4, 0, 22, 4.1, 1.5, grille); A.rail(p - s, p - s + L + e, 1.05, jaune) if 0 else None
+A.box((-14.95, 8.05, 3.95), (-13.4, 9.6, 4.1), grille, 2, "snwetb")
+# Machines: tanks, a press, a conveyor with crates.
+for x in (-17, -12.6, -8.2): tube(A, (x, 4.6, .5), (x, 4.6, 6.2), 1.45, blanc if x != -12.6 else rouille, 16, col=True); tube(A, (x, 4.6, 6.2), (x, 4.6, 6.9), 1.45, blanc, 16, r2=.35); tube(A, (x, 4.6, 6.8), (x, 12.6, 6.8), .16, acier, 8); [A.box((x + u - .1, 4.6 + v - .1, 0), (x + u + .1, 4.6 + v + .1, .6), acier, 1, "snwe") for u in (-1, 1) for v in (-1, 1)]
+for x, m in ((6, jaune), (11.5, vert), (17, jaune)):
+    A.box((x - 1.5, 3, 0), (x + 1.5, 6.2, 1.1), acier, 1.5); A.box((x - 1.5, 3, 1.1), (x - 1.0, 6.2, 3.3), m, 1.5); A.box((x + 1.0, 3, 1.1), (x + 1.5, 6.2, 3.3), m, 1.5); A.box((x - 1.6, 2.9, 3.3), (x + 1.6, 6.3, 4.4), m, 1.5); tube(A, (x, 4.6, 2.2), (x, 4.6, 3.3), .34, acier, 12); A.box((x - .7, 3.8, 1.9), (x + .7, 5.4, 2.2), acier, 1); tube(A, (x, 4.6, 4.4), (x, 4.6, 5.6), .5, rouille, 12); A.box((x + 1.55, 3.2, 1.2), (x + 1.8, 3.8, 1.9), noir, 1)
+A.box((-19, -4.5, .78), (9, -3.1, .92), noir, 1.5, "snwetb"); A.box((-19, -4.62, .7), (9, -4.5, 1.02), jaune, 1.5); A.box((-19, -3.1, .7), (9, -2.98, 1.02), jaune, 1.5)
+for i in range(11): A.box((-18.8 + i * 2.75, -4.5, 0), (-18.65 + i * 2.75, -4.35, .78), acier, 1, "snwe", "near"); A.box((-18.8 + i * 2.75, -3.25, 0), (-18.65 + i * 2.75, -3.1, .78), acier, 1, "snwe", "near")
+for x, k in ((-16.4, 1.5), (-11.5, 1.7), (-6.2, 1.4), (1.6, 1.6), (6.4, 1.5)): put_(A, "wooden_crate_01", x, -3.8, R.uniform(-15, 15), k, .92, 300)
+# Furnace at the west end, with its pipe through the roof.
+A.box((-21.5, -2.6, 0), (-19.8, 1.6, 3.6), rouille, 2); A.box((-19.8, -1.5, .7), (-19.68, .5, 2.2), noir, 1); tube(A, (-20.7, -.5, 3.6), (-20.7, -.5, 14), .5, rouille, 12)
+for x, y, a in ((3.5, 11.4, 180), (-4, 11.4, 180), (19, 8, -90)): put_(A, "steel_frame_shelves_01", x, y, a, .1)
+for x, y, k in ((19.6, 2.8, 2.3), (19.4, 5.4, 2.2), (-3.4, 2.6, 2.2), (3.8, -8.4, 2.4), (-4.4, -8.6, 2.2)): put_(A, "wooden_crate_01", x, y, R.uniform(-20, 20), k, 0, 300)
+for x in (-16, -5.5, 5.5, 16):
+    # Saw teeth: glass to the north, tin to the south.
+    z = 8.6 + 13 * .32 * .45; A.box((x - 2.6, -5.8, z), (x + 2.6, -5.7, z + 1.2), vitre, 2, "snwe", col=False); A.poly([(x - 2.8, -5.9, z + 1.3), (x + 2.8, -5.9, z + 1.3), (x + 2.8, -1.4, z + 1.35), (x - 2.8, -1.4, z + 1.35)], tole, 2.4, two=True)
+# --- Chimney, silos, pipes on their legs, conveyor to the outside ---
+A = Asset("cheminee"); A.box((-2.6, -2.6, -1.5), (2.6, 2.6, 1.2), beton, 3, "snwet"); tube(A, (0, 0, 1.2), (0, 0, 31), 1.9, SKINS[2], 18, col=True, metres=2., r2=1.2)
+for z in (24.5, 28): tube(A, (0, 0, z), (0, 0, z + 1.7), 1.42 - (z - 24.5) * .03, rouge, 18, caps=False); 
+for z in (10, 20): tube(A, (0, 0, z), (0, 0, z + .25), 1.75 - z * .022, acier, 18)
+for i in range(58): A.bar((-.25, -2.0 + i * .0115, 1.4 + i * .5), (.25, -2.0 + i * .0115, 1.4 + i * .5), .018, acier, "near")
+for x in (-.27, .27): A.bar((x, -2.02, 1.2), (x, -1.34, 30.4), .025, acier)
+A = Asset("silo"); A.box((-2.7, -2.7, -1.5), (2.7, 2.7, .25), beton, 3, "snwet"); tube(A, (0, 0, .25), (0, 0, 10.2), 2.3, tolegrise, 20, col=True, metres=3.); tube(A, (0, 0, 10.2), (0, 0, 11.6), 2.36, tole, 20, r2=.3, col=True)
+for z in (2.6, 5.2, 7.8): tube(A, (0, 0, z), (0, 0, z + .14), 2.36, acier, 20, caps=False)
+for i in range(20): A.bar((-.22, -2.42, .6 + i * .5), (.22, -2.42, .6 + i * .5), .018, acier, "near")
+for x in (-.24, .24): A.bar((x, -2.42, .3), (x, -2.42, 10.4), .024, acier)
+A = Asset("tuyaux")
+for k, (y, r, m) in enumerate(((-.7, .22, rouille), (0, .3, blanc), (.75, .18, jaune))): tube(A, (-6, y, 4.2 + r), (6, y, 4.2 + r), r, m, 10); [tube(A, (x, y, 4.2), (x, y, 4.2 + 2 * r + .03), r + .05, acier, 10) if 0 else None for x in ()]
+for x in (-4.5, 0, 4.5): A.box((x - .1, -1.1, -1), (x + .1, -.9, 4.2), acier, 1, "snwe"); A.box((x - .1, .95, -1), (x + .1, 1.15, 4.2), acier, 1, "snwe"); A.box((x - .12, -1.2, 4.05), (x + .12, 1.25, 4.2), acier, 1); A.bar((x, -1, .4), (x, 1.05, 3.9), .035, acier)
+# --- Fishing boat, bow toward -y ---
+A = Asset("chalutier"); st2 = [(-7.6, .06), (-6.4, .5), (-4.4, .84), (-1.5, 1), (4, 1), (6.6, .88)]; B2, dk2 = 4.4, 1.15
+def hp(i, j, s):
+    y, w = st2[i]; z, k = ((-.9, .45), (.15, .82), (dk2, 1.), (dk2 + .75, 1.04))[j]; z += (1.1 if i == 0 else .75 if i == 1 else .32 if i == 2 else 0) * (j > 1); return (s * w * B2 / 2 * k, y + (.8 if i == 0 and j == 0 else .4 if i == 0 and j == 1 else 0), z)
+for i in range(5):
+    for j in range(3):
+        for s in (-1, 1):
+            q = [hp(i, j, s), hp(i + 1, j, s), hp(i + 1, j + 1, s), hp(i, j + 1, s)]; A.poly(q[::-1] if s < 0 else q, (rouge, vert, blanc)[j], 2, two=j == 2)
+    A.poly([hp(i, 2, -1), hp(i, 2, 1), hp(i + 1, 2, 1), hp(i + 1, 2, -1)], bois, 2)
+for a in ((0, 1), (1, 2)): A.poly([hp(5, a[0], 1), hp(5, a[0], -1), hp(5, a[1], -1), hp(5, a[1], 1)], vert if a[0] else rouge, 2)
+A.box((-1.3, .6, dk2), (1.3, 3.4, dk2 + 1.1), blanc, 2, "snwe"); A.box((-1.3, .6, dk2 + 1.1), (1.3, 3.4, dk2 + 1.8), vitre, 2, "snwe"); A.box((-1.5, .3, dk2 + 1.8), (1.5, 3.7, dk2 + 1.95), rouge, 2)
+A.bar((0, -1.8, dk2), (0, -1.8, dk2 + 5.6), .08, jaune); A.bar((0, -1.8, dk2 + 5.2), (0, 3.2, dk2 + 3.4), .05, jaune); A.bar((0, -1.8, dk2 + 5.5), (0, -7.2, dk2 + 1.6), .02, cable); A.bar((0, 2.6, dk2 + 1.95), (0, 2.6, dk2 + 3.6), .05, blanc); A.box((-1.2, 4.4, dk2), (1.2, 5.6, dk2 + .55), bois2, 1.5); put_(A, "Barrel_01", 1.2, -2.8, 0, .8, dk2) if "Barrel_01" in kits else 0
 # --- Guard tower ---
 A = Asset("mirador"); h = 5.4
 for x in (-1.5, 1.5):

@@ -32,7 +32,7 @@ for n in ("batiments", "objets"):
     json.dump(dict(assets=j["assets"], mats=mats), open(f"{C}/{n}.json", "w"), separators=(",", ":")); files[n + ".json"] = f"{C}/{n}.json"; files[n + ".bin"] = f"{O}/{n}.bin"
 for n, t, s in (("sol_herbe", "forrest_ground_01_d", 1024), ("sol_herbe2", "leafy_grass_d", 1024), ("sol_terre", "brown_mud_leaves_01_d", 1024), ("sol_sable", "coast_sand_02_d", 1024), ("sol_roche", "rock_face_03_d", 1024), ("sol_relief", "brown_mud_leaves_01_n", 512)): pic(f"{TEX}/{t}.jpg", n + ".webp", s, 80, dict(sol_herbe=green((82, 98, 46), .4), sol_herbe2=green((74, 92, 40), .35)).get(n))
 pic(O + "/Textures/Route.jpg", "route.webp", 1024, 82); pic(O + "/Textures/Route_relief.jpg", "route_relief.webp", 512, 82)
-H = np.load(D + "/hauteur.npy"); np.round((np.clip(H, -9, 13) + 9) / 22 * 65535).astype("<u2").tofile(C + "/hauteur.bin"); files["hauteur.bin"] = C + "/hauteur.bin"
+H = np.load(D + "/hauteur.npy"); np.round((np.clip(H, -9, 21) + 9) / 30 * 65535).astype("<u2").tofile(C + "/hauteur.bin"); files["hauteur.bin"] = C + "/hauteur.bin"
 files.update({"sol.webp": D + "/sol.webp", "ombre.webp": O + "/ombre.webp", "carte.webp": O + "/carte.webp", "placements.json": O + "/placements.json", "butin.json": O + "/butin.json", "ciel.webp": SKY, "bras.glb": E + "/modeles/bras.glb"})
 files.update({f"menu_{n}.webp": f"{D}/../menu/{n}.webp" for n in ("depot", "m4", "akm", "ksr", "pistolet")})
 files.update({f"lum_{n}.webp": f"{O}/lum_{n}.webp" for n in ("cabane", "maison", "baraque", "etage", "caserne")})

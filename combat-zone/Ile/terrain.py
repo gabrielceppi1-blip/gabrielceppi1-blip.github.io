@@ -1,14 +1,14 @@
 """Heights, roads and ground kinds of the island, from the drawing (Plan/plan.json).
-python terrain.py <plan.json> <out folder>. Metres; x east, y north, z up; the water is at 0."""
+python terrain.py <plan2.json> <out folder>. Metres; x east, y north, z up; the water is at 0."""
 import json, math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as blur, map_coordinates
 P, OUT = json.load(open(sys.argv[1])), sys.argv[2]
-K, HALF = .27, 256
+HALF = P["half"]
 N = 2 * HALF + 1
 rnd = np.random.default_rng(7)
-w = lambda p: ((p[0] - 750) * K, (750 - p[1]) * K)
+w = lambda p: (float(p[0]), float(p[1]))
 
 def smooth(p, closed=False, step=1.):
     q, n = [], len(p)
@@ -45,22 +45,20 @@ def cloud(cells):
 S = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 coast = smooth([w(p) for p in P["cote"]], True)
 land = sdf(mask(lambda d, T: d.polygon(T(coast), fill=255)))
-rivers = [(smooth([w(p) for p in r["p"]], step=.5), r["l"] * K) for r in P["riviere"]]
+rivers = [(smooth([w(p) for p in r["p"]], step=.5), r["l"]) for r in P["riviere"]]
 lake = smooth([w(p) for p in P["lac"]], True)
 wm = mask(lambda d, T: d.polygon(T(lake), fill=255))
 for p, l in rivers:
     wm |= mask(line(p, l))
 river = sdf(wm)
 roads = [[w(p) for p in r] for r in P["route"]]
-roads[3][-1] = (252, roads[3][-1][1] + 4)
 roads = [smooth(r, step=2.) for r in roads]
 paths = [smooth([w(p) for p in r], step=.5) for r in P["chemin"]]
 Y, X = np.mgrid[HALF:-HALF - 1:-1, -HALF:HALF + 1].astype(float)
 # Hills away from the coast, and a few chosen ones that give a view.
 H = 3.0 + (cloud(6) - .5) * 9 * S(land, 8, 45)
-for px, py, h, r in ((1180, 430, 11, 150), (330, 1010, 9, 130), (1200, 1010, 9, 140), (330, 270, 8, 110), (1000, 390, 5, 90), (560, 1290, 4, 90), (960, 1080, 5, 90)):
-    cx, cy = w((px, py))
-    H += h * np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / (2 * (r * K * .55) ** 2)) * S(land, 6, 30)
+for cx, cy, h, r in P["collines"]:
+    H += h * np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / (2 * (r * .6) ** 2)) * S(land, 6, 30)
 H = np.maximum(H, 2.2)
 H = blur(H, 2)
 ij = lambda p: (HALF - p[:, 1], p[:, 0] + HALF)
@@ -76,13 +74,9 @@ def spread(p, z):
     d, i = edt(m, return_indices=True)
     return d, v[i[0], i[1]]
 # Buildings stand on flat ground.
-pads = []
-for x0, y0, x1, y1 in P["batiments"]:
-    a, b = w((x0, y0)), w((x1, y1))
-    cx, cy, sx, sy = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, abs(b[0] - a[0]) / 2, abs(a[1] - b[1]) / 2
-    pads.append([cx, cy, sx, sy])
-extra = [(1170, 590, 9), (985, 1225, 9), (400, 250, 9), (765, 560, 7), (652, 728, 7), (1090, 1345, 16)]
-allpads = [(cx, cy, max(sx, 4) + 2, max(sy, 4) + 2) for cx, cy, sx, sy in pads] + [(*w((x, y)), r, r) for x, y, r in extra]
+SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26))
+pads = [[x, y, SIZE[k][0] / 2, SIZE[k][1] / 2] for k, x, y, a in P["batiments"]]
+allpads = [(cx, cy, max(sx, 4) + 2, max(sy, 4) + 2) for cx, cy, sx, sy in pads] + [(x, y, r, r) for x, y, r in P["plats"]]
 def profiles():
     out = []
     for r in roads:
@@ -93,7 +87,8 @@ def profiles():
 for turn in range(3):
     Z = profiles()
     ends = {}
-    # Roads agree where they meet.
+    # Roads agree where they meet; the ring closes.
+    k = np.linspace(0, 1, 41); m = (Z[0][0] + Z[0][-1]) / 2; Z[0][:41] = m * (1 - k) + Z[0][:41] * k; Z[0][-41:] = Z[0][-41:] * (1 - k) + m * k
     for i, r in enumerate(roads):
         d, v = np.full(len(r), 1e9), np.zeros(len(r))
         for j, q in enumerate(roads):
@@ -139,12 +134,12 @@ sand = np.maximum(S(land + (n - .5) * 5, 15, 9), S(river + (n - .5) * 1.5, -2.4,
 rock = S(slope + (n - .5) * .3, .62, .9) * S(land, -1, 6)
 splat = (np.clip(np.dstack([dirt, sand, rock]), 0, 1) * 255).astype(np.uint8)
 os.makedirs(OUT, exist_ok=True)
-Image.fromarray(splat).resize((1026, 1026), Image.BICUBIC).save(OUT + "/sol.webp", quality=92)
+Image.fromarray(splat).resize((2 * N, 2 * N), Image.BICUBIC).save(OUT + "/sol.webp", quality=92)
 np.save(OUT + "/hauteur.npy", H.astype(np.float32))
 np.savez(OUT + "/champs.npz", H=H, land=land, river=river, road=dr, roadz=dv, path=dp, pad=pad, slope=slope)
-json.dump(dict(k=K, half=HALF, roads=[[[round(float(a), 3), round(float(b), 3), round(float(c), 3)] for (a, b), c in zip(r, z)] for r, z in zip(roads, Z)], bridge=bridge, pads=pads, coast=coast[::3].round(2).tolist()), open(OUT + "/terrain.json", "w"))
+json.dump(dict(half=HALF, roads=[[[round(float(a), 3), round(float(b), 3), round(float(c), 3)] for (a, b), c in zip(r, z)] for r, z in zip(roads, Z)], bridge=bridge, pads=pads, coast=coast[::3].round(2).tolist()), open(OUT + "/terrain.json", "w"))
 print("H", H.min().round(2), H.max().round(2), "ponts", [sum(b) * 2 for b in bridge], "pente route max", max(float(np.abs(np.diff(z)).max() / 2) for z in Z))
 L = np.clip(.6 + (-gx * .7 + gy * .5) * .9, .2, 1.4)[..., None]
 c = np.where(H[..., None] < 0, [60, 100, 125], np.array([95, 105, 62]) * (1 - dirt[..., None]) + np.array([140, 112, 78]) * dirt[..., None]); c = c * (1 - sand[..., None] * (H[..., None] > 0)) + np.array([196, 178, 138]) * sand[..., None] * (H[..., None] > 0); c = c * (1 - rock[..., None]) + 120 * rock[..., None]
 c = np.where((dr < 3.3)[..., None], 70, c)
-Image.fromarray(np.clip(c * L, 0, 255).astype(np.uint8)).resize((1026, 1026)).save(OUT + "/apercu.jpg")
+Image.fromarray(np.clip(c * L, 0, 255).astype(np.uint8)).resize((2 * N, 2 * N)).save(OUT + "/apercu.jpg")
