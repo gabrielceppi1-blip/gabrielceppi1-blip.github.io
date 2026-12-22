@@ -32,6 +32,8 @@ function brain(a,dt,near){a.cry-=dt;if(a.cry<0){a.cry=R(4,11);if(near)c.growl(a,
   const k=Math.min(1,dt*7);a.vx+=(wx*v-a.vx)*k;a.vz+=(wz*v-a.vz)*k;a.x+=a.vx*dt;a.z+=a.vz*dt;a.v=Math.hypot(a.vx,a.vz);if(a.v>.3)a.look=Math.atan2(-a.vx,-a.vz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*6);AI.place(a,dt,near);
   const clip=v>3.8?'z_sprint':v>1.7?'z_court':a.limp?'z_boite':'z_marche';PP.play(a,clip,clamp(Math.max(a.v,.5)/(RUN[clip]*s),.6,1.7));
   // Lost somewhere: comes back from another side, never in sight.
+  // Walks up and down behind a wall without ever coming closer: the wave must not wait for it.
+  if(d<12||Math.hypot(AI.player.vx??0,AI.player.vz??0)>2||d<(a.best??1e9)-2){a.best=Math.min(d,d<12?12:1e9);a.slow=0}else if((a.slow=(a.slow??0)+dt)>13){const p=place();if(p&&(a.slow>30||hidden(a))){a.x=p.x;a.z=p.z;a.y=p.y;a.sol=undefined;a.vx=a.vz=0;a.path=null;a.best=1e9;a.slow=0}}
   a.far=d>150?(a.far??0)+dt:0;a.sx??=a.x;a.sz??=a.z;a.lost=(a.lost??0)+dt;if(a.lost>7){if(Math.hypot(a.x-a.sx,a.z-a.sz)<1&&d>12||a.far>6){const p=place();if(p&&hidden(a)){a.x=p.x;a.z=p.z;a.y=p.y;a.path=null}}a.lost=0;a.sx=a.x;a.sz=a.z}}
 const dir=v3(),eye=v3();
 const hidden=p=>{const cam=c.camera;cam.getWorldDirection(dir);eye.set(p.x-cam.position.x,0,p.z-cam.position.z).normalize();return dir.x*eye.x+dir.z*eye.z<.35*Math.hypot(dir.x,dir.z)||!AI.sight({x:cam.position.x,y:cam.position.y,z:cam.position.z,eye:0},{x:p.x,y:p.y,z:p.z,eye:1.6})};

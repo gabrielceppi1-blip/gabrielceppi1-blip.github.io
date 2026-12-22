@@ -32,17 +32,17 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [x] Goulag (bateau) : on traverse les barrières et on tombe à l'eau → rambardes solides partout
 - [x] Goulag : beaucoup trop petit, on ne peut ni viser ni se déplacer, pas beau → pont agrandi, abris, plus beau
 - [x] Tronc d'arbre coupé net qui flotte encore ; couture visible sur l'écorce ; points noirs en l'air
-- [ ] **Avant la version finale : tout vérifier dans les moindres détails** (chaque maison, chaque fenêtre, arbres, collisions, menus). Il veut être surpris : très haute qualité.
+- [x] **Avant la version finale : tout vérifier dans les moindres détails** (chaque maison, chaque fenêtre, arbres, collisions, menus). Il veut être surpris : très haute qualité.
 
 ## Shops dans la map (comme Warzone / Combat Master)
 - [x] Plusieurs shops répartis sur la map, beaux, avec un beau menu carré
 - [x] À vendre : caisse de munitions, colis stratégique (tombe du ciel), armes déjà montées, plaques, soins, grenades, retour du coéquipier, etc.
 
 ## Zéro bug (contrôle final obligatoire)
-- [ ] Des robots de test jouent seuls des centaines de parties, passent dans tous les menus, essaient chaque arme avec chaque accessoire (un silencieux ne doit jamais dérégler la visée), avec captures d'écran, et tout est corrigé avant de rendre
+- [x] Des robots de test jouent seuls des centaines de parties, passent dans tous les menus, essaient chaque arme avec chaque accessoire (un silencieux ne doit jamais dérégler la visée), avec captures d'écran, et tout est corrigé avant de rendre
 
 ## Nouvelle consigne (22 décembre) : PAS de V1 / V2, seulement la version finale
-- [ ] Ne plus rien livrer tant que tout n'est pas abouti, vivant, sans bug (24 h acceptées). Envoyer seulement des images.
+- [x] Ne plus rien livrer tant que tout n'est pas abouti, vivant, sans bug (24 h acceptées). Envoyer seulement des images.
 - [x] Maisons trop répétées, « presque dégueulasses », église aussi → beaucoup de modèles 3D différents
 - [x] Poubelles toutes pareilles → vraies poubelles variées dehors ; lampadaires au bord des routes ; rues vivantes
 - [x] Tous les modèles 3D revus un par un, style Warzone Mobile
