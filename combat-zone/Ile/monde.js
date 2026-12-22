@@ -13,7 +13,7 @@ export const SUN=v3(-.696,.616,.37).normalize(),FOG=new T.Color(.50,.565,.64);
 export async function world(gl,scene,phone,step){
 const temps={value:0},sizes=phone?.5:1;
 // ---------- Heights ----------
-const Hq=new Uint16Array(bytes('hauteur.bin').buffer),N=897,H=new Float32Array(N*N);for(let i=0;i<H.length;i++)H[i]=Hq[i]/65535*30-9;
+const Hq=new Uint16Array(bytes('hauteur.bin').buffer),N=897,H=new Float32Array(N*N);for(let i=0;i<H.length;i++)H[i]=Hq[i]/65535*54-9;
 /** Height of the ground at x, z (south is +z). */
 const terrain=(x,z)=>{const c=Math.min(Math.max(x+448,0),895.99),r=Math.min(Math.max(z+448,0),895.99),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(H[k]*(1-b)+H[k+1]*b)*(1-a)+(H[k+N]*(1-b)+H[k+N+1]*b)*a};
 const half=new Uint16Array(N*N);for(let i=0;i<half.length;i++)half[i]=T.DataUtils.toHalfFloat(H[i]);
@@ -63,12 +63,13 @@ water.onBeforeCompile=s=>{Object.assign(s.uniforms,{sol:{value:hauteur},on:{valu
 const sea=new T.Mesh(new T.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),water);sea.receiveShadow=!phone;sea.renderOrder=2;scene.add(sea);
 // ---------- Materials ----------
 await step('Murs et matières…',22);
-const files=['batiments','objets','lieux'].map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer})),PL=json('placements.json');
-const base={},M={},HALLS={hangar:[[-15.7,-1,-17.2],[15.7,8.6,17.2],.42],entrepot:[[-10.4,-1,-7.4],[10.4,5.7,7.4],.34],conteneur_ouvert:[[-3.0,-1,-1.19],[3.0,2.53,1.19],.3],usine:[[-21.8,-1,-12.8],[21.8,8.7,12.8],.40],prefa:[[-2.96,.1,-1.26],[2.96,2.7,1.26],.42],prefa_double:[[-2.96,.1,-2.06],[2.96,5.4,.46],.42],eglise:[[-4.1,-1,-10.1],[4.1,9.8,6.1],.5],station:[[-7.8,-1,-8.8],[5.8,3.6,-2.85],.62],centre:[[-19.7,-1,-12.7],[19.7,5.25,12.7],.62],depot:[[-12.85,-1,-8.35],[12.85,7.7,8.35],.46],garage:[[-7.3,-1,-4.8],[7.3,4.45,4.8],.5],commerce:[[-7.8,-1,-4.8],[7.8,3.85,4.8],.58],controle:[[-2.8,-1,-2.8],[2.8,13.2,2.8],.42],vieille_station:[[-3,-9,-3],[-2.9,-8,-2.9],1],mirador:[[-1.9,5.4,-1.9],[1.9,8,1.9],.7]};
+const files=['batiments','objets','lieux','rues0','rues1','rues2','rues3','train','armes'].map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer})),PL=json('placements.json');
+const base={},M={},HALLS={hangar:[[-15.7,-1,-17.2],[15.7,8.6,17.2],.42],entrepot:[[-10.4,-1,-7.4],[10.4,5.7,7.4],.34],conteneur_ouvert:[[-3.0,-1,-1.19],[3.0,2.53,1.19],.3],usine:[[-21.8,-1,-12.8],[21.8,8.7,12.8],.40],prefa:[[-2.96,.1,-1.26],[2.96,2.7,1.26],.42],prefa_double:[[-2.96,.1,-2.06],[2.96,5.4,.46],.42],eglise:[[-4.1,-1,-10.1],[4.1,9.8,6.1],.5],station:[[-7.8,-1,-8.8],[5.8,3.6,-2.85],.62],centre:[[-19.7,-1,-12.7],[19.7,5.25,12.7],.62],depot:[[-12.85,-1,-8.35],[12.85,7.7,8.35],.46],garage:[[-7.3,-1,-4.8],[7.3,4.45,4.8],.5],commerce:[[-7.8,-1,-4.8],[7.8,3.85,4.8],.58],controle:[[-2.8,-1,-2.8],[2.8,13.2,2.8],.42],vieille_station:[[-3,-9,-3],[-2.9,-8,-2.9],1],tunnel:[[-3.4,-1,-18.4],[3.4,6.4,.2],.10],mirador:[[-1.9,5.4,-1.9],[1.9,8,1.9],.7]};
 const LUM={};for(const n of['cabane','maison','baraque','etage','caserne','immeuble','residence'])LUM[n]=tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});
+const RUES=new Set(files.slice(3).flatMap(f=>Object.keys(f.D.mats)));
 let done=0;const all=Object.assign({},...files.map(f=>f.D.mats)),names=Object.keys(all);
 await Promise.all(names.map(async n=>{const d=all[n],m=new T.MeshStandardMaterial({roughness:d.rugosite??.9,metalness:d.metal??0});m.name=n;
-  const weapon=/^Arme|service_pistol/.test(n),glass=d.verre&&!/fence|shrub/.test(n);
+  const weapon=/^(Arme|Gants)/.test(n),glass=d.verre&&!/fence|shrub/.test(n);
   if(/^Vitrage/.test(n))Object.assign(m,{color:new T.Color(.10,.14,.15),roughness:.04,transparent:true,opacity:.34,depthWrite:false,envMapIntensity:2.2});else if(glass)Object.assign(m,{color:new T.Color(.016,.02,.023),roughness:.07,envMapIntensity:1.25});else if(/aircon.*02$/.test(n))m.color.setRGB(.03,.03,.03);
   else{if(d.couleur)m.map=await tex(d.couleur,true,{full:weapon});if(d.teinte)m.color.setRGB(...d.teinte)}
   if(d.relief&&!glass&&(!phone||weapon))m.normalMap=await tex(d.relief,0,{full:weapon});
@@ -77,6 +78,7 @@ await Promise.all(names.map(async n=>{const d=all[n],m=new T.MeshStandardMateria
   if(/shrub|chainlink/.test(n))m.side=T.DoubleSide;if(/fence_wire/.test(n)){m.transparent=true;m.depthWrite=false;m.alphaTest=.06;m.metalness=.2}
   if(/^Feuilles|^Loin/.test(n)){m.side=T.DoubleSide;m.alphaTest=/^Loin/.test(n)?.35:.38;m.color.setRGB(...(/sapin/.test(n)?[1.45,1.65,1.25]:/arbre_b/.test(n)?[1.15,1.36,.86]:[1.35,1.5,1.0]));if(/^Loin/.test(n))m.color.multiply(new T.Color(.74,.8,.62));m.roughness=.85;m.envMapIntensity=.6}
   if(/shrub/.test(n))m.normalMap=null;const c0={'Enduit ocre':[.52,.62,.78],Tuiles:[.62,.56,.54],'Conteneur tole':[.50,.42,.36],'Peinture rouge':[.40,.055,.04],'Peinture jaune':[.85,.45,.035],Dalle:[.62,.62,.60]}[n];if(c0)m.color.setRGB(...c0);if(n==='Arme KSR')m.color.setRGB(.36,.40,.33);if(n==='Peinture blanche'){m.map=null;m.color.setRGB(.60,.60,.57)}if(/shrub/.test(n))m.color.setRGB(1.25,1.25,1.05);if(/^rock/.test(n))m.color.setRGB(1.15,1.12,1.05);
+  if(/^train_couvert (DESK|KARKAS|krisha)/.test(n))m.color.setRGB(.52,.34,.27);if(RUES.has(n)){m.side=T.DoubleSide;if(/^Ajour/.test(n))m.alphaTest=.4}
   base[n]=m;if(++done%10===0)await step('Murs et matières…',22+38*done/names.length)}));
 /** The same house in other clothes: walls, shutters and roof change with the number drawn for each house. */
 const SKIN=(w,v,t)=>({'Crepi creme':w,Volets:v,Tuiles:t}),VILLE=[{},SKIN('Pierre de mur','Volets bruns','Ardoises'),SKIN('Brique rouge','Volets blancs','Vieilles tuiles'),SKIN('Crepi ocre','Volets verts','Tuiles'),SKIN('Crepi clair','Volets gris','Ardoises'),SKIN('Crepi rose','Volets bruns','Vieilles tuiles'),SKIN('Crepi bleu','Volets blancs','Ardoises'),SKIN('Brique brune','Volets verts','Ardoises')];
@@ -108,7 +110,7 @@ const A={};for(const f of files)for(const n in f.D.assets)A[n]={...f.D.assets[n]
 /** A single object that moves: vehicle, weapon. */
 function single(n,layer='near',kind='air'){const o=new T.Group;for(const p of A[n].parts[layer]??A[n].parts.near)o.add(new T.Mesh(geometry(p,A[n].bin),material(p.m,kind,n)));return o}
 function octree(a){const c=a.col;if(!c.n)return null;const f=new Float32Array(a.bin,c.p,c.n*9),o=new Octree,p=i=>v3(f[i],f[i+2],-f[i+1]);let r=0;const lo=v3(1e9,1e9,1e9),hi=v3(-1e9,-1e9,-1e9);for(let i=0;i<c.n*9;i+=9){const t=new T.Triangle(p(i),p(i+3),p(i+6));if(t.getArea()>1e-6)o.addTriangle(t);for(const q of[t.a,t.b,t.c]){r=Math.max(r,Math.hypot(q.x,q.z));lo.min(q);hi.max(q)}}o.build();return{o,r,lo:lo.y,hi:hi.y,box:new T.Box3(lo,hi)}}
-const HOUSE=/^(navire|centre|depot|garage|commerce|controle|cabanon|epicerie|guet|chateau|antenne|manufacture|halle|minoterie|vieille|immeuble|residence|prefa|chantier|station|eglise|usine|cheminee|silo|chalutier|cabane|maison|etage|baraque|caserne|entrepot|hangar|cargo|grue|mirador|quai|heliport)/,TREE=/^(sapin|arbre)/,CELL=16,grid=new Map,solids=[],kinds=[],m4=new T.Matrix4,q4=new T.Quaternion,UP=v3(0,1,0);
+const HOUSE=/^(pont_rail|tunnel|chalet|isba|manoir|villa|ferme_|longere|mairie|grange|auvent|bricole|chapelle|phare|eolienne|serre|bunker|kiosque|navire|centre|depot|garage|commerce|controle|cabanon|epicerie|guet|chateau|antenne|manufacture|halle|minoterie|vieille|immeuble|residence|prefa|chantier|station|eglise|usine|cheminee|silo|chalutier|cabane|maison|etage|baraque|caserne|entrepot|hangar|cargo|grue|mirador|quai|heliport)/,TREE=/^(sapin|arbre)/,CELL=16,grid=new Map,solids=[],kinds=[],m4=new T.Matrix4,q4=new T.Quaternion,UP=v3(0,1,0);
 const groups=[];for(const n in PL.inst){if(!A[n]){console.warn('absent',n);continue}const V=VARIED[n];if(!V){groups.push([n,PL.inst[n],null]);continue}V.forEach((v,i)=>{const L=PL.inst[n].filter((_,j)=>(j*5+(j/V.length|0))%V.length===i);if(L.length)groups.push([n,L,v])})}
 const shapes={},shape=(p,a,b)=>shapes[a.name+p.p]??=geometry(p,a.bin,b),cols={};
 for(const[n,L,skin]of groups){const a=A[n],col=cols[n]??=octree(a),k={n,count:L.length,mats:new Float32Array(L.length*16),tint:new Float32Array(L.length*3),x:new Float32Array(L.length),y:new Float32Array(L.length),z:new Float32Array(L.length),s:new Float32Array(L.length),layers:[]};

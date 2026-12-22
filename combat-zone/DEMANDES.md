@@ -48,3 +48,37 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] Tous les modèles 3D revus un par un, style Warzone Mobile
 - [ ] Personnages avec squelette, animations faites avec Blender
 - [ ] Zombies : vagues qui grossissent (10, 15, 20…), types de zombies différents, comme les Opérations Spéciales / Survie de MW3
+
+## Train (demande du 22 décembre)
+- [ ] Vraie voie ferrée d'ouest en est, avec un pont au-dessus de l'eau
+- [ ] Train avec plateformes derrière, qui roule sans jamais s'arrêter, assez lent pour le rattraper et monter dessus
+- [ ] Il disparaît dans un tunnel au bout et réapparaît au début 1 ou 2 minutes après
+- [ ] Butin sur les plateformes
+
+## Hélicos et véhicules (22 décembre)
+- [ ] 4 hélicos, un par côté de la map, chacun sur une base avec un grand H, H visible sur la carte et la mini-map
+- [ ] Voitures et hélicos ont des points de vie : barre, fumée, explosion
+
+## Équilibre de la map (22 décembre)
+- [ ] Pas trop de maisons, pas de surcharge : vraies villes, campagne ouverte, hameaux de 2-3 chalets au bord de la map
+- [ ] Carte blanche : ajouter mes propres idées pour que le jeu soit addictif, réaliste, dans l'esprit Combat Master
+
+## Menus (rappel du 22 décembre) : « quelque chose de carré »
+- [ ] Regarder les vrais menus de Warzone et de Combat Master avant de les faire
+- [ ] Armurerie ultra détaillée : réglage fin de chaque arme, chaque accessoire montre ce qu'il gagne et ce qu'il perd
+- [ ] Paramètres complets : touches (une par une, principale + secondaire), souris, manette, son, interface
+- [ ] Graphismes : qualité par élément, mise à l'échelle (façon DLSS/FSR), netteté, limite d'images, luminosité
+- [ ] FOV réglable (général, en visée, arme)
+
+## Compte joueur (rappel du 22 décembre) : « faut pas que les mecs ils perdent leur compte »
+- [ ] Identifiant unique créé une fois pour toutes, écran de création de compte (pseudo + ID)
+- [ ] Sauvegarde immédiate à chaque changement (arme, accessoire, camouflage, achat, réglage) et à chaque fin de partie (niveau, pièces)
+- [ ] Jamais de perte : double copie avec contrôle, copie de secours reprise toute seule, fichier / code de récupération
+- [ ] Format de sauvegarde versionné, prêt à être envoyé à un serveur
+- [ ] Plus tard, avec le serveur (comptes développeur à son nom) : connexion Google / Google Play, Steam, Apple, Microsoft, Discord. Ne jamais faire semblant : bouton « bientôt » tant que ce n'est pas branché
+- Téléphone : tout à la fin, ne plus en parler.
+
+## Ajouts du 22 décembre (soir)
+- [ ] Au bout de la map, le tunnel du train entre dans une VRAIE grande colline (haute, boisée, rochers), pas une mini butte.
+- [ ] Armes vraiment réalistes (modèles, matières, prise en main, mouvements).
+- [ ] La voie de train ne doit PAS être droite : vrais virages, zigzags entre les collines et les villages. Rien de linéaire ni de cubique sur la map.

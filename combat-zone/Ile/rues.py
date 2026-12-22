@@ -47,11 +47,34 @@ PART = int(sys.argv[5]); SEUL = sys.argv[6].split(",") if len(sys.argv) > 6 else
 AJOUR = ("House_1_Alpha", "Details_Trans", "Chain", "coffee-props", "grinding", "hromada", "smallfences", "Material_24", "serre")
 R_ = [("encre", .06, .18, .23, .34, 0, 0), ("encre", .565, .18, .735, .34, 0, 0), ("encre", .33, .315, .47, .36, 0, 0)]
 EFFACE.update({"bac_compost compost": R_, "bac_plein garbage": R_, "bac_recyclage recycle": R_, "grange_atelier roof": [("uni", .30, .672, .546, .762, 0, 0)], "grange_atelier barn": [("copie", .01, .695, .13, .75, 0, .06)], "auto_brulee Material_98": [("sombre", .745, 0, .83, .2, 0, 0), ("sombre", .76, .42, .87, .56, 0, 0), ("sombre", .44, .5, .56, .7, 0, 0)]})
+PIED = {"mat_route": T((0, 1.55, 0)), "reverbere": T((-.24, 0, 0)), "chapelle": T((0, 0, -.5)), "chapelle_lierre": T((0, 0, -.3)), "eglise_ruine": T((0, 0, -.7)), "phare": T((0, 0, -.5))}   # the pole at the origin, scanned ground sunk
 FILES = list(dict.fromkeys(v[0] for v in TOUT.values()))
 for n, v in TOUT.items():
     if FILES.index(v[0]) % 4 != PART or SEUL and n not in SEUL: continue
     f, long, rot, near, far, keep, col, size, high = list(v) + [None, None, 0, 6000, 700, None, "coque", 1024, False][len(v):]
-    try: A = M(n, f, long, rot, near, far, keep, col, size, high, ajour=lambda m: any(m.name.startswith(q) for q in AJOUR) or n == "serre")
+    try: A = M(n, f, long, rot, near, far, keep, col, size, high, at_=PIED.get(n), ajour=lambda m: any(m.name.startswith(q) for q in AJOUR) or n == "serre")
     except Exception as e: print("ECHEC", n, repr(e)); raise
     if col == "poteau": A.hull((-.12, -.12, -.2), (.12, .12, A.size[2]))
+def socle(A, m, cell=.25, deep=2.4):
+    """Stone walls under a ready-made house: from the underside of its walls down into the slope."""
+    from scipy.ndimage import binary_fill_holes as fill, binary_closing as close, binary_opening as open_, grey_opening
+    P = np.concatenate([x[0] for (l, _), v in A.g.items() if l == "near" for x in v]).reshape(-1, 3, 3); P = P[P[:, :, 2].min(1) < .9]; pts = []
+    size = np.linalg.norm(P - np.roll(P, 1, 1), axis=2).max(1); n = np.clip(np.ceil(size / .12), 1, 160).astype(int)
+    for q in np.unique(n):
+        T_ = P[n == q]; a, b = np.meshgrid(np.arange(q + 1) / q, np.arange(q + 1) / q); k = a + b <= 1.0001; a, b = a[k][None, :, None], b[k][None, :, None]
+        for c in range(0, len(T_), 400): t = T_[c:c + 400]; r = (t[:, None, 0] * (1 - a - b) + t[:, None, 1] * a + t[:, None, 2] * b).reshape(-1, 3); pts.append(r[r[:, 2] < .9])
+    p = np.concatenate(pts); lo = p[:, :2].min(0) - 3 * cell; W, L = (np.ceil((p[:, :2].max(0) - lo) / cell).astype(int) + 3); i = ((p[:, :2] - lo) / cell).astype(int); h = np.full((W, L), 9.); np.minimum.at(h, (i[:, 0], i[:, 1]), p[:, 2])
+    g = h < 9; full = fill(close(np.pad(g, 6), iterations=4))[6:-6, 6:-6]; solid = open_(full, iterations=2) & full; base = float(np.median(h[g & solid])) if (g & solid).any() else 0; h = np.where(g, h, base); h = np.round(np.clip(h, 0, .85) / .1) * .1; free = solid.copy(); n = 0
+    for x in range(W):
+        for y in range(L):
+            if not free[x, y]: continue
+            z = h[x, y]; b = 1
+            while y + b < L and free[x, y + b] and h[x, y + b] == z: b += 1
+            a = 1
+            while x + a < W and (free[x + a, y:y + b] & (h[x + a, y:y + b] == z)).all(): a += 1
+            free[x:x + a, y:y + b] = False; n += 1; u = lo + np.array((x, y)) * cell; v = u + np.array((a, b)) * cell; A.box((u[0], u[1], -deep), (v[0], v[1], z + .06), m, 1.8, "snwe" + ("t" if z < .3 else ""), "near far", col=a * b > 5)
+    print("SOCLE", A.name, n, round(base, 2))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Plan")); from tailles import PRETES
+for n in PRETES:
+    if n in ASSETS and n not in ("eolienne", "bunker", "grotte"): socle(ASSETS[n], taille if n in ("mairie", "villa", "manoir", "immeuble_angle", "immeuble_pierre", "maison_bourg", "immeuble_ocre", "kiosque", "serre") else pierre)
 write(f"rues{PART}", 1024); json.dump(TAILLE, open(f"{OUT}/tailles{PART}.json", "w"))

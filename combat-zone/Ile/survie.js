@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {v3} from './monde.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
-export const STORE={munitions:{t:'Munitions pour tes armes',c:300},plaque:{t:'2 plaques de protection',c:400},soin:{t:'Trousse de soin',c:300},grenade:{t:'2 grenades',c:400},'CR-4':{t:'CR-4 · fusil d’assaut',c:900,a:0},'VK-7':{t:'VK-7 · frappe plus fort',c:1300,a:1},'LR-50':{t:'LR-50 · fusil de précision',c:1600,a:2},mieux:{t:'Améliorer l’arme en main',c:1200},missile:{t:'Missile guidé Faucon',c:2500},escouade:{t:'Escouade de 5 soldats',c:6000}};
+export const STORE={munitions:{t:'Munitions pour tes armes',c:300},plaque:{t:'2 plaques de protection',c:400},soin:{t:'Trousse de soin',c:300},grenade:{t:'2 grenades',c:400},'CR-4':{t:'CR-4 · fusil d’assaut',c:900,a:0},'VK-7':{t:'VK-7 · frappe plus fort',c:1300,a:1},'LR-50':{t:'LR-50 · fusil de précision',c:1600,a:2},'SG-12':{t:'SG-12 · fusil à pompe',c:1100,a:7},'MG-5':{t:'MG-5 · mitrailleuse 100 balles',c:2200,a:8},mieux:{t:'Améliorer l’arme en main',c:1200},missile:{t:'Missile guidé Faucon',c:2500},escouade:{t:'Escouade de 5 soldats',c:6000}};
 export function survival(c){
 const{W,AI,PP,scene,phone,G}=c,V={wave:0,left:0,wait:0,kills:0,best:+(localStorage.getItem('cz_vague')??0)},LIVE=phone?16:26;
 // ---------- The way to the player, stairs included: spreads from their feet, a little at each picture ----------

@@ -1,5 +1,6 @@
 // People: one draw call for each kind, whatever their number. The movements are read in a picture by the graphics card.
 import * as T from 'three';
+import {ARMS,pieces} from './fusils.js';
 import {bytes,json,v3} from './monde.js';
 export async function people(scene,phone,W){
 const D=json('perso.json'),bin=bytes('perso.bin').buffer,NB=D.os,raw=new Uint16Array(bytes('anim.bin').buffer);
@@ -20,8 +21,8 @@ function body(r){const g=new T.BufferGeometry,n=r.nv,S=20,dv=new DataView(bin,r.
   const s=(k,a,c,z)=>g.setAttribute(k,new T.BufferAttribute(a,c,z));s('position',p,3);s('normal',q,3,true);s('uv',t,2);s('os',b,2);s('poids',w,2);s('haut',u,1);s('pli',O,1);g.setIndex(new T.BufferAttribute(new Uint16Array(bin,r.i,r.ni),1));return g}
 for(const n in D.gens){const mat=skin(new T.MeshStandardMaterial({map:await W.tex(`p_${n}.webp`,true),normalMap:phone?null:await W.tex(`p_${n}_n.webp`,0),roughness:.88,metalness:0}));kinds[n]={lod:['pres','loin'].map(l=>{const at=inst();return{at,o:mesh(body(D.gens[n][l]),mat,at),n:0}})}}
 // The weapons follow the last bone.
-const guns={};function gun(name,parts){const L=[];for(const p of parts)for(const m of W.single(p).children){const g=m.geometry.clone(),n=g.attributes.position.count,one=(v,c)=>new T.BufferAttribute(new Float32Array(n*c).fill(0).map((_,i)=>c===1?v:i%c?0:v),c);g.setAttribute('os',one(GUN,2));g.setAttribute('poids',one(1,2));g.setAttribute('haut',one(1,1));g.setAttribute('pli',one(1,1));const s=m.material,at=inst();L.push({at,o:mesh(g,skin(new T.MeshStandardMaterial({map:s.map,color:s.color,roughness:s.roughness,metalness:s.metalness,metalnessMap:s.metalnessMap,roughnessMap:s.roughnessMap})),at),n:0})}guns[name]=L}
-gun('CR-4',['m4','m4_chargeur']);gun('VK-7',['akm','akm_chargeur']);gun('LR-50',['ksr']);
+const guns={};function gun(name,parts,grip){const L=[];for(const[p,x=0,y=0,z=0]of parts)for(const m of W.single(p,'far').children){const g=m.geometry.clone().translate(x,y-.055-grip[1],z+.083+grip[0]),n=g.attributes.position.count,one=(v,c)=>new T.BufferAttribute(new Float32Array(n*c).fill(0).map((_,i)=>c===1?v:i%c?0:v),c);g.setAttribute('os',one(GUN,2));g.setAttribute('poids',one(1,2));g.setAttribute('haut',one(1,1));g.setAttribute('pli',one(1,1));const s=m.material,at=inst();L.push({at,o:mesh(g,skin(new T.MeshStandardMaterial({map:s.map,color:s.color,roughness:s.roughness,metalness:s.metalness,metalnessMap:s.metalnessMap,roughnessMap:s.roughnessMap})),at),n:0})}guns[name]=L}
+for(const a of ARMS)gun(a.n,pieces(a),a.grip);
 // Soft shadow under the feet: the big shadow of the island does not move.
 const c=document.createElement('canvas');c.width=c.height=64;{const p=c.getContext('2d'),g=p.createRadialGradient(32,32,2,32,32,31);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(.5,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');p.fillStyle=g;p.fillRect(0,0,64,64)}
 const blob=new T.InstancedMesh(new T.PlaneGeometry(1.25,1.25).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-5}),160);blob.frustumCulled=false;blob.renderOrder=1;blob.count=0;scene.add(blob);

@@ -12,7 +12,7 @@ def plain(a, k):
     im = Image.fromarray(a); soft = np.asarray(im.filter(ImageFilter.MedianFilter(k))).astype(np.float32); f = a.astype(np.float32); l, s = f.max(2), soft.max(2)
     m = Image.fromarray((((l - s > 26) & (s < 120)) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1)); m = np.asarray(m).astype(np.float32)[..., None] / 255
     return (f * (1 - m) + soft * m).astype(np.uint8)
-def look(m, name, words=0, gain=1., tint=None):
+def look(m, name, words=0, gain=1., tint=None, matte=0):
     """The material of the file, kept as it is: colour, relief, and one picture for shade, roughness and metal."""
     b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); out = {}
     for k in ("Base Color", "Normal", "Roughness"):
@@ -27,6 +27,7 @@ def look(m, name, words=0, gain=1., tint=None):
     if gain != 1 or tint: a = np.clip(a.astype(np.float32) * gain * np.array(tint or (1, 1, 1)), 0, 255).astype(np.uint8)
     p = f"{GEN}/{name.replace(' ', '')}"; Image.fromarray(a).save(p + "_col.png"); n = r = None
     if "Normal" in out: n = p + "_nor.png"; Image.fromarray(out["Normal"]).save(n)
+    if matte and "Roughness" in out: q = out["Roughness"].astype(np.float32); q[..., 1] = matte + q[..., 1] * (255 - matte) / 255; q[..., 2] *= .55; out["Roughness"] = q.astype(np.uint8)
     if "Roughness" in out: r = p + "_arm_.png"; Image.fromarray(out["Roughness"]).save(r)
     return pbr(name, p + "_col.png", n, .5, None, 1, r)
 def islands(o):
@@ -66,15 +67,16 @@ def memo(names, **kw):
 O = ready("50d33435"); mt = memo({"ar15_1": "Arme CR4 a", "ar_15_2": "Arme CR4 b", "optic.001": "Arme optique x4", "bullets": "Arme CR4 balles", "material": "Arme CR4 c"}); M = S(.1238)
 mag = [o for o in O if o.name.startswith(("magazine", "bullets"))]; opt = [o for o in O if o.name.startswith("acog")]
 main = next(o for o in O if o.name.startswith("ar15_ar15")); body = part(main, lambda lo, hi: not (lo[1] > 2.85 and hi[2] > .45))       # the tall front sight would stand in the red dot
-put("m4", [body] + [o for o in O if o not in mag + opt + [main] and not o.name.startswith("belt")], M, mt, 26000, 1700); put("m4_chargeur", mag, M, mt, 5000, 160); put("opt_x4", opt, M @ T((0, 0, -.177)), mt, 9000, 300)
+two = next(o for o in O if o.name.startswith("ar15_ar 15 2")); butt = lambda lo, hi: hi[1] < -1.0 and lo[2] > -.9; gps = [o for o in O if o.name.startswith("gps")]
+put("m4", [body, part(two, lambda lo, hi: not butt(lo, hi))] + [o for o in O if o not in mag + opt + gps + [main, two] and not o.name.startswith("belt")], M, mt, 24000, 1400); put("m4_crosse", [part(two, butt)] + gps, M, mt, 3600, 300); put("m4_chargeur", mag, M, mt, 5000, 160); put("opt_x4", opt, M @ T((0, 0, -.177)), mt, 9000, 300)
 # --- VK-7: stood on its magazine in the file ---
 O = [o for o in ready("8eea0d04") if ".001" not in o.name.replace("boltCarrier.001", "").replace("bolt_low.001", "bolt_low.001x").replace("gasTube.001_low_", "") and "Planks" not in o.name]
 O = [o for o in O if "low.001" not in o.name]; q = next(o for o in O if o.name.startswith("handle")).matrix_world; up = q.to_3x3().normalized().to_4x4().inverted(); mt = memo({"ak74m": "Arme VK7"}, words=0); M = turn(180) @ up @ T(-q.translation)
 mag = [o for o in O if o.name.startswith(("mag_low", "mag_elev"))]; bolt = [o for o in O if o.name.startswith(("boltCarrier_low_", "bolt_low_"))]
-put("akm", [o for o in O if o not in mag + bolt], M, mt, 21000, 1700); put("akm_chargeur", mag, M, mt, 1800, 160); put("akm_culasse", bolt, M, mt, 1200)
+butt = [o for o in O if o.name.startswith("stock")]; put("akm", [o for o in O if o not in mag + bolt + butt], M, mt, 19000, 1400); put("akm_crosse", butt, M, mt, 3400, 300); put("akm_chargeur", mag, M, mt, 1800, 160); put("akm_culasse", bolt, M, mt, 1200)
 # --- VP-45: sub-machine gun ---
 O = ready("609166fa"); mt = memo({"KSVR": "Arme VP45"}); M = S(.0215) @ turn(180) @ T((.735, -6.8, -6.0)); num = lambda o: int(o.name.split(".")[1]) if "." in o.name else 0
-put("pm", [o for o in O if num(o) not in (20, 16, 6, 7, 8, 19)], M, mt, 19000, 1700); put("pm_chargeur", [o for o in O if num(o) == 20], M, mt, 900, 120); put("pm_poignee", [o for o in O if num(o) == 16], M, mt, 700); put("pm_mire", [o for o in O if num(o) in (6, 7, 8, 19)], M, mt, 1400)
+put("pm", [o for o in O if num(o) not in (20, 16, 6, 7, 8, 19, 9, 10, 28, 29)], M, mt, 16500, 1400); put("pm_crosse", [o for o in O if num(o) in (9, 10, 28, 29)], M, mt, 2900, 300); put("pm_chargeur", [o for o in O if num(o) == 20], M, mt, 900, 120); put("pm_poignee", [o for o in O if num(o) == 16], M, mt, 700); put("pm_mire", [o for o in O if num(o) in (6, 7, 8, 19)], M, mt, 1400)
 # --- SG-12: pump shotgun ---
 O = ready("7c8a8f89"); mt = memo({"lambert4": "Arme SG12"}); M = S(.173) @ turn(90) @ T((-.95, -.127, -.36)); pump = [o for o in O if o.name.startswith("onderbarrel")]
 put("pompe", [o for o in O if o not in pump], M, mt, 18000, 1600); put("pompe_garde", pump, M, mt, 850, 120)
@@ -82,18 +84,24 @@ put("pompe", [o for o in O if o not in pump], M, mt, 18000, 1600); put("pompe_ga
 O = ready("e520b234"); mt = memo({"lambert1": "Arme LR50"}, gain=1.35); M = S(.036) @ T((0, 5.2, -2.4)); w = lambda k: [o for o in O if o.name.startswith(k)]
 opt, bolt, mag = w("LPAim"), w("LPGate"), w("LPmagazine_"); put("ksr", [o for o in O if o not in opt + bolt + mag], M, mt, 13000, 1500); put("ksr_culasse", bolt, M, mt, 300, 60); put("ksr_chargeur", mag, M, mt, 60, 36); put("ksr_lunette", opt, M, mt, 1400, 200)
 # --- MG-5: machine gun, bipod folded away ---
-O = ready("bf010537"); mt = memo({"M249_Gun": "Arme MG5"}); M = S(.00106) @ turn(180) @ T((0, -100, -75))
-legs = lambda lo, hi: lo[2] < -150; scope = lambda lo, hi: lo[1] > 40 and hi[2] > 195; box = lambda lo, hi: lo[1] > -3 and hi[1] < 72 and hi[0] - lo[0] > 90
+O = ready("bf010537"); mt = memo({"M249_Gun": "Arme MG5"}, matte=120, gain=1.25); M = S(.00106) @ turn(180) @ T((0, -100, -75))
+legs = lambda lo, hi: lo[2] < -150 or hi[2] < 0 and lo[1] < -300; scope = lambda lo, hi: lo[1] > 40 and hi[2] > 195; box = lambda lo, hi: lo[1] > -3 and hi[1] < 72 and hi[0] - lo[0] > 90
 put("mg", [part(O[0], lambda lo, hi: not (legs(lo, hi) or scope(lo, hi) or box(lo, hi)))], M, mt, 13000, 1700); put("mg_chargeur", [part(O[0], box)], M, mt, 400, 120)
 # --- P-9: pistol, slide, lamp ---
 O = ready("94b88255"); mt = memo({"material": "Arme P9", "material_1": "Arme lampe", "Glass": "Arme lampe verre"}, words=15); gun = next(o for o in O if "M9_M9" in o.name)
 slide = lambda lo, hi: lo[2] > 1.2 or lo[2] >= 1.035 and hi[2] > 1.44; mag = lambda lo, hi: lo[0] >= .265 and hi[0] < .895 and hi[2] < 1.27 and (lo[2] < .07 and lo[1] > -.14 and hi[1] < .14 or .27 < lo[0] < .34 and .57 < hi[0] < .65)
 M = S(.0966) @ turn(-90) @ T((-.1, 0, -1.2)); put("pistolet", [part(gun, lambda lo, hi: not (slide(lo, hi) or mag(lo, hi)))], M, mt, 11000, 600); put("pistolet_culasse", [part(gun, slide)], M, mt, 4200, 300); put("pistolet_chargeur", [part(gun, mag)], M, mt, 1500, 60)
 put("lampe", [o for o in O if o is not gun], S(.0966) @ turn(-90) @ T((.55, 0, -1.057)), mt, 5000, 120)
+# --- TK-50: heavy pistol, slide, magazine ---
+O = ready("6df0ae09"); mt = memo({"Body": "Arme TK50 a", "Slider_Parts": "Arme TK50 b"}, words=9); M = S(.1035) @ turn(180) @ T((-.575, -1.05, -2.82)); slide = [o for o in O if o.name.startswith("DE_TOP_SLIDER")]; mag = [o for o in O if o.name.startswith("DE_BODY_CLIP_Low.001")]; no = [o for o in O if o.name.startswith("DE_BODY_CLIP") and o not in mag]
+put("lourd", [o for o in O if o not in slide + mag + no], M, mt, 12000, 700); put("lourd_culasse", slide, M, mt, 2572, 200); put("lourd_chargeur", mag, M, mt, 552, 60); _m.clear()
+# --- RX-6: revolver, its drum turns and swings out ---
+O = ready("038416d7"); mt = memo({"gun_diffuse": "Arme RX6", "Cartridge": "Arme RX6 balles"}, words=9); M = S(.00098) @ turn(180) @ T((0, -69, -33)); drum = [o for o in O if o.name.startswith(("Cyl", "Cartridge"))]
+put("revolver", [o for o in O if o not in drum], M, mt, 5000, 700); put("revolver_barillet", drum, S(.00098) @ turn(180) @ T((0, -69, -46.1)), mt, 2700, 160); _m.clear()
 # --- Attachments: each one stands on its rail at the origin, or starts at the muzzle ---
 F = ready("e96a0197"); put("compensateur", [o for o in F if o.name.startswith("SB100_low")], Matrix.Diagonal((4.6e-5, 3.0e-5, 4.6e-5, 1)) @ T((0, 1005, 0)), memo({"SB100_Mat": "Arme compensateur"}), 400); O = [o for o in F if o.name.startswith("ATS5")]; put("silencieux", O, Matrix.Diagonal((6.1e-5, 6.1e-5, 6.1e-5, 1)) @ T((0, 1509, 852.5)), memo({"ATS5_Mat": "Arme silencieux a", "ATS5_Mat_2": "Arme silencieux b"}, words=25), 1200, 120)
 O = [o for o in ready("cc0295f7") if "07" not in o.name]; put("opt_holo", O, S(.00098) @ turn(180) @ T((1.6, 10, 18.9)), memo({"01_-_Default": "Arme holo"}, words=41), 2600, 160); _m.clear()
-O = [o for o in ready("0cf999d9") if "08" not in o.name]; put("opt_point", O, S(.00062) @ T((4, 10, 26.6)), memo({"01_-_Default": "Arme point rouge"}, words=0), 2100, 160); _m.clear()
+O = [o for o in ready("0cf999d9") if "08" not in o.name]; put("opt_point", O, S(.00062) @ T((4, 10, 26.6)), memo({"01_-_Default": "Arme point rouge"}, words=41), 2100, 160); _m.clear()
 O = [o for o in ready("1b1900a8") if "krishka" not in o.name]; put("opt_x6", O, S(.062) @ turn(-90) @ T((0, 0, 1.317)), memo({"material": "Arme lunette x6"}), 6000, 240); _m.clear()
 O = ready("cccb4296"); put("poignee", O, S(.052) @ T((.03, 0, -1)), memo({"Material": "Arme poignee"}), 1500, 80); _m.clear()
 # --- Grenade, medical kit, chests ---

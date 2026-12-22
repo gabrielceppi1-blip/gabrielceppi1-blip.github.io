@@ -41,7 +41,7 @@ function legs(a){const v=a.v;if(a.reload>0&&v<.6){PP.play(a,'recharge',1);return
 const mz=v3(),mt=v3();
 function fire(a,t,quiet){const arm=a.arm,d=Math.hypot(t.x-a.x,t.z-a.z),run=Math.hypot(t.vx??0,t.vz??0);a.ammo--;a.shotT=arm.wait*(arm.bolt?1.15:1.12);a.noise=1.6;const far=arm.scope?190:95,p=clamp((arm.scope?.62:.40)*S.skill*(a.sure??1)*(1-d/far*.72)*(run>4?.62:run>1?.82:1)*(a.v>2?.6:1)*(t.eye<1.2?.8:1),.03,.8),hit=Math.random()<p;
   const near=Math.hypot(a.x-c.camera.position.x,a.z-c.camera.position.z)<230;if(near&&!a.hidden){const y=a.yaw;mz.set(a.x-Math.sin(y)*.95-Math.cos(y)*-.12,a.y+(a.low?.95:1.42),a.z-Math.cos(y)*.95+Math.sin(y)*-.12);const m=hit?.12:R(.35,1.3);mt.set(t.x+R(-m,m),t.y+(t.eye??1.5)*.8+R(-m,m)*.7,t.z+R(-m,m));c.tracer(mz,mt,arm.cal);c.sound(arm.snd,mz,.8);if(t.player&&!hit)c.whiz(a)}
-  if(!hit)return;const dm=DAMAGE[arm.n]*(1+.12*(a.lv??0))*(Math.random()<.1?1.7:1);if(t.player){c.hurt(dm*.5,a);a.sure=Math.min(1.25,(a.sure??1)+.03)}else damage(t,dm*(t.ally?.4:a.ally?.9:.62*S.pace),a)}
+  if(!hit)return;const dm=(arm.shot?DAMAGE[arm.n]*5*Math.max(.12,1-d/24):DAMAGE[arm.n])*(1+.12*(a.lv??0))*(Math.random()<.1?1.7:1);if(t.player){c.hurt(dm*.5,a);a.sure=Math.min(1.25,(a.sure??1)+.03)}else damage(t,dm*(t.ally?.4:a.ally?.9:.62*S.pace),a)}
 function damage(a,d,by,head){if(!a.alive)return false;const s=Math.min(a.armor,d);a.armor-=s;a.hp-=d-s;a.flash=1;a.hurt=2;if(by&&!a.target&&by.alive!==false){a.last={x:by.x,z:by.z,t:4};a.look=Math.atan2(a.x-by.x,a.z-by.z);a.alarm=by}if(a.hp<=0){kill(a,by,head);return true}return false}
 function kill(a,by,head){a.alive=false;a.killer=by;a.dead=0;a.hp=0;a.path=null;a.target=null;a.pitch=0;const z=/z_/.test(a.clip)||a.team==='z';if(z)PP.play(a,Math.random()<.5?'z_mort1':'z_mort2',1,true);else PP.play(a,pick(['mort1','mort2','mort3']),1.15,true);a.mix=1;c.fallen?.(a,by,head)}
 // ---------- Fights ----------
@@ -71,7 +71,7 @@ function live(a,dt){const z=c.zone();a.fled=Math.max(0,(a.fled??0)-dt);if(a.relo
   if(a.state==='sortir'){a.look=Math.atan2(-a.wx,-a.wz);if(go(a,...a.door.o,2.8,dt,.7)||(a.tryT-=dt)<-6){a.state='libre';a.inside=false}return}
   if(a.state==='aller'){if(follow(a,4.9,dt)&&!a.asked){a.state='entrer';a.tryT=4}else a.look=Math.atan2(-a.wx,-a.wz);return}
   a.wx=a.wz=0;const h=z.phase<4?home(a):null;if(h&&Math.random()<.85){a.visited.add(h);a.door=h.doors.reduce((p,q)=>Math.hypot(q.o[0]-a.x,q.o[1]-a.z)<Math.hypot(p.o[0]-a.x,p.o[1]-a.z)?q:p);a.state='aller';travel(a,...a.door.o)}else{a.state='fuite';wander(a)}}
-function loot(a){if(!a.arm||Math.random()<.4){const r=Math.random();arm(a,r<.45?0:r<.85?1:2);a.lv=Math.min(2,(a.lv??-1)+1)}a.armor=Math.min(100,a.armor+50);a.hp=Math.min(100,a.hp+30);c.picked?.(a)}
+function loot(a){if(!a.arm||Math.random()<.4){const r=Math.random();arm(a,r<.28?0:r<.52?1:r<.62?2:r<.79?6:r<.89?7:r<.96?8:4);a.lv=Math.min(2,(a.lv??-1)+1)}a.armor=Math.min(100,a.armor+50);a.hp=Math.min(100,a.hp+30);c.picked?.(a)}
 function arm(a,i){a.arm=c.ARMS[i];a.gun=a.arm.n;a.ammo=a.arm.size;a.reload=0}
 /** A friend: stays near the player, looks everywhere, shoots the others. */
 function ally(a,dt){const p=player,s=a.slot??0,g=p.yaw+Math.PI+[0,.9,-.9,1.7,-1.7][s%5]+(s>4?.4:0),r=2.6+s*.45,x=p.x+Math.sin(g+Math.PI)*r*-1,z=p.z+Math.cos(g+Math.PI)*r*-1,d=Math.hypot(p.x-a.x,p.z-a.z);if(d>95||Math.abs(p.y-a.y)>9&&d<14&&(a.lostT=(a.lostT??0)+dt)>9){a.lostT=0;const j=nearFree(p.x-Math.sin(p.yaw+Math.PI)*14,p.z-Math.cos(p.yaw+Math.PI)*14);if(j>=0){a.x=X(j);a.z=Z(j);a.y=W.floor(a.x,a.z,p.y+3)}return}

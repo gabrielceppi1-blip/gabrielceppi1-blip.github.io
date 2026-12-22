@@ -1,5 +1,6 @@
 """Puts the island in one page. python fabriquer.py <out of the generators> <ile folder> <poly haven textures> <sky.webp> <bundle.js> <page out>"""
 import base64, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Plan"))
 import numpy as np
 from PIL import Image
 O, D, TEX, SKY, JS, PAGE = sys.argv[1:7]
@@ -18,22 +19,26 @@ def green(c, k):
     return f
 def olive(i): a = np.asarray(i.convert("RGB")).astype(np.float32); l = a.mean(2, keepdims=True); return Image.fromarray(np.clip(l * np.array([.78, .80, .56]) * .85, 0, 255).astype(np.uint8))
 def wire(i): a = np.asarray(i.convert("RGB")).astype(np.float32); l = a.max(2); return Image.fromarray(np.dstack([np.maximum(a, 70), np.clip((l - 28) * 7, 0, 255)]).astype(np.uint8), "RGBA")
-BIG = ("crepi", "castle", "granite", "grey_roof", "vitrail", "concrete", "corrugated", "box_profile", "clay", "plaster", "brick", "metal_plate", "rusty_metal", "green_metal", "planks", "wood_floor", "floor_tiles", "roof", "facade", "m4_", "akm_", "ksr_", "service_pistol", "hesco", "container", "An2", "maison_bois", "cabanon", "epicerie", "guet", "chateau", "antenne", "manufacture", "halle", "minoterie", "camion", "car_brule", "bulldozer", "benne", "tente", "chariot", "vieille", "Pompe", "enseigne", "volets", "vitrail", "horloge")
-for n in ("batiments", "objets", "lieux"):
-    j = json.load(open(f"{O}/{n}.json")); used = {p["m"] for a in j["assets"].values() for l in a["parts"].values() for p in l}; mats = {}
+BIG = ("train_", "crepi", "castle", "granite", "grey_roof", "vitrail", "concrete", "corrugated", "box_profile", "clay", "plaster", "brick", "metal_plate", "rusty_metal", "green_metal", "planks", "wood_floor", "floor_tiles", "roof", "facade", "m4_", "akm_", "ksr_", "service_pistol", "hesco", "container", "An2", "maison_bois", "cabanon", "epicerie", "guet", "chateau", "antenne", "manufacture", "halle", "minoterie", "camion", "car_brule", "bulldozer", "benne", "tente", "chariot", "vieille", "Pompe", "enseigne", "volets", "vitrail", "horloge", *__import__("tailles").PRETES)
+for n in ("batiments", "objets", "lieux", "rues0", "rues1", "rues2", "rues3", "train", "armes"):
+    j = json.load(open(f"{O}/{n}.json"))
+    if n == "objets": [j["assets"].pop(k, None) for k in ("m4", "m4_chargeur", "akm", "akm_chargeur", "ksr", "pistolet", "pistolet_culasse", "pistolet_chargeur", "viseur")]      # replaced by the pack "armes"
+    used = {p["m"] for a in j["assets"].values() for l in a["parts"].values() for p in l}; mats = {}
     for m, d in j["mats"].items():
         if m not in used: continue
         d = dict(d); d.pop("transparence", None)
         for k, q in (("couleur", 80), ("relief", 82), ("rugosite_metal", 72)):
             if k not in d: continue
-            src = d[k]; b = os.path.basename(src).rsplit(".", 1)[0] + ".webp"; big = any(x in b for x in BIG)
+            src = d[k]; b = os.path.basename(src).rsplit(".", 1)[0].replace("+", "").replace("-", "_") + ".webp"; big = any(x in b for x in BIG); gun = n == "armes" and "Coffre" not in b and "Trousse" not in b
+            if gun: pic(src, b, 1024 if k == "rugosite_metal" else 2048, 90); d[k] = b; continue
             pic(src, b, (1024 if big else 512) if k == "couleur" else (1024 if any(x in b for x in ("m4_", "akm_")) else 512) if k == "relief" else 256 if not big else 512, 90 if b.startswith(("m4", "akm", "ksr")) or "feuilles" in b or "loin" in b else q, wire if "fence_wire_diff" in b else olive if b == "An2Tex.webp" else None); d[k] = b
         mats[m] = d
     json.dump(dict(assets=j["assets"], mats=mats), open(f"{C}/{n}.json", "w"), separators=(",", ":")); files[n + ".json"] = f"{C}/{n}.json"; files[n + ".bin"] = f"{O}/{n}.bin"
 for n, t, s in (("sol_herbe", "forrest_ground_01_d", 1024), ("sol_herbe2", "leafy_grass_d", 1024), ("sol_terre", "brown_mud_leaves_01_d", 1024), ("sol_sable", "coast_sand_02_d", 1024), ("sol_roche", "rock_face_03_d", 1024), ("sol_relief", "brown_mud_leaves_01_n", 512)): pic(f"{TEX}/{t}.jpg", n + ".webp", s, 80, dict(sol_herbe=green((82, 98, 46), .4), sol_herbe2=green((74, 92, 40), .35)).get(n))
 pic(O + "/Textures/Route.jpg", "route.webp", 1024, 82); pic(O + "/Textures/Route_relief.jpg", "route_relief.webp", 512, 82)
-H = np.load(D + "/hauteur.npy"); np.round((np.clip(H, -9, 21) + 9) / 30 * 65535).astype("<u2").tofile(C + "/hauteur.bin"); files["hauteur.bin"] = C + "/hauteur.bin"
+H = np.load(D + "/hauteur.npy"); np.round((np.clip(H, -9, 45) + 9) / 54 * 65535).astype("<u2").tofile(C + "/hauteur.bin"); files["hauteur.bin"] = C + "/hauteur.bin"
 files.update({"sol.webp": D + "/sol.webp", "ombre.webp": O + "/ombre.webp", "carte.webp": O + "/carte.webp", "placements.json": O + "/placements.json", "portes.json": O + "/portes.json", "butin.json": O + "/butin.json", "ciel.webp": SKY, "bras.glb": E + "/modeles/bras.glb"})
+pic(O + "/Textures/Gants_col.png", "gants.webp", 2048, 90); pic(O + "/Textures/Gants_nor.png", "gants_n.webp", 1024, 90); pic(O + "/Textures/Gants_arm_.png", "gants_r.webp", 1024, 80); files.update({"gants.json": O + "/gants.json", "gants.bin": O + "/gants.bin"})
 files.update({f"menu_{n}.webp": f"{D}/../menu/{n}.webp" for n in ("depot", "m4", "akm", "ksr", "pistolet", "zombies")})
 files.update({f"lum_{n}.webp": f"{O}/lum_{n}.webp" for n in ("cabane", "maison", "baraque", "etage", "caserne", "immeuble", "residence")})
 files.update({n: f"{D}/../pers/{n}" for n in sorted(os.listdir(D + "/../pers"))})
