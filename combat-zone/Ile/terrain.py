@@ -65,6 +65,11 @@ H = blur(H, 2)
 for cx, cy, sx, sy in P.get("villes", []):
     d = np.hypot(np.maximum(abs(X - cx) - sx * .7, 0), np.maximum(abs(Y - cy) - sy * .7, 0)); z = float(np.median(H[d <= 0])); k = S(d, 46, 14); H = H * (1 - k) + (z + (H - z) * .12) * k
 ij = lambda p: (HALF - p[:, 1], p[:, 0] + HALF)
+PX, PY, PR = P["place"]; dplace = np.hypot(X - PX, Y - PY)
+def square(H):
+    """The paved square of the village is flat."""
+    z = float(np.median(H[dplace < PR])); k = S(dplace, PR + 9, PR + .5); return H * (1 - k) + z * k
+H = square(H)
 def level(field, m, inner, outer):
     """Brings the ground to a field near a place; m is the distance to it."""
     k = S(m, outer, inner)
@@ -151,10 +156,12 @@ for tx, ty, ta in P["tunnel"]:
     h = np.where(land > -2, np.maximum(H + np.maximum(big, side) * k, np.where(m > 0, H * (1 - m) + top * m, -99)), H)
     h = np.where((v < 6.5) & (u > 1.2) & (u < 40), np.maximum(h, z0 + 6.9), h)
     tr = (v < 3.2) & (u > -2); H = np.where((v < 5) & (u < .6) & (u > -60), H, h); H = np.where((v < 3.2) & (u < 18.4) & (u > -2), z0 - .06, H); print("COLLINE", tx, ty, "haut", round(float(h[np.hypot(X - tx, Y - ty) < 80].max()), 1), "pied", z0)
+H = np.where(dplace < PR + 1.5, float(np.median(H[dplace < PR])), H)
 G = terraces(H, True); keep = S(np.minimum(dr, both), 3.4, 5) * (river < 0) * (land > 1); H = H * (1 - keep) + G * keep      # whatever came after the houses leaves their ground flat
 dp = np.full((N, N), 1e9)
 for p in paths:
     dp = np.minimum(dp, edt(~mask(line(p, .6)))[U // 2::U, U // 2::U][:N, :N] / U)
+H = np.where(dplace < PR + .8, float(np.median(H[dplace < PR])), H)
 gy, gx = np.gradient(H); slope = np.hypot(gx, gy)
 pad = np.zeros((N, N))
 for cx, cy, sx, sy in allpads:
@@ -162,6 +169,7 @@ for cx, cy, sx, sy in allpads:
 yard, n = np.zeros((N, N)), cloud(50); n2 = cloud(26)
 for cx, cy, sx, sy, a in turned:
     c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); u, v = abs((X - cx) * c + (Y - cy) * s), abs(-(X - cx) * s + (Y - cy) * c); yard = np.maximum(yard, S(np.hypot(np.maximum(u - sx, 0), np.maximum(v - sy, 0)) + (n2 - .5) * 9 + (n - .5) * 3, 3.6, -.4))
+dp = np.minimum(dp, np.maximum(dplace - PR, 0))      # nothing grows between the stones
 dirt = np.maximum.reduce([S(dp + (n - .5) * 1.6, 1.9, .7), yard * .85, S(dr + (n - .5) * 2, 5.6, 3.6) * .8, S(cloud(14), .60, .72) * .55])
 sand = np.maximum(S(land + (n - .5) * 5, 15, 9), S(river + (n - .5) * 1.5, -2.4, -.6) * .8)
 rock = S(slope + (n - .5) * .3, .62, .9) * S(land, -1, 6)

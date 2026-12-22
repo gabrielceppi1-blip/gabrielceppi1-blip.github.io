@@ -6,7 +6,9 @@ import {plan} from './cartes.js';
 import {Capsule} from 'three/examples/jsm/math/Capsule.js';
 export const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const F=window.FICHIERS;
-export const bytes=n=>{const s=atob(F[n]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
+/** The light copy (phones, web link): pictures already small, no relief except on the weapons. */
+export const LEGER=!!window.CZ_LEGER;
+export const bytes=n=>{if(typeof F[n]!=='string'){const b=F[n];if(b.length>3e5&&/\.bin$/.test(n)&&!/^(perso|anim)/.test(n))delete F[n];return b}const s=atob(F[n]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
 export const picture=(b,type='image/webp')=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(new Blob([b],{type}));i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>no(Error('image'));i.src=u});
 export const json=n=>JSON.parse(new TextDecoder().decode(bytes(n)));
 const BOITES=[[.95,.42,.30],[.36,.52,.72],[1,.98,.94],[.98,.66,.26],[.42,.62,.44],[.62,.30,.24],[.30,.36,.42]];
@@ -14,7 +16,7 @@ const TINTS=[[1,1,1],[1,.93,.84],[.88,.95,1],[1,.86,.80],[.90,.97,.86]];
 export const SUN=v3(-.696,.616,.37).normalize(),FOG=new T.Color(.50,.565,.64);
 
 export async function world(gl,scene,phone,step,opt={}){
-const temps={value:0},sizes=phone?.5:[.3,.55,1][opt.textures??2];
+const temps={value:0},sizes=LEGER?1:phone?.5:[.3,.55,1][opt.textures??2];
 // ---------- Heights ----------
 const Hq=new Uint16Array(bytes('hauteur.bin').buffer),N=897;let H=new Float32Array(N*N);for(let i=0;i<H.length;i++)H[i]=Hq[i]/65535*54-9;
 /** Height of the ground at x, z (south is +z). */
@@ -23,7 +25,7 @@ const half=new Uint16Array(N*N);for(let i=0;i<half.length;i++)half[i]=T.DataUtil
 const hauteur=new T.DataTexture(half,N,N,T.RedFormat,T.HalfFloatType);hauteur.minFilter=hauteur.magFilter=T.LinearFilter;hauteur.needsUpdate=true;
 // ---------- Pictures ----------
 const cache={},press=squeezer(gl);
-const tex=(n,color,o={})=>cache[n+(color?1:0)]??=(async()=>{const wrap=t=>{t.wrapS=t.wrapT=o.clamp?T.ClampToEdgeWrapping:T.RepeatWrapping;t.anisotropy=phone?2:8;if(color)t.colorSpace=T.SRGBColorSpace;return t};if(press&&!o.full){const b=bytes(n),t=await press.make(b,{scale:sizes<1&&b.length>9e3?sizes:1,kind:o.relief?'n':color?'c':'d',cover:/_feuilles/.test(n)?97:/_loin/.test(n)?89:0});if(t)return wrap(t)}
+const tex=(n,color,o={})=>cache[n+(color?1:0)]??=(async()=>{const wrap=t=>{t.wrapS=t.wrapT=o.clamp?T.ClampToEdgeWrapping:T.RepeatWrapping;t.anisotropy=phone?2:8;if(color)t.colorSpace=T.SRGBColorSpace;return t};if(press&&(!o.full||press.etc&&color)){const b=bytes(n),t=await press.make(b,{scale:sizes<1&&b.length>9e3?sizes:1,kind:o.relief?'n':color?'c':'d',cover:/_feuilles/.test(n)?97:/_loin/.test(n)?89:0});if(t)return wrap(t)}
   let im=await picture(bytes(n));if(sizes<1&&!o.full&&im.width>512){const c=document.createElement('canvas');c.width=im.width*sizes;c.height=im.height*sizes;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im=c}
   const t=new T.Texture(im);t.flipY=false;t.needsUpdate=true;return wrap(t)})();
 const [sol,ombre,herbe,herbe2,terre,sable,roche,terreN]=await Promise.all([tex('sol.webp',0,{clamp:1,full:1}),tex('ombre.webp',0,{clamp:1,full:1}),tex('sol_herbe.webp',1),tex('sol_herbe2.webp',1),tex('sol_terre.webp',1),tex('sol_sable.webp',1),tex('sol_roche.webp',1),tex('sol_relief.webp',0,{full:1})]);
@@ -70,23 +72,23 @@ water.onBeforeCompile=s=>{Object.assign(s.uniforms,{sol:uHaut,on:{value:waves},t
 const sea=new T.Mesh(new T.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),water);sea.receiveShadow=!phone;sea.renderOrder=2;scene.add(sea);
 // ---------- Materials ----------
 await step('Murs et matières…',22);
-const files=['batiments','objets','lieux','rues0','rues1','rues2','rues3','train','armes'].map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer})),PL=json('placements.json');
-const base={},M={},HALLS={hangar:[[-15.7,-1,-17.2],[15.7,8.6,17.2],.42],entrepot:[[-10.4,-1,-7.4],[10.4,5.7,7.4],.34],conteneur_ouvert:[[-3.0,-1,-1.19],[3.0,2.53,1.19],.3],usine:[[-21.8,-1,-12.8],[21.8,8.7,12.8],.40],prefa:[[-2.96,.1,-1.26],[2.96,2.7,1.26],.42],prefa_double:[[-2.96,.1,-2.06],[2.96,5.4,.46],.42],eglise:[[-4.1,-1,-10.1],[4.1,9.8,6.1],.5],station:[[-7.8,-1,-8.8],[5.8,3.6,-2.85],.62],centre:[[-19.7,-1,-12.7],[19.7,5.25,12.7],.62],depot:[[-12.85,-1,-8.35],[12.85,7.7,8.35],.46],garage:[[-7.3,-1,-4.8],[7.3,4.45,4.8],.5],commerce:[[-7.8,-1,-4.8],[7.8,3.85,4.8],.58],controle:[[-2.8,-1,-2.8],[2.8,13.2,2.8],.42],vieille_station:[[-3,-9,-3],[-2.9,-8,-2.9],1],tunnel:[[-3.4,-1,-18.4],[3.4,6.4,.2],.10],mirador:[[-1.9,5.4,-1.9],[1.9,8,1.9],.7]};
+const files=['batiments','objets','lieux','village','rues0','rues1','rues2','rues3','train','armes'].map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer})),PL=json('placements.json');
+const base={},M={},HALLS={hangar:[[-15.7,-1,-17.2],[15.7,8.6,17.2],.42],entrepot:[[-10.4,-1,-7.4],[10.4,5.7,7.4],.34],conteneur_ouvert:[[-3.0,-1,-1.19],[3.0,2.53,1.19],.3],usine:[[-21.8,-1,-12.8],[21.8,8.7,12.8],.40],prefa:[[-2.96,.1,-1.26],[2.96,2.7,1.26],.42],prefa_double:[[-2.96,.1,-2.06],[2.96,5.4,.46],.42],eglise:[[-5.98,.3,-3.95],[5.98,5.3,8.95],.60,[[-3.3,.3,-10],[3.3,11.7,8.6]],[[-9.1,.3,-9.9],[9.1,8.65,-4.1]],[[-3.8,.3,-14.6],[3.8,10.8,-9.9]],[[-2.7,.3,9.1],[2.7,6.8,14.9]]],shop:[[-3,.1,-1.8],[3,3.2,1.9],.9],station:[[-7.8,-1,-8.8],[5.8,3.6,-2.85],.62],centre:[[-19.7,-1,-12.7],[19.7,5.25,12.7],.62],depot:[[-12.85,-1,-8.35],[12.85,7.7,8.35],.46],garage:[[-7.3,-1,-4.8],[7.3,4.45,4.8],.5],commerce:[[-7.8,-1,-4.8],[7.8,3.85,4.8],.58],controle:[[-2.8,-1,-2.8],[2.8,13.2,2.8],.42],vieille_station:[[-3,-9,-3],[-2.9,-8,-2.9],1],tunnel:[[-3.4,-1,-18.4],[3.4,6.4,.2],.10],mirador:[[-1.9,5.4,-1.9],[1.9,8,1.9],.7]};
 const LUM={};for(const n of['cabane','maison','baraque','etage','caserne','immeuble','residence'])LUM[n]=tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});
-const RUES=new Set(files.slice(3).flatMap(f=>Object.keys(f.D.mats)));
+const RUES=new Set(files.slice(4).flatMap(f=>Object.keys(f.D.mats)));
 let done=0;const all=Object.assign({},...files.map(f=>f.D.mats)),names=Object.keys(all);
 await Promise.all(names.map(async n=>{const d=all[n],m=new T.MeshStandardMaterial({roughness:d.rugosite??.9,metalness:d.metal??0});m.name=n;
   const weapon=/^(Arme|Gants)/.test(n),glass=d.verre&&!/fence|shrub/.test(n);
   if(/^Vitrage/.test(n))Object.assign(m,{color:new T.Color(.10,.14,.15),roughness:.04,transparent:true,opacity:.34,depthWrite:false,envMapIntensity:2.2});else if(glass)Object.assign(m,{color:new T.Color(.016,.02,.023),roughness:.07,envMapIntensity:1.25});else if(/aircon.*02$/.test(n))m.color.setRGB(.03,.03,.03);
   else{if(d.couleur)m.map=await tex(d.couleur,true,{full:weapon});if(d.teinte)m.color.setRGB(...d.teinte)}
-  if(d.relief&&!glass&&(!phone||weapon)){m.normalMap=await tex(d.relief,0,{full:weapon,relief:1});m.normalScale.set(1,-1)}
-  if(d.rugosite_metal&&!glass&&(!phone||weapon)){m.roughnessMap=await tex(d.rugosite_metal);m.roughness=1;if(/_arm_/.test(d.rugosite_metal)){m.metalnessMap=m.roughnessMap;m.metalness=1}}else if(!d.couleur)m.metalness=d.metal??0;else m.metalness=Math.min(.3,m.metalness);
+  if(d.relief&&!glass&&(!phone&&!LEGER||weapon)){m.normalMap=await tex(d.relief,0,{full:weapon,relief:1});m.normalScale.set(1,-1)}
+  if(d.rugosite_metal&&!glass&&(!phone&&!LEGER||weapon)){m.roughnessMap=await tex(d.rugosite_metal);m.roughness=1;if(/_arm_/.test(d.rugosite_metal)){m.metalnessMap=m.roughnessMap;m.metalness=1}}else if(!d.couleur)m.metalness=d.metal??0;else m.metalness=Math.min(.3,m.metalness);
   if(/^CoffeeTable/.test(n)){m.map=null;m.color.setRGB(.13,.075,.04)}if(/^Conteneur|Tole|barrel/.test(n)&&phone)m.roughness=.7;
   if(/shrub|chainlink/.test(n))m.side=T.DoubleSide;if(/fence_wire/.test(n)){m.transparent=true;m.depthWrite=false;m.alphaTest=.06;m.metalness=.2}
   if(/^Feuilles|^Loin/.test(n)){m.side=T.DoubleSide;m.alphaTest=/^Loin/.test(n)?.35:.38;m.color.setRGB(...(/sapin/.test(n)?[1.45,1.65,1.25]:/arbre_b/.test(n)?[1.15,1.36,.86]:[1.35,1.5,1.0]));if(/^Loin/.test(n))m.color.multiply(new T.Color(.74,.8,.62));m.roughness=.85;m.envMapIntensity=.6}
   if(/shrub/.test(n))m.normalMap=null;const c0={'Enduit ocre':[.52,.62,.78],Tuiles:[.62,.56,.54],'Conteneur tole':[.50,.42,.36],'Peinture rouge':[.40,.055,.04],'Peinture jaune':[.85,.45,.035],Dalle:[.62,.62,.60]}[n];if(c0)m.color.setRGB(...c0);if(n==='Arme KSR')m.color.setRGB(.36,.40,.33);if(n==='Peinture blanche'){m.map=null;m.color.setRGB(.60,.60,.57)}if(/shrub/.test(n))m.color.setRGB(1.25,1.25,1.05);if(/^rock/.test(n))m.color.setRGB(.86,.96,1.0);
   if(/^train_couvert (DESK|KARKAS|krisha)/.test(n))m.color.setRGB(.52,.34,.27);if(RUES.has(n)){m.side=T.DoubleSide;if(/^Ajour/.test(n))m.alphaTest=.4}
-  base[n]=m;if(++done%10===0)await step('Murs et matières…',22+38*done/names.length)}));
+  if(/^Lumiere/.test(n)){m.emissive.setRGB(...d.teinte);m.color.setRGB(.02,.02,.02)}base[n]=m;if(++done%10===0)await step('Murs et matières…',22+38*done/names.length)}));
 /** The same house in other clothes: walls, shutters and roof change with the number drawn for each house. */
 const SKIN=(w,v,t)=>({'Crepi creme':w,Volets:v,Tuiles:t}),VILLE=[{},SKIN('Pierre de mur','Volets bruns','Ardoises'),SKIN('Brique rouge','Volets blancs','Vieilles tuiles'),SKIN('Crepi ocre','Volets verts','Tuiles'),SKIN('Crepi clair','Volets gris','Ardoises'),SKIN('Crepi rose','Volets bruns','Vieilles tuiles'),SKIN('Crepi bleu','Volets blancs','Ardoises'),SKIN('Brique brune','Volets verts','Ardoises')];
 const VARIED={maison:VILLE,etage:[VILLE[2],VILLE[0],VILLE[4],VILLE[5],VILLE[1],VILLE[3],VILLE[7]],residence:[VILLE[4],VILLE[2],VILLE[3],VILLE[1],VILLE[5]],immeuble:[SKIN('Crepi clair','Volets gris','Tuiles'),SKIN('Brique brune','Volets','Tuiles'),SKIN('Crepi ocre','Volets bruns','Tuiles'),SKIN('Crepi gris','Volets rouges','Tuiles')],baraque:[{},{'Tole verte':'Tole grise'}],depot:[{},{'Tole depot':'Tole depot bleue'},{'Tole depot':'Tole depot jaune'}],commerce:VILLE,garage:[{},{'Brique brune':'Crepi clair'},{'Brique brune':'Brique rouge'},{'Brique brune':'Crepi ocre'}],cabane:[{},{'Planches grises':'Tole verte'}]};
@@ -96,7 +98,7 @@ function material(n,kind,a){const key=n+'|'+kind+(kind==='in'||kind==='hall'?a:'
     if(kind==='in'){s.uniforms.lum={value:lumT[a]};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 lumiere;varying vec2 vL;').replace('#include <project_vertex>','vL=lumiere;\n#include <project_vertex>');head='varying vec2 vL;uniform sampler2D lum;';
       ao='{vec3 l=texture2D(lum,vL).rgb;l=l*l*9.;reflectedLight.directDiffuse=vec3(0.);reflectedLight.indirectDiffuse=diffuseColor.rgb*(l*1.25+.02);reflectedLight.directSpecular=vec3(0.);reflectedLight.indirectSpecular*=.16;}'}
     else if(kind==='meuble')ao='{vec3 up=inverseTransformDirection(normal,viewMatrix);reflectedLight.directDiffuse=vec3(0.);reflectedLight.directSpecular=vec3(0.);reflectedLight.indirectDiffuse=diffuseColor.rgb*vec3(.60,.53,.44)*(.72+.34*up.y);reflectedLight.indirectSpecular*=.2;}';
-    else if(kind==='hall'){const f=p=>`vec3(${p.map(c=>c.toFixed(3))})`;ao=`{vec3 a=step(${f(hall[0])},vLoc)*step(vLoc,${f(hall[1])});if(a.x*a.y*a.z>.5){float d=min(min(vLoc.x-(${hall[0][0].toFixed(2)}),${hall[1][0].toFixed(2)}-vLoc.x)*.10,1.);reflectedLight.indirectDiffuse*=${hall[2].toFixed(2)}*(1.35-.6*d);reflectedLight.indirectSpecular*=.2;}}`}
+    else if(kind==='hall'){const f=p=>`vec3(${p.map(c=>c.toFixed(3))})`;const B=[[hall[0],hall[1]],...hall.slice(3)];ao=`{vec3 a;float hin=0.;${B.map(b=>`a=step(${f(b[0])},vLoc)*step(vLoc,${f(b[1])});hin=max(hin,a.x*a.y*a.z);`).join('')}if(hin>.5){float d=min(min(vLoc.x-(${hall[0][0].toFixed(2)}),${hall[1][0].toFixed(2)}-vLoc.x)*.10,1.);reflectedLight.indirectDiffuse*=${hall[2].toFixed(2)}*(1.35-.6*max(d,0.));reflectedLight.indirectSpecular*=.2;}}`}
     else if(leaf){s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float temps;').replace('#include <begin_vertex>',`#include <begin_vertex>
       #ifdef USE_INSTANCING
       {vec3 o=instanceMatrix[3].xyz;float k=smoothstep(1.,6.,position.y)*.10;transformed.x+=k*sin(temps*1.3+o.x+position.y*.7+position.z);transformed.z+=k*.8*cos(temps*1.1+o.z+position.x*.8);}
@@ -127,7 +129,7 @@ const CLEAR=/^(Vitrage|Feuilles|Loin)|shrub|searsia|wire/;
 function skinOf(n){const a=A[n];if(a.vue!==undefined)return a.vue;const L=['near','in','meuble'].flatMap(l=>a.parts[l]??[]).filter(p=>!CLEAR.test(p.m));if(!L.length)return a.vue=null;let N=0;for(const p of L)N+=p.i;const f=new Float32Array(N*3);let k=0;
   for(const p of L){const q=new Uint16Array(a.bin,p.p,p.n*4),X=p.w?new Uint32Array(a.bin,p.x,p.i):new Uint16Array(a.bin,p.x,p.i);for(let i=0;i<p.i;i++){const j=X[i]*4;f[k++]=q[j]/65535*p.sz[0]+p.mn[0];f[k++]=q[j+2]/65535*p.sz[2]+p.mn[2];f[k++]=-(q[j+1]/65535*p.sz[1]+p.mn[1])}}
   return a.vue=new Solid(f,true)}
-const HOUSE=/^(pont_rail|tunnel|chalet|isba|manoir|villa|ferme_|longere|mairie|grange|auvent|bricole|chapelle|phare|eolienne|serre|bunker|kiosque|navire|centre|depot|garage|commerce|controle|cabanon|epicerie|guet|chateau|antenne|manufacture|halle|minoterie|vieille|immeuble|residence|prefa|chantier|station|eglise|usine|cheminee|silo|chalutier|cabane|maison|etage|baraque|caserne|entrepot|hangar|cargo|grue|mirador|quai|heliport)/,TREE=/^(sapin|arbre)/,CELL=16;let grid=new Map,solids=[],kinds=[];const m4=new T.Matrix4,q4=new T.Quaternion,UP=v3(0,1,0);
+const HOUSE=/^(pont_rail|tunnel|chalet|isba|manoir|villa|ferme_|longere|mairie|grange|auvent|bricole|chapelle|phare|eolienne|serre|bunker|kiosque|navire|place|fontaine|kiosque_musique|shop|centre|depot|garage|commerce|controle|cabanon|epicerie|guet|chateau|antenne|manufacture|halle|minoterie|vieille|immeuble|residence|prefa|chantier|station|eglise|usine|cheminee|silo|chalutier|cabane|maison|etage|baraque|caserne|entrepot|hangar|cargo|grue|mirador|quai|heliport)/,TREE=/^(sapin|arbre)/,CELL=16;let grid=new Map,solids=[],kinds=[];const m4=new T.Matrix4,q4=new T.Quaternion,UP=v3(0,1,0);
 const shapes={},shape=(p,a,b)=>shapes[a.name+p.p]??=geometry(p,a.bin,b),cols={};
 /** Puts the objects of a map in the world. */
 async function build(inst){const groups=[];for(const n in inst){if(!A[n]){console.warn('absent',n);continue}const V=VARIED[n];if(!V){groups.push([n,inst[n],null]);continue}V.forEach((v,i)=>{const L=inst[n].filter((_,j)=>(j*5+(j/V.length|0))%V.length===i);if(L.length)groups.push([n,L,v])})}
@@ -159,7 +161,7 @@ function everything(){for(const c of chunks)c.levels.forEach((l,i)=>l.object.vis
 // ---------- Roads and bridges ----------
 await step('Routes et ponts…',74);
 let cells=new Map;const fixed=new T.Group;scene.add(fixed);let tarmac;
-{const asphalt=new T.MeshStandardMaterial({map:await tex('route.webp',true),roughness:.93,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});if(!phone){asphalt.normalMap=await tex('route_relief.webp',0);asphalt.normalScale.set(1,-1)}
+{const asphalt=new T.MeshStandardMaterial({map:await tex('route.webp',true),roughness:.93,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});if(!phone&&!LEGER){asphalt.normalMap=await tex('route_relief.webp',0);asphalt.normalScale.set(1,-1)}
  asphalt.onBeforeCompile=s=>{s.uniforms.ombre=uOmbre;s.uniforms.d1={value:terre};s.vertexShader=VW(s.vertexShader).replace('varying vec3 vW;','varying vec3 vW;attribute float bord;varying float vB;').replace('#include <project_vertex>','vB=bord;\n#include <project_vertex>');s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D ombre,d1;varying float vB;','').replace('#include <map_fragment>',`#include <map_fragment>
    {vec3 d=texture2D(d1,vW.xz*.27).rgb;float n=dot(d,vec3(1.3));float e=abs(vB);diffuseColor.rgb*=1.25;if(e<1.5)diffuseColor.a=smoothstep(1.,.86,e+(n-.3)*.22);diffuseColor.rgb=mix(diffuseColor.rgb,d*1.1,smoothstep(.72,.98,e+(n-.3)*.3)*.6);}`)};
  tarmac=(routes,ponts,to)=>routes.forEach((r,ri)=>{const P=[],Q=[],U=[],B=[],X=[],S=[];let dist=0;const f=ponts[ri]??[];

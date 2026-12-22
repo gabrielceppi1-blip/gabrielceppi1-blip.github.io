@@ -203,13 +203,14 @@ for x in (-10.9, 10.9): A.box((x - .09, -25, dk), (x + .09, 25, dk + .012), jaun
 for y in (-25, 25): A.box((-10.9, y - .09, dk), (10.9, y + .09, dk + .012), jaune, 2, "t", col=False)
 for y in (-20, 20): [A.poly([(math.cos(a) * r1, y + math.sin(a) * r1, dk + .014), (math.cos(a) * r2, y + math.sin(a) * r2, dk + .014), (math.cos(b_) * r2, y + math.sin(b_) * r2, dk + .014), (math.cos(b_) * r1, y + math.sin(b_) * r1, dk + .014)], blanc, 1, col=False) for r1, r2 in ((1.7, 1.9),) for a, b_ in [(2 * math.pi * k / 28, 2 * math.pi * (k + 1) / 28) for k in range(28)]]
 # hold in the middle: low, one can climb on it
-A.box((-2.6, -3.4, dk), (2.6, 3.4, dk + 1.05), jaune, 2, "snwe"); A.box((-2.75, -3.55, dk + 1.05), (2.75, 3.55, dk + 1.2), acier, 2, "snwetb")
-for y in (-2.2, -1.1, 0, 1.1, 2.2): A.box((-2.7, y - .06, dk + 1.2), (2.7, y + .06, dk + 1.26), acier, 1, "snwet", col=False)
-for s_ in (-1, 1):                                         # the same on both sides: nobody has the better half
-    for x in (-6.8, 6.8): A.box((x - .55, s_ * 15 - .55, dk), (x + .55, s_ * 15 + .55, dk + .9), acier, 1.5); tube(A, (x, s_ * 15, dk + .9), (x, s_ * 15, dk + 1.5), .42, blanc, 12, col=True); tube(A, (x, s_ * 15 - .1, dk + 1.75), (x, s_ * 15 + .55 * -s_, dk + 1.75), .46, blanc, 12, col=False)
-    for x in (-4.6, 4.6): A.box((x - .7, s_ * 12.6 - .35, dk), (x + .7, s_ * 12.6 + .35, dk + 1.1), toleverte, 1.4)
-    for x in (-12.2, 12.2): tube(A, (x - .3, s_ * 11, dk), (x - .3, s_ * 11, dk + .5), .17, noir, 10, col=True); tube(A, (x + .3 - .6 * (x > 0) * 0, s_ * 11.8, dk), (x + .3 - .0, s_ * 11.8, dk + .5), .17, noir, 10, col=True)
-    for x in (-11.6, 11.6): A.bar((x, s_ * 6, dk), (x, s_ * 6, dk + 7.), .09, blanc); A.box((x - .45, s_ * 6 - .2, dk + 6.9), (x + .45, s_ * 6 + .2, dk + 7.2), neon, 1, col=False)
+A.box((-2.6, -2.4, dk), (2.6, 2.4, dk + 1.05), jaune, 2, "snwe"); A.box((-2.75, -2.55, dk + 1.05), (2.75, 2.55, dk + 1.2), acier, 2, "snwetb")
+for y in (-1.8, -.9, 0, .9, 1.8): A.box((-2.7, y - .06, dk + 1.2), (2.7, y + .06, dk + 1.26), acier, 1, "snwet", col=False)
+for s_ in (-1, 1):
+    for x in (-11.9, 11.9): A.bar((x, s_ * 20, dk), (x, s_ * 20, dk + 7.), .09, blanc); A.box((x - .45, s_ * 20 - .2, dk + 6.9), (x + .45, s_ * 20 + .2, dk + 7.2), neon, 1, col=False)
+# steel walls that close both ends, and a net above the rail: nobody falls into the sea
+for y, w_ in ((-25.4, 13.2), (27.2, 13.4)): A.box((-w_, y - .12, dk), (w_, y + .12, dk + 2.7), bleunuit, 2.4, "snwet"); [A.box((x - .1, y - .2, dk), (x + .1, y + .2, dk + 2.8), jaune, 1, "snwet", col=False) for x in range(-12, 13, 4)]
+for x in (-13.1, 13.1):
+    A.hull((x - .06, -25.4, dk), (x + .06, 27.2, dk + 6.)); [A.bar((x, y, dk + 1.2), (x, y, dk + 2.7), .035, acier) for y in range(-25, 28, 3)]; [A.bar((x, -25.4, z), (x, 27.2, z), .012, acier, "near") for z in (dk + 1.7, dk + 1.95, dk + 2.2, dk + 2.45, dk + 2.7)]
 # castle at the back: closed, windows, decks, bridge, funnel, boats
 for f, (w, y0, y1) in enumerate(((10.6, 28.4, 40.4), (9.2, 29.4, 40.), (7.8, 30.4, 39.4), (8.6, 31., 37.4))):
     z = dk + 2.8 * f; A.box((-w, y0, z), (w, y1, z + 2.8), blanc, 3, "snwet"); A.box((-w - 1., y0 - .9, z + 2.68), (w + 1., y1 + .4, z + 2.84), acier, 3, "snwetb")

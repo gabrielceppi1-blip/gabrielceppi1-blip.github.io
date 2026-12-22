@@ -1,10 +1,11 @@
 // The heads of the others: ways through the island, eyes, fights, loot, parachutes. Shared by all the modes.
 import * as T from 'three';
 import {v3,json} from './monde.js';
+import {steps} from './pas.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const NAMES='Karnak,Sombra93,LeRenard,Vortex,Mistral,Nox,Tonio13,Rafale,Zephyr,Grizzly,Kobalt,Spectre,Milo,Corbac,Faucon7,Bastos,Orage,Titan,Lynx,Ramsès,Kenzo,Falco,Bruma,Sirocco,Delta9,Yoru,Barjo,Condor,Malik,Onyx,Pirate,Ragnar,Silex,Turbo,Viking,Wolf,Xeno,Zinedoux,Akira,Brutus,Cobra,Dragan,Ember,Foudre,Gringo,Hydra,Ivan,Jaguar,Kraken,Loco,Mamba,Neron,Ozone,Python,Quartz,Rocco,Samouraï,Tonnerre,Ulysse,Vega,Wasabi'.split(',');
 export function brains(c){
-const{W,PP,scene,phone,body,DAMAGE}=c,PL=W.PL,actors=[],S={skill:1,pace:1};
+const{W,PP,scene,phone,body,DAMAGE}=c,PL=W.PL,actors=[],S={skill:1,pace:1},ST=steps(W,body);
 // ---------- Ways: squares of 2 m ----------
 let N=448,CS=2,O=448,isle=null,main=null;const wall=new Uint8Array(N*N),ix=(x,z)=>clamp(Math.floor((z+O)/CS),0,N-1)*N+clamp(Math.floor((x+O)/CS),0,N-1),X=i=>((i%N)+.5)*CS-O,Z=i=>((i/N|0)+.5)*CS-O;
 for(let i=0;i<N*N;i++){const x=X(i),z=Z(i);if(W.terrain(x,z)<-.7&&W.floor(x,z,9)<.5)wall[i]=1}
@@ -25,6 +26,12 @@ function way(x0,z0,x1,z1,most=14000){const s=nearFree(x0,z0),e=nearFree(x1,z1);i
   const P=[];for(let i=best;i>=0;i=from[i])P.push(i);P.reverse();const o=[];let k=0;while(k<P.length-1){let j=Math.min(P.length-1,k+22);while(j>k+1&&!line(P[k],P[j]))j--;o.push([X(P[j]),Z(P[j])]);k=j}if(best===e)o.push([x1,z1]);return o}
 // ---------- Doors: where one goes in ----------
 const DOORS=json('portes.json'),HOMES=[];for(const k in DOORS)(PL.inst[k]??[]).forEach(m=>{const a=m[3]*Math.PI/180,co=Math.cos(a),s=Math.sin(a),at=(x,y)=>[m[0]+x*co-y*s,-(m[1]+x*s+y*co)];const L=DOORS[k].slice(0,3).map(([x,y,f])=>{const d={s:[0,-1],n:[0,1],e:[1,0],w:[-1,0]}[f];return{o:at(x+d[0]*1.8,y+d[1]*1.8),i:at(x-d[0]*2.2,y-d[1]*2.2)}}).filter(d=>free(ix(...d.o)));if(L.length)HOMES.push({k,x:m[0],z:-m[1],y:m[2],doors:L})});
+for(const h of HOMES){const e=W.solids.find(e=>e.n===h.k&&Math.hypot(e.x-h.x,e.z-h.z)<1);h.id=h.k+h.x.toFixed(0)+'_'+h.z.toFixed(0);if(!e){h.r=9;h.top=h.y+8;continue}const b=e.b,m=2.6;h.r=Math.hypot(b.max.x-b.min.x,b.max.z-b.min.z)/2;h.top=Math.min(e.hi+.5,h.y+16);h.in=(x,z)=>{const a=x-e.x,q=z-e.z,X=(a*e.c-q*e.s)/e.k,Y=(a*e.s+q*e.c)/e.k;return X>b.min.x-m&&X<b.max.x+m&&Y>b.min.z-m&&Y<b.max.z+m};h.deep=(x,z)=>{const a=x-e.x,q=z-e.z,X=(a*e.c-q*e.s)/e.k,Y=(a*e.s+q*e.c)/e.k;return X>b.min.x+.7&&X<b.max.x-.7&&Y>b.min.z+.7&&Y<b.max.z-.7}}
+/** The inside of a house, measured when the first one comes close. */
+const inside=h=>ST.area(h.id,{x0:h.x-h.r-2.6,x1:h.x+h.r+2.6,z0:h.z-h.r-2.6,z1:h.z+h.r+2.6,y0:h.y-.6,y1:h.top,in:h.in,doors:h.doors.map(d=>[...d.o])});
+/** Follows a way inside: every point has its height. */
+function climb(a,v,dt){if(!a.steps)return true;while(a.si<a.steps.length){const p=a.steps[a.si];if(!go(a,p[0],p[1],v,dt,a.si===a.steps.length-1?.32:.34)){a.floorY=p[2];a.slow=(a.slow??0)+dt;if(a.slow>2.2){a.slow=0;a.steps=null;return true}return false}a.slow=0;a.si++}a.steps=null;return true}
+function walkTo(a,x,y,z){const P=a.area&&ST.path(a.area,a,x,y,z);if(!P)return false;a.steps=P;a.si=0;a.slow=0;return true}
 // ---------- Eyes ----------
 const q0=v3(),q1=v3();const sight=(a,b)=>{q0.set(a.x,a.y+(a.eye??1.55),a.z);q1.set(b.x,b.y+(b.eye??1.45)*.86,b.z);return W.sight(q0,q1)};
 // ---------- One more ----------
@@ -45,43 +52,75 @@ function legs(a){const v=a.v;if(a.reload>0&&v<.6){PP.play(a,'recharge',1);return
 // ---------- Fire ----------
 const mz=v3(),mt=v3();
 const br=new T.Ray;
-function fire(a,t,quiet){const arm=a.arm,d=Math.hypot(t.x-a.x,t.z-a.z),run=Math.hypot(t.vx??0,t.vz??0);a.ammo--;a.shotT=arm.wait*(arm.bolt?1.15:1.12);a.noise=1.6;const far=arm.scope?190:95,p=clamp((arm.scope?.62:.40)*S.skill*(a.sure??1)*(1-d/far*.72)*(run>4?.62:run>1?.82:1)*(a.v>2?.6:1)*(t.eye<1.2?.8:1),.03,.8),_=0;let hit=Math.random()<p;
-  const near=Math.hypot(a.x-c.camera.position.x,a.z-c.camera.position.z)<230;if(near&&!a.hidden){const y=a.yaw;mz.set(a.x-Math.sin(y)*.95-Math.cos(y)*-.12,a.y+(a.low?.95:1.42),a.z-Math.cos(y)*.95+Math.sin(y)*-.12);const m=hit?.12:R(.35,1.3);mt.set(t.x+R(-m,m),t.y+(t.eye??1.5)*.8+R(-m,m)*.7,t.z+R(-m,m));
+function fire(a,t,quiet){const arm=a.arm,d=Math.hypot(t.x-a.x,t.z-a.z),run=Math.hypot(t.vx??0,t.vz??0);a.ammo--;a.shotT=arm.wait*(arm.bolt?1.15:1.12);a.noise=1.6;const far=arm.scope?190:95,p=clamp((arm.scope?.62:.40)*S.skill*(a.sure??1)*(1-d/far*.72)*(run>4?.48:run>1.6?.72:1)*(a.v>2?.6:1)*(t.eye<1.2?.8:1),.03,.8),_=0;let hit=Math.random()<p;
+  const near=Math.hypot(a.x-c.camera.position.x,a.z-c.camera.position.z)<230;const seen2=!near&&c.net?.near(a.x,a.z)<230;if((near||seen2)&&!a.hidden){const y=a.yaw;mz.set(a.x-Math.sin(y)*.95-Math.cos(y)*-.12,a.y+(a.low?.95:1.42),a.z-Math.cos(y)*.95+Math.sin(y)*-.12);const m=hit?.12:R(.35,1.3);mt.set(t.x+R(-m,m),t.y+(t.eye??1.5)*.8+R(-m,m)*.7,t.z+R(-m,m));
     // The bullet is a real one: it starts at the shoulder and stops at the first wall, container or car on its way.
-    br.origin.set(a.x,a.y+(a.low?.95:1.45),a.z);br.direction.copy(mt).sub(br.origin);const D=br.direction.length();br.direction.divideScalar(D||1);const w=W.shot(br,hit?D:Math.min(260,D+120));if(w&&w.distance<D-(t.ride?3.6:.35))hit=false;mt.copy(br.origin).addScaledVector(br.direction,w?w.distance:hit?D:Math.min(260,D+120));if(w&&!w.wet&&w.distance<120)c.spark?.(mt,w);if(!w||w.distance>1)c.tracer(mz,mt,arm.cal);c.sound(arm.snd,mz,.8);if(t.player&&!hit)c.whiz(a)}
+    br.origin.set(a.x,a.y+(a.low?.95:1.45),a.z);br.direction.copy(mt).sub(br.origin);const D=br.direction.length();br.direction.divideScalar(D||1);const w=W.shot(br,hit?D:Math.min(260,D+120));if(w&&w.distance<D-(t.ride?3.6:.35))hit=false;mt.copy(br.origin).addScaledVector(br.direction,w?w.distance:hit?D:Math.min(260,D+120));if(w&&!w.wet&&w.distance<120)c.spark?.(mt,w);if(!w||w.distance>1)if(near){c.tracer(mz,mt,arm.cal);c.sound(arm.snd,mz,.8)}c.net?.botShot(a,mz,mt,arm.cal,arm.snd);if(t.player&&!hit)c.whiz(a)}
   else if(hit&&!sight(a,t))hit=false;
-  if(!hit)return;const dm=(arm.shot?DAMAGE[arm.n]*5*Math.max(.12,1-d/24):DAMAGE[arm.n])*(1+.12*(a.lv??0))*(Math.random()<.1?1.7:1);if(t.player){c.hurt(dm*.5,a);a.sure=Math.min(1.25,(a.sure??1)+.03)}else damage(t,dm*(S.arene?(a.ally?.88:t.ally?.60:.72):t.ally?.4:a.ally?.9:.62*Math.max(S.pace,Math.hypot(a.x-body.start.x,a.z-body.start.z)<60?.45:0)),a)}
-function damage(a,d,by,head){if(!a.alive)return false;const s=Math.min(a.armor,d);a.armor-=s;a.hp-=d-s;a.flash=1;a.hurt=2;if(by&&!a.target&&by.alive!==false){a.last={x:by.x,z:by.z,t:4};a.look=Math.atan2(a.x-by.x,a.z-by.z);a.alarm=by}if(a.hp<=0){kill(a,by,head);return true}return false}
-function kill(a,by,head){a.alive=false;a.killer=by;a.dead=0;a.hp=0;a.path=null;a.target=null;a.pitch=0;const z=/z_/.test(a.clip)||a.team==='z';if(z)PP.play(a,Math.random()<.5?'z_mort1':'z_mort2',1,true);else PP.play(a,pick(['mort1','mort2','mort3']),1.15,true);a.mix=1;c.fallen?.(a,by,head)}
+  if(!hit)return;const dm=(arm.shot?DAMAGE[arm.n]*5*Math.max(.12,1-d/24):DAMAGE[arm.n])*(1+.12*(a.lv??0))*(Math.random()<.1?1.7:1);if(t.player){c.hurt(dm*.5,a);a.sure=Math.min(1.25,(a.sure??1)+.03)}else if(t.remote)damage(t,dm*.5,a);else damage(t,dm*(S.arene?(a.ally?.88:t.ally?.60:.72):t.ally?.4:a.ally?.9:.62*Math.max(S.pace,Math.hypot(a.x-body.start.x,a.z-body.start.z)<60?.45:0)),a)}
+function damage(a,d,by,head){if(!a.alive)return false;if((a.remote||a.puppet)&&c.net?.damage(a,d,by,head)){a.flash=1;return false}const s=Math.min(a.armor,d);a.armor-=s;a.hp-=d-s;a.flash=1;a.hurt=2;if(by&&!a.target&&by.alive!==false){a.last={x:by.x,y:by.y,z:by.z,t:4};a.look=Math.atan2(a.x-by.x,a.z-by.z);a.alarm=by}if(a.hp<=0){kill(a,by,head);return true}return false}
+function kill(a,by,head){a.alive=false;a.killer=by;a.dead=0;a.hp=0;a.path=null;a.target=null;a.pitch=0;c.net?.killed(a,by,head);const z=/z_/.test(a.clip)||a.team==='z';if(z)PP.play(a,Math.random()<.5?'z_mort1':'z_mort2',1,true);else PP.play(a,pick(['mort1','mort2','mort3']),1.15,true);a.mix=1;c.fallen?.(a,by,head)}
 // ---------- Fights ----------
 const rival=(a,b)=>b.alive&&b.team!==a.team&&!b.hidden&&b.state!=='saut';
-function watch(a){let best=null,bd=1e9;const L=S.list;for(const b of L){if(b===a||!rival(a,b))continue;const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),range=((a.arm?.scope?135:78)+(b.noise>0?45:0))*(b.player||b.ally||a.ally?1:.75*S.pace);if(d>range)continue;const k=Math.abs(ang(Math.atan2(-dx,-dz)-a.yaw));if(k>1.15&&d>9&&b!==a.alarm&&!(b.noise>0&&d<55))continue;const s=d*(b===a.target?.7:1)*(b===a.alarm?.5:1);if(s<bd){bd=s;best=b}}
-  a.alarm=null;if(best&&!sight(a,best))best=null;if(best){if(a.target!==best){a.react=R(.28,.75)/S.skill+(bd>45?.25:0);a.burst=0}a.target=best;a.last={x:best.x,z:best.z,t:7};a.seen=1}else if(a.target){a.target=null}}
+function watch(a){let best=null,bd=1e9;const L=S.list;for(const b of L){if(b===a||!rival(a,b))continue;const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),range=((a.arm?.scope?135:78)+(b.noise>0?45:0))*(b.player||b.remote||b.ally||a.ally?1:.75*S.pace);if(d>range)continue;const k=Math.abs(ang(Math.atan2(-dx,-dz)-a.yaw));if(k>1.15&&d>9&&b!==a.alarm&&!(b.noise>0&&d<55))continue;const s=d*(b===a.target?.7:1)*(b===a.alarm?.5:1);if(s<bd){bd=s;best=b}}
+  a.alarm=null;if(best&&!sight(a,best))best=null;if(best){if(a.target!==best){a.react=R(.28,.75)/S.skill+(bd>45?.25:0);a.burst=0}a.target=best;a.last={x:best.x,y:best.y,z:best.z,t:7};a.seen=1}else if(a.target){a.target=null}}
 function hide(a,t){for(let i=0;i<14;i++){const g=R(0,6.28),d=R(4,15),x=a.x+Math.cos(g)*d,z=a.z+Math.sin(g)*d,j=ix(x,z);if(wall[j])continue;const p={x,y:W.floor(x,z,a.y+2),z,eye:1.4};if(!sight(p,t))return[x,z]}return null}
-function fight(a,dt){const t=a.target,dx=t.x-a.x,dz=t.z-a.z,d=Math.hypot(dx,dz);a.look=Math.atan2(-dx,-dz);a.aimp=clamp(Math.atan2(t.y+(t.eye??1.5)*.8-a.y-1.42,d),-.7,.7);a.react-=dt;
-  if((a.hp<42||a.reload>0&&d>14)&&!a.fled&&Math.random()<dt*2.2){const h=hide(a,t);a.fled=5;if(h){a.state='abri';a.path=way(a.x,a.z,...h,1500)??[h];a.pi=0;return}}
-  a.strafeT-=dt;if(a.strafeT<0){a.strafeT=R(.6,1.7);a.strafe=pick([-1,1,-1,1,0]);a.low=!phone||d>8?Math.random()<(d>25?.45:.15):false;if(a.arm.scope)a.strafe*=Math.random()<.5?1:0}
-  const near=a.arm.scope&&(!a.ally||S.arene)?28:a.push??9,far=a.arm.scope?95:34,f=d<near?-.7:d>far?1:a.brave>.6&&d>14?.6:0,v=a.low?0:3.1,ux=dx/d,uz=dz/d;a.wx=(ux*f-uz*a.strafe)*v;a.wz=(uz*f+ux*a.strafe)*v;if(a.ally&&!S.arene){const X=player.x-a.x,Z=player.z-a.z,D=Math.hypot(X,Z);if(D>13){a.wx=X/D*4.6;a.wz=Z/D*4.6}else if(d>16){a.wx*=.25;a.wz*=.25}}const j=ix(a.x+a.wx*.8,a.z+a.wz*.8);if(wall[j]&&!a.inside){a.strafe*=-1;a.wx=a.wz=0}
-  if(a.react<=0&&a.reload<=0&&Math.abs(ang(a.yaw-a.look))<.25){a.shotT-=dt;a.hold-=dt;if(a.hold<=0&&a.shotT<=0){if(a.burst<=0)a.burst=a.arm.bolt?1:d<13?9:3+(Math.random()*4|0);fire(a,t);if(--a.burst<=0)a.hold=a.arm.bolt?.5:R(.22,.7)*(1+d/70);if(a.ammo<=0){a.reload=a.arm.load*1.25;a.ammo=a.arm.size}}}}
+/** A place close by where the other one does not see us; inside a house, one of its rooms. */
+function shelter(a,t){if(a.inside&&a.area?.ready){const q=ST.any(a.area,(x,y,z)=>Math.hypot(x-a.x,z-a.z)<7&&Math.abs(y-a.y)<1&&!sight({x,y,z,eye:1.4},t),24);return q&&[q[0],q[2],q[1]]}const h=hide(a,t);return h&&[...h,a.y]}
+const reach=(a,q)=>{if(a.inside&&a.area?.ready)return walkTo(a,q[0],q[2]??a.y,q[1]);a.path=way(a.x,a.z,q[0],q[1],1500)??[[q[0],q[1]]];a.pi=0;return true};
+function shoot(a,t,d,dt){if(a.react<=0&&a.reload<=0&&Math.abs(ang(a.yaw-a.look))<.25){a.shotT-=dt;a.hold-=dt;if(a.hold<=0&&a.shotT<=0){if(a.burst<=0)a.burst=a.arm.bolt?1:d<13?9:3+(Math.random()*4|0);fire(a,t);if(--a.burst<=0)a.hold=a.arm.bolt?.5:R(.22,.7)*(1+d/70);if(a.ammo<=0){a.reload=a.arm.load*1.25;a.ammo=a.arm.size}}}}
+function fight(a,dt){const t=a.target,dx=t.x-a.x,dz=t.z-a.z,d=Math.hypot(dx,dz)||.1;a.look=Math.atan2(-dx,-dz);a.aimp=clamp(Math.atan2(t.y+(t.eye??1.5)*.8-a.y-1.42,d),-.9,.9);a.react-=dt;a.expo=(a.expo??0)+dt;
+  // Hurt, empty, or in the open for too long: behind something, then out again.
+  if(!a.fled&&(a.hp<42||a.reload>0&&d>9||a.expo>a.nerve&&d>11)&&Math.random()<dt*3){const h=shelter(a,t);a.fled=a.hp<42?5:3.5;if(h&&reach(a,h)){a.state='abri';a.peek=[a.x,a.z,a.y];a.heal=0;a.sit=a.hp<60?3.2:R(.5,1.5);a.expo=0;a.nerve=R(1.4,3.6);return}}
+  if(a.bombs>0&&d>9&&d<27&&(a.lobT=(a.lobT??R(2,6))-dt)<0){a.lobT=R(5,11);if(!a.inside||Math.abs(t.y-a.y)<1){a.bombs--;c.lob?.(a,t)}}
+  a.strafeT-=dt;if(a.strafeT<0){a.strafeT=R(.5,1.5);a.strafe=pick([-1,1,-1,1,0]);a.low=!phone||d>8?Math.random()<(d>25?.45:.15):false;if(a.arm.scope)a.strafe*=Math.random()<.5?1:0}
+  const near=a.arm.scope&&(!a.ally||S.arene)?28:a.push??9,far=a.arm.scope?95:34,f=d<near?-.7:d>far?1:a.brave>.6&&d>14?.6:0,v=a.low?0:3.3,ux=dx/d,uz=dz/d;a.wx=(ux*f-uz*a.strafe)*v;a.wz=(uz*f+ux*a.strafe)*v;if(a.ally&&!S.arene){const X=player.x-a.x,Z=player.z-a.z,D=Math.hypot(X,Z);if(D>13){a.wx=X/D*4.6;a.wz=Z/D*4.6}else if(d>16){a.wx*=.25;a.wz*=.25}}
+  if(a.inside&&a.area?.ready){if(ST.near(a.area,a.x+a.wx*.22,a.y,a.z+a.wz*.22,.5)<0){a.strafe*=-1;a.wx=a.wz=0}}else{const j=ix(a.x+a.wx*.8,a.z+a.wz*.8);if(wall[j]){a.strafe*=-1;a.wx=a.wz=0}}
+  shoot(a,t,d,dt)}
 // ---------- Battle Royale ----------
 function home(a){const z=c.zone(),t=z.next??z.zone;let best=null,b=1e9;for(let i=0;i<26;i++){const h=pick(HOMES);if(a.visited.has(h)||Math.hypot(h.x-t.x,h.z-t.z)>t.r-6)continue;const d=Math.hypot(h.x-a.x,h.z-a.z)+R(0,60);if(d<b){b=d;best=h}}return best}
 function wander(a){const z=c.zone(),t=z.next??z.zone,r=Math.max(2,t.r*.75);for(let i=0;i<20;i++){const g=R(0,6.28),d=Math.sqrt(Math.random())*r,x=t.x+Math.cos(g)*d,q=t.z+Math.sin(g)*d;if(free(ix(x,q))){travel(a,x,q);return}}travel(a,t.x,t.z)}
-function live(a,dt){const z=c.zone();a.fled=Math.max(0,(a.fled??0)-dt);if(a.reload>0)a.reload-=dt;
-  if(a.target&&a.target.alive&&a.arm){if(a.state!=='abri'){a.state='combat';fight(a,dt);return}}
-  if(a.state==='abri'){a.low=false;if(follow(a,5.2,dt)){a.wx=a.wz=0;a.low=true;a.heal=(a.heal??0)+dt;if(a.last)a.look=Math.atan2(a.x-a.last.x,a.z-a.last.z);if(a.heal>3.2){a.heal=0;a.hp=Math.min(100,a.hp+55);a.armor=Math.min(100,a.armor+50);a.state='libre'}}return}
+const close=a=>Math.min(Math.hypot(a.x-c.camera.position.x,a.z-c.camera.position.z),c.net?.near(a.x,a.z)??1e9)<(phone?70:170);
+/** What to do in a house: the chest, then what lies there, then a look through the windows. */
+function errand(a){const h=a.home,A=a.area;if(!A?.ready||!h)return false;let best=null,b=1e9;
+  for(const q of S.chests?.()??[])if(!q.open&&q.by!==a&&!(q.by?.alive)&&h.in?.(q.x,q.z)&&Math.abs(q.y-a.y)<14){const d=Math.hypot(q.x-a.x,q.z-a.z)+Math.abs(q.y-a.y)*3;if(d<b){b=d;best=q}}
+  if(best){for(const[u,v]of[[0,1],[1,0],[0,-1],[-1,0],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]]){const i=ST.near(A,best.x+u*1.05,best.y,best.z+v*1.05,.55);if(i>=0&&walkTo(a,A.x[i],A.y[i],A.z[i])){best.by=a;a.todo={k:'coffre',q:best};return true}}}
+  let it=null;b=1e9;for(const i of S.items?.()??[]){if(i.f||i.on||!h.in?.(i.x,i.z)||!wants(a,i)||Math.abs(i.y-a.y)>9)continue;const d=Math.hypot(i.x-a.x,i.z-a.z)+Math.abs(i.y-a.y)*3;if(d<b){b=d;it=i}}
+  if(it&&(a.chores=(a.chores??0)+1)<5&&walkTo(a,it.x,it.y,it.z)){a.todo={k:'objet',i:it};return true}
+  if((a.rooms=(a.rooms??0)+1)<=(a.brave<.5?3:2)){const q=ST.any(A,(x,y,z)=>h.deep?.(x,z)&&Math.hypot(x-a.x,z-a.z)>2.5);if(q&&walkTo(a,...q)){a.todo={k:'guet'};return true}}
+  return false}
+const wants=(a,i)=>i.k==='arme'?!a.arm||(i.lv??0)>(a.lv??0)+.5:i.k==='plaque'?a.armor<100:i.k==='soin'?a.hp<70:i.k==='argent'?Math.random()<.02:false;
+/** Takes what is on the ground. */
+function grab(a,i){if(i.k==='arme'){const o=a.arm&&{a:a.arm.i,lv:a.lv??0};arm(a,i.a);a.lv=i.lv??0;if(i.set)a.set=i.set;S.took?.(i,o,a)}else{if(i.k==='plaque')a.armor=Math.min(100,a.armor+50);if(i.k==='soin')a.hp=Math.min(100,a.hp+45);S.took?.(i,null,a)}}
+/** The longest view from where one stands: through a window or a door. */
+const vr=new T.Ray;function lookout(a){let b=0,best=a.look;const g=R(0,6.28);for(let i=0;i<10;i++){const y=g+i*.628;vr.origin.set(a.x,a.y+1.5,a.z);vr.direction.set(-Math.sin(y),0,-Math.cos(y));const h=W.shot(vr,60,null,true),d=h?h.distance:60;if(d>b){b=d;best=y}}a.view=best;return b}
+function dwell(a,dt){const A=a.area;if(!A?.ready){a.wx=a.wz=0;return}if(!a.todo&&!a.leaving&&!errand(a)){a.leaving=true;const d=a.door.o;if(!walkTo(a,d[0],W.terrain(...d),d[1])){a.leaving=false;out(a);return}}
+  if(a.steps){a.busyT=0;if(!climb(a,a.leaving?3.2:2.7,dt)){a.look=Math.atan2(-a.wx,-a.wz);return}}
+  a.wx=a.wz=0;if(a.leaving){out(a);return}const o=a.todo;a.busyT=(a.busyT??0)+dt;
+  if(o.k==='coffre'){const q=o.q;a.look=Math.atan2(a.x-q.x,a.z-q.z);if(q.open&&!o.mine){a.todo=null;q.by=null;return}a.low=a.busyT<1.1;if(!o.mine&&a.busyT>1){o.mine=true;a.busyT=0;S.opened?.(q,a)}if(o.mine&&a.busyT>.95){for(const i of(S.items?.()??[]).filter(i=>!i.f&&Math.hypot(i.x-a.x,i.z-a.z)<2.6&&Math.abs(i.y-a.y)<1&&wants(a,i)))grab(a,i);a.todo=null;a.chores=0}return}
+  if(o.k==='objet'){if((S.items?.()??[]).includes(o.i)&&Math.hypot(o.i.x-a.x,o.i.z-a.z)<1.5)grab(a,o.i);a.todo=null;return}
+  if(a.view===undefined||a.busyT<=dt*1.5){lookout(a);a.stay=R(1.2,a.brave<.5?6:3)}a.look=a.view+Math.sin(a.t*.9+a.id)*.35;if(a.busyT>a.stay){a.todo=null;a.view=undefined}}
+function out(a){a.inside=false;a.area=a.steps=a.todo=null;a.leaving=false;a.state='libre';a.floorY=undefined;a.rooms=a.chores=0}
+function live(a,dt){const z=c.zone();a.nerve??=R(1.4,3.6);a.fled=Math.max(0,(a.fled??0)-dt);if(a.reload>0)a.reload-=dt;
+  if(a.target&&a.target.alive&&a.arm){if(a.state!=='abri'){if(a.todo?.q)a.todo.q.by=null;a.todo=a.steps=null;a.state='combat';fight(a,dt);return}}else a.expo=0;
+  if(a.state==='abri'){a.low=false;const there=a.inside&&a.area?climb(a,4.4,dt):follow(a,5.4,dt);if(there){a.wx=a.wz=0;a.low=true;a.heal=(a.heal??0)+dt;if(a.last)a.look=Math.atan2(a.x-a.last.x,a.z-a.last.z);if(a.target&&a.heal>.35&&a.reload<=0&&a.hp>25){a.state='combat';a.low=false;return}
+      if(a.heal>a.sit){a.heal=0;if(a.hp<70&&a.sit>3){a.hp=Math.min(100,a.hp+55);a.armor=Math.min(100,a.armor+50)}a.state='libre';a.low=false;if(a.peek&&reach(a,a.peek)){a.state='coin';a.peekT=2.4}}}else a.look=Math.atan2(-a.wx,-a.wz);return}
+  if(a.state==='coin'){a.peekT-=dt;const there=a.inside&&a.area?climb(a,2.6,dt):follow(a,2.6,dt);if(a.last)a.look=Math.atan2(a.x-a.last.x,a.z-a.last.z);if(there||a.peekT<0){a.path=a.steps=null;a.state='libre'}return}
   a.low=false;a.aimp=0;if(a.state==='combat')a.state='libre';
-  if(a.last&&(!a.ally||S.arene)){a.last.t-=dt;if(a.last.t<=0||a.brave<.35)a.last=null;else{if(!a.path&&!a.asked)travel(a,a.last.x,a.last.z);if(follow(a,3.4,dt)&&a.path===null&&!a.asked){a.look+=dt*1.6;a.wx=a.wz=0}else a.look=Math.atan2(-a.wx,-a.wz);return}}
+  if(a.last&&(!a.ally||S.arene)){a.last.t-=dt;if(a.last.t<=0||a.brave<.35)a.last=null;else if(a.inside&&a.area?.ready){if(!a.steps&&(a.seek=(a.seek??0)-dt)<0){a.seek=1.5;if(!walkTo(a,a.last.x,a.last.y??a.y,a.last.z))a.last=null}if(a.last&&!climb(a,2.8,dt))a.look=Math.atan2(-a.wx,-a.wz);else if(a.last){a.wx=a.wz=0;a.look+=dt*1.6}if(a.last)return}
+    else{if(!a.path&&!a.asked)travel(a,a.last.x,a.last.z);if(follow(a,3.6,dt)&&a.path===null&&!a.asked){a.look+=dt*1.6;a.wx=a.wz=0}else a.look=Math.atan2(-a.wx,-a.wz);return}}
   if(S.arene){S.arene(a,dt);return}if(a.ally){ally(a,dt);return}
   // The zone comes first.
-  const zn=z.next??z.zone,out=Math.hypot(a.x-zn.x,a.z-zn.z)-zn.r;if(out>0&&!a.inside&&a.state!=='fuite'&&(z.closing||z.left<out/4.6+a.wary)){a.state='fuite';a.goal=null;wander(a)}
+  const zn=z.next??z.zone,off=Math.hypot(a.x-zn.x,a.z-zn.z)-zn.r;if(off>0&&a.state!=='fuite'&&(z.closing||z.left<off/4.6+a.wary)){if(a.inside&&a.area?.ready){if(!a.leaving){if(a.todo?.q)a.todo.q.by=null;a.todo=null;a.rooms=9;a.chores=9}}else{a.inside=false;a.state='fuite';a.goal=null;wander(a)}}
   if(a.state==='fuite'){if(follow(a,5.4,dt)&&!a.asked){a.state='libre'}else a.look=Math.atan2(-a.wx,-a.wz);return}
+  if(a.inside&&a.area){dwell(a,dt);return}
   if(a.state==='pause'){a.wx=a.wz=0;a.hold-=dt;a.look+=Math.sin(a.t*6+a.id)*dt*.9;if(a.hold<=0){if(a.inside){a.state='sortir'}else a.state='libre'}return}
   if(a.state==='entrer'){a.look=Math.atan2(-a.wx,-a.wz);if(go(a,...a.door.i,2.6,dt,.6)||(a.tryT-=dt)<0){a.state='pause';a.hold=R(2.2,5);a.inside=true;loot(a)}return}
   if(a.state==='sortir'){a.look=Math.atan2(-a.wx,-a.wz);if(go(a,...a.door.o,2.8,dt,.7)||(a.tryT-=dt)<-6){a.state='libre';a.inside=false}return}
-  if(a.state==='aller'){if(follow(a,4.9,dt)&&!a.asked){a.state='entrer';a.tryT=4}else a.look=Math.atan2(-a.wx,-a.wz);return}
-  a.wx=a.wz=0;const h=z.phase<4?home(a):null;if(h&&Math.random()<.85){a.visited.add(h);a.door=h.doors.reduce((p,q)=>Math.hypot(q.o[0]-a.x,q.o[1]-a.z)<Math.hypot(p.o[0]-a.x,p.o[1]-a.z)?q:p);a.state='aller';travel(a,...a.door.o)}else{a.state='fuite';wander(a)}}
-function loot(a){if(!a.arm||Math.random()<.4){const r=Math.random();arm(a,r<.28?0:r<.52?1:r<.62?2:r<.79?6:r<.89?7:r<.96?8:4);a.lv=Math.min(2,(a.lv??-1)+1)}a.armor=Math.min(100,a.armor+50);a.hp=Math.min(100,a.hp+30);c.picked?.(a)}
-function arm(a,i){a.arm=c.ARMS[i];a.gun=a.arm.n;a.ammo=a.arm.size;a.reload=0}
+  if(a.state==='aller'){const n=Math.hypot(a.door.o[0]-a.x,a.door.o[1]-a.z);if(n<45&&close(a))inside(a.home);if(follow(a,4.9,dt)&&!a.asked){if(n<3&&close(a)){const A=inside(a.home);if(!A.ready){a.wx=a.wz=0;a.look+=dt*Math.sin(a.t*2+a.id);if((a.waitT=(a.waitT??0)+dt)<6)return}else if(ST.near(A,a.x,a.y,a.z,2.2)>=0){a.area=A;a.inside=true;a.state='dedans';a.todo=null;a.leaving=false;a.rooms=a.chores=0;a.waitT=0;return}}a.waitT=0;a.state='entrer';a.tryT=4}else a.look=Math.atan2(-a.wx,-a.wz);return}
+  a.wx=a.wz=0;const h=z.phase<4?home(a):null;if(h&&Math.random()<.85){a.visited.add(h);a.home=h;a.door=h.doors.reduce((p,q)=>Math.hypot(q.o[0]-a.x,q.o[1]-a.z)<Math.hypot(p.o[0]-a.x,p.o[1]-a.z)?q:p);a.state='aller';travel(a,...a.door.o)}else{a.state='fuite';wander(a)}}
+function loot(a){if(S.far?.(a.home,a))return;if(!a.arm||Math.random()<.4){const r=Math.random();arm(a,r<.28?0:r<.52?1:r<.62?2:r<.79?6:r<.89?7:r<.96?8:4);a.lv=Math.min(2,(a.lv??-1)+1)}a.armor=Math.min(100,a.armor+50);a.hp=Math.min(100,a.hp+30);c.picked?.(a)}
+function arm(a,i){a.bombs??=Math.random()<.55?1:0;a.arm=c.ARMS[i];a.gun=a.arm.n;a.ammo=a.arm.size;a.reload=0}
 /** A friend: stays near the player, looks everywhere, shoots the others. */
 function ally(a,dt){const p=player,s=a.slot??0,g=p.yaw+Math.PI+[0,.9,-.9,1.7,-1.7][s%5]+(s>4?.4:0),r=2.6+s*.45,x=p.x+Math.sin(g+Math.PI)*r*-1,z=p.z+Math.cos(g+Math.PI)*r*-1,d=Math.hypot(p.x-a.x,p.z-a.z);if(d>95||Math.abs(p.y-a.y)>9&&d<14&&(a.lostT=(a.lostT??0)+dt)>9){a.lostT=0;const j=nearFree(p.x-Math.sin(p.yaw+Math.PI)*14,p.z-Math.cos(p.yaw+Math.PI)*14);if(j>=0){a.x=X(j);a.z=Z(j);a.y=W.floor(a.x,a.z,p.y+3)}return}
   a.rep=(a.rep??0)-dt;if(d>r+2.5&&a.rep<0){a.rep=.7;const j=ix(x,z);travel(a,...(wall[j]?[p.x,p.z]:[x,z]))}if(!follow(a,d>9?6.2:4.2,dt)){a.look=Math.atan2(-a.wx,-a.wz);return}a.wx=a.wz=0;if((a.lookT=(a.lookT??0)-dt)<0){a.lookT=R(1.2,3.5);a.look=p.yaw+R(-1.4,1.4)}}
@@ -91,14 +130,14 @@ const chute=new T.InstancedMesh(c.canopy,new T.MeshStandardMaterial({vertexColor
 function falling(a,dt){const g=W.floor(a.tx,a.tz,60),dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz),veil=a.y<a.open;a.fallv+=((veil?-7.5:-42)-a.fallv)*Math.min(1,dt*(veil?1.8:.9));const v=Math.min(veil?11:34,d/Math.max(.6,(a.y-g)/-a.fallv));if(d>.2){a.x+=dx/d*Math.min(v*dt,d);a.z+=dz/d*Math.min(v*dt,d);a.yaw=Math.atan2(-dx,-dz)}a.y+=a.fallv*dt;a.veil=veil;if(a.y<=g+.05){a.y=a.sol=g;a.state='libre';a.veil=false;a.vy=0;PP.play(a,'vise');a.landed=true}}
 // ---------- Every picture ----------
 let turn=0;const alive=()=>actors.reduce((n,a)=>n+(a.alive&&!a.ally?1:0),0);
-function tick(dt){turn++;Object.assign(player,c.me());S.list=player.alive?[player,...actors]:actors;player.noise=Math.max(0,player.noise-dt);solve(phone?1:2);const px=c.camera.position.x,pz=c.camera.position.z;
-  for(let i=actors.length;i--;){const a=actors[i];if(!a)continue;if(!a.alive){a.dead+=dt;if(a.dead<3)PP.step(a,dt);if(a.dead>(c.mode==='survie'?7:22)){a.y-=dt*.4;a.sol=undefined;if(a.dead>(c.mode==='survie'?9:25))actors.splice(i,1)}continue}
-    const d2=Math.hypot(a.x-px,a.z-pz),near=d2<(phone?55:90)||a.ally;let q=dt;if(!near){a.lag=(a.lag??0)+dt;if((turn+a.id)%4)continue;q=Math.min(.2,a.lag);a.lag=0}
-    a.noise=Math.max(0,a.noise-q);if(a.state==='saut'){falling(a,q);PP.step(a,q);continue}if(a.brain){a.brain(a,q,near);PP.step(a,q);continue}
+function tick(dt){turn++;Object.assign(player,c.me());S.list=player.alive?[player,...actors]:actors;player.noise=Math.max(0,player.noise-dt);solve(phone?1:2);ST.work(phone?1:2);const px=c.camera.position.x,pz=c.camera.position.z;
+  for(let i=actors.length;i--;){const a=actors[i];if(!a)continue;if(!a.alive&&a.remote){a.dead+=dt;if(a.dead<3)PP.step(a,dt);if(a.dead>6)a.hidden=true;continue}if(!a.alive){a.dead+=dt;if(a.dead<3)PP.step(a,dt);if(a.dead>(c.mode==='survie'?7:22)){a.y-=dt*.4;a.sol=undefined;if(a.dead>(c.mode==='survie'?9:25))actors.splice(i,1)}continue}
+    const d2=Math.min(Math.hypot(a.x-px,a.z-pz),c.net?.near(a.x,a.z)??1e9),near=d2<(phone?55:90)||a.ally;let q=dt;if(!near){a.lag=(a.lag??0)+dt;if((turn+a.id)%4)continue;q=Math.min(.2,a.lag);a.lag=0}
+    a.noise=Math.max(0,a.noise-q);if(a.state==='saut'&&!a.puppet){falling(a,q);PP.step(a,q);continue}if(a.brain){a.brain(a,q,near);PP.step(a,q);continue}
     if(a.state==='avion')continue;
     a.wake-=q;if(a.wake<=0){a.wake=d2<220?R(.22,.4):R(.7,1.1);if(a.arm)watch(a)}
     a.wx??=0;a.wz??=0;live(a,q);const k=Math.min(1,q*9);a.vx+=((a.wx||0)-a.vx)*k;a.vz+=((a.wz||0)-a.vz)*k;a.x+=a.vx*q;a.z+=a.vz*q;a.v=Math.hypot(a.vx,a.vz);
-    if(near||(turn>>2)%2)place(a,q,near);if(a.path&&a.v>1){a.sx??=a.x;a.sz??=a.z;a.stuck=(a.stuck??0)+q;if(a.stuck>1.6){if(Math.hypot(a.x-a.sx,a.z-a.sz)<1.2){const e=a.path[a.path.length-1];const j=nearFree(a.x+R(-3,3),a.z+R(-3,3));if(j>=0&&!near){a.x=X(j);a.z=Z(j)}else if(j>=0)a.path.splice(a.pi,0,[X(j),Z(j)])}a.stuck=0;a.sx=a.x;a.sz=a.z}}
+    if(a.inside&&a.area&&!near&&a.floorY!==undefined){a.y+=(a.floorY-a.y)*Math.min(1,q*5);a.sol=a.y}else if(near||(turn>>2)%2)place(a,q,near);if(a.path&&a.v>1){a.sx??=a.x;a.sz??=a.z;a.stuck=(a.stuck??0)+q;if(a.stuck>1.6){if(Math.hypot(a.x-a.sx,a.z-a.sz)<1.2){const e=a.path[a.path.length-1];const j=nearFree(a.x+R(-3,3),a.z+R(-3,3));if(j>=0&&!near){a.x=X(j);a.z=Z(j)}else if(j>=0)a.path.splice(a.pi,0,[X(j),Z(j)])}a.stuck=0;a.sx=a.x;a.sz=a.z}}
     a.yaw+=ang(a.look-a.yaw)*Math.min(1,q*(a.target?8:6));a.pitch+=((a.aimp??0)-a.pitch)*Math.min(1,q*8);a.eye=a.low?1.05:1.55;legs(a);PP.step(a,q)}
   near2()}
 /** Nobody inside another. */
@@ -108,11 +147,11 @@ function near2(){for(let i=0;i<actors.length;i++){const a=actors[i];if(!a.alive|
 const oc=v3();function hit(ray,far=900,skip){let best=null;const o=ray.origin,d=ray.direction;for(const a of actors){if(!a.alive||a===skip||a.hidden||a.ally||a.state==='avion')continue;const s=a.size,low=a.low?.66:1,rad=.30*s+(phone?.06:0);oc.set(a.x-o.x,0,a.z-o.z);const t0=oc.x*d.x+oc.z*d.z,dl=d.x*d.x+d.z*d.z;const t=dl>1e-4?t0/dl:(a.y+1-o.y)/d.y;if(t<0||t>far+1)continue;const y=o.y+d.y*t-a.y,h=Math.hypot(o.x+d.x*t-a.x,o.z+d.z*t-a.z);const hy=1.68*s*low,H=y>hy-.17*s&&y<hy+.19*s&&h<.17*s+(phone?.03:0),B=y>.02&&y<hy-.1*s&&h<rad;if((H||B)&&(!best||t<best.d))best={a,d:Math.max(0,t-.25),head:H}}return best&&best.d<far?best:null}
 const m4=new T.Matrix4,qq=new T.Quaternion,up=v3(0,1,0),one=v3(1,1,1);
 function draw(cam,zoom){PP.draw(actors,cam,zoom);let n=0;for(const a of actors)if(a.veil&&n<60&&!a.hidden)chute.setMatrixAt(n++,m4.compose(q0.set(a.x,a.y+.2,a.z),qq.setFromAxisAngle(up,a.yaw),one));chute.count=n;chute.visible=n>0;if(n)chute.instanceMatrix.needsUpdate=true}
-const clear=()=>{actors.length=0;asks.length=0;chute.count=0};
+const clear=()=>{actors.length=0;for(const q of S.chests?.()??[])q.by=null;asks.length=0;chute.count=0};
 /** Fifty-nine people in the plane. */
 function crowd(total,teams){clear();const names=NAMES.slice().sort(()=>Math.random()-.5);for(let i=0;i<total;i++){const a=add(pick(['soldat','soldat2','raid','soldat','soldat2']),{team:teams?1+((i+1)>>1):1+i,name:names[i%names.length],state:'avion',hidden:true,brave:Math.random(),wary:R(5,40),tint:[R(.85,1.12),R(.85,1.12),R(.85,1.1)]});const h=pick(HOMES);a.h0=h;a.jump=null}return actors}
 /** They jump when the plane passes close to where they want to land. */
 function plane(p,d){for(const a of actors){if(a.state!=='avion')continue;const h=a.h0;if(a.jump===null)a.jump=clamp((h.x*d.x+h.z*d.z)-R(20,70),-330,330);if(p.x*d.x+p.z*d.z>=a.jump){const t=pick(h.doors).o;drop(a,p.x+R(-2,2),p.y-3,p.z+R(-2,2),...t)}}}
 /** Outside the zone, everybody suffers. */
 let gasT=0;function gas(z,d,dt){gasT+=dt;if(gasT<1)return;gasT=0;for(const a of actors)if(a.alive&&a.state!=='avion'&&a.state!=='saut'&&!a.duel&&Math.hypot(a.x-z.x,a.z-z.z)>z.r+1){a.hp-=d;if(a.hp<=0)kill(a,null)}}
-return{survey,linked,names:()=>NAMES.slice().sort(()=>Math.random()-.5),gas,actors,add,tick,draw,hit,damage,kill,way,nearFree,free,wall,ix,X,Z,sight,drop,crowd,plane,clear,alive,player,arm,place,go,follow,travel,fire,S,HOMES,legs,ang,watch,fight}}
+return{ST,inside,climb,walkTo,shoot,survey,linked,names:()=>NAMES.slice().sort(()=>Math.random()-.5),gas,actors,add,tick,draw,hit,damage,kill,way,nearFree,free,wall,ix,X,Z,sight,drop,crowd,plane,clear,alive,player,arm,place,go,follow,travel,fire,S,HOMES,legs,ang,watch,fight}}

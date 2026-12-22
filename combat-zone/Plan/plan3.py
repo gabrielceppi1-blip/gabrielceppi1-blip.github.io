@@ -31,10 +31,12 @@ TOWN = {*range(len(MAIN), len(P["route"]))}
 P["chemin"] = [[(100, 146), (108, 100), (104, 30)], [(146, 126), (160, 80), (140, 10)], [(116, -112), (108, -50), (104, 30)], [(164, -92), (170, -30), (180, 26)], [(116, -112), (120, -170), (150, -220)], [(164, -92), (186, -160), (196, -232)], [(-160, -100), (-170, -40), (-206, 4)], [(-122, 12), (-126, -50), (-160, -100)], [(-176, 214), (-206, 236)], [(-46, 26), (-54, 80), (-30, 104)], [(134, 214), (150, 170), (146, 126)], [(-204, 96), (-240, 100), (-276, 74)], [(-152, -186), (-190, -200), (-238, -226)]]
 P["villes"] = [(30, 20, 60, 60), (12, -282, 44, 34), (30, 270, 56, 34), (-234, -296, 42, 34), (242, 248, 44, 38), (240, -244, 36, 34)]
 P["collines"] = [(140, 172, 10, 28), (126, 72, 12, 30), (140, -44, 12, 32), (90, -150, 9, 26), (190, -170, 9, 26), (-184, -170, 10, 28), (-190, -52, 12, 32), (-150, 100, 6, 22), (-170, 168, 9, 28), (-52, 128, 9, 26), (-40, -130, 10, 30), (196, 90, 9, 26), (290, -100, 7, 20), (-330, 150, 6, 20), (-320, -20, 6, 18), (-160, 312, 7, 24), (190, 290, 6, 18), (-180, -340, 5, 18), (60, -40, 5, 16), (-30, 176, 7, 22), (300, 60, 6, 20)]
+P["collines"] = [(x, y, round(z * 1.6, 1), round(r * 1.08)) for x, y, z, r in P["collines"]]      # hills one really climbs
 P["plats"] = [(338, -170, 17), (338, -188, 15), (22, 350, 14), (46, 348, 14), (68, 344, 10), (-238, 250, 10), (-220, 244, 8), (286, 60, 11), (120, -262, 11), (-140, 296, 11), (-262, -176, 11), (74, -158, 7), (180, 60, 7), (244, 218, 7), (118, 174, 7), (-201, 268, 19), (-170, 268, 19), (-139, 268, 17), (54, 285, 24), (128, 70, 7), (-196, -48, 7), (120, -196, 11), (-214, 122, 5), (-20, 262, 5), (-172, 170, 5), (292, -98, 5)]
-FIXED = [["usine", -246, 234, 0], ["hangar", 318, -6, 0], ["chantier", 246, 254, 12], ["eglise", 30, 14, 0], ["eglise", -240, -288, 70], ["station", 262, 116, 84], ["station", -170, -4, 180], ["entrepot", 300, -192, 90], ["entrepot", 238, -254, 30],
+FIXED = [["usine", -246, 234, 0], ["hangar", 318, -6, 0], ["chantier", 246, 254, 12], ["eglise", 30, 39.3, 0], ["mairie", 4.7, 21.8, 63], ["commerce", 56.2, 20.9, -66], ["maison_bourg", 8.1, 2.9, 106], ["epicerie", 48.2, 1.2, -113], ["etage", 9.0, 41.7, 33], ["residence", 52.8, 39.2, -37], ["station", 262, 116, 84], ["station", -170, -4, 180], ["entrepot", 300, -192, 90], ["entrepot", 238, -254, 30],
  ["centre", 54, 285, 0], ["depot", -201, 268, 0], ["depot", -170, 268, 0], ["depot", -139, 268, 0], ["controle", 128, 70, 100], ["controle", -196, -48, -80], ["vieille_station", 120, -198, 200], ["chateau_eau", -214, 122, 0], ["chateau_eau", -20, 262, 0], ["antenne", -172, 170, 0], ["antenne", 292, -98, 20],
- ["manufacture", -206, 226, 0], ["manufacture", 222, -272, 100], ["halle", 300, 200, 60], ["minoterie", -150, 196, 25], ["guet", 172, -160, 30], ["guet", -166, -160, 80], ["guet", -40, 128, 10], ["guet", 192, 96, 50], ["guet", -330, 210, 20], ["maison_bois", 150, -40, 200], ["epicerie", -118, 214, 160], ["epicerie", 176, 30, 180], ["commerce", 76, 44, 122], ["garage", -4, -20, 45]]
+ ["manufacture", -206, 226, 0], ["manufacture", 222, -272, 100], ["halle", 300, 200, 60], ["minoterie", -150, 196, 25], ["guet", 172, -160, 30], ["guet", -166, -160, 80], ["guet", -40, 128, 10], ["guet", 192, 96, 50], ["guet", -330, 210, 20], ["maison_bois", 150, -40, 200], ["epicerie", -118, 214, 160], ["epicerie", 176, 30, 180], ["garage", -4, -20, 45]]
+P["place"] = (30, 20, 37.2)      # the paved square inside the round road
 P["rail"] = [(-336, -4), (-318, -4), (-296, -4), (-272, -4), (-252, -12), (-238, -34), (-226, -64), (-202, -86), (-174, -84), (-154, -62), (-142, -40), (-124, -31), (-105, -31), (-84, -31), (-66, -42), (-56, -70), (-40, -102), (-10, -122), (24, -122), (58, -124), (86, -118), (102, -96), (108, -66), (120, -36), (146, -20), (174, -26), (192, -50), (210, -72), (240, -86), (268, -80), (292, -66), (318, -62), (340, -62), (358, -62)]      # the railway winds from one tunnel to the other
 P["tunnel"] = [(-296, -4, 180), (318, -62, 0)]      # mouth, and where it goes in
 P["mur"] = [[(130, 50), (150, 56)], [(100, 88), (116, 98)], [(120, -40), (130, -60)], [(-190, -80), (-176, -90)], [(-190, 60), (-198, 74)], [(150, -130), (160, -146)], [(-60, 100), (-54, 84)], [(180, 104), (196, 110)], [(-150, 180), (-136, 176)], [(-176, -146), (-182, -160)]]
@@ -70,7 +72,7 @@ def inside(p, shape=None):
     return c
 cd = np.vstack([np.linspace(coast[i - 1], coast[i], 30) for i in range(len(coast))])
 B = [list(b) for b in FIXED]; box = [corners(b[1], b[2], b[0], b[3], .8) for b in B]
-KEEP = [(x, y, r + 2) for x, y, r in P["plats"]] + [(318, -30, 26), (292, 10, 22), (324, 26, 22), (-238, 212, 16), (-216, 234, 12), (30, 20, 26), (-308, -4, 20), (332, -62, 20)]
+KEEP = [(x, y, r + 2) for x, y, r in P["plats"]] + [(318, -30, 26), (292, 10, 22), (324, 26, 22), (-238, 212, 16), (-216, 234, 12), (30, 20, 37), (-308, -4, 20), (332, -62, 20)]
 def fits(x, y, k, a, gap):
     e = edge(x, y, k, a)
     if inside((x, y), lake) or k not in ("guet", "antenne") and any(math.hypot(x - u, y - v) < r * .85 for u, v, _, r in P["collines"]): return False
@@ -104,13 +106,13 @@ def near(k, x, y, r, gap=2):
         if (best is None or s < best[0]) and fits(u, v, k, a, gap): best = (s, u, v, a)
     if best: add(k, *best[1:])
     else: print("PAS DE PLACE", k, x, y)
-near("maison_bois", -176, 100, 30); near("mairie", 70, 66, 30); near("eglise_ruine", 180, -308, 40, 5); near("chapelle", -306, 194, 40, 4); near("chapelle_lierre", 160, 96, 40, 4); near("phare", 304, 306, 45, 3); near("phare", -330, -104, 50, 3)
-for x, y in ((286, -70), (-296, -140), (170, 312), (-60, -330)): near("bunker", x, y, 45, 3)
-for x, y in ((-304, 46), (214, -326), (-120, -330)): near("villa", x, y, 45, 3)
-near("manoir", -40, 140, 45, 3); near("manoir", 150, -120, 40, 3)
-for x, y in ((-70, 100), (176, -60), (-196, -306), (118, 190), (-150, -60)):          # farms: a barn, a house, a greenhouse, a wind pump
+near("eglise_ruine", 180, -308, 40, 5); near("chapelle", -306, 194, 40, 4); near("chapelle_lierre", 160, 96, 40, 4); near("phare", 304, 306, 45, 3); near("phare", -330, -104, 50, 3)
+for x, y in ((286, -70), (170, 312), (-60, -330)): near("bunker", x, y, 45, 3)
+for x, y in ((-304, 46), (-120, -330)): near("villa", x, y, 45, 3)
+near("manoir", 150, -120, 40, 3)
+for x, y in ((176, -60), (118, 190), (-150, -60)):          # farms: a barn, a house, a greenhouse, a wind pump
     near("grange_verte", x, y, 40, 4); near(R.choice(("ferme_blanche", "longere", "vieille_ferme", "maison_verte")), x + 16, y, 34, 3); near("eolienne", x, y + 14, 34, 1); near("serre", x - 12, y - 8, 34, 1)
-for x, y in ((40, 70), (-10, -280), (30, 296), (240, 280), (-280, 90)): near("kiosque", x, y, 24, .6)
+for x, y in ((-10, -280), (240, 280)): near("kiosque", x, y, 24, .6)
 def along(i, kinds, gap, chance, start=8):
     r = roads[i]
     for side in (-1, 1):
@@ -122,19 +124,21 @@ def along(i, kinds, gap, chance, start=8):
             if R.random() > chance: s += 12; continue
             if fits(x, y, k, a, gap * .5): add(k, x, y, a); s += W + gap + R.uniform(0, 2.5)
             else: s += 3
-for u, v in ((-326, 150), (-296, -30), (322, -226), (-130, -352), (316, 236), (-250, 300), (170, -330), (366, 60)):      # hamlets of two or three chalets at the edge of the island
+for u, v in ((-326, 150), (322, -226), (-130, -352), (316, 236), (170, -330)):      # hamlets of two or three chalets at the edge of the island
     for k in R.sample(["chalet", "chalet", "isba", "baraque_bois", "cabanon", "maison_russe"], R.choice((2, 3))): near(k, u, v, 26, 3)
-for i in range(N, N + 5): along(i, CITY, 5, .82, 3)
-for i in range(N + 5, N + 8): along(i, CITY, 6, .62)
-for i in range(N + 8, N + 12): along(i, VILL + ["immeuble", "immeuble_ocre"], 7, .6)
-for i in range(N + 12, N + 15): along(i, VILL + ["immeuble"], 9, .45)
-for i in (N + 15, N + 16): along(i, VILL + ["immeuble", "baraque"], 8, .5)
-along(N + 17, SITE, 7, .55); along(N + 18, ["caserne"], 6, 1); along(N + 19, PORT, 5, 1); along(N + 20, PORT, 8, .55)
-for i in (1, 2, 3, 4): along(i, CITY + VILL, 12, .3)
-along(0, WILD + ["caserne", "entrepot", "etage"], 30, .14)
-for i in (5, 6, 7, 8): along(i, WILD, 26, .2)
+# Few houses, close together where people live; open country everywhere else.
+along(N, CITY, 16, .42, 10)
+for i in range(N + 1, N + 5): along(i, CITY, 14, .24)
+for i in range(N + 5, N + 8): along(i, CITY, 14, .24)
+for i in range(N + 8, N + 12): along(i, VILL, 18, .15)
+for i in range(N + 12, N + 15): along(i, VILL, 18, .14)
+for i in (N + 15, N + 16): along(i, VILL, 16, .18)
+along(N + 17, SITE, 14, .22); along(N + 18, ["caserne"], 6, 1); along(N + 19, PORT, 10, .5); along(N + 20, PORT, 14, .25)
+for i in (1, 2, 3, 4): along(i, VILL, 40, .05)
+along(0, WILD + ["caserne", "entrepot"], 70, .025)
+for i in (5, 6, 7, 8): along(i, WILD, 60, .035)
 # Second row: small sheds and cabins behind the houses, farms away from the roads.
-for k, n, lim in (("cabane", 3, (11, 30)), ("prefa", 3, (10, 26)), ("cabane_tole", 3, (11, 40)), ("auvent", 3, (11, 40)), ("isba", 1, (22, 62)), ("cabanon", 2, (14, 50)), ("maison_ruine", 2, (24, 62)), ("maison_brulee", 2, (24, 62)), ("maison_rondins", 2, (24, 62)), ("bricole", 1, (24, 62)), ("tente", 4, (14, 40))):
+for k, n, lim in (("cabane", 1, (11, 30)), ("prefa", 1, (10, 26)), ("cabane_tole", 1, (11, 40)), ("auvent", 1, (11, 40)), ("maison_ruine", 1, (24, 62)), ("maison_brulee", 1, (24, 62)), ("maison_rondins", 1, (24, 62)), ("tente", 2, (14, 40))):
     c = 0
     for _ in range(1500):
         if c >= n: break

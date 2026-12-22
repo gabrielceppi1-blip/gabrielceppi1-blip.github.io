@@ -426,73 +426,7 @@ A.box((-7.3, 1.2, 3.4), (7.3, 6.5, 3.62), roof, 3, "snwetb"); A.box((-7.35, 1.15
 for x in (-5.4, -3.2): A.whole("steel_frame_shelves_01", T((x, 4.4, .08)) @ turn(90) @ Matrix.Scale(.1, 4), 500, 0, "near", True)
 A.box((1.6, 3.4, .08), (4.2, 4.0, 1.12), bois2, 1.5); A.lamps += [Vector((x, 3.8, 2.6)) for x in (-4, 4)]
 DOORS["station"] = [(.1, 1.6, "s"), (4.2, 6.36, "n")]
-# --- Church with its tower: seen from everywhere ---
-def vitrail():
-    q = f"{OUT}/Textures/vitrail.jpg"; g = random.Random(9); i = Image.new("RGB", (256, 700), (18, 18, 20)); d = ImageDraw.Draw(i); C = [(150, 30, 28), (24, 60, 140), (196, 140, 34), (36, 110, 70), (110, 40, 110), (190, 190, 170), (30, 90, 150)]
-    for y in range(0, 700, 50):
-        for x in range(0, 256, 64):
-            o = 32 if (y // 50) % 2 else 0; c = g.choice(C); d.polygon([(x + o, y + 3), (x + o + 29, y + 25), (x + o, y + 47), (x + o - 29, y + 25)], fill=c); c = g.choice(C); d.polygon([(x + o + 32, y + 28), (x + o + 61, y + 50), (x + o + 32, y + 72), (x + o + 3, y + 50)], fill=c)
-    for c, r, f in (((128, 170), 74, (18, 18, 20)), ((128, 170), 68, (200, 150, 40)), ((128, 170), 52, (30, 60, 140)), ((128, 170), 24, (170, 34, 30))): d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=f)
-    d.rectangle([124, 300, 132, 600], fill=(210, 170, 70)); d.rectangle([84, 390, 172, 398], fill=(210, 170, 70)); i.save(q, quality=92); return q
-verre = pbr("Vitrail", vitrail(), None, .25)
-def cadran(d): 
-    d.ellipse([6, 6, 249, 249], fill=(226, 220, 200), outline=(40, 38, 34), width=9)
-    for k in range(12): a = k * math.pi / 6; d.line([128 + 88 * math.sin(a), 128 - 88 * math.cos(a), 128 + 108 * math.sin(a), 128 - 108 * math.cos(a)], fill=(30, 28, 26), width=9 if k % 3 == 0 else 5)
-    d.line([128, 128, 128 + 58, 128 - 34], fill=(20, 20, 20), width=10); d.line([128, 128, 128 - 26, 128 - 86], fill=(20, 20, 20), width=7)
-horloge = label("horloge", (256, 256), (120, 112, 98), cadran, .6)
-A = Asset("eglise"); W, y0, y1, H = 4.4, -6., 10.4, 5.6; A.M = T((0, 0, .12)); A.box((-W - .35, -10.8, -1.9), (W + .35, y1 + .35, 0), pierre, 2.2, "snwe"); A.box((-W - .35, -10.8, -.02), (W + .35, y1 + .35, 0), dalle, 2, "t")
-S = cotes(-W, y0, W, y1); L = y1 - y0; WY = [-5.9, -2., 1.9, 5.8]
-for k in "ew": mur(A, *S[k], H, pierre, clair, [(c - .55, c + .55, 1.5, 4.3, 1) for c in WY], .4, 2.4)
-mur(A, *S["n"], H, pierre, clair, [(-.95, .95, 0, 3., 1)], .4, 2.4); mur(A, *S["s"], H, pierre, clair, [(-1.05, 1.05, 0, 2.9, 1)], .4, 2.4)
-for k in "ew":
-    b = A.M; A.M = b @ S[k][0]
-    for c in WY:
-        A.poly([(c - .56, .2, 1.48), (c + .56, .2, 1.48), (c + .56, .2, 4.32), (c - .56, .2, 4.32)], verre, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], two=True); A.box((c - .72, -.12, 1.4), (c + .72, .05, 1.5), taille, 1.2, "swetb", col=False)
-    for c in (-7.7, -3.95, -.05, 3.85, 7.7):                                               # buttresses
-        A.box((c - .28, -.62, -1.2), (c + .28, 0, 3.4), pierre, 2.4, "swe"); A.poly([(c - .32, -.68, 3.38), (c + .32, -.68, 3.38), (c + .32, .0, 4.3), (c - .32, .0, 4.3)], taille, 1.2)
-        for x in (-.28, .28): A.poly([(c + x, -.62, 3.4), (c + x, 0, 3.4), (c + x, 0, 4.25)], pierre, 2.4, two=True)
-    A.box((-L / 2, -.06, H - .28), (L / 2, 0, H), taille, 1.2, "stb", col=False); A.M = b
-for k in "sn":
-    b = A.M; A.M = b @ S[k][0]
-    for s in (-1, 1): angle(A, s * W, s, 0, H)
-    A.M = b
-rz = H + 4.6
-for y, f in ((y0, -1), (y1, 1)):
-    for u, m in ((0, pierre), (-.4 * f, clair)): q = [(W * f, y + u, H), (-W * f, y + u, H), (0, y + u, rz)]; A.poly(q, m, 2.4, two=True)
-b = A.M; A.M = b @ T((0, y1, 6.6)) @ turn(180); A.poly([(math.cos(a) * .95, -.05, .9 + math.sin(a) * .95) for a in [i * math.pi / 8 for i in range(16)]], taille, 1.2, col=False); A.poly([(math.cos(a) * .78, -.06, .9 + math.sin(a) * .78) for a in [i * math.pi / 8 for i in range(16)]], verre, uv=[(.5 + .5 * math.cos(a), .757 + .18 * math.sin(a)) for a in [i * math.pi / 8 for i in range(16)]], col=False); A.M = b
-g = math.hypot(W + .5, rz - H + .5)
-for s in (-1, 1):
-    e = H - .5; q = [(s * (W + .5), y0 - .25, e), (s * (W + .5), y1 + .45, e), (0, y1 + .45, rz + .02), (0, y0 - .25, rz + .02)]; uv = [(0, 0), (17.1 / 2, 0), (17.1 / 2, g / 2), (0, g / 2)]
-    A.poly([(x, y, z + .1) for x, y, z in (q if s > 0 else q[::-1])], ardoise, 2, uv=uv if s > 0 else uv[::-1]); A.poly(q[::-1] if s > 0 else q, bois2, 2)
-    A.bar((s * (W + .52), y0 - .25, e + .05), (s * (W + .52), y1 + .45, e + .05), .08, zinc)
-    for y in (y0 - .25, y1 + .45): A.bar((s * (W + .5), y, e + .04), (0, y, rz + .06), .09, bois2)
-A.bar((0, y0 - .3, rz + .12), (0, y1 + .5, rz + .12), .1, zinc)
-for y in (-4, -.05, 3.85, 8.): A.bar((-W, y, H - .1), (W, y, H - .1), .12, bois); A.bar((0, y, H), (0, y, rz - .3), .1, bois, "near"); [A.bar((s * W * .97, y, H - .1), (0, y, rz - .3), .1, bois) for s in (-1, 1)]; [A.bar((s * W * .5, y, H), (0, y, H + 2.1), .07, bois, "near") for s in (-1, 1)]
-DOORS["eglise"] = [(0, -10.6, "s"), (0, y1, "n")]
-r, c0 = 2.4, -8.2; tz = 15.6; K = cotes(-r, c0 - r, r, c0 + r)
-for k in "snwe":
-    h = [(-.9, .9, 0, 3.1, 1)] if k == "s" else [(-1.05, 1.05, 0, 2.9, 1)] if k == "n" else [(-.35, .35, 2.2, 4., 1)]
-    mur(A, *K[k], 11., pierre, clair, h, .45, 2.4); b = A.M; A.M = b @ T((0, 0, 11.)); mur(A, *K[k], tz - 11., pierre, pierre, [(-1.25, -.2, .9, 3.4, 1), (.2, 1.25, .9, 3.4, 1)], .4, 2.4); A.M = b @ K[k][0]
-    for s in (-1, 1): angle(A, s * r, s, 0, tz - .3)
-    for z in (5.6, 10.9, tz - .3): A.box((-r - .1, -.1, z), (r + .1, 0, z + .28), taille, 1.2, "swetb", col=False)
-    if k in "we": A.poly([(-.36, .2, 2.18), (.36, .2, 2.18), (.36, .2, 4.02), (-.36, .2, 4.02)], verre, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], two=True)
-    A.poly([(-.95, -.05, 7.6), (.95, -.05, 7.6), (.95, -.05, 9.5), (-.95, -.05, 9.5)], horloge, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], col=False)
-    if k == "s":
-        for s in (-1, 1): A.box((s * 1.42 - .2, -.35, 0), (s * 1.42 + .2, 0, 3.0), taille, 1.2, "swet"); A.box((s * .92 - .04, .3, .02), (s * .92 + .04, 1.2, 2.3), porte, 1.2, "snwet", col=False)
-        A.box((-1.8, -.45, 3.3), (1.8, 0, 3.55), taille, 1.2, "swetb", col=False); A.poly([(-1.75, -.42, 3.55), (1.75, -.42, 3.55), (0, -.42, 4.5)], pierre, 2.4, two=True, col=False)
-        for s in (-1, 1): A.poly([(s * 1.9, -.5, 3.5), (s * 1.9, .0, 3.5), (0, .0, 4.6), (0, -.5, 4.6)], ardoise, 2, two=True, col=False)
-        for i in range(3): A.box((-1.6 - .3 * i, -.5 - .34 * i, -1.2), (1.6 + .3 * i, 0, -.13 * i - .02), taille, 1.2, "swet", col=i == 0)
-    A.M = b
-A.box((-r, c0 - r, 11.0), (-.6, c0 + r, 11.12), bois2, 2, "tb"); A.box((-.6, c0 - r, 11.0), (r, c0 + .7, 11.12), bois2, 2, "tb"); A.box((.6, c0 + .7, 11.0), (r, c0 + r, 11.12), bois2, 2, "tb"); A.box((-r - .2, c0 - r - .2, tz), (r + .2, c0 + r + .2, tz + .2), taille, 1.2, "snwetb")
-for i in range(4):
-    a, b = [((-1, -1), (1, -1), (1, 1), (-1, 1))[(i + k) % 4] for k in (0, 1)]; f = lambda p, d, z: (p[0] * d, c0 + p[1] * d, z); A.poly([f(a, r + .3, tz + .2), f(b, r + .3, tz + .2), f(b, 1.5, tz + 1.5), f(a, 1.5, tz + 1.5)], ardoise, 2); A.poly([f(a, 1.5, tz + 1.5), f(b, 1.5, tz + 1.5), (0, c0, tz + 8.2)], ardoise, 2)
-A.bar((0, c0, tz + 8.), (0, c0, tz + 9.9), .06, acier); A.bar((-.5, c0, tz + 9.2), (.5, c0, tz + 9.2), .06, acier)
-tube(A, (0, c0, 14.), (0, c0, 12.7), .28, rouille, 12, "near far", r2=.6, metres=1.); A.bar((-r, c0, 14.05), (r, c0, 14.05), .1, bois)
-for y in (-2.4, -.8, .8, 2.4, 4.):
-    for x in (-2.4, 2.4): A.box((x - 1.3, y, .42), (x + 1.3, y + .4, .5), bois, 1.5); A.box((x - 1.3, y + .36, .5), (x + 1.3, y + .42, 1.0), bois, 1.5); A.box((x - 1.36, y, 0), (x - 1.28, y + .44, 1.05), bois2, 1.5); A.box((x + 1.28, y, 0), (x + 1.36, y + .44, 1.05), bois2, 1.5)
-A.box((-3.6, 6.2, 0), (3.6, 7.6, .16), dalle, 2, "snwet"); A.box((-1.2, 6.5, .16), (1.2, 7.2, 1.15), taille, 1.2); A.box((-1.35, 6.4, 1.15), (1.35, 7.3, 1.25), taille, 1.2); A.box((-.06, 6.75, 1.25), (.06, 6.9, 2.35), bois, 1); A.box((-.36, 6.75, 1.85), (.36, 6.9, 1.98), bois, 1)
-for x in (-1., 1.): tube(A, (x, 6.85, 1.25), (x, 6.85, 1.6), .04, boisblanc, 8, "near")
-A.lamps += [Vector((0, y, 4)) for y in (-3, 3, 8)]
+# The church, its square and the shops: village.py.
 A = Asset("parapet"); A.box((-1.04, -.13, -.55), (1.04, .13, .72), beton, 2.4, "snwetb"); A.bar((-1.04, 0, .98), (1.04, 0, .98), .04, acier); A.bar((0, 0, .7), (0, 0, .98), .04, acier); A.hull((-1.04, -.13, .6), (1.04, .13, 1.05))
 A = Asset("perron")
 for i in range(6): A.box((-1.15, -.3 * (i + 1), -2.2), (1.15, -.3 * i, -.02 - .25 * i), beton, 2, "snwet", col=False)
@@ -508,38 +442,12 @@ def camo(d):
             x, y, w = r.uniform(0, 512), r.uniform(0, 512), r.uniform(18, 46)
             for _ in range(7): x += r.uniform(-30, 30); y += r.uniform(-14, 14); d.ellipse([x - w, y - w * .5, x + w, y + w * .5], fill=c)
 bache = label("bache", (512, 512), (74, 80, 54), camo, .95)
-A = Asset("shop"); sign = label("panneau", (512, 128), (38, 44, 30), lambda d: (d.rectangle([5, 5, 506, 122], outline=(214, 208, 186), width=5), text(d, (256, 66), "RAVITAILLEMENT", 50, (222, 216, 194))))
-def roof(u, v): return (-2.7 + 5.4 * u, -2.2 + 4.4 * v, 2.72 - .34 * math.sin(math.pi * u) * math.sin(math.pi * v) + .38 * math.cos(math.pi * (v - .5)) - .10 * abs(math.sin(math.pi * 3 * u)))
-for i in range(12):
-    for j in range(8):
-        q = [roof((i + a) / 12, (j + b) / 8) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]; w = [(p[0] / 3, p[1] / 3) for p in q]
-        for k in ((0, 1, 2), (0, 2, 3)): A.poly([q[c] for c in k], bache, 3, uv=[w[c] for c in k], two=True, col=False)
-q = [(-2.7, 2.2, .1), (2.7, 2.2, .1), (2.7, 2.2, 2.7), (-2.7, 2.2, 2.7)]; A.poly(q, bache, 3, two=True)
-for x in (-2.65, 0, 2.65):
-    for y in (-2.15, 2.15):
-        if x or y > 0: A.bar((x, y, 0), (x, y, 2.75), .035, acier); A.hull((x - .05, y - .05, 0), (x + .05, y + .05, 2.7))
-        if x: A.bar((x, y, 2.7), (x * 1.42, y * 1.45, 0), .008, noir, "near")
-A.box((-1.9, -1.35, .92), (1.9, -.65, .98), bois, 1.5); A.box((-1.85, -1.28, .05), (1.85, -1.22, .92), bois2, 1.2)
-for x in (-1.82, 0, 1.82): A.box((x - .04, -1.2, 0), (x + .04, -.7, .92), bois2, 1.2)
-A.hull((-1.9, -1.35, 0), (1.9, -.65, .98)); A.poly([(-1.2, -1.29, .32), (1.2, -1.29, .32), (1.2, -1.29, .84), (-1.2, -1.29, .84)], sign, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
-A.poly([(-1.3, -2.24, 2.45), (1.3, -2.24, 2.45), (1.3, -2.24, 3.05), (-1.3, -2.24, 3.05)], sign, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], two=True); A.bar((-1.2, -2.2, 0 + 2.4), (1.2, -2.2, 2.4), .02, acier)
-for z in (.5, 1.15, 1.8): A.box((-2.3, 1.45, z), (2.3, 2.05, z + .04), bois2, 1.3)
-for x in (-2.3, -.02, 2.26): A.box((x, 1.5, 0), (x + .04, 2.0, 2.1), acier, 1)
-A.hull((-2.3, 1.45, 0), (2.3, 2.05, 2.1)); rs = random.Random(3)
-# Laptop on the counter.
-A.box((-.2, -1.15, .98), (.2, -.87, 1.0), noir, 1); A.poly([(.2, -1.17, 1.0), (-.2, -1.17, 1.0), (-.2, -1.25, 1.27), (.2, -1.25, 1.27)], noir, 1, two=True)
 def can(A, m, x, y, z, s=1., a=0.):
     k = A.M; A.M = k @ T((x, y, z)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Scale(s, 4)
     A.box((-.15, -.075, 0), (.15, .075, .16), vert, .8, "ewtb", col=False)
     for y0, n in ((-.075, 1), (.075, -1)): A.poly([(-.15 * n, y0, 0), (.15 * n, y0, 0), (.15 * n, y0, .16), (-.15 * n, y0, .16)], m, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], col=False)
     A.box((-.156, -.081, .16), (.156, .081, .19), vert, .8, col=False); A.bar((-.07, 0, .215), (.07, 0, .215), .008, acier); A.bar((-.07, 0, .19), (-.07, 0, .215), .008, acier); A.bar((.07, 0, .19), (.07, 0, .215), .008, acier); A.box((.15, -.03, .05), (.165, .03, .17), acier, .5, col=False); A.M = k
 CAN = {c: label("mun" + c, (256, 136), (62, 70, 44), lambda d, t=t, u=u: (text(d, (128, 50), t, 44, (226, 190, 70)), text(d, (128, 100), u, 22, (214, 208, 186)))) for c, t, u in (("556", "5.56", "CARTOUCHES"), ("762", "7.62", "CARTOUCHES"), ("9", "9 MM", "CARTOUCHES"))}
-for z in (.54, 1.19, 1.84):
-    x = -2.1
-    while x < 2.1:
-        if rs.random() < .78: can(A, CAN[rs.choice(list(CAN))], x, 1.7, z, 1.15, rs.uniform(-.12, .12))
-        x += rs.uniform(.38, .55)
-can(A, CAN["762"], 1.3, -1.0, .98, 1.15, .3); can(A, CAN["556"], -1.35, -.95, .98, 1.15, -.2)
 for c in CAN: can(Asset("munitions_" + c), CAN[c], 0, 0, 0, 1.15)
 pl = label("plaque", (256, 320), (44, 47, 44), lambda d: (d.rectangle([14, 14, 241, 305], outline=(70, 74, 68), width=6), text(d, (128, 130), "PLAQUE", 40, (206, 200, 178)), text(d, (128, 185), "NIVEAU III", 24, (226, 190, 70))), .55)
 A = Asset("plaque")

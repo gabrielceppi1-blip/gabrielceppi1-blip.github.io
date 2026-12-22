@@ -1,7 +1,7 @@
 // People: one draw call for each kind, whatever their number. The movements are read in a picture by the graphics card.
 import * as T from 'three';
 import {ARMS,pieces} from './fusils.js';
-import {bytes,json,v3} from './monde.js';
+import {bytes,json,v3,LEGER} from './monde.js';
 export async function people(scene,phone,W,only=null){
 const D=json('perso.json'),bin=bytes('perso.bin').buffer,NB=D.os,raw=new Uint16Array(bytes('anim.bin').buffer);
 const anim=new T.DataTexture(raw,NB*3,D.images,T.RGBAFormat,T.HalfFloatType);anim.needsUpdate=true;
@@ -19,7 +19,7 @@ function mesh(g,mat,at){const h=new T.InstancedBufferGeometry;for(const k in g.a
 function body(r){const g=new T.BufferGeometry,n=r.nv,S=20,dv=new DataView(bin,r.v,n*S),p=new Float32Array(n*3),q=new Int8Array(n*3),t=new Float32Array(n*2),b=new Float32Array(n*2),w=new Float32Array(n*2),u=new Float32Array(n),O=new Float32Array(n);
   for(let i=0;i<n;i++){const o=i*S;for(let k=0;k<3;k++){p[i*3+k]=dv.getInt16(o+k*2,true)/32767*2.5;q[i*3+k]=dv.getInt8(o+8+k)}u[i]=dv.getUint8(o+6)/255;O[i]=dv.getUint8(o+7)/255;for(let k=0;k<2;k++){t[i*2+k]=dv.getUint16(o+12+k*2,true)/65535;b[i*2+k]=dv.getUint8(o+16+k);w[i*2+k]=dv.getUint8(o+18+k)/255}}
   const s=(k,a,c,z)=>g.setAttribute(k,new T.BufferAttribute(a,c,z));s('position',p,3);s('normal',q,3,true);s('uv',t,2);s('os',b,2);s('poids',w,2);s('haut',u,1);s('pli',O,1);g.setIndex(new T.BufferAttribute(new Uint16Array(bin,r.i,r.ni),1));return g}
-for(const n in D.gens){if(only&&!only.includes(n))continue;const mat=skin(new T.MeshStandardMaterial({map:await W.tex(`p_${n}.webp`,true,{full:1}),normalMap:phone?null:await W.tex(`p_${n}_n.webp`,0,{full:1}),roughness:.88,metalness:0}));mat.normalScale.set(1,-1);kinds[n]={lod:['pres','loin'].map(l=>{const at=inst();return{at,o:mesh(body(D.gens[n][l]),mat,at),n:0}})}}
+for(const n in D.gens){if(only&&!only.includes(n))continue;const mat=skin(new T.MeshStandardMaterial({map:await W.tex(`p_${n}.webp`,true,{full:1}),normalMap:phone||LEGER?null:await W.tex(`p_${n}_n.webp`,0,{full:1}),roughness:.88,metalness:0}));mat.normalScale.set(1,-1);kinds[n]={lod:['pres','loin'].map(l=>{const at=inst();return{at,o:mesh(body(D.gens[n][l]),mat,at),n:0}})}}
 // The weapons follow the last bone.
 const guns={};function gun(name,parts,grip){const L=[];for(const[p,x=0,y=0,z=0]of parts)for(const m of W.single(p,'far').children){const g=m.geometry.clone().translate(x,y-.055-grip[1],z+.083+grip[0]),n=g.attributes.position.count,one=(v,c)=>new T.BufferAttribute(new Float32Array(n*c).fill(0).map((_,i)=>c===1?v:i%c?0:v),c);g.setAttribute('os',one(GUN,2));g.setAttribute('poids',one(1,2));g.setAttribute('haut',one(1,1));g.setAttribute('pli',one(1,1));const s=m.material,at=inst();L.push({at,o:mesh(g,skin(new T.MeshStandardMaterial({map:s.map,color:s.color,roughness:s.roughness,metalness:s.metalness,metalnessMap:s.metalnessMap,roughnessMap:s.roughnessMap})),at),n:0})}guns[name]=L}
 if(!only)for(const a of ARMS)gun(a.n,pieces(a),a.grip);
@@ -37,7 +37,7 @@ const W1=[1,1,1],CL=D.clips;
 const HF=T.DataUtils.fromHalfFloat,bm=new T.Matrix4,by=new T.Matrix4;
 function hold(a,out){const E=bm.elements,k=a.mix;for(let r=0;r<3;r++)for(let c=0;c<4;c++){const v=f=>HF(raw[((f|0)*NB*3+GUN*3+r)*4+c]);E[c*4+r]=v(a.f0)*(1-k)+v(a.f1)*k}E[3]=E[7]=E[11]=0;E[15]=1;return out.copy(by.makeRotationY(a.yaw).scale(new T.Vector3(a.size,a.size,a.size)).setPosition(a.x,a.y,a.z)).multiply(bm)}
 /** Starts another movement, softly. */
-function play(a,clip,speed=1,cut=false){a.speed=speed;if(a.clip===clip&&!cut)return;a.from=a.clip&&!cut?a.f1:null;a.clip=clip;a.t=cut||!CL[clip][3]?0:a.t%1||0;a.mix=a.from===null?1:0;a.f0=a.from??0}
+function play(a,clip,speed=1,cut=false){a.speed=speed;if(cut)a.cuts=(a.cuts??0)+1&15;if(a.clip===clip&&!cut)return;a.from=a.clip&&!cut?a.f1:null;a.clip=clip;a.t=cut||!CL[clip][3]?0:a.t%1||0;a.mix=a.from===null?1:0;a.f0=a.from??0}
 /** Goes on with the movement; speed: how fast compared with nature. */
 function step(a,dt){const[s,n,,loop]=CL[a.clip];a.t+=dt*30*a.speed/n;if(loop)a.t-=Math.floor(a.t);else a.t=Math.min(a.t,.9999);a.f1=s+Math.floor(a.t*n);if(a.mix<1)a.mix=Math.min(1,a.mix+dt*7);if(a.flash>0)a.flash=Math.max(0,a.flash-dt*7)}
 const make=(kind,o)=>Object.assign({kind,x:0,y:0,z:0,yaw:0,pitch:0,size:1,tint:[1,1,1],clip:'',t:Math.random(),f0:0,f1:0,mix:1,speed:1,flash:0,hidden:false},o);

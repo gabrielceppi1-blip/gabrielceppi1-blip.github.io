@@ -103,3 +103,9 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] Bateau (goulag) : on traverse la barrière sur les côtés, on tombe à l'eau et on meurt → barrière infranchissable
 - [ ] Goulag « nul à chier » : impossible d'esquiver, à refaire (abris, ennemi loyal, balles arrêtées par les conteneurs)
 - [ ] Touche M : la carte ne s'affiche dans aucun mode (clavier français AZERTY)
+- [ ] Train, rails, pont et collines invisibles chez lui en Battle Royale et en zombies alors qu'ils sont dessinés sur la carte → trouver pourquoi
+- [ ] Mode « INSURRECTION 24/7 » : mêlée générale sans pause sur deux petites maps nerveuses (dans l'esprit d'une cour de conteneurs et d'un petit quartier à deux maisons), créées par nous, pas copiées
+- [ ] Vrai squelette pour tous les personnages, mouvements propres (pas besoin d'Unity)
+- [ ] À la fin : jeu distribuable, PC, téléphones et Apple ensemble
+- **PRIORITÉ (message du 22/12)** : jouer avec un ami qui vient avec son PC, puis lui expliquer comment faire étape par étape.
+- **PRIORITÉ (22/12, suite)** : lui donner directement le HTML pour jouer avec son ami ; et la version téléphone (APK ou HTML mobile), le plus simple possible, pour faire tester aux collègues.

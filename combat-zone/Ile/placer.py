@@ -57,6 +57,19 @@ for i, ((x, y, sx, sy), k) in enumerate(()):
         print("PAS DE PLACE", i, k)
     c = [h(x + u * sx * .8, y + v * sy * .8) for u in (-1, 0, 1) for v in (-1, 0, 1)]; z = float(np.median(c))
     B.append([x, y, z, a, k]); put(k, x, y, a, z, 1, R.randrange(5), math.hypot(W, L) / 2 + .6)
+# The square of the village.
+PX, PY, PR = P["place"]; PZ = h(PX, PY); put("place", PX, PY, 0, PZ + .04)
+def sur(n, x, y, a=0, r=0): put(n, PX + x, PY + y, a, PZ + .04, 1, 0, r)
+sur("fontaine", 0, -11, 0, 4.4); sur("monument", -15.5, -13.5, 20, 3.8); sur("kiosque_musique", 14.5, -27, 180, 4.6)
+for x, y, a, n in ((-12.6, 1.5, 100, "a"), (-11.6, 6.6, 100, "b"), (12.6, 1.5, -100, "c"), (11.6, 6.6, -100, "a"), (-4, -26.5, 0, "b"), (-9, -27.5, 0, "c")): sur("etal_" + n, x, y, a, 2.4)
+for x, y in ((18.6, -8), (21.4, -10.6), (17.4, -11.8), (-19.2, -4.4), (-16.6, -7.2), (20.4, -5.4)): sur("terrasse", x, y, R.uniform(0, 120), 1.7)
+for i in range(8):
+    a = math.radians(22.5 + 45 * i); sur("bac_fleurs", 10.4 * math.cos(a), -11 + 10.4 * math.sin(a), math.degrees(a) + 90, 1.3)
+    if i not in (1, 2): sur("banc_vert", 8.6 * math.cos(a + .39), -11 + 8.6 * math.sin(a + .39), math.degrees(a + .39) - 90, 1.2)
+for a in (-125, -103, -78, -52, -32, 206, 172, 8): x, y = 31.6 * math.cos(math.radians(a)), 31.6 * math.sin(math.radians(a)); (sur("arbre_a" if a % 2 else "arbre_b", x, y, a * 7, 2.) if free(PX + x, PY + y, 1.6) else None)
+for a in (-140, -90, -64, -40): sur("reverbere", 26 * math.cos(math.radians(a)), 26 * math.sin(math.radians(a)), a + 90, .5)
+for x, y, a in ((-6.2, 1.2, 0), (6.2, 1.2, 0), (-13.4, -21, 30), (13, -19, -40)): sur("reverbere", x, y, a, .5)
+for x, y, a, n in ((-21.5, -9.8, 60, "velo"), (23.6, -2.2, 100, "velo"), (6.4, -28.6, 12, "chariot_cafe"), (-24, 11.8, 60, "borne_feu"), (-22.4, -18, 30, "cabine_tel"), (22.6, -16.5, 0, "poubelle_zinc"), (-8.6, -20.6, 0, "poubelle_zinc")): sur(n, x, y, a, .9)
 # Port: quay, ship, stacks of containers.
 QX, QY = 338., -170.; AX, AY = QX - 88.85, QY + 159; put("quai", QX, QY, 0, 3.0); put("cargo", QX + 18.05, QY - 1.65, 0, 0); taken += [(QX + 18, QY + y, 8) for y in range(-31, 30, 6)]
 put_ = put
@@ -126,7 +139,7 @@ for i, (p, q) in enumerate(P["mur"]): (x0, y0), (x1, y1) = w(p), w(q); wall(("ga
 DOORS = {k: [(x, y) for x, y, s in v] for k, v in json.load(open(OUT + "/portes.json")).items()}
 THINGS = [("bac_gris", .55), ("bac_brun", .6), ("poubelle_zinc", .5), ("poubelle_metal", .6), ("bac_plein", .7), ("sacs_noirs", .9), ("futs_peints", 1.), ("fut", .45), ("caisse", .6), ("caisse_b", .6), ("poubelle", .4), ("sac", .4), ("armoire", .5), ("jerrican", .25), ("pneu", .45), ("carton", .4), ("caisse_armee", .7), ("groupe", .7), ("barriere", .6)]
 for b in B:
-    if b[4] not in DOORS or b[4] in ("usine", "chantier", "eglise", "centre", "controle", "guet", "antenne"): continue
+    if b[4] not in DOORS or math.hypot(b[0] - P["place"][0], b[1] - P["place"][1]) < P["place"][2] or b[4] in ("usine", "chantier", "eglise", "centre", "controle", "guet", "antenne"): continue
     W, L = SIZE[b[4]]; n = 0
     for _ in range(80):
         k, m = R.choice(THINGS); s = R.choice("snew"); u = R.uniform(-.92, .92); x, y = (u * W / 2, (-1 if s == "s" else 1) * (L / 2 + m)) if s in "sn" else ((-1 if s == "w" else 1) * (W / 2 + m), u * L / 2)
@@ -233,6 +246,7 @@ for tx, ty in ((262, 6), (74, 20), (-150, 230), (-204, 100), (12, -60), (50, -13
 V += [["helico", x, y, a] for (x, y), a in zip(HP, (180, 20, 250, 60))]
 # Gardens behind the houses, farms, playgrounds, checkpoints, boats on the shore.
 def side(b, L, chance=1.):
+    if math.hypot(b[0] - PX, b[1] - PY) < PR: return
     for t, x, y, a in L:
         X, Y = local(b, x, y)
         if R.random() < chance and at(road, X, Y) > 5 and at(land, X, Y) > 4 and at(river, X, Y) < -3 and at(slope, X, Y) < .4 and all(math.hypot(X - o[0], Y - o[1]) > min(SIZE[o[4]]) / 2 + 1.2 for o in B if o is not b) and hors(X, Y, .3): put(t, X, Y, b[3] + a, None, 1, R.randrange(5), 1.3)
@@ -328,21 +342,24 @@ for b in R.sample([b for b in B if b[4] != "hangar"], 40):
 C += [[HX - 5, HY + 9, 2.62, 200], [QX + 7, QY - 6, 3.0, 40]]
 # Field shops: flat and free, one for each part of the island, the counter towards the road.
 SHOPS = []
-for X, Y in ((90, 20), (-230, 110), (-180, -140), (90, 210), (70, -200), (222, -90), (-20, -300), (230, 240), (-240, -250), (0, 280), (-150, 10)):
+for X, Y in ((84, 6), (-230, 110), (-180, -140), (90, 210), (70, -200), (222, -90), (-20, -300), (230, 240), (-240, -250), (0, 280), (-150, 10)):
     best = None
     for x in range(X - 60, X + 61, 2):
         for y in range(Y - 60, Y + 61, 2):
-            if at(land, x, y) < 9 or at(river, x, y) > -5 or not 6 < at(road, x, y) < 16 or not free(x, y, 2.6) or any(math.hypot(x - b[0], y - b[1]) < max(SIZE[b[4]]) / 2 + 3 for b in B): continue
+            if at(land, x, y) < 9 or at(river, x, y) > -5 or not 6 < at(road, x, y) < 16 or not free(x, y, 4.2) or any(math.hypot(x - b[0], y - b[1]) < max(SIZE[b[4]]) / 2 + 3 for b in B): continue
             z = [h(x + a, y + b) for a in (-3, 0, 3) for b in (-3, 0, 3)]; s = (max(z) - min(z)) * 9 + .05 * math.hypot(x - X, y - Y)
             if best is None or s < best[0]: best = (s, x, y, max(z) - .06)
     if not best: print("PAS DE SHOP", X, Y); continue
     s, x, y, z = best; p = min((p for r in J["roads"] for p in r), key=lambda p: math.hypot(p[0] - x, p[1] - y)); a = round(math.degrees(math.atan2(p[1] - y, p[0] - x)) + 90)
     put("shop", x, y, a, z, 1, 0, 4); SHOPS.append([x, y, round(z, 2), a]); print("SHOP", x, y, "pente", round(s, 2))
-    for u, v, k in ((3.4, .6, "caisse_armee"), (-3.5, 1., "groupe"), (3.3, -1., "fut")): q = local([x, y, 0, a], u, v); put(k, *q, a, None)
+    for u, v, k in ((4.6, .9, "caisse"), (4.7, -.5, "fut"), (-4.6, .8, "groupe")): q = local([x, y, 0, a], u, v); put(k, *q, a, None)
 # A second ship, far out at sea: the duel is fought on its deck.
 DX, DY, DA = -388, 326, 24; put("navire", DX, DY, DA, 0); DUEL = [DX, DY, 4.6, DA]
-for x, y, a, n, k in ((0, -14, 0, 1, 0), (0, 14, 0, 1, 0), (-5, -5, 90, 2, 1), (5, 5, 90, 2, 1), (5, -5, 90, 1, 2), (-5, 5, 90, 1, 2)):
-    for i in range(n): put(BOX[(k + i) % 3], *local(DUEL, x, y), DA + a, 4.6 + 2.6 * i, 1, (k + i) % 5)
+for x, y, a, n, k in ((0, -15.4, 0, 1, 0), (-8.6, -10.2, 90, 1, 1), (5.2, -8.4, 0, 2, 2), (-6.6, -1.6, 90, 2, 0)):
+    for e in (0, 180):                                 # each half is the other one turned: nobody has the better side
+        for i in range(n): X, Y = local([0, 0, 0, e], x, y); put(BOX[(k + i + e // 90) % 3], *local(DUEL, X, Y), DA + a + e, 4.6 + 2.6 * i, 1, (k + i) % 5)
+for x, y, a, n in ((8.8, -17.2, 0, "caisse_b"), (9.8, -17.2, 20, "caisse"), (-5.4, -18.6, 0, "barriere"), (5.6, -13.2, 90, "caisse"), (10.6, -9.6, 90, "gabions"), (-2.4, -9.4, 0, "caisse_b"), (-2.4, -8.4, 12, "caisse"), (10.8, -3.2, 0, "barriere"), (2.4, -5.8, 0, "gabions"), (-11, -4.6, 90, "caisse_b"), (-11, -16.8, 0, "gabions")):
+    for e in (0, 180): X, Y = local([0, 0, 0, e], x, y); put(n, *local(DUEL, X, Y), DA + a + e, 4.6, 1, 0)
 # What lives around the new places.
 def around(k, n, L):
     for b in [b for b in B if b[4] == k][:n]:

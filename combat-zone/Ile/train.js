@@ -3,7 +3,7 @@ import * as T from 'three';
 import {v3} from './monde.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 export function railway({W,scene,blob,horn,bell}){
-const L=W.PL.rail.voie,N=L.length-1,SPEED=6,GAP=75,near=(x,y)=>{let b=0,d=1e9;L.forEach((p,i)=>{const e=(p[0]-x)**2+(p[1]-y)**2;if(e<d){d=e;b=i}});return b};
+const L=W.PL.rail.voie,N=L.length-1,SPEED=8,GAP=14,near=(x,y)=>{let b=0,d=1e9;L.forEach((p,i)=>{const e=(p[0]-x)**2+(p[1]-y)**2;if(e<d){d=e;b=i}});return b};
 const [IN,OUT]=W.PL.rail.tunnels.map(t=>near(t[0],t[1])),A=IN-18,B=OUT+18;       // where the black walls stand
 const at=(s,o)=>{s=clamp(s,0,N-.001);const i=s|0,k=s-i,p=L[i],q=L[i+1];return o.set(p[0]+(q[0]-p[0])*k,p[2]+(q[2]-p[2])*k,-(p[1]+(q[1]-p[1])*k))};
 const CARS=[['train_loco',6.6],['train_citerne',6.05],['train_couvert',5.4],['train_caisses',6.05],['train_plat',6.05],['train_auto',6.05],['train_couvert',5.4]],models={},shape={};
