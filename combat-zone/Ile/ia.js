@@ -4,7 +4,7 @@ import {v3,json} from './monde.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const NAMES='Karnak,Sombra93,LeRenard,Vortex,Mistral,Nox,Tonio13,Rafale,Zephyr,Grizzly,Kobalt,Spectre,Milo,Corbac,Faucon7,Bastos,Orage,Titan,Lynx,Ramsès,Kenzo,Falco,Bruma,Sirocco,Delta9,Yoru,Barjo,Condor,Malik,Onyx,Pirate,Ragnar,Silex,Turbo,Viking,Wolf,Xeno,Zinedoux,Akira,Brutus,Cobra,Dragan,Ember,Foudre,Gringo,Hydra,Ivan,Jaguar,Kraken,Loco,Mamba,Neron,Ozone,Python,Quartz,Rocco,Samouraï,Tonnerre,Ulysse,Vega,Wasabi'.split(',');
 export function brains(c){
-const{W,PP,scene,phone,body,DAMAGE}=c,PL=W.PL,actors=[],S={skill:1};
+const{W,PP,scene,phone,body,DAMAGE}=c,PL=W.PL,actors=[],S={skill:1,pace:1};
 // ---------- Ways: squares of 2 m ----------
 const N=448,wall=new Uint8Array(N*N),H=N,ix=(x,z)=>clamp(Math.floor((z+448)/2),0,N-1)*N+clamp(Math.floor((x+448)/2),0,N-1),X=i=>(i%N)*2-447,Z=i=>(i/N|0)*2-447;
 for(let i=0;i<N*N;i++){const x=X(i),z=Z(i);if(W.terrain(x,z)<-.7&&W.floor(x,z,9)<.5)wall[i]=1}
@@ -41,12 +41,12 @@ function legs(a){const v=a.v;if(a.reload>0&&v<.6){PP.play(a,'recharge',1);return
 const mz=v3(),mt=v3();
 function fire(a,t,quiet){const arm=a.arm,d=Math.hypot(t.x-a.x,t.z-a.z),run=Math.hypot(t.vx??0,t.vz??0);a.ammo--;a.shotT=arm.wait*(arm.bolt?1.15:1.12);a.noise=1.6;const far=arm.scope?190:95,p=clamp((arm.scope?.62:.40)*S.skill*(a.sure??1)*(1-d/far*.72)*(run>4?.62:run>1?.82:1)*(a.v>2?.6:1)*(t.eye<1.2?.8:1),.03,.8),hit=Math.random()<p;
   const near=Math.hypot(a.x-c.camera.position.x,a.z-c.camera.position.z)<230;if(near&&!a.hidden){const y=a.yaw;mz.set(a.x-Math.sin(y)*.95-Math.cos(y)*-.12,a.y+(a.low?.95:1.42),a.z-Math.cos(y)*.95+Math.sin(y)*-.12);const m=hit?.12:R(.35,1.3);mt.set(t.x+R(-m,m),t.y+(t.eye??1.5)*.8+R(-m,m)*.7,t.z+R(-m,m));c.tracer(mz,mt,arm.cal);c.sound(arm.snd,mz,.8);if(t.player&&!hit)c.whiz(a)}
-  if(!hit)return;const dm=DAMAGE[arm.n]*(1+.12*(a.lv??0))*(Math.random()<.1?1.7:1);if(t.player){c.hurt(dm*.5,a);a.sure=Math.min(1.25,(a.sure??1)+.03)}else damage(t,dm*(t.ally?.45:.9),a)}
+  if(!hit)return;const dm=DAMAGE[arm.n]*(1+.12*(a.lv??0))*(Math.random()<.1?1.7:1);if(t.player){c.hurt(dm*.5,a);a.sure=Math.min(1.25,(a.sure??1)+.03)}else damage(t,dm*(t.ally?.4:a.ally?.9:.62*S.pace),a)}
 function damage(a,d,by,head){if(!a.alive)return false;const s=Math.min(a.armor,d);a.armor-=s;a.hp-=d-s;a.flash=1;a.hurt=2;if(by&&!a.target&&by.alive!==false){a.last={x:by.x,z:by.z,t:4};a.look=Math.atan2(a.x-by.x,a.z-by.z);a.alarm=by}if(a.hp<=0){kill(a,by,head);return true}return false}
 function kill(a,by,head){a.alive=false;a.dead=0;a.hp=0;a.path=null;a.target=null;a.pitch=0;const z=/z_/.test(a.clip)||a.team==='z';if(z)PP.play(a,Math.random()<.5?'z_mort1':'z_mort2',1,true);else PP.play(a,pick(['mort1','mort2','mort3']),1.15,true);a.mix=1;c.fallen?.(a,by,head)}
 // ---------- Fights ----------
 const rival=(a,b)=>b.alive&&b.team!==a.team&&!b.hidden&&b.state!=='saut';
-function watch(a){let best=null,bd=1e9;const L=S.list;for(const b of L){if(b===a||!rival(a,b))continue;const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),range=(a.arm?.scope?135:78)+(b.noise>0?45:0);if(d>range)continue;const k=Math.abs(ang(Math.atan2(-dx,-dz)-a.yaw));if(k>1.15&&d>9&&b!==a.alarm&&!(b.noise>0&&d<55))continue;const s=d*(b===a.target?.7:1)*(b===a.alarm?.5:1);if(s<bd){bd=s;best=b}}
+function watch(a){let best=null,bd=1e9;const L=S.list;for(const b of L){if(b===a||!rival(a,b))continue;const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),range=((a.arm?.scope?135:78)+(b.noise>0?45:0))*(b.player||b.ally||a.ally?1:.75*S.pace);if(d>range)continue;const k=Math.abs(ang(Math.atan2(-dx,-dz)-a.yaw));if(k>1.15&&d>9&&b!==a.alarm&&!(b.noise>0&&d<55))continue;const s=d*(b===a.target?.7:1)*(b===a.alarm?.5:1);if(s<bd){bd=s;best=b}}
   a.alarm=null;if(best&&!sight(a,best))best=null;if(best){if(a.target!==best){a.react=R(.28,.75)/S.skill+(bd>45?.25:0);a.burst=0}a.target=best;a.last={x:best.x,z:best.z,t:7};a.seen=1}else if(a.target){a.target=null}}
 function hide(a,t){for(let i=0;i<14;i++){const g=R(0,6.28),d=R(4,15),x=a.x+Math.cos(g)*d,z=a.z+Math.sin(g)*d,j=ix(x,z);if(wall[j])continue;const p={x,y:W.floor(x,z,a.y+2),z,eye:1.4};if(!sight(p,t))return[x,z]}return null}
 function fight(a,dt){const t=a.target,dx=t.x-a.x,dz=t.z-a.z,d=Math.hypot(dx,dz);a.look=Math.atan2(-dx,-dz);a.aimp=clamp(Math.atan2(t.y+(t.eye??1.5)*.8-a.y-1.42,d),-.7,.7);a.react-=dt;
@@ -83,7 +83,7 @@ function falling(a,dt){const g=W.floor(a.tx,a.tz,60),dx=a.tx-a.x,dz=a.tz-a.z,d=M
 // ---------- Every picture ----------
 let turn=0;const alive=()=>actors.reduce((n,a)=>n+(a.alive&&!a.ally?1:0),0);
 function tick(dt){turn++;Object.assign(player,c.me());S.list=player.alive?[player,...actors]:actors;player.noise=Math.max(0,player.noise-dt);solve(phone?1:2);const px=c.camera.position.x,pz=c.camera.position.z;
-  for(let i=actors.length;i--;){const a=actors[i];if(!a.alive){a.dead+=dt;if(a.dead<3)PP.step(a,dt);if(a.dead>(c.mode==='survie'?7:22)){a.y-=dt*.4;a.sol=undefined;if(a.dead>(c.mode==='survie'?9:25))actors.splice(i,1)}continue}
+  for(let i=actors.length;i--;){const a=actors[i];if(!a)continue;if(!a.alive){a.dead+=dt;if(a.dead<3)PP.step(a,dt);if(a.dead>(c.mode==='survie'?7:22)){a.y-=dt*.4;a.sol=undefined;if(a.dead>(c.mode==='survie'?9:25))actors.splice(i,1)}continue}
     const d2=Math.hypot(a.x-px,a.z-pz),near=d2<(phone?55:90)||a.ally;let q=dt;if(!near){a.lag=(a.lag??0)+dt;if((turn+a.id)%4)continue;q=Math.min(.2,a.lag);a.lag=0}
     a.noise=Math.max(0,a.noise-q);if(a.state==='saut'){falling(a,q);PP.step(a,q);continue}if(a.brain){a.brain(a,q,near);PP.step(a,q);continue}
     if(a.state==='avion')continue;

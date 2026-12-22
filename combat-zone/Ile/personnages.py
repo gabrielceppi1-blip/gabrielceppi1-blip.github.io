@@ -175,6 +175,10 @@ for s in 'LR': CHILD.update({f'{s} Clavicle': f'{s} UpperArm', f'{s} UpperArm': 
 import re
 OTHER = dict(hips='Hips', spine='Spine', chest='Spine2', neck='Neck', head='Head', shoulder='Shoulder', arm='Arm', elbow='ForeArm', wrist='Hand', leg='UpLeg', knee='Leg', ankle='Foot', foot='ToeBase', toes='ToeEnd', point='HandIndex', middle='HandMiddle', ring='HandRing', pink='HandPinky', thumb='HandThumb')
 def short(n):
+    if n.startswith('Bip001'):  # another naming, three fingers
+        q = re.sub(r'_\d+$', '', n)[7:]; m = re.match(r'([LR]) Finger(\d)(\d?)$', q)
+        if m: return {'L': 'Left', 'R': 'Right'}[m[1]] + 'Hand' + ('Thumb', 'Index', 'Pinky')[int(m[2])] + str(int(m[3] or 0) + 1)
+        return MIX.get(q, {'L': 'Left', 'R': 'Right'}.get(q[:1], '') + 'Toe9' if 'Toe' in q else q)
     n = re.sub(r'_\d+$', '', n.split(':')[-1]); m = re.match(r'^(?:([LR])_)?([a-z]+)(\d?)$', n)
     return ({'L': 'Left', 'R': 'Right', None: ''}[m[1]] + OTHER[m[2]] + m[3]) if m and m[2] in OTHER else n
 def image(m, what):
@@ -188,10 +192,12 @@ def image(m, what):
             w, h = n.image.size; a = np.empty(w * h * 4, np.float32); n.image.pixels.foreach_get(a); a = a.reshape(h, w, 4)[::-1, :, :3]; return Image.fromarray((np.clip(a, 0, 1) * 255).astype('u1')), None
         todo += [l.from_node for i in n.inputs for l in i.links]
     c = s.default_value; return None, tuple(max(0, min(1, x)) ** (1 / 2.2) for x in c[:3])
-def ready(name, f, tone=None, skip=(), budget={}, near=9000, far=1300, big=2048, sizes={}, swell=False, dead=0, light=.85):
+def ready(name, f, tone=None, skip=(), budget={}, near=9000, far=1300, big=2048, sizes={}, swell=False, dead=0, light=.85, sunk=False):
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=f'{SK}/{f}.glb'); sc = bpy.context.scene; sc.frame_set(1)
     arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); bones = {short(b.name): b for b in arm.data.bones}; W0 = arm.matrix_world.copy()
     X = {n: (W0 @ bones[MIX[n]].matrix_local).translation if MIX[n] in bones else (W0 @ bones['Spine'].matrix_local).translation.lerp((W0 @ bones['Spine2'].matrix_local).translation, .5) for n in B}; pose = {short(b.name): W0 @ b.matrix for b in arm.pose.bones}; bind = {k: W0 @ b.matrix_local for k, b in bones.items()}
+    for s in ('Left', 'Right'):
+        if s + 'HandMiddle1' not in bind: bind[s + 'HandMiddle1'] = bind[s + 'HandIndex1'].lerp(bind[s + 'HandPinky1'], .5)
     up = (X['Neck'] - X['Pelvis']).normalized(); r = X['R UpperArm'] - X['L UpperArm']; r = (r - up * r.dot(up)).normalized(); G = Matrix((r, up, r.cross(up))); RP = {n: REST[I[n]].translation for n in B}
     ln = lambda Q: (Q['Neck'] - Q['Pelvis']).length + (Q['L Thigh'] - Q['L Calf']).length + (Q['L Calf'] - Q['L Foot']).length; k = ln(RP) / ln(X); M = {}
     for n in B:
@@ -200,12 +206,15 @@ def ready(name, f, tone=None, skip=(), budget={}, near=9000, far=1300, big=2048,
         if n == 'Pelvis': R = Matrix.Identity(3); Z = Matrix.Identity(3)
         if 'Hand' in n:
             q = 'Left' if n[0] == 'L' else 'Right'; g = lambda x: G @ (bind[f'{q}Hand{x}1'].translation - X[n]); a, b = basis3(g('Middle'), g('Index') - g('Pinky')), basis3(FT[n[0]]['2'] - RP[n], FT[n[0]]['1'] - FT[n[0]]['4']); R = b @ a.transposed()
+        if sunk and n in ('Spine', 'Spine1', 'Spine2', 'Neck', 'Head'): M[n] = M['Pelvis']; continue  # one block, the face is in the chest
         if 'Toe' in n: R = M[n[0] + ' Foot'][1]
-        M[n] = (Matrix.Translation(RP[n]) @ (R @ Z @ G * k).to_4x4() @ Matrix.Translation(-X[n]), R)
+        off = Vector((0, 0, 0))
+        if sunk and any(q in n for q in ('Clavicle', 'Arm', 'arm', 'Hand')): off = (M['Pelvis'][0] @ X[n[0] + ' UpperArm'] - RP[n[0] + ' UpperArm']) * .8
+        M[n] = (Matrix.Translation(RP[n] + off) @ (R @ Z @ G * k).to_4x4() @ Matrix.Translation(-X[n]), R)
     INV = {v: a for a, v in MIX.items()}; T = {}
     for q in bones:
         if q in INV: T[q] = (M[INV[q]][0], I[INV[q]]); continue
-        h = 'LeftHand' if q.startswith('LeftHand') else 'RightHand' if q.startswith('RightHand') else 'Head' if q.startswith('Head') else 'LeftToeBase' if q.startswith('LeftToe') else 'RightToeBase' if q.startswith('RightToe') else 'Hips'; m = M[INV[h]][0]
+        h = 'LeftHand' if q.startswith('LeftHand') else 'RightHand' if q.startswith('RightHand') else 'Head' if q.startswith('Head') or re.search('eye|jaw|tongue|teeth', q, re.I) else 'LeftToeBase' if q.startswith('LeftToe') else 'RightToeBase' if q.startswith('RightToe') else 'Hips'; m = M[INV[h]][0]
         T[q] = (m @ bind[h] @ pose[h].inverted() @ pose[q] @ bind[q].inverted() if 'Hand' in h else m, I[INV[h]])
     P, WG, FC, UV, NM, MT = [], [], [], [], [], []; mats = []; at = 0; import bmesh
     for o in [o for o in bpy.data.objects if o.type == 'MESH']:
@@ -284,7 +293,7 @@ GUNS = ('part_2_low', 'Gun_99', 'Magazine_97', 'Stock_98', 'Icosphere')
 ready('soldat', '9e82fabf', skip=GUNS, **OPS); ready('soldat2', '43a561e9', skip=GUNS, **OPS); ready('raid', '9e82fabf', tone=olive, skip=GUNS + ('night_vis',), **OPS)
 Z = dict(budget={}, sizes={'': 1024}, big=1024, near=5200, far=900)
 ready('zombie1', '165fd934', skip=('Icosphere',), dead=.8, light=.36, **Z); ready('zombie2', '25c230a1', skip=('Icosphere',), dead=.7, light=.66, **Z); ready('zombie3', '5255e8c1', skip=('Icosphere',), dead=.2, light=.5, **Z)
-D = dict(OPS); D['near'] = 6000; D['far'] = 1000; D['big'] = 2048; ready('zombie4', '43a561e9', skip=GUNS + ('night_vis', 'eyes'), dead=1, **D); ready('colosse', '9e82fabf', skip=GUNS + ('night_vis',), dead=.6, swell=True, **D)
+D = dict(OPS); D['near'] = 6000; D['far'] = 1000; D['big'] = 2048; ready('zombie4', '43a561e9', skip=GUNS + ('night_vis', 'eyes'), dead=1, **D); ready('colosse', '849ce817', skip=('Icosphere',), sizes={'': 2048}, near=9500, far=1500, light=.62, dead=.35, sunk=True)
 if len(sys.argv) > 4: sys.exit()
 
 # ---------- Movements ----------

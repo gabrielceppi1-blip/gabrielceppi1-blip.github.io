@@ -18,9 +18,10 @@ const RUN={z_marche:.95,z_boite:.9,z_court:2.6,z_sprint:5};
 function brain(a,dt,near){a.cry-=dt;if(a.cry<0){a.cry=R(4,11);if(near)c.growl(a,a.boss)}
   a.wake-=dt;if(a.wake<0){a.wake=R(.35,.6);let b=null,bd=1e9;for(const o of[AI.player,...AI.actors]){if(!o.alive||o.team==='z'||o.state==='saut')continue;const d=Math.hypot(o.x-a.x,o.z-a.z)+(o.player?0:3);if(d<bd){bd=d;b=o}}a.target=b}
   const t=a.target,s=a.size;if(!t){a.v=0;PP.play(a,'z_repos');AI.place(a,dt,near);return}const dx=t.x-a.x,dz=t.z-a.z,d=Math.hypot(dx,dz),reach=.75+.45*s;
+  {const m=.55+.42*s;if(t.player&&d<m&&d>.01&&Math.abs(t.y-a.y)<1.8){a.x-=dx/d*(m-d);a.z-=dz/d*(m-d)}}
   if(a.hit>0){a.hit-=dt;a.look=Math.atan2(-dx,-dz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*8);if(!a.done&&a.hit<a.hitT*.5){a.done=true;if(d<reach+.45&&Math.abs(t.y-a.y)<1.6*s){const h=a.force;if(t.player)c.hurt(h,a);else AI.damage(t,h*1.4,a);if(a.boss&&d<4)c.shake(.12)}}AI.place(a,dt,near);return}
   if(d<reach&&Math.abs(t.y-a.y)<1.5*s){a.hit=a.hitT=a.boss?1.1:.85;a.done=false;a.vx=a.vz=0;PP.play(a,'z_frappe',a.boss?.75:1,true);return}
-  let v=a.speed0,wx=0,wz=0,gone=false;if(a.boss){a.rush-=dt;if(a.rush<0){a.rush=R(6,11);a.dash=2.6}a.dash=Math.max(0,(a.dash??0)-dt);if(a.dash>0)v=6.2}
+  let v=a.speed0;if(V.left+V.boss===0&&d>9&&!a.boss)v=Math.max(v,V.few?4.4:2.4);a.old=(a.old??0)+dt;if(a.old>45&&d>14&&hidden(a)){const p=place();if(p){a.old=0;a.x=p.x;a.z=p.z;a.y=p.y;a.path=null;a.sol=undefined}}let wx=0,wz=0,gone=false;if(a.boss){a.rush-=dt;if(a.rush<0){a.rush=R(6,11);a.dash=2.6}a.dash=Math.max(0,(a.dash??0)-dt);if(a.dash>0)v=6.2}
   const cell=t.player||Math.hypot(t.x-AI.player.x,t.z-AI.player.z)<10?inField(a):null;
   if(cell&&cell.d>1.2){a.path=null;const n=cell.n?.n??cell.n??t,q=Math.hypot(n.x-a.x,n.z-a.z)||1;wx=(n.x-a.x)/q;wz=(n.z-a.z)/q}
   else if(d<4&&Math.abs(t.y-a.y)<1){wx=dx/d;wz=dz/d}
@@ -36,9 +37,9 @@ function brain(a,dt,near){a.cry-=dt;if(a.cry<0){a.cry=R(4,11);if(near)c.growl(a,
 const dir=v3(),eye=v3();
 const hidden=p=>{const cam=c.camera;cam.getWorldDirection(dir);eye.set(p.x-cam.position.x,0,p.z-cam.position.z).normalize();return dir.x*eye.x+dir.z*eye.z<.35*Math.hypot(dir.x,dir.z)||!AI.sight({x:cam.position.x,y:cam.position.y,z:cam.position.z,eye:0},{x:p.x,y:p.y,z:p.z,eye:1.6})};
 /** A place not too close, on dry land, that nobody can see. */
-function place(){const p=AI.player;for(let i=0;i<60;i++){const g=R(0,6.28),d=R(38,78),x=p.x+Math.cos(g)*d,z=p.z+Math.sin(g)*d,j=AI.ix(x,z);if(!AI.free(j)||W.terrain(x,z)<.8)continue;const q={x,z,y:W.floor(x,z,30)};if(hidden(q))return q}return null}
-function born(boss){const p=place();if(!p)return false;const n=V.wave,r=Math.random(),fast=clamp((n-2)*.09,0,.75),v=boss?1.9+n*.03:r<fast*.45?4.6+Math.min(1.9,n*.09):r<fast+.25?2.5+Math.min(1.2,n*.07):.95+n*.03;
-  AI.add(boss?'colosse':pick(['zombie1','zombie2','zombie3','zombie4','zombie1','zombie2']),{...p,team:'z',name:boss?'Mastodonte':'Zombie',brain,boss,size:boss?1.3:R(.94,1.06),hp:boss?1500+n*220:55+n*15,speed0:v,force:boss?48:Math.min(38,13+n),limp:Math.random()<.4,cry:R(0,5),re:0,rush:R(3,7),hit:0,clip0:'z_repos',tint:boss?[1,1,1]:[R(.8,1.15),R(.8,1.1),R(.8,1.05)],look:0});if(boss)c.say('MASTODONTE !',3);return true}
+function place(){const p=AI.player;for(let i=0;i<60;i++){const g=R(0,6.28),d=R(30,58),x=p.x+Math.cos(g)*d,z=p.z+Math.sin(g)*d,j=AI.ix(x,z);if(!AI.free(j)||W.terrain(x,z)<.8)continue;const q={x,z,y:W.floor(x,z,30)};if(hidden(q))return q}return null}
+function born(boss){const p=place();if(!p)return false;const n=V.wave,r=Math.random(),fast=clamp((n-1)*.11,0,.8),v=boss?1.9+n*.03:r<fast*.45?4.6+Math.min(1.9,n*.09):r<fast+.25?2.5+Math.min(1.2,n*.07):1.35+n*.05;
+  AI.add(boss?'colosse':pick(['zombie1','zombie2','zombie3','zombie4','zombie1','zombie2']),{...p,team:'z',name:boss?'Mastodonte':'Zombie',brain,boss,size:boss?1.6:R(.94,1.06),hp:boss?1500+n*220:55+n*15,speed0:v,force:boss?48:Math.min(38,13+n),limp:Math.random()<.4,cry:R(0,5),re:0,rush:R(3,7),hit:0,clip0:'z_repos',tint:boss?[1,1,1]:[R(.8,1.15),R(.8,1.1),R(.8,1.05)],look:0});if(boss)c.say('MASTODONTE !',3);return true}
 // ---------- Helicopters that hunt ----------
 const sky=[];function hunter(){let h=sky.find(h=>!h.on);if(!h){if(sky.length>2)return;h={o:new T.Group,near:W.single('attaque'),far:W.single('attaque','far'),rotor:W.single('rotor_attaque'),tail:W.single('rotor_queue_attaque'),p:v3(),v:v3()};h.rotor.position.set(0,3.576,0);h.tail.position.set(-.197,3.186,9.036);h.o.add(h.near,h.far,h.rotor,h.tail);h.o.rotation.order='YXZ';scene.add(h.o);sky.push(h)}
   const p=AI.player,a=R(0,6.28);h.p.set(p.x+Math.cos(a)*300,75,p.z+Math.sin(a)*300);h.v.set(0,0,0);Object.assign(h,{on:true,hp:900+V.wave*130,a,s:pick([-1,1]),fire:3,burst:0,down:0,yaw:0,pitch:0,roll:0});h.o.visible=true;c.say('HÉLICOPTÈRE ENNEMI',3)}
@@ -61,9 +62,9 @@ function squad(){const p=AI.player;for(let i=0;i<5;i++){const g=i*1.26,x=p.x+Mat
 const count=()=>AI.actors.reduce((n,a)=>n+(a.alive&&a.team==='z'?1:0),0),friends=()=>AI.actors.reduce((n,a)=>n+(a.alive&&a.ally?1:0),0);
 function tick(dt){const p=AI.player;if(p.alive){if(!N&&(!F||Math.hypot(F.x-p.x,F.z-p.z)>1.1||Math.abs(F.y-p.y)>.7))newField();spread(phone?70:220)}
   for(const h of sky)if(h.on)fly(h,dt);const n=count();
-  if(V.wait>0){V.wait-=dt;if(V.wait<=0)next();return}
+  V.few=n<=3;if(V.wait>0){V.wait-=dt;if(V.wait<=0)next();return}
   V.gap-=dt;if(V.gap<=0&&n<LIVE&&p.alive){if(V.left>0){if(born())V.left--;V.gap=Math.max(.25,1.3-V.wave*.06)}else if(V.boss>0){if(born(true))V.boss--;V.gap=2}}if(V.heli>0&&V.left<V.total*.7){V.heli--;hunter()}
-  if(!V.left&&!V.boss&&!n&&!sky.some(h=>h.on)){const g=250+V.wave*60;c.pay(g,'Vague '+V.wave+' terminée');c.event('vagues');V.wait=18;if(V.wave>V.best){V.best=V.wave;try{localStorage.setItem('cz_vague',V.best)}catch{}}for(const a of AI.actors)if(a.ally)a.hp=Math.min(420,a.hp+150)}}
+  if(!V.left&&!V.boss&&!n&&!sky.some(h=>h.on)){const g=250+V.wave*60;c.pay(g,'Vague '+V.wave+' terminée');c.event('vagues');V.wait=15;if(V.wave>V.best){V.best=V.wave;try{localStorage.setItem('cz_vague',V.best)}catch{}}for(const a of AI.actors)if(a.ally)a.hp=Math.min(420,a.hp+150)}}
 function fell(a,by,head){if(a.team!=='z'){if(a.ally)c.log(a.name+' est tombé');return}V.kills++;if(by&&(by.player||by.ally)){c.pay((a.boss?900:60)+(head?40:0));if(by.player)c.event('zombies')}}
 const skip=()=>{if(V.wait>1.5&&V.wave>=0)V.wait=1.5};
 function stop(){for(const h of sky){h.on=false;h.o.visible=false}F=N=null}

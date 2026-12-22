@@ -58,30 +58,17 @@ if WHAT == "depot":
     BG.inputs[0].default_value = (.10, .13, .17, 1); BG.inputs[1].default_value = .35
     plane("Dalle", Matrix(), 16, 14, 4); plane("Tole grise", T((0, 4.2, 3)) @ Matrix.Rotation(math.pi / 2, 4, "X"), 16, 6, 2.5); plane("Tole grise", T((-6.4, 0, 3)) @ Matrix.Rotation(math.pi / 2, 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "X"), 14, 6, 2.5); plane("Tole grise", T((6.4, 0, 3)) @ Matrix.Rotation(-math.pi / 2, 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "X"), 14, 6, 2.5)
     place("shop", at(3.0, 2.3, 0, -4), but="Noir"); place("pickup", at(-3.6, 1.9, 0, 205)); place("roue", at(-3.6, 1.9, 0, 205) @ T((-.865, 1.449, .421))); place("roue", at(-3.6, 1.9, 0, 205) @ T((.865, 1.449, .421))); place("roue", at(-3.6, 1.9, 0, 205) @ T((-.865, -1.288, .421))); place("roue", at(-3.6, 1.9, 0, 205) @ T((.865, -1.288, .421)))
-    for n, x, y, z, a in (("caisse_armee", -1.35, 2.7, 0, 8), ("caisse_armee", -1.3, 2.75, .62, -4), ("caisse", .1, 3.3, 0, 4), ("caisse_b", .1, 3.3, .7, 20), ("fut", 5.3, .8, 0, 0), ("fut", 5.6, 1.5, 0, 60), ("caisse_armee", 2.35, -.1, 0, -12), ("munitions_556", 2.2, -.15, .47, 12), ("munitions_762", 2.6, -.1, .47, -20), ("jerrican", 1.5, 1.0, 0, 30), ("sac", -2.0, .5, 0, 20)): place(n, at(x, y, z, a))
-    # The soldier: bones have no parents, each one is put where it must be.
-    old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=HERE + "/../Essai/ressources/modeles/soldat.glb"); new = [o for o in bpy.data.objects if o not in old]; arm = next(o for o in new if o.type == "ARMATURE")
+    for n, x, y, z, a in (("caisse_armee", -1.35, 2.7, 0, 8), ("caisse_armee", -1.3, 2.75, .56, -4), ("caisse", .1, 3.3, 0, 4), ("caisse_b", .1, 3.3, .7, 20), ("fut", 5.3, .8, 0, 0), ("fut", 5.6, 1.5, 0, 60), ("caisse_armee", 2.35, -.1, 0, -12), ("munitions_556", 2.2, -.15, .47, 12), ("munitions_762", 2.6, -.1, .47, -20), ("jerrican", 1.5, 1.0, 0, 30), ("sac", -2.0, .5, 0, 20)): place(n, at(x, y, z, a))
+    # The soldier, as its author posed it (CC-BY, see CREDITS), rifle in hands.
+    old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=sys.argv[6]); new = [o for o in bpy.data.objects if o not in old]; sc.frame_set(1); bpy.context.view_layer.update(); D = bpy.context.evaluated_depsgraph_get(); lo, hi = Vector((9e9,) * 3), Vector((-9e9,) * 3)
     for o in new:
         if o.name.startswith("Icosphere"): o.hide_render = True
-    up = Vector((0, 0, 1)); grip = Vector((.135, .285, 1.17)); fwd = Vector((-.84, .20, -.46)).normalized(); side = fwd.cross(up).normalized(); top = side.cross(fwd).normalized(); side, top = side * math.cos(.35) + top * math.sin(.35), top * math.cos(.35) - side * math.sin(.35)
-    W = Matrix((side, fwd, top)).transposed().to_4x4(); W.translation = grip - (W.to_3x3() @ Vector((0, -.083, -.055)))
-    def frame(d, r): d = d.normalized(); y = d.cross(r).normalized(); z = y.cross(d); return Matrix((d, z, y)).transposed()
-    def hand(k, p, d, palm):
-        q = lambda v: (W.to_3x3() @ Vector((v[0], -v[2], v[1]))); r = frame(q(d), q(palm)) @ frame(Vector((k, 0, 0)), Vector((0, 0, -1))).transposed(); c = W @ Vector((0, p[0], p[1])); return r, c - r @ Vector((k * .0925, 0, -.024))
-    P = {}
-    def seg(n, a0, a1, b0, b1): r = (Vector(a1) - Vector(a0)).rotation_difference(b1 - b0).to_matrix().to_4x4(); P[n] = T(b0) @ r @ T(-Vector(a0))
-    for k, n, h in ((1, "R", hand(1, (-.083, -.055), (-.22, .42, -1), (-1, -.05, .2))), (-1, "L", hand(-1, (.205, -.012), (.42, .55, -1), (1, -.1, .4)))):
-        s, w = Vector((k * .19, 0, 1.42)), h[1]; v = w - s; L = min(v.length, .515); a, b = .27, .25; c = (a * a - b * b + L * L) / (2 * L); e = math.sqrt(max(0, a * a - c * c)); u = v.normalized(); pole = Vector((k * .8, -.25, -1)); pole = (pole - u * pole.dot(u)).normalized(); el = s + u * c + pole * e
-        if v.length > .515: print("bras trop court", n, v.length)
-        seg("uarm" + n, (k * .19, 0, 1.42), (k * .46, 0, 1.42), s, el); seg("farm" + n, (k * .46, 0, 1.42), (k * .71, 0, 1.42), el, w); P["hand" + n] = T(w) @ h[0].to_4x4() @ T((-k * .71, 0, -1.42))
-    P["head"] = T((0, 0, 1.5)) @ Matrix.Rotation(math.radians(-9), 4, "Z") @ Matrix.Rotation(math.radians(-4), 4, "X") @ T((0, 0, -1.5))
-    ROOT = at(0, 0, 0, 180 + 12); inv = arm.matrix_world.inverted()
-    for pb in arm.pose.bones: pb.rotation_mode = "QUATERNION"; pb.matrix = inv @ P.get(pb.name, Matrix()) @ arm.matrix_world @ pb.bone.matrix_local
-    bpy.context.view_layer.update()
-    top_ = [o for o in new if o.parent is None]
-    for o in top_: o.matrix_world = ROOT @ o.matrix_world
-    gun("m4", ROOT @ W)
-    lamp((-2.2, -3.0, 3.2), (0, 0, 1.3), 1.4, 150, (1, .90, .78)); lamp((2.6, 1.9, 3.0), (0, 0, 1.4), .8, 170, (.72, .85, 1)); lamp((-2.4, 2.0, 2.9), (0, 0, 1.4), .8, 120, (.75, .86, 1)); lamp((0, 1.6, 4.2), (0, 1.8, 0), 5, 190, (.80, .90, 1), .5); lamp((3.4, -2.6, 2.0), (1, 0, 1), 1.6, 40, (.85, .92, 1))
+        elif o.type == "MESH":
+            for v in o.evaluated_get(D).data.vertices: p = o.matrix_world @ v.co; lo = Vector(map(min, lo, p)); hi = Vector(map(max, hi, p))
+    print("soldat", lo, hi); k = 1.86 / (hi.z - lo.z); M = Matrix.Rotation(math.radians(float(sys.argv[7])), 4, "Z") @ Matrix.Scale(k, 4) @ T((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z))
+    for o in new:
+        if o.parent is None: o.matrix_world = M @ o.matrix_world
+    lamp((-2.2, -3.0, 3.0), (0, 0, 1.3), 1.4, 330, (1, .90, .78)); lamp((2.6, 1.9, 3.0), (0, 0, 1.4), .8, 360, (.72, .85, 1)); lamp((-2.4, 2.0, 2.9), (0, 0, 1.4), .8, 260, (.75, .86, 1)); lamp((0, 1.6, 4.2), (0, 1.8, 0), 5, 190, (.80, .90, 1), .5); lamp((3.4, -2.6, 2.0), (1, 0, 1), 1.6, 40, (.85, .92, 1))
     camera((0, -3.45, 1.50), (0, 0, 1.30), 47, 3.2, (0, -.2, 1.3), (.0, 0)); ASPECT = 9 / 16
 else:
     BG.inputs[0].default_value = (.14, .17, .20, 1); BG.inputs[1].default_value = .4; plane("Dalle", T((0, 0, -.42)), 8, 8, 3)

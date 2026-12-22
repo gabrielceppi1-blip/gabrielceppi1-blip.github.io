@@ -263,7 +263,7 @@ function chart(){const S=mc.width=mc.height=big?760:220,x=ride?ride.p.x:mode==='
 let offered=null,hud=0;
 function draw(dt,now){const e=camera.position,p=body.start;W.temps.value=now/1000%2000;let fov=75;
   shake*=Math.exp(-dt*7);
-  if(mode==='missile'){e.copy(rocket.p).addScaledVector(rocket.d,-4.5);e.y+=.9;camera.rotation.set(pitch,yaw,0);fov=78;rocket.o.position.copy(rocket.p);rocket.o.rotation.set(pitch,yaw,0,'YXZ')}
+  if(mode==='missile'){e.copy(rocket.p).addScaledVector(rocket.d,-6.5);e.x-=Math.sin(yaw)*2.1*Math.max(0,-rocket.d.y);e.z-=Math.cos(yaw)*2.1*Math.max(0,-rocket.d.y);e.y+=1.6;camera.rotation.set(pitch,yaw,0);fov=78;rocket.o.position.copy(rocket.p);rocket.o.rotation.set(pitch,yaw,0,'YXZ')}
   else if(ride||mode==='avion'){const c=ride?.p??plane.p,heli=ride?.kind==='helico',D=mode==='avion'?33:dist+(heli?9:0),up=heli?3.2:mode==='avion'?2:1.9;
     if(ride?.kind==='pickup'&&Math.abs(ride.v)>3){let d=ride.yaw-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<1.9)yaw+=d*Math.min(1,dt*1.1)}
     camera.rotation.set(pitch,yaw,0);const b=v3(0,0,1).applyQuaternion(camera.quaternion);t1.set(c.x,c.y+up,c.z);ray.origin.copy(t1);ray.direction.copy(b);const h=mode==='avion'?null:W.shot(ray,D+.5,ride?.e),l=Math.max(1.2,Math.min(D,h?h.distance-.35:D));e.copy(t1).addScaledVector(b,l);e.y=Math.max(e.y,Math.max(0,W.terrain(e.x,e.z))+.35);if(ride)fov=75+Math.min(14,(heli?ride.vel.length()*.4:Math.abs(ride.v)*.55))}
