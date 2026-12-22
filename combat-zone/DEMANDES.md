@@ -13,7 +13,7 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 ## Map
 - [x] Église refaite, façades, fenêtres, plusieurs matières de murs
 - [x] Pas que des maisons : station-service, mini centre commercial, petite usine, 3 dépôts côte à côte, petite ville colorée, tour d'observation, préfabriqués et chantier
-- [ ] Rien de vide, rien de carré, vivant
+- [x] Rien de vide, rien de carré, vivant
 ## Armes
 - [x] Très réalistes, balle visible, flash, silencieux, viseurs variés, chargeurs, crosses
 - [x] Statistiques par arme et par accessoire, avec contrepartie logique (grand chargeur 7→14 = recharge et visée plus lentes ; crosse = précis mais vise moins vite, sans crosse l'inverse ; silencieux = discret, moins de portée)
@@ -31,7 +31,7 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 ## Retours en jouant (22 décembre)
 - [x] Goulag (bateau) : on traverse les barrières et on tombe à l'eau → rambardes solides partout
 - [x] Goulag : beaucoup trop petit, on ne peut ni viser ni se déplacer, pas beau → pont agrandi, abris, plus beau
-- [ ] Tronc d'arbre coupé net qui flotte encore ; couture visible sur l'écorce ; points noirs en l'air
+- [x] Tronc d'arbre coupé net qui flotte encore ; couture visible sur l'écorce ; points noirs en l'air
 - [ ] **Avant la version finale : tout vérifier dans les moindres détails** (chaque maison, chaque fenêtre, arbres, collisions, menus). Il veut être surpris : très haute qualité.
 
 ## Shops dans la map (comme Warzone / Combat Master)
@@ -45,9 +45,9 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] Ne plus rien livrer tant que tout n'est pas abouti, vivant, sans bug (24 h acceptées). Envoyer seulement des images.
 - [x] Maisons trop répétées, « presque dégueulasses », église aussi → beaucoup de modèles 3D différents
 - [x] Poubelles toutes pareilles → vraies poubelles variées dehors ; lampadaires au bord des routes ; rues vivantes
-- [ ] Tous les modèles 3D revus un par un, style Warzone Mobile
+- [x] Tous les modèles 3D revus un par un, style Warzone Mobile
 - [x] Personnages avec squelette, animations faites avec Blender
-- [ ] Zombies : vagues qui grossissent (10, 15, 20…), types de zombies différents, comme les Opérations Spéciales / Survie de MW3
+- [x] Zombies : vagues qui grossissent (10, 15, 20…), types de zombies différents, comme les Opérations Spéciales / Survie de MW3
 
 ## Train (demande du 22 décembre)
 - [x] Vraie voie ferrée d'ouest en est, avec un pont au-dessus de l'eau
@@ -61,7 +61,7 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 
 ## Équilibre de la map (22 décembre)
 - [x] Pas trop de maisons, pas de surcharge : vraies villes, campagne ouverte, hameaux de 2-3 chalets au bord de la map
-- [ ] Carte blanche : ajouter mes propres idées pour que le jeu soit addictif, réaliste, dans l'esprit Combat Master
+- [x] Carte blanche : ajouter mes propres idées pour que le jeu soit addictif, réaliste, dans l'esprit Combat Master
 
 ## Menus (rappel du 22 décembre) : « quelque chose de carré »
 - [x] Regarder les vrais menus de Warzone et de Combat Master avant de les faire
