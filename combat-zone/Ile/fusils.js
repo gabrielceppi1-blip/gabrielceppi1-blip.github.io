@@ -121,4 +121,6 @@ const mark=new T.Mesh(new T.PlaneGeometry(1,1),ring),pane=new T.Mesh(new T.Circl
 function light(a,aim){mark.visible=!!(a?.dot&&aim>.35);if(mark.visible){mark.position.set(0,a.dot.p[1],-a.dot.p[0]-.004);mark.scale.setScalar(a.dot.holo?.021:.013);ring.uniforms.h.value=a.dot.holo}pane.visible=!!a?.dot;if(pane.visible){pane.position.set(0,a.dot.p[1],-a.dot.p[0]);pane.scale.setScalar(a.dot.r)}
   beam.visible=!!a?.set.laser;if(beam.visible){beam.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);beam.scale.set(1,1,9)}}
 for(const a of ARMS)fitOut(a);
-return{fitOut,show,light,G,ARMS}}
+/** The left hand leaves the weapon and holds something else: p in the axes of the group. */
+function free(p,f,n,off,c){if(!G)return;const l=now[-1],g=grab(-1,p,f,n,off,c);mix(g,g,0,l);pose(-1)}
+return{fitOut,show,light,free,G,ARMS}}

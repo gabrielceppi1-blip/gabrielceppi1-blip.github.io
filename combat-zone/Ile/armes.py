@@ -119,6 +119,7 @@ O = [o for o in ready("26eda181") if ".001" not in o.name]; put("grenade", O, S(
 O = ready("d0168db4"); put("trousse", O, S(.17) @ T((0, 0, .566)), memo({"aMedKitm": "Trousse"}), 1700, 150); _m.clear()
 O = ready("1f8f587e"); mt = memo({"SciFi_Crate": "Coffre"}); M = S(.95) @ T((0, 5.404, .464)); put("coffre", [o for o in O if o.name.startswith("polySurface1_")], M, mt, 3000, 300); put("coffre_couvercle", [o for o in O if o.name.startswith("polySurface19")], M, mt, 3000, 300)
 O = ready("8a1c32f3"); put("coffre_arme", O, S(.0098) @ T((0, .8, 24.8)), memo({"Material.004": "Coffre arme"}), 9000, 500)
+_m.clear(); O = ready("688425e1"); put("drone", O, S(.24) @ T((0, 0, -1.4)), memo({"material_0": "Drone"}), 7000, 900); _m.clear()
 # --- 12 gauge shell ---
 brass, red = pbr("Laiton 12", (.62, .42, .14), rough=.24, metal=1.), pbr("Plastique rouge", (.42, .022, .015), rough=.45); A = Asset("douille_12")
 for prof, m in (([(0, 0), (0, 11.2), (1.4, 11.2), (1.6, 10.2), (14, 10.2)], brass), ([(14, 10.1), (56, 10.1), (58, 8.6), (57, 0)], red)):
