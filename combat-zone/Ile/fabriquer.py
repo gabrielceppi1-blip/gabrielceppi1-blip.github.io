@@ -43,6 +43,7 @@ files.update({f"menu_{n}.webp": f"{D}/../menu/{n}.webp" for n in ("depot", "m4",
 files.update({f"lum_{n}.webp": f"{O}/lum_{n}.webp" for n in ("cabane", "maison", "baraque", "etage", "caserne", "immeuble", "residence")})
 files.update({n: f"{D}/../pers/{n}" for n in sorted(os.listdir(D + "/../pers"))})
 files.update({n + ".mp3": f"{E}/sons/{n}.mp3" for n in "tir0 tir1 tir2 tir5 pompe recharge recharge0 pas0 pas1 pas2 pas3 herbe0 herbe1".split()})
+V = D + "/vignettes"; files.update({n: f"{V}/{n}" for n in sorted(os.listdir(V))} if os.path.isdir(V) else {})
 data = json.dumps({n: base64.b64encode(open(p, "rb").read()).decode() for n, p in files.items()})
 open(PAGE, "w").write(open(os.path.dirname(os.path.abspath(__file__)) + "/page.html").read().replace("/*FICHIERS*/", data).replace("/*JEU*/", open(JS).read().replace("</script", "<\\/script")))
 print(len(files), "fichiers", round(os.path.getsize(PAGE) / 1e6, 1), "Mo", sorted(((round(os.path.getsize(p) / 1e3), n) for n, p in files.items()), reverse=True)[:14])

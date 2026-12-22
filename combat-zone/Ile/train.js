@@ -36,4 +36,4 @@ function draw(dt,eye){t+=dt;for(const c of cars){c.o.visible=c.on;if(!c.on)conti
 const loud=eye=>{let d=1e9;for(const c of cars)if(c.on)d=Math.min(d,c.p.distanceTo(eye));return clamp(1-d/110,0,1)**2};
 /** Somebody on the rails in front of the engine steps aside. */
 function dodge(a,dt){if(wait>0)return;const c=cars[0],x=a.x-c.p.x,z=a.z-c.p.z,f=-Math.sin(c.yaw)*x-Math.cos(c.yaw)*z,r=Math.cos(c.yaw)*x-Math.sin(c.yaw)*z;if(f>-LONG&&f<16&&Math.abs(r)<2.3&&Math.abs(a.y-c.p.y)<1.4){const k=(r<0?-1:1)*7*dt;a.x+=Math.cos(c.yaw)*k;a.z-=Math.sin(c.yaw)*k}}
-const api={cars,move,carry,deep,beside,world,draw,loud,dodge,SPEED,get s(){return s},set s(v){s=v;wait=0;for(const c of cars)c.first=true},get wait(){return wait},set wait(v){wait=v},A,B,IN,OUT};for(const c of cars)c.first=true;return api}
+const api={hide(h){for(const c of cars){c.on=false;c.o.visible=false;c.first=true}for(const g of signals)g.g.visible=false},cars,move,carry,deep,beside,world,draw,loud,dodge,SPEED,get s(){return s},set s(v){s=v;wait=0;for(const c of cars)c.first=true},get wait(){return wait},set wait(v){wait=v},A,B,IN,OUT};for(const c of cars)c.first=true;return api}

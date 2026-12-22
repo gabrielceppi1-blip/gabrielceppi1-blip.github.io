@@ -20,19 +20,57 @@ scene = bpy.context.scene
 kits, manifest = {}, {}
 
 
-def light(mesh, target):
-    """Fewer triangles, for a phone."""
+def light(mesh, target, walls=False):
+    """walls: the largest faces stay exactly as they are (a building).
+    Fewer triangles. The pieces are sewn together first, otherwise walls tear open; flat parts go before shapes."""
     n = sum(len(p.vertices) - 2 for p in mesh.polygons)
     if n <= target:
         return
-    o = bpy.data.objects.new("t", mesh)
-    scene.collection.objects.link(o)
-    m = o.modifiers.new("d", "DECIMATE")
-    m.ratio = target / n
-    new = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    bpy.data.objects.remove(o)
+    count = lambda b: sum(len(f.verts) - 2 for f in b.faces)
     b = bmesh.new()
-    b.from_mesh(new)
+    b.from_mesh(mesh)
+    size = max((max(v.co[i] for v in b.verts) - min(v.co[i] for v in b.verts)) for i in range(3))
+    bmesh.ops.remove_doubles(b, verts=b.verts[:], dist=size * 1e-5)
+    if count(b) > target:
+        bmesh.ops.dissolve_limit(b, angle_limit=.02, verts=b.verts[:], edges=b.edges[:], delimit={"MATERIAL", "UV", "SHARP", "NORMAL"})
+    bmesh.ops.triangulate(b, faces=b.faces[:])
+    b.faces.index_update()
+    n = len(b.faces)
+    if mesh.attributes.get("custom_normal"):
+        mesh.attributes.remove(mesh.attributes["custom_normal"])
+    kept = None
+    if walls and n > target:
+        big = sorted(b.faces, key=lambda f: -f.calc_area())[:int(target * .5)]
+        rest = [f for f in b.faces if f not in set(big)]
+        kept = b.copy()
+        kept.faces.ensure_lookup_table()
+        ids = {f.index for f in rest}
+        bmesh.ops.delete(kept, geom=[f for f in kept.faces if f.index in ids], context="FACES")
+        bmesh.ops.delete(b, geom=big, context="FACES")
+        n, target = len(rest), target - len(big)
+    b.to_mesh(mesh)
+    b.free()
+    b = bmesh.new()
+    if n > target:
+        o = bpy.data.objects.new("t", mesh)
+        scene.collection.objects.link(o)
+        m = o.modifiers.new("d", "DECIMATE")
+        m.ratio = target / n
+        new = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        bpy.data.objects.remove(o)
+        b.from_mesh(new)
+    else:
+        b.from_mesh(mesh)
+    if kept:
+        extra = bpy.data.meshes.new("murs")
+        kept.to_mesh(extra)
+        kept.free()
+        b.from_mesh(extra)
+        bmesh.ops.remove_doubles(b, verts=b.verts[:], dist=size * 1e-5)
+    for f in b.faces:
+        f.smooth = True
+    for e in b.edges:
+        e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(3.2) < .75
     b.to_mesh(mesh)
     b.free()
 
@@ -217,7 +255,7 @@ def ground():
     for x, y, s, t in ((1.1, 2, 1.8, 2.6), (5.6, 8, 1.3, 5), (2.2, 13, 2.8, 1.5)):
         d.rectangle([x * m, y * m, (x + s) * m, (y + t) * m], fill=255)
     patch = np.asarray(patch.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
-    a *= (1 - .34 * patch)[..., None]
+    a *= (1 - .10 * patch)[..., None]
     cracks = Image.new("L", (w, h), 0)
     d = ImageDraw.Draw(cracks)
     for _ in range(26):
@@ -232,9 +270,9 @@ def ground():
     dirt = np.clip((edge - .80) * 5, 0, 1) * (.4 + .8 * fine)
     a = a * (1 - .5 * dirt[..., None]) + np.array([.27, .24, .20]) * .5 * dirt[..., None]
     wet = np.clip((cloud(3) + edge * .16 - .70) * 14, 0, 1)
-    a *= (1 - .42 * wet)[..., None]
+    a *= (1 - .13 * wet)[..., None]
     Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).save(OUT + "/Textures/Route.jpg", quality=90)
-    Image.fromarray((np.clip(.88 - .80 * wet - .1 * lines, .05, 1) * 255).astype(np.uint8)).save(OUT + "/Textures/Route_rugosite.jpg", quality=90)
+    Image.fromarray((np.clip(.88 - .30 * wet - .1 * lines, .05, 1) * 255).astype(np.uint8)).save(OUT + "/Textures/Route_rugosite.jpg", quality=90)
     n = np.asarray(tiled(tex("asphalt_02", "n"), 3), np.float32)
     n = n * (1 - wet[..., None]) + np.array([128, 128, 255]) * wet[..., None]
     Image.fromarray(n.astype(np.uint8)).save(OUT + "/Textures/Route_relief.jpg", quality=90)

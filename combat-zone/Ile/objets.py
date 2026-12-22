@@ -227,7 +227,7 @@ for n, xs in (("gabion", (0,)), ("gabions", (-1.3, 0, 1.3))):
 for n in ("barrel_03", "wooden_crate_02", "old_military_crate", "wooden_military_crate", "rock_07", "rock_moss_set_01", "shrub_03", "grass_medium_02", "metal_jerrycan_green", "lateral_sea_marker", "portable_generator", "flood_lights", "dead_tree_trunk", "modular_wooden_pier", "metal_office_desk"): load(n)
 def prop(name, kit, near, far, pieces=None, s=1., a=0., col=True, own=False):
     A = Asset(name); ps = pieces or list(kits[kit]); A.M = turn(a) @ Matrix.Scale(s, 4)
-    for p in ps: A.piece(kit, p, None, max(30, near // len(ps)), far // len(ps) if far else 0, "near", own or len(ps) > 1)
+    for p in ps: A.piece(kit, p, None, max(30, near // len(ps)), max(12, far * 3 // len(ps)) if far else 0, "near", own or len(ps) > 1)
     if col:
         P = np.concatenate([x[0] for v in A.g.values() for x in v]); A.M = Matrix(); A.hull(P.min(0), P.max(0))
     return A

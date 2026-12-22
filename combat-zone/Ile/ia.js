@@ -6,11 +6,16 @@ const NAMES='Karnak,Sombra93,LeRenard,Vortex,Mistral,Nox,Tonio13,Rafale,Zephyr,G
 export function brains(c){
 const{W,PP,scene,phone,body,DAMAGE}=c,PL=W.PL,actors=[],S={skill:1,pace:1};
 // ---------- Ways: squares of 2 m ----------
-const N=448,wall=new Uint8Array(N*N),H=N,ix=(x,z)=>clamp(Math.floor((z+448)/2),0,N-1)*N+clamp(Math.floor((x+448)/2),0,N-1),X=i=>(i%N)*2-447,Z=i=>(i/N|0)*2-447;
+let N=448,CS=2,O=448,isle=null,main=null;const wall=new Uint8Array(N*N),ix=(x,z)=>clamp(Math.floor((z+O)/CS),0,N-1)*N+clamp(Math.floor((x+O)/CS),0,N-1),X=i=>((i%N)+.5)*CS-O,Z=i=>((i/N|0)+.5)*CS-O;
 for(let i=0;i<N*N;i++){const x=X(i),z=Z(i);if(W.terrain(x,z)<-.7&&W.floor(x,z,9)<.5)wall[i]=1}
 for(const e of W.solids){if(/^(quai|heliport|perron|pile|cargo|navire|cone|chalutier|balise|buisson|carton|sac|jerrican|pneu)/.test(e.n))continue;const b=e.b,m=/^(sapin|arbre|poteau|lampadaire)/.test(e.n)?.5:.75,r=e.r+1.5;for(let x=e.x-r;x<=e.x+r;x+=1)for(let z=e.z-r;z<=e.z+r;z+=1){const a=x-e.x,q=z-e.z,lx=(a*e.c-q*e.s)/e.k,lz=(a*e.s+q*e.c)/e.k;if(lx<b.min.x-m||lx>b.max.x+m||lz<b.min.z-m||lz>b.max.z+m)continue;const g=W.floor(x,z,e.y+1);if(e.hi>g+.55&&e.lo<g+1.5)wall[ix(x,z)]=1}}
 const free=i=>i>=0&&i<N*N&&!wall[i];
-function nearFree(x,z){const i=ix(x,z);if(!wall[i])return i;for(let r=1;r<9;r++)for(let a=-r;a<=r;a++)for(const b of Math.abs(a)===r?Array.from({length:2*r+1},(_,k)=>k-r):[-r,r]){const j=i+a*N+b;if(free(j))return j}return-1}
+function nearFree(x,z){const i=ix(x,z);if(!wall[i])return i;for(let r=1;r<(main?24:9);r++)for(let a=-r;a<=r;a++)for(const b of Math.abs(a)===r?Array.from({length:2*r+1},(_,k)=>k-r):[-r,r]){const j=i+a*N+b;if(free(j))return j}return-1}
+/** A small map (or null: the island): where one can walk, houses included, tried with the size of a man. */
+function survey(m){if(!m){if(isle){N=448;CS=2;O=448;wall.set(isle);main=null}return}isle??=wall.slice();CS=.7;N=160;O=56;wall.fill(1);const q=body.clone();q.radius=.29;for(let i=0;i<N*N;i++){const x=X(i),z=Z(i);if(m.edge(x,z)>-.6)continue;const t=W.terrain(x,z),g=W.under(x,t+1.45,z,2.2);if(g>t+.48||g<.2)continue;q.start.set(x,g+.62,z);q.end.set(x,g+1.4,z);if(!W.touch(q))wall[i]=0}
+ // Only the largest piece counts: nobody is born in a closed yard.
+ main=new Int32Array(N*N).fill(-1);let best=-1,most=0;for(let i=0;i<N*N;i++){if(wall[i]||main[i]>=0)continue;const L=[i];main[i]=i;for(let k=0;k<L.length;k++)for(const o of[1,-1,N,-N]){const j=L[k]+o;if(free(j)&&main[j]<0){main[j]=i;L.push(j)}}if(L.length>most){most=L.length;best=i}}for(let i=0;i<N*N;i++)main[i]=main[i]===best?1:0;return most}
+const linked=i=>!main||main[i]===1;
 const gs=new Float32Array(N*N),from=new Int32Array(N*N),mark=new Uint32Array(N*N),shut=new Uint32Array(N*N);let gen=0;const hk=[],hv=[];
 const hpush=(k,v)=>{let i=hk.length;hk.push(k);hv.push(v);while(i){const p=(i-1)>>1;if(hk[p]<=k)break;hk[i]=hk[p];hv[i]=hv[p];i=p}hk[i]=k;hv[i]=v},hpop=()=>{const r=hv[0],k=hk.pop(),v=hv.pop();if(hk.length){let i=0;for(;;){let a=2*i+1;if(a>=hk.length)break;if(a+1<hk.length&&hk[a+1]<hk[a])a++;if(hk[a]>=k)break;hk[i]=hk[a];hv[i]=hv[a];i=a}hk[i]=k;hv[i]=v}return r};
 const line=(a,b)=>{const x0=a%N,y0=a/N|0,x1=b%N,y1=b/N|0,n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*2;for(let i=1;i<n;i++)if(wall[Math.round(y0+(y1-y0)*i/n)*N+Math.round(x0+(x1-x0)*i/n)])return false;return true};
@@ -41,7 +46,7 @@ function legs(a){const v=a.v;if(a.reload>0&&v<.6){PP.play(a,'recharge',1);return
 const mz=v3(),mt=v3();
 function fire(a,t,quiet){const arm=a.arm,d=Math.hypot(t.x-a.x,t.z-a.z),run=Math.hypot(t.vx??0,t.vz??0);a.ammo--;a.shotT=arm.wait*(arm.bolt?1.15:1.12);a.noise=1.6;const far=arm.scope?190:95,p=clamp((arm.scope?.62:.40)*S.skill*(a.sure??1)*(1-d/far*.72)*(run>4?.62:run>1?.82:1)*(a.v>2?.6:1)*(t.eye<1.2?.8:1),.03,.8),hit=Math.random()<p;
   const near=Math.hypot(a.x-c.camera.position.x,a.z-c.camera.position.z)<230;if(near&&!a.hidden){const y=a.yaw;mz.set(a.x-Math.sin(y)*.95-Math.cos(y)*-.12,a.y+(a.low?.95:1.42),a.z-Math.cos(y)*.95+Math.sin(y)*-.12);const m=hit?.12:R(.35,1.3);mt.set(t.x+R(-m,m),t.y+(t.eye??1.5)*.8+R(-m,m)*.7,t.z+R(-m,m));c.tracer(mz,mt,arm.cal);c.sound(arm.snd,mz,.8);if(t.player&&!hit)c.whiz(a)}
-  if(!hit)return;const dm=(arm.shot?DAMAGE[arm.n]*5*Math.max(.12,1-d/24):DAMAGE[arm.n])*(1+.12*(a.lv??0))*(Math.random()<.1?1.7:1);if(t.player){c.hurt(dm*.5,a);a.sure=Math.min(1.25,(a.sure??1)+.03)}else damage(t,dm*(t.ally?.4:a.ally?.9:.62*S.pace),a)}
+  if(!hit)return;const dm=(arm.shot?DAMAGE[arm.n]*5*Math.max(.12,1-d/24):DAMAGE[arm.n])*(1+.12*(a.lv??0))*(Math.random()<.1?1.7:1);if(t.player){c.hurt(dm*.5,a);a.sure=Math.min(1.25,(a.sure??1)+.03)}else damage(t,dm*(S.arene?.72:t.ally?.4:a.ally?.9:.62*S.pace),a)}
 function damage(a,d,by,head){if(!a.alive)return false;const s=Math.min(a.armor,d);a.armor-=s;a.hp-=d-s;a.flash=1;a.hurt=2;if(by&&!a.target&&by.alive!==false){a.last={x:by.x,z:by.z,t:4};a.look=Math.atan2(a.x-by.x,a.z-by.z);a.alarm=by}if(a.hp<=0){kill(a,by,head);return true}return false}
 function kill(a,by,head){a.alive=false;a.killer=by;a.dead=0;a.hp=0;a.path=null;a.target=null;a.pitch=0;const z=/z_/.test(a.clip)||a.team==='z';if(z)PP.play(a,Math.random()<.5?'z_mort1':'z_mort2',1,true);else PP.play(a,pick(['mort1','mort2','mort3']),1.15,true);a.mix=1;c.fallen?.(a,by,head)}
 // ---------- Fights ----------
@@ -52,7 +57,7 @@ function hide(a,t){for(let i=0;i<14;i++){const g=R(0,6.28),d=R(4,15),x=a.x+Math.
 function fight(a,dt){const t=a.target,dx=t.x-a.x,dz=t.z-a.z,d=Math.hypot(dx,dz);a.look=Math.atan2(-dx,-dz);a.aimp=clamp(Math.atan2(t.y+(t.eye??1.5)*.8-a.y-1.42,d),-.7,.7);a.react-=dt;
   if((a.hp<42||a.reload>0&&d>14)&&!a.fled&&Math.random()<dt*2.2){const h=hide(a,t);a.fled=5;if(h){a.state='abri';a.path=way(a.x,a.z,...h,1500)??[h];a.pi=0;return}}
   a.strafeT-=dt;if(a.strafeT<0){a.strafeT=R(.6,1.7);a.strafe=pick([-1,1,-1,1,0]);a.low=!phone||d>8?Math.random()<(d>25?.45:.15):false;if(a.arm.scope)a.strafe*=Math.random()<.5?1:0}
-  const near=a.arm.scope&&!a.ally?28:a.push??9,far=a.arm.scope?95:34,f=d<near?-.7:d>far?1:a.brave>.6&&d>14?.6:0,v=a.low?0:3.1,ux=dx/d,uz=dz/d;a.wx=(ux*f-uz*a.strafe)*v;a.wz=(uz*f+ux*a.strafe)*v;if(a.ally){const X=player.x-a.x,Z=player.z-a.z,D=Math.hypot(X,Z);if(D>13){a.wx=X/D*4.6;a.wz=Z/D*4.6}else if(d>16){a.wx*=.25;a.wz*=.25}}const j=ix(a.x+a.wx*.8,a.z+a.wz*.8);if(wall[j]&&!a.inside){a.strafe*=-1;a.wx=a.wz=0}
+  const near=a.arm.scope&&(!a.ally||S.arene)?28:a.push??9,far=a.arm.scope?95:34,f=d<near?-.7:d>far?1:a.brave>.6&&d>14?.6:0,v=a.low?0:3.1,ux=dx/d,uz=dz/d;a.wx=(ux*f-uz*a.strafe)*v;a.wz=(uz*f+ux*a.strafe)*v;if(a.ally&&!S.arene){const X=player.x-a.x,Z=player.z-a.z,D=Math.hypot(X,Z);if(D>13){a.wx=X/D*4.6;a.wz=Z/D*4.6}else if(d>16){a.wx*=.25;a.wz*=.25}}const j=ix(a.x+a.wx*.8,a.z+a.wz*.8);if(wall[j]&&!a.inside){a.strafe*=-1;a.wx=a.wz=0}
   if(a.react<=0&&a.reload<=0&&Math.abs(ang(a.yaw-a.look))<.25){a.shotT-=dt;a.hold-=dt;if(a.hold<=0&&a.shotT<=0){if(a.burst<=0)a.burst=a.arm.bolt?1:d<13?9:3+(Math.random()*4|0);fire(a,t);if(--a.burst<=0)a.hold=a.arm.bolt?.5:R(.22,.7)*(1+d/70);if(a.ammo<=0){a.reload=a.arm.load*1.25;a.ammo=a.arm.size}}}}
 // ---------- Battle Royale ----------
 function home(a){const z=c.zone(),t=z.next??z.zone;let best=null,b=1e9;for(let i=0;i<26;i++){const h=pick(HOMES);if(a.visited.has(h)||Math.hypot(h.x-t.x,h.z-t.z)>t.r-6)continue;const d=Math.hypot(h.x-a.x,h.z-a.z)+R(0,60);if(d<b){b=d;best=h}}return best}
@@ -61,8 +66,8 @@ function live(a,dt){const z=c.zone();a.fled=Math.max(0,(a.fled??0)-dt);if(a.relo
   if(a.target&&a.target.alive&&a.arm){if(a.state!=='abri'){a.state='combat';fight(a,dt);return}}
   if(a.state==='abri'){a.low=false;if(follow(a,5.2,dt)){a.wx=a.wz=0;a.low=true;a.heal=(a.heal??0)+dt;if(a.last)a.look=Math.atan2(a.x-a.last.x,a.z-a.last.z);if(a.heal>3.2){a.heal=0;a.hp=Math.min(100,a.hp+55);a.armor=Math.min(100,a.armor+50);a.state='libre'}}return}
   a.low=false;a.aimp=0;if(a.state==='combat')a.state='libre';
-  if(a.last&&!a.ally){a.last.t-=dt;if(a.last.t<=0||a.brave<.35)a.last=null;else{if(!a.path&&!a.asked)travel(a,a.last.x,a.last.z);if(follow(a,3.4,dt)&&a.path===null&&!a.asked){a.look+=dt*1.6;a.wx=a.wz=0}else a.look=Math.atan2(-a.wx,-a.wz);return}}
-  if(a.ally){ally(a,dt);return}
+  if(a.last&&(!a.ally||S.arene)){a.last.t-=dt;if(a.last.t<=0||a.brave<.35)a.last=null;else{if(!a.path&&!a.asked)travel(a,a.last.x,a.last.z);if(follow(a,3.4,dt)&&a.path===null&&!a.asked){a.look+=dt*1.6;a.wx=a.wz=0}else a.look=Math.atan2(-a.wx,-a.wz);return}}
+  if(S.arene){S.arene(a,dt);return}if(a.ally){ally(a,dt);return}
   // The zone comes first.
   const zn=z.next??z.zone,out=Math.hypot(a.x-zn.x,a.z-zn.z)-zn.r;if(out>0&&!a.inside&&a.state!=='fuite'&&(z.closing||z.left<out/4.6+a.wary)){a.state='fuite';a.goal=null;wander(a)}
   if(a.state==='fuite'){if(follow(a,5.4,dt)&&!a.asked){a.state='libre'}else a.look=Math.atan2(-a.wx,-a.wz);return}
@@ -106,4 +111,4 @@ function crowd(total,teams){clear();const names=NAMES.slice().sort(()=>Math.rand
 function plane(p,d){for(const a of actors){if(a.state!=='avion')continue;const h=a.h0;if(a.jump===null)a.jump=clamp((h.x*d.x+h.z*d.z)-R(20,70),-330,330);if(p.x*d.x+p.z*d.z>=a.jump){const t=pick(h.doors).o;drop(a,p.x+R(-2,2),p.y-3,p.z+R(-2,2),...t)}}}
 /** Outside the zone, everybody suffers. */
 let gasT=0;function gas(z,d,dt){gasT+=dt;if(gasT<1)return;gasT=0;for(const a of actors)if(a.alive&&a.state!=='avion'&&a.state!=='saut'&&!a.duel&&Math.hypot(a.x-z.x,a.z-z.z)>z.r+1){a.hp-=d;if(a.hp<=0)kill(a,null)}}
-return{gas,actors,add,tick,draw,hit,damage,kill,way,nearFree,free,wall,ix,X,Z,sight,drop,crowd,plane,clear,alive,player,arm,place,go,follow,travel,fire,S,HOMES,legs,ang,watch,fight}}
+return{survey,linked,names:()=>NAMES.slice().sort(()=>Math.random()-.5),gas,actors,add,tick,draw,hit,damage,kill,way,nearFree,free,wall,ix,X,Z,sight,drop,crowd,plane,clear,alive,player,arm,place,go,follow,travel,fire,S,HOMES,legs,ang,watch,fight}}

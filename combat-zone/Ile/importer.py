@@ -45,12 +45,13 @@ def modele(name, f, scale, rot=0, near=6000, far=700, keep=None, size=1024, col=
     L = [o for o in (ready(f) if isinstance(f, str) else f) if not keep or keep(o)]; lo, hi = box_of(L); c = (lo + hi) / 2; new = A is None; A = A or Asset(name); k = A.M
     M = (at_ or Matrix()) @ turn(rot) @ Matrix.Scale(scale, 4) @ T((-c[0], -c[1], -(lo[2] if ground is None else ground))); tot = sum(len(o.data.polygons) for o in L)
     def mt(o, i): m = o.data.materials[i]; return (mats and mats(m)) or (carreau if "glass" in m.name.lower() and "tiles" not in m.name.lower() else look(m, ("Ajour " if ajour and ajour(m) else "") + f"{name} {m.name[:18]}".replace(".", "_").replace("/", "").replace("#", "").replace("\\", ""), None, size))
+    if far and (hi - lo)[2] * scale > 3.2 and far < 5000: far = int(far * 2.2)
     for l, want in ((layer, near), ("far", far)):
         if not want: continue
         for o in L:
             q = o.data.copy(); n = len(q.polygons)
             if l == "far" and max(o.dimensions) * scale < .5: continue
-            if want < tot: light(q, max(12, int(n * want / tot)))
+            if want < tot: light(q, max(12, int(n * want / tot)), (hi - lo)[2] * scale > 3.2 and col in ("mesh", "simple", "box"))
             W = A.M @ M @ o.matrix_world
             for m, P, N, U in triangles(q):
                 i = next((j for j, x in enumerate(q.materials) if x == m), 0); m3 = np.array(W.to_3x3()); n3 = N @ np.linalg.inv(m3); n3 /= np.maximum(np.linalg.norm(n3, axis=1, keepdims=True), 1e-9); P = P @ m3.T + np.array(W.translation); A.add(l, mt(o, i) if q.materials else noir, P, n3, U)
