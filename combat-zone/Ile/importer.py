@@ -39,7 +39,11 @@ def look(m, name, tint=None, size=1024, rough=None):
     if "Roughness" in out: r = save("Roughness", p + "_arm_.png")
     SEEN[name] = pbr(name, p + "_col.png", n, rough or .8, tint, 1 if r else 0, r); return SEEN[name]
 def box_of(L):
-    c = np.array([(o.matrix_world @ Vector(q))[:] for o in L for q in o.bound_box]); return c.min(0), c.max(0)
+    c = np.array([(o.matrix_world @ Vector(q))[:] for o in L for q in o.bound_box]); lo, hi = c.min(0), c.max(0)
+    z = np.concatenate([bottom(o) for o in L]); lo[2], hi[2] = z.min(), z.max(); return lo, hi      # a turned box is taller than what it holds
+def bottom(o):
+    """Heights of the real points of a piece."""
+    v = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get("co", v); m = np.array(o.matrix_world); h = v.reshape(-1, 3) @ m[2, :3] + m[2, 3]; return np.array([h.min(), h.max()]) if len(h) else np.array([(o.matrix_world @ Vector(q))[2] for q in o.bound_box])
 def modele(name, f, scale, rot=0, near=6000, far=700, keep=None, size=1024, col="box", at_=None, A=None, layer="near", ground=None, mats=None, ajour=None, simple=2600, tourne=False):
     """A ready-made model, turned, on the ground, its middle at the origin. col: box, mesh or nothing."""
     L = [o for o in (ready(f) if isinstance(f, str) else f) if not keep or keep(o)]; lo, hi = box_of(L); c = (lo + hi) / 2; new = A is None; A = A or Asset(name); k = A.M

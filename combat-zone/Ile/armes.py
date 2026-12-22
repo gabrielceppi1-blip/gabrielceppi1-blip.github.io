@@ -78,7 +78,7 @@ butt = [o for o in O if o.name.startswith("stock")]; put("akm", [o for o in O if
 O = ready("609166fa"); mt = memo({"KSVR": "Arme VP45"}); M = S(.0215) @ turn(180) @ T((.735, -6.8, -6.0)); num = lambda o: int(o.name.split(".")[1]) if "." in o.name else 0
 put("pm", [o for o in O if num(o) not in (20, 16, 6, 7, 8, 19, 9, 10, 28, 29)], M, mt, 16500, 1400); put("pm_crosse", [o for o in O if num(o) in (9, 10, 28, 29)], M, mt, 2900, 300); put("pm_chargeur", [o for o in O if num(o) == 20], M, mt, 900, 120); put("pm_poignee", [o for o in O if num(o) == 16], M, mt, 700); put("pm_mire", [o for o in O if num(o) in (6, 7, 8, 19)], M, mt, 1400)
 # --- SG-12: pump shotgun ---
-O = ready("7c8a8f89"); mt = memo({"lambert4": "Arme SG12"}); M = S(.173) @ turn(90) @ T((-.95, -.127, -.36)); pump = [o for o in O if o.name.startswith("onderbarrel")]
+O = ready("7c8a8f89"); mt = memo({"lambert4": "Arme SG12"}); M = T((.0088, 0, 0)) @ Matrix.Rotation(math.radians(32.816), 4, "Y") @ S(.173) @ turn(90) @ T((-.95, -.127, -.36)); pump = [o for o in O if o.name.startswith("onderbarrel")]
 put("pompe", [o for o in O if o not in pump], M, mt, 18000, 1600); put("pompe_garde", pump, M, mt, 850, 120)
 # --- LR-50: precision rifle, bolt, magazine, long scope ---
 O = ready("e520b234"); mt = memo({"lambert1": "Arme LR50"}, gain=1.35); M = S(.036) @ T((0, 5.2, -2.4)); w = lambda k: [o for o in O if o.name.startswith(k)]
