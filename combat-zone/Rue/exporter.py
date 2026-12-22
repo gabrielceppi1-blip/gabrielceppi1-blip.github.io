@@ -84,6 +84,7 @@ for o in O:
         if not opened:obox(M,(a[0],0,-1),b)
     elif n.startswith('wall_') and opened:tri([M@v.co for v in o.data.vertices],[tuple(p.vertices) for p in o.data.polygons])
     elif n.startswith('window_') and opened:obox(M,(a[0],.0,a[2]),(b[0],.12,b[2]),col2)
+    elif n.startswith('covered_car') and 'wheel' not in n:print('VOITURE',n,round(b[2]-a[2],2));tri([M@v.co for v in o.data.vertices],[tuple(p.vertices) for p in o.data.polygons])
     elif n.startswith('platform'):tri([M@v.co for v in o.data.vertices],[tuple(p.vertices) for p in o.data.polygons])
     elif n.startswith('railing'):
         w=[M@x for x in c];x0,x1=min(v.x for v in w),max(v.x for v in w);y0,y1=min(v.y for v in w),max(v.y for v in w);z0=min(v.z for v in w)

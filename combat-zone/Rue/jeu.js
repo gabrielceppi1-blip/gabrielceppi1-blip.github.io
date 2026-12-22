@@ -146,17 +146,17 @@ function collide(tree){const r=tree.capsuleIntersect(body);if(!r)return false;if
 function findLedge(){
   const c=new Capsule(v3(),v3(),R-.03),fx=-Math.sin(yaw),fz=-Math.cos(yaw),b=body.start,free=(x,y,z,h)=>{c.start.set(x,y+R,z);c.end.set(x,y+h-R,z);return!solid.capsuleIntersect(c)&&!bounds.capsuleIntersect(c)},f=b.y-R;
   if(free(b.x+fx*.55,f+.1,b.z+fz*.55,1.1))return null;
-  for(let h=.35;h<1.5;h+=.08)for(const d of[.6,.75])if(free(b.x+fx*d,f+h,b.z+fz*d,1.15)&&free(b.x,f+h,b.z,1.15)){let way=true;for(let s=.1;s<d;s+=.1)way&&=free(b.x+fx*s,f+h,b.z+fz*s,1.15);if(!way)continue;const e=[.1,.2,.3].every(s=>free(b.x+fx*(d+s),f+h,b.z+fz*(d+s),1.15))?d+.3:d;return{t:0,a:b.clone(),b:v3(b.x+fx*e,f+h+R,b.z+fz*e)}}
+  for(let h=.35;h<2;h+=.08)for(const d of[.6,.75])if(free(b.x+fx*d,f+h,b.z+fz*d,1.15)&&free(b.x,f+h,b.z,1.15)){let way=true;for(let s=.1;s<d;s+=.1)way&&=free(b.x+fx*s,f+h,b.z+fz*s,1.15);if(!way)continue;const e=[.1,.2,.3].every(s=>free(b.x+fx*(d+s),f+h,b.z+fz*(d+s),1.15))?d+.3:d;return{t:0,a:b.clone(),b:v3(b.x+fx*e,f+h+R,b.z+fz*e)}}
   return null}
 function move(dt){
-  if(climb){climb.t+=dt/.42;const k=Math.min(1,climb.t),up=Math.min(1,k*1.8),go=Math.max(0,(k-.35)/.65);tall=Math.max(1.15,tall-dt*5);
+  if(climb){climb.t+=dt/.34;const k=Math.min(1,climb.t),up=Math.min(1,k*1.8),go=Math.max(0,(k-.35)/.65);tall=Math.max(1.15,tall-dt*5);
     body.start.set(climb.a.x+(climb.b.x-climb.a.x)*go,climb.a.y+(climb.b.y-climb.a.y)*up,climb.a.z+(climb.b.z-climb.a.z)*go);body.end.set(body.start.x,body.start.y+tall-2*R,body.start.z);speed.set(0,0,0);if(k>=1){climb=null;ground=true}return}
   const low=keys.KeyC||climb,want=low?1.15:TALL;
   if(want<tall)tall=Math.max(want,tall-dt*5);else if(want>tall){const t=new Capsule(body.start.clone().add(v3(0,.05,0)),v3(body.start.x,body.start.y+want-2*R,body.start.z),R-.03);if(!solid.capsuleIntersect(t))tall=Math.min(want,tall+dt*5)}
   body.end.set(body.start.x,body.start.y+tall-2*R,body.start.z);
   const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),l=Math.hypot(f,s)||1;
   const fast=(keys.ShiftLeft||keys.ShiftRight)&&f>0&&!low&&aim<.3&&!keys.M0;run+=((fast?1:0)-run)*Math.min(1,dt*9);
-  const v=low?2.3:fast?6.6:4.3-1.6*aim,c=Math.cos(yaw),n=Math.sin(yaw),wx=(-n*f+c*s)/l*v,wz=(-c*f-n*s)/l*v,k=1-Math.exp(-dt*(ground?14:2.2));
+  const v=low?3.1:fast?8.4:5.7-2*aim,c=Math.cos(yaw),n=Math.sin(yaw),wx=(-n*f+c*s)/l*v,wz=(-c*f-n*s)/l*v,k=1-Math.exp(-dt*(ground?18:3));
   speed.x+=(wx-speed.x)*k;speed.z+=(wz-speed.z)*k;
   if(ground&&keys.Space&&(keys.KeyW||keys.ArrowUp)&&(climb=findLedge())){play('pas2',.3);return}
   if(ground&&keys.Space){speed.y=5.4;ground=false;play('pas1',.3)}
@@ -165,7 +165,7 @@ function move(dt){
   if(was&&!ground&&speed.y<=0){ray.origin.copy(body.start);ray.direction.set(0,-1,0);const h=solid.rayIntersect(ray);if(h&&h.distance<R+.32){body.translate(v3(0,-(h.distance-R),0));ground=true;speed.y=0}}
   eyeFix+=(body.start.y-y0)*(was&&ground?1:0);eyeFix*=Math.exp(-dt*14);eyeFix=Math.max(-.3,Math.min(.3,eyeFix));
   if(body.start.y<-8)home();
-  const go=Math.hypot(speed.x,speed.z);if(ground&&go>1){foot+=go*dt;bob+=go*dt*1.5;if(foot>(fast?2.3:1.7)){foot=0;play('pas'+(Math.random()*4|0),fast?.3:.17)}}}
+  const go=Math.hypot(speed.x,speed.z);if(ground&&go>1){foot+=go*dt;bob+=go*dt*1.5;if(foot>(fast?2.7:2)){foot=0;play('pas'+(Math.random()*4|0),fast?.3:.17)}}}
 
 // ---------- Picture ----------
 let composer,ao,quality=touch?0:2,slow=0,frames=0,since=performance.now(),fps=0;
