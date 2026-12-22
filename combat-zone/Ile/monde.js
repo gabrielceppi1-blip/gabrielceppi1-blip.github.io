@@ -13,9 +13,9 @@ export const SUN=v3(-.696,.616,.37).normalize(),FOG=new T.Color(.50,.565,.64);
 export async function world(gl,scene,phone,step){
 const temps={value:0},sizes=phone?.5:1;
 // ---------- Heights ----------
-const Hq=new Uint16Array(bytes('hauteur.bin').buffer),N=641,H=new Float32Array(N*N);for(let i=0;i<H.length;i++)H[i]=Hq[i]/65535*30-9;
+const Hq=new Uint16Array(bytes('hauteur.bin').buffer),N=897,H=new Float32Array(N*N);for(let i=0;i<H.length;i++)H[i]=Hq[i]/65535*30-9;
 /** Height of the ground at x, z (south is +z). */
-const terrain=(x,z)=>{const c=Math.min(Math.max(x+320,0),639.99),r=Math.min(Math.max(z+320,0),639.99),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(H[k]*(1-b)+H[k+1]*b)*(1-a)+(H[k+N]*(1-b)+H[k+N+1]*b)*a};
+const terrain=(x,z)=>{const c=Math.min(Math.max(x+448,0),895.99),r=Math.min(Math.max(z+448,0),895.99),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(H[k]*(1-b)+H[k+1]*b)*(1-a)+(H[k+N]*(1-b)+H[k+N+1]*b)*a};
 const half=new Uint16Array(N*N);for(let i=0;i<half.length;i++)half[i]=T.DataUtils.toHalfFloat(H[i]);
 const hauteur=new T.DataTexture(half,N,N,T.RedFormat,T.HalfFloatType);hauteur.minFilter=hauteur.magFilter=T.LinearFilter;hauteur.needsUpdate=true;
 // ---------- Pictures ----------
@@ -34,29 +34,29 @@ const FR=(s,head,ao)=>s.replace('#include <common>','#include <common>\nvarying 
 await step('Relief de l’île…',10);
 const ground=new T.MeshStandardMaterial({roughness:.96,metalness:0});
 ground.onBeforeCompile=s=>{Object.assign(s.uniforms,{sol:{value:sol},ombre:{value:ombre},g1:{value:herbe},g2:{value:herbe2},d1:{value:terre},s1:{value:sable},r1:{value:roche},dn:{value:terreN}});s.vertexShader=VW(s.vertexShader);
-  s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D sol,ombre,g1,g2,d1,s1,r1,dn;float dirtK;',`{float o=texture2D(ombre,(vW.xz+320.5)/641.).r;reflectedLight.indirectDiffuse*=o*o;reflectedLight.directDiffuse*=mix(.72,1.,o);}`)
-  .replace('#include <map_fragment>',`{vec2 w=vW.xz;vec3 k=texture2D(sol,(w+320.5)/641.).rgb;float n=texture2D(g1,w*.021).g,far=smoothstep(12.,70.,length(vViewPosition));
+  s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D sol,ombre,g1,g2,d1,s1,r1,dn;float dirtK;',`{float o=texture2D(ombre,(vW.xz+448.5)/897.).r;reflectedLight.indirectDiffuse*=o*o;reflectedLight.directDiffuse*=mix(.72,1.,o);}`)
+  .replace('#include <map_fragment>',`{vec2 w=vW.xz;vec3 k=texture2D(sol,(w+448.5)/897.).rgb;float n=texture2D(g1,w*.021).g,far=smoothstep(12.,70.,length(vViewPosition));
     vec3 a=texture2D(g1,w*.29).rgb,b=texture2D(g2,w*.23+.4).rgb;a=mix(a,texture2D(g1,w*.067).rgb*1.05,.35+.4*far);vec3 c=mix(a,b,smoothstep(.07,.17,n));c*=.82+1.5*n;
     vec3 d=mix(texture2D(d1,w*.27).rgb,texture2D(d1,w*.071).rgb,.3+.4*far)*vec3(.92,.96,.86);vec3 e=mix(texture2D(s1,w*.21).rgb,texture2D(s1,w*.047).rgb,.4)*vec3(1.08,1.02,.92);vec3 f=mix(texture2D(r1,w*.11+vW.y*.09).rgb,texture2D(r1,vec2(w.x+w.y,vW.y*1.4)*.13).rgb,.6);
     float lum=dot(a,vec3(.33))*2.2;dirtK=smoothstep(.32,.62,k.r+(.35-lum)*.5);c=mix(c,d,dirtK);c=mix(c,e,smoothstep(.3,.6,k.g+(lum-.3)*.3));c=mix(c,f,smoothstep(.35,.65,k.b));
     c*=mix(.52,1.,smoothstep(-.05,.45,vW.y));c=mix(c,c*vec3(.35,.55,.55),smoothstep(0.,-3.,vW.y));diffuseColor.rgb=c;}`)
   .replace('#include <normal_fragment_maps>',phone?'':`{vec3 q=texture2D(dn,vW.xz*.27).xyz*2.-1.;q.xy*=.7*(1.-smoothstep(10.,60.,length(vViewPosition)));vec3 up=normal,sx=normalize((viewMatrix*vec4(1.,0.,0.,0.)).xyz-up*dot(up,(viewMatrix*vec4(1.,0.,0.,0.)).xyz)),sz=cross(sx,up);normal=normalize(up*q.z+sx*q.x+sz*q.y);}`)};
 const chunks=[];
-for(let a=0;a<10;a++)for(let b=0;b<10;b++){let top=-9;for(let i=0;i<=64;i+=2)for(let j=0;j<=64;j+=2)top=Math.max(top,H[(a*64+i)*N+b*64+j]);if(top<-6)continue;
-  const lod=new T.LOD;for(const[st,d]of[[phone?2:1,0],[phone?4:2,phone?50:75],[phone?8:4,phone?110:170]]){const n=64/st,P=[],Q=[],X=[],at=(i,j,drop)=>{const r=a*64+i,c=b*64+j,k=r*N+c,h=H[k],hx=(H[Math.min(k+1,N*N-1)]-H[Math.max(k-1,0)])/2,hz=(H[Math.min(k+N,N*N-1)]-H[Math.max(k-N,0)])/2,l=Math.hypot(hx,1,hz);P.push(c-320,h-drop,r-320);Q.push(-hx/l*127,127/l,-hz/l*127)};
+for(let a=0;a<14;a++)for(let b=0;b<14;b++){let top=-9;for(let i=0;i<=64;i+=2)for(let j=0;j<=64;j+=2)top=Math.max(top,H[(a*64+i)*N+b*64+j]);if(top<-6)continue;
+  const lod=new T.LOD;for(const[st,d]of[[phone?2:1,0],[phone?4:2,phone?50:75],[phone?8:4,phone?110:170]]){const n=64/st,P=[],Q=[],X=[],at=(i,j,drop)=>{const r=a*64+i,c=b*64+j,k=r*N+c,h=H[k],hx=(H[Math.min(k+1,N*N-1)]-H[Math.max(k-1,0)])/2,hz=(H[Math.min(k+N,N*N-1)]-H[Math.max(k-N,0)])/2,l=Math.hypot(hx,1,hz);P.push(c-448,h-drop,r-448);Q.push(-hx/l*127,127/l,-hz/l*127)};
     for(let i=0;i<=n;i++)for(let j=0;j<=n;j++)at(i*st,j*st,0);
     for(let i=0;i<n;i++)for(let j=0;j<n;j++){const k=i*(n+1)+j;X.push(k,k+n+1,k+1,k+1,k+n+1,k+n+2)}
     // Skirt: hides the gaps between levels.
     const ring=[];for(let i=0;i<n;i++)ring.push([0,i]);for(let i=0;i<n;i++)ring.push([i,n]);for(let i=n;i>0;i--)ring.push([n,i]);for(let i=n;i>0;i--)ring.push([i,0]);const base=P.length/3;ring.forEach(([i,j])=>at(i*st,j*st,1.6));ring.forEach(([i,j],q)=>{const p=ring[(q+1)%ring.length],k=i*(n+1)+j,l=p[0]*(n+1)+p[1],m=base+q,o=base+(q+1)%ring.length;X.push(k,l,m,l,o,m)});
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(Q.map(Math.round)),3,true));g.setIndex(X);g.computeBoundingSphere();const o=new T.Mesh(g,ground);o.receiveShadow=true;o.castShadow=st===(phone?4:2);o.userData.lod=st;lod.addLevel(o,d)}
-  lod.levels.forEach(l=>{l.object.position.set(0,0,0)});lod.autoUpdate=false;lod.userData.c=v3(b*64-288,0,a*64-288);scene.add(lod);chunks.push(lod)}
+  lod.levels.forEach(l=>{l.object.position.set(0,0,0)});lod.autoUpdate=false;lod.userData.c=v3(b*64-416,0,a*64-416);scene.add(lod);chunks.push(lod)}
 // ---------- Sea, river and lake ----------
 const waves=(()=>{const S=256,d=new Uint8Array(S*S*4),R=Array.from({length:26},()=>{const a=(Math.random()*9-4.5)|0,b=(Math.random()*9-4.5)|0,l=Math.hypot(a,b)||1;return[a||1,b,Math.random()*6.3,1/(l**.8)]});
   for(let i=0;i<S;i++)for(let j=0;j<S;j++){let x=0,y=0;for(const[a,b,p,w]of R){const c=Math.cos((a*j+b*i)/S*6.28318+p)*w;x+=c*a;y+=c*b}const k=(i*S+j)*4;d[k]=128+x*7;d[k+1]=128+y*7;d[k+2]=255;d[k+3]=255}
   const t=new T.DataTexture(d,S,S);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=phone?1:8;t.needsUpdate=true;return t})();
 const water=new T.MeshStandardMaterial({color:0xffffff,roughness:.09,metalness:0,transparent:true,envMapIntensity:1.15});
 water.onBeforeCompile=s=>{Object.assign(s.uniforms,{sol:{value:hauteur},on:{value:waves},temps});s.vertexShader=VW(s.vertexShader);
-  s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D sol,on;uniform float temps;','').replace('#include <map_fragment>',`vec2 w=vW.xz;float fond=max(abs(w.x),abs(w.y))<319.5?-texture2D(sol,(w+320.5)/641.).r:9.,loin=length(vViewPosition);
+  s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D sol,on;uniform float temps;','').replace('#include <map_fragment>',`vec2 w=vW.xz;float fond=max(abs(w.x),abs(w.y))<447.5?-texture2D(sol,(w+448.5)/897.).r:9.,loin=length(vViewPosition);
     vec2 r1=texture2D(on,w*.115+vec2(temps*.030,temps*.018)).xy-.5,r2=texture2D(on,w*.047-vec2(temps*.013,temps*.021)).xy-.5,r3=texture2D(on,w*.011+vec2(temps*.004)).xy-.5;
     {float d=max(0.,fond);vec3 c=mix(vec3(.10,.17,.15),vec3(.018,.075,.095),smoothstep(.1,2.4,d));c=mix(c,vec3(.008,.036,.058),smoothstep(2.,8.5,d));float bord=smoothstep(.42,.05,d+r1.x*.5+.10*sin(temps*.9+w.x*.12+w.y*.09));c=mix(c,vec3(.62,.66,.66),bord*.55);diffuseColor=vec4(c,smoothstep(-.05,.22,fond)*mix(.72,.985,smoothstep(.1,2.6,d))+.02*smoothstep(3.,6.,d));}`)
    .replace('#include <normal_fragment_maps>',`{vec2 q=(r1*.55+r2*.75+r3*.8)*mix(.62,.16,smoothstep(10.,220.,loin));normal=normalize((viewMatrix*vec4(q.x,1.,q.y,0.)).xyz);}`)};
@@ -64,8 +64,8 @@ const sea=new T.Mesh(new T.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),water);s
 // ---------- Materials ----------
 await step('Murs et matières…',22);
 const files=['batiments','objets'].map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer})),PL=json('placements.json');
-const base={},M={},HALLS={hangar:[[-15.7,-1,-17.2],[15.7,8.6,17.2],.42],entrepot:[[-10.4,-1,-7.4],[10.4,5.7,7.4],.34],conteneur_ouvert:[[-3.0,-1,-1.19],[3.0,2.53,1.19],.3],mirador:[[-1.9,5.4,-1.9],[1.9,8,1.9],.7]};
-const LUM={};for(const n of['cabane','maison','baraque','etage','caserne'])LUM[n]=tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});
+const base={},M={},HALLS={hangar:[[-15.7,-1,-17.2],[15.7,8.6,17.2],.42],entrepot:[[-10.4,-1,-7.4],[10.4,5.7,7.4],.34],conteneur_ouvert:[[-3.0,-1,-1.19],[3.0,2.53,1.19],.3],usine:[[-21.8,-1,-12.8],[21.8,8.7,12.8],.40],prefa:[[-2.96,.1,-1.26],[2.96,2.7,1.26],.42],prefa_double:[[-2.96,.1,-2.06],[2.96,5.4,.46],.42],eglise:[[-4.0,-1,-10],[4,5.6,10.2],.42],station:[[-6.8,-1,-6.2],[6.8,3.4,-1.76],.5],mirador:[[-1.9,5.4,-1.9],[1.9,8,1.9],.7]};
+const LUM={};for(const n of['cabane','maison','baraque','etage','caserne','immeuble','residence'])LUM[n]=tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});
 let done=0;const all=Object.assign({},...files.map(f=>f.D.mats)),names=Object.keys(all);
 await Promise.all(names.map(async n=>{const d=all[n],m=new T.MeshStandardMaterial({roughness:d.rugosite??.9,metalness:d.metal??0});m.name=n;
   const weapon=/^Arme|service_pistol/.test(n),glass=d.verre&&!/fence|shrub/.test(n);
@@ -104,12 +104,12 @@ const A={};for(const f of files)for(const n in f.D.assets)A[n]={...f.D.assets[n]
 /** A single object that moves: vehicle, weapon. */
 function single(n,layer='near',kind='air'){const o=new T.Group;for(const p of A[n].parts[layer]??A[n].parts.near)o.add(new T.Mesh(geometry(p,A[n].bin),material(p.m,kind,n)));return o}
 function octree(a){const c=a.col;if(!c.n)return null;const f=new Float32Array(a.bin,c.p,c.n*9),o=new Octree,p=i=>v3(f[i],f[i+2],-f[i+1]);let r=0;const lo=v3(1e9,1e9,1e9),hi=v3(-1e9,-1e9,-1e9);for(let i=0;i<c.n*9;i+=9){const t=new T.Triangle(p(i),p(i+3),p(i+6));if(t.getArea()>1e-6)o.addTriangle(t);for(const q of[t.a,t.b,t.c]){r=Math.max(r,Math.hypot(q.x,q.z));lo.min(q);hi.max(q)}}o.build();return{o,r,lo:lo.y,hi:hi.y,box:new T.Box3(lo,hi)}}
-const HOUSE=/^(cabane|maison|etage|baraque|caserne|entrepot|hangar|cargo|grue|mirador|quai|heliport)/,TREE=/^(sapin|arbre)/,CELL=16,grid=new Map,solids=[],kinds=[],m4=new T.Matrix4,q4=new T.Quaternion,UP=v3(0,1,0);
+const HOUSE=/^(immeuble|residence|prefa|chantier|station|eglise|usine|cheminee|silo|chalutier|cabane|maison|etage|baraque|caserne|entrepot|hangar|cargo|grue|mirador|quai|heliport)/,TREE=/^(sapin|arbre)/,CELL=16,grid=new Map,solids=[],kinds=[],m4=new T.Matrix4,q4=new T.Quaternion,UP=v3(0,1,0);
 for(const n in PL.inst){const a=A[n];if(!a){console.warn('absent',n);continue}const L=PL.inst[n],col=octree(a),k={n,count:L.length,mats:new Float32Array(L.length*16),tint:new Float32Array(L.length*3),x:new Float32Array(L.length),y:new Float32Array(L.length),z:new Float32Array(L.length),s:new Float32Array(L.length),layers:[]};
   let R=0,cy=0;{const b=new T.Box3;for(const p of a.parts.near??a.parts.far){b.expandByPoint(v3(p.mn[0],p.mn[2],-p.mn[1]));b.expandByPoint(v3(p.mn[0]+p.sz[0],p.mn[2]+p.sz[2],-p.mn[1]-p.sz[1]))}cy=(b.min.y+b.max.y)/2;R=Math.hypot(Math.max(-b.min.x,b.max.x),(b.max.y-b.min.y)/2,Math.max(-b.min.z,b.max.z))}
   k.r=R;k.cy=cy;k.house=HOUSE.test(n);k.tree=TREE.test(n);
-  L.forEach(([x,y,z,d,s,t],i)=>{const ang=d*Math.PI/180;m4.compose(v3(x,z,-y),q4.setFromAxisAngle(UP,ang),v3(s,s,s)).toArray(k.mats,i*16);const c=k.tree||/buisson/.test(n)?[.86+t*.07,.90+t*.045,.86+(t*3%5)*.05]:TINTS[/^(maison|etage|cabane|caserne|baraque|voiture|conteneur)/.test(n)?t:0];k.tint.set(c,i*3);k.x[i]=x;k.y[i]=z+cy*s;k.z[i]=-y;k.s[i]=s;
-    if(col){const e={o:col.o,x,y:z,z:-y,c:Math.cos(ang),s:Math.sin(ang),k:s,r:col.r*s,lo:z+col.lo*s,hi:z+col.hi*s,n};e.R=Math.hypot(e.r,(e.hi-e.lo)/2);solids.push(e);const m=e.r+2.6;for(let i=Math.floor((x-m)/CELL);i<=Math.floor((x+m)/CELL);i++)for(let j=Math.floor((-y-m)/CELL);j<=Math.floor((-y+m)/CELL);j++){const q=i*4096+j;(grid.get(q)??grid.set(q,[]).get(q)).push(e)}}});
+  L.forEach(([x,y,z,d,s,t],i)=>{const ang=d*Math.PI/180;m4.compose(v3(x,z,-y),q4.setFromAxisAngle(UP,ang),v3(s,s,s)).toArray(k.mats,i*16);const c=k.tree||/buisson/.test(n)?[.86+t*.07,.90+t*.045,.86+(t*3%5)*.05]:TINTS[/^(maison|etage|cabane|caserne|baraque|immeuble|residence|prefa|voiture|conteneur)/.test(n)?t:0];k.tint.set(c,i*3);k.x[i]=x;k.y[i]=z+cy*s;k.z[i]=-y;k.s[i]=s;
+    if(col){const e={o:col.o,x,y:z,z:-y,c:Math.cos(ang),s:Math.sin(ang),k:s,r:col.r*s,lo:z+col.lo*s,hi:z+col.hi*s,n,b:col.box};e.R=Math.hypot(e.r,(e.hi-e.lo)/2);solids.push(e);const m=e.r+2.6;for(let i=Math.floor((x-m)/CELL);i<=Math.floor((x+m)/CELL);i++)for(let j=Math.floor((-y-m)/CELL);j<=Math.floor((-y+m)/CELL);j++){const q=i*4096+j;(grid.get(q)??grid.set(q,[]).get(q)).push(e)}}});
   for(const l in a.parts){const im=new T.InstancedBufferAttribute(new Float32Array(L.length*16),16),ic=new T.InstancedBufferAttribute(new Float32Array(L.length*3),3);im.setUsage(T.DynamicDrawUsage);ic.setUsage(T.DynamicDrawUsage);
     const kind=l==='in'?'in':l==='meuble'?'meuble':HALLS[n]?'hall':'air';
     const ms=a.parts[l].map(p=>{const o=new T.InstancedMesh(geometry(p,a.bin,l==='in'),material(p.m,kind,n),0);o.instanceMatrix=im;if(!/^Feuilles|^Loin|glass/.test(p.m)||k.tree)o.instanceColor=ic;o.frustumCulled=false;o.receiveShadow=l!=='in'&&l!=='meuble'&&!(l==='far'&&k.tree&&phone);o.castShadow=l==='near'&&!/chainlink.*wire|glass/.test(p.m);o.count=0;scene.add(o);return o});
@@ -122,9 +122,9 @@ function flush(k){for(const L of k.layers){for(const m of L.ms){m.count=L.n;m.vi
 /** Chooses what to draw: nothing behind, simple far away, furniture only close. */
 function choose(cam){frustum.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));const P=frustum.planes,cx=cam.position.x,cy=cam.position.y,cz=cam.position.z,zoom=Math.tan(37.5*Math.PI/180)/Math.tan(cam.fov*Math.PI/360);
   for(const c of chunks){const q=c.userData.c,d=Math.max(0,Math.hypot(q.x-cx,q.z-cz,cy*.7)-45)/Math.max(1,zoom*.7);let s=0;for(let i=1;i<c.levels.length;i++)if(d>=c.levels[i].distance)s=i;c.levels.forEach((l,i)=>l.object.visible=i===s)}
-  for(const k of kinds){for(const L of k.layers)L.n=0;const near=(k.house?D.big:k.tree?D.tree:k.r>2.4?D.near:D.prop)*zoom,cull=k.house||k.n==='pile'?2000:k.tree?620*D.cull:Math.min(900,(40+k.r*95)*D.cull)*zoom,{near:N,far:F,meuble:B,in:I}=k.has;
+  for(const k of kinds){for(const L of k.layers)L.n=0;const near=(k.house?D.big:k.tree?D.tree:k.r>2.4?D.near:D.prop)*zoom,cull=k.house||k.n==='pile'?2000:k.tree?620*D.cull:Math.min(900,(40+k.r*95)*D.cull)*zoom,{near:N,far:F,meuble:B,in:I,loin:G}=k.has,far2=near+(k.house?D.big*.55:0);
     for(let i=0;i<k.count;i++){const x=k.x[i],y=k.y[i],z=k.z[i],r=k.r*k.s[i],d=Math.hypot(x-cx,y-cy,z-cz);if(d-r>cull)continue;let out=false;for(let p=0;p<6;p++){const n=P[p].normal;if(n.x*x+n.y*y+n.z*z+P[p].constant<-r){out=true;break}}if(out)continue;
-      if(d-(k.house?r:0)<near||!F){if(N)add(N,k,i)}else add(F,k,i);if((B||I)&&d-r<D.inner*(I?zoom:1)){if(I)add(I,k,i);if(B&&d-r<D.inner*.7)add(B,k,i)}
+      if(d-(k.house?r:0)<near||!F){if(N)add(N,k,i)}else add(G&&d-r>far2?G:F,k,i);if((B||I)&&d-r<D.inner*(I?zoom:1)){if(I)add(I,k,i);if(B&&d-r<D.inner*.7)add(B,k,i)}
       else if(I&&d-(k.house?r:0)<near)add(I,k,i)}
     flush(k)}}
 /** The shadow of the whole island is drawn once. */
@@ -162,7 +162,7 @@ let blades;function grass(count,size){if(blades){scene.remove(blades);blades.geo
  for(let b=0;b<7;b++){const a=R(6.28),r=.05+R(.17),x=Math.cos(a)*r,z=Math.sin(a)*r,h=.16+R(.20),w=.008+R(.007),t=R(6.28),dx=Math.cos(t)*w,dz=Math.sin(t)*w,l=.05+R(.12),lx=Math.cos(a)*l,lz=Math.sin(a)*l,k=P.length/3;P.push(x-dx,-.03,z-dz,x+dx,-.03,z+dz,x-dx*.7+lx*.35,h*.62,z-dz*.7+lz*.35,x+dx*.7+lx*.35,h*.62,z+dz*.7+lz*.35,x+lx,h,z+lz);const v=.8+R(.4);for(const e of[.42,.42,.85,.85,1.15])C.push(e*v);X.push(k,k+1,k+2,k+1,k+3,k+2,k+2,k+3,k+4)}
  const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('teinte',new T.Float32BufferAttribute(C,1));g.setAttribute('normal',new T.Float32BufferAttribute(P.map((_,i)=>i%3===1?1:0),3));g.setIndex(X);const o=new Float32Array(count*4);for(let i=0;i<count;i++)o.set([Math.random()*size,Math.random()*size,Math.random()*6.28,.7+Math.random()*.8],i*4);g.setAttribute('place',new T.InstancedBufferAttribute(o,4));g.instanceCount=count;
  const m=new T.MeshStandardMaterial({roughness:.9,side:T.DoubleSide,envMapIntensity:.5});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{temps,sol:{value:sol},haut:{value:hauteur},g1:{value:herbe},oeil:eye,ombre:{value:ombre}});
-  s.vertexShader='uniform sampler2D sol,haut,g1,ombre;uniform vec3 oeil;uniform float temps;attribute vec4 place;attribute float teinte;varying vec3 vC;\n'+s.vertexShader.replace('#include <begin_vertex>',`float L=${size.toFixed(1)};vec2 w=mod(place.xy-oeil.xz+L*.5,L)-L*.5+oeil.xz,u=(w+320.5)/641.;vec3 k=texture2D(sol,u).rgb;float n=texture2D(g1,w*.021).g,d=length(w-oeil.xz),y=texture2D(haut,u).r,s0=place.w*smoothstep(L*.5,L*.36,d)*smoothstep(.5,.2,k.r)*smoothstep(.4,.15,k.g)*smoothstep(.5,.2,k.b)*step(.5,y)*(.75+3.*n);float c0=cos(place.z),s1=sin(place.z);
+  s.vertexShader='uniform sampler2D sol,haut,g1,ombre;uniform vec3 oeil;uniform float temps;attribute vec4 place;attribute float teinte;varying vec3 vC;\n'+s.vertexShader.replace('#include <begin_vertex>',`float L=${size.toFixed(1)};vec2 w=mod(place.xy-oeil.xz+L*.5,L)-L*.5+oeil.xz,u=(w+448.5)/897.;vec3 k=texture2D(sol,u).rgb;float n=texture2D(g1,w*.021).g,d=length(w-oeil.xz),y=texture2D(haut,u).r,s0=place.w*smoothstep(L*.5,L*.36,d)*smoothstep(.5,.2,k.r)*smoothstep(.4,.15,k.g)*smoothstep(.5,.2,k.b)*step(.5,y)*(.75+3.*n);float c0=cos(place.z),s1=sin(place.z);
     vec3 transformed=vec3(position.x*c0-position.z*s1,position.y,position.x*s1+position.z*c0)*s0;float q=position.y*position.y*s0;transformed.x+=q*(1.1*sin(temps*1.7+w.x*.6+w.y*.4)+.5);transformed.z+=q*.8*cos(temps*1.4+w.y*.7);if(s0<.08)transformed=vec3(0.,-50.,0.);transformed+=vec3(w.x,y,w.y);float o=texture2D(ombre,u).r;vC=mix(vec3(.082,.125,.034),vec3(.165,.185,.062),fract(place.x*7.3)*.8)*teinte*(.35+.65*o);`).replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(vec3(sin(place.z)*.35,1.,cos(place.z)*.35));');
   s.fragmentShader='varying vec3 vC;\n'+s.fragmentShader.replace('#include <map_fragment>','diffuseColor.rgb=vC;').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};m.customProgramCacheKey=()=>'herbe'+size;
  blades=new T.Mesh(g,m);blades.frustumCulled=false;blades.receiveShadow=true;scene.add(blades)}
@@ -181,7 +181,12 @@ function shot(ray,max=900,skip,local){let best=null,far=max;const test=e=>{const
   for(const e of local?near(ray.origin.x,ray.origin.z):solids)test(e);for(const e of movers)if(e!==skip)test(e);
   if(!local){const o=ray.origin,d=ray.direction;let t=0,p=0;for(let i=0;i<500&&t<far;i++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y>60&&d.y>=0)break;const g=Math.max(floor(x,z,y),0),h=y-g;if(h<0){for(let j=0;j<8;j++){const m=(p+t)/2,X=o.x+d.x*m,Y=o.y+d.y*m,Z=o.z+d.z*m;if(Y<Math.max(floor(X,Z,Y),0))t=m;else p=m}const X=o.x+d.x*p,Z=o.z+d.z*p,wet=terrain(X,Z)<0&&!road(X,Z);best={distance:p,normal:wet?v3(0,1,0):v3(terrain(X-.5,Z)-terrain(X+.5,Z),1,terrain(X,Z-.5)-terrain(X,Z+.5)).normalize(),wet,ground:true};break}p=t;t+=Math.max(.25,h*.6)}}
   return best}
+/** Is there nothing between two points? Only the squares on the way are looked at. */
+const sr=new T.Ray(v3(),v3()),dd=v3();let stamp=0;
+function sight(a,b){dd.subVectors(b,a);const L=dd.length();if(L<.3)return true;dd.divideScalar(L);stamp++;const n=Math.ceil(L/3);for(let i=1;i<n;i++){const t=L*i/n,x=a.x+dd.x*t,z=a.z+dd.z*t;if(terrain(x,z)>a.y+dd.y*t+.15)return false}
+  let q=1e9;for(let t=0;;t+=5){const s=Math.min(t,L),x=a.x+dd.x*s,z=a.z+dd.z*s,k=Math.floor(x/CELL)*4096+Math.floor(z/CELL);if(k!==q){q=k;for(const e of grid.get(k)??none){if(e.stamp===stamp)continue;e.stamp=stamp;const X=e.x-a.x,Y=(e.lo+e.hi)/2-a.y,Z=e.z-a.z,c=X*dd.x+Y*dd.y+Z*dd.z;if(c<-e.R||c-e.R>L||X*X+Y*Y+Z*Z-c*c>e.R*e.R||Math.max(a.y,b.y)<e.lo||Math.min(a.y,b.y)>e.hi||/^(grillage|buisson)/.test(e.n))continue;const m=1/e.k,u=-X,v=-Z;sr.origin.set((u*e.c-v*e.s)*m,(a.y-e.y)*m,(u*e.s+v*e.c)*m);sr.direction.set(dd.x*e.c-dd.z*e.s,dd.y,dd.x*e.s+dd.z*e.c);const r=e.o.rayIntersect(sr);if(r&&r.distance*e.k<L)return false}}if(t>=L)break}
+  return true}
 const dr=new T.Ray(v3(),v3(0,-1,0));
 /** Height of the first floor under a point, objects included. */
 function under(x,y,z,max=3,skip){const g=floor(x,z,y);dr.origin.set(x,y,z);const h=shot(dr,max,skip,true);return h&&h.normal.y>.2?Math.max(g,y-h.distance):g}
-return{get blades(){return blades},A,PL,terrain,floor,under,touch,shot,choose,everything,single,octree,movers,cranes,cranesMid:c=>c.mid,grass,eye,temps,tex,base,material,set detail(d){D=d},sea,H}}
+return{solids,sight,get blades(){return blades},A,PL,terrain,floor,under,touch,shot,choose,everything,single,octree,movers,cranes,cranesMid:c=>c.mid,grass,eye,temps,tex,base,material,set detail(d){D=d},sea,H}}

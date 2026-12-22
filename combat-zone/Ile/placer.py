@@ -15,12 +15,16 @@ I, taken = {}, []
 def put(n, x, y, a=0, z=None, s=1, t=0, r=0): I.setdefault(n, []).append([round(x, 2), round(y, 2), round(h(x, y) if z is None else z, 3), round(a, 1), round(s, 2), t]); taken.append((x, y, r)) if r else None
 def free(x, y, r): return all((x - a) ** 2 + (y - b) ** 2 > (r + c) ** 2 for a, b, c in taken)
 def local(b, x, y): a = math.radians(b[3]); return b[0] + x * math.cos(a) - y * math.sin(a), b[1] + x * math.sin(a) + y * math.cos(a)
-SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26), conteneur_ouvert=(6, 2.4))
+SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26), immeuble=(15, 12), residence=(12, 9), prefa=(6, 2.6), prefa_double=(6.2, 4.2), chantier=(24, 15), station=(16, 13), eglise=(9, 21), conteneur_ouvert=(6, 2.4))
 KIND = [b[0] for b in P["batiments"]]
 pts = [(q[0], q[1], q[2], b, i) for i, (r, f) in enumerate(zip(J["roads"], J["bridge"])) for q, b in zip(r, f)]
 B = []
 DOORS = {k: [(x, y) for x, y, s in v] for k, v in json.load(open(OUT + "/portes.json")).items()}
-for i, ((x, y, sx, sy), k) in enumerate(zip(J["pads"], KIND)):
+for i, (k, x, y, a) in enumerate(P["batiments"]):
+    W, L = SIZE[k]; r0 = math.hypot(W, L) / 2; g = [local((x, y, 0, a), u * W / 2, v * L / 2) for u in (-1, -.5, 0, .5, 1) for v in (-1, 0, 1)]; hs = sorted(h(*p) for p in g); dp = [h(*local((x, y, 0, a), u, v + (-1.2 if v < 0 else 1.2))) for u, v in DOORS.get(k, [])[:3]]
+    z = float(np.median(hs)) if not dp else .5 * float(np.median(hs)) + .5 * float(np.median(dp)); z = max(z, hs[-1] - .45); B.append([x, y, z, a, k]); put(k, x, y, a, z, 1, R.randrange(5)); m = max(1, round(W / L)); [taken.append((*local((x, y, 0, a), (u + .5) * W / m - W / 2, 0), math.hypot(W / m, L) / 2 + .4)) for u in range(m)]
+    if hs[-1] - hs[0] > 1.2: print(i, k, "pente", round(hs[-1] - hs[0], 2))
+for i, ((x, y, sx, sy), k) in enumerate(()):
     W, L = SIZE[k]; turned = abs(W - 2 * sy) + abs(L - 2 * sx) < abs(W - 2 * sx) + abs(L - 2 * sy)
     q = min(pts, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2); dx, dy = q[0] - x, q[1] - y
     # The front (-y of the model) looks at the road; the hangar follows it.
@@ -43,7 +47,7 @@ for i, ((x, y, sx, sy), k) in enumerate(zip(J["pads"], KIND)):
     c = [h(x + u * sx * .8, y + v * sy * .8) for u in (-1, 0, 1) for v in (-1, 0, 1)]; z = float(np.median(c))
     B.append([x, y, z, a, k]); put(k, x, y, a, z, 1, R.randrange(5), math.hypot(W, L) / 2 + .6)
 # Port: quay, ship, stacks of containers.
-QX, QY = 178., -183.; AX, AY = QX - 88.85, QY + 159; put("quai", QX, QY, 0, 3.0); put("cargo", QX + 18.05, QY - 1.65, 0, 0); taken += [(QX + 18, QY + y, 8) for y in range(-31, 30, 6)]
+QX, QY = 338., -170.; AX, AY = QX - 88.85, QY + 159; put("quai", QX, QY, 0, 3.0); put("cargo", QX + 18.05, QY - 1.65, 0, 0); taken += [(QX + 18, QY + y, 8) for y in range(-31, 30, 6)]
 put_ = put
 def put(n, x, y, a=0, z=None, s=1, t=0, r=0): put_(n, x + AX, y + AY, a, z, s, t, r)
 BOX = ["conteneur_a", "conteneur_b", "conteneur_c", "conteneur_b"]
@@ -58,29 +62,32 @@ for x, y, k in ((94, -157, "caisse"), (95.2, -156.2, "caisse_b"), (79, -158, "fu
 for y in (-136, -152, -168, -184): put("lampadaire", 98.6, y, 180, 3.0)
 put = put_
 # North quay, turned: the second ship.
-NX, NY = 44., 262.; NQ = [NX, NY, 0, 90]; put("quai", NX, NY, 90, 3.0); put("cargo", *local(NQ, 18.05, -1.65), 90, 0); taken += [(NX + u, NY + v, 9) for u in range(-24, 25, 8) for v in (-6, 6, 20)]
+NX, NY = 44., 356.; NQ = [NX, NY, 0, 90]; put("quai", NX, NY, 90, 3.0); put("cargo", *local(NQ, 18.05, -1.65), 90, 0); taken += [(NX + u, NY + v, 9) for u in range(-24, 25, 8) for v in (-6, 6, 20)]
 for u, v, n in ((-8.8, -18, 2), (-5.6, -18, 1), (-8.8, 12, 3), (-5.6, 12, 2), (-2.4, 12, 1), (-8.8, 19, 1)): stack(*local(NQ, u, v), 3, n, 90 + 90)
 for y, ns in ((-14.2, (2, 1, 0)), (-7.6, (1, 0, 2)), (-1., (0, 2, 1)), (7.8, (2, 1, 1))):
     for n, x in zip(ns, (-2.5, .2, 2.9)): stack(*local(local(NQ, 18.05, -1.65) + (0, 90), x, y), 3.4, n, 180)
 for u, v, k in ((2, -8, "caisse"), (3.2, -7.4, "caisse_b"), (-9.4, -3, "fut"), (-9.0, -2.1, "fut"), (4, 20, "groupe"), (1, -22, "caisse_armee"), (6, 9, "barriere"), (-4, 2, "pneu"), (3, 14, "carton")): put(k, *local(NQ, u, v), 90 + R.choice((0, 90)), 3.0)
 for v in (-21, -4, 13): put("lampadaire", *local(NQ, 9.8, v), 270, 3.0)
 # Fishing boats.
-for x, y, a in ((248, 32, 60), (251, 22, 95), (208, -226, 150), (-262, 112, 20), (-92, 40, 200), (4, 292, 80)): put("chalutier", x, y, a, 0)
+for x, y, a in ((352, 118, 60), (330, 134, 95), (356, -236, 150), (-372, 30, 20), (-106, 92, 200), (-104, 362, 80), (134, -330, 10), (-348, -176, 40), (-342, 226, 130)): put("chalutier", x, y, a, 0)
 # Around the factory: chimney, silos, pipes, crates, a fence.
+put_f = put
+def put(n, x, y, a=0, z=None, s=1, t=0, r=0): put_f(n, x - 60, y + 38, a, z, s, t, r)
 FX, FY = -186, 196; put("cheminee", -157.5, 206, 0, None, 1, 0, 4)
 for x in (-182, -175.5, -169): put("silo", x, 215.6, 0, None, 1, 0, 3.4)
-z = h(-176, 211.6); put("tuyaux", -182, 211.4, 0, z); put("tuyaux", -170, 211.4, 0, z)
-for x, y, n, a in ((-196, 176, 2, 0), (-196, 173, 1, 0), (-212, 176, 1, 90)): stack(x, y, h(x, y) - .05, n, a)
+z = h(-236, 249.6); put("tuyaux", -182, 211.4, 0, z); put("tuyaux", -170, 211.4, 0, z)
+for x, y, n, a in ((-196, 176, 2, 0), (-196, 173, 1, 0), (-212, 176, 1, 90)): stack(x, y, h(x - 60, y + 38) - .05, n, a)
 for x, y, k in ((-190, 180, "fut"), (-189.2, 180.6, "fut"), (-190.2, 181, "fut"), (-163, 188, "groupe"), (-162.6, 200, "caisse"), (-162, 198.6, "caisse_b"), (-182, 180.6, "armoire"), (-168, 180.4, "caisse_armee"), (-203, 181, "pneu"), (-202.4, 180.2, "pneu"), (-177, 180.8, "jerrican")): put(k, x, y, R.uniform(0, 360))
+put = put_f
 # Helicopter pads, cranes.
-HP = [(130, 14), (66, -214), (-140, 222)]
+HP = [(286, 60), (120, -262), (-140, 296)]
 for x, y in HP: put("heliport", x, y, 0, h(x, y) - .05, 1, 0, 10); [put("lampadaire", x + 9 * c, y + 9 * s, math.degrees(math.atan2(-s, -c))) for c, s in ((.71, .71),)]
-MASTS = [("grue_geante", 20, -186, 45), ("grue_basse", 152, 24, 21), ("grue_haute", -28, 30, 30), ("grue_basse", -112, 140, 21)]; GRUES = []
+MASTS = [("grue_geante", 74, -158, 45), ("grue_basse", 180, 60, 21), ("grue_haute", 244, 218, 30), ("grue_basse", 118, 174, 21)]; GRUES = []
 for i, (k, x, y, top) in enumerate(MASTS):
     o = MASTS[i ^ 1]; a = math.degrees(math.atan2(o[2] - y, o[1] - x)) + 90; put(k, x, y, a, None, 1, 0, 6); GRUES.append([x, y, round(h(x, y), 3), round(a, 2), top]); a += 90
     for q, d in (("caisse", 6), ("barriere", 7.5), ("groupe", 6.6), ("barriere_b", 8)): a += 62; put(q, x + d * math.cos(math.radians(a - 60)), y + d * math.sin(math.radians(a - 60)), a + 90)
 # Military base around the hangar.
-put_ = put; HX, HY = 214., -10.; AX, AY = HX - 110.7, HY + .95
+put_ = put; HX, HY = 318., -6.; AX, AY = HX - 110.7, HY + .95
 def wall(n, x0, y0, x1, y1, step, keep=1., ox=0, oy=0):
     x0 += ox; x1 += ox; y0 += oy; y1 += oy
     L = math.hypot(x1 - x0, y1 - y0); a = math.degrees(math.atan2(y1 - y0, x1 - x0)); c = int(L / step)
@@ -101,7 +108,7 @@ for i, (p, q) in enumerate(P["mur"]): (x0, y0), (x1, y1) = w(p), w(q); wall(("ga
 DOORS = {k: [(x, y) for x, y, s in v] for k, v in json.load(open(OUT + "/portes.json")).items()}
 THINGS = [("fut", .45), ("fut", .45), ("caisse", .6), ("caisse_b", .6), ("poubelle", .4), ("sac", .4), ("armoire", .5), ("jerrican", .25), ("pneu", .45), ("carton", .4), ("caisse_armee", .7), ("groupe", .7), ("barriere", .6)]
 for b in B:
-    if b[4] not in DOORS or b[4] == "usine": continue
+    if b[4] not in DOORS or b[4] in ("usine", "chantier", "eglise"): continue
     W, L = SIZE[b[4]]; n = 0
     for _ in range(80):
         k, m = R.choice(THINGS); s = R.choice("snew"); u = R.uniform(-.92, .92); x, y = (u * W / 2, (-1 if s == "s" else 1) * (L / 2 + m)) if s in "sn" else ((-1 if s == "w" else 1) * (W / 2 + m), u * L / 2)
@@ -109,9 +116,9 @@ for b in B:
         X, Y = local(b, x, y)
         if at(road, X, Y) < 4.6 or at(river, X, Y) > -2 or any(math.hypot(X - q[0], Y - q[1]) < 1.3 for v in I.values() for q in v): continue
         put(k, X, Y, b[3] + R.choice((0, 90, 180)) + R.uniform(-9, 9)); n += 1
-        if n >= (9 if W > 11 else 6): break
+        if n >= (5 if W > 11 else 3): break
     # A piece of fence or a low wall on some gardens.
-    if b[4] in ("maison", "etage", "cabane") and R.random() < .75:
+    if b[4] in ("maison", "etage", "cabane") and R.random() < .55:
         k, st = R.choice((("muret", 3.), ("grillage", 2.))); g = L / 2 + R.uniform(3.6, 5); l = W / 2 + 3
         for (x0, y0), (x1, y1) in (((-l, g), (l, g)), ((l, g), (l, -L / 2))):
             p, q = local(b, x0, y0), local(b, x1, y1); c = max(1, int(math.dist(p, q) / st)); a = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
@@ -119,12 +126,12 @@ for b in B:
                 t = (i + .5) / c; X, Y = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
                 if at(road, X, Y) > 5.2 and at(river, X, Y) < -3 and at(land, X, Y) > 5 and at(slope, X, Y) < .5 and all(math.hypot(X - o[0], Y - o[1]) > max(SIZE[o[4]]) / 2 + 1.2 for o in B if o is not b): put(k, X, Y, a, h(X, Y) - .04); taken.append((X, Y, .9))
 # Steps before the doors that are above the ground.
-STEP = {"cabane": .15, "maison": .15, "etage": .15, "baraque": .15, "caserne": .15, "entrepot": .1, "usine": .1}
+STEP = {"cabane": .15, "maison": .15, "etage": .15, "baraque": .15, "caserne": .15, "entrepot": .1, "usine": .1, "immeuble": .15, "residence": .15, "prefa": .12, "prefa_double": .12, "chantier": .1, "station": .08, "eglise": .12}
 REAL = json.load(open(OUT + "/portes.json"))
 for b in B:
     for x, y, s in REAL.get(b[4], []):
         X, Y = local(b, x, y); fx, fy = local(b, x + (1.5 if s == "e" else -1.5 if s == "w" else 0), y + (1.5 if s == "n" else -1.5 if s == "s" else 0)); z = b[2] + STEP[b[4]]
-        if z - h(fx, fy) > .32: put("perron", X, Y, b[3] + dict(s=0, n=180, e=90, w=-90)[s], z)
+        if z - h(fx, fy) > (.32 if "prefa" not in b[4] else 9): put("perron", X, Y, b[3] + dict(s=0, n=180, e=90, w=-90)[s], z)
 # Bridges: walls and pillars; roads: lamps in the villages, poles with wires, cars.
 def along(r, f):
     for i in range(len(r) - 1):
@@ -140,24 +147,24 @@ for n, (r, f) in enumerate(zip(J["roads"], J["bridge"])):
                 if min([math.hypot(X - q[0], Y - q[1]) for q in pts if q[4] != n]) > 4.2: put("parapet", X, Y, a, z, 1.0)
             if i % 6 == 3: put("pile", x, y, a, z)
         X, Y = x - s * 5.2, y + c * 5.2
-        if not br and i % 13 == 5 and others > 7 and free(X, Y, .6) and at(land, X, Y) > 8 and at(river, X, Y) < -3 and any(math.hypot(X - b[0], Y - b[1]) < 24 for b in B): put("lampadaire", X, Y, a - 90, None, 1, 0, .5)
+        if not br and i % 13 == 5 and others > 6 and free(X, Y, .6) and at(land, X, Y) > 8 and at(river, X, Y) < -3 and any(math.hypot(X - b[0], Y - b[1]) < 24 for b in B): put("lampadaire", X, Y, a - 90, None, 1, 0, .5)
         X, Y = x + s * 6.4, y - c * 6.4
-        if n in (0, 2, 4) and i % 15 == 2:
+        if n in (0, 1, 3, 5) and i % 15 == 2:
             if at(river, X, Y) < -3 and at(land, X, Y) > 6 and free(X, Y, .5):
                 put("poteau", X, Y, a, None, 1, 0, .5); q = (round(X, 2), round(Y, 2), round(h(X, Y), 2), round(a, 1))
                 if prev and math.dist(prev[:2], q[:2]) < 48: wires.append([prev, q])
                 prev = q
             else: prev = None
-        if not br and R.random() < .085 and others > 9 and 8 < i < len(r) - 8:
+        if not br and R.random() < .06 and others > 9 and 8 < i < len(r) - 8:
             e = R.choice((-1, 1)); X, Y = x - s * e * 3.4, y + c * e * 3.4
-            if free(X, Y, 2.6) and at(river, X, Y) < -3 and not 192 < X < 236: put("voiture", X, Y, a + 90 + R.uniform(-9, 9), None, 1, R.randrange(5), 2.6)
-last = J["roads"][5][-1]
+            if free(X, Y, 2.6) and at(river, X, Y) < -3 and not X > 296: put("voiture", X, Y, a + 90 + R.uniform(-9, 9), None, 1, R.randrange(5), 2.6)
+last = J["roads"][27][-1]
 for e in (-1.9, 0, 1.9): put("barriere_b", last[0] - 2, last[1] + e, 90, last[2])
 # A wooden pier on the lake.
 lake = [w(p) for p in P["lac"]]; lx, ly = sum(p[0] for p in lake) / len(lake), sum(p[1] for p in lake) / len(lake)
 # Vehicles one can use: on the side of the roads.
 V = []
-for tx, ty in ((160, -2), (40, 40), (-140, 178), (-206, 60), (-20, -100), (60, -150), (-190, -110), (56, 140), (196, 140), (-120, -50), (120, 200), (150, -190)):
+for tx, ty in ((262, 6), (74, 20), (-150, 230), (-204, 100), (12, -60), (50, -130), (-226, -150), (62, 130), (200, 140), (-180, 20), (134, 214), (196, -232), (0, 304), (-14, -320), (-280, -262), (290, 220), (110, 20), (-300, 60)):
     best = min((q for q in pts if not q[3]), key=lambda q: (q[0] - tx) ** 2 + (q[1] - ty) ** 2); r = J["roads"][best[4]]; i = min(range(len(r) - 1), key=lambda i: math.hypot(r[i][0] - best[0], r[i][1] - best[1])); a = math.atan2(r[i + 1][1] - r[i][1], r[i + 1][0] - r[i][0])
     for e in (2, -2, 1, -1):
         X, Y = best[0] - math.sin(a) * e, best[1] + math.cos(a) * e
@@ -166,45 +173,45 @@ for tx, ty in ((160, -2), (40, 40), (-140, 178), (-206, 60), (-20, -100), (60, -
 V += [["helico", x, y, a] for (x, y), a in zip(HP, (180, 20, 250))]
 # Trees: lines drawn by hand, then woods.
 def tree(k, x, y): put(k, x, y, R.uniform(0, 360), h(x, y) - .1, R.uniform(.78, 1.22), R.randrange(5), 1.9)
-def good(x, y, r=2.2): return abs(x) < 312 and abs(y) < 312 and at(land, x, y) > 9 and at(river, x, y) < -4 and at(road, x, y) > 6.4 and at(path, x, y) > 2.2 and at(slope, x, y) < .75 and at(pad, x, y) < .35 and free(x, y, r)
+def good(x, y, r=2.2): return abs(x) < 440 and abs(y) < 440 and at(land, x, y) > 9 and at(river, x, y) < -4 and at(road, x, y) > 6.4 and at(path, x, y) > 2.2 and at(slope, x, y) < .75 and at(pad, x, y) < .35 and free(x, y, r)
 for p, q in P["arbres"]:
     (x0, y0), (x1, y1) = w(p), w(q); n = max(2, int(math.hypot(x1 - x0, y1 - y0) / 4.2))
     for i in range(n + 1):
         t = i / n; x, y = x0 + (x1 - x0) * t + R.uniform(-1.2, 1.2), y0 + (y1 - y0) * t + R.uniform(-1.2, 1.2)
         if good(x, y): tree(R.choice(("arbre_a", "arbre_b")), x, y)
-woods = [(118, 106, 38), (-40, 84, 24), (-176, 0, 40), (-140, -180, 42), (4, -62, 26), (232, -108, 26), (-6, 226, 26), (114, -80, 30), (-40, -236, 34), (-160, 110, 34), (150, 180, 26), (-96, -30, 26), (-250, -80, 30), (210, 190, 26), (-60, -160, 34), (90, 20, 22)]
-for _ in range(16000):
-    if sum(len(I.get(k, [])) for k in ("sapin", "arbre_a", "arbre_b")) > 820: break
+woods = P["bois"]
+for _ in range(40000):
+    if sum(len(I.get(k, [])) for k in ("sapin", "arbre_a", "arbre_b")) > 1500: break
     cx, cy, r = R.choice(woods); d = r * 1.15 * math.sqrt(R.random()); a = R.uniform(0, 6.283); x, y = cx, cy; x += d * math.cos(a); y += d * math.sin(a)
-    if R.random() < .16: x, y = R.uniform(-270, 260), R.uniform(-265, 265)
+    if R.random() < .34: x, y = R.uniform(-380, 380), R.uniform(-380, 380)
     if good(x, y, R.uniform(1.2, 2.6)): tree("sapin" if h(x, y) > 6.2 and R.random() < .85 or R.random() < .12 else R.choice(("arbre_a", "arbre_b")), x, y)
 trees = [q[:2] for k in ("sapin", "arbre_a", "arbre_b") for q in I[k]]
-for _ in range(11000):
-    if sum(len(I.get(f"buisson_{i}", [])) for i in range(4)) > 560: break
+for _ in range(26000):
+    if sum(len(I.get(f"buisson_{i}", [])) for i in range(4)) > 1050: break
     if R.random() < .6: t = R.choice(trees); x, y = t[0] + R.gauss(0, 3.4), t[1] + R.gauss(0, 3.4)
-    else: x, y = R.uniform(-270, 270), R.uniform(-270, 270)
+    else: x, y = R.uniform(-380, 380), R.uniform(-380, 380)
     if at(land, x, y) > 7 and at(river, x, y) < -2.6 and at(road, x, y) > 5 and at(path, x, y) > 1.6 and at(pad, x, y) < .6 and free(x, y, -.8): put(f"buisson_{R.randrange(4)}", x, y, R.uniform(0, 360), h(x, y) - .05, R.uniform(.8, 1.4), R.randrange(5))
-for _ in range(9000):
-    if sum(len(I.get(f"rocher_{i}", [])) for i in range(4)) > 240: break
-    x, y = R.uniform(-290, 290), R.uniform(-290, 290); l, rv = at(land, x, y), at(river, x, y); edge = -6 < l < 7 or -4 < rv < .5 and l > 3
+for _ in range(16000):
+    if sum(len(I.get(f"rocher_{i}", [])) for i in range(4)) > 380: break
+    x, y = R.uniform(-400, 400), R.uniform(-400, 400); l, rv = at(land, x, y), at(river, x, y); edge = -6 < l < 7 or -4 < rv < .5 and l > 3
     if (edge or at(slope, x, y) > .38 and l > 6 or R.random() < .02 and l > 6) and at(road, x, y) > 7 and at(path, x, y) > 2 and at(pad, x, y) < .5:
         k = R.choice((0, 0, 1, 2, 3)); s = R.uniform(.6, 1.15)
         if free(x, y, 1.2 if k < 2 else 3.0): put(f"rocher_{k}", x, y, R.uniform(0, 360), h(x, y) - .12, s, 0, 1 if k < 2 else 2.6)
 for _ in range(400):
-    if len(I.get("bois_mort", [])) > 20: break
-    x, y = R.uniform(-270, 270), R.uniform(-270, 270)
+    if len(I.get("bois_mort", [])) > 40: break
+    x, y = R.uniform(-370, 370), R.uniform(-370, 370)
     if (2 < at(land, x, y) < 8 or good(x, y)) and free(x, y, 1.5) and at(road, x, y) > 8: put("bois_mort", x, y, R.uniform(0, 360), None, 1, 0, 1.4)
-for x, y in ((224, -170), (216, -236), (186, -262), (90, 300)): put("balise", x, y, R.uniform(0, 360), 0)
+for x, y in ((392, -150), (384, -226), (350, -260), (96, 398), (-400, 60), (150, -350)): put("balise", x, y, R.uniform(0, 360), 0)
 # Steel targets to train on.
 C = []
-for b in R.sample([b for b in B if b[4] != "hangar"], 24):
+for b in R.sample([b for b in B if b[4] != "hangar"], 40):
     for _ in range(30):
         a = R.uniform(0, 6.283); d = max(SIZE.get(b[4], (6, 6))) / 2 + R.uniform(3, 9); x, y = b[0] + d * math.cos(a), b[1] + d * math.sin(a)
         if at(land, x, y) > 6 and at(river, x, y) < -3 and free(x, y, .6): C.append([round(x, 2), round(y, 2), round(h(x, y), 2), round(R.uniform(0, 360))]); break
 C += [[HX - 5, HY + 9, 2.62, 200], [QX + 7, QY - 6, 3.0, 40]]
 # Field shops: flat and free, one for each part of the island, the counter towards the road.
 SHOPS = []
-for X, Y in ((66, 60), (-180, 70), (-120, -112), (96, 196), (90, -190), (176, -70)):
+for X, Y in ((90, 20), (-230, 110), (-180, -140), (90, 210), (70, -200), (222, -90), (-20, -300), (230, 240), (-240, -250), (0, 280), (-150, 10)):
     best = None
     for x in range(X - 34, X + 35, 2):
         for y in range(Y - 34, Y + 35, 2):
@@ -215,7 +222,7 @@ for X, Y in ((66, 60), (-180, 70), (-120, -112), (96, 196), (90, -190), (176, -7
     put("shop", x, y, a, z, 1, 0, 4); SHOPS.append([x, y, round(z, 2), a]); print("SHOP", x, y, "pente", round(s, 2))
     for u, v, k in ((3.4, .6, "caisse_armee"), (-3.5, 1., "groupe"), (3.3, -1., "fut")): q = local([x, y, 0, a], u, v); put(k, *q, a, None)
 # A second ship, far out at sea: the duel is fought on its deck.
-DX, DY, DA = -284, 262, 24; put("cargo", DX, DY, DA, 0); DUEL = [DX, DY, 3.4, DA]
+DX, DY, DA = -392, 330, 24; put("cargo", DX, DY, DA, 0); DUEL = [DX, DY, 3.4, DA]
 for y, ns in ((-14.2, (1, 0, 2)), (-7.6, (0, 1, 0)), (-.6, (2, 0, 1)), (7.2, (0, 1, 1))):
     for n, x in zip(ns, (-2.5, .2, 2.9)):
         q = local([DX, DY, 0, DA], x, y)
@@ -225,8 +232,8 @@ json.dump(dict(shops=SHOPS, duel=DUEL, inst=I, vehicules=V, cibles=C, fils=wires
 S = 1024; m = Image.open(D + "/apercu.jpg").convert("RGB").resize((S, S), Image.LANCZOS); m = Image.eval(m, lambda v: min(255, int(v * 1.25 + 14))); d = ImageDraw.Draw(m); q_ = S / (2 * HA + 1); T = lambda x, y: ((x + HA + .5) * q_, (HA + .5 - y) * q_)
 def poly(b, W, L, c, o=(30, 30, 30)): d.polygon([T(*local(b, u * W / 2, v * L / 2)) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=c, outline=o)
 for k in ("sapin", "arbre_a", "arbre_b"):
-    for x, y, z, a, s, t in I[k]: X, Y = T(x, y); r = 3.4 * s; d.ellipse([X - r, Y - r, X + r, Y + r], fill=(52, 74, 40) if k == "sapin" else (68, 92, 46))
-for r in J["roads"]: d.line([T(p[0], p[1]) for p in r], fill=(74, 74, 76), width=11, joint="curve")
+    for x, y, z, a, s, t in I[k]: X, Y = T(x, y); r = 2.6 * s; d.ellipse([X - r, Y - r, X + r, Y + r], fill=(52, 74, 40) if k == "sapin" else (68, 92, 46))
+for r in J["roads"]: d.line([T(p[0], p[1]) for p in r], fill=(74, 74, 76), width=8, joint="curve")
 for r in J["roads"]: d.line([T(p[0], p[1]) for p in r], fill=(150, 150, 146), width=1)
 poly(DUEL, 11, 56, (110, 60, 50)); poly([QX, QY, 0, 0], 23.7, 54, (150, 148, 142)); poly([QX + 18.05, QY - 1.65, 0, 0], 11, 56, (110, 60, 50)); poly(NQ, 23.7, 54, (150, 148, 142)); poly([*local(NQ, 18.05, -1.65), 0, 90], 11, 56, (110, 60, 50))
 for x, y, *_ in I["silo"]: X, Y = T(x, y); d.ellipse([X - 4, Y - 4, X + 4, Y + 4], fill=(180, 184, 186))
@@ -241,7 +248,7 @@ print({k: len(v) for k, v in sorted(I.items())}, "total", sum(map(len, I.values(
 # Soft darkness of the ground against walls and under trees.
 from PIL import ImageFilter
 m = Image.new("L", (4 * HA + 2, 4 * HA + 2), 255); d = ImageDraw.Draw(m); T = lambda x, y: ((x + HA + .5) * 2, (HA + .5 - y) * 2)
-for b in B + [[QX, QY, 0, 0, "quai"], NQ + ["quai"], [-157.5, 206, 0, 0, "cheminee"]]: W, L = SIZE.get(b[4], (23, 53) if b[4] == "quai" else (5, 5)); d.polygon([T(*local(b, u * (W / 2 + .3), v * (L / 2 + .3))) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=70)
+for b in B + [[QX, QY, 0, 0, "quai"], NQ + ["quai"], [-217.5, 244, 0, 0, "cheminee"]]: W, L = SIZE.get(b[4], (23, 53) if b[4] == "quai" else (5, 5)); d.polygon([T(*local(b, u * (W / 2 + .3), v * (L / 2 + .3))) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=70)
 for k in BOX[:3] + ["gabions", "voiture"]:
     for x, y, z, a, s, t in I[k]: W, L = (6, 2.4) if k in BOX else (4, 1.3) if k == "gabions" else (1.8, 4.2); d.polygon([T(*local([x, y, 0, a], u * W / 2, v * L / 2)) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=70)
 m = m.filter(ImageFilter.GaussianBlur(1.7)); t = Image.new("L", m.size, 255); d = ImageDraw.Draw(t)

@@ -61,6 +61,8 @@ for cx, cy, h, r in P["collines"]:
     H += h * np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / (2 * (r * .6) ** 2)) * S(land, 6, 30)
 H = np.maximum(H, 2.2)
 H = blur(H, 2)
+for cx, cy, sx, sy in P.get("villes", []):
+    d = np.hypot(np.maximum(abs(X - cx) - sx * .7, 0), np.maximum(abs(Y - cy) - sy * .7, 0)); z = float(np.median(H[d <= 0])); k = S(d, 46, 14); H = H * (1 - k) + (z + (H - z) * .12) * k
 ij = lambda p: (HALF - p[:, 1], p[:, 0] + HALF)
 def level(field, m, inner, outer):
     """Brings the ground to a field near a place; m is the distance to it."""
@@ -74,9 +76,10 @@ def spread(p, z):
     d, i = edt(m, return_indices=True)
     return d, v[i[0], i[1]]
 # Buildings stand on flat ground.
-SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26))
-pads = [[x, y, SIZE[k][0] / 2, SIZE[k][1] / 2] for k, x, y, a in P["batiments"]]
-allpads = [(cx, cy, max(sx, 4) + 2, max(sy, 4) + 2) for cx, cy, sx, sy in pads] + [(x, y, r, r) for x, y, r in P["plats"]]
+SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26), immeuble=(15, 12), residence=(12, 9), prefa=(6, 2.6), prefa_double=(6.2, 4.2), chantier=(24, 15), station=(16, 13), eglise=(9, 21))
+def box(k, a): W, L = SIZE[k]; c, s = abs(math.cos(math.radians(a))), abs(math.sin(math.radians(a))); return [(W * c + L * s) / 2, (W * s + L * c) / 2]
+pads = [[x, y, *box(k, a)] for k, x, y, a in P["batiments"]]
+allpads = [(cx, cy, sx + 1, sy + 1) for cx, cy, sx, sy in pads] + [(x, y, r, r) for x, y, r in P["plats"]]
 def profiles():
     out = []
     for r in roads:
@@ -100,7 +103,7 @@ for turn in range(3):
         d, v = spread(r, z); H = level(v, d, 4.6, 14)
     for cx, cy, sx, sy in allpads:
         d = np.maximum(np.maximum(abs(X - cx) - sx, abs(Y - cy) - sy), 0)
-        z = float(np.median(H[d <= 0])); z = max(z, 2.4); H = level(z, d, .8, 9)
+        z = float(np.median(H[d <= 0])); z = max(z, 2.4); H = level(z, d, .6, 6.5)
 for r, z in zip(roads, Z):
     d, v = spread(r, z); H = level(v, d, 4.0, 9)
 deck = H.copy()
@@ -123,7 +126,7 @@ H = np.where(soft, H * (1 - near) + (dv - .06) * near, H)
 bridge = [[bool(v) for v in (z - map_coordinates(H, ij(r), order=1)) > .7] for r, z in zip(roads, Z)]
 dp = np.full((N, N), 1e9)
 for p in paths:
-    dp = np.minimum(dp, spread(p, 0)[0])
+    dp = np.minimum(dp, edt(~mask(line(p, .6)))[U // 2::U, U // 2::U][:N, :N] / U)
 gy, gx = np.gradient(H); slope = np.hypot(gx, gy)
 pad = np.zeros((N, N))
 for cx, cy, sx, sy in allpads:

@@ -84,40 +84,70 @@ for i in range(44):
     k = i * 2 * math.pi / 44; s = -1 if i % 2 else 1; A.M = Matrix.Rotation(k, 4, "X"); A.box((s * .012, -.013, RW - .012), (s * .118, .013, RW + .010), rubber, 1, "snwet", "near", col=False)
 for i in range(5): A.M = Matrix.Rotation(i * 1.2566, 4, "X"); A.box((.05, -.012, .14), (.066, .012, .165), bare, 1, "snwetb", "near", col=False)
 A.M = Matrix()
-# --- Helicopter ---
-O = blend(OGA + "/chopper.blend"); o = max(O, key=lambda o: len(o.data.polygons)); b, parts = loose(o); b.faces.ensure_lookup_table()
-hs = .215; HM = Matrix.Scale(hs, 4) @ turn(90)
-kinds = {}
-for f, lo, hi in parts:
-    k = "body" if len(f) > 120 else "glass" if len(f) in (32,) else "rotor" if hi[1] > 12 else "hub" if len(f) == 18 else "floor" if len(f) == 4 else "tail" if len(f) == 1 else "skid"
-    kinds.setdefault(k, set()).update(f)
-def sub(keys, m, divide):
-    c = b.copy(); c.faces.ensure_lookup_table(); keep = set().union(*[kinds[k] for k in keys]); bmesh.ops.delete(c, geom=[f for f in c.faces if f.index not in keep], context="FACES")
-    for f in c.faces: f.material_index = 0
-    if divide:
-        t = bpy.data.meshes.new("t"); c.to_mesh(t); x = bpy.data.objects.new("t", t); scene.collection.objects.link(x); x.modifiers.new("s", "SUBSURF").levels = divide
-        n = bpy.data.meshes.new_from_object(x.evaluated_get(bpy.context.evaluated_depsgraph_get())); c.free(); c = bmesh.new(); c.from_mesh(n); bpy.data.objects.remove(x)
-    return finish(c, [m], "_".join(keys), .9)
-heli = pbr("Vert helico", (.060, .072, .046), rough=.5, metal=.2)
-A = Asset("helico"); A.M = T((0, 0, 4.1 * hs)) @ HM
-A.mesh(sub(["body"], heli, 1), Matrix()); A.mesh(sub(["glass"], glass, 1), Matrix()); A.mesh(sub(["skid", "floor"], metal_, 0), Matrix()); A.mesh(sub(["hub"], metal_, 0), Matrix())
-A.M = T((0, 0, 4.1 * hs))
-def bx(a, c, m, l="near far"): A.box(a, c, m, 2, "snwetb", l, col=False)
-for s in (-1, 1):
-    bx((s * .42 - .24, .1, .0), (s * .42 + .24, .6, .16), black, "near"); bx((s * .42 - .24, -.0, .16), (s * .42 + .24, .14, .85), black, "near")
-    # Side benches, pods, stripes and tail lights.
-    bx((s * .98, -1.0, -.12), (s * 1.4, 1.0, -.05), metal_); A.bar((s * .9, .6, -.1), (s * 1.38, .6, -.06), .04, metal_); A.bar((s * .9, -.6, -.1), (s * 1.38, -.6, -.06), .04, metal_)
-bx((-.6, 1.35, .15), (.6, 1.6, .5), black, "near"); bx((-.05, -6.9, 2.35), (.05, -6.8, 2.45), red_, "near")
-A.M = Matrix(); A.hull((-1.0, -1.6, .3), (1.0, 2.1, 2.5)); A.hull((-.25, -7.2, 1.6), (.25, -1.6, 2.6))
-A = Asset("rotor"); m = sub(["rotor"], metal_, 0); A.M = Matrix.Scale(1.25, 4) @ T((.0, 0, 0)) @ HM @ T((3.33, 0, -11.05)); A.mesh(m, Matrix())
-A = Asset("rotor_queue")
-for a in range(3): A.M = Matrix.Rotation(a * 2.094, 4, "X"); A.box((-.02, -.07, .05), (.02, .07, .62), metal_, 1, "snwetb", col=False)
-A.M = Matrix(); A.box((-.08, -.08, -.08), (.08, .08, .08), black, 1, "snwetb", col=False)
-# --- The plane ---
-O = fbx(OGA + "/x_an-2_onlymodelandtex/an2.fbx"); tx = pbr("Avion", OGA + "/x_an-2_onlymodelandtex/An2Tex.png", rough=.6); A = Asset("avion"); A.M = turn(-90)
-for o in O:
-    if o.name != "Prop": A.mesh(o.data, o.matrix_world, "near far", tx)
-P = next(o for o in O if o.name == "Prop"); A = Asset("helice"); A.M = turn(-90) @ T((3.5, -.3, -.36)); A.mesh(P.data, P.matrix_world, "near far", tx)
+# --- Helicopters and plane: ready-made models from Sketchfab (CC-BY, see CREDITS), nose towards -y in the files ---
+SK = sys.argv[6]
+def ready(f):
+    s = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{SK}/{f}.glb"); bpy.context.view_layer.update(); return [o for o in bpy.data.objects if o not in s and o.type == "MESH" and not o.name.startswith("Icosphere")]
+def looks(m, name, tint=None, rough=.6, metal=0., size=2048):
+    """A material of the file, repainted in army colours; no words, no stars."""
+    b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None); out = {}
+    for k in ("Base Color", "Normal"):
+        todo = [l.from_node for l in b.inputs[k].links]
+        while todo:
+            n = todo.pop(0)
+            if n.type == "TEX_IMAGE" and n.image: w, h = n.image.size; a = np.empty(w * h * 4, np.float32); n.image.pixels.foreach_get(a); out[k] = a.reshape(h, w, 4)[::-1, :, :3]; break
+            todo += [l.from_node for i in n.inputs for l in i.links]
+    if "Base Color" not in out: return pbr(name, tuple(b.inputs["Base Color"].default_value[:3]), rough=rough, metal=metal)
+    a = out["Base Color"]
+    if tint is not None:
+        im = Image.fromarray((np.clip(a, 0, 1) * 255).astype("u1")); soft = np.asarray(im.convert("L").filter(ImageFilter.MedianFilter(31)).filter(ImageFilter.GaussianBlur(5))).astype(np.float32) / 255; l = a.mean(2); l = np.where(abs(l - soft) > .10, soft + np.clip(l - soft, -.06, .05), l); l = l / max(.05, l.mean()); a = np.clip(l, .25, 1.6)[..., None] * np.array(tint, np.float32)
+    else:
+        red = np.clip((a[..., 0] - np.maximum(a[..., 1], a[..., 2]) - .10) * 14, 0, 1)[..., None]; a = a * (1 - red) + np.array([.20, .22, .16]) * red; a = a ** 1.15 * .9
+    Image.fromarray((np.clip(a, 0, 1) * 255).astype("u1")).resize((size, size), Image.LANCZOS).save(f"{GEN}/{name}_col.jpg", quality=93); n = None
+    if "Normal" in out: n = f"{GEN}/{name}_nor.jpg"; Image.fromarray((np.clip(out["Normal"], 0, 1) * 255).astype("u1")).resize((1024, 1024), Image.LANCZOS).save(n, quality=93)
+    return pbr(name, f"{GEN}/{name}_col.jpg", n, rough, None, metal)
+from PIL import ImageFilter
+def put(A, L, M, mats, near, far):
+    n = sum(len(o.data.polygons) for o in L)
+    for layer, want in (("near", near), ("far", far)):
+        for o in L:
+            q = o.data.copy(); e = len(q.polygons); keep = max(24, int(e * want / n)); lo = max(o.dimensions) * .0075
+            if layer == "far" and lo < .8: continue
+            if keep < e: light(q, keep)
+            A.M = M; A.mesh(q, o.matrix_world, layer, mats(o))
+import inspect
+def heli(f, name, s, isrotor, istail, mats, near, far, ground, forward=0.):
+    O = ready(f); rot = [o for o in O if isrotor(o.name)]; tail = [o for o in O if istail(o.name)]; rest = [o for o in O if o not in rot and o not in tail]
+    def middle(L):
+        o = max(L, key=lambda o: len(o.data.vertices)); return np.array([(o.matrix_world @ v.co)[:] for v in o.data.vertices])
+    def hub(L, ax):  # the centre of a turning thing: the middle of its farthest points
+        P = np.vstack([middle([o]) for o in L]); a, b = [i for i in range(3) if i != ax]; c = P.mean(0)
+        for _ in range(60): d = np.hypot(P[:, a] - c[a], P[:, b] - c[b]); m = d > d.max() * .985; c[[a, b]] += (P[m][:, [a, b]].mean(0) - c[[a, b]]) * .5 / (1 + _ * .1)
+        c[ax] = np.median(P[:, ax]); return Vector(c)
+    h, q = hub(rot, 2), hub(tail, 0); base = turn(180) @ Matrix.Scale(s, 4) @ T((-h.x, -h.y - forward / s, -ground))
+    put(ASSET(name), rest, base, mats, near, far); g = lambda v: base @ v; print("HELICO", name, "rotor", g(h)[:], "queue", g(q)[:])
+    put(ASSET("rotor" + ("_" + name if name != "helico" else "")), rot, turn(180) @ Matrix.Scale(s, 4) @ T(-h), mats, 3200, 500); put(ASSET("rotor_queue" + ("_" + name if name != "helico" else "")), tail, turn(180) @ Matrix.Scale(s, 4) @ T(-q), mats, 1500, 250)
+ASSET = Asset
+_m = {}
+def mi8(o):
+    k = o.data.materials[0].name.split(".")[0]
+    if k not in _m: _m[k] = glass if k == "Glass" else looks(o.data.materials[0], "Heli " + k, (.215, .235, .165) if "texture" in k else None, .62, .1)
+    return _m[k]
+heli("ab981d28", "helico", .0075, lambda n: n.startswith("Rotor_Hub"), lambda n: n.startswith("rotor_q"), mi8, 11000, 1500, 0., .4)
+A = ASSETS["helico"]; A.M = Matrix(); A.hull((-1.2, -1.9, .45), (1.2, 4.0, 2.6)); A.hull((-.5, -1.9, 2.5), (.5, 2.2, 3.1)); A.hull((-.3, -8.6, 1.7), (.3, -1.9, 2.7))
+_h = {}
+def hind(o):
+    if not _h: _h[0] = looks(o.data.materials[0], "Heli attaque", None, .6, .1)
+    return _h[0]
+heli("bb65bdfd", "attaque", .0085, lambda n: "rotor" in n.lower() and "tail" not in n.lower() and "rear" not in n.lower(), lambda n: "rotor" in n.lower() and ("tail" in n.lower() or "rear" in n.lower()), hind, 15000, 1800, -37.)
+O = ready("1706174d"); _p = {}
+def cargo(o):
+    k = o.data.materials[0].name
+    if k not in _p: _p[k] = looks(o.data.materials[0], "Avion " + k.replace(".", ""), None, .55, .15)
+    return _p[k]
+props = [o for o in O if "Material.003" in o.data.materials[0].name]; put(Asset("avion"), [o for o in O if o not in props], turn(180) @ Matrix.Scale(.0085, 4), cargo, 11000, 2500)
+A = Asset("helice"); o = props[0]; c = sum((o.matrix_world @ v.co for v in o.data.vertices), Vector()) / len(o.data.vertices); put(A, [o], turn(180) @ Matrix.Scale(.0085, 4) @ T(-c), cargo, 900, 900)
+print("HELICES", [(turn(180) @ Matrix.Scale(.0085, 4) @ (sum((o.matrix_world @ v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)))[:] for o in props])
 # --- Weapons: grip at the origin is measured in the game; the barrel goes to +y ---
 def orm(name, rough, metal, ao=None):
     im = [Image.open(p).convert("L").resize((1024, 1024)) for p in (ao or rough, rough, metal)]
