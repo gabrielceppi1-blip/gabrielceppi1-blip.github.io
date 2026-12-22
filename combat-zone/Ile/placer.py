@@ -172,7 +172,9 @@ for tx, ty in ((262, 6), (74, 20), (-150, 230), (-204, 100), (12, -60), (50, -13
     V.append(["pickup", round(X, 2), round(Y, 2), round(math.degrees(a) - 90, 1)]); taken.append((X, Y, 3.4))
 V += [["helico", x, y, a] for (x, y), a in zip(HP, (180, 20, 250))]
 # Trees: lines drawn by hand, then woods.
-def tree(k, x, y): put(k, x, y, R.uniform(0, 360), h(x, y) - .1, R.uniform(.78, 1.22), R.randrange(5), 1.9)
+def foot(x, y, r): return min(h(x + r * math.cos(a), y + r * math.sin(a)) for a in (0, .785, 1.571, 2.356, 3.142, 3.927, 4.712, 5.498))
+def tree(k, x, y):
+    a, s = R.uniform(0, 360), R.uniform(.78, 1.22); put(k, x, y, a, min(h(x, y), foot(x, y, 1.05 * s)) - .1, s, R.randrange(5), 1.9)      # the lowest root still touches the slope
 def good(x, y, r=2.2): return abs(x) < 440 and abs(y) < 440 and at(land, x, y) > 9 and at(river, x, y) < -4 and at(road, x, y) > 6.4 and at(path, x, y) > 2.2 and at(slope, x, y) < .75 and at(pad, x, y) < .35 and free(x, y, r)
 for p, q in P["arbres"]:
     (x0, y0), (x1, y1) = w(p), w(q); n = max(2, int(math.hypot(x1 - x0, y1 - y0) / 4.2))
@@ -190,13 +192,13 @@ for _ in range(26000):
     if sum(len(I.get(f"buisson_{i}", [])) for i in range(4)) > 1050: break
     if R.random() < .6: t = R.choice(trees); x, y = t[0] + R.gauss(0, 3.4), t[1] + R.gauss(0, 3.4)
     else: x, y = R.uniform(-380, 380), R.uniform(-380, 380)
-    if at(land, x, y) > 7 and at(river, x, y) < -2.6 and at(road, x, y) > 5 and at(path, x, y) > 1.6 and at(pad, x, y) < .6 and free(x, y, -.8): put(f"buisson_{R.randrange(4)}", x, y, R.uniform(0, 360), h(x, y) - .05, R.uniform(.8, 1.4), R.randrange(5))
+    if at(land, x, y) > 7 and at(river, x, y) < -2.6 and at(road, x, y) > 5 and at(path, x, y) > 1.6 and at(pad, x, y) < .6 and free(x, y, -.8): put(f"buisson_{R.randrange(4)}", x, y, R.uniform(0, 360), foot(x, y, .6) - .05, R.uniform(.8, 1.4), R.randrange(5))
 for _ in range(16000):
     if sum(len(I.get(f"rocher_{i}", [])) for i in range(4)) > 380: break
     x, y = R.uniform(-400, 400), R.uniform(-400, 400); l, rv = at(land, x, y), at(river, x, y); edge = -6 < l < 7 or -4 < rv < .5 and l > 3
     if (edge or at(slope, x, y) > .38 and l > 6 or R.random() < .02 and l > 6) and at(road, x, y) > 7 and at(path, x, y) > 2 and at(pad, x, y) < .5:
         k = R.choice((0, 0, 1, 2, 3)); s = R.uniform(.6, 1.15)
-        if free(x, y, 1.2 if k < 2 else 3.0): put(f"rocher_{k}", x, y, R.uniform(0, 360), h(x, y) - .12, s, 0, 1 if k < 2 else 2.6)
+        if free(x, y, 1.2 if k < 2 else 3.0): put(f"rocher_{k}", x, y, R.uniform(0, 360), foot(x, y, (.7 if k < 2 else 1.6) * s) - .06, s, 0, 1 if k < 2 else 2.6)
 for _ in range(400):
     if len(I.get("bois_mort", [])) > 40: break
     x, y = R.uniform(-370, 370), R.uniform(-370, 370)
