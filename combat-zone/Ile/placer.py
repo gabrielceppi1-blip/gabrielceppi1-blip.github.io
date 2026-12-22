@@ -18,6 +18,8 @@ def local(b, x, y): a = math.radians(b[3]); return b[0] + x * math.cos(a) - y * 
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Plan")); from tailles import SIZE, PRETES
 KIND = [b[0] for b in P["batiments"]]
 pts = [(q[0], q[1], q[2], b, i) for i, (r, f) in enumerate(zip(J["roads"], J["bridge"])) for q, b in zip(r, f)]
+for b in P["batiments"]:
+    if b[0] == "immeuble_ocre": b[0] = "immeuble"            # its photo of a front is too blurred
 B = []
 DOORS = {k: [(x, y) for x, y, s in v] for k, v in json.load(open(OUT + "/portes.json")).items()}
 for i, (k, x, y, a) in enumerate(P["batiments"]):
@@ -358,6 +360,8 @@ for q_ in sorted(pts, key=lambda q: math.sin(q[0] * 12.9 + q[1] * 78.2)):       
     a = R.uniform(0, 360); X, Y = q_[0] + 7.5 * math.cos(math.radians(a)), q_[1] + 7.5 * math.sin(math.radians(a))
     if at(road, X, Y) < 6 or at(land, X, Y) < 12 or at(river, X, Y) > -7 or not free(X, Y, 6): continue
     put(("car_brule", "camion", "car_brule")[n % 3], X, Y, R.uniform(0, 360), foot(X, Y, 1.4), 1, 0, 5); n += 1
+for q in I["guet"]: q[2] = round(min(q[2], .02 + min(h(*local((q[0], q[1], 0, q[3]), u * 1.6, v * 1.6)) for u in (-1, 1) for v in (-1, 1))), 3)   # all four feet reach the ground
+I["portique"] = [q for q in I["portique"] if max(g := [h(*local((q[0], q[1], 0, q[3]), u * 2.6, v * 1.1)) for u in (-1, 1) for v in (-1, 1)]) - min(g) < .55]   # a swing wants flat ground
 json.dump(dict(rail=dict(voie=RAIL["rail"], tunnels=RAIL["tunnels"], passages=RAIL["passages"]), helis=HP, shops=SHOPS, duel=DUEL, inst=I, vehicules=V, cibles=C, fils=wires, routes=[[[round(c, 2) for c in p] for p in r] for r in J["roads"]], ponts=J["bridge"], demi=HA, grues=GRUES), open(OUT + "/placements.json", "w"), separators=(",", ":"))
 # Map seen from above.
 S = 1024; m = Image.open(D + "/apercu.jpg").convert("RGB").resize((S, S), Image.LANCZOS); m = Image.eval(m, lambda v: min(255, int(v * 1.25 + 14))); d = ImageDraw.Draw(m); q_ = S / (2 * HA + 1); T = lambda x, y: ((x + HA + .5) * q_, (HA + .5 - y) * q_)

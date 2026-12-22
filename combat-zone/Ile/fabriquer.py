@@ -13,6 +13,14 @@ def pic(src, name, size, q=80, grade=None):
     if s < 1: i = i.resize((round(i.width * s), round(i.height * s)), Image.LANCZOS)
     if grade: i = grade(i)
     i.save(p, quality=q)
+def filled(i):
+    """The black between the leaves takes the colour of the leaves: no dark line around them."""
+    from PIL import ImageFilter
+    a = np.asarray(i.convert("RGB")).astype(np.float32); m = (a.max(2) > 46).astype(np.float32); m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))).astype(np.float32)[..., None] / 255; c = a * m; k = m
+    for r in (2, 4, 9, 24, 70):
+        b = np.asarray(Image.fromarray((c * k).clip(0, 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(r))).astype(np.float32); t = np.asarray(Image.fromarray((k[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(r))).astype(np.float32)[..., None] / 255
+        new = (k < .5) & (t > .04); c = np.where(new, b / np.maximum(t, .04), c); k = np.where(new, 1., k)
+    return Image.fromarray(c.clip(0, 255).astype(np.uint8))
 def green(c, k):
     """Greener ground: the light of the picture, the colour of fresh grass."""
     def f(i): a = np.asarray(i.convert("RGB")).astype(np.float32); l = a.mean(2, keepdims=True) / a.mean(); g = np.array(c, np.float32) * l ** 1.25; o = a * (np.array(c) / a.mean((0, 1))) ; return Image.fromarray(np.clip(g * (1 - k) + o * k, 0, 255).astype(np.uint8))
@@ -31,7 +39,7 @@ for n in ("batiments", "objets", "lieux", "rues0", "rues1", "rues2", "rues3", "t
             if k not in d: continue
             src = d[k]; b = os.path.basename(src).rsplit(".", 1)[0].replace("+", "").replace("-", "_") + ".webp"; big = any(x in b for x in BIG); gun = n == "armes" and "Coffre" not in b and "Trousse" not in b
             if gun: pic(src, b, 1024 if k == "rugosite_metal" else 2048, 90); d[k] = b; continue
-            pic(src, b, (2048 if "feuilles" in b else 1024 if big else 512) if k == "couleur" else (1024 if any(x in b for x in ("m4_", "akm_")) else 512) if k == "relief" else 256 if not big else 512, 90 if b.startswith(("m4", "akm", "ksr")) or "feuilles" in b or "loin" in b else q, wire if "fence_wire_diff" in b else olive if b == "An2Tex.webp" else None); d[k] = b
+            pic(src, b, (2048 if "feuilles" in b else 1024 if big else 512) if k == "couleur" else (1024 if any(x in b for x in ("m4_", "akm_")) else 512) if k == "relief" else 256 if not big else 512, 90 if b.startswith(("m4", "akm", "ksr")) or "feuilles" in b or "loin" in b else q, wire if "fence_wire_diff" in b else olive if b == "An2Tex.webp" else filled if b.startswith("searsia_lucida_diff") else None); d[k] = b
         mats[m] = d
     json.dump(dict(assets=j["assets"], mats=mats), open(f"{C}/{n}.json", "w"), separators=(",", ":")); files[n + ".json"] = f"{C}/{n}.json"; files[n + ".bin"] = f"{O}/{n}.bin"
 for n, t, s in (("sol_herbe", "forrest_ground_01_d", 1024), ("sol_herbe2", "leafy_grass_d", 1024), ("sol_terre", "brown_mud_leaves_01_d", 1024), ("sol_sable", "coast_sand_02_d", 1024), ("sol_roche", "rock_face_03_d", 1024), ("sol_relief", "brown_mud_leaves_01_n", 512)): pic(f"{TEX}/{t}.jpg", n + ".webp", s, 80, dict(sol_herbe=green((82, 98, 46), .4), sol_herbe2=green((74, 92, 40), .35)).get(n))
