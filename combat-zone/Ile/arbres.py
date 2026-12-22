@@ -42,7 +42,7 @@ w.node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1)
 sc.render.engine = "CYCLES"; sc.cycles.samples = 16; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 3; sc.cycles.transparent_max_bounces = 32
 sc.render.film_transparent = True; sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
 cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.type = "ORTHO"; cam.data.clip_end = 200
-dens = [(((sub - c) ** 2).sum(1) < (size / 2) ** 2).sum() for c in C]
+dens = [(((L[::9] - c) ** 2).sum(1) < (size * .33) ** 2).sum() for c in C]
 picks = np.argsort(dens)[::-1][[0, 2, 5, 9]]
 uvs = np.empty(len(me.loops) * 2, np.float32); me.uv_layers[0].data.foreach_get('uv', uvs); uvs = uvs.reshape(-1, 2)
 lt = np.empty(np_, np.int32); me.polygons.foreach_get('loop_total', lt)
@@ -59,19 +59,20 @@ def shot(name, look, at, scale, near, far, rx, ry):
     sc.render.resolution_x, sc.render.resolution_y = rx, ry; sc.render.filepath = f"{OUT}/{NAME}_{name}.png"; bpy.ops.render.render(write_still=True)
 from PIL import Image, ImageFilter
 def pic(name): return Image.open(f"{OUT}/{NAME}_{name}.png").convert("RGBA")
-A = Image.new("RGBA", (1024, 1024))
+A = Image.new("RGBA", (2048, 2048))
 yy, xx = np.mgrid[-1:1:512j, -1:1:512j]
 for i, k in enumerate(picks):
     # Only whole leaves near the middle of the tuft: a natural edge.
-    f = np.nonzero(np.isin(mi, leaf) & (((pc - C[k]) ** 2).sum(1) < (size * .47) ** 2) & (lt == 3))[0]
+    d_ = pc - C[k]; a_ = np.arctan2(d_[:, 1], d_[:, 0]); e_ = d_[:, 2] / size; edge = .36 + .06 * np.sin(a_ * 3 + i) + .05 * np.sin(a_ * 5 + e_ * 11 + i * 2) + .05 * np.cos(e_ * 9 + i)
+    f = np.nonzero(np.isin(mi, leaf) & ((d_ ** 2).sum(1) < (size * edge) ** 2) & (lt == 3))[0]
     lo = (ls[f][:, None] + np.arange(3)).ravel()
     m2 = bpy.data.meshes.new("touffe"); m2.from_pydata(co[lv[lo]].tolist(), [], np.arange(len(lo)).reshape(-1, 3).tolist())
     m2.uv_layers.new(name="u").data.foreach_set("uv", uvs[lo].ravel()); [m2.materials.append(plain(me.materials[j])) for j in leaf]
     m2.polygons.foreach_set("material_index", [leaf.index(j) for j in mi[f]])
     tuft = bpy.data.objects.new("touffe", m2); sc.collection.objects.link(tuft); o.hide_render = True
-    a = i * 1.3; shot("t", (math.sin(a), math.cos(a), -.15), C[k], size * 1.05, size, size, 512, 512); bpy.data.objects.remove(tuft); o.hide_render = False
+    a = i * 1.3; shot("t", (math.sin(a), math.cos(a), -.15), C[k], size * 1.05, size, size, 1024, 1024); bpy.data.objects.remove(tuft); o.hide_render = False
     im = np.asarray(pic("t")).astype(np.float32)
-    A.paste(Image.fromarray(im.astype(np.uint8)), (512 * (i % 2), 512 * (i // 2)))
+    A.paste(Image.fromarray(im.astype(np.uint8)), (1024 * (i % 2), 1024 * (i // 2)))
 def spread_color(im, out, q=82):
     a = np.asarray(im).astype(np.float32); m = a[..., 3:] / 255; c = a[..., :3] * (m > .5)
     k = (m > .5).astype(np.float32)

@@ -33,6 +33,8 @@ def look(m, name, tint=None, size=1024, rough=None):
         if w == "uni": g = np.random.default_rng(3).normal(0, 7, (b_ - a, d - c, 1)); o[a:b_, c:d] = np.clip(np.array([112, 30, 24]) + g, 0, 255).astype(np.uint8)
     al = ALPHA.get(name)
     if name.startswith("Ajour serre"): al = np.where(out["Base Color"].max(2) > 46, 255, 0).astype(np.uint8)
+    if name.startswith("Ajour serre"):                     # old dark green paint, not plastic green
+        l_ = out["Base Color"].astype(np.float32).max(2, keepdims=True); out["Base Color"] = np.clip(l_ * np.array([.30, .40, .33]) + 6, 0, 255).astype(np.uint8)
     def save(k, q): i = Image.fromarray(np.dstack([out[k], al]) if k == "Base Color" and al is not None else out[k]); s = min(1, size / max(i.size)); i.resize((max(1, round(i.width * s)), max(1, round(i.height * s))), Image.LANCZOS).save(q); return q
     save("Base Color", p + "_col.png")
     if "Normal" in out: n = save("Normal", p + "_nor.png")

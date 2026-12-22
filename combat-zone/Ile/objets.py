@@ -208,8 +208,13 @@ for n, l, r, neck, bl in (("556", 45, 4.8, 3.2, 13), ("762", 39, 5.65, 4.3, 17),
     lathe(A, [((y - l / 2) * k, x * k) for y, x in s], laiton); A = Asset("balle_" + n); lathe(A, [((y - bl / 2) * k, x * neck * k) for y, x in ((0, 0), (0, .85), (2, .97), (bl * .45, .97), (bl * .7, .72), (bl * .9, .32), (bl, 0))], cuivre)
 # --- Containers and gabions ---
 O = {o.name: o for o in blend(OGA + "/x_container/container.blend")}; X = OGA + "/x_container/textures/"
+def sans_nom(f):
+    """The big name painted on the sides goes away: the ribs run up and down, so the strip just under it takes its place."""
+    i = np.asarray(Image.open(X + f).convert("RGB")).copy(); k = i.shape[0] / 600
+    for y in (180, 304, 426): a, b, c, d = int(y * k), int((y + 17) * k), int(100 * k), int(270 * k); e = b - a; i[a:b, c:d] = i[a + e:b + e, c:d]
+    q = f"{GEN}/sansnom_{f}"; Image.fromarray(i).save(q); return q
 for n, o, t in (("conteneur_a", "container", "container.png"), ("conteneur_b", "container_painted_1", "container_painted.png"), ("conteneur_c", "container_painted_2", "container_painted_corners.png")):
-    m = pbr("Conteneur " + n[-1], X + t, X + "container_norm.png", .65, {"a": None, "b": None, "c": (.62, .75, .95)}[n[-1]], .3); A = Asset(n); o = O[o]; z = min(v.co.z for v in o.data.vertices)
+    m = pbr("Conteneur " + n[-1], sans_nom(t) if n[-1] != "c" else X + t, X + "container_norm.png", .65, {"a": None, "b": None, "c": (.62, .75, .95)}[n[-1]], .3); A = Asset(n); o = O[o]; z = min(v.co.z for v in o.data.vertices)
     A.M = Matrix.Diagonal((1, 1.21, 1.14, 1)); w = o.matrix_world.copy(); w.translation = (0, 0, 0); A.mesh(o.data, w, "near far", m)
     P = np.concatenate([x[0] for v in A.g.values() for x in v]); lo, hi = P.min(0), P.max(0); A.g = {k: [(p - np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]], np.float32), q, u) for p, q, u in v] for k, v in A.g.items()}; A.M = Matrix(); A.hull((-3.05, -1.22, 0), (3.05, 1.22, 2.6))
 A = Asset("conteneur_ouvert"); cs = mat("Conteneur tole", "container_side", (.85, .72, .55))

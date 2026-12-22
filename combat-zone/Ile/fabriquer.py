@@ -31,7 +31,7 @@ for n in ("batiments", "objets", "lieux", "rues0", "rues1", "rues2", "rues3", "t
             if k not in d: continue
             src = d[k]; b = os.path.basename(src).rsplit(".", 1)[0].replace("+", "").replace("-", "_") + ".webp"; big = any(x in b for x in BIG); gun = n == "armes" and "Coffre" not in b and "Trousse" not in b
             if gun: pic(src, b, 1024 if k == "rugosite_metal" else 2048, 90); d[k] = b; continue
-            pic(src, b, (1024 if big else 512) if k == "couleur" else (1024 if any(x in b for x in ("m4_", "akm_")) else 512) if k == "relief" else 256 if not big else 512, 90 if b.startswith(("m4", "akm", "ksr")) or "feuilles" in b or "loin" in b else q, wire if "fence_wire_diff" in b else olive if b == "An2Tex.webp" else None); d[k] = b
+            pic(src, b, (2048 if "feuilles" in b else 1024 if big else 512) if k == "couleur" else (1024 if any(x in b for x in ("m4_", "akm_")) else 512) if k == "relief" else 256 if not big else 512, 90 if b.startswith(("m4", "akm", "ksr")) or "feuilles" in b or "loin" in b else q, wire if "fence_wire_diff" in b else olive if b == "An2Tex.webp" else None); d[k] = b
         mats[m] = d
     json.dump(dict(assets=j["assets"], mats=mats), open(f"{C}/{n}.json", "w"), separators=(",", ":")); files[n + ".json"] = f"{C}/{n}.json"; files[n + ".bin"] = f"{O}/{n}.bin"
 for n, t, s in (("sol_herbe", "forrest_ground_01_d", 1024), ("sol_herbe2", "leafy_grass_d", 1024), ("sol_terre", "brown_mud_leaves_01_d", 1024), ("sol_sable", "coast_sand_02_d", 1024), ("sol_roche", "rock_face_03_d", 1024), ("sol_relief", "brown_mud_leaves_01_n", 512)): pic(f"{TEX}/{t}.jpg", n + ".webp", s, 80, dict(sol_herbe=green((82, 98, 46), .4), sol_herbe2=green((74, 92, 40), .35)).get(n))
