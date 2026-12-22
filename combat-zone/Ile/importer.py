@@ -40,7 +40,7 @@ def look(m, name, tint=None, size=1024, rough=None):
     SEEN[name] = pbr(name, p + "_col.png", n, rough or .8, tint, 1 if r else 0, r); return SEEN[name]
 def box_of(L):
     c = np.array([(o.matrix_world @ Vector(q))[:] for o in L for q in o.bound_box]); return c.min(0), c.max(0)
-def modele(name, f, scale, rot=0, near=6000, far=700, keep=None, size=1024, col="box", at_=None, A=None, layer="near", ground=None, mats=None, ajour=None, simple=2600):
+def modele(name, f, scale, rot=0, near=6000, far=700, keep=None, size=1024, col="box", at_=None, A=None, layer="near", ground=None, mats=None, ajour=None, simple=2600, tourne=False):
     """A ready-made model, turned, on the ground, its middle at the origin. col: box, mesh or nothing."""
     L = [o for o in (ready(f) if isinstance(f, str) else f) if not keep or keep(o)]; lo, hi = box_of(L); c = (lo + hi) / 2; new = A is None; A = A or Asset(name); k = A.M
     M = (at_ or Matrix()) @ turn(rot) @ Matrix.Scale(scale, 4) @ T((-c[0], -c[1], -(lo[2] if ground is None else ground))); tot = sum(len(o.data.polygons) for o in L)
@@ -50,6 +50,7 @@ def modele(name, f, scale, rot=0, near=6000, far=700, keep=None, size=1024, col=
         if not want: continue
         for o in L:
             q = o.data.copy(); n = len(q.polygons)
+            if tourne: b_ = bmesh.new(); b_.from_mesh(q); bmesh.ops.remove_doubles(b_, verts=b_.verts[:], dist=1e-4); bmesh.ops.recalc_face_normals(b_, faces=b_.faces[:]); q.attributes.remove(q.attributes['custom_normal']) if q.attributes.get('custom_normal') else None; b_.to_mesh(q); b_.free()
             if l == "far" and max(o.dimensions) * scale < .5: continue
             if want < tot: light(q, max(12, int(n * want / tot)), (hi - lo)[2] * scale > 3.2 and col in ("mesh", "simple", "box"))
             W = A.M @ M @ o.matrix_world

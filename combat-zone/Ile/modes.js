@@ -33,7 +33,7 @@ function offer(){if(V.mode!=='rd'||V.phase!=='jeu'||G.busy)return null;const p=A
 function done(t,why){if(V.phase!=='jeu')return;V.phase='fin';V.wait=5;V.plant&&(V.last=V.plant);if(t===0)V.us++;else V.them++;c.say((t===0?'MANCHE GAGNÉE':'MANCHE PERDUE')+' · '+why,4.5);c.tone(t===0?880:220,.2,.6)}
 // ---------- What the bots want ----------
 function aim(a){const r=a.rec;if(V.mode==='rd'){const att=a.team===V.att,s=V.plant??(att?site(V.goSite):site((V.P.indexOf(r)+V.round)&1));if(att&&!V.plant&&V.bomb&&!V.bomb.by&&V.P.find(p=>p.a?.alive&&p.team===V.att)===r)return[V.bomb.x,V.bomb.z,.7];if(!att&&V.plant&&nearest()===a)return[V.plant.x,V.plant.z,.7];if(att&&V.bomb?.by===a&&!V.plant){const q=spot(s,2.5);return[...q,.8]}return[...spot(s,V.plant?8:att?9:12),1]}
- const L=(team()?(a.team===0?foes():[AI.player,...mates()]):[AI.player,...AI.actors]).filter(b=>b!==a&&b.alive);if(L.length&&Math.random()<.68){let b=null,d=1e9;for(let i=0;i<3;i++){const e=pick(L),k=Math.hypot(e.x-a.x,e.z-a.z);if(k<d){d=k;b=e}}return[...spot(b,7),1]}const p=pick(cells)??a;return[p.x,p.z,1]}
+ const L=(team()?(a.team===0?foes():[AI.player,...mates()]):[AI.player,...AI.actors]).filter(b=>b!==a&&b.alive);if(L.length&&Math.random()<.82){let b=null,d=1e9;for(let i=0;i<3;i++){const e=pick(L),k=Math.hypot(e.x-a.x,e.z-a.z);if(k<d){d=k;b=e}}return[...spot(b,7),1]}const p=pick(cells)??a;return[p.x,p.z,1]}
 const spot=(s,r)=>{for(let i=0;i<14;i++){const g=R(0,6.28),d=Math.sqrt(Math.random())*r,x=s.x+Math.cos(g)*d,z=s.z+Math.sin(g)*d;if(AI.free(AI.ix(x,z))&&AI.linked(AI.ix(x,z)))return[x,z]}return[s.x,s.z]},nearest=()=>{let b=null,d=1e9;for(const p of V.P){const a=p.a;if(!a?.alive||p.team===V.att)continue;const e=Math.hypot(a.x-V.plant.x,a.z-V.plant.z);if(e<d){d=e;b=a}}return b};
 function think(a,dt){if(V.phase==='pret'){a.wx=a.wz=0;a.path=null;return}if(a.free>0){a.free-=dt;a.wx=a.wz=0;return}
  if(V.mode==='rd'&&V.phase==='jeu'){if(V.bomb?.by===a&&atSite(a)!==undefined&&!a.path){a.wx=a.wz=0;a.low=true;V.work+=dt;if(V.work>4)lay(a,a);return}if(V.plant&&a.team!==V.att&&Math.hypot(a.x-V.plant.x,a.z-V.plant.z)<1.9&&!(AI.player.alive&&V.att===1&&G.busy?.k==='bombe')){a.wx=a.wz=0;a.low=true;V.work+=dt;if(V.work>6)cut(a);return}if(V.bomb&&!V.bomb.by&&a.team===V.att&&Math.hypot(a.x-V.bomb.x,a.z-V.bomb.z)<1.8)V.bomb.by=a}
@@ -41,7 +41,7 @@ function think(a,dt){if(V.phase==='pret'){a.wx=a.wz=0;a.path=null;return}if(a.fr
  if(AI.follow(a,a.pace??4.2,dt)){a.wx=a.wz=0;a.look+=Math.sin(a.t*1.7+a.id)*dt*1.1}else a.look=Math.atan2(-a.wx,-a.wz)}
 // ---------- Deaths ----------
 const rec=a=>a?.player?V.P[0]:a?.rec;
-function score(by,dead){const k=rec(by),d=rec(dead);if(d)d.d++;if(!k||k===d)return;if(!team()||k.team!==d?.team){k.k++;if(V.mode==='mme')k.team===0?V.us++:V.them++}}
+function score(by,dead){if(V.phase!=='jeu'&&V.phase!=='fin')return;const k=rec(by),d=rec(dead);if(d)d.d++;if(!k||k===d)return;if(!team()||k.team!==d?.team){k.k++;if(V.mode==='mme')k.team===0?V.us++:V.them++}}
 const SERIE={3:['DRONE',()=>c.CH().launch(AI.player)],5:['LARGAGE',()=>{const q=c.clearing(AI.player.x,AI.player.z,4,16);if(q&&K().edge(q[0],q[1])<-3)c.CH().parcel(...q,true);else c.CH().launch(AI.player)}],8:['MISSILE GUIDÉ · touche 5',()=>{G.missiles++}]};
 function fell(a,by,head){score(by,a);c.feed(by?.player?'Toi':by?.name??'',a.name,head,by?rec(by)?.team===0:0,a.team===0);if(V.bomb?.by===a)V.bomb={x:a.x,y:a.y,z:a.z,by:null};if(a.arm&&G.items.length<16){const y=W.under(a.x,a.y+.6,a.z,3);c.drop({k:'arme',a:a.arm.i,lv:0,n:a.arm.size},a.x+.3,y,a.z)}
  if(by?.player){G.kills++;V.streak++;V.best=Math.max(V.best,V.streak);c.event('kills');if(head)c.event('tetes');c.tone(1240,.12,.25);const s=SERIE[V.streak];if(s){s[1]();c.say(`SÉRIE DE ${V.streak} · ${s[0]}`,3)}else c.say((head?'TÊTE · ':'ÉLIMINÉ · ')+a.name,1.5)}
@@ -54,7 +54,7 @@ function tick(dt){const p=AI.player;V.safe=Math.max(0,(V.safe??0)-dt);
  if(!G.dead&&c.mode!=='missile'){const f=K().edge,x=body.start.x,z=body.start.z,d=f(x,z)+.55;if(d>0){const gx=f(x+.2,z)-f(x-.2,z),gz=f(x,z+.2)-f(x,z-.2),l=Math.hypot(gx,gz)||1;body.translate(box.set(-gx/l*d,0,-gz/l*d))}}
  if(G.busy?.k==='bombe'&&(Math.hypot(p.x-G.busy.x,p.z-G.busy.z)>.7||!p.alive))G.busy=null;
  if(V.phase==='pret'){V.wait-=dt;if(!G.dead){const b=body.start;V.at??=[b.x,b.z];if(Math.hypot(b.x-V.at[0],b.z-V.at[1])>2.5)body.translate(box.set(V.at[0]-b.x,0,V.at[1]-b.z).multiplyScalar(.2))}if(V.wait<=0){V.phase='jeu';V.at=null;c.tone(1046,.2,.5)}else if((V.wait+dt|0)!==(V.wait|0)&&V.wait<3)c.tone(660,.12,.1);return}
- if(V.phase==='bilan'){V.wait-=dt;if(V.wait<=0)close();return}
+ if(V.phase==='bilan'){for(const a of AI.actors){a.target=null;a.free=1}V.wait-=dt;if(V.wait<=0)close();return}
  if(G.dead&&V.mode==='rd'&&V.look>0&&(V.look-=dt)<=0)c.watch();
  if(G.dead&&V.mode!=='rd'){G.dead-=dt;if(G.dead<=0){me(false)}}
  if(V.mode==='rd'){if(V.phase==='fin'){if(V.last){V.last=null}V.wait-=dt;if(V.wait<=0){V.plant=null;if(V.us>=V.goal||V.them>=V.goal)end(V.us>V.them);else{c.wake();turn()}}return}

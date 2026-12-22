@@ -20,7 +20,7 @@ scene = bpy.context.scene
 kits, manifest = {}, {}
 
 
-def light(mesh, target, walls=False):
+def sewn(mesh, target, walls):
     """walls: the largest faces stay exactly as they are (a building).
     Fewer triangles. The pieces are sewn together first, otherwise walls tear open; flat parts go before shapes."""
     n = sum(len(p.vertices) - 2 for p in mesh.polygons)
@@ -41,7 +41,8 @@ def light(mesh, target, walls=False):
     kept = None
     if walls and n > target:
         big = sorted(b.faces, key=lambda f: -f.calc_area())[:int(target * .5)]
-        rest = [f for f in b.faces if f not in set(big)]
+        chosen = set(big)
+        rest = [f for f in b.faces if f not in chosen]
         kept = b.copy()
         kept.faces.ensure_lookup_table()
         ids = {f.index for f in rest}
@@ -71,6 +72,81 @@ def light(mesh, target, walls=False):
         f.smooth = True
     for e in b.edges:
         e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(3.2) < .75
+    b.to_mesh(mesh)
+    b.free()
+
+
+def plain(mesh, target, walls=False):
+    """Fewer triangles, the pieces as they come."""
+    n = sum(len(p.vertices) - 2 for p in mesh.polygons)
+    o = bpy.data.objects.new("t", mesh)
+    scene.collection.objects.link(o)
+    m = o.modifiers.new("d", "DECIMATE")
+    m.ratio = target / n
+    new = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(o)
+    b = bmesh.new()
+    b.from_mesh(new)
+    b.to_mesh(mesh)
+    b.free()
+
+
+def surface(mesh):
+    """Points spread on a mesh, and a tree to measure distances to it."""
+    from mathutils.bvhtree import BVHTree
+    mesh.calc_loop_triangles()
+    V = np.empty(len(mesh.vertices) * 3, np.float32)
+    mesh.vertices.foreach_get("co", V)
+    V = V.reshape(-1, 3)
+    F = np.empty(len(mesh.loop_triangles) * 3, np.int32)
+    mesh.loop_triangles.foreach_get("vertices", F)
+    F = F.reshape(-1, 3)
+    a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+    area = np.linalg.norm(np.cross(b - a, c - a), axis=1)
+    g = np.random.default_rng(5)
+    k = g.choice(len(F), 700, p=area / area.sum())
+    u, v = g.random(700), g.random(700)
+    q = u + v > 1
+    u[q], v[q] = 1 - u[q], 1 - v[q]
+    P = a[k] + (b - a)[k] * u[:, None] + (c - a)[k] * v[:, None]
+    return P, BVHTree.FromPolygons(V.tolist(), F.tolist()), area.sum()
+
+
+def light(mesh, target, walls=False):
+    """Fewer triangles: tries several ways, keeps the one nearest to the original, and asks for more detail when it strays."""
+    n = sum(len(p.vertices) - 2 for p in mesh.polygons)
+    if n <= target:
+        return
+    try:
+        P, tree, full = surface(mesh)
+    except (ValueError, ZeroDivisionError):
+        return plain(mesh, target)
+    size = max(np.ptp(P, 0))
+    best = None
+    for more in (1, 1.7, 2.9):
+        goal = target * more
+        if goal >= n:
+            return
+        for way, w in ((plain, False), (sewn, False), (sewn, True)):
+            m = mesh.copy()
+            way(m, goal, w)
+            if len(m.polygons) < 2:
+                continue
+            try:
+                Q, t, area = surface(m)
+            except (ValueError, ZeroDivisionError):
+                continue
+            d = np.array([(t.find_nearest(p)[3] or 0) for p in P])
+            e = np.array([(tree.find_nearest(p)[3] or 0) for p in Q])
+            err = (np.sort(d)[-35:].mean() + np.sort(e)[-35:].mean() + d.mean() + e.mean()) / size + .15 * abs(area / full - 1)
+            if best is None or err < best[0] * (.97 if w else .9):
+                best = (err, m)
+        if best and best[0] < .085:
+            break
+    if best is None:
+        return plain(mesh, target)
+    b = bmesh.new()
+    b.from_mesh(best[1])
     b.to_mesh(mesh)
     b.free()
 

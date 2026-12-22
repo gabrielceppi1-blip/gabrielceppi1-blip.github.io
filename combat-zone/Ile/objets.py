@@ -224,7 +224,7 @@ for n, xs in (("gabion", (0,)), ("gabions", (-1.3, 0, 1.3))):
     for x in xs: A.M = T((x, 0, 0)) @ Matrix.Scale(k, 4) @ T((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2])); A.mesh(o.data, o.matrix_world, "near far", m)
     A.M = Matrix(); A.hull((min(xs) - .65, -.65, 0), (max(xs) + .65, .65, 1.25))
 # --- Props of the kits ---
-for n in ("barrel_03", "wooden_crate_02", "old_military_crate", "wooden_military_crate", "rock_07", "rock_moss_set_01", "shrub_03", "grass_medium_02", "metal_jerrycan_green", "lateral_sea_marker", "portable_generator", "flood_lights", "dead_tree_trunk", "modular_wooden_pier", "metal_office_desk"): load(n)
+for n in ("barrel_03", "wooden_crate_02", "old_military_crate", "wooden_military_crate", "rock_07", "rock_moss_set_01", "shrub_02", "searsia_lucida", "grass_medium_02", "metal_jerrycan_green", "lateral_sea_marker", "portable_generator", "flood_lights", "dead_tree_trunk", "modular_wooden_pier", "metal_office_desk"): load(n)
 def prop(name, kit, near, far, pieces=None, s=1., a=0., col=True, own=False):
     A = Asset(name); ps = pieces or list(kits[kit]); A.M = turn(a) @ Matrix.Scale(s, 4)
     for p in ps: A.piece(kit, p, None, max(30, near // len(ps)), max(12, far * 3 // len(ps)) if far else 0, "near", own or len(ps) > 1)
@@ -260,10 +260,39 @@ A.whole; A.piece("modular_chainlink_fence", "modular_chainlink_fence_double", T(
 for i, (kit, p, s) in enumerate((("rock_07", None, 5.), ("rock_moss_set_01", 2, 1.1), ("rock_moss_set_01", 0, 1.8), ("rock_moss_set_01", 4, 2.2))):
     q = sorted(kits[kit])[p or 0]; A = Asset(f"rocher_{i}"); A.M = Matrix.Scale(s, 4); A.piece(kit, q, None, 650, 60); P = np.concatenate([x[0] for v in A.g.values() for x in v]); lo, hi = P.min(0), P.max(0); d = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2] + .12 * (hi[2] - lo[2])], np.float32)
     A.g = {k: [(x - d, y, u) for x, y, u in v] for k, v in A.g.items()}; A.M = Matrix(); lo, hi = lo - d, hi - d; A.hull([lo[0] * .75, lo[1] * .75, lo[2]], [hi[0] * .75, hi[1] * .75, hi[2] * .85]); print("ROCHER", i, (hi - lo).round(2))
-for i, (kit, p, s) in enumerate((("shrub_02", "shrub_02_a", 1), ("shrub_02", "shrub_02_d", 1), ("shrub_03", sorted(kits["shrub_03"])[0], 3.4), ("shrub_03", sorted(kits["shrub_03"])[2], 3.8))):
-    A = Asset(f"buisson_{i}"); A.M = Matrix.Scale(s, 4); A.piece(kit, p, None, 700, 0); P = np.concatenate([x[0] for v in A.g.values() for x in v]); print("BUISSON", i, np.ptp(P, 0).round(2))
-for i, p in enumerate(sorted(kits["grass_medium_02"])[:3]):
-    A = Asset(f"herbe_{i}"); A.piece("grass_medium_02", p, None, 260, 0); P = np.concatenate([x[0] for v in A.g.values() for x in v]); print("HERBE", i, np.ptp(P, 0).round(2))
+def thin(me, target, seed=3):
+    """A plant with fewer leaves: some are taken away whole, the others grow. Stems are simplified on their own."""
+    tris = lambda m: sum(len(p.vertices) - 2 for p in m.polygons)
+    def parts(m):
+        b = bmesh.new(); b.from_mesh(m); bmesh.ops.remove_doubles(b, verts=b.verts[:], dist=1e-6); b.verts.index_update(); seen, L = set(), []
+        for v in b.verts:
+            if v.index in seen: continue
+            q, I = [v], []; seen.add(v.index)
+            while q:
+                u = q.pop(); I.append(u)
+                for e in u.link_edges:
+                    w = e.other_vert(u)
+                    if w.index not in seen: seen.add(w.index); q.append(w)
+            L.append((I, sum(len(f.verts) - 2 for f in {f for u in I for f in u.link_faces})))
+        return b, L
+    g = random.Random(seed); b, L = parts(me); med = sorted(x[1] for x in L)[len(L) // 2]; H = []
+    for stem in (True, False):
+        if not stem: b, L = parts(me)
+        bmesh.ops.delete(b, geom=[u for I, n in L if (n > med * 6) != stem for u in I], context="VERTS"); m = me.copy(); b.to_mesh(m); b.free(); H.append(m)
+    stem, leaf = H; budget = target * .35
+    if len(stem.polygons) and tris(stem) > budget: plain(stem, budget)
+    b, L = parts(leaf); n = len(L); each = max(4, min(tris(leaf) / max(1, n), 9)); b.free()
+    if tris(leaf) > n * each: plain(leaf, n * each)
+    b, L = parts(leaf); tot = sum(x[1] for x in L); f = min(1, target * .65 / max(1, tot)); k = min(2.6, f ** -.5); kill = []
+    for I, _ in L:
+        if g.random() > f: kill += I; continue
+        c = sum((u.co for u in I), Vector()) / len(I)
+        for u in I: u.co = c + (u.co - c) * k
+    bmesh.ops.delete(b, geom=kill, context="VERTS"); b.from_mesh(stem); out = me.copy(); b.to_mesh(out); b.free(); print("FEUILLES", n, "garde", round(f, 2), "x", round(k, 2), tris(out)); return out
+for i, (kit, p, s, n) in enumerate((("searsia_lucida", "searsia_lucida_c", 1.05, 3400), ("shrub_02", "shrub_02_a", 1., 3000), ("searsia_lucida", "searsia_lucida_g", 1.9, 1500), ("searsia_lucida", "searsia_lucida_f", 1.7, 2000))):
+    p = next(x for x in sorted(kits[kit]) if x.startswith(p)); me, w = kits[kit][p]; me = thin(me, n); kits[kit]["_maigre"] = (me, Matrix()); A = Asset(f"buisson_{i}"); A.M = Matrix.Scale(s, 4); [A.piece(kit, "_maigre", T((.09 * math.cos(q * 2.1) * bool(q), .09 * math.sin(q * 2.1) * bool(q), 0)) @ turn(q * 118) @ Matrix.Scale(1 - q * .13, 4), n * 2, 0) for q in range(3 if i > 1 else 1)]; del kits[kit]["_maigre"]; P = np.concatenate([x[0] for v in A.g.values() for x in v]); print("BUISSON", i, np.ptp(P, 0).round(2), len(P) // 3)
+for i, p in enumerate(sorted(kits["grass_medium_02"])[2:5]):
+    A = Asset(f"herbe_{i}"); A.piece("grass_medium_02", p, None, 1300, 0); P = np.concatenate([x[0] for v in A.g.values() for x in v]); print("HERBE", i, np.ptp(P, 0).round(2))
 A = Asset("ponton"); A.piece("modular_wooden_pier", "modular_wooden_pier_section_02", None, 1500, 90); P = np.concatenate([x[0] for v in A.g.values() for x in v]); print("PONTON", P.min(0).round(2), P.max(0).round(2))
 # --- Trees ---
 for name, f in (("arbre_a", "tree_small_02"), ("arbre_b", "island_tree_02"), ("sapin", "fir_tree_01")):

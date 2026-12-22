@@ -15,6 +15,7 @@ Ressources gratuites. Celles de la partie « À citer » doivent toujours être 
 
 ### Décor, véhicules, train et armes (Sketchfab, CC Attribution, modifiés)
 
+- « Drone » par alexandre.ltrgn
 - « Dirty car » par 3D Error 404
 - « A pile of sand » par 3dhdscan
 - « A pile of clay » par 3dhdscan

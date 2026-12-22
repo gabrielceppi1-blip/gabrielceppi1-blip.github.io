@@ -32,10 +32,10 @@ rack_ = [o for o in ready("17cf3c10") if "Sphere" not in o.name]
 def prefabs():
     """Triangles of a two-sided shelf with its goods, one metre long."""
     a = Asset("_g"); lo, hi = box_of(shelf_)
-    for o in shelf_: q = o.data.copy(); light(q, 170 if "base" in o.name else 60); a.mesh(q, T((0, 0, 0)) @ o.matrix_world, "near", look(o.data.materials[0], "Rayon", size=512))
+    for o in shelf_: q = o.data.copy(); light(q, 260 if "base" in o.name else 90); a.mesh(q, T((0, 0, 0)) @ o.matrix_world, "near", look(o.data.materials[0], "Rayon", size=512))
     G = []
     for o in GOODS:
-        lo, hi = box_of([o]); q = o.data.copy(); light(q, 44); G.append((q, T((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2])) @ o.matrix_world, (hi - lo), look(o.data.materials[0], "Produit " + o.data.materials[0].name[:16].replace("Mat_", ""), size=512)))
+        lo, hi = box_of([o]); q = o.data.copy(); light(q, 72); G.append((q, T((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2])) @ o.matrix_world, (hi - lo), look(o.data.materials[0], "Produit " + o.data.materials[0].name[:16].replace("Mat_", ""), size=512)))
     g = random.Random(12)
     for side in (-1, 1):
         for z in (.19, .42, .66, .90, 1.14):
@@ -56,7 +56,7 @@ def gondole(A, x, y, n, a=90):
 def of(L, name, scale, near, rot=0, mats=None, size=512):
     a = Asset("_t"); modele(name, L, scale, rot, near, 0, None, size, None, None, a, "near", mats=mats); r = a.g; del ASSETS["_t"]; return {m: tuple(np.concatenate([x[i] for x in v]) for i in range(3)) for (l, m), v in r.items()}
 CADDIE, CAISSE = of(CART, "Caddie", 1.1, 1500), of(TILL, "Caisse", .25, 1300)
-RACK = of(rack_, "Rayonnage", .0062, 5200, 90)
+RACK = of(rack_, "Rayonnage", .0062, 12000, 90)
 froid = label("vitrine froide", (512, 512), (26, 34, 44), lambda d: [(d.rectangle([x * 64 + 6 + (y % 2) * 3, y * 100 + 26, x * 64 + 50, y * 100 + 88], fill=[(170, 40, 34), (40, 96, 160), (220, 170, 50), (60, 130, 70), (225, 225, 220), (200, 100, 40)][(x * 5 + y * 3) % 6]), d.rectangle([0, y * 100 + 90, 511, y * 100 + 98], fill=(150, 156, 160))) for y in range(5) for x in range(8)], .3)
 def frigo(A, x0, x1, y, s=-1):
     A.box((x0, y - .4, 0), (x1, y + .4, 2.15), blancs, 1, "snwet"); n = round((x1 - x0) / 1.1); w = (x1 - x0) / n
@@ -227,7 +227,7 @@ A.box((-3, -31.4, dk), (3, -29.6, dk + 1.2), acier, 2); [tube(A, (x - .7, -30.5,
 # ---------- Ready-made models ----------
 A = modele("maison_bois", "7f496b30", .92, 0, 24000, 2600, None, 2048, "mesh"); A = modele("cabanon", "64f09376", .56, 0, 2700, 700, None, 2048, "mesh"); modele("epicerie", "0ed14367", .62, 0, 12700, 1800, lambda o: "Ground" not in o.data.materials[0].name, 2048, "mesh", ground=0.)
 modele("guet", "042f327a", .0105, 0, 6100, 1400, None, 2048, "mesh"); modele("chateau_eau", [o for o in ready("2a3963db") if (lambda b: b[1][0] < -18)(box_of([o]))], .5, 0, 9000, 1600, None, 1024, "box"); modele("antenne", "e0bd9e8f", .02, 0, 12000, 2200, None, 1024, "box")
-modele("manufacture", "0dafa7aa", .0088, 90, 40000, 9000, None, 2048, "box"); modele("halle", "4bb58f75", 1.3, 0, 36000, 9000, lambda o: "Object007" not in o.name and "Plane014" not in o.name, 2048, "box"); modele("minoterie", "08a4f422", .62, 0, 1080, 1080, lambda o: o.name.startswith("Object_2"), 2048, "box")
+modele("manufacture", "0dafa7aa", .0088, 90, 40000, 9000, None, 2048, "box", tourne=True); modele("halle", "4bb58f75", 1.3, 0, 36000, 9000, lambda o: "Object007" not in o.name and "Plane014" not in o.name, 2048, "box"); modele("minoterie", "08a4f422", .62, 0, 1080, 1080, lambda o: o.name.startswith("Object_2"), 2048, "box")
 modele("car_brule", "fdf39ca8", .8, 90, 14000, 1800, None, 1024, "box"); modele("camion", "f953c51a", 1.05, 0, 8400, 1300, None, 2048, "box"); modele("bulldozer", "2137d93b", .0105, 0, 12000, 1500, None, 1024, "box"); modele("echafaudage", "56c63eb1", .0072, 0, 9000, 1800, None, 1024, "mesh")
 modele("benne", [o for o in ready("b9ec48be") if "Dumpster_01" in o.data.materials[0].name], 1.05, 0, 2600, 400, None, 1024, "box"); modele("tente", [o for o in ready("016f79c8") if o.name.startswith("Object_2")], .34, 0, 5000, 900, None, 1024, "box"); modele("chariot", "060f3f8b", .0125, 0, 6000, 900, None, 1024, "box")
 KIT = ready("d7b800df")
