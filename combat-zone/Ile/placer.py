@@ -186,7 +186,25 @@ for b in R.sample([b for b in B if b[4] != "hangar"], 16):
         a = R.uniform(0, 6.283); d = max(SIZE.get(b[4], (6, 6))) / 2 + R.uniform(3, 9); x, y = b[0] + d * math.cos(a), b[1] + d * math.sin(a)
         if at(land, x, y) > 6 and at(river, x, y) < -3 and free(x, y, .6): C.append([round(x, 2), round(y, 2), round(h(x, y), 2), round(R.uniform(0, 360))]); break
 C += [[HX - 5, HY + 9, 2.62, 200], [96, -165, 3.0, 40]]
-json.dump(dict(inst=I, vehicules=V, cibles=C, fils=wires, routes=[[[round(c, 2) for c in p] for p in r] for r in J["roads"]], ponts=J["bridge"], grues=[[*A_, round(h(*A_), 3), round(back, 2), 30], [*B_, round(h(*B_), 3), round(back + 180, 2), 21]]), open(OUT + "/placements.json", "w"), separators=(",", ":"))
+# Field shops: flat and free, one for each part of the island, the counter towards the road.
+SHOPS = []
+for X, Y in ((52, -8), (-96, 62), (-70, -96), (20, 118)):
+    best = None
+    for x in range(X - 34, X + 35, 2):
+        for y in range(Y - 34, Y + 35, 2):
+            if at(land, x, y) < 9 or at(river, x, y) > -5 or not 6 < at(road, x, y) < 16 or not free(x, y, 3.6) or any(math.hypot(x - b[0], y - b[1]) < max(SIZE[b[4]]) / 2 + 4.5 for b in B): continue
+            z = [h(x + a, y + b) for a in (-3, 0, 3) for b in (-3, 0, 3)]; s = (max(z) - min(z)) * 9 + .05 * math.hypot(x - X, y - Y)
+            if best is None or s < best[0]: best = (s, x, y, max(z) - .06)
+    s, x, y, z = best; p = min((p for r in J["roads"] for p in r), key=lambda p: math.hypot(p[0] - x, p[1] - y)); a = round(math.degrees(math.atan2(p[1] - y, p[0] - x)) + 90)
+    put("shop", x, y, a, z, 1, 0, 4); SHOPS.append([x, y, round(z, 2), a]); print("SHOP", x, y, "pente", round(s, 2))
+    for u, v, k in ((3.4, .6, "caisse_armee"), (-3.5, 1., "groupe"), (3.3, -1., "fut")): q = local([x, y, 0, a], u, v); put(k, *q, a, None)
+# A second ship, far out at sea: the duel is fought on its deck.
+DX, DY, DA = -196, 150, 24; put("cargo", DX, DY, DA, 0); DUEL = [DX, DY, 3.4, DA]
+for y, ns in ((-14.2, (1, 0, 2)), (-7.6, (0, 1, 0)), (-.6, (2, 0, 1)), (7.2, (0, 1, 1))):
+    for n, x in zip(ns, (-2.5, .2, 2.9)):
+        q = local([DX, DY, 0, DA], x, y)
+        for k in range(n): put(BOX[(k + len(DUEL) + int(y) + int(x)) % 4], *q, DA + 90, 3.4 + 2.6 * k, 1, (int(y) + k) % 5)
+json.dump(dict(shops=SHOPS, duel=DUEL, inst=I, vehicules=V, cibles=C, fils=wires, routes=[[[round(c, 2) for c in p] for p in r] for r in J["roads"]], ponts=J["bridge"], grues=[[*A_, round(h(*A_), 3), round(back, 2), 30], [*B_, round(h(*B_), 3), round(back + 180, 2), 21]]), open(OUT + "/placements.json", "w"), separators=(",", ":"))
 # Map seen from above.
 S = 1024; m = Image.open(D + "/apercu.jpg").convert("RGB").resize((S, S), Image.LANCZOS); m = Image.eval(m, lambda v: min(255, int(v * 1.25 + 14))); d = ImageDraw.Draw(m); T = lambda x, y: ((x + 256.5) * S / 513, (256.5 - y) * S / 513)
 def poly(b, W, L, c, o=(30, 30, 30)): d.polygon([T(*local(b, u * W / 2, v * L / 2)) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=c, outline=o)
@@ -194,7 +212,7 @@ for k in ("sapin", "arbre_a", "arbre_b"):
     for x, y, z, a, s, t in I[k]: X, Y = T(x, y); r = 4.2 * s; d.ellipse([X - r, Y - r, X + r, Y + r], fill=(52, 74, 40) if k == "sapin" else (68, 92, 46))
 for r in J["roads"]: d.line([T(p[0], p[1]) for p in r], fill=(74, 74, 76), width=13, joint="curve")
 for r in J["roads"]: d.line([T(p[0], p[1]) for p in r], fill=(150, 150, 146), width=1)
-poly([QX, QY, 0, 0], 23.7, 54, (150, 148, 142)); poly([106.9, -160.65, 0, 0], 11, 56, (110, 60, 50))
+poly(DUEL, 11, 56, (110, 60, 50)); poly([QX, QY, 0, 0], 23.7, 54, (150, 148, 142)); poly([106.9, -160.65, 0, 0], 11, 56, (110, 60, 50))
 for k in BOX[:3]:
     for x, y, z, a, s, t in I[k]: poly([x, y, 0, a], 6, 2.4, dict(conteneur_a=(150, 80, 60), conteneur_b=(70, 100, 130), conteneur_c=(90, 120, 90))[k])
 for b in B: poly(b, *SIZE[b[4]], (196, 186, 170) if b[4] != "hangar" else (170, 176, 178))

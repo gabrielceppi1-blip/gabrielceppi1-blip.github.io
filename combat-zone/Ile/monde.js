@@ -6,7 +6,7 @@ export const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const F=window.FICHIERS;
 export const bytes=n=>{const s=atob(F[n]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
 export const picture=(b,type='image/webp')=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(new Blob([b],{type}));i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>no(Error('image'));i.src=u});
-const json=n=>JSON.parse(new TextDecoder().decode(bytes(n)));
+export const json=n=>JSON.parse(new TextDecoder().decode(bytes(n)));
 const TINTS=[[1,1,1],[1,.93,.84],[.88,.95,1],[1,.86,.80],[.90,.97,.86]];
 export const SUN=v3(-.696,.616,.37).normalize(),FOG=new T.Color(.50,.565,.64);
 

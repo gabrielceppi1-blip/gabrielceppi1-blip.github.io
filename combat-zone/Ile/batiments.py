@@ -325,4 +325,69 @@ A.poly([(-1.15, -1.95, -1.6), (1.15, -1.95, -1.6), (1.15, .05, 0), (-1.15, .05, 
 A = Asset("pile"); A.box((-.55, -2.9, -11), (.55, 2.9, -.9), beton, 3, "snwe"); A.box((-.8, -3.5, -1.3), (.8, 3.5, -.45), beton, 3, "snwetb")
 # --- Wall of a garden, ruin of a wall ---
 A = Asset("muret"); A.box((-1.5, -.12, -.8), (1.5, .12, 1.25), SKINS[1], 3, "snwe"); A.box((-1.52, -.17, 1.25), (1.52, .17, 1.35), beton, 2, "snwetb")
+# --- Field shop and things to pick up ---
+from PIL import ImageDraw, ImageFont
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+def label(name, size, back, draw, rough=.7, metal=0.):
+    """A small painted picture, with a little dirt."""
+    im = Image.new("RGB", size, back); draw(ImageDraw.Draw(im)); a = np.asarray(im).astype(np.float32); g = np.random.default_rng(5)
+    n = np.asarray(Image.fromarray((g.random((size[1] // 6, size[0] // 6)) * 255).astype(np.uint8)).resize(size, Image.BICUBIC)).astype(np.float32) / 255; a = a * (.80 + .28 * n)[..., None]
+    p = f"{OUT}/Textures/{name}.jpg"; Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(p, quality=93); return pbr("Etiquette " + name, p, rough=rough, metal=metal)
+def text(d, xy, t, s, c): d.text(xy, t, font=ImageFont.truetype(FONT, s), fill=c, anchor="mm")
+def camo(d):
+    r = random.Random(8); d.rectangle([0, 0, 512, 512], fill=(74, 80, 54))
+    for c in ((52, 58, 38), (98, 92, 64), (40, 40, 30)):
+        for _ in range(26):
+            x, y, w = r.uniform(0, 512), r.uniform(0, 512), r.uniform(18, 46)
+            for _ in range(7): x += r.uniform(-30, 30); y += r.uniform(-14, 14); d.ellipse([x - w, y - w * .5, x + w, y + w * .5], fill=c)
+bache = label("bache", (512, 512), (74, 80, 54), camo, .95)
+A = Asset("shop"); sign = label("panneau", (512, 128), (38, 44, 30), lambda d: (d.rectangle([5, 5, 506, 122], outline=(214, 208, 186), width=5), text(d, (256, 66), "RAVITAILLEMENT", 50, (222, 216, 194))))
+def roof(u, v): return (-2.7 + 5.4 * u, -2.2 + 4.4 * v, 2.72 - .34 * math.sin(math.pi * u) * math.sin(math.pi * v) + .38 * math.cos(math.pi * (v - .5)) - .10 * abs(math.sin(math.pi * 3 * u)))
+for i in range(12):
+    for j in range(8):
+        q = [roof((i + a) / 12, (j + b) / 8) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]; w = [(p[0] / 3, p[1] / 3) for p in q]
+        for k in ((0, 1, 2), (0, 2, 3)): A.poly([q[c] for c in k], bache, 3, uv=[w[c] for c in k], two=True, col=False)
+q = [(-2.7, 2.2, .1), (2.7, 2.2, .1), (2.7, 2.2, 2.7), (-2.7, 2.2, 2.7)]; A.poly(q, bache, 3, two=True)
+for x in (-2.65, 0, 2.65):
+    for y in (-2.15, 2.15):
+        if x or y > 0: A.bar((x, y, 0), (x, y, 2.75), .035, acier); A.hull((x - .05, y - .05, 0), (x + .05, y + .05, 2.7))
+        if x: A.bar((x, y, 2.7), (x * 1.42, y * 1.45, 0), .008, noir, "near")
+A.box((-1.9, -1.35, .92), (1.9, -.65, .98), bois, 1.5); A.box((-1.85, -1.28, .05), (1.85, -1.22, .92), bois2, 1.2)
+for x in (-1.82, 0, 1.82): A.box((x - .04, -1.2, 0), (x + .04, -.7, .92), bois2, 1.2)
+A.hull((-1.9, -1.35, 0), (1.9, -.65, .98)); A.poly([(-1.2, -1.29, .32), (1.2, -1.29, .32), (1.2, -1.29, .84), (-1.2, -1.29, .84)], sign, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+A.poly([(-1.3, -2.24, 2.45), (1.3, -2.24, 2.45), (1.3, -2.24, 3.05), (-1.3, -2.24, 3.05)], sign, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], two=True); A.bar((-1.2, -2.2, 0 + 2.4), (1.2, -2.2, 2.4), .02, acier)
+for z in (.5, 1.15, 1.8): A.box((-2.3, 1.45, z), (2.3, 2.05, z + .04), bois2, 1.3)
+for x in (-2.3, -.02, 2.26): A.box((x, 1.5, 0), (x + .04, 2.0, 2.1), acier, 1)
+A.hull((-2.3, 1.45, 0), (2.3, 2.05, 2.1)); rs = random.Random(3)
+# Laptop on the counter.
+A.box((-.2, -1.15, .98), (.2, -.87, 1.0), noir, 1); A.poly([(.2, -1.17, 1.0), (-.2, -1.17, 1.0), (-.2, -1.25, 1.27), (.2, -1.25, 1.27)], noir, 1, two=True)
+def can(A, m, x, y, z, s=1., a=0.):
+    k = A.M; A.M = k @ T((x, y, z)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Scale(s, 4)
+    A.box((-.15, -.075, 0), (.15, .075, .16), vert, .8, "ewtb", col=False)
+    for y0, n in ((-.075, 1), (.075, -1)): A.poly([(-.15 * n, y0, 0), (.15 * n, y0, 0), (.15 * n, y0, .16), (-.15 * n, y0, .16)], m, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], col=False)
+    A.box((-.156, -.081, .16), (.156, .081, .19), vert, .8, col=False); A.bar((-.07, 0, .215), (.07, 0, .215), .008, acier); A.bar((-.07, 0, .19), (-.07, 0, .215), .008, acier); A.bar((.07, 0, .19), (.07, 0, .215), .008, acier); A.box((.15, -.03, .05), (.165, .03, .17), acier, .5, col=False); A.M = k
+CAN = {c: label("mun" + c, (256, 136), (62, 70, 44), lambda d, t=t, u=u: (text(d, (128, 50), t, 44, (226, 190, 70)), text(d, (128, 100), u, 22, (214, 208, 186)))) for c, t, u in (("556", "5.56", "CARTOUCHES"), ("762", "7.62", "CARTOUCHES"), ("9", "9 MM", "CARTOUCHES"))}
+for z in (.54, 1.19, 1.84):
+    x = -2.1
+    while x < 2.1:
+        if rs.random() < .78: can(A, CAN[rs.choice(list(CAN))], x, 1.7, z, 1.15, rs.uniform(-.12, .12))
+        x += rs.uniform(.38, .55)
+can(A, CAN["762"], 1.3, -1.0, .98, 1.15, .3); can(A, CAN["556"], -1.35, -.95, .98, 1.15, -.2)
+for c in CAN: can(Asset("munitions_" + c), CAN[c], 0, 0, 0, 1.15)
+pl = label("plaque", (256, 320), (44, 47, 44), lambda d: (d.rectangle([14, 14, 241, 305], outline=(70, 74, 68), width=6), text(d, (128, 130), "PLAQUE", 40, (206, 200, 178)), text(d, (128, 185), "NIVEAU III", 24, (226, 190, 70))), .55)
+A = Asset("plaque")
+for k, z in enumerate((0, .035)):
+    A.M = T((.03 * k, .02 * k, z)) @ Matrix.Rotation(.16 * k, 4, "Z"); o = [(-.17, -.20), (.17, -.20), (.17, .12), (.10, .20), (-.10, .20), (-.17, .12)]
+    A.poly([(x, y, .03) for x, y in o], pl, uv=[(x / .34 + .5, y / .40 + .5) for x, y in o], col=False)
+    for i in range(6): a, b = o[i], o[(i + 1) % 6]; A.poly([(*a, 0), (*b, 0), (*b, .03), (*a, .03)], noir, 1, col=False)
+A = Asset("soin"); cx = label("croix", (256, 192), (58, 72, 44), lambda d: (d.rectangle([108, 36, 148, 156], fill=(228, 226, 214)), d.rectangle([68, 76, 188, 116], fill=(228, 226, 214))), .95)
+A.box((-.16, -.12, .0), (.16, .12, .11), bache, 1, "ewsn", col=False); A.poly([(-.16, -.12, .11), (.16, -.12, .11), (.16, .12, .11), (-.16, .12, .11)], cx, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], col=False)
+for y in (-.123, .121): A.box((-.12, y, .03), (.12, y + .002, .08), noir, 1, col=False)
+A.bar((-.05, .13, .06), (-.05, .17, .06), .008, noir); A.bar((-.05, .17, .06), (.05, .17, .06), .008, noir); A.bar((.05, .17, .06), (.05, .13, .06), .008, noir)
+bl = label("billet", (256, 112), (142, 156, 120), lambda d: (d.rectangle([8, 8, 247, 103], outline=(66, 84, 58), width=4), d.ellipse([96, 24, 160, 88], outline=(66, 84, 58), width=4), text(d, (128, 57), "100", 28, (52, 70, 46)), text(d, (40, 30), "100", 18, (52, 70, 46)), text(d, (214, 84), "100", 18, (52, 70, 46))), .95)
+side = label("tranche", (64, 32), (170, 176, 150), lambda d: [d.line([0, y, 64, y], fill=(120, 128, 104)) for y in range(0, 32, 3)], .95)
+A = Asset("argent")
+for x, y, z, a in ((-.07, 0, 0, .1), (.08, .015, 0, -.2), (0, 0, .045, .35)):
+    A.M = T((x, y, z)) @ Matrix.Rotation(a, 4, "Z"); A.box((-.115, -.05, 0), (.115, .05, .045), side, .1, "snwe", col=False); A.poly([(-.115, -.05, .045), (.115, -.05, .045), (.115, .05, .045), (-.115, .05, .045)], bl, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], col=False); A.box((-.02, -.0505, .0), (.02, .0505, .0455), cx, 4, "snt", col=False)
+A.M = Matrix()
 write("batiments", 1024); json.dump(DOORS, open(OUT + "/portes.json", "w"))
