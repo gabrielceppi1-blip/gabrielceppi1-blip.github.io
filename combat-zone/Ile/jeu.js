@@ -20,7 +20,7 @@ import {menus} from './menu.js';
 import {CARTES} from './cartes.js';
 import {MODES} from './modes.js';
 import {network} from './reseau.js';
-import {world,bytes,picture,v3,SUN,FOG} from './monde.js';
+import {world,bytes,PRUDENT,picture,v3,SUN,FOG} from './monde.js';
 const $=i=>document.getElementById(i),F=window.FICHIERS,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const step=async(t,p)=>{$('texte').textContent=t;$('barre').style.width=p+'%';await new Promise(r=>setTimeout(r,12))};
 const phone=!!window.CZ_TEL;
@@ -260,8 +260,8 @@ async function travelTo(id){if((W.here?.id??null)===(id??null))return;const e=$(
 const shots2={},shotOf=id=>{const n='carte_'+id+'.webp';return F[n]?shots2[id]??=URL.createObjectURL(new Blob([bytes(n)],{type:'image/webp'})):''};
 const V=await showcase({gl,W,scene,phone});
 /** A setting has just changed. */
-function applied(o,k){if(loops.vol){loops.vol.gain.value=o.son;loops.sfx.gain.value=o.effets;loops.amb.gain.value=o.ambiance}const all=k==='tout';for(const[a,b]of[['net','nettete'],['con','contraste'],['sat','couleurs'],['gra','grain']])finish.uniforms[a].value=o[b];if(all||/^(echelle|lisse|loin|herbe)$/.test(k))setQuality(quality);
-  if(all||k==='ombres'){const s=Math.min(phone?4096:[2048,4096,8192][o.ombres],gl.capabilities.maxTextureSize);if(sun.shadow.mapSize.x!==s){sun.shadow.mapSize.set(s,s);sun.shadow.map?.dispose();sun.shadow.map=null;stale=true}}}
+function applied(o,k){if(loops.vol){loops.vol.gain.value=o.son;loops.sfx.gain.value=o.effets;loops.amb.gain.value=o.ambiance}const all=k==='tout';if(k==='textures')try{localStorage.cz_prudent=0}catch{}for(const[a,b]of[['net','nettete'],['con','contraste'],['sat','couleurs'],['gra','grain']])finish.uniforms[a].value=o[b];if(all||/^(echelle|lisse|loin|herbe)$/.test(k))setQuality(quality);
+  if(all||k==='ombres'){const s=Math.min(phone?4096:[2048,4096,8192][Math.min(o.ombres,2-PRUDENT)],gl.capabilities.maxTextureSize);if(sun.shadow.mapSize.x!==s){sun.shadow.mapSize.set(s,s);sun.shadow.map?.dispose();sun.shadow.map=null;stale=true}}}
 // ---------- Two computers ----------
 const NET=network({$,cars,ARMS:BOTS,PP,TR,AI,growl:(...a)=>growl(...a),tracer:tracing,sound:at,wreck,char,mend,get BR(){return BR},version:VERSION,name:()=>C.a.nom||'Ton ami',gesture:()=>{sound();if(!phone)grabMouse();else playing=true},stay:()=>{if(!BR.G.on){quit();if(document.pointerLockElement)document.exitPointerLock()}},ding:()=>{sound();tone(880,.14,.15);setTimeout(()=>tone(1320,.14,.3),120)},pic:n=>MENU.url(n),
  self:()=>{const p=ride?ride.p:mode==='avion'?plane.p:body.start,v=AI.player;return{x:p.x,y:ride||mode==='avion'?p.y:p.y-R,z:p.z,yaw,pitch,mode,gun:arm.none?-1:ARMS.indexOf(arm),vx:mode==='sol'?speed.x:v.vx,vz:mode==='sol'?speed.z:v.vz,ride:ride?ride.id:-1,low:tall<1.4,reload:reload>0,aim:aim>.5}},ride:()=>ride,
@@ -362,7 +362,7 @@ const finish=new ShaderPass({uniforms:{tDiffuse:{value:null},px:{value:new T.Vec
 function setQuality(q){quality=q;const w=innerWidth,h=innerHeight,p=phone?Math.min(devicePixelRatio,2.6)*[.42,.56,.72][q]:Math.min(devicePixelRatio,1.5)*[.65,.85,1][q]*opt.echelle;gl.setPixelRatio(p);gl.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   W.detail=phone?[{near:30,big:42,inner:20,tree:22,prop:22,cull:.55},{near:36,big:50,inner:24,tree:28,prop:26,cull:.65},{near:44,big:60,inner:28,tree:34,prop:30,cull:.75}][q]:[{near:42,big:60,inner:28,tree:34,prop:30,cull:.7},{near:60,big:80,inner:34,tree:48,prop:42,cull:.9},{near:85,big:115,inner:42,tree:64,prop:56,cull:1.1}][q];{const d={...W.detail};const f=Number.isFinite(opt.loin)&&opt.loin>0?opt.loin:1;for(const k in d)d[k]*=f;W.detail=d}
   {const[n,l]=(phone?[[900,26],[1500,30],[2400,36]]:[[3500,44],[9000,60],[17000,76]])[q];W.grass(Math.round(n*opt.herbe),l)}finish.uniforms.px.value.set(1/(w*p),1/(h*p));Object.entries({net:'nettete',con:'contraste',sat:'couleurs',gra:'grain'}).forEach(([k,o])=>finish.uniforms[k].value=opt[o]);
-  composer?.dispose();composer=null;if(!phone){const t=new T.WebGLRenderTarget(w*p,h*p,{type:T.HalfFloatType,samples:Math.min(opt.lisse,gl.capabilities.maxSamples)});composer=new EffectComposer(gl,t);composer.setPixelRatio(p);composer.setSize(w,h);composer.addPass(new RenderPass(scene,camera));composer.addPass(new OutputPass);composer.addPass(finish)}$('qualite').textContent=['Rapide','Normale','Belle'][q]}
+  composer?.dispose();composer=null;if(!phone){const t=new T.WebGLRenderTarget(w*p,h*p,{type:T.HalfFloatType,samples:Math.min(opt.lisse,[8,2,0][PRUDENT],gl.capabilities.maxSamples)});composer=new EffectComposer(gl,t);composer.setPixelRatio(p);composer.setSize(w,h);composer.addPass(new RenderPass(scene,camera));composer.addPass(new OutputPass);composer.addPass(finish)}$('qualite').textContent=['Rapide','Normale','Belle'][q]}
 addEventListener('resize',()=>setQuality(quality));
 // The graphics card can let go (driver update, laptop asleep). Everything is saved as it happens: say it and start again.
 $('vue').addEventListener('webglcontextlost',e=>{e.preventDefault();cz.free=true;if(on())document.exitPointerLock();$('charge').style.display='flex';$('charge').style.zIndex=99;let n=9;try{n=+sessionStorage.relance||0;sessionStorage.relance=n+1}catch{}if(n<2){$('texte').textContent='Ta carte graphique a redémarré. On relance le jeu, ta progression est gardée…';setTimeout(()=>location.reload(),2500)}else $('texte').textContent='Ta carte graphique a encore lâché. Ferme les autres programmes, puis rouvre le jeu.'});

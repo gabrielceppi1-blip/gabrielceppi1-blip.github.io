@@ -5,8 +5,8 @@ from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 SRC, OUT = sys.argv[1:3]; HERE = os.path.dirname(os.path.abspath(__file__))
 h = open(SRC).read(); page = open(HERE + "/page.html").read(); a, b = page.split("/*FICHIERS*/"); mid, tail = b.split("/*JEU*/")
-data, e = json.JSONDecoder().raw_decode(h, len(a)); js = h[e + len(mid):len(h) - len(tail)].replace("<\\/script", "</script")
-F = {n: base64.b64decode(t) for n, t in data.items()}
+js = h[h.index("FICHIERS[e.dataset.f]=e;" + mid) + len("FICHIERS[e.dataset.f]=e;" + mid):len(h) - len(tail)].replace("<\\/script", "</script")
+F = {n: base64.b64decode(t) for n, t in re.findall(r'<script type="b" data-f="([^"]*)">([^<]*)</script>', h)}
 # The relief stays on the weapons only.
 drop, keep = set(), {"gants_n.webp", "gants_r.webp", "sol_relief.webp"}
 for n in F:
@@ -32,5 +32,5 @@ if __name__ == "__main__":
     order = sorted(files.items(), key=lambda t: -len(t[1]))      # numbers as names: no accent or space to trip on
     for i, (n, d) in enumerate(order): open(f"{OUT}/f/{i}", "wb").write(d)
     json.dump([[n, len(d)] for n, d in order], open(OUT + "/f/liste.json", "w"), separators=(",", ":")); open(OUT + "/jeu.js", "w").write(js)
-    open(OUT + "/index.html", "w").write(a.replace("window.FICHIERS=", LOAD) + mid.replace(";</script><script>", "</script>") + tail.replace("</script>", "", 1))
+    open(OUT + "/index.html", "w").write(a.replace("window.FICHIERS={};", LOAD) + mid.replace("</script><script>", "</script>") + tail.replace("</script>", "", 1))
     print(len(files), "fichiers", round(sum(map(len, files.values())) / 1e6, 1), "Mo,", len(drop), "laissés")

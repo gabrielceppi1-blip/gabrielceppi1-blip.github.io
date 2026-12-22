@@ -8,7 +8,11 @@ export const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const F=window.FICHIERS;
 /** The light copy (phones, web link): pictures already small, no relief except on the weapons. */
 export const LEGER=!!window.CZ_LEGER;
-export const bytes=n=>{if(typeof F[n]!=='string'){const b=F[n];if(b.length>3e5&&/\.bin$/.test(n)&&!/^(perso|anim)/.test(n))delete F[n];return b}const s=atob(F[n]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
+/** Lighter after a crash of the page (see page.html). */
+export const PRUDENT=window.CZ_PRUDENT|0;
+/** Read for good: the memory goes back. */
+const forget=n=>{F[n]?.remove?.();delete F[n]};
+export const bytes=n=>{if(!F[n])throw Error('fichier '+n);if(F[n].nodeType){const s=atob(F[n].textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);if(b.length>3e5&&/\.bin$/.test(n)&&!/^(perso|anim)/.test(n))forget(n);return b}if(typeof F[n]!=='string'){const b=F[n];if(b.length>3e5&&/\.bin$/.test(n)&&!/^(perso|anim)/.test(n))delete F[n];return b}const s=atob(F[n]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
 export const picture=(b,type='image/webp')=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(new Blob([b],{type}));i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>no(Error('image'));i.src=u});
 export const json=n=>JSON.parse(new TextDecoder().decode(bytes(n)));
 const BOITES=[[.95,.42,.30],[.36,.52,.72],[1,.98,.94],[.98,.66,.26],[.42,.62,.44],[.62,.30,.24],[.30,.36,.42]];
@@ -16,7 +20,7 @@ const TINTS=[[1,1,1],[1,.93,.84],[.88,.95,1],[1,.86,.80],[.90,.97,.86]];
 export const SUN=v3(-.696,.616,.37).normalize(),FOG=new T.Color(.50,.565,.64);
 
 export async function world(gl,scene,phone,step,opt={}){
-const temps={value:0},sizes=LEGER?1:phone?.5:[.3,.55,1][opt.textures??2];
+const temps={value:0},sizes=Math.min(LEGER?1:phone?.5:[.3,.55,1][opt.textures??2],LEGER?[1,.6,.4][PRUDENT]:[1,.55,.3][PRUDENT]);
 // ---------- Heights ----------
 const Hq=new Uint16Array(bytes('hauteur.bin').buffer),N=897;let H=new Float32Array(N*N);for(let i=0;i<H.length;i++)H[i]=Hq[i]/65535*54-9;
 /** Height of the ground at x, z (south is +z). */
@@ -25,9 +29,11 @@ const half=new Uint16Array(N*N);for(let i=0;i<half.length;i++)half[i]=T.DataUtil
 const hauteur=new T.DataTexture(half,N,N,T.RedFormat,T.HalfFloatType);hauteur.minFilter=hauteur.magFilter=T.LinearFilter;hauteur.needsUpdate=true;
 // ---------- Pictures ----------
 const cache={},press=squeezer(gl);
-const tex=(n,color,o={})=>cache[n+(color?1:0)]??=(async()=>{const wrap=t=>{t.wrapS=t.wrapT=o.clamp?T.ClampToEdgeWrapping:T.RepeatWrapping;t.anisotropy=phone?2:8;if(color)t.colorSpace=T.SRGBColorSpace;return t};if(press&&(!o.full||press.etc&&color)){const b=bytes(n),t=await press.make(b,{scale:sizes<1&&b.length>9e3?sizes:1,kind:o.relief?'n':color?'c':'d',cover:/_feuilles/.test(n)?97:/_loin/.test(n)?89:0});if(t)return wrap(t)}
-  let im=await picture(bytes(n));if(sizes<1&&!o.full&&im.width>512){const c=document.createElement('canvas');c.width=im.width*sizes;c.height=im.height*sizes;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im=c}
-  const t=new T.Texture(im);t.flipY=false;t.needsUpdate=true;return wrap(t)})();
+// Only a few pictures open at the same time: opened all together they took gigabytes.
+let freeHands=press?.hands??3;const waiting=[],myTurn=()=>freeHands>0?(freeHands--,Promise.resolve()):new Promise(r=>waiting.push(r)),yieldTurn=()=>{const r=waiting.shift();if(r)r();else freeHands++};
+const tex=(n,color,o={})=>cache[n+(color?1:0)]??=(async()=>{await myTurn();try{const b=bytes(n);if(!/^(carte|menu)/.test(n))forget(n);const wrap=t=>{t.wrapS=t.wrapT=o.clamp?T.ClampToEdgeWrapping:T.RepeatWrapping;t.anisotropy=phone?2:8;if(color)t.colorSpace=T.SRGBColorSpace;gl.initTexture(t);return t};if(press&&(!o.full||press.etc&&color)){const t=await press.make(b,{scale:sizes<1&&b.length>9e3?sizes:1,kind:o.relief?'n':color?'c':'d',cover:/_feuilles/.test(n)?97:/_loin/.test(n)?89:0});if(t)return wrap(t)}
+  let im=await picture(b);if(sizes<1&&!o.full&&im.width>512){const c=document.createElement('canvas');c.width=im.width*sizes;c.height=im.height*sizes;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im=c}
+  const t=new T.Texture(im);t.flipY=false;t.needsUpdate=true;return wrap(t)}finally{yieldTurn()}})();
 const [sol,ombre,herbe,herbe2,terre,sable,roche,terreN]=await Promise.all([tex('sol.webp',0,{clamp:1,full:1}),tex('ombre.webp',0,{clamp:1,full:1}),tex('sol_herbe.webp',1),tex('sol_herbe2.webp',1),tex('sol_terre.webp',1),tex('sol_sable.webp',1),tex('sol_roche.webp',1),tex('sol_relief.webp',0,{full:1})]);
 /** Shared by the grounds: a small map puts its own pictures in place of those of the island. */
 const uSol={value:sol},uOmbre={value:ombre},uHaut={value:hauteur};
