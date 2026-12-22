@@ -180,6 +180,33 @@ namespace CombatZone
             return !p.Alive && !p.Returned && !FinalLit;
         }
 
+        /// <summary>Teams of bots land far from each other and from the first team, whose choice is kept.</summary>
+        public static void SpreadDrops(Vector3[] drops, SignalMap map, int seed)
+        {
+            System.Random random = new System.Random(seed);
+            for (int team = 1; team < drops.Length; team++)
+            {
+                int first = random.Next(SignalMap.Districts.Length);
+                float best = -1f;
+                for (int i = 0; i < SignalMap.Districts.Length && best < 350f; i++)
+                {
+                    int d = (first + i) % SignalMap.Districts.Length;
+                    Vector3 point = map.Node(map.Nearest(SignalMap.Districts[d].Center));
+                    float nearest = float.MaxValue;
+                    for (int other = 0; other < team; other++)
+                    {
+                        nearest = Mathf.Min(nearest, (point - drops[other]).magnitude);
+                    }
+
+                    if (nearest > best)
+                    {
+                        best = nearest;
+                        drops[team] = point;
+                    }
+                }
+            }
+        }
+
         public int AliveIn(int team)
         {
             int count = 0;

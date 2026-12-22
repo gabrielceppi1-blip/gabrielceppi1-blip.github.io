@@ -86,6 +86,22 @@ namespace CombatZone.Tests
         }
 
         [Test]
+        public void TeamsLandFarFromEachOther()
+        {
+            SignalMap map = new SignalMap(1);
+            for (int seed = 0; seed < 200; seed++)
+            {
+                Vector3 mine = map.Node(seed * 4 % map.Count);
+                Vector3[] drops = { mine, mine, mine };
+                SignalMatch.SpreadDrops(drops, map, seed);
+                Assert.AreEqual(0f, (drops[0] - mine).magnitude, "The player's choice is kept");
+                Assert.Greater((drops[0] - drops[1]).magnitude, 300f);
+                Assert.Greater((drops[0] - drops[2]).magnitude, 300f);
+                Assert.Greater((drops[1] - drops[2]).magnitude, 300f);
+            }
+        }
+
+        [Test]
         public void AntennaBringsATeamMateBackOnlyOnce()
         {
             SignalMatch match = NewMatch(0, 0, 1);

@@ -33,6 +33,7 @@ namespace CombatZone
         private readonly Vector3[] ring = new Vector3[RingPoints];
         private WeaponStats[] weaponTiers;
         private float dropLeft;
+        private int seed;
         private float podsUntil;
         private float restartLeft = RestartTime;
 
@@ -59,7 +60,7 @@ namespace CombatZone
         private void Awake()
         {
             EnsureMap();
-            int seed = System.Environment.TickCount;
+            seed = System.Environment.TickCount;
             int[] teams = new int[Actors.Length];
             int teamCount = 0;
             for (int i = 0; i < Actors.Length; i++)
@@ -177,6 +178,7 @@ namespace CombatZone
         private void Launch()
         {
             Choosing = false;
+            SignalMatch.SpreadDrops(Drops, Map, seed);
             Player.SetMenuOpen(false);
             podsUntil = Time.time + 12f;
             int[] seat = new int[Drops.Length];

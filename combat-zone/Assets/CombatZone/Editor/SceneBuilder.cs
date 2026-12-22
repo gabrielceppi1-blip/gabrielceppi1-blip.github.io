@@ -181,7 +181,7 @@ namespace CombatZone.EditorTools
             for (int i = 0; i < director.Beams.Length; i++)
             {
                 Vector3 foot = map.Node(map.Nearest(SignalMap.Districts[i].Center));
-                LineRenderer beam = Line("Antenne " + SignalMap.Districts[i].Name, parent, neon, 0.8f);
+                LineRenderer beam = Line("Antenne " + SignalMap.Districts[i].Name, parent, neon, 0.3f);
                 beam.SetPosition(0, foot);
                 beam.SetPosition(1, foot + Vector3.up * 120f);
                 director.Beams[i] = beam;
