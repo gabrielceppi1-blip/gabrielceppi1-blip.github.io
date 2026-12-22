@@ -29,7 +29,7 @@ function brain(a,dt,near){a.cry-=dt;if(a.cry<0){a.cry=R(4,11);if(near)c.growl(a,
     // Somebody out of reach, right above: they climb the wall.
     if(!wx&&!wz&&d<9&&t.y>a.y+1.6){a.up=(a.up??0)+dt;if(a.up>3){a.y+=dt*2.6;a.sol=undefined;a.vy=0;a.x+=dx/Math.max(1,d)*dt*.5;a.z+=dz/Math.max(1,d)*dt*.5;PP.play(a,'z_court',1.2);if(a.y>t.y+.1){a.x+=dx*.8;a.z+=dz*.8;a.up=0}return}}else a.up=0;
     if(!wx&&!wz&&d>2){wx=dx/d;wz=dz/d}}
-  const k=Math.min(1,dt*7);a.vx+=(wx*v-a.vx)*k;a.vz+=(wz*v-a.vz)*k;a.x+=a.vx*dt;a.z+=a.vz*dt;a.v=Math.hypot(a.vx,a.vz);if(a.v>.3)a.look=Math.atan2(-a.vx,-a.vz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*6);AI.place(a,dt,near);
+  a.wx=wx*v;a.wz=wz*v;AI.slipping(a);wx=a.wx/v;wz=a.wz/v;const k=Math.min(1,dt*7);a.vx+=(wx*v-a.vx)*k;a.vz+=(wz*v-a.vz)*k;a.x+=a.vx*dt;a.z+=a.vz*dt;a.v=Math.hypot(a.vx,a.vz);if(a.v>.3)a.look=Math.atan2(-a.vx,-a.vz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*6);AI.place(a,dt,near);AI.unstick(a,dt,near);
   const clip=v>3.8?'z_sprint':v>1.7?'z_court':a.limp?'z_boite':'z_marche';PP.play(a,clip,clamp(Math.max(a.v,.5)/(RUN[clip]*s),.6,1.7));
   // Lost somewhere: comes back from another side, never in sight.
   // Walks up and down behind a wall without ever coming closer: the wave must not wait for it.

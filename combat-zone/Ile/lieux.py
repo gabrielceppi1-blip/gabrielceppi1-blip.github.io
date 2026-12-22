@@ -230,7 +230,30 @@ A = modele("maison_bois", "7f496b30", .92, 0, 24000, 2600, None, 2048, "mesh"); 
 modele("guet", "042f327a", .0105, 0, 6100, 1400, None, 2048, "mesh"); modele("chateau_eau", [o for o in ready("2a3963db") if (lambda b: b[1][0] < -18)(box_of([o]))], .5, 0, 9000, 1600, None, 1024, "box"); modele("antenne", "e0bd9e8f", .02, 0, 12000, 2200, None, 1024, "box")
 modele("manufacture", "0dafa7aa", .0088, 90, 40000, 9000, None, 2048, "box", tourne=True); modele("halle", "4bb58f75", 1.3, 0, 36000, 9000, lambda o: "Object007" not in o.name and "Plane014" not in o.name, 2048, "box"); modele("minoterie", "08a4f422", .62, 0, 1080, 1080, lambda o: o.name.startswith("Object_2"), 2048, "box")
 modele("car_brule", "fdf39ca8", .8, 90, 14000, 1800, None, 1024, "box"); modele("camion", "f953c51a", 1.05, 0, 8400, 1300, None, 2048, "box"); modele("bulldozer", "2137d93b", .0105, 0, 12000, 1500, None, 1024, "box"); modele("echafaudage", "56c63eb1", .0072, 0, 9000, 1800, None, 1024, "mesh")
-modele("benne", [o for o in ready("b9ec48be") if "Dumpster_01" in o.data.materials[0].name], 1.05, 0, 2600, 400, None, 1024, "box"); modele("tente", [o for o in ready("016f79c8") if o.name.startswith("Object_2")], .34, 0, 5000, 900, None, 1024, "box"); modele("chariot", "060f3f8b", .0125, 0, 6000, 900, None, 1024, "box")
+def tente():
+    """The army tent, its two ends open: one walks through it. The model comes closed and hollow, so its cloth gets an inner side."""
+    def put_(A, kit, x, y, a, s, z, near=700): A.whole(kit, T((x, y, z)) @ turn(a) @ Matrix.Scale(s, 4), near, 0, "meuble", True)
+    K = .42 / .34; A = modele("tente", [o for o in ready("016f79c8") if o.name.startswith("Object_2")], .42, 0, 5000, 900, None, 1024, None); w, d, h = A.size; X, Z = .56 * K, 1.6 * K; prof = []
+    for (l, m), L in list(A.g.items()):
+        out = []
+        for P, N, U in L:
+            c = P.reshape(-1, 3, 3).mean(1); k = np.repeat(~((abs(c[:, 0]) < X) & (c[:, 2] < Z) & (abs(c[:, 1]) > 3.6 * K)), 3); P, N, U = P[k], N[k], U[k]; out.append((P, N, U))
+            q = (P - N * .035).reshape(-1, 3, 3)[:, ::-1].reshape(-1, 3); out.append((q.astype(np.float32), (-N).reshape(-1, 3, 3)[:, ::-1].reshape(-1, 3), U.reshape(-1, 3, 2)[:, ::-1].reshape(-1, 2)))
+            if l == "near": prof.append(P[abs(P[:, 1]) < 3.4 * K])
+        A.g[(l, m)] = out
+    p = np.concatenate(prof); E = 4.08 * K; side = []                 # what stops a body: the arch of the cloth, and the two ends around their door
+    for a in np.linspace(0, math.pi, 13): u = np.array((math.cos(a), math.sin(a))); side.append(tuple(u * float(np.percentile((p[:, (0, 2)] @ u), 99))))
+    for a, b in zip(side, side[1:]): A.col += [[Vector((a[0], -E, a[1])), Vector((b[0], -E, b[1])), Vector((b[0], E, b[1]))], [Vector((a[0], -E, a[1])), Vector((b[0], E, b[1])), Vector((a[0], E, a[1]))]]
+    for y in (-E, E):
+        for a, b in zip(side, side[1:]):
+            q = [(a[0], a[1]), (b[0], b[1]), (max(-X, min(X, b[0])), min(Z, b[1])), (max(-X, min(X, a[0])), min(Z, a[1]))]
+            A.col += [[Vector((q[i][0], y, q[i][1])) for i in t] for t in ((0, 1, 2), (0, 2, 3))]
+    A.box((-w / 2 + .25, -E, -1.2), (w / 2 - .25, E, .10), dalle, 3, "snwet")
+    A.box((-X - .05, -E - .9, -1.2), (X + .05, -E, .06), dalle, 3, "snwet"); A.box((-X - .05, E, -1.2), (X + .05, E + .9, .06), dalle, 3, "snwet")
+    for x, y, r in ((-1.75, -3.3, 0), (-1.75, -.7, 0), (1.75, 2.7, 0)): put_(A, "old_bed_frame", x, y, r, .9, .1)
+    for x, y, r, k in ((1.9, -3.4, 8, 1.5), (1.85, -2.2, -12, 1.4), (-1.9, 3.2, 4, 1.5)): put_(A, "wooden_crate_01", x, y, r, k, .1, 300)
+    A.lamps += [Vector((0, y, 2.9)) for y in (-2.4, 2.4)]; DOORS["tente"] = [(0, -E, "s"), (0, E, "n")]
+modele("benne", [o for o in ready("b9ec48be") if "Dumpster_01" in o.data.materials[0].name], 1.05, 0, 2600, 400, None, 1024, "box"); tente(); modele("chariot", "060f3f8b", .0125, 0, 6000, 900, None, 1024, "box")
 KIT = ready("d7b800df")
 for n, w, near in (("betonniere", "Cement_Mixer", 2400), ("cone", "Orange_Cone", 400), ("barrage", "Roadblocks_2", 700), ("echelle", "Ladder", 560)): modele(n, [o for o in KIT if o.data.materials[0].name.startswith(w)], 1.15 if n == "betonniere" else .8 if n == "cone" else 1., 0, near, 120, None, 512, "box" if n != "cone" else None)
 modele("vieille_station", [o for o in ready("59fd8a6a") if "letters" not in o.name], .2, 90, 4600, 1400, None, 1024, "mesh")

@@ -22,6 +22,7 @@ for b in P["batiments"]:
     if b[0] == "immeuble_ocre": b[0] = "immeuble"            # its photo of a front is too blurred
 B = []
 DOORS = {k: [(x, y) for x, y, s in v] for k, v in json.load(open(OUT + "/portes.json")).items()}
+DOORS["prefa_double"] = DOORS["prefa_double"] + [(-4.3, -1.05), (-3.2, -1.6)]      # and the foot of its stairs
 for i, (k, x, y, a) in enumerate(P["batiments"]):
     W, L = SIZE[k]; r0 = math.hypot(W, L) / 2; g = [local((x, y, 0, a), u * W / 2, v * L / 2) for u in (-1, -.5, 0, .5, 1) for v in (-1, 0, 1)]; hs = sorted(h(*p) for p in g); dp = [h(*local((x, y, 0, a), u, v + (-1.2 if v < 0 else 1.2))) for u, v in DOORS.get(k, [])[:3]]
     z = float(np.median(hs)) if not dp else .5 * float(np.median(hs)) + .5 * float(np.median(dp)); z = max(z, hs[-1] - .45); B.append([x, y, z, a, k]); put(k, x, y, a, z, 1, R.randrange(5)); m = max(1, round(W / L)); [taken.append((*local((x, y, 0, a), (u + .5) * W / m - W / 2, 0), math.hypot(W / m, L) / 2 + .4)) for u in range(m)]
@@ -60,7 +61,7 @@ for i, ((x, y, sx, sy), k) in enumerate(()):
 # The square of the village.
 PX, PY, PR = P["place"]; PZ = h(PX, PY); put("place", PX, PY, 0, PZ + .04)
 def sur(n, x, y, a=0, r=0): put(n, PX + x, PY + y, a, PZ + .04, 1, 0, r)
-sur("fontaine", 0, -11, 0, 4.4); sur("monument", -15.5, -13.5, 20, 3.8); sur("kiosque_musique", 14.5, -27, 180, 4.6)
+sur("fontaine", 0, -11, 0, 4.4); sur("monument", -15.5, -13.5, 20, 3.8); sur("kiosque_musique", 12.2, -30, 180, 4.6)
 for x, y, a, n in ((-12.6, 1.5, 100, "a"), (-11.6, 6.6, 100, "b"), (12.6, 1.5, -100, "c"), (11.6, 6.6, -100, "a"), (-4, -26.5, 0, "b"), (-9, -27.5, 0, "c")): sur("etal_" + n, x, y, a, 2.4)
 for x, y in ((18.6, -8), (21.4, -10.6), (17.4, -11.8), (-19.2, -4.4), (-16.6, -7.2), (20.4, -5.4)): sur("terrasse", x, y, R.uniform(0, 120), 1.7)
 for i in range(8):
@@ -137,6 +138,7 @@ put = put_
 for i, (p, q) in enumerate(P["mur"]): (x0, y0), (x1, y1) = w(p), w(q); wall(("gabions", "muret", "muret")[i % 3], x0, y0, x1, y1, 3.9 if i % 3 == 0 else 3.0)
 # Small things against the walls of the houses, never before a door.
 DOORS = {k: [(x, y) for x, y, s in v] for k, v in json.load(open(OUT + "/portes.json")).items()}
+DOORS["prefa_double"] = DOORS["prefa_double"] + [(-4.3, -1.05), (-3.2, -1.6)]      # and the foot of its stairs
 THINGS = [("bac_gris", .55), ("bac_brun", .6), ("poubelle_zinc", .5), ("poubelle_metal", .6), ("bac_plein", .7), ("sacs_noirs", .9), ("futs_peints", 1.), ("fut", .45), ("caisse", .6), ("caisse_b", .6), ("poubelle", .4), ("sac", .4), ("armoire", .5), ("jerrican", .25), ("pneu", .45), ("carton", .4), ("caisse_armee", .7), ("groupe", .7), ("barriere", .6)]
 for b in B:
     if b[4] not in DOORS or math.hypot(b[0] - P["place"][0], b[1] - P["place"][1]) < P["place"][2] or b[4] in ("usine", "chantier", "eglise", "centre", "controle", "guet", "antenne"): continue

@@ -137,3 +137,4 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] Bruitages refaits : avion, saut, ouverture du parachute, atterrissage (gratuits, faits par le jeu).
 - [ ] **Échap** en pleine partie ouvre le menu, dans TOUS les modes, et ferme aussi tout ce qui est ouvert (shop, carte, sac). Jamais obligé d'appuyer sur E ou M.
 - [ ] Lui envoyer le HTML dès que c'est prêt, puis enchaîner DIRECTEMENT sur une chasse aux bugs approfondie, dans cet ordre : 1. Battle Royale 2. Zombies 3. toutes les autres cartes 4. le code et les menus. Portes, escaliers, collisions, tout, et tout réparer.
+  - Étape 1 (Battle Royale), relevé : 113 bâtiments de l'île visités par un robot. Corrigé : poteau dans la porte de l'entrepôt, porte de la cabane en tôle trop étroite, carton au pied de l'escalier du préfa double, kiosque collé à l'épicerie. Vus et normaux : étagères, pompes, rampes.

@@ -13,7 +13,7 @@ for n in F:
     if not n.endswith(".json") or not F[n].startswith(b'{"assets"'): continue
     for m in json.loads(F[n])["mats"].values():
         for k in ("relief", "rugosite_metal"):
-            if k in m: (keep if n == "armes.json" else drop).add(m[k])
+            if k in m: (keep if n in ("armes.json", "armes2.json") else drop).add(m[k])
         if "couleur" in m: keep.add(m["couleur"])
 drop |= {n for n in F if re.fullmatch(r"p_.*_n\.webp", n)} | {"route_relief.webp"}; drop -= keep
 UI = re.compile(r"menu_|carte|sol\.webp|ombre|lum_")
