@@ -12,6 +12,7 @@ import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {ARMS,arsenal} from './fusils.js';
 import {account} from './compte.js';
 import {showcase} from './vitrine.js';
+import {fires} from './feu.js';
 import {dress} from './camos.js';
 import {CREDITS} from './credits.js';
 import {rules,LEVELS,DAMAGE} from './regles.js';
@@ -26,7 +27,7 @@ const phone=/[?&#]tel/.test(location.href)||matchMedia('(pointer:coarse)').match
 async function start(){
 const C=account();await C.ready;const opt=C.a.options;
 await step('Ciel…',4);
-const gl=new T.WebGLRenderer({canvas:$('vue'),antialias:phone,powerPreference:'high-performance'});
+const gl=new T.WebGLRenderer({canvas:$('vue'),antialias:phone,powerPreference:'high-performance'});gl.debug.checkShaderErrors=location.hash==='#verif';   // asking after each one makes the graphics card wait
 gl.toneMapping=T.AgXToneMapping;gl.toneMappingExposure=1.32;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;gl.shadowMap.autoUpdate=false;gl.info.autoReset=false;
 const scene=new T.Scene,camera=new T.PerspectiveCamera(75,1,.05,1600);camera.rotation.order='YXZ';scene.add(camera);scene.fog=new T.FogExp2(FOG,.00115);
 const sun=new T.DirectionalLight(0xffe0ba,4.7);sun.position.copy(SUN).multiplyScalar(630);scene.add(sun,sun.target);sun.castShadow=true;
@@ -93,11 +94,11 @@ const soft=(a,b)=>{const c=document.createElement('canvas');c.width=c.height=64;
 const holeT=soft([[0,'rgba(8,7,6,1)'],[.3,'rgba(20,18,16,.95)'],[.45,'rgba(120,112,100,.6)'],[1,'rgba(120,112,100,0)']]),puffT=soft([[0,'rgba(255,255,255,.9)'],[.5,'rgba(255,255,255,.4)'],[1,'rgba(255,255,255,0)']]);
 const holes=new T.InstancedMesh(new T.PlaneGeometry(.09,.09),new T.MeshLambertMaterial({map:holeT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4}),140);holes.count=0;holes.frustumCulled=false;scene.add(holes);let holeAt=0;
 const dust=Array.from({length:phone?60:110},()=>{const o=new T.Sprite(new T.SpriteMaterial({map:puffT,color:0xb7a78c,transparent:true,depthWrite:false}));o.visible=false;scene.add(o);return{o,t:0,v:v3()}});let dustAt=0;
-const fireM=new T.SpriteMaterial;function puff(p,v,t=.5,size=1,color=0xb7a78c,fire=0){const d=dust[dustAt++%dust.length];if(d.f!==fire){d.f=fire;d.o.material.blending=fire?T.AdditiveBlending:T.NormalBlending;d.o.material.needsUpdate=true}d.t=d.T=t;d.k=size;d.o.visible=true;d.o.material.color.setHex(color);d.o.position.copy(p);d.v.copy(v)}
+const fireM=new T.SpriteMaterial;function puff(p,v,t=.5,size=1,color=0xb7a78c,fire=0){const d=dust[dustAt++%dust.length];if(d.f!==fire){d.f=fire;d.o.material.blending=fire?T.AdditiveBlending:T.NormalBlending;d.o.material.needsUpdate=true}{const m=!fire&&size>=1.7?FEU.smokeT[dustAt%4]:puffT;d.o.material.map=m;d.o.material.rotation=Math.random()*6.28}d.t=d.T=t;d.k=size;d.o.visible=true;d.o.material.color.setHex(color);d.o.position.copy(p);d.v.copy(v)}
 const blood=(p,d)=>{puff(p,v3(d.x*1.5,.6,d.z*1.5),.38,.8,0x5a0d08);puff(p,v3(d.x*.4,-.8,d.z*.4),.3,.5,0x400805)};
 // ---------- Explosions, grenades, guided missile ----------
-const boomL=new T.PointLight(0xffa040,0,60,1.6);scene.add(boomL);
-function boom(p,r,dmg,by){p=p.clone();bang(p);boomL.position.copy(p).y+=1.5;boomL.intensity=700;const k=r/7,R=x=>(Math.random()-.5)*x;for(let i=0;i<9;i++)puff(t1.set(p.x+R(2*k),p.y+.6+R(k),p.z+R(2*k)),v3(R(9*k),3+Math.random()*5*k,R(9*k)),.45+Math.random()*.25,5*k,[0xffb050,0xff7a20,0xffe0a0][i%3],1);for(let i=0;i<12;i++)puff(t1.set(p.x+R(3*k),p.y+.5,p.z+R(3*k)),v3(R(12*k),2.5+Math.random()*6,R(12*k)),1.6+Math.random()*1.6,8*k,[0x2c2926,0x4a443c,0x6b5f4d][i%3]);
+const FEU=fires({scene,phone,floor:p=>W.floor(p.x,p.z,p.y+.6)??p.y-9});const boomL=new T.PointLight(0xffa040,0,60,1.6);scene.add(boomL);
+function boom(p,r,dmg,by){p=p.clone();bang(p);boomL.position.copy(p).y+=1.5;boomL.intensity=700;const k=r/7,R=x=>(Math.random()-.5)*x;FEU.blast(p,k);
   const d0=p.distanceTo(camera.position);shake=Math.min(.35,shake+2.2*k/(4+d0));const o={x:p.x,y:p.y+.5,z:p.z,eye:0};
   for(const a of [...AI.actors]){if(!a.alive||a.hidden||a.ally&&by?.player)continue;const d=Math.hypot(a.x-p.x,a.y+.9-p.y,a.z-p.z);if(d>r||d>2&&!AI.sight(o,a))continue;const was=a.alive;AI.damage(a,dmg*(1-d/r*.75),by);if(was&&by?.player){hits++;$('touche').style.opacity=1}}
   const m=AI.player;if(m.alive&&mode!=='missile'){const d=Math.hypot(m.x-p.x,m.y+.9-p.y,m.z-p.z);if(d<r*.8&&AI.sight(o,m))BR.hurt(Math.min(85,dmg*.5)*(1-d/r),'Explosion')}
@@ -359,7 +360,7 @@ function draw(dt,now){const e=camera.position,p=body.start;W.temps.value=now/100
   const scoped=a.scope&&aim>.82&&armed;$('lunette').style.display=scoped?'block':'none';lens.visible=!scoped;W.blades.visible=!scoped;
   if(armed){GUNS.show(a,{reload:reload>0?lt:-1,kick,bolt:bolt>0?1-bolt/a.wait:0,pull:keys.M0||pad.fire,empty:a.ammo===0});{const b=BR.G.busy;if(b&&BR.G.on&&b.k!=='bombe')slip(b);else plaque.visible=kit.visible=false}GUNS.light(a,aim);flash.position.set(0,a.tip[1],-a.tip[0]-.05);if(flash.visible)glow.position.copy(flash.getWorldPosition(t1))}
   for(const m of handMaterials)m.envMapIntensity=.95-.5*light;
-  for(const d of dust)if(d.t>0){d.t-=dt;d.o.position.addScaledVector(d.v,dt);d.v.multiplyScalar(Math.exp(-dt*2));const k=1-d.t/d.T;d.o.scale.setScalar((.1+k*.75)*d.k);d.o.material.opacity=Math.max(0,1-k)*(d.f?.95:.62);if(d.t<=0)d.o.visible=false}
+  FEU.tick(dt);for(const d of dust)if(d.t>0){d.t-=dt;d.o.position.addScaledVector(d.v,dt);d.v.multiplyScalar(Math.exp(-dt*2));const k=1-d.t/d.T;d.o.scale.setScalar((.1+k*.75)*d.k);d.o.material.opacity=Math.max(0,1-k)*(d.f?.95:.62);if(d.t<=0)d.o.visible=false}
   for(const t of targets){t.down=Math.max(0,t.down-dt);t.fall+=((t.down>0?1:0)-t.fall)*Math.min(1,dt*(t.down>0?14:5));t.o.rotation.x=-t.fall*1.45;t.o.visible=t.o.position.distanceToSquared(e)<48400}
   for(const c of cars){const d=c.p.distanceTo(e);c.o.visible=d<700;c.near.visible=d<(phone?45:110)||c===ride;c.far.visible=!c.near.visible;c.blob.visible=d<160}
   veil.visible=mode==='voile';if(veil.visible){veil.position.set(p.x,p.y-R+.2,p.z);veil.rotation.set(0,yaw,-axis().s*.12,'YXZ')}
@@ -387,7 +388,7 @@ if(phone){const t={},z=$('tactile'),st=$('manche'),kn=$('pouce');const down=e=>{
 plaque.geometry=BR.PLATE.g;plaque.material=BR.PLATE.m;hands.add(plaque);{const k=W.single('trousse');k.scale.setScalar(.72);k.position.y=-.05;kit.add(k);hands.add(kit)}plaque.visible=kit.visible=false;ready(plaque);ready(kit);V.more.plaque=()=>{const o=new T.Mesh(BR.PLATE.g,BR.PLATE.m),b=o.clone();b.position.set(.05,.03,-.035);b.rotation.z=.12;const g=new T.Group;g.add(o,b);return g};V.more.missile=()=>{const o=rocket.o.clone();o.visible=true;return o};
 const cz=window.cz={travelTo,bake,get composer(){return composer},free:false,V,C,opt,TR,wreck,get stand(){return stand},BR,MENU,begin,W,T,body,keys,pad,targets,cars,scene,gl,camera,arms:ARMS,GUNS,get arm(){return arm},hands,lens,brass,phone,PP,AI,boom,launch,get mode(){return mode},get state(){return{mode,x:body.start.x,y:body.start.y-R,z:body.start.z,ground,ammo:arm.ammo,hits,fps,quality,calls:gl.info.render.calls,tri:gl.info.render.triangles,ride:ride?.kind,offer:offer()?.t}},look(a,b){yaw=a;pitch=b},go(x,y,z){leave();mode='sol';climb=zip=null;plane.o.visible=false;setBody(x,y+.01,z);speed.set(0,0,0)},use,take,board,leap,land,tick,draw,setQuality,press,get speed(){return speed},get watched(){return watched},next,quit,show};
 await step('Ombres…',95);
-MENU.apply();MENU.mine();if(MENU.set.q>=0)quality=MENU.set.q;setQuality(quality);W.everything();{const r=new T.WebGLRenderTarget(8,8);gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);camera.position.set(0,900,0);camera.rotation.set(1.5,0,0);camera.updateMatrixWorld();gl.render(scene,camera);gl.setRenderTarget(null);r.dispose()}
+MENU.apply();MENU.mine();if(MENU.set.q>=0)quality=MENU.set.q;setQuality(quality);W.everything();{const r=new T.WebGLRenderTarget(8,8);gl.setRenderTarget(r);await Promise.race([gl.compileAsync(scene,camera).catch(()=>0),new Promise(q=>setTimeout(q,60000))]);gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);camera.position.set(0,900,0);camera.rotation.set(1.5,0,0);camera.updateMatrixWorld();gl.render(scene,camera);gl.setRenderTarget(null);r.dispose()}
 // Behind the menu: the plane's view of the island.
 camera.position.set(-190,92,190);mode='menu';yaw=-.78;pitch=-.38;
 let last=performance.now(),seen=0,shown=0;const loop=now=>{if(cz.manual)return;requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;padTick(dt);if(opt.ipsMax&&now-shown<1000/opt.ipsMax-1.5)return;const real=Math.min(.05,(now-shown)/1000);shown=now;if($('menu').style.display!=='none'){if(!started){V.draw(real,now);if(MENU.where)MENU.wires();return}if(++seen>4)return}else seen=0;
