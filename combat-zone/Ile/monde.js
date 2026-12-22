@@ -1,6 +1,7 @@
 // The island: ground, water, plants, objects shown near or far, and what one bumps into.
 import * as T from 'three';
-import {Octree} from 'three/examples/jsm/math/Octree.js';
+import {Solid} from './solide.js';
+import {squeezer} from './serre.js';
 import {plan} from './cartes.js';
 import {Capsule} from 'three/examples/jsm/math/Capsule.js';
 export const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -21,10 +22,11 @@ const terrain=(x,z)=>{const c=Math.min(Math.max(x+448,0),895.99),r=Math.min(Math
 const half=new Uint16Array(N*N);for(let i=0;i<half.length;i++)half[i]=T.DataUtils.toHalfFloat(H[i]);
 const hauteur=new T.DataTexture(half,N,N,T.RedFormat,T.HalfFloatType);hauteur.minFilter=hauteur.magFilter=T.LinearFilter;hauteur.needsUpdate=true;
 // ---------- Pictures ----------
-const cache={};
-const tex=(n,color,o={})=>cache[n+(color?1:0)]??=(async()=>{let im=await picture(bytes(n));if(sizes<1&&!o.full&&im.width>512){const c=document.createElement('canvas');c.width=im.width*sizes;c.height=im.height*sizes;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im=c}
-  const t=new T.Texture(im);t.flipY=false;t.wrapS=t.wrapT=o.clamp?T.ClampToEdgeWrapping:T.RepeatWrapping;t.anisotropy=phone?2:8;if(color)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t})();
-const [sol,ombre,herbe,herbe2,terre,sable,roche,terreN]=await Promise.all([tex('sol.webp',0,{clamp:1,full:1}),tex('ombre.webp',0,{clamp:1,full:1}),tex('sol_herbe.webp',1),tex('sol_herbe2.webp',1),tex('sol_terre.webp',1),tex('sol_sable.webp',1),tex('sol_roche.webp',1),tex('sol_relief.webp',0)]);
+const cache={},press=squeezer(gl);
+const tex=(n,color,o={})=>cache[n+(color?1:0)]??=(async()=>{const wrap=t=>{t.wrapS=t.wrapT=o.clamp?T.ClampToEdgeWrapping:T.RepeatWrapping;t.anisotropy=phone?2:8;if(color)t.colorSpace=T.SRGBColorSpace;return t};if(press&&!o.full){const b=bytes(n),t=await press.make(b,{scale:sizes<1&&b.length>9e3?sizes:1,kind:o.relief?'n':color?'c':'d'});if(t)return wrap(t)}
+  let im=await picture(bytes(n));if(sizes<1&&!o.full&&im.width>512){const c=document.createElement('canvas');c.width=im.width*sizes;c.height=im.height*sizes;c.getContext('2d').drawImage(im,0,0,c.width,c.height);im=c}
+  const t=new T.Texture(im);t.flipY=false;t.needsUpdate=true;return wrap(t)})();
+const [sol,ombre,herbe,herbe2,terre,sable,roche,terreN]=await Promise.all([tex('sol.webp',0,{clamp:1,full:1}),tex('ombre.webp',0,{clamp:1,full:1}),tex('sol_herbe.webp',1),tex('sol_herbe2.webp',1),tex('sol_terre.webp',1),tex('sol_sable.webp',1),tex('sol_roche.webp',1),tex('sol_relief.webp',0,{full:1})]);
 /** Shared by the grounds: a small map puts its own pictures in place of those of the island. */
 const uSol={value:sol},uOmbre={value:ombre},uHaut={value:hauteur};
 const VW=s=>s.replace('#include <common>','#include <common>\nvarying vec3 vW;varying vec3 vLoc;').replace('#include <project_vertex>',`#include <project_vertex>
@@ -77,12 +79,12 @@ await Promise.all(names.map(async n=>{const d=all[n],m=new T.MeshStandardMateria
   const weapon=/^(Arme|Gants)/.test(n),glass=d.verre&&!/fence|shrub/.test(n);
   if(/^Vitrage/.test(n))Object.assign(m,{color:new T.Color(.10,.14,.15),roughness:.04,transparent:true,opacity:.34,depthWrite:false,envMapIntensity:2.2});else if(glass)Object.assign(m,{color:new T.Color(.016,.02,.023),roughness:.07,envMapIntensity:1.25});else if(/aircon.*02$/.test(n))m.color.setRGB(.03,.03,.03);
   else{if(d.couleur)m.map=await tex(d.couleur,true,{full:weapon});if(d.teinte)m.color.setRGB(...d.teinte)}
-  if(d.relief&&!glass&&(!phone||weapon)){m.normalMap=await tex(d.relief,0,{full:weapon});m.normalScale.set(1,-1)}
+  if(d.relief&&!glass&&(!phone||weapon)){m.normalMap=await tex(d.relief,0,{full:weapon,relief:1});m.normalScale.set(1,-1)}
   if(d.rugosite_metal&&!glass&&(!phone||weapon)){m.roughnessMap=await tex(d.rugosite_metal);m.roughness=1;if(/_arm_/.test(d.rugosite_metal)){m.metalnessMap=m.roughnessMap;m.metalness=1}}else if(!d.couleur)m.metalness=d.metal??0;else m.metalness=Math.min(.3,m.metalness);
   if(/^CoffeeTable/.test(n)){m.map=null;m.color.setRGB(.13,.075,.04)}if(/^Conteneur|Tole|barrel/.test(n)&&phone)m.roughness=.7;
   if(/shrub|chainlink/.test(n))m.side=T.DoubleSide;if(/fence_wire/.test(n)){m.transparent=true;m.depthWrite=false;m.alphaTest=.06;m.metalness=.2}
   if(/^Feuilles|^Loin/.test(n)){m.side=T.DoubleSide;m.alphaTest=/^Loin/.test(n)?.35:.38;m.color.setRGB(...(/sapin/.test(n)?[1.45,1.65,1.25]:/arbre_b/.test(n)?[1.15,1.36,.86]:[1.35,1.5,1.0]));if(/^Loin/.test(n))m.color.multiply(new T.Color(.74,.8,.62));m.roughness=.85;m.envMapIntensity=.6}
-  if(/shrub/.test(n))m.normalMap=null;const c0={'Enduit ocre':[.52,.62,.78],Tuiles:[.62,.56,.54],'Conteneur tole':[.50,.42,.36],'Peinture rouge':[.40,.055,.04],'Peinture jaune':[.85,.45,.035],Dalle:[.62,.62,.60]}[n];if(c0)m.color.setRGB(...c0);if(n==='Arme KSR')m.color.setRGB(.36,.40,.33);if(n==='Peinture blanche'){m.map=null;m.color.setRGB(.60,.60,.57)}if(/shrub/.test(n))m.color.setRGB(1.25,1.25,1.05);if(/^rock/.test(n))m.color.setRGB(1.15,1.12,1.05);
+  if(/shrub/.test(n))m.normalMap=null;const c0={'Enduit ocre':[.52,.62,.78],Tuiles:[.62,.56,.54],'Conteneur tole':[.50,.42,.36],'Peinture rouge':[.40,.055,.04],'Peinture jaune':[.85,.45,.035],Dalle:[.62,.62,.60]}[n];if(c0)m.color.setRGB(...c0);if(n==='Arme KSR')m.color.setRGB(.36,.40,.33);if(n==='Peinture blanche'){m.map=null;m.color.setRGB(.60,.60,.57)}if(/shrub/.test(n))m.color.setRGB(1.25,1.25,1.05);if(/^rock/.test(n))m.color.setRGB(.86,.96,1.0);
   if(/^train_couvert (DESK|KARKAS|krisha)/.test(n))m.color.setRGB(.52,.34,.27);if(RUES.has(n)){m.side=T.DoubleSide;if(/^Ajour/.test(n))m.alphaTest=.4}
   base[n]=m;if(++done%10===0)await step('Murs et matières…',22+38*done/names.length)}));
 /** The same house in other clothes: walls, shutters and roof change with the number drawn for each house. */
@@ -100,10 +102,14 @@ function material(n,kind,a){const key=n+'|'+kind+(kind==='in'||kind==='hall'?a:'
       {vec3 o=instanceMatrix[3].xyz;float k=smoothstep(1.,6.,position.y)*.10;transformed.x+=k*sin(temps*1.3+o.x+position.y*.7+position.z);transformed.z+=k*.8*cos(temps*1.1+o.z+position.x*.8);}
       #endif`);
       s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');
-      ao=(/shrub|searsia/.test(n)?'reflectedLight.directSpecular*=.12;reflectedLight.indirectSpecular*=.12;reflectedLight.indirectDiffuse*=vec3(.95,1.05,.80);reflectedLight.directDiffuse*=vec3(.92,1.02,.78);':'')+'{vec3 L=directionalLights[0].direction;float k=pow(max(0.,dot(-L,normalize(vViewPosition)*-1.)),3.);reflectedLight.indirectDiffuse*=.95;reflectedLight.directDiffuse*=1.05+.6*k;}'}
+      // A picture seen from the side would be a dark stripe: it fades out, the other ones show the tree.
+      if(/^Feuilles|^Loin/.test(n))s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>',`{float c=abs(dot(normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))),normalize(vViewPosition)));diffuseColor.a*=smoothstep(${/^Loin/.test(n)?'.18,.52':'.05,.34'},c);}\n#include <alphatest_fragment>`);
+      ao=(/shrub|searsia/.test(n)?'reflectedLight.directSpecular*=.12;reflectedLight.indirectSpecular*=.12;reflectedLight.indirectDiffuse*=vec3(.95,1.05,.80);reflectedLight.directDiffuse*=vec3(.92,1.02,.78);':'reflectedLight.directDiffuse*=vec3(.66,.78,.70);reflectedLight.indirectDiffuse*=vec3(1.34,1.42,1.22);')+'{vec3 L=directionalLights[0].direction;float k=pow(max(0.,dot(-L,normalize(vViewPosition)*-1.)),3.);reflectedLight.indirectDiffuse*=.95;reflectedLight.directDiffuse*=1.05+.6*k;}'}
     if(kind==='air'&&/^(Crepi|Brique|Pierre|Enduit|Beton)/.test(n))ao+=`{float n1=sin(vLoc.x*2.1+vLoc.z*1.7+sin(vW.x*.9)*2.)*.5+.5,n2=sin(vLoc.x*7.3+sin(vLoc.z*5.1+vW.z)*1.6)*.5+.5,h=vLoc.y;float d=mix(.55,1.,smoothstep(-.1,1.0+.5*n1,h+.22*n2));d*=1.-.13*smoothstep(.55,1.,n2)*smoothstep(1.,2.6,h);vec3 g=mix(vec3(.80,.84,.66),vec3(1.),smoothstep(.0,.9,h+.3*n1));reflectedLight.directDiffuse*=d*g;reflectedLight.indirectDiffuse*=d*g;}`;
+    // Close to a rock: its grain, laid from three sides.
+    if(/^rock/.test(n)){s.uniforms.grain={value:roche};head+='uniform sampler2D grain;';ao+=`{vec3 w=pow(abs(inverseTransformDirection(normal,viewMatrix)),vec3(4.));w/=w.x+w.y+w.z;vec3 q=texture2D(grain,vW.zy*.42).rgb*w.x+texture2D(grain,vW.xz*.42).rgb*w.y+texture2D(grain,vW.xy*.42).rgb*w.z;vec3 q2=texture2D(grain,vW.zy*1.7+.3).rgb*w.x+texture2D(grain,vW.xz*1.7+.3).rgb*w.y+texture2D(grain,vW.xy*1.7+.3).rgb*w.z;float d=clamp(dot(q,vec3(.333))/0.155,.35,1.9)*mix(1.,clamp(dot(q2,vec3(.333))/0.155,.4,1.7),.6);reflectedLight.directDiffuse*=mix(1.,d,.8);reflectedLight.indirectDiffuse*=mix(1.,d,.8);reflectedLight.directSpecular*=.3;reflectedLight.indirectSpecular*=.4;}`}
     if(/chainlink.*wire/.test(n))ao+='reflectedLight.indirectSpecular*=.4;';
-    s.fragmentShader=FR(s.fragmentShader,head,ao)};m.customProgramCacheKey=()=>kind+(kind==='hall'?a:'')+(leaf?'l':'')+(/shrub|searsia/.test(n)?'b':'')+(/^(Crepi|Brique|Pierre|Enduit|Beton)/.test(n)?'p':'')+(/chainlink.*wire/.test(n)?'w':'');return m}
+    s.fragmentShader=FR(s.fragmentShader,head,ao)};m.customProgramCacheKey=()=>kind+(kind==='hall'?a:'')+(/^rock/.test(n)?'r':'')+(leaf?/^Loin/.test(n)?'L':/^Feuilles/.test(n)?'F':'l':'')+(/shrub|searsia/.test(n)?'b':'')+(/^(Crepi|Brique|Pierre|Enduit|Beton)/.test(n)?'p':'')+(/chainlink.*wire/.test(n)?'w':'');return m}
 const lumT={};for(const n in LUM)lumT[n]=await LUM[n];
 // ---------- Objects ----------
 await step('Bâtiments, port et base…',64);
@@ -114,7 +120,8 @@ function geometry(p,bin,baked){const g=new T.BufferGeometry(),q=new Uint16Array(
 const A={};for(const f of files)for(const n in f.D.assets)A[n]={...f.D.assets[n],bin:f.bin,name:n};
 /** A single object that moves: vehicle, weapon. */
 function single(n,layer='near',kind='air'){const o=new T.Group;for(const p of A[n].parts[layer]??A[n].parts.near)o.add(new T.Mesh(geometry(p,A[n].bin),material(p.m,kind,n)));return o}
-function octree(a){const c=a.col;if(!c.n)return null;const f=new Float32Array(a.bin,c.p,c.n*9),o=new Octree,p=i=>v3(f[i],f[i+2],-f[i+1]);let r=0;const lo=v3(1e9,1e9,1e9),hi=v3(-1e9,-1e9,-1e9);for(let i=0;i<c.n*9;i+=9){const t=new T.Triangle(p(i),p(i+3),p(i+6));if(t.getArea()>1e-6)o.addTriangle(t);for(const q of[t.a,t.b,t.c]){r=Math.max(r,Math.hypot(q.x,q.z));lo.min(q);hi.max(q)}}o.build();return{o,r,lo:lo.y,hi:hi.y,box:new T.Box3(lo,hi)}}
+const solid={};
+function octree(a){const c=a.col;if(!c.n)return null;if(solid[a.name])return solid[a.name];const f=new Float32Array(a.bin,c.p,c.n*9),g=new Float32Array(c.n*9);let n=0,r=0;const lo=v3(1e9,1e9,1e9),hi=v3(-1e9,-1e9,-1e9),t=new T.Triangle;for(let i=0;i<c.n*9;i+=9){[t.a,t.b,t.c].forEach((q,k)=>{q.set(f[i+k*3],f[i+k*3+2],-f[i+k*3+1]);r=Math.max(r,Math.hypot(q.x,q.z));lo.min(q);hi.max(q);q.toArray(g,n+k*3)});if(t.getArea()>1e-6)n+=9}return solid[a.name]={o:new Solid(g.slice(0,n)),r,lo:lo.y,hi:hi.y,box:new T.Box3(lo,hi)}}
 const HOUSE=/^(pont_rail|tunnel|chalet|isba|manoir|villa|ferme_|longere|mairie|grange|auvent|bricole|chapelle|phare|eolienne|serre|bunker|kiosque|navire|centre|depot|garage|commerce|controle|cabanon|epicerie|guet|chateau|antenne|manufacture|halle|minoterie|vieille|immeuble|residence|prefa|chantier|station|eglise|usine|cheminee|silo|chalutier|cabane|maison|etage|baraque|caserne|entrepot|hangar|cargo|grue|mirador|quai|heliport)/,TREE=/^(sapin|arbre)/,CELL=16;let grid=new Map,solids=[],kinds=[];const m4=new T.Matrix4,q4=new T.Quaternion,UP=v3(0,1,0);
 const shapes={},shape=(p,a,b)=>shapes[a.name+p.p]??=geometry(p,a.bin,b),cols={};
 /** Puts the objects of a map in the world. */
@@ -193,14 +200,14 @@ function touch(c,hit,skip){const x=(c.start.x+c.end.x)/2,y=(c.start.y+c.end.y)/2
   for(const e of near(x,z))test(e);for(const e of movers)if(e!==skip)test(e);return any}
 /** Nearest thing on a line: {distance, normal, e}. */
 function shot(ray,max=900,skip,local){let best=null,far=max;const test=e=>{const X=e.x-ray.origin.x,Y=(e.lo+e.hi)/2-ray.origin.y,Z=e.z-ray.origin.z,t=X*ray.direction.x+Y*ray.direction.y+Z*ray.direction.z;if(t<-e.R||t-e.R>far||X*X+Y*Y+Z*Z-t*t>e.R*e.R)return;
-    const k=1/e.k,o=ray.origin,d=ray.direction,a=o.x-e.x,b=o.z-e.z;lr.origin.set((a*e.c-b*e.s)*k,(o.y-e.y)*k,(a*e.s+b*e.c)*k);lr.direction.set(d.x*e.c-d.z*e.s,d.y,d.x*e.s+d.z*e.c);const r=e.o.rayIntersect(lr);if(!r||r.distance*e.k>=far)return;far=r.distance*e.k;const n=r.triangle.getNormal(v3());best={distance:far,normal:v3(n.x*e.c+n.z*e.s,n.y,-n.x*e.s+n.z*e.c),e}};
+    const k=1/e.k,o=ray.origin,d=ray.direction,a=o.x-e.x,b=o.z-e.z;lr.origin.set((a*e.c-b*e.s)*k,(o.y-e.y)*k,(a*e.s+b*e.c)*k);lr.direction.set(d.x*e.c-d.z*e.s,d.y,d.x*e.s+d.z*e.c);const r=e.o.rayIntersect(lr,far*k);if(!r||r.distance*e.k>=far)return;far=r.distance*e.k;const n=r.triangle.getNormal(v3());best={distance:far,normal:v3(n.x*e.c+n.z*e.s,n.y,-n.x*e.s+n.z*e.c),e}};
   for(const e of local?near(ray.origin.x,ray.origin.z):solids)test(e);for(const e of movers)if(e!==skip)test(e);
   if(!local){const o=ray.origin,d=ray.direction;let t=0,p=0;for(let i=0;i<500&&t<far;i++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y>60&&d.y>=0)break;const g=Math.max(floor(x,z,y),0),h=y-g;if(h<0){for(let j=0;j<8;j++){const m=(p+t)/2,X=o.x+d.x*m,Y=o.y+d.y*m,Z=o.z+d.z*m;if(Y<Math.max(floor(X,Z,Y),0))t=m;else p=m}const X=o.x+d.x*p,Z=o.z+d.z*p,wet=terrain(X,Z)<0&&!road(X,Z);best={distance:p,normal:wet?v3(0,1,0):v3(terrain(X-.5,Z)-terrain(X+.5,Z),1,terrain(X,Z-.5)-terrain(X,Z+.5)).normalize(),wet,ground:true};break}p=t;t+=Math.max(.25,h*.6)}}
   return best}
 /** Is there nothing between two points? Only the squares on the way are looked at. */
 const sr=new T.Ray(v3(),v3()),dd=v3();let stamp=0;
 function sight(a,b){dd.subVectors(b,a);const L=dd.length();if(L<.3)return true;dd.divideScalar(L);stamp++;const n=Math.ceil(L/3);for(let i=1;i<n;i++){const t=L*i/n,x=a.x+dd.x*t,z=a.z+dd.z*t;if(terrain(x,z)>a.y+dd.y*t+.15)return false}
-  let q=1e9;for(let t=0;;t+=5){const s=Math.min(t,L),x=a.x+dd.x*s,z=a.z+dd.z*s,k=Math.floor(x/CELL)*4096+Math.floor(z/CELL);if(k!==q){q=k;for(const e of grid.get(k)??none){if(e.stamp===stamp)continue;e.stamp=stamp;const X=e.x-a.x,Y=(e.lo+e.hi)/2-a.y,Z=e.z-a.z,c=X*dd.x+Y*dd.y+Z*dd.z;if(c<-e.R||c-e.R>L||X*X+Y*Y+Z*Z-c*c>e.R*e.R||Math.max(a.y,b.y)<e.lo||Math.min(a.y,b.y)>e.hi||/^(grillage|buisson)/.test(e.n))continue;const m=1/e.k,u=-X,v=-Z;sr.origin.set((u*e.c-v*e.s)*m,(a.y-e.y)*m,(u*e.s+v*e.c)*m);sr.direction.set(dd.x*e.c-dd.z*e.s,dd.y,dd.x*e.s+dd.z*e.c);const r=e.o.rayIntersect(sr);if(r&&r.distance*e.k<L)return false}}if(t>=L)break}
+  let q=1e9;for(let t=0;;t+=5){const s=Math.min(t,L),x=a.x+dd.x*s,z=a.z+dd.z*s,k=Math.floor(x/CELL)*4096+Math.floor(z/CELL);if(k!==q){q=k;for(const e of grid.get(k)??none){if(e.stamp===stamp)continue;e.stamp=stamp;const X=e.x-a.x,Y=(e.lo+e.hi)/2-a.y,Z=e.z-a.z,c=X*dd.x+Y*dd.y+Z*dd.z;if(c<-e.R||c-e.R>L||X*X+Y*Y+Z*Z-c*c>e.R*e.R||Math.max(a.y,b.y)<e.lo||Math.min(a.y,b.y)>e.hi||/^(grillage|buisson)/.test(e.n))continue;const m=1/e.k,u=-X,v=-Z;sr.origin.set((u*e.c-v*e.s)*m,(a.y-e.y)*m,(u*e.s+v*e.c)*m);sr.direction.set(dd.x*e.c-dd.z*e.s,dd.y,dd.x*e.s+dd.z*e.c);if(e.o.rayIntersect(sr,L*m,true))return false}}if(t>=L)break}
   return true}
 const dr=new T.Ray(v3(),v3(0,-1,0));
 /** Height of the first floor under a point, objects included. */

@@ -258,8 +258,8 @@ A = Asset("grillage")
 for i in range(2): A.piece("modular_chainlink_fence", "modular_chainlink_fence_double", T((2 + i * 2 - 2, 0, 0)), 260, 0, "near", False) if 0 else None
 A.whole; A.piece("modular_chainlink_fence", "modular_chainlink_fence_double", T((1, 0, 0)), 300, 30); A.piece("modular_chainlink_fence", "modular_chainlink_fence_post", T((1, 0, 0)), 90, 12); A.hull((-1, -.04, 0), (1, .04, 2.45))
 for i, (kit, p, s) in enumerate((("rock_07", None, 5.), ("rock_moss_set_01", 2, 1.1), ("rock_moss_set_01", 0, 1.8), ("rock_moss_set_01", 4, 2.2))):
-    q = sorted(kits[kit])[p or 0]; A = Asset(f"rocher_{i}"); A.M = Matrix.Scale(s, 4); A.piece(kit, q, None, 650, 60); P = np.concatenate([x[0] for v in A.g.values() for x in v]); lo, hi = P.min(0), P.max(0); d = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2] + .12 * (hi[2] - lo[2])], np.float32)
-    A.g = {k: [(x - d, y, u) for x, y, u in v] for k, v in A.g.items()}; A.M = Matrix(); lo, hi = lo - d, hi - d; A.hull([lo[0] * .75, lo[1] * .75, lo[2]], [hi[0] * .75, hi[1] * .75, hi[2] * .85]); print("ROCHER", i, (hi - lo).round(2))
+    q = sorted(kits[kit])[p or 0]; A = Asset(f"rocher_{i}"); A.M = Matrix.Scale(s, 4); A.piece(kit, q, None, 2600, 320); P = np.concatenate([x[0] for v in A.g.values() for x in v]); lo, hi = P.min(0), P.max(0); d = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2] + .12 * (hi[2] - lo[2])], np.float32)
+    A.g = {k: [(x - d, y, u) for x, y, u in v] for k, v in A.g.items()}; A.M = Matrix(); lo, hi = lo - d, hi - d; A.col += [[Vector(v) for v in t] for (l, m_), g_ in A.g.items() if l == "far" for x, y, u in g_ for t in x.reshape(-1, 3, 3)]; print("ROCHER", i, (hi - lo).round(2))
 def thin(me, target, seed=3):
     """A plant with fewer leaves: some are taken away whole, the others grow. Stems are simplified on their own."""
     tris = lambda m: sum(len(p.vertices) - 2 for p in m.polygons)
@@ -295,6 +295,30 @@ for i, p in enumerate(sorted(kits["grass_medium_02"])[2:5]):
     A = Asset(f"herbe_{i}"); A.piece("grass_medium_02", p, None, 1300, 0); P = np.concatenate([x[0] for v in A.g.values() for x in v]); print("HERBE", i, np.ptp(P, 0).round(2))
 A = Asset("ponton"); A.piece("modular_wooden_pier", "modular_wooden_pier_section_02", None, 1500, 90); P = np.concatenate([x[0] for v in A.g.values() for x in v]); print("PONTON", P.min(0).round(2), P.max(0).round(2))
 # --- Trees ---
+def far_pictures(A, f, leaf, wood):
+    """Draws the near tree seen from three sides in <f>_loin.webp. Gives half its width, its bottom and its top."""
+    from PIL import Image, ImageFilter
+    sc = bpy.context.scene; hidden = [o for o in sc.objects if not o.hide_render]; [setattr(o, "hide_render", True) for o in hidden]; made = []; every = []
+    for (l, mt), v in A.g.items():
+        if l != "near": continue
+        P = np.concatenate([x[0] for x in v]).astype(float); U = np.concatenate([x[2] for x in v]); every.append(P); me = bpy.data.meshes.new("loin"); me.from_pydata(P.tolist(), [], np.arange(len(P)).reshape(-1, 3).tolist()); me.uv_layers.new(name="u").data.foreach_set("uv", U.astype(np.float32).ravel())
+        src = next(n.image for n in mt.node_tree.nodes if n.type == "TEX_IMAGE" and n.image.colorspace_settings.name == "sRGB"); n = bpy.data.materials.new("loin"); n.use_nodes = True; t = n.node_tree; t.nodes.clear(); im = t.nodes.new("ShaderNodeTexImage"); im.image = src; e = t.nodes.new("ShaderNodeBsdfDiffuse"); out = t.nodes.new("ShaderNodeOutputMaterial"); t.links.new(im.outputs[0], e.inputs[0])
+        if mt is leaf: tr = t.nodes.new("ShaderNodeBsdfTransparent"); mx = t.nodes.new("ShaderNodeMixShader"); th = t.nodes.new("ShaderNodeMath"); th.operation = "GREATER_THAN"; th.inputs[1].default_value = .38; t.links.new(im.outputs[1], th.inputs[0]); t.links.new(th.outputs[0], mx.inputs[0]); t.links.new(tr.outputs[0], mx.inputs[1]); t.links.new(e.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], out.inputs[0])
+        else: t.links.new(e.outputs[0], out.inputs[0])
+        me.materials.append(n); o = bpy.data.objects.new("loin", me); sc.collection.objects.link(o); made.append(o)
+    E = np.concatenate(every); RX = float(np.hypot(E[:, 0], E[:, 1]).max()) * 1.03; Z0 = -.5; Z1 = float(E[:, 2].max()) + .15; H_ = Z1 - Z0; W_ = 2 * RX
+    cam = bpy.data.objects.new("loin", bpy.data.cameras.new("loin")); sc.collection.objects.link(cam); old = sc.camera; sc.camera = cam; cam.data.type = "ORTHO"; cam.data.clip_end = 200; cam.data.ortho_scale = max(W_, H_)
+    sc.render.engine = "CYCLES"; sc.cycles.samples = 24; sc.cycles.use_denoising = False; sc.cycles.transparent_max_bounces = 64; sc.cycles.max_bounces = 3; sc.world = w = bpy.data.worlds.new("loin"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 1.35; sc.render.film_transparent = True; sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
+    k = 1024 / max(W_, H_); sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = round(W_ * k), round(H_ * k), 100; F = Image.new("RGBA", (1024, 1024)); tmp = f"{TREES}/_loin.png"
+    for i in range(3):
+        a = i * math.pi / 3; look = Vector((-math.sin(a), math.cos(a), 0)); cam.location = Vector((0, 0, (Z0 + Z1) / 2)) - look * 60; cam.rotation_euler = look.to_track_quat("-Z", "Y").to_euler(); sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
+        F.paste(Image.open(tmp).convert("RGBA").resize((512, 512), Image.LANCZOS), (512 * (i % 2), 512 * (1 - i // 2)))
+    os.remove(tmp); a = np.asarray(F).astype(np.float32); m = a[..., 3:] / 255; c = a[..., :3] * (m > .5); k = (m > .5).astype(np.float32)
+    for r in (2, 6, 20, 60):          # the colour goes on around the leaves: no dark edge
+        b = np.asarray(Image.fromarray((c * k).clip(0, 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(r))).astype(np.float32); t = np.asarray(Image.fromarray((k[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(r))).astype(np.float32)[..., None] / 255; new = (k < .5) & (t > .02); c = np.where(new, b / np.maximum(t, .02), c); k = np.where(new, 1, k)
+    Image.fromarray(np.dstack([c.clip(0, 255), a[..., 3]]).astype(np.uint8)).save(f"{TREES}/{f}_loin.webp", quality=86, exact=True)
+    for o in made + [cam]: bpy.data.objects.remove(o)
+    sc.camera = old; [setattr(o, "hide_render", False) for o in hidden]; print("LOIN", f, round(RX, 2), round(Z1, 2)); return RX, Z0, Z1
 for name, f in (("arbre_a", "tree_small_02"), ("arbre_b", "island_tree_02"), ("sapin", "fir_tree_01")):
     j = json.load(open(f"{TREES}/{f}.json")); A = Asset(name); P = np.array(j["p"], np.float32); N_ = np.array(j["n"], np.float32); U = np.array(j["u"], np.float32)
     m = pbr("Bois " + name, f"{TREES}/{f}_bois.webp", rough=.95)
@@ -312,10 +336,11 @@ for name, f in (("arbre_a", "tree_small_02"), ("arbre_b", "island_tree_02"), ("s
         ctr = np.array([x, y, z]); r = np.array(Matrix.Rotation(a, 3, "Z") @ Matrix.Rotation(t, 3, "X")); q = [ctr + r @ np.array([u * s * .62, 0, v * s * .62]) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; u0, v0 = .5 * (i % 2), .5 * (i // 2 % 2); w = [(u0, v0), (u0 + .5, v0), (u0 + .5, v0 + .5), (u0, v0 + .5)]
         for k in (0, 1, 2, 0, 2, 3): d = q[k] - C; pp.append(q[k]); nn.append(d / np.linalg.norm(d)); uu.append(w[k])
     A.add("near", m, np.array(pp, np.float32), np.array(nn, np.float32), np.array(uu, np.float32))
-    R2, pp, nn, uu = j["cadre"] / 2, [], [], []; zc = j["haut"] / 2
-    for k, (ux, uy) in enumerate(((1, 0), (0, 1))):
-        q = [(-R2, zc - R2), (R2, zc - R2), (R2, zc + R2), (-R2, zc + R2)]; w = [(.5 * k, 0), (.5 * k + .5, 0), (.5 * k + .5, 1), (.5 * k, 1)]; sg = 1 if k == 0 else -1
-        for i in (0, 1, 2, 0, 2, 3): p = np.array([ux * q[i][0] * sg, uy * q[i][0] * sg, q[i][1]]); d = p - C + np.array([0, 0, 2.]); pp.append(p); nn.append(d / np.linalg.norm(d)); uu.append(w[i])
+    # Far away: three crossed pictures of this very tree, so that nothing changes when one comes closer.
+    RX, Z0, Z1 = far_pictures(A, f, m, wood_); pp, nn, uu = [], [], []
+    for k in range(3):
+        a = k * math.pi / 3; q = [(-RX, Z0), (RX, Z0), (RX, Z1), (-RX, Z1)]; u0, v0 = .5 * (k % 2), .5 * (k // 2); w = [(u0, v0), (u0 + .5, v0), (u0 + .5, v0 + .5), (u0, v0 + .5)]
+        for i in (0, 1, 2, 0, 2, 3): p = np.array([math.cos(a) * q[i][0], math.sin(a) * q[i][0], q[i][1]]); d = p - C + np.array([0, 0, 2.]); pp.append(p); nn.append(d / np.linalg.norm(d)); uu.append(w[i])
     A.add("far", far, np.array(pp, np.float32), np.array(nn, np.float32), np.array(uu, np.float32))
     # The trunk goes on under the ground, and what stops the bullets follows the drawn trunk.
     W_ = np.concatenate([x[0] for (l, w_), v in A.g.items() if l == "near" and w_.name.startswith("Bois") for x in v]); c_ = np.zeros(2); line = []
