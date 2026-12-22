@@ -82,3 +82,24 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [x] Au bout de la map, le tunnel du train entre dans une VRAIE grande colline (haute, boisée, rochers), pas une mini butte.
 - [x] Armes vraiment réalistes (modèles, matières, prise en main, mouvements).
 - [x] La voie de train ne doit PAS être droite : vrais virages, zigzags entre les collines et les villages. Rien de linéaire ni de cubique sur la map.
+
+## Retour après la version finale PC du 22 décembre (à finir EN ENTIER avant de renvoyer)
+- [ ] Bateau : les balles traversent les conteneurs
+- [ ] Les balles traversent les maisons
+- [ ] Beaucoup trop de maisons sur la map
+- [ ] Zombies : enlever l'hélico pilotable (les zombies marchaient jusqu'à lui en l'air)
+- [ ] Toutes les voitures ne doivent pas être jouables
+- [ ] Graphismes nettement meilleurs, « surpris de ouf » (textures HD : la taille du fichier n'est pas un problème)
+- [ ] Église retapée, et une vraie place de village vivante autour
+- [ ] Armes au sol : vraie 3D qui flotte et tourne sur elle-même, avec une aura
+- [ ] Coffres : dans les maisons, pas dehors par terre ; aura sur chaque coffre ; à l'ouverture les objets jaillissent du coffre puis tournent ; argent aussi
+- [ ] Image de l'arme exacte, avec ses accessoires, à l'ouverture et au ramassage
+- [ ] Shops refaits : beaux, carrés, avec l'image de chaque article
+- [ ] Zombies : première vague trop facile ; zombies plus beaux
+- [ ] Hélico : viser et tirer, avec des points de vie affichés
+- [ ] Voitures bâchées : on voit à travers la bâche
+- [ ] Jouer à deux avec un ami sans serveur : créer une session, l'inviter (code), même partie sur deux PC du même Wi-Fi ; Battle Royale + les autres modes (zombies, multi)
+- [ ] Bots améliorés : ils entrent dans les maisons, ouvrent les coffres et prennent ce qu'il y a dedans, bougent et se battent comme de vrais joueurs
+- [ ] Bateau (goulag) : on traverse la barrière sur les côtés, on tombe à l'eau et on meurt → barrière infranchissable
+- [ ] Goulag « nul à chier » : impossible d'esquiver, à refaire (abris, ennemi loyal, balles arrêtées par les conteneurs)
+- [ ] Touche M : la carte ne s'affiche dans aucun mode (clavier français AZERTY)
