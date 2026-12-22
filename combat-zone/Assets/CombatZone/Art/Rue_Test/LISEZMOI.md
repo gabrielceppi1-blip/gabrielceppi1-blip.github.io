@@ -2,9 +2,21 @@
 
 Une rue de 144 x 40 m, assemblée avec des objets Poly Haven (CC0) par `Modeles/rue_test.py`. Testée dans Blender, **jamais encore ouverte dans Unity**.
 
-- `Rue_Test.fbx` : 1 589 objets, 241 modèles différents, environ 890 000 triangles. En mètres. Les objets sont déjà en place.
+- `Rue_Test.fbx` : 2 607 objets, 898 modèles différents, environ 1 160 000 triangles. En mètres. Les objets sont déjà en place.
 - `materiaux.json` : pour chaque matériau, ses images et réglages.
 - `Textures/` : images 1k. `Ciel.hdr` : le ciel.
+
+- `lampes.json` : positions des lampes de l'immeuble ouvert, en coordonnées Blender (X, Y, Z vers le haut), à convertir avec le même changement d'axes que le FBX.
+
+## L'immeuble où on entre
+
+Deuxième moitié du premier bloc à gauche : X de 0 à 18, Y de 8 à 19 (coordonnées Blender), porte vers X = 13,5. Cinq niveaux, hall, couloirs, escaliers, pièces meublées, fenêtres sans vitre.
+
+- Objets `INT_*` : murs, sols, marches. Mesh Collider sur chacun. Les murs de façade et les meubles aussi.
+- Marches de 17 cm : si le joueur accroche, mettre une rampe invisible par volée.
+- Lampes : lumière précalculée (Baked), chaude, sans ombre en temps réel. Peu de lampes allumées en même temps sur téléphone.
+- Regrouper les `INT_*` par étage (Static Batching ou fusion des modèles) : il y en a beaucoup.
+- Passage vérifié dans Blender de la rue au dernier étage (1,85 m de haut, 28 cm de rayon). À refaire dans Unity avec le vrai joueur.
 
 ## À faire
 

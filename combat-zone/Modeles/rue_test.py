@@ -159,14 +159,14 @@ def block(name, a, b, mat, metres=3., only=None):
     (x0, y0, z0), (x1, y1, z1) = a, b
     faces = {"s": [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], "n": [(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)],
              "w": [(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)], "e": [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)],
-             "t": [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]}
+             "t": [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], "b": [(x0, y1, z0), (x1, y1, z0), (x1, y0, z0), (x0, y0, z0)]}
     v, f, uv = [], [], []
     for k, c in faces.items():
-        if only and k not in only:
+        if k not in (only or "snwet"):
             continue
         f.append(tuple(range(len(v), len(v) + 4)))
         v += c
-        uv += [((p[0], p[1]) if k == "t" else (p[0], p[2]) if k in "sn" else (p[1], p[2])) for p in c]
+        uv += [((p[0], p[1]) if k in "tb" else (p[0], p[2]) if k in "sn" else (p[1], p[2])) for p in c]
     me = bpy.data.meshes.new(name)
     me.from_pydata(v, [], f)
     me.uv_layers.new(name="UV").data.foreach_set("uv", [c / metres for p in uv for c in p])
@@ -247,6 +247,16 @@ kerb = pbr("Bordure", tex("concrete_floor_02"), tex("concrete_floor_02", "n"), .
 roof = pbr("Toit", tex("roof_09"), None, .95, (.5, .5, .5))
 brick = pbr("Brique sombre", tex("red_brick_03"), tex("red_brick_03", "n"), .9, (.62, .52, .48))
 dark = pbr("Interieur", (.012, .012, .014), rough=1)
+planks = pbr("Plancher", tex("worn_planks"), tex("worn_planks", "n"), .8, (.85, .80, .74))
+tiles = pbr("Carrelage", tex("floor_tiles_06"), tex("floor_tiles_06", "n"), .6, (.72, .70, .66))
+ceiling = pbr("Plafond", tex("painted_plaster_wall"), tex("painted_plaster_wall", "n"), .95, (.80, .78, .73))
+band = pbr("Soubassement", tex("painted_plaster_wall"), tex("painted_plaster_wall", "n"), .6, (.20, .30, .25))
+paint = pbr("Porte interieure", tex("painted_plaster_wall"), tex("painted_plaster_wall", "n"), .6, (.45, .38, .28))
+wallcolor = pbr("Mur couloir", tex("painted_plaster_wall"), tex("painted_plaster_wall", "n"), .85, (.78, .79, .70))
+paper = pbr("Mur creme", tex("plastered_wall_04"), tex("plastered_wall_04", "n"), .9, (.95, .90, .80))
+paper2 = pbr("Mur bleu", tex("painted_plaster_wall"), tex("painted_plaster_wall", "n"), .9, (.56, .68, .72))
+wood = pbr("Boiserie", (.10, .065, .04), rough=.6)
+stairs = pbr("Escalier", tex("concrete_floor_02"), tex("concrete_floor_02", "n"), .85, (.72, .70, .66))
 cable = pbr("Cable", (.01, .01, .01), rough=.6)
 KIT = f"{MOD}/modular_urban_apartments_facade/textures/modular_urban_apartments_facade_plaster_%s_1k.jpg"
 SKINS = [pbr("Enduit ocre", KIT % "diff", KIT % "nor_gl", .92, (.62, .60, .58)), pbr("Enduit gris", tex("grey_plaster_02"), tex("grey_plaster_02", "n"), .92, (.72, .70, .66)), pbr("Brique", tex("red_brick_03"), tex("red_brick_03", "n"), .9, (.80, .72, .68)),
@@ -256,18 +266,252 @@ load(APT)
 load(FAC)
 for name, target in (("modular_fire_escape", None), ("covered_car", 9000), ("street_lamp_01", 5000), ("street_lamp_02", 4000), ("modular_electricity_poles", None), ("trashbag", 1200), ("rollershutter_door", None),
                      ("utility_box_01", 1500), ("utility_box_02", 1800), ("concrete_road_barrier", 1200), ("concrete_road_barrier_02", 1500), ("metal_trash_can", 3500), ("exterior_aircon_unit", 3000), ("fire_hydrant", 6000),
-                     ("water_manhole_cover", 900), ("cardboard_box_01", 800), ("old_tyre", 900), ("planter_box_01", 1200), ("wooden_crate_01", 1500), ("namaqualand_stones_01", 1500), ("shrub_02", 9000), ("modular_chainlink_fence", None)):
+                     ("water_manhole_cover", 900), ("cardboard_box_01", 800), ("old_tyre", 900), ("planter_box_01", 1200), ("wooden_crate_01", 1500), ("namaqualand_stones_01", 1500), ("shrub_02", 9000), ("Sofa_01", 3000), ("ArmChair_01", 2500), ("WoodenTable_01", 1200), ("painted_wooden_chair_01", 1500), ("drawer_cabinet", 1800), ("wooden_bookshelf_worn", 1800), ("electric_stove", 2500), ("vintage_cabinet_01", 2500),
+                     ("caged_hanging_light", 1500), ("CoffeeTable_01", 1200), ("painted_wooden_cabinet", 1800), ("Television_01", 1800), ("old_bed_frame", 3000), ("steel_frame_shelves_01", 2000), ("modular_chainlink_fence", None)):
     load(name, target)
 colliders = []
 
 
-def building(x, y, turn, bays, floors, kit, skin, deep=11., shutters=(), escape=None, units=.25):
+def group(kit, M, names=None):
+    for n in names or kits[kit]:
+        put(kit, n, M, own=True)
+
+
+
+
+def hole(mesh, door=False):
+    """The openings of a wall piece: left, right, bottom, top, from its own origin."""
+    b = bmesh.new()
+    b.from_mesh(mesh)
+    parts = []
+    for e in b.edges:
+        p, q = [v.co for v in e.verts]
+        if len(e.link_faces) != 1 or max(p.z, q.z) < .01 or min(p.z, q.z) > 2.99 or max(p.x, q.x) < -2.99 or min(p.x, q.x) > -.01:
+            continue
+        parts.append([min(p.x, q.x), max(p.x, q.x), min(p.z, q.z), max(p.z, q.z)])
+    b.free()
+    parts.sort()
+    out = []
+    for e in parts:
+        if out and e[0] <= out[-1][1] + .02:
+            k = out[-1]
+            k[1], k[2], k[3] = max(k[1], e[1]), min(k[2], e[2]), max(k[3], e[3])
+        else:
+            out.append(e)
+    out = [e for e in out if e[1] - e[0] > .3]
+    if door:
+        for e in out:
+            e[2] = 0
+    return out or None
+
+
+def inside(base, w, deep, floors, skin, openings, door):
+    """Rooms, corridor and stairs of a building one can enter. The names start with INT_."""
+    def bl(name, a, c, mat, metres=2.5, only="snwetb"):
+        a, c = [min(p) for p in zip(a, c)], [max(p) for p in zip(a, c)]
+        o = block("INT_" + name, a, c, mat, metres, only)
+        o.matrix_world = base
+        return o
+
+    def wall(axis, level, at_, a, c, doors, mat, thick=.14):
+        """A wall along x or y with doorways."""
+        z, edges = level * 3, [a]
+        for d in sorted(doors):
+            edges += [d - .55, d + .55]
+        edges.append(c)
+
+        def part(p, q, lo, hi):
+            if axis == "x":
+                bl("Cloison", (p, at_, lo), (q, at_ + thick, hi), mat)
+                if lo == z:
+                    # Two colours in the corridor, as in old buildings.
+                    y = at_ + thick if at_ == Y0 else at_
+                    bl("Soubassement", (p, y - .012, z), (q, y + .012, z + 1.15), band)
+                    y = at_ if at_ == Y0 else at_ + thick
+                    bl("Plinthe", (p, y - .02, z), (q, y + .02, z + .12), wood, 1)
+            else:
+                bl("Cloison", (at_, p, lo), (at_ + thick, q, hi), mat)
+        for p, q in zip(edges[::2], edges[1::2]):
+            if q - p > .02:
+                part(p, q, z, z + 2.86)
+        for d in doors:
+            part(d - .55, d + .55, z + 2.12, z + 2.86)
+            if axis == "x" and R.random() < .7:
+                # The door, left open against the wall of the room.
+                g = -1 if at_ == Y0 else 1
+                y = at_ if g < 0 else at_ + thick
+                bl("Porte", (d + .50, y, z + .02), (d + .54, y + g * .98, z + 2.08), paint, 1.5)
+            for s in (-1, 1):
+                p, q = d + s * .55 - .05, d + s * .55 + .05
+                if axis == "x":
+                    bl("Chambranle", (p, at_ - .02, z), (q, at_ + thick + .02, z + 2.16), wood, 1)
+                else:
+                    bl("Chambranle", (at_ - .02, p, z), (at_ + thick + .02, q, z + 2.16), wood, 1)
+    s0, s1 = -3. * door - 3, -3. * door
+    Y0, Y1, back = 4.6, 6.4, deep - .15
+    for f in range(floors):
+        z = 3 * f
+        hall = f == 0
+        rooms = [paper, wallcolor, paper2][f % 3]
+        # Floors: planks in the rooms, tiles in the corridor. The stairs keep their hole.
+        for (xa, xb, ya, yb, mat) in ((-w, 0, .02, Y0, tiles if hall else planks), (-w, 0, Y0, Y1 + .14, tiles), (s0 - .001, s1, Y1 + .14, 6.76, tiles), (-w, s0, Y1 + .14, back, planks), (s1, 0, Y1 + .14, back, planks), (s0, s1, Y1 + .14, back, tiles)):
+            if (xa, xb) == (s0, s1) and f or yb == 6.76 and not f:
+                continue
+            bl("Sol", (xa, ya, z - (.14 if f else 0)), (xb, yb, z + .01), mat, 2, "t")
+            if f:
+                bl("Plafond", (xa, ya, z - .14), (xb, yb, z), ceiling, 3, "bsnwe")
+        if f == floors - 1:
+            bl("Plafond", (-w, 0, z + 2.86), (0, deep, z + 3), ceiling, 3, "b")
+        # Inner face of the front, around each window.
+        for b, o in enumerate(openings[f]):
+            e, t_ = -3 * b, .24
+            mat = wallcolor if hall and b == door else rooms
+            if o is None:
+                bl("Facade", (e - 3, .05, z), (e, t_, z + 2.9), mat)
+                continue
+            last = e - 3
+            for h in o:
+                l, r_, lo, hi = e + h[0], e + h[1], z + h[2], z + h[3]
+                bl("Facade", (last, .05, z), (l, t_, z + 2.9), mat, only="nwe")
+                bl("Facade", (l, .05, hi), (r_, t_, z + 2.9), mat, only="nb")
+                if h[2] > 0:
+                    bl("Facade", (l, .05, z), (r_, t_, lo), mat, only="nt")
+                if hall and b == door:
+                    for a, c in (((l - .08, -.05, z), (l + .06, .28, hi)), ((r_ - .06, -.05, z), (r_ + .08, .28, hi)), ((l - .08, -.05, hi - .06), (r_ + .08, .28, hi + .10))):
+                        bl("Chambranle", a, c, wood, 1)
+                last = r_
+            bl("Facade", (last, .05, z), (e, t_, z + 2.9), mat, only="nwe")
+        for a, c in (((-w, 0, z), (-w + .14, back, z + 2.9)), ((-.14, 0, z), (0, back, z + 2.9)), ((-w, back, z), (0, deep, z + 2.9))):
+            bl("Mur", a, c, rooms, only="ewsn")
+        # Corridor walls, then walls between rooms.
+        if hall:
+            wall("x", f, Y0, -w, s0, [-w + 3, s0 - 1.6], wallcolor)
+            wall("x", f, Y0, s1, 0, [s1 + 1.5], wallcolor)
+            cuts = [-w + 6, s0, s1 - .14]
+        else:
+            wall("x", f, Y0, -w, 0, [-w + 4.8, -w + 7.2, -1.8], wallcolor)
+            cuts = [-w + 6, -w + 12]
+        for c in cuts:
+            wall("y", f, c, .2, Y0, [] if c != cuts[0] or f % 2 else [2.6], rooms)
+        wall("x", f, Y1, -w, s0, [-w + 4.6, s0 - 1.4], wallcolor)
+        if s1 < 0:
+            wall("x", f, Y1, s1, 0, [s1 + 1.5], wallcolor)
+        for c in (-w + 6, s0, s1 - .14):
+            wall("y", f, c, Y1, back, [], rooms if c == -w + 6 else wallcolor)
+        # Two flights of stairs and a landing.
+        if f < floors - 1:
+            for i in range(9):
+                for xa, up in ((s0 + .14, i), (s0 + 1.55, 17 - i)):
+                    y = 6.75 + i * .29
+                    bl("Marche", (xa, y, z + up * 3 / 18), (xa + 1.32, y + .30, z + (up + 1) * 3 / 18), stairs, 1.5)
+            bl("Palier", (s0 + .14, 6.75 + 9 * .29, z + 1.36), (s1 - .14, back, z + 1.5), stairs, 1.5)
+            for xa, a, c in ((s0 + 1.48, 0, 1), (s0 + 1.53, 2, 1)):
+                rod((xa, 6.75, z + 1.0 + a * 1.5), (xa, 9.36, z + 1.0 + c * 1.5))
+                for i in range(5):
+                    k = i / 4
+                    q = a * 1.5 + (c - a) * 1.5 * k
+                    rod((xa, 6.8 + 2.5 * k, z + q), (xa, 6.8 + 2.5 * k, z + q + 1), .012)
+        else:
+            for h in (.35, .7, 1.02):
+                rod((s0 + .1, 6.5, z + h), (s0 + 1.5, 6.5, z + h))
+        furnish(base, w, z, f, s0, s1, Y0, Y1, back)
+
+
+def rod(a, b, r=.022):
+    """Handrail."""
+    a, b = Vector(a), Vector(b)
+    u, v = (b - a).normalized(), None
+    v = u.cross(Vector((1, 0, .01))).normalized()
+    n = u.cross(v)
+    pts = [p + (v * math.cos(k * math.pi / 3) + n * math.sin(k * math.pi / 3)) * r for p in (a, b) for k in range(6)]
+    me = bpy.data.meshes.new("INT_Rampe")
+    me.from_pydata(pts, [], [(k, (k + 1) % 6, 6 + (k + 1) % 6, 6 + k) for k in range(6)])
+    me.materials.append(cable)
+    o = bpy.data.objects.new("INT_Rampe", me)
+    o.matrix_world = OPEN_BASE[0]
+    scene.collection.objects.link(o)
+
+
+lamps = []
+
+
+def furnish(base, w, z, f, s0, s1, Y0, Y1, back):
+    def f_(n, x, y, turn=0, size=1., up=0.):
+        group(n, base @ at(x, y, z + .01 + up, turn, size))
+    # Living room, kitchen, bedroom, store room; the order changes with the floor.
+    plans = [(-w + 3, 2.4), (-w + 9, 2.4), (-3, 2.4)]
+    if f == 0:
+        f_("steel_frame_shelves_01", -w + 1.5, 4.25, 0, .1)
+        f_("steel_frame_shelves_01", -w + 4.6, 4.25, 0, .1)
+        f_("drawer_cabinet", s0 - .7, .75, 180)
+        for i in range(4):
+            f_("cardboard_box_01", -w + 1 + i * .7, 1.2 + R.random() * 2, R.uniform(0, 360), 1.6)
+        f_("old_bed_frame", -w + 2.2, 8.9, 0)
+        f_("painted_wooden_cabinet", s0 - 1.2, back - .35, 0)
+    else:
+        for k, (cx, cy) in enumerate(plans):
+            kind = (k + f) % 3
+            if kind == 0:
+                f_("Sofa_01", cx, 4.05, 0)
+                f_("CoffeeTable_01", cx - .1, 2.7, 0)
+                f_("ArmChair_01", cx - 1.9, 2.5, 70)
+                f_("painted_wooden_cabinet", cx + 1.2, .62, 180)
+                f_("Television_01", cx + 1.2, .62, 180, 1, 1.17)
+            elif kind == 1:
+                f_("WoodenTable_01", cx, 2.3, 90)
+                for a, c, t_ in ((-.2, 1.35, 170), (.5, 3.2, 10), (1.6, 2.2, 250)):
+                    f_("painted_wooden_chair_01", cx + a, c, t_)
+                f_("electric_stove", cx - 2.4, 4.2, 0)
+                f_("painted_wooden_cabinet", cx - 1.3, 4.3, 0)
+            else:
+                f_("old_bed_frame", cx + 1.2, 3.2, 90)
+                f_("vintage_cabinet_01", cx - 2, 4.2, 0)
+                f_("wooden_bookshelf_worn", cx - 2.55, 2.4, 90)
+        f_("steel_frame_shelves_01", -w + 2, back - .35, 0, .1)
+        f_("wooden_bookshelf_worn", s0 - 1.5, back - .3, 0)
+        for i in range(3):
+            f_("cardboard_box_01", -w + 3.6 + R.random() * 2, 7.4 + R.random() * 2.6, R.uniform(0, 360), 1.6)
+        f_("trashbag", -w + 6.6, 7.3, R.uniform(0, 360), 1.2)
+    for _ in range(26):
+        # Bits of plaster and rubbish on the floor.
+        x, y = R.uniform(-w + .4, -.4), R.choice((R.uniform(.5, 4.3), R.uniform(4.95, 6.2)))
+        put("namaqualand_stones_01", "namaqualand_stones_01_" + R.choice("bcde"), base @ at(x, y, z + .01, R.uniform(0, 360), R.uniform(.4, 1.2)))
+    for _ in range(4):
+        f_(R.choice(["cardboard_box_01", "trashbag"]), R.uniform(-w + .8, s0 - .5), R.choice((R.uniform(.7, 1.6), 4.98)), R.uniform(0, 360), 1.2)
+    for x, y in ((-w + 3.5, 5.55), (s0 + 1.5, 5.55), (-w + 3, 8.6), (s0 - 2.5, 8.6), (-w + 3, 2.6), (-w + 9, 2.6), (s0 + 1.5 if f == 0 else -3, 2.6)):
+        lamps.append(base @ Vector((x, y, z + 1.95)))
+        f_("caged_hanging_light", x, y, 0, 1, 2.86)
+
+
+OPEN_BASE = [None]
+
+
+def building(x, y, turn, bays, floors, kit, skin, deep=11., shutters=(), escape=None, units=.25, enter=None):
     """x, y: right end of the front, seen from the street."""
-    base, s = at(x, y, 0, turn), None if skin is None else SKINS[skin]
+    base, s = at(x, y, .15, turn), None if skin is None else SKINS[skin]
     doors = ["centered_large_01", "centered_small_01", "offset_small_01"] if kit == APT else ["centered_large_01", "recessed_large_01", "recessed_small_01"]
     door = R.randrange(bays)
     while door in shutters:
         door = R.randrange(bays)
+    openings = [[None] * bays for _ in range(floors)]
+    if enter is not None:
+        door, OPEN_BASE[0] = enter, base
+
+    def noglass(piece, M):
+        """Broken panes: one can shoot through."""
+        o = put(kit, piece, M)
+        if enter is not None:
+            key = o.data.name + "|ouvert"
+            if key not in bpy.data.meshes:
+                m = o.data.copy()
+                m.name = key
+                g = [i for i, x in enumerate(m.materials) if "glass" in x.name]
+                c = bmesh.new()
+                c.from_mesh(m)
+                bmesh.ops.delete(c, geom=[p for p in c.faces if p.material_index in g], context="FACES")
+                c.to_mesh(m)
+                c.free()
+            o.data = bpy.data.meshes[key]
     if kit == APT:
         column = [R.choice(["centered_large", "centered_double", "centered_small"]) for _ in range((bays + 1) // 2)]
         column = [column[min(i, bays - 1 - i)] for i in range(bays)]
@@ -278,8 +522,10 @@ def building(x, y, turn, bays, floors, kit, skin, deep=11., shutters=(), escape=
             M = base @ Matrix.Translation((-3 * b, 0, 3 * f))
             if f == 0 and b == door:
                 d = R.choice(doors)
-                put(kit, "wall_door_" + d, M, material=s)
-                put(kit, "door_" + d, M)
+                o = put(kit, "wall_door_" + d, M, material=s)
+                openings[f][b] = hole(o.data, True)
+                if enter is None:
+                    put(kit, "door_" + d, M)
                 if "dado_door_" + d in kits[kit]:
                     put(kit, "dado_door_" + d, M)
             elif f == 0 and b in shutters:
@@ -289,8 +535,10 @@ def building(x, y, turn, bays, floors, kit, skin, deep=11., shutters=(), escape=
             else:
                 n = ("01" if f < 2 else "02") if kit == APT else ("%02d" % (1 + min(f, 3)))
                 kind = column[b]
-                put(kit, f"wall_window_{kind}_{n}", M, material=s)
-                put(kit, f"window_{kind}_{n}", M)
+                o = put(kit, f"wall_window_{kind}_{n}", M, material=s)
+                openings[f][b] = hole(o.data)
+                if enter is None or escape != b:
+                    noglass(f"window_{kind}_{n}", M)
                 if f == 0:
                     put(kit, "dado_standard_standard_01", M)
                 elif R.random() < units and escape != b and kit == APT and kind == "centered_small":
@@ -307,11 +555,15 @@ def building(x, y, turn, bays, floors, kit, skin, deep=11., shutters=(), escape=
     top, w = floors * 3, 3 * bays
     sides = block("Murs", (-w, .02, 0), (0, deep, top + .55), s or brick, 3 if skin != 2 else 1.8, "wen")
     sides.matrix_world = base
-    for o in (block("Toit", (-w, .1, top - .1), (0, deep, top), roof, 4, "t"), block("Interieur", (-w + .1, .7, 0), (-.1, deep - .1, top - .2), dark, 3, "s")):
-        o.matrix_world = base
-    c = block("COL_immeuble", (-w, 0, 0), (0, deep, top), dark, 3)
-    c.matrix_world = base
-    colliders.append(c)
+    block("Toit", (-w, .1, top - .1), (0, deep, top), roof, 4, "t").matrix_world = base
+    if enter is not None:
+        inside(base, w, deep, floors, skin, openings, door)
+    else:
+        block("Interieur", (-w + .1, .7, 0), (-.1, deep - .1, top - .2), dark, 3, "s").matrix_world = base
+    c = None if enter is not None else block("COL_immeuble", (-w, 0, 0), (0, deep, top), dark, 3)
+    if c:
+        c.matrix_world = base
+        colliders.append(c)
     if escape is not None:
         for f in range(1, floors):
             M = base @ Matrix.Translation((-3 * escape - 1.5, -.80, 3 * f))
@@ -343,7 +595,7 @@ G = .15
 x = 0
 for bays, floors, kit, skin, shut, esc in ((6, 5, APT, 0, (4, 5), 2), (5, 4, FAC, None, (), None), (6, 6, APT, 1, (0, 1), 3), (5, 4, APT, 2, (3,), None)):
     x += bays * 3
-    building(x, W, 0, bays, floors, kit, skin, shutters=shut, escape=esc)
+    building(x, W, 0, bays, floors, kit, skin, shutters=shut, escape=esc, enter=1 if x == 18 else None)
     x += .02
 x = 0
 for bays, floors, kit, skin, shut, esc in ((5, 4, APT, 3, (1, 2), None), (7, 5, FAC, None, (), None), (5, 5, APT, 2, (0,), 2), (5, 6, APT, 0, (4,), None)):
@@ -352,11 +604,6 @@ for bays, floors, kit, skin, shut, esc in ((5, 4, APT, 3, (1, 2), None), (7, 5, 
 # The street is closed at both ends.
 building(76, -15, 270, 10, 5, APT, 1, shutters=(2, 7))
 building(-20, 15, 90, 10, 4, FAC, None)
-
-
-def group(kit, M, names=None):
-    for n in names or kits[kit]:
-        put(kit, n, M, own=True)
 
 
 for x, y, t in ((9, 3.3, 92), (27, -3.4, 88), (41, 3.25, 268), (55, -3.3, 95), (13.5, -3.35, 271), (50.5, 3.3, 86)):
@@ -408,9 +655,9 @@ def heap(x, y, n):
         group("cardboard_box_01", at(x + R.gauss(0, .9), y - .3 + R.uniform(-.5, .3), G, R.uniform(0, 360), R.uniform(1, 1.7)))
 
 
-for x, y, n in ((13.4, 7.3, 6), (31, -7.3, 7), (52, 7.3, 5), (3, -7.3, 4), (62, -7.2, 6), (7.5, 7.3, 4), (24.5, -7.3, 5), (40, 7.3, 6), (21, .2, 3)):
+for x, y, n in ((9.6, 7.35, 6), (31, -7.3, 7), (52, 7.3, 5), (3, -7.3, 4), (62, -7.2, 6), (7.5, 7.3, 4), (24.5, -7.3, 5), (40, 7.3, 6), (21, .2, 3)):
     heap(x, y, n)
-for x, y in ((11.6, 7.35), (33.4, -7.3), (50, 7.3)):
+for x, y in ((7.9, 7.4), (33.4, -7.3), (50, 7.3)):
     put("metal_trash_can", "metal_trash_can_rust", at(x, y, G, R.uniform(0, 360), 1.15))
 for i, (x, y, t) in enumerate(((23, 7.7, 0), (24.1, 7.7, 0), (12, -7.7, 180), (45, -7.7, 180), (46.1, -7.7, 180), (59, 7.7, 0))):
     group("utility_box_02" if i % 2 else "utility_box_01", at(x, y, G, t, 1.25))
@@ -464,6 +711,7 @@ for m in {m for o in scene.objects if o.type == "MESH" for m in o.data.materials
         e["teinte"] = [round(c, 3) for c in bsdf.inputs["Base Color"].default_value[:3]]
     e["rugosite"], e["verre"] = round(bsdf.inputs["Roughness"].default_value, 2), "glass" in m.name
     manifest[m.name] = e
+json.dump([[round(c, 2) for c in p] for p in lamps], open(OUT + "/lampes.json", "w"))
 json.dump(manifest, open(OUT + "/materiaux.json", "w"), indent=1, ensure_ascii=False)
 bpy.ops.export_scene.fbx(filepath=OUT + "/Rue_Test.fbx", object_types={"MESH"}, use_mesh_modifiers=False, bake_space_transform=False, apply_scale_options="FBX_SCALE_ALL", path_mode="STRIP", mesh_smooth_type="OFF", bake_anim=False)
 for c in colliders:
@@ -475,6 +723,12 @@ if len(sys.argv) > 4:
     t = w.node_tree.nodes.new("ShaderNodeTexEnvironment")
     t.image = bpy.data.images.load(sys.argv[4])
     w.node_tree.links.new(t.outputs[0], w.node_tree.nodes["Background"].inputs[0])
+    for p in lamps:
+        k = bpy.data.lights.new("Lampe", "POINT")
+        k.energy, k.color, k.shadow_soft_size = 80, (1, .88, .72), .10
+        o = bpy.data.objects.new("Lampe", k)
+        o.location = p
+        scene.collection.objects.link(o)
     k = bpy.data.lights.new("Soleil", "SUN")
     k.energy, k.angle, k.color = 4.5, .012, (1, .86, .68)
     o = bpy.data.objects.new("Soleil", k)
