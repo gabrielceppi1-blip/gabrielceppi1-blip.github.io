@@ -2,7 +2,7 @@ using System;
 namespace UnityEngine{
 public static class Mathf{public const float PI=(float)Math.PI,Deg2Rad=PI/180f,Rad2Deg=180f/PI;
 public static float Max(float a,float b)=>a>b?a:b;public static int Max(int a,int b)=>a>b?a:b;public static float Min(float a,float b)=>a<b?a:b;public static int Min(int a,int b)=>a<b?a:b;
-public static float Sqrt(float a)=>(float)Math.Sqrt(a);public static float Sin(float a)=>(float)Math.Sin(a);public static float Cos(float a)=>(float)Math.Cos(a);public static float Atan2(float a,float b)=>(float)Math.Atan2(a,b);public static float Abs(float a)=>Math.Abs(a);
+public static float Exp(float a)=>(float)Math.Exp(a);public static float Sqrt(float a)=>(float)Math.Sqrt(a);public static float Sin(float a)=>(float)Math.Sin(a);public static float Cos(float a)=>(float)Math.Cos(a);public static float Atan2(float a,float b)=>(float)Math.Atan2(a,b);public static float Abs(float a)=>Math.Abs(a);
 public static float Clamp(float v,float a,float b)=>v<a?a:v>b?b:v;public static float Clamp01(float v)=>Clamp(v,0,1);public static float Lerp(float a,float b,float t)=>a+(b-a)*Clamp01(t);public static float InverseLerp(float a,float b,float v)=>a!=b?Clamp01((v-a)/(b-a)):0;
 public static float Round(float a)=>(float)Math.Round(a);public static int Abs(int a)=>Math.Abs(a);public static float MoveTowards(float a,float b,float d)=>Math.Abs(b-a)<=d?b:a+Math.Sign(b-a)*d;}
 public struct Vector2{public float x,y;public Vector2(float a,float b){x=a;y=b;}public static Vector2 zero=>default;public float magnitude=>Mathf.Sqrt(x*x+y*y);

@@ -11,4 +11,6 @@ Fabrication, depuis ce dossier :
 
 La clé de signature n'est pas dans ce dépôt, et ne doit jamais y être.
 
-Différences avec Unity : collisions en boîtes droites (pas de rampe), pas de manette, boutons tactiles fixes.
+Les modèles sont fabriqués avec Blender par les scripts de `../Modeles`. L'île est décrite dans `../Assets/CombatZone/Runtime/Royale/CityPlan.cs`.
+
+Différences avec Unity : Unity n'a pas encore le Battle Royale. Ici, pas de manette et boutons tactiles fixes.

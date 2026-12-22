@@ -51,7 +51,7 @@ def material(name, color, rough=.6, metal=0., glow=0., wear=None, dirt=.25, scal
     noise.inputs["Scale"].default_value = scale
     noise.inputs["Detail"].default_value = 8
     l.new(place.outputs["Object"], noise.inputs["Vector"])
-    dusty = [.42, .25, .14, 1]
+    dusty = [.16, .145, .12, 1]
     color_now = mix(rgb, dusty, ramp(noise.outputs[0], .45, .8, dirt))
     if wear:
         bevel = n.new("ShaderNodeBevel")

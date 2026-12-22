@@ -15,7 +15,8 @@ namespace CombatZone
         Aim = 1 << 5,
         Reload = 1 << 6,
         Heal = 1 << 7,
-        Gadget = 1 << 8
+        Gadget = 1 << 8,
+        Swap = 1 << 9
     }
 
     /// <summary>
