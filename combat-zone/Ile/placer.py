@@ -172,7 +172,7 @@ def along(r, f):
 wires = []; AUTOS = []
 def auto(x, y):
     """Another car each time: army trucks near the base, tractors in the fields."""
-    if not AUTOS: AUTOS.extend(["voiture", "voiture", "voiture", "auto_blanche", "auto_rouge", "auto_bleue", "break_bleu", "camionnette", "fourgon", "auto_brulee", "auto_calee", "auto_blanche", "auto_rouge", "break_bleu", "auto_bleue", "camionnette", "auto_retournee", "fourgon_noir"]); R.shuffle(AUTOS)
+    if not AUTOS: AUTOS.extend(["voiture", "voiture", "voiture", "auto_blanche", "auto_rouge", "auto_bleue", "break_bleu", "camionnette", "fourgon", "auto_brulee", "auto_blanche", "auto_blanche", "auto_rouge", "break_bleu", "auto_bleue", "camionnette", "auto_retournee", "fourgon_noir"]); R.shuffle(AUTOS)
     return R.choice(("break_armee", "camion_armee", "ambulance", "break_armee")) if x > 262 and -80 < y < 60 else AUTOS.pop()
 for n, (r, f) in enumerate(zip(J["roads"], J["bridge"])):
     prev = None
@@ -261,7 +261,7 @@ for i, b in enumerate(b for b in B if b[4] in HOMES):
     elif g == 3: side(b, [("cloture_bois", 0, back + 3.4, 0), ("tricycle", 2, back - 1, 40), ("table_pique", -2.2, back, 0)])
     elif g == 4: side(b, [("portique", 0, back + 2, 0)])
     elif g == 5: side(b, [("velo", W / 2 + .7, 0, 90), ("botte", -2, back - 1.6, 20), ("botte", -.4, back - 1.4, 0), ("futs_peints", 2.6, back - 1, 0)])
-    else: side(b, [("palissade", W / 2 + 2.4, u * 3.4, 90) for u in (-1, 0, 1)] + [("auto_calee", -W / 2 - 2.6, 1, 180)])
+    else: side(b, [("palissade", W / 2 + 2.4, u * 3.4, 90) for u in (-1, 0, 1)] + [("auto_blanche", -W / 2 - 2.6, 1, 180)])
 for b in [b for b in B if b[4] in ("grange_verte", "vieille_ferme", "grange_atelier")]:
     W, L = SIZE[b[4]]; side(b, [("tracteur" if b[4] == "vieille_ferme" else "tracteur_rouge", -W / 2 - 3, -L / 2 + 1, 30), ("botte_ronde", W / 2 + 2.6, 2, 0), ("botte_ronde", W / 2 + 2.8, 4.8, 40), ("botte_ronde", W / 2 + 5.4, 3.2, 80), ("botte", W / 2 + 3, -1.4, 10), ("cloture_bois", 0, L / 2 + 5, 0), ("cloture_bois", -10.4, L / 2 + 5, 0), ("tonneaux", -W / 2 - 3.4, 4, 0)])
 def spot(X, Y, r, flat, reach=70, dist=9):

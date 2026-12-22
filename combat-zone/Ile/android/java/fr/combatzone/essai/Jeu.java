@@ -50,10 +50,10 @@ public class Jeu extends Activity {
         }
     }
 
-    /** Back pauses the game first, and leaves it from the menu. */
+    /** Back pauses the game first; in the menu it asks: back to the menu, or leave. */
     @Override
     public void onBackPressed() {
-        view.evaluateJavascript("window.czPause?czPause():false", paused -> {
+        view.evaluateJavascript("window.czBack?czBack():false", paused -> {
             if (!"true".equals(paused)) {
                 finish();
             }
@@ -81,6 +81,17 @@ public class Jeu extends Activity {
 
     /** Serves the files of the game from inside the app. */
     private class Page extends WebViewClient {
+        /** The button "quit the game" of the page. */
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
+            if (request.getUrl().toString().equals(HOME + "quitter")) {
+                finish();
+                return true;
+            }
+
+            return false;
+        }
+
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
             String address = request.getUrl().toString();

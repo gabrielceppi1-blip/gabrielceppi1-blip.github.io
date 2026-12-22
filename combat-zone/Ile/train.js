@@ -8,7 +8,7 @@ const [IN,OUT]=W.PL.rail.tunnels.map(t=>near(t[0],t[1])),A=IN-18,B=OUT+18;      
 const at=(s,o)=>{s=clamp(s,0,N-.001);const i=s|0,k=s-i,p=L[i],q=L[i+1];return o.set(p[0]+(q[0]-p[0])*k,p[2]+(q[2]-p[2])*k,-(p[1]+(q[1]-p[1])*k))};
 const CARS=[['train_loco',6.6],['train_citerne',6.05],['train_couvert',5.4],['train_caisses',6.05],['train_plat',6.05],['train_auto',6.05],['train_couvert',5.4]],models={},shape={};
 const u=v3(),w=v3(),cars=[];let back=0;
-for(const[n,h]of CARS){const o=new T.Group,q=models[n]??={near:W.single(n),far:W.single(n,'far')},a=q.used?q.near.clone():q.near,f=q.used?q.far.clone():q.far;q.used=1;for(const g of[a,f])g.traverse(m=>{if(m.isMesh)m.receiveShadow=true});o.add(a,f);o.rotation.order='YXZ';const s=shape[n]??=W.octree(W.A[n]);
+for(const[n,h]of CARS){const o=new T.Group,q=models[n]??={near:W.single(n),far:W.single(n,'far')},a=q.used?q.near.clone():q.near,f=q.used?q.far.clone():q.far;q.used=1;for(const g of[a,f])g.traverse(m=>{if(m.isMesh){m.receiveShadow=true;m.castShadow=g===a;m.userData.vif=true}});o.add(a,f);o.rotation.order='YXZ';const s=shape[n]??=W.octree(W.A[n]);
   if(cars.length)back+=cars[cars.length-1].h+h+.55;const e={o:s.o,x:0,y:-900,z:0,c:1,s:0,k:1,r:s.r,lo:-900,hi:-899,R:s.r+1.5,n,wagon:1,dx:0,dz:0};
   const b=new T.Mesh(new T.PlaneGeometry(4.6,h*2.2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:blob,color:0,transparent:true,opacity:.75,depthWrite:false}));b.position.y=.13;b.renderOrder=1;o.add(b);
   const c={n,h,back,o,near:a,far:f,e,p:v3(),yaw:0,pitch:0,on:false,was:null};e.car=c;cars.push(c);W.movers.push(e);scene.add(o);o.visible=false}

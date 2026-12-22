@@ -40,7 +40,7 @@ function apply(o){const G=g.BR.G,t=performance.now();for(const[id,kind,name,team
  if(o.z){const[x,z,r,n,ph,left,cl,end]=o.z,was=G.closing,p=G.phase;G.zone={x,z,r};G.next=n?{x:n[0],z:n[1],r:n[2]}:null;G.phase=ph;G.left=left;G.closing=!!cl;G.end=!!end;if(!was&&cl)g.BR.shout('La zone se referme !');else if(ph>p&&n)g.BR.shout('Nouvelle zone sur la carte')}
  if(o.w)g.BR.SV.mirror(o.w);if(o.v&&G.arene)g.BR.AM.mirror(o.v)}
 /** Somebody of the host's world, on the guest's screen. */
-function puppet(a,dt,near){glide(a,dt);if(a.sol!==undefined)a.sol=a.y;a.v=a.p1&&a.p0?Math.hypot(a.p1[0]-a.p0[0],a.p1[2]-a.p0[2])/Math.max(.03,a.gT):0;a.vx=a.p1?(a.p1[0]-a.p0[0])/Math.max(.03,a.gT):0;a.vz=a.p1?(a.p1[2]-a.p0[2])/Math.max(.03,a.gT):0;a.noise=Math.max(0,(a.noise??0)-dt);if(a.team==='z'){a.cry-=dt;if(a.cry<0){a.cry=4+Math.random()*7;if(near)g.growl(a,a.boss)}}}
+function puppet(a,dt,near){glide(a,dt);if(a.sol!==undefined)a.sol=a.y;a.v=a.p1&&a.p0?Math.hypot(a.p1[0]-a.p0[0],a.p1[2]-a.p0[2])/Math.max(.03,a.gT):0;a.vx=a.p1?(a.p1[0]-a.p0[0])/Math.max(.03,a.gT):0;a.vz=a.p1?(a.p1[2]-a.p0[2])/Math.max(.03,a.gT):0;if(a.team!=='z')g.AI.hips(a);a.noise=Math.max(0,(a.noise??0)-dt);if(a.team==='z'){a.cry-=dt;if(a.cry<0){a.cry=4+Math.random()*7;if(near)g.growl(a,a.boss)}}}
 // ---------- Cars ----------
 const car=i=>g.cars.find(c=>c.id===i);
 function carsOut(dt){const o=[];for(const c of g.cars){c.other=Math.max(0,(c.other??0)-dt);const me=c===g.ride();if(c.other>0&&!me)continue;const move=Math.abs(c.v)>.05||c.vel.lengthSq()>.02||c.air||c.rpm>.02;if(me||move||c.dirty>0||N.host&&c.dead){if(!me&&!move)c.dirty=Math.max(0,(c.dirty??0)-1);else c.dirty=6;if(me||move||c.dirty%2===0||N.host&&(c.dead*4|0)%4===0)o.push([c.id,f2(c.p.x),f2(c.p.y),f2(c.p.z),f2(c.yaw),f2(c.pitch),f2(c.roll),f2(c.v),f2(c.rpm),Math.ceil(c.hp),c.dead?Math.ceil(c.dead):0,me?1:0])}}return o}
@@ -59,7 +59,7 @@ function hear(o){const G=g.BR.G;switch(o.k){
  case'monde':if(!N.guest||!G.on)break;G.items.length=0;for(const i of o.items)G.items.push(back(i));g.BR.CH.all.length=0;for(const[x,y,z,b,r,op]of o.coffres)g.BR.CH.all.push({x,y,z,b,r,o:op,open:!!op,g:op?9:0});if(G.arene)break;if(o.avion)g.planeIs(o.avion);else g.near(o.moi);break;
  case's':N.last=performance.now();if(!G.on||!N.on)break;if(o.m)theirs(o.m);if(o.c)carsIn(o.c);if(o.a&&N.guest)apply(o);break;
  case'qui':if(N.host&&Array.isArray(o.L))for(const i of o.L)told.delete(i);break;
- case'tir':{const a=person(o.i);if(!a||!G.on)break;const p=o.p?v3(...o.p):g.muzzle(a),q=v3(...o.q);g.tracer(p,q,o.c);if(o.s&&a.sT!==performance.now())g.sound(o.s,p,.8);a.noise=1.6;if(a.remote)a.shown=1;break}
+ case'tir':{const a=person(o.i);if(!a||!G.on)break;const p=o.p?v3(...o.p):g.muzzle(a),q=v3(...o.q);g.tracer(p,q,o.c);if(o.s&&a.sT!==performance.now())g.sound(o.s,p,.8);a.noise=1.6;a.recul=1;if(a.remote)a.shown=1;break}
  case'touche':{const a=person(o.i);if(N.host&&a&&a!==N.other&&a.alive)g.AI.damage(a,o.d,N.other,o.h);break}
  case'mal':{if(!G.on)break;const a=person(o.i);g.BR.hurt(o.d,'Éliminé par '+(a?.name??N.name),false,a&&a!==g.AI.player?a:undefined);break}
  case'mort':{const a=person(o.i),by=person(o.b);if(!a||!G.on)break;if(a===N.other){N.pending=!!o.p;a.hidden=false;a.up=false;if(a.alive)g.AI.kill(a,by===a?null:by,o.h);break}if(N.guest&&a.alive)g.AI.kill(a,by,o.h);break}
