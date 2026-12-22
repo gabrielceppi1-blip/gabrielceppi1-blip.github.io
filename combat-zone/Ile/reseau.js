@@ -30,8 +30,10 @@ function snapshot(){const A=[],fresh=[],G=g.BR.G,V=g.BR.SV.V;for(const a of g.AI
    A.push([a.id,f2(a.x),f2(a.y),f2(a.z),f2(a.yaw),f2(a.pitch),CL().indexOf(a.clip),f2(a.speed),(a.hidden?1:0)|(a.veil?2:0)|(a.low?4:0)|(a.state==='saut'?8:0)|(a.state==='avion'?16:0),a.arm?a.arm.i:-1,a.cuts??0,Math.ceil(a.hp)])}
  const z=G.zone,n=G.next,o={k:'s',m:mine(),a:A,tr:[f2(g.TR.s),f2(g.TR.wait)]};if(fresh.length)o.n=fresh;
  if(G.arene)o.v=g.BR.AM.state();else if(G.survie)o.w=[V.wave,V.left,V.boss,f2(V.wait),V.total,f2(V.alone??0),V.kind,...g.BR.SV.sky.map(h=>h.on?[f2(h.p.x),f2(h.p.y),f2(h.p.z),f2(h.yaw),f2(h.pitch),f2(h.roll),h.down?1:0]:0)];else o.z=[f2(z.x),f2(z.z),f2(z.r),n?[f2(n.x),f2(n.z),f2(n.r)]:0,G.phase,f2(G.left),G.closing?1:0,G.end?1:0];return o}
-function apply(o){const G=g.BR.G,t=performance.now();for(const[id,kind,name,team,size,tint,type,boss,ally]of o.n??[]){const old=ids.get(id);if(old?.alive)continue;const a=g.AI.add(kind,{name,team,size,tint,type:type||undefined,boss:!!boss,ally:!!ally,puppet:true,brain:puppet,hidden:true,cry:Math.random()*5,clip0:team==='z'?'z_repos':'repos'});ids.set(id,a);a.net=id}
+function apply(o){const G=g.BR.G,t=performance.now();for(const[id,kind,name,team,size,tint,type,boss,ally]of o.n??[]){const old=ids.get(id);if(old?.alive&&g.AI.actors.includes(old))continue;const a=g.AI.add(kind,{name,team,size,tint,type:type||undefined,boss:!!boss,ally:!!ally,puppet:true,brain:puppet,hidden:true,cry:Math.random()*5,clip0:team==='z'?'z_repos':'repos'});ids.set(id,a);a.net=id}
  const here=new Set;for(const[id,x,y,z,yaw,pitch,clip,speed,fl,gun,cuts,hp]of o.a){here.add(id);const a=ids.get(id);if(!a?.alive)continue;aimAt(a,x,y,z,yaw,pitch);const c=CL()[clip];if(c&&(a.clip!==c||a.cuts0!==cuts))g.PP.play(a,c,speed,a.cuts0!==undefined&&a.cuts0!==cuts);a.speed=speed;a.cuts0=cuts;a.hidden=!!(fl&1);a.veil=!!(fl&2);a.low=!!(fl&4);a.state=fl&16?'avion':fl&8?'saut':'libre';a.sol=fl&24?undefined:0;a.eye=a.low?1.05:1.55;a.hp=hp;if(gun>=0){const w=g.ARMS[gun];a.arm=w;a.gun=w.n}}
+ // Somebody one has never been told about (the map was still opening): asks who it is.
+ if(t-(N.ask??0)>500){const all=new Set(g.AI.actors),L=[...here].filter(id=>{const a=ids.get(id);return!a||a.alive&&!all.has(a)});if(L.length){N.ask=t;send({k:'qui',L})}}
  // Somebody the host no longer speaks of has gone.
  for(const[id,a]of ids)if(!here.has(id)){if(a.alive&&(a.miss=(a.miss??0)+1)>6){a.alive=false;a.hidden=true;a.dead=30}}else a.miss=0;
  N.seen=t;N.roster=N.roster||o.a.length>0;if(o.tr){const[s,w]=o.tr;if(w>0){if(g.TR.wait<=0)g.TR.wait=w}else if(g.TR.wait>0||Math.abs(g.TR.s-s)>2.2)g.TR.s=s}
@@ -56,6 +58,7 @@ function hear(o){const G=g.BR.G;switch(o.k){
  case'debut':break;case'pret':if(N.host&&N.wait){N.wait=false;enter()}break;
  case'monde':if(!N.guest||!G.on)break;G.items.length=0;for(const i of o.items)G.items.push(back(i));g.BR.CH.all.length=0;for(const[x,y,z,b,r,op]of o.coffres)g.BR.CH.all.push({x,y,z,b,r,o:op,open:!!op,g:op?9:0});if(G.arene)break;if(o.avion)g.planeIs(o.avion);else g.near(o.moi);break;
  case's':N.last=performance.now();if(!G.on||!N.on)break;if(o.m)theirs(o.m);if(o.c)carsIn(o.c);if(o.a&&N.guest)apply(o);break;
+ case'qui':if(N.host&&Array.isArray(o.L))for(const i of o.L)told.delete(i);break;
  case'tir':{const a=person(o.i);if(!a||!G.on)break;const p=o.p?v3(...o.p):g.muzzle(a),q=v3(...o.q);g.tracer(p,q,o.c);if(o.s&&a.sT!==performance.now())g.sound(o.s,p,.8);a.noise=1.6;if(a.remote)a.shown=1;break}
  case'touche':{const a=person(o.i);if(N.host&&a&&a!==N.other&&a.alive)g.AI.damage(a,o.d,N.other,o.h);break}
  case'mal':{if(!G.on)break;const a=person(o.i);g.BR.hurt(o.d,'Éliminé par '+(a?.name??N.name),false,a&&a!==g.AI.player?a:undefined);break}

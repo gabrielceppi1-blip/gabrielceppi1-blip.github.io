@@ -81,7 +81,7 @@ function kill(a,by,head){a.alive=false;a.killer=by;a.dead=0;a.hp=0;a.path=null;a
 // ---------- Fights ----------
 const rival=(a,b)=>b.alive&&b.team!==a.team&&!b.hidden&&b.state!=='saut';
 function watch(a){let best=null,bd=1e9;const L=S.list;for(const b of L){if(b===a||!rival(a,b))continue;const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),range=((a.arm?.scope?135:78)+(b.noise>0?45:0))*(b.player||b.remote||b.ally||a.ally?1:.75*S.pace);if(d>range)continue;const k=Math.abs(ang(Math.atan2(-dx,-dz)-a.yaw));if(k>1.15&&d>9&&b!==a.alarm&&!(b.noise>0&&d<55))continue;const s=d*(b===a.target?.7:1)*(b===a.alarm?.5:1);if(s<bd){bd=s;best=b}}
-  a.alarm=null;if(best&&!sight(a,best))best=null;if(best){if(a.target!==best){a.react=R(.28,.75)/S.skill+(bd>45?.25:0)-(a.last?.12:0);a.burst=0;a.duel=0;call(a,best)}a.target=best;a.via=null;a.last={x:best.x,y:best.y,z:best.z,t:7};a.seen=1}else if(a.target){const t=a.target;a.target=null;if(t.alive!==false)lost(a,t)}else hear(a)}
+  a.alarm=null;if(best&&!sight(a,best))best=null;if(best){if(a.target!==best){a.react=R(.28,.75)/S.skill+(bd>45?.25:0)-(a.last?.12:0);a.burst=0;a.showT=0;call(a,best)}a.target=best;a.via=null;a.last={x:best.x,y:best.y,z:best.z,t:7};a.seen=1}else if(a.target){const t=a.target;a.target=null;if(t.alive!==false)lost(a,t)}else hear(a)}
 const mine=a=>(!a.ally||S.arene)&&!S.busy?.(a);
 /** A way round, by the side of where somebody is. */
 function flank(a,t){const dx=a.x-t.x,dz=a.z-t.z,d=Math.hypot(dx,dz);if(d<7)return null;const s=Math.random()<.5?1:-1;for(const k of[s,-s])for(let i=0;i<3;i++){const w=R(6,Math.min(13,d*.7)),f=R(0,5),x=t.x+(dx*f-dz*w*k)/d,z=t.z+(dz*f+dx*w*k)/d,j=ix(x,z);if(free(j)&&linked(j))return[x,z]}return null}
@@ -96,8 +96,8 @@ function hide(a,t){let best=null,b=1e9,n=0;const D=Math.hypot(t.x-a.x,t.z-a.z);f
 function shelter(a,t){if(a.inside&&a.area?.ready){const q=ST.any(a.area,(x,y,z)=>Math.hypot(x-a.x,z-a.z)<7&&Math.abs(y-a.y)<1&&!sight({x,y,z,eye:1.4},t),24);return q&&[q[0],q[2],q[1]]}const h=hide(a,t);return h&&[...h,a.y]}
 const reach=(a,q)=>{if(a.inside&&a.area?.ready)return walkTo(a,q[0],q[2]??a.y,q[1]);a.path=way(a.x,a.z,q[0],q[1],1500,a)??[[q[0],q[1]]];a.pi=0;return true};
 function shoot(a,t,d,dt){if(a.react<=0&&a.reload<=0&&Math.abs(ang(a.yaw-a.look))<.25){a.shotT-=dt;a.hold-=dt;if(a.hold<=0&&a.shotT<=0){if(a.burst<=0)a.burst=a.arm.bolt?1:d<13?9:3+(Math.random()*4|0);fire(a,t);if(--a.burst<=0)a.hold=a.arm.bolt?.5:R(.22,.7)*(1+d/70);if(a.ammo<=0){a.reload=a.arm.load*1.25;a.ammo=a.arm.size}}}}
-function fight(a,dt){const t=a.target,dx=t.x-a.x,dz=t.z-a.z,d=Math.hypot(dx,dz)||.1;a.look=Math.atan2(-dx,-dz);a.aimp=clamp(Math.atan2(t.y+(t.eye??1.5)*.8-a.y-1.42,d),-.9,.9);a.react-=dt;a.expo=(a.expo??0)+dt;a.duel=(a.duel??0)+dt;
-  if(a.duel>a.nerve+(a.brave>.4?2:6)&&!a.inside&&mine(a)&&!a.arm.scope&&d>7){a.duel=0;const p=flank(a,t);if(p){a.path=way(a.x,a.z,...p,1500,a)??[p];a.pi=0;a.manT=R(1.4,3);a.state='contour';return}}
+function fight(a,dt){const t=a.target,dx=t.x-a.x,dz=t.z-a.z,d=Math.hypot(dx,dz)||.1;a.look=Math.atan2(-dx,-dz);a.aimp=clamp(Math.atan2(t.y+(t.eye??1.5)*.8-a.y-1.42,d),-.9,.9);a.react-=dt;a.expo=(a.expo??0)+dt;a.showT=(a.showT??0)+dt;
+  if(a.showT>a.nerve+(a.brave>.4?2:6)&&!a.inside&&mine(a)&&!a.arm.scope&&d>7){a.showT=0;const p=flank(a,t);if(p){a.path=way(a.x,a.z,...p,1500,a)??[p];a.pi=0;a.manT=R(1.4,3);a.state='contour';return}}
   // Hurt, empty, or in the open for too long: behind something, then out again.
   if(!a.fled&&(a.hp<42||a.reload>0&&d>9||a.expo>a.nerve&&d>11)&&Math.random()<dt*3){const h=shelter(a,t);a.fled=a.hp<42?5:3.5;if(h&&reach(a,h)){a.state='abri';a.peek=[a.x,a.z,a.y];a.heal=0;a.sit=a.hp<60?3.2:R(.5,1.5);a.expo=0;a.nerve=R(1.4,3.6);return}}
   if(a.bombs>0&&d>9&&d<27&&(a.lobT=(a.lobT??R(2,6))-dt)<0){a.lobT=R(5,11);if(!a.inside||Math.abs(t.y-a.y)<1){a.bombs--;c.lob?.(a,t)}}
