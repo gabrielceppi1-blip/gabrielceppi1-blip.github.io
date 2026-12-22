@@ -127,3 +127,8 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] **Plus d'armes** : une mitraillette compacte dans l'esprit « MSMC », un fusil de précision à verrou dans l'esprit « Ballista », et d'autres (vrais modèles 3D, noms à nous).
 - [ ] **Plus d'accessoires** pour les armes.
 - [ ] Menus carrés, bien faits ; chaque image correspond exactement à ce qu'elle montre.
+- [ ] Accueil : une icône **MULTIJOUEUR → « Partie en ligne »**, on clique, on choisit son mode, ça lance. Inviter un pote = une seule touche.
+- [ ] Mode **24/7** sur deux petites cartes à nous (cour de conteneurs carrée, lotissement à deux maisons) : même façon de jouer que ses références, dessin original.
+- [ ] Vraies améliorations d'armes : **canon long, canon court, types de munitions**…, pas juste un silencieux.
+- [ ] **Atouts** (avantages à choisir avant la partie).
+- [ ] « Qu'il ressemble à BO2 / MW3 2011 avec les graphismes 2025 ». Dire le temps prévu à chaque étape.

@@ -28,7 +28,7 @@ def green(c, k):
 def olive(i): a = np.asarray(i.convert("RGB")).astype(np.float32); l = a.mean(2, keepdims=True); return Image.fromarray(np.clip(l * np.array([.78, .80, .56]) * .85, 0, 255).astype(np.uint8))
 def wire(i): a = np.asarray(i.convert("RGB")).astype(np.float32); l = a.max(2); return Image.fromarray(np.dstack([np.maximum(a, 70), np.clip((l - 28) * 7, 0, 255)]).astype(np.uint8), "RGBA")
 BIG = ("_loin", "rock_07", "rock_moss", "train_", "crepi", "castle", "granite", "grey_roof", "vitrail", "concrete", "corrugated", "box_profile", "clay", "plaster", "brick", "metal_plate", "rusty_metal", "green_metal", "planks", "wood_floor", "floor_tiles", "roof", "facade", "m4_", "akm_", "ksr_", "service_pistol", "hesco", "container", "An2", "maison_bois", "cabanon", "epicerie", "guet", "chateau", "antenne", "manufacture", "halle", "minoterie", "camion", "car_brule", "bulldozer", "benne", "tente", "chariot", "vieille", "Pompe", "enseigne", "volets", "vitrail", "horloge", *__import__("tailles").PRETES)
-for n in ("batiments", "objets", "lieux", "village", "rues0", "rues1", "rues2", "rues3", "train", "armes"):
+for n in ("batiments", "objets", "lieux", "village", "rues0", "rues1", "rues2", "rues3", "train", "armes", "armes2"):
     j = json.load(open(f"{O}/{n}.json"))
     if n == "objets": [j["assets"].pop(k, None) for k in ("m4", "m4_chargeur", "akm", "akm_chargeur", "ksr", "pistolet", "pistolet_culasse", "pistolet_chargeur", "viseur")]      # replaced by the pack "armes"
     used = {p["m"] for a in j["assets"].values() for l in a["parts"].values() for p in l}; mats = {}
@@ -37,7 +37,7 @@ for n in ("batiments", "objets", "lieux", "village", "rues0", "rues1", "rues2", 
         d = dict(d); d.pop("transparence", None)
         for k, q in (("couleur", 80), ("relief", 82), ("rugosite_metal", 72)):
             if k not in d: continue
-            src = d[k]; b = os.path.basename(src).rsplit(".", 1)[0].replace("+", "").replace("-", "_") + ".webp"; big = any(x in b for x in BIG); gun = n == "armes" and "Coffre" not in b and "Trousse" not in b
+            src = d[k]; b = os.path.basename(src).rsplit(".", 1)[0].replace("+", "").replace("-", "_") + ".webp"; big = any(x in b for x in BIG); gun = n in ("armes", "armes2") and "Coffre" not in b and "Trousse" not in b
             if gun: pic(src, b, 1024 if k == "rugosite_metal" else 2048, 90); d[k] = b; continue
             pic(src, b, (2048 if "feuilles" in b or big else 1024) if k == "couleur" else 1024 if k == "relief" else 512, 90 if b.startswith(("m4", "akm", "ksr")) or "feuilles" in b or "loin" in b else q, wire if "fence_wire_diff" in b else olive if b == "An2Tex.webp" else filled if b.startswith("searsia_lucida_diff") else None); d[k] = b
         mats[m] = d

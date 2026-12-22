@@ -118,7 +118,7 @@ lampes(A, (-17, -12.6, -8), (-10, -5, 0, 5, 10), H - .4); lampes(A, (7, 11.5, 16
 p, L, s, e = flight(A, 17.4, 16.4, -.1, -13.4, 0, 34, H + .1, 1.5, grille); A.rail(p + s, p + s + L + e, 1.05, jaune); A.rail(p - s, p - s + L + e, 1.05, jaune); A.box((2.2, 15.6, H - .12), (4.1, 17.2, H), grille, 2, "snwetb"); A.box((2.2, 13., H - .12), (4., 15.6, H), grille, 2, "snwetb"); A.rail((2.2, 13.2, H), (2.2, 17.2, H), 1.05, jaune); A.rail((2.2, 17.2, H), (4., 17.2, H), 1.05, jaune)
 for x, y in ((2.4, 17), (4, 17), (2.4, 14.4), (4, 14.4)): A.box((x - .07, y - .07, -1), (x + .07, y + .07, H), acier, 1, "snwe")
 [A.whole("exterior_aircon_unit", T((x, y, H)) @ turn(a), 700, 60) for x, y, a in ((-14, 6, 0), (-11.6, 6, 0), (9, -8, 90), (12, 8, 0))]; A.box((-16, -6, H), (-12, -3.6, H + 1.6), tolegrise, 2); A.box((8, 2, H), (10.6, 5, H + 1.3), tolegrise, 2)
-DOORS["centre"] = [(0, -Y, "s"), (1.7, Y, "n"), (-11.7, Y, "n")]
+DOORS["centre"] = [(0, -Y, "s"), (1.7, Y, "n"), (13.3, Y, "n")]
 # the north wall opens on the roof stairs: low there
 # ---------- Filling station: two pump islands, a shop ----------
 PUMP = ready("57a98627"); A = Asset("station"); A.box((-11, -9.5, -1.6), (11, 9.5, .06), dalle, 4, "snwet")

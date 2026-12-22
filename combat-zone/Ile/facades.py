@@ -61,7 +61,7 @@ def hall(name, W, D, H, skin, metres, gate, windows, archroof, roofm, sidedoors,
         h = [(m - g / 2, m + g / 2, 0, hh) for s, m, g, hh in gate if s == k] + [(m - .75, m + .75, 0, 2.35) for s, m in sidedoors if s == k]
         for a in range(windows.get(k, 0)):
             m = -L / 2 + L * (a + .5) / windows[k]; q = (m - 1.6, m + 1.6, H - 1.9, H - .5)
-            if not any(g[0] - .4 < q[1] and g[1] + .4 > q[0] and g[3] > q[2] - .3 for g in h): h.append(q)
+            if not any(g[0] - .4 < q[1] and g[1] + .4 > q[0] for g in h): h.append(q)      # never over a door: the wall under the window would close it
         side(M, L, h); keep = A.M; A.M = A.M @ M
         for q, m, g, hh in gate:                            # two big leaves pushed aside on their rail
             if q != k or k in bare: continue
@@ -90,7 +90,13 @@ def hall(name, W, D, H, skin, metres, gate, windows, archroof, roofm, sidedoors,
     # Steel frames.
     for i in range(int(W / 5) + 1):
         x = -w + .25 + i * (W - .5) / int(W / 5)
-        for s in (-1, 1): A.box((x - .12, s * (d - .32) - .12, 0), (x + .12, s * (d - .32) + .12, H), acier, 1.5, "snwe")
+        for s in (-1, 1):                                   # a post never stands in a doorway
+            u = x
+            for q, m, g in [(q, m, 1.5) for q, m in sidedoors] + [(q, m, g) for q, m, g, hh in gate]:
+                if q == ("s" if s < 0 else "n"):
+                    m = m * -s; r = g / 2 + .3
+                    if abs(u - m) < r: u = m + (r if u >= m else -r)
+            A.box((u - .12, s * (d - .32) - .12, 0), (u + .12, s * (d - .32) + .12, H), acier, 1.5, "snwe")
         for (y0, z0), (y1, z1) in zip(prof[::2] if n > 2 else prof, prof[2::2] if n > 2 else prof[1:]): A.bar((x, y0 * .97, z0 - .25), (x, y1 * .97, z1 - .25), .1, acier)
         A.bar((x, -d + .3, H - .1), (x, d - .3, H - .1), .07, acier)
     return A
