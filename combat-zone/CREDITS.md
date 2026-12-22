@@ -11,3 +11,8 @@ Faits pour ce jeu dans Blender : soldat, armes, mains, véhicules, avion, parach
 Bibliothèque d'affichage de la version d'essai : three.js (licence MIT).
 
 Rue_Test : immeubles, escaliers de secours, voitures bâchées, poteaux, mobilier et ciel de Poly Haven (CC0).
+
+Île : tous les modèles sont CC0.
+- OpenGameArt : M4A1 (m4a1-assault-rifle), AKM (akm), fusil de précision (sniper-rifle-ksr-29), pick-up (soviet-military-off-road-vehicle), hélicoptère (half-finished-chopper, terminé pour ce jeu), avion (an-2-airplane-lowpoly), conteneur (container-0), gabions (hesco-box, par Nobiax / yughues)
+- Poly Haven : pistolet, arbres, buissons, rochers, meubles, textures de sol et de murs
+- Faits pour ce jeu : l'île, les maisons, le hangar, l'entrepôt, le cargo, les grues, les héliports, les roues, les douilles et les balles

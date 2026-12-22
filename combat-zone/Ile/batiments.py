@@ -1,0 +1,328 @@
+"""Buildings and big structures of the island. python batiments.py <models> <textures> <out>"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from outils import *
+WIN = {"l": "centered_large_02", "d": "centered_double_02", "s": "centered_small_02"}
+HOLES = {k: hole(kits[APT]["wall_window_" + v][0])[0] for k, v in WIN.items()}
+DOOR = [-2.08, -.92, 0, 2.2]
+
+
+DOORS = dict(entrepot=[(-3, -7.5, "s"), (10.5, 0, "e"), (-5, 7.5, "n"), (-10.5, -3, "w")])
+def cut(rect, h):
+    """A rectangle without a hole: up to four rectangles."""
+    x0, y0, x1, y1 = rect
+    if not h: return [rect]
+    a, b, c, d = h
+    return [r for r in ((x0, y0, x1, b), (x0, d, x1, y1), (x0, b, a, d), (c, b, x1, d)) if r[2] - r[0] > .02 and r[3] - r[1] > .02]
+
+
+def house(name, nx, ny, floors, skin, roofmat, sides, stairs_=None, walls=(), inner=(paper, wallcolor, paper2), flat_=False, low=0, floor0=None, scale=3.):
+    """sides: for s, n, e, w a text per floor, one letter per 3 m: l d s windows, D door, . nothing."""
+    A = Asset(name); W, D, H, t = 3 * nx, 3 * ny, 3., .22
+    A.M = T((W / 2, -D / 2, .15))
+    A.box((-W - .06, -.06, -1.6), (.06, D + .06, .0), beton, 3, "snwe", "near far")
+    base = A.M
+    for k, (M, n) in dict(s=(Matrix(), nx), n=(T((-W, D, 0)) @ turn(180), nx), e=(T((0, D, 0)) @ turn(90), ny), w=(T((-W, 0, 0)) @ turn(-90), ny)).items():
+        A.M = base @ M
+        for f, row in enumerate(sides[k].split("/")):
+            z = f * H; wall = inner[f % len(inner)]
+            for b, c in enumerate(row):
+                e = -3 * b
+                if c == ".":
+                    A.box((e - 3, 0, z), (e, t, z + H), skin, scale, "s"); A.box((e - 3, 0, z + .01), (e, t, z + 2.86), wall, 2.5, "n", "in"); continue
+                l, r_, lo, hi = DOOR if c == "D" else HOLES[c]
+                if c == "D": v = A.M @ Vector((e - 1.5, 0, 0)); DOORS.setdefault(name, []).append((round(v.x, 2), round(v.y, 2), k))
+                l, r_ = e + l, e + r_
+                for a, q in (((e - 3, 0, 0), (l, t, H)), ((r_, 0, 0), (e, t, H)), ((l, 0, hi), (r_, t, H)), ((l, 0, 0), (r_, t, lo))):
+                    if q[2] - a[2] < .02: continue
+                    A.box((a[0], a[1], z + a[2]), (q[0], q[1], z + q[2]), skin, scale, "s")
+                    A.box((a[0], a[1], z + a[2] + .001), (q[0], q[1], min(z + q[2], z + 2.86)), wall, 2.5, "n", "in")
+                for a, q, fc in (((l - .01, 0, lo), (l, t, hi), "e"), ((r_, 0, lo), (r_ + .01, t, hi), "w"), ((l, 0, hi), (r_, t, hi + .01), "b"), ((l, 0, lo - .01), (r_, t, lo), "t")):
+                    if c == "D" and fc == "t": continue
+                    A.box((a[0], a[1], z + a[2]), (q[0], q[1], z + q[2]), beton, 1.5, fc)
+                if c == "D":
+                    for a, q in (((l - .09, -.04, 0), (l + .05, t + .04, hi)), ((r_ - .05, -.04, 0), (r_ + .09, t + .04, hi)), ((l - .09, -.04, hi - .05), (r_ + .09, t + .04, hi + .1))): A.box((a[0], a[1], z + a[2]), (q[0], q[1], z + q[2]), wood, 1, "snwetb", "near far", col=False)
+                    A.box((l - .05, t + .02, z + .02), (l - .0, t + 1.06, z + 2.1), paint, 1.5, "snwetb", "near", col=False)
+                    A.poly([(l - .3, -.75, z - .16), (r_ + .3, -.75, z - .16), (r_ + .3, 0, z), (l - .3, 0, z)], beton, 1.5)
+                else:
+                    A.piece(APT, "window_" + WIN[c], T((e, 0, z)), 420, 60, material=None)
+    A.M = base
+    h = stairs_ and (stairs_[0], stairs_[1], stairs_[0] + 4.9, stairs_[1] + 1.15)
+    for f in range(floors):
+        z = f * H
+        fm = (floor0 or tiles) if f == 0 else planks
+        for r in cut((-W + t, t, -t, D - t), h if f else None): A.box((r[0], r[1], z - .14), (r[2], r[3], z), fm, 2, "t", "in")
+        top_open = h if f < floors - 1 or flat_ else None
+        for r in cut((-W + t, t, -t, D - t), top_open): A.box((r[0], r[1], z + 2.86), (r[2], r[3], z + 3), ceiling, 3, "b", "in")
+        if f and h: A.box((h[0], h[1], z - .14), (h[2], h[3], z), beton, 2, "snwe", "near") if 0 else [A.box(a, b, ceiling, 3, k, "in") for a, b, k in (((h[0], h[1] - .01, z - .14), (h[2], h[1], z), "n"), ((h[0], h[3], z - .14), (h[2], h[3] + .01, z), "s"), ((h[0] - .01, h[1], z - .14), (h[0], h[3], z), "e"), ((h[2], h[1], z - .14), (h[2] + .01, h[3], z), "w"))]
+        if h and (f < floors - 1 or flat_):
+            x, y = h[0], h[1]
+            for i in range(18): A.box((x + i * .272, y + .03, z + max(0, i / 6 - .25)), (x + i * .272 + .28, y + 1.12, z + (i + 1) / 6), stairs, 1.5, "wtsnb", "near", col=False)
+            n = len(A.col); A.poly([(x - .3, y, z - .02), (x - .3, y + 1.15, z - .02), (x + 4.9, y + 1.15, z + 3), (x + 4.9, y, z + 3)][::-1], stairs, 2, "", True); A.poly([(x - .3, y, z - .02), (x - .3, y + 1.15, z - .02), (x + 4.9, y + 1.15, z + 3), (x + 4.9, y, z + 3)], stairs, 2, "", True)
+            A.rail((x + .2, y + 1.13, z + .1), (x + 4.7, y + 1.13, z + 2.85), .95, cable)
+        if h and f:
+            A.rail((h[0], h[3], z), (h[2], h[3], z), 1., cable); A.rail((h[0], h[1], z), (h[0], h[3], z), 1., cable)
+        for ax, p, a, c, doors in (walls[f] if f < len(walls) else ()):
+            wl = inner[f % len(inner)]; ed = [a] + [v for d in sorted(doors) for v in (d - .55, d + .55)] + [c]
+            seg = [(ed[i], ed[i + 1], 0, 2.86) for i in range(0, len(ed), 2)] + [(d - .55, d + .55, 2.12, 2.86) for d in doors]
+            for q0, q1, lo, hi in seg:
+                if q1 - q0 < .02: continue
+                A.box(*(((q0, p, z + lo), (q1, p + .13, z + hi)) if ax == "x" else ((p, q0, z + lo), (p + .13, q1, z + hi))), wl, 2.5, "snweb", "in")
+            for d in doors:
+                for s in (-.55, .55):
+                    A.box(*(((d + s - .05, p - .02, z), (d + s + .05, p + .15, z + 2.14)) if ax == "x" else ((p - .02, d + s - .05, z), (p + .15, d + s + .05, z + 2.14))), wood, 1, "snwe", "near", col=False)
+    top = floors * H
+    if flat_:
+        for r in cut((-W, 0, 0, D), h): A.box((r[0], r[1], top - .1), (r[2], r[3], top), roof, 4, "t")
+        for a, q in (((-W - .08, -.08, top - .25), (.08, .16, top + .85)), ((-W - .08, D - .16, top - .25), (.08, D + .08, top + .85)), ((-W - .08, .16, top - .25), (-W + .16, D - .16, top + .85)), ((-.16, .16, top - .25), (.08, D - .16, top + .85))): A.box(a, q, beton, 3)
+        A.rail((h[0], h[3], top), (h[2], h[3], top)); A.rail((h[0], h[1], top), (h[0], h[3], top)); A.rail((h[0], h[1], top), (h[2], h[1], top))
+        A.whole("exterior_aircon_unit", T((-2.5, D - 2.2, top)), 900, 60)
+        A.box((-W + 1, 1.2, top), (-W + 2.6, 2.6, top + 1.1), tolegrise, 1.5)
+    else:
+        o, along = .5, W >= D; s = (D if along else W) / 2; rise = s * (.36 if roofmat in (tole, toleverte, tolegrise) else .56)
+        # Along the ridge x, or turned.
+        def P(a, b, z): return (a, b, z) if along else (-W + b, a, z)
+        a0, a1 = (-W - o, o) if along else (-o, D + o); d = rise * o / s
+        for sg in (0, 1):
+            y0, y1 = (-o, s) if sg == 0 else (2 * s + o, s)
+            q = [P(a0, y0, top - d), P(a1, y0, top - d), P(a1, y1, top + rise), P(a0, y1, top + rise)]
+            if (sg == 1) == along: q = q[::-1]; q = q[1:] + q[:1]; q = [q[2], q[3], q[0], q[1]]
+            uv = [((v[0] if along else v[1]) / 2.4, (0 if abs(v[2] - (top - d)) < .01 else math.hypot(s + o, rise + d)) / 2.4) for v in q]
+            up = [(v[0], v[1], v[2] + .1) for v in q]; A.poly(up, roofmat, 2.4, uv=uv); A.poly(q[::-1], bois2, 2)
+            e = [q[0], q[1]] if abs(q[0][2] - q[1][2]) < .01 and q[0][2] < top else [q[2], q[3]]
+            A.bar((e[0][0], e[0][1], e[0][2] + .05), (e[1][0], e[1][1], e[1][2] + .05), .07, wood)
+        for x in ((-W, 0) if along else (0, D)):
+            g = [P(x, 0, top), P(x, 2 * s, top), P(x, s, top + rise)]; A.poly(g, skin, scale, two=True)
+        for i in range(-1, 2, 2):
+            for x in (a0, a1): A.bar(P(x, s, top + rise + .05), P(x, s + i * (s + o), top - d + .05), .06, wood)
+        A.bar(P(a0, s, top + rise + .1), P(a1, s, top + rise + .1), .09, wood if roofmat != tuiles else tuiles)
+    A.top = top; A.W, A.D = W, D
+    return A
+
+
+def lamp(A, x, y, z=0):
+    A.lamps.append(A.M @ Vector((x, y, z + 2.0))); A.whole("caged_hanging_light", T((x, y, z + 2.86)), 260, 0, "meuble")
+def put_(A, kit, x, y, a=0, s=1., z=0., near=700, col=True): A.whole(kit, T((x, y, z)) @ turn(a) @ Matrix.Scale(s, 4), near, 0, "meuble", col)
+
+
+# --- Small hut, tin ---
+A = house("cabane", 2, 2, 1, bois2, tole, dict(s=".D", n="s.", e="s.", w=".s"), inner=(bois2,), floor0=planks)
+lamp(A, -3, 3); put_(A, "steel_frame_shelves_01", -1.2, 5.3, 0, .1); put_(A, "wooden_crate_01", -5, 1.2, 12, 1.3); put_(A, "WoodenTable_01", -4.6, 4.6, 90)
+# --- House, one floor ---
+A = house("maison", 3, 2, 1, SKINS[3], tuiles, dict(s="sDl", n="l.D", e="s.", w=".s"), walls=[[("y", -3.6, .22, 5.78, [2.9])]])
+lamp(A, -2, 3); lamp(A, -6.2, 3); put_(A, "Sofa_01", -6.6, 5.2, 0); put_(A, "CoffeeTable_01", -6.6, 3.7); put_(A, "Television_01", -8.3, 1.4, 90, 1, .75); put_(A, "drawer_cabinet", -8.4, 1.4, 90)
+put_(A, "electric_stove", -.7, 5.2, 0); put_(A, "WoodenTable_01", -1.6, 2, 90); put_(A, "painted_wooden_cabinet", -.6, 3.6, -90)
+# --- House with a floor ---
+A = house("etage", 4, 3, 2, SKINS[0], tuiles, dict(s="lDsl/lssl", n="s.lD/s.l.", e="l.s/s.l", w=".l./l.s"), stairs_=(-7.4, 7.6), walls=[[("x", 4.4, -11.78, -7.6, [-9.6]), ("y", -4.4, .22, 7.3, [5.2])], [("x", 4.4, -11.78, -.22, [-9.6, -3]), ("y", -6, .22, 4.4, [])]])
+for x, y, z in ((-2, 3, 0), (-8, 2.4, 0), (-9.6, 6.6, 0), (-3, 2.4, 3), (-9, 2.4, 3), (-6, 6, 3)): lamp(A, x, y, z)
+put_(A, "Sofa_01", -9.3, 3.9, 0); put_(A, "CoffeeTable_01", -9.3, 2.4); put_(A, "ArmChair_01", -11, 1.6, 70); put_(A, "electric_stove", -.7, 6.2, -90); put_(A, "WoodenTable_01", -1.8, 2.6, 90); put_(A, "painted_wooden_chair_01", -1.5, 1.4, 170); put_(A, "painted_wooden_cabinet", -11.3, 6.4, 90)
+put_(A, "old_bed_frame", -10.2, 2.4, 90, 1, 3); put_(A, "vintage_cabinet_01", -7.6, 3.9, 0, 1, 3); put_(A, "old_bed_frame", -2, 2.6, 90, 1, 3); put_(A, "wooden_bookshelf_worn", -5.6, 2.2, 90, 1, 3); put_(A, "cardboard_box_01", -1.2, 7.4, 30, 1.6, 3)
+# --- Long barrack ---
+A = house("baraque", 7, 2, 1, toleverte, tole, dict(s="lDlslDl", n="l.lDl.l", e="s.", w=".s"), walls=[[("y", -7.6, .22, 5.78, [2.9]), ("y", -15.6, .22, 5.78, [2.9])]], inner=(bois2, wallcolor), floor0=planks, scale=2.5)
+for x in (-3.8, -11.4, -18.3): lamp(A, x, 3)
+for i in range(3): put_(A, "old_bed_frame", -1.6 - i * 2.2, 4.6, 0); put_(A, "old_bed_frame", -9.4 - i * 2.2, 4.6, 0)
+put_(A, "metal_office_desk", -18.6, 4.8, 0) if "metal_office_desk" in kits else 0; put_(A, "steel_frame_shelves_01", -20, 1, 0, .1); put_(A, "wooden_crate_01", -16.8, 1.2, 10, 1.4)
+# --- Barracks, three floors and a roof one can hold ---
+A = house("caserne", 4, 4, 3, SKINS[1], roof, dict(s="lDll/llll/llll", n="l.Dl/l.ll/l.ll", e="l.dl/l.dl/l.dl", w="ld.l/ld.l/ld.l"), stairs_=(-8.4, 10.6), flat_=True,
+          walls=[[("x", 7.2, -11.78, -.22, [-6, -1.8]), ("y", -6.4, .22, 7.2, [3.6])], [("x", 5.2, -11.78, -.22, [-9.4, -2.6]), ("y", -6, .22, 5.2, [])], [("x", 5.2, -11.78, -.22, [-9.4, -2.6]), ("y", -6, .22, 5.2, [2.6])]])
+for f in range(3):
+    for x, y in ((-3, 2.7), (-9.2, 2.7), (-6, 8.8)): lamp(A, x, y, 3 * f)
+put_(A, "steel_frame_shelves_01", -10.4, 6.8, 0, .1); put_(A, "steel_frame_shelves_01", -7.6, 6.8, 0, .1); put_(A, "WoodenTable_01", -3, 2.6, 0); put_(A, "wooden_crate_01", -1, 11, 5, 1.4); put_(A, "drawer_cabinet", -.7, 5, -90)
+for f in (1, 2):
+    for i in range(2): put_(A, "old_bed_frame", -1.5 - i * 2.3, 3.8, 0, 1, 3 * f)
+    put_(A, "WoodenTable_01", -9.4, 2.2, 90, 1, 3 * f); put_(A, "painted_wooden_cabinet", -11.3, 7.2, 90, 1, 3 * f); put_(A, "cardboard_box_01", -1.3, 9.6, 20, 1.7, 3 * f); put_(A, "Sofa_01", -7, 4.5, 0, 1, 3 * f)
+
+
+def hall(name, W, D, H, skin, metres, gate, windows, archroof, roofm, sidedoors):
+    """A big open hall. gate: (side, middle, width, height)."""
+    A = Asset(name); A.M = T((0, 0, .1)); w, d, t = W / 2, D / 2, .18
+    A.box((-w - .1, -d - .1, -2.), (w + .1, d + .1, 0), beton, 4, "snwet")
+    def side(M, L, holes):
+        """Wall along x from -L/2 to L/2 with holes (a, b, low, high)."""
+        k = A.M; A.M = A.M @ M; x = -L / 2
+        for a, b, lo, hi in sorted(holes) + [(L / 2, L / 2, 0, 0)]:
+            if a - x > .01: A.box((x, 0, 0), (a, t, H), skin, metres, "snwe")
+            if b > a:
+                if H - hi > .01: A.box((a, 0, hi), (b, t, H), skin, metres, "snb")
+                if lo > 0: A.box((a, 0, 0), (b, t, lo), skin, metres, "snt")
+                for p in (a, b): A.box((p - .1, -.05, lo), (p + .1, t + .05, hi), acier, 1.5, "snwe", col=False)
+                A.box((a, -.05, hi - .1), (b, t + .05, hi + .1), acier, 1.5, "snb", col=False)
+                if lo > 0:
+                    for i in range(1, int((b - a) / 1.1)): A.bar((a + i * 1.1, .09, lo), (a + i * 1.1, .09, hi), .025, acier)
+                    A.bar((a, .09, (lo + hi) / 2), (b, .09, (lo + hi) / 2), .03, acier); A.box((a, .08, lo), (b, .1, hi), vitre, 2, "sn", col=False) if 0 else None
+            x = b
+        A.M = k
+    S = dict(s=(T((0, -d, 0)), W), n=(T((0, d, 0)) @ turn(180), W), e=(T((w, 0, 0)) @ turn(90), D), w=(T((-w, 0, 0)) @ turn(-90), D))
+    for k, (M, L) in S.items():
+        h = [(m - g / 2, m + g / 2, 0, hh) for s, m, g, hh in gate if s == k] + [(m - .6, m + .6, 0, 2.3) for s, m in sidedoors if s == k]
+        for a in range(windows.get(k, 0)):
+            m = -L / 2 + L * (a + .5) / windows[k]; q = (m - 1.6, m + 1.6, H - 1.9, H - .5)
+            if not any(g[0] - .4 < q[1] and g[1] + .4 > q[0] and g[3] > q[2] - .3 for g in h): h.append(q)
+        side(M, L, h)
+    n = 14 if archroof else 2; rise = archroof or d * .32
+    prof = [(-(d + .4) * math.cos(math.pi * i / n), H - .15 + rise * math.sin(math.pi * i / n)) for i in range(n + 1)] if archroof else [(-d - .4, H - .12), (0, H + rise), (d + .4, H - .12)]
+    dist = 0
+    for (y0, z0), (y1, z1) in zip(prof, prof[1:]):
+        g = math.hypot(y1 - y0, z1 - z0); q = [(-w - .3, y0, z0), (w + .3, y0, z0), (w + .3, y1, z1), (-w - .3, y1, z1)]
+        uv = [((-w) / metres, dist / metres), (w / metres, dist / metres), (w / metres, (dist + g) / metres), (-w / metres, (dist + g) / metres)]
+        A.poly(q, roofm, metres, uv=uv); A.poly([(x, y, z - .08) for x, y, z in q[::-1]], roofm, metres, uv=uv[::-1]); dist += g
+    for x in (-w, w):
+        A.poly([(x, y, z) for y, z in prof] if n > 2 else [(x, -d, H), (x, d, H), (x, 0, H + rise)], skin, metres, two=True)
+    # Steel frames.
+    for i in range(int(W / 5) + 1):
+        x = -w + .25 + i * (W - .5) / int(W / 5)
+        for s in (-1, 1): A.box((x - .12, s * (d - .32) - .12, 0), (x + .12, s * (d - .32) + .12, H), acier, 1.5, "snwe")
+        for (y0, z0), (y1, z1) in zip(prof[::2] if n > 2 else prof, prof[2::2] if n > 2 else prof[1:]): A.bar((x, y0 * .97, z0 - .25), (x, y1 * .97, z1 - .25), .1, acier)
+        A.bar((x, -d + .3, H - .1), (x, d - .3, H - .1), .07, acier)
+    return A
+
+
+# --- Warehouse ---
+A = hall("entrepot", 21, 15, 5.6, SKINS[2], 1.8, [("s", -3, 4.2, 4), ("e", 0, 4.2, 4)], dict(s=5, n=5, w=3), 0, tole, [("n", 5), ("w", 3)])
+A.box((-10.3, 1.2, 2.75), (0, 7.3, 2.9), grille, 2, "snwetb")
+for x in (-10.1, -5.2, -.2): A.box((x - .1, 1.25, 0), (x + .1, 1.45, 2.75), acier, 1, "snwe")
+A.rail((-10.3, 1.2, 2.9), (0, 1.2, 2.9), 1.05, jaune); A.rail((0, 1.2, 2.9), (0, 5.9, 2.9), 1.05, jaune)
+def flight(A, x, y, z, dx, dy, n, rise, w, m, layers="near far"):
+    """Metal stairs along x or y; collisions are a slope."""
+    L = Vector((dx, dy, 0)); s = Vector((-dy, dx, 0)).normalized() * w / 2; p = Vector((x, y, z))
+    for i in range(n):
+        q = p + L * ((i + .5) / n) + Vector((0, 0, rise * (i + 1) / n)); u = L.normalized() * (L.length / n * .55)
+        c = [q - u - s, q + u - s, q + u + s, q - u + s]; A.poly(c, m, 1.5, "near", False); A.poly([v - Vector((0, 0, .04)) for v in c[::-1]], m, 1.5, "near", False); 
+        A.poly([c[3], c[0], c[0] - Vector((0, 0, .05)), c[3] - Vector((0, 0, .05))], m, 1.5, "near", False)
+    e = Vector((0, 0, rise))
+    for k in (-1, 1): A.bar(p + s * k, p + L + e + s * k, .06, m, layers)
+    c = [p - s - L.normalized() * .25, p + L + e - s, p + L + e + s, p + s - L.normalized() * .25]; A.poly(c, m, 2, "far" if "far" in layers else "", True); A.poly(c[::-1], m, 2, "", True)
+    return p, L, s, e
+p, L, s, e = flight(A, 4.8, 6.6, 0, -4.8, 0, 16, 2.9, 1.3, grille); A.rail(p + s, p + s + L + e, 1.05, jaune)
+for x, y, a in ((-9, -6.4, 0), (-6.6, -6.4, 0), (-8.9, 6.6, 0), (-6, 6.6, 0)): put_(A, "steel_frame_shelves_01", x, y, a, .1, .0 if y < 0 else 2.9)
+for x, y, z, k in ((7.5, 4.6, 0, 2.2), (8.4, 2.2, 0, 2.2), (7.6, 4.7, 1.25, 1.9), (3, -5.6, 0, 2.2), (-3, 5, 2.9, 1.6), (-8, 3, 0, 2.2)): put_(A, "wooden_crate_01", x, y, R.uniform(-20, 20), k, z, 300)
+A.lamps += [Vector((x, y, 4.6)) for x in (-5, 5) for y in (-3, 3)]
+# --- Hangar of the base, the road goes through it ---
+A = hall("hangar", 31.5, 34.5, 8.5, tolegrise, 4., [("w", 0, 11, 6.6), ("e", 0, 11, 6.6)], dict(s=6, n=6), 5.2, tolegrise, [("s", -9), ("n", 9), ("s", 9)])
+for s in (-1, 1):
+    # Galleries along both sides, with stairs.
+    y0, y1 = sorted((s * 12.6, s * 16.9)); A.box((-15.4, y0, 3.55), (9, y1, 3.7), grille, 2, "snwetb"); A.rail((-15.4, s * 12.6, 3.7), (9, s * 12.6, 3.7), 1.05, jaune)
+    for i in range(6): A.box((-15 + i * 4.75, s * 12.8 - .1, 0), (-14.8 + i * 4.75, s * 12.8 + .1, 3.55), acier, 1, "snwe")
+    p, L, q, e = flight(A, 15, s * 15.8, 0, -6, 0, 20, 3.7, 1.5, grille); A.rail(p - q * s, p - q * s + L + e, 1.05, jaune)
+A.box((-15.2, 13, 3.7), (-9.2, 13.12, 6.3), tolegrise, 2.5); A.box((-9.32, 13, 3.7), (-9.2, 15.2, 6.3), tolegrise, 2.5); A.box((-15.2, 13, 6.3), (-9.2, 17, 6.4), tolegrise, 2.5)
+put_(A, "metal_office_desk", -12.5, 16, 0, 1, 3.7) if "metal_office_desk" in kits else 0
+for x, y, z, k in ((-12, -15, 0, 2.4), (-9.6, -15.2, 0, 2.4), (-11, -15, 1.36, 2), (3, 15.4, 0, 2.4), (5.4, 15.2, 0, 2.2), (0, -15, 3.7, 1.6), (4, 10, 0, 2.4), (-6, -10.4, 0, 2.4), (-4, -10, 0, 2.2)): put_(A, "wooden_crate_01", x, y, R.uniform(-15, 15), k, z, 300)
+# --- Tower crane, stairs inside the mast ---
+def crane(name, levels, m):
+    A = Asset(name); r = 2.2; H = levels * 3
+    A.box((-3.4, -3.4, -1.5), (3.4, 3.4, .35), beton, 3, "snwet")
+    for x in (-r, r):
+        for y in (-r, r): A.bar((x, y, .35), (x, y, H + 4.5), .13, m, col=False); A.hull((x - .13, y - .13, 0), (x + .13, y + .13, H + 4.5))
+    for l in range(levels):
+        z = .35 + l * 3 * (H - .35) / H; g = 3 * (H - .35) / H
+        for k in range(4):
+            a, b = [(-r, -r), (r, -r), (r, r), (-r, r)][k], [(r, -r), (r, r), (-r, r), (-r, -r)][k]
+            A.bar((*a, z + g), (*b, z + g), .06, m)
+            if l or k != 0: A.bar((*(a if l % 2 else b), z), (*(b if l % 2 else a), z + g), .05, m)
+            if l: A.col += [[A.M @ Vector(v) for v in t] for t in (((*a, z), (*b, z), (*b, z + 1.2)), ((*a, z), (*b, z + 1.2), (*a, z + 1.2)))]
+        # Two flights and two landings.
+        flight(A, -1.15, -1.05, z, 0, 2.1, 8, g / 2, 1.5, grille, "near"); flight(A, .95, 1.05, z + g / 2, 0, -2.1, 8, g / 2, 1.5, grille, "near")
+        for y0, y1, h in ((1.05, 2.1, z + g / 2), (-2.1, -1.05, z + g)): A.box((-2.1, y0, h - .06), (2.1, y1, h), grille, 1.5, "tb" if l % 1 == 0 else "t", "near far")
+        A.rail((-.38, -1.05, z + .05), (-.38, 1.05, z + g / 2), 1., acier); A.rail((.18, 1.05, z + g / 2), (.18, -1.05, z + g), 1., acier)
+    # Top platform around the mast, with an opening above the last flight.
+    p = 4.2
+    for x0, y0, x1, y1 in cut((-p, -p, p, p), (-2.1, -1.05, 2.1, 2.1)): A.box((x0, y0, H - .1), (x1, y1, H), grille, 2, "snwetb")
+    A.rail((-2.1, -1.05, H), (-2.1, 2.1, H)); A.rail((2.1, -1.0, H), (2.1, 2.1, H)); A.rail((-2.1, 2.1, H), (2.1, 2.1, H)); A.rail((-2.1, -1.05, H), (.18, -1.05, H))
+    # The way out toward the zip line stays open, on the side y = -p.
+    A.rail((-p, -p, H), (-1.1, -p, H), 1.1, jaune); A.rail((1.1, -p, H), (p, -p, H), 1.1, jaune); A.rail((p, -p, H), (p, p, H), 1.1, jaune); A.rail((-p, -p, H), (-p, p, H), 1.1, jaune); A.rail((-p, p, H), (-1.2, p, H), 1.1, jaune); A.rail((1.2, p, H), (p, p, H), 1.1, jaune)
+    for x in (-1.1, 1.1): A.bar((x, -p, H), (x, -p, H + 2.7), .07, m, col=True)
+    A.bar((-1.1, -p, H + 2.7), (1.1, -p, H + 2.7), .08, m)
+    # Cabin, head, long arm one can walk on, counterweight.
+    A.box((2.25, -1.4, H), (4.1, 1.2, H + .1), acier, 1.5); A.box((2.25, -1.4, H + 2.3), (4.1, 1.2, H + 2.4), m, 1.5)
+    for a, b in (((2.25, -1.4), (4.1, -1.32)), ((4.02, -1.4), (4.1, 1.2)), ((2.25, 1.12), (4.1, 1.2))): A.box((*a, H + .1), (*b, H + 1.0), m, 1.5); A.box((*a, H + 1.0), (*b, H + 2.3), vitre, 1.5, "snwe", col=False)
+    h = H + 4.5
+    for a in ((-r, -r), (r, -r), (r, r), (-r, r)): A.bar((*a, h), (0, 0, h + 5), .09, m)
+    A.box((-2.3, -2.3, h - .15), (2.3, 2.3, h), grille, 2, "snwetb")
+    J, C = 30, 11
+    for s in (-1, 1): A.bar((s * .8, 2.2, h), (s * .8, J, h), .09, m); A.bar((s * .8, -2.2, h), (s * .8, -C, h), .1, m)
+    A.bar((0, 2.2, h + 1.5), (0, J, h + 1.3), .09, m)
+    for i in range(14):
+        y0, y1 = 2.2 + i * (J - 2.2) / 14, 2.2 + (i + 1) * (J - 2.2) / 14; ym = (y0 + y1) / 2
+        for s in (-1, 1): A.bar((s * .8, y0, h), (0, ym, h + 1.4), .04, m); A.bar((0, ym, h + 1.4), (s * .8, y1, h), .04, m)
+        A.bar((-.8, y0, h), (.8, y0, h), .04, m)
+    A.box((-.8, -C, h - .05), (.8, -2.2, h), grille, 2, "tb")
+    A.box((-1.2, -C, h - 2.4), (1.2, -C + 2.4, h + .6), beton, 2)
+    for y in (J * .62, -C + .6): A.bar((0, 0, h + 5), (0, y, h + (1.4 if y > 0 else 0)), .035, cable)
+    A.bar((0, 21, h), (0, 21, h - 13), .02, cable); A.box((-.25, 20.7, h - 13.8), (.25, 21.3, h - 13), jaune, 1)
+    print("GRUE", name, "plateforme", H)
+crane("grue_haute", 10, jaune); crane("grue_basse", 7, rouge)
+# --- Guard tower ---
+A = Asset("mirador"); h = 5.4
+for x in (-1.5, 1.5):
+    for y in (-1.5, 1.5): A.bar((x, y, -1), (x, y, h + 2.4), .11, bois2, col=True)
+for x in (-1.5, 1.5): A.bar((x, -1.5, .3), (x, 1.5, h - .2), .06, bois2); A.bar((x, 1.5, .3), (x, -1.5, h - .2), .06, bois2)
+A.bar((-1.5, 1.5, .3), (1.5, 1.5, h - .2), .06, bois2)
+A.box((-2, -2, h - .12), (2, 2, h), bois, 2)
+for a, b in (((-2, 1.9), (2, 2)), ((-2, -2), (-1.9, 2)), ((1.9, -2), (2, 2)), ((-2, -2), (.6, -1.9))): A.box((*a, h), (*b, h + 1.05), bois2, 2)
+q = [(-2.4, -2.4, h + 2.3), (2.4, -2.4, h + 2.3), (2.4, 2.4, h + 2.9), (-2.4, 2.4, h + 2.9)]; A.poly(q, tole, 2, two=True)
+p, L, s, e = flight(A, 1.3, -9.2, 0, 0, 7.2, 22, h, 1.15, bois); A.rail(p + s, p + s + L + e, 1., bois2); A.rail(p - s, p - s + L + e, 1., bois2)
+# --- Cargo ship, bow toward -y; the deck is 3.4 m above the water ---
+A = Asset("cargo"); L, B, dk = 58, 11.5, 3.4
+st = [(-29, .02), (-27, .36), (-23.5, .72), (-18, .95), (-12, 1), (22, 1), (27.5, .94), (29, .82)]
+rows = [(-1.6, .55), (0, .86), (dk, 1.), (dk + 1.05, 1.02)]
+def hullp(i, j, s):
+    y, w = st[i]; z, k = rows[j]; w = w ** (1 if j > 1 else 1.35) * B / 2 * k; y2 = y - (1.4 * (z + 1.6) / 6 if i == 0 else 0); z += (1.2 if i == 0 else .7 if i == 1 else .25 if i == 2 else 0) * (j > 1)
+    return (s * w, y2, z)
+dist = 0
+for i in range(len(st) - 1):
+    g = st[i + 1][0] - st[i][0]
+    for j in range(3):
+        for s in (-1, 1):
+            q = [hullp(i, j, s), hullp(i + 1, j, s), hullp(i + 1, j + 1, s), hullp(i, j + 1, s)]; uv = [(dist / 4, rows[j][0] / 4), ((dist + g) / 4, rows[j][0] / 4), ((dist + g) / 4, rows[j + 1][0] / 4), (dist / 4, rows[j + 1][0] / 4)]
+            if s < 0: q, uv = q[::-1], uv[::-1]
+            # A gap in the rail for the gangway, on the shore side.
+            if j == 2 and s < 0 and i == 4:
+                for a, b in ((-12, 3), (5.2, 22)):
+                    A.box((-B / 2 * 1.02 - .05, a, dk), (-B / 2 * 1.02 + .05, b, dk + 1.05), rouge, 4)
+                continue
+            A.poly(q, acier if j == 2 else rouge if j == 0 else noir, 4, uv=uv, two=j == 2)
+    q = [hullp(i, 2, -1), hullp(i, 2, 1), hullp(i + 1, 2, 1), hullp(i + 1, 2, -1)]; A.poly(q, rouille, 3)
+    dist += g
+q = [hullp(len(st) - 1, j, s) for j, s in ((1, 1), (1, -1), (3, -1), (3, 1))]; A.poly(q, noir, 4, two=True)
+q = [hullp(len(st) - 1, j, s) for j, s in ((0, 1), (0, -1), (1, -1), (1, 1))]; A.poly(q, rouge, 4)
+# Bridge: three floors, outside stairs.
+for f in range(3):
+    z = dk + f * 2.7; w, y0, y1 = 4.4 - f * .5, 17.5 + f * .7, 26.5
+    for a, b, k in (((-w, y0), (-.7, y0 + .1), 0), ((.7, y0), (w, y0 + .1), 0), ((-w, y1 - .1), (w, y1), 1), ((-w, y0), (-w + .1, y1), 1), ((w - .1, y0), (w, y1), 1)):
+        A.box((*a, z), (*b, z + 1.1), blanc, 2); A.box((*a, z + 1.9), (*b, z + 2.6), blanc, 2)
+        l = (b[0] - a[0], b[1] - a[1]); n = max(1, round(max(l) / 1.5))
+        for i in range(n + 1):
+            c = [a[0] + (l[0] - .12) * i / n if l[0] > l[1] else a[0], a[1] + (l[1] - .12) * i / n if l[1] > l[0] else a[1]]; A.box((*c, z + 1.1), (c[0] + .12, c[1] + .12, z + 1.9), blanc, 2, "snwe")
+    A.box((-.7, y0, z + 2.1), (.7, y0 + .1, z + 2.6), blanc, 2)
+    A.box((-w - 1.1, y0 - 1.3, z + 2.6), (w + .15, y1 + .15, z + 2.7), acier, 3) if f == 2 else [A.box((r[0], r[1], z + 2.6), (r[2], r[3], z + 2.7), acier, 3) for r in cut((-w - 1.2, y0 - 1.2, w + 1.2, y1 + 1.3), (w + .1, 19.2, w + 1.1, 23.2) if f == 0 else (-w - 1.1, 19.2, -w - .1, 23.2))]
+    if f < 2:
+        k = 1 if f == 0 else -1; p, V, s, e = flight(A, k * (w + .6), 19.2, z, 0, 4, 14, 2.7, .95, grille); A.rail(p - s * k, p - s * k + V + e, 1., blanc); u = w + 1.2
+        A.rail((-u, y0 - 1.2, z + 2.7), (u, y0 - 1.2, z + 2.7), 1., blanc); A.rail((-u, y0 - 1.2, z + 2.7), (-u, y1 + 1.3, z + 2.7), 1., blanc); A.rail((u, y0 - 1.2, z + 2.7), (u, y1 + 1.3, z + 2.7), 1., blanc); A.rail((-u, y1 + 1.3, z + 2.7), (u, y1 + 1.3, z + 2.7), 1., blanc); A.rail((k * (w + .1), 19.2, z + 2.7), (k * (w + .1), 23.2, z + 2.7), 1., blanc); A.rail((k * (w + .1), 19.2, z + 2.7), (k * (w + 1.1), 19.2, z + 2.7), 1., blanc)
+A.box((-1.3, 22.5, dk + 8.1), (1.3, 25, dk + 11.5), rouge, 2); A.bar((0, 20.5, dk + 8.1), (0, 20.5, dk + 14), .08, blanc); A.bar((-1.6, 20.5, dk + 12.6), (1.6, 20.5, dk + 12.6), .05, blanc)
+A.box((-1.6, 18.6, dk), (1.6, 19.4, dk + 1), acier, 1.5)
+for y in (-19.5, 14.5):
+    # Loading masts.
+    A.box((-.35, y - .35, dk), (.35, y + .35, dk + 9), jaune, 2); A.bar((0, y, dk + 8.6), (0, y + (9 if y < 0 else -9), dk + 6.4), .14, jaune)
+# Gangway to the quay (2.4 m high, 4 m away).
+q = [(-B / 2 - 4.6, 3.1, 3.02), (-B / 2 + .1, 3.1, dk + .02), (-B / 2 + .1, 5.1, dk + .02), (-B / 2 - 4.6, 5.1, 3.02)]; q = [q[0], q[1], q[2], q[3]]; A.poly(q, grille, 1.5, two=True)
+A.rail(q[0], q[1], 1., jaune); A.rail(q[3], q[2], 1., jaune)
+# --- Helicopter pad ---
+A = Asset("heliport"); r, n = 7.5, 24
+c = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+A.poly([(x, y, .3) for x, y in c], dalle, 4)
+for (x, y), (x2, y2) in zip(c, c[1:] + c[:1]):
+    A.poly([(x, y, -1.5), (x2, y2, -1.5), (x2, y2, .3), (x, y, .3)], beton, 3); A.poly([(x * .92, y * .92, .312), (x2 * .92, y2 * .92, .312), (x2 * .84, y2 * .84, .312), (x * .84, y * .84, .312)], jaune, 2, col=False)
+for a, b in (((-2.3, -3), (-1.5, 3)), ((1.5, -3), (2.3, 3)), ((-1.5, -.4), (1.5, .4))): A.box((*a, .3), (*b, .312), blanc, 2, "t", col=False)
+for i in range(0, n, 3): A.box((c[i][0] * .97 - .08, c[i][1] * .97 - .08, .3), (c[i][0] * .97 + .08, c[i][1] * .97 + .08, .42), jaune, 1, "snwet", col=False)
+# --- Quay, bridge walls and bridge pillars ---
+A = Asset("quai"); X_, Y_ = 11.85, 27
+A.box((-X_, -Y_, -9), (X_, Y_, 0), dalle, 5, "t"); A.box((-X_, -Y_, -9), (X_, Y_, 0), beton, 4, "snwe"); A.box((X_ - .5, -Y_, 0), (X_, Y_, .16), beton, 2, "wet"); A.box((X_ - .62, -Y_, .004), (X_ - .5, Y_, .01), jaune, 2, "t", col=False)
+for y in range(-24, 27, 8): A.box((X_ - 1.35, y - .18, 0), (X_ - .99, y + .18, .5), noir, 1, "snwet"); A.box((X_ - 1.43, y - .3, .38), (X_ - .91, y + .3, .52), noir, 1, "snwetb", col=False); A.box((X_, y + 3.6, -1.8), (X_ + .28, y + 4.4, -.1), noir, 1, "snetb", col=False)
+A = Asset("parapet"); A.box((-1.04, -.13, -.55), (1.04, .13, .72), beton, 2.4, "snwetb"); A.bar((-1.04, 0, .98), (1.04, 0, .98), .04, acier); A.bar((0, 0, .7), (0, 0, .98), .04, acier); A.hull((-1.04, -.13, .6), (1.04, .13, 1.05))
+A = Asset("perron")
+for i in range(6): A.box((-1.15, -.3 * (i + 1), -2.2), (1.15, -.3 * i, -.02 - .25 * i), beton, 2, "snwet", col=False)
+A.poly([(-1.15, -1.95, -1.6), (1.15, -1.95, -1.6), (1.15, .05, 0), (-1.15, .05, 0)], beton, 2, "", True); A.hull((-1.15, -1.7, -2.2), (-1.05, 0, -1.4)); A.hull((1.05, -1.7, -2.2), (1.15, 0, -1.4))
+A = Asset("pile"); A.box((-.55, -2.9, -11), (.55, 2.9, -.9), beton, 3, "snwe"); A.box((-.8, -3.5, -1.3), (.8, 3.5, -.45), beton, 3, "snwetb")
+# --- Wall of a garden, ruin of a wall ---
+A = Asset("muret"); A.box((-1.5, -.12, -.8), (1.5, .12, 1.25), SKINS[1], 3, "snwe"); A.box((-1.52, -.17, 1.25), (1.52, .17, 1.35), beton, 2, "snwetb")
+write("batiments", 1024); json.dump(DOORS, open(OUT + "/portes.json", "w"))
