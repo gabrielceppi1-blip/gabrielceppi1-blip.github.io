@@ -31,8 +31,8 @@ export class Solid{
   capsuleIntersect(cap){const{box:X,node:N}=this,r=cap.radius,x0=Math.min(cap.start.x,cap.end.x)-r,x1=Math.max(cap.start.x,cap.end.x)+r,y0=Math.min(cap.start.y,cap.end.y)-r,y1=Math.max(cap.start.y,cap.end.y)+r,z0=Math.min(cap.start.z,cap.end.z)-r,z1=Math.max(cap.start.z,cap.end.z)+r;let sp=0,n=0;stack[sp++]=0;
     while(sp){const m=stack[--sp],i=m*6;if(X[i]>x1||X[i+3]<x0||X[i+1]>y1||X[i+4]<y0||X[i+2]>z1||X[i+5]<z0)continue;const k=N[m*2+1];if(!k){stack[sp++]=N[m*2];stack[sp++]=m+1}else for(let j=0;j<k;j++)found[n++]=(N[m*2]+j)*9}
     if(!n)return false;A.copy(cap.start);B.copy(cap.end);let hit=false;const push=(v,d)=>{hit=true;A.addScaledVector(v,d);B.addScaledVector(v,d)};
-    for(let i=0;i<n;i++){this.get(found[i]);tri.getPlane(plane);const d1=plane.distanceToPoint(A)-r,d2=plane.distanceToPoint(B)-r;if(d1>0&&d2>0||d1<-r&&d2<-r)continue;
-      P.copy(A).lerp(B,Math.abs(d1/(Math.abs(d1)+Math.abs(d2))));if(tri.containsPoint(P)){push(plane.normal,Math.abs(Math.min(d1,d2)));continue}
+    for(let i=0;i<n;i++){this.get(found[i]);tri.getPlane(plane);let d1=plane.distanceToPoint(A),d2=plane.distanceToPoint(B),back=false;if(d1<0&&d2<0&&Math.abs(plane.normal.y)<.6){back=true;d1=-d1;d2=-d2}/* a wall stops from both sides, stairs and floors from above */d1-=r;d2-=r;if(d1>0&&d2>0||d1<-r&&d2<-r)continue;
+      P.copy(A).lerp(B,Math.abs(d1/(Math.abs(d1)+Math.abs(d2))));if(tri.containsPoint(P)){push(plane.normal,Math.abs(Math.min(d1,d2))*(back?-1:1));continue}
       for(let e=0;e<3;e++){nearest(A,B,e?e>1?c:b:a,e?e>1?a:c:b,P,Q);const d=P.distanceTo(Q);if(d<r){push(P.sub(Q).normalize(),r-d);break}}}
     if(!hit)return false;const v=new T.Vector3().addVectors(A,B).sub(cap.start).sub(cap.end).multiplyScalar(.5),depth=v.length();return{normal:v.normalize(),depth}}
 }

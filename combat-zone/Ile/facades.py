@@ -35,18 +35,20 @@ def flight(A, x, y, z, dx, dy, n, rise, w, m, layers="near far"):
     return p, L, s, e
 
 
-def hall(name, W, D, H, skin, metres, gate, windows, archroof, roofm, sidedoors):
-    """A big open hall. gate: (side, middle, width, height)."""
+doublure = pbr("Tole blanche", (.62, .63, .62), rough=.5, metal=.2)
+def hall(name, W, D, H, skin, metres, gate, windows, archroof, roofm, sidedoors, inside=None, leaves=None, bare=()):
+    """A big open hall. gate: (side, middle, width, height). inside: the lining of the walls, leaves: the doors, bare: sides whose gate has its own shutter."""
+    inside = inside or skin; leaves = leaves or tolegrise
     A = Asset(name); A.M = T((0, 0, .1)); w, d, t = W / 2, D / 2, .18
     A.box((-w - .1, -d - .1, -2.), (w + .1, d + .1, 0), beton, 4, "snwet")
     def side(M, L, holes):
         """Wall along x from -L/2 to L/2 with holes (a, b, low, high)."""
         k = A.M; A.M = A.M @ M; x = -L / 2
         for a, b, lo, hi in sorted(holes) + [(L / 2, L / 2, 0, 0)]:
-            if a - x > .01: A.box((x, 0, 0), (a, t, H), skin, metres, "snwe")
+            if a - x > .01: A.box((x, 0, 0), (a, t, H), skin, metres, "swe"); A.box((x, 0, 0), (a, t, H), inside, metres, "n")
             if b > a:
-                if H - hi > .01: A.box((a, 0, hi), (b, t, H), skin, metres, "snb")
-                if lo > 0: A.box((a, 0, 0), (b, t, lo), skin, metres, "snt")
+                if H - hi > .01: A.box((a, 0, hi), (b, t, H), skin, metres, "sb"); A.box((a, 0, hi), (b, t, H), inside, metres, "n")
+                if lo > 0: A.box((a, 0, 0), (b, t, lo), skin, metres, "st"); A.box((a, 0, 0), (b, t, lo), inside, metres, "n")
                 for p in (a, b): A.box((p - .1, -.05, lo), (p + .1, t + .05, hi), acier, 1.5, "snwe", col=False)
                 A.box((a, -.05, hi - .1), (b, t + .05, hi + .1), acier, 1.5, "snb", col=False)
                 if lo > 0:
@@ -56,11 +58,26 @@ def hall(name, W, D, H, skin, metres, gate, windows, archroof, roofm, sidedoors)
         A.M = k
     S = dict(s=(T((0, -d, 0)), W), n=(T((0, d, 0)) @ turn(180), W), e=(T((w, 0, 0)) @ turn(90), D), w=(T((-w, 0, 0)) @ turn(-90), D))
     for k, (M, L) in S.items():
-        h = [(m - g / 2, m + g / 2, 0, hh) for s, m, g, hh in gate if s == k] + [(m - .6, m + .6, 0, 2.3) for s, m in sidedoors if s == k]
+        h = [(m - g / 2, m + g / 2, 0, hh) for s, m, g, hh in gate if s == k] + [(m - .75, m + .75, 0, 2.35) for s, m in sidedoors if s == k]
         for a in range(windows.get(k, 0)):
             m = -L / 2 + L * (a + .5) / windows[k]; q = (m - 1.6, m + 1.6, H - 1.9, H - .5)
             if not any(g[0] - .4 < q[1] and g[1] + .4 > q[0] and g[3] > q[2] - .3 for g in h): h.append(q)
-        side(M, L, h)
+        side(M, L, h); keep = A.M; A.M = A.M @ M
+        for q, m, g, hh in gate:                            # two big leaves pushed aside on their rail
+            if q != k or k in bare: continue
+            a, b = m - g / 2, m + g / 2; u = min(g / 2, a + L / 2, L / 2 - b)
+            if u < 1: continue
+            A.box((a - u, -.3, hh + .02), (b + u, -.05, hh + .2), acier, 1.5, "snwetb", col=False)
+            for x0, x1 in ((a - u, a), (b, b + u)):
+                A.box((x0, -.24, .06), (x1, -.12, hh + .05), leaves, 2.4, "snwetb")
+                for z in (.06, hh * .5, hh - .12): A.box((x0, -.27, z), (x1, -.24, z + .14), acier, 1.5, "stb", col=False)
+                for x in (x0, x1 - .12): A.box((x, -.27, .06), (x + .12, -.24, hh + .02), acier, 1.5, "swe", col=False)
+        for q, m in sidedoors:                              # a door standing open against the wall
+            if q != k: continue
+            A.M = keep @ M @ T((m - .8, -.07, 0)) @ turn(-112); A.box((.02, -.06, .04), (1.46, 0, 2.3), leaves, 1.2, "snwetb")
+            for y in (-.09, .0): A.box((1.28, y, 1.0), (1.38, y + .03, 1.16), noir, 1, "snwetb", col=False)
+            A.M = keep @ M
+        A.M = keep
     n = 14 if archroof else 2; rise = archroof or d * .32
     prof = [(-(d + .4) * math.cos(math.pi * i / n), H - .15 + rise * math.sin(math.pi * i / n)) for i in range(n + 1)] if archroof else [(-d - .4, H - .12), (0, H + rise), (d + .4, H - .12)]
     dist = 0

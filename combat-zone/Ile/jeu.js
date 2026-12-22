@@ -439,5 +439,5 @@ let last=performance.now(),seen=0,shown=0;const loop=now=>{if(cz.manual)return;r
   if(!SC.hold||NET.on)tick(NET.on?real:real*SC.pace);draw(real,now)};
 // The other player must not freeze when this window is hidden: a small clock keeps the match going.
 {let lt=0;new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)'],{type:'text/javascript'}))).onmessage=()=>{const n=performance.now();if(document.hidden&&NET.on&&!cz.manual){const d=Math.min(.05,(n-lt)/1000);tick(d)}lt=n}}
-$('charge').style.display='none';MENU.draw();$('menu').style.display='block';cz.ready=true;requestAnimationFrame(loop)}
+MENU.draw();$('menu').style.display='block';cz.ready=true;requestAnimationFrame(loop);const e=$('charge');if(/#(test|verif)/.test(location.hash)){e.style.display='none';return}$('barre').style.width='100%';$('texte').textContent='Prêt';/* the picture stays a moment, then melts into the menu */setTimeout(()=>{e.classList.add('fini');setTimeout(()=>{e.style.display='none';e.classList.remove('fini')},720)},Math.max(500,3500-performance.now()))}
 start().catch(e=>{$('texte').textContent='Erreur : '+e.message;console.error(e)});

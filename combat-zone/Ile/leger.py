@@ -4,7 +4,7 @@ import base64, io, json, os, re, shutil, sys
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 SRC, OUT = sys.argv[1:3]; HERE = os.path.dirname(os.path.abspath(__file__))
-h = open(SRC).read(); page = open(HERE + "/page.html").read(); a, b = page.split("/*FICHIERS*/"); mid, tail = b.split("/*JEU*/")
+h = open(SRC).read(); page = open(HERE + "/page.html").read().replace("LANCEMENT", "data:image/webp;base64," + __import__("base64").b64encode(open(HERE + "/images/lancement.webp", "rb").read()).decode()); a, b = page.split("/*FICHIERS*/"); mid, tail = b.split("/*JEU*/")
 js = h[h.index("FICHIERS[e.dataset.f]=e;" + mid) + len("FICHIERS[e.dataset.f]=e;" + mid):len(h) - len(tail)].replace("<\\/script", "</script")
 F = {n: base64.b64decode(t) for n, t in re.findall(r'<script type="b" data-f="([^"]*)">([^<]*)</script>', h)}
 # The relief stays on the weapons only.

@@ -54,5 +54,5 @@ files.update({n + ".mp3": f"{E}/sons/{n}.mp3" for n in "tir0 tir1 tir2 tir5 pomp
 V = D + "/vignettes"; files.update({n: f"{V}/{n}" for n in sorted(os.listdir(V))} if os.path.isdir(V) else {})
 # One element for each file: the browser never has to hold them all as one program, and each is let go once read.
 data = "</script>\n" + "\n".join(f'<script type="b" data-f="{n}">{base64.b64encode(open(p, "rb").read()).decode()}</script>' for n, p in files.items()) + "\n<script>for(const e of document.querySelectorAll('script[data-f]'))FICHIERS[e.dataset.f]=e;"
-open(PAGE, "w").write(open(os.path.dirname(os.path.abspath(__file__)) + "/page.html").read().replace("/*FICHIERS*/", data).replace("/*JEU*/", open(JS).read().replace("</script", "<\\/script")))
+open(PAGE, "w").write(open(os.path.dirname(os.path.abspath(__file__)) + "/page.html").read().replace("LANCEMENT", "data:image/webp;base64," + base64.b64encode(open(os.path.dirname(os.path.abspath(__file__)) + "/images/lancement.webp", "rb").read()).decode()).replace("/*FICHIERS*/", data).replace("/*JEU*/", open(JS).read().replace("</script", "<\\/script")))
 print(len(files), "fichiers", round(os.path.getsize(PAGE) / 1e6, 1), "Mo", sorted(((round(os.path.getsize(p) / 1e3), n) for n, p in files.items()), reverse=True)[:14])

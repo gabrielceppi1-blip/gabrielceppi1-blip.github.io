@@ -70,6 +70,24 @@ if WHAT == "depot":
         if o.parent is None: o.matrix_world = M @ o.matrix_world
     lamp((-2.2, -3.0, 3.0), (0, 0, 1.3), 1.4, 330, (1, .90, .78)); lamp((2.6, 1.9, 3.0), (0, 0, 1.4), .8, 360, (.72, .85, 1)); lamp((-2.4, 2.0, 2.9), (0, 0, 1.4), .8, 260, (.75, .86, 1)); lamp((0, 1.6, 4.2), (0, 1.8, 0), 5, 190, (.80, .90, 1), .5); lamp((3.4, -2.6, 2.0), (1, 0, 1), 1.6, 40, (.85, .92, 1))
     camera((0, -3.45, 1.50), (0, 0, 1.30), 47, 3.2, (0, -.2, 1.3), (.0, 0)); ASPECT = 9 / 16
+elif WHAT == "lancement":
+    # The picture of the start: the soldier and two others behind, a helicopter that comes in, the harbour and the cranes at dusk.
+    n = sc.world.node_tree; e = n.nodes.new("ShaderNodeTexEnvironment"); e.image = bpy.data.images.load(sys.argv[8]); mp = n.nodes.new("ShaderNodeMapping"); tc = n.nodes.new("ShaderNodeTexCoord"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(float(sys.argv[9]) if len(sys.argv) > 9 else 0)); n.links.new(tc.outputs["Generated"], mp.inputs[0]); n.links.new(mp.outputs[0], e.inputs[0]); n.links.new(e.outputs[0], BG.inputs[0]); BG.inputs[1].default_value = .55
+    plane("Dalle", Matrix(), 160, 160, 4)
+    for q, x, y, z, a in (("hangar", -21, 34, 0, 65), ("grue_haute", 17, 62, 0, 30), ("grue_basse", -40, 80, 0, -50), ("silo", 30, 44, 0, 0), ("conteneur_a", 7.4, 13, 0, 18), ("conteneur_c", 7.5, 13, 2.6, 15), ("conteneur_b", 13.6, 17, 0, -30), ("mirador", -8.6, 17, 0, 170), ("barriere", -4.3, 6.2, 0, 10), ("barriere", 4.6, 7.0, 0, -14), ("fut", 3.9, 5.6, 0, 0), ("fut", 4.6, 5.9, 0, 0), ("caisse_armee", -3.5, 4.7, 0, 24), ("caisse_armee", -3.4, 4.8, .56, 8), ("pickup", -6.5, 10.5, 0, 222)): place(q, at(x, y, z, a))
+    for x, y in ((-.865, 1.449), (.865, 1.449), (-.865, -1.288), (.865, -1.288)): place("roue", at(-6.5, 10.5, 0, 222) @ T((x, y, .421)))
+    H = T((-3.6, 22, 9.4)) @ Matrix.Rotation(math.radians(152), 4, "Z") @ Matrix.Rotation(math.radians(-9), 4, "X"); place("attaque", H); place("rotor_attaque", H @ T(eval(sys.argv[10]) if len(sys.argv) > 10 else (0, 0, 3.4)) @ Matrix.Rotation(.5, 4, "Z"))
+    old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=sys.argv[6]); new = [o for o in bpy.data.objects if o not in old]; sc.frame_set(1); bpy.context.view_layer.update(); D = bpy.context.evaluated_depsgraph_get(); lo, hi = Vector((9e9,) * 3), Vector((-9e9,) * 3); L = []
+    for o in new:
+        if o.type == "MESH" and not o.name.startswith("Icosphere"):
+            m = bpy.data.meshes.new_from_object(o.evaluated_get(D), depsgraph=D); m.transform(o.matrix_world); L.append(m)
+            for v in m.vertices: lo = Vector(map(min, lo, v.co)); hi = Vector(map(max, hi, v.co))
+    for o in new: bpy.data.objects.remove(o)
+    k = 1.86 / (hi.z - lo.z)
+    for x, y, a in ((.55, 0, -6), (-1.0, 1.9, 24), (2.35, 1.9, -26)):
+        for m in L: o = bpy.data.objects.new("homme", m); o.matrix_world = T((x, y, 0)) @ Matrix.Rotation(math.radians(float(sys.argv[7]) + a), 4, "Z") @ Matrix.Scale(k, 4) @ T((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z)); col.objects.link(o)
+    lamp((-3.4, -3.2, 2.6), (0, 0, 1.3), 1.6, 330, (1, .84, .66)); lamp((3.4, 3.2, 3.2), (0, .5, 1.3), .9, 620, (1, .60, .30)); lamp((-3.6, 3.8, 3.2), (0, .5, 1.3), .9, 420, (.62, .78, 1)); lamp((2.6, -3.0, 1.2), (0, 0, 1), 1.6, 40, (.7, .84, 1))
+    camera((.05, -2.95, 1.02), (.05, 0, 1.42), 31, 4, (.55, -.2, 1.3), (0, 0)); ASPECT = 9 / 16
 else:
     BG.inputs[0].default_value = (.14, .17, .20, 1); BG.inputs[1].default_value = .4; plane("Dalle", T((0, 0, -.42)), 8, 8, 3)
     # A cloth on a crate, with small folds.

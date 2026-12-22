@@ -117,3 +117,13 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
   - [ ] Hangars : portes mal faites (île, zombies, petites cartes) ; textures ratées
   - [ ] On traverse des murs ou des objets : tout contrôler
   - [ ] PRIORITÉ : la map du Battle Royale contrôlée bâtiment par bâtiment (dedans, dehors, portes, murs traversés) et corrigée, même si c'est long
+- [ ] Image de lancement du jeu (plein écran, pendant le chargement), faite gratuitement : aucun crédit ElevenLabs.
+- [ ] PRIORITÉ : dans des maps, des escaliers devant les portes et des conteneurs dans des maisons → contrôler toutes les portes et tous les chevauchements, île + 15 petites maps
+
+## 22 décembre (soir) — séries d'éliminations
+- [ ] Multijoueur : récompenses de série (5 éliminations = ça, 10 = ça…), jusqu'à la **bombe nucléaire à 25** éliminations d'affilée. Dans l'esprit des grands jeux de tir, créations originales. « Cher, carré, quali, bien dessiné, bien designé ».
+- [ ] Même soin pour le mode Battle Royale (récompenses à acheter/trouver).
+- [ ] APRÈS seulement : ElevenLabs pour de vrais sons (demander l'accord et donner le prix avant).
+- [ ] **Plus d'armes** : une mitraillette compacte dans l'esprit « MSMC », un fusil de précision à verrou dans l'esprit « Ballista », et d'autres (vrais modèles 3D, noms à nous).
+- [ ] **Plus d'accessoires** pour les armes.
+- [ ] Menus carrés, bien faits ; chaque image correspond exactement à ce qu'elle montre.

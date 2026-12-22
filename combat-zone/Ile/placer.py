@@ -379,6 +379,15 @@ for q_ in sorted(pts, key=lambda q: math.sin(q[0] * 12.9 + q[1] * 78.2)):       
     put(("car_brule", "camion", "car_brule")[n % 3], X, Y, R.uniform(0, 360), foot(X, Y, 1.4), 1, 0, 5); n += 1
 for q in I["guet"]: q[2] = round(min(q[2], .02 + min(h(*local((q[0], q[1], 0, q[3]), u * 1.6, v * 1.6)) for u in (-1, 1) for v in (-1, 1))), 3)   # all four feet reach the ground
 I["portique"] = [q for q in I["portique"] if max(g := [h(*local((q[0], q[1], 0, q[3]), u * 2.6, v * 1.1)) for u in (-1, 1) for v in (-1, 1)]) - min(g) < .55]   # a swing wants flat ground
+# Last look: nothing stands before a door, no table is half inside a house.
+FACE = dict(s=(0, -1), n=(0, 1), e=(1, 0), w=(-1, 0))
+FRONT = [(*local(b, x + FACE[s][0] * 1.3, y + FACE[s][1] * 1.3), b[2]) for b in B for x, y, s in REAL.get(b[4], [])]
+def within(b, q, r): W, L = SIZE[b[4]]; c, s = math.cos(math.radians(b[3])), math.sin(math.radians(b[3])); X, Y = q[0] - b[0], q[1] - b[1]; return abs(X * c + Y * s) < W / 2 + r and abs(Y * c - X * s) < L / 2 + r
+SMALL = {k for k, m in THINGS} | set("terrasse banc banc_bois bac_fleurs barriere_ville caddies distributeur machine_cafe cabine_tel telephone reverbere cartons voiture camion benne caisse_armee groupe barriere buisson_0 buisson_1 buisson_2 buisson_3 muret grillage arbre_a arbre_b sapin".split())
+for k in SMALL & set(I):
+    r = dict(terrasse=1.7, voiture=1.9, camion=2.6, benne=1.8, muret=1.5, grillage=1.).get(k, .55); n = len(I[k])
+    I[k] = [q for q in I[k] if not any(math.hypot(q[0] - x, q[1] - y) < 1.2 + r and abs(q[2] - z) < 1.8 for x, y, z in FRONT) and not (k == "terrasse" and any(within(b, q, 1.5) for b in B))]
+    if n != len(I[k]): print("devant une porte", k, n - len(I[k]))
 json.dump(dict(rail=dict(voie=RAIL["rail"], tunnels=RAIL["tunnels"], passages=RAIL["passages"]), helis=HP, shops=SHOPS, duel=DUEL, inst=I, vehicules=V, cibles=C, fils=wires, routes=[[[round(c, 2) for c in p] for p in r] for r in J["roads"]], ponts=J["bridge"], demi=HA, grues=GRUES), open(OUT + "/placements.json", "w"), separators=(",", ":"))
 # Map seen from above.
 S = 1024; m = Image.open(D + "/apercu.jpg").convert("RGB").resize((S, S), Image.LANCZOS); m = Image.eval(m, lambda v: min(255, int(v * 1.25 + 14))); d = ImageDraw.Draw(m); q_ = S / (2 * HA + 1); T = lambda x, y: ((x + HA + .5) * q_, (HA + .5 - y) * q_)

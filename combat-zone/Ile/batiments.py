@@ -129,13 +129,13 @@ def put_(A, kit, x, y, a=0, s=1., z=0., near=700, col=True): A.whole(kit, T((x, 
 
 # --- Small hut, tin ---
 A = house("cabane", 2, 2, 1, bois2, tole, dict(s=".D", n="s.", e="s.", w=".s"), inner=(bois2,), floor0=planks, chic=None)
-lamp(A, -3, 3); put_(A, "steel_frame_shelves_01", -1.2, 5.3, 0, .1); put_(A, "wooden_crate_01", -5, 1.2, 12, 1.3); put_(A, "WoodenTable_01", -4.6, 4.6, 90)
+lamp(A, -3, 3); put_(A, "steel_frame_shelves_01", -1.2, 5.3, 0, .1); put_(A, "wooden_crate_01", -1.1, 1.2, 12, 1.3); put_(A, "WoodenTable_01", -4.6, 4.6, 90)
 # --- House, one floor ---
 A = house("maison", 3, 2, 1, creme, tuiles, dict(s="sDl", n="l.D", e="s.", w=".s"), walls=[[("y", -3.6, .22, 5.78, [2.9])]])
 lamp(A, -2, 3); lamp(A, -6.2, 3); put_(A, "Sofa_01", -6.6, 5.2, 0); put_(A, "CoffeeTable_01", -6.6, 3.7); put_(A, "Television_01", -8.3, 1.4, 90, 1, .75); put_(A, "drawer_cabinet", -8.4, 1.4, 90)
 put_(A, "electric_stove", -.7, 5.2, 0); put_(A, "WoodenTable_01", -1.6, 2, 90); put_(A, "painted_wooden_cabinet", -.6, 3.6, -90)
 # --- House with a floor ---
-A = house("etage", 4, 3, 2, creme, tuiles, dict(s="lDsl/lssl", n="s.lD/s.l.", e="l.s/s.l", w=".l./l.s"), stairs_=(-7.4, 7.6), walls=[[("x", 4.4, -11.78, -7.6, [-9.6]), ("y", -4.4, .22, 7.3, [5.2])], [("x", 4.4, -11.78, -.22, [-9.6, -3]), ("y", -6, .22, 4.4, [])]])
+A = house("etage", 4, 3, 2, creme, tuiles, dict(s="lDsl/lssl", n="s.lD/s.l.", e="l.s/s.l", w=".l./l.s"), stairs_=(-7.4, 7.6), walls=[[("x", 4.4, -11.78, -7.6, [-9.6]), ("y", -2.95, .22, 7.3, [5.2])], [("x", 4.4, -11.78, -.22, [-9.6, -3]), ("y", -6, .22, 4.4, [])]])
 for x, y, z in ((-2, 3, 0), (-8, 2.4, 0), (-9.6, 6.6, 0), (-3, 2.4, 3), (-9, 2.4, 3), (-6, 6, 3)): lamp(A, x, y, z)
 put_(A, "Sofa_01", -9.3, 3.9, 0); put_(A, "CoffeeTable_01", -9.3, 2.4); put_(A, "ArmChair_01", -11, 1.6, 70); put_(A, "electric_stove", -.7, 6.2, -90); put_(A, "WoodenTable_01", -1.8, 2.6, 90); put_(A, "painted_wooden_chair_01", -1.5, 1.4, 170); put_(A, "painted_wooden_cabinet", -11.3, 6.4, 90)
 put_(A, "old_bed_frame", -10.2, 2.4, 90, 1, 3); put_(A, "vintage_cabinet_01", -7.6, 3.9, 0, 1, 3); put_(A, "old_bed_frame", -2, 2.6, 90, 1, 3); put_(A, "wooden_bookshelf_worn", -5.6, 2.2, 90, 1, 3); put_(A, "cardboard_box_01", -1.2, 7.4, 30, 1.6, 3)
@@ -156,7 +156,7 @@ for f in (1, 2):
 
 
 # --- Block of flats: shops below, two floors of flats, a flat roof ---
-A = house("immeuble", 5, 4, 3, creme, roof, dict(s="lDlDl/ldldl/ldldl", n="s.D.s/lslsl/lslsl", e=".ll./l.sl/l.sl", w=".ll./ls.l/ls.l"), stairs_=(-10.6, 10.4), flat_=True,
+A = house("immeuble", 5, 4, 3, creme, roof, dict(s="lDlDl/ldldl/ldldl", n="s..Ds/lslsl/lslsl", e=".ll./l.sl/l.sl", w=".ll./ls.l/ls.l"), stairs_=(-10.6, 10.4), flat_=True,
           walls=[[("y", -7.6, .22, 7.4, [4.2]), ("x", 7.4, -14.78, -.22, [-12, -7.6, -2.6])], [("x", 5.6, -14.78, -.22, [-12, -7.6, -2.6]), ("y", -5.2, .22, 5.6, []), ("y", -10, .22, 5.6, []), ("y", -5.2, 8.8, 11.78, [])], [("x", 5.6, -14.78, -.22, [-12, -7.6, -2.6]), ("y", -5.2, .22, 5.6, [2.6]), ("y", -10, .22, 5.6, [])]])
 for f in range(3):
     for x, y in ((-3, 3), (-11.6, 3), (-7.5, 8.6)): lamp(A, x, y, 3 * f)
@@ -174,7 +174,7 @@ put_(A, "Sofa_01", -9.3, 3.9, 0); put_(A, "WoodenTable_01", -2, 2.6, 90); put_(A
 for f in (1, 2): put_(A, "old_bed_frame", -10.2, 2.4, 90, 1, 3 * f); put_(A, "old_bed_frame", -2, 2.6, 90, 1, 3 * f); put_(A, "vintage_cabinet_01", -7.6, 3.9, 0, 1, 3 * f); put_(A, "cardboard_box_01", -1.2, 7.4, 30, 1.6, 3 * f)
 
 # --- Warehouse ---
-A = hall("entrepot", 21, 15, 5.6, SKINS[2], 1.8, [("s", -3, 4.2, 4), ("e", 0, 4.2, 4)], dict(s=5, n=5, w=3), 0, tole, [("n", 5), ("w", 3)])
+A = hall("entrepot", 21, 15, 5.6, SKINS[2], 1.8, [("s", -3, 4.2, 4), ("e", 0, 4.2, 4)], dict(s=5, n=5, w=3), 0, tole, [("n", 5), ("w", 3)], doublure, toleverte)
 A.box((-10.3, 1.2, 2.75), (0, 7.3, 2.9), grille, 2, "snwetb")
 for x in (-10.1, -5.2, -.2): A.box((x - .1, 1.25, 0), (x + .1, 1.45, 2.75), acier, 1, "snwe")
 A.rail((-10.3, 1.2, 2.9), (0, 1.2, 2.9), 1.05, jaune); A.rail((0, 1.2, 2.9), (0, 5.9, 2.9), 1.05, jaune)
@@ -183,7 +183,7 @@ for x, y, a in ((-9, -6.4, 0), (-6.6, -6.4, 0), (-8.9, 6.6, 0), (-6, 6.6, 0)): p
 for x, y, z, k in ((7.5, 4.6, 0, 2.2), (8.4, 2.2, 0, 2.2), (7.6, 4.7, 1.25, 1.9), (3, -5.6, 0, 2.2), (-3, 5, 2.9, 1.6), (-8, 3, 0, 2.2)): put_(A, "wooden_crate_01", x, y, R.uniform(-20, 20), k, z, 300)
 A.lamps += [Vector((x, y, 4.6)) for x in (-5, 5) for y in (-3, 3)]
 # --- Hangar of the base, the road goes through it ---
-A = hall("hangar", 31.5, 34.5, 8.5, tolegrise, 4., [("w", 0, 11, 6.6), ("e", 0, 11, 6.6)], dict(s=6, n=6), 5.2, tolegrise, [("s", -9), ("n", 9), ("s", 9)])
+A = hall("hangar", 31.5, 34.5, 8.5, tolegrise, 4., [("w", 0, 11, 6.6), ("e", 0, 11, 6.6)], dict(s=6, n=6), 5.2, tolegrise, [("s", -9), ("n", 9), ("s", 9)], doublure, toleverte)
 for s in (-1, 1):
     # Galleries along both sides, with stairs.
     y0, y1 = sorted((s * 12.6, s * 16.9)); A.box((-15.4, y0, 3.55), (9, y1, 3.7), grille, 2, "snwetb"); A.rail((-15.4, s * 12.6, 3.7), (9, s * 12.6, 3.7), 1.05, jaune)
@@ -191,7 +191,7 @@ for s in (-1, 1):
     p, L, q, e = flight(A, 15, s * 15.8, 0, -6, 0, 20, 3.7, 1.5, grille); A.rail(p - q * s, p - q * s + L + e, 1.05, jaune)
 A.box((-15.2, 13, 3.7), (-9.2, 13.12, 6.3), tolegrise, 2.5); A.box((-9.32, 13, 3.7), (-9.2, 15.2, 6.3), tolegrise, 2.5); A.box((-15.2, 13, 6.3), (-9.2, 17, 6.4), tolegrise, 2.5)
 put_(A, "metal_office_desk", -12.5, 16, 0, 1, 3.7) if "metal_office_desk" in kits else 0
-for x, y, z, k in ((-12, -15, 0, 2.4), (-9.6, -15.2, 0, 2.4), (-11, -15, 1.36, 2), (3, 15.4, 0, 2.4), (5.4, 15.2, 0, 2.2), (0, -15, 3.7, 1.6), (4, 10, 0, 2.4), (-6, -10.4, 0, 2.4), (-4, -10, 0, 2.2)): put_(A, "wooden_crate_01", x, y, R.uniform(-15, 15), k, z, 300)
+for x, y, z, k in ((-14.2, -15, 0, 2.4), (-11.9, -15.2, 0, 2.4), (-13.1, -15, 1.36, 2), (3, 15.4, 0, 2.4), (5.4, 15.2, 0, 2.2), (0, -15, 3.7, 1.6), (4, 10, 0, 2.4), (-6, -10.4, 0, 2.4), (-4, -10, 0, 2.2)): put_(A, "wooden_crate_01", x, y, R.uniform(-15, 15), k, z, 300)
 # --- Tower crane, stairs inside the mast ---
 def crane(name, levels, m):
     A = Asset(name); r = 2.2; H = levels * 3
@@ -238,7 +238,7 @@ def crane(name, levels, m):
     print("GRUE", name, "plateforme", H)
 crane("grue_haute", 10, jaune); crane("grue_basse", 7, rouge); crane("grue_geante", 15, rouge)
 # --- Factory: a hall with a saw-tooth roof, machines, a gallery all around, a furnace ---
-A = hall("usine", 44, 26, 8.6, SKINS[2], 3., [("s", -12, 5, 4.6), ("s", 12, 5, 4.6), ("e", 0, 5, 4.6)], dict(s=8, n=8, e=4, w=4), 0, tole, [("n", -10), ("n", 12), ("w", 5)])
+A = hall("usine", 44, 26, 8.6, SKINS[2], 3., [("s", -12, 5, 4.6), ("s", 12, 5, 4.6), ("e", 0, 5, 4.6)], dict(s=8, n=8, e=4, w=4), 0, tole, [("n", -10), ("n", 12), ("w", 5)], doublure, rouge)
 for s, x0, x1 in ((-1, -21.6, 21.6), (1, -21.6, 21.6)):
     y0, y1 = sorted((s * 9.6, s * 12.6)); A.box((x0, y0, 3.95), (x1, y1, 4.1), grille, 2, "snwetb")
     [A.rail((a, s * 9.6, 4.1), (b, s * 9.6, 4.1), 1.05, jaune) for a, b in (((x0, -1.2), (1.2, 12.0), (13.55, x1)) if s < 0 else ((x0, -13.55), (-12.0, -1.2), (1.2, x1)))]

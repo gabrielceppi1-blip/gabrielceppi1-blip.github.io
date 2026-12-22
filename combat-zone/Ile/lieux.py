@@ -118,7 +118,7 @@ lampes(A, (-17, -12.6, -8), (-10, -5, 0, 5, 10), H - .4); lampes(A, (7, 11.5, 16
 p, L, s, e = flight(A, 17.4, 16.4, -.1, -13.4, 0, 34, H + .1, 1.5, grille); A.rail(p + s, p + s + L + e, 1.05, jaune); A.rail(p - s, p - s + L + e, 1.05, jaune); A.box((2.2, 15.6, H - .12), (4.1, 17.2, H), grille, 2, "snwetb"); A.box((2.2, 13., H - .12), (4., 15.6, H), grille, 2, "snwetb"); A.rail((2.2, 13.2, H), (2.2, 17.2, H), 1.05, jaune); A.rail((2.2, 17.2, H), (4., 17.2, H), 1.05, jaune)
 for x, y in ((2.4, 17), (4, 17), (2.4, 14.4), (4, 14.4)): A.box((x - .07, y - .07, -1), (x + .07, y + .07, H), acier, 1, "snwe")
 [A.whole("exterior_aircon_unit", T((x, y, H)) @ turn(a), 700, 60) for x, y, a in ((-14, 6, 0), (-11.6, 6, 0), (9, -8, 90), (12, 8, 0))]; A.box((-16, -6, H), (-12, -3.6, H + 1.6), tolegrise, 2); A.box((8, 2, H), (10.6, 5, H + 1.3), tolegrise, 2)
-DOORS["centre"] = [(0, -Y, "s"), (-1.7, Y, "n"), (11.7, Y, "n")]
+DOORS["centre"] = [(0, -Y, "s"), (1.7, Y, "n"), (-11.7, Y, "n")]
 # the north wall opens on the roof stairs: low there
 # ---------- Filling station: two pump islands, a shop ----------
 PUMP = ready("57a98627"); A = Asset("station"); A.box((-11, -9.5, -1.6), (11, 9.5, .06), dalle, 4, "snwet")
@@ -133,7 +133,7 @@ A.box((9.4, -8.6, 0), (9.6, -7.2, 5.4), anthracite, 1); [A.poly([(x, y0, 1.6), (
 for x, y, k in ((-7.4, 1.9, "metal_trash_can"), (5.4, 1.7, "utility_box_01")): A.whole(k, T((x, y, 0)), 500, 40, "near", True) if k in kits else None
 DOORS["station"] = [(-1.7, Y0, "s"), (2.6 - 1. + .4, Y1, "n")]
 # ---------- Warehouse of the three: coloured steel, racks, a gallery ----------
-A = hall("depot", 26, 17, 7.6, depot, 3.6, [("s", 0, 7, 5.4), ("n", -7, 4.4, 4.4)], dict(s=4, n=4, e=3, w=3), 0, tole, [("n", 9), ("e", 5), ("w", -5)])
+A = hall("depot", 26, 17, 7.6, depot, 3.6, [("s", 0, 7, 5.4), ("n", -7, 4.4, 4.4)], dict(s=4, n=4, e=3, w=3), 0, tole, [("n", 9), ("e", 5), ("w", -5)], blancs, anthracite, ("s",))
 b = A.M; A.M = b
 for x, y, a in ((-10.4, -1.5, 0), (-6.6, -1.5, 0), (10.4, -2.6, 0)): stamp(A, RACK, T((x, y, 0)) @ turn(a)); A.hull((x - 1.55, y - 2.6, 0), (x - .85, y + 2.6, 3.7)); A.hull((x + .85, y - 2.6, 0), (x + 1.55, y + 2.6, 3.7))
 A.box((-12.8, 3.6, 3.5), (12.8, 8.2, 3.65), grille, 2, "snwetb"); A.rail((-12.8, 3.6, 3.65), (5.8, 3.6, 3.65), 1.05, jaune); A.rail((7.4, 3.6, 3.65), (12.8, 3.6, 3.65), 1.05, jaune)
@@ -162,7 +162,7 @@ A.M = b @ S["s"][0]
 for i, (n, c, st) in enumerate((("BOULANGERIE", (120, 66, 28), rayer), ("ÉPICERIE", (32, 84, 58), rayev))): a, c1 = F[i][0], F[i][1]; vitrine(A, a, c1, 0, 2.8, .1, 1.5, (a + (3.0 if i == 0 else 1.5), a + (4.7 if i == 0 else 3.1))); panneau(A, enseigne(n.lower(), n, c), a + .5, c1 - .5, -.12, 3.1, 3.8); store(A, a - .1, c1 + .1, -.02, 3.05, st)
 A.M = b; mur(A, T((.08, 0, 0)) @ turn(90), 9.5, H - .2, clair, creme, [(2.4, 3.5, 0, 2.2)], .16, 3.); A.box((-X, -Y, H - .2), (X, Y, H + .14), roof, 4, "tb"); A.box((-X, -Y, 0), (X, Y, .012), tiles, 2, "t")
 comptoir(A, -6.8, -2, .6, 1.3); [meuble(A, "steel_frame_shelves_01", x, 4.2, 0, .1) for x in (-6.8, -2.6)]; gondole(A, 4.2, 1.6, 4); gondole(A, 4.2, -.4, 4); frigo(A, 1.4, 4., 4.3); comptoir(A, 6.4, 7.1, -3.4, -1.4, True, 90); lampes(A, (-5, -2, 3, 6), (-1.5, 2.2), H - .22)
-p, L, s, e = flight(A, 7.2, 5.9, -.06, -8.4, 0, 24, H + .2, 1.2, grille); A.rail(p - s, p - s + L + e, 1.05, acier); A.rail(p + s, p + s + L + e, 1.05, acier); A.box((-2.6, 5.2, H + .02), (-1.2, 6.5, H + .14), grille, 2, "snwetb"); A.box((-2.6, 4.7, H + .14), (-1.2, 5.3, H + 1.05), grille, 2, "", col=False); A.box((-1.95, 6.3, -1), (-1.85, 6.4, H), acier, 1, "snwe")
+p, L, s, e = flight(A, 4.2, 5.9, -.06, -8.4, 0, 24, H + .2, 1.2, grille); A.rail(p - s, p - s + L + e, 1.05, acier); A.rail(p + s, p + s + L + e, 1.05, acier); A.box((-5.9, 5.2, H + .02), (-4.2, 6.5, H + .14), grille, 2, "snwetb"); A.box((-5.9, 6.38, -1), (-5.8, 6.48, H), acier, 1, "snwe")
 DOORS["commerce"] = [(-3.5, -Y, "s"), (3.5, -Y, "s"), (-5, Y, "n"), (5, Y, "n")]
 # ---------- Control tower: stairs inside, a glazed room on top ----------
 A = Asset("controle"); r, F = 3.1, 13.5; A.box((-r - .8, -r - .8, -2), (r + .8, r + .8, .06), beton, 3, "snwet"); A.M = T((0, 0, .06)); b = A.M; S = cotes(-r, -r, r, r)
