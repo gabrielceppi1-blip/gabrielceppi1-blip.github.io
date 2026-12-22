@@ -1,7 +1,7 @@
 """Buildings and big structures of the island. python batiments.py <models> <textures> <out>"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from outils import *
+from facades import *
 WIN = {"l": "centered_large_02", "d": "centered_double_02", "s": "centered_small_02"}
 HOLES = {k: hole(kits[APT]["wall_window_" + v][0])[0] for k, v in WIN.items()}
 DOOR = [-2.08, -.92, 0, 2.2]
@@ -16,11 +16,11 @@ def cut(rect, h):
     return [r for r in ((x0, y0, x1, b), (x0, d, x1, y1), (x0, b, a, d), (c, b, x1, d)) if r[2] - r[0] > .02 and r[3] - r[1] > .02]
 
 
-def house(name, nx, ny, floors, skin, roofmat, sides, stairs_=None, walls=(), inner=(paper, wallcolor, paper2), flat_=False, low=0, floor0=None, scale=3.):
+def house(name, nx, ny, floors, skin, roofmat, sides, stairs_=None, walls=(), inner=(paper, wallcolor, paper2), flat_=False, low=0, floor0=None, scale=3., chic=True):
     """sides: for s, n, e, w a text per floor, one letter per 3 m: l d s windows, D door, . nothing."""
     A = Asset(name); W, D, H, t = 3 * nx, 3 * ny, 3., .22
     A.M = T((W / 2, -D / 2, .15))
-    A.box((-W - .06, -.06, -1.6), (.06, D + .06, .0), beton, 3, "snwe", "near far")
+    A.box((-W - .06, -.06, -1.6), (.06, D + .06, .0), pierre, 2.2, "snwe", "near far")
     base = A.M
     for k, (M, n) in dict(s=(Matrix(), nx), n=(T((-W, D, 0)) @ turn(180), nx), e=(T((0, D, 0)) @ turn(90), ny), w=(T((-W, 0, 0)) @ turn(-90), ny)).items():
         A.M = base @ M
@@ -45,7 +45,15 @@ def house(name, nx, ny, floors, skin, roofmat, sides, stairs_=None, walls=(), in
                     A.box((l - .05, t + .02, z + .02), (l - .0, t + 1.06, z + 2.1), paint, 1.5, "snwetb", "near", col=False)
                     A.poly([(l - .3, -.75, z - .16), (r_ + .3, -.75, z - .16), (r_ + .3, 0, z), (l - .3, 0, z)], beton, 1.5)
                 else:
-                    A.piece(APT, "window_" + WIN[c], T((e, 0, z)), 420, 60, material=None)
+                    k_ = A.M; A.M = k_ @ T((0, 0, z)); fenetre(A, l, r_, lo, hi, chic, (b * 7 + f * 3 + len(k) + ord(k)) % 5 == 1); A.M = k_
+        if chic is not None:                        # stone at the feet, at the corners and between the floors
+            for s_ in (0, 1): angle(A, 0 if s_ == 0 else -3 * n, 1 if s_ == 0 else -1, 0, floors * H - .02)
+            for b, c in enumerate(sides[k].split("/")[0]):
+                e = -3 * b
+                for a, q in ([(e - 3, e + DOOR[0] - .1), (e + DOOR[1] + .1, e)] if c == "D" else [(e - 3, e)]): A.box((a, -.06, 0), (q, 0, .24), pierre, 2.2, "st", "near far", col=False)
+            for f in range(1, floors): A.box((-3 * n - .045, -.045, f * H - .09), (.045, 0, f * H + .07), taille, 1.2, "swetb", "near far", col=False)
+            A.box((-3 * n - .06, -.06, floors * H - (.34 if flat_ else .2)), (.06, 0, floors * H - .02), taille, 1.2, "swetb", "near far", col=False)
+            for x in (-.16, -3 * n + .16) if k in "sn" else (): A.bar((x, -.12, .05), (x, -.12, floors * H - .1), .045, zinc, "near")
     A.M = base
     h = stairs_ and (stairs_[0], stairs_[1], stairs_[0] + 4.9, stairs_[1] + 1.15)
     for f in range(floors):
@@ -103,6 +111,12 @@ def house(name, nx, ny, floors, skin, roofmat, sides, stairs_=None, walls=(), in
             g = [P(x, 0, top), P(x, 2 * s, top), P(x, s, top + rise)]; A.poly(g, skin, scale, two=True, layers="near far loin")
         for i in range(-1, 2, 2):
             for x in (a0, a1): A.bar(P(x, s, top + rise + .05), P(x, s + i * (s + o), top - d + .05), .06, wood)
+        for y0, sg in ((-o, -1), (2 * s + o, 1)): A.bar(P(a0, y0 + sg * .07, top - d + .02), P(a1, y0 + sg * .07, top - d + .02), .075, zinc)      # gutters
+        if chic:
+            for x in ((-W, 0) if along else (0, D)):                                    # a small window under the roof
+                m_ = 1 if (x == 0) == along else -1; a, b = sorted((x + m_ * .05, x - m_ * .02)); A.box(P(a, s - .42, top + .25), P(b, s + .42, top + .25 + min(.9, rise * .5)), taille, 1.2, "snwetb", "near far", False); a, b = sorted((x + m_ * .06, x)); A.box(P(a, s - .32, top + .34), P(b, s + .32, top + .16 + min(.9, rise * .5)), volets, 1, "snwetb", "near far", False)
+            cx = a0 + (a1 - a0) * .28; A.box(P(cx - .42, s - .95, top + .2), P(cx + .42, s - .35, top + rise + .95), brique, 2, "snwet"); A.box(P(cx - .5, s - 1.03, top + rise + .95), P(cx + .5, s - .27, top + rise + 1.07), taille, 1, "snwetb", col=False)
+            for u in (-.2, .2): A.box(P(cx + u - .11, s - .76, top + rise + 1.07), P(cx + u + .11, s - .54, top + rise + 1.4), tuiles, 1, "snwet", "near", False)
         A.bar(P(a0, s, top + rise + .1), P(a1, s, top + rise + .1), .09, wood if roofmat != tuiles else tuiles)
     A.top = top; A.W, A.D = W, D
     return A
@@ -114,24 +128,24 @@ def put_(A, kit, x, y, a=0, s=1., z=0., near=700, col=True): A.whole(kit, T((x, 
 
 
 # --- Small hut, tin ---
-A = house("cabane", 2, 2, 1, bois2, tole, dict(s=".D", n="s.", e="s.", w=".s"), inner=(bois2,), floor0=planks)
+A = house("cabane", 2, 2, 1, bois2, tole, dict(s=".D", n="s.", e="s.", w=".s"), inner=(bois2,), floor0=planks, chic=None)
 lamp(A, -3, 3); put_(A, "steel_frame_shelves_01", -1.2, 5.3, 0, .1); put_(A, "wooden_crate_01", -5, 1.2, 12, 1.3); put_(A, "WoodenTable_01", -4.6, 4.6, 90)
 # --- House, one floor ---
-A = house("maison", 3, 2, 1, SKINS[3], tuiles, dict(s="sDl", n="l.D", e="s.", w=".s"), walls=[[("y", -3.6, .22, 5.78, [2.9])]])
+A = house("maison", 3, 2, 1, creme, tuiles, dict(s="sDl", n="l.D", e="s.", w=".s"), walls=[[("y", -3.6, .22, 5.78, [2.9])]])
 lamp(A, -2, 3); lamp(A, -6.2, 3); put_(A, "Sofa_01", -6.6, 5.2, 0); put_(A, "CoffeeTable_01", -6.6, 3.7); put_(A, "Television_01", -8.3, 1.4, 90, 1, .75); put_(A, "drawer_cabinet", -8.4, 1.4, 90)
 put_(A, "electric_stove", -.7, 5.2, 0); put_(A, "WoodenTable_01", -1.6, 2, 90); put_(A, "painted_wooden_cabinet", -.6, 3.6, -90)
 # --- House with a floor ---
-A = house("etage", 4, 3, 2, SKINS[0], tuiles, dict(s="lDsl/lssl", n="s.lD/s.l.", e="l.s/s.l", w=".l./l.s"), stairs_=(-7.4, 7.6), walls=[[("x", 4.4, -11.78, -7.6, [-9.6]), ("y", -4.4, .22, 7.3, [5.2])], [("x", 4.4, -11.78, -.22, [-9.6, -3]), ("y", -6, .22, 4.4, [])]])
+A = house("etage", 4, 3, 2, creme, tuiles, dict(s="lDsl/lssl", n="s.lD/s.l.", e="l.s/s.l", w=".l./l.s"), stairs_=(-7.4, 7.6), walls=[[("x", 4.4, -11.78, -7.6, [-9.6]), ("y", -4.4, .22, 7.3, [5.2])], [("x", 4.4, -11.78, -.22, [-9.6, -3]), ("y", -6, .22, 4.4, [])]])
 for x, y, z in ((-2, 3, 0), (-8, 2.4, 0), (-9.6, 6.6, 0), (-3, 2.4, 3), (-9, 2.4, 3), (-6, 6, 3)): lamp(A, x, y, z)
 put_(A, "Sofa_01", -9.3, 3.9, 0); put_(A, "CoffeeTable_01", -9.3, 2.4); put_(A, "ArmChair_01", -11, 1.6, 70); put_(A, "electric_stove", -.7, 6.2, -90); put_(A, "WoodenTable_01", -1.8, 2.6, 90); put_(A, "painted_wooden_chair_01", -1.5, 1.4, 170); put_(A, "painted_wooden_cabinet", -11.3, 6.4, 90)
 put_(A, "old_bed_frame", -10.2, 2.4, 90, 1, 3); put_(A, "vintage_cabinet_01", -7.6, 3.9, 0, 1, 3); put_(A, "old_bed_frame", -2, 2.6, 90, 1, 3); put_(A, "wooden_bookshelf_worn", -5.6, 2.2, 90, 1, 3); put_(A, "cardboard_box_01", -1.2, 7.4, 30, 1.6, 3)
 # --- Long barrack ---
-A = house("baraque", 7, 2, 1, toleverte, tole, dict(s="lDlslDl", n="l.lDl.l", e="s.", w=".s"), walls=[[("y", -7.6, .22, 5.78, [2.9]), ("y", -15.6, .22, 5.78, [2.9])]], inner=(bois2, wallcolor), floor0=planks, scale=2.5)
+A = house("baraque", 7, 2, 1, toleverte, tole, dict(s="lDlslDl", n="l.lDl.l", e="s.", w=".s"), walls=[[("y", -7.6, .22, 5.78, [2.9]), ("y", -15.6, .22, 5.78, [2.9])]], inner=(bois2, wallcolor), floor0=planks, scale=2.5, chic=None)
 for x in (-3.8, -11.4, -18.3): lamp(A, x, 3)
 for i in range(3): put_(A, "old_bed_frame", -1.6 - i * 2.2, 4.6, 0); put_(A, "old_bed_frame", -9.4 - i * 2.2, 4.6, 0)
 put_(A, "metal_office_desk", -18.6, 4.8, 0) if "metal_office_desk" in kits else 0; put_(A, "steel_frame_shelves_01", -20, 1, 0, .1); put_(A, "wooden_crate_01", -16.8, 1.2, 10, 1.4)
 # --- Barracks, three floors and a roof one can hold ---
-A = house("caserne", 4, 4, 3, SKINS[1], roof, dict(s="lDll/llll/llll", n="l.Dl/l.ll/l.ll", e="l.dl/l.dl/l.dl", w="ld.l/ld.l/ld.l"), stairs_=(-8.4, 10.6), flat_=True,
+A = house("caserne", 4, 4, 3, SKINS[1], roof, dict(s="lDll/llll/llll", n="l.Dl/l.ll/l.ll", e="l.dl/l.dl/l.dl", w="ld.l/ld.l/ld.l"), stairs_=(-8.4, 10.6), flat_=True, chic=False,
           walls=[[("x", 7.2, -11.78, -.22, [-6, -1.8]), ("y", -6.4, .22, 7.2, [3.6])], [("x", 5.2, -11.78, -.22, [-9.4, -2.6]), ("y", -6, .22, 5.2, [])], [("x", 5.2, -11.78, -.22, [-9.4, -2.6]), ("y", -6, .22, 5.2, [2.6])]])
 for f in range(3):
     for x, y in ((-3, 2.7), (-9.2, 2.7), (-6, 8.8)): lamp(A, x, y, 3 * f)
@@ -142,7 +156,7 @@ for f in (1, 2):
 
 
 # --- Block of flats: shops below, two floors of flats, a flat roof ---
-A = house("immeuble", 5, 4, 3, SKINS[1], roof, dict(s="lDlDl/ldldl/ldldl", n="s.D.s/lslsl/lslsl", e=".ll./l.sl/l.sl", w=".ll./ls.l/ls.l"), stairs_=(-10.6, 10.4), flat_=True,
+A = house("immeuble", 5, 4, 3, creme, roof, dict(s="lDlDl/ldldl/ldldl", n="s.D.s/lslsl/lslsl", e=".ll./l.sl/l.sl", w=".ll./ls.l/ls.l"), stairs_=(-10.6, 10.4), flat_=True,
           walls=[[("y", -7.6, .22, 7.4, [4.2]), ("x", 7.4, -14.78, -.22, [-12, -7.6, -2.6])], [("x", 5.6, -14.78, -.22, [-12, -7.6, -2.6]), ("y", -5.2, .22, 5.6, []), ("y", -10, .22, 5.6, []), ("y", -5.2, 8.8, 11.78, [])], [("x", 5.6, -14.78, -.22, [-12, -7.6, -2.6]), ("y", -5.2, .22, 5.6, [2.6]), ("y", -10, .22, 5.6, [])]])
 for f in range(3):
     for x, y in ((-3, 3), (-11.6, 3), (-7.5, 8.6)): lamp(A, x, y, 3 * f)
@@ -153,72 +167,17 @@ for f in (1, 2):
         A.box((a, -1.15, 3 * f - .16), (b, 0, 3 * f), beton, 2, "swetb"); A.rail((a + .05, -1.1, 3 * f), (b - .05, -1.1, 3 * f), 1.0, acier); A.rail((a + .05, -1.1, 3 * f), (a + .05, 0, 3 * f), 1.0, acier); A.rail((b - .05, -1.1, 3 * f), (b - .05, 0, 3 * f), 1.0, acier)
 for a, b in ((-5.8, -3.2), (-11.8, -9.2)): A.poly([(a, -1.3, 2.45), (b, -1.3, 2.45), (b, 0, 2.8), (a, 0, 2.8)], toleverte, 2, two=True, col=False)
 # --- Tall narrow house, three floors, pitched roof ---
-A = house("residence", 4, 3, 3, SKINS[3], tuiles, dict(s="lDsl/ldsl/lssl", n="s.lD/s.l./s.l.", e="l.s/s.l/l.s", w=".l./l.s/.l."), stairs_=(-7.4, 7.6), walls=[[("x", 4.4, -11.78, -7.6, [-9.6])], [("x", 4.4, -11.78, -.22, [-9.6, -3]), ("y", -6, .22, 4.4, [])], [("x", 4.4, -11.78, -.22, [-9.6, -3]), ("y", -6, .22, 4.4, [2.2])]])
+A = house("residence", 4, 3, 3, creme, tuiles, dict(s="lDsl/ldsl/lssl", n="s.lD/s.l./s.l.", e="l.s/s.l/l.s", w=".l./l.s/.l."), stairs_=(-7.4, 7.6), walls=[[("x", 4.4, -11.78, -7.6, [-9.6])], [("x", 4.4, -11.78, -.22, [-9.6, -3]), ("y", -6, .22, 4.4, [])], [("x", 4.4, -11.78, -.22, [-9.6, -3]), ("y", -6, .22, 4.4, [2.2])]])
 for f in range(3):
     for x, y in ((-2.6, 2.4), (-9, 2.4), (-3, 6.4)): lamp(A, x, y, 3 * f)
 put_(A, "Sofa_01", -9.3, 3.9, 0); put_(A, "WoodenTable_01", -2, 2.6, 90); put_(A, "electric_stove", -.7, 6.2, -90); put_(A, "painted_wooden_cabinet", -11.3, 6.4, 90)
 for f in (1, 2): put_(A, "old_bed_frame", -10.2, 2.4, 90, 1, 3 * f); put_(A, "old_bed_frame", -2, 2.6, 90, 1, 3 * f); put_(A, "vintage_cabinet_01", -7.6, 3.9, 0, 1, 3 * f); put_(A, "cardboard_box_01", -1.2, 7.4, 30, 1.6, 3 * f)
-
-def hall(name, W, D, H, skin, metres, gate, windows, archroof, roofm, sidedoors):
-    """A big open hall. gate: (side, middle, width, height)."""
-    A = Asset(name); A.M = T((0, 0, .1)); w, d, t = W / 2, D / 2, .18
-    A.box((-w - .1, -d - .1, -2.), (w + .1, d + .1, 0), beton, 4, "snwet")
-    def side(M, L, holes):
-        """Wall along x from -L/2 to L/2 with holes (a, b, low, high)."""
-        k = A.M; A.M = A.M @ M; x = -L / 2
-        for a, b, lo, hi in sorted(holes) + [(L / 2, L / 2, 0, 0)]:
-            if a - x > .01: A.box((x, 0, 0), (a, t, H), skin, metres, "snwe")
-            if b > a:
-                if H - hi > .01: A.box((a, 0, hi), (b, t, H), skin, metres, "snb")
-                if lo > 0: A.box((a, 0, 0), (b, t, lo), skin, metres, "snt")
-                for p in (a, b): A.box((p - .1, -.05, lo), (p + .1, t + .05, hi), acier, 1.5, "snwe", col=False)
-                A.box((a, -.05, hi - .1), (b, t + .05, hi + .1), acier, 1.5, "snb", col=False)
-                if lo > 0:
-                    for i in range(1, int((b - a) / 1.1)): A.bar((a + i * 1.1, .09, lo), (a + i * 1.1, .09, hi), .025, acier)
-                    A.bar((a, .09, (lo + hi) / 2), (b, .09, (lo + hi) / 2), .03, acier); A.box((a, .08, lo), (b, .1, hi), vitre, 2, "sn", col=False) if 0 else None
-            x = b
-        A.M = k
-    S = dict(s=(T((0, -d, 0)), W), n=(T((0, d, 0)) @ turn(180), W), e=(T((w, 0, 0)) @ turn(90), D), w=(T((-w, 0, 0)) @ turn(-90), D))
-    for k, (M, L) in S.items():
-        h = [(m - g / 2, m + g / 2, 0, hh) for s, m, g, hh in gate if s == k] + [(m - .6, m + .6, 0, 2.3) for s, m in sidedoors if s == k]
-        for a in range(windows.get(k, 0)):
-            m = -L / 2 + L * (a + .5) / windows[k]; q = (m - 1.6, m + 1.6, H - 1.9, H - .5)
-            if not any(g[0] - .4 < q[1] and g[1] + .4 > q[0] and g[3] > q[2] - .3 for g in h): h.append(q)
-        side(M, L, h)
-    n = 14 if archroof else 2; rise = archroof or d * .32
-    prof = [(-(d + .4) * math.cos(math.pi * i / n), H - .15 + rise * math.sin(math.pi * i / n)) for i in range(n + 1)] if archroof else [(-d - .4, H - .12), (0, H + rise), (d + .4, H - .12)]
-    dist = 0
-    for (y0, z0), (y1, z1) in zip(prof, prof[1:]):
-        g = math.hypot(y1 - y0, z1 - z0); q = [(-w - .3, y0, z0), (w + .3, y0, z0), (w + .3, y1, z1), (-w - .3, y1, z1)]
-        uv = [((-w) / metres, dist / metres), (w / metres, dist / metres), (w / metres, (dist + g) / metres), (-w / metres, (dist + g) / metres)]
-        A.poly(q, roofm, metres, uv=uv); A.poly([(x, y, z - .08) for x, y, z in q[::-1]], roofm, metres, uv=uv[::-1]); dist += g
-    for x in (-w, w):
-        A.poly([(x, y, z) for y, z in prof] if n > 2 else [(x, -d, H), (x, d, H), (x, 0, H + rise)], skin, metres, two=True)
-    # Steel frames.
-    for i in range(int(W / 5) + 1):
-        x = -w + .25 + i * (W - .5) / int(W / 5)
-        for s in (-1, 1): A.box((x - .12, s * (d - .32) - .12, 0), (x + .12, s * (d - .32) + .12, H), acier, 1.5, "snwe")
-        for (y0, z0), (y1, z1) in zip(prof[::2] if n > 2 else prof, prof[2::2] if n > 2 else prof[1:]): A.bar((x, y0 * .97, z0 - .25), (x, y1 * .97, z1 - .25), .1, acier)
-        A.bar((x, -d + .3, H - .1), (x, d - .3, H - .1), .07, acier)
-    return A
-
 
 # --- Warehouse ---
 A = hall("entrepot", 21, 15, 5.6, SKINS[2], 1.8, [("s", -3, 4.2, 4), ("e", 0, 4.2, 4)], dict(s=5, n=5, w=3), 0, tole, [("n", 5), ("w", 3)])
 A.box((-10.3, 1.2, 2.75), (0, 7.3, 2.9), grille, 2, "snwetb")
 for x in (-10.1, -5.2, -.2): A.box((x - .1, 1.25, 0), (x + .1, 1.45, 2.75), acier, 1, "snwe")
 A.rail((-10.3, 1.2, 2.9), (0, 1.2, 2.9), 1.05, jaune); A.rail((0, 1.2, 2.9), (0, 5.9, 2.9), 1.05, jaune)
-def flight(A, x, y, z, dx, dy, n, rise, w, m, layers="near far"):
-    """Metal stairs along x or y; collisions are a slope."""
-    L = Vector((dx, dy, 0)); s = Vector((-dy, dx, 0)).normalized() * w / 2; p = Vector((x, y, z))
-    for i in range(n):
-        q = p + L * ((i + .5) / n) + Vector((0, 0, rise * (i + 1) / n)); u = L.normalized() * (L.length / n * .55)
-        c = [q - u - s, q + u - s, q + u + s, q - u + s]; A.poly(c, m, 1.5, "near", False); A.poly([v - Vector((0, 0, .04)) for v in c[::-1]], m, 1.5, "near", False); 
-        A.poly([c[3], c[0], c[0] - Vector((0, 0, .05)), c[3] - Vector((0, 0, .05))], m, 1.5, "near", False)
-    e = Vector((0, 0, rise))
-    for k in (-1, 1): A.bar(p + s * k, p + L + e + s * k, .06, m, layers)
-    c = [p - s - L.normalized() * .25, p + L + e - s, p + L + e + s, p + s - L.normalized() * .25]; A.poly(c, m, 2, "far" if "far" in layers else "", True); A.poly(c[::-1], m, 2, "", True)
-    return p, L, s, e
 p, L, s, e = flight(A, 4.8, 6.6, 0, -4.8, 0, 16, 2.9, 1.3, grille); A.rail(p + s, p + s + L + e, 1.05, jaune)
 for x, y, a in ((-9, -6.4, 0), (-6.6, -6.4, 0), (-8.9, 6.6, 0), (-6, 6.6, 0)): put_(A, "steel_frame_shelves_01", x, y, a, .1, .0 if y < 0 else 2.9)
 for x, y, z, k in ((7.5, 4.6, 0, 2.2), (8.4, 2.2, 0, 2.2), (7.6, 4.7, 1.25, 1.9), (3, -5.6, 0, 2.2), (-3, 5, 2.9, 1.6), (-8, 3, 0, 2.2)): put_(A, "wooden_crate_01", x, y, R.uniform(-20, 20), k, z, 300)
@@ -279,14 +238,6 @@ def crane(name, levels, m):
     print("GRUE", name, "plateforme", H)
 crane("grue_haute", 10, jaune); crane("grue_basse", 7, rouge); crane("grue_geante", 15, rouge)
 # --- Factory: a hall with a saw-tooth roof, machines, a gallery all around, a furnace ---
-def tube(A, a, b, r, m, n=14, layers="near far", col=False, metres=2., caps=True, r2=None):
-    """A round pipe, tank or chimney between two points."""
-    a, b = Vector(a), Vector(b); u = (b - a).normalized(); s = u.cross(Vector((0, 0, 1)) if abs(u.z) < .9 else Vector((1, 0, 0))).normalized(); t = u.cross(s); r2 = r if r2 is None else r2; L = (b - a).length
-    c = lambda i, p, k: p + (s * math.cos(2 * math.pi * i / n) + t * math.sin(2 * math.pi * i / n)) * k
-    for i in range(n):
-        q = [c(i, a, r), c(i + 1, a, r), c(i + 1, b, r2), c(i, b, r2)]; w = 2 * math.pi * r / metres
-        A.poly(q, m, metres, layers, col, uv=[(w * i / n, 0), (w * (i + 1) / n, 0), (w * (i + 1) / n, L / metres), (w * i / n, L / metres)])
-    if caps: A.poly([c(i, b, r2) for i in range(n)], m, metres, layers, col); A.poly([c(i, a, r) for i in range(n)][::-1], m, metres, layers, False)
 A = hall("usine", 44, 26, 8.6, SKINS[2], 3., [("s", -12, 5, 4.6), ("s", 12, 5, 4.6), ("e", 0, 5, 4.6)], dict(s=8, n=8, e=4, w=4), 0, tole, [("n", -10), ("n", 12), ("w", 5)])
 for s, x0, x1 in ((-1, -21.6, 21.6), (1, -21.6, 21.6)):
     y0, y1 = sorted((s * 9.6, s * 12.6)); A.box((x0, y0, 3.95), (x1, y1, 4.1), grille, 2, "snwetb")
@@ -476,33 +427,72 @@ for x in (-5.4, -3.2): A.whole("steel_frame_shelves_01", T((x, 4.4, .08)) @ turn
 A.box((1.6, 3.4, .08), (4.2, 4.0, 1.12), bois2, 1.5); A.lamps += [Vector((x, 3.8, 2.6)) for x in (-4, 4)]
 DOORS["station"] = [(.1, 1.6, "s"), (4.2, 6.36, "n")]
 # --- Church with its tower: seen from everywhere ---
-A = Asset("eglise"); W, y0, y1, H = 4.2, -6., 10.2, 5.4; A.box((-W - .3, -10.6, -1.8), (W + .3, y1 + .3, .12), beton, 3, "snwet")
+def vitrail():
+    q = f"{OUT}/Textures/vitrail.jpg"; g = random.Random(9); i = Image.new("RGB", (256, 700), (18, 18, 20)); d = ImageDraw.Draw(i); C = [(150, 30, 28), (24, 60, 140), (196, 140, 34), (36, 110, 70), (110, 40, 110), (190, 190, 170), (30, 90, 150)]
+    for y in range(0, 700, 50):
+        for x in range(0, 256, 64):
+            o = 32 if (y // 50) % 2 else 0; c = g.choice(C); d.polygon([(x + o, y + 3), (x + o + 29, y + 25), (x + o, y + 47), (x + o - 29, y + 25)], fill=c); c = g.choice(C); d.polygon([(x + o + 32, y + 28), (x + o + 61, y + 50), (x + o + 32, y + 72), (x + o + 3, y + 50)], fill=c)
+    for c, r, f in (((128, 170), 74, (18, 18, 20)), ((128, 170), 68, (200, 150, 40)), ((128, 170), 52, (30, 60, 140)), ((128, 170), 24, (170, 34, 30))): d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=f)
+    d.rectangle([124, 300, 132, 600], fill=(210, 170, 70)); d.rectangle([84, 390, 172, 398], fill=(210, 170, 70)); i.save(q, quality=92); return q
+verre = pbr("Vitrail", vitrail(), None, .25)
+def cadran(d): 
+    d.ellipse([6, 6, 249, 249], fill=(226, 220, 200), outline=(40, 38, 34), width=9)
+    for k in range(12): a = k * math.pi / 6; d.line([128 + 88 * math.sin(a), 128 - 88 * math.cos(a), 128 + 108 * math.sin(a), 128 - 108 * math.cos(a)], fill=(30, 28, 26), width=9 if k % 3 == 0 else 5)
+    d.line([128, 128, 128 + 58, 128 - 34], fill=(20, 20, 20), width=10); d.line([128, 128, 128 - 26, 128 - 86], fill=(20, 20, 20), width=7)
+horloge = label("horloge", (256, 256), (120, 112, 98), cadran, .6)
+A = Asset("eglise"); W, y0, y1, H = 4.4, -6., 10.4, 5.6; A.M = T((0, 0, .12)); A.box((-W - .35, -10.8, -1.9), (W + .35, y1 + .35, 0), pierre, 2.2, "snwe"); A.box((-W - .35, -10.8, -.02), (W + .35, y1 + .35, 0), dalle, 2, "t")
+S = cotes(-W, y0, W, y1); L = y1 - y0; WY = [-5.9, -2., 1.9, 5.8]
+for k in "ew": mur(A, *S[k], H, pierre, clair, [(c - .55, c + .55, 1.5, 4.3, 1) for c in WY], .4, 2.4)
+mur(A, *S["n"], H, pierre, clair, [(-.95, .95, 0, 3., 1)], .4, 2.4); mur(A, *S["s"], H, pierre, clair, [(-1.05, 1.05, 0, 2.9, 1)], .4, 2.4)
+for k in "ew":
+    b = A.M; A.M = b @ S[k][0]
+    for c in WY:
+        A.poly([(c - .56, .2, 1.48), (c + .56, .2, 1.48), (c + .56, .2, 4.32), (c - .56, .2, 4.32)], verre, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], two=True); A.box((c - .72, -.12, 1.4), (c + .72, .05, 1.5), taille, 1.2, "swetb", col=False)
+    for c in (-7.7, -3.95, -.05, 3.85, 7.7):                                               # buttresses
+        A.box((c - .28, -.62, -1.2), (c + .28, 0, 3.4), pierre, 2.4, "swe"); A.poly([(c - .32, -.68, 3.38), (c + .32, -.68, 3.38), (c + .32, .0, 4.3), (c - .32, .0, 4.3)], taille, 1.2)
+        for x in (-.28, .28): A.poly([(c + x, -.62, 3.4), (c + x, 0, 3.4), (c + x, 0, 4.25)], pierre, 2.4, two=True)
+    A.box((-L / 2, -.06, H - .28), (L / 2, 0, H), taille, 1.2, "stb", col=False); A.M = b
+for k in "sn":
+    b = A.M; A.M = b @ S[k][0]
+    for s in (-1, 1): angle(A, s * W, s, 0, H)
+    A.M = b
+rz = H + 4.6
+for y, f in ((y0, -1), (y1, 1)):
+    for u, m in ((0, pierre), (-.4 * f, clair)): q = [(W * f, y + u, H), (-W * f, y + u, H), (0, y + u, rz)]; A.poly(q, m, 2.4, two=True)
+b = A.M; A.M = b @ T((0, y1, 6.6)) @ turn(180); A.poly([(math.cos(a) * .95, -.05, .9 + math.sin(a) * .95) for a in [i * math.pi / 8 for i in range(16)]], taille, 1.2, col=False); A.poly([(math.cos(a) * .78, -.06, .9 + math.sin(a) * .78) for a in [i * math.pi / 8 for i in range(16)]], verre, uv=[(.5 + .5 * math.cos(a), .757 + .18 * math.sin(a)) for a in [i * math.pi / 8 for i in range(16)]], col=False); A.M = b
+g = math.hypot(W + .5, rz - H + .5)
 for s in (-1, 1):
-    x = s * W; e = y0; k = "we"
-    for c in (-3, 1.2, 5.4, 9.6):
-        a = min(c - .5, y1); A.box((x - .2, e, .12), (x + .2, a, H), beton, 3, "snwe")
-        if c < 9: A.box((x - .2, c - .5, .12), (x + .2, c + .5, 1.7), beton, 3, "wet"); A.box((x - .2, c - .5, 4.0), (x + .2, c + .5, H), beton, 3, "web"); A.box((x - .35 * (s > 0) + (0 if s > 0 else .35) - (0 if s > 0 else .5), c - 2.5, .12), (x + (.75 if s > 0 else -.2), c - 1.9, 3.6), beton, 3, "snwet") if 0 else None
-        e = c + .5
-A.box((-W, y1 - .2, .12), (-1.1, y1 + .2, H), beton, 3, "snwe"); A.box((1.1, y1 - .2, .12), (W, y1 + .2, H), beton, 3, "snwe"); A.box((-1.1, y1 - .2, 2.5), (1.1, y1 + .2, H), beton, 3, "snb"); DOORS["eglise"] = [(0, -10.4, "s"), (0, y1, "n")]
-rz = H + 4.2
-for s in (-1, 1): q = [(s * (W + .5), y0, H - .4), (s * (W + .5), y1 + .5, H - .4), (0, y1 + .5, rz), (0, y0, rz)]; A.poly(q if s > 0 else q[::-1], tuiles, 2.4); q = [(v[0], v[1], v[2] - .12) for v in q]; A.poly(q[::-1] if s > 0 else q, bois2, 2)
-A.poly([(-W, y1, H), (W, y1, H), (0, y1, rz - .1)], beton, 3, two=True)
-for y in (-3, 1.2, 5.4, 8.8): A.bar((-W, y, H - .1), (W, y, H - .1), .1, bois); A.bar((0, y, H), (0, y, rz - .3), .08, bois, "near")
-r = 2.3; tz = 15.
-def tower(z0, z1, hole, m=beton):
-    for s in "snwe":
-        for a, b, lo, hi in (((-r, r, z0, z1),) if not hole.get(s) else ((-r, -hole[s][0], z0, z1), (hole[s][0], r, z0, z1), (-hole[s][0], hole[s][0], z0 + hole[s][2], z1)) + (((-hole[s][0], hole[s][0], z0, z0 + hole[s][1]),) if hole[s][1] else ())):
-            y = -10.4 if s == "s" else -5.8
-            if s in "sn": A.box((a, y - (.2 if s == "n" else -.0) , lo), (b, y + (.2 if s == "n" else .4), hi), m, 3)
-            else: x = -r if s == "w" else r - .4; A.box((x, -8.1 + a, lo), (x + .4, -8.1 + b, hi), m, 3)
-tower(.12, 5.4, dict(s=(.75, 0, 2.6), n=(.75, 0, 2.6))); tower(5.4, 11, {}); tower(11, tz, dict(s=(.7, .9, 3.1), n=(.7, .9, 3.1), e=(.7, .9, 3.1), w=(.7, .9, 3.1)))
-A.box((-r, -10.4, 11.0), (-.6, -5.8, 11.12), bois2, 2, "tb"); A.box((-.6, -10.4, 11.0), (r, -7.4, 11.12), bois2, 2, "tb"); A.box((.6, -7.4, 11.0), (r, -5.8, 11.12), bois2, 2, "tb"); A.box((-r - .15, -10.55, tz), (r + .15, -5.65, tz + .3), beton, 3, "snwetb")
-for i in range(4): a, b = [((-1, -1), (1, -1), (1, 1), (-1, 1))[(i + k) % 4] for k in (0, 1)]; A.poly([(a[0] * (r + .1), -8.1 + a[1] * (r + .1), tz + .3), (b[0] * (r + .1), -8.1 + b[1] * (r + .1), tz + .3), (0, -8.1, tz + 6.5)], tuiles, 2.4)
-A.bar((0, -8.1, tz + 6.3), (0, -8.1, tz + 7.9), .05, acier); A.bar((-.45, -8.1, tz + 7.3), (.45, -8.1, tz + 7.3), .05, acier)
-tube(A, (0, -8.1, 13.6), (0, -8.1, 12.5), .28, rouille, 12, "near far", r2=.55, metres=1.)
-for y in (-2.2, -.4, 1.4, 3.2, 5.): 
-    for x in (-2.3, 2.3): A.box((x - 1.2, y, .5), (x + 1.2, y + .4, .58), bois, 1.5); A.box((x - 1.2, y + .36, .58), (x + 1.2, y + .42, 1.05), bois, 1.5); A.box((x - 1.2, y, .12), (x - 1.1, y + .4, .5), bois, 1.5); A.box((x + 1.1, y, .12), (x + 1.2, y + .4, .5), bois, 1.5)
-A.box((-1.1, 7.6, .12), (1.1, 8.4, 1.15), beton, 1.5); A.lamps += [Vector((0, y, 4)) for y in (-3, 3, 8)]
+    e = H - .5; q = [(s * (W + .5), y0 - .25, e), (s * (W + .5), y1 + .45, e), (0, y1 + .45, rz + .02), (0, y0 - .25, rz + .02)]; uv = [(0, 0), (17.1 / 2, 0), (17.1 / 2, g / 2), (0, g / 2)]
+    A.poly([(x, y, z + .1) for x, y, z in (q if s > 0 else q[::-1])], ardoise, 2, uv=uv if s > 0 else uv[::-1]); A.poly(q[::-1] if s > 0 else q, bois2, 2)
+    A.bar((s * (W + .52), y0 - .25, e + .05), (s * (W + .52), y1 + .45, e + .05), .08, zinc)
+    for y in (y0 - .25, y1 + .45): A.bar((s * (W + .5), y, e + .04), (0, y, rz + .06), .09, bois2)
+A.bar((0, y0 - .3, rz + .12), (0, y1 + .5, rz + .12), .1, zinc)
+for y in (-4, -.05, 3.85, 8.): A.bar((-W, y, H - .1), (W, y, H - .1), .12, bois); A.bar((0, y, H), (0, y, rz - .3), .1, bois, "near"); [A.bar((s * W * .97, y, H - .1), (0, y, rz - .3), .1, bois) for s in (-1, 1)]; [A.bar((s * W * .5, y, H), (0, y, H + 2.1), .07, bois, "near") for s in (-1, 1)]
+DOORS["eglise"] = [(0, -10.6, "s"), (0, y1, "n")]
+r, c0 = 2.4, -8.2; tz = 15.6; K = cotes(-r, c0 - r, r, c0 + r)
+for k in "snwe":
+    h = [(-.9, .9, 0, 3.1, 1)] if k == "s" else [(-1.05, 1.05, 0, 2.9, 1)] if k == "n" else [(-.35, .35, 2.2, 4., 1)]
+    mur(A, *K[k], 11., pierre, clair, h, .45, 2.4); b = A.M; A.M = b @ T((0, 0, 11.)); mur(A, *K[k], tz - 11., pierre, pierre, [(-1.25, -.2, .9, 3.4, 1), (.2, 1.25, .9, 3.4, 1)], .4, 2.4); A.M = b @ K[k][0]
+    for s in (-1, 1): angle(A, s * r, s, 0, tz - .3)
+    for z in (5.6, 10.9, tz - .3): A.box((-r - .1, -.1, z), (r + .1, 0, z + .28), taille, 1.2, "swetb", col=False)
+    if k in "we": A.poly([(-.36, .2, 2.18), (.36, .2, 2.18), (.36, .2, 4.02), (-.36, .2, 4.02)], verre, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], two=True)
+    A.poly([(-.95, -.05, 7.6), (.95, -.05, 7.6), (.95, -.05, 9.5), (-.95, -.05, 9.5)], horloge, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], col=False)
+    if k == "s":
+        for s in (-1, 1): A.box((s * 1.42 - .2, -.35, 0), (s * 1.42 + .2, 0, 3.0), taille, 1.2, "swet"); A.box((s * .92 - .04, .3, .02), (s * .92 + .04, 1.2, 2.3), porte, 1.2, "snwet", col=False)
+        A.box((-1.8, -.45, 3.3), (1.8, 0, 3.55), taille, 1.2, "swetb", col=False); A.poly([(-1.75, -.42, 3.55), (1.75, -.42, 3.55), (0, -.42, 4.5)], pierre, 2.4, two=True, col=False)
+        for s in (-1, 1): A.poly([(s * 1.9, -.5, 3.5), (s * 1.9, .0, 3.5), (0, .0, 4.6), (0, -.5, 4.6)], ardoise, 2, two=True, col=False)
+        for i in range(3): A.box((-1.6 - .3 * i, -.5 - .34 * i, -1.2), (1.6 + .3 * i, 0, -.13 * i - .02), taille, 1.2, "swet", col=i == 0)
+    A.M = b
+A.box((-r, c0 - r, 11.0), (-.6, c0 + r, 11.12), bois2, 2, "tb"); A.box((-.6, c0 - r, 11.0), (r, c0 + .7, 11.12), bois2, 2, "tb"); A.box((.6, c0 + .7, 11.0), (r, c0 + r, 11.12), bois2, 2, "tb"); A.box((-r - .2, c0 - r - .2, tz), (r + .2, c0 + r + .2, tz + .2), taille, 1.2, "snwetb")
+for i in range(4):
+    a, b = [((-1, -1), (1, -1), (1, 1), (-1, 1))[(i + k) % 4] for k in (0, 1)]; f = lambda p, d, z: (p[0] * d, c0 + p[1] * d, z); A.poly([f(a, r + .3, tz + .2), f(b, r + .3, tz + .2), f(b, 1.5, tz + 1.5), f(a, 1.5, tz + 1.5)], ardoise, 2); A.poly([f(a, 1.5, tz + 1.5), f(b, 1.5, tz + 1.5), (0, c0, tz + 8.2)], ardoise, 2)
+A.bar((0, c0, tz + 8.), (0, c0, tz + 9.9), .06, acier); A.bar((-.5, c0, tz + 9.2), (.5, c0, tz + 9.2), .06, acier)
+tube(A, (0, c0, 14.), (0, c0, 12.7), .28, rouille, 12, "near far", r2=.6, metres=1.); A.bar((-r, c0, 14.05), (r, c0, 14.05), .1, bois)
+for y in (-2.4, -.8, .8, 2.4, 4.):
+    for x in (-2.4, 2.4): A.box((x - 1.3, y, .42), (x + 1.3, y + .4, .5), bois, 1.5); A.box((x - 1.3, y + .36, .5), (x + 1.3, y + .42, 1.0), bois, 1.5); A.box((x - 1.36, y, 0), (x - 1.28, y + .44, 1.05), bois2, 1.5); A.box((x + 1.28, y, 0), (x + 1.36, y + .44, 1.05), bois2, 1.5)
+A.box((-3.6, 6.2, 0), (3.6, 7.6, .16), dalle, 2, "snwet"); A.box((-1.2, 6.5, .16), (1.2, 7.2, 1.15), taille, 1.2); A.box((-1.35, 6.4, 1.15), (1.35, 7.3, 1.25), taille, 1.2); A.box((-.06, 6.75, 1.25), (.06, 6.9, 2.35), bois, 1); A.box((-.36, 6.75, 1.85), (.36, 6.9, 1.98), bois, 1)
+for x in (-1., 1.): tube(A, (x, 6.85, 1.25), (x, 6.85, 1.6), .04, boisblanc, 8, "near")
+A.lamps += [Vector((0, y, 4)) for y in (-3, 3, 8)]
 A = Asset("parapet"); A.box((-1.04, -.13, -.55), (1.04, .13, .72), beton, 2.4, "snwetb"); A.bar((-1.04, 0, .98), (1.04, 0, .98), .04, acier); A.bar((0, 0, .7), (0, 0, .98), .04, acier); A.hull((-1.04, -.13, .6), (1.04, .13, 1.05))
 A = Asset("perron")
 for i in range(6): A.box((-1.15, -.3 * (i + 1), -2.2), (1.15, -.3 * i, -.02 - .25 * i), beton, 2, "snwet", col=False)
@@ -511,14 +501,6 @@ A = Asset("pile"); A.box((-.55, -2.9, -11), (.55, 2.9, -.9), beton, 3, "snwe"); 
 # --- Wall of a garden, ruin of a wall ---
 A = Asset("muret"); A.box((-1.5, -.12, -.8), (1.5, .12, 1.25), SKINS[1], 3, "snwe"); A.box((-1.52, -.17, 1.25), (1.52, .17, 1.35), beton, 2, "snwetb")
 # --- Field shop and things to pick up ---
-from PIL import ImageDraw, ImageFont
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-def label(name, size, back, draw, rough=.7, metal=0.):
-    """A small painted picture, with a little dirt."""
-    im = Image.new("RGB", size, back); draw(ImageDraw.Draw(im)); a = np.asarray(im).astype(np.float32); g = np.random.default_rng(5)
-    n = np.asarray(Image.fromarray((g.random((size[1] // 6, size[0] // 6)) * 255).astype(np.uint8)).resize(size, Image.BICUBIC)).astype(np.float32) / 255; a = a * (.80 + .28 * n)[..., None]
-    p = f"{OUT}/Textures/{name}.jpg"; Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(p, quality=93); return pbr("Etiquette " + name, p, rough=rough, metal=metal)
-def text(d, xy, t, s, c): d.text(xy, t, font=ImageFont.truetype(FONT, s), fill=c, anchor="mm")
 def camo(d):
     r = random.Random(8); d.rectangle([0, 0, 512, 512], fill=(74, 80, 54))
     for c in ((52, 58, 38), (98, 92, 64), (40, 40, 30)):
@@ -575,4 +557,7 @@ A = Asset("argent")
 for x, y, z, a in ((-.07, 0, 0, .1), (.08, .015, 0, -.2), (0, 0, .045, .35)):
     A.M = T((x, y, z)) @ Matrix.Rotation(a, 4, "Z"); A.box((-.115, -.05, 0), (.115, .05, .045), side, .1, "snwe", col=False); A.poly([(-.115, -.05, .045), (.115, -.05, .045), (.115, .05, .045), (-.115, .05, .045)], bl, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], col=False); A.box((-.02, -.0505, .0), (.02, .0505, .0455), cx, 4, "snt", col=False)
 A.M = Matrix()
+# Nothing to place: brings along the other skins of the houses.
+A = Asset("echantillon")
+for i, m in enumerate(VARIANTS): A.poly([(i, 0, 0), (i + .5, 0, 0), (i, .5, 0)], m, 1, "near", False)
 write("batiments", 1024); json.dump(DOORS, open(OUT + "/portes.json", "w"))

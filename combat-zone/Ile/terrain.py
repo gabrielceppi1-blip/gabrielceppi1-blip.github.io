@@ -76,7 +76,7 @@ def spread(p, z):
     d, i = edt(m, return_indices=True)
     return d, v[i[0], i[1]]
 # Buildings stand on flat ground.
-SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26), immeuble=(15, 12), residence=(12, 9), prefa=(6, 2.6), prefa_double=(6.2, 4.2), chantier=(24, 15), station=(16, 13), eglise=(9, 21))
+SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26), immeuble=(15, 12), residence=(12, 9), prefa=(6, 2.6), prefa_double=(6.2, 4.2), chantier=(24, 15), eglise=(9, 21), centre=(41, 33), depot=(27, 21), garage=(17, 12), commerce=(17, 13), controle=(9, 9), station=(22, 19), navire=(1, 1), maison_bois=(14, 12), cabanon=(10.5, 6), epicerie=(16.5, 13.5), guet=(5.6, 5.6), chateau_eau=(6, 6), antenne=(6.6, 6.6), manufacture=(30.5, 10.4), halle=(19.5, 16), minoterie=(16, 16), vieille_station=(21.5, 8.5), tente=(6, 9))
 def box(k, a): W, L = SIZE[k]; c, s = abs(math.cos(math.radians(a))), abs(math.sin(math.radians(a))); return [(W * c + L * s) / 2, (W * s + L * c) / 2]
 pads = [[x, y, *box(k, a)] for k, x, y, a in P["batiments"]]
 allpads = [(cx, cy, sx + 1, sy + 1) for cx, cy, sx, sy in pads] + [(x, y, r, r) for x, y, r in P["plats"]]

@@ -273,9 +273,10 @@ for name, f in (("arbre_a", "tree_small_02"), ("arbre_b", "island_tree_02"), ("s
         # The scan gives no clean trunk: a new one, with branches that reach the tufts of leaves.
         m = pbr("Bois " + name, HERE + "/../Essai/ressources/textures/island_tree_02_ecorce.jpg", rough=.95); K_ = np.array(j["cards"])[:, :3]; C_ = K_[R.sample(range(len(K_)), 11)]
         for _ in range(12): g_ = ((K_[:, None] - C_[None]) ** 2).sum(2).argmin(1); C_ = np.array([K_[g_ == i].mean(0) if (g_ == i).any() else C_[i] for i in range(len(C_))])
-        mid = K_.mean(0); fork = Vector((mid[0] * .35, mid[1] * .35, j["haut"] * .36)); tube(A, [(0, 0, -.3), (0, 0, .15), Vector((mid[0] * .08, mid[1] * .1, 1.3)), fork], [.42, .30, .23, .20], m, 9, "near", 1.2)
-        for c in C_: c = Vector(c); tube(A, [fork - Vector((0, 0, .25)), fork.lerp(c, .4) + Vector((0, 0, .35)), c], [.15, .09, .025], m, 6, "near", 1.2)
+        mid = K_.mean(0); fork = Vector((mid[0] * .35, mid[1] * .35, j["haut"] * .36)); tube(A, [(0, 0, -1.6), (0, 0, -.35), (0, 0, .05), (0, 0, .5), Vector((mid[0] * .08, mid[1] * .1, 1.3)), Vector((mid[0] * .2, mid[1] * .21, (1.3 + j["haut"] * .36) / 2)), fork], [.62, .47, .36, .285, .24, .215, .20], m, 14, "near", 1.2)
+        for c in C_: c = Vector(c); tube(A, [fork - Vector((0, 0, .35)), fork.lerp(c, .16) + Vector((0, 0, .2)), fork.lerp(c, .42) + Vector((0, 0, .36)), fork.lerp(c, .72) + Vector((0, 0, .2)), c], [.17, .13, .09, .055, .02], m, 8, "near", 1.2)
     else: A.add("near", m, P, N_, U)
+    wood_ = m
     m = pbr("Feuilles " + name, f"{TREES}/{f}_feuilles.webp", rough=.8); far = pbr("Loin " + name, f"{TREES}/{f}_loin.webp", rough=.9); C = np.array(j["centre"]); C[2] -= j["haut"] * .12
     pp, nn, uu = [], [], []
     for i, (x, y, z, a, t, s) in enumerate(j["cards"]):
@@ -286,5 +287,17 @@ for name, f in (("arbre_a", "tree_small_02"), ("arbre_b", "island_tree_02"), ("s
     for k, (ux, uy) in enumerate(((1, 0), (0, 1))):
         q = [(-R2, zc - R2), (R2, zc - R2), (R2, zc + R2), (-R2, zc + R2)]; w = [(.5 * k, 0), (.5 * k + .5, 0), (.5 * k + .5, 1), (.5 * k, 1)]; sg = 1 if k == 0 else -1
         for i in (0, 1, 2, 0, 2, 3): p = np.array([ux * q[i][0] * sg, uy * q[i][0] * sg, q[i][1]]); d = p - C + np.array([0, 0, 2.]); pp.append(p); nn.append(d / np.linalg.norm(d)); uu.append(w[i])
-    A.add("far", far, np.array(pp, np.float32), np.array(nn, np.float32), np.array(uu, np.float32)); A.hull((-.22, -.22, -1), (.22, .22, 4))
+    A.add("far", far, np.array(pp, np.float32), np.array(nn, np.float32), np.array(uu, np.float32))
+    # The trunk goes on under the ground, and what stops the bullets follows the drawn trunk.
+    W_ = np.concatenate([x[0] for (l, w_), v in A.g.items() if l == "near" and w_.name.startswith("Bois") for x in v]); c_ = np.zeros(2); line = []
+    for z in np.arange(.9 if name == "sapin" else .5, 4.1, .5):
+        q = W_[(abs(W_[:, 2] - z) < .3) & (np.hypot(*(W_[:, :2] - c_).T) < .42)]
+        if len(q) < 8: line.append((z, *c_, line[-1][3] if line else .2)); continue
+        c_ = np.median(q[:, :2], 0) * .5 + (q[:, :2].min(0) + q[:, :2].max(0)) * .25; line.append((z, *c_, float(np.clip(np.percentile(np.hypot(*(q[:, :2] - c_).T), 70), .1, .3))))
+    line.insert(0, (-1.2, *line[0][1:])); print("TRONC", name, [tuple(round(float(v), 2) for v in l) for l in line])
+    for (z0, x0, y0, r0), (z1, x1, y1, r1) in zip(line, line[1:]):
+        for k in range(6):
+            a0, a1 = k * math.pi / 3, (k + 1) * math.pi / 3; p = [Vector((x + r * math.cos(a), y + r * math.sin(a), z)) for x, y, r, z, a in ((x0, y0, r0, z0, a0), (x0, y0, r0, z0, a1), (x1, y1, r1, z1, a1), (x1, y1, r1, z1, a0))]; A.col += [[p[0], p[1], p[2]], [p[0], p[2], p[3]]]
+    if name != "arbre_b":
+        q = W_[abs(W_[:, 2] - .25) < .12]; q = q[np.hypot(*q[:, :2].T) < (.3 if name == "sapin" else .5)]; c0 = (q[:, :2].min(0) + q[:, :2].max(0)) / 2; r0 = float(np.percentile(np.hypot(*(q[:, :2] - c0).T), 60)); tube(A, [(*c0, -1.5), (*c0, -.3), (*c0, .05), (*c0, .3)], [r0 * 1.7, r0 * 1.45, r0 * 1.18, r0 * .97], wood_, 12, "near", 1.2)
 write("objets")

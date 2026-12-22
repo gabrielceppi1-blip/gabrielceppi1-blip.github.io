@@ -8,7 +8,7 @@ const{W,PP,scene,phone,body,DAMAGE}=c,PL=W.PL,actors=[],S={skill:1,pace:1};
 // ---------- Ways: squares of 2 m ----------
 const N=448,wall=new Uint8Array(N*N),H=N,ix=(x,z)=>clamp(Math.floor((z+448)/2),0,N-1)*N+clamp(Math.floor((x+448)/2),0,N-1),X=i=>(i%N)*2-447,Z=i=>(i/N|0)*2-447;
 for(let i=0;i<N*N;i++){const x=X(i),z=Z(i);if(W.terrain(x,z)<-.7&&W.floor(x,z,9)<.5)wall[i]=1}
-for(const e of W.solids){if(/^(quai|heliport|perron|pile|cargo|chalutier|balise|buisson|carton|sac|jerrican|pneu)/.test(e.n))continue;const b=e.b,m=/^(sapin|arbre|poteau|lampadaire)/.test(e.n)?.5:.75,r=e.r+1.5;for(let x=e.x-r;x<=e.x+r;x+=1)for(let z=e.z-r;z<=e.z+r;z+=1){const a=x-e.x,q=z-e.z,lx=(a*e.c-q*e.s)/e.k,lz=(a*e.s+q*e.c)/e.k;if(lx<b.min.x-m||lx>b.max.x+m||lz<b.min.z-m||lz>b.max.z+m)continue;const g=W.floor(x,z,e.y+1);if(e.hi>g+.55&&e.lo<g+1.5)wall[ix(x,z)]=1}}
+for(const e of W.solids){if(/^(quai|heliport|perron|pile|cargo|navire|cone|chalutier|balise|buisson|carton|sac|jerrican|pneu)/.test(e.n))continue;const b=e.b,m=/^(sapin|arbre|poteau|lampadaire)/.test(e.n)?.5:.75,r=e.r+1.5;for(let x=e.x-r;x<=e.x+r;x+=1)for(let z=e.z-r;z<=e.z+r;z+=1){const a=x-e.x,q=z-e.z,lx=(a*e.c-q*e.s)/e.k,lz=(a*e.s+q*e.c)/e.k;if(lx<b.min.x-m||lx>b.max.x+m||lz<b.min.z-m||lz>b.max.z+m)continue;const g=W.floor(x,z,e.y+1);if(e.hi>g+.55&&e.lo<g+1.5)wall[ix(x,z)]=1}}
 const free=i=>i>=0&&i<N*N&&!wall[i];
 function nearFree(x,z){const i=ix(x,z);if(!wall[i])return i;for(let r=1;r<9;r++)for(let a=-r;a<=r;a++)for(const b of Math.abs(a)===r?Array.from({length:2*r+1},(_,k)=>k-r):[-r,r]){const j=i+a*N+b;if(free(j))return j}return-1}
 const gs=new Float32Array(N*N),from=new Int32Array(N*N),mark=new Uint32Array(N*N),shut=new Uint32Array(N*N);let gen=0;const hk=[],hv=[];

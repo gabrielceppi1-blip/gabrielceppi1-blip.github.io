@@ -18,8 +18,8 @@ def green(c, k):
     return f
 def olive(i): a = np.asarray(i.convert("RGB")).astype(np.float32); l = a.mean(2, keepdims=True); return Image.fromarray(np.clip(l * np.array([.78, .80, .56]) * .85, 0, 255).astype(np.uint8))
 def wire(i): a = np.asarray(i.convert("RGB")).astype(np.float32); l = a.max(2); return Image.fromarray(np.dstack([np.maximum(a, 70), np.clip((l - 28) * 7, 0, 255)]).astype(np.uint8), "RGBA")
-BIG = ("concrete", "corrugated", "box_profile", "clay", "plaster", "brick", "metal_plate", "rusty_metal", "green_metal", "planks", "wood_floor", "floor_tiles", "roof", "facade", "m4_", "akm_", "ksr_", "service_pistol", "hesco", "container", "An2")
-for n in ("batiments", "objets"):
+BIG = ("crepi", "castle", "granite", "grey_roof", "vitrail", "concrete", "corrugated", "box_profile", "clay", "plaster", "brick", "metal_plate", "rusty_metal", "green_metal", "planks", "wood_floor", "floor_tiles", "roof", "facade", "m4_", "akm_", "ksr_", "service_pistol", "hesco", "container", "An2", "maison_bois", "cabanon", "epicerie", "guet", "chateau", "antenne", "manufacture", "halle", "minoterie", "camion", "car_brule", "bulldozer", "benne", "tente", "chariot", "vieille", "Pompe", "enseigne", "volets", "vitrail", "horloge")
+for n in ("batiments", "objets", "lieux"):
     j = json.load(open(f"{O}/{n}.json")); used = {p["m"] for a in j["assets"].values() for l in a["parts"].values() for p in l}; mats = {}
     for m, d in j["mats"].items():
         if m not in used: continue

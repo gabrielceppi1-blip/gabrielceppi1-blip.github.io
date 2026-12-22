@@ -15,7 +15,7 @@ I, taken = {}, []
 def put(n, x, y, a=0, z=None, s=1, t=0, r=0): I.setdefault(n, []).append([round(x, 2), round(y, 2), round(h(x, y) if z is None else z, 3), round(a, 1), round(s, 2), t]); taken.append((x, y, r)) if r else None
 def free(x, y, r): return all((x - a) ** 2 + (y - b) ** 2 > (r + c) ** 2 for a, b, c in taken)
 def local(b, x, y): a = math.radians(b[3]); return b[0] + x * math.cos(a) - y * math.sin(a), b[1] + x * math.sin(a) + y * math.cos(a)
-SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26), immeuble=(15, 12), residence=(12, 9), prefa=(6, 2.6), prefa_double=(6.2, 4.2), chantier=(24, 15), station=(16, 13), eglise=(9, 21), conteneur_ouvert=(6, 2.4))
+SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26), immeuble=(15, 12), residence=(12, 9), prefa=(6, 2.6), prefa_double=(6.2, 4.2), chantier=(24, 15), eglise=(9, 21), centre=(41, 33), depot=(27, 21), garage=(17, 12), commerce=(17, 13), controle=(9, 9), station=(22, 19), navire=(1, 1), maison_bois=(14, 12), cabanon=(10.5, 6), epicerie=(16.5, 13.5), guet=(5.6, 5.6), chateau_eau=(6, 6), antenne=(6.6, 6.6), manufacture=(30.5, 10.4), halle=(19.5, 16), minoterie=(16, 16), vieille_station=(21.5, 8.5), tente=(6, 9), conteneur_ouvert=(6, 2.4))
 KIND = [b[0] for b in P["batiments"]]
 pts = [(q[0], q[1], q[2], b, i) for i, (r, f) in enumerate(zip(J["roads"], J["bridge"])) for q, b in zip(r, f)]
 B = []
@@ -108,7 +108,7 @@ for i, (p, q) in enumerate(P["mur"]): (x0, y0), (x1, y1) = w(p), w(q); wall(("ga
 DOORS = {k: [(x, y) for x, y, s in v] for k, v in json.load(open(OUT + "/portes.json")).items()}
 THINGS = [("fut", .45), ("fut", .45), ("caisse", .6), ("caisse_b", .6), ("poubelle", .4), ("sac", .4), ("armoire", .5), ("jerrican", .25), ("pneu", .45), ("carton", .4), ("caisse_armee", .7), ("groupe", .7), ("barriere", .6)]
 for b in B:
-    if b[4] not in DOORS or b[4] in ("usine", "chantier", "eglise"): continue
+    if b[4] not in DOORS or b[4] in ("usine", "chantier", "eglise", "centre", "controle", "guet", "antenne"): continue
     W, L = SIZE[b[4]]; n = 0
     for _ in range(80):
         k, m = R.choice(THINGS); s = R.choice("snew"); u = R.uniform(-.92, .92); x, y = (u * W / 2, (-1 if s == "s" else 1) * (L / 2 + m)) if s in "sn" else ((-1 if s == "w" else 1) * (W / 2 + m), u * L / 2)
@@ -126,11 +126,11 @@ for b in B:
                 t = (i + .5) / c; X, Y = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
                 if at(road, X, Y) > 5.2 and at(river, X, Y) < -3 and at(land, X, Y) > 5 and at(slope, X, Y) < .5 and all(math.hypot(X - o[0], Y - o[1]) > max(SIZE[o[4]]) / 2 + 1.2 for o in B if o is not b): put(k, X, Y, a, h(X, Y) - .04); taken.append((X, Y, .9))
 # Steps before the doors that are above the ground.
-STEP = {"cabane": .15, "maison": .15, "etage": .15, "baraque": .15, "caserne": .15, "entrepot": .1, "usine": .1, "immeuble": .15, "residence": .15, "prefa": .12, "prefa_double": .12, "chantier": .1, "station": .08, "eglise": .12}
+STEP = {"cabane": .15, "maison": .15, "etage": .15, "baraque": .15, "caserne": .15, "entrepot": .1, "usine": .1, "immeuble": .15, "residence": .15, "prefa": .12, "prefa_double": .12, "chantier": .1, "station": .08, "eglise": .12, "centre": .1, "depot": .1, "garage": .06, "commerce": .06, "controle": .06}
 REAL = json.load(open(OUT + "/portes.json"))
 for b in B:
     for x, y, s in REAL.get(b[4], []):
-        X, Y = local(b, x, y); fx, fy = local(b, x + (1.5 if s == "e" else -1.5 if s == "w" else 0), y + (1.5 if s == "n" else -1.5 if s == "s" else 0)); z = b[2] + STEP[b[4]]
+        X, Y = local(b, x, y); fx, fy = local(b, x + (1.5 if s == "e" else -1.5 if s == "w" else 0), y + (1.5 if s == "n" else -1.5 if s == "s" else 0)); z = b[2] + STEP.get(b[4], .1)
         if z - h(fx, fy) > (.32 if "prefa" not in b[4] else 9): put("perron", X, Y, b[3] + dict(s=0, n=180, e=90, w=-90)[s], z)
 # Bridges: walls and pillars; roads: lamps in the villages, poles with wires, cars.
 def along(r, f):
@@ -224,11 +224,26 @@ for X, Y in ((90, 20), (-230, 110), (-180, -140), (90, 210), (70, -200), (222, -
     put("shop", x, y, a, z, 1, 0, 4); SHOPS.append([x, y, round(z, 2), a]); print("SHOP", x, y, "pente", round(s, 2))
     for u, v, k in ((3.4, .6, "caisse_armee"), (-3.5, 1., "groupe"), (3.3, -1., "fut")): q = local([x, y, 0, a], u, v); put(k, *q, a, None)
 # A second ship, far out at sea: the duel is fought on its deck.
-DX, DY, DA = -392, 330, 24; put("cargo", DX, DY, DA, 0); DUEL = [DX, DY, 3.4, DA]
-for y, ns in ((-14.2, (1, 0, 2)), (-7.6, (0, 1, 0)), (-.6, (2, 0, 1)), (7.2, (0, 1, 1))):
-    for n, x in zip(ns, (-2.5, .2, 2.9)):
-        q = local([DX, DY, 0, DA], x, y)
-        for k in range(n): put(BOX[(k + len(DUEL) + int(y) + int(x)) % 4], *q, DA + 90, 3.4 + 2.6 * k, 1, (int(y) + k) % 5)
+DX, DY, DA = -388, 326, 24; put("navire", DX, DY, DA, 0); DUEL = [DX, DY, 4.6, DA]
+for x, y, a, n, k in ((0, -14, 0, 1, 0), (0, 14, 0, 1, 0), (-5, -5, 90, 2, 1), (5, 5, 90, 2, 1), (5, -5, 90, 1, 2), (-5, 5, 90, 1, 2)):
+    for i in range(n): put(BOX[(k + i) % 3], *local(DUEL, x, y), DA + a, 4.6 + 2.6 * i, 1, (k + i) % 5)
+# What lives around the new places.
+def around(k, n, L):
+    for b in [b for b in B if b[4] == k][:n]:
+        for t, x, y, a in L:
+            X, Y = local(b, x, y)
+            if at(road, X, Y) > 4 and at(land, X, Y) > 3 and at(river, X, Y) < -2: put(t, X, Y, b[3] + a, None, 1, R.randrange(5), 1.2)
+around("centre", 1, [("caddies", -9, -14.6, 0), ("caddies", 9, -14.6, 0), ("benne", -12, 15.2, 0), ("benne", -9, 15.2, 4), ("lampadaire", -15, -16.4, 90), ("lampadaire", 15, -16.4, 90), ("voiture", -14, -18, 90), ("poubelle", 4.6, -14, 0), ("caisse_armee", -17, 14.6, 0)])
+for i, b in enumerate([b for b in B if b[4] == "depot"]):
+    for t, x, y, a in (("chariot", 5.6, -11.5, 30 + 50 * i), ("caisse", -6, -10.6, 8), ("caisse_b", -7.6, -10.2, 0), ("fut", 8.6, -9.6, 0), ("fut", 9.4, -9.4, 0), ("rayonnage", 11.2, -12.6, 90) if i == 1 else ("benne", 10.6, -10, 2), ("lampadaire", -12.6, -10.4, 90), ("caisse_armee", 4, 9.8, 0), ("camion", -5.6, -16, 180 + 6 * i) if i != 1 else ("barriere", 0, -13, 0)): X, Y = local(b, x, y); put(t, X, Y, b[3] + a, None, 1, i, 1.4)
+around("chantier", 1, [("bulldozer", -17, -4, 30), ("betonniere", -13.6, 5, 20), ("cone", -14, -9.4, 0), ("cone", -11, -9.8, 0), ("cone", -8, -9.6, 0), ("barrage", 13.6, -9.4, 90), ("barrage", 15.2, -9.2, 95), ("echafaudage", 4, -9.4, 0), ("echelle", 8.2, 8.4, 0), ("camion", 17, 3, 0), ("benne", -5, 10, 90)])
+around("garage", 40, [("pneu", 6.6, -6.2, 0), ("fut", 7.4, -6, 0), ("voiture", -11, -2, 0)]); around("commerce", 40, [("poubelle", 0, -6.4, 0), ("sac", 1.2, 7, 0)]); around("manufacture", 3, [("benne", 12, -6.6, 0), ("fut", -13, -6.4, 0), ("chariot", 4, -8, 70)]); around("tente", 9, [("caisse_armee", 4.6, 2, 0), ("jerrican", 4.2, 0, 0)]); around("vieille_station", 1, [("voiture", -7, 7, 60), ("pneu", 11, 2, 0), ("fut", 11.6, -2, 0)]); around("station", 2, [("poubelle", -9.6, 1.4, 0), ("voiture", -4.6, -7.4, 90)])
+n = 0
+for q_ in sorted(pts, key=lambda q: math.sin(q[0] * 12.9 + q[1] * 78.2)):          # wrecks half on the verge
+    if n >= 9 or q_[3]: continue
+    a = R.uniform(0, 360); X, Y = q_[0] + 7.5 * math.cos(math.radians(a)), q_[1] + 7.5 * math.sin(math.radians(a))
+    if at(road, X, Y) < 6 or at(land, X, Y) < 12 or at(river, X, Y) > -7 or not free(X, Y, 6): continue
+    put(("car_brule", "camion", "car_brule")[n % 3], X, Y, R.uniform(0, 360), foot(X, Y, 1.4), 1, 0, 5); n += 1
 json.dump(dict(shops=SHOPS, duel=DUEL, inst=I, vehicules=V, cibles=C, fils=wires, routes=[[[round(c, 2) for c in p] for p in r] for r in J["roads"]], ponts=J["bridge"], demi=HA, grues=GRUES), open(OUT + "/placements.json", "w"), separators=(",", ":"))
 # Map seen from above.
 S = 1024; m = Image.open(D + "/apercu.jpg").convert("RGB").resize((S, S), Image.LANCZOS); m = Image.eval(m, lambda v: min(255, int(v * 1.25 + 14))); d = ImageDraw.Draw(m); q_ = S / (2 * HA + 1); T = lambda x, y: ((x + HA + .5) * q_, (HA + .5 - y) * q_)
@@ -237,7 +252,7 @@ for k in ("sapin", "arbre_a", "arbre_b"):
     for x, y, z, a, s, t in I[k]: X, Y = T(x, y); r = 2.6 * s; d.ellipse([X - r, Y - r, X + r, Y + r], fill=(52, 74, 40) if k == "sapin" else (68, 92, 46))
 for r in J["roads"]: d.line([T(p[0], p[1]) for p in r], fill=(74, 74, 76), width=8, joint="curve")
 for r in J["roads"]: d.line([T(p[0], p[1]) for p in r], fill=(150, 150, 146), width=1)
-poly(DUEL, 11, 56, (110, 60, 50)); poly([QX, QY, 0, 0], 23.7, 54, (150, 148, 142)); poly([QX + 18.05, QY - 1.65, 0, 0], 11, 56, (110, 60, 50)); poly(NQ, 23.7, 54, (150, 148, 142)); poly([*local(NQ, 18.05, -1.65), 0, 90], 11, 56, (110, 60, 50))
+poly(DUEL, 27, 76, (60, 74, 90)); poly([QX, QY, 0, 0], 23.7, 54, (150, 148, 142)); poly([QX + 18.05, QY - 1.65, 0, 0], 11, 56, (110, 60, 50)); poly(NQ, 23.7, 54, (150, 148, 142)); poly([*local(NQ, 18.05, -1.65), 0, 90], 11, 56, (110, 60, 50))
 for x, y, *_ in I["silo"]: X, Y = T(x, y); d.ellipse([X - 4, Y - 4, X + 4, Y + 4], fill=(180, 184, 186))
 for k in BOX[:3]:
     for x, y, z, a, s, t in I[k]: poly([x, y, 0, a], 6, 2.4, dict(conteneur_a=(150, 80, 60), conteneur_b=(70, 100, 130), conteneur_c=(90, 120, 90))[k])

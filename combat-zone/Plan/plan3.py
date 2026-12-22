@@ -31,8 +31,10 @@ TOWN = {*range(len(MAIN), len(P["route"]))}
 P["chemin"] = [[(100, 146), (108, 100), (104, 30)], [(146, 126), (160, 80), (140, 10)], [(116, -112), (108, -50), (104, 30)], [(164, -92), (170, -30), (180, 26)], [(116, -112), (120, -170), (150, -220)], [(164, -92), (186, -160), (196, -232)], [(-160, -100), (-170, -40), (-206, 4)], [(-122, 12), (-126, -50), (-160, -100)], [(-176, 214), (-206, 236)], [(-46, 26), (-54, 80), (-30, 104)], [(134, 214), (150, 170), (146, 126)], [(-204, 96), (-240, 100), (-276, 74)], [(-152, -186), (-190, -200), (-238, -226)]]
 P["villes"] = [(30, 20, 60, 60), (12, -282, 44, 34), (30, 270, 56, 34), (-234, -296, 42, 34), (242, 248, 44, 38), (240, -244, 36, 34)]
 P["collines"] = [(140, 172, 10, 28), (126, 72, 12, 30), (140, -44, 12, 32), (90, -150, 9, 26), (190, -170, 9, 26), (-184, -170, 10, 28), (-190, -52, 12, 32), (-150, 100, 6, 22), (-170, 168, 9, 28), (-52, 128, 9, 26), (-40, -130, 10, 30), (196, 90, 9, 26), (290, -100, 7, 20), (-330, 150, 6, 20), (-320, -20, 6, 18), (-160, 312, 7, 24), (190, 290, 6, 18), (-180, -340, 5, 18), (60, -40, 5, 16), (-30, 176, 7, 22), (300, 60, 6, 20)]
-P["plats"] = [(338, -170, 17), (338, -188, 15), (22, 350, 14), (46, 348, 14), (68, 344, 10), (-238, 250, 10), (-220, 244, 8), (286, 60, 11), (120, -262, 11), (-140, 296, 11), (74, -158, 7), (180, 60, 7), (244, 218, 7), (118, 174, 7)]
-FIXED = [["usine", -246, 234, 0], ["hangar", 318, -6, 0], ["chantier", 246, 254, 12], ["eglise", 30, 14, 0], ["eglise", -240, -288, 70], ["station", 262, 116, 84], ["station", -170, -2, 160], ["entrepot", 300, -192, 90], ["entrepot", 238, -254, 30], ["entrepot", -196, 262, 60]]
+P["plats"] = [(338, -170, 17), (338, -188, 15), (22, 350, 14), (46, 348, 14), (68, 344, 10), (-238, 250, 10), (-220, 244, 8), (286, 60, 11), (120, -262, 11), (-140, 296, 11), (74, -158, 7), (180, 60, 7), (244, 218, 7), (118, 174, 7), (-201, 268, 19), (-170, 268, 19), (-139, 268, 17), (54, 285, 24), (128, 70, 7), (-196, -48, 7), (120, -196, 11), (-214, 122, 5), (-20, 262, 5), (-172, 170, 5), (292, -98, 5)]
+FIXED = [["usine", -246, 234, 0], ["hangar", 318, -6, 0], ["chantier", 246, 254, 12], ["eglise", 30, 14, 0], ["eglise", -240, -288, 70], ["station", 262, 116, 84], ["station", -170, -4, 180], ["entrepot", 300, -192, 90], ["entrepot", 238, -254, 30],
+ ["centre", 54, 285, 0], ["depot", -201, 268, 0], ["depot", -170, 268, 0], ["depot", -139, 268, 0], ["controle", 128, 70, 100], ["controle", -196, -48, -80], ["vieille_station", 120, -198, 200], ["chateau_eau", -214, 122, 0], ["chateau_eau", -20, 262, 0], ["antenne", -172, 170, 0], ["antenne", 292, -98, 20],
+ ["manufacture", -206, 226, 0], ["manufacture", 222, -272, 100], ["halle", 300, 200, 60], ["minoterie", -150, 196, 25], ["guet", 172, -160, 30], ["guet", -166, -160, 80], ["guet", -40, 128, 10], ["guet", 192, 96, 50], ["guet", -330, 210, 20], ["maison_bois", -160, 100, 80], ["maison_bois", 150, -40, 200], ["epicerie", -118, 214, 160], ["epicerie", 176, 30, 180], ["commerce", 76, 44, 122], ["garage", -4, -20, 45]]
 P["mur"] = [[(130, 50), (150, 56)], [(100, 88), (116, 98)], [(120, -40), (130, -60)], [(-190, -80), (-176, -90)], [(-190, 60), (-198, 74)], [(150, -130), (160, -146)], [(-60, 100), (-54, 84)], [(180, 104), (196, 110)], [(-150, 180), (-136, 176)], [(-176, -146), (-182, -160)]]
 P["arbres"] = [[(-6, 100), (0, 122)], [(100, 50), (120, 40)], [(40, -60), (50, -80)], [(-60, 40), (-46, 44)], [(150, 200), (180, 192)], [(-222, 40), (-228, 64)], [(-250, -110), (-240, -94)], [(130, -210), (150, -200)]]
 P["bois"] = [(142, 174, 36), (128, 74, 34), (140, -44, 42), (90, -152, 32), (190, -168, 36), (-186, -166, 36), (-192, -52, 40), (-150, 100, 24), (-170, 170, 36), (-52, 128, 34), (-40, -134, 38), (196, 92, 32), (292, -100, 26), (-332, 140, 30), (-328, -20, 24), (-150, 316, 36), (186, 292, 28), (-186, -346, 30), (62, -44, 20), (-24, 180, 24), (304, 60, 24), (200, -320, 28), (-110, -300, 32), (-90, -180, 24), (300, 320, 22), (-270, -180, 26), (-90, 300, 24), (90, -270, 18), (-330, 190, 22)]
@@ -43,7 +45,7 @@ def smooth(p, step=1.):
         a, b, c, d = [np.array(p[min(max(k, 0), n - 1)], float) for k in (i - 1, i, i + 1, i + 2)]
         for t in np.linspace(0, 1, 12, endpoint=False): q.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t ** 3))
     q.append(np.array(p[-1], float)); q = np.array(q); s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; u = np.arange(0, s[-1], step); return np.c_[np.interp(u, s, q[:, 0]), np.interp(u, s, q[:, 1])]
-SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26), immeuble=(15, 12), residence=(12, 9), prefa=(6, 2.6), prefa_double=(6.2, 4.2), chantier=(24, 15), station=(16, 13), eglise=(9, 21))
+SIZE = dict(cabane=(6, 6), maison=(9, 6), etage=(12, 9), baraque=(21, 6), caserne=(12, 12), entrepot=(21, 15), hangar=(31.5, 34.5), usine=(44, 26), immeuble=(15, 12), residence=(12, 9), prefa=(6, 2.6), prefa_double=(6.2, 4.2), chantier=(24, 15), eglise=(9, 21), centre=(41, 33), depot=(27, 21), garage=(17, 12), commerce=(17, 13), controle=(9, 9), station=(22, 19), navire=(1, 1), maison_bois=(14, 12), cabanon=(10.5, 6), epicerie=(16.5, 13.5), guet=(5.6, 5.6), chateau_eau=(6, 6), antenne=(6.6, 6.6), manufacture=(30.5, 10.4), halle=(19.5, 16), minoterie=(16, 16), vieille_station=(21.5, 8.5), tente=(6, 9))
 roads = [smooth(r) for r in P["route"]]; ALL = np.vstack(roads); water = np.vstack([smooth(r["p"]) for r in P["riviere"]] + [smooth(P["lac"] + P["lac"][:1])])
 from math import cos, sin, radians
 def corners(x, y, k, a, g=0): W, L = SIZE[k]; c, s = cos(radians(a)), sin(radians(a)); return [np.array((x + u * c - v * s, y + u * s + v * c)) for u, v in ((-W / 2 - g, -L / 2 - g), (W / 2 + g, -L / 2 - g), (W / 2 + g, L / 2 + g), (-W / 2 - g, L / 2 + g))]
@@ -80,7 +82,7 @@ def along(i, kinds, gap, chance, start=8):
             if R.random() > chance: s += 12; continue
             if fits(x, y, k, a, gap * .5): add(k, x, y, a); s += W + gap + R.uniform(0, 2.5); n += 1
             else: s += 3
-CITY = ["immeuble", "etage", "residence", "maison", "etage", "immeuble", "residence", "maison"]; VILL = ["etage", "maison", "residence", "maison", "cabane", "etage", "maison"]; SITE = ["prefa_double", "baraque", "prefa", "entrepot", "prefa_double", "maison"]; PORT = ["entrepot", "prefa_double", "maison", "baraque", "etage"]; WILD = ["maison", "etage", "cabane", "maison", "baraque", "residence", "prefa_double", "cabane"]
+CITY = ["immeuble", "commerce", "residence", "maison", "etage", "garage", "immeuble", "maison", "commerce", "residence", "etage"]; VILL = ["etage", "commerce", "maison", "cabanon", "residence", "garage", "maison", "maison_bois", "cabane", "etage", "epicerie", "maison"]; SITE = ["prefa_double", "baraque", "prefa", "garage", "entrepot", "prefa_double", "tente"]; PORT = ["entrepot", "prefa_double", "garage", "baraque", "commerce"]; WILD = ["maison_bois", "cabanon", "etage", "cabane", "epicerie", "maison", "baraque", "cabanon", "residence", "prefa_double", "tente", "garage"]
 N = len(MAIN)
 for i in range(N, N + 5): along(i, CITY, 3, .95, 3)
 for i in range(N + 5, N + 8): along(i, CITY[2:] + CITY[:2], 3.2, .9)
@@ -92,7 +94,7 @@ for i in (1, 2, 3, 4): along(i, CITY + VILL, 5, .6)
 along(0, WILD + ["caserne", "entrepot", "etage"], 14, .45)
 for i in (5, 6, 7, 8): along(i, WILD, 12, .55)
 # Second row: small sheds and cabins behind the houses, farms away from the roads.
-for k, n, lim in (("cabane", 14, (11, 30)), ("prefa", 8, (10, 26)), ("maison", 16, (22, 62)), ("etage", 8, (24, 62)), ("entrepot", 5, (20, 50))):
+for k, n, lim in (("cabane", 10, (11, 30)), ("prefa", 6, (10, 26)), ("maison_bois", 7, (22, 62)), ("cabanon", 9, (14, 50)), ("maison", 8, (22, 62)), ("tente", 7, (14, 40)), ("etage", 5, (24, 62)), ("entrepot", 3, (20, 50))):
     c = 0
     for _ in range(1500):
         if c >= n: break
