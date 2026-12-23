@@ -13,11 +13,11 @@ export const OBJETS={
  helico_geant_avant:{taille:[19.56,0.62,17.02],bas:-0.404},
  helico_geant_arriere:{taille:[19.37,0.62,18.14],bas:-0.404},
  helico_geant_rampe:{taille:[3.88,1.18,1.91],bas:-0.254},
- chasseur:{taille:[11.27,3.46,16.16],bas:-1.456,origine:'milieu du fuselage',tuyere:[0.0,-0.36,6.513],rayon_tuyere:0.51,emports:[{objet:'bombe',place:[-2.35,-0.76,1.0]},{objet:'bombe',place:[2.35,-0.76,1.0]},{objet:'missile_air',place:[-3.95,-0.315,1.0]},{objet:'missile_air',place:[3.95,-0.315,1.0]}],bouts:[[-5.638,0.0,0.9],[5.638,0.0,0.9]],pilote:[0.0,0.55,-4.7]},
+ chasseur:{taille:[11.19,4.77,15.99],bas:-1.058,origine:'milieu du fuselage',tuyeres:[[-0.45,0.014,7.194],[0.45,0.014,7.194]],rayon_tuyere:0.38,emports:[{objet:'missile_air',place:[4.607,-0.652,3.096]},{objet:'missile_air',place:[3.777,-0.734,2.456]},{objet:'missile_air',place:[2.824,-0.763,1.241]},{objet:'bombe',place:[1.732,-0.944,-0.106]},{objet:'bombe',place:[-1.732,-0.944,-0.106]},{objet:'missile_air',place:[-2.824,-0.763,1.241]},{objet:'missile_air',place:[-3.777,-0.734,2.456]},{objet:'missile_air',place:[-4.607,-0.652,3.096]}],bouts:[[-5.6,-0.198,4.347],[5.6,-0.198,4.347]],pilote:[0.0,0.672,-3.557]},
  missile_air:{taille:[0.42,0.41,3.66],bas:-0.204,origine:'milieu',feu:[0.0,0.0,1.83]},
  bombe:{taille:[0.47,0.47,3.27],bas:-0.233,origine:'milieu'},
  bouclier:{taille:[0.64,1.35,0.21],bas:0.0,poignee:[0.0,0.8,0.107],fenetre:[0.0,1.17,0.0],devant:'-z'},
- sac_geant:{taille:[0.66,1.02,0.39],bas:-0.46,origine:'milieu du dos du sac, contre le dos du soldat ; le sac part vers +z',antenne:[0.215,0.6,0.13],pose:{os:3,y:1.24,z:0.13}},
+ sac_geant:{taille:[0.66,1.02,0.39],bas:-0.46,origine:'milieu du dos du sac, contre le dos du soldat ; le sac part vers +z',antenne:[0.215,0.6,0.13],pose:{os:3,y:1.16}},
  tente_poste:{taille:[13.2,4.44,9.37],bas:-0.277,ouverture:'-z',interieur:[8.18,4.12],lampes:[[-2.2,2.347,0.1],[0.0,2.347,0.1],[2.2,2.347,0.1]],table:[0.98,0,0,1.571]},
  mat_drapeau:{taille:[0.84,8.02,0.84],bas:-0.25,drapeau:{objet:'drapeau',haut:[0.085,7.45,0.0],bas:[0.085,2.7,0.0]}},
  drapeau:{taille:[2.1,1.4,0.0],bas:-1.4,origine:'coin du haut, côté mât ; la toile part vers +x et descend ; 24 × 12 carreaux',large:2.1,haut:1.4},
@@ -31,6 +31,7 @@ export const OBJETS={
  lit_medical:{taille:[1.19,1.99,1.97],bas:0.0,couche:[0.0,0.493,0.0],tete:'-z'},
  panneau:{taille:[2.48,2.72,0.44],bas:-0.3,face:'-z'},
  balise_piste:{taille:[0.69,0.29,0.33],bas:0.0,lampe:[0,0.21,0]},
+ sacs_mur:{taille:[3.05,0.84,0.73],bas:-0.02},
 };
 /** One object ready to move: {o, d, near, far, roues, rotors, rampe, arme, tourne, barriere, drapeau}. loin(true) shows its light version. arme: put the machine gun on it. */
 export function objet(W,nom,{arme=nom==='technique',emports=true}={}){const d=OBJETS[nom],o=new T.Group,near=W.single(nom),far=W.single(nom,'far'),q={nom,d,o,near,far,roues:[],rotors:[],lampes:d.lampes??(d.lampe?[d.lampe]:[])},both=[];o.rotation.order='YXZ';far.visible=false;o.add(near,far);
@@ -50,3 +51,5 @@ export function objet(W,nom,{arme=nom==='technique',emports=true}={}){const d=OB
  /** The cloth in the wind: t seconds, f 0 to 1. */
  if(q.drapeau){const G=[];for(const m of both.find(b=>b[0].parent===q.drapeau))m.traverse(e=>{if(e.isMesh){e.geometry=e.geometry.clone();G.push([e.geometry,e.geometry.attributes.position.array.slice()])}});q.vent=(t,f=.8)=>{for(const[g,p0]of G){const p=g.attributes.position,a=p.array;for(let i=0;i<a.length;i+=3){const x=p0[i],y=p0[i+1],k=x/d_.large;a[i]=x*(.93+.05*f)-Math.abs(y)*(1-f)*.12*k;a[i+1]=y-(1-f)*k*k*.75-Math.sin(t*2.1+x)*.03*k;a[i+2]=(Math.sin(x*3.4-t*6.2*(.5+f)+y*.7)*.20+Math.sin(x*6.1-t*9.3+y*1.9)*.06)*k*(.35+.65*f)}p.needsUpdate=true;g.computeVertexNormals()}};const d_=OBJETS.drapeau;q.vent(0)}
  o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;m.userData.vif=true}});return q}
+/** The big bag on the back of somebody: suis() after each movement. PP: the people (perso.js), a: the actor. */
+export function dos(W,PP,a,loin=false){const q=new T.Group,m=W.single('sac_geant',loin?'far':'near'),d=OBJETS.sac_geant.pose;m.position.set(0,d.y,PP.box(d.os,a.kind)[5]-.03);q.add(m);q.matrixAutoUpdate=false;q.traverse(e=>{if(e.isMesh){e.castShadow=true;e.frustumCulled=false;e.userData.vif=true}});return{o:q,a,suis(){PP.hold(a,q.matrix,d.os);q.matrixWorldNeedsUpdate=true;q.visible=!a.hidden}}}

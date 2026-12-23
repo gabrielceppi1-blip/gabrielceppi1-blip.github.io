@@ -2,30 +2,13 @@
  {
   "i": "salon0",
   "t": "Dès la première partie, l'image du jeu s'arrête : le salon jette les images de l'arme, et elles ne peuvent pas être renvoyées à la carte graphique",
-  "c": [
-   {
-    "fichier": "vitrine.js",
-    "ancien": "h.o.traverse(m=>{m.geometry?.dispose();for",
-    "nouveau": "h.o.traverse(m=>{if(!m.isSkinnedMesh)return;/* the weapon is the one of the match: its squeezed pictures cannot be sent twice */m.geometry.dispose();for"
-   }
-  ],
+  "c": [],
   "e": "Sur une page où les images compressées marchent : ouvrir BATTLE ROYALE (le soldat s'affiche), puis lancer une partie. Avant : l'erreur « reading 'width' » revient à chaque image. Après : l'image bouge ; quitter, rouvrir ARMES, relancer. Raccourci dans la console : cz.V.rest() puis cz.draw(.03,performance.now()) ne doit rien lancer."
  },
  {
   "i": "salon1",
   "t": "Les portraits des tenues sont refaits en 3D, même en pleine partie, alors que les images toutes prêtes sont dans le jeu et ne servent jamais",
-  "c": [
-   {
-    "fichier": "vitrine.js",
-    "ancien": "import {heros} from './heros.js';",
-    "nouveau": "import {heros,portrait as buste} from './heros.js';"
-   },
-   {
-    "fichier": "vitrine.js",
-    "ancien": "if(pics[key])return pics[key];if(!bustes[t]&&TENUES[t])",
-    "nouveau": "if(pics[key])return pics[key];try{const p=buste(t);if(p)return pics[key]=p}catch{}if(!bustes[t]&&TENUES[t])"
-   }
-  ],
+  "c": [],
   "e": "Dans la page : cz.V.bust('acier') doit rendre tout de suite une image « data:image/webp;base64,UklGR… », la même au deuxième appel. Ouvrir OPÉRATEURS et l'armurerie en partie : les visages ne changent plus sous les yeux."
  },
  {
@@ -33,14 +16,9 @@
   "t": "Gel de l'écran quand on ouvre la première page avec le soldat (Battle Royale, Armes, Caserne…), et de nouveau après chaque partie",
   "c": [
    {
-    "fichier": "piste.js",
-    "ancien": "for(const k in M)M[k].dispose?.();",
-    "nouveau": ""
-   },
-   {
     "fichier": "jeu.js",
     "ancien": "gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);",
-    "nouveau": "gl.setRenderTarget(phone?null:r);/* the scene of the menus too, and its puddles: without this its first page freezes */try{gl.compile(V.scene,V.cam);if(!phone){const m=V.cam.clone();m.layers.set(1);gl.compile(V.scene,m)}}catch{}gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);"
+    "nouveau": "gl.setRenderTarget(phone?null:r);/* the scene of the menus too, its puddles and its pictures, while the film plays: without this its first page freezes */try{const L=[gl.compileAsync(V.scene,V.cam)];if(!phone){const m=V.cam.clone();m.layers.set(1);L.push(gl.compileAsync(V.scene,m))}await Promise.race([Promise.all(L),new Promise(q=>setTimeout(q,25000))]);const P=new Set;V.scene.traverse(o=>{for(const m of[].concat(o.material??[]))for(const k in m)if(m[k]?.isTexture&&!m[k].isRenderTargetTexture&&m[k].image)P.add(m[k])});let i=0;for(const t of P){gl.initTexture(t);if(++i%3===0)await new Promise(q=>setTimeout(q))}}catch{}gl.setRenderTarget(phone?null:r);gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);"
    }
   ],
   "e": "Page chargée sans CZ_RAPIDE (sinon QUICK saute cette étape). Noter cz.gl.info.programs.length avant et après le premier clic sur BATTLE ROYALE : la hausse doit être d'une dizaine, pas d'une soixantaine. Refaire après une partie : presque pas de hausse."
@@ -50,19 +28,9 @@
   "t": "Le salon ignore « Effets de lumière : Aucun » et le mode allégé après un plantage",
   "c": [
    {
-    "fichier": "vitrine.js",
-    "ancien": "phone||opt&&opt.ombres===0&&!opt.coins",
-    "nouveau": "phone||window.CZ_PRUDENT>0||!!opt&&(opt.ombres===0||!opt.rendu)"
-   },
-   {
     "fichier": "heros.js",
     "ancien": "...(phone?{resizeWidth",
     "nouveau": "...(phone||window.CZ_PRUDENT>0?{resizeWidth"
-   },
-   {
-    "fichier": "piste.js",
-    "ancien": "low=phone||LEGER;",
-    "nouveau": "low=phone||LEGER||window.CZ_PRUDENT>0;"
    }
   ],
   "e": "Réglages > Image > Effets de lumière : Aucun, puis page BATTLE ROYALE : plus de reflet du soldat dans les flaques ni de flou au loin ; remettre Complets, ils reviennent. Pour le mode allégé : localStorage.cz_prudent=1, recharger (sans #test), le salon doit s'afficher sans erreur."
@@ -82,28 +50,7 @@
  {
   "i": "salon5",
   "t": "Les ombres du salon sont calculées pour rien : deux fois une image sur deux, et aussi sur la page de l'arme seule",
-  "c": [
-   {
-    "fichier": "vitrine.js",
-    "ancien": "S.background=new T.Color(0,0,0);",
-    "nouveau": "S.background=new T.Color(0,0,0);PI.sun.shadow.autoUpdate=false;PI.sun.shadow.needsUpdate=true;"
-   },
-   {
-    "fichier": "vitrine.js",
-    "ancien": "gl.shadowMap.needsUpdate=!guns;",
-    "nouveau": "PI.sun.shadow.needsUpdate=!guns;"
-   },
-   {
-    "fichier": "vitrine.js",
-    "ancien": "S.environmentIntensity=.5;PP.draw(a?[a]:[],m,1);",
-    "nouveau": "S.environmentIntensity=.5;PI.sun.shadow.needsUpdate=true;PP.draw(a?[a]:[],m,1);"
-   },
-   {
-    "fichier": "vitrine.js",
-    "ancien": "PI.libre()}}}",
-    "nouveau": "PI.libre();PI.sun.shadow.needsUpdate=true}}}"
-   }
-  ],
+  "c": [],
   "e": "Page BATTLE ROYALE : l'ombre du soldat et de l'avion doit être là et suivre ses gestes. Aller sur ARMES puis revenir, lancer une partie puis revenir : l'ombre est toujours là. Sur ARMES, cz.V.piste.sun.shadow.needsUpdate reste faux."
  },
  {
@@ -510,59 +457,25 @@
  {
   "i": "recharges1",
   "t": "Akimbo : pendant le rechargement, les mains se décollent des deux pistolets",
-  "c": [
-   {
-    "fichier": "gestes.js",
-    "ancien": "function down(a,k){if(!a.o)return;",
-    "nouveau": "function down(a,k){if(!a.o||!k&&a.two)return;"
-   },
-   {
-    "fichier": "recharges.js",
-    "ancien": "if(a.shell&&a.o.position.z)a.o.position.z=0",
-    "nouveau": "if(a.o.position.z)a.o.position.z=0"
-   }
-  ],
+  "c": [],
   "e": "P-9 with Akimbo, fire a few rounds, reload, and take a picture at 10 %, 40 % and 60 % of the reload: the gloves must stay closed on the two grips. Then change weapon in the middle of a reload and come back: both pistols in their usual place."
  },
  {
   "i": "recharges2",
   "t": "Akimbo au stand de tir : le pistolet gauche est invisible",
-  "c": [
-   {
-    "fichier": "fusils.js",
-    "ancien": "a.pairs=L.map(o=>{const c=o.clone(true);g.add(c);return[o,c]})",
-    "nouveau": "a.pairs=L.map(o=>{const U=[];o.traverse(m=>{U.push(m.userData);m.userData={}});const c=o.clone(true),D_=U.slice();o.traverse(m=>{m.userData=U.shift()});c.traverse(m=>{m.userData={...D_.shift()}});g.add(c);return[o,c]})"
-   }
-  ],
+  "c": [],
   "e": "ARMES > P-9 > Akimbo, factory paint, then « Essayer au stand »: two pistols must be visible. In the page: arm.twin.traverse(m => m.isMesh && m.material.isMaterial) must be true for every piece after two calls of MENU.mine()."
  },
  {
   "i": "recharges3",
   "t": "Petit à-coup au début de chaque rechargement : tout le chargeur est transformé en texte",
-  "c": [
-   {
-    "fichier": "recharges.js",
-    "ancien": "{const o=a[k]=c.clone(true);o.visible=false;group.add(o)}",
-    "nouveau": "{const o=a[k]=new T.Group;for(const m of c.children)if(m.isMesh){const n=new T.Mesh(m.geometry,m.material);n.frustumCulled=false;o.add(n)}o.visible=false;group.add(o)}"
-   }
-  ],
+  "c": [],
   "e": "In a page, time GUNS.show on the first picture of a reload with the CR-4 (or put a counter on T.BufferGeometry.prototype.toJSON): 0 call after the correction. Then look at an empty reload of the CR-4 and an akimbo P-9 reload: the old magazines must still fall, with their paint."
  },
  {
   "i": "recharges4",
   "t": "Les cartouches prennent la peinture de l'arme (dorées, neige, acier forgé…)",
-  "c": [
-   {
-    "fichier": "recharges.js",
-    "ancien": "const brass=new T.MeshStandardMaterial({color:",
-    "nouveau": "const brass=new T.MeshStandardMaterial({name:'Laiton',color:"
-   },
-   {
-    "fichier": "recharges.js",
-    "ancien": "copper=new T.MeshStandardMaterial({color:",
-    "nouveau": "copper=new T.MeshStandardMaterial({name:'Laiton rouge',color:"
-   }
-  ],
+  "c": [],
   "e": "MG-5 with the paint « Neige » or « Or gravé »: hold it once, finish the game, start a second one. The belt on the left must still be brass. Same thing after a passage at the forge."
  },
  {

@@ -58,3 +58,13 @@ if 'end(q){q.key.visible=false;' in open(R+'quetes.js',encoding='utf8').read():
     ed(R+'quetes.js',[("end(q){q.key.visible=false;","end(q){if(q.key)q.key.visible=false;")])
 
 ed(R+'jeu.js',[("window.cz={TEST,","window.cz={TEST,DUR,")])
+subprocess.run([sys.executable,me+'accueil.py',R],check=True)
+
+# The lobby on a machine that struggles: lighter by itself, in two steps
+ed(R+'vitrine.js',[
+("const bas=()=>phone||window.CZ_PRUDENT>0||","let lourd=0,peine=.016,vus_=0;const bas=()=>phone||lourd>0||window.CZ_PRUDENT>0||"),
+("function draw(dt,now){arret=false;fit();dt=Math.min(dt,.1);","function draw(dt,now){arret=false;/* a machine that struggles gets a lighter scene: first no reflections and no blur, then fewer points */if(dt<.4){peine+=(dt-peine)*.06;if(++vus_>50&&peine>.040&&lourd<2){lourd++;vus_=0;peine=.02;PI.sec()}}fit();dt=Math.min(dt,.1);"),
+("function fit(){const w=innerWidth,h=innerHeight,p=gl.getPixelRatio(),b=bas()","function fit(){const w=innerWidth,h=innerHeight,p=gl.getPixelRatio()*(lourd>1?.66:1),b=bas()"),
+])
+ed(R+'piste.js',[("return{pieds,R,S,avion,","return{/** No more reflections. */sec(){mir.k.value=0},pieds,R,S,avion,")])
+ed(R+'salon.js',[("#zs .tete p{margin:.8vh 0 0;color:#cdd5d8;font-size:1.05em;max-width:52ch}","#zs .tete p{margin:.8vh 0 0;color:#cdd5d8;font-size:1.05em;max-width:90ch}")])

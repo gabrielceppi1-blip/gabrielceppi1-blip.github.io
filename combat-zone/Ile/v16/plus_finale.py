@@ -68,7 +68,7 @@ def miettes(me, n):
         if k <= n * 1.2 or len(no) and k - len(g) < n * .5: break
         no += g; k -= len(g)
     bmesh.ops.delete(b, geom=no, context="FACES"); b.to_mesh(me); b.free()
-def into(A, L, M, mats, near, far=0, small=0):
+def into(A, L, M, mats, near, far=0, small=0, crumbs=False):
     """Pieces L put in an asset, shared out by their size; small: pieces under this length are left out far away."""
     n = sum(len(o.data.polygons) for o in L); big = [o for o in L if np.ptp(verts(o, M), 0).max() > small]
     for o in L if near else []:
@@ -86,7 +86,7 @@ def into(A, L, M, mats, near, far=0, small=0):
             for x in [x.name for x in q.uv_layers if x.name != "UVMap"]: q.uv_layers.remove(q.uv_layers[x])
             q.materials.clear(); b.from_mesh(q); bpy.data.meshes.remove(q)
         for f in b.faces: f.material_index = 0
-        q = bpy.data.meshes.new("loin"); b.to_mesh(q); b.free(); q.materials.append(m); loin(q, max(24, (w_ := int(far * sum(len(o.data.polygons) for o in K) / nb)))); miettes(q, max(24, w_)); q.polygons.foreach_set("use_smooth", [True] * len(q.polygons)); q.set_sharp_from_angle(angle=.7); A.mesh(q, Matrix(), "far", m)
+        q = bpy.data.meshes.new("loin"); b.to_mesh(q); b.free(); q.materials.append(m); loin(q, max(24, (w_ := int(far * sum(len(o.data.polygons) for o in K) / nb)))); crumbs or miettes(q, max(24, w_)); q.polygons.foreach_set("use_smooth", [True] * len(q.polygons)); q.set_sharp_from_angle(angle=.7); A.mesh(q, Matrix(), "far", m)
 def lathe(P, m, M=Matrix(), n=20, layers="near far", A=None, v=3):
     """A turned shape: (radius, height) from the bottom to the top."""
     b = bmesh.new(); R_ = [[b.verts.new((r * math.cos(i * math.tau / n), r * math.sin(i * math.tau / n), z)) for i in range(n)] if r > 1e-6 else [b.verts.new((0, 0, z))] for r, z in P]
@@ -149,7 +149,7 @@ if want("buggy"):
         r = part(o, lambda lo, hi: lo[0] > 0); lo, hi = bounds([r], M); c = (lo + hi) / 2; PL.append(c)
         if len(PL) == 1: roue("buggy_roue", [r], M, lambda o: mt["Underrcarriage"], 2100, 170); rr = (hi.z - lo.z) / 2
     det = n("SPRINGS", "SUSPENSION", "WISHBONE", "AXEL", "STEERINGROD", "WHEEL-ROD", "PARTSB_Low.003", "MUFFLER"); see = n("Glass_0", "WINDSHIELD"); seat = n("SEATBASE"); gm = n("GUNMOUNT"); no = wh + det + see + seat + gm + n("BONNETPIN", "PARTSB_Low.005", "PARTSB_Low.006")
-    A = Asset("buggy"); into(A, [o for o in O if o not in no], M, m_, 8200, 620, .5); into(A, det, M, m_, 1500, 60, 1.0); into(A, see + gm, M, m_, 1500, 60, .5); into(A, seat, M, m_, 1700, 60, .4); lo, hi = ground(A)
+    A = Asset("buggy"); into(A, [o for o in O if o not in no], M, m_, 8200); into(A, det, M, m_, 1500); into(A, see + gm, M, m_, 1500); into(A, seat, M, m_, 1700); into(A, n("HOOD", "CHASISBASE", "ROOF", "WINDSHIELD_Low.001_Body", "BAGGAGE", "ENGINECOVERS", "INTERIOR_Low", "FRAME"), M, m_, 0, 900, 0, True); into(A, n("LIGHTS_Low.001_Glass", "WINDSHIELD_Low.001_Glass"), M, m_, 0, 60, 0, True); lo, hi = ground(A)
     A.hull((-.98, lo.y if hasattr(lo, "y") else lo[1], .35), (.98, hi[1], 1.08)); A.hull((-.95, -1.95, 1.0), (.95, .5, 1.5))
     PLACES["buggy"].update(roues=[g3((s * abs(c.x), c.y, c.z)) for c in sorted(PL, key=lambda c: -c.y) for s in (-1, 1)], rayon=round(rr, 3), roue="buggy_roue", sieges=[g3((s * .36 * k, y, .62)) + [0] for y in (.06, -.72) for s in (-1, 1)], arme=g3((0, .02, 1.70 * k + .05)), phares=[g3((s * .60, 2.06, .98)) for s in (-1, 1)]); oust(O)
 # ---------- b) The armoured car ----------
@@ -162,7 +162,7 @@ if want("quatre4"):
     m_ = lambda o: mt["trim" if o in trim and "exterior" in o.data.materials[0].name else o.data.materials[0].name.split(".")[0]]
     k = .94; M = turn(180) @ S(k); wh = n("wheel_FL", "wheel_FR", "wheel_RL", "wheel_RR"); PL = [(lambda b: (b[0] + b[1]) / 2)(bounds([o], M)) for o in wh]; r = [o for o in wh if "FR" in o.name]; _, rr = roue("quatre4_roue", r, M, lambda o: mt["wheel"], 1900, 170)
     det = n("shock", "underside", "axle"); rest = [o for o in O if o not in wh + det]; inn = [o for o in rest if "interior" in o.data.materials[0].name or "_in_" in o.name]; out = [o for o in rest if o not in inn]
-    A = Asset("quatre4"); into(A, out, M, m_, 10200, 760, .42); into(A, inn, M, m_, 1700, 0); into(A, det, M, m_, 900, 40, 1.); ground(A)
+    A = Asset("quatre4"); into(A, out, M, m_, 10200); into(A, [o for o in out if any(x in o.name for x in ("body_front_ext", "body_mid_ext", "body_rear_ext", "fender", "bumper_ext", "grill", "door_FL_ext", "door_FR_ext", "door_RL_ext", "door_RR_ext", "door_rear_ext", "body_mid_win", "body_rear_win", "step_rear")) and "_in_" not in o.name and "extra" not in o.name], M, m_, 0, 900, 0, True); into(A, inn, M, m_, 1700, 0); into(A, det, M, m_, 900); ground(A)
     A.hull((-1.13, -2.95, .55), (1.13, 2.95, 1.5)); A.hull((-1.05, -2.95, 1.5), (1.05, 1.15, 2.5))
     PLACES["quatre4"].update(roues=[g3(c) for c in sorted(PL, key=lambda c: (-round(c.y), c.x))], rayon=round(rr, 3), roue="quatre4_roue", sieges=[g3((s * .52, y * k, 1.28)) + [0] for y in (.30, -.75) for s in (-1, 1)], portes=[g3((s * 1.0, y, 1.7)) for y in (.36, -.55) for s in (-1, 1)] + [g3((0, -3.0, 1.6))], arme=g3((0, -.05, 2.62)), phares=[g3((s * .98, 2.85, 1.29)) for s in (-1, 1)]); oust(O)
 # ---------- c) The pick-up of the allies, and the heavy machine gun ----------
@@ -172,7 +172,7 @@ if want("technique"):
     box_ = n("Low_Box_ammo"); gun = [o for o in O if o not in box_ + n("Tripod_body")]
     memo_ = lambda o: (lambda q: robe(q, "Finale arme " + q.name.split(".")[0], 512 if "Set_002" in q.name or "Set_001" in q.name else 1024, lambda a: plain(np.clip(a * 1.25, 0, 255).astype(np.uint8), 9).astype(np.float32) if "Box" in q.name else a * 1.25))(o.data.materials[0])
     # The pivot is the hinge: the gun is laid level around it, the box of rounds stays as it was.
-    k = 1.0; C = turn(180); G = C @ RX(tilt) @ T(-hub); B = C @ T(-hub); A = Asset("technique_arme"); into(A, gun, G, memo_, 8200, 420, .12); into(A, box_, B, memo_, 1900, 60, .2)
+    k = 1.0; C = turn(180); G = C @ RX(tilt) @ T(-hub); B = C @ T(-hub); A = Asset("technique_arme"); into(A, gun, G, memo_, 8200); into(A, box_, B, memo_, 1900); A.box((-.045, -.60, -.07), (.045, .10, .075), noir_, 1, layers="far", col=False); lathe([(.030, 0), (.030, .30), (.016, .31), (.016, .92), (0, .93)], noir_, T((0, .09, .04)) @ RX(-90), 6, "far", A); A.box((-.36, -.16, -.27), (-.10, .02, -.06), olive, 1, layers="far", col=False)
     # The gun shield, cut from old plate.
     old = pbr("Finale plaque", tex("green_metal_rust"), tex("green_metal_rust", "n"), .8, (.52, .50, .40))
     for s in (-1, 1): A.poly([(s * .07, .36, -.16), (s * .46, .30, -.14), (s * .46, .27, .32), (s * .30, .29, .44), (s * .07, .34, .40)][::s], old, 1.2, "near far", False, None, True); A.bar((s * .06, .05, .0), (s * .10, .35, .02), .010, acier_)
@@ -180,11 +180,11 @@ if want("technique"):
     b0 = bounds([ba], G); PLACES["technique_arme"].update(bouche=g3(((b0[0].x + b0[1].x) / 2, b0[1].y, (b0[0].z + b0[1].z) / 2)), poignees=g3((0, lo[1], .02)), axe=[0, 0, 0]); oust(O)
     O = ready("4da54098"); n = lambda *k: [o for o in O if any(x in o.name for x in k)]
     k = 1.07; M = turn(180) @ S(k) @ T((0, 0, .117)); wh = n("Front_Left_Wheel", "Front_Right_Wheel", "Rear_Left_Wheel", "Rear_Right_Wheel"); PL = [(lambda b: (b[0] + b[1]) / 2)(bounds([o], M)) for o in wh]
-    def sale(a): a = lettres(a) * np.array([.60, .575, .49]); l = a.mean(2, keepdims=True); return np.where(l < 9, 14, a)
+    def sale(a): a = lettres(a) * np.array([.50, .48, .41]); l = a.mean(2, keepdims=True); return np.where(l < 9, 14, a)
     def lettres(a):                                        # the name pressed in the tailgate is filled with the rust under it
         if a.shape[0] < 1000 or a[int(.54 * a.shape[0]), int(.70 * a.shape[1])].sum() > 60: return a
         a = a.copy(); H_, W_ = a.shape[:2]; h = int(.062 * H_); y = int(.512 * H_); x0, x1 = int(.600 * W_), int(.692 * W_); a[y:y + h, x0:x1] = a[y + h + int(.02 * H_):y + 2 * h + int(.02 * H_), x0:x1][::-1]; return a
-    mt = lambda o: robe(o.data.materials[0], "Finale technique " + o.data.materials[0].name.split(".")[0], {"phong2": 2048, "phong3": 2048, "lambert5": 512}.get(o.data.materials[0].name.split(".")[0], 256), sale if "phong2" in o.data.materials[0].name or "phong3" in o.data.materials[0].name else (lambda a: a * .55) if "lambert5" in o.data.materials[0].name else None)
+    mt = lambda o: robe(o.data.materials[0], "Finale technique " + o.data.materials[0].name.split(".")[0], {"phong2": 2048, "phong3": 2048, "lambert5": 512}.get(o.data.materials[0].name.split(".")[0], 256), sale if "phong2" in o.data.materials[0].name or "phong3" in o.data.materials[0].name else (lambda a: a * .55) if "lambert5" in o.data.materials[0].name else None, metal=.25)
     _, rr = roue("technique_roue", n("Front_Right_Wheel"), M, mt, 478, 120)
     A = Asset("technique"); into(A, [o for o in O if o not in wh + n("Badge", "Plate")], M, mt, 9000, 900, .12); lo, hi = ground(A)
     for y, z in ((2.40, .56), (-2.345, .36)): A.box((-.12, y - .004, z - .06), (.12, y + .004, z + .06), P_("plaque blanche", (.36, .35, .31), .7), col=False)
@@ -200,11 +200,12 @@ if want("technique"):
 # ---------- d) The giant helicopter ----------
 if want("helico_geant"):
     O = ready("1346cdc6"); by = lambda k: [o for o in O if o.name.startswith(k)]; k = 1.2; M = turn(90) @ S(k)
-    ex = lambda a: a * np.array([1.02, 1.08, 1.0])
+    def ex(a):                                             # one paint everywhere: the dark trim takes the green of its neighbours
+        a = a.copy(); H_, W_ = a.shape[:2]; z = a[int(.688 * H_):int(.782 * H_), :int(.672 * W_)]; z[...] *= np.array([78, 82, 70]) / np.median(z.reshape(-1, 3), 0); return a * np.array([1.02, 1.08, 1.0])
     mt = {"Chinook_Exterior": robe(by("Retopo_Cube.013")[0].data.materials[0], "Finale helico coque", 2048, ex), "Chinook_Interior": robe(by("Plane.067_Chinook Interior")[0].data.materials[0], "Finale helico cabine", 1024, lambda a: a * 1.12, metal=.45), "Material": pbr("Vitrage finale helico", (.07, .09, .09), rough=.05)}
     m_ = lambda o: mt[o.data.materials[0].name.split(".")[0].replace(" ", "_")]
     rot = {"avant": by("Cylinder.009"), "arriere": by("Cylinder.004")}; ramp = by("Retopo_Cube.036"); drop = by("Retopo_Cube.035"); gear = by("Cylinder.008") + by("Cylinder.010"); cab = by("Cube.006") + by("Cube.028") + by("Cube.029"); inn = by("Plane.067_Chinook Interior"); hull_ = by("Retopo_Cube.013")
-    A = Asset("helico_geant"); into(A, hull_, M, m_, 8800, 720); into(A, inn, M, m_, 5200, 60); into(A, by("Cube.028") + by("Cube.029"), M, m_, 260, 0); into(A, gear, M, m_, 1200, 60, .5)
+    A = Asset("helico_geant"); into(A, hull_, M, m_, 8800, 720); into(A, inn, M, m_, 5200); into(A, by("Cube.028") + by("Cube.029"), M, m_, 260, 0); into(A, gear, M, m_, 1200, 60, .5)
     into(A, [o for o in O if o not in hull_ + inn + cab + gear + ramp + drop + rot["avant"] + rot["arriere"]], M, m_, 2300, 120, 1.5); ground(A); F = A
     # The benches along both sides, one net per seat: drawn again, plain and sharp.
     net = mt["Chinook_Interior"]; us = lambda i: [(.115, .145), (.475, .145), (.475, .295), (.115, .295)]; zf = 1.357
@@ -228,69 +229,68 @@ if want("helico_geant"):
     PLACES["helico_geant"].update(rotors=PL, rampe=dict(objet="helico_geant_rampe", place=g3(H), ferme=0, ouvert=round(math.radians(a), 4), seuil=g3((0, H.y - 2.1, 0))), plancher=round(fl, 3), soute=[g3((s * 1.1, y, fl)) for y in (-4.5, -3, -1.5, 0, 1.5, 3) for s in (-1, 1)], roues=[g3((s * 1.62 * k, y * k, 0)) for y in (2.16, -4.5) for s in (-1, 1)], pilotes=[g3((s * .75 * k, 6.1 * k, 1.75 * k)) for s in (-1, 1)]); oust(O)
 # ---------- e) The fighter and what it drops ----------
 if want("chasseur"):
-    O = ready("a06d6113"); by = lambda *k: [o for o in O if o.name in ["Object_" + x for x in k]]; k = .56; c0 = Vector((0, 0, 2.6)); M = turn(180) @ S(k) @ T(-c0)
-    for o in by("33", "37", "9", "21"): print("AV", o.name, [m.name for m in o.data.materials])
-    def gris(a): l = a.mean(2, keepdims=True); hot = np.abs(a[..., :1] - a[..., 2:]) > 26; a = np.where(l > 168, 150, a); return np.where(hot, a * 1.1, a * np.array([1.42, 1.42, 1.40]))
-    def sans(a):                                           # words and warning signs painted out, by the median around them
-        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); f = a.copy(); H_, W_ = a.shape[:2]
-        for x0, y0, x1, y1 in ((.08, .51, .21, .585), (.24, .655, .30, .735)): z = f[int(y0 * H_):int(y1 * H_), int(x0 * W_):int(x1 * W_)]; m = np.median(z.reshape(-1, 3), 0); z[...] = m + rng.normal(0, 2.2, z.shape[:2] + (1,))
-        
-        for x, y in ((640, 275), (640, 343), (726, 606), (726, 728), (363, 815), (363, 896), (751, 637), (751, 692)): y0, x0 = int((y - 11) / 966 * H_), int((x - 11) / 966 * W_); z = f[y0:y0 + int(22 / 966 * H_), x0:x0 + int(22 / 966 * W_)]; z[...] = np.median(z.reshape(-1, 3), 0) + rng.normal(0, 2, z.shape[:2] + (1,))
-        return plain(f.astype(np.uint8), 11).astype(np.float32) * 1.08
-    mt = {"mat_4": robe(by("33")[0].data.materials[0], "Finale chasseur peau", 2048, sans), "mat_7": robe(by("21")[0].data.materials[0], "Finale chasseur tuyere", 1024, lambda a: a * 1.1)}
-    A = Asset("chasseur"); into(A, by("33"), M, mt["mat_4"], 13200, 900); into(A, by("21"), M, mt["mat_7"], 2300, 0); t0 = bounds(by("21"), M); lathe([(.50, 0), (.60, 1.0), (.62, 1.62)], mt["mat_7"], T((0, t0[0].y, (t0[0].z + t0[1].z) / 2)) @ RX(-90), 10, "far", A)
-    into(A, by("45"), M, P_("verriere", (.20, .135, .045), .10, .85), 700, 60); V = verts(by("33")[0], M)
-    # The well of the front wheel is closed by a door; two pylons under each wing carry the load.
-    B = by("33")[0]; me = B.data; me.calc_loop_triangles(); tr = BVHTree.FromPolygons([tuple(v) for v in V], [tuple(t.vertices) for t in me.loop_triangles]); em = []; peau = P_("trappe", (.105, .107, .118), .6, .1)
-    b = bmesh.new(); b.from_mesh(me); b.transform(B.matrix_world); bmesh.ops.remove_doubles(b, verts=b.verts[:], dist=2e-4); E = {e for e in b.edges if e.is_boundary}; todo = []
-    while E:
-        e = E.pop(); L_ = [e]; st = list(e.verts); W_ = set(st)
-        while st:
-            for f in st.pop().link_edges:
-                if f in E: E.discard(f); L_.append(f); nw = set(f.verts) - W_; W_ |= nw; st += nw
-        lo, hi = [[f(v.co[i] for v in W_) for i in range(3)] for f in (min, max)]
-        if hi[1] - lo[1] > 5 and .8 < lo[2] < 1 and max(abs(lo[0]), abs(hi[0])) > 4 or abs(lo[0] + .44) < .01 and hi[1] - lo[1] > 3: todo.append(L_)
-    old_ = set(b.faces); [bmesh.ops.holes_fill(b, edges=L_, sides=0) for L_ in todo]; new_ = [f for f in b.faces if f not in old_]; bmesh.ops.delete(b, geom=[f for f in b.faces if f in old_], context="FACES"); bmesh.ops.triangulate(b, faces=b.faces[:]); print("TRAPPES", len(todo), len(new_), len(b.faces)); me = bpy.data.meshes.new("trappes"); b.to_mesh(me); b.free(); A.mesh(me, M, "near far", peau)
-    for a in (2.35, 3.95):
-        for s in (-1, 1):
-            q = tr.ray_cast(Vector((s * a, -1.0, -6)), Vector((0, 0, 1))); z = q[0].z if q[0] else 0; ob = "bombe" if a < 3 else "missile_air"; dz = .34 if a < 3 else .22
-            A.poly([(s * a - .03, -1.75, z + .05), (s * a - .03, -.10, z + .05), (s * a - .03, -.35, z - dz), (s * a - .03, -1.65, z - dz)], peau, 2, col=False, two=True); A.poly([(s * a + .03, -1.75, z + .05), (s * a + .03, -.10, z + .05), (s * a + .03, -.35, z - dz), (s * a + .03, -1.65, z - dz)], peau, 2, col=False, two=True)
-            A.poly([(s * a - .03, -.10, z + .05), (s * a + .03, -.10, z + .05), (s * a + .03, -.35, z - dz), (s * a - .03, -.35, z - dz)], peau, 2, col=False, two=True); A.poly([(s * a - .03, -.35, z - dz), (s * a + .03, -.35, z - dz), (s * a + .03, -1.65, z - dz), (s * a - .03, -1.65, z - dz)], peau, 2, col=False, two=True)
-            em.append(dict(objet=ob, place=g3((s * a, -1.0, z - dz - (.24 if a < 3 else .095)))))
-    lo, hi = ground(A); t0 = bounds(by("21"), M); PLACES["chasseur"].update(origine="milieu du fuselage", tuyere=g3((0, t0[0].y, (t0[0].z + t0[1].z) / 2)), rayon_tuyere=round((t0[1].x - t0[0].x) / 2 * .8, 2), emports=em, bouts=[g3((s * hi[0], -.9, 0)) for s in (-1, 1)], pilote=g3((0, 4.7, .55))); oust(O)
+    O = ready("01d9a26a"); n = lambda *k: [o for o in O if any(o.name.startswith(x) for x in k)]; k = .0988; M = turn(180) @ S(k) @ T((0, 0, -9.2))
+    # National marks, numbers and badges: filled with the paint around them.
+    MARKS = ((296, 94, 320, 138), (432, 90, 454, 134), (780, 148, 808, 178), (411, 501, 440, 531), (316, 388, 344, 442), (411, 388, 436, 442), (140, 572, 188, 609), (108, 586, 136, 626), (200, 540, 222, 570), (396, 644, 446, 681), (366, 628, 396, 666), (460, 682, 482, 710), (840, 518, 852, 560), (896, 518, 908, 560), (124, 432, 152, 480))
+    def nue(a):
+        a = a.copy(); H_, W_ = a.shape[:2]; q = H_ / 1000
+        for x0, y0, x1, y1 in MARKS:
+            y0, y1, x0, x1 = int(y0 * q), int(y1 * q), int(x0 * q), int(x1 * q); z = a[y0:y1, x0:x1]; e = np.concatenate([a[y0 - 3:y0, x0:x1].reshape(-1, 3), a[y1:y1 + 3, x0:x1].reshape(-1, 3)]); m = np.median(e, 0); l = np.linspace(0, 1, y1 - y0)[:, None, None]; z[...] = np.median(a[y0 - 3:y0, x0:x1].reshape(-1, 3), 0) * (1 - l) + np.median(a[y1:y1 + 3, x0:x1].reshape(-1, 3), 0) * l + rng.normal(0, 2, z.shape[:2] + (1,))
+        for x0, y0, x1, y1 in ((76, 522, 222, 618), (334, 634, 476, 728)):   # the white line of the fin
+            z = a[int(y0 * q):int(y1 * q), int(x0 * q):int(x1 * q)]; w = np.asarray(Image.fromarray(((z.min(2) > 188) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) > 0; z[w] = np.median(z[~w], 0)
+        g = (a[..., 1] - np.maximum(a[..., 0], a[..., 2]) > 60) | (a[..., 1] - a[..., 2] > 70) & (a[..., 0] > 120); a[g] = a[g].mean(1, keepdims=True) * np.array([.9, .95, .9]); return a * np.array([.60, .63, .66])
+    src = n("MainFuse")[0].data.materials[0]; img = next(x.image for x in src.node_tree.nodes if x.type == "TEX_IMAGE" and "baseColor" in (x.image.filepath + x.image.name)); w_, h_ = img.size; px = np.empty(w_ * h_ * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h_, w_, 4); peau = robe(src, "Finale chasseur peau", 2048, nue, metal=.35); verre = pbr("Vitrage finale chasseur", (.14, .11, .05), rough=.04)
+    # The canopy: its frame and its glass are told apart by the picture.
+    ca = n("Canopy")[0]; me = ca.data; uv = me.uv_layers.active.data; gl = set()
+    for f in me.polygons:
+        c = sum((uv[l].uv for l in f.loop_indices), Vector((0, 0))) / len(f.loop_indices); c = px[int(c.y % 1 * (h_ - 1)), int(c.x % 1 * (w_ - 1))]
+        if c[3] < .9 or c[0] - c[2] > .15: gl.add(f.index)
+    A = Asset("chasseur"); print("VERRIERE", len(gl), len(me.polygons))
+    for keep, m in ((True, verre), (False, peau)):
+        b = bmesh.new(); b.from_mesh(me); b.faces.ensure_lookup_table(); bmesh.ops.delete(b, geom=[f for f in b.faces if (f.index in gl) != keep], context="FACES"); q = bpy.data.meshes.new("v"); b.to_mesh(q); b.free()
+        if len(q.polygons): A.mesh(q, M @ ca.matrix_world, "near far", m)
+    into(A, [o for o in O if o is not ca], M, peau, 20000); into(A, n("MainFuse", "NoseFuse", "Spine", "Tail_", "LeftCanard", "RightCanard", "LeftTip", "RightTip", "Nozzle"), M, peau, 0, 1000, 0, True)
+    A.poly([tuple(M @ Vector(v)) for v in ((-7.0, -21, .7), (7.0, -21, .7), (7.0, -21, 6.4), (-7.0, -21, 6.4))], noir_, 1, "near far", False, None, True)   # the dark of the intakes
+    # What hangs under the wings: missiles outside, bombs near the body.
+    b, L_ = islands(n("Hardpoints")[0]); b.free(); H_ = sorted([((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2], len(f)) for f, lo, hi in L_ if len(f) > 20], key=lambda t: t[0]); print("POINTS", [[round(v, 1) for v in t] for t in H_]); em = []
+    for x, y, z, _ in [t for t in H_ if abs(t[0]) > 12]:
+        p = M @ Vector((x, y, z)); bo = abs(x) < 27; em.append(dict(objet="bombe" if bo else "missile_air", place=g3(p - Vector((0, 0, .235 if bo else .09)))))
+    lo, hi = ground(A); t0 = bounds(n("Nozzle"), M); zt = (t0[0].z + t0[1].z) / 2; PLACES["chasseur"].update(origine="milieu du fuselage", tuyeres=[g3((s * .45, t0[0].y, zt)) for s in (-1, 1)], rayon_tuyere=.38, emports=em, bouts=[g3((s * hi[0], (M @ Vector((0, 44, 0))).y, (M @ Vector((0, 0, 7.2))).z)) for s in (-1, 1)], pilote=g3(M @ Vector((0, -36, 16)))); oust(O)
     O = ready("62b79b0f"); lo, hi = bounds(O); k = 1.83
     def net(a): a = a.copy(); H_, W_ = a.shape[:2]; m = np.median(a.reshape(-1, 3), 0); dark = a.mean(2) < 92; z = np.zeros_like(dark); z[int(.80 * H_):int(.96 * H_), int(.10 * W_):int(.31 * W_)] = 1; z[int(.14 * H_):int(.56 * H_), int(.10 * W_):int(.42 * W_)] = 1; k_ = dark & z; k_ = np.asarray(Image.fromarray((k_ * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0; a[k_] = m; red = (a[..., 0] - a[..., 1] > 70); a[red] = a[red] * np.array([.42, .9, .9]); return a * np.array([.74, .76, .76])
     A = Asset("missile_air"); mt_ = robe(O[0].data.materials[0], "Finale missile", 1024, net); into(A, O, turn(-90 if True else 90) @ S(k) @ T(-(lo + hi) / 2), mt_, 2006, 260); ground(A); PLACES["missile_air"].update(origine="milieu", feu=g3((0, -1.83, 0))); oust(O)
     O = ready("707162a9"); lo, hi = bounds(O); k = .1136; c = (lo + hi) / 2; cor, ail, nez = P_("bombe corps", (.105, .115, .062), .62, .15), P_("bombe ailettes", (.075, .083, .050), .6, .2), P_("bombe nez", (.05, .052, .05), .4, .5); jau = P_("bombe bague", (.52, .40, .07), .6)
     cl = {"material": cor, "Color_E04": cor, "Color_E07": ail, "Color_E06": ail, "Color_E06_1": ail, "Color_M00": nez}
-    A = Asset("bombe"); into(A, O, turn(180) @ S(k) @ T(-c), lambda o: cl.get(o.data.materials[0].name, cor), 4200, 320); lathe([(.231, -.02), (.233, -.018), (.233, .018), (.231, .02)], jau, T((0, .62, 0)) @ RX(90) if False else T((0, .30, 0)) @ RX(-90), 24, "near", A); ground(A); PLACES["bombe"].update(origine="milieu"); oust(O)
+    A = Asset("bombe"); into(A, O, turn(180) @ S(k) @ T(-c), lambda o: cl.get(o.data.materials[0].name, cor), 4200, 400, 0, True); lathe([(.231, -.02), (.233, -.018), (.233, .018), (.231, .02)], jau, T((0, .30, 0)) @ RX(-90), 24, "near", A)
+    for a in (45, 135, 225, 315): u = Vector((math.cos(math.radians(a)), 0, math.sin(math.radians(a)))); A.poly([tuple(u * .10 + Vector((0, -1.55, 0))), tuple(u * .26 + Vector((0, -1.60, 0))), tuple(u * .26 + Vector((0, -1.15, 0))), tuple(u * .14 + Vector((0, -.85, 0)))], ail, 1, "far", False)
+    ground(A); PLACES["bombe"].update(origine="milieu"); oust(O)
 # ---------- f) Worn by the assault soldiers ----------
 if want("bouclier"):
     O = ready("142c4ec4"); lo, hi = bounds(O); K = Matrix.Diagonal((1.02, .95, .86, 1)); M = turn(180) @ K @ T((-(lo.x + hi.x) / 2, 0, -lo.z))
     def terne(a):
-        a = a.copy(); r, g, b = a[..., 0], a[..., 1], a[..., 2]; o = (r - b > 62) & (r > 95) & (g > 38) & (r - g > 26); l = a.mean(2); H_, W_ = a.shape[:2]
-        a[o] = np.stack([l * .62, l * .66, l * .46], -1)[o]; hot = (r > 150) & (g < 90); hot = np.asarray(Image.fromarray((hot * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) > 0
+        a = a.copy(); r, g, b = a[..., 0], a[..., 1], a[..., 2]; o = (r - b > 38) & (r > 62) & (r - g > 16); l = a.mean(2); H_, W_ = a.shape[:2]
+        a[o] = np.stack([l * .70, l * .72, l * .50], -1)[o]; hot = (r > 150) & (g < 90); hot = np.asarray(Image.fromarray((hot * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) > 0
         y, x = np.nonzero(hot); a[y, x] = a[np.clip(y - int(.075 * H_), 0, H_ - 1), x]; w = (l > 150) & (r - b < 30); a[w] *= .62; return a * np.array([.86, .90, .80])
     nm = lambda o: robe(o.data.materials[0], "Finale bouclier " + o.data.materials[0].name.split(".")[0], 1024 if "shield" in o.data.materials[0].name else 512, terne if "shield" in o.data.materials[0].name else None)
     A = Asset("bouclier"); into(A, O, M, nm, 2640, 420); lo, hi = ground(A); PLACES["bouclier"].update(poignee=g3((0, lo[1] + .02, .80)), fenetre=g3((0, 0, 1.17)), devant="-z"); oust(O)
 if want("sac_geant"):
     O = ready("2b4e4303"); num = lambda o: int(o.name.split("_")[1].split(".")[0]); keep = [o for o in O if num(o) not in (73, 82, 85, 64, 79, 70, 76, 22)]; k = .335
-    def drap(a): a = a.copy(); H_, W_ = a.shape[:2]; z = a[int(.085 * H_):int(.205 * H_), int(.555 * W_):int(.655 * W_)]; z[...] = np.array([46, 48, 38]) + rng.normal(0, 4, z.shape[:2] + (1,)); return a * 1.35
-    nm = lambda o: robe(o.data.materials[0], "Finale sac " + ("sangles" if "Strips" in o.data.materials[0].name else "tissu"), 1024, drap if "Strips" in o.data.materials[0].name else lambda a: a * 1.3)
+    def drap(a): a = a.copy(); H_, W_ = a.shape[:2]; z = a[int(.085 * H_):int(.205 * H_), int(.555 * W_):int(.655 * W_)]; z[...] = np.array([46, 48, 38]) + rng.normal(0, 4, z.shape[:2] + (1,)); return a * 1.02
+    nm = lambda o: robe(o.data.materials[0], "Finale sac " + ("sangles" if "Strips" in o.data.materials[0].name else "tissu"), 1024, drap if "Strips" in o.data.materials[0].name else lambda a: a * .80)
     M = S(k) @ T((0, -.40, 0)); A = Asset("sac_geant"); into(A, keep, M, nm, 7600, 520, .12); lo, hi = bounds(keep, M); print("SAC", lo, hi)
     # A sleeping mat across the top, a rolled tent under it, a radio on the side with its aerial and its handset.
-    mat_ = pbr("Finale natte", tex("dirty_carpet"), tex("dirty_carpet", "n"), .95, (.62, .72, .46)); sangle = P_("sangle", (.035, .036, .028), .9)
+    mat_ = pbr("Finale natte", tex("dirty_carpet"), tex("dirty_carpet", "n"), .95, (.42, .48, .32)); sangle = P_("sangle", (.035, .036, .028), .9)
     def roll(x0, x1, y, z, r, m): 
         sp = [(0, 0)] + [(r * .30, .004), (r * .32, .0), (r * .62, .006), (r * .64, 0), (r * .92, .008), (r, .02)] + [(r * (1 + .02 * math.sin(i * 2.1)), .02 + (x1 - x0 - .04) * i / 6) for i in range(1, 7)] + [(r * .92, x1 - x0 - .008), (r * .64, x1 - x0), (r * .62, x1 - x0 - .006), (r * .32, x1 - x0), (0, x1 - x0)]
         lathe(sp, m, T((x0, y, z)) @ RY(90), 18, "near", A, 4); lathe([(0, 0), (r, .01), (r, x1 - x0 - .01), (0, x1 - x0)], m, T((x0, y, z)) @ RY(90), 9, "far", A, 4)
         for f in (.22, .78): lathe([(r * 1.0, 0), (r * 1.05, .002), (r * 1.05, .026), (r * 1.0, .028)], sangle, T((x0 + (x1 - x0) * f, y, z)) @ RY(90), 18, "near", A)
-    roll(-.33, .33, -.135, hi.z + .055, .085, mat_); roll(-.27, .27, -.150, lo.z - .055, .072, toile_)
+    roll(-.33, .33, -.135, hi.z + .055, .085, mat_); roll(-.27, .27, -.150, lo.z - .055, .072, pbr("Finale toile roulee", tissu_, None, .95, (.085, .095, .055)))
     R_ = ready("bdc91e03"); l2, h2 = bounds(R_); rk = .27; into(A, R_, T((.225, -.13, -.13)) @ turn(90) @ S(rk) @ T((-(l2.x + h2.x) / 2, -(l2.y + h2.y) / 2, -l2.z)) if False else T((.215, -.13, -.16)) @ turn(90) @ S(.95) @ T((-(l2.x + h2.x) / 2, -(l2.y + h2.y) / 2, -l2.z)), lambda o: robe(o.data.materials[0], "Finale radio", 1024, paint((58, 62, 44), .35)), 2200, 160, .1)
-    ground(A); PLACES["sac_geant"].update(origine="milieu du dos du sac, contre le dos du soldat ; le sac part vers +z", antenne=g3((.215, -.13, .6)), pose=dict(os=3, y=1.24, z=.13)); oust(O + R_)
+    ground(A); PLACES["sac_geant"].update(origine="milieu du dos du sac, contre le dos du soldat ; le sac part vers +z", antenne=g3((.215, -.13, .6)), pose=dict(os=3, y=1.16)); oust(O + R_)
 # ---------- g) The base ----------
 if want("tente_poste"):
     O = ready("bd3d3d8a"); k = 6.6; M = Matrix.Diagonal((k, k, k * 1.06, 1)) @ T((0, 0, .25)); n = lambda s: [o for o in O if s in o.data.materials[0].name]
-    pal = {"Tentroof": ("Finale tente toit", 1024, lambda a: a * np.array([1.05, 1.16, .80])), "Base": ("Finale tente murs", 1024, lambda a: (a * .45 + np.median(a) * .55) * np.array([1.55, 1.70, 1.15])), "Pillar": ("Finale tente poteaux", 512, lambda a: a * .4 + a.mean(2, keepdims=True) * np.array([1.0, .84, .62])), "Woodsupport": ("Finale tente bois", 512, lambda a: a * .4 + a.mean(2, keepdims=True) * np.array([1.0, .84, .62])), "Ropes": ("Finale tente cordes", 256, None)}
+    pal = {"Tentroof": ("Finale tente toit", 1024, lambda a: a * np.array([1.05, 1.10, .80]), False, 0.), "Base": ("Finale tente murs", 1024, lambda a: (a * .45 + np.median(a) * .55) * np.array([1.12, 1.15, .80]), False, 0.), "Pillar": ("Finale tente poteaux", 512, lambda a: a * .4 + a.mean(2, keepdims=True) * np.array([1.0, .84, .62])), "Woodsupport": ("Finale tente bois", 512, lambda a: a * .4 + a.mean(2, keepdims=True) * np.array([1.0, .84, .62])), "Ropes": ("Finale tente cordes", 256, None)}
     nm = lambda o: robe(o.data.materials[0], *pal[o.data.materials[0].name.split(".")[0]]); A = Asset("tente_poste"); into(A, n("Tentroof") + n("Base") + n("Woodsupport") + n("Pillar"), M, nm, 1900, 420); into(A, n("Ropes"), M, nm, 1600, 0); lo, hi = ground(A)
     w0, w1 = bounds(n("Base"), M); print("MURS", w0, w1); t = .06; b_, I2 = islands(n("Pillar")[0]); b_.free(); POT = [[round(float(v), 2) for v in M @ ((Vector(lo) + Vector(hi)) / 2)] for f, lo, hi in I2]; print("POTEAUX", POT, [tuple(M @ Vector(lo)) for f, lo, hi in I2])
     A.hull((w0.x, w0.y - t, 0), (w1.x, w0.y + t, w1.z)); A.hull((w0.x - t, w0.y, 0), (w0.x + t, w1.y, w1.z)); A.hull((w1.x - t, w0.y, 0), (w1.x + t, w1.y, w1.z)); r0, r1 = bounds(n("Tentroof"), M); A.hull((r0.x, r0.y, r1.z - .7), (r1.x, r1.y, r1.z - .5))
@@ -312,17 +312,21 @@ if want("projecteur") or want("radar"):
     def vertarmee(a): a = a.copy(); a[:, :, :]; y = (a[..., 0] - a[..., 2] > 60) & (a[..., 1] > 60) & (a[..., 0] - a[..., 1] < 95); l = a.mean(2, keepdims=True); a[y] = (l * np.array([.78, .84, .52]))[y]; H_, W_ = a.shape[:2]; z = a[int(.40 * H_):int(.55 * H_), int(.64 * W_):int(.985 * W_)]; z[...] = np.median(z.reshape(-1, 3), 0) + (bruit(*z.shape[:2], 9)[..., None] - .5) * 14; z = a[int(.10 * H_):int(.175 * H_), int(.63 * W_):int(.72 * W_)]; z[...] = np.median(z.reshape(-1, 3), 0); return a
     mt = robe(O[0].data.materials[0], "Finale remorque", 1024, vertarmee); b, L = islands(O[0]); b.free()
     head = lambda lo, hi: lo[2] > .5 and hi[2] > .7; mast = lambda lo, hi: lo[2] > -.17 and lo[1] > .05 and hi[2] > .0 or (lo[1] > .15 and hi[2] > -.18 and lo[2] > -.67)
-    A = Asset("projecteur"); into(A, O, M, mt, 9000, 640); lo, hi = ground(A)
+    sombre = pbr("Finale olive sombre", (.050, .056, .032), rough=.7)
+    def attelage(A):                                      # the trailer seen from far
+        A.box((-.63, -1.83, .72), (.63, .37, 1.84), sombre, 1.5, layers="far", col=False); A.box((-.08, .37, .72), (.08, 1.95, .80), noir_, 1.5, layers="far", col=False); A.box((-1.2, .24, .60), (1.2, .36, .72), noir_, 1.5, layers="far", col=False)
+        for s in (-1, 1): lathe([(0, 0), (.36, .01), (.36, .24), (0, .25)], noir_, T((s * .87 - .125, -.74, .37)) @ RY(90), 10, "far", A); A.box((s * 1.28 - .04, .26, 0), (s * 1.28 + .04, .34, .75), noir_, 1.5, layers="far", col=False)
+    A = Asset("projecteur"); into(A, O, M, mt, 9000); attelage(A); A.bar((0, .55, .75), (0, .55, 4.2), .07, noir_, "far"); A.bar((-.40, .55, 4.05), (.40, .80, 4.05), .05, noir_, "far"); lo, hi = ground(A)
     # The glass of the four lamps shines.
     # Each head is a box: its glass is its largest face among those that look forward.
     lx = lampe("projecteur", (1., .93, .78)); PLL = []
     for f, lo_, hi_ in L:
         if len(f) != 92 or lo_[2] < .5: continue
-        q = [(a + b) / 2 for a, b in zip(lo_, hi_)]; le = part(O[0], lambda lo, hi: max(abs((lo[i] + hi[i]) / 2 - q[i]) for i in range(3)) < .003 and hi[0] - lo[0] > .15); me = le.data; big = max((p for p in me.polygons if p.normal.y > .1), key=lambda p: sum(r.area for r in me.polygons if r.normal.dot(p.normal) > .985 and abs((r.center - p.center).dot(p.normal)) < .006)); nn = big.normal.copy(); cc = big.center.copy(); b2 = bmesh.new(); b2.from_mesh(me); bmesh.ops.delete(b2, geom=[x for x in b2.faces if x.normal.dot(nn) < .93 or x.calc_area() < .002], context="FACES"); c = sum((x.calc_center_median() * x.calc_area() for x in b2.faces), Vector()) / sum(x.calc_area() for x in b2.faces); print("VERRE", len(b2.faces), sum(x.calc_area() for x in b2.faces), nn); b2.to_mesh(me); b2.free(); A.mesh(me, T(nn * .006) @ M, "near far", lx); PLL.append(g3(M @ c + nn * .03) + g3(nn))
+        q = [(a + b) / 2 for a, b in zip(lo_, hi_)]; le = part(O[0], lambda lo, hi: max(abs((lo[i] + hi[i]) / 2 - q[i]) for i in range(3)) < .003 and hi[0] - lo[0] > .15); me = le.data; big = max((p for p in me.polygons if p.normal.y > .1), key=lambda p: sum(r.area for r in me.polygons if r.normal.dot(p.normal) > .985 and abs((r.center - p.center).dot(p.normal)) < .006)); nn = big.normal.copy(); cc = big.center.copy(); b2 = bmesh.new(); b2.from_mesh(me); bmesh.ops.delete(b2, geom=[x for x in b2.faces if x.normal.dot(nn) < .93 or x.calc_area() < .002], context="FACES"); c = sum((x.calc_center_median() * x.calc_area() for x in b2.faces), Vector()) / sum(x.calc_area() for x in b2.faces); print("VERRE", len(b2.faces), sum(x.calc_area() for x in b2.faces), nn); b2.to_mesh(me); b2.free(); A.mesh(me, T(nn * .006) @ M, "near far", lx); A.mesh(me, T(nn * -.12) @ M, "far", sombre); PLL.append(g3(M @ c + nn * .03) + g3(nn))
     print("LAMPES", PLL)
     A.hull((-.68, -1.85, 0), (.68, .40, 1.85)); A.hull((-.12, .38, 0), (.12, .75, 4.2)); PLACES["projecteur"].update(lampes=PLL, eclaire="-z et vers le bas")
     if want("radar"):
-        A = Asset("radar"); body = part(O[0], lambda lo, hi: not mast(lo, hi) and not head(lo, hi)); into(A, [body], M, mt, 5200, 420); top = (M @ Vector((0, 0, -.16))).z
+        A = Asset("radar"); body = part(O[0], lambda lo, hi: not mast(lo, hi) and not head(lo, hi)); into(A, [body], M, mt, 5200); attelage(A); top = (M @ Vector((0, 0, -.16))).z
         D = ready("ed6850e6"); base = lambda lo, hi: hi[2] < -.9 or lo[2] < -.9; kd = 1.35
         def gd(a): l = a.mean(2, keepdims=True); return a * .5 + l * np.array([.36, .39, .30])
         md = robe(D[0].data.materials[0], "Finale radar", 1024, gd); y0 = M @ Vector((0, -.32, 0)); c0 = Vector((0, .17, 0)); DM = T((0, y0.y, top + kd * 1.0 - .02)) @ turn(180) @ S(kd) @ T(-c0)
@@ -438,6 +442,29 @@ if want("balise_piste"):
     A = Asset("balise_piste"); jn = P_("balise jaune", (.50, .30, .03), .6); lathe([(0, 0), (.16, 0), (.165, .012), (.155, .03), (.07, .055), (.055, .06), (.055, .10), (.085, .105), (.088, .12), (.085, .135), (.07, .14)], jn, Matrix(), 20, "near far", A); lathe([(.068, .135), (.070, .20), (.052, .245), (.02, .265), (0, .268)], lampe("balise", (.35, 1., .45)), Matrix(), 16, "near far", A)
     for a in range(4): t_ = a * math.tau / 4 + .4; tube(A, [(.082 * math.cos(t_), .082 * math.sin(t_), .13), (.080 * math.cos(t_), .080 * math.sin(t_), .22), (.03 * math.cos(t_), .03 * math.sin(t_), .29)], .005, acier_, 5, "near")
     lathe([(0, 0), (.032, 0), (.032, .006), (0, .008)], acier_, T((0, 0, .286)), 10, "near", A); tube(A, [(.15, 0, .02), (.32, .06, .012), (.52, .02, .010)], .009, noir_, 5, "near"); ground(A); PLACES["balise_piste"].update(lampe=[0, .21, 0])
+if want("sacs_mur"):
+    # A wall of sandbags, laid like bricks, each one sagging in its own way.
+    A = Asset("sacs_mur"); jute = [pbr(f"Finale jute {i}", tissu_, None, .98, c) for i, c in enumerate(((.27, .23, .15), (.23, .205, .135), (.19, .185, .115)))]; r_ = random.Random(8); H_ = .138
+    def sac(M, m, nu, nv, layer):
+        b = bmesh.new(); f_ = lambda c, e: math.copysign(abs(c) ** e, c); q0, q1 = r_.random() * 6, r_.random() * 6
+        def P(i, j):
+            u, v = i / nu * math.tau, -math.pi / 2 + j / nv * math.pi; x = f_(math.cos(v), .32) * f_(math.cos(u), .40); y = f_(math.cos(v), .32) * f_(math.sin(u), .46); z = f_(math.sin(v), .55); w = 1 + .05 * math.sin(3 * u + q0) + .03 * math.sin(5 * u + q1); return Vector((x * .298 * w * (1 + .07 * abs(y) ** 3), y * .172 * w, z * (.086 - .030 * abs(x) ** 5) + .007 * math.sin(4 * x + q0) + .005 * math.sin(7 * y + 3 * x + q1)))
+        V = [[b.verts.new(P(i, j)) for i in range(nu)] if 0 < j < nv else [b.verts.new(P(0, j))] for j in range(nv + 1)]; k = b.loops.layers.uv.new()
+        for p, q in zip(V, V[1:]):
+            for i in range(nu):
+                f = [p[i % len(p)], p[(i + 1) % len(p)], q[(i + 1) % len(q)], q[i % len(q)]]; f = [x for t, x in enumerate(f) if x not in f[:t]]
+                if len(f) > 2:
+                    f = b.faces.new(f); f.smooth = True
+                    for l in f.loops: l[k].uv = (l.vert.co.x * 3.2 + q0, (l.vert.co.y + l.vert.co.z) * 3.2)
+        b.normal_update(); me = bpy.data.meshes.new("sac"); b.to_mesh(me); b.free(); me.materials.append(m); A.mesh(me, M, layer)
+    for h in range(6):
+        for rang in ((-.165, .165) if h < 4 else (0,)):
+            n_ = 5 if h % 2 == 0 else 6                     # every other row ends with a half bag
+            for i in range(n_):
+                if h == 5 and i in (0, n_ - 1): continue
+                half = n_ == 6 and i in (0, 5)
+                M = T(((i - (n_ - 1) / 2) * .575 * (1 if not half else .945) + r_.uniform(-.015, .015) * (not half), rang + r_.uniform(-.015, .015), .075 + h * H_ * .93)) @ turn(r_.uniform(-6, 6)) @ RX(r_.uniform(-5, 5)) @ RY(r_.uniform(-3, 3)) @ Matrix.Diagonal((.52 if half else 1, 1, 1, 1)); m = r_.choice(jute); sac(M, m, 14, 7, "near"); sac(M, m, 6, 3, "far") if rang >= 0 or h == 3 else None
+    A.hull((-1.42, -.33, 0), (1.42, .33, .60)); A.hull((-1.1, -.18, .60), (1.1, .18, .88)); ground(A)
 for A in ASSETS.values():
     if A.name not in PLACES or "taille" not in PLACES[A.name]: ground(A)
 json.dump(PLACES, open(f"{OUT}/places" + ("_" + "_".join(ONLY) if ONLY else "") + ".json", "w"), ensure_ascii=False, indent=1)

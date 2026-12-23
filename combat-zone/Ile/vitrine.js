@@ -3,7 +3,7 @@ import * as T from 'three';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {Pass,FullScreenQuad} from 'three/examples/jsm/postprocessing/Pass.js';
-import {arsenal,spare} from './fusils.js';
+import {arsenal,spare,pieces} from './fusils.js';
 import {heros,portrait} from './heros.js';
 import {people} from './perso.js';
 import {dress} from './camos.js';
@@ -31,8 +31,8 @@ const VIEWS={accueil:[.12,1.14,4.75,.0,1.13,0,31],multi:[-.35,1.10,5.15,.05,1.16
 const AMIS=[[-1.12,-.95,.20],[1.18,-1.05,-.22],[-2.15,-1.95,.30]];
 export async function showcase({gl,W,scene:island,phone,look,opt}){
 const S=new T.Scene,cam=new T.PerspectiveCamera(32,1,.12,5000);
-const bas=()=>phone||window.CZ_PRUDENT>0||!!opt&&(opt.ombres===0||opt.rendu===0||opt.rendu===false);
-const PI=await piste({gl,S,phone,W});S.environment=PI.env;S.environmentIntensity=1;S.background=new T.Color(0,0,0);PI.sun.shadow.autoUpdate=false;PI.sun.shadow.needsUpdate=true;PI.sun.shadow.autoUpdate=false;PI.sun.shadow.needsUpdate=true;
+let lourd=0,peine=.016,vus_=0;const bas=()=>phone||lourd>0||window.CZ_PRUDENT>0||!!opt&&(opt.ombres===0||opt.rendu===0||opt.rendu===false);
+const PI=await piste({gl,S,phone,W});S.environment=PI.env;S.environmentIntensity=1;S.background=new T.Color(0,0,0);PI.sun.shadow.autoUpdate=false;PI.sun.shadow.needsUpdate=true;
 // Three lamps for the soldier only: they move behind the weapon when it is alone.
 const spot=(c)=>{const l=new T.SpotLight(c,1,24,.7,1,1.7);S.add(l,l.target);return l},LAMP=[spot(0xffffff),spot(0xffffff),spot(0xffffff)];
 const lamps=(L,b=v3())=>L.forEach(([r,g,bl,p,x,y,z,a,c,d],i)=>{const l=LAMP[i];l.color.setRGB(r,g,bl);l.intensity=p;l.position.set(x,y,z).add(b);l.target.position.set(a,c,d).add(b);l.updateMatrixWorld();l.target.updateMatrixWorld()});
@@ -44,6 +44,8 @@ const solid=o=>o.traverse(m=>{if(m.isMesh){m.layers.enable(1);m.castShadow=!phon
 const inner=new T.Group;S.add(inner);inner.userData.fresh=solid;const own=spare(),far=arsenal({single:n=>W.single(n),group:inner,arms:own});solid(inner);man.play('attente',{fondu:0});
 // People at work around the plane: one at the ramp, two who talk, one who walks to and fro.
 const AUTRES=[[-6.2,-24.2,2.5,'repos','soldat2'],[4.6,-17.9,-1.9,'repos','raid'],[5.7,-18.5,1.2,'repos','soldat2'],[-13,-19,0,'marche','raid']].map(([x,z,yaw,clip,kind],i)=>{const a=PP.make(kind,{x,z,y:0,sol:0,yaw,clip:'',tint:[.8,.82,.8]});PP.play(a,clip,1,true);a.t=i*.27;return a});
+// Their rifles: the same one for all, one drawing for each of its pieces.
+const FUSILS=(()=>{const a=spare().find(a=>a.n==='CR-4'),L=[];for(const[n,x=0,y=0,z=0]of pieces(a))for(const m of W.single(n,'far').children){const g=m.geometry.translate(x,y-.055-a.grip[1],z+.083+a.grip[0]),o=new T.InstancedMesh(g,m.material,AUTRES.length);o.frustumCulled=false;o.castShadow=!phone;o.name='fusils';S.add(o);L.push(o)}return L})(),fm=new T.Matrix4;
 /** Friends beside the player. */
 let amis=[],quiQui='';
 async function equipe(L=[]){L=(L??[]).slice(0,3);const k=JSON.stringify(L);if(k===quiQui)return;quiQui=k;const old=amis;const neufs=await Promise.all(L.map(async(q,i)=>{const h=await HE.make(TENUES[q.tenue]?q.tenue:'ombre'),[x,z,y]=AMIS[i],g=new T.Group;h.o.position.set(x,0,z);h.o.rotation.y=Math.PI+y;h.nom=q.nom??'';h.main=g;const all=spare(),a=all.find(a=>a.n===q.arme)??all[0],A=arsenal({single:n=>W.single(n),group:g,arms:[a]});A.fitOut(a,q.set??{});if(q.camo)dress(a.o,q.camo);a.o.visible=true;solid(h.o);solid(g);h.arme(a);h.o.traverse(m=>m.layers.disable(1));h.play('attente',{fondu:0,vitesse:.94+.05*i});h.step(1.7*(i+1));return h}));
@@ -63,14 +65,14 @@ function bounds(o){box.makeEmpty();o.traverseVisible(m=>{if(!m.isMesh)return;m.g
 /** Places of the attachments on the screen, in parts of its width and height. */
 function pins(){if(!shown)return{};const a=shown,P={museau:[a.muzzle[0],a.muzzle[1]],canon:a.tube?[a.muzzle[0]-a.tube*.5,a.muzzle[1]]:null,optique:[a.rail[0],a.rail[1]+.03],laser:[a.side[0],a.side[1]],dessous:a.under?[a.under[0],a.under[1]]:null,chargeur:[a.well[0],a.well[1]-(a.dr?-.12:a.drum?-.02:.05)],balles:[a.port[0],a.port[1]],crosse:a.small?[a.grip[0]-.02,a.port[1]+.04]:[a.grip[0]-.16,a.port[1]-.02],detente:[a.grip[0],a.grip[1]]},o={};a.o.updateWorldMatrix(true,false);for(const k in P)if(P[k]){const q=v3(0,P[k][1],-P[k][0]).applyMatrix4(a.o.matrixWorld).project(cam);o[k]=[q.x*.5+.5,.5-q.y*.5]}return o}
 const LEVELS={coins:.85,lueur:.13,seuil:1.7,rayons:.07,soleil:VU};
-function fit(){const w=innerWidth,h=innerHeight,p=gl.getPixelRatio(),b=bas(),s=w+'x'+h+'x'+p+b;if(s===size)return;size=s;cam.aspect=w/h;cam.updateProjectionMatrix();composer?.dispose();finish?.dispose();tirage?.dispose();composer=finish=tirage=null;if(!phone){const t=new T.WebGLRenderTarget(w*p,h*p,{type:T.HalfFloatType,samples:b?2:4});t.depthTexture=new T.DepthTexture(w*p,h*p,T.UnsignedIntType);composer=new EffectComposer(gl,t);/* the twin shares its depth, and clears it */composer.renderTarget1.depthTexture=null;composer.setPixelRatio(p);composer.setSize(w,h);composer.addPass(new RenderPass(S,cam));if(!b){finish=new Finish(cam,{levels:()=>LEVELS});composer.addPass(finish)}tirage=new Tirage(cam,b?0:10);tirage.setSize(w*p,h*p);composer.addPass(tirage)}}
+function fit(){const w=innerWidth,h=innerHeight,p=gl.getPixelRatio()*(lourd>1?.66:1),b=bas(),s=w+'x'+h+'x'+p+b;if(s===size)return;size=s;cam.aspect=w/h;cam.updateProjectionMatrix();composer?.dispose();finish?.dispose();tirage?.dispose();composer=finish=tirage=null;if(!phone){const t=new T.WebGLRenderTarget(w*p,h*p,{type:T.HalfFloatType,samples:b?2:4});t.depthTexture=new T.DepthTexture(w*p,h*p,T.UnsignedIntType);composer=new EffectComposer(gl,t);/* the twin shares its depth, and clears it */composer.renderTarget1.depthTexture=null;composer.setPixelRatio(p);composer.setSize(w,h);composer.addPass(new RenderPass(S,cam));if(!b){finish=new Finish(cam,{levels:()=>LEVELS});composer.addPass(finish)}tirage=new Tirage(cam,b?0:10);tirage.setSize(w*p,h*p);composer.addPass(tirage)}}
 const a3=v3(),b3=v3(),vit={p:v3(),t:v3(),f:0,s:0,z:0};
 /** Goes to a value like a heavy camera on its rails: starts softly, stops softly. */
 const ressort=(o,k,v,to,w,dt)=>{const x=o[k]-to,e=Math.exp(-w*dt),c=v[k]+w*x;o[k]=to+(x+c*dt)*e;v[k]=(v[k]-w*c*dt)*e};
 let guns=false,eclaire=null,tour=false;
-function lights(g){if(eclaire===g)return;eclaire=g;lamps(g?ETAL:PLATEAU,g?v3(0,0,30):v3());PI.R.visible=!g;booth.visible=table.visible=g;man.o.visible=inner.visible=!g;PI.sun.intensity=g?0:PI.force??(PI.force=PI.sun.intensity);S.environmentIntensity=g?1.5:1;for(const m of[PI.rouge,PI.jaune])m.intensity=g?0:m.userData.k??=m.intensity}
+function lights(g){if(eclaire===g)return;eclaire=g;lamps(g?ETAL:PLATEAU,g?v3(0,0,30):v3());PI.R.visible=!g;booth.visible=table.visible=g;man.o.visible=inner.visible=!g;for(const o of FUSILS)o.visible=!g;PI.sun.intensity=g?0:PI.force??(PI.force=PI.sun.intensity);S.environmentIntensity=g?1.5:1;for(const m of[PI.rouge,PI.jaune])m.intensity=g?0:m.userData.k??=m.intensity}
 const gens=[];
-function draw(dt,now){arret=false;fit();dt=Math.min(dt,.1);const V=VIEWS[view]??VIEWS.accueil;guns=V[5]===30;const n=amis.length&&/^(multi|br|accueil)$/.test(view)?amis.length:0;if(guns)fondArme();lights(guns);
+function draw(dt,now){arret=false;/* a machine that struggles gets a lighter scene: first no reflections and no blur, then fewer points */if(dt<.4){peine+=(dt-peine)*.06;if(++vus_>50&&peine>.040&&lourd<2){lourd++;vus_=0;peine=.02;PI.sec()}}fit();dt=Math.min(dt,.1);const V=VIEWS[view]??VIEWS.accueil;guns=V[5]===30;const n=amis.length&&/^(multi|br|accueil)$/.test(view)?amis.length:0;if(guns)fondArme();lights(guns);
  a3.set(V[0],V[1],V[2]);b3.set(V[3],V[4],V[5]);let fo=V[6];if(n){a3.z+=.15+.13*n;a3.x*=.6;fo+=1}
  if(cur.g!==guns||cur.neuf===undefined){cur.neuf=1;cur.p.copy(a3);cur.t.copy(b3);cur.f=fo;cur.s=side[0]??0;cur.z=side[1]??1;vit.p.set(0,0,0);vit.t.set(0,0,0);vit.f=vit.s=vit.z=0;if(!guns)cur.p.z+=.35}
  else{const w=guns?6:2.7;for(const c of['x','y','z']){ressort(cur.p,c,vit.p,a3[c],w,dt);ressort(cur.t,c,vit.t,b3[c],w*1.12,dt)}ressort(cur,'f',vit,fo,w,dt);ressort(cur,'s',vit,side[0]??0,w*1.2,dt);ressort(cur,'z',vit,side[1]??1,w*1.2,dt)}cur.g=guns;
@@ -79,7 +81,8 @@ function draw(dt,now){arret=false;fit();dt=Math.min(dt,.1);const V=VIEWS[view]??
  if(guns){turn.rotation.set(tilt,Math.PI/2+Math.sin(now/3400)*.10+spin,0,'YXZ');turn.scale.setScalar(turn.userData.k??1);turn.position.y=Math.sin(now/1700)*.006}
  else{idle-=dt;if(idle<=0){man.play('verif',{fondu:.4});idle=1e9}else if(idle>1e8&&man.fini){man.play('attente',{fondu:.5});idle=16+Math.random()*12}
   man.o.rotation.y=Math.PI+.24+spin;man.step(dt);PI.vit(now/1000,dt);gens.length=0;for(const a of amis){a.o.visible=a.main.visible=!!n;if(n)a.step(dt)}
-  for(const a of AUTRES){if(a.clip==='marche'){const u=(now/1000*1.35)%44,r=u>22;a.x=-13.5+(r?44-u:u)*.62;a.z=-19.5-(r?44-u:u)*.10;a.yaw=r?Math.PI/2+.16:-Math.PI/2+.16}PP.step(a,dt);gens.push(a)}
+  for(const a of AUTRES){if(a.clip==='marche'){/* to and fro at the pace of his steps, turning on himself at each end */const L=14.2,u=(now/1000*1.42)%(2*L),r=u>L,d=r?2*L-u:u,e=v=>v*v*(3-2*v),q=u<.5?.5+u:u>2*L-.5?u-2*L+.5:null,w=u>L-.5&&u<L+.5?u-L+.5:null;a.x=-14.6+d*.987;a.z=-19.4-d*.16;a.yaw=q!==null?Math.PI/2+.16+Math.PI*e(q):w!==null?-Math.PI/2+.16+Math.PI*e(w):r?Math.PI/2+.16:-Math.PI/2+.16}PP.step(a,dt);gens.push(a)}
+  AUTRES.forEach((a,i)=>{PP.hold(a,fm);for(const o of FUSILS)o.setMatrixAt(i,fm)});for(const o of FUSILS)o.instanceMatrix.needsUpdate=true;
   PI.pieds([man,...n?amis:[]].flatMap(h=>[[h.bones.LeftFoot,h.bones.LeftToeBase],[h.bones.RightFoot,h.bones.RightToeBase]]));
   if(!bas()&&(tour=!tour)){PI.miroir(cam,c=>PP.draw(gens,cam,1))}}
  PP.draw(guns?[]:gens,cam,phone?2:1);PI.echelle(innerHeight*gl.getPixelRatio()*(phone?.6:1),cam);PI.sun.shadow.needsUpdate=!guns;if(amis.length)nommer();const x=gl.toneMappingExposure;
@@ -108,4 +111,4 @@ const plaques=[];function nommer(){const L=noms();while(plaques.length<L.length)
 const noms=()=>amis.filter(a=>a.o.visible).map(a=>{a3.set(a.o.position.x,2.0,a.o.position.z).project(cam);return{nom:a.nom,x:a3.x*.5+.5,y:.5-a3.y*.5}});
 return{more,set side(v){side=v},draw,wear,weapon,pins,pic,bust,equipe,noms,has:n=>!!W.A[n],scene:S,cam,man,PP,piste:PI,set view(v){view=v},get view(){return view},drag(x,y){drag=1;spin+=x*.006;tilt=Math.max(-.9,Math.min(.9,tilt+y*.004))},drop(){drag=0},rest(){arret=true;composer?.dispose();finish?.dispose();tirage?.dispose();composer=finish=tirage=null;size='';fondu?.dispose();fondu=null;for(const e of plaques)e.style.display='none';
 // The body only: the weapon is the one of the match, its squeezed pictures cannot be sent twice.
-for(const h of[man,...amis])h.o.traverse(m=>{if(!m.isSkinnedMesh)return;m.geometry.dispose();for(const k of[].concat(m.material))for(const p in k)k[p]?.isTexture&&!k[p].isCompressedTexture&&k[p].image&&k[p].dispose()});PI.libre();PI.sun.shadow.needsUpdate=true}}}
+for(const h of[man,...amis])h.o.traverse(m=>{if(!m.isSkinnedMesh)return;m.geometry.dispose();for(const k of[].concat(m.material))for(const p in k)k[p]?.isTexture&&!k[p].isCompressedTexture&&k[p].image&&k[p].dispose()});PI.libre()}}}
