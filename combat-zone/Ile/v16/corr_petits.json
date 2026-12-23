@@ -43,5 +43,25 @@
   "leger.py",
   "            if k in m: (keep if n in (\"armes.json\", \"armes2.json\") else drop).add(m[k])",
   "            if k in m: (keep if n in (\"armes.json\", \"armes2.json\") or re.match(\"Arme|Gants\", nom) else drop).add(m[k])"
+ ],
+ [
+  "fabriquer.py",
+  "data = \"</script>\\n\" + \"\\n\".join(f'<script type=\"b\" data-f=\"{n}\">{base64.b64encode(open(p, \"rb\").read()).decode()}</script>' for n, p in sorted(files.items(), key=lambda t: not t[0].startswith('film'))) + \"\\n<script>for(const e of document.querySelectorAll('script[data-f]'))FICHIERS[e.dataset.f]=e;\"",
+  "# The shapes are packed (half their weight); the page opens them itself, a few at a time, before the game starts.\nimport zlib\ndef tag(n, p):\n    d = open(p, \"rb\").read(); z = n.endswith(\".bin\") and len(d) > 30000\n    return f'<script type=\"b\"{\" data-z\" if z else \"\"} data-f=\"{n}\">{base64.b64encode(zlib.compress(d, 9) if z else d).decode()}</script>'\nPLI = \"\"\"window.CZ_PLI=(async()=>{const L=[...document.querySelectorAll('script[data-z]')],un=async()=>{for(let e;e=L.shift();){const s=atob(e.textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);e.textContent='';FICHIERS[e.dataset.f]=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}};await Promise.all([un(),un(),un(),un()])})();window.CZ_RATE=e=>{const t=document.getElementById('texte');if(t)t.textContent=typeof DecompressionStream==='undefined'?'Ton navigateur est trop vieux. Ouvre le jeu avec Chrome, Edge ou Firefox à jour.':'Le fichier du jeu est abîmé : télécharge-le de nouveau.';console.error(e)};\"\"\"\ndata = \"</script>\\n\" + \"\\n\".join(tag(n, p) for n, p in sorted(files.items(), key=lambda t: not t[0].startswith('film'))) + \"\\n<script>for(const e of document.querySelectorAll('script[data-f]'))FICHIERS[e.dataset.f]=e;\" + PLI"
+ ],
+ [
+  "fabriquer.py",
+  ".replace(\"/*JEU*/\", open(JS).read().replace(\"</script\", \"<\\\\/script\")))",
+  ".replace(\"/*JEU*/\", \"window.CZ_JEU=()=>{\" + open(JS).read().replace(\"</script\", \"<\\\\/script\") + \"\\n};CZ_PLI.then(CZ_JEU).catch(CZ_RATE)\"))"
+ ],
+ [
+  "leger.py",
+  "js = h[h.index(\"FICHIERS[e.dataset.f]=e;\" + mid) + len(\"FICHIERS[e.dataset.f]=e;\" + mid):len(h) - len(tail)].replace(\"<\\\\/script\", \"</script\")",
+  "js = h[h.index(\"window.CZ_JEU=()=>{\") + len(\"window.CZ_JEU=()=>{\"):h.rindex(\"\\n};CZ_PLI.then(\")].replace(\"<\\\\/script\", \"</script\")"
+ ],
+ [
+  "leger.py",
+  "F = {n: base64.b64decode(t) for n, t in re.findall(r'<script type=\"b\" data-f=\"([^\"]*)\">([^<]*)</script>', h)}",
+  "F = {n: __import__(\"zlib\").decompress(base64.b64decode(t)) if z else base64.b64decode(t) for z, n, t in re.findall(r'<script type=\"b\"( data-z)? data-f=\"([^\"]*)\">([^<]*)</script>', h)}"
  ]
 ]

@@ -5,8 +5,8 @@ from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 SRC, OUT = sys.argv[1:3]; HERE = os.path.dirname(os.path.abspath(__file__))
 h = open(SRC).read(); page = open(HERE + "/page.html").read().replace("LANCEMENT", "data:image/webp;base64," + __import__("base64").b64encode(open(HERE + "/images/lancement.webp", "rb").read()).decode()); a, b = page.split("/*FICHIERS*/"); mid, tail = b.split("/*JEU*/")
-js = h[h.index("FICHIERS[e.dataset.f]=e;" + mid) + len("FICHIERS[e.dataset.f]=e;" + mid):len(h) - len(tail)].replace("<\\/script", "</script")
-F = {n: base64.b64decode(t) for n, t in re.findall(r'<script type="b" data-f="([^"]*)">([^<]*)</script>', h)}
+js = h[h.index("window.CZ_JEU=()=>{") + len("window.CZ_JEU=()=>{"):h.rindex("\n};CZ_PLI.then(")].replace("<\\/script", "</script")
+F = {n: __import__("zlib").decompress(base64.b64decode(t)) if z else base64.b64decode(t) for z, n, t in re.findall(r'<script type="b"( data-z)? data-f="([^"]*)">([^<]*)</script>', h)}
 # The relief stays on the weapons only.
 drop, keep = {n for n in F if re.fullmatch(r'piste_.*_[nr]\.webp', n) and n != 'piste_sol_n.webp'}, {"gants_n.webp", "gants_r.webp", "sol_relief.webp"}
 for n in F:

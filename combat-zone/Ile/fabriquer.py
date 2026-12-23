@@ -58,6 +58,12 @@ P = os.environ.get("PLUS") or D + "/../plus"; files.update({n: f"{P}/{n}" for n 
 if os.environ.get('OTER') and os.path.exists(os.environ['OTER']):
     for n in open(os.environ['OTER'], encoding='utf8').read().split('\n'): files.pop(n.strip(), None)
 # One element for each file: the browser never has to hold them all as one program, and each is let go once read.
-data = "</script>\n" + "\n".join(f'<script type="b" data-f="{n}">{base64.b64encode(open(p, "rb").read()).decode()}</script>' for n, p in sorted(files.items(), key=lambda t: not t[0].startswith('film'))) + "\n<script>for(const e of document.querySelectorAll('script[data-f]'))FICHIERS[e.dataset.f]=e;"
-open(PAGE, "w").write(open(os.path.dirname(os.path.abspath(__file__)) + "/page.html").read().replace("LANCEMENT", "data:image/webp;base64," + base64.b64encode(open(os.path.dirname(os.path.abspath(__file__)) + "/images/lancement.webp", "rb").read()).decode()).replace("/*FICHIERS*/", data).replace("/*JEU*/", open(JS).read().replace("</script", "<\\/script")))
+# The shapes are packed (half their weight); the page opens them itself, a few at a time, before the game starts.
+import zlib
+def tag(n, p):
+    d = open(p, "rb").read(); z = n.endswith(".bin") and len(d) > 30000
+    return f'<script type="b"{" data-z" if z else ""} data-f="{n}">{base64.b64encode(zlib.compress(d, 9) if z else d).decode()}</script>'
+PLI = """window.CZ_PLI=(async()=>{const L=[...document.querySelectorAll('script[data-z]')],un=async()=>{for(let e;e=L.shift();){const s=atob(e.textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);e.textContent='';FICHIERS[e.dataset.f]=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}};await Promise.all([un(),un(),un(),un()])})();window.CZ_RATE=e=>{const t=document.getElementById('texte');if(t)t.textContent=typeof DecompressionStream==='undefined'?'Ton navigateur est trop vieux. Ouvre le jeu avec Chrome, Edge ou Firefox à jour.':'Le fichier du jeu est abîmé : télécharge-le de nouveau.';console.error(e)};"""
+data = "</script>\n" + "\n".join(tag(n, p) for n, p in sorted(files.items(), key=lambda t: not t[0].startswith('film'))) + "\n<script>for(const e of document.querySelectorAll('script[data-f]'))FICHIERS[e.dataset.f]=e;" + PLI
+open(PAGE, "w").write(open(os.path.dirname(os.path.abspath(__file__)) + "/page.html").read().replace("LANCEMENT", "data:image/webp;base64," + base64.b64encode(open(os.path.dirname(os.path.abspath(__file__)) + "/images/lancement.webp", "rb").read()).decode()).replace("/*FICHIERS*/", data).replace("/*JEU*/", "window.CZ_JEU=()=>{" + open(JS).read().replace("</script", "<\\/script") + "\n};CZ_PLI.then(CZ_JEU).catch(CZ_RATE)"))
 print(len(files), "fichiers", round(os.path.getsize(PAGE) / 1e6, 1), "Mo", sorted(((round(os.path.getsize(p) / 1e3), n) for n, p in files.items()), reverse=True)[:14])
