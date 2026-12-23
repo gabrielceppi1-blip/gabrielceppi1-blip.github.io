@@ -3,7 +3,9 @@ import * as T from 'three';
 import {ARMS,pieces} from './fusils.js';
 import {bytes,json,v3,LEGER} from './monde.js';
 export async function people(scene,phone,W,only=null){
-const D=json('perso.json'),bin=bytes('perso.bin').buffer,NB=D.os,raw=new Uint16Array(bytes('anim.bin').buffer);
+const D=json('perso.json'),bin=bytes('perso.bin').buffer,NB=D.os;let raw=new Uint16Array(bytes('anim.bin').buffer);
+// The dogs: same picture of movements, their lines come after those of the people.
+{const E=json('chien.json'),b=bytes('perso_chien.bin').buffer,q=new Uint16Array(bytes('anim_chien.bin').buffer),r=new Uint16Array(raw.length+q.length);r.set(raw);r.set(q,raw.length);raw=r;for(const k in E.clips)D.clips[k]=[E.clips[k][0]+D.images,...E.clips[k].slice(1)];for(const k in E.gens)D.gens[k]={...E.gens[k],bin:b};D.images+=E.images}
 const anim=new T.DataTexture(raw,NB*3,D.images,T.RGBAFormat,T.HalfFloatType);anim.needsUpdate=true;
 const MAX=phone?40:70,kinds={},GUN=NB-1;
 const HEAD=`uniform sampler2D anim;attribute vec4 iA,iB,iC,iD,iE;attribute vec2 os,poids;attribute float haut,pli;varying vec3 vI;varying float vO;mat3 RT;
@@ -19,10 +21,10 @@ function skin(m){m.onBeforeCompile=s=>{s.uniforms.anim={value:anim};s.vertexShad
 const deep=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});deep.onBeforeCompile=s=>{s.uniforms.anim={value:anim};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+HEAD.replace('varying vec3 vI;varying float vO;','vec3 vI;float vO;')).replace('#include <begin_vertex>',N0.replace('vec3 nq=normal','vec3 nq=vec3(0.,1.,0.)')+P0)};deep.customProgramCacheKey=()=>'ombre';
 const inst=()=>['iA','iB','iC','iD','iE'].map(()=>{const a=new T.InstancedBufferAttribute(new Float32Array(MAX*4),4);a.setUsage(T.DynamicDrawUsage);return a});
 function mesh(g,mat,at){const h=new T.InstancedBufferGeometry;for(const k in g.attributes)h.setAttribute(k,g.attributes[k]);h.setIndex(g.index);['iA','iB','iC','iD','iE'].forEach((k,i)=>h.setAttribute(k,at[i]));h.instanceCount=0;const o=new T.Mesh(h,mat);o.frustumCulled=false;o.visible=false;o.customDepthMaterial=deep;o.castShadow=!phone;o.receiveShadow=!phone;o.userData.vif=true;scene.add(o);return o}
-function body(r){const g=new T.BufferGeometry,n=r.nv,S=20,dv=new DataView(bin,r.v,n*S),p=new Float32Array(n*3),q=new Int8Array(n*3),t=new Float32Array(n*2),b=new Float32Array(n*2),w=new Float32Array(n*2),u=new Float32Array(n),O=new Float32Array(n);
+function body(r,bin){const g=new T.BufferGeometry,n=r.nv,S=20,dv=new DataView(bin,r.v,n*S),p=new Float32Array(n*3),q=new Int8Array(n*3),t=new Float32Array(n*2),b=new Float32Array(n*2),w=new Float32Array(n*2),u=new Float32Array(n),O=new Float32Array(n);
   for(let i=0;i<n;i++){const o=i*S;for(let k=0;k<3;k++){p[i*3+k]=dv.getInt16(o+k*2,true)/32767*2.5;q[i*3+k]=dv.getInt8(o+8+k)}u[i]=dv.getUint8(o+6)/255;O[i]=dv.getUint8(o+7)/255;for(let k=0;k<2;k++){t[i*2+k]=dv.getUint16(o+12+k*2,true)/65535;b[i*2+k]=dv.getUint8(o+16+k);w[i*2+k]=dv.getUint8(o+18+k)/255}}
   const s=(k,a,c,z)=>g.setAttribute(k,new T.BufferAttribute(a,c,z));s('position',p,3);s('normal',q,3,true);s('uv',t,2);s('os',b,2);s('poids',w,2);s('haut',u,1);s('pli',O,1);g.setIndex(new T.BufferAttribute(new Uint16Array(bin,r.i,r.ni),1));return g}
-for(const n in D.gens){if(only&&!only.includes(n))continue;const mat=skin(new T.MeshStandardMaterial({map:await W.tex(`p_${n}.webp`,true,{full:1}),normalMap:phone||LEGER?null:await W.tex(`p_${n}_n.webp`,0,{full:1}),roughness:.88,metalness:0,side:/zombie/.test(n)?T.DoubleSide:T.FrontSide}));mat.normalScale.set(1,-1);kinds[n]={lod:['pres','loin'].map(l=>{const at=inst();return{at,o:mesh(body(D.gens[n][l]),mat,at),n:0}})}}
+for(const n in D.gens){if(only&&!only.includes(n))continue;const mat=skin(new T.MeshStandardMaterial({map:await W.tex(`p_${n}.webp`,true,{full:1}),normalMap:phone||LEGER?null:await W.tex(`p_${n}_n.webp`,0,{full:1}),roughness:.88,metalness:0,side:/zombie/.test(n)?T.DoubleSide:T.FrontSide}));mat.normalScale.set(1,-1);kinds[n]={lod:['pres','loin'].map(l=>{const at=inst();return{at,o:mesh(body(D.gens[n][l],D.gens[n].bin??bin),mat,at),n:0}})}}
 // The weapons follow the last bone.
 const guns={};function gun(name,parts,grip){const L=[];for(const[p,x=0,y=0,z=0]of parts)for(const m of W.single(p,'far').children){const g=m.geometry.clone().translate(x,y-.055-grip[1],z+.083+grip[0]),n=g.attributes.position.count,one=(v,c)=>new T.BufferAttribute(new Float32Array(n*c).fill(0).map((_,i)=>c===1?v:i%c?0:v),c);g.setAttribute('os',one(GUN,2));g.setAttribute('poids',one(1,2));g.setAttribute('haut',one(1,1));g.setAttribute('pli',one(1,1));const s=m.material,at=inst();L.push({at,o:mesh(g,skin(new T.MeshStandardMaterial({map:s.map,color:s.color,roughness:s.roughness,metalness:s.metalness,metalnessMap:s.metalnessMap,roughnessMap:s.roughnessMap})),at),n:0})}guns[name]=L}
 if(!only)for(const a of ARMS)gun(a.n,pieces(a),a.grip);
@@ -41,13 +43,15 @@ function shade(a){for(const o of shown)o.visible=false;shown=[];if(!a||phone)ret
 const W1=[1,1,1],CL=D.clips;
 /** Where the weapon is, for somebody drawn alone and close: as a matrix. */
 const HF=T.DataUtils.fromHalfFloat,bm=new T.Matrix4,by=new T.Matrix4;
-function hold(a,out){const E=bm.elements,k=a.mix;for(let r=0;r<3;r++)for(let c=0;c<4;c++){const v=f=>HF(raw[((f|0)*NB*3+GUN*3+r)*4+c]),q=a.fr??0;E[c*4+r]=v(a.f0)*(1-k)+(v(a.f1)*(1-q)+v(a.f2??a.f1)*q)*k}E[3]=E[7]=E[11]=0;E[15]=1;return out.copy(by.makeRotationY(a.yaw).scale(new T.Vector3(a.size,a.size,a.size)).setPosition(a.x,a.y,a.z)).multiply(bm)}
+function hold(a,out,bone=GUN){const E=bm.elements,k=a.mix;for(let r=0;r<3;r++)for(let c=0;c<4;c++){const v=f=>HF(raw[((f|0)*NB*3+bone*3+r)*4+c]),q=a.fr??0;E[c*4+r]=v(a.f0)*(1-k)+(v(a.f1)*(1-q)+v(a.f2??a.f1)*q)*k}E[3]=E[7]=E[11]=0;E[15]=1;return out.copy(by.makeRotationY(a.yaw).scale(new T.Vector3(a.size,a.size,a.size)).setPosition(a.x,a.y,a.z)).multiply(bm)}
+/** The space taken at rest by what follows a bone: [x0,y0,z0,x1,y1,z1]. */
+function box(bone,k='raid'){const g=kinds[k].lod[1].o.geometry,P=g.attributes.position.array,O=g.attributes.os.array,w=g.attributes.poids.array,b=[9,9,9,-9,-9,-9];for(let i=0;i<O.length/2;i++)if(O[i*2]===bone&&w[i*2]>.6)for(let c=0;c<3;c++){b[c]=Math.min(b[c],P[i*3+c]);b[c+3]=Math.max(b[c+3],P[i*3+c])}return b}
 /** Starts another movement, softly. */
 function play(a,clip,speed=1,cut=false){a.speed=speed;if(cut)a.cuts=(a.cuts??0)+1&15;if(a.clip===clip&&!cut)return;a.from=a.clip&&!cut?a.f1:null;a.clip=clip;a.t=cut||!CL[clip][3]?0:a.t%1||0;a.mix=a.from===null?1:0;a.f0=a.from??0}
 /** Goes on with the movement; speed: how fast compared with nature. */
 function step(a,dt){const[s,n,,loop]=CL[a.clip];a.t+=dt*30*a.speed/n;if(loop)a.t-=Math.floor(a.t);else a.t=Math.min(a.t,.9999);const q=a.t*n,k=Math.min(n-1,Math.floor(q));a.f1=s+k;a.fr=q-k;a.f2=s+(loop?(k+1)%n:Math.min(n-1,k+1));if(a.mix<1)a.mix=Math.min(1,a.mix+dt*5.5);if(a.flash>0)a.flash=Math.max(0,a.flash-dt*7);weight(a,dt)}
 /** The weight of the body: leans when it starts, stops, turns or is hit; the shoulder takes the shot. */
 function weight(a,dt){if(!(dt>0))return;const e=Math.exp(-dt*6),vx=a.alive===false?0:a.vx??0,vz=a.alive===false?0:a.vz??0;a.avx=(a.avx??vx)*e+vx*(1-e);a.avz=(a.avz??vz)*e+vz*(1-e);const c=Math.cos(a.yaw),n=Math.sin(a.yaw),dx=(vx-a.avx)*.045+vx*.008,dz=(vz-a.avz)*.045+vz*.008;let lx=dx*c-dz*n,lz=dx*n+dz*c;const l=Math.hypot(lx,lz);if(l>.17){lx*=.17/l;lz*=.17/l}
-  const k=Math.min(1,dt*9);a.cx=(a.cx??0)*Math.exp(-dt*5.5);a.cz2=(a.cz2??0)*Math.exp(-dt*5.5);a.penX=(a.penX??0)+(lx+a.cx*c-a.cz2*n-(a.penX??0))*k;a.penZ=(a.penZ??0)+(lz+a.cx*n+a.cz2*c-(a.penZ??0))*k;a.recul=(a.recul??0)*Math.exp(-dt*13);const w=a.pas??0,j=a.jambes??0;a.jambes=j+(w-j)*Math.min(1,dt*7);if(a.clip.startsWith('mort')||a.clip.startsWith('z_mort')){a.pas=0;a.penX*=.8;a.penZ*=.8}}
+  const k=Math.min(1,dt*9);a.cx=(a.cx??0)*Math.exp(-dt*5.5);a.cz2=(a.cz2??0)*Math.exp(-dt*5.5);a.penX=(a.penX??0)+(lx+a.cx*c-a.cz2*n-(a.penX??0))*k;a.penZ=(a.penZ??0)+(lz+a.cx*n+a.cz2*c-(a.penZ??0))*k;a.recul=(a.recul??0)*Math.exp(-dt*13);const w=a.pas??0,j=a.jambes??0;a.jambes=j+(w-j)*Math.min(1,dt*7);if(/^(z_|c_)?mort/.test(a.clip)){a.pas=0;a.penX*=.8;a.penZ*=.8}}
 const make=(kind,o)=>Object.assign({kind,x:0,y:0,z:0,yaw:0,pitch:0,size:1,tint:[1,1,1],clip:'',t:Math.random(),f0:0,f1:0,mix:1,speed:1,flash:0,hidden:false},o);
-return{hold,draw,play,step,make,shade,clips:CL,kinds:Object.keys(kinds)}}
+return{hold,box,draw,play,step,make,shade,clips:CL,kinds:Object.keys(kinds)}}

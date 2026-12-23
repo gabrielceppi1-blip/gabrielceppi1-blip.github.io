@@ -28,7 +28,7 @@ def green(c, k):
 def olive(i): a = np.asarray(i.convert("RGB")).astype(np.float32); l = a.mean(2, keepdims=True); return Image.fromarray(np.clip(l * np.array([.78, .80, .56]) * .85, 0, 255).astype(np.uint8))
 def wire(i): a = np.asarray(i.convert("RGB")).astype(np.float32); l = a.max(2); return Image.fromarray(np.dstack([np.maximum(a, 70), np.clip((l - 28) * 7, 0, 255)]).astype(np.uint8), "RGBA")
 BIG = ("_loin", "rock_07", "rock_moss", "train_", "crepi", "castle", "granite", "grey_roof", "vitrail", "concrete", "corrugated", "box_profile", "clay", "plaster", "brick", "metal_plate", "rusty_metal", "green_metal", "planks", "wood_floor", "floor_tiles", "roof", "facade", "m4_", "akm_", "ksr_", "service_pistol", "hesco", "container", "An2", "maison_bois", "cabanon", "epicerie", "guet", "chateau", "antenne", "manufacture", "halle", "minoterie", "camion", "car_brule", "bulldozer", "benne", "tente", "chariot", "vieille", "Pompe", "enseigne", "volets", "vitrail", "horloge", *__import__("tailles").PRETES)
-for n in ("batiments", "objets", "lieux", "village", "rues0", "rues1", "rues2", "rues3", "train", "armes", "armes2", "soins"):
+for n in ("batiments", "objets", "lieux", "village", "rues0", "rues1", "rues2", "rues3", "train", "armes", "armes2", "soins", "machines"):
     j = json.load(open(f"{O}/{n}.json"))
     if n == "objets": [j["assets"].pop(k, None) for k in ("m4", "m4_chargeur", "akm", "akm_chargeur", "ksr", "pistolet", "pistolet_culasse", "pistolet_chargeur", "viseur")]      # replaced by the pack "armes"
     used = {p["m"] for a in j["assets"].values() for l in a["parts"].values() for p in l}; mats = {}

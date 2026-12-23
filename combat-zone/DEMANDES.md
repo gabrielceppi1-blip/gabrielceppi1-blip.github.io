@@ -210,3 +210,28 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [x] (v1.4) Zombies qui disparaissent quand on court et réapparaissent à côté : supprimé, ils courent derrière le joueur
 - [ ] v1.5, le bond : chercher soi-même des modèles gratuits (GitHub, Sketchfab, Poly Haven…) : armes, voitures, terrains, objets et intérieurs de maison beaucoup plus réalistes ; Battle Royale « zinzin » avec ses coffres ; mode zombies amélioré à fond
 - [ ] **v1.6** : après zombies et Battle Royale (v1.5), le même bond pour le MULTIJOUEUR (graphismes, armes, contenu)
+- [ ] **(v1.4, permanent) SAUVEGARDE** : réglages, statistiques, achats gardés tout seuls quand on quitte ET d'une version à l'autre. Une mise à jour ne doit jamais rien effacer
+- [ ] (v1.5) Menus « dégueulasses » : refaire avec de bonnes références et de belles images libres de droits (GitHub, banques d'images gratuites), d'après ses 16 photos
+- [ ] (v1.5) GRAND SAUT GRAPHIQUE (« de la 0.3 à la 2.0, de Xbox 360 à Series X ») : remplacer arbres, herbe, textures, tours d'observation, maisons, hélicos, personnages par de bien meilleurs modèles libres ; avant/après en captures. Ensuite : packs avec montres etc.
+- [ ] (v1.5) Personnages dignes d'un Call of : muscles, vrais visages, vrai squelette, beaux mouvements. Le jeu ne doit plus du tout ressembler à l'actuel
+- [ ] (v1.6, téléphone surtout) Option du bouton tirer : viser + tirer en même temps, ou tirer seulement ; au sniper : relâcher la visée tire la balle, puis la visée se retire quelques millisecondes après
+
+## ORDRE DES VERSIONS (dernier choix du joueur, il remplace les numéros écrits plus haut)
+- **v1.4** : nickel, sans bug. Accessoires, akimbo, minigun, plaque, sauvegarde, collines, zombies qui courent.
+- **v1.5** : le mode ZOMBIES à 100 % : manches qui évoluent, chiens, IA et tourelles prises pour cible, générateur et machines à atouts, stands avion et grenade, quêtes refaites, utilité de l'argent (forge, recrues, plan d'évasion), sauvegarde toutes les 5 manches, manche 100 et exfiltration, 2 nouvelles maps.
+- **v1.6** : le NIVEAU GRAPHIQUE : arbres, herbe, textures, tours, maisons et intérieurs, entrepôts, voitures, armes, hélicos, personnages, menus et leurs images.
+- **v1.7** : tout le reste : multijoueur, Battle Royale, boutons de tir au choix, packs.
+- À chaque version : patch note avec captures.
+- PERMANENT : à chaque nouvelle demande, dire combien de temps ça va prendre
+- DERNIER CHOIX : passent en **v1.4** : le système de manches, les chiens qui sautent dessus, l'IA plus fluide, le générateur et ses machines à atouts, le stand avion, les bonus lumineux au sol (0,8 % par zombie). Tout le reste des zombies reste en v1.5.
+
+## Ajout du 23/12 pour la V1.5 : le téléphone du commandant
+- Toutes les **15 manches** (il a dit 20 puis 15), un téléphone sonne quelque part sur la carte ; jamais le même endroit. Il faut aller répondre.
+- 4 à 5 appels au total. Appel 1 : le commandant demande qui on est, où on est exactement, ce qui se passe, rapport de situation. On répond : les zombies arrivent en force, tous nos collègues sont morts, il faut nous exfiltrer. Les appels suivants font avancer l'histoire, jusqu'à l'exfiltration.
+- Écrire un petit script (texte à l'écran ; voix plus tard, seulement avec son accord sur le prix).
+
+## Ajout du 23/12 pour la V1.5 : les renforts de l'armée (manche 21)
+- Manche 21 : **3 pick-up de l'armée** arrivent en roulant, une **quinzaine de soldats** en sortent et viennent aider. Très entraînés : vrais déplacements militaires (couverture, progression à deux, tirs par rafales).
+- Les zombies les prennent d'assaut, les pick-up aussi. Ils tombent **petit à petit**, pour que le joueur ne s'en rende pas compte : 3-4 manches en moyenne, **5 au grand maximum**, tous morts à la fin quoi qu'il arrive.
+- Si le joueur les défend, ils tiennent plus longtemps ; s'il les laisse seuls, ils meurent plus vite.
+- L'arrivée est une **scène de 45 s à 1 min, impossible à passer**, pendant la pause (avant la manche 21 ; il a aussi dit « après la 19 »). Ils débarquent et donnent **10 000 à 15 000 $**, des plaques, des munitions, des tourelles et 2-3 autres choses gratuites.
