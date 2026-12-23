@@ -32,13 +32,14 @@ function brain(a,dt,near){a.cry-=dt;if(a.cry<0){a.cry=R(4,11);if(near)c.growl(a,
   {const m=.55+.42*s;if(t.player&&d<m&&d>.01&&Math.abs(t.y-a.y)<1.8){a.x-=dx/d*(m-d);a.z-=dz/d*(m-d)}}
   // The blow: it throws itself forward with its arm, so walking backwards is not enough.
   if(a.hit>0){a.hit-=dt;a.look=Math.atan2(-dx,-dz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*11);const w=!a.done&&d>.62+.42*s?Math.min(a.boss?4.6:5.2,a.speed0*.75+1.4):0;a.vx+=(dx/(d||1)*w-a.vx)*Math.min(1,dt*12);a.vz+=(dz/(d||1)*w-a.vz)*Math.min(1,dt*12);a.x+=a.vx*dt;a.z+=a.vz*dt;if(!a.done&&a.hit<a.hitT*.5){a.done=true;if(d<reach+.4&&Math.abs(t.y-a.y)<1.6*s){const h=a.force;if(t.player)c.hurt(h,a);else if(t.turret)c.hitTurret(t,h);else AI.damage(t,t.remote?h:h*1.4,a);if(a.boss&&d<4)c.shake(.12)}else a.hit=Math.min(a.hit,.12)}AI.place(a,dt,near);return}
-  const quick=a.speed0>3.6?.35:.12;if(d<reach+quick&&Math.abs(t.y-a.y)<1.5*s&&(d<2.2||AI.sight(a,t))){a.hit=a.hitT=a.boss?1.1:a.speed0>3.6?.66:.85;a.done=false;PP.play(a,a.type==='chien'?'c_mord':'z_frappe',a.boss?.75:a.speed0>3.6?1.25:1,true);return}
+  const quick=a.speed0>3.6?.35:.12;if(!a.mur&&d<reach+quick&&Math.abs(t.y-a.y)<1.5*s&&(d<2.2||AI.sight(a,t))){a.hit=a.hitT=a.boss?1.1:a.speed0>3.6?.66:.85;a.done=false;PP.play(a,a.type==='chien'?'c_mord':'z_frappe',a.boss?.75:a.speed0>3.6?1.25:1,true);return}
   let v=a.speed0;if(V.left+V.boss===0&&d>9&&!a.boss)v=Math.max(v,V.few?4.4:2.4);if(d>32&&!a.boss)v=Math.max(v,d>60?6.4:5);let wx=0,wz=0;if(a.boss){a.rush-=dt;if(a.rush<0){a.rush=R(6,11);a.dash=2.6}a.dash=Math.max(0,(a.dash??0)-dt);if(a.dash>0)v=6.2}
   // Where the prey will be, not where it was.
   const lead=d>2.5?Math.min(.7,d/(v+2)*.55):0;a.lx=clamp((t.vx??0)*lead,-3.2,3.2);a.lz=clamp((t.vz??0)*lead,-3.2,3.2);
   const own=t.player||Math.hypot(t.x-AI.player.x,t.z-AI.player.z)<10;let cell=null,rims=F;if(own)cell=inField(a);else if(F2&&mate()&&(t.remote||Math.hypot(t.x-mate().x,t.z-mate().z)<10)){rims=F2;const k=F;F=F2;cell=inField(a);F=k}
   // Somebody out of reach, right above: they climb the wall, all the way.
-  if(!cell&&a.up>2.2&&d<9&&t.y>a.y-.2){a.y+=dt*2.6;a.sol=undefined;a.vy=0;a.x+=dx/Math.max(1,d)*dt*.5;a.z+=dz/Math.max(1,d)*dt*.5;a.v=0;PP.play(a,'z_court',1.2);if(a.y>t.y+.1){a.x+=dx*.8;a.z+=dz*.8;a.up=0}return}
+  if(!cell&&a.up>2.2)a.mur=true;
+  if(a.mur){if(d>9||t.y<a.y-.6){a.mur=false;a.up=0}else{const q=Math.min(1,dt*1.4/Math.max(d,.5));a.y+=dt*2.6;a.sol=undefined;a.vy=a.vx=a.vz=a.v=0;if(d>.8){a.x+=dx*q;a.z+=dz*q}a.look=Math.atan2(-dx,-dz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*8);PP.play(a,a.type==='chien'?'c_galop':'z_court',1.2);if(a.y>t.y+.1){const s=Math.min(.7,1.6/Math.max(d,.1));a.x+=dx*s;a.z+=dz*s;a.up=0;a.mur=false}return}}
   a.up=!cell&&t.y>a.y+1.6&&(d<3||d<9&&a.v<.3)?(a.up??0)+dt:0;
   const to=aim(a,t,d,cell&&(cell.d>1.2||cell.n)?cell:null,rims,dt);
   if(to){const q=Math.hypot(to[0]-a.x,to[1]-a.z);if(q>.05){wx=(to[0]-a.x)/q;wz=(to[1]-a.z)/q}else if(d>.1){wx=dx/d;wz=dz/d}}
