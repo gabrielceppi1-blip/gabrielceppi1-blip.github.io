@@ -23,4 +23,7 @@ def one(f, name, height, near, far, turn_=0, paint=None, lie=None):
 one("eb605bea", "automate", 1.86, 7600, 900, 0, grey)
 one("c07a679e", "generateur", 1.75, 6000, 900)
 one("20ac5f5c", "radio", .34, 6000, 700)
+# Worn by the heavy squad: the helmet over the head, the armour over the chest. Front towards -y, the bottom at zero.
+one("3b73b06b", "casque_lourd", .33, 9000, 1400, -90)
+one("9c796d79", "gilet_lourd", .78, 2900, 900)
 write("machines")

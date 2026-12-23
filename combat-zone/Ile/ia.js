@@ -42,6 +42,8 @@ function walkTo(a,x,y,z){const P=a.area&&ST.path(a.area,a,x,y,z);if(!P)return fa
 const q0=v3(),q1=v3();const sight=(a,b)=>{q0.set(a.x,a.y+(a.eye??1.55),a.z);q1.set(b.x,b.y+(b.eye??1.45)*.86,b.z);return W.sight(q0,q1)};
 // ---------- One more ----------
 let id=0;function add(kind,o){const a=PP.make(kind,{id:++id,hp:100,armor:0,team:id,name:'',gun:null,arm:null,state:'libre',path:null,pi:0,goal:null,target:null,seen:0,react:0,burst:0,shotT:0,hold:0,vx:0,vz:0,vy:0,v:0,look:R(-3,3),eye:1.55,wake:Math.random()*.4,strafe:1,strafeT:0,ammo:30,alive:true,dead:0,last:null,noise:0,visited:new Set,...o});a.sol=a.y;PP.play(a,o.clip0??'repos');actors.push(a);return a}
+/** Whom a friend follows: the one who called it. */
+const chief=a=>a.owner?.alive?a.owner:player;
 const player={player:true,x:0,y:0,z:0,team:0,alive:false,eye:1.6,noise:0,vx:0,vz:0};
 const cap=body.clone();cap.radius=.27;
 function place(a,dt,near){ // feet on the ground, out of the walls
@@ -109,7 +111,7 @@ function fight(a,dt){const t=a.target,dx=t.x-a.x,dz=t.z-a.z,d=Math.hypot(dx,dz)|
   if(!a.fled&&(a.hp<42||a.reload>0&&d>9||a.expo>a.nerve&&d>11)&&Math.random()<dt*3){const h=shelter(a,t);a.fled=a.hp<42?5:3.5;if(h&&reach(a,h)){a.state='abri';a.peek=[a.x,a.z,a.y];a.heal=0;a.sit=a.hp<60?3.2:R(.5,1.5);a.expo=0;a.nerve=R(1.4,3.6);return}}
   if(a.bombs>0&&d>9&&d<27&&(a.lobT=(a.lobT??R(2,6))-dt)<0){a.lobT=R(5,11);if(!a.inside||Math.abs(t.y-a.y)<1){a.bombs--;c.lob?.(a,t)}}
   a.strafeT-=dt;if(a.strafeT<0){a.strafeT=R(.5,1.5);a.strafe=pick([-1,1,-1,1,0]);a.low=!phone||d>8?Math.random()<(d>25?.45:.15):false;if(a.arm.scope)a.strafe*=Math.random()<.5?1:0}
-  const near=a.arm.scope&&(!a.ally||S.arene)?28:a.push??9,far=a.arm.scope?95:34,f=d<near?-.7:d>far?1:a.brave>.6&&d>14?.6:0,v=a.low?0:3.3,ux=dx/d,uz=dz/d;a.wx=(ux*f-uz*a.strafe)*v;a.wz=(uz*f+ux*a.strafe)*v;if(a.ally&&!S.arene){const X=player.x-a.x,Z=player.z-a.z,D=Math.hypot(X,Z);if(D>13){a.wx=X/D*4.6;a.wz=Z/D*4.6}else if(d>16){a.wx*=.25;a.wz*=.25}}
+  const near=a.arm.scope&&(!a.ally||S.arene)?28:a.push??9,far=a.arm.scope?95:34,f=d<near?-.7:d>far?1:a.brave>.6&&d>14?.6:0,v=a.low?0:3.3,ux=dx/d,uz=dz/d;a.wx=(ux*f-uz*a.strafe)*v;a.wz=(uz*f+ux*a.strafe)*v;if(a.ally&&!S.arene){const P=chief(a),X=P.x-a.x,Z=P.z-a.z,D=Math.hypot(X,Z);if(D>13){a.wx=X/D*4.6;a.wz=Z/D*4.6}else if(d>16){a.wx*=.25;a.wz*=.25}}
   if(a.inside&&a.area?.ready){if(ST.near(a.area,a.x+a.wx*.22,a.y,a.z+a.wz*.22,.5)<0){a.strafe*=-1;a.wx=a.wz=0}}else{const j=ix(a.x+a.wx*.8,a.z+a.wz*.8);if(wall[j]){a.strafe*=-1;a.wx=a.wz=0}}
   shoot(a,t,d,dt)}
 // ---------- Battle Royale ----------
@@ -163,7 +165,7 @@ function live(a,dt){const z=c.zone();a.nerve??=R(1.4,3.6);a.fled=Math.max(0,(a.f
 function loot(a){if(S.far?.(a.home,a))return;if(!a.arm||Math.random()<.4){const r=Math.random();arm(a,r<.28?0:r<.52?1:r<.62?2:r<.79?6:r<.89?7:r<.96?8:4);a.lv=Math.min(2,(a.lv??-1)+1)}a.armor=Math.min(100,a.armor+50);a.hp=Math.min(100,a.hp+30);c.picked?.(a)}
 function arm(a,i){a.bombs??=Math.random()<.55?1:0;a.arm=c.ARMS[i];a.gun=a.arm.n;a.ammo=a.arm.size;a.reload=0}
 /** A friend: stays near the player, looks everywhere, shoots the others. */
-function ally(a,dt){const p=player,s=a.slot??0,g=p.yaw+Math.PI+[0,.9,-.9,1.7,-1.7][s%5]+(s>4?.4:0),r=2.6+s*.45,x=p.x+Math.sin(g+Math.PI)*r*-1,z=p.z+Math.cos(g+Math.PI)*r*-1,d=Math.hypot(p.x-a.x,p.z-a.z);if(d>95||Math.abs(p.y-a.y)>9&&d<14&&(a.lostT=(a.lostT??0)+dt)>9){a.lostT=0;const j=nearFree(p.x-Math.sin(p.yaw+Math.PI)*14,p.z-Math.cos(p.yaw+Math.PI)*14);if(j>=0){a.x=X(j);a.z=Z(j);a.y=W.floor(a.x,a.z,p.y+3)}return}
+function ally(a,dt){const p=chief(a),s=a.slot??0,g=p.yaw+Math.PI+[0,.9,-.9,1.7,-1.7][s%5]+(s>4?.4:0),r=2.6+s*.45,x=p.x+Math.sin(g+Math.PI)*r*-1,z=p.z+Math.cos(g+Math.PI)*r*-1,d=Math.hypot(p.x-a.x,p.z-a.z);if(d>95||Math.abs(p.y-a.y)>9&&d<14&&(a.lostT=(a.lostT??0)+dt)>9){a.lostT=0;const j=nearFree(p.x-Math.sin(p.yaw+Math.PI)*14,p.z-Math.cos(p.yaw+Math.PI)*14);if(j>=0){a.x=X(j);a.z=Z(j);a.y=W.floor(a.x,a.z,p.y+3)}return}
   a.rep=(a.rep??0)-dt;if(d>r+2.5&&a.rep<0){a.rep=.7;const j=ix(x,z);travel(a,...(wall[j]?[p.x,p.z]:[x,z]))}if(!follow(a,d>9?6.2:4.2,dt)){a.look=Math.atan2(-a.wx,-a.wz);return}a.wx=a.wz=0;if((a.lookT=(a.lookT??0)-dt)<0){a.lookT=R(1.2,3.5);a.look=p.yaw+R(-1.4,1.4)}}
 // ---------- Jump from the plane ----------
 function drop(a,x,y,z,tx,tz){Object.assign(a,{x,y,z,state:'saut',tx,tz,fallv:0,hidden:false,sol:undefined});a.open=W.floor(tx,tz,60)+R(42,62);PP.play(a,'voile',1,true)}
