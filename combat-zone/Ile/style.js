@@ -1,5 +1,6 @@
 // The look of every menu: straight edges, thin lines, dark bands, one accent colour. 24u = 24 thousandths of a screen of 1080 lines.
 import {bytes} from './monde.js';
+import {STYLE} from './iles.js';
 /** The four letters of the game, from its own files. */
 export function polices(){for(const[f,n,w]of[['Cz','police_condensee_500',500],['Cz','police_condensee_600',600],['Cz','police_condensee_700',700],['Czt','police_texte_500',500]])try{const p=new FontFace(f,bytes(n+'.woff2'),{weight:String(w)});p.load().then(()=>document.fonts.add(p),()=>{})}catch{}}
 const RAW=`
@@ -106,4 +107,4 @@ body #salon{background:rgba(10,13,15,.94);color:var(--tx);font:500 24u/1.35 var(
 body.dur #viseur,body.dur #touche,body.dur #arme,body.dur #vie,body.dur #places,body.dur #dou,body.dur .degat,body.dur #infos .ent,body.dur:not(.oeil) #carte,body.dur #medailles .p{display:none!important}
 @media (prefers-reduced-motion:reduce){#menu *{animation:none!important;transition:none!important}}
 `;
-export const CSS=RAW.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');
+export const CSS=(RAW+STYLE).replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');

@@ -20,10 +20,12 @@ export const CAMOS={
  or:{t:'Or gravé',r:4,c:9000,p:['#c08a2a','#d9a640','#8f6218','#e6bd62'],k:'grave',s:3,g:.2,m:1},
  obsidienne:{t:'Obsidienne',r:4,c:9000,p:['#0c0b10','#171520','#4a1d16','#08070a'],k:'fissures',s:3,g:.12,m:.35}};
 // Seamless noise: the edges meet.
-const rnd=s=>()=>(s=Math.imul(s^s>>>15,2246822507)+0x9e3779b9|0,((s^s>>>13)>>>0)/4294967296);
-function field(n,cells,seed,oct=4){const f=new Float32Array(n*n);let amp=1,sum=0;const r=rnd(seed);for(let o=0;o<oct;o++){const c=Math.max(1,Math.round(cells*2**o)),g=Float32Array.from({length:c*c},r);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n*c,v=y/n*c,i=u|0,j=v|0,a=u-i,b=v-j,s=a*a*(3-2*a),t=b*b*(3-2*b),i1=(i+1)%c,j1=(j+1)%c;f[y*n+x]+=amp*((g[j*c+i]*(1-s)+g[j*c+i1]*s)*(1-t)+(g[j1*c+i]*(1-s)+g[j1*c+i1]*s)*t)}sum+=amp;amp*=.5}for(let i=0;i<f.length;i++)f[i]/=sum;return f}
+export const rnd=s=>()=>(s=Math.imul(s^s>>>15,2246822507)+0x9e3779b9|0,((s^s>>>13)>>>0)/4294967296);
+export function field(n,cells,seed,oct=4){const f=new Float32Array(n*n);let amp=1,sum=0;const r=rnd(seed);for(let o=0;o<oct;o++){const c=Math.max(1,Math.round(cells*2**o)),g=Float32Array.from({length:c*c},r);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n*c,v=y/n*c,i=u|0,j=v|0,a=u-i,b=v-j,s=a*a*(3-2*a),t=b*b*(3-2*b),i1=(i+1)%c,j1=(j+1)%c;f[y*n+x]+=amp*((g[j*c+i]*(1-s)+g[j*c+i1]*s)*(1-t)+(g[j1*c+i]*(1-s)+g[j1*c+i1]*s)*t)}sum+=amp;amp*=.5}for(let i=0;i<f.length;i++)f[i]/=sum;return f}
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-export function pattern(id,n=512){const C=CAMOS[id],P=C.p.map(rgb),e=document.createElement('canvas');e.width=e.height=n;const p=e.getContext('2d'),im=p.createImageData(n,n),d=im.data,seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),a=field(n,C.s,seed),b=field(n,C.s*1.6,seed+9),f=field(n,48,seed+3,2);
+/** Patterns for the cloth only. */
+export const TISSUS={};
+export function pattern(id,n=512){const C=CAMOS[id]??TISSUS[id];if(C.f)return C.f(n);const P=C.p.map(rgb),e=document.createElement('canvas');e.width=e.height=n;const p=e.getContext('2d'),im=p.createImageData(n,n),d=im.data,seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),a=field(n,C.s,seed),b=field(n,C.s*1.6,seed+9),f=field(n,48,seed+3,2);
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,u=x/n,v=y/n;let c=P[0],k=1;
   if(C.k==='taches'){c=a[i]>.56?P[1]:b[i]>.58?P[2]:a[i]<.40?P[3]:P[0]}
   else if(C.k==='raies'){const w=Math.sin((v*7+a[i]*1.7)*6.2832)+(b[i]-.5)*2.2;c=w>.55?P[1]:w<-.75?P[2]:P[0]}
@@ -35,14 +37,14 @@ export function pattern(id,n=512){const C=CAMOS[id],P=C.p.map(rgb),e=document.cr
   else if(C.k==='fissures'){const w=Math.abs(a[i]-.5),z=Math.abs(b[i]-.5);c=w<.007||z<.005?P[2]:a[i]>.55?P[1]:P[0];if(w<.0025)c=[190,70,30]}
   k*=.86+.28*f[i];d[i*4]=c[0]*k;d[i*4+1]=c[1]*k;d[i*4+2]=c[2]*k;d[i*4+3]=255}
  p.putImageData(im,0,0);return e}
-const made={};const cover=id=>made[id]??=(()=>{const t=new T.CanvasTexture(pattern(id));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t})();
+const made={};export const cover=id=>made[id]??=(()=>{const t=new T.CanvasTexture(pattern(id));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t})();
 const copies=new Map;
 /** The same material, painted. */
-export function paint(m,id){if(!id||id==='usine'||/optique|holo|verre|glass|point|balles|lampe|douille|Laiton|rouge/i.test(m.name)||m.transparent)return m;const k=m.uuid+id;if(copies.has(k))return copies.get(k);if(id[0]==='*'){const q=acier(m,+id[1]);copies.set(k,q);return q}const C=CAMOS[id],n=m.clone(),t=cover(id),G=(C.g??.62).toFixed(3),Me=(C.m??.18).toFixed(3),before=m.onBeforeCompile;n.name=m.name;
- n.onBeforeCompile=(s,r)=>{before?.call(m,s,r);s.uniforms.camo={value:t};s.vertexShader='varying vec3 vCp,vCn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCp=position;vCn=normal;');
-  s.fragmentShader='varying vec3 vCp,vCn;uniform sampler2D camo;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-  {vec3 w=pow(abs(normalize(vCn)),vec3(5.));w/=w.x+w.y+w.z;vec3 q=vCp*5.2;vec3 c=texture2D(camo,q.zy).rgb*w.x+texture2D(camo,q.xz).rgb*w.y+texture2D(camo,q.xy).rgb*w.z;float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=c*(.55+.9*smoothstep(.0,.16,l));}`)
-  .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,${G},.72);`).replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,${Me},.85);`)};
- n.customProgramCacheKey=()=>(m.customProgramCacheKey?.()??'')+'camo'+G+Me;copies.set(k,n);return n}
+export function paint(m,id){if(!id||id==='usine'||id[0]!=='*'&&!CAMOS[id]||/optique|holo|verre|glass|point|balles|lampe|douille|Laiton|rouge/i.test(m.name)||m.transparent)return m;const k=m.uuid+id;if(copies.has(k))return copies.get(k);if(id[0]==='*'){const q=acier(m,+id[1]);copies.set(k,q);return q}const C=CAMOS[id],n=m.clone(),t=cover(id),G=(C.g??.62).toFixed(3),Me=(C.m??.18).toFixed(3),before=m.onBeforeCompile;n.name=m.name;
+ n.onBeforeCompile=(s,r)=>{before?.call(m,s,r);s.uniforms.camo={value:t};s.uniforms.camoG={value:+G};s.uniforms.camoM={value:+Me};s.vertexShader='varying vec3 vCp,vCn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCp=position;vCn=normal;');
+  s.fragmentShader='varying vec3 vCp,vCn;uniform sampler2D camo;uniform float camoG,camoM;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  {vec3 w=pow(abs(normalize(vCn)),vec3(5.));w/=w.x+w.y+w.z;vec3 q=vCp*5.2;vec3 c=texture2D(camo,vec2(vCn.x>0.?-q.z:q.z,q.y)).rgb*w.x+texture2D(camo,q.xz).rgb*w.y+texture2D(camo,q.xy).rgb*w.z;float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=c*(.55+.9*smoothstep(.0,.16,l));}`)
+  .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,camoG,.72);`).replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,camoM,.85);`)};
+ n.customProgramCacheKey=()=>(m.customProgramCacheKey?.()??'')+'camo';/* one shader for all the paintings */copies.set(k,n);return n}
 /** Paints a whole weapon, attachments left as they are. */
 export function dress(o,id){o.traverse(m=>{if(!m.isMesh||id?.[0]==='*'&&m.parent?.userData.acc)return;m.userData.nu??=m.material;m.material=Array.isArray(m.userData.nu)?m.userData.nu.map(x=>paint(x,id)):paint(m.userData.nu,id)})}

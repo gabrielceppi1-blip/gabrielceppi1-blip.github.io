@@ -1,9 +1,12 @@
 // The soldier of the menus: a real skeleton, movements of real people, hands that are truly on the weapon.
 import * as T from 'three';
 import {bytes,json,v3} from './monde.js';
+import {cover} from './camos.js';
 const D=Math.PI/180,V=v3,Qn=()=>new T.Quaternion,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>(t=clamp(t),t*t*(3-2*t));
 /** Shade of each outfit: c multiplies, s keeps the colours (1) or greys them (0). */
 export const TEINTES={ombre:{g:'soldat',c:[.74,.76,.80],s:1},sable:{g:'soldat2',c:[1,1,1],s:1},raid:{g:'raid',c:[1,1,1],s:1},foret:{g:'soldat2',c:[.62,.80,.52],s:.6},nuit:{g:'soldat',c:[.52,.66,1.14],s:1},neige:{g:'soldat2',c:[2.1,2.2,2.3],s:.12},brique:{g:'raid',c:[1.20,.70,.54],s:.8},acier:{g:'soldat',c:[2.3,2.35,2.42],s:.3},ocre:{g:'raid',c:[1.14,1.0,.68],s:.85}};
+/** The cloth of an outfit can take a pattern (camos.js), the folds stay; the helmet and the straps only take the shade. For each body: how bright its cloth is, how much of its own drawing stays. */
+export const REF={soldat:[20,.50],soldat2:[10,.22],raid:[8,.42]},vide=(()=>{const t=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);t.needsUpdate=true;return t})(),motif=(u,w)=>{const q=w?.m,r=REF[w?.g]??REF.soldat;u.mq.value.set(q?.e?1:0,q?.e||1,r[0],q?.v??1);u.mp.value=r[1];u.ms.value=q?.s??.85;u.mot.value=q?.e?cover(q.k):vide};
 /** Length in seconds of what is not a loop; the loops give the length of one turn. */
 const DUREE={attente:350/30*1,verif:5.2,salut:3.4};
 const FI=['Index','Middle','Ring','Pinky'];
@@ -25,7 +28,7 @@ for(const K of[POSES,PETIT,LOURD])for(const k in K)K[k]={p:V(...K[k][0]),q:face(
 /** The portrait of an outfit, ready made. */
 export const portrait=id=>{const n=`heros_buste_${id}.webp`;if(!TEINTES[id])return'';let s='';for(const c of bytes(n))s+=String.fromCharCode(c);return'data:image/webp;base64,'+btoa(s)};
 export async function heros({W,gl,phone}){
-const mem={},J=n=>mem[n]??=json(n);let BG=null;
+const mem={},J=n=>mem[n]??=json(n);let BG=null;/** Middle of the chest patch of each body: x, height, half width. */const POCHE={soldat:[-.060,1.307,.030],soldat2:[-.060,1.307,.030],raid:[-.072,1.285,.031]};
 /** Movements: turns of each bone from its rest, place of the pelvis and of the two ankles. */
 const moves=()=>{if(BG)return BG;const d=J('heros_bouge.json'),b=bytes('perso_heros_bouge.bin').slice().buffer,o={os:d.os};for(const k in d.clips){const c=d.clips[k];o[k]={n:c.n,v:c.v,q:new Int16Array(b,c.q,c.n*d.os.length*4),p:new Float32Array(b,c.p,c.n*9)}}return BG=o};
 async function image(n,color){const b=await createImageBitmap(new Blob([bytes(n)],{type:'image/webp'}),{colorSpaceConversion:'none',premultiplyAlpha:'none',...(phone||window.CZ_PRUDENT>0?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{})}),t=new T.Texture(b);t.flipY=false;t.anisotropy=phone?4:8;if(color)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t}
@@ -34,15 +37,15 @@ function shape(n){const d=J(`heros_${n}.json`),bin=bytes(`perso_heros_${n}.bin`)
  const x=r.big?new Uint32Array(r.ni):new Uint16Array(r.ni);for(let i=0;i<r.ni;i++)x[i]=r.big?dv.getUint32(r.i+i*4,true):dv.getUint16(r.i+i*2,true);
  const g=new T.BufferGeometry,s=(k,a,z,m)=>g.setAttribute(k,new T.BufferAttribute(a,z,m));s('position',p,3);s('normal',q,4,true);s('uv',t,2,true);s('skinIndex',b,4);s('skinWeight',w,4,true);s('plis',e,2,true);g.setIndex(new T.BufferAttribute(x,1));g.computeBoundingSphere();return g})}
 /** Cloth: hidden places stay dark, the shade of the outfit leaves the skin alone, a soft edge of light on the fibres. */
-function cloth(maps,cote){const u={ton:{value:new T.Color(1,1,1)},vif:{value:1}},m=new T.MeshStandardMaterial({map:maps[0],normalMap:maps[1],roughnessMap:maps[2],metalnessMap:maps[2],roughness:1,metalness:1,side:cote?T.DoubleSide:T.FrontSide});m.normalScale.set(1.15,-1.15);
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 plis;varying vec2 vP;').replace('#include <uv_vertex>','#include <uv_vertex>\nvP=plis;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP;uniform vec3 ton;uniform float vif;').replace('#include <map_fragment>','#include <map_fragment>\n{float g=dot(diffuseColor.rgb,vec3(.3,.59,.11));vec3 c=mix(vec3(g),diffuseColor.rgb,vif)*ton;diffuseColor.rgb=mix(diffuseColor.rgb,min(c,vec3(.86)),vP.y);}').replace('#include <aomap_fragment>','{float o=vP.x;reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=o*o;reflectedLight.directDiffuse*=.45+.55*o;reflectedLight.directSpecular*=.3+.7*o;float f=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.);reflectedLight.indirectDiffuse*=1.+f*1.1*(1.-metalnessFactor);}')};
+function cloth(maps,cote){const u={ton:{value:new T.Color(1,1,1)},vif:{value:1},mot:{value:vide},mq:{value:new T.Vector4(0,1,1,1)},mp:{value:.5},ms:{value:1},ecu:{value:vide},eq:{value:new T.Vector4(0,1,1,0)}},m=new T.MeshStandardMaterial({map:maps[0],normalMap:maps[1],roughnessMap:maps[2],metalnessMap:maps[2],roughness:1,metalness:1,side:cote?T.DoubleSide:T.FrontSide});m.normalScale.set(1.15,-1.15);
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 plis;varying vec2 vP;varying vec3 vRp,vRn;').replace('#include <uv_vertex>','#include <uv_vertex>\nvP=plis;vRp=position;vRn=normal;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP;varying vec3 vRp,vRn;uniform vec3 ton;uniform float vif,mp,ms;uniform sampler2D mot,ecu;uniform vec4 mq,eq;').replace('#include <map_fragment>','#include <map_fragment>\n{float g=dot(diffuseColor.rgb,vec3(.3,.59,.11));vec3 c=mix(vec3(g),diffuseColor.rgb,vif)*ton;vec3 w=pow(abs(normalize(vRn)),vec3(4.));w/=w.x+w.y+w.z;vec3 q=vRp*mq.y;vec3 t=texture2D(mot,q.zy).rgb*w.x+texture2D(mot,q.xz).rgb*w.y+texture2D(mot,q.xy).rgb*w.z;t=mix(vec3(dot(t,vec3(.3,.59,.11))),t,ms);c=mix(c,t*mq.w*clamp(pow(max(g,0.)*mq.z,mp),.32,1.7),mq.x);diffuseColor.rgb=mix(diffuseColor.rgb,min(c,vec3(.86)),vP.y);vec2 e=(vRp.xy-eq.xy)/eq.z*vec2(-1.,1.);vec4 b=texture2D(ecu,e*.5+.5);diffuseColor.rgb=mix(diffuseColor.rgb,b.rgb,b.a*eq.w*step(max(abs(e.x),abs(e.y)),.98)*step(vRn.z,-.2));}').replace('#include <aomap_fragment>','{float o=vP.x;reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=o*o;reflectedLight.directDiffuse*=.45+.55*o;reflectedLight.directSpecular*=.3+.7*o;float f=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.);reflectedLight.indirectDiffuse*=1.+f*1.1*(1.-metalnessFactor);}')};
  m.customProgramCacheKey=()=>'heros';m.userData.u=u;return m}
 const bodies={};
 /** A body: shape and pictures, kept while somebody uses it. */
 const body=n=>{const B=bodies[n]??={n:0,p:open(n)};B.n++;return B.p};
 const open=n=>(async()=>{const g=shape(n),d=J(`heros_${n}.json`),L=[];for(const p of'ab')for(const c of'cnr')L.push(image(`heros_${n}_${p}_${c}.webp`,c==='c'));const t=await Promise.all(L);return{g,d,t,H:d.tete.map(p=>V(...p))}})();
-async function make(tenue='ombre'){moves();
+async function make(tenue='ombre'){moves();const ecu=(m,g)=>{const u=m.material.userData.u,t=S.ec;u.ecu.value=t??vide;u.eq.value.set(...(POCHE[g]??POCHE.soldat),t&&m===S.m[0]?1:0)};
 const o=new T.Group,S={};let B=null,cur=null,busy=0,gone=false,want='';
 const NM=J('heros_soldat.json').os,PAR=J('heros_soldat.json').par,NB=NM.length,I=Object.fromEntries(NM.map((n,i)=>[n,i])),AN=moves().os.map(n=>I[n]);
 const bones=NM.map(n=>{const b=new T.Bone;b.name=n;return b});PAR.forEach((p,i)=>p<0?o.add(bones[i]):bones[p].add(bones[i]));
@@ -72,7 +75,11 @@ const turn=(P,b,x,y,z=0)=>{q3.setFromEuler(new T.Euler(x,y,z,'YXZ'));P.q[b].prem
 /** Turns the head (y left, x up), the neck and the chest take their share. */
 const look=(P,x,y)=>P.tete.set(x,y,0);
 const LOOK=[[0,0],[1.6,0],[2.5,24],[4.1,27],[5.1,4],[6.3,-2],[7.2,-26],[8.8,-22],[9.9,-3],[11.67,0]],LOOKX=[[0,-3],[2.6,2],[4.8,-6],[7.2,3],[9.6,-4],[11.67,-3]],POIDS=[[0,-1],[4.6,-.8],[6.2,1],[10,.85],[11.67,-1]];
+const GENOU={p:V(.150,-.215,-.250),q:face([-.90,-.16,-.40],[-.10,.95,-.30])};
 const CLIPS={
+ assis:{loop:1,T:()=>DUREE.attente,f(P,t,s){read('idle_neutral_01',t,P);const b=Math.sin(s*Math.PI*2/3.89);P.pel.set(0,0,0);P.pied[0].set(-.055,.375+.010*Math.sin(s*1.7),-.475+.030*Math.sin(s*1.26));P.pied[1].set(.045,.400+.010*Math.sin(s*1.5+2),-.455+.030*Math.sin(s*1.08+1.9));
+   turn(P,I.Hips,.10,0);turn(P,I.Spine1,-.05,0);turn(P,I.Spine2,-.10+.014*b,0);for(const n of['LeftFoot','RightFoot'])turn(P,I[n],-.30+.05*Math.sin(s*1.2+(n[0]==='L'?0:2)),n[0]==='L'?.10:-.10);
+   P.gp.copy(GENOU.p);P.gq.copy(GENOU.q);P.gp.y+=.005*b;P.wr=P.wl=1;look(P,way([[0,-9],[1.5,-13],[3.4,-3],[7.4,-1],[9.5,-6],[11.67,-9]],s)*D,way([[0,14],[1.4,10],[3.2,24],[7.6,27],[9.4,8],[11.67,14]],s)*D)}},
  attente:{loop:1,T:()=>DUREE.attente,f(P,t,s){read('idle_neutral_01',t,P);const w=way(POIDS,s)*.5,b=Math.sin(s*Math.PI*2/3.89);P.pel.x+=w*.050;P.pel.y+=.024;turn(P,I.Hips,0,w*.06,w*.075);
    turn(P,I.Spine2,.016*b,0);const g=pose('bas');P.gp.copy(g.p);P.gq.copy(g.q);P.gp.y+=.006*b;P.gq.premultiply(q3.setFromEuler(new T.Euler(.02*b+.03*Math.sin(s*Math.PI*2/11.67+1),.03*Math.sin(s*Math.PI*4/11.67),0)));P.wr=P.wl=1;look(P,way(LOOKX,s)*D,way(LOOK,s)*D);ecart(P,.022)}},
  verif:{T:()=>DUREE.verif,f(P,t,s){read('idle_neutral_01',.02+s/40,P);P.pel.y+=.024;const a=pose('bas'),b=pose('vue'),c=pose('vue2'),k=way([[0,0],[.62,1],[4.25,1],[5.1,0]],s),j=way([[1.0,0],[1.5,1],[2.7,1],[3.1,0]],s);
@@ -147,10 +154,12 @@ function step(dt){if(!H||!clip)return;const C=CLIPS[clip],L=len(clip);const n=t+
 /** Puts on an outfit; the old one stays until the new one is ready. */
 async function wear(id){want=id;const w=TEINTES[id]??TEINTES[Object.keys(TEINTES).find(k=>TEINTES[k].g===id)]??TEINTES.ombre;if(cur!==w.g){const b=await body(w.g);if(gone||want!==id){drop(w.g);return}
  const old=B;for(const m of S.m??[]){o.remove(m);m.material.dispose();m.skeleton.dispose()}H=b.H;measure();for(let i=0;i<NB;i++)bones[i].quaternion.identity();bones[0].position.copy(H[0]);const inv=H.map(p=>new T.Matrix4().makeTranslation(-p.x,-p.y,-p.z));S.m=b.g.map((g,i)=>{const m=new T.SkinnedMesh(g,cloth(b.t.slice(i*3,i*3+3),w.g!=='raid'||1));m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.bind(new T.Skeleton(bones,inv),new T.Matrix4);o.add(m);return m});if(old)drop(cur);cur=w.g;B=b}
- for(const m of S.m){m.material.userData.u.ton.value.setRGB(...w.c);m.material.userData.u.vif.value=w.s}if(clip)step(0)}
+ for(const m of S.m){m.material.userData.u.ton.value.setRGB(...w.c);m.material.userData.u.vif.value=w.s;motif(m.material.userData.u,m===S.m[0]?w:{g:w.g});ecu(m,w.g)}if(clip)step(0)}
 /** The weapon in his hands: the record of an arsenal (after fitOut), or nothing. */
 function arme(a){if(M){if(M.mo)rest(M.mo);M.o.position.set(0,0,0);M.o.quaternion.identity();M.o.visible=false;M.chez?.add(M.o)}M=null;if(!a)return;a=a.o?a:a.userData?.arme;if(!a?.right)return;const mo=a.obus?null:a.mo??null;if(mo)mo.userData.h0={p:mo.position.clone(),q:mo.quaternion.clone()};const chez=a.o.parent===o?null:a.o.parent;o.add(a.o);a.o.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});M={a,o:a.o,mo,chez,sort:a.n==='VK-7'||a.n==='MG-5'?[0,-.94,-.34]:a.small?[0,-.97,.22]:[0,-1,.02]};if(clip)step(0)}
 await wear(tenue);
+/** The emblem of the player, sewn on the vest. */
+S.ecusson=t=>{S.ec=t;for(const m of S.m??[])ecu(m,cur)};
 S.pente=13.5;S.allure??=0;return Object.defineProperties(S,Object.getOwnPropertyDescriptors({o,play,step,tenue:wear,arme,bones:Object.fromEntries(NM.map((n,i)=>[n,bones[i]])),duree:n=>len(n),get clip(){return clip},get t(){return clip?t*len(clip):0},set t(v){t=v/len(clip)},clips:Object.keys(CLIPS),dispose(){gone=true;arme(null);for(const m of S.m??[]){m.material.dispose();m.skeleton.dispose()}o.removeFromParent();if(cur)drop(cur);cur=null;S.m=null}}))}
 /** Nobody wears it any more: the memory comes back. */
 function drop(n){const B=bodies[n];if(!B||--B.n>0)return;delete bodies[n];B.p.then(b=>{for(const g of b.g)g.dispose();for(const t of b.t){t.dispose();t.image?.close?.()}})}

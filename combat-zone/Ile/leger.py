@@ -16,7 +16,7 @@ for n in F:
             if k in m: (keep if n in ("armes.json", "armes2.json") or re.match("Arme|Gants", nom) else drop).add(m[k])
         if "couleur" in m: keep.add(m["couleur"])
 drop |= {n for n in F if re.fullmatch(r"p_.*_n\.webp", n)} | {"route_relief.webp"}; drop -= keep; drop |= {'film.webm'} if 'film_tel.webm' in F else set()
-UI = re.compile(r"piste_ciel|film|menu_|carte|sol\.webp|ombre|lum_")
+UI = re.compile(r"piste_ciel|film|menu_|carte|sol(_2)?\.webp|ombre|lum_|pack_|fond_|ile_")
 def small(t):
     n, d = t
     if not n.endswith(".webp") or UI.match(n): return n, d

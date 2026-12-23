@@ -272,3 +272,67 @@ Le pack du jour reste le même jusqu’à minuit, même une fois acheté.
 La version affichée dans les menus est toujours « v1.6 » : à changer à l’assemblage (jeu.js).
 Vu en passant, sans rapport avec les packs : en mêlée sur la carte « port », le robot a noté une fois un ennemi sans chemin, vers x 30, z −61.
 Pour continuer sans ouvrir le jeu : essais/labo/banc.cjs montre le soldat, les armes et les mains en une dizaine de secondes ; essais/labo/page.cjs montre la mise en page.
+===== vue3
+-- fait
+   • Touche H (B était déjà prise par le C4) : on passe de la première à la troisième personne à tout moment. Le choix est gardé en mémoire et se règle aussi dans Options > Jeu : « Vue » et « Épaule ». Les deux touches sont dans Options > Clavier et souris.
+   • Touche J : change d’épaule. Manette : Select appuyé longtemps change la vue (appui court = carte), clic du stick gauche en visant change d’épaule.
+   • Caméra derrière l’épaule, plus proche quand on vise, qui passe toute seule dans la lunette des fusils de précision puis revient. Mesuré sur 7 200 images en tournant dans 24 endroits serrés : jamais un mur entre elle et le joueur, jamais sous terre, aucun saut en arrière.
+   • Le corps est la tenue choisie dans le menu, dans la version des matchs. Vu en image : debout, arme basse au repos, marche, course dans toutes les directions, sprint, accroupi, saut, chute, escalade, demi-tour avec les pieds qui suivent, visée en haut et en bas, chute libre, parachute, tyrolienne, nage, plongée, mort.
+   • Les bras suivent les vraies mains de la première personne : rechargement avec le chargeur dans la main, plaque, bandage, grenade, un pistolet dans chaque main, lance-roquettes, etc.
+   • La deuxième arme est dans le dos, ou sur la cuisse pour un pistolet, avec ses accessoires. Le corps et l’arme font leur ombre.
+   • Les tirs arrivent sous la croix : au même point à 1 mm près. Une petite croix rouge montre où la balle s’arrête quand quelque chose cache le canon (vue en image).
+   • Pieds : quand le pied est posé, il glisse de 0,05 à 0,46 m/s pour des vitesses de 1,5 à 8,4 m/s.
+   • Zombies : celui qui se met entre la caméra et le joueur n’est pas dessiné, pour toujours y voir.
+   • Vitesse, entre la première et la troisième personne : au plus 0,07 ms de calcul en plus par image sur l’île. Au même endroit : 514 dessins et 450 000 triangles contre 512 dessins et 477 000 triangles.
+   • Après un aller-retour, la première personne est exactement comme avant : place de l’œil, arme, ombres, réglages.
+   • Robots joueurs en troisième personne : 0 erreur en solo, match à mort, recherche et destruction, zombies (Valbrune et Ligne 13). Avec les morceaux de tous les autres : 0 erreur aussi en nage, plongée, quad, « viser et tirer » et zombies.
+   • Corrigé en passant : la poignée de la MG-5 qui flottait au-dessus du canon. Ajouté : un conseil sur l’écran de chargement.
+-- pas_fait
+   • Pick-up et hélicoptère : le conducteur n’est pas dessiné, car leurs vitres sont noires et pleines et on ne le verrait pas. Sur le quad, c’est la partie eau_quad qui dessine le pilote.
+   • Pas de glissade au sol : ce geste n’existe pas dans le jeu.
+   • Le corps très fin du salon (heros.js) n’est pas utilisé : quatre fois plus de triangles et de grosses images en plus. J’ai pris le corps des matchs (20 000 triangles), déjà en mémoire.
+   • Téléphone : pas de bouton à l’écran pour changer de vue, seulement le réglage dans les options.
+   • Dans un coin très serré, dos au mur de tous les côtés, la vue repasse en première personne le temps d’en sortir (6 à 10 % des images dans les endroits serrés que j’ai choisis exprès).
+-- pas_verifie
+   • Une vraie carte graphique et le nombre d’images par seconde : l’atelier dessine sans carte.
+   • Une vraie manette : seule la logique des boutons a été essayée.
+   • Une partie à deux ou plus en troisième personne : rien n’a changé dans ce qui est envoyé aux amis, mais je ne l’ai pas jouée.
+   • Dans le vrai jeu en image : la montée à la corde, les échelles des quais et le quad (essayé seulement sans image).
+   • Le petit point blanc qui aide à viser en Hardcore, le retour à la première personne quand un chien te plaque au sol, et les films de fin avec la troisième personne allumée : c’est écrit, je ne l’ai pas vu.
+   • Les photos du jeu sont prises avec les petites images de l’atelier : décor flou de près. Pas de belle photo en pleine qualité.
+-- interface
+   À prendre : neuf/vue3.js, crochets.py, credits.txt. Rien dans f/ (aucune donnée ajoutée). Les crochets touchent jeu.js, compte.js, perso.js, menu.js, recharges.js, monde.js, page.html. Ils s’appliquent après ceux de chasse, tir, carte2, film_br et eau_quad (vérifié à 16:22 avec outils/ensemble.sh).
+Objet V3 dans jeu.js, aussi cz.V3 :
+- V3.on : troisième personne demandée et possible. V3.vu : le corps est à l’écran. V3.k : 0 à 1 entre les deux vues.
+- V3.oeil(dt) place la caméra ; V3.corps(dt,now) dessine le corps. Les deux sont appelés dans draw().
+- V3.vise(1) … V3.vise(0) : entre les deux, camera est à l’épaule du joueur, tournée vers le point sous la croix. À mettre autour de tout ce qui part de camera.position (déjà fait pour shoot() et pour toutes les touches de BR.press).
+- V3.matieres(L) : préparé derrière l’écran de chargement par chauffe().
+- V3.change() change la vue, V3.cotes() change l’épaule.
+Réglages : opt.vue3 (0 ou 1), opt.epaule (1 droite, -1 gauche). Touches KeyH et KeyJ dans ACTS.
+Films : le corps s’efface si CINE.on, BR.GF.S.on ou BR.FV.S.on. Un nouveau film qui n’allume pas CINE.on doit être ajouté dans etat() (jeu.js), champ film.
+Eau : le module lit cz.NAGE (on, etat, k, ph) et les mouvements nage, nage_place, brasse, brasse_bas, brasse_haut de perso.js ; sans eux il a sa propre nage.
+perso.js : PP.corps(nom), PP.brut(), PP.images ; un personnage avec a.gene = true n’est pas dessiné.
+monde.js : W.shot(ray, max, skip, 2) = recherche courte autour du point, avec les murs fins.
+hands change de parent en troisième personne (de lens vers V3.epaule) : ne pas supposer que hands est toujours sous la caméra.
+-- photos
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/p3.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/p1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/p2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/z1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/z2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/hud.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/b3.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/b4.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/b2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/b14.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/opt1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/opt2.jpg
+-- credits
+   • Aucun modèle, aucune image, aucun son nouveau : le corps, les mouvements et les armes sont ceux du jeu, déjà crédités.
+-- a_savoir
+   - Au départ, le jeu reste en première personne.
+- p1, p2, hud, p3, z1 et z2 viennent du vrai jeu (p3, z1 et z2 avec les morceaux de tout le monde). Les images b… viennent d’un petit banc d’essai sans décor. p1, p2 et hud datent d’avant les derniers réglages (caméra en intérieur, visée un peu plus à droite).
+- Ce banc est réutilisable : « node banc/b.cjs banc/a3.json vues/x.jpg » donne une feuille de poses en 10 secondes et 500 Mo, sans prendre une place de l’atelier.
+- Les pages avec image tombaient souvent faute de mémoire. outils/atelier6.cjs lance le vrai Chrome à la place ; c’est avec lui que les photos sont enfin passées.
+- La poignée flottante de la MG-5 est enlevée sur l’arme du joueur ; la copie lointaine que portent les autres l’a encore.
+- Tous mes ateliers sont fermés. REPRISE.md explique comment tout relancer.

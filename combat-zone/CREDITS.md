@@ -194,6 +194,13 @@ Rue_Test : immeubles, escaliers de secours, voitures bâchées, poteaux, mobilie
 - « Aug A3 M1with Aimpoint micro T2 » : Al
 - « Shotgun- Benelli M90 (XM1014) » : Nayo 3D
 
+## Version 1.7
+- « US Army UH-60M Black Hawk low poly model » : WTigerTw (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/854bf0feee5b42dc92ac5329976f7942 ; peinture refaite, inscriptions effacées)
+- « Quad Bike 3d » : Deepu.Dra (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/aa9d465112c8419a832f204e0d97fa52 ; repeint et allégé)
+- Sons (Freesound, CC0) : ATV_Engine_Idle_2 et ATV_Engine_Medium_Rev (mickyman5000), Underwater ambience (Merrick079), water splash (audiosmedia), Foley_Natural_Water_Jump_Mono (Nox_Sound), POOL SWIMMING R-L (tbsounddesigns), Gasp Inhale (u3190), Bubbles 001 (ristooooo1)
+- Musique du film de victoire : « Suspense Orchestral Soundtrack - Hurricane » (MusicByMisterbates, Freesound, CC0)
+- Voix du pilote : synthèse libre faite sur place
+
 ## Programmes libres
 - three.js (MIT)
 - PeerJS (MIT)

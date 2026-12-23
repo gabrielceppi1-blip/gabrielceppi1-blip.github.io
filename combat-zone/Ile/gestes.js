@@ -57,10 +57,19 @@ export function gestures({GUNS,W,hands,ready,play}){
    T_[k]+=((Math.max(0,s*k)*.17+Math.max(0,-push)*.15-Math.max(0,push)*.03)-T_[k])*.12;const w=Math.sin(now*1.7+k)*.005+Math.sin(now*5.1+k*2)*.002,P=r(k*.265,.115-T_[k]+w-.5*(1-g),-.43),o=TG[k];o.visible=true;o.position.copy(P).applyMatrix4(M);o.quaternion.copy(Q).multiply(B);
    hand(k,P.clone(),r(-k*.06,.94,-.34),r(-k*.05,-.34,-.94),.020,'poing',1,r(k*.36,-.42,-.12))}}
  const T_={1:0,[-1]:0};
+ // ---------- In the water: [t, sideways, up, forward], the same way for both arms ----------
+ const BRASSE=[[0,.050,-.115,-.56],[.13,.055,-.115,-.60],[.32,.40,-.16,-.47],[.48,.33,-.33,-.29],[.60,.10,-.31,-.27],[.76,.055,-.19,-.42],[1,.050,-.115,-.56]],CRAWL=[[0,.13,-.07,-.58],[.13,.11,-.17,-.60],[.32,.06,-.44,-.36],[.47,.22,-.62,-.02],[.62,.50,-.36,.04],[.80,.40,.00,-.32],[1,.13,-.07,-.58]];
+ let na=0,MEM={};
+ function nage({k,t,sous,pitch,dt}){for(const o of all.children)o.visible=false;na=Math.min(1,na+dt*2.2);eye(sous?-.02:-.045,.02);const B=q.setFromAxisAngle(V(1,0,0),sous?0:-pitch*.55).clone(),r=(x,y,z)=>V(x,y,z).applyQuaternion(B),b=-.42*(1-ease(na));
+  for(const s of[-1,1]){let P,F_,N_,c,e_;if(k==='crawl'){const u=(t+(s>0?0:.5))%1,[x,y,z]=at(CRAWL,u),tire=ramp(u,.08,.22)*(1-ramp(u,.44,.56)),haut=ramp(u,.52,.66)*(1-ramp(u,.86,1));P=r(x*s,y,z);F_=r(-s*.12,.05,-1).lerp(r(-s*.10,-.92,-.40),tire).lerp(r(-s*.30,-.25,-.92),haut);N_=r(-s*.10,-1,-.05).lerp(r(-s*.20,-.35,.92),tire);c='ouvert';e_=r(s*(.42+.22*haut),-.40+.42*haut,-.02)}
+   else if(k==='brasse'){const[x,y,z]=at(BRASSE,t),o=ramp(t,.13,.32),i=ramp(t,.36,.54),f=ramp(t,.62,.80);P=r(x*s,y,z);F_=r(-s*.04,.02,-1).lerp(r(s*.42,-.10,-.88),o*(1-i)).lerp(r(-s*.42,-.32,-.86),i*(1-f));N_=r(s*.28,-.95,0).lerp(r(s*.62,-.46,.62),o*(1-i)).lerp(r(-s*.62,.05,.70),i*(1-f));c='ouvert';e_=r(s*(.40+.16*o*(1-f)),-.40,-.04)}
+   else if(k==='echelle'){const u=(t+(s>0?0:.5))%1,m=ramp(u,.62,1);P=r(s*.165,.17-.50*Math.min(1,u/.62)+.50*m,-.455+.09*Math.sin(m*3.14));F_=r(-s*.55,.50,-.70);N_=r(-s*.05,-.42,-.90);c='poing';e_=r(s*.40,-.55,-.05)}
+   else{const w=t*6.283+(s>0?.5:0),g=Math.sin(w);P=r(s*(.28+.085*g),-.205+.018*Math.cos(2*w),-.45+.03*Math.cos(w));F_=r(s*(.10+.30*g),.10,-1);N_=r(-s*.42*Math.cos(w),-1,.08);c='ouvert';e_=r(s*.50,-.48,-.08)}
+   P.y+=b;/* from one stroke to the other the arms do not jump */const m=MEM[s],w=Math.exp(-dt*15);if(m)[P,F_,N_,e_].forEach((v,i)=>m[i].copy(v.lerp(m[i],w)));else MEM[s]=[P,F_,N_,e_].map(v=>v.clone());hand(s,P,F_,N_,.020,c,1,e_)}}
  // ---------- Short gestures of the left hand, over the weapon ----------
  let shot=null;const start=k=>{shot={k,t:0,T:k==='lance'?.62:.42}};
  function quick(s){const t=s.t/s.T;if(s.k==='lance'){const g=ramp(t,0,.08)*(1-ramp(t,.62,1)),P=at([[0,-.27,.03,-.20],[.30,-.09,.10,-.60],[.55,-.02,-.10,-.62],[1,-.12,-.40,-.40]],t),k=ramp(t,.05,.30);hand(-1,V(...P),V(.05,.95,-.1).lerp(V(.22,-.10,-1),k),V(.1,.05,-1).lerp(V(.05,-.95,-.4),k),.03,k>.3?'ouvert':'charg',g)}
   else{const g=ramp(t,0,.35)*(1-ramp(t,.6,1)),P=at([[0,-.12,-.34,-.40],[.42,-.05,-.20,-.62],[1,-.12,-.42,-.34]],t);hand(-1,V(...P),V(.15,-.35,-1),V(.15,-1,.1),.03,t>.42?'charg':'ouvert',g)}}
  /** b: what the player is busy with. Returns true when the weapon is out of sight. */
  function tick(a,b,dt){for(const o of all.children)o.visible=false;if(shot&&(shot.t+=dt)>=shot.T)shot=null;let g=0;if(b){shot=null;eye(...(b.k==='plaque'?[.02,-.02]:b.k==='soin'?[.06,-.14]:[.03,-.06]));const t=clamp(1-b.t/b.T);g=b.k==='plaque'?plate(b,t):b.k==='soin'?heal(b,t):b.k==='chien'?dogs(b):work(b,t)}else{was=null;if(shot){eye();quick(shot)}}down(a,g);return g>.05}
- return{tick,fly,start,get on(){return!!shot},own:{plaque,poche,rabat,rouleau,bras,bande}}}
+ return{nage(o){if(!o){na=0;MEM={};return}nage(o)},tick,fly,start,get on(){return!!shot},own:{plaque,poche,rabat,rouleau,bras,bande}}}

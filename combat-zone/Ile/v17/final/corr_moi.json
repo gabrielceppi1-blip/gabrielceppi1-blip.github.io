@@ -3,5 +3,15 @@
 "sacre.js",
 "h.near.visible=d<120;",
 "h.near.visible=St.shot!=='carte'||d<120;"
+],
+[
+"modes.js",
+"o=L[0]===me?L[1]:L[0];h=",
+"o=(L[0]===me?L[1]:L[0])??{k:0,name:'…'};h="
+],
+[
+"jeu.js",
+"await chauffe();draw(0,performance.now())}finally{gel--;",
+"await chauffe();draw(0,performance.now())}catch(e){/* the match begins all the same */console.error('prêt',e)}finally{gel--;"
 ]
 ]

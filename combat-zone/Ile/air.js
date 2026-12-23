@@ -1,6 +1,7 @@
 // The air of a place: its sky, the haze that takes the colour of the sun, shadows that soften with distance, water on the ground. Every map has its own.
 import * as T from 'three';
 import {bytes,picture} from './monde.js';
+import {ILE,AIR2} from './iles.js';
 /** Read by every material, without a copy: 0-2 where the sun is, 3 time; 4-6 colour of the haze towards it, 7 where all is hidden; 8 foot of the mist, 9 how fast it thins out above, 10 how much it hugs the ground, 11 wet ground; 12 puddles, 13-15 the least light there is anywhere (nobody hides in pure black). */
 export const AIR=new Float32Array(16);
 /** The depth of the last picture, half as wide: smoke, dust and fire read it to melt where they touch something. */
@@ -84,6 +85,7 @@ export const AIRS={
 const JOUR=AIRS.ile,PETITE={dens:.0042,fonte:.05,rase:.5};
 const DE={quai7:['gris',{cap:[-.45,.62,.55],soleil:[1,.92,.82],force:3.4,lum:1.9,brume:[.36,.41,.46],chaud:[.24,.20,.15],film:{sat:1.02,bal:[.98,1,1.03]}}],bourg:['doux',{cap:[-.70,.40,.55],soleil:[1,.76,.48],force:5.4,film:{chaud:[1.05,1,.92]}}],depot9:['gris',{cap:[.55,.55,.62],force:3.6,soleil:[1,.93,.84],lum:1.9,brume:[.38,.42,.46],chaud:[.22,.19,.15]}],gare:['doux',{cap:[.72,.38,.50],soleil:[1,.74,.46],force:5.2}],scierie:['jour',{cap:[-.62,.50,.55],brume:[.34,.44,.52],film:{sat:1.12}}],hameau:['jour',{cap:[.60,.46,.60],brume:[.40,.52,.70]}],usine:['gris',{cap:[-.60,.48,.60],force:3.8,soleil:[1,.88,.72],lum:1.85,brume:[.37,.39,.40],chaud:[.30,.24,.16],film:{bal:[1.02,1,.96],sat:.98}}],marche:['jour',{cap:[.66,.62,.42]}],chantier:['doux',{cap:[-.80,.42,.30],soleil:[1,.78,.50],force:5.4}],base:['gris',{cap:[.50,.42,.70],force:3.6,soleil:[1,.90,.78],lum:1.9,brume:[.40,.45,.50],film:{bal:[.97,1,1.04]}}],port:['aube',{cap:[.70,.34,.58],soleil:[1,.78,.55],force:4.6,lum:1.7,brume:[.32,.38,.44],chaud:[.55,.40,.26],dens:.0085,film:{bal:[.98,1,1.03]}}],cite:['jour',{cap:[-.50,.60,.62]}],ferme:['doux',{cap:[-.78,.34,.48],soleil:[1,.70,.40],force:5.4,chaud:[.70,.46,.24]}],ruines:['gris',{cap:[.62,.36,.66],force:4.2,soleil:[1,.82,.62],lum:1.8,brume:[.38,.38,.38],chaud:[.38,.28,.18],dens:.006,film:{sat:.92}}],casse:['doux',{cap:[.75,.44,.40],soleil:[1,.80,.54],force:5}],lilas:['jour',{cap:[-.55,.52,.62]}]};
 for(const k in DE)AIRS[k]={...JOUR,...PETITE,image:DE[k][0],...DE[k][1],film:{...JOUR.film,...DE[k][1].film}};
+if(ILE===2)AIRS.ile={...JOUR,...AIR2};
 /** The sky, its light, its haze. set.sky(id): the pictures of a map; set.mood(a): its air. */
 export function atmosphere({gl,scene,sun,phone}){
  const cache={},U={t:{value:null},brume:{value:0},f:{value:scene.fog.color},nuit:{value:0},tour:{value:0},force:{value:1},vrai:{value:1},mont:{value:new T.Vector2(38,48)},teinte:{value:new T.Vector3(1,1,1)},sous:{value:new T.Vector3(.1,.1,.1)},disque:{value:new T.Vector3(1,.8,.6)},haut:{value:new T.Vector3(-.02,.16,.94)},airZ:{value:AIR}};

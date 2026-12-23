@@ -27,7 +27,7 @@ const FICHE={
  'RX-6':{fam:'p',arm:'',cart:'357'},
  'SG-12':{fam:'c',arm:'pompe',port:[0,-.030,-.095]},
  'SA-12':{fam:'c',arm:'droite',port:[-.005,-.040,-.100],pt:[.030,-.010,-.142],pieces:[['levier',13.7,14.7,-1.5,-.5,.25,2.7]],long:.075},
- 'MG-5':{bas:-.018,axe:[-.12,-1,.05],pivot:[0,.070,-.122],T1:[-.075,.055,-.17,.06,.16,-.30],fam:'m',arm:'gauche',pt:[-.048,.036,.012],cart:'556',pieces:[['couvercle',-20,13,5.45,12,-3.95,3.95],['levier',-10.3,1.3,2.3,5.5,-5.8,-1.3]],long:.11},
+ 'MG-5':{bas:-.018,axe:[-.12,-1,.05],pivot:[0,.070,-.122],T1:[-.075,.055,-.17,.06,.16,-.30],fam:'m',arm:'gauche',pt:[-.048,.036,.012],cart:'556',pieces:[['couvercle',-20,13,5.45,12,-3.95,3.95],['levier',-10.3,1.3,2.3,5.5,-5.8,-1.3],['perdu',14.5,27.5,10,17.5,-5.8,-2.4]],long:.11},
  'GT-7':{fam:'m',arm:'',axe:[-1,-.55,.1],T1:[-.02,.055,-.16,.12,.10,-.24],pieces:[['boite',-7.8,7.2,-6.1,-.5,-10.8,-5.1]]}};
 const CART={'556':[.0048,.045,.0125],'762':[.0056,.039,.018],'308':[.0060,.051,.020],'9':[.0049,.019,.010],'50':[.0066,.031,.013],'357':[.0059,.041,.007]};
 /** Smooth curve through keys [t, …]: no bump beyond a key, a stop where two keys are equal. sec: arrives at full speed (a knock). */
@@ -44,7 +44,7 @@ export function recharges({group,single,grab,own}){
  function coupe(a){const F=FICHE[a.n];if(a.n==='KP-9')levierKP(a);if(!F?.pieces)return;a.pc={};for(const m of a.core.children.slice()){const g=m.geometry,P=g.attributes.position,I=g.index.array,out={},rest=[];let n=0;
    for(let i=0;i<I.length;i+=3){let k='';for(const[name,z0,z1,y0,y1,x0,x1]of F.pieces){let ok=true;for(let j=0;j<3&&ok;j++){const v=I[i+j],x=P.getX(v)*100,y=P.getY(v)*100,z=-P.getZ(v)*100;ok=z>=z0-.05&&z<=z1+.05&&y>=y0-.05&&y<=y1+.05&&x>=x0-.05&&x<=x1+.05}if(ok){k=name;break}}if(k){(out[k]??=[]).push(I[i],I[i+1],I[i+2]);n++}else rest.push(I[i],I[i+1],I[i+2])}
    if(!n)continue;const copy=L=>{const h=new T.BufferGeometry;for(const k in g.attributes)h.setAttribute(k,g.attributes[k]);h.setIndex(L);h.boundingSphere=g.boundingSphere;return h};m.geometry=copy(rest);
-   for(const k in out){const p=a.pc[k]??=(()=>{const o=new T.Group;a.o.add(o);return o})();p.add(new T.Mesh(copy(out[k]),m.material))}}}
+   for(const k in out){if(k==='perdu')continue;const p=a.pc[k]??=(()=>{const o=new T.Group;a.o.add(o);return o})();p.add(new T.Mesh(copy(out[k]),m.material))}}}
  /** The cocking handle that this model lacks: a knob on the left of its tube. */
  const levierKP=a=>{const o=new T.Group,c=(r,h,x)=>{const m=new T.Mesh(new T.CylinderGeometry(r,r*.94,h,14).rotateZ(Math.PI/2),steel);m.position.set(x,.031,-.190);o.add(m)};c(.0042,.020,-.018);c(.0072,.014,-.033);c(.0150,.004,-.012);a.pc={levier:o};a.o.add(o)};
  const brass=new T.MeshStandardMaterial({name:'Laiton',color:0xb08a3c,metalness:.95,roughness:.34}),copper=new T.MeshStandardMaterial({name:'Laiton rouge',color:0x9a5a34,metalness:.9,roughness:.40}),steel=new T.MeshStandardMaterial({color:0x1b1d1f,metalness:.7,roughness:.45}),red=new T.MeshStandardMaterial({color:0x7a1512,roughness:.6}),CG={};

@@ -9,7 +9,7 @@ for f in glob.glob(R+'*.js')+glob.glob(R+'page.html')+glob.glob(R+'*.json')+glob
     if u!=t: open(f,'w',encoding='utf8').write(u);n+=1;print('version',f.split('/')[-1])
 assert n
 # What the readers found. Two of them may have corrected the same line: the first one is right, the second is left out when it says the same thing (or is in the list of those already judged).
-ORDRE=['zombies_multi','packs_comptes','eau_quad_vue','br_carte_film','assemblage_poids','habits','moi'];JUGE=json.load(open(S+'v17/final/juge.json')) if __import__('os').path.exists(S+'v17/final/juge.json') else []
+ORDRE=['zombies_multi','packs_comptes','eau_quad_vue','br_carte_film','assemblage_poids','habits','poignet','montagnes','moi'];JUGE=json.load(open(S+'v17/final/juge.json')) if __import__('os').path.exists(S+'v17/final/juge.json') else []
 norm=lambda s:''.join(s.split())
 for k in ORDRE:
     for j in [S+'v17/final/corr_%s.json'%k]:

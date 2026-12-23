@@ -1,0 +1,5 @@
+"m":"solo","seed":601,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"duo","seed":602,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"trio","seed":603,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"survie","carte":"ligne","seed":604,"sec":3600,"ms":60000,"vie":85,"balles":1
+"m":"mme","carte":"scierie","seed":605,"sec":600,"ms":30000

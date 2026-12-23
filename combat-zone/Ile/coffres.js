@@ -24,7 +24,7 @@ const heart=inst(new T.PlaneGeometry(.80,.80).rotateX(-Math.PI/2).translate(0,.3
 const probe={start:v3(),end:v3(),radius:.40};const fitsHere=(cap,x,y,z)=>{cap.radius=.40;cap.start.set(x,y+.47,z);cap.end.set(x,y+.95,z);return!W.touch(cap)};
 /** New places for each match. L: [x, y, z, better]. */
 function fill(S,n,cap){all.length=0;for(const L of S){const o=L.slice();while(all.length<n&&o.length){const[x,y,z,b]=o.splice(Math.random()*o.length|0,1)[0],g=W.under(x,y+.6,z,1.6);if(g<y-.5||g<-.5||all.some(c=>(c.x-x)**2+(c.z-z)**2<64&&Math.abs(c.y-g)<5)||!fitsHere(cap,x,g+.02,z))continue;all.push({x,y:g,z,b,r:Math.round(Math.random()*4)*Math.PI/2+(Math.random()-.5)*.5,o:0,open:false})}}}
-const near=(p,y)=>{let b=null,d=1.75;for(const c of all)if(!c.open&&Math.abs(c.y-y)<1.2){const e=Math.hypot(c.x-p.x,c.z-p.z);if(e<d){d=e;b=c}}for(const c of drops)if(c.land&&!c.open&&!c.theirs){const e=Math.hypot(c.p.x-p.x,c.p.z-p.z);if(e<2.4&&Math.abs(c.p.y-y)<1.6)b=c}return b};
+const near=(p,y)=>{let b=null,d=1.75;for(const c of all)if(!c.open&&Math.abs(c.y-y)<(c.y<-1.2?2.2:1.2)){const e=Math.hypot(c.x-p.x,c.z-p.z);if(e<d){d=e;b=c}}for(const c of drops)if(c.land&&!c.open&&!c.theirs){const e=Math.hypot(c.p.x-p.x,c.p.z-p.z);if(e<2.4&&Math.abs(c.p.y-y)<1.6)b=c}return b};
 function put(L,n,m,c){for(const o of L)o.setMatrixAt(n,m)}
 /** The song of the three closest chests, each at its place in space: left, right, behind, above. A closed floor makes it dull, a golden one sings higher. */
 const VOICES=3,REACH=34;let hum=null;

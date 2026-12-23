@@ -1,0 +1,5 @@
+m:'melee',carte:'bourg',sec:300,ms:60000,seed:51
+m:'rd',carte:'marche',sec:400,ms:80000,seed:52
+m:'h24',sec:300,ms:60000,seed:53
+m:'trio',sec:900,ms:110000,seed:54,vie:50,balles:1
+m:'survie',carte:'valbrune',sec:420,ms:100000,seed:55,vie:85,balles:1
