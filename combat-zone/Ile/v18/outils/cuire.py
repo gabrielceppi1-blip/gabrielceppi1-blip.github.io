@@ -20,7 +20,10 @@ def bake(o, target):
     bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.bake(type="DIFFUSE", pass_filter={"DIRECT", "INDIRECT"}, target=target)
 bake(o, "IMAGE_TEXTURES"); a = np.empty(S * S * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(S, S, 4)[..., :3]; f = 9.
 from PIL import Image, ImageFilter
-for x, y, w_, h_ in j["rect"]:                              # each face is smoothed alone: no grain, no light running from one face to the other
+PROPRE = False
+try: sys.path.insert(0, "/tmp/claude-0/s/676820219990/scratchpad/v18/outils"); from lisse import lisse; a = lisse(np.ascontiguousarray(a, np.float32).copy(), [tuple(int(v) for v in r) for r in j["rect"]], S); PROPRE = True
+except Exception as e: print("SANS LISSAGE", e, flush=True)
+for x, y, w_, h_ in ([] if PROPRE else j["rect"]):          # each face is smoothed alone: no grain, no light running from one face to the other
     x0, y0, x1, y1 = max(0, x - 1), max(0, y - 1), min(S, x + w_ + 1), min(S, y + h_ + 1); z = a[y0:y1, x0:x1]
     for _ in range(3):
         if min(z.shape[:2]) < 3: break

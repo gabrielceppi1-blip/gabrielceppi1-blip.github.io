@@ -1,0 +1,10 @@
+// Thirty draws: every place is checked by other means than those which chose it
+const LA=cz.BR.LA,AI=cz.AI,W=cz.W,out=[],R=(a,b)=>a+Math.random()*(b-a),f=v=>+(+v).toFixed(1);let mauvais=0,total=0,ms=0,pire=0,hors=0;const min={30:1e9,10:1e9},nb={};
+for(let i=0;i<30;i++){let z=null;for(let k=0;k<400&&!z;k++){const j=AI.nearFree(R(-430,430),R(-430,430));if(j<0||!AI.linked(j))continue;const x=AI.X(j),q=AI.Z(j),y=W.terrain(x,q);if(y<1.8)continue;let s=0;for(let a=0;a<8;a++)s=Math.max(s,Math.abs(W.terrain(x+Math.cos(a*.785)*9,q+Math.sin(a*.785)*9)-y));if(s<3.4)z={x,z:q}}
+ z.r=i%2?10:30;const Z={x:z.x+R(-8,8),z:z.z+R(-8,8),r:i%2?30:70},n=i%3?6:5,t=performance.now(),L=LA.places(z,n,Z),d=performance.now()-t;ms+=d;pire=Math.max(pire,d);nb[L.length+'/'+n]=(nb[L.length+'/'+n]??0)+1;
+ L.forEach(([x,q],k)=>{total++;const y=W.terrain(x,q),pb=[];if(y<.6)pb.push('eau '+f(y));const u=W.under(x,150+y,q,300);if(Math.abs(u-y)>.45)pb.push('dessous un toit '+f(u-y));const c=cz.body.clone();c.radius=.5;c.start.set(x,y+.6,q);c.end.set(x,y+1.6,q);if(W.touch(c))pb.push('dans un mur');
+  // somebody comes on foot from sixty metres away
+  let w=null;for(let g=0;g<12&&!w;g++){const a=R(0,6.28),j=AI.nearFree(x+Math.cos(a)*60,q+Math.sin(a)*60);if(j>=0&&AI.linked(j)){const p=AI.way(AI.X(j),AI.Z(j),x,q,60000);if(p&&Math.hypot(p.at(-1)[0]-x,p.at(-1)[1]-q)<2.2)w=p}}if(!w)pb.push('personne n’y arrive');
+  let pente=0;for(let a=0;a<8;a++)pente=Math.max(pente,Math.abs(W.terrain(x+Math.cos(a*.785)*1.5,q+Math.sin(a*.785)*1.5)-y));if(pente>.6)pb.push('pente '+f(pente));
+  if((W.PL.rail?.voie??[]).some(p=>Math.hypot(p[0]-x,p[1]+q)<5))pb.push('sur la voie');if(AI.HOMES.some(h=>h.deep?.(x,q)))pb.push('dans une maison');const e=Math.min(...L.filter((_,m)=>m!==k).map(o=>Math.hypot(o[0]-x,o[1]-q)));min[z.r]=Math.min(min[z.r],e);if(e<z.r/3)pb.push('trop près '+f(e));const h=Math.hypot(x-z.x,q-z.z);if(h>z.r)hors++;if(h>Z.r)pb.push('hors de la zone');if(pb.length){mauvais++;out.push([i,f(x),f(q),...pb].join(' '))}})}
+return JSON.stringify({total,mauvais,nb,ecartMin:min,horsDuProchainCercle:hors,'ms par tirage':f(ms/30),pire:f(pire)})+'\n'+out.slice(0,20).join('\n')

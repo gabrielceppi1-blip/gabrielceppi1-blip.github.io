@@ -201,6 +201,36 @@ Rue_Test : immeubles, escaliers de secours, voitures bâchées, poteaux, mobilie
 - Musique du film de victoire : « Suspense Orchestral Soundtrack - Hurricane » (MusicByMisterbates, Freesound, CC0)
 - Voix du pilote : synthèse libre faite sur place
 
+## Version 1.8
+- « Bedroom Furniture Set - Game Ready » : Melon Polygons (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/c30a07d2f8bc4f0a843f1629c5ef78c4 ; allégé, textures réunies avec celles des autres meubles)
+- « SM Bed » : Yenikholic (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/a8f00773d9c84741bddfb390f43a69fb ; allégé, textures réunies avec celles des autres meubles)
+- « Messy Bed » : lucaboechat (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/aebc9bae5a4d459494d1e5de76658d5a ; allégé, textures réunies avec celles des autres meubles)
+- « Modular kitchen cabinets » : sauti (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/4b765920f7c34676acda91c0bfd87abd ; allégé, textures réunies avec celles des autres meubles)
+- « Small Kitchen with Oven » : AleixoAlonso (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/e783d6d64f8c453ab534bdde715b210d ; allégé, textures réunies avec celles des autres meubles)
+- « Not-too-modern fridge » : anDDDres (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/fe9bd6617f924ac096cb37e2157c4d2a ; allégé, textures réunies avec celles des autres meubles)
+- « Old Fridge » : sergeilihandristov (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/6b2862c241754f5d81690e8664e41091 ; allégé, textures réunies avec celles des autres meubles)
+- « Antique Wardrobe » : matejbiskup97 (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/9e194868da754d55afc876127dc8f74b ; allégé, textures réunies avec celles des autres meubles)
+- « Bathtub » : 3ddominator (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/3350f81025974c53808a2efd2b31d4fd ; allégé, textures réunies avec celles des autres meubles)
+- « Toilet » : HippoStance (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/132a8ee2af3a40d39d270fbed3d3666c ; allégé, textures réunies avec celles des autres meubles)
+- « Game-Ready: Washing Machine » : Melon Polygons (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/6043c99592764c54b42f0af4a5d89f0c ; allégé, textures réunies avec celles des autres meubles)
+- « Bathroom Furniture Set - Game Ready » : Melon Polygons (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/0aabe78df5be407ea48e7ed70afd16a0 ; allégé, textures réunies avec celles des autres meubles)
+- « Shower Room - Assets » : Evan Petrov (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/8e13a866ee184bed95bb5b59ddee62cd ; allégé, textures réunies avec celles des autres meubles)
+- « Furniture from the 90s » : Kira (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/92b360994a7f432091e3ad95b865c54c ; allégé, textures réunies avec celles des autres meubles)
+- « Antique Wooden Wardrobe » : Kuutti Siitonen (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/a3c221e5504d40a8ba019f8f1bf5ab0e ; allégé, textures réunies avec celles des autres meubles)
+- « Church Pew Bench » : tori.cane (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/9b8ceb6bc94745b69b822cdeccb3a6d2 ; allégé, textures réunies avec celles des autres meubles)
+- « Old Church Altar » : Sam Constance (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/d488e4e4966340219fbd62d7ad022e5a ; allégé, textures réunies avec celles des autres meubles)
+- « Medieval Fireplace (Free) » : wolfgar74 (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/36b73510064943d2b7a08918339dfb99 ; allégé, textures réunies avec celles des autres meubles)
+- « Fireplace Low-poly » : MaX3Dd (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/d1473f5f384a411f979b99214de9f2a9 ; allégé, textures réunies avec celles des autres meubles)
+- « Old Work Bench » : Oliver Triplett (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/9fbc30ba31a546fe9370e6de2dcc0707 ; allégé, textures réunies avec celles des autres meubles)
+- « Low-Poly PSX Style Vintage Rugs Pack » : Icevanilla (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/90e8651994e54ea2ab6afa442962595e ; allégé, textures réunies avec celles des autres meubles)
+- « Old coat rack » : Ehnri (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/f7125e65dd004381aa3e9882ef74e963 ; allégé, textures réunies avec celles des autres meubles)
+- « Antique Book Set » : FrodoUndead (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/a7e1164cca004a65ab53ce0e8553586c ; allégé, textures réunies avec celles des autres meubles)
+- « Curtains » : CommunicationNode (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/e5b01c717dbd4244b861168eddd67375 ; allégé, textures réunies avec celles des autres meubles)
+- « Victorian Fire Place (Free) » : wolfgar74 (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/7154a82dc7844075996c65aeb508bfd5 ; allégé, textures réunies avec celles des autres meubles)
+- Meubles, objets, sols et murs : Poly Haven (CC0)
+- Papiers peints, affiches, plans des pièces, portes et lumières : faits pour ce jeu
+- Sons de portes (Freesound, CC0) : 321086 (BenjaminNelan), 266682 (wjtaylor), 15419 (pagancow), 425089 (NeoSpica)
+
 ## Programmes libres
 - three.js (MIT)
 - PeerJS (MIT)

@@ -13,7 +13,7 @@ def lit_garni(M, x, y, a, s=(1, 1, 1), couverture='Papier damas rouge'):        
     w, l, h = .40 * s[0], .90 * s[1], .44 * s[2]; bloc(-w, -l, z + h, w, l, z + h + .13, 'Rideau lin'); bloc(-w * .72, l - .40, z + h + .13, w * .72, l - .06, z + h + .23, 'Rideau lin'); bloc(-w - .02, -l + .02, z + h - .08, w + .02, l - .55, z + h + .16, couverture)
 M = Maison('ferme_blanche')
 Z, H = 1.25, 4.1                                                  # ground floor, first floor
-T = M.trou_escalier(.74, -1.5, 'n', H - Z, 1., 3.7)
+T = M.trou_escalier(.74, -1.5, 'n', H - Z, 1., 3.7); T = (T[0], T[1], 1.24, T[3])                                                  # the hole stops at the wall
 sal = M.piece(-2.85, -2.83, 1.24, 3.8, z=Z, h=2.7, mur='Papier damas bleu', sol='Parquet', plafond='Planches blanches', tremie_h=T, nom='salon')
 cui = M.piece(-5.4, -2.83, -2.97, 3.8, z=Z, h=2.7, mur='Planches blanches', sol='Carreaux uses', plafond='Plafond', nom='cuisine')
 cel = M.piece(1.66, -2.1, 3.04, 3.1, z=Z, h=2.52, mur='Planches blanches', sol='Plancher brut', plafond='Planches blanches', nom='cellier')
@@ -23,6 +23,8 @@ ch2 = M.piece(-5.4, -2.83, -1.02, .38, z=H, h=2.75, mur='Papier raye vert', sol=
 sdb = M.piece(-.9, -2.83, 1.24, -1.1, z=H, h=2.75, mur='Planches blanches', sol='Carrelage', plafond='Planches blanches', nom='salle de bain')
 M.porte('s', -2.2, .97, 1.8, z=Z, style='sienne', cadre='Bois peint')
 M.porte('w', .463, .96, 1.78, z=Z, style='sienne', cadre='Bois peint', marches=Z)
+for y in (-.215, 1.14):                                           # a white rail on both sides of the high steps
+    M.garde_corps((-6.02, y, Z - .02), (-8.28, y, .14), .92, 'Bois peint', 'near'); M.box((-6.07, y - .05, Z - .3), (-5.97, y + .05, Z + .98), 'Bois peint', col=False); M.box((-8.33, y - .05, -.3), (-8.23, y + .05, 1.12), 'Bois peint', col=False)
 M.porte('e', 1.45, .95, 1.79, z=Z, style='sienne', cadre='Bois peint', battants=2)
 M.ote((-.6, -3.9, 4.6), (.16, -3.08, 5.12))                       # the air conditioner that hung in the window
 M.fenetre('s', -4.72, -4.07, 1.86, 3.04, croisillons=1, rideaux=.8); M.fenetre('s', -.77, .46, 1.79, 3.05, croisillons=1, rideaux=True)
@@ -35,6 +37,10 @@ M.fenetre('n', -.06, .56, 4.76, 5.9, croisillons=1, rideaux=True); M.fenetre('n'
 M.fenetre('e', -1.79, -1.18, 4.76, 5.9, croisillons=1); M.fenetre('e', 2.02, 2.64, 4.76, 5.9, croisillons=1)
 M.passage('y', -2.97, -2.85, -1.05, -.1, z=Z); M.ote((1.2, 1.55, Z - .02), (1.7, 2.75, Z + 2.15)); M.passage('y', 1.24, 1.66, 1.55, 2.75, z=Z, h=2.12)
 M.passage('y', -1.02, -.9, 2.65, 3.55, z=H); M.passage('y', -1.02, -.9, -.86, .04, z=H); M.passage('x', -1.1, -.98, -.8, .08, z=H)
+def rampe(x0, y0, z0, x1, y1, z1, a, b, sens):
+    """An unseen slope over the steps the model has, so that one goes up without a jolt: from (z0) to (z1) along sens ('x' or 'y'), between a and b on the other axis."""
+    q = [(x0, a, z0), (x1, a, z1), (x1, b, z1), (x0, b, z0)] if sens == 'x' else [(a, y0, z0), (a, y1, z1), (b, y1, z1), (b, y0, z0)]; n = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0])); M.poly(q if n[2] > 0 else q[::-1], 'Bois sombre', '', True)
+rampe(0, -5.22, 0, 0, -3.36, 1.09, -3.15, -1.1, 'y'); rampe(0, -3.36, 1.09, 0, -3.02, 1.26, -2.75, -1.65, 'y'); rampe(6.53, 0, 0, 4.6, 0, 1.105, .78, 2.33, 'x'); rampe(3.62, 0, 1.105, 3.2, 0, 1.26, .92, 1.98, 'x')
 # ----- the living room -----
 M.r = sal; M.escalier(.74, -1.5, 'n', Z, H - Z, 1., 3.7, rampe='g')
 M.au_mur('cheminee_a', 'w', 1.55); M.au_mur('pendule', 'w', 1.55, z=1.24, e=.15, col=False); M.au_mur('vase_a', 'w', 1.05, z=1.24, e=.15, col=False); M.au_mur('cadre_b', 'w', 1.55, z=1.52, s=.9)
@@ -52,9 +58,11 @@ M.r = cel; M.au_mur('rayon_b', 's', 2.02); M.au_mur('vivres', 's', 2.02, z=1.14,
 M.au_mur('banc', 'n', 2.4, s=.9); M.au_mur('portemanteau', 'n', 2.4, z=1.55, s=.9); M.meuble('seau', 2.75, -.95, 30); M.meuble('tapis_17', 2.35, .5, 0, s=(.5, .5, 1)); M.lampe('plafonnier', 2.35, .3, s=.7)
 # ----- the gallery upstairs -----
 M.r = gal; M.garde_corps((T[0], T[1], H), (T[0], T[3], H), .95); M.garde_corps((T[0], T[1], H), (1.24, T[1], H), .95)
-M.au_mur('commode_a', 'e', 3.18, s=(.88, .85, .9)); M.au_mur('buste', 'e', 3.18, z=1.09, e=.1, col=False); M.au_mur('plante_a', 'n', .27, e=.05, s=.9); M.au_mur('cadre_b', 'w', 1.6, z=1.45, s=.8); M.meuble('tapis_7', -.35, .55, 0, s=(.4, .75, 1)); M.au_mur('miroir', 'w', .5, z=1.3); M.au_mur('cadre_a', 'w', 2.35, z=1.5, s=.8); M.lampe('plafonnier', -.3, 2.9, s=.8); M.lampe('plafonnier', -.3, .2, s=.8, eclaire=False)
+M.au_mur('gueridon', 'e', 3.42, s=(1, 1, 1.25)); M.au_mur('buste', 'e', 3.42, z=.70, e=.08, col=False); M.au_mur('plante_a', 'n', .27, e=.05, s=.9); M.au_mur('cadre_b', 'w', 1.6, z=1.45, s=.8); M.meuble('tapis_7', -.35, .55, 0, s=(.4, .75, 1)); M.au_mur('miroir', 'w', .5, z=1.3); M.au_mur('cadre_a', 'w', 2.35, z=1.5, s=.8); M.lampe('plafonnier', -.3, 2.9, s=.8); M.lampe('plafonnier', -.3, .2, s=.8, eclaire=False)
 # ----- the two bedrooms, the bathroom -----
-M.r = ch1; M.au_mur('lit_a', 'w', 1.5, e=.06); M.au_mur('chevet_b', 'w', 2.62, s=(.9, .9, 1)); M.au_mur('lanterne', 'w', 2.62, z=.62, e=.15, col=False); M.meuble('tapis_14', -3.1, 1.75, 0, s=.85); M.au_mur('armoire_c', 's', -2.0, s=(.95, 1, 1)); M.au_mur('bureau_bois', 'n', -2.62, s=(.78, .72, .8), tourne=180, e=.0); M.au_mur('cadre_a', 'w', 1.5, z=1.5); M.au_mur('livres_a', 'n', -2.85, z=.53, e=.2, s=.8, col=False); M.lampe('lustre_c', -3.1, 2.1)
+M.r = ch1; M.au_mur('lit_a', 'w', 1.5, e=.06); M.au_mur('chevet_b', 'w', 2.62, s=(.9, .9, 1)); M.au_mur('lanterne', 'w', 2.62, z=.62, e=.15, col=False); M.meuble('tapis_14', -3.1, 1.75, 0, s=.85); M.au_mur('armoire_c', 's', -2.0, s=(.95, 1, 1)); M.au_mur('bureau_bois', 'n', -2.62, s=(.78, .72, .8), e=.02); M.au_mur('cadre_a', 'w', 1.5, z=1.5); M.au_mur('livres_a', 'n', -2.95, z=.53, e=.08, s=.8, col=False); M.au_mur('lampe_tuyau', 'n', -2.35, z=.53, e=.12, col=False); M.lampe('lustre_c', -3.1, 2.1)
 M.r = ch2; lit_garni(M, -4.87, -1.80, 180, s=(1.05, 1, 1)); M.au_mur('chevet_a', 's', -4.0, s=.9); M.au_mur('reveil', 's', -4.0, z=.63, e=.15, col=False); M.au_mur('divan', 'n', -4.2, s=.9); M.meuble('tapis_5', -3.0, -1.35, 0, s=.8); M.au_mur('commode_b', 'n', -2.3); M.au_mur('tele_a', 'n', -2.3, z=.82, e=.12, s=.85, col=False); M.au_mur('valise', 'e', -1.95, s=.9); M.au_mur('cadre_b', 'e', -1.9, z=1.4, s=.9); M.lampe('lustre_c', -3.2, -1.2)
 M.r = sdb; M.au_mur('baignoire', 's', .3, e=.05); M.au_mur('lavabo', 'w', -1.75, z=.24); M.au_mur('toilettes', 'e', -1.45); M.meuble('tapis_8', -.1, -1.55, 90, s=(.28, .32, 1)); M.lampe('plafonnier', .2, -1.8, s=.7)
+# no chest and no weapon under the stairs (M.trap: places the game leaves empty)
+M.trap += [(.2, -1.8, 1.24, .25, Z), (-5.4, 2.4, -3.3, 3.8, H)]
 M.fini()

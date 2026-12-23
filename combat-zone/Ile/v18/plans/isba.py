@@ -36,7 +36,10 @@ def interieur(lo, hi, pas):
 M.porte('s', .685, .93, 1.93, z=Z, style='sienne', cadre='Bois sombre', seuil='Bois sombre')
 M.porte('n', .62, .88, 1.95, z=Z, style='planches', bois='Planches grises', cadre='Bois sombre', marches=Z, seuil='Bois sombre')
 interieur(np.array([-3.66, -2.12, .70]), np.array([4.02, 3.10, 3.25]), .62)
-M.poly([(-1.05, -3.4, 0), (-.02, -3.4, Z), (-.02, -2.3, Z), (-1.05, -2.3, 0)][::-1], 'Bois sombre', '', True); M.poly([(-1.05, -3.4, 0), (-.02, -3.4, Z), (-.02, -2.3, Z), (-1.05, -2.3, 0)], 'Bois sombre', '', True)   # one climbs the steps of the porch without a jolt
+def rampe(x0, y0, z0, x1, y1, z1, a, b, sens):
+    """An unseen slope over the steps the model has, so that one goes up without a jolt: from (z0) to (z1) along sens ('x' or 'y'), between a and b on the other axis."""
+    q = [(x0, a, z0), (x1, a, z1), (x1, b, z1), (x0, b, z0)] if sens == 'x' else [(a, y0, z0), (a, y1, z1), (b, y1, z1), (b, y0, z0)]; n = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0])); M.poly(q if n[2] > 0 else q[::-1], 'Bois sombre', '', True)
+rampe(-1.26, 0, 0, -.10, 0, .80, -3.42, -2.2, 'x'); M.poly([(-3.66, -2.3, Z - .005), (4.02, -2.3, Z - .005), (4.02, 3.2, Z - .005), (-3.66, 3.2, Z - .005)], 'Bois sombre', '', True)      # the floor of the model held nobody
 # ----- the white stove: body, sleeping place above, chimney, mouth and fire -----
 M.r = sal
 def four(a, b, faces='snwet', m='Mur blanc', col=True): M.box(a, b, m, faces, layer='in', col=col)
@@ -60,8 +63,9 @@ M.lampe('lanterne', -2.0, -.1, long=.32, s=1.35); M.lampe('lanterne', -2.6, .95,
 # ----- the entrance and the kitchen -----
 M.r = cui; M.au_mur('buffet_b', 'n', 1.62, e=.06); M.au_mur('cruche', 'n', 1.62, z=.95, e=.15, col=False); M.au_mur('gaziniere', 'n', 3.42, e=.08); M.au_mur('bouilloire', 'n', 3.42, z=.87, e=.16, col=False); M.meuble('table_d', 2.5, 2.62, 0, s=(.8, .85, .95)); M.meuble('bol', 2.3, 2.62, 0, z=.8, col=False); M.meuble('vivres', 2.68, 2.66, 0, z=.8, s=.9, col=False)
 M.au_mur('tabouret_a', 'e', 1.62, e=.1); M.meuble('seau', 3.52, 1.2, 30, col=True)
-M.au_mur('portemanteau', 'w', -1.35, z=1.45, s=.75, e=.05); M.au_mur('caisse_a', 'w', -1.35, e=.04, s=.85); M.meuble('tapis_16', .68, -.85, 0, s=(.42, .45, .5))
+M.au_mur('portemanteau', 'w', -1.35, z=1.45, s=.75, e=.05); M.meuble('caisse_a', 1.13, -.75, 270, s=.85); M.meuble('lanterne', 1.13, -.62, 0, z=.29, col=False); M.meuble('banc', 1.95, 1.33, 180, s=(.95, .9, 1)); M.meuble('cadre_b', 1.95, 1.09, 180, z=1.35, s=.8); M.meuble('tapis_9', 1.75, 1.95, 90, s=(.42, .42, .8)); M.meuble('tapis_16', .68, -.85, 0, s=(.42, .45, .5))
 # ----- the small room -----
-lit_garni(M, 3.22, -.92, 180, s=(.92, .92, .95), couverture='Papier fleurs bleu'); M.meuble('chevet_b', 2.42, -1.6, 180, s=.9); M.meuble('lanterne', 2.42, -1.6, 0, z=.56, col=False); M.meuble('malle', 2.02, -.35, 90, s=.9); M.meuble('tapis_13', 2.45, -.55, 0, s=(.3, .4, .8))
+lit_garni(M, 3.22, -.92, 180, s=(.92, .92, .95), couverture='Papier fleurs bleu'); M.meuble('chevet_b', 2.48, -1.6, 180, s=.9); M.meuble('lanterne', 2.48, -1.6, 0, z=.56, col=False); M.meuble('tabouret_a', 1.98, -1.62, 0); M.meuble('tapis_13', 2.45, -.55, 0, s=(.3, .4, .8))
 M.lampe('lanterne', .68, .9, long=.3, s=1.35); M.lampe('lanterne', 2.7, 1.85, long=.2, s=1.2); M.lampe('lanterne', 2.5, -.7, long=.15, s=1.2)
+M.trap.append((X0 - .05, Y0 - .25, X1, Y1, Z))                         # nothing to pick up inside the stove
 M.fini()

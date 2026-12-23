@@ -1,5 +1,8 @@
 import sys; sys.path.insert(0, "/tmp/claude-0/s/676820219990/scratchpad/v18/outils")
 from maisons import *
+G_ = ('green_metal_rust_gris.webp', 'green_metal_rust_n.webp')      # smooth metals: the plate of the game is a chequered one
+matiere('Fonte', *G_, [.075, .08, .085], .7, 2.); matiere('Acier lisse', *G_, [.20, .21, .23], .5, 2.); matiere('Bronze', *G_, [.27, .20, .09], .5, 2.)
+matiere('Papier', None, None, [.74, .71, .62], .9, 1.); matiere('Cire', None, None, [.86, .80, .64], .6, 1.)
 # ----- small helpers (same block in every plan of this series) -----
 def boite(M, x, y, w, d, an, lo, hi, nom, col=True):
     """What one bumps into: a box turned by an (radians), w and d are half sizes."""
@@ -52,12 +55,58 @@ def roue(M, o, axe, R, m="Acier sombre", rayons=6, jante=.09, larg=.10, n=24, mo
     """A wheel with spokes."""
     e = larg / 2; tour(M, [(R - jante, -e), (R, -e), (R, e), (R - jante, e), (R - jante, -e)], m, o, axe, n); tour(M, [(0, -e * 1.3), (moyeu, -e * 1.3), (moyeu, e * 1.3), (0, e * 1.3)], m, o, axe, 12); w = np.array(axe, float); w /= np.linalg.norm(w); u = np.cross(w, (0, 0, 1) if abs(w[2]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(w, u); o = np.array(o, float)
     for i in range(rayons): t = 2 * math.pi * i / rayons; q = u * math.cos(t) + v * math.sin(t); M.bar(o + q * moyeu * .8, o + q * (R - jante * .6), max(.012, R * .035), m, "meuble")
+_esc = Maison.escalier
+def _escalier(self, x, y, vers, z=0., h=2.86, larg=1., long=None, **k):
+    """The same stairs, but no chest is laid on them."""
+    r = _esc(self, x, y, vers, z, h, larg, long, **k); L = long or h * 1.45; d = OUT[vers]; b = (x + d[0] * L, y + d[1] * L); ex, ey = (larg / 2, 0) if d[1] else (0, larg / 2); self.trap.append([min(x, b[0]) - ex, min(y, b[1]) - ey, max(x, b[0]) + ex, max(y, b[1]) + ey, z]); return r
+Maison.escalier = _escalier
+_box = Maison.box
+def _boite(self, a, b, m, faces="snwetb", layer="near", col=True, k=None):
+    """The same box; a big one is cut in squares, or its corners alone (in the floor, under a beam) would give it their darkness."""
+    lo, hi = np.minimum(a, b).astype(float), np.maximum(a, b).astype(float); d = np.sort(hi - lo)
+    if layer != "meuble" or d[2] < 1.2 or (d[0] < .2 and d[1] < .6): return _box(self, a, b, m, faces, layer, col, k)
+    if col: _box(self, a, b, m, faces, "", True, k)
+    for f in faces:
+        ax = dict(w=0, e=0, s=1, n=1, b=2, t=2)[f]; u, v = [i for i in range(3) if i != ax]; c = (hi if f in "ent" else lo)[ax]; out = np.zeros(3); out[ax] = 1 if f in "ent" else -1; U, V = [np.linspace(lo[i], hi[i], max(1, int(math.ceil((hi[i] - lo[i]) / .85))) + 1) for i in (u, v)]
+        for p, q in zip(U, U[1:]):
+            for s, t in zip(V, V[1:]):
+                L = []
+                for x, y in ((p, s), (q, s), (q, t), (p, t)): w = np.zeros(3); w[ax], w[u], w[v] = c, x, y; L.append(tuple(w))
+                n = np.cross(np.subtract(L[1], L[0]), np.subtract(L[2], L[0])); L = L if n @ out > 0 else L[::-1]
+                if ax != 2: i = min(range(4), key=lambda i: (round(L[i][2], 4), 0 if abs(L[(i + 1) % 4][2] - L[i][2]) < 1e-6 else 1)); L = L[i:] + L[:i]
+                self.poly(L, m, layer, False, k=k)
+Maison.box = _boite
+def barreaux(M, pas=.52):
+    """Nobody walks or jumps through a pane: thin bars that one only bumps into, close enough for a body, not for a bullet."""
+    for o in M.open:
+        z = o.get("r") and o["r"]["z"]; w = o["b"] - o["a"]
+        if o.get("porte") or "side" not in o or z is None or o["lo"] - z < .25 or w < pas: continue
+        k = int(math.ceil(w / pas))
+        for i in range(k): x = o["a"] + w * (i + .5) / k; M.bloc(o["side"], o["c0"], (x - .015, .04, o["lo"]), (x + .015, .07, o["hi"]), "Fer", layer="", col=True)
+def poser(M, sauf=()):
+    """What lies on a shelf or a table comes down (or up) to it exactly: nothing hovers."""
+    import maisons as _m
+    NON = ("d_cadre", "d_miroir", "d_horloge_mur", "d_flechettes", "d_portemanteau", "d_lustre", "d_plafonnier", "d_lampe_indus", "d_lampe_cage", "d_rideaux", "d_tapis", "d_ventilo", "d_lavabo", "d_coussins"); T, own = [], []
+    for i, it in enumerate(M.items):
+        for m, P, N, X in _m.pose(it): T.append(P[X]); own.append(np.full(len(X), i))
+    for (l, m), t in M.L.items():
+        if l == "meuble": T.append(t[..., :3]); own.append(np.full(len(t), -1))
+    T, own = np.concatenate(T).astype(float), np.concatenate(own); A, B, C = T[:, 0], T[:, 1], T[:, 2]; d = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1]); ok = np.abs(d) > 1e-9; d = np.where(ok, d, 1); J = meubles()[0]
+    for i, it in enumerate(M.items):
+        z0 = max([r["z"] for r in M.rooms if r["x0"] - .1 <= it[1] <= r["x1"] + .1 and r["y0"] - .1 <= it[2] <= r["y1"] + .1 and r["z"] <= it[3] + .02], default=None)
+        if it[0].startswith(NON + tuple(sauf)) or z0 is None or it[3] < z0 + .03: continue
+        b = J[it[0][2:]]["box"]; bas = it[3] + b[2] * it[7]; an = math.radians(it[4]); best = -9.
+        for ux, uy in ((0, 0), (.3, 0), (-.3, 0), (0, .3), (0, -.3)):
+            e = turn(np.array([((b[0] + b[3]) / 2 + ux * (b[3] - b[0])) * it[5], ((b[1] + b[4]) / 2 + uy * (b[4] - b[1])) * it[6], 0.]), an); x, y = it[1] + e[0], it[2] + e[1]
+            u = ((x - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (y - A[:, 1])) / d; v = ((B[:, 0] - A[:, 0]) * (y - A[:, 1]) - (x - A[:, 0]) * (B[:, 1] - A[:, 1])) / d; k = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (own != i); z = (A[:, 2] + u * (B[:, 2] - A[:, 2]) + v * (C[:, 2] - A[:, 2]))[k]; z = z[z < bas + .10]
+            if len(z): best = max(best, z.max())
+        if -.10 < bas - best < .75 and abs(bas - best) > .012: it[3] = round(it[3] - (bas - best) + .002, 3)
 # ----- the factory: machine shop below, offices on a gallery, store room upstairs -----
 FIN = .72
 M = Maison('manufacture')
 Z, H, E = .22, 3.10, 6.04                                         # shop floor, gallery, upper floor
 X0, X1, Y0, Y1, Xc = -14.55, 14.5, -4.42, 4.48, 8.2
-Ti = M.trou_escalier(7.0, -3.82, 'w', E - H, 1.1)
+Ti = M.trou_escalier(7.0, -3.82, 'w', E - H, 1.1); Ti = (Ti[0], Ti[1], Ti[2] + .75, Ti[3])         # longer than the tool says: the head must pass under a thick floor
 P = dict(mur='Brique rouge', plinthe='')
 at = M.piece(X0, Y0, Xc, Y1, z=Z, h=5.55, sol='Beton', plafond='Beton', tremie_h=Ti, nom='atelier', **P)
 ve = M.piece(Xc + .12, Y0, X1, -.06, z=Z, h=2.72, mur='Mur creme', sol='Carreaux uses', plinthe='Bois sombre', nom='vestiaire')
@@ -97,10 +146,10 @@ for y in (-3.2, 0., 3.3): bs((6.98, y - .06, Z), (7.10, y + .06, H - .1), 'Acier
 x0, y0, x1, y1 = Ti; M.garde_corps((x0, y1, E), (x1, y1, E), 1., 'Acier sombre'); M.garde_corps((x1, y0, E), (x1, y1, E), 1., 'Acier sombre')
 # iron columns and beams
 for x in (-11.4, -5.2, 1.4):
-    for y in (-1.55, 1.75): tour(M, [(.17, 0), (.17, .12), (.10, .16), (.09, 5.0), (.17, 5.12), (.17, 5.24)], 'Acier sombre', (x, y, Z), n=10, col=True)
+    for y in (-1.55, 1.75): tour(M, [(.17, 0), (.17, .12), (.10, .16), (.09, 5.0), (.17, 5.12), (.17, 5.24)], 'Fonte', (x, y, Z), n=10, col=True)
 for x in (-14.4, -11.4, -8.3, -5.2, -1.9, 1.4, 4.9, 8.0): bs((x - .09, Y0, 5.44), (x + .09, Y1, 5.50)); bs((x - .03, Y0, 5.50), (x + .03, Y1, 5.77))
 for x in (-11.4, -5.2, 1.4, 8.0):
-    for y in (-1.55, 1.75): tour(M, [(.12, 0), (.12, .08), (.075, .11), (.07, 3.45), (.13, 3.55), (.13, 3.62)], 'Acier sombre', (x, y, E), n=10, col=True)
+    for y in (-1.55, 1.75): tour(M, [(.12, 0), (.12, .08), (.075, .11), (.07, 3.45), (.13, 3.55), (.13, 3.62)], 'Fonte', (x, y, E), n=10, col=True)
     bs((x - .10, Y0, E + 3.55), (x + .10, Y1, E + 3.75), 'Bois sombre')
 # line shaft with its pulleys and belts
 Ya, Za = -2.55, 4.75; tour(M, [(.035, 0), (.035, 14.6)], 'Acier sombre', (-12.6, Ya, Za), (1, 0, 0), 10)
@@ -108,7 +157,7 @@ for x in (-12.2, -8.3, -5.2, -1.9, 1.6): bs((x - .04, Ya - .05, Za + .02), (x + 
 def courroie(x, R, y, z, r):
     for s in (-1, 1): M.poly([(x - .05, Ya + s * R, Za), (x + .05, Ya + s * R, Za), (x + .05, y + s * r, z), (x - .05, y + s * r, z)], 'Noir', 'meuble', False, two=True)
     roue(M, (x, Ya, Za), (1, 0, 0), R, 'Metal rouille', 4, .05, .13, 20, .06)
-V, A, R = 'Peinture verte', 'Acier sombre', 'Metal rouille'
+V, A, R = 'Peinture verte', 'Fonte', 'Metal rouille'
 def tour_metaux():
     for x in (-.85, .75): bs((x - .22, -.22, 0), (x + .22, .22, .58), V)
     bs((-1.2, -.30, .55), (1.15, .30, .62), A); bs((-1.1, -.20, .62), (1.1, .20, .84), V); bs((-1.1, -.17, .84), (1.1, -.09, .88), A); bs((-1.1, .09, .84), (1.1, .17, .88), A)
@@ -134,10 +183,10 @@ groupe(M, -10.2, -2.75, 0, tour_metaux, 'tour', 2.4, .7, 1.4); courroie(-11.4, .
 groupe(M, -7.3, -2.95, 0, presse, 'presse', 1.5, 1.05, 2.05); courroie(-8.02, .30, -3.05, Z + 1.72, .26)
 groupe(M, -3.6, -2.75, 0, tour_metaux, 'tour', 2.4, .7, 1.4); courroie(-4.8, .32, -2.75, Z + 1.12, .24)
 groupe(M, -.2, -2.95, 0, presse, 'presse', 1.5, 1.05, 2.05); courroie(-.92, .30, -3.05, Z + 1.72, .26)
-groupe(M, -1.2, 3.1, 180, machine_vapeur, 'machine à vapeur', 4.0, 1.9, 1.9)
+groupe(M, -1.2, 3.1, 180, machine_vapeur, 'machine à vapeur', 4.0, 1.9, 1.9, col=False); boite(M, -1.18, 3.1, 1.98, .56, 0, Z, Z + 1.28, 'machine à vapeur'); boite(M, -2.3, 2.36, 1.0, .16, 0, Z, Z + 2.0, 'volant')
 groupe(M, 4.3, -2.42, 180, chaudiere, 'chaudière', 3.1, 1.6, 2.0)
-pose(M, 'chariot', -9.5, 3.05, 90); pose(M, 'palettes', -13.4, 3.5, 4); M.meuble('caisse_b', -13.5, 3.5, 6, z=.62, s=.95, col=False) if 0 else None
-pose(M, 'touret', -13.5, -3.55, 0); pose(M, 'touret', -12.35, -3.7, 30, s=.8) if 0 else None
+pose(M, 'chariot', -9.5, 3.05, 90, col=False); boite(M, -11.5, 3.05, .68, .62, 0, Z, Z + .30, 'fourches'); boite(M, -8.85, 3.05, 1.95, .98, 0, Z, Z + 2.25, 'chariot élévateur'); pose(M, 'palettes', -13.4, 3.5, 4); M.meuble('caisse_b', -13.5, 3.5, 6, z=.62, s=.95, col=False) if 0 else None
+pose(M, 'touret', -13.4, -3.88, 0); pose(M, 'touret', -12.35, -3.7, 30, s=.8) if 0 else None
 M.au_mur('rayon_c', 'n', -5.3); M.au_mur('boite_outils', 'n', -5.8, z=1.24, e=.1, col=False); M.au_mur('bidon', 'n', -4.8, z=1.28, e=.1, col=False); M.au_mur('carton', 'n', -4.7, z=.62, e=.05, col=False); M.meuble('servante', -5.5, -3.6, 176); M.meuble('coffre_outils', -5.5, -3.6, 172, z=.96, col=False); M.meuble('chariot', 1.75, -3.55, 90, s=.9)
 M.meuble('fut', 2.0, -1.0, 0); M.meuble('fut', 2.75, -.7, 40); M.meuble('bidon', 2.2, -.35, 20, col=False); M.au_mur('caisse_b', 'w', 2.2); M.meuble('casier_b', -14.2, 2.1, 80, z=.46, col=False); M.meuble('tabouret_a', -10.3, -1.95, 10); M.meuble('casier_b', -3.5, -1.95, 12, col=False); M.meuble('caisse_a', 7.55, -1.0, 88); M.meuble('poubelle', 7.7, 2.75, 0)
 for x, y in ((-12.4, .1), (-6.8, .1), (-1.9, .1), (4.2, .3)): M.lampe('lampe_indus', x, y, long=1.1)
@@ -151,13 +200,14 @@ for i in range(10):
 M.meuble('banc', 10.2, -2.1, 180); M.meuble('banc', 11.7, -2.12, 178); M.au_mur('lavabo', 's', 10.6); M.au_mur('miroir', 's', 12.5, z=1.2); M.au_mur('portemanteau', 's', 9.35, z=1.65); M.au_mur('poubelle', 's', 13.1, s=.8); M.au_mur('horloge_mur', 'w', -3.6, z=2.05); M.lampe('plafonnier', 11.2, -2.3, s=.9)
 M.r = re; M.au_mur('rayon_c', 'n', 9.75); M.au_mur('rayon_c', 'n', 12.2); M.au_mur('rack', 'e', 1.2); M.au_mur('rack', 'e', 2.3)
 for x, z, n in ((9.2, 1.24, 'carton'), (10.2, .62, 'carton'), (10.3, 1.7, 'boite_outils'), (11.6, 1.24, 'bidon'), (12.7, 1.24, 'carton'), (12.8, .62, 'casier_b')): M.au_mur(n, 'n', x, z=z, e=.06, col=False)
-for x, y in ((12.0, .5), (12.75, .52), (11.32, .55)): M.meuble('fut', x, y, x * 40)
-M.meuble('caisse_b', 13.9, 3.6, 92); pose(M, 'sacs_ciment', 9.4, .85, 0, s=.8); M.lampe('lampe_indus', 11.2, 2.2, s=.7)
+for x, y in ((12.0, .5), (12.95, .52), (11.32, .55)): M.meuble('fut', x, y, x * 40)
+M.meuble('caisse_b', 13.9, 3.6, 92); M.meuble('caisse_a', 9.35, .75, 6); M.meuble('casier_b', 9.4, .75, 20, z=.34, col=False); M.lampe('lampe_indus', 11.2, 2.2, s=.7)
+M.trap += [[9.5, 3.0, 13.9, Y1, H], [-11.6, 1.6, -11.2, 1.9, Z], [6.9, -.2, 7.2, .2, Z]]
 # the offices
 M.r = bp; M.meuble('tapis_1', 11.4, -2.3, 90, s=.95); M.meuble('bureau_bois', 11.9, -2.5, 90); M.meuble('lampe_tuyau', 11.8, -3.1, 100, z=.94, col=False); M.au_mur('commode_a', 'n', 12.2); M.au_mur('buste', 'n', 12.2, z=1.21, e=.12, col=False); M.au_mur('biblio_a', 'e', -2.7); M.au_mur('livres_a', 'e', -2.5, z=.98, e=.25, col=False); M.au_mur('fauteuil_b', 's', 9.4); M.au_mur('cadre_a', 'n', 10.6, z=1.4) ; None
 bs((13.75, -.72, H), (14.42, -.10, H + .95), 'Acier sombre', True); bs((13.81, -.735, H + .06), (14.36, -.72, H + .89), 'Peinture verte'); roue(M, (13.98, -.77, H + .5), (0, -1, 0), .09, 'Laiton', 4, .018, .02, 16, .025); tour(M, [(.035, 0), (.035, .03), (0, .03)], 'Laiton', (14.18, -.735, H + .5), (0, -1, 0), 12); M.lampe('plafonnier', 11.2, -2.2, s=.9)
 M.r = be; M.meuble('table_e', 10.6, 2.6, 0); M.meuble('table_e', 12.75, 2.7, 0); M.meuble('lampe_bureau', 11.35, 2.75, 40, z=.77, col=False); M.meuble('lampe_bureau', 13.4, 2.85, 60, z=.77, col=False); M.meuble('tabouret_c', 10.6, 1.75, 180); M.meuble('tabouret_c', 12.8, 1.85, 170); M.au_mur('etagere_b', 'e', 3.4); M.au_mur('livres_a', 'e', 3.2, z=.94, e=.1, col=False); M.meuble('tableau_noir', 9.0, 3.6, 130) ; M.au_mur('commode_c', 's', 11.2); M.au_mur('chevet_b', 's', 13.2); M.au_mur('carton', 's', 13.2, z=.62, e=.03, col=False); M.lampe('plafonnier', 11.6, 2.2, s=.9)
-for x, y in ((10.5, 2.6), (12.6, 2.7)): bs((x - .42, y - .28, H + .772), (x + .38, y + .27, H + .776), 'Peinture blanche')
+for x, y in ((10.5, 2.6), (12.6, 2.7)): bs((x - .42, y - .28, H + .772), (x + .38, y + .27, H + .776), 'Papier')
 # upper floor: shelves, bales, crates; at the far end somebody has settled
 M.r = ha
 for x in (-12.6, -9.9):
@@ -169,4 +219,6 @@ for x in (-11.2, -6.6, -1.9, 4.6, 11.2): M.lampe('lampe_indus', x, .1, long=.35)
 if len(sys.argv) > 1:
     from collections import Counter
     J = meubles()[0]; C = Counter(it[0][2:] for it in M.items); print(sorted(((sum(p['n'] for p in J[n]['parts']) // 3 * k, n, k) for n, k in C.items()), reverse=True)[:24])
+barreaux(M)
+poser(M); poser(M)
 M.fini()

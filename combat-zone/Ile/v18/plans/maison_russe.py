@@ -19,8 +19,8 @@ cui = M.piece(-.93, 1.07, 1.88, 3.59, z=Z, h=H, mur='Planches blanches', sol='Ca
 sal = M.piece(-.93, -3.63, 1.88, .83, z=Z, h=H, mur='Papier fleurs', sol='Vieux plancher', plafond='Planches blanches', nom='salle')
 ch2 = M.piece(-3.93, -1.48, -1.17, 3.59, z=Z, h=H, mur='Papier damas brun', sol='Vieux plancher', plafond='Planches blanches', nom='grande chambre')
 ch1 = M.piece(-3.93, -3.63, -1.17, -1.72, z=Z, h=H, mur='Papier fleurs bleu', sol='Vieux plancher', plafond='Planches blanches', nom='petite chambre')
-M.porte('s', 3.066, .98, 2.56, z=Z, style='planches', bois='Peinture verte', cadre='Bois sombre', marches=Z)
-M.porte('n', 2.78, .9, 2.1, z=Z, style='planches', bois='Peinture verte', cadre='Bois sombre', marches=Z)
+M.porte('s', 3.066, .98, 2.56, z=Z, style='planches', bois='Peinture verte', cadre='Bois sombre', marches=Z, seuil='Plancher brut')
+M.porte('n', 2.78, .9, 2.1, z=Z, style='planches', bois='Peinture verte', cadre='Bois sombre', marches=Z, seuil='Plancher brut')
 for s in 'sn':
     M.fenetre(s, -3.08, -1.83, 1.48, 3.03, cadre='Bois sombre', croisillons=1, rideaux=.85); M.fenetre(s, .02, 1.29, 1.48, 3.03, cadre='Bois sombre', croisillons=1, rideaux=.85 if s == 's' else None)
 M.fenetre('w', 1.89, 3.1, 1.48, 3.03, cadre='Bois sombre', croisillons=1); M.fenetre('w', -.73, .47, 1.48, 3.03, cadre='Bois sombre', croisillons=1, rideaux=.85); M.fenetre('w', -3.24, -2.06, 1.48, 3.03, cadre='Bois sombre', croisillons=1)
@@ -31,7 +31,7 @@ passe('y', 1.88, 2.12, -.3, .65); passe('x', 1.63, 1.87, 2.5, 3.4); passe('y', 1
 # ----- the porch: boots off, coats, firewood -----
 M.r = ent; M.au_mur('banc', 'e', .6, e=.05); M.au_mur('seau', 'e', -.35, e=.05); M.meuble('tapis_16', 2.9, .35, 0, s=(.42, .5, .5)); M.au_mur('caisse_a', 'w', 1.2, e=.04); M.au_mur('lanterne', 'w', 1.05, z=.34, e=.12, col=False); M.au_mur('portemanteau', 'w', 1.2, z=1.55, s=.8); M.lampe('lampe_indus', 3.0, .3, s=.7)
 # ----- the pantry -----
-M.r = cel; M.au_mur('rayon_b', 'e', 2.4); M.au_mur('vivres', 'e', 2.4, z=1.14, e=.18, col=False); M.au_mur('conserves', 'e', 2.3, z=.64, e=.18, col=False); M.au_mur('casier_b', 'e', 2.4, z=1.66, e=.06, col=False); M.au_mur('bidon', 'e', 2.4, z=.14, e=.08, col=False); M.au_mur('tonneau', 'e', 3.15, e=.03, s=.85); M.lampe('plafonnier', 3.0, 2.7, s=.7)
+M.r = cel; M.au_mur('rayon_b', 'e', 2.4); M.au_mur('vivres', 'e', 2.4, z=1.14, e=.18, col=False); M.au_mur('conserves', 'e', 2.3, z=.64, e=.18, col=False); M.au_mur('casier_b', 'e', 2.4, z=1.66, e=.06, col=False); M.au_mur('bidon', 'e', 2.4, z=.14, e=.08, col=False); M.au_mur('tonneau', 'e', 3.15, e=.02, s=.74); M.lampe('plafonnier', 3.0, 2.7, s=.7)
 # ----- the kitchen -----
 M.r = cui; M.au_mur('cuisine_evier', 'n', .7); M.au_mur('marmite', 'n', 0., z=.9, e=.25, col=False); M.au_mur('bouilloire', 'n', 1.45, z=.9, e=.22, col=False); M.au_mur('gaziniere', 'w', 1.55, e=.06); M.au_mur('poele_cuivre', 'w', 1.55, z=.87, e=.12, col=False); M.au_mur('buffet_b', 'w', 2.3); M.au_mur('cruche', 'w', 2.3, z=.95, e=.14, col=False)
 M.au_mur('table_g', 'e', 1.5, s=.95); M.au_mur('panier', 'e', 1.5, z=.5, e=.06, col=False); M.au_mur('tabouret_a', 'w', 3.2, e=.1); M.au_mur('horloge_mur', 's', -.3, z=2.); M.lampe('lampe_indus', .55, 2.1, s=.8)
@@ -43,5 +43,5 @@ M.au_mur('buffet_c', 'e', -1.15); M.meuble('tapis_1', .35, -1.35, 0, s=(.62, .62
 M.r = ch2; M.au_mur('lit_gothique', 'n', -2.45, e=.06); M.au_mur('chevet_a', 'n', -3.55, s=.95); M.au_mur('bougeoir', 'n', -3.55, z=.67, e=.15, col=False); M.au_mur('chevet_a', 'n', -1.42, s=.85); M.au_mur('reveil', 'n', -1.42, z=.6, e=.15, col=False)
 M.au_mur('armoire_a', 'e', .62); M.au_mur('commode_a', 'w', 1.15); M.au_mur('miroir', 'w', 1.15, z=1.35); M.au_mur('vase_a', 'w', .85, z=1.22, e=.18, col=False); M.meuble('tapis_3', -2.6, .35, 0, s=(.62, .62, 1)); M.au_mur('bascule', 'w', -.75, e=.12, tourne=-25); M.au_mur('cadre_a', 'e', 2.1, z=1.5); M.lampe('lustre_c', -2.7, .8)
 # ----- the small bedroom -----
-M.r = ch1; lit_garni(M, -3.44, -2.68, 0, s=(.95, .92, .95), couverture='Papier raye vert'); M.au_mur('pupitre', 's', -1.75); M.meuble('chaise_ecole', -1.74, -2.98, 172); M.au_mur('livres_a', 's', -1.7, z=.89, e=.12, s=.7, col=False); M.au_mur('chevet_b', 's', -2.68, s=.85); M.au_mur('lampe_tuyau', 's', -2.68, z=.53, e=.1, col=False); M.meuble('tapis_5', -2.35, -2.6, 90, s=(.42, .45, 1)); M.au_mur('cadre_a', 'e', -2.7, z=1.4, s=.8); M.lampe('plafonnier', -2.3, -2.6, s=.7)
+M.r = ch1; lit_garni(M, -3.44, -2.68, 0, s=(.95, .92, .95), couverture='Papier raye vert'); M.au_mur('pupitre', 's', -1.75); M.meuble('chaise_ecole', -1.74, -2.80, 172); M.au_mur('livres_a', 's', -1.7, z=.89, e=.12, s=.7, col=False); M.au_mur('chevet_b', 's', -2.68, s=.85); M.au_mur('lampe_tuyau', 's', -2.68, z=.53, e=.1, col=False); M.meuble('tapis_5', -2.35, -2.6, 90, s=(.42, .45, 1)); M.au_mur('cadre_a', 'e', -2.7, z=1.4, s=.8); M.lampe('plafonnier', -2.3, -2.6, s=.7)
 M.fini()

@@ -1,5 +1,8 @@
 import sys; sys.path.insert(0, "/tmp/claude-0/s/676820219990/scratchpad/v18/outils")
 from maisons import *
+G_ = ('green_metal_rust_gris.webp', 'green_metal_rust_n.webp')      # smooth metals: the plate of the game is a chequered one
+matiere('Fonte', *G_, [.075, .08, .085], .7, 2.); matiere('Acier lisse', *G_, [.20, .21, .23], .5, 2.); matiere('Bronze', *G_, [.27, .20, .09], .5, 2.)
+matiere('Papier', None, None, [.74, .71, .62], .9, 1.); matiere('Cire', None, None, [.86, .80, .64], .6, 1.)
 # ----- small helpers (same block in every plan of this series) -----
 def boite(M, x, y, w, d, an, lo, hi, nom, col=True):
     """What one bumps into: a box turned by an (radians), w and d are half sizes."""
@@ -17,9 +20,10 @@ def pose(M, nom, x, y, a=0, z=0., s=1., col=True, r=None):
 def face(M, pts, m, vers, layer="in", col=True):
     """A flat face seen from the side it looks to (vers)."""
     q = np.array(pts, float); n = np.cross(q[1] - q[0], q[2] - q[0]); q = q if n @ np.array(vers, float) > 0 else q[::-1]; M.poly(q, m, layer, col)
+FIN = 1.                                                          # how round the turned shapes are
 def tour(M, prof, m, o, axe=(0, 0, 1), n=20, k=None, a0=0., a1=360., col=False, layer="meuble"):
     """A turned shape (wheel, drum, pipe, millstone): prof = [(radius, place along the axis)…], seen from outside when the profile goes along the axis."""
-    w = np.array(axe, float); w /= np.linalg.norm(w); u = np.cross(w, (0, 0, 1) if abs(w[2]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(w, u); o = np.array(o, float); k = k or metres(m); t = np.radians(np.linspace(a0, a1, n + 1)); R = np.outer(np.cos(t), u) + np.outer(np.sin(t), v); L = []; s = 0.
+    n = max(6, round(n * FIN)); w = np.array(axe, float); w /= np.linalg.norm(w); u = np.cross(w, (0, 0, 1) if abs(w[2]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(w, u); o = np.array(o, float); k = k or metres(m); t = np.radians(np.linspace(a0, a1, n + 1)); R = np.outer(np.cos(t), u) + np.outer(np.sin(t), v); L = []; s = 0.
     for (r0, h0), (r1, h1) in zip(prof, prof[1:]):
         d = math.hypot(r1 - r0, h1 - h0)
         if d < 1e-6: continue
@@ -42,13 +46,68 @@ def porte_fermee(M, side, c, a, b, z, h=2.05, style="panneaux", bois="Porte pein
     for (l, m), T in L.items(): T = T.copy(); T[..., :3] = turn(T[..., :3], an) + o; T[..., 3:6] = turn(T[..., 3:6], an); M.tri("meuble", m, T)
     d = dict(n=(0, -1), s=(0, 1), w=(1, 0), e=(-1, 0))[side]
     for p, q, lo, hi in ((a - .09, a, z, z + h + .09), (b, b + .09, z, z + h + .09), (a, b, z + h, z + h + .09)): M.box((p, c, lo) if side in "sn" else (c, p, lo), (q, c + d[1] * .07, hi) if side in "sn" else (c + d[0] * .07, q, hi), cadre, layer="meuble", col=False)
+def groupe(M, x, y, a, f, nom, w, d, h, z=None, col=True):
+    """Something built by f around (0, 0, 0), set down turned by a degrees; w, d, h: what one bumps into."""
+    z = M.r["z"] if z is None else z; L, X, M.L, M.extra = M.L, M.extra, {}, []; f(); N, M.L, M.extra = M.L, L, X; an = math.radians(a)
+    for (l, m), T in N.items(): T = T.copy(); T[..., :3] = turn(T[..., :3], an) + np.array([x, y, z]); T[..., 3:6] = turn(T[..., 3:6], an); M.tri(l, m, T)
+    boite(M, x, y, w / 2, d / 2, an, z, z + h, nom, col)
+def roue(M, o, axe, R, m="Acier sombre", rayons=6, jante=.09, larg=.10, n=24, moyeu=.10):
+    """A wheel with spokes."""
+    e = larg / 2; tour(M, [(R - jante, -e), (R, -e), (R, e), (R - jante, e), (R - jante, -e)], m, o, axe, n); tour(M, [(0, -e * 1.3), (moyeu, -e * 1.3), (moyeu, e * 1.3), (0, e * 1.3)], m, o, axe, 12); w = np.array(axe, float); w /= np.linalg.norm(w); u = np.cross(w, (0, 0, 1) if abs(w[2]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(w, u); o = np.array(o, float)
+    for i in range(rayons): t = 2 * math.pi * i / rayons; q = u * math.cos(t) + v * math.sin(t); M.bar(o + q * moyeu * .8, o + q * (R - jante * .6), max(.012, R * .035), m, "meuble")
+_esc = Maison.escalier
+def _escalier(self, x, y, vers, z=0., h=2.86, larg=1., long=None, **k):
+    """The same stairs, but no chest is laid on them."""
+    r = _esc(self, x, y, vers, z, h, larg, long, **k); L = long or h * 1.45; d = OUT[vers]; b = (x + d[0] * L, y + d[1] * L); ex, ey = (larg / 2, 0) if d[1] else (0, larg / 2); self.trap.append([min(x, b[0]) - ex, min(y, b[1]) - ey, max(x, b[0]) + ex, max(y, b[1]) + ey, z]); return r
+Maison.escalier = _escalier
+_box = Maison.box
+def _boite(self, a, b, m, faces="snwetb", layer="near", col=True, k=None):
+    """The same box; a big one is cut in squares, or its corners alone (in the floor, under a beam) would give it their darkness."""
+    lo, hi = np.minimum(a, b).astype(float), np.maximum(a, b).astype(float); d = np.sort(hi - lo)
+    if layer != "meuble" or d[2] < 1.2 or (d[0] < .2 and d[1] < .6): return _box(self, a, b, m, faces, layer, col, k)
+    if col: _box(self, a, b, m, faces, "", True, k)
+    for f in faces:
+        ax = dict(w=0, e=0, s=1, n=1, b=2, t=2)[f]; u, v = [i for i in range(3) if i != ax]; c = (hi if f in "ent" else lo)[ax]; out = np.zeros(3); out[ax] = 1 if f in "ent" else -1; U, V = [np.linspace(lo[i], hi[i], max(1, int(math.ceil((hi[i] - lo[i]) / .85))) + 1) for i in (u, v)]
+        for p, q in zip(U, U[1:]):
+            for s, t in zip(V, V[1:]):
+                L = []
+                for x, y in ((p, s), (q, s), (q, t), (p, t)): w = np.zeros(3); w[ax], w[u], w[v] = c, x, y; L.append(tuple(w))
+                n = np.cross(np.subtract(L[1], L[0]), np.subtract(L[2], L[0])); L = L if n @ out > 0 else L[::-1]
+                if ax != 2: i = min(range(4), key=lambda i: (round(L[i][2], 4), 0 if abs(L[(i + 1) % 4][2] - L[i][2]) < 1e-6 else 1)); L = L[i:] + L[:i]
+                self.poly(L, m, layer, False, k=k)
+Maison.box = _boite
+def barreaux(M, pas=.52):
+    """Nobody walks or jumps through a pane: thin bars that one only bumps into, close enough for a body, not for a bullet."""
+    for o in M.open:
+        z = o.get("r") and o["r"]["z"]; w = o["b"] - o["a"]
+        if o.get("porte") or "side" not in o or z is None or o["lo"] - z < .25 or w < pas: continue
+        k = int(math.ceil(w / pas))
+        for i in range(k): x = o["a"] + w * (i + .5) / k; M.bloc(o["side"], o["c0"], (x - .015, .04, o["lo"]), (x + .015, .07, o["hi"]), "Fer", layer="", col=True)
+def poser(M, sauf=()):
+    """What lies on a shelf or a table comes down (or up) to it exactly: nothing hovers."""
+    import maisons as _m
+    NON = ("d_cadre", "d_miroir", "d_horloge_mur", "d_flechettes", "d_portemanteau", "d_lustre", "d_plafonnier", "d_lampe_indus", "d_lampe_cage", "d_rideaux", "d_tapis", "d_ventilo", "d_lavabo", "d_coussins"); T, own = [], []
+    for i, it in enumerate(M.items):
+        for m, P, N, X in _m.pose(it): T.append(P[X]); own.append(np.full(len(X), i))
+    for (l, m), t in M.L.items():
+        if l == "meuble": T.append(t[..., :3]); own.append(np.full(len(t), -1))
+    T, own = np.concatenate(T).astype(float), np.concatenate(own); A, B, C = T[:, 0], T[:, 1], T[:, 2]; d = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1]); ok = np.abs(d) > 1e-9; d = np.where(ok, d, 1); J = meubles()[0]
+    for i, it in enumerate(M.items):
+        z0 = max([r["z"] for r in M.rooms if r["x0"] - .1 <= it[1] <= r["x1"] + .1 and r["y0"] - .1 <= it[2] <= r["y1"] + .1 and r["z"] <= it[3] + .02], default=None)
+        if it[0].startswith(NON + tuple(sauf)) or z0 is None or it[3] < z0 + .03: continue
+        b = J[it[0][2:]]["box"]; bas = it[3] + b[2] * it[7]; an = math.radians(it[4]); best = -9.
+        for ux, uy in ((0, 0), (.3, 0), (-.3, 0), (0, .3), (0, -.3)):
+            e = turn(np.array([((b[0] + b[3]) / 2 + ux * (b[3] - b[0])) * it[5], ((b[1] + b[4]) / 2 + uy * (b[4] - b[1])) * it[6], 0.]), an); x, y = it[1] + e[0], it[2] + e[1]
+            u = ((x - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (y - A[:, 1])) / d; v = ((B[:, 0] - A[:, 0]) * (y - A[:, 1]) - (x - A[:, 0]) * (B[:, 1] - A[:, 1])) / d; k = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (own != i); z = (A[:, 2] + u * (B[:, 2] - A[:, 2]) + v * (C[:, 2] - A[:, 2]))[k]; z = z[z < bas + .10]
+            if len(z): best = max(best, z.max())
+        if -.10 < bas - best < .75 and abs(bas - best) > .012: it[3] = round(it[3] - (bas - best) + .002, 3)
 # ----- the little chapel: its painted doors are only 1.5 m above the ground and 50 cm wide, they are stretched to the size of a man -----
 def deforme(M, lo, hi, fx, fz, plein):
     """Pulls a part of the front (x and z) without any cut: fx, fz = (places before, places after); it dies out from the places 'plein' to the borders."""
     for k in [k for k in M.L if k[0] == 'near']:
         o, i = clip(M.L[k], lo, hi)
         if len(i): i = i.copy(); w = np.interp(i[..., 0], [lo[0], plein[0], plein[1], hi[0]], [0, 1, 1, 0]); i[..., 2] += w * (np.interp(i[..., 2], *fz) - i[..., 2]); i[..., 0] = np.interp(i[..., 0], *fx); M.L[k] = np.concatenate([o, i])
-def bougie(x, y, z, h=.16, r=.016): tour(M, [(0, h), (r, h), (r, 0)][::-1], 'Peinture blanche', (x, y, z), n=8)
+def bougie(x, y, z, h=.16, r=.016): tour(M, [(0, h), (r, h), (r, 0)][::-1], 'Cire', (x, y, z), n=8)
 M = Maison('chapelle')
 Z, W0, W1, S0, N1, G = .04, -7.65, 7.7, -2.30, 2.42, 2.55
 deforme(M, (-3.7, -3.8, -.7), (-1.1, -2.2, 2.12), ([-3.7, -2.86, -1.92, -1.1], [-3.7, -2.92, -1.86, -1.1]), ([-.7, 1.1, 1.6, 2.12], [-.7, 1.56, 2.02, 2.12]), (-2.98, -1.80))
@@ -76,7 +135,7 @@ for i, x in enumerate((-1.0, .02, 1.04, 2.06)): M.meuble('banc_eglise', x, -1.42
 M.meuble('banc_eglise', 3.1, 1.49, 90, s=(.86, 1, 1)); M.meuble('tapis_3', 1.0, .02, 0, s=(.34, 1.45, 1), col=False) if 0 else None
 M.meuble('tapis_4', -1.0, .03, 0, s=(.42, 1.3, 1)); M.meuble('tapis_4', 2.5, .03, 0, s=(.42, 1.3, 1))
 # choir: a step, altar, candles, statues
-bs((5.35, S0, Z), (W1, N1, Z + .16), 'Pierre de taille', True); M.meuble('tapis_0', 6.25, .03, 90, z=.16, s=(.72, .5, 1)); C = dict(ne, z=Z + .16, h=2.35)
+bs((5.35, S0, Z), (W1, N1, Z + .16), 'Pierre de taille', True); M.meuble('tapis_0', 6.25, .03, 90, z=.16, s=(.72, .5, 1)); C = dict(ne, z=Z + .16, h=2.35); M.trap.append([5.35, S0, W1, N1, Z])
 M.au_mur('autel', 'e', .03, r=C); 
 for y in (-.62, -.42, .48, .68): M.meuble('bougeoir', 7.28, y, 0, z=1.13, r=C, col=False)
 for y, z in ((-1.75, 0), (1.8, 0)): tour(M, [(.24, 0), (.24, .08), (.17, .14), (.15, .85), (.22, .95), (.22, 1.02), (0, 1.02)], 'Pierre de taille', (7.25, y, Z + .16), n=16, col=True); M.meuble('buste', 7.25, y, 270, z=1.02, r=C, col=False)
@@ -84,6 +143,7 @@ M.meuble('chaise_d', 5.95, 1.85, 200, r=C); M.meuble('cadre_b', W1 - .06, -1.05,
 for a, b in ((S0, -.62), (.68, N1)): M.garde_corps((5.42, a, Z + .16), (5.42, b, Z + .16), .8)
 M.meuble('table_g', 4.75, 1.95, 180, s=.9)
 for i in range(9): bougie(4.42 + i * .082, 1.88 + .07 * (i % 2), Z + .475, .09 + .03 * (i * 7 % 4))
+M.trap.append([-4.65, .9, -3.75, 1.8, Z])
 # back of the nave: font, chest for the poor, chairs, somebody hides here
 tour(M, [(.30, 0), (.30, .10), (.16, .18), (.14, .60), (.30, .78), (.36, .82), (.36, .96), (.29, .96), (.24, .86), (0, .84)], 'Pierre de taille', (-4.2, 1.35, Z), n=18, col=True)
 M.au_mur('armoire_c', 'n', -6.4, s=.92); M.au_mur('malle', 's', -4.6); M.au_mur('banc', 'w', 1.35); M.au_mur('commode_a', 'w', -1.55, s=.9); M.au_mur('buste', 'w', -1.55, z=1.09, e=.12, col=False)
@@ -94,4 +154,6 @@ M.meuble('bougeoir', -7.2, -1.2, 0, z=1.09, col=False); M.meuble('bougeoir', -7.
 if len(sys.argv) > 1:
     from collections import Counter
     J = meubles()[0]; C = Counter(it[0][2:] for it in M.items); print(sorted(((sum(p['n'] for p in J[n]['parts']) // 3 * k, n, k) for n, k in C.items()), reverse=True)[:24])
+barreaux(M)
+poser(M); poser(M)
 M.fini()

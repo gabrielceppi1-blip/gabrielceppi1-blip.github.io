@@ -17,12 +17,37 @@ def pose(M, nom, x, y, a=0, z=0., s=1., col=True, r=None):
 def face(M, pts, m, vers, layer="in", col=True):
     """A flat face seen from the side it looks to (vers)."""
     q = np.array(pts, float); n = np.cross(q[1] - q[0], q[2] - q[0]); q = q if n @ np.array(vers, float) > 0 else q[::-1]; M.poly(q, m, layer, col)
+def barreaux(M, pas=.52):
+    """Nobody walks or jumps through a pane: thin bars that one only bumps into, close enough for a body, not for a bullet."""
+    for o in M.open:
+        z = o.get("r") and o["r"]["z"]; w = o["b"] - o["a"]
+        if o.get("porte") or "side" not in o or z is None or o["lo"] - z < .25 or w < pas: continue
+        k = int(math.ceil(w / pas))
+        for i in range(k): x = o["a"] + w * (i + .5) / k; M.bloc(o["side"], o["c0"], (x - .015, .04, o["lo"]), (x + .015, .07, o["hi"]), "Fer", layer="", col=True)
+def poser(M, sauf=()):
+    """What lies on a shelf or a table comes down (or up) to it exactly: nothing hovers."""
+    import maisons as _m
+    NON = ("d_cadre", "d_miroir", "d_horloge_mur", "d_flechettes", "d_portemanteau", "d_lustre", "d_plafonnier", "d_lampe_indus", "d_lampe_cage", "d_rideaux", "d_tapis", "d_ventilo", "d_lavabo", "d_coussins"); T, own = [], []
+    for i, it in enumerate(M.items):
+        for m, P, N, X in _m.pose(it): T.append(P[X]); own.append(np.full(len(X), i))
+    for (l, m), t in M.L.items():
+        if l == "meuble": T.append(t[..., :3]); own.append(np.full(len(t), -1))
+    T, own = np.concatenate(T).astype(float), np.concatenate(own); A, B, C = T[:, 0], T[:, 1], T[:, 2]; d = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1]); ok = np.abs(d) > 1e-9; d = np.where(ok, d, 1); J = meubles()[0]
+    for i, it in enumerate(M.items):
+        z0 = max([r["z"] for r in M.rooms if r["x0"] - .1 <= it[1] <= r["x1"] + .1 and r["y0"] - .1 <= it[2] <= r["y1"] + .1 and r["z"] <= it[3] + .02], default=None)
+        if it[0].startswith(NON + tuple(sauf)) or z0 is None or it[3] < z0 + .03: continue
+        b = J[it[0][2:]]["box"]; bas = it[3] + b[2] * it[7]; an = math.radians(it[4]); best = -9.
+        for ux, uy in ((0, 0), (.3, 0), (-.3, 0), (0, .3), (0, -.3)):
+            e = turn(np.array([((b[0] + b[3]) / 2 + ux * (b[3] - b[0])) * it[5], ((b[1] + b[4]) / 2 + uy * (b[4] - b[1])) * it[6], 0.]), an); x, y = it[1] + e[0], it[2] + e[1]
+            u = ((x - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (y - A[:, 1])) / d; v = ((B[:, 0] - A[:, 0]) * (y - A[:, 1]) - (x - A[:, 0]) * (B[:, 1] - A[:, 1])) / d; k = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (own != i); z = (A[:, 2] + u * (B[:, 2] - A[:, 2]) + v * (C[:, 2] - A[:, 2]))[k]; z = z[z < bas + .10]
+            if len(z): best = max(best, z.max())
+        if -.10 < bas - best < .75 and abs(bas - best) > .012: it[3] = round(it[3] - (bas - best) + .002, 3)
 # ----- the barn -----
 M = Maison('grange_verte')
 _poly = M.poly; M.poly = lambda q, m, *a, **k: _poly(q, 'Bois sombre' if m == 'Bois peint' else m, *a, **k)      # no white paint in a barn
 Z, F, G, H = .27, 3.24, 4.55, 5.87                                # floor, hay loft, foot of the roof, top of it
 W0, W1, S0, N1, B = -5.1, 1.35, -3.85, 6.42, 1.4                  # walls, edge of the loft
-T = M.trou_escalier(.25, 5.86, 'w', F - Z, 1.)
+T = M.trou_escalier(.95, 5.86, 'w', F - Z, 1.); T = (T[0], T[1], T[2] + .55, T[3]); M.trap.append([-3.4, 5.36, .95, 6.36, Z])
 P = dict(mur='Lambris', plinthe='')
 av = M.piece(W0, S0, W1, B, z=Z, h=2.82, sol='Beton', plafond='', sans='n', nom='grange', **P)
 ar = M.piece(W0, B, W1, N1, z=Z, h=2.82, sol='Beton', plafond='Plafond bois', sans='s', tremie_h=T, nom='sous le fenil', **P)
@@ -30,7 +55,7 @@ ha = M.piece(W0, S0, W1, B, z=F, h=G - F, sol='', plafond='', sans='n', tremie=(
 fe = M.piece(W0, B, W1, N1, z=F, h=G - F, sol='Plancher brut', plafond='', sans='s', tremie=T, nom='fenil', **P)
 at = M.piece(1.79, .9, 5.38, 3.78, z=.15, h=1.9, mur='Planches blanches', sol='Vieux plancher', plafond='', sans='w', plinthe='', nom='atelier')
 for k in [k for k in M.L if k[0] == 'near']: M.L[k] = np.concatenate(clip(M.L[k], (-4.3, -4.25, .2), (-1.885, -3.9, 3.2)))   # the painted door is one sheet: cut in the middle for its two leaves
-M.porte('s', -1.885, 4.13, 2.75, z=Z, style='sienne', battants=2, cadre='Bois sombre', ouverte=88)
+M.porte('s', -1.885, 4.10, 2.74, z=Z, style='sienne', battants=2, cadre='Bois sombre', ouverte=88)
 M.porte('s', 2.965, 1.21, 1.92, z=.15, style='sienne', cadre='Bois sombre')
 M.fenetre('s', -2.46, -1.3, 3.72, 4.97, cadre='Bois sombre', croisillons=3)
 M.fenetre('e', -2.86, -1.61, .92, 2.69, cadre='Bois sombre', croisillons=3)
@@ -50,7 +75,7 @@ bois((-1.98, S0, H - .16), (-1.78, N1, H))
 bois((W0, S0, 3.05), (W0 + .09, B, 3.28)); bois((W1 - .09, S0, 3.05), (W1, B, 3.28)); bois((W0, S0, 3.05), (W1, S0 + .09, 3.28)); bois((W0, B - .16, 2.88), (W1, B + .06, F + .015))
 for x in (-2.45, .15): M.box((x - .09, B - .15, Z), (x + .09, B + .03, 2.9), 'Bois sombre', layer='meuble'); M.bar((x, B - .06, 2.25), (x - .62, B - .06, 2.92), .05, 'Bois sombre', 'meuble'); M.bar((x, B - .06, 2.25), (x + .62, B - .06, 2.92), .05, 'Bois sombre', 'meuble')
 for x in (-4.4, -3.3, -2.2, -1.1, 0., .95): bois((x - .06, B + .06, 2.95), (x + .06, 5.3 if -4.2 < x < -.8 else N1, 3.09))
-M.r = ar; M.escalier(.25, 5.86, 'w', Z, F - Z, 1., rampe='g', m='Bois sombre')
+M.r = ar; M.escalier(.95, 5.86, 'w', Z, F - Z, 1., rampe='', m='Bois sombre'); lg = (F - Z) * 1.45; M.garde_corps((.95 - 1.0, 5.41, Z + (F - Z) / lg), (.95 - lg + .1, 5.41, F - .07), .95)
 x0, y0, x1, y1 = T
 for a, b in (((x0, y0, F), (x1, y0, F)), ((x1, y0, F), (x1, y1, F)), ((W0, B + .04, F), (-2.5, B + .04, F)), ((-1.3, B + .04, F), (W1, B + .04, F))): M.garde_corps(a, b, .95)
 # the workshop: its sloping roof and what the tool cannot cut
@@ -61,7 +86,7 @@ for (a, za), (b, zb) in zip(C, C[1:]):
 for a, b, lo, hi in ((.9, 2.5, .15, 3.04), (3.4, 3.78, .15, 3.04), (2.5, 3.4, 2.32, 3.04), (2.5, 3.4, .15, Z)): face(M, [(1.79, a, lo), (1.79, b, lo), (1.79, b, hi), (1.79, a, hi)], 'Planches blanches', (1, 0, 0))
 # ----- furniture: tractor, hay, tools -----
 M.r = av
-pose(M, 'tracteur', -3.85, .72, 0)
+pose(M, 'tracteur', -3.85, .72, 0, col=False); boite(M, -3.85, -.40, .82, .90, 0, Z, Z + 1.35, 'tracteur'); boite(M, -3.85, 1.62, .98, 1.12, 0, Z, Z + 2.4, 'tracteur')
 M.au_mur('rayon_c', 'e', .1); M.meuble('boite_outils', .98, -.55, 262, z=1.24, col=False); M.meuble('bidon', 1.0, .75, 300, z=1.28, col=False); M.meuble('casier_a', 1.0, .3, 270, z=.62, col=False); M.meuble('caisse_b', .85, -3.3, 84); M.meuble('casier_b', .9, -3.25, 70, z=.46, col=False)
 M.meuble('fut', -4.65, -3.35, 0); M.meuble('bidon', -4.62, -2.7, 40, col=False); M.meuble('fut', -4.6, -1.95, 60)
 M.au_mur('seau', 'e', -1.35, e=.12)
@@ -69,14 +94,16 @@ for x, y in ((-3.6, -1.0), (.1, -1.0)): M.lampe('lampe_indus', x, y, r=dict(ha, 
 M.lamps.append([-1.9, -2.6, 4.6])
 M.r = ar
 pose(M, 'botte_ronde', -4.02, 4.2, 4, s=.92)
-for x, y, a, z in ((.62, 4.15, 92, 0), (.58, 4.12, 86, .45), (-.12, 4.32, 80, 0)): pose(M, 'botte', x, y, a, z)
-M.meuble('tonneau', -2.4, 4.72, 0); M.meuble('tonneau', -1.75, 4.9, 50, s=.9); M.meuble('seau', -2.75, 3.75, 20); M.meuble('caisse_a', -2.2, 6.05, 184)
+for x, y, a, z in ((-2.5, 6.0, 2, 0), (-2.45, 5.98, 178, .45), (-2.75, 5.3, 8, 0), (.95, 4.02, 90, 0)): pose(M, 'botte', x, y, a, z)
+M.meuble('tonneau', -1.45, 5.85, 0); M.meuble('seau', -2.75, 3.75, 20); M.meuble('caisse_a', -4.55, 6.1, 184)
 M.lampe('lampe_indus', -1.1, 3.1); M.lampe('lampe_indus', -4.1, 5.0, s=.8, long=-.08) if 0 else M.lamps.append([-3.6, 5.0, 2.7])
 M.r = fe
-for x, y, a, z in ((-4.72, 2.35, 90, 0), (-4.70, 3.70, 91, 0), (-4.73, 3.02, 88, .45), (-4.02, 2.4, 86, 0), (.95, 2.4, 91, 0), (.94, 3.75, 89, 0), (.97, 3.1, 94, .45), (.25, 3.95, 60, 0), (.94, 5.1, 90, 0)): pose(M, 'botte', x, y, a, z)
-M.meuble('malle', -3.55, 4.75, 180); M.meuble('caisse_mil', -.2, 2.15, 12, s=.8); M.meuble('tabouret_b', -1.75, 2.75, 30); M.meuble('tapis_16', -2.2, 3.7, 80, s=.6)
+for x, y, a, z in ((-4.72, 2.35, 90, 0), (-4.70, 3.70, 91, 0), (-4.73, 3.02, 88, .45), (-4.02, 2.4, 86, 0), (.95, 2.4, 91, 0), (.94, 3.75, 89, 0), (.97, 3.1, 94, .45), (.25, 3.95, 60, 0), (.96, 5.0, 90, 0)): pose(M, 'botte', x, y, a, z)
+M.meuble('malle', -4.72, 5.75, 90); M.meuble('caisse_mil', -.2, 2.15, 12, s=.8); M.meuble('tabouret_b', -1.75, 2.75, 30); M.meuble('tapis_16', -2.2, 3.7, 80, s=.6)
 M.lampe('lampe_indus', -1.88, 3.7, r=dict(fe, h=2.45), long=.05)
 M.r = at
-M.au_mur('etabli', 'n', 4.02, s=(1, 1, .93)); M.au_mur('servante', 's', 4.62); M.meuble('coffre_outils', 4.5, 1.32, 176, z=.96, col=False); M.au_mur('caisse_b', 'e', 2.2, s=.9); M.meuble('bidon', 5.1, 1.95, 250, z=.42, col=False); M.au_mur('poubelle', 's', 2.02, e=.05, s=.6)
+M.au_mur('etabli', 'n', 4.02, s=(1, 1, .93), tourne=180); M.au_mur('servante', 's', 4.62); M.meuble('coffre_outils', 4.5, 1.32, 176, z=.96, col=False); M.au_mur('caisse_b', 'e', 2.2, s=.9); M.meuble('bidon', 5.1, 1.95, 250, z=.42, col=False); M.au_mur('poubelle', 's', 2.02, e=.05, s=.6)
 M.lampe('lampe_indus', 3.4, 2.4, r=dict(at, h=2.55), s=.7)
+barreaux(M)
+poser(M); poser(M)
 M.fini()
