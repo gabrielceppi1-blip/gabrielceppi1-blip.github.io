@@ -52,7 +52,7 @@ const flat=i=>{const{on,l,f,...o}=i;for(const k of['x','y','z'])o[k]=f2(o[k]);o.
 const back=o=>{if(o.on!==undefined){o.on=g.TR.cars[o.on];o.l=v3(...o.l)}return o};
 // ---------- What comes in ----------
 const START_=()=>{const G=g.BR.G;return{k:'monde',items:G.items.map(flat),coffres:g.BR.CH.all.map(q=>[f2(q.x),f2(q.y),f2(q.z),q.b?1:0,f2(q.r),q.open?1:0]),avion:g.planeOf(),moi:(s=>[s.x,s.y,s.z])(g.self()),co:G.survie?g.BR.CO.S.src:undefined}};
-function hear(o){const G=g.BR.G;switch(o.k){
+function hear(o){const G=g.BR.G;if(!N.on&&!/^(salut|lance|debut|pret)$/.test(o.k))return;switch(o.k){
  case'salut':N.name=String(o.n||'Ton ami').slice(0,16);if(o.v!==g.version){UI.state('Vous n’avez pas la même version du jeu. Prenez tous les deux le dernier fichier.',true);N.bad=true}else N.bad=false;UI.draw();break;
  case'lance':N.mode=o.m;N.carte=o.c;N.invite=true;UI.invite();break;
  case'debut':break;case'pret':if(N.host&&N.wait){N.wait=false;enter()}break;
@@ -60,19 +60,19 @@ function hear(o){const G=g.BR.G;switch(o.k){
  case's':N.last=performance.now();if(!G.on||!N.on)break;if(o.m)theirs(o.m);if(o.c)carsIn(o.c);if(o.a&&N.guest)apply(o);break;
  case'qui':if(N.host&&Array.isArray(o.L))for(const i of o.L)told.delete(i);break;
  case'tir':{const a=person(o.i);if(!a||!G.on)break;const p=o.p?v3(...o.p):g.muzzle(a),q=v3(...o.q);g.tracer(p,q,o.c);if(o.s&&a.sT!==performance.now())g.sound(o.s,p,.8);a.noise=1.6;a.recul=1;if(a.remote)a.shown=1;break}
- case'touche':{const a=person(o.i);if(N.host&&a&&a!==N.other&&a.alive)g.AI.damage(a,o.d,N.other,o.h);break}
+ case'touche':{const a=person(o.i);if(N.host&&a&&a!==N.other&&a.alive){g.AI.S.boum=o.b?1:0;g.AI.damage(a,o.d,N.other,o.h);g.AI.S.boum=0}break}
  case'mal':{if(!G.on)break;const a=person(o.i);g.BR.hurt(o.d,'Éliminé par '+(a?.name??N.name),false,a&&a!==g.AI.player?a:undefined);break}
- case'mort':{const a=person(o.i),by=person(o.b);if(!a||!G.on)break;if(a===N.other){N.pending=!!o.p;a.hidden=false;a.up=false;if(a.alive)g.AI.kill(a,by===a?null:by,o.h);break}if(N.guest&&a.alive)g.AI.kill(a,by,o.h);break}
+ case'mort':{const a=person(o.i),by=person(o.b);if(!a||!G.on)break;if(a===N.other){N.pending=!!o.p;a.hidden=false;a.up=false;if(a.alive)g.AI.kill(a,by===a?null:by,o.h);break}if(N.guest&&a.alive){g.AI.S.boum=o.x?1:0;g.AI.kill(a,by,o.h);g.AI.S.boum=0}break}
  case'objet':if(N.guest&&G.on)g.BR.lay(back(o.o),o.de,o.j);break;
  case'jette':if(N.host&&G.on)g.BR.drop(o.o,o.o.x,o.o.y,o.o.z,o.de,o.j);break;
  case'pris':{const i=G.items.findIndex(i=>i.id===o.i);if(i>=0)G.items.splice(i,1);break}
  case'coffre':{const q=g.BR.CH.all[o.i];if(q){q.open=true;q.h=o.h;q.by=null;if(o.far){q.o=1;q.g=9}else g.sound('pompe',q,.5,.6)}break}
- case'colis':if(G.on){const c=g.BR.CH.parcel(o.x,o.z,false);c.nid=o.i;c.theirs=o.own;if(!o.own)g.BR.shout('COLIS EN APPROCHE : suis la fumée rouge',4)}break;
+ case'colis':if(G.on){const c=g.BR.CH.parcel(o.x,o.z,false);c.nid=o.i;c.theirs=o.own&&N.mode!=='versus';if(!o.own)g.BR.shout('COLIS EN APPROCHE : suis la fumée rouge',4)}break;
  case'colisouvert':{const c=g.BR.CH.drops.find(c=>c.nid===o.i);if(c)c.open=true;break}
  case'boum':if(G.on)g.boomFrom(v3(...o.p),o.r,o.d,person(o.b));break;
  case'grenade':if(G.on)g.ghostNade(v3(...o.p),v3(...o.v),o.t);break;
  case'renfort':if(G.on)g.BR.K.ghost(o);break;case'renfortfin':if(G.on)g.BR.K.off(o);break;
- case'chien':if(G.on){const a=person(o.i);if(a)g.BR.SV.BT.pin(a)}break;case'troupe':if(G.on&&N.host&&N.other?.alive&&!g.BR.SV.friends(o.q))g.BR.SV.squad(o.q,N.other);break;case'courant':if(G.on)g.BR.CO.start(true);break;case'passe':if(G.on&&N.host)g.BR.SV.skip();break;
+ case'chien':if(G.on){const a=person(o.i);if(N.host){if(a)a.hold=0}else if(a&&!g.BR.SV.BT.pin(a)){send({k:'chien',i:o.i});g.BR.hurt(12,'Éliminé par '+a.name,false,a)}}break;case'troupe':if(G.on&&N.host&&N.other?.alive&&!g.BR.SV.friends(o.q))g.BR.SV.squad(o.q,N.other);break;case'courant':if(G.on)g.BR.CO.start(true);break;case'passe':if(G.on&&N.host)g.BR.SV.skip();break;case'gel':{const a=person(o.i);if(N.host&&a?.alive&&a!==N.other)a.gel=2.5;break}
  case'crache':if(G.on)g.BR.SV.acidFrom(v3(...o.p),v3(...o.v));break;
  case'auto':{const c=car(o.i);if(c){c.other=0;c.dirty=6;N.force=true;g.wreck(c,o.d,N.other);N.force=false}break}
  case'helico':{const h=g.BR.SV.sky[o.i];if(h?.on)g.BR.SV.hurtHeli(h,o.d,N.other);break}
@@ -80,22 +80,22 @@ function hear(o){const G=g.BR.G;switch(o.k){
  case'paie':if(G.on)g.BR.pay(o.n,o.t);break;
  case'atome':if(G.on&&G.arene)g.BR.atom(N.name);break;case'gagne':if(N.host&&G.on&&G.arene)g.BR.AM.win(o.w);break;
  case'revient':if(G.on)g.BR.brought();break;
- case'fini':if(!N.on)break;if(N.guest&&G.on){const n=N.match;setTimeout(()=>{if(N.on&&g.BR.G.on&&N.match===n)g.BR.over(o.g,o.w)},o.g?0:900)}if(N.host&&G.on&&!(G.arene&&g.BR.AM.V.phase==='bilan')){N.pending=false;if(G.arene)g.BR.AM.left();if(N.other){if(N.other.alive)g.AI.kill(N.other,null);N.other.hidden=true}N.away=true;g.BR.log(N.name+' a quitté la partie')}break}}
+ case'fini':if(!N.on)break;if(N.guest&&G.on){const n=N.match;setTimeout(()=>{if(N.on&&g.BR.G.on&&N.match===n)g.BR.over(o.g,o.w)},o.g?0:900)}if(N.host&&G.on&&!(G.arene&&g.BR.AM.V.phase==='bilan')){N.pending=false;if(G.arene)g.BR.AM.left();if(N.other){if(N.other.alive)g.AI.kill(N.other,null);N.other.hidden=true}N.away=true;G.tag=null;g.BR.shout(N.name+' a quitté la partie',4)}break}}
 function gone(why){const G=g.BR.G;N.on=false;N.pending=false;if(!G.on)return;if(N.guest)g.BR.over(false,why);else{const a=N.other;if(a){a.alive=false;a.hidden=true;a.dead=30}G.mate=null;if(G.arene)g.BR.AM.left(why);g.BR.shout(why,4);if(G.dead>1e6&&!G.spec)g.BR.over(false,why)}}
 // ---------- Start and end ----------
 /** The host has chosen: both must click, then it starts together. */
 function propose(m,carte){if(!N.live||N.bad)return;N.host=true;N.guest=false;N.mode=m;N.carte=g.small(m)?carte||g.draw(m):'';N.wait=true;g.gesture();UI.waiting();send({k:'lance',m,c:N.carte})}
 function accept(){if(!N.invite)return;N.invite=false;N.host=false;N.guest=true;g.gesture();UI.hide();enter();}
 /** Both: opens the match. */
-function enter(){N.match=(N.match??0)+1;ids.clear();told.clear();N.on=true;N.roster=false;N.pending=false;N.away=false;N.other=null;N.seen=N.last=performance.now();t0=0;UI.hide();g.begin(g.small(N.mode)?N.mode:N.mode==='survie'?'survie':N.mode==='versus'?'solo':'duo',()=>{friend();if(N.host){const go=()=>{if(N.on)send(START_())};setTimeout(go,60)}else send({k:'pret'})},N.carte)}
+function enter(){N.on=false;if(g.BR.G.on)g.BR.stop();N.match=(N.match??0)+1;ids.clear();told.clear();N.on=true;N.roster=false;N.pending=false;N.away=false;N.other=null;N.seen=N.last=performance.now();t0=0;UI.hide();g.begin(g.small(N.mode)?N.mode:N.mode==='survie'?'survie':N.mode==='versus'?'solo':'duo',()=>{friend();if(N.host){const go=()=>{if(N.on)send(START_())};setTimeout(go,60)}else send({k:'pret'})},N.carte)}
 function over(won,why){if(!N.on||!g.BR.G.on)return;N.on=false;N.pending=false;send({k:'fini',g:won&&N.mode!=='versus'?1:0,w:why??''});N.other=null;UI.again()}
 function tick(dt){if(!N.on)return;carsMove(dt);t0-=dt;if(t0>0)return;t0=RATE;const o=N.host?snapshot():{k:'s',m:mine()},c=carsOut(RATE);if(c.length)o.c=c;send(o)}
 // ---------- What the rest of the game tells us ----------
 Object.assign(N,{moi:()=>g.self().mode,tick,propose,accept,over,send,thread:L,person,
  /** Somebody who lives on the other computer is hit. True: it is taken care of. */
- damage(a,d,by,head){if(!N.on)return false;if(a.remote){if(N.other!==a)return true;send({k:'mal',d:f2(d),i:who(by)});return true}if(a.puppet){send({k:'touche',i:a.net,d:f2(d),h:head?1:0});return true}return false},
+ damage(a,d,by,head){if(!N.on)return false;if(a.remote){if(N.other!==a)return true;send({k:'mal',d:f2(d),i:who(by)});return true}if(a.puppet){send({k:'touche',i:a.net,d:f2(d),h:head?1:0,b:g.AI.S.boum?1:0});return true}return false},
  stats(o){if(N.on)send({...o,k:'manche',n:o.k})},
- killed(a,by,head){if(!N.on||N.guest||a.remote||a.duel)return;send({k:'mort',i:a.id,b:who(by),h:head?1:0})},
+ killed(a,by,head){if(!N.on||N.guest||a.remote||a.duel)return;send({k:'mort',i:a.id,b:who(by),h:head?1:0,x:g.AI.S.boum?1:0})},
  died(by){if(N.on)send({k:'mort',i:N.host?'H':'G',b:who(by),p:N.mode==='versus'&&!g.BR.G.duelDone?1:0})},
  dropped(i,from,j){if(N.on&&N.host)send({k:'objet',o:flat(i),de:from?{x:f2(from.x),y:f2(from.y),z:f2(from.z)}:undefined,j})},
  give(o,from,j){send({k:'jette',o:flat(o),de:from?{x:f2(from.x),y:f2(from.y),z:f2(from.z)}:undefined,j})},
@@ -109,6 +109,7 @@ Object.assign(N,{moi:()=>g.self().mode,tick,propose,accept,over,send,thread:L,pe
  nade(p,v,t){if(N.on)send({k:'grenade',p:[f2(p.x),f2(p.y),f2(p.z)],v:[f2(v.x),f2(v.y),f2(v.z)],t})},
  troupe(q){if(N.on)send({k:'troupe',q})},
  passe(){if(N.on)send({k:'passe'})},
+ froid(a){if(N.on&&N.guest)send({k:'gel',i:a.net})},
  pin(a){if(N.on&&N.host)send({k:'chien',i:a.id})},
  spit(p,v){if(N.on&&N.host)send({k:'crache',p:[f2(p.x),f2(p.y),f2(p.z)],v:[f2(v.x),f2(v.y),f2(v.z)]})},
  car(c,d){if(!N.on||N.force)return false;if(c===g.ride())return false;if(c.other>0||N.guest){send({k:'auto',i:c.id,d:f2(d)});return true}c.dirty=6;return false},

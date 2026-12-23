@@ -27,7 +27,7 @@ let shown='';
 function draw(){const e=$('series'),L=S.arena?STREAKS:STREAKS.filter(s=>S.stock.includes(s.id)),h=S.on&&!G.dead?L.map(s=>{const r=S.stock.includes(s.id);return`<div class="${s.id} ${r?'pret':S.n>=goal(s)?'fait':''}" data-s="${s.id}" ${r?`data-k="${best()===s.id?'6':''}"`:''}>${icon(s.id)}${S.arena&&!r?`<i>${goal(s)}</i>`:''}</div>`}).reverse().join(''):'';e.className=h?'on':'';if(h!==shown){shown=h;e.innerHTML=h}}
 function prize(k,b,t,d){const e=$('prix');e.className='';e.innerHTML=`<div class="i">${icon(k)}</div><b>${b}</b><strong>${t}</strong><small>${d}</small>`;void e.offsetWidth;e.className='v'}
 function medal(t,big){const e=document.createElement('div');e.textContent=t;if(big)e.className='p';$('medailles').append(e);while($('medailles').children.length>4)$('medailles').firstChild.remove();setTimeout(()=>e.remove(),1700)}
-const best=()=>STREAKS.filter(s=>S.stock.includes(s.id)).at(-1)?.id;
+const best=()=>{const L=STREAKS.filter(s=>S.stock.includes(s.id));return(L.filter(s=>s.id!=='helico'||!gun.on).at(-1)??L.at(-1))?.id};
 // ---------- Eliminations ----------
 const MULTI={2:'DOUBLÉ',3:'TRIPLÉ',4:'QUADRUPLÉ',5:'CARNAGE'};
 function kill(a,head){const now=G.t,far=Math.hypot(a.x-body.start.x,a.z-body.start.z);S.kills=S.kills.filter(t=>now-t<4);S.kills.push(now);const m=S.kills.length;S.n++;S.best=Math.max(S.best,S.n);let pts=100;const L=[];
@@ -42,7 +42,7 @@ function use(k=best()){if(!S.on||!k||!S.stock.includes(k)||G.dead||c.mode!=='sol
 // ---------- Bombing run ----------
 const jets=[];
 /** Where it hurts most: the enemy with the most friends around, never on one's own feet. */
-function mark(L,me){let b=null,m=0;for(const a of L){const d=me?Math.hypot(a.x-me.x,a.z-me.z):99;if(d<11)continue;let n=0;for(const o of L){const e=Math.hypot(o.x-a.x,o.z-a.z);if(e<16)n+=1-e/20}n-=d/400;if(n>m){m=n;b=a}}return b}
+function mark(L,me){let b=null,m=-1e9;for(const a of L){const d=me?Math.hypot(a.x-me.x,a.z-me.z):99;if(d<11)continue;let n=0;for(const o of L){const e=Math.hypot(o.x-a.x,o.z-a.z);if(e<16)n+=1-e/20}n-=d/40;if(n>m){m=n;b=a}}return b}
 function strike(by=AI.player,at=null){const t=at??mark(foes(),by.player?AI.player:null);if(!t){c.log('Aucun ennemi à bombarder pour l’instant');return false}let j=jets.find(j=>!j.on);if(!j){if(jets.length>1)return false;j={o:new T.Group,b:[]};const m=W.single('avion',W.A.avion.parts.far?'far':undefined);j.o.add(m);scene.add(j.o);jets.push(j)}
   const a=by.player?Math.atan2(t.x-by.x,t.z-by.z)+Math.PI/2+R(-.08,.08):R(0,6.28);Object.assign(j,{on:true,t:0,x:t.x,z:t.z,y:Math.max(0,W.terrain(t.x,t.z)),dx:Math.sin(a),dz:Math.cos(a),n:0,by});j.o.rotation.y=a+Math.PI;j.o.visible=true;if(by.player){c.say('FRAPPE AÉRIENNE EN ROUTE',2.5)}else c.say('FRAPPE ENNEMIE : METS-TOI À L’ABRI !',3);c.tone(196,.25,1.2);c.tone(147,.2,1.6);return true}
 function runs(dt){for(const j of jets){if(!j.on)continue;j.t+=dt;const s=(j.t-3.2)*115;j.o.position.set(j.x+j.dx*s,j.y+72,j.z+j.dz*s);if(j.t>1.8&&!j.roar){j.roar=true;for(const f of[74,111,148])c.tone(f,.16,2.6)}
