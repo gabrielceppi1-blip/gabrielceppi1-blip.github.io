@@ -170,3 +170,19 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] Minigun en mode zombies
 - [ ] Coffres au sommet des tours d'observation (relancer butin.js après la réparation des escaliers)
 - [ ] Boutique : packs complets (plusieurs armes, accessoires montés, camouflage, tenue), esprit Combat Master ; pas une seule arme dorée. Il envoie des photos : s'en inspirer, sans copier noms ni dessins
+
+### v1.4 : photos de référence des menus (reçues le 23/12) — même organisation et même style, nos propres images, noms et armes
+- [ ] Barre du haut : JOUER, PASSE DE COMBAT (saison), ARSENAL, OPÉRATEURS, BOUTIQUE, COLLECTIONS ; pastille verte s'il y a du nouveau ; pièces, grade, niveau, pseudo et barre en haut à droite
+- [ ] JOUER : grandes cartes de modes à gauche, soldat au centre dans l'entrepôt, à droite bannière du pack, caisses, défis quotidiens avec minuteur, Amis / Classement / Options
+- [ ] BOUTIQUE : grande bannière du pack choisi, « le pack comprend » avec vignettes, grille de packs ; écran d'aperçu du pack avec chaque objet
+- [ ] OPÉRATEURS : écusson, nom, Équipé / Aperçu, portraits à droite
+- [ ] ARSENAL : liste (ensembles d'armes, séries de victimes, montre, véhicules, arsenal, atouts) devant une table d'armes
+- [ ] PROFIL : Principal, Déblocage de niveaux (frise), Progrès des armes (fiche par arme), Statistiques (gros chiffres + liste), Prestige
+- [ ] OPTIONS en pastilles : Jeu, Graphique, Contrôles, Son (barres segmentées), Manette, Compte
+- [ ] MES AMIS, PARTIE PERSONNALISÉE (mode, carte, durée, joueurs), RÉCOMPENSES QUOTIDIENNES sur 7 jours
+- [ ] Échap dans l'armurerie / le shop : retour direct dans le jeu, sans menu « Reprendre »
+- [ ] GRAPHISMES « de zinzin » : vrais arbres, vrais bâtiments, à partir de modèles 3D gratuits existants ; le jeu ne doit plus rien avoir à voir. Montrer avant / après
+- [ ] IA des zombies refaite à 100 % : ils viennent sur toi (pas à côté), en ligne droite, sans zigzag ni passer à côté, et t’encerclent quand ils sont plusieurs
+- [ ] Fin de manche zombies : grand tableau à droite, bien plus gros : zombies tués, tirs à la tête, dégâts (dont dans la tête), précision, points gagnés, dégâts reçus ; colonne du collègue seulement si on est deux
+- [ ] Zombies, atouts par niveaux (5) : grand chargeur (30 → 40 max), plus de chargeurs sur soi ; prix doux aux 2 premiers niveaux puis exponentiel (≈ 500, 800, 1200…) ; tous les autres atouts sur la même logique, proportionnés au mode
+- [ ] Zombies « addictif » : armurerie refaite, carrée et belle ; caisse mystère, bonus lâchés par les zombies, enchaînements qui rapportent

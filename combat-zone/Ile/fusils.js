@@ -20,6 +20,8 @@ export const ARMS=[
  {n:'AX-3',m:'ax',mag:'ax_chargeur',grip:[-.070,-.080,.30],hand:['poing',.162,-.090,.018],well:[-.19,-.150],muzzle:[.3579,0],port:[-.20,.010],rail:[.03,.047],side:[.20,.006,.030],under:0,opt:'opt_holo',cal:'556',size:30,wait:.082,auto:1,snd:'tir1',rate:.94,up:.0056,wob:.0034,wide:.0125,zoom:28,load:2.45,mob:.68},
  {n:'SA-12',m:'sa',grip:[-.075,-.095,.36],hand:['garde',.275,-.030,.028],well:[.05,-.06],muzzle:[.625,0],port:[.06,.004],rail:[.12,.0195],side:[.40,-.028,.026],under:null,opt:'opt_point',cal:'12',size:8,wait:.30,shell:1,shot:8,snd:'tir5',rate:1.4,up:.024,wob:.0085,wide:.040,spread:.036,zoom:14,load:.50,mob:.58}];
 const LIST=ARMS;
+/** Bigger magazines, against the dead. */
+export const BOOST={size:1};
 /** Fresh weapons, for a display that must not touch those of the player. */
 const RAW=ARMS.map(a=>({...a}));export const spare=()=>RAW.map(a=>({...a}));
 /** Every piece of a weapon as it lies on the ground or hangs on a soldier: [asset, x, y, z]. */
@@ -105,7 +107,7 @@ function forge(a,kind){if(!a.raw)return 0;const[f0,y0]=a.muzzle,l=a.tube,s=-(f0-
 function fitOut(a,set={}){a.set={optique:a.opt,...set};for(const k in a.set)if(a.set[k]&&(!PARTS[a.set[k]]||!fits(a,a.set[k])||PARTS[a.set[k]].p!==k))a.set[k]=k==='optique'?a.opt:'';
   const e={quiet:0,range:1,pierce:1,flesh:1,trace:0};Object.assign(a,a.base,e);let zoom=0;
   for(const k in a.set){const d=PARTS[a.set[k]];if(!d)continue;for(const s in d.e){const v=d.e[s];if(s==='zoom')zoom=v;else if(s==='quiet'||s==='trace')a[s]=v;else a[s]*=v}}
-  a.size=a.set.chargeur==='grand'&&a.big||Math.round(a.size);if(a.st)a.st.visible=a.set.crosse!=='sans_crosse';if(a.dr)a.dr.position.set(0,a.axis,0);a.zoom+=a.set.optique===a.opt?0:zoom;a.max=a.size;{const k=a.set.canon||'';if(k!==a.kind){a.longer=forge(a,k);a.kind=k}}const MZ=[a.muzzle[0]+(a.kind?a.longer:0),a.muzzle[1]];if(own){if(EN.mains)a.load*=.75;if(EN.sang)a.wide*=.65}
+  a.size=a.set.chargeur==='grand'&&a.big||Math.round(a.size);if(own)a.size=Math.round(a.size*BOOST.size);if(a.st)a.st.visible=a.set.crosse!=='sans_crosse';if(a.dr)a.dr.position.set(0,a.axis,0);a.zoom+=a.set.optique===a.opt?0:zoom;a.max=a.size;{const k=a.set.canon||'';if(k!==a.kind){a.longer=forge(a,k);a.kind=k}}const MZ=[a.muzzle[0]+(a.kind?a.longer:0),a.muzzle[1]];if(own){if(EN.mains)a.load*=.75;if(EN.sang)a.wide*=.65}
   for(const k in a.fit)a.fit[k].visible=false;const show=(k,p,s=1)=>{let o=a.fit[k];if(!o){o=a.fit[k]=single(k==='laser'?'lampe':PARTS[k]?.vu||k);(a.so&&PARTS[k]?.p==='optique'?a.so:a.o).add(o);group.userData.fresh?.(o)}o.visible=true;at(o,p).scale.setScalar(s);return o};
   const mu=a.set.museau;a.tip=[...MZ];if(mu){const k=/^silencieux/.test(mu),s=(mu==='silencieux_lourd'?1.22:mu==='frein'?1.12:1)*(k?(a.small?.72:a.scope0?1:.92):a.small?.8:a.cal==='12'?1.3:1.05),y=MZ[0]-(k?.012:.03);show(mu,[y,MZ[1]],s);a.tip[0]=y+(k?.189:.06)*s}
   const op=a.set.optique,O=OPT[op];a.scope=PARTS[op]?.scope??0;a.dot=null;if(a.iron3){(a.irons??=a.o.children[a.o.children.length]??single(a.iron3));if(!a.irons.parent)a.o.add(a.irons);a.irons.visible=!op}

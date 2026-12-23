@@ -14,22 +14,40 @@ function spread(n){if(!N)return;const M=N.m;while(n-->0&&N.at<N.q.length&&M.size
 const inField=a=>{if(!F)return null;const i=Math.round(a.x/CE),j=Math.round(a.z/CE);for(const h of[0,.8,-.8]){const e=F.m.get(key(i,j,a.y+h));if(e)return e}for(const[p,q]of[[1,0],[-1,0],[0,1],[0,-1]]){const e=F.m.get(key(i+p,j+q,a.y));if(e)return e}return null};
 // ---------- The dead ----------
 const RUN={z_marche:.95,z_boite:.9,z_court:2.6,z_sprint:5};
+/** Nothing between here and there for the feet: tried on the squares of the field, both shoulders. */
+const clear=(M,a,x,z,wide=.3)=>{const dx=x-a.x,dz=z-a.z,l=Math.hypot(dx,dz);if(l<.6)return true;const ux=dx/l,uz=dz/l;let h=a.y;for(let k=.4;k<l-.5;k+=.42)for(const w of[0,wide,-wide]){const i=Math.round((a.x+ux*k-uz*w)/CE),j=Math.round((a.z+uz*k+ux*w)/CE);let e;for(const q of[0,.9,-.9]){e=M.get(key(i,j,h+q));if(e)break}if(!e)return false;if(!w)h=e.y}return true};
+/** Where to walk: straight at the prey when nothing stands between, else the farthest visible corner of the way to it. */
+function aim(a,t,d,field,rims,dt){a.think=(a.think??0)-dt;const x=t.x+a.lx,z=t.z+a.lz;
+  if(field){a.path=null;if(a.think<=0||!a.to){a.think=R(.10,.18);const M=rims.m;if(clear(M,a,x,z))a.to='proie';else if(clear(M,a,t.x,t.z))a.to='droit';else{let e=field,far=null,n=0;while(e.n&&n++<34){e=e.n;if((n&1)===0||n<3){if(n<3||clear(M,a,e.x,e.z,.24))far=e;else break}}a.to=far??field.n??field}}
+    return a.to==='proie'?[x,z]:a.to==='droit'?[t.x,t.z]:[a.to.x,a.to.z]}
+  if(a.think<=0){a.think=R(.3,.5);a.open=d<70&&Math.abs(t.y-a.y)<4&&AI.straight(a.x,a.z,t.x,t.z)}
+  if(a.open){a.path=null;return[x,z]}a.to=null;return null}
 function brain(a,dt,near){a.cry-=dt;if(a.cry<0){a.cry=R(4,11);if(near)c.growl(a,a.boss)}
-  a.wake-=dt;if(a.wake<0){a.wake=R(.35,.6);let b=null,bd=1e9;for(const o of[AI.player,...AI.actors]){if(!o.alive||o.team==='z'||o.state==='saut')continue;const d=Math.hypot(o.x-a.x,o.z-a.z)+(o.player?0:3);if(d<bd){bd=d;b=o}}a.target=b}
+  a.wake-=dt;if(a.wake<0){a.wake=R(.35,.6);let b=null,bd=1e9;for(const o of[AI.player,...AI.actors]){if(!o.alive||o.team==='z'||o.state==='saut')continue;const d=(Math.hypot(o.x-a.x,o.z-a.z)+(o.player||o.remote?0:3))*(o===a.target?.8:1);if(d<bd){bd=d;b=o}}a.target=b}
   const t=a.target,s=a.size;if(!t){a.v=0;PP.play(a,'z_repos');AI.place(a,dt,near);return}const dx=t.x-a.x,dz=t.z-a.z,d=Math.hypot(dx,dz),reach=.75+.45*s;if(a.hit<=0&&gift(a,t,d,dt,near)){if(a.alive)AI.place(a,dt,near);return}
   {const m=.55+.42*s;if(t.player&&d<m&&d>.01&&Math.abs(t.y-a.y)<1.8){a.x-=dx/d*(m-d);a.z-=dz/d*(m-d)}}
-  if(a.hit>0){a.hit-=dt;a.look=Math.atan2(-dx,-dz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*8);if(!a.done&&a.hit<a.hitT*.5){a.done=true;if(d<reach+.45&&Math.abs(t.y-a.y)<1.6*s){const h=a.force;if(t.player)c.hurt(h,a);else AI.damage(t,t.remote?h:h*1.4,a);if(a.boss&&d<4)c.shake(.12)}}AI.place(a,dt,near);return}
-  if(d<reach&&Math.abs(t.y-a.y)<1.5*s){a.hit=a.hitT=a.boss?1.1:.85;a.done=false;a.vx=a.vz=0;PP.play(a,'z_frappe',a.boss?.75:1,true);return}
-  let v=a.speed0;if(V.left+V.boss===0&&d>9&&!a.boss)v=Math.max(v,V.few?4.4:2.4);a.old=(a.old??0)+dt;if(a.old>45&&d>14&&hidden(a)){const p=place();if(p){a.old=0;a.x=p.x;a.z=p.z;a.y=p.y;a.path=null;a.sol=undefined}}let wx=0,wz=0,gone=false;if(a.boss){a.rush-=dt;if(a.rush<0){a.rush=R(6,11);a.dash=2.6}a.dash=Math.max(0,(a.dash??0)-dt);if(a.dash>0)v=6.2}
+  // The blow: it throws itself forward with its arm, so walking backwards is not enough.
+  if(a.hit>0){a.hit-=dt;a.look=Math.atan2(-dx,-dz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*11);const w=!a.done&&d>.62+.42*s?Math.min(a.boss?4.6:5.2,a.speed0*.75+1.4):0;a.vx+=(dx/(d||1)*w-a.vx)*Math.min(1,dt*12);a.vz+=(dz/(d||1)*w-a.vz)*Math.min(1,dt*12);a.x+=a.vx*dt;a.z+=a.vz*dt;if(!a.done&&a.hit<a.hitT*.5){a.done=true;if(d<reach+.4&&Math.abs(t.y-a.y)<1.6*s){const h=a.force;if(t.player)c.hurt(h,a);else AI.damage(t,t.remote?h:h*1.4,a);if(a.boss&&d<4)c.shake(.12)}else a.hit=Math.min(a.hit,.12)}AI.place(a,dt,near);return}
+  const quick=a.speed0>3.6?.35:.12;if(d<reach+quick&&Math.abs(t.y-a.y)<1.5*s&&(d<2.2||AI.sight(a,t))){a.hit=a.hitT=a.boss?1.1:a.speed0>3.6?.66:.85;a.done=false;PP.play(a,'z_frappe',a.boss?.75:a.speed0>3.6?1.25:1,true);return}
+  let v=a.speed0;if(V.left+V.boss===0&&d>9&&!a.boss)v=Math.max(v,V.few?4.4:2.4);a.old=(a.old??0)+dt;if(a.old>45&&d>14&&hidden(a)){const p=place();if(p){a.old=0;a.x=p.x;a.z=p.z;a.y=p.y;a.path=null;a.sol=undefined}}let wx=0,wz=0;if(a.boss){a.rush-=dt;if(a.rush<0){a.rush=R(6,11);a.dash=2.6}a.dash=Math.max(0,(a.dash??0)-dt);if(a.dash>0)v=6.2}
+  // Where the prey will be, not where it was.
+  const lead=d>2.5?Math.min(.7,d/(v+2)*.55):0;a.lx=clamp((t.vx??0)*lead,-3.2,3.2);a.lz=clamp((t.vz??0)*lead,-3.2,3.2);
   const own=t.player||Math.hypot(t.x-AI.player.x,t.z-AI.player.z)<10;let cell=null,rims=F;if(own)cell=inField(a);else if(F2&&mate()&&(t.remote||Math.hypot(t.x-mate().x,t.z-mate().z)<10)){rims=F2;const k=F;F=F2;cell=inField(a);F=k}
-  if(cell&&cell.d>1.2){a.path=null;const n=cell.n?.n??cell.n??t,q=Math.hypot(n.x-a.x,n.z-a.z)||1;wx=(n.x-a.x)/q;wz=(n.z-a.z)/q}
+  const to=aim(a,t,d,cell&&(cell.d>1.2||cell.n)?cell:null,rims,dt);
+  if(to){const q=Math.hypot(to[0]-a.x,to[1]-a.z);if(q>.05){wx=(to[0]-a.x)/q;wz=(to[1]-a.z)/q}else if(d>.1){wx=dx/d;wz=dz/d}}
   else if(d<4&&Math.abs(t.y-a.y)<1){wx=dx/d;wz=dz/d}
-  else{a.re-=dt;if(a.re<0){a.re=R(1.4,2.6)+d*.02;let g=t;if((t.player||t.remote)&&rims?.rim.length){let b=1e9;for(const e of rims.rim){const q=(e.x-a.x)**2+(e.z-a.z)**2+e.d*e.d*.3;if(q<b){b=q;g=e}}}AI.travel(a,g.x,g.z)}
+  else{a.re-=dt;if(a.re<0){a.re=R(.9,1.5)+d*.02;let g=t;if((t.player||t.remote)&&rims?.rim.length){let b=1e9;for(const e of rims.rim){const q=Math.hypot(e.x-a.x,e.z-a.z)+e.d;if(q<b){b=q;g=e}}}if(a.path?.length){const o=a.path;AI.travel(a,g.x,g.z);a.path=o}else AI.travel(a,g.x,g.z)}
     if(a.path){while(a.pi<a.path.length&&Math.hypot(a.path[a.pi][0]-a.x,a.path[a.pi][1]-a.z)<1.1)a.pi++;const p=a.path[a.pi];if(p){const q=Math.hypot(p[0]-a.x,p[1]-a.z);wx=(p[0]-a.x)/q;wz=(p[1]-a.z)/q}else a.path=null}
     // Somebody out of reach, right above: they climb the wall.
     if(!wx&&!wz&&d<9&&t.y>a.y+1.6){a.up=(a.up??0)+dt;if(a.up>3){a.y+=dt*2.6;a.sol=undefined;a.vy=0;a.x+=dx/Math.max(1,d)*dt*.5;a.z+=dz/Math.max(1,d)*dt*.5;PP.play(a,'z_court',1.2);if(a.y>t.y+.1){a.x+=dx*.8;a.z+=dz*.8;a.up=0}return}}else a.up=0;
     if(!wx&&!wz&&d>2){wx=dx/d;wz=dz/d}}
-  if(a.gel>0){a.gel-=dt;v*=a.boss?.75:.5;if(Math.random()<dt*6)c.puff(v3(a.x,a.y+1,a.z),v3(0,.3,0),.5,.5,0xbfe4f5)}a.wx=wx*v;a.wz=wz*v;AI.slipping(a);wx=a.wx/v;wz=a.wz/v;const k=Math.min(1,dt*7);a.vx+=(wx*v-a.vx)*k;a.vz+=(wz*v-a.vz)*k;a.x+=a.vx*dt;a.z+=a.vz*dt;a.v=Math.hypot(a.vx,a.vz);if(a.v>.3)a.look=Math.atan2(-a.vx,-a.vz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*6);AI.place(a,dt,near);AI.unstick(a,dt,near);
+  // The pack: nobody pushes the one in front, those behind go round to the free side.
+  if(near&&d<20&&(wx||wz)){let px=0,pz=0,wall=0;for(const o of AI.actors){if(o===a||!o.alive||o.team!=='z'||Math.abs(o.y-a.y)>1.4)continue;const ox=o.x-a.x,oz=o.z-a.z,q=Math.hypot(ox,oz),r=.62*(s+o.size);if(q>r||q<.01)continue;const front=(ox*wx+oz*wz)/q;px-=ox/q*(1-q/r);pz-=oz/q*(1-q/r);if(front>.55&&(o.hit>0||o.v<v*.55))wall+=(ox*wz-oz*wx)>0?1:-1.001}
+    const back=px*wx+pz*wz;if(back<0){px-=wx*back;pz-=wz*back}const side=wall?(d<5?Math.sign(wall):Math.sign(wall)*.6):0;let nx=wx+px*.8-wz*side*.9,nz=wz+pz*.8+wx*side*.9;const l=Math.hypot(nx,nz)||1;if((nx*dx+nz*dz)/l/(d||1)>-.2){wx=nx/l;wz=nz/l}}
+  if(a.gel>0){a.gel-=dt;v*=a.boss?.75:.5;if(Math.random()<dt*6)c.puff(v3(a.x,a.y+1,a.z),v3(0,.3,0),.5,.5,0xbfe4f5)}
+  // Slows down to turn, instead of running past.
+  {const w=Math.hypot(a.vx,a.vz);if(w>1){const co=(a.vx*wx+a.vz*wz)/w;if(co<.5)v*=clamp(.45+co*.5,.35,1)}}
+  a.wx=wx*v;a.wz=wz*v;AI.slipping(a);const k=Math.min(1,dt*(a.boss?5:d<7?13:9));a.vx+=(a.wx-a.vx)*k;a.vz+=(a.wz-a.vz)*k;a.x+=a.vx*dt;a.z+=a.vz*dt;a.v=Math.hypot(a.vx,a.vz);if(d<5&&!a.slip)a.look=Math.atan2(-dx,-dz);else if(a.v>.3)a.look=Math.atan2(-a.vx,-a.vz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*10);AI.place(a,dt,near);AI.unstick(a,dt,near);
   const clip=v>3.8?'z_sprint':v>1.7?'z_court':a.limp?'z_boite':'z_marche';PP.play(a,clip,clamp(Math.max(a.v,.5)/(RUN[clip]*s),.6,1.7));
   // Lost somewhere: comes back from another side, never in sight.
   // Walks up and down behind a wall without ever coming closer: the wave must not wait for it.
@@ -78,13 +96,13 @@ function shot(ray,far){for(const h of sky){if(!h.on||h.down)continue;o1.copy(h.p
 function hurtHeli(h,d,by){if(c.net?.heli(h,d))return;h.hp-=d;if(h.hp<=0&&!h.down){h.down=.01;h.v.y=1;by?.remote?c.net.paid(900,'Hélicoptère abattu'):c.pay(900,'Hélicoptère abattu');V.kills++}}
 function blast(p,r,d){for(const h of sky)if(h.on&&!h.down&&h.p.distanceTo(p)<r+5)hurtHeli(h,d)}
 // ---------- Waves ----------
-const title=n=>`VAGUE ${n} · `+(n%5===0?'MASTODONTES':V.kind?{coureur:'ILS COURENT TOUS',charge:'KAMIKAZES',blinde:'BLINDÉS'}[V.kind]:V.total+' zombies');
+const title=n=>`MANCHE ${n} · `+(n%5===0?'MASTODONTES':V.kind?{coureur:'ILS COURENT TOUS',charge:'KAMIKAZES',blinde:'BLINDÉS'}[V.kind]:V.total+' zombies');
 function next(){V.wave++;const n=V.wave;V.left=Math.min(190,Math.round((5+n*5)*(c.net?.on&&c.net.other&&!c.net.away?1.5:1)));V.kind=n>4&&n%5===3?'coureur':n>7&&n%5===2?'charge':n>9&&n%5===4?'blinde':'';V.boss=n%5===0?1+Math.floor(n/10):0;V.heli=n>=4&&(n%3===1||n%5===0)?1+Math.floor(n/12):0;V.gap=0;V.total=V.left+V.boss;c.say(title(n),3.5);c.drum()}
 /** The guest's screen: the waves are those of the host. */
-function mirror([w,l,b,wait,total,alone,kind,...S]){const old=V.wave,ow=V.wait;Object.assign(V,{left:l,boss:b,wait,total,alone,kind});if(w>old){V.wave=w;c.say(title(w),3.5);c.drum()}else if(wait>0&&ow<=0&&w>0){c.pay(250+w*60,'Vague '+w+' terminée');c.event('vagues');if(w>V.best){V.best=w;try{localStorage.setItem('cz_vague',w)}catch{}}}
+function mirror([w,l,b,wait,total,alone,kind,...S]){const old=V.wave,ow=V.wait;Object.assign(V,{left:l,boss:b,wait,total,alone,kind});if(w>old){V.wave=w;c.say(title(w),3.5);c.drum()}else if(wait>0&&ow<=0&&w>0){c.pay(250+w*60,'Manche '+w+' terminée');c.event('vagues');if(w>V.best){V.best=w;try{localStorage.setItem('cz_vague',w)}catch{}}}
  S.forEach((s,i)=>{while(sky.length<=i)hunter(true);const h=sky[i];if(!s){if(h.on&&h.down)c.boom?.(h.p,.1,0,null);h.on=false;h.o.visible=false;return}if(!h.on&&!s[6])c.say('HÉLICOPTÈRE ENNEMI',3);if(!h.on)h.p.set(s[0],s[1],s[2]);h.on=true;h.to=s;h.down=s[6]})}
 function skyFollow(dt){for(const h of sky)if(h.on&&h.to){const k=Math.min(1,dt*10),s=h.to;h.p.lerp(to.set(s[0],s[1],s[2]),k);h.yaw+=ang(s[3]-h.yaw)*k;h.pitch+=(s[4]-h.pitch)*k;h.roll+=(s[5]-h.roll)*k;h.rotor.rotation.y+=dt*30;h.tail.rotation.x+=dt*60;if(h.down&&Math.random()<dt*30)c.puff(h.p,v3(R(-1,1),2,R(-1,1)),1.6,5,0x2a2825);h.o.position.copy(h.p);h.o.rotation.set(h.pitch,h.yaw,h.roll);h.o.visible=true;const q=h.p.distanceTo(c.camera.position);h.near.visible=q<140;h.far.visible=!h.near.visible}}
-function begin(){Object.assign(V,{wave:0,left:0,wait:30,boss:0,heli:0,kills:0,heads:0,total:0,turrets:0});F=N=F2=N2=null;for(const h of sky){h.on=false;h.o.visible=false}AI.S.skill=1.25;c.say('Achète ton arme à l’armurerie, la première vague arrive',4)}
+function begin(){Object.assign(V,{wave:0,left:0,wait:30,boss:0,heli:0,kills:0,heads:0,total:0,turrets:0});F=N=F2=N2=null;for(const h of sky){h.on=false;h.o.visible=false}AI.S.skill=1.25;c.say('Achète ton arme à l’armurerie, la première manche arrive',4)}
 function squad(){const p=AI.player;for(let i=0;i<5;i++){const g=i*1.26,x=p.x+Math.cos(g)*5,z=p.z+Math.sin(g)*5,j=AI.nearFree(x,z),a=AI.add(pick(['soldat','soldat2','raid']),{team:0,ally:true,slot:i,name:'Escouade '+(i+1),hp:420,armor:100,lv:Math.min(6,V.wave*.35)});AI.arm(a,i===4?2:i%2);const tx=j>=0?AI.X(j):x,tz=j>=0?AI.Z(j):z;AI.drop(a,tx+R(-6,6),95+i*6,tz+R(-6,6),tx,tz)}c.say('L’ESCOUADE ARRIVE',3)}
 const count=()=>AI.actors.reduce((n,a)=>n+(a.alive&&a.team==='z'?1:0),0),friends=()=>AI.actors.reduce((n,a)=>n+(a.alive&&a.ally&&!a.remote?1:0),0);
 function tick(dt){const p=AI.player;if(c.net?.on&&c.net.guest){acid(dt);skyFollow(dt);return}const two=mate(),any=p.alive||!!two;if(two&&(turn2^=1)){swap2();if(!N&&(!F||Math.hypot(F.x-two.x,F.z-two.z)>1.1||Math.abs(F.y-two.y)>.7))newField(two);spread(220);swap2()}if(p.alive){if(!N&&(!F||Math.hypot(F.x-p.x,F.z-p.z)>1.1||Math.abs(F.y-p.y)>.7))newField();spread(phone?70:220)}
@@ -93,7 +111,7 @@ function tick(dt){const p=AI.player;if(c.net?.on&&c.net.guest){acid(dt);skyFollo
   V.gap-=dt;if(V.gap<=0&&n<live&&any){if(V.left>0){if(born())V.left--;V.gap=Math.max(.14,.62-V.wave*.05)}else if(V.boss>0){if(born(true))V.boss--;V.gap=2}}if(V.heli>0&&V.left<V.total*.7){V.heli--;hunter()}
   // Only a helicopter left: a minute to bring it down, then it goes home.
   if(!V.left&&!V.boss&&!n&&sky.some(h=>h.on)){const o=V.alone??0;V.alone=o+dt;if(!o)c.say('Abats l’hélicoptère avant qu’il s’enfuie : +900 $',3.5);if(V.alone>60)for(const h of sky)if(h.on&&!h.down&&!h.gone){h.gone=.01;c.say('L’hélicoptère s’enfuit',2.5)}}else V.alone=0;
-  if(!V.left&&!V.boss&&!n&&!sky.some(h=>h.on)){const g=250+V.wave*60;c.pay(g,'Vague '+V.wave+' terminée');c.event('vagues');V.wait=30;if(V.wave>V.best){V.best=V.wave;try{localStorage.setItem('cz_vague',V.best)}catch{}}for(const a of AI.actors)if(a.ally&&!a.remote)a.hp=Math.min(420,a.hp+150)}}
+  if(!V.left&&!V.boss&&!n&&!sky.some(h=>h.on)){const g=250+V.wave*60;c.pay(g,'Manche '+V.wave+' terminée');c.event('vagues');V.wait=30;if(V.wave>V.best){V.best=V.wave;try{localStorage.setItem('cz_vague',V.best)}catch{}}for(const a of AI.actors)if(a.ally&&!a.remote)a.hp=Math.min(420,a.hp+150)}}
 function fell(a,by,head){if(a.team!=='z'){if(a.ally)c.log(a.name+' est tombé');return}V.kills++;if(a.type==='charge'&&!a.puppet)late.push({x:a.x,y:a.y,z:a.z,r:6.5,d:260,t:.09,by:by??a});if(a.type==='gonfle'){gas.push({x:a.x,y:a.y,z:a.z,r:4.2,t:8,f:1});for(let k=0;k<14;k++)c.puff(v3(a.x,a.y+1,a.z),v3(R(-4,4),R(1,4),R(-4,4)),1.1,1.6,0x86a83c)}if(by?.remote){if(!a.puppet)c.net?.paid((a.boss?900:KIN[a.type]?.pay??60)+(head?40:0))}else if(by&&(by.player||by.ally)&&!(a.puppet&&!by.player)){c.pay((a.boss?900:KIN[a.type]?.pay??60)+(head?40:0));if(by.player)c.event('zombies')}}
 const skip=()=>{if(V.wait>1.5&&V.wave>=0)V.wait=1.5};
 function stop(){for(const o of belts)o.visible=false;for(const b of drops)scene.remove(b.o);drops.length=gas.length=late.length=0;for(const h of sky){h.on=false;h.o.visible=false}F=N=null}
