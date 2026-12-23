@@ -22,7 +22,7 @@ addEventListener('storage',e=>{if(e.key!==K||!e.newValue)return;const b=other();
 try{navigator.storage?.persist?.()}catch{}
 function save(leaving){if(leaving===true){if(other()||look()===dirty)return}a.rev=Math.max(a.rev,read(K)?.rev??0)+1;dirty=look();const d=JSON.stringify(a),t=sum(d)+'|'+d;try{const old=localStorage.getItem(K);if(old&&read(K))localStorage.setItem(K2,old);localStorage.setItem(K,t);broken=false}catch{broken=true}clearTimeout(mirror);mirror=setTimeout(()=>store('readwrite',s=>s.put(d,'compte')),300);for(const f of listen)f(a)}
 /** Takes the place of the account, inside the same object: everybody keeps seeing it. */
-function replace(b){const w=whole(b);for(const k in a)delete a[k];Object.assign(a,w)}
+function replace(b){const w=whole(b),o=a.options;for(const k in a)delete a[k];Object.assign(a,w);a.options=Object.assign(o,w.options)}
 dirty=look();addEventListener('pagehide',()=>save(true));addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
 const code=()=>{const d=JSON.stringify(a);return'CZ1.'+sum(d)+'.'+btoa(unescape(encodeURIComponent(d)))};
 function restore(t){try{const[p,h,b]=t.trim().split('.');if(p!=='CZ1')return false;const d=decodeURIComponent(escape(atob(b)));if(sum(d)!==h)return false;const o=JSON.parse(d);if(!/^CZ-/.test(o.id))return false;replace(o);save();return true}catch{return false}}

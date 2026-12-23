@@ -17,7 +17,7 @@ export function gestures({GUNS,W,hands,ready,play}){
  function eye(y=0,z=0){hands.updateMatrix();M.copy(hands.matrix).invert();Q.setFromRotationMatrix(M);M.multiply(M2.makeTranslation(0,y,z))}
  const put=(o,x,y,z,a=0,b=0,c=0)=>{o.visible=true;o.position.set(x,y,z).applyMatrix4(M);o.quaternion.setFromEuler(E.set(a,b,c,'YXZ')).premultiply(Q)};
  const hand=(side,P,F,N,off,c,k,elbow)=>GUNS.free(p.copy(P).applyMatrix4(M),f.copy(F).applyQuaternion(Q),n.copy(N).applyQuaternion(Q),off,c,side,k,elbow&&e.copy(elbow).applyMatrix4(M));
- function down(a,k){if(!a.o)return;a.o.position.y=-.55*k;a.o.position.z=.10*k;a.o.rotation.x=-.7*k;if(k>.97)a.o.visible=false}
+ function down(a,k){if(!a.o)return;a.o.position.y-=.55*k;a.o.position.z=.10*k;a.o.rotation.x=-.7*k;if(k>.97)a.o.visible=false}
  let was=null,step=0;const cue=(b,i,t,T0,...L)=>{if(was!==b){was=b;step=0}if(step===i&&t>=T0){step++;for(const[s,v,r]of L)play(s,v,r)}};
  /** The plate alone: shown for a moment, then pushed down into the vest, against the chest. */
  function plate(b,t){const g=(b.next?1:ramp(t,0,.14))*(1-ramp(t,.84,1)),[x,y,z,rx,rz]=at([[0,-.17,-.62,-.40,.7,.35],[.26,-.02,-.205,-.56,-.10,.07],[.40,0,-.215,-.54,-.16,0],[.52,0,-.270,-.46,-.38,0],[.74,0,-.520,-.36,-.34,0],[1,0,-.62,-.24,-.34,0]],t),hit=t>.74&&t<.84?Math.sin((t-.74)/.10*Math.PI)*.020:0,C=V(x,y-hit,z);

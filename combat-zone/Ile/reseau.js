@@ -72,7 +72,7 @@ function hear(o){const G=g.BR.G;switch(o.k){
  case'boum':if(G.on)g.boomFrom(v3(...o.p),o.r,o.d,person(o.b));break;
  case'grenade':if(G.on)g.ghostNade(v3(...o.p),v3(...o.v),o.t);break;
  case'renfort':if(G.on)g.BR.K.ghost(o);break;case'renfortfin':if(G.on)g.BR.K.off(o);break;
- case'chien':if(G.on){const a=person(o.i);if(a)g.BR.SV.BT.pin(a)}break;case'troupe':if(G.on&&N.host&&N.other?.alive&&!g.BR.SV.friends(o.q))g.BR.SV.squad(o.q,N.other);break;case'courant':if(G.on)g.BR.CO.start(true);break;
+ case'chien':if(G.on){const a=person(o.i);if(a)g.BR.SV.BT.pin(a)}break;case'troupe':if(G.on&&N.host&&N.other?.alive&&!g.BR.SV.friends(o.q))g.BR.SV.squad(o.q,N.other);break;case'courant':if(G.on)g.BR.CO.start(true);break;case'passe':if(G.on&&N.host)g.BR.SV.skip();break;
  case'crache':if(G.on)g.BR.SV.acidFrom(v3(...o.p),v3(...o.v));break;
  case'auto':{const c=car(o.i);if(c){c.other=0;c.dirty=6;N.force=true;g.wreck(c,o.d,N.other);N.force=false}break}
  case'helico':{const h=g.BR.SV.sky[o.i];if(h?.on)g.BR.SV.hurtHeli(h,o.d,N.other);break}
@@ -108,6 +108,7 @@ Object.assign(N,{moi:()=>g.self().mode,tick,propose,accept,over,send,thread:L,pe
  boom(p,r,d,by){if(N.on)send({k:'boum',p:[f2(p.x),f2(p.y),f2(p.z)],r,d:f2(d),b:who(by)})},
  nade(p,v,t){if(N.on)send({k:'grenade',p:[f2(p.x),f2(p.y),f2(p.z)],v:[f2(v.x),f2(v.y),f2(v.z)],t})},
  troupe(q){if(N.on)send({k:'troupe',q})},
+ passe(){if(N.on)send({k:'passe'})},
  pin(a){if(N.on&&N.host)send({k:'chien',i:a.id})},
  spit(p,v){if(N.on&&N.host)send({k:'crache',p:[f2(p.x),f2(p.y),f2(p.z)],v:[f2(v.x),f2(v.y),f2(v.z)]})},
  car(c,d){if(!N.on||N.force)return false;if(c===g.ride())return false;if(c.other>0||N.guest){send({k:'auto',i:c.id,d:f2(d)});return true}c.dirty=6;return false},

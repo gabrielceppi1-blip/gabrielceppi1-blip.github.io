@@ -158,7 +158,7 @@ function show(a,s){for(const b of ARMS)b.o.visible=b===a;if(G)for(const k in G)G
   const left=a.two&&a.last<0;if(a.so)a.so.position.z=s.kick>.25&&!left||s.empty&&s.reload<.86?.030:0;if(a.ro)a.ro.rotation.z=a.angle??0;const dip=a.two&&s.reload>=0?ease(clamp(Math.min(s.reload,1-s.reload)*4.5,0,1))*.42:0;a.o.position.y=-dip;
   const l=now[-1],r=now[1];mix(R,R,0,r);mix(L,L,0,l);
   if(a.pump){const k=s.bolt>0?Math.sin(clamp((s.bolt-.28)/.5,0,1)*Math.PI):0;a.po.position.z=k*.085;l.w.z+=k*.085}
-  if(a.dr){const t=s.reload,o=t>=0?ease(clamp(Math.min(t-.10,.88-t)*9,0,1)):0,want=((a.turn??0)*Math.PI/3);a.spin=(a.spin??0)+(want-(a.spin??0))*.35;a.dr.rotation.z=a.spin+(t>.80?(t-.80)*22*(t<.95):0);a.dr.position.set(-.034*o,a.axis-.014*o,.004*o)}
+  if(a.dr){const t=s.reload,o=t>=0?ease(clamp(Math.min(t-.10,.88-t)*9,0,1)):0,want=((a.turn??0)*Math.PI/3);a.tourne=(a.tourne??0)+(want-(a.tourne??0))*.35;a.dr.rotation.z=a.tourne+(t>.80?(t-.80)*22*(t<.95):0);a.dr.position.set(-.034*o,a.axis-.014*o,.004*o)}
   if(a.hand2&&s.bolt>0){const t=clamp((s.bolt-.12)/.76,0,1),go=ease(clamp(Math.min(t,1-t)*5,0,1)),turn=ease(clamp(Math.min(t-.18,.86-t)*9,0,1)),slip=ease(clamp(Math.min(t-.30,.74-t)*7,0,1));a.bo.rotation.z=turn*.9;a.bo.position.z=slip*.075;
     const b=a.atKnob??=grab(1,V(.052,.0,-.03),V(-.35,.25,-.9),V(-.8,-.5,0),.03,'charg');mix(R,b,go,r);r.w.z+=slip*.075;r.w.y+=turn*.03}else if(a.hand2){a.bo.rotation.z=0;a.bo.position.z=0}
   else if(a.bo)a.bo.position.z=s.kick>.35?.07:0;
