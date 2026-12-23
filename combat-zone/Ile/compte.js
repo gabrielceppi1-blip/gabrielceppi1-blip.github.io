@@ -13,14 +13,14 @@ if(!a){a=blank();first=true;try{const p=JSON.parse(localStorage.getItem('cz_prof
 a=whole(a);const listen=[];
 // A third copy, in the browser's own database.
 const store=(m,f)=>new Promise(ok=>{if(!db)return ok(null);try{const q=f(db.transaction('c',m).objectStore('c'));q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}});
-const ready=new Promise(ok=>{try{const q=indexedDB.open('combatzone',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onerror=()=>ok();q.onsuccess=async()=>{db=q.result;if(first){const t=await store('readonly',s=>s.get('compte'));if(t){try{replace(JSON.parse(t));first=false}catch{}}}ok()}}catch{ok()}setTimeout(ok,1500)});
+const ready=new Promise(ok=>{try{const q=indexedDB.open('combatzone',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onerror=()=>ok();q.onsuccess=async()=>{db=q.result;{/* browser storage full: the third copy may be the newest */const t=await store('readonly',s=>s.get('compte'));try{const b=t&&JSON.parse(t);if(b&&(first||b.id===a.id&&(b.rev??0)>(a.rev??0))){replace(b);first=false}}catch{}}ok()}}catch{ok()}setTimeout(ok,1500)});
 let mirror=0;
 /** Two pages open at once (an older version left open, for example): the one that played last wins, the other never writes over it. */
 const other=()=>{const b=read(K);return b&&b.id===a.id&&(b.rev??0)>a.rev?b:null};
 let dirty='';const look=()=>JSON.stringify({...a,rev:0});
 addEventListener('storage',e=>{if(e.key!==K||!e.newValue)return;const b=other();if(b){replace(b);dirty=look();for(const f of listen)f(a)}else{const c=read(K);if(c&&c.id===a.id&&(c.rev??0)<a.rev)setTimeout(save,300)}});
 try{navigator.storage?.persist?.()}catch{}
-function save(leaving){if(leaving===true){if(other()||look()===dirty)return}a.rev=Math.max(a.rev,read(K)?.rev??0)+1;dirty=look();const d=JSON.stringify(a),t=sum(d)+'|'+d;try{const old=localStorage.getItem(K);if(old&&read(K))localStorage.setItem(K2,old);localStorage.setItem(K,t);broken=false}catch{broken=true}clearTimeout(mirror);mirror=setTimeout(()=>store('readwrite',s=>s.put(d,'compte')),300);for(const f of listen)f(a)}
+function save(leaving){if(leaving===true){if(other()||look()===dirty)return}a.rev=Math.max(a.rev,read(K)?.rev??0)+1;dirty=look();const d=JSON.stringify(a),t=sum(d)+'|'+d;try{const old=localStorage.getItem(K);if(old&&read(K))try{localStorage.setItem(K2,old)}catch{localStorage.removeItem(K2)}localStorage.setItem(K,t);broken=false}catch{broken=true}clearTimeout(mirror);mirror=setTimeout(()=>store('readwrite',s=>s.put(d,'compte')),300);for(const f of listen)f(a)}
 /** Takes the place of the account, inside the same object: everybody keeps seeing it. */
 function replace(b){const w=whole(b),o=a.options;for(const k in a)delete a[k];Object.assign(a,w);a.options=Object.assign(o,w.options)}
 dirty=look();addEventListener('pagehide',()=>save(true));addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});

@@ -79,7 +79,7 @@ const back=o=>{if(o.on!==undefined){o.on=g.TR.cars[o.on];o.l=v3(...o.l)}return o
 const world=()=>{const G=g.BR.G;return{k:'monde',items:G.items.map(flat),coffres:g.BR.CH.all.map(q=>[f2(q.x),f2(q.y),f2(q.z),q.b?1:0,f2(q.r),q.open?1:0]),avion:g.planeOf(),moi:(s=>[s.x,s.y,s.z])(g.self()),co:G.survie?g.BR.CO.S.src:undefined,el:G.survie&&g.BR.CO.S.on?1:0,pose:g.BR.K.L.map(q=>({t:q.k,p:[f2(q.p.x),f2(q.p.y),f2(q.p.z)],a:f2(q.yaw),d:f2(q.t),l:q.lv??0}))}};
 // ---------- What comes in ----------
 /** Words of the room: heard at any time. The others only count during the match. */
-const ROOM=new Set(['toc','etat','salut','bienvenue','non','salle','ile','charge','oui','regle','go','pret','fini','parti']);
+const ROOM=new Set(['toc','etat','salut','bienvenue','non','salle','ile','charge','oui','regle','go','pret','fini','parti','encore']);
 function hear(o,link){const w=asks.get(link);if(w){asks.delete(link);w(o);return}if(!R)return stranger(o,link);let from=0;if(R.host){const j=R.J.find(j=>j.link===link);if(!j)return stranger(o,link);from=j.pid}else if(link!==hostLink)return;
  if(ROOM.has(o.k)){room(o,from);return}if(!N.on)return;
  if(R.host){if(o._a!==undefined){const to=o._a;delete o._a;if(to){o._p=from;send(o,to);return}}else if(o._h)delete o._h;else if(!ALONE.has(o.k)){delete o._t;o._p=from;const L=crewLinks(from);if(L.length)hubb.send(o,L)}}else if(o._p!==undefined)from=o._p;
@@ -165,6 +165,7 @@ function quitterSalon(why='',quiet){const was=R;if(N.on&&g.BR.G.on)g.BR.quit();c
 /** Words of the room. from: the number of the one who speaks. */
 function room(o,from){if(R.host){const j=R.J.find(j=>j.pid===from);switch(o.k){
   case'charge':absent(j.nom);break;
+  case'encore':R.encore=1;R.message=j.nom+' relance…';publish();setTimeout(relance,1300);break;
   case'oui':if(R.etat!=='partie'){j.pret=!!o.b;count();publish()}break;
   // A guest of the « with friends » screen may choose too: it is the host who decides, and everybody clicks.
   case'regle':if(R.ami&&R.etat==='salon'&&NOMS[o.m]){regler({dur:o.d,mode:o.m,carte:clean(o.c||'',20).replace('Joueur','')});j.pret=true;R.message=j.nom+' a choisi le jeu.';count();publish();UI.invite()}break;
@@ -188,13 +189,16 @@ const EARS_=()=>{for(const c of g.cars){c.other=0;c.pilot=0}};
 function over(won,why){if(!R||!g.BR.G.on)return;if(!N.on){if(R.solo){R.solo=false;home()}return}const G=g.BR.G,t=G.result?.t??'';
  if(N.host){const end=G.arene?g.BR.AM.V.phase==='bilan':/^(VICTOIRE|ÉLIMINÉS|VOUS AVEZ|EXFILTRATION|LA GUERRE)/.test(t)||/^ÉLIMINÉ$/.test(t)&&g.AI.alive()<=1||N.fin;send({k:'fini',x:N.match,g:won&&N.mode!=='versus'?1:0,t:end?t:'',f:end?0:1,w:end?why??'':R.J[0].nom+' est parti : c’est lui qui tenait la partie.'});N.on=false;N.others=[];home()}
  else{N.on=false;N.others=[];R.out=true;hubb.send({k:'fini',x:N.match},hostLink);publish();UI.again()}N.fin=false}
+/** One more with the same people: at once if nobody plays any more, or as soon as the match is over for everybody. */
+function relance(){if(!R?.host||!R.encore||R.etat!=='salon'||g.BR.G.on)return;R.encore=0;R.mode=N.mode;R.dur=!!N.dur;go()}
+function encore(){if(!R)return;if(R.host){R.encore=1;R.message='Ça relance…';publish();relance()}else hubb.send({k:'encore'},hostLink)}
 /** Host: back to the room, for another one. */
-function home(){for(const j of R.J)j.pret=j.la=false;R.etat='salon';R.compte=0;R.message=R.prive?'':'Recherche de joueurs…';if(R.ami)R.mode='';if(!R.prive){R.carte=find.q?.carte||R.carte;if(R.J.length<MAX)find.reopen()}publish();UI.again()}
+function home(){if(R.encore)setTimeout(relance,1300);for(const j of R.J)j.pret=j.la=false;R.etat='salon';R.compte=0;R.message=R.prive?'':'Recherche de joueurs…';if(R.ami)R.mode='';if(!R.prive){R.carte=find.q?.carte||R.carte;if(R.J.length<MAX)find.reopen()}publish();UI.again()}
 function tick(dt){if(!N.on)return;const G=g.BR.G;if(G.duo&&G.on){let b=null,d=1e9;const p=g.AI.player;for(const a of N.others)if(!a.up&&a.tag){const e=Math.hypot(a.tag.x-p.x,a.tag.z-p.z);if(e<d){d=e;b=a.tag}}G.tag=b;G.mate=N.others.find(a=>!a.up&&!a.alive)??N.others[0]??null}
  carsMove(dt);t0-=dt;if(t0>0)return;const n=N.others.length,rate=n<2?.05:n<3?.06:.07;t0=rate;if(N.host&&!n)return;const o=N.host?snapshot():{k:'s',m:mine()},c=carsOut(rate);if(c.length)o.c=c;if(N.host){const L=N.others.filter(a=>a.c);if(L.length){if(n>1)o.cg=L.map(a=>[a.pid,a.c]);for(const a of L)a.c=null}hubb.send(o,crewLinks(),true)}else hubb.send(o,hostLink,true)}
 // ---------- What the rest of the game tells us ----------
 const P3=p=>[f2(p.x),f2(p.y),f2(p.z)];
-Object.assign(N,{moi:()=>g.self().mode,tick,over,send,tous,hub:hubb,person,body,creer,rejoindre,chercher,ile,rouvre,pret,regler,lancer,quitterSalon,lien:()=>UI.link(),onRoom(f){ears.add(f);return()=>ears.delete(f)},listen(k,f){EAR[k]=f},
+Object.assign(N,{moi:()=>g.self().mode,tick,over,send,tous,hub:hubb,person,body,creer,rejoindre,chercher,ile,rouvre,pret,regler,lancer,encore,quitterSalon,lien:()=>UI.link(),onRoom(f){ears.add(f);return()=>ears.delete(f)},listen(k,f){EAR[k]=f},
  count:()=>!N.on?1:coming?N.crew.length:1+N.others.length,ups:()=>N.others.reduce((n,a)=>n+(a.alive&&a.ally?1:0),0),
  /** Somebody who lives on another computer is hit. True: it is taken care of. */
  damage(a,d,by,head){if(!N.on)return false;if(a.remote){if(!a.gone)send({k:'mal',d:f2(d),i:who(by),q:by?.name},a.pid);return true}if(a.puppet){send({k:'touche',i:a.net,d:f2(d),h:head?1:0,b:g.AI.S.boum?1:0});return true}return false},

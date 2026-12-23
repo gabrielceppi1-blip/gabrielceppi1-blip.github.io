@@ -6,7 +6,7 @@ import {behemoth} from './behemoth.js';
 import {manche,vie,geant} from './manches.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export function survival(c){
-const{W,AI,PP,scene,phone,G}=c,V={met:new Set,kind:'',wave:0,left:0,wait:0,kills:0,best:+(localStorage.getItem('cz_vague')??0)},LIVE=phone?16:26;
+const{W,AI,PP,scene,phone,G}=c,V={met:new Set,kind:'',wave:0,left:0,wait:0,kills:0,best:(()=>{try{return+(localStorage.getItem('cz_vague')??0)}catch{return 0}})()},LIVE=phone?16:26;
 // ---------- The way to the player, stairs included: spreads from their feet, a little at each picture ----------
 const CE=.55,FR=17;let F=null,N=null,cur=null,turn2=0,pals=[];const NOPE=[],folk=()=>c.net?.on&&c.net.host?c.net.others.filter(o=>o.up):NOPE,take=o=>{if(cur===o)return;if(cur)cur.way=[F,N];cur=o;[F,N]=o.way??[null,null]},forget=()=>{cur=F=N=null;pals=NOPE;AI.player.way=null};const cap=c.body.clone();cap.radius=.25;
 const key=(i,j,h)=>(i+2000)*4000+(j+2000)+Math.round(h/1.1+20)*16e6;

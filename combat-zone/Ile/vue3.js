@@ -206,7 +206,7 @@ function oeil(dt){const s=c.etat(),p=camera.position,lun=s.arm.scope&&s.armed&&(
  const b=b2.set(0,0,1).applyQuaternion(camera.quaternion),lb=libre(p,b,o[2],.24);S.l=lb<S.l?lb:S.l+(lb-S.l)*(1-Math.exp(-dt*5));p.addScaledVector(b,S.l*k);
  for(let i=0;i<2;i++){cap.start.copy(p);cap.end.copy(p);let n=0;W.touch(cap,(q,h)=>{p.addScaledVector(q,h);n++});if(!n)break}
  {/* and nothing may hide the head: the frame of a door, a corner */const q=b1.copy(p).sub(P0),l=q.length();if(l>.3){q.divideScalar(l);const f=libre(P0,q,l,.10)/l;S.f=f<S.f?f:S.f+(f-S.f)*(1-Math.exp(-dt*6));p.copy(P0).addScaledVector(q,l*S.f)}}const g=(P0.y<-.05?W.terrain(p.x,p.z):Math.max(W.terrain(p.x,p.z),-.1))+.24;if(p.y<g)p.y=g;
- /* no room at all: the eye goes back into the head */S.d=p.distanceTo(P0);if(S.d<.45)S.serre=true;else if(S.d>.66)S.serre=false;if(S.serre&&k>.6&&s.mode!=='mort'){p.copy(P0);S.d=0}S.rx=camera.rotation.x;S.ry=camera.rotation.y;S.rz=camera.rotation.z}
+ /* no room at all: the eye goes back into the head */S.d=p.distanceTo(P0);if(S.d<.45){S.serre=true;S.sT=.4}else if(S.d<.66)S.sT=.4;else if((S.sT-=dt)<0)S.serre=false;if(S.serre&&k>.6&&s.mode!=='mort'){p.copy(P0);S.d=0}S.rx=camera.rotation.x;S.ry=camera.rotation.y;S.rz=camera.rotation.z}
 // ---------- The shots ----------
 const garde={n:0,p:v3(),x:0,y:0,z:0},but=v3(),epl=v3(),dir=v3();
 /** The point under the cross, from the eye; what is behind the player or beside him does not count. */

@@ -25,7 +25,7 @@ return{
 /** The match waits behind (unless stop is false: two players). */
 start(o,sec=3.8,stop=true){go=null;hold=stop;put('debut',body(o,sec));film({phone}).marche(e,RAMPE);clock=setTimeout(()=>{hold=false;fade()},sec*1000)},
 death(o,sec=3){if(go)return;hold=false;since=performance.now();put('mort',body(o));clock=setTimeout(fade,sec*1000)},
-final(o,then,sec=8){hold=true;since=performance.now();put(o.won?'gagne':'perdu',body(o,sec)+`<div class="suite">${phone?'Touche l’écran':'Clique'} pour continuer</div>`);go=then;clock=setTimeout(next,sec*1000)},
+final(o,then,sec=8){hold=true;since=performance.now();put(o.won?'gagne':'perdu',body(o,sec)+`<div class="suite">${phone?'Touche l’écran':'Clique'} pour continuer</div>${o.encore?'<div class="relance">RELANCER<b>N</b></div>':''}`);go=then;clock=setTimeout(next,sec*1000)},
 clear(){go=null;hold=false;clearTimeout(clock);e.style.display='none';e.innerHTML='';n.className=''},
 count(t){n.textContent=t;n.className='';void n.offsetWidth;n.className='la'},
 /** Escape: nothing stays above the menu; at the end of a match it goes on at once. */
