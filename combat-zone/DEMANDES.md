@@ -153,3 +153,20 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] Captures d'écran que le joueur doit envoyer pour le shop zombies : adapter.
 - [ ] Ses « trucs importants » pour la v1.3 : pas encore dits.
 - [ ] Steam : version Windows (.exe) à fabriquer, autre nom de jeu, frais de 100 $.
+
+## v1.3 : ajouts demandés en cours de route
+- [x] Vraies animations : plaque glissée dans le gilet, trousse ouverte et bandage enroulé, modèles 3D gratuits existants
+- [x] Escaliers et tour d'observation franchissables, maisons du village
+- [x] Parachute : petite voile lancée en l'air, suspentes, toile qui se gonfle vue de l'extérieur, puis les mains sur les poignées
+- [x] Champ de vision réglable de 60 à 120
+- [x] Couleurs des armes gris, vert, bleu, violet, or : Battle Royale SEULEMENT ; or = 3-4 par ville maximum
+- [x] Armes surtout dans les coffres, quelques-unes dans les maisons et sur les toits, snipers en hauteur ; plus de coffres ; on les entend à gauche, à droite, derrière
+- [x] Zombies : 30 secondes entre les manches, bouton pour passer
+- Multi = classes et niveaux d'armes, comme les autres jeux de tir ; zombies = améliorations à l'armurerie. Trois systèmes séparés.
+
+## v1.4 (demandé, à faire)
+- [ ] Plus d'accessoires et de viseurs, chacun change les statistiques de l'arme (plus ET moins), avec les barres affichées, pour TOUTES les armes
+- [ ] Akimbo : deux pistolets en même temps
+- [ ] Minigun en mode zombies
+- [ ] Coffres au sommet des tours d'observation (relancer butin.js après la réparation des escaliers)
+- [ ] Boutique : packs complets (plusieurs armes, accessoires montés, camouflage, tenue), esprit Combat Master ; pas une seule arme dorée. Il envoie des photos : s'en inspirer, sans copier noms ni dessins
