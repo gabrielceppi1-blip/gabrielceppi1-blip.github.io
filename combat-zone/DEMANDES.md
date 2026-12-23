@@ -268,3 +268,4 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - **(23/12, 06:35 UTC) « Reprends la V1.5 sans ElevenLabs »** : aucun appel à ElevenLabs, même pour un prix.
 - **(23/12, 06:43 UTC) VALIDÉ : la manche 21 avec l'armée alliée est réussie.** Ne plus changer son déroulement (seulement des bugs, s'il y en a).
 - **(23/12, 06:50 UTC)** Il n'a plus envie de tester lui-même : il veut **voir les images et le petit film (départ en hélico) en MP4**, envoyés dans la conversation. Le suivi ne montre que ce qui RESTE à faire ; le patch note ne garde que V1.5, V1.6, V1.7.
+- **(23/12, 07:13 UTC) « Pour l'instant les APK on s'en fiche un peu, pour Unity pareil »** : ni APK ni Unity, HTML pour PC seulement.
