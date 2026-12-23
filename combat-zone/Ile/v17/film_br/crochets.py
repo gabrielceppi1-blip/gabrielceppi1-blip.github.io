@@ -14,12 +14,13 @@ ed(R+'regles.js',[
  ("wall.visible=!G.duel&&!G.survie&&!G.arene;","wall.visible=!G.duel&&!G.survie&&!G.arene&&!FV.S.on;"),
  ("Object.assign(G,{on:true,fin:null,","Object.assign(G,{on:true,degats:0,fin:null,"),
  ("function draw(dt){if(G.on)rideLoot();","function draw(dt){FV.draw(dt);if(G.on)rideLoot();"),
+ ("LOOT.draw(G.items,G.on,dt)","LOOT.draw(G.items,G.on&&!FV.S.on,dt)"),
  ("return{GF,nuke()","return{GF,FV,nuke()"),
 ])
 ed(R+'jeu.js',[
  ("BR=rules({piste,","BR=rules({gl,bake:()=>bake(),vitrine:V,nuit:()=>NIGHT,piste,"),
  ("dealt:(a,d,h)=>{SANG.coup(a,d);","dealt:(a,d,h)=>{if(!a.ally)BR.G.degats=(BR.G.degats||0)+d;SANG.coup(a,d);"),
- ("mode==='menu')return;TEST.tick(dt);","mode==='menu')return;dt*=BR.FV.S.lent;TEST.tick(dt);"),
+ ("CINE.step(dt)}","dt*=BR.FV.S.lent;CINE.step(dt)}"),
  ("if(BR.GF.S.on){if(g.buttons[9]","if(BR.GF.S.on||BR.FV.S.on){if(g.buttons[9]"),
  ("else BR.GF.manette(g.buttons,padWas)","else(BR.FV.S.on?BR.FV:BR.GF).manette(g.buttons,padWas)"),
 ])

@@ -108,7 +108,7 @@ items("""muret_ruine_a -298 316 20;muret_ruine_b -292 314 110;muret_ruine_c -302
 # ---------- BARRAGE ----------
 items("break_armee -190 268 40;barrage -196 266 40;gabions -198 268.6 40;camion -282 204 140;groupe -178 276;caisse_b -180 274;tonneaux -270 214 0;herissons -276 196 40"); DG = (-234., 235., 0, nb("digue", 0, 0)[3])
 for u in (-40, -20, 4, 26, 42): put("lampadaire", *local(DG, u, 4.3), DG[3] - 90, 31.4 + .15)
-put("break_armee", *local(DG, 27, -1.9), DG[3] + 88, 31.42); put("sacs_sable", *local(DG, -22, 1.6), DG[3] + 90, 31.42); put("caisse_armee", *local(DG, -7.2, 1.9), DG[3], 31.42)
+put("break_armee", *local(DG, 27, -2.7), DG[3] + 88, 31.42); put("sacs_sable", *local(DG, -22, 1.6), DG[3] + 90, 31.42); put("caisse_armee", *local(DG, -7.2, 3.6), DG[3], 31.42)
 # ---------- BLANCHECOMBE: the station, the hotel, the square ----------
 G0, G1 = nb("gare_basse", 0, 0), nb("gare_haute", 0, 0); hk = [(*local(g, 0, -4.7), g[2] + 3.0) for g in (G0, G1)]; dl = deg(math.atan2(hk[1][1] - hk[0][1], hk[1][0] - hk[0][0])); lerp = lambda t: [hk[0][i] + (hk[1][i] - hk[0][i]) * t for i in range(3)]; Ld = math.dist(hk[0][:2], hk[1][:2])
 sag = lambda t: -1.6 * 2 * t * (1 - t)
@@ -127,7 +127,7 @@ b = nb("centre", 250, 72); items("caddies -9 -18.6 0;caddies 9 -18.6 0;auto_blan
 b = nb("station", 62, -13); items("auto_rouge -4.6 -7.4 90;poubelle -9.6 1.4 0;camion -14 -4 178;fut 11.6 -2 0;cartons 8.4 5 0", (b[0], b[1], 0, b[3])); b = nb("maison_motel", 0, 0); items("enseigne_motel 18.6 -9 0;auto_blanche -12 -8.8 0;auto_brulee -4 -8.8 4;break_bleu 8 -8.8 180;distributeur 1 -4.9 0", (b[0], b[1], 0, b[3]))
 b = nb("vieille_station", 0, 0); items("auto_calee -7 -7 60;pneu 11.4 2;fut 11.6 -2", (b[0], b[1], 0, b[3]))
 # ---------- CARRIÈRE ----------
-b = nb("concasseur", 0, 0); items("bulldozer 336 104 30;bulldozer 330 78 220;camion 326 92 100;camion 342 108 20;tas_terre 344 88 0;tas_terre 350 94 40;tas_sable 346 74 0;tas_sable 340 80 0;tas_terre 330 112 10;rocher_2 350 104;rocher_3 356 98;rocher_1 334 86;rocher_2 324 72;conteneur_ouvert 318 98 20;benne_usee 322 88 0;fut 316 86;fut 316.8 86.4;caisse_armee 328 106 0;groupe 312 116;balisage 304 114 0;barrage 310 110 0;panneau_carriere 298 116 30")
+b = nb("concasseur", 0, 0); items("bulldozer 336 104 30;bulldozer 330 78 220;camion 326 92 100;camion 342 108 20;tas_terre 344 88 0;tas_terre 350 94 40;tas_sable 346 74 0;tas_sable 340 80 0;tas_terre 330 112 10;rocher_2 350 104;rocher_3 356 98;rocher_1 334 86;rocher_2 324 72;conteneur_ouvert 316.4 94.6 20;benne_usee 322 88 0;fut 316 86;fut 316.8 86.4;caisse_armee 328 106 0;groupe 312 116;balisage 304 114 0;barrage 310 110 0;panneau_carriere 298 116 30")
 # ---------- GARE ----------
 items("banc_vert 140 -82.6 0;banc_bois 156 -82.6 0;telephone 147 -80 0;distributeur 145 -80 0;reverbere 132 -84 0;reverbere 168 -84 0;caisse_b 124 -83 0;caisse_b 125.6 -83 0;tonneaux 128 -80 0;cartons 162 -81.6 0;auto_bleue 140 -64 90;velo 134 -76 0;machine_cafe 146 -80 0")
 # ---------- Vehicles, helicopter pads ----------

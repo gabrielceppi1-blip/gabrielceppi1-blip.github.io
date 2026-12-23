@@ -1,0 +1,1 @@
+Deuxième map (Montambre) : aucun modèle, son ni image pris ailleurs en plus de ceux déjà crédités dans la V1.6. Terrain, montagnes, barrage, viaduc, portiques, halle, citernes, radar, téléphérique, voie : faits par nos scripts (plan_2.py, terrain_2.py, objets_2.py, placer_2.py, horizon.py).

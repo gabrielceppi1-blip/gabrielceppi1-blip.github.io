@@ -14,3 +14,12 @@ function walk(dt){
 ])
 # At several: the friend reads the same end as the host (« ÉLIMINÉS »), not « PARTIE TERMINÉE ».
 ed(R+'regles.js',[("finish(won?'VICTOIRE':'PARTIE TERMINÉE',!!won)","finish(won?'VICTOIRE':t&&!/VICTOIRE/.test(t)?t:'PARTIE TERMINÉE',!!won)")])
+# Zombies: the way to the player asked the walls 900 times a picture, again and again for the same squares. What never moves is remembered.
+ed(R+'survie.js',[
+("function spread(n){if(!N)return;const M=N.m;while(","""/** What stands around a square never changes, except near something that moves (a bus, a door, a shelter): remembered from one field to the next. */
+const KC=new Map,mov=[];let KW=null;
+function spread(n){if(!N)return;const M=N.m;if(KW!==W.solids||KC.size>2e5){KW=W.solids;KC.clear()}mov.length=0;for(const e of W.movers)if(Math.hypot(e.x-N.x,e.z-N.z)<FR+e.R+2)mov.push(e);while("""),
+("for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=(i+a)*CE,z=(j+b)*CE;if(Math.hypot(x-N.x,z-N.z)>FR)continue;const g=W.under(x,h+.9,z,2.4);if(","for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=(i+a)*CE,z=(j+b)*CE;if(Math.hypot(x-N.x,z-N.z)>FR)continue;const nm=mov.some(e=>(e.x-x)**2+(e.z-z)**2<(e.R+1.2)**2),kc=me.d&&!me.l&&!nm?(((i+2000)*4000+j+2000)*4+(a?a+1>>1:2+(b+1>>1)))*2e4+Math.round(h*100)+5e3:0;let o=kc?KC.get(kc):null;if(!o){o={g:W.under(x,h+.9,z,2.4)};if(kc)KC.set(kc,o)}const g=o.g;if("),
+("if(M.has(k))continue;const at=(r,X,y,Z,lo)=>","if(M.has(k))continue;if(o.p!==undefined){if(o.p===1)M.set(k,null);else if(!o.p){M.set(k,{x:o.x,y:g,z:o.z,n:me,d:me.d+CE,w:o.w});N.q.push([i+a,j+b,g])}continue}const at=(r,X,y,Z,lo)=>"),
+("at(.25,X,g,Z,.62);if(W.touch(cap)){M.set(k,null);continue}}if(wall||me.w){at(.2,(X+me.x)/2,(g+me.y)/2,(Z+me.z)/2,.75);if(W.touch(cap))continue}M.set(k,{x:X,","at(.25,X,g,Z,.62);if(W.touch(cap)){o.p=1;M.set(k,null);continue}}if(wall||me.w){at(.2,(X+me.x)/2,(g+me.y)/2,(Z+me.z)/2,.75);if(W.touch(cap)){o.p=2;continue}}o.p=0;o.x=X;o.z=Z;o.w=wall;M.set(k,{l:nm,x:X,"),
+])

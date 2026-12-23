@@ -16,6 +16,8 @@ Dans un vrai navigateur sans mon atelier : `page.addInitScript(()=>{localStorage
 - Photos du sol : `bash essais/vues.sh dossier nom:x,y,cap[,h[,pente[,fov]]] …` (y vers le nord, cap 0 = nord, 90 = est), puis essais/planche.py.
 - fab/complet.sh refait tout (terrain, maisons, placement, montagnes, contrôles : 6 min) ; fab/suite.sh = depuis le placement (3 min).
 - Air de la map (AIR2 dans iles.js, branché dans air.js) ; montagnes du fond refaites (neuf/horizon.py + horizon.js, ombre et ciel cuits dans le fichier, 2300 arbres hors du bord) ; eau turquoise à petites vagues ; sapins blancs dans la neige ; rien ne pousse sur la neige ni sur les falaises ; cours des maisons à la hauteur des routes ; choix de la map dans le menu (2 cartes + « Au hasard ») ; economie.js (moins de dessins : routes réunies, carrés du sol par 4, détails fins loin, véhicules loin réunis).
-## En cours / reste
-- MESSAGE.txt de 14:35 : gradins de la carrière en dents de scie, pente de neige vide (nord), chemin de la carrière vide.
-- Images ile_1.webp et ile_2.webp du menu, nombre de dessins (essais/dessins2.js), 12 photos, 10 parties de robots sur la version finale.
+- (14:56 UTC) Carrière en gradins droits et habillée (53 ensembles), champs de neige garnis (211 ensembles), traces de skis et de pas dans la neige, barrage avec coulures ; bâtiment du radar renommé `poste_radar` (il y avait déjà un `radar` dans plus_finale.json, qui l'écrasait) ; villages.js pose gouttières, coffrets, antennes, fils (decor.js) dans 10 lieux ; murs et clôtures en l'air retirés ; 346 portes, 3 mauvaises (dont le bateau du duel).
+- Essais/dessins2.js (page aveugle) : 765 à 1079 dessins dans la pire direction, contre 1224 à 1416 sur l'île de la V1.6 (même mesure).
+- Ami qui arrive avec l'autre map : sa page se recharge et il rejoint la salle (essais/deux.js, vu). Hôte qui change de map avec un ami dans la salle : corrigé, essai deux2.js en cours.
+## Reste
+- essais/hasard.js (« Au hasard »), images ile_1.webp et ile_2.webp (vues essais : carte_a:58,-24,318,24,1,62 pour la map 2 ; île : -150,-430,22,38,-8), 12 photos finales, 10 parties de robots sur la dernière version, passage par une petite map (zombies) puis retour.
