@@ -23,5 +23,15 @@
   "recharges.js",
   "B:[[at(.32),-.06,.02,-.13,.10,.10,-.26],[at(.60),-.06,.014,-.115,.15,.11,-.28],[at(.82),-.06,.02,-.13,.10,.10,-.26]]",
   "B:[[at(.32),-.035,-.05,-.235,.10,.15,-.30],[at(.60),-.035,-.055,-.215,.15,.16,-.32],[at(.82),-.035,-.05,-.235,.10,.15,-.30]]"
+ ],
+ [
+  "survie.js",
+  "a.vz+=(dz/(d||1)*w-a.vz)*Math.min(1,dt*12);a.x+=a.vx*dt;a.z+=a.vz*dt;if(!a.done&&a.hit<a.hitT*.5)",
+  "a.vz+=(dz/(d||1)*w-a.vz)*Math.min(1,dt*12);/* its leap never goes into a wall */const X=a.x+a.vx*dt,Z=a.z+a.vz*dt;if(!AI.wall[AI.ix(X,Z)]||AI.wall[AI.ix(a.x,a.z)]){a.x=X;a.z=Z}else a.vx=a.vz=0;if(!a.done&&a.hit<a.hitT*.5)"
+ ],
+ [
+  "survie.js",
+  "&&Math.abs(t.y-a.y)<1.5*s&&(d<2.2||AI.sight(a,t))){",
+  "&&Math.abs(t.y-a.y)<1.5*s&&(AI.sight(a,t)||d<2.2&&AI.sight({x:a.x,y:a.y,z:a.z,eye:.8},{x:t.x,y:t.y,z:t.z,eye:.95}))){"
  ]
 ]
