@@ -15,7 +15,7 @@ const pass1=(i,o)=>o===1?!(bar[i]&1):o===-1?!(bar[i-1]&1):o===N?!(bar[i]&2):!(ba
 const free=i=>i>=0&&i<N*N&&!wall[i];
 function nearFree(x,z){const i=ix(x,z);if(!wall[i])return i;for(let r=1;r<(main?24:9);r++)for(let a=-r;a<=r;a++)for(const b of Math.abs(a)===r?Array.from({length:2*r+1},(_,k)=>k-r):[-r,r]){const j=i+a*N+b;if(free(j))return j}return-1}
 /** A small map (or null: the island): where one can walk, houses included, tried with the size of a man. */
-function survey(m){pain.fill(0);bar.fill(0);if(!m){if(isle){N=448;CS=2;O=448;wall.set(isle);main=null}return}isle??=wall.slice();CS=.7;N=160;O=56;wall.fill(1);const q=body.clone();q.radius=.29;for(let i=0;i<N*N;i++){const x=X(i),z=Z(i);if(m.edge(x,z)>-.6)continue;const t=W.terrain(x,z),g=W.under(x,t+1.45,z,2.2);if(g>t+.48||g<.2)continue;q.start.set(x,g+.62,z);q.end.set(x,g+1.4,z);if(!W.touch(q))wall[i]=0}
+function survey(m){pain.fill(0);bar.fill(0);if(!m){if(isle){N=448;CS=2;O=448;wall.set(isle);main=null}return}isle??=wall.slice();CS=.7;if(m.K.zom){N=448;O=156.8}else{N=160;O=56}wall.fill(1);const q=body.clone();q.radius=.29;for(let i=0;i<N*N;i++){const x=X(i),z=Z(i);if(m.edge(x,z)>-.6)continue;const t=W.terrain(x,z),g=W.under(x,t+1.45,z,2.2);if(g>t+.48||g<.2)continue;q.start.set(x,g+.62,z);q.end.set(x,g+1.4,z);if(!W.touch(q))wall[i]=0}
  // A thin wall can stand between two places: it is remembered on the edge they share.
  for(let i=0;i<N*N;i++){if(wall[i])continue;for(const[o,b]of[[1,1],[N,2]]){const j=i+o;if(!free(j))continue;const x=(X(i)+X(j))/2,z=(Z(i)+Z(j))/2,g=W.under(x,W.terrain(x,z)+1.45,z,2.2);q.start.set(x,g+.62,z);q.end.set(x,g+1.4,z);if(W.touch(q))bar[i]|=b}}
  // Only the largest piece counts: nobody is born in a closed yard.
@@ -65,7 +65,7 @@ const slipping=a=>{if(a.slip){a.wx=a.slip.x*3.4;a.wz=a.slip.z*3.4}};
 function go(a,x,z,v,dt,stop=.7){const dx=x-a.x,dz=z-a.z,l=Math.hypot(dx,dz);if(l<stop){a.wx=a.wz=0;return true}a.wx=dx/l*v;a.wz=dz/l*v;return false}
 function follow(a,v,dt){if(!a.path)return true;while(a.pi<a.path.length){const p=a.path[a.pi];if(!go(a,p[0],p[1],v,dt,a.pi===a.path.length-1?.6:1.3))return false;a.pi++}a.path=null;return true}
 const asks=[];function travel(a,x,z){a.path=null;a.want=[x,z];if(!a.asked){a.asked=true;asks.push(a)}}
-function solve(n){while(n-->0&&asks.length){const a=asks.shift();a.asked=false;if(!a.alive||!a.want)continue;a.path=way(a.x,a.z,...a.want,14000,a)??[a.want];a.pi=0;a.want=null;a.stuck=0}}
+function solve(n){while(n-->0&&asks.length){const a=asks.shift();a.asked=false;if(!a.alive||!a.want)continue;a.path=way(a.x,a.z,...a.want,main&&N>200?40000:14000,a)??[a.want];a.pi=0;a.want=null;a.stuck=0}}
 const SPEED={vise:0,marche:1.45,recule:1.45,gauche:1.45,droite:1.45,court:2.9,sprint:3.6,courtg:2.9,courtd:2.9};
 const SENS={recule:Math.PI,gauche:Math.PI/2,courtg:Math.PI/2,droite:-Math.PI/2,courtd:-Math.PI/2};
 /** The hips turn towards where one goes while the chest keeps looking. */

@@ -84,7 +84,7 @@ function hear(o){const G=g.BR.G;if(!N.on&&!/^(salut|lance|debut|pret)$/.test(o.k
 function gone(why){const G=g.BR.G;N.on=false;N.pending=false;if(!G.on)return;if(N.guest)g.BR.over(false,why);else{const a=N.other;if(a){a.alive=false;a.hidden=true;a.dead=30}G.mate=null;if(G.arene)g.BR.AM.left(why);g.BR.shout(why,4);if(G.dead>1e6&&!G.spec)g.BR.over(false,why)}}
 // ---------- Start and end ----------
 /** The host has chosen: both must click, then it starts together. */
-function propose(m,carte){if(!N.live||N.bad)return;N.host=true;N.guest=false;N.mode=m;N.carte=g.small(m)?carte||g.draw(m):'';N.wait=true;g.gesture();UI.waiting();send({k:'lance',m,c:N.carte})}
+function propose(m,carte){if(!N.live||N.bad)return;N.host=true;N.guest=false;N.mode=m;N.carte=m==='survie'?g.zom(carte):g.small(m)?carte||g.draw(m):'';N.wait=true;g.gesture();UI.waiting();send({k:'lance',m,c:N.carte})}
 function accept(){if(!N.invite)return;N.invite=false;N.host=false;N.guest=true;g.gesture();UI.hide();enter();}
 /** Both: opens the match. */
 function enter(){N.on=false;if(g.BR.G.on)g.BR.stop();N.match=(N.match??0)+1;ids.clear();told.clear();N.on=true;N.roster=false;N.pending=false;N.away=false;N.other=null;N.seen=N.last=performance.now();t0=0;UI.hide();g.begin(g.small(N.mode)?N.mode:N.mode==='survie'?'survie':N.mode==='versus'?'solo':'duo',()=>{friend();if(N.host){const go=()=>{if(N.on)send(START_())};setTimeout(go,60)}else send({k:'pret'})},N.carte)}

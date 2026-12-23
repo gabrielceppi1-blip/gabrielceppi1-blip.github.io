@@ -78,7 +78,7 @@ water.onBeforeCompile=s=>{Object.assign(s.uniforms,{sol:uHaut,on:{value:waves},t
 const sea=new T.Mesh(new T.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),water);sea.receiveShadow=!phone;sea.renderOrder=2;scene.add(sea);
 // ---------- Materials ----------
 await step('Murs et matières…',22);
-const files=['batiments','objets','lieux','village','rues0','rues1','rues2','rues3','train','armes','armes2','soins','machines'].map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer})),PL=json('placements.json');
+const files=['batiments','objets','lieux','village','rues0','rues1','rues2','rues3','train','armes','armes2','soins','machines',...Object.keys(F).filter(n=>/^plus_\w+\.json$/.test(n)).sort().map(n=>n.slice(0,-5))].map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer})),PL=json('placements.json');
 const base={},M={},HALLS={hangar:[[-15.7,-1,-17.2],[15.7,8.6,17.2],.42],entrepot:[[-10.4,-1,-7.4],[10.4,5.7,7.4],.34],conteneur_ouvert:[[-3.0,-1,-1.19],[3.0,2.53,1.19],.3],usine:[[-21.8,-1,-12.8],[21.8,8.7,12.8],.40],prefa:[[-2.96,.1,-1.26],[2.96,2.7,1.26],.42],prefa_double:[[-2.96,.1,-2.06],[2.96,5.4,.46],.42],eglise:[[-5.98,.3,-3.95],[5.98,5.3,8.95],.60,[[-3.3,.3,-10],[3.3,11.7,8.6]],[[-9.1,.3,-9.9],[9.1,8.65,-4.1]],[[-3.8,.3,-14.6],[3.8,10.8,-9.9]],[[-2.7,.3,9.1],[2.7,6.8,14.9]]],shop:[[-3,.1,-1.8],[3,3.2,1.9],.9],station:[[-7.8,-1,-8.8],[5.8,3.6,-2.85],.62],centre:[[-19.7,-1,-12.7],[19.7,5.25,12.7],.62],depot:[[-12.85,-1,-8.35],[12.85,7.7,8.35],.46],garage:[[-7.3,-1,-4.8],[7.3,4.45,4.8],.5],commerce:[[-7.8,-1,-4.8],[7.8,3.85,4.8],.58],controle:[[-2.8,-1,-2.8],[2.8,13.2,2.8],.42],vieille_station:[[-3,-9,-3],[-2.9,-8,-2.9],1],tunnel:[[-3.4,-1,-18.4],[3.4,6.4,.2],.10],mirador:[[-1.9,5.4,-1.9],[1.9,8,1.9],.7]};
 const LUM={};for(const n of['cabane','maison','baraque','etage','caserne','immeuble','residence'])LUM[n]=tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});
 const RUES=new Set(files.slice(4).flatMap(f=>Object.keys(f.D.mats)));
@@ -163,6 +163,8 @@ for(const[n,L,skin]of groups){const a=A[n],col=cols[n]??=octree(a),k={n,count:L.
     k.layers.push({l,im,ic,ms,n:0})}
   k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await 0}}
 await build(PL.inst);
+/** Beyond it the mist hides everything: nothing is drawn. */
+let loin=1e9;
 let D={near:70,big:95,inner:36,tree:52,prop:46,cull:1};
 const frustum=new T.Frustum,pm=new T.Matrix4;
 function add(L,k,i){const n=L.n++;for(let j=0;j<16;j++)L.im.array[n*16+j]=k.mats[i*16+j];for(let j=0;j<3;j++)L.ic.array[n*3+j]=k.tint[i*3+j]}
@@ -171,7 +173,7 @@ function flush(k){for(const L of k.layers){for(const m of L.ms){m.count=L.n;m.vi
 function choose(cam){frustum.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));const P=frustum.planes,cx=cam.position.x,cy=cam.position.y,cz=cam.position.z,zoom=Math.tan(37.5*Math.PI/180)/Math.tan(cam.fov*Math.PI/360);
   for(const c of chunks){const q=c.userData.c,d=Math.max(0,Math.hypot(q.x-cx,q.z-cz,cy*.7)-45)/Math.max(1,zoom*.7);let s=0;for(let i=1;i<c.levels.length;i++)if(d>=c.levels[i].distance)s=i;c.levels.forEach((l,i)=>l.object.visible=i===s)}
   for(const k of kinds){for(const L of k.layers)L.n=0;const near=(k.house?D.big:k.tree?D.tree:k.r>2.4?D.near:D.prop)*zoom,cull=k.house||k.n==='pile'?2000:k.tree?620*D.cull:Math.min(900,(40+k.r*95)*D.cull)*zoom,{near:N,far:F,meuble:B,in:I,loin:G}=k.has,far2=near+(k.house?D.big*.55:0);
-    for(let i=0;i<k.count;i++){const x=k.x[i],y=k.y[i],z=k.z[i],r=k.r*k.s[i],d=Math.hypot(x-cx,y-cy,z-cz);if(d-r>cull)continue;let out=false;for(let p=0;p<6;p++){const n=P[p].normal;if(n.x*x+n.y*y+n.z*z+P[p].constant<-r){out=true;break}}if(out)continue;
+    for(let i=0;i<k.count;i++){const x=k.x[i],y=k.y[i],z=k.z[i],r=k.r*k.s[i],d=Math.hypot(x-cx,y-cy,z-cz);if(d-r>cull||d-r>loin)continue;let out=false;for(let p=0;p<6;p++){const n=P[p].normal;if(n.x*x+n.y*y+n.z*z+P[p].constant<-r){out=true;break}}if(out)continue;
       if(d-(k.house?r:0)<near||!F){if(N)add(N,k,i)}else add(G&&d-r>far2?G:F,k,i);if((B||I)&&d-r<D.inner*(I?zoom:1)){if(I)add(I,k,i);if(B&&d-r<D.inner*.7)add(B,k,i)}
       else if(I&&d-(k.house?r:0)<near)add(I,k,i)}
     flush(k)}}
@@ -251,7 +253,9 @@ const visible=v=>{for(const c of ISLE.chunks)c.visible=v;for(const k of ISLE.kin
 /** Leaves the island for a small map, or comes back (null). */
 async function enter(id){if((here?.id??null)===(id??null))return here;if(here){for(const c of chunks){scene.remove(c);c.levels.forEach(l=>l.object.geometry.dispose())}for(const k of kinds)for(const L of k.layers)for(const m of L.ms){scene.remove(m);m.dispose()}scene.remove(extra);extra.traverse(o=>o.geometry?.dispose());uSol.value.dispose();uOmbre.value.dispose();uHaut.value.dispose();here=null}
  if(!id){({H,chunks,grid,solids,kinds,cells}=ISLE);cranes.splice(0,9,...ISLE.keep);PL.inst=ISLE.inst;PL.shops=ISLE.shops;uSol.value=sol;uOmbre.value=ombre;uHaut.value=hauteur;visible(true);return null}
- ISLE.keep??=cranes.slice();visible(false);const m=plan(id,A,json('portes.json'));H=m.H;chunks=[];grid=new Map;solids=[];kinds=[];cells=new Map;cranes.length=0;PL.inst=m.inst;PL.shops=[];extra=new T.Group;scene.add(extra);
+ ISLE.keep??=cranes.slice();visible(false);const m=plan(id,A,json('portes.json'));H=m.H;chunks=[];grid=new Map;solids=[];kinds=[];cells=new Map;cranes.length=0;PL.inst=m.inst;PL.shops=m.shops;extra=new T.Group;scene.add(extra);
  const t=c=>{const x=new T.CanvasTexture(c);x.flipY=false;x.generateMipmaps=false;x.minFilter=T.LinearFilter;return x};uSol.value=t(m.sol);uOmbre.value=t(m.ombre);const f=new Uint16Array(N*N);for(let i=0;i<f.length;i++)f[i]=T.DataUtils.toHalfFloat(H[i]);const h=new T.DataTexture(f,N,N,T.RedFormat,T.HalfFloatType);h.minFilter=h.magFilter=T.LinearFilter;h.needsUpdate=true;uHaut.value=h;
  relief(3,11);await build(m.inst);tarmac(m.routes,m.routes.map(()=>[]),extra);for(const[i,d]of m.dalles.entries())await slab(d,extra,i);here=m;return m}
-return{skinOf,enter,get here(){return here},get solids(){return solids},sight,get blades(){return blades},A,PL,terrain,floor,under,touch,shot,choose,everything,single,octree,movers,cranes,cranesMid:c=>c.mid,grass,eye,temps,tex,base,material,get detail(){return D},set detail(d){D=d},sea,H}}
+/** How much smaller the signs are on the small round map (1: the island). */
+let ic=1;
+return{get ic(){return ic},set ic(v){ic=v},set loin(v){loin=v},get loin(){return loin},skinOf,enter,get here(){return here},get solids(){return solids},sight,get blades(){return blades},A,PL,terrain,floor,under,touch,shot,choose,everything,single,octree,movers,cranes,cranesMid:c=>c.mid,grass,eye,temps,tex,base,material,get detail(){return D},set detail(d){D=d},sea,H}}
