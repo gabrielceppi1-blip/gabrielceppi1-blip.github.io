@@ -1,5 +1,6 @@
 // Weapon finishes. Each one is a small picture made here, laid over the metal from three sides at once.
 import * as T from 'three';
+import {acier} from './forge.js';
 export const RARE=['#9aa3a8','#5fae4b','#3f8fe0','#a45ee5','#e8a72c'],RARES=['Commun','Rare','Épique','Légendaire','Prestige'];
 export const CAMOS={
  usine:{t:'Sortie d’usine',r:0,c:0},
@@ -37,11 +38,11 @@ export function pattern(id,n=512){const C=CAMOS[id],P=C.p.map(rgb),e=document.cr
 const made={};const cover=id=>made[id]??=(()=>{const t=new T.CanvasTexture(pattern(id));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t})();
 const copies=new Map;
 /** The same material, painted. */
-export function paint(m,id){if(!id||id==='usine'||/optique|holo|verre|glass|point|balles|lampe|douille|Laiton|rouge/i.test(m.name)||m.transparent)return m;const k=m.uuid+id;if(copies.has(k))return copies.get(k);const C=CAMOS[id],n=m.clone(),t=cover(id),G=(C.g??.62).toFixed(3),Me=(C.m??.18).toFixed(3),before=m.onBeforeCompile;n.name=m.name;
+export function paint(m,id){if(!id||id==='usine'||/optique|holo|verre|glass|point|balles|lampe|douille|Laiton|rouge/i.test(m.name)||m.transparent)return m;const k=m.uuid+id;if(copies.has(k))return copies.get(k);if(id[0]==='*'){const q=acier(m,+id[1]);copies.set(k,q);return q}const C=CAMOS[id],n=m.clone(),t=cover(id),G=(C.g??.62).toFixed(3),Me=(C.m??.18).toFixed(3),before=m.onBeforeCompile;n.name=m.name;
  n.onBeforeCompile=(s,r)=>{before?.call(m,s,r);s.uniforms.camo={value:t};s.vertexShader='varying vec3 vCp,vCn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCp=position;vCn=normal;');
   s.fragmentShader='varying vec3 vCp,vCn;uniform sampler2D camo;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
   {vec3 w=pow(abs(normalize(vCn)),vec3(5.));w/=w.x+w.y+w.z;vec3 q=vCp*5.2;vec3 c=texture2D(camo,q.zy).rgb*w.x+texture2D(camo,q.xz).rgb*w.y+texture2D(camo,q.xy).rgb*w.z;float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=c*(.55+.9*smoothstep(.0,.16,l));}`)
   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,${G},.72);`).replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,${Me},.85);`)};
  n.customProgramCacheKey=()=>(m.customProgramCacheKey?.()??'')+'camo'+G+Me;copies.set(k,n);return n}
 /** Paints a whole weapon, attachments left as they are. */
-export function dress(o,id){o.traverse(m=>{if(!m.isMesh)return;m.userData.nu??=m.material;m.material=Array.isArray(m.userData.nu)?m.userData.nu.map(x=>paint(x,id)):paint(m.userData.nu,id)})}
+export function dress(o,id){o.traverse(m=>{if(!m.isMesh||id?.[0]==='*'&&m.parent?.userData.acc)return;m.userData.nu??=m.material;m.material=Array.isArray(m.userData.nu)?m.userData.nu.map(x=>paint(x,id)):paint(m.userData.nu,id)})}

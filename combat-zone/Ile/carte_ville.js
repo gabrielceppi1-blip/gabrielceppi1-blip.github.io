@@ -1,10 +1,55 @@
-// Zombies, map 2: a small town in ruins at nightfall. x to the east, y to the north, degrees turn to the left.
+// Zombies, map 2: Valbrune, a small town in ruins at nightfall. x to the east, y to the north, degrees turn to the left.
+// The square in the middle, a street towards each side of the world, a ring road around: from everywhere there are two ways out.
+const LIEUX={
+// ---------- The square: monument, café, town hall, church ----------
+place:`monument 1 4 0;commerce_cafe 18 28 0;mairie_ecole -27 5 90;eglise_creuse -11 41 0;immeuble_eventre 27 12.5 -90;maison_eventree 27 -13 -90;etage -14 -23.5 180;commerce 14 -28 180;
+terre_gravats_b -7 -2 0;terre_paves 9 9 40;kiosque_musique -10.5 5.5 90;etal_a 8 14.5 20;etal_b 4.2 17.2 -8;etal_c 12.4 9.6 75;terrasse 16.6 20.4 0;terrasse 13.2 18.8 40;banc_vert -4.6 11.5 60;banc_vert 7.5 -1.5 -70;banc_bois -5.5 -2 130;reverbere -14.5 -4.5 0;reverbere 15.5 17.5 180;reverbere -14.5 17.5 0;reverbere 15.5 -5.5 180;auto_brulee 11.5 -2.5 35;auto_retournee 9.5 -10.3 -50;velo -4 19.5 20;cartons 17.8 21.2 40;sacs_sable 5.5 -10.5 8;barriere_ville -12 9.5 80;cabine_tel 15.5 21.5 0;poubelle_zinc 14 13 0;bois_arbre -16.5 13.5 40;bois_arbre 15.6 5.5 200`,
+// ---------- South: the way in, the coach across the road ----------
+sud:`car_brule 1.5 -76 72;panneau_ville 5.6 -57.5 -6;maison_basse -18 -54 180;residence 17 -55 180;reverbere -4.8 -34 0;reverbere 4.8 -50 180;break_bleu -4.6 -61 12;auto_blanche 5 -45.5 160;terre_gravats 8.5 -47 0;barrage -7.5 -66 60;barrage -7 -64 100;poteau_couche -8 -36.5 200;caisse_armee 9.7 -57.6 270;sacs_noirs 5.6 -36.5 0;bac_vert 4.8 -37.6 10;bac_brun 5.6 -38 80;muret_ruine_b -7.5 -47 90;toit_effondre -26.5 -47.5 30;barricade 11.5 -47.8 4;linge -6 -58.5 80`,
+// ---------- West: the street the army will take, the school yard, the back gardens ----------
+ouest:`maison_eventree -35 -21.5 180;maison -50 -21.5 180;maison_bourg -77 8 90;etage -75.5 -21.5 90;maison_basse -53 -47 145;reverbere -24 -14.8 90;reverbere -46 -4.6 -90;reverbere -66.5 -13.5 90;toboggan -40 14 20;tourniquet -43 7 0;portique -38 -.5 90;bois_arbre -36.5 9 120;muret -33 19.5 0;muret -36.2 19.6 0;muret_ruine_b -40.5 19.4 0;banc_bois -33.2 -2.4 90;tricycle -40.5 3.5 70;fourgon -30 -34.8 80;linge -43 -28.5 0;linge -42.5 -31.3 4;tas_bois -56.5 -29.5 90;cloture_bois -44.5 -36 2;auto_rouge -57.5 -14.5 190;bac_plein -43.6 -16 0;table_pique -50.5 -29 30;abribus -59.5 -3.5 -80;muret_ruine_a -56.5 6 90;muret_ruine_c -56 14 95;terre_gravats -54.5 10.5 0;cabanon -48.5 5 -90`,
+// ---------- North-west: the graveyard, a gutted building, the alley ----------
+nordouest:`immeuble_eventre -47 28.5 -90;etage -70 36 90;tombe_a -23 32 0;tombe_b -25.2 32.3 4;tombe_a -27.5 32 -3;tombe_b -30 32.2 0;tombe_b -23 37 0;tombe_a -25.300 37.3 6;tombe_a -27.7 36.8 0;tombe_b -30.2 37.2 -5;tombe_a -23.2 42 3;tombe_b -25.6 41.8 0;tombe_a -30 42.1 8;bois_arbre -33.5 40 10;cloture_bois -27 27.6 0;banc_bois -21.5 27.3 180;muret_ruine_b -35.5 33 90;car_brule -59.5 47 118;maison_bourg -36 65 180;maison_ruine -53.5 60.5 215;camionnette -57 22 176;reverbere -51 40.5 200;caisse_armee -64 32.6 90;terre_briques -41 38.5 30;toit_effondre -38 23.8 90;benne_usee -54 34.5 90;linge -39.5 45.8 -30`,
+// ---------- North: the street behind the church, the barricade of the last ones ----------
+nord:`maison_eventree 21.5 66.5 0;maison_basse -8.5 68 0;barricade 5 74.5 5;barricade 9.6 74.9 -6;auto_brulee 1.6 76 80;fourgon_noir 12 71.5 100;reverbere 2.2 33 0;reverbere 11.5 45 180;reverbere 2.8 61 0;camionnette 1.6 43 -4;terre_gravats 2 29.5 0;terre_gravats_b 11.6 39.5 0;muret_ruine_c 24.5 35.4 4;muret_ruine_b 29 35.6 0;tonneaux 14 36 90;cartons 21 34.2 0;caisse_b 17 34.6 20;abribus_bleu -4 58 200;velo 12.4 50.6 60;sacs_noirs 12.8 34.2 0;poubelle_metal 24.8 25.2 0`,
+// ---------- North-east: the stadium, open to the sky ----------
+stade:`but 38.4 54 -90;but 73.6 54 90;lampadaire 41 71 -60;lampadaire 71 71 -120;lampadaire 71.5 38 120;banc_bois 49 72.5 180;banc_bois 53 72.7 180;banc_bois 57 72.5 180;ambulance 38.5 45.5 205;tente 76.800 67.6 0;cabanon 33.5 61.5 -90`,
+// ---------- East: the checkpoint that did not hold ----------
+est:`etage 46 16 90;maison_basse 43 -14.5 180;camion_couche 72.5 -6.5 8;break_armee 66.5 1.8 60;guet 80 3.6 0;tente 77 -14 0;gabions 71 .5 90;gabions 71 -13 90;gabions 79.5 -20.5 0;sacs_sable 67 -11.5 -90;herissons 64.5 -4.2 80;barbeles 66.5 -7.6 78;barbeles 67.2 5.8 95;barbeles 75.300 -8.6 20;panneau_zone 61 -.2 -90;caisse_armee 75.300 .4 90;futs_peints 80.5 -6 0;groupe 74.300 -10.5 0;barriere_b 62.5 -9.5 100;reverbere 37.5 -6.8 90;reverbere 54.5 4 -90;auto_blanche 40.300 2.6 95;auto_brulee 48.5 -5.2 70;terre_gravats 36 21.5 0;maison 71.8 28 -90;maison_eventree 71.6 16 -90;linge 35.2 13.5 90;maison_brulee 34.6 29.6 90;bois_arbre 52.300 27.5 70;terre_briques 33.8 -8.5 0;muret_ruine_c 52.5 -14 88;bac_plein 35.300 -17.5 20`,
+// ---------- South-east: garage, back yards ----------
+sudest:`garage 75 -30 -90;maison 43 -29.5 0;maison_brulee 60 -47 -40;etage 40 -56 180;auto_calee 66 -20.5 5;pile_auto 81 -41.5 80;pile_auto 78.5 -44 30;pneu 65.300 -27 0;pneu 65.8 -26.4 40;pneu 65.5 -26.7 0 .25;tracteur 79 -47 30;reverbere 53.5 -37.5 200;reverbere 27 -45 90;tonneaux 32 -23.5 0;tas_bois 50.5 -24 80;linge 38 -21.800 2;toit_effondre 53.5 -26.5 -60;camion 50 -44.5 112;muret_ruine_b 29 -47.8 0;balisage 23.5 -41.8 0;cone 17.5 -40 0;cone 22.5 -44.6 0`,
+// ---------- Behind the houses, along the edge ----------
+bord:`grange_atelier -34 -63 180;cabane_tole -66 -45 150;chalet 56 -57.5 200;bois_arbre -8.5 -50 0;bois_arbre 30 -62 60;bois_arbre -64 21 0;bois_arbre -20 60 0;bois_arbre 30 47 100;bois_arbre 66 -55.5 10`};
+/** A garden wall from one point to another; what is in trous is left open: one always gets through. */
+const file=(k,x,y,X,Y,pas,trous='')=>{const n=Math.round(Math.hypot(X-x,Y-y)/pas),d=(Math.atan2(Y-y,X-x)*180/Math.PI).toFixed(1),L=[];for(let i=0;i<n;i++)if(!trous.includes(i))L.push(`${k} ${(x+(X-x)*(i+.5)/n).toFixed(2)} ${(y+(Y-y)*(i+.5)/n).toFixed(2)} ${d}`);return L.join(';')};
+const MURS=[file('muret',-29.6,-18,-20.900,-18,3,'1'),file('muret',-67.4,-4,-67.2,23,3,'25'),file('muret',-30.5,62.4,-15.8,62.6,3,'2'),file('muret',-40,-46,-31,-46.4,3,'1'),file('muret',33.5,-46.9,48.5,-45,3,'2'),file('muret',64.4,8.5,63.6,35.500,3,'147'),file('grillage',46,39.4,67,35.2,2.1,'348'),file('muret',-52,-34,-44.500,-35.6,3),file('cloture_bois',24.500,39.5,34,34.5,10.4),file('muret',-20.500,-33.5,-8,-33.8,3,'2')];
+const ROUTES=[[[0,-120],[0,-78],[0,-58],[-1,-42],[0,-26],[0,-14]],[[-120,-4],[-86,-6],[-62,-9],[-34,-10.8],[-14,-10.5]],[[18,0],[34,-1],[50,-3],[70,-5],[86,-5],[120,-4]],[[6,20],[7,34],[7,48],[7,62],[6,80],[6,120]],
+  [[-1,-42],[-24,-41],[-46,-38],[-59,-28],[-62,-9],[-62,12],[-60,30],[-50,46],[-32,56],[-12,58],[7,55]],[[-1,-42],[20,-42.5],[42,-39],[56,-31],[60,-16],[59,-4],[58,14],[52,30],[38,38],[24,46],[7,49]]];
+/** Broken stones along the streets, always the same ones; the street of the army stays clean. */
+const ECLATS=ROUTES.flatMap((R,k)=>k===1?[]:R.slice(1).flatMap((p,i)=>{const a=R[i],l=Math.hypot(p[0]-a[0],p[1]-a[1]),n=Math.round(l/11);return Array.from({length:n},(_,j)=>{const t=(j+.5)/n,w=Math.sin(i*5.1+j*2.7+k)*3.6,x=a[0]+(p[0]-a[0])*t-(p[1]-a[1])/l*w,y=a[1]+(p[1]-a[1])*t+(p[0]-a[0])/l*w;return Math.max(Math.abs(x),Math.abs(y))<79?`terre_eclats_${'ab'[(i+j)%2]} ${x.toFixed(1)} ${y.toFixed(1)} ${(i*77+j*131)%360}`:''}).filter(Boolean)}));
+const POSTES={machines:[[-20.500,11.6,90],[12,28.6,270],[-24.900,-55.5,270],[37.300,-28.400,270],[-41.400,33.2,90],[40.100,11.6,270]],gen:[-46.200,15.2,0],avion:[29.800,-31.5,180],  grenade:[-20.300,24.2,0],forge:[65.500,-35.5,270],  tels:[[-19.300,-16.6,180],[22.600,20.700,0],[-24,45,0],[30.500,56,90],[66,24.300,90],[70,-17,90],[50,-50,0],[-24.500,-37,0],[-66,-34,0],[-70,20,90],[-44,56.5,0],[13,57,270]]};
+/** Nothing thrown at random where somebody must stand: around the stands, the machines, the phones, on the field of the stadium. */
+const large=p=>[-2.4,0,2.4].flatMap(a=>[-2.4,0,2.4].map(b=>[p[0]+a,p[1]+b]));
 export default{id:'valbrune',zom:1,t:'Valbrune',s:'Une petite ville en ruine, la nuit tombe',n:4,
- lim:[[-70,-60],[10,-66],[68,-58],[76,0],[66,58],[0,66],[-66,58],[-76,0]],bord:'muret',autour:'village',terre:.8,relief:.5,
- depart:[[-3,-44,0],[-1,-45,0],[1,-44,0],[3,-45,0]],
- routes:[[[0,-120],[0,-60],[2,-20],[0,20],[4,60],[4,120]],[[-120,0],[-60,2],[0,0],[60,-4],[120,0]]],
- machines:[[-14,-30,90],[16,-26,270],[-40,14,90],[40,16,270],[-18,40,0],[26,42,0]],gen:[-30,-12,90],avion:[24,-10,270],
- air:{brume:[.24,.16,.12],dens:.0095,soleil:[1,.56,.30],force:2.6,lum:.55,ciel:.55,teinte:[1,.72,.55]},
- dalles:[['pave',0,0,30,26]],
- o:`caisse_armee 8 -34 180;caisse_armee -44 -4 90;caisse_armee 42 34 270;maison_ruine -20 -22 90;maison_ruine 22 -22 -90;eglise_ruine -8 34 0;maison_brulee 30 18 -90;etage -30 20 90;commerce 36 -30 180`,
- semis:[['rocher_1',16],['caisse',10],['fut',12],['sacs_noirs',8],['pneu',10],['bois_mort',10]]};
+ lim:[[-84,-52],[-44,-72],[0,-81],[46,-70],[82,-52],[87,-4],[82,72],[34,79],[-6,80],[-46,74],[-82,48],[-87,0]],bord:'muret',autour:'village',terre:.95,relief:.35,
+ // Holes left by the shells.
+ buttes:[[11,-7,3.6,-.75],[7,37,3.8,-.85],[43,-3.5,3.8,-.8],[20,-42.5,4,-.9],[-44,1,3.2,-.65],[58,14,3.6,-.75],[-61,30,3.6,-.7],[54,-33,3.5,-.7],[-29,46,3.2,-.6]],
+ depart:[[-1.5,-66,0],[.8,-67,0],[2.8,-65.5,0],[-3.4,-67.5,0]],
+ routes:ROUTES,
+ dalles:[['pave',0,4,42,36],['pave',-11,20.5,13,8],['pave',-39,5,15,20],['beton',18,-37,18,5],['bitume',74,-6,18,26],['beton',66,-30,8,14],['pave',-27,37,14,18],['beton',-5.200,-26,2.8,19],['beton',5.300,-26.500,2.8,20],['beton',5.300,-54,2.8,15],['beton',-44,-5.600,32,2.8,-3.7],['beton',-43,-15.100,36,2.8,-3.7],['beton',43,2.700,22,2.6,-7],['beton',42,-7.300,24,2.6,-7],['beton',2.300,40,2.6,30],['beton',11.800,46,2.4,14]],
+ portes:{maison_eventree:[[-.1,-4.2,'s'],[-.4,4.2,'n'],[4.8,3,'e']],immeuble_eventre:[[-1.05,-5,'s'],[-.65,5,'n'],[6.2,-1.5,'e']],maison_basse:[[-1.7,-3.8,'s'],[4.25,-3.8,'s'],[4.1,3.8,'n'],[-1.1,3.8,'n']],commerce_cafe:[[0,-4.1,'s'],[2.85,-4.1,'s'],[3.1,4.1,'n'],[-3.1,4.1,'n']],mairie_ecole:[[0,-4.8,'s'],[0,4.8,'n'],[8.2,4.8,'n'],[10.8,0,'e']],eglise_creuse:[[0,-17.2,'s'],[2.7,-14.5,'e'],[6.3,-1.35,'e'],[-6.3,-2.2,'w'],[0,12.5,'n']]},
+ ...POSTES,
+ armee:{route:[[-86,-6],[-62,-9],[-34,-10.8],[-12,-10.5]],place:[-9,-7]},
+ exfil:{place:[56,54],r:16,helicos:[[56,54,0],[46,48,30],[66,48,-30],[47,62,150],[65,62,210]],route:[[7,49],[24,46],[38,43],[56,54]]},
+ libre:[[-9,-7],...POSTES.machines,...POSTES.tels,...[POSTES.gen,POSTES.avion,POSTES.grenade,POSTES.forge].flatMap(large),...Array.from({length:49},(_,i)=>[56+(i%7-3)*5,54+((i/7|0)-3)*5])],
+ // The light: the sun has just gone behind the western hills.
+ soir:{cap:[-.86,.27,-.20]},
+ air:{brume:[.098,.118,.150],dens:.0098,soleil:[1,.60,.40],force:1.35,lum:1.65,ciel:.5,teinte:[.6,.7,.9]},
+ feux:[[11.500,-2.500,1.15,19,.75],[3,-75,1.4,15,1.2],[-59.500,47,1.3,17,1.4],[48.500,-5.200,1.1,0,.7],[72,-3,1,17,.3],[24.500,-10,.8,0],[-46,31,.9,0],[7.200,75,.9,0,.8]],
+ fumees:[[27,12,8,1.8],[-27,-2,6,1.5]],
+ cierge:[-11,49.6,1.9],bougies:[[-10.500,49.700,1.42],[-11.400,49.700,1.42],[-11.800,49.500,1.42],[-10,49.500,1.42]],
+ lampes:[[-14.500,17.500,0,'clignote'],[4.800,-50,180,'fixe']],
+ o:[...Object.values(LIEUX),...MURS,...ECLATS].join(';').replace(/\n/g,''),
+ semis:[['rocher_0',26],['terre_planches',18],['terre_eclats_a',16],['terre_gravats_b',12],['caisse',10],['fut',9],['sacs_noirs',9],['pneu',14],['poubelle_zinc',5],['jerrican',4],['buisson_1',34],['buisson_3',36],['bois_mort',14],['cartons',4]],
+ loin:'maison_bourg -98 8 90;residence -101 -24 90;maison -97 -43 70;etage -76 -70 140;maison_bourg -50 -84 165;etage -24 -93 175;maison 15 -93 185;residence 35 -88 195;etage 62 -79 208;maison_bourg 93 -63 240;maison 101 -38 265;residence 103 14 270;etage 99 41 272;maison_bourg 97 65 285;etage 64 92 -6;maison 42 97 0;residence 21 95 -4;maison_bourg -13 94 5;etage -36 91 14;maison -62 80 32;maison_bourg -85 66 42;etage -101 42 80;chateau_eau 118 92 0;immeuble_angle -120 -70 60',
+ ceinture:[['bois_arbre',8],['arbre_a',50],['arbre_b',44],['sapin',52]]};

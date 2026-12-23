@@ -3,6 +3,7 @@ import * as T from 'three';
 import {v3} from './monde.js';
 import {arsenal,spare,pieces} from './fusils.js';
 import {gear} from './equipement.js';
+import {dress as peint} from './camos.js';
 export function loot({W,scene,camera,phone,ARMS,PLATE,TINT,puff,tone}){
 const MAX=phone?24:48,NEAR=phone?6:14,M=new T.Matrix4,O=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,P=v3(),S=v3(),col=new T.Color,UP=v3(0,1,0);
 // ---------- Far away: one simple instanced mesh for each kind ----------
@@ -14,7 +15,7 @@ for(const k of['munitions_556','munitions_762','munitions_9'])far(k,[[k]]);far('
 // ---------- Close: the weapon itself, every piece and every attachment ----------
 const bench=new T.Group,own=spare(),AR=arsenal({single:n=>W.single(n),group:bench,arms:own,reticle:false}),keep=new Map,shown=[];const box=new T.Box3,b2=new T.Box3;
 /** One picture of a weapon with its attachments, kept: the pieces share their shapes. */
-function build(i){const n=ARMS[i.a].n,k=n+JSON.stringify(i.set??{});let g=keep.get(k);if(g)return g;const a=own.find(a=>a.n===n);AR.fitOut(a,i.set);a.o.visible=true;a.o.updateMatrixWorld(true);const L=[];box.makeEmpty();a.o.traverseVisible(m=>{if(!m.isMesh||m.material.blending===T.AdditiveBlending)return;m.geometry.boundingBox??m.geometry.computeBoundingBox();box.union(b2.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld));L.push([m.geometry,m.material,m.matrixWorld.clone()])});a.o.visible=false;const c=box.getCenter(v3());for(const l of L)l[2].premultiply(O.makeTranslation(-c.x,-c.y,-c.z));g={L,h:box.max.y-box.min.y,l:box.max.z-box.min.z};if(keep.size>60)keep.clear();keep.set(k,g);return g}
+function build(i){const n=ARMS[i.a].n,k=n+JSON.stringify(i.set??{})+(i.fo?'*'+i.fo:i.camo??'');let g=keep.get(k);if(g)return g;const a=own.find(a=>a.n===n);AR.fitOut(a,i.set);peint(a.o,i.fo?'*'+i.fo:i.camo??'usine');a.o.visible=true;a.o.updateMatrixWorld(true);const L=[];box.makeEmpty();a.o.traverseVisible(m=>{if(!m.isMesh||m.material.blending===T.AdditiveBlending)return;m.geometry.boundingBox??m.geometry.computeBoundingBox();box.union(b2.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld));L.push([m.geometry,m.material,m.matrixWorld.clone()])});a.o.visible=false;const c=box.getCenter(v3());for(const l of L)l[2].premultiply(O.makeTranslation(-c.x,-c.y,-c.z));g={L,h:box.max.y-box.min.y,l:box.max.z-box.min.z};if(keep.size>60)keep.clear();keep.set(k,g);return g}
 const pool=[];function slot(j){return pool[j]??=(()=>{const g=new T.Group;g.matrixAutoUpdate=false;g.visible=false;scene.add(g);return{g,k:null}})()}
 function dress(s,i){const t=build(i);if(s.k===t)return;s.k=t;t.L.forEach(([g,m,x],j)=>{let o=s.g.children[j];if(!o){o=new T.Mesh(g,m);o.matrixAutoUpdate=false;o.frustumCulled=false;o.castShadow=false;s.g.add(o)}o.geometry=g;o.material=m;o.matrix.copy(x);o.visible=true});for(let j=t.L.length;j<s.g.children.length;j++)s.g.children[j].visible=false}
 // ---------- The glow ----------

@@ -17,7 +17,7 @@ function but(g){const C=S.camp;if(!S.on||c.film.on||!C)return C?[C.x,C.z,14]:nul
 /** The ground of the scene: where the leader stops, and the player a few steps in front of him. */
 function lieu(){const K=W.here.K.armee,C=chemin(K.route),[x,z,w]=C.at(C.L),s=(c.net?.on&&c.net.pid)||0;let best=null;for(let d=6.2;d<10&&!best;d+=.8)for(const k of[.55,-.55,.85,-.85,.25,-.25,1.2,-1.2]){const g=w+k,X=x-Math.sin(g)*d,Z=z-Math.cos(g)*d,j=AI.ix(X,Z);if(AI.free(j)&&!AI.wall[j]&&Math.abs(W.floor(X,Z,W.terrain(X,Z)+2)-W.terrain(X,Z))<.5&&!W.shot(new T.Ray(v3(X,W.terrain(X,Z)+1.5,Z),v3(x-X,0,z-Z).normalize()),d-3.2)){best=[X,Z];break}}best??=[x-Math.sin(w)*7,z-Math.cos(w)*7];const side=[0,1.3,-1.3,2.6][s],a=Math.atan2(-(x-best[0]),-(z-best[1]));return{C,x,z,w,p:[best[0]+Math.cos(a)*side,best[1]-Math.sin(a)*side],a}}
 function start(remote){const K=W.here?.K.armee;if(!K||S.on||S.done)return false;const P=lieu();Object.assign(S,{on:true,done:true,n:0,morts:0,garde:.4,marge:0,P,camp:{x:P.x,z:P.z},cash:(20+(Math.random()*11|0))*500,remote:!!remote});if(!remote&&c.net?.on)c.net.send({k:'armee'});
- CV.depart(K.route,3);const y=W.floor(...P.p,W.terrain(...P.p)+2);c.stand(P.p[0],y,P.p[1],P.a);
+ CV.depart(K.route,3);c.sound('pickup_arrive',{x:P.x,y:W.terrain(P.x,P.z)+1,z:P.z},2.6);const y=W.floor(...P.p,W.terrain(...P.p)+2);c.stand(P.p[0],y,P.p[1],P.a);
  if(!remote)for(let i=0;i<15;i++){const q=CV.L[i/5|0],k=i%5,a=TR.add(i/5|0,k,NAMES[i],{bord:()=>CV.siege(q,k),cache:k<2,lv:4,hp:i?460:900});a.shield=d=>d*vuln(a)}
  film(P);return true}
 // ---------- The film ----------
@@ -39,7 +39,7 @@ function film(P){const q=CV.L,L=P.C.L,V0=11,tm=Math.max(2,(L*.5+4)/V0),ti=L/V0+2
  shot(S8[1]+.5,{de:cam(-.62,.52,1.72),a:cam(-.45,.40,1.68),vers:()=>{const b=B();return[b[0],b[1]-.05,b[2]]},fov:40,fov2:34});
  S.T=u;c.film.play({plans:fl,textes:w,chaque(dt){if(V.wait>0&&!guest())V.wait=Math.max(V.wait,18);CV.tick(dt);S.vu=true},fin})}
 /** Everybody off: those of the back jump first, then the cab. */
-function debarque(){if(!TR.L.length)return;TR.L.forEach((a,i)=>{const q=CV.L[i/5|0],k=i%5;setTimeout(()=>{if(!a.alive||!a.s?.bord)return;const b=CV.bas(q,k),w=Math.atan2(-(b[0]-q.p.x),-(b[2]-q.p.z));if(a.hidden){const s=CV.siege(q,k);[a.x,a.y,a.z]=[(s[0]+b[0])/2,b[1]+.25,(s[2]+b[2])/2]}TR.descend(a,b,w);if(a===TR.L[0])a.s.role=parle},(i/5|0)*260+k*330+R(0,160))})}
+function debarque(){CV.L.forEach((q,i)=>setTimeout(()=>c.sound('portiere_ouvre',q.p,1.3),i*260+120));setTimeout(()=>c.sound('bottes',CV.L[0].p,.9),700);if(!TR.L.length)return;TR.L.forEach((a,i)=>{const q=CV.L[i/5|0],k=i%5;setTimeout(()=>{if(!a.alive||!a.s?.bord)return;const b=CV.bas(q,k),w=Math.atan2(-(b[0]-q.p.x),-(b[2]-q.p.z));if(a.hidden){const s=CV.siege(q,k);[a.x,a.y,a.z]=[(s[0]+b[0])/2,b[1]+.25,(s[2]+b[2])/2]}TR.descend(a,b,w);if(a===TR.L[0])a.s.role=parle},(i/5|0)*260+k*330+R(0,160))})}
 /** The sergeant walks up to the player and stays in front of him. */
 function parle(a,dt){const P=S.P,f=[-Math.sin(P.a),-Math.cos(P.a)],x=P.p[0]+f[0]*1.75,z=P.p[1]+f[1]*1.75,d=Math.hypot(x-a.x,z-a.z);a.low=false;a.target=null;a.aimp=0;a.wx=a.wz=0;if(d>.25){if(d>3.5&&!a.path&&!a.asked)AI.travel(a,x,z);if(d>3.5&&a.path)AI.follow(a,3.2,dt);else{a.path=null;AI.go(a,x,z,Math.min(2.2,.8+d),dt,.2)}a.look=Math.atan2(-a.wx,-a.wz)}else a.look=Math.atan2(-(P.p[0]-a.x),-(P.p[1]-a.z))}
 const ground=[];function caisse(d,h){const k=S.K??[S.P.x,W.terrain(S.P.x,S.P.z),S.P.z,0];return[k[0]+Math.sin(k[3]+.7)*d,k[1]+h,k[2]+Math.cos(k[3]+.7)*d]}

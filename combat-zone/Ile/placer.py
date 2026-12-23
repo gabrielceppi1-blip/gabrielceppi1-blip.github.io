@@ -390,7 +390,9 @@ for k in SMALL & set(I):
     r = dict(terrasse=1.7, voiture=1.9, camion=2.6, benne=1.8, muret=1.5, grillage=1.).get(k, .55); n = len(I[k])
     I[k] = [q for q in I[k] if not any(math.hypot(q[0] - x, q[1] - y) < 1.2 + r and abs(q[2] - z) < 1.8 for x, y, z in FRONT) and not (k == "terrasse" and any(within(b, q, 1.5) for b in B))]
     if n != len(I[k]): print("devant une porte", k, n - len(I[k]))
-json.dump(dict(rail=dict(voie=RAIL["rail"], tunnels=RAIL["tunnels"], passages=RAIL["passages"]), helis=HP, shops=SHOPS, duel=DUEL, inst=I, vehicules=V, cibles=C, fils=wires, routes=[[[round(c, 2) for c in p] for p in r] for r in J["roads"]], ponts=J["bridge"], demi=HA, grues=GRUES), open(OUT + "/placements.json", "w"), separators=(",", ":"))
+from retouches import fix
+ROUTES, wires, H2, *_ = fix(I, wires, V, SHOPS, J, H, REAL, SIZE, OUT, DUEL, B, P["place"]); np.save(D + "/hauteur.npy", H2.astype(np.float32))
+json.dump(dict(rail=dict(voie=RAIL["rail"], tunnels=RAIL["tunnels"], passages=RAIL["passages"]), helis=HP, shops=SHOPS, duel=DUEL, inst=I, vehicules=V, cibles=C, fils=wires, routes=[[[round(c, 2) for c in p] for p in r] for r in ROUTES], ponts=J["bridge"], demi=HA, grues=GRUES), open(OUT + "/placements.json", "w"), separators=(",", ":"))
 # Map seen from above.
 S = 1024; m = Image.open(D + "/apercu.jpg").convert("RGB").resize((S, S), Image.LANCZOS); m = Image.eval(m, lambda v: min(255, int(v * 1.25 + 14))); d = ImageDraw.Draw(m); q_ = S / (2 * HA + 1); T = lambda x, y: ((x + HA + .5) * q_, (HA + .5 - y) * q_)
 def poly(b, W, L, c, o=(30, 30, 30)): d.polygon([T(*local(b, u * W / 2, v * L / 2)) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=c, outline=o)

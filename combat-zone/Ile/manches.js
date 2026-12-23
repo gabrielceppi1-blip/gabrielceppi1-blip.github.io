@@ -1,7 +1,7 @@
 // What each round is made of: calm at first, a giant every ten then every five, and past twenty everything at once, more and more.
 const min=Math.min,rnd=Math.round;
-/** left: how many dead; mix: weights of the kinds; chiens, boss, heli: how many; dur: how much stronger they are after each giant. */
-export function manche(n,duo){
+/** nb: how many players; half as many dead again for each one more. left: how many dead; mix: weights of the kinds; chiens, boss, heli: how many; dur: how much stronger they are after each giant. */
+export function manche(n,nb=1){
  const dur=n<=10?0:n<=15?1:n<=20?2:3+Math.floor((n-21)/5),P={left:0,chiens:0,boss:0,heli:0,mix:{marcheur:1},dur,t:''},full={marcheur:3,coureur:3,costaud:3,cracheur:1.4,gonfle:1.2,charge:1.2,blinde:2,hurleur:.7,garde:1};
  if(n===1)P.left=12;
  else if(n===2)P.left=16;
@@ -21,6 +21,6 @@ export function manche(n,duo){
  else{const k=n-20;P.left=rnd(72*1.07**k);P.mix=full;P.chiens=n%3===0?0:min(20,6+k);
   if(n%5===0){P.boss=1+Math.floor(k/5);P.t=n===20?'LE MASTODONTE ET TOUTE LA HORDE':'LA TOTALE'}else if(n>25)P.boss=k>10?1+Math.floor((k-10)/10):n%2;
   if(n>=25)P.heli=min(3,1+Math.floor((n-25)/5))}
- if(duo){P.left=rnd(P.left*1.5);P.chiens=rnd(P.chiens*1.4)}P.left=min(P.left,240);P.boss=min(P.boss,8);return P}
+ const more=Math.max(0,nb-1);P.left=rnd(P.left*(1+.5*more));P.chiens=rnd(P.chiens*(1+.4*more));P.left=min(P.left,240+40*more);P.boss=min(P.boss,8);return P}
 /** Life of an ordinary one: each giant beaten makes them all tougher, and past round 25 it runs away. */
 export const vie=(n,dur)=>(70+n*14)*(1+.14*dur)*(n>25?1.055**(n-25):1);

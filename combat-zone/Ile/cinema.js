@@ -21,11 +21,12 @@ function step(dt){if(!S.on)return;S.t+=dt;let u=S.t,k=0;while(k<S.L.length&&u>=S
 function stop(done){if(!S.on)return;S.on=false;S.now=null;e.classList.remove('la');document.body.classList.remove('film');qui.innerHTML='';lieu.className='lieu';noir.style.opacity=0;setTimeout(()=>{if(!S.on)e.style.display='none'},750);const f=S.end;S.end=null;if(done)f?.()}
 const A=v3(),B=v3(),L=v3();
 /** Puts the camera where the film wants it. True: it has done it. */
-function view(cam){if(!S.on||S.i<0)return false;const p=S.L[S.i],k=p.lin?Math.min(1,S.u/p.t):smooth(S.u/p.t),a=pt(p.de),b=pt(p.a??p.de),l=pt(p.vers),m=pt(p.vers2??p.vers);A.set(...a);B.set(...b);A.lerp(B,k);const g=c.W.terrain(A.x,A.z)+.25;if(A.y<g)A.y=g;cam.position.copy(A);L.set(...l);B.set(...m);L.lerp(B,k);cam.up.set(0,1,0);cam.lookAt(L);const s=p.secoue??0;if(s){cam.position.x+=(Math.random()-.5)*s;cam.position.y+=(Math.random()-.5)*s;cam.rotation.z+=(Math.random()-.5)*s*.25}S.fov=(p.fov??55)+((p.fov2??p.fov??55)-(p.fov??55))*k;return true}
+function view(cam){if(!S.on&&X.vol){const q=X.vol();cam.position.set(...q.p);cam.up.set(0,1,0);cam.lookAt(...q.v);S.fov=q.f;return true}if(!S.on||S.i<0)return false;const p=S.L[S.i],k=p.lin?Math.min(1,S.u/p.t):smooth(S.u/p.t),a=pt(p.de),b=pt(p.a??p.de),l=pt(p.vers),m=pt(p.vers2??p.vers);A.set(...a);B.set(...b);A.lerp(B,k);const g=c.W.terrain(A.x,A.z)+.25;if(A.y<g)A.y=g;cam.position.copy(A);L.set(...l);B.set(...m);L.lerp(B,k);cam.up.set(0,1,0);cam.lookAt(L);const s=p.secoue??0;if(s){cam.position.x+=(Math.random()-.5)*s;cam.position.y+=(Math.random()-.5)*s;cam.rotation.z+=(Math.random()-.5)*s*.25}S.fov=(p.fov??55)+((p.fov2??p.fov??55)-(p.fov??55))*k;return true}
 // ---------- Words heard on the radio while one goes on playing ----------
 let said=[],until=0,clock=0;
 /** L: [{qui, dit, voix, d}], one after the other. fin(): after the last one. */
 function talk(L,fin){said=L.slice();until=0;S.after=fin}
 function hush(){said=[];until=0;S.after=null;radio.style.display='none'}
 function words(dt){clock+=dt;if(clock<until)return;if(!said.length){if(radio.style.display!=='none')radio.style.display='none';if(S.after){const f=S.after;S.after=null;f()}return}const w=said.shift();until=clock+(w.d??Math.max(2.2,w.dit.length*.062))+(w.pause??.25);radio.innerHTML=(w.qui?`<b>${esc(w.qui)}</b>`:'')+esc(w.dit);radio.style.display='block';if(w.voix)c.voice?.(w.voix)}
-return{S,play,stop,step,view,talk,hush,words,get on(){return S.on},get fov(){return S.fov},get talking(){return!!(said.length||clock<until)}}}
+/** vol: a flight over the map, for the menus: a function that gives {p: where, v: towards, f: field}. */
+const X={vol:null,S,play,stop,step,view,talk,hush,words,get on(){return S.on},get fov(){return S.fov},get talking(){return!!(said.length||clock<until)}};return X}

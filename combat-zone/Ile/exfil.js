@@ -29,7 +29,7 @@ function vole(h,dt){h.rotor.rotation.y+=dt*31;h.tail.rotation.x+=dt*62;const q=h
  else{h.a+=dt*.26*(h.i&1?1:-1);tx=S.lieu.x+Math.sin(h.a)*42;tz=S.lieu.z+Math.cos(h.a)*42;ty=S.lieu.y+21+h.i*2;top=d>120?34:13;want=d>120?Math.atan2(-(tx-h.p.x),-(tz-h.p.z)):h.a+(h.i&1?-1:1)*Math.PI/2;tire(h,dt)}
  to.set(tx-h.p.x,ty-h.p.y,tz-h.p.z);const l=to.length();to.multiplyScalar(Math.min(top,l*(h.pose&&d<14?1.4:.8))/Math.max(l,.01));h.v.lerp(to,Math.min(1,dt*(d<14?2.2:1.1)));if(h.sol&&!h.part){h.v.set(0,0,0);h.p.set(q.x,q.y,q.z)}else h.p.addScaledVector(h.v,dt);h.yaw+=ang(want-h.yaw)*Math.min(1,dt*1.7);
  const vf=-Math.sin(h.yaw)*h.v.x-Math.cos(h.yaw)*h.v.z,vs=Math.cos(h.yaw)*h.v.x-Math.sin(h.yaw)*h.v.z,k=h.sol?0:1;h.pitch+=(-clamp(vf*.014,-.2,.3)*k-h.pitch)*Math.min(1,dt*2);h.roll+=(-clamp(vs*.02,-.35,.35)*k-h.roll)*Math.min(1,dt*2);h.o.position.copy(h.p);h.o.rotation.set(h.pitch,h.yaw,h.roll);const D=h.p.distanceTo(c.camera.position);h.near.visible=D<150;h.far.visible=!h.near.visible;
- if((h.bruit-=dt)<0){h.bruit=h.long??2.6;if(D<320)c.sound('helico_vol',h.p,h.i<3?1.9:1.2,.96+h.i*.02)}
+ if((h.bruit-=dt)<0){h.bruit=6.2;if(D<320)c.sound('helico_vol',h.p,h.i<3?1.9:1.2,.96+h.i*.02)}
  // Dust and leaves under the blades.
  const g=h.p.y-W.terrain(h.p.x,h.p.z);if(g<13&&Math.random()<dt*42*(1-g/15)){const a=R(0,6.28),r=R(3,8);c.puff(v3(h.p.x+Math.cos(a)*r,W.terrain(h.p.x,h.p.z)+.3,h.p.z+Math.sin(a)*r),v3(Math.cos(a)*7,R(.3,1.4),Math.sin(a)*7),R(1.2,2.2),R(.9,1.7),0x9a9384)}}
 /** The two that stay in the air clear the edges. */
@@ -59,7 +59,7 @@ function rate(){S.phase='rate';S.t=0;S.apres=V.wave+10;send({a:'rate',n:S.apres}
 function fini(){S.on=false;S.phase='';for(const h of H)h.o.visible=false}
 // ---------- The last film ----------
 function film(){S.phase='film';S.monte=true;if(!guest())c.flot(false);const L=S.lieu,say=suite(FIN,W.here.id),w=[];let t=6.5;for(const o of say){w.push({...o,t,d:o.d+.15});t+=o.d+(o.pause??.4)}const T_=t+3.5,h=H[0],q=i=>H[i],fog=scene.fog,d0=fog.density,far0=W.loin,a=h.a+Math.PI,dx=Math.sin(a),dz=Math.cos(a);
- const near=(i,b,u,k)=>()=>{const h=q(i),s=Math.sin(h.yaw),m=Math.cos(h.yaw);return[h.p.x+s*b+m*k,h.p.y+u,h.p.z+m*b-s*k]},P=[];
+ const near=(i,b,u,k)=>()=>{const h=q(i),s=Math.sin(h.yaw),m=Math.cos(h.yaw);return[h.p.x+s*b+m*k,h.p.y+u,h.p.z+m*b-s*k]},P=[];c.sound('helico_passe',h.p,2);
  P.push({t:6,de:[L.x+Math.cos(L.g)*13,L.y+1.1,L.z-Math.sin(L.g)*13],a:[L.x+Math.cos(L.g)*15,L.y+1.7,L.z-Math.sin(L.g)*15],vers:near(0,0,1.6,0),fov:58,fov2:50,secoue:.02,lieu:['DÉPART','LES SURVIVANTS SONT À BORD'],f(){for(const[i,h]of H.entries())setTimeout(()=>{h.part=.01},i?1500+i*700:500)}});
  const rest=T_-6,k=rest/5;P.push({t:k,de:near(0,9,3.2,7.5),a:near(0,7.5,2,6),vers:near(0,-2,1.4,0),fov:52,lin:true,secoue:.008});
  P.push({t:k,de:near(0,-1,.4,-3.4),vers:()=>[L.x-dx*30,L.y,L.z-dz*30],fov:62,fov2:50,secoue:.008});

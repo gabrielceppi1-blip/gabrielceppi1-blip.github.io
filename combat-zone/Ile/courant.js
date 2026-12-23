@@ -85,4 +85,4 @@ function chart(mp,u,big,yaw){if(!O.visible)return;const dot=(q,h,letter,a)=>{if(
  for(const q of S.L)dot(q,S.on?q.j.h:'#5b6266',null,big?8:6);dot(S.gen,S.on?'#4d9a37':'#c8402c','G',big?11:9);dot(S.avion,'#1d6fb8','avion',big?13:11);if(S.tomb)dot(S.tomb,'#7d5bbd','†',big?10:8)}
 const PLANE=new Path2D('M24 4c2 0 3 3 3 7v8l17 10v4l-17-5v9l5 4v3l-8-2-8 2v-3l5-4v-9L4 33v-4l17-10v-8c0-4 1-7 3-7z');
 function stop(){for(const q of[...S.L,S.gen,S.avion])if(q)solid(q,false);for(const i of blocked)AI.wall[i]=0;blocked=[];O.visible=false;grave.visible=false;S.tomb=null;was='';row.innerHTML='';for(const k in marks)marks[k].style.display='none'}
-return{S,begin,stop,offer,start,has,fall,hud,draw,chart}}
+return{S,ground,begin,stop,offer,start,has,fall,hud,draw,chart}}

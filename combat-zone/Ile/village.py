@@ -228,6 +228,15 @@ for i in range(9):
     x = -.96 + .24 * i; tube(A, (x, g.uniform(-.1, .1), .5), (x, 0, .78 + g.uniform(0, .16)), .3, fleurs, 8, "near far", metres=.5, r2=.12)
 A.hull((-1.1, -.42, 0), (1.1, .42, .8))
 # =============== The shop: an armoured kiosk, open in front, lit inside ===============
+def fanion(t):
+    """The flag of the shops: a crate under a parachute, cream on worn orange, with the folds of the cloth."""
+    c, f = (228, 214, 182), (58, 34, 14)
+    for x in range(512): k = .80 + .20 * math.sin(x * .031 + .6) + .06 * math.sin(x * .083); t.line([(x, 0), (x, 372)], fill=tuple(int(v * k) for v in (176, 84, 24)))
+    t.rectangle([14, 14, 497, 357], outline=c, width=7); t.pieslice([146, 50, 366, 270], 180, 360, fill=c)
+    for i in range(4): t.pieslice([146 + 55 * i, 143, 201 + 55 * i, 177], 180, 360, fill=(170, 84, 26))
+    for i in range(5): t.line([(148 + 54 * i, 160), (238 + 9 * i, 250)], fill=c, width=5)
+    t.rectangle([214, 248, 298, 318], fill=c); t.rectangle([222, 256, 290, 310], outline=f, width=5); t.line([(222, 283), (290, 283)], fill=f, width=5); t.line([(256, 256), (256, 310)], fill=f, width=5)
+drapeau = label("drapeau boutique", (512, 372), (176, 84, 24), fanion, .92)
 A = Asset("shop"); w, d, H = 3.1, 1.9, 3.05; A.M = T((0, 0, .14)); titre = label("titre boutique", (1024, 160), (16, 18, 14), lambda t: (text(t, (512, 84), "RAVITAILLEMENT", 96, (255, 168, 40)),), .4)
 A.box((-w - .35, -d - .9, -1.), (w + .35, d + .3, 0), beton, 2.5, "snwet"); A.poly([(-w - .35, -d - 1.6, -.2), (w + .35, -d - 1.6, -.2), (w + .35, -d - .9, 0), (-w - .35, -d - .9, 0)], beton, 2.5)
 for x in (-w, w): s = 1 if x > 0 else -1; A.box((min(x, x - s * .14), -d, 0), (max(x, x - s * .14), d, H), armee, 2, "snwe"); [A.box((x + s * .02 - .03, y - .05, 0), (x + s * .02 + .03, y + .05, H), sombre, 1, "snwe", col=False) for y in (-1.5, -.5, .5, 1.5)]
@@ -249,5 +258,5 @@ CAN = [label("mun" + c, (256, 136), (62, 70, 44), lambda t, a=a, u=u: (text(t, (
 for z in (.46, .9):
     x = -w + .5
     while x < w - .4: can(CAN[g.randrange(3)], x, d - .5, z, 1.1, g.uniform(-.1, .1)); x += g.choice((.36, .37, .74))
-for s in (-1, 1): A.box((s * (w + .6) - .3, -d - .2, -.1), (s * (w + .6) + .3, -d + .5, .55), vert, 1); A.box((s * (w + .6) - .32, -d - .22, .55), (s * (w + .6) + .32, -d + .52, .62), vert, 1); A.bar((s * (w + .1), -d - .7, H + .9), (s * (w + .1), -d - .7, H + 2.6), .03, clairs); A.poly([(s * (w + .1), -d - .7, H + 1.8), (s * (w + .1) + s * 1.1, -d - .62, H + 1.75), (s * (w + .1) + s * 1.1, -d - .62, H + 2.5), (s * (w + .1), -d - .7, H + 2.55)], pbr("Drapeau", (.72, .30, .05), rough=.9), 1, two=True, col=False)
+for s in (-1, 1): A.box((s * (w + .6) - .3, -d - .2, -.1), (s * (w + .6) + .3, -d + .5, .55), vert, 1); A.box((s * (w + .6) - .32, -d - .22, .55), (s * (w + .6) + .32, -d + .52, .62), vert, 1); A.bar((s * (w + .1), -d - .7, H + .9), (s * (w + .1), -d - .7, H + 2.6), .03, clairs); A.poly([(s * (w + .1), -d - .7, H + 1.8), (s * (w + .1) + s * 1.1, -d - .62, H + 1.75), (s * (w + .1) + s * 1.1, -d - .62, H + 2.5), (s * (w + .1), -d - .7, H + 2.55)], drapeau, 1, two=True, col=False, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
 write("village", 512); json.dump({**json.load(open(OUT + "/portes.json")), **DOORS}, open(OUT + "/portes.json", "w"))
