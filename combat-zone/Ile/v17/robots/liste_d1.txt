@@ -1,0 +1,5 @@
+m:'duo',sec:900,ms:110000,seed:41,vie:50,balles:1
+m:'versus',sec:900,ms:110000,seed:42,vie:50,balles:1
+m:'survie',carte:'ligne',sec:420,ms:100000,seed:43,vie:85,balles:1
+m:'mme',carte:'bourg',sec:400,ms:80000,seed:44
+m:'melee',carte:'gare',sec:400,ms:80000,seed:45,dur:1

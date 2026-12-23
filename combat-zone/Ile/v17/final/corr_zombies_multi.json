@@ -1,0 +1,47 @@
+[
+ [
+  "jeu.js",
+  "voile(v){AI.player.voile=v;",
+  "voile(v){AI.player.eau=v;"
+ ],
+ [
+  "ia.js",
+  "*(b.voile??1)*(b.player",
+  "*(b.voile??1)*(b.eau??1)*(b.player"
+ ],
+ [
+  "reseau.js",
+  "case'charge':R.absent={n:j.nom,t:performance.now()};break;",
+  "case'charge':absent(j.nom);break;"
+ ],
+ [
+  "reseau.js",
+  "if(R.absent?.n===nom)R.absent=null;R.message=nom+' est arrivé';",
+  "R.absents?.delete(nom);R.message=nom+' est arrivé';attend();"
+ ],
+ [
+  "reseau.js",
+  "const all=R.J.length>1&&R.J.every(j=>j.pret);",
+  "const all=R.J.length>1&&R.J.every(j=>j.pret)&&!attend();"
+ ],
+ [
+  "reseau.js",
+  "le lien ou le code.';publish();return true}if(w!=='pris'){r.message=",
+  "le lien ou le code.';if(c===code)attend();else r.absents=null;publish();return true}if(w!=='pris'){r.absents=null;r.message="
+ ],
+ [
+  "reseau.js",
+  "const L=c?R.J.filter(j=>j.link).map(j=>j.link):[];if(L.length)hubb.send({k:'ile',i,c},L);setTimeout(()=>g.va(i,{hote:c}),c?300:0)}\nconst rouvre=code=>creer({mode:'',ami:true,code});\nconst lancer=()=>{if(R?.host&&R.absent&&performance.now()-R.absent.t<9e4){R.message=R.absent.n+' charge ta map, encore un instant…';publish();return}",
+  "const L=c?R.J.filter(j=>j.link):[];if(L.length)hubb.send({k:'ile',i,c},L.map(j=>j.link));setTimeout(()=>g.va(i,{hote:c&&[c,...L.map(j=>j.nom)]}),c?300:0)}\n/** Those whose page loads the other map: the match waits for them, 90 s at most, and the screen says so. */\nconst attend=()=>{const L=[...R?.absents??[]];if(L.length)R.message=L.join(', ')+(L.length>1?' chargent':' charge')+' la map, encore un instant…';return L.length>0},absent=nom=>{const r=R;(r.absents??=new Set).add(nom);attend();setTimeout(()=>{if(R===r&&r.absents?.delete(nom)&&r.etat==='salon'){attend()||(r.message='');count();publish()}},9e4)};\n/** h: the code, then the names of those who were there. */\nconst rouvre=h=>{const[code,...L]=[h].flat(),p=creer({mode:'',ami:true,code});L.forEach(absent);UI.open();return p};\nconst lancer=()=>{if(R?.host&&R.J.length<2&&attend()){publish();return}"
+ ],
+ [
+  "reseau.js",
+  ":r.joueurs.length<2?'On attend tes amis.':",
+  ":r.joueurs.length<2||/ la map, encore/.test(r.message)?'On attend tes amis.':"
+ ],
+ [
+  "quad.js",
+  "if(q.bot&&(!q.bot.alive||q.bot.quad!==q)){",
+  "if(q.bot&&(!q.bot.alive||q.bot.quad!==q||!AI.actors.includes(q.bot))){"
+ ]
+]

@@ -1,0 +1,87 @@
+[
+[
+"ia.js",
+"a.z-z.z)>z.r+1){a.hp-=d",
+"a.z-z.z)>z.r+Math.max(0,Math.min(1,z.r-1))){a.hp-=d"
+],
+[
+"reseau.js",
+"N.on=R.solo=false;if(g.BR.G.on)g.BR.stop();ids.clear()",
+"N.on=R.solo=false;if(g.BR.G.on)g.BR.FV.S.on?g.BR.FV.fini():g.BR.stop();g.finir?.();ids.clear()"
+],
+[
+"jeu.js",
+"version:VERSION,ile:ILE,va,",
+"version:VERSION,ile:ILE,va,finir:()=>SC.leave(),"
+],
+[
+"page.html",
+"ile=t==='L’Île'",
+"ile=/^(L’Île|Montambre)/.test(t)"
+],
+[
+"page.html",
+"F.querySelector('h1').textContent=t;",
+"F.querySelector('h1').textContent=t.split(' : ')[0];"
+],
+[
+"sacre.js",
+"const s=St;c.drum?.();",
+"const s=St;c.calme?.();c.drum?.();"
+],
+[
+"regles.js",
+"const FV=sacre({...c,G,EX,say,log,",
+"const FV=sacre({...c,G,EX,say,log,calme(){SR.stop()},"
+],
+[
+"regles.js",
+"if(!G.on||FV.tick(dt))return;",
+"if(!G.on)return;if(FV.tick(dt)){CH.tick(CH.fly||CH.drops.some(o=>!o.land||o.fold>0)?dt:0);return}"
+],
+[
+"sacre.js",
+"if(!/^(sol|spec|mort|menu)$/.test(c.mode))c.leave?.();",
+"if(!/^(sol|spec|mort|menu)$/.test(c.mode))c.leave?.();if(/^(chute|voile|tyro|avion)$/.test(c.mode))c.stand(s.P.x,solY(s.P.x,s.P.z),s.P.z,c.yaw??0);"
+],
+[
+"iles.js",
+"setTimeout(()=>{if(code)location.hash=",
+"setTimeout(()=>{if(window.cz)window.cz.free=true;if(code)location.hash="
+],
+[
+"regles.js",
+"G.place=AI.alive()+1;G.slots=[null,null]",
+"G.place=Math.max(2,AI.alive()+1);G.slots=[null,null]"
+],
+[
+"regles.js",
+"G.outside=!G.duel&&!G.dead&&Math.hypot(",
+"G.outside=!G.duel&&!G.dead&&AI.alive()>0&&Math.hypot("
+],
+[
+"iles.js",
+"delete sessionStorage.cz_retour;return r}",
+"delete sessionStorage.cz_retour;if(r?.lance)deja=1;return r}"
+],
+[
+"iles.js",
+"if(v!==undefined)mem('cz_hasard',v?'1':'0');",
+"if(v!==undefined){mem('cz_hasard',v?'1':'0');if(v)deja=1}"
+],
+[
+"menu.js",
+"import {ILE,ILES,choix} from './iles.js';",
+"import {ILE,ILES,choix,hasard} from './iles.js';"
+],
+[
+"menu.js",
+"ILES[ILE].t+' · 60 joueurs'",
+"(hasard()?'Map au hasard':ILES[ILE].t)+' · 60 joueurs'"
+],
+[
+"series.js",
+"cloud.g.position.set(e.position.x+d.x*330,0,e.position.z+d.z*330)",
+"cloud.g.position.set(e.position.x+d.x*330,W.here?0:Math.max(0,W.terrain(e.position.x+d.x*330,e.position.z+d.z*330)),e.position.z+d.z*330)"
+]
+]

@@ -9,5 +9,7 @@ Début : 14:49 UTC le 23/12. À rendre au plus tard à 16:39 UTC. **PRÊT À ASS
 - Vrai jeu, page aveugle : essais/t1, tirs, cam, lun, touche, temps, temps2, soin ; robots essais/rob.sh (solo, mme, rd, survie) : 0 erreur.
 - Avec les morceaux des autres : outils/ensemble.sh puis essais/ens.js (nage, plongée, quad, viser et tirer) : 0 erreur.
 - Vraies photos (vrai Chrome, outils/atelier6.cjs, essais/voir4.sh) : vues/p1.jpg, p2.jpg, hud.jpg ; options : vues/opt1.jpg, opt2.jpg.
-## Pas vu en vraies photos (mémoire du poste pleine)
-- île : chute, voile, tyrolienne, eau (essais/voir7.sh → vues/p3.jpg) ; zombies autour (z1.jpg) ; croix rouge d'obstacle (z2.jpg). Vus seulement au mini banc ou en page aveugle.
+- Vraies photos du jeu assemblé (essais/voir7.sh) : vues/p3.jpg (chute, voile, tyrolienne, nage, sous l'eau, mort), z1.jpg (zombies), z2.jpg (croix rouge d'obstacle). Coût mesuré au même endroit : 514 dessins / 450 000 triangles en 1re personne, 512 / 477 000 en 3e.
+## Pas vu
+- vraie manette, vraie carte graphique, partie à deux en 3e personne, corde et échelles sur l'île, point blanc du Hardcore, chien qui plaque au sol (prévu : retour à la 1re personne), films de fin avec la 3e personne allumée (prévu : le corps s'efface).
+## Rendu à 16:26 UTC. Ateliers fermés.
