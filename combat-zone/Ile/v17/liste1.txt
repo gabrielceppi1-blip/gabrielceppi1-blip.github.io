@@ -1,0 +1,15 @@
+"m":"mme","carte":"bourg","seed":21,"sec":400,"ms":40000
+"m":"mme","carte":"usine","seed":22,"sec":400,"ms":40000,"dur":1
+"m":"h24","seed":23,"sec":400,"ms":40000
+"m":"h24","seed":24,"sec":400,"ms":40000,"dur":1
+"m":"melee","seed":25,"sec":400,"ms":40000,"dur":1
+"m":"rd","seed":26,"sec":500,"ms":40000
+"m":"rd","seed":27,"sec":500,"ms":40000
+"m":"solo","seed":28,"sec":900,"ms":60000,"vie":30
+"m":"duo","seed":29,"sec":900,"ms":60000,"vie":30
+"m":"survie","carte":"ligne","seed":30,"sec":1200,"ms":70000,"vie":45
+"m":"survie","carte":"valbrune","seed":31,"sec":1200,"ms":70000,"vie":45
+"m":"solo","seed":32,"sec":1500,"ms":80000,"vie":50
+"m":"duo","seed":33,"sec":1500,"ms":80000,"vie":50
+"m":"survie","carte":"ligne","seed":34,"sec":2500,"ms":120000,"vie":70
+"m":"survie","carte":"valbrune","seed":35,"sec":2500,"ms":120000,"vie":70
