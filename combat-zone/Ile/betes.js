@@ -41,7 +41,7 @@ function shieldModel(){const o=new T.Group,q=new T.Group;q.add(mesh(plate(.62,1.
 // ---------- Armour of the heavy squad: hung on the bones ----------
 /** What hangs on a bone: an object of the world turned towards where the body looks, at its place on the body at rest. */
 function armourModel(){const o=[],put=(bone,n,y,z,kx,ky,kz,paint)=>{const q=new T.Group,m=W.single(n,c.phone?'far':'near');m.children.forEach((e,i)=>{e.castShadow=true;e.userData.vif=true;e.material=e.material.clone();const[r,g,b,h,k]=paint[Math.min(i,paint.length-1)];e.material.color.setRGB(r,g,b);if(h){e.material.roughness=h;e.material.metalness=k}});m.rotation.y=Math.PI;m.scale.set(kx,ky,kz);m.position.set(0,y,z);q.add(m);q.matrixAutoUpdate=false;scene.add(q);o.push({bone,q})};
- put(5,'casque_lourd',1.495,-.035,1.06,1.08,1.06,[[.05,.05,.05,.45,.8],[.036,.041,.027,.76,.12],[.030,.034,.023,.8,.1],[.006,.008,.009,.09,.5]]);put(3,'gilet_lourd',.86,.0,1.12,1.0,1.18,[[.86,.92,.74]]);return o}
+ put(5,'casque_lourd',1.50,-.05,1.14,1.32,1.34,[[.05,.05,.05,.45,.8],[.036,.041,.027,.76,.12],[.030,.034,.023,.8,.1],[.006,.008,.009,.09,.5]]);put(3,'gilet_lourd',.86,.0,1.12,1.0,1.18,[[.86,.92,.74]]);return o}
 const shields=[],suits=[];
 /** Everything worn follows the bodies. */
 function dress(){let k=0,j=0;for(const a of AI.actors){if(!a.alive||a.hidden)continue;if(a.type==='garde'&&k<6){const o=shields[k]??=shieldModel();k++;const low=a.bris>0||a.hit>0?1:0;a.bas2=(a.bas2??0)+(low-(a.bas2??0))*.18;const b=a.bas2,s=a.size,f=.50*s;o.visible=true;o.scale.setScalar(s);o.position.set(a.x-Math.sin(a.yaw)*f-Math.cos(a.yaw)*.30*b,a.y+(1.12-.42*b)*s,a.z-Math.cos(a.yaw)*f+Math.sin(a.yaw)*.30*b);o.rotation.set(-.06-.35*b,a.yaw+.5*b,.35*b,'YXZ')}

@@ -1,0 +1,9 @@
+"m":"mme","carte":"base","seed":243,"sec":400,"ms":30000
+"m":"mme","carte":"cite","seed":245,"sec":400,"ms":30000,"dur":1
+"m":"h24","seed":247,"sec":400,"ms":30000
+"m":"solo","seed":249,"sec":1500,"ms":60000,"vie":50
+"m":"duo","seed":250,"sec":1500,"ms":60000,"vie":50
+"m":"rd","carte":"depot9","seed":251,"sec":500,"ms":30000,"dur":1
+"m":"melee","carte":"bourg","seed":252,"sec":480,"ms":30000
+"m":"mme","carte":"scierie","seed":261,"sec":400,"ms":30000
+"m":"mme","carte":"cale","seed":262,"sec":400,"ms":30000

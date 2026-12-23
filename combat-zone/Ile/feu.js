@@ -1,5 +1,6 @@
 // Explosions: a flash, a rolling ball of fire, black smoke that climbs, earth thrown up, pieces that fall back.
 import * as T from 'three';
+import {mou} from './image.js';
 const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),R=x=>(Math.random()-.5)*x,ease=t=>1-(1-t)**3;
 /** A picture of a rolling cloud: folded noise for the height, light from above, torn edges. */
 function cloud(seed,fire){const N=192,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),D=im.data;
@@ -15,7 +16,7 @@ function cloud(seed,fire){const N=192,c=document.createElement('canvas');c.width
 export{cloud};
 export function fires({scene,phone,floor}){
   const smokeT=[1,2,3,4].map(s=>cloud(s,false)),fireT=[5,6,7].map(s=>cloud(s,true)),glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const p=c.getContext('2d'),g=p.createRadialGradient(32,32,1,32,32,31);for(let i=0;i<=10;i++){const e=(1-i/10)**3.2;g.addColorStop(i/10,`rgba(255,${200+55*e|0},${130+125*e|0},${e})`)};p.fillStyle=g;p.fillRect(0,0,64,64);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t})();
-  const L=Array.from({length:phone?70:150},()=>{const o=new T.Sprite(new T.SpriteMaterial({map:smokeT[0],transparent:true,depthWrite:false}));o.visible=false;scene.add(o);return{o,t:0,w:0,v:v3(),c:new T.Color}});let at=0;
+  const L=Array.from({length:phone?70:150},()=>{const o=new T.Sprite(mou(new T.SpriteMaterial({map:smokeT[0],transparent:true,depthWrite:false})));o.visible=false;scene.add(o);return{o,t:0,w:0,v:v3(),c:new T.Color}});let at=0;
   const add=(kind,p,v,wait,T0,a,b,color,o={})=>{const d=L[at++%L.length],m=d.o.material;Object.assign(d,{kind,w:wait,t:T0,T:T0,a,b,g:o.g??0,drag:o.drag??1.5,op:o.op??1,hot:o.hot??1,spin:R(o.spin??.8)});m.map=kind==='feu'?fireT[Math.random()*3|0]:kind==='flash'?glowT:smokeT[Math.random()*4|0];m.blending=kind==='flash'?T.AdditiveBlending:T.NormalBlending;m.rotation=Math.random()*6.283;d.c.setHex(color);d.o.position.copy(p);d.v.copy(v);d.o.renderOrder=kind==='feu'?6:kind==='flash'?7:5;d.o.visible=false};
   const N=phone?30:70,bits=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),new T.MeshStandardMaterial({color:0x2e261e,roughness:1}),N),P=Array.from({length:N},()=>({t:0,p:v3(),v:v3(),r:v3(),s:.05}));let bitAt=0;bits.frustumCulled=false;bits.visible=false;scene.add(bits);const M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,S=v3(),none=new T.Matrix4().makeScale(0,0,0);
   function blast(p,k){const f=floor(p),low=p.y-f<2.5*k,t=v3(),at2=(a,b,c)=>t.set(p.x+a,p.y+b,p.z+c);

@@ -21,6 +21,7 @@ export function manche(n,nb=1){
  else{const k=n-20;P.left=rnd(72*1.07**k);P.mix=full;P.chiens=n%3===0?0:min(20,6+k);
   if(n%5===0){P.boss=1+Math.floor(k/5);P.t=n===20?'LE MASTODONTE ET TOUTE LA HORDE':'LA TOTALE'}else if(n>25)P.boss=k>10?1+Math.floor((k-10)/10):n%2;
   if(n>=25)P.heli=min(3,1+Math.floor((n-25)/5))}
+ if(n===50)Object.assign(P,{left:0,chiens:0,boss:1,heli:5,mix:{marcheur:1},t:'LE BÉHÉMOTH'});
  const more=Math.max(0,nb-1);P.left=rnd(P.left*(1+.5*more));P.chiens=rnd(P.chiens*(1+.4*more));P.left=min(P.left,190+40*more);P.boss=min(P.boss,8);return P}
 /** Life of an ordinary one: each giant beaten makes them all tougher, and past round 25 it runs away; past round 40 it only creeps up, so that a well armed player can see round 100. */
 export const vie=(n,dur)=>{const m=min(n,40);return(70+m*14)*(1+.14*min(dur,6))*(m>25?1.055**(m-25):1)*(1+.025*Math.max(0,n-40))};

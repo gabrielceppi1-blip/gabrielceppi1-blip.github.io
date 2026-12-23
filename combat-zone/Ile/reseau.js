@@ -179,7 +179,7 @@ function enter(){const n=N.match,alone=N.crew.length<2;N.on=R.solo=false;if(g.BR
 const EARS_=()=>{for(const c of g.cars){c.other=0;c.pilot=0}};
 /** My match has just ended, in any way. The host's end is everybody's. */
 function over(won,why){if(!R||!g.BR.G.on)return;if(!N.on){if(R.solo){R.solo=false;home()}return}const G=g.BR.G,t=G.result?.t??'';
- if(N.host){const end=G.arene?g.BR.AM.V.phase==='bilan':/^(VICTOIRE|ÉLIMINÉS|VOUS AVEZ|EXFILTRATION)/.test(t)||/^ÉLIMINÉ$/.test(t)&&g.AI.alive()<=1||N.fin;send({k:'fini',x:N.match,g:won&&N.mode!=='versus'?1:0,t:end?t:'',f:end?0:1,w:end?why??'':R.J[0].nom+' est parti : c’est lui qui tenait la partie.'});N.on=false;N.others=[];home()}
+ if(N.host){const end=G.arene?g.BR.AM.V.phase==='bilan':/^(VICTOIRE|ÉLIMINÉS|VOUS AVEZ|EXFILTRATION|LA GUERRE)/.test(t)||/^ÉLIMINÉ$/.test(t)&&g.AI.alive()<=1||N.fin;send({k:'fini',x:N.match,g:won&&N.mode!=='versus'?1:0,t:end?t:'',f:end?0:1,w:end?why??'':R.J[0].nom+' est parti : c’est lui qui tenait la partie.'});N.on=false;N.others=[];home()}
  else{N.on=false;N.others=[];R.out=true;hubb.send({k:'fini',x:N.match},hostLink);publish();UI.again()}N.fin=false}
 /** Host: back to the room, for another one. */
 function home(){for(const j of R.J)j.pret=j.la=false;R.etat='salon';R.compte=0;R.message=R.prive?'':'Recherche de joueurs…';if(R.ami)R.mode='';if(!R.prive){R.carte=find.q?.carte||R.carte;if(R.J.length<MAX)find.reopen()}publish();UI.again()}

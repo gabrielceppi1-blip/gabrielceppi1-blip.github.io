@@ -29,7 +29,7 @@ function build(){if(o)return;const A=W.A.bus;o=new T.Group;o.rotation.order='YXZ
  const map=halo(),cone=new T.CylinderGeometry(.16,2.5,17,20,1,true).translate(0,-8.5,0).rotateX(Math.PI/2),mat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{k:{value:1}},vertexShader:'varying float y;varying vec3 n,v;void main(){y=uv.y;vec4 p=modelViewMatrix*vec4(position,1.);v=-p.xyz;n=normalMatrix*normal;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform float k;varying float y;varying vec3 n,v;void main(){float f=abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(vec3(1.,.90,.70)*pow(f,2.4)*y*y*.20*k*smoothstep(.6,3.,length(v)),1.);}'});
  beams=new T.Group;for(const x of[-.95,.95]){const m=new T.Mesh(cone,mat);m.position.set(x,1.52,-5.56);m.rotation.set(-.05,x*-.03,0,'YXZ');m.frustumCulled=false;m.renderOrder=5;beams.add(m)}for(const[x,y,z,q]of[[-.95,1.52,-5.6,1.5],[.95,1.52,-5.6,1.5],[-.86,3.64,-4.56,1.1],[.86,3.64,-4.56,1.1]]){const l=new T.Sprite(new T.SpriteMaterial({map,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:.75}));l.position.set(x,y,z);l.scale.setScalar(q);beams.add(l)}
  for(const x of[-1.2,1.2]){const l=new T.Sprite(new T.SpriteMaterial({map,color:0xff3018,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:.6}));l.position.set(x,.95,5.36);l.scale.setScalar(.7);l.userData.stop=1;beams.add(l)}o.add(beams);
- const lit=new T.SpotLight(0xffe6bc,0,34,.52,.7,1.2);lit.position.set(0,1.7,-6.6);lit.target.position.set(0,-.4,-20);o.add(lit,lit.target);o.lit=lit;o.visible=false;scene.add(o);
+ o.lit=phare;o.visible=false;scene.add(o);
  const q=A.col,f=new Float32Array(A.bin,q.p,q.n*9),g=new Float32Array(q.n*9);let r=0,lo=1e9,hi=-1e9;for(let i=0;i<f.length;i+=3){g[i]=f[i];g[i+1]=f[i+2];g[i+2]=-f[i+1];r=Math.max(r,Math.hypot(g[i],g[i+2]));lo=Math.min(lo,g[i+1]);hi=Math.max(hi,g[i+1])}shape={o:new Solid(g),r,lo,hi};
  e={o:shape.o,x:0,y:-900,z:0,c:1,s:0,k:1,r:shape.r,lo:-900,hi:-899,R:shape.r+1.5,n:'bus',wagon:1,bus:1,dx:0,dz:0};car=e.car={n:'bus',h:5.3,e,p:v3(),yaw:0,pitch:0,on:false,was:null};
  mark=document.createElement('div');mark.className='repz';mark.style.setProperty('--c','#ffb547');mark.innerHTML='<span><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M5 3h14a2 2 0 0 1 2 2v12a2 2 0 0 1-1 1.7V21h-3v-2H7v2H4v-2.300A2 2 0 0 1 3 17V5a2 2 0 0 1 2-2zm0 4v5h6V7zm8 0v5h6V7zM6.500 14.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600zm11 0a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/></svg></span><i style="font-style:normal"></i>';$('ath').append(mark);
@@ -86,6 +86,9 @@ function crush(dt){if(guest())return;const run=B.v;for(const a of AI.actors){if(
   if(a.busT>0)a.busT-=dt}}
 // ---------- For the rest of the game ----------
 function begin(){stop();if(!W.here?.K.arrets||!W.A.bus)return;measure();build();B.on=true;B.at=0;B.s=STOPS[0].s;B.v=0;B.wait=WAIT+25;B.dist=0;car.on=false;car.was=null;pose(true);if(!W.movers.includes(e))W.movers.push(e);o.visible=true;log('Un vieux bus attend au péage : il part tout seul, monte dedans')}
+/** Its headlight waits in the scene, dark: a light that comes or goes makes every material be built again. */
+const phare=new T.SpotLight(0xffe6bc,0,34,.52,.7,1.2);phare.visible=false;scene.add(phare,phare.target);
+function lumiere(){phare.visible=!!(W.here?.K.arrets&&W.A.bus);phare.intensity=0}
 function stop(){B.on=false;if(!o)return;const i=W.movers.indexOf(e);if(i>=0)W.movers.splice(i,1);car.on=false;o.visible=false;o.lit.intensity=0;mark.style.display=plaque.style.display='none';ride=0;lift=null}
 function tick(dt){if(!B.on)return;ride=aboard(body.start)?1:0;crush(dt);
  // Somebody on the road in front: a long blow of the horn.
@@ -100,7 +103,7 @@ function chart(mp,x,big,yaw){if(!B.on)return;mp.save();for(const q of STOPS){con
  mp.translate(x(car.p.x),x(car.p.z));mp.scale(W.ic,W.ic);mp.rotate(-car.yaw);mp.fillStyle='#ffb547';mp.strokeStyle='#10161a';mp.lineWidth=2;const a=big?7:5.5,b=a*2.300;mp.beginPath();mp.moveTo(-a,b);mp.lineTo(-a,-b*.7);mp.lineTo(0,-b*1.25);mp.lineTo(a,-b*.7);mp.lineTo(a,b);mp.closePath();mp.fill();mp.stroke();mp.restore()}
 let spin=0,sway=0;function draw(dt){if(!o)return;o.visible=B.on;if(!B.on)return;const d=c.camera.position.distanceTo(car.p);near.visible=d<48;far.visible=!near.visible;seen+=dt;spin+=B.v*dt/.613;sway+=(car.steer*B.v*.012-sway)*Math.min(1,dt*3);const j=B.v>.3?.006*Math.sin(seen*17)*Math.min(1,B.v/4):.0025*Math.sin(seen*46);
  o.position.copy(car.p);o.position.y+=j;o.rotation.set(car.pitch,car.yaw,sway+j*.4);for(const q of wheels){q.q.visible=near.visible;q.f.visible=!near.visible;q.s.rotation.x=-spin;q.g.rotation.y=q.front?car.steer*.9:0}
- for(const l of beams.children)if(l.userData.stop)l.material.opacity=B.wait>0||B.v<LIM[B.s|0]-2?.95:.4;o.lit.intensity=d<70?70:0;beams.visible=d<120;
+ for(const l of beams.children)if(l.userData.stop)l.material.opacity=B.wait>0||B.v<LIM[B.s|0]-2?.95:.4;o.updateMatrixWorld();phare.position.set(0,1.7,-6.6).applyMatrix4(o.matrixWorld);phare.target.position.set(0,-.4,-20).applyMatrix4(o.matrixWorld);phare.target.updateMatrixWorld();phare.intensity=d<70?70:0;beams.visible=d<120;
  sing(dt)}
 // ---------- Its engine ----------
 let src=null,gain=null,out=null,S=null,ac=null;function listen(a,q,s){ac=a;out=q;S=s;if(!B.on){if(gain)gain.gain.setTargetAtTime(0,a.currentTime,.2);return}if(!src&&s.bus_moteur){src=a.createBufferSource();gain=a.createGain();src.buffer=s.bus_moteur;src.loop=true;src.loopStart=.06;src.loopEnd=s.bus_moteur.duration-.08;gain.gain.value=0;src.connect(gain).connect(q);src.start()}}
@@ -109,4 +112,4 @@ function sing(){if(!gain||!ac)return;const d=c.camera.position.distanceTo(car.p)
 const state=()=>B.on?[Math.round(B.s*100),Math.round(B.v*100),Math.round(B.wait*10),B.at]:null;
 /** The guest's bus follows the host's: gently when it is close, at once when it is far. */
 function mirror(a){if(!a||!B.on)return;const[s,v,q,n]=[a[0]/100,a[1]/100,a[2]/10,a[3]];let d=((s-B.s)%L+L*1.5)%L-L/2;if(Math.abs(d)>6){B.s=s;B.v=v;car.on=false}else{B.s=(B.s+d*.12+L)%L;B.v+=(v-B.v)*.3}B.at=n;if(q>0&&B.wait<=0&&Math.abs(d)<1.5){B.s=s;stopHere();B.wait=q}else if(q>0)B.wait+=(q-B.wait)*.5;else if(B.wait>0){B.wait=0;c.sound('bus_klaxon',car.p,.9);c.sound('bus_air',car.p,.5,1.3)}}
-return{B,begin,stop,tick,move,carry,draw,hud,chart,offer,state,mirror,go,way,aboard,local,world,listen,get car(){return car},get stops(){return STOPS},get long(){return B.long},get road(){return P}}}
+return{lumiere,B,begin,stop,tick,move,carry,draw,hud,chart,offer,state,mirror,go,way,aboard,local,world,listen,get car(){return car},get stops(){return STOPS},get long(){return B.long},get road(){return P}}}

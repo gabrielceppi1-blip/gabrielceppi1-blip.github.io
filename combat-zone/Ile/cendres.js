@@ -2,29 +2,21 @@
 // A map asks for it with soir:{cap:[east, up, south] where the light comes from}, feux:[[x, y, size, light, height]], lampes:[[x, y, degrees, 'fixe'|'clignote'|'phare']], bougies:[[x, y, height]].
 import * as T from 'three';
 import {cloud} from './feu.js';
+import {PROF,FONDU} from './image.js';
+import {AIR,LUEUR,AIRS} from './air.js';
 const R=(a,b)=>a+Math.random()*(b-a);
-export function evening({gl,scene,sun,W,phone}){
-const day={p:sun.position.clone(),e:scene.environment},g=new T.Group;g.visible=false;scene.add(g);let on=false,sky=null,env=null,lights=[],L=[],F=[],glows=[],flames=null,own=[];const U={t:{value:0},f:{value:new T.Color},w:{value:new T.Vector3}};
+export function evening({scene,W,phone}){
+const g=new T.Group;g.visible=false;scene.add(g);let on=false,soir=false,lights=[],L=[],F=[],glows=[],flames=null,own=[];const U={t:{value:0},f:{value:scene.fog.color},prof:PROF.t,profP:PROF.px,airZ:{value:AIR}},AR={t:U.t,f:U.f,prof:U.prof,profP:U.profP,airZ:U.airZ},BRUME='uniform float dens;'+FONDU+LUEUR;
 const spot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const p=c.getContext('2d'),q=p.createRadialGradient(32,32,1,32,32,31);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.12,'rgba(255,255,255,.62)');q.addColorStop(.38,'rgba(255,255,255,.16)');q.addColorStop(1,'rgba(255,255,255,0)');p.fillStyle=q;p.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
 let puffs=null;const NOISE='float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}';
-// ---------- The sky: deep blue above, clouds lit from below, a line of fire where the sun went down ----------
-function dome(){const o=new T.Mesh(new T.SphereGeometry(1150,48,32),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{t:scene.userData.dome.material.uniforms.t,f:U.f,w:U.w},vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`uniform sampler2D t;uniform vec3 f,w;varying vec3 d;void main(){vec3 n=normalize(d);float e=max(n.y,0.),k=dot(normalize(n.xz+1e-4),normalize(w.xz)),a=pow(max(0.,k*.5+.5),3.5);
-  vec2 u=vec2(atan(n.z,n.x)*.15915494+.5,asin(clamp(n.y,-1.,1.))*.31830989+.5);vec3 q=textureLod(t,u,0.).rgb;float c=smoothstep(.16,.62,dot(q*q*4.,vec3(.33)));
-  vec3 s=mix(vec3(.115,.150,.205),vec3(.030,.048,.092),smoothstep(0.,.55,e));s=mix(s,vec3(.62,.235,.095),a*exp(-e*6.5)*.92);s+=vec3(1.55,.52,.11)*a*a*exp(-pow((e-.022)/.026,2.));
-  vec3 b=mix(vec3(.050,.060,.082),vec3(.74,.26,.12),a*exp(-e*3.4));s=mix(s,b,c*.72*smoothstep(.02,.16,e));
-  gl_FragColor=vec4(mix(f,s,smoothstep(-.012,.055+.05*(1.-a),n.y)),1.);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
- }`}));o.frustumCulled=false;o.renderOrder=-1;return o}
 // ---------- Smoke, ash, sparks: everything moves in the graphics card ----------
 const ADD=o=>{o.frustumCulled=false;g.add(o);own.push(o);return o};
 function smoke(S){puffs??=[1,3].map(s=>{const t=cloud(s,false);t.colorSpace=T.NoColorSpace;return t});const n=phone?12:30,N=S.length*n,P=new Float32Array(N*4),Q=new Float32Array(N*3);S.forEach((s,i)=>{for(let j=0;j<n;j++){const k=i*n+j;P.set([s.x,s.y,s.z,s.s],k*4);Q.set([(j+R(0,.6))/n,Math.random(),s.k??1],k*3)}});
  const q=new T.InstancedBufferGeometry;q.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));q.setIndex([0,1,2,0,2,3]);q.setAttribute('src',new T.InstancedBufferAttribute(P,4));q.setAttribute('age',new T.InstancedBufferAttribute(Q,3));q.instanceCount=N;
- const m=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:U.t,f:U.f,a:{value:puffs[0]},b:{value:puffs[1]}},vertexShader:`uniform float t;attribute vec4 src;attribute vec3 age;varying vec2 u;varying float l,o,s,z,k;void main(){float T=mix(9.,17.,min(1.,src.w*.45));l=fract(t/T+age.x);s=age.y;k=age.z;float w=src.w;
+ const m=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{...AR,dens:{value:scene.fog.density},a:{value:puffs[0]},b:{value:puffs[1]}},vertexShader:`uniform float t;attribute vec4 src;attribute vec3 age;varying vec2 u;varying vec3 w3;varying float l,o,s,z,k;void main(){float T=mix(9.,17.,min(1.,src.w*.45));l=fract(t/T+age.x);s=age.y;k=age.z;float w=src.w;
    vec3 p=src.xyz+vec3(l*l*7.+(s-.5)*w*.6,(1.-pow(1.-l,1.5))*(6.+7.*w),l*l*3.2+(fract(s*7.)-.5)*w*.6);p.x+=sin(t*.5+s*40.+l*5.)*.5*l;float r=w*(.38+l*2.5)*(.8+.4*fract(s*13.)),q=(s-.5)*2.4*l+s*6.28;vec2 c=vec2(cos(q),sin(q)),e=vec2(position.x*c.x-position.y*c.y,position.x*c.y+position.y*c.x);
-   vec4 v=viewMatrix*vec4(p,1.);v.xy+=e*r;z=-v.z;u=position.xy*.5+.5;o=smoothstep(0.,.10,l)*pow(1.-l,1.3)*smoothstep(1.5,6.,z);gl_Position=projectionMatrix*v;}`,
-  fragmentShader:`uniform sampler2D a,b;uniform vec3 f;varying vec2 u;varying float l,o,s,z,k;void main(){vec4 q=s<.5?texture2D(a,u):texture2D(b,u);vec3 c=mix(vec3(.030,.029,.031),vec3(.17,.175,.19),l*.55)*(q.r*1.3+.25)*(.45+k*.45);c+=vec3(1.05,.33,.06)*exp(-l*17.)*q.r*k;c=mix(c,f,1.-exp(-pow(z*.0105,2.)));float A=q.a*o*.80*k;if(A<.004)discard;gl_FragColor=vec4(c,A);
+   vec4 v=viewMatrix*vec4(p,1.);v.xy+=e*r;z=-v.z;w3=v.xyz*mat3(viewMatrix);u=position.xy*.5+.5;o=smoothstep(0.,.10,l)*pow(1.-l,1.3)*smoothstep(1.5,6.,z);gl_Position=projectionMatrix*v;}`,
+  fragmentShader:`uniform sampler2D a,b;uniform vec3 f;varying vec2 u;varying vec3 w3;varying float l,o,s,z,k;${BRUME}void main(){vec4 q=s<.5?texture2D(a,u):texture2D(b,u);vec3 c=mix(vec3(.030,.029,.031),vec3(.17,.175,.19),l*.55)*(q.r*1.3+.25)*(.45+k*.45);c+=vec3(1.05,.33,.06)*exp(-l*17.)*q.r*k;float dos=pow(max(dot(normalize(w3),airZ[0].xyz),0.),3.);c+=lueur(normalize(w3))*(.16+.30*dos)*(.35+q.r)*l;vec4 h=brume(w3,cameraPosition.y,f,dens);c=mix(c,h.rgb,h.a);float A=q.a*o*.80*k*fondu(z,1.6);if(A<.004)discard;gl_FragColor=vec4(c,A);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`});const o=ADD(new T.Mesh(q,m));o.renderOrder=3}
@@ -33,8 +25,8 @@ function ash(){const N=phone?260:850,B=34,P=new Float32Array(N*3),S=new Float32A
 function sparks(S){const n=phone?14:34,N=S.length*n,P=new Float32Array(N*3),Q=new Float32Array(N*3);S.forEach((s,i)=>{for(let j=0;j<n;j++){P.set([s.x,s.y,s.z],(i*n+j)*3);Q.set([Math.random(),Math.random(),s.s],(i*n+j)*3)}});const q=new T.BufferGeometry;q.setAttribute('position',new T.BufferAttribute(P,3));q.setAttribute('s',new T.BufferAttribute(Q,3));
  const o=ADD(new T.Points(q,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:U.t,h:{value:1}},vertexShader:`uniform float t,h;attribute vec3 s;varying float k;void main(){float l=fract(t*(.22+.2*s.y)+s.x),a=s.y*50.+floor(t*(.22+.2*s.y)+s.x)*7.;vec3 p=position+vec3(sin(a)*.4*s.z+sin(t*2.+a)*.35*l+l*l*2.2,l*(2.2+2.6*s.z),cos(a)*.4*s.z+cos(t*1.7+a)*.35*l+l*l);k=(1.-l)*smoothstep(0.,.05,l)*step(.35,fract(a*3.7+t*9.*s.y)+.3);vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=clamp(h*.017*projectionMatrix[1][1]/-v.z,1.,7.);}`,fragmentShader:'varying float k;void main(){gl_FragColor=vec4(vec3(5.,1.7,.32)*k*smoothstep(.5,.1,length(gl_PointCoord-.5)),1.);}'})));o.renderOrder=5;o.onBeforeRender=r=>{o.material.uniforms.h.value=r.getRenderTarget()?.height??r.domElement.height}}
 /** Thin veils that crawl along the streets. */
-function haze(){const n=phone?8:18,B=84,P=new Float32Array(n*4);for(let i=0;i<n;i++)P.set([R(0,B),R(.9,2.1),R(0,B),Math.random()],i*4);const q=new T.InstancedBufferGeometry;q.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));q.setIndex([0,1,2,0,2,3]);q.setAttribute('src',new T.InstancedBufferAttribute(P,4));q.instanceCount=n;
- const o=ADD(new T.Mesh(q,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:U.t,f:U.f,y:{value:0},a:{value:puffs[0]}},vertexShader:`uniform float t,y;attribute vec4 src;varying vec2 u;varying float k,s;void main(){vec3 p=src.xyz;p.x+=t*(.35+.3*src.w);p.z+=t*.14;p.xz=mod(p.xz-cameraPosition.xz,${B}.)-${B/2}.+cameraPosition.xz;p.y+=y;vec4 v=viewMatrix*vec4(p,1.);float z=-v.z;k=smoothstep(5.,14.,z)*smoothstep(${B/2}.,24.,z);s=src.w;v.xy+=position.xy*vec2(9.+5.*s,2.3+s);u=position.xy*.5+.5;gl_Position=projectionMatrix*v;}`,fragmentShader:`uniform sampler2D a;uniform vec3 f;varying vec2 u;varying float k,s;void main(){vec2 p=(u-.5)*2.;float e=smoothstep(1.,.1,length(p));gl_FragColor=vec4(f*1.25+.015,e*k*(.35+.65*texture2D(a,u*.7+s*.3).r)*.17);
+function haze(force=.20){const n=phone?8:18,B=84,P=new Float32Array(n*4);for(let i=0;i<n;i++)P.set([R(0,B),R(.9,2.1),R(0,B),Math.random()],i*4);const q=new T.InstancedBufferGeometry;q.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));q.setIndex([0,1,2,0,2,3]);q.setAttribute('src',new T.InstancedBufferAttribute(P,4));q.instanceCount=n;
+ const o=ADD(new T.Mesh(q,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{...AR,dens:{value:0},y:{value:0},a:{value:puffs[0]}},vertexShader:`uniform float t,y;attribute vec4 src;varying vec2 u;varying vec3 w3;varying float k,s,zz;void main(){vec3 p=src.xyz;p.x+=t*(.35+.3*src.w);p.z+=t*.14;p.xz=mod(p.xz-cameraPosition.xz,${B}.)-${B/2}.+cameraPosition.xz;p.y+=y;vec4 v=viewMatrix*vec4(p,1.);float z=-v.z;k=smoothstep(5.,14.,z)*smoothstep(${B/2}.,24.,z);s=src.w;v.xy+=position.xy*vec2(9.+5.*s,2.3+s);zz=-v.z;w3=v.xyz*mat3(viewMatrix);u=position.xy*.5+.5;gl_Position=projectionMatrix*v;}`,fragmentShader:`uniform sampler2D a;uniform vec3 f;varying vec2 u;varying vec3 w3;varying float k,s,zz;${BRUME}void main(){vec2 p=(u-.5)*2.;float e=smoothstep(1.,.1,length(p));gl_FragColor=vec4(f*1.15+lueur(normalize(w3))*.9+.01,e*k*(.25+.75*texture2D(a,u*.7+s*.3).r)*${force.toFixed(2)}*fondu(zz,2.2));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`})));o.renderOrder=4;return o}
@@ -43,9 +35,8 @@ const FL=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.Addi
 function clear(){for(const o of own){g.remove(o);o.geometry?.dispose();if(o.material!==FL)o.material?.dispose()}for(const l of lights){l.shadow?.map?.dispose();scene.remove(l);l.target&&scene.remove(l.target)}own=[];lights=[];L=[];F=[];glows=[];flames=null}
 let veil=null;
 /** Called when a map has just been entered (or null: the island). */
-function place(m){clear();const K=m?.K,on2=!!K?.soir;if(!on2){if(on){sun.position.copy(day.p);scene.environment=day.e;scene.userData.dome.visible=true;if(sky)scene.remove(sky)}on=g.visible=false;return}
- on=g.visible=true;const a=K.air,h=(x,y)=>W.under(x,W.terrain(x,-y)+2.4,-y,4);U.f.value.setRGB(...a.brume);U.w.value.set(...K.soir.cap);sun.position.set(...K.soir.cap).normalize().multiplyScalar(630);sky??=dome();scene.add(sky);scene.userData.dome.visible=false;
- if(!env){const s=new T.Scene,p=new T.PMREMGenerator(gl),d=dome();s.add(d);const t=gl.toneMapping;gl.toneMapping=T.NoToneMapping;env=p.fromScene(s,0,1,1500).texture;gl.toneMapping=t;p.dispose();d.geometry.dispose();d.material.dispose()}scene.environment=env;
+function place(m){clear();const K=m?.K;soir=!!K?.soir;if(!soir){on=g.visible=false;if(K?.zom&&!phone){/* the mist of the other map drifts too */on=g.visible=true;puffs??=[1,3].map(s=>{const t=cloud(s,false);t.colorSpace=T.NoColorSpace;return t});veil=haze(.34);U.t.value=R(20,60);for(const[x,y,h,c,i,r,k]of AIRS[m.id]?.lampes??[]){const l=new T.PointLight(c,0,r,1.5);l.position.set(x,W.terrain(x,-y)+h,-y);l.userData={k,i,a:R(0,99)};scene.add(l);lights.push(l)}}return}
+ on=g.visible=true;const h=(x,y)=>W.under(x,W.terrain(x,-y)+2.4,-y,4);
  F=(K.feux??[]).map(([x,y,s,l,z])=>({x,y:(z===undefined?h(x,y):W.terrain(x,-y)+z),z:-y,s,l:l??0}));
  const add=(l,o)=>{Object.assign(l.userData,o);scene.add(l);if(l.target)scene.add(l.target);lights.push(l);return l},halo=(x,y,z,s,c,k)=>{const o=new T.Sprite(new T.SpriteMaterial({map:spot,color:new T.Color(...c),blending:T.AdditiveBlending,transparent:true,depthWrite:false,fog:false}));o.position.set(x,y,z);o.scale.setScalar(s);ADD(o);glows.push({o,c:o.material.color.clone(),k,s});return o};
  for(const f of F){if(f.l&&!(phone&&lights.length>1)){const l=new T.PointLight(0xff7a2a,0,f.l,1.6);l.position.set(f.x,f.y+1.1+f.s*.5,f.z);add(l,{k:'feu',p:l.position.clone(),i:26+f.l*2.6,a:R(0,99)})}halo(f.x,f.y+f.s*.7,f.z,3.4*f.s,[.55,.17,.035],'feu')}
@@ -58,9 +49,9 @@ function place(m){clear();const K=m?.K,on2=!!K?.soir;if(!on2){if(on){sun.positio
 const M=new T.Matrix4,Q=new T.Quaternion,V=new T.Vector3,Z=new T.Vector3,Y=new T.Vector3(0,1,0);
 /** One lamp on its last legs: long steady times, then a fit of blinks. */
 const dying=t=>{const c=t%11.3,b=Math.sin(t*47)+Math.sin(t*31.7)*.8;return c<6.4?1-.06*Math.max(0,b):c<8.2?(b>.1?1:.06):c<9.6?.03:b>-.4?.85:.05};
-function draw(t,dt,eye){if(!on)return;U.t.value+=dt;const s=U.t.value;sky.position.copy(eye);if(veil)veil.material.uniforms.y.value+=(W.terrain(eye.x,eye.z)-veil.material.uniforms.y.value)*Math.min(1,dt*2);
+function draw(t,dt,eye){if(!on)return;U.t.value+=dt;const s=U.t.value;for(const o of own)if(o.material.uniforms?.dens)o.material.uniforms.dens.value=scene.fog.density;if(veil)veil.material.uniforms.y.value+=(W.terrain(eye.x,eye.z)-veil.material.uniforms.y.value)*Math.min(1,dt*2);
  const fire=a=>.80+.14*Math.sin(s*7.3+a)+.10*Math.sin(s*12.9+a*2.1)+.08*Math.sin(s*23.7+a*.7),die=dying(s);
  for(const l of lights){const u=l.userData;if(u.k==='feu'){l.intensity=u.i*fire(u.a);l.position.set(u.p.x+.10*Math.sin(s*6.1+u.a),u.p.y+.08*Math.sin(s*8.3+u.a),u.p.z+.10*Math.cos(s*5.2+u.a))}else l.intensity=u.i*(u.k==='clignote'?die:1)}
  for(const q of glows){const k=q.k==='feu'?fire(q.o.position.x):q.k==='clignote'?die:q.k==='bougie'?.8+.2*Math.sin(s*9+q.o.position.x*7):1;q.o.material.color.copy(q.c).multiplyScalar(k)}
  if(flames){let n=0;for(const f of F){const a=Math.atan2(eye.x-f.x,eye.z-f.z);Q.setFromAxisAngle(Y,a);if(Math.hypot(eye.x-f.x,eye.z-f.z)<130)for(const[x,z,w,h]of f.j)flames.setMatrixAt(n++,M.compose(V.set(f.x+x,f.y-.10,f.z+z),Q,Z.set(w,h,1)))}flames.count=n;flames.visible=n>0;flames.instanceMatrix.needsUpdate=true}}
-return{place,draw,get on(){return on},get lights(){return lights},get feux(){return F}}}
+return{place,draw,get on(){return soir},get lights(){return lights},get feux(){return F}}}
