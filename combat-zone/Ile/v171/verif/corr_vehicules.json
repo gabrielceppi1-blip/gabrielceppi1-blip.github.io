@@ -123,10 +123,5 @@
 "vue3.js",
 "if(S.d<.45)S.serre=true;else if(S.d>.66)S.serre=false;",
 "if(S.d<.45){S.serre=true;S.sT=.4}else if(S.d<.66)S.sT=.4;else if((S.sT-=dt)<0)S.serre=false;"
-],
-[
-"jeu.js",
-"c.p.z-body.start.z)<40){c.dead=6;return}",
-"c.p.z-body.start.z)<40||prise(c)){c.dead=6;return}"
 ]
 ]
