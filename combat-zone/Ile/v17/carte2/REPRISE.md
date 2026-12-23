@@ -23,5 +23,9 @@ Dans un vrai navigateur sans mon atelier : `page.addInitScript(()=>{localStorage
 - Dernier cercle : il se ferme maintenant jusqu'à zéro en 30 s (regles.js) ; avant, 1 à 6 bots restaient vivants sans fin dans 1,5 m, sur l'île aussi (essais/finales.js). Fins de zone à plus de 34 m du bord.
 - essais/ensemble.sh : mes modifications après celles de chasse, tir… : aucun conflit à 15:08.
 - 12 parties entières (graines 21 à 32) sans erreur ; dernière série : graines 41 à 52, bis/robots.log.
-## Reste
-- vues/g : images des cartes du menu (f/ile_1.webp, f/ile_2.webp) et page du menu en 3 tailles (essais/seance3.sh) ; dernières photos (essais/seance2.sh, dossier vues/h).
+- (15:23 UTC) Série finale de robots : 12 parties (graines 41 à 52) toutes finies, 0 erreur (bis/robots_4.log). Images du menu faites (f/ile_1.webp, f/ile_2.webp), page du menu vue en 1280, 1920 et 3440 (vues/g). MESSAGE du 14:54 : mousse retirée des rochers dans la neige (nature.js), rocher en cube de la carrière remplacé (placer_2.py et f/placements_2.json).
+- Le bâton de couleur `Beton` du barrage a sa propre clé de programme (sinon il prenait le dessin du crépi, selon l'ordre de fabrication).
+- (15:48 UTC) RENDU. Dernière version : neuf/ + crochets.py + f/ ; bis/Ile en est la copie. essais/shaders.js, shaders2.js, shaders3.js (page aveugle, deuxième petit moteur) : mes matières se construisent sans erreur (sol, neige, montagnes, béton, rochers, sapins, herbes). essais/mini.sh : petite image vraie depuis une page aveugle (sans textures du sol) : le rocher de la neige est gris-brun avec de la neige dessus, plus de jaune ; celui de la carrière est un vrai rocher.
+## Reste (pour qui reprend)
+- Pas de page à vraies images libre de 15:20 à 15:48 : relancer `bash essais/seance4.sh` (photos dans vues/h) pour voir en grand les trois dernières corrections : rochers dans la neige, montagnes du fond moins pointues, flaques cassées au bord des routes. Refaire ensuite f/ile_2.webp avec vues/h/mont2.jpg (fin de seance3.sh).
+- neuf/*.py (fabrication de la map) ne sont pas copiés par faire7.sh : les ranger avec les sources. fab/complet.sh refait tout en 6 minutes.

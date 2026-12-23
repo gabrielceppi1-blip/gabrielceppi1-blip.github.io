@@ -6,6 +6,9 @@ R=sys.argv[1]
 ed(R+'perso.js',[
  ("import {bytes,json,v3,LEGER} from './monde.js';","import {bytes,json,v3,LEGER} from './monde.js';\nimport {bouts} from './nage.js';"),
  ("D.images+=E.images;return r})();","D.images+=E.images;return bouts(r,D,n=>n.endsWith('.json')?json(n):bytes(n).slice().buffer)})();"),
+ # somebody who sits on a machine is tilted as one piece, like it (a pitch above 5 says so)
+ ("pp=iB.w*haut+iD.w*haut*.10","pp=(iB.w>5.?0.:iB.w)*haut+iD.w*haut*.10"),
+ ("p.x+=iE.x*hh*(.6+.4*haut);p.z+=iE.y*hh*(.6+.4*haut);","if(iB.w>5.){float a=cos(iE.y),b=sin(iE.y),e=cos(iE.x),f=sin(iE.x);p=vec3(e*p.x+f*p.y,e*p.y-f*p.x,p.z);p=vec3(p.x,a*p.y-b*p.z,b*p.y+a*p.z);}else{p.x+=iE.x*hh*(.6+.4*haut);p.z+=iE.y*hh*(.6+.4*haut);}"),
 ])
 # ---------- The wrecks at the bottom, the chests beside them ----------
 ed(R+'monde.js',[
@@ -17,20 +20,21 @@ ed(R+'regles.js',[
  ("function press(k){if(!G.on)return false;","function press(k){if(!G.on)return false;if(c.refuse?.(k))return true;"),
  ("IN],phone?120:220,c.body.clone());","IN],phone?120:220,c.body.clone());if(!W.here)coffresDuFond(CH,W);"),
 ])
+ed(R+'coffres.js',[("if(!c.open&&Math.abs(c.y-y)<1.2)","if(!c.open&&Math.abs(c.y-y)<(c.y<-1.2?2.2:1.2))")])
+ed(R+'regles.js',[("Math.abs(i.z-p.z)>1.2||Math.abs(i.y-y)>1.1)continue;","Math.abs(i.z-p.z)>1.2||Math.abs(i.y-y)>(i.y<-1.2?1.9:1.1))continue;")])
 # ---------- Hands in the water ----------
 ed(R+'gestes.js',[
  (" // ---------- Short gestures of the left hand, over the weapon ----------",""" // ---------- In the water: [t, sideways, up, forward], the same way for both arms ----------
  const BRASSE=[[0,.050,-.115,-.56],[.13,.055,-.115,-.60],[.32,.40,-.16,-.47],[.48,.33,-.33,-.29],[.60,.10,-.31,-.27],[.76,.055,-.19,-.42],[1,.050,-.115,-.56]],CRAWL=[[0,.13,-.07,-.58],[.13,.11,-.17,-.60],[.32,.06,-.44,-.36],[.47,.22,-.62,-.02],[.62,.50,-.36,.04],[.80,.40,.00,-.32],[1,.13,-.07,-.58]];
- let nk='',nm=1,na=0;
- function nage({k,t,sous,pitch,dt}){for(const o of all.children)o.visible=false;if(k!==nk){nk=k;nm=0}nm=Math.min(1,nm+dt*2.6);na=Math.min(1,na+dt*2.2);eye(sous?-.02:-.045,.02);const B=q.setFromAxisAngle(V(1,0,0),sous?0:-pitch*.55).clone(),r=(x,y,z)=>V(x,y,z).applyQuaternion(B),b=-.42*(1-ease(na));
+ let na=0,MEM={};
+ function nage({k,t,sous,pitch,dt}){for(const o of all.children)o.visible=false;na=Math.min(1,na+dt*2.2);eye(sous?-.02:-.045,.02);const B=q.setFromAxisAngle(V(1,0,0),sous?0:-pitch*.55).clone(),r=(x,y,z)=>V(x,y,z).applyQuaternion(B),b=-.42*(1-ease(na));
   for(const s of[-1,1]){let P,F_,N_,c,e_;if(k==='crawl'){const u=(t+(s>0?0:.5))%1,[x,y,z]=at(CRAWL,u),tire=ramp(u,.08,.22)*(1-ramp(u,.44,.56)),haut=ramp(u,.52,.66)*(1-ramp(u,.86,1));P=r(x*s,y,z);F_=r(-s*.12,.05,-1).lerp(r(-s*.10,-.92,-.40),tire).lerp(r(-s*.30,-.25,-.92),haut);N_=r(-s*.10,-1,-.05).lerp(r(-s*.20,-.35,.92),tire);c='ouvert';e_=r(s*(.42+.22*haut),-.40+.42*haut,-.02)}
    else if(k==='brasse'){const[x,y,z]=at(BRASSE,t),o=ramp(t,.13,.32),i=ramp(t,.36,.54),f=ramp(t,.62,.80);P=r(x*s,y,z);F_=r(-s*.04,.02,-1).lerp(r(s*.42,-.10,-.88),o*(1-i)).lerp(r(-s*.42,-.32,-.86),i*(1-f));N_=r(s*.28,-.95,0).lerp(r(s*.62,-.46,.62),o*(1-i)).lerp(r(-s*.62,.05,.70),i*(1-f));c='ouvert';e_=r(s*(.40+.16*o*(1-f)),-.40,-.04)}
-   else if(k==='echelle'){const u=(t+(s>0?0:.5))%1,m=ramp(u,.62,1);P=r(s*.185,.20-.52*Math.min(1,u/.62)+.52*m,-.34-.07*Math.sin(m*3.14)*-1);F_=r(-s*.55,.50,-.70);N_=r(-s*.05,-.42,-.90);c='poing';e_=r(s*.40,-.55,-.05)}
-   else{const w=t*6.283+(s>0?.5:0),g=Math.sin(w);P=r(s*(.29+.085*g),-.265+.018*Math.cos(2*w),-.45+.03*Math.cos(w));F_=r(s*(.10+.30*g),.10,-1);N_=r(-s*.42*Math.cos(w),-1,.08);c='ouvert';e_=r(s*.50,-.48,-.08)}
-   P.y+=b;hand(s,P,F_,N_,.020,c,1,e_)}
-  if(nm<1&&nm>.0){/* from one stroke to the other, the arms do not jump */}}
+   else if(k==='echelle'){const u=(t+(s>0?0:.5))%1,m=ramp(u,.62,1);P=r(s*.165,.17-.50*Math.min(1,u/.62)+.50*m,-.455+.09*Math.sin(m*3.14));F_=r(-s*.55,.50,-.70);N_=r(-s*.05,-.42,-.90);c='poing';e_=r(s*.40,-.55,-.05)}
+   else{const w=t*6.283+(s>0?.5:0),g=Math.sin(w);P=r(s*(.28+.085*g),-.205+.018*Math.cos(2*w),-.45+.03*Math.cos(w));F_=r(s*(.10+.30*g),.10,-1);N_=r(-s*.42*Math.cos(w),-1,.08);c='ouvert';e_=r(s*.50,-.48,-.08)}
+   P.y+=b;/* from one stroke to the other the arms do not jump */const m=MEM[s],w=Math.exp(-dt*15);if(m)[P,F_,N_,e_].forEach((v,i)=>m[i].copy(v.lerp(m[i],w)));else MEM[s]=[P,F_,N_,e_].map(v=>v.clone());hand(s,P,F_,N_,.020,c,1,e_)}}
  // ---------- Short gestures of the left hand, over the weapon ----------"""),
- ("return{tick,fly,start,","return{nage(o){if(!o){na=0;return}nage(o)},tick,fly,start,"),
+ ("return{tick,fly,start,","return{nage(o){if(!o){na=0;MEM={};return}nage(o)},tick,fly,start,"),
 ])
 # ---------- The others: they float, swim to the bank, do not shoot there ----------
 ed(R+'ia.js',[
@@ -50,6 +54,7 @@ ed(R+'ia.js',[
 ed(R+'reseau.js',[
  ("(s.reload?2:0)|(s.aim?4:0)","(s.reload?2:0)|(s.aim?4:0)|((s.nage??0)<<3)|(s.siege?64:0)"),
  ("a.ride=ride!==-1;a.vx=vx;","a.ride=ride!==-1;a.nage=fl>>3&7;a.siege=fl>>6&1;a.vx=vx;"),
+ ("a.hidden=mode==='avion'||ride!==-1;","a.hidden=mode==='avion'||ride!==-1&&car(ride)?.kind!=='quad';"),
  ("a.sol=s.fly?undefined:a.y;","a.sol=s.fly||a.nage?undefined:a.y;"),
  ("c.dead?Math.ceil(c.dead):0,me?1:0]","c.dead?Math.ceil(c.dead):0,me||c.bot?1:0]"),
 ])
@@ -107,8 +112,10 @@ ed(J,[
  ("reload<=0&&swap<=0;wait2-=dt*qk;","reload<=0&&swap<=0&&!NAGE.on;wait2-=dt*qk;"),
  ("for(const c of cars){if(c.kind==='pickup'){if(c===ride||Math.abs(c.v)>.05||c.air)drive(c,d,c===ride)}","for(const c of cars){if(c.kind==='quad'){if(c===ride||c.bot||c.v||c.lat||c.air||c.vy)QUAD.roule(c,d,c===ride)}else if(c.kind==='pickup'){if(c===ride||Math.abs(c.v)>.05||c.air)drive(c,d,c===ride)}"),
  ("  for(const c of cars){settle(c);burn(c,dt);","  QUAD.tick(dt);NAGE.tick(dt);NAGE.autres(AI.actors,dt);for(const c of cars){settle(c);burn(c,dt);"),
+ # one watches: the quads of the others go on
+ ("for(const c of cars)settle(c);return}nadeMove(dt);","QUAD.seuls(dt);NAGE.autres(AI.actors,dt);for(const c of cars)settle(c);return}nadeMove(dt);"),
  # building them
- ("let stale=false;const click=","""const NAGE=nage({W,scene,camera,body,speed,keys,pad,sun,phone,$,gl,TALL,axis,setBody,loops,play:(...a)=>play(...a),at:(...a)=>at(...a),bed:(...a)=>bed(...a),puff,turquoise:W.PL.ile===2,capsule:()=>new Capsule(v3(),v3(),R-.03),collide:()=>collide(),ledge:()=>findLedge(),grimpe(l){climb=l},libere(){ground=false;blocked=false;wet=true;eyeFix*=.9},vite:()=>(BR.CO.has('jambes')?1.17:1)*(EN.leger?1.08:1)*(BR.Q.is('voltigeur')?1.05:1),lache(){reload=0;aim=0;pad.low=0;if(opt.basAccroupi)keys.KeyC=0;if(BR.G.busy&&/plaque|soin/.test(BR.G.busy.k))BR.G.busy=null},touche:k=>MENU.keyName(k),bruit(v){AI.player.noise=Math.max(AI.player.noise,v*.5)},voile(v){AI.player.voile=v;AI.player.nage=NAGE.on},hurt:(...a)=>BR.hurt(...a),shake(k){shake=Math.max(shake,k)},get tall(){return tall},set tall(v){tall=v},get mode(){return mode},get yaw(){return yaw},get pitch(){return pitch},get bloque(){return blocked},get audio(){return audio}}),
+ ("let stale=false;const click=","""const NAGE=nage({W,scene,camera,body,speed,keys,pad,sun,phone,$,gl,TALL,axis,setBody,loops,play:(...a)=>play(...a),at:(...a)=>at(...a),bed:(...a)=>bed(...a),puff,turquoise:W.PL.ile===2,coffres:()=>BR.G.on&&!BR.G.survie&&!BR.G.arene?BR.CH.all:[],capsule:()=>new Capsule(v3(),v3(),R-.03),collide:()=>collide(),ledge:()=>findLedge(),grimpe(l){climb=l},libere(){ground=false;blocked=false;wet=true;eyeFix*=.9},vite:()=>(BR.CO.has('jambes')?1.17:1)*(EN.leger?1.08:1)*(BR.Q.is('voltigeur')?1.05:1),lache(){reload=0;aim=0;pad.low=0;if(opt.basAccroupi)keys.KeyC=0;if(BR.G.busy&&/plaque|soin/.test(BR.G.busy.k))BR.G.busy=null},touche:k=>MENU.keyName(k),bruit(v){AI.player.noise=Math.max(AI.player.noise,v*.5)},voile(v){AI.player.voile=v;AI.player.nage=NAGE.on},hurt:(...a)=>BR.hurt(...a),shake(k){shake=Math.max(shake,k)},get tall(){return tall},set tall(v){tall=v},get mode(){return mode},get yaw(){return yaw},get pitch(){return pitch},get bloque(){return blocked},get audio(){return audio}}),
  QUAD=quads({W,cars,AI,PP,scene,camera,keys,pad,axis,play:(...a)=>play(...a),at:(...a)=>at(...a),bed:(...a)=>bed(...a),puff,wreck:(...a)=>wreck(...a),leave:()=>leave(),hurt:(...a)=>BR.hurt(...a),log:t=>BR.log(t),shake(k){shake=Math.max(shake,k)},buzz:(...a)=>buzz(...a),gerbe:(...a)=>NAGE.gerbe(...a),capsule:()=>new Capsule(v3(),v3(),.5),habit:()=>SELF.tint,film:()=>CINE.on,get BR(){return BR},get net(){return NET},get ride(){return ride}});
 Object.assign(beds,{quad_lent:1.976,quad_fort:2.343,eau_fond:9});for(const o of NAGE.matieres())o.userData.vif=true;for(const c of QUAD.all)settle(c);
 let stale=false;const click="""),

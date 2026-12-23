@@ -28,33 +28,36 @@ def noise(n, seed): return np.asarray(Image.fromarray((np.random.default_rng(see
 yy, xx = np.mgrid[0:H, 0:W]; lum = C.mean(2); sat = C.max(2) - C.min(2)
 paint = np.clip((lum - 62) / 70, 0, 1) * np.clip(1 - (sat - 26) / 20, 0, 1); paint[(xx < 285 * W / 1024) & (yy < 350 * H / 1024)] = 0; paint[(xx < 60 * W / 1024)] = 0; paint[(xx > 878 * W / 1024)] = 0
 # height of every point of the picture on the machine: mud climbs from below
-hi = np.full((H, W), 1.0, np.float32)
-for k in ("Body",):
-    P, N, U, T = tris(data(O[k])); uv = U[T] * np.array([W, H]); z = P[T][:, :, 2]
+hi = np.full((H, W), 1.0, np.float32); vu = np.zeros((H, W), bool)      # vu: the points of the picture that some piece really uses
+for k in ("Handle", "Parts", "Wheel", "Wheel2", "Wheel3", "Wheel4", "Body"):
+    P, N, U, T = tris(data(O[k])); uv = U[T]; uv = (uv - np.floor(uv.mean(1, keepdims=True))) * np.array([W, H]); z = P[T][:, :, 2]      # some pieces use the picture one turn further
     for a, b in zip(uv, z):
         x0, y0 = np.floor(a.min(0)).astype(int) - 1; x1, y1 = np.ceil(a.max(0)).astype(int) + 1; x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, W), min(y1, H)
         if x1 <= x0 or y1 <= y0: continue
         gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); d = (a[1, 1] - a[2, 1]) * (a[0, 0] - a[2, 0]) + (a[2, 0] - a[1, 0]) * (a[0, 1] - a[2, 1])
         if abs(d) < 1e-6: continue
-        w0 = ((a[1, 1] - a[2, 1]) * (gx - a[2, 0]) + (a[2, 0] - a[1, 0]) * (gy - a[2, 1])) / d; w1 = ((a[2, 1] - a[0, 1]) * (gx - a[2, 0]) + (a[0, 0] - a[2, 0]) * (gy - a[2, 1])) / d; w2 = 1 - w0 - w1; s = (w0 > -.15) & (w1 > -.15) & (w2 > -.15); q = hi[y0:y1, x0:x1]; q[s] = (w0 * b[0] + w1 * b[1] + w2 * b[2])[s]
+        w0 = ((a[1, 1] - a[2, 1]) * (gx - a[2, 0]) + (a[2, 0] - a[1, 0]) * (gy - a[2, 1])) / d; w1 = ((a[2, 1] - a[0, 1]) * (gx - a[2, 0]) + (a[0, 0] - a[2, 0]) * (gy - a[2, 1])) / d; w2 = 1 - w0 - w1; s = (w0 > -.15) & (w1 > -.15) & (w2 > -.15); vu[y0:y1, x0:x1] |= s
+        if k == "Body": q = hi[y0:y1, x0:x1]; q[s] = (w0 * b[0] + w1 * b[1] + w2 * b[2])[s]
 n1, n2, n3 = noise(9, 1), noise(23, 2), noise(160, 3)
 # olive drab, brown and black patches with soft edges, worn at the ridges
-camo = np.zeros((H, W, 3), np.float32) + np.array([88, 90, 60]); a = np.clip((n1 * .65 + n2 * .35 - .56) * 16, 0, 1)[..., None]; camo = camo * (1 - a) + np.array([70, 56, 38]) * a; b = np.clip((noise(8, 9) * .6 + noise(26, 8) * .4 - .60) * 16, 0, 1)[..., None]; camo = camo * (1 - b) + np.array([36, 38, 30]) * b
+camo = np.zeros((H, W, 3), np.float32) + np.array([86, 97, 54]); a = np.clip((n1 * .65 + n2 * .35 - .56) * 16, 0, 1)[..., None]; camo = camo * (1 - a) + np.array([70, 56, 38]) * a; b = np.clip((noise(8, 9) * .6 + noise(26, 8) * .4 - .60) * 16, 0, 1)[..., None]; camo = camo * (1 - b) + np.array([36, 38, 30]) * b
 wear = np.clip(lum / 205, .25, 1.12)[..., None]; col = C * (1 - paint[..., None]) + camo * wear * (.92 + .16 * n3[..., None]) * paint[..., None]
 scratch = np.clip((np.asarray(Image.fromarray(lum.astype("u1")).filter(ImageFilter.GaussianBlur(5))).astype(np.float32) - lum - 10) / 26, 0, 1) * paint; col = col * (1 - .55 * scratch[..., None]) + np.array([42, 38, 33]) * .55 * scratch[..., None]
 dark = (1 - paint) * np.clip(1 - (lum - 14) / 60, 0, 1) * np.clip(1 - (sat - 20) / 20, 0, 1); col += dark[..., None] * np.array([17, 17, 17]) * (.8 + .5 * n3[..., None])
-mud = np.clip((.80 - hi + (n2 - .5) * .42 + (n3 - .5) * .30) * 3.2, 0, 1) * (.55 + .45 * n3); mud = np.maximum(mud, np.clip((n2 - .70) * 5, 0, 1) * .35 * (hi < .99)); mud[(xx > 470 * W / 1024) & (xx < 800 * W / 1024) & (yy > 240 * H / 1024) & (yy < 520 * H / 1024)] *= .45
+mud = np.clip((.80 - hi + (n2 - .5) * .42 + (n3 - .5) * .30) * 3.2, 0, 1) * (.55 + .45 * n3); mud = np.maximum(mud, np.clip((n2 - .70) * 5, 0, 1) * .35 * (hi < .99)); mud *= .82; mud[(xx > 470 * W / 1024) & (xx < 800 * W / 1024) & (yy > 240 * H / 1024) & (yy < 520 * H / 1024)] *= .45
 col = col * (1 - mud[..., None] * .82) + np.array([96, 78, 55]) * (.75 + .5 * n3[..., None]) * mud[..., None] * .82
+fond = np.asarray(Image.fromarray((~vu).astype('u1') * 255).filter(ImageFilter.MinFilter(3))) > 128; col[fond] = np.array([30, 31, 26])      # nothing light may leak in at the seams
+lampe = (xx > .852 * W) & (xx < .9 * W) & (yy > .585 * H) & (yy < .745 * H); col[lampe] = np.where((yy < .665 * H)[..., None], np.array([44, 43, 37]), np.array([84, 83, 64]))[lampe] * (.86 + .28 * n3[..., None])[lampe]      # the drawing of a lamp ran over the edge of a mudguard
 roue = (xx < 285 * W / 1024) & (yy < 350 * H / 1024); col[roue] = (col[roue] * .80 + np.array([34, 28, 20]) * (.4 + .9 * n2[roue][:, None])) 
 # relief: from the drawing, deep on the tyres
 g = np.asarray(Image.fromarray(lum.clip(0, 255).astype("u1")).filter(ImageFilter.GaussianBlur(1.1))).astype(np.float32); k = np.where(roue, .060, .012); dx = (np.roll(g, -1, 1) - np.roll(g, 1, 1)) * k; dy = (np.roll(g, -1, 0) - np.roll(g, 1, 0)) * k; e = noise(300, 7) - .5; dx += (np.roll(e, -1, 1) - np.roll(e, 1, 1)) * .10; dy += (np.roll(e, -1, 0) - np.roll(e, 1, 0)) * .10
-nz = 1 / np.sqrt(dx * dx + dy * dy + 1); nor = np.dstack([-dx * nz, dy * nz, nz]) * .5 + .5
-rough = np.where(roue, 226, 0) + np.where(roue, 0, 1) * (paint * 128 + (1 - paint) * 158); rough = rough * (1 - mud) + 236 * mud + (n3 - .5) * 26; metal = np.where(roue, 0, (1 - paint) * 26) * (1 - mud)
+dx[lampe] = dy[lampe] = 0; nz = 1 / np.sqrt(dx * dx + dy * dy + 1); nor = np.dstack([-dx * nz, dy * nz, nz]) * .5 + .5
+rough = np.where(roue, 226, 0) + np.where(roue, 0, 1) * (paint * 128 + (1 - paint) * 158); rough = rough * (1 - mud) + 236 * mud + (n3 - .5) * 26; rough[lampe] = 238; metal = np.where(roue, 0, (1 - paint) * 26) * (1 - mud)
 sv = lambda a, n, s, q=84: Image.fromarray(a.clip(0, 255).astype("u1")).resize((s, s), Image.LANCZOS).save(f"{OUT}/plus_quad_{n}.webp", quality=q)
 sv(col, "Quad_col", 1024); sv(nor * 255, "Quad_nor", 1024, 86); sv(np.dstack([np.full_like(rough, 255), rough, metal]), "Quad_arm_", 512, 74)
 L = LX * .78 + 6; sv(L, "Quad_feux_col", 256)
 j = Image.open(f"{JER}/textures/metal_jerrycan_green_diff_1k.jpg") if os.path.exists(f"{JER}/textures/metal_jerrycan_green_diff_1k.jpg") else None
-MATS = {"Quad": dict(couleur="plus_quad_Quad_col.webp", relief="plus_quad_Quad_nor.webp", rugosite_metal="plus_quad_Quad_arm_.webp", rugosite=.8, metal=0, verre=False), "Quad feux": dict(couleur="plus_quad_Quad_feux_col.webp", rugosite=.22, metal=0, verre=False), "Quad bache": dict(teinte=[.082, .080, .048], rugosite=.93, metal=0, verre=False), "Quad sangle": dict(teinte=[.030, .028, .022], rugosite=.9, metal=0, verre=False)}
+MATS = {"Quad": dict(couleur="plus_quad_Quad_col.webp", relief="plus_quad_Quad_nor.webp", rugosite_metal="plus_quad_Quad_arm_.webp", rugosite=.8, metal=0, verre=False), "Quad feux": dict(couleur="plus_quad_Quad_feux_col.webp", rugosite=.22, metal=0, verre=False)}
 # ---------- Shapes ----------
 blob = bytearray()
 def store(a):
@@ -110,8 +113,11 @@ piv = np.array([0, float((st[:, 1].min() + st[:, 1].max()) / 2), float(st[:, 2].
 hand = move(tris(less(data(O["Handle"]), 1100)), -piv); rk = next(k for k in AX if AX[k][0] > 0 and AX[k][1] > 0); wheel = move(tris(less(data(O[rk]), 1240, .0012)), -np.array(AX[rk]))
 rack = {}
 bp = np.array([v.co[:] for v in data(O["Body"]).vertices]); f_ = bp[(bp[:, 1] > .72) & (np.abs(bp[:, 0]) < .3)]; r_ = bp[(bp[:, 1] < -.70) & (np.abs(bp[:, 0]) < .3)]; print("PORTE-BAGAGES avant z", f_[:, 2].max().round(3), "arrière z", r_[:, 2].max().round(3)); ZF = float(f_[:, 2].max())
-roll = move(shape(rouleau), (0, .80, ZF + .092)); belts = join([move(shape(lambda b, x=x: sangle(b, x)), (0, .80, ZF + .092)) for x in (-.162, .162)])
-asset("quad", [("Quad", join([body, parts])), ("Quad feux", lights), ("Quad bache", roll), ("Quad sangle", belts)],
+def tache(a, u0, v0, du, dv):
+    """A shape made by hand takes its colour from a corner of the same picture."""
+    P = a[0]; return P, a[1], np.stack([u0 + du * (P[:, 0] / .62 + .5), v0 + dv * (P[:, 2] / .22 + .5)], 1).astype(np.float32), a[3]
+roll = move(tache(shape(rouleau), .858, .680, .034, .052), (0, .80, ZF + .092)); belts = join([move(tache(shape(lambda b, x=x: sangle(b, x)), .858, .600, .034, .052), (0, .80, ZF + .092)) for x in (-.162, .162)])
+asset("quad", [("Quad", join([body, parts, roll, belts])), ("Quad feux", lights)],
  [("Quad", join([tris(less(data(O["Body"]), 620, .004)), tris(less(data(O["Handle"]), 120, .03))] + [rond(AX[k], AX[k][0]) for k in AX])), ("Quad bache", move(shape(lambda b: rouleau(b)), (0, .80, ZF + .092)))][:1],
  caisse((-.40, -1.02, .22), (.40, 1.04, .86)) + caisse((-.30, -.62, .86), (.30, .30, .92)) + caisse((-.36, .22, .86), (.36, .52, 1.08)))
 asset("quad_guidon", [("Quad", hand)], [("Quad", hand)]); asset("quad_roue", [("Quad", wheel)], [("Quad", wheel)])

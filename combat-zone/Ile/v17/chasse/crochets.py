@@ -30,3 +30,5 @@ ed(R+'cinema.js',[
 ])
 ed(R+'jeu.js',[("const TEST=triche({BR,AI,W,","const TEST=triche({BR,AI,W,film:()=>CINE.stop(false),")])
 ed(R+'triche.js',[("function aller(n){const v=V(),w=n-1;","function aller(n){const v=V(),w=n-1;c.film();")])
+# To join a friend: a first try without an answer (his PC is busy, the relay is slow) is not a failure, two more follow by themselves.
+ed(R+'reseau.js',[("publish();const w=await visit(PRE+c,{});if(R!==r&&w!=='ok')return false;","publish();let w='';for(let i=0;i<3;i++){w=await visit(PRE+c,{});if(R!==r||!/^(sourd|muet|loin)$/.test(w)||i>1)break;r.message='Connexion difficile, j’essaie encore…';publish();await new Promise(q=>setTimeout(q,900));if(R!==r)return false}if(R!==r&&w!=='ok')return false;")])

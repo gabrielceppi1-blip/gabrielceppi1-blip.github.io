@@ -88,7 +88,7 @@ L=[];N1=34
 for i in range(N1):
     t=i/N1;w=2*math.pi*t;m=droit0();roll=.34*math.sin(w+.35)
     for s,o in(('L',0),('R',math.pi)):jambe(m,s,.05+.17*math.sin(w*3+o),.14+.16*math.sin(w*3+o-1.1),.02,.12*math.sin(w*3+o-1.6))
-    tete(m,.62);about(m,'Head','Y',-roll*.7);dosarme(m);couche(m,.34,.40,-roll);R3=rot('X',.05)[:3,:3]
+    tete(m,.62);about(m,'Head','Y',-roll*.7);dosarme(m);couche(m,.34,.23,-roll);R3=rot('X',.05)[:3,:3]
     bras_(m,'R',CR,t,R3,CP,CF,CN);bras_(m,'L',CR,(t+.5)%1,R3,CP,CF,CN);L.append(m)
 add('nage',L,1.75)
 # ---------- Breast stroke, under water: both arms open, close under the chin and shoot; the legs fold and whip ----------
@@ -109,13 +109,13 @@ L=[];N2=40
 for i in range(N2):
     t=i/N2;w=2*math.pi*t;m=droit0(.10)
     for s,o in(('L',0),('R',math.pi)):jambe(m,s,.62+.30*math.sin(w+o),1.05+.42*math.cos(w+o),.26+.10*math.cos(w+o),-.3)
-    tete(m,.08);dosarme(m);p=at(m,'Pelvis');tout(m,T4((0,-.13+.018*math.sin(2*w)-p[1],0)))
+    tete(m,.08);dosarme(m);p=at(m,'Pelvis');tout(m,T4((0,-.06+.018*math.sin(2*w)-p[1],0)))
     for s,q in(('L',-1),('R',1)):
         a=at(m,f'{s} UpperArm');g=math.sin(w*1+(.4 if s=='L' else 0));reach(m,s,a+np.array([q*(.22+.13*g),-.20+.03*math.cos(2*w),-.34+.05*math.cos(w)]),(q*(.25+.3*g),-.05,-1),(-q*.5*math.cos(w),-1,.1),(q*.9,-.7,.35))
     L.append(m)
 add('nage_place',L)
 # ---------- On the quad. The origin is the middle of the machine, on the ground; the measures are those of plus_quad.py ----------
-AXE=np.array([0,.838,.546]);PIV=np.array([0,.9134,-.4217]);POIG=np.array([.408,1.092,-.296]);BRAQUE=.55
+AXE=np.array([0,.838,.546]);PIV=np.array([0,.9134,-.4217]);POIG=np.array([.366,1.088,-.300]);BRAQUE=.55
 def enselle(z,h,lean,pied,k=0.):
     m=droit0();about(m,'Spine','X',-lean*.4);about(m,'Spine1','X',-lean*.35);about(m,'Spine2','X',-lean*.25);tete(m,lean*.9);p=at(m,'Pelvis');tout(m,T4((0,h-p[1],z-p[2])))
     for s,q in(('L',-1),('R',1)):
@@ -124,9 +124,9 @@ def enselle(z,h,lean,pied,k=0.):
     return m
 L=[];NQ=25
 for i in range(NQ):
-    a=(i/(NQ-1)*2-1)*BRAQUE;m=enselle(.10,.925,.30,(.345,.345,-.06));about(m,'Spine','Z',-a*.10);about(m,'Spine1','Y',a*.22);about(m,'Neck','Y',-a*.10);dosarme(m);K=T4(PIV)@rot(AXE,a)@T4(-PIV)
+    a=(i/(NQ-1)*2-1)*BRAQUE;m=enselle(.10,.925,.30,(.345,.345,-.06));about(m,'Spine','Z',a*.24);about(m,'Spine2','Z',a*.14);about(m,'Neck','Z',-a*.22);about(m,'Spine1','Y',a*.22);about(m,'Neck','Y',-a*.10);dosarme(m);K=T4(PIV)@rot(AXE,a)@T4(-PIV)
     for s,q in(('L',-1),('R',1)):
-        g=(K@np.array([POIG[0]*q,POIG[1],POIG[2],1]))[:3];ax=(K[:3,:3]@np.array([-q*1.,.06,.10]));reach(m,s,g+np.array([0,.035,.075]),(-q*.16,-.34,-1),(-q*.10,-1,.30),(q*1.,.25,.45))
+        g=(K@np.array([POIG[0]*q,POIG[1],POIG[2],1]))[:3];ax=(K[:3,:3]@np.array([-q*1.,.06,.10]));reach(m,s,g+np.array([0,.042,.080]),(-q*.16,-.34,-1),(-q*.10,-1,.30),(q*1.,.25,.45))
     L.append(m)
 add('quad',L,0,1)
 L=[]

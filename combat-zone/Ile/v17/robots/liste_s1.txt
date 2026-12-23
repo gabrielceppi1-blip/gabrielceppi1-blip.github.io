@@ -1,0 +1,12 @@
+{"m":"solo","seed":6,"sec":260,"ms":50000}
+{"m":"duo","seed":7,"sec":260,"ms":50000}
+{"m":"survie","carte":"ligne","seed":4,"sec":260,"ms":50000,"tours":[5,15,21,30]}
+{"m":"survie","carte":"valbrune","seed":5,"sec":260,"ms":50000,"tours":[10,21,50]}
+{"m":"mme","carte":"bourg","seed":8,"sec":260,"ms":45000}
+{"m":"rd","carte":"gare","seed":9,"sec":260,"ms":45000,"dur":1}
+{"m":"h24","seed":10,"sec":220,"ms":40000}
+{"m":"melee","seed":11,"sec":220,"ms":40000}
+{"m":"quatuor","seed":12,"sec":260,"ms":50000}
+{"m":"survie","carte":"ligne","seed":13,"sec":260,"ms":50000,"tours":[100]}
+{"m":"survie","carte":"valbrune","seed":14,"sec":260,"ms":50000,"tours":[100]}
+{"m":"trio","seed":15,"sec":260,"ms":50000}

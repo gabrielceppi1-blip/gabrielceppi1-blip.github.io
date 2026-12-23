@@ -18,7 +18,7 @@ ed(R+'regles.js',[
  ("return{GF,nuke()","return{GF,FV,nuke()"),
 ])
 ed(R+'jeu.js',[
- ("BR=rules({piste,","BR=rules({gl,bake:()=>bake(),vitrine:V,nuit:()=>NIGHT,piste,"),
+ ("BR=rules({piste,","BR=rules({gl,bake:()=>bake(),vitrine:V,nuit:()=>NIGHT,feu:()=>FEU,piste,"),
  ("dealt:(a,d,h)=>{SANG.coup(a,d);","dealt:(a,d,h)=>{if(!a.ally)BR.G.degats=(BR.G.degats||0)+d;SANG.coup(a,d);"),
  ("CINE.step(dt)}","dt*=BR.FV.S.lent;CINE.step(dt)}"),
  ("if(BR.GF.S.on){if(g.buttons[9]","if(BR.GF.S.on||BR.FV.S.on){if(g.buttons[9]"),

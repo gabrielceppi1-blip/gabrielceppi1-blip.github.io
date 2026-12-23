@@ -5,7 +5,7 @@ import {TENUES} from './vitrine.js';
 const PI=Math.PI,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>(t=clamp(t),t*t*(3-2*t)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),mix=(a,b,k)=>a+(b-a)*k,Q=()=>new T.Quaternion;
 const AX=v3(1,0,0),AY=v3(0,1,0),AZ=v3(0,0,1),R0=.28;
 /** Where the eye stands behind the player, in metres: side, up, back. */
-const RECUL={debout:[.52,.16,2.45],court:[.46,.14,2.85],bas:[.48,.14,2.15],vise:[.44,.05,1.22],mort:[.10,.75,3.3],chute:[.25,1.1,4.6],voile:[.9,.9,6.6],tyro:[.55,-.1,3.7]};
+const RECUL={debout:[.52,.16,2.45],court:[.46,.14,2.85],bas:[.48,.14,2.15],vise:[.49,.08,1.30],mort:[0,.05,3.1],chute:[.25,1.1,4.6],voile:[.9,.9,6.6],tyro:[.55,-.1,3.7],eau:[.40,.45,3.1]};
 /** The natural pace of each movement, in metres a second. */
 const ALLURES=[['marche',1.4],['trot',2.41],['court',3.07],['vite',5.84]];
 /** The skeleton of the matches at rest: head of each bone; its parent; where the fingers point and the side of the thumb. */
@@ -22,7 +22,7 @@ function mouv(k){const n=NOMS[k]??k,[s,N,v,loop]=PP.clips[n]??PP.clips.vise,raw=
  for(let i=0;i<N;i++){const f=(i+k0)%N;for(let b=0;b<NB;b++){o.setFromRotationMatrix(lit(f,b)).normalize();const a=(i*NB+b)*4;q[a]=o.w*32767;q[a+1]=o.x*32767;q[a+2]=o.y*32767;q[a+3]=o.z*32767;const j=at.indexOf(b);if(j>=0){w.copy(H[b]).applyMatrix4(m).sub(H[b]);p[i*9+j*3]=w.x;p[i*9+j*3+1]=w.y;p[i*9+j*3+2]=w.z}}}return CL[k]={n:N,v:Math.abs(v),loop,q,p}}
 const mv=k=>CL[k]??mouv(k);
 const off=H.map((p,i)=>PAR[i]<0?p.clone():p.clone().sub(H[PAR[i]])),R=H.map(Q),X=H.map(p=>p.clone()),Rs=H.map(Q),Xs=v3();
-const HAUT=[1,2,3,4,5,6,7,8,9,14,15,16,17],BAS=[0,10,11,12,13,18,19,20,21];
+const BRAS=[6,7,8,9,14,15,16,17],Rb=H.map(Q),HAUT=[1,2,3,4,5,6,7,8,9,14,15,16,17],BAS=[0,10,11,12,13,18,19,20,21];
 /** The four limbs: which bones, how long, how they lie at rest. */
 const K={};for(const[s,k]of[['L',1],['R',-1]]){const i=n=>OS.indexOf(s+' '+n),u=(a,b)=>H[i(b)].clone().sub(H[i(a)]),up=u('UpperArm','Forearm'),lo=u('Forearm','Hand'),th=u('Thigh','Calf'),ca=u('Calf','Foot'),f=v3(MAIN[0][0]*k,MAIN[0][1],MAIN[0][2]),t=v3(MAIN[1][0]*k,MAIN[1][1],MAIN[1][2]),long=f.length();f.normalize();t.addScaledVector(f,-t.dot(f)).normalize();const p=f.clone().cross(t).multiplyScalar(k);
  // From this hand at rest to the one of the grips: fingers -z, thumb +y, palm +x (left) or -x (right).
@@ -41,6 +41,7 @@ const ton={value:v3(1,1,1)},rougi={value:0},tissus={};
 function tissu(k){return tissus[k]??=(()=>{const o=PP.corps(k).lod[0].o.material,m=new T.MeshStandardMaterial({map:o.map,normalMap:o.normalMap,roughness:o.roughness,metalness:0,side:o.side});m.normalScale.copy(o.normalScale);
  m.onBeforeCompile=s=>{const q={uniforms:{},vertexShader:'',fragmentShader:s.fragmentShader};o.onBeforeCompile(q);s.fragmentShader=q.fragmentShader;Object.assign(s.uniforms,{ton,rougi});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float pli,peau;uniform vec3 ton;uniform float rougi;varying vec3 vI;varying float vO,vM,vF;').replace('#include <uv_vertex>','#include <uv_vertex>\nvI=ton;vO=pli;vM=peau;vF=rougi;')};
  m.customProgramCacheKey=()=>'vue3';return m})()}
+const poignee=new T.Group;{const m=new T.MeshStandardMaterial({color:0x23251f,roughness:.7,metalness:.2}),b=(x,y,z,w,h,d)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.userData.vif=true;o.castShadow=!phone;poignee.add(o)};b(0,0,0,.30,.028,.028);b(0,.19,0,.075,.05,.03);const s=(k)=>{const o=new T.Mesh(new T.BoxGeometry(.016,.21,.010),m);o.position.set(k*.055,.095,0);o.rotation.z=k*.53;poignee.add(o)};s(-1);s(1);poignee.position.set(0,2.02,-.06);poignee.visible=false;M.add(poignee)}
 let peau=null,ombre=null,quiQui='';const rien=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});
 const relie=(g,m)=>{const o=new T.SkinnedMesh(g,m);o.frustumCulled=false;o.bind(squelette,new T.Matrix4);o.userData.vif=true;M.add(o);return o};
 /** The outfit chosen in the menu. */
@@ -70,14 +71,14 @@ function ajoute(n,t,w,L){if(w<=.002)return;const C=mv(n),N=C.n,q=C.q,f=C.loop?(t
 const pris=(b,o)=>o.set(aq[b*4+1],aq[b*4+2],aq[b*4+3],aq[b*4]).normalize();
 /** Two sets of legs, standing and moving, that melt into each other. */
 const J1={q:BAS.map(Q),y:0,x:0,z:0,f:[v3(),v3()]},J2={q:BAS.map(Q),y:0,x:0,z:0,f:[v3(),v3()]};
-const st={phase:0,dos:false,psi:0,mv:0,bas:0,air:0,airT:0,choc:0,vy:0,t:0,calme:0,repos:0,pen:0,roul:0,ax:0,az:0,sol:[0,0],pasT:1,pasD:[0,0],pas1:0,pl:[0,0],pitch:0,arme:0,etat:'',fondu:1,mort:0,mortYaw:0,mortN:1,frappe:0,reac:0};
-const S={k:0,d:0,on:false,vu:false,cote:opt.epaule===-1?-1:1,l:2.4,o:[.52,.16,2.45],croix:1};let ici=false;
+const st={fb:1,quel:null,ux:0,uz:1,mid:0,phase:0,dos:false,psi:0,mv:0,bas:0,air:0,airT:0,choc:0,vy:0,t:0,calme:0,repos:0,pen:0,roul:0,ax:0,az:0,sol:[0,0],pasT:1,pasD:[0,0],pas1:0,pl:[0,0],pitch:0,arme:0,etat:'',fondu:1,mort:0,mortYaw:0,mortN:1};
+const S={k:0,d:0,on:false,vu:false,cote:opt.epaule===-1?-1:1,l:2.4,f:1,o:[.52,.16,2.45],croix:1};let ici=false;
 /** Legs: standing (the feet stay on their marks and step when the chest has turned too far), walking and running in every direction, crouched, in the air. */
 function jambes(dt,s,mx,mz,v){const go=v>.35&&s.ground!==null,k=1-Math.exp(-dt*11);st.mv+=((go?1:0)-st.mv)*k;if(st.mv<.004)st.mv=0;if(st.mv>.996)st.mv=1;const low=st.bas;
- if(go){const th=Math.atan2(mx,-mz),A=Math.abs(th);if(!st.dos&&A>1.95)st.dos=true;else if(st.dos&&A<1.72)st.dos=false;const t2=st.dos?ang(th-PI):th;st.th=t2;const w=clamp(t2*.60,-.95,.95);if(st.mv<.1)st.psi=w;else st.psi+=ang(w-st.psi)*(1-Math.exp(-dt*11));
+ if(go){const th=Math.atan2(mx,-mz),A=Math.abs(th);if(!st.dos&&A>1.95)st.dos=true;else if(st.dos&&A<1.72)st.dos=false;const t2=st.dos?ang(th-PI):th;st.th=t2;const w=clamp(t2*.60,-.95,.95),ku=st.mv<.1?1:1-Math.exp(-dt*13);st.ux+=(Math.sin(t2)-st.ux)*ku;st.uz+=(Math.cos(t2)-st.uz)*ku;if(st.mv<.1)st.psi=w;else st.psi+=ang(w-st.psi)*(1-Math.exp(-dt*11));
   const va=low>.5?Math.min(v,2.6):v;let i=0;while(i<ALLURES.length-2&&va>ALLURES[i+1][1])i++;const[n1,v1]=ALLURES[i],[n2,v2]=ALLURES[i+1],w2=clamp((va-v1)/(v2-v1)),d=v1*mv(n1).n/30*(1-w2)+v2*mv(n2).n/30*w2;st.phase+=dt*v/d*(st.dos?-1:1);st.phase-=Math.floor(st.phase);st.mel=[n1,n2,w2]}
  if(st.mv>0){const[n1,n2,w2]=st.mel??['marche','trot',0];vide();ajoute(n1,st.phase,1-w2,BAS);ajoute(n2,st.phase,w2,BAS);const th=st.th??0,re=ang(th-st.psi),J=J2;tour(AY,-st.psi,q1);tour(AY,-st.psi-re*.5,q2);BAS.forEach((b,i)=>pris(b,J.q[i]).premultiply(i===3||i===4||i===7||i===8?q2:q1));J.x=ap[0];J.y=ap[1]-low*.27;J.z=ap[2];
-  LK.forEach((L,i)=>{const r=H[L.F],f=J.f[i].set(r.x*(1+.45*low)+ap[3+i*3],0,r.z).applyAxisAngle(AY,-st.psi),dz=ap[5+i*3];f.x+=Math.sin(th)*-dz;f.z+=Math.cos(th)*dz;f.y=r.y+ap[4+i*3]*(1-.25*low)})}
+  LK.forEach((L,i)=>{const r=H[L.F],f=J.f[i].set(r.x*(1+.45*low)+ap[3+i*3],0,r.z).applyAxisAngle(AY,-st.psi),dz=ap[5+i*3];f.x-=st.ux*dz;f.z+=st.uz*dz;f.y=r.y+ap[4+i*3]*(1-.25*low)})}
  if(st.mv<1){const I=st.t/2.7;vide();ajoute('vise',I,1-low,BAS);ajoute('accroupi',I*.7,low,BAS);const J=J1;
   // The marks of the feet, in the world.
   if(st.mv>.6){st.pl[0]=st.pl[1]=s.yaw;st.pasT=1}const o=[ang(st.pl[0]-s.yaw),ang(st.pl[1]-s.yaw)],m=Math.max(Math.abs(o[0]),Math.abs(o[1]));st.calme=m>.35?st.calme+dt:0;
@@ -89,7 +90,7 @@ function jambes(dt,s,mx,mz,v){const go=v>.35&&s.ground!==null,k=1-Math.exp(-dt*1
  if(st.air>0){const u=clamp((s.vy+3)/8),a=st.air,y=X[0].y-H[0].y;F[0].lerp(a1.set(-.12,mix(.17,.42,u)+y*.5,mix(-.10,-.26,u)),a);F[1].lerp(a1.set(.13,mix(.12,.22,u)+y*.5,mix(.14,.22,u)),a);for(const L of LK)R[L.F].premultiply(tour(AX,-.35*a))}
  if(st.choc>0)X[0].y-=.20*Math.sin(Math.min(1,st.choc)*PI)*st.force;
  // Each foot on its own ground: stairs, slopes, kerbs.
- let bas_=0;for(const i of[0,1]){let g=0;if(!st.air&&s.ground&&v<4.4){const x=F[i].x,z=F[i].z,cs=Math.cos(s.yaw),n=Math.sin(s.yaw),wx=s.x+x*cs+z*n,wz=s.z-x*n+z*cs;g=clamp(W.under(wx,s.y+.42,wz,.9)-s.y,-.32,.36)}st.sol[i]+=(g-st.sol[i])*(1-Math.exp(-dt*16));F[i].y+=st.sol[i];bas_=Math.min(bas_,st.sol[i])}X[0].y+=bas_;return F}
+ let bas_=0;for(const i of[0,1]){let g=0;if(!st.air&&s.ground&&v<4.4){const x=F[i].x,z=F[i].z,cs=Math.cos(s.yaw),n=Math.sin(s.yaw),wx=s.x+x*cs+z*n,wz=s.z-x*n+z*cs;g=W.under(wx,s.y+.42,wz,.9)-s.y+s.eyeFix;if(g<-.34||g>.42)g=0}st.sol[i]+=(g-st.sol[i])*(1-Math.exp(-dt*16));F[i].y+=st.sol[i];bas_=Math.min(bas_,st.sol[i])}X[0].y+=bas_;return F}
 const pd=v3();
 /** The pelvis comes down when a leg is too short. */
 function assied(F){let bas=0;LK.forEach((L,i)=>{const a=a1.copy(off[L.T]).applyQuaternion(R[0]).add(X[0]),dx=a.x-F[i].x,dz=a.z-F[i].z,r=(L.t1+L.t2)*.996,m=Math.sqrt(Math.max(0,r*r-dx*dx-dz*dz));bas=Math.max(bas,a.y-F[i].y-m)});X[0].y-=bas}
@@ -98,21 +99,24 @@ const PART={1:[.10,.45,.62],2:[.26,.75,.30],3:[.46,1,0],4:[.66,.62,0],5:[.92,.20
 function buste(pit,pen,yb,bal,roul){for(const b of HAUT){const p=PART[b]??PART[3];pris(b,R[b]);R[b].premultiply(tour(AX,pit*p[0]-pen*p[1]));if(b<4)R[b].premultiply(tour(AY,yb*p[2]+bal*(b===1?.3:b===2?.7:1)));else if(b>5)R[b].premultiply(tour(AY,bal));if(roul)R[b].premultiply(tour(AZ,roul*(b>3&&b<6?.35:1)))}}
 // ---------- Hands ----------
 const mainG=(g,L,w,q)=>{/* the wrist of the glove, in the axes of the body */q.copy(g.o.quaternion).premultiply(hQ);w.copy(g.o.position).applyMatrix4(hM);w.addScaledVector(a1.set(0,0,1).applyQuaternion(q),Math.max(0,L.long-.098));q.multiply(L.c)},hM=new T.Matrix4,hQ=Q(),wR=v3(),wL=v3(),gR=Q(),gL=Q(),pole=v3(),oeil_=v3();
+/** How far behind its grip a weapon goes: its stock must stop at the shoulder, not come out of the back. */
+const talon=a=>a.talon_??=(()=>{const b=new T.Box3,q=new T.Box3;for(const o of[a.core,a.st])o?.traverse(m=>{if(m.isMesh){m.geometry.boundingBox??m.geometry.computeBoundingBox();b.union(q.copy(m.geometry.boundingBox).applyMatrix4(m.matrix))}});return b.isEmpty()?0:b.max.z})();
 /** The weapon lies on the shoulder: the first person holds it from the eye, the body from the chest. It hangs low when nothing happens. */
 function porte(s,dt){const calme=s.aim<.05&&!s.fire&&s.reload<=0&&s.swap<=0&&!s.geste&&s.armed&&!s.spin;st.repos=calme?st.repos+dt:0;const v=st.repos>2.2&&s.run<.2?1:0;st.arme+=(v-st.arme)*(1-Math.exp(-dt*(v?3.2:13)));const b=st.arme;
- oeil_.set(0,.092,-.085).applyQuaternion(R[5]).add(X[5]);const fr=1-s.aim,o=a1.set(oeil_.x*.4+.067+.022*fr,oeil_.y-.015-(s.arm.small?.05:.085)*fr-.03*st.bas*fr,oeil_.z+.045-.02*fr);{const g=s.geste&&s.occupe;st.pres=(st.pres??0)+((g==='plaque'?1:g==='soin'?.55:g?.3:0)-(st.pres??0))*(1-Math.exp(-dt*12));o.z+=.23*st.pres;o.y-=.03*st.pres;o.x-=.05*st.pres}epaule.userData.p.copy(o);
- m2.makeRotationX(st.pitch*(1-.45*b)).setPosition(o);hands.updateMatrix();m3.copy(hands.matrix);
+ oeil_.set(0,.092,-.085).applyQuaternion(R[5]).add(X[5]);const fr=1-s.aim,o=a1.set(oeil_.x*.4+.086+.010*fr,oeil_.y-.015-(s.arm.small?.05:.085)*fr-.03*st.bas*fr,oeil_.z+.045-.02*fr);{const g=s.geste&&s.occupe;st.pres=(st.pres??0)+((g==='plaque'?1:g==='soin'?.55:g?.3:0)-(st.pres??0))*(1-Math.exp(-dt*12));o.z+=.23*st.pres;o.y-=.03*st.pres;o.x-=.05*st.pres}
+ m2.makeRotationX(st.pitch*(1-.45*b)).setPosition(o);hands.updateMatrix();m3.copy(hands.matrix);if(s.armed&&!s.spin&&s.arm.obus!=='r'){const g=st.pitch*(1-.45*b),z=hands.position.z+talon(s.arm)-((X[15].z-.045-o.z)*Math.cos(g)-(X[15].y-.02-o.y)*Math.sin(g));if(z>0)m3.elements[14]-=z}
  if(b>.002){const g=s.arm.grip??[0,0],P=a2.set(0,g[1],-g[0]).applyMatrix4(hands.matrix);m1.compose(a3.set(-.045*b,-.115*b,.035*b),q1.setFromEuler(E.set(-.62*b,.62*b,-.10*b,'YXZ')),un);m3.premultiply(m1.multiply(new T.Matrix4().makeTranslation(-P.x,-P.y,-P.z)).premultiply(new T.Matrix4().makeTranslation(P.x,P.y,P.z)))}
  hM.multiplyMatrices(m2,m3);hQ.setFromRotationMatrix(hM);/* what the group itself must be, so that its child lands there */epaule.matrix.multiplyMatrices(M.matrixWorld,m2.multiplyMatrices(hM,m1.copy(hands.matrix).invert()));epaule.matrixWorldNeedsUpdate=true}
-epaule.userData.p=v3();
-function mains(s,k=1){const G=GUNS.G;if(!G)return;mainG(G[1],K.R,wR,gR);mainG(G[-1],K.L,wL,gL);const ch=R[3];bras(K.R,wR,gR,pole.set(.62,-.78,.30).applyQuaternion(ch),k);bras(K.L,wL,gL,pole.set(-.66,-.74,.06).applyQuaternion(ch),k)}
+/** A wrist goes fast, but it goes: never from one place to another between two pictures. */
+const suit=(o,w,dt)=>{if(!o.la){o.la=1;o.p.copy(w);return w}const d=a1.copy(w).sub(o.p),l=d.length(),m=.13*Math.max(.3,dt*60);if(l>m)o.p.addScaledVector(d,m/l);else o.p.copy(w);return w.copy(o.p)},mR={p:v3()},mL={p:v3()};
+function mains(s,dt,k=1){const G=GUNS.G;if(!G)return;mainG(G[1],K.R,wR,gR);mainG(G[-1],K.L,wL,gL);suit(mR,wR,dt);suit(mL,wL,dt);if(s.arm!==st.quel){if(st.quel)st.fb=0;st.quel=s.arm;for(const b of BRAS)Rs[b].copy(Rb[b])}const ch=R[3];bras(K.R,wR,gR,pole.set(.62,-.78,.30).applyQuaternion(ch),k);bras(K.L,wL,gL,pole.set(-.66,-.74,.06).applyQuaternion(ch),k)}
 /** A wrist put by hand: fingers towards f, palm towards n. */
 const paume=(L,f,n,o)=>{const F=a1.set(...f).normalize(),N=a2.set(...n).addScaledVector(F,-(n[0]*F.x+n[1]*F.y+n[2]*F.z)).normalize(),t=a3.crossVectors(N,F).multiplyScalar(L.k);m1.makeBasis(a4.copy(F).negate(),t,N);m2.makeBasis(a4.set(0,0,1),a5.set(0,1,0),a6.set(L.k,0,0)).transpose();return o.setFromRotationMatrix(m1.multiply(m2)).multiply(L.c)};
 // ---------- The other weapon, on the back or at the hip ----------
 let porteA=null;const facer=(d,u)=>{const z=d.clone().negate().normalize(),x=u.clone().cross(z).normalize();return Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,z.clone().cross(x),z))},DOS=facer(v3(-.66,-.74,.17),v3(.74,-.66,0)),HANCHE=facer(v3(.03,-.99,-.10),v3(0,.10,-.99));
 function rends(){if(!porteA)return;const o=porteA.o;hands.add(o);o.position.set(0,0,0);o.quaternion.identity();o.visible=false;porteA=null}
-function second(arm){const G=c.BR.G,s=G.on&&!G.dead?G.slots[1-G.cur]:null,a=s?ARMS[s.a]:null;if(porteA&&(porteA!==a||porteA===arm))rends();if(!a||a===arm||!ici)return;if(!porteA){if(s.set&&JSON.stringify({optique:a.opt,...s.set})!==JSON.stringify(a.set))GUNS.fitOut(a,s.set);porteA=a;dos.add(a.o)}const o=a.o;o.visible=true;o.position.set(0,0,0);o.quaternion.identity();o.rotation.set(0,0,0);if(a.mo){a.mo.visible=true}
- const g=a.grip,b=a.small?K.R.T:3,q=a.small?HANCHE:DOS,p=a.small?a1.set(.122,-.17,-.01):a1.set(.015,-.055,.203);/* the middle of the weapon there */const mid=a.small?a2.set(0,0,-.03):a2.set(0,0,-(a.muzzle[0]-.22)*.42);m1.compose(p,q,un).multiply(m3.makeTranslation(-mid.x,-mid.y,-mid.z));dos.matrix.compose(X[b],R[b],un).multiply(m1);dos.matrixWorldNeedsUpdate=true}
+function second(arm){const G=c.BR.G,s=G.on&&!G.dead?G.slots[1-G.cur]:null,a=s?ARMS[s.a]:null;if(porteA&&(porteA!==a||porteA===arm))rends();if(!a||a===arm||!ici)return;if(!porteA){if(s.set&&JSON.stringify({optique:a.opt,...s.set})!==JSON.stringify(a.set))GUNS.fitOut(a,s.set);porteA=a;dos.add(a.o)}const o=a.o;o.visible=true;o.position.set(0,0,0);o.quaternion.identity();o.rotation.set(0,0,0);if(a.mo)a.mo.visible=true;if(a.twin)a.twin.visible=false;
+ const lg=(talon(a)+a.tip[0])/2,b=a.small?K.R.T:3,q=a.small?HANCHE:DOS,p=a.small?a1.set(.122,-.17,-.01):a1.set(.015,-.055-Math.max(0,lg-.46)*1.1,.203);/* the middle of the weapon there, a long one hangs lower */const mid=a2.set(0,0,a.small?-.03:(talon(a)-a.tip[0])/2);m1.compose(p,q,un).multiply(m3.makeTranslation(-mid.x,-mid.y,-mid.z));dos.matrix.compose(X[b],R[b],un).multiply(m1);dos.matrixWorldNeedsUpdate=true}
 // ---------- Whole poses ----------
 /** Turns everything that is above the feet around the hips. */
 const base=(n,t,L=null)=>{vide();ajoute(n,t,1,L??HAUT);for(const b of HAUT)pris(b,R[b])};
@@ -128,32 +132,34 @@ const POSES={
   LK.forEach((L,i)=>{const k=-L.k;jambe(L,at(k*mix(.13,.27+w(8,.010,i),o),-mix(.76,.56,o),mix(.10,.44+w(9,.02,i*2),o)));R[L.F].copy(R[L.C]).premultiply(tour(AX,-.5));chaine(L.O)})},
  /** Under the canopy: a hand on each handle, the legs hang and swing. */
  voile(s,dt){const t=st.t,w=(a,b,c=0)=>Math.sin(t*a+c)*b,ouvre=clamp((s.veilT-.15)/.9);base('vise',.1);for(const b of BAS)R[b].identity();for(const b of HAUT)R[b].slerp(q1.identity(),.8);const inc=mix(-1.1,.10+.10*s.f,ease(ouvre))+w(1.3,.04)+Math.exp(-3*Math.max(0,s.veilT-.7))*Math.sin(s.veilT*7)*.12,B=tour(AX,inc,Q()).premultiply(tour(AZ,-s.s*.16+w(.9,.03),q3));penche(B);X[0].set(0,H[0].y+.06,0);tout();
-  st.tL=mix(st.tL??0,Math.max(0,-s.s)+Math.max(0,-s.f)*.8,1-Math.exp(-dt*7));st.tR=mix(st.tR??0,Math.max(0,s.s)+Math.max(0,-s.f)*.8,1-Math.exp(-dt*7));for(const L of LK){const k=-L.k,tire=k<0?st.tL:st.tR,p=v3(k*(.27+.03*tire),mix(1.2,1.90-.30*tire+w(5,.006,k),ease(ouvre)),-.07).applyMatrix4(m3.makeTranslation(0,0,0));bras(L,p,paume(L,[k*-.05,.98,.05],[-k*.2,.1,-1],Q()),v3(k*.8,-.4,.15))}
+  st.tL=mix(st.tL??0,Math.max(0,-s.s)+Math.max(0,-s.f)*.8,1-Math.exp(-dt*7));st.tR=mix(st.tR??0,Math.max(0,s.s)+Math.max(0,-s.f)*.8,1-Math.exp(-dt*7));for(const L of LK){const k=-L.k,tire=k<0?st.tL:st.tR,p=v3(k*(.27+.03*tire),mix(1.2,1.95-.30*tire+w(5,.006,k),ease(ouvre)),-.05);bras(L,p,paume(L,[k*-.05,.98,.05],[-k*.2,.1,-1],Q()),v3(k*.8,-.4,.15))}
   LK.forEach((L,i)=>{const k=-L.k;const p=v3(k*.13+w(1.1,.02,i),.23+(i?.05:0)+w(1.6,.03,i*1.6),-.06-(i?.14:-.02)+w(1.35,.06,i*1.9)+.16*s.f).sub(X[0]).applyQuaternion(tour(AX,inc*.8)).add(X[0]);jambe(L,p);R[L.F].copy(R[L.C]).premultiply(tour(AX,-.45));chaine(L.O)})},
  /** Hung on the line, or hand over hand along the rope. */
  tyro(s,dt){const t=st.t,w=(a,b,c=0)=>Math.sin(t*a+c)*b,L_=s.corde||s.echelle;base('vise',.1);for(const b of BAS)R[b].identity();for(const b of HAUT)R[b].slerp(q1.identity(),.8);const inc=L_?-.06:-.20+w(2.1,.05),B=tour(AX,inc,Q()).premultiply(tour(AZ,w(1.7,.05),q3));penche(B);X[0].set(0,H[0].y+(L_?0:.05),L_?.16:.05);tout();
   if(L_){const m=s.echelle?s.monteE:(s.monte??0)*2.2;for(const L of LK){const k=-L.k,u=((m+(k>0?.5:0))%1+1)%1,p=v3(k*.035,1.42+.52*(u<.5?1-u*2:u*2-1),-.22-.05*Math.sin(u*PI*2));bras(L,p,paume(L,[-k*.55,.35,-.75],[-k,0,-.2],Q()),v3(k*.8,-.7,.1))}LK.forEach((L,i)=>{const k=-L.k,u=((m+(i?.5:0))%1+1)%1;jambe(L,v3(k*.06,.30+.24*Math.abs(u*2-1),-.10));R[L.F].copy(R[L.C]).premultiply(tour(AX,-.6));chaine(L.O)})}
-  else{for(const L of LK){const k=-L.k;bras(L,v3(k*.085,2.13,-.10),paume(L,[-k*.15,.75,-.60],[0,-.55,-.8],Q()),v3(k*.8,-.3,-.35))}LK.forEach((L,i)=>{const k=-L.k;jambe(L,v3(k*.10,.26+(i?.11:0)+w(2.3,.02,i),.24+(i?.10:0)+w(1.9,.05,i)));R[L.F].copy(R[L.C]).premultiply(tour(AX,-.6));chaine(L.O)})}},
+  else{for(const L of LK){const k=-L.k;bras(L,v3(k*.085,2.03,-.05),paume(L,[-k*.15,.75,-.60],[0,-.55,-.8],Q()),v3(k*.8,-.3,-.35))}LK.forEach((L,i)=>{const k=-L.k;jambe(L,v3(k*.10,.26+(i?.11:0)+w(2.3,.02,i),.24+(i?.10:0)+w(1.9,.05,i)));R[L.F].copy(R[L.C]).premultiply(tour(AX,-.6));chaine(L.O)})}},
  /** In deep water: upright and treading, or flat on the water arm after arm. */
  nage(s,dt,v){if(s.eau&&PP.clips.nage){/* the strokes of the others (nage.js) */const n=nageur(s,v),C=mv(n);st.brasse=(st.brasse??0)+dt*30/C.n*(s.eau>1&&v<.4?.55:n==='nage'?clamp(v/2.2,.6,1.6):1);entier(n,st.brasse);tout();return}
-  const t=st.t,go=clamp((v-.5)/1.6);st.nageK=mix(st.nageK??0,go,1-Math.exp(-dt*4));const k_=st.nageK;st.brasse=(st.brasse??0)+dt*(.55+.35*go);const u=st.brasse,w=(a,b,c=0)=>Math.sin(t*a+c)*b;base('vise',.1);for(const b of BAS)R[b].identity();for(const b of HAUT)R[b].slerp(q1.identity(),.8);const th=st.th2=mix(st.th2??0,v>.5?Math.atan2(s.mx,-s.mz):0,1-Math.exp(-dt*6));
+  const t=st.t,go=clamp((v-.5)/1.6);st.nageK=mix(st.nageK??0,go,1-Math.exp(-dt*4));const k_=st.nageK;st.bat=(st.bat??0)+dt*(4+5*k_);st.brasse=(st.brasse??0)+dt*(.55+.35*go);const u=st.brasse,w=(a,b,c=0)=>Math.sin(t*a+c)*b;base('vise',.1);for(const b of BAS)R[b].identity();for(const b of HAUT)R[b].slerp(q1.identity(),.8);const th=st.th2=mix(st.th2??0,v>.5?Math.atan2(s.mx,-s.mz):0,1-Math.exp(-dt*6));
   const B=tour(AX,mix(-.22,-1.30,k_)+(s.plonge??0),Q()).premultiply(tour(AY,-th*.8,q3)).multiply(tour(AY,k_*.38*Math.sin(u*PI*2),q2));R[4].premultiply(tour(AX,.40*k_));R[5].premultiply(tour(AX,.50*k_));penche(B);X[0].set(0,mix(.98,1.17,k_)+w(1.9,.03),mix(0,.35,k_));tout();const at=(x,y,z)=>v3(x,y,z).applyQuaternion(B).add(X[0]);
-  LK.forEach((L,i)=>{const k=-L.k,p=(u+i*.5)*PI*2,cy=Math.cos(p),sy=Math.sin(p),crawl=at(k*.20,.55+.50*cy,-.10+.44*sy*(sy>0?-1:-.75)),sur=at(k*(.42+.12*Math.sin(t*3.2+i)),.30+.06*Math.sin(t*3.2),-.34);bras(L,sur.lerp(crawl,k_),paume(L,[k*.1,.9*cy,-.5],[-k*.1,-.2,-1],Q()).premultiply(B),v3(k*.9,.1,.5).applyQuaternion(B));const f=t*(4+5*k_)+i*PI;jambe(L,at(k*.10,-.78+.03*Math.cos(f),mix(-.08+.20*Math.sin(f*.7),.02+.13*Math.sin(f),k_)));R[L.F].copy(R[L.C]).premultiply(tour(AX,-.7*k_-.3));chaine(L.O)})}};
+  LK.forEach((L,i)=>{const k=-L.k,p=(u+i*.5)*PI*2,cy=Math.cos(p),sy=Math.sin(p),crawl=at(k*.20,.55+.50*cy,-.10+.44*sy*(sy>0?-1:-.75)),sur=at(k*(.42+.12*Math.sin(t*3.2+i)),.30+.06*Math.sin(t*3.2),-.34);bras(L,sur.lerp(crawl,k_),paume(L,[k*.1,.9*cy,-.5],[-k*.1,-.2,-1],Q()).premultiply(B),v3(k*.9,.1,.5).applyQuaternion(B));const f=st.bat+i*PI;jambe(L,at(k*.10,-.78+.03*Math.cos(f),mix(-.08+.20*Math.sin(f*.7),.02+.13*Math.sin(f),k_)));R[L.F].copy(R[L.C]).premultiply(tour(AX,-.7*k_-.3));chaine(L.O)})}};
 // ---------- Each picture ----------
 /** What the body does in each state of the player. In the pick-up and in the helicopter he sits behind dark glass: nothing to draw. */
 const POSE_ETAT={sol:'sol',missile:'sol',mort:'mort',chute:'chute',voile:'voile',tyro:'tyro'};
 let chaud=1,gants=0;
 /** Nothing of the third person in the picture: the weapon goes back in front of the eye. */
-function cache(){if(ici){ici=false;M.visible=false;if(hands.parent!==lens)lens.add(hands);rends();lumiere(false);st.etat=''}S.vu=false}
+function cache(){if(ici){ici=false;M.visible=false;if(hands.parent!==lens)lens.add(hands);rends();lumiere(false);degage(false);st.etat='';mq.style.display=mire.style.display='none'}S.vu=false}
+/** Whoever stands between the eye and the player (the dead crowd around him) is not drawn: one must see. */
+function degage(y){const p=camera.position,d=a1.copy(P0).sub(p),L=d.length();d.divideScalar(L||1);for(const a of c.AI.actors){let g=false;if(y&&a.alive&&!a.hidden){const x=a.x-p.x,z=a.z-p.z,q=a.size??1;if(Math.abs(x)<4&&Math.abs(z)<4){const h=a.y+.95*q-p.y,t=clamp(x*d.x+h*d.y+z*d.z,0,Math.max(0,L-.7));g=Math.hypot(x-d.x*t,z-d.z*t)<.42*q+(a.gene?.08:0)&&Math.abs(h-d.y*t)<1.1*q}}a.gene=g}}
 /** In the hands of a body the weapon stands in the light of the place, and makes a shade. */
 function lumiere(y){for(const a of ARMS)a.o.traverse(m=>{if(m.isMesh){m.receiveShadow=y;m.castShadow=y&&!m.material.transparent;m.userData.vif=true}})}
 function corps(dt,now){const s=c.etat(),nom=POSE_ETAT[s.mode];
  if(chaud&&!S.on){/* once, behind the loading screen: its shadow too is built */chaud=0;habille();M.visible=true;M.position.set(s.x,s.y-80,s.z);M.updateMatrixWorld();S.essai=1;return}if(S.essai){S.essai=0;if(!ici)M.visible=false}
- const vu=S.on&&!s.film&&nom&&S.d>.55;if(!vu){cache();return}if(!ici){ici=true;chaud=0;epaule.add(hands);M.visible=true;lumiere(true);habille();st.pl=[s.yaw,s.yaw];st.fondu=1;st.etat='';st.repos=0}S.vu=true;if(!(++gants%40))habille();
+ const vu=S.on&&!s.film&&nom&&S.d>.43;if(!vu){cache();return}if(!ici){ici=true;chaud=0;epaule.add(hands);M.visible=true;lumiere(true);habille();st.pl=[s.yaw,s.yaw];st.fondu=1;st.etat='';st.repos=0}S.vu=true;if(!(++gants%40))habille();
  dt=Math.min(dt,.05);st.t+=dt;const cy=Math.cos(s.yaw),sy=Math.sin(s.yaw),mx=s.vx*cy-s.vz*sy,mz=s.vx*sy+s.vz*cy,v=Math.hypot(mx,mz);s.mx=mx;s.mz=mz;let etat=nom;if(etat==='sol'&&(s.wet||s.eau))etat=s.eau&&PP.clips.nage&&!s.echelle?'nage:'+nageur(s,v):s.echelle?'tyro':'nage';if(etat==='sol'&&s.climb)etat='grimpe';
- if(etat!==st.etat){if(st.etat){for(let i=0;i<NB;i++)Rs[i].copy(R[i]);Xs.copy(X[0]);st.fondu=0;st.fT=etat==='mort'?.10:etat==='voile'?.5:etat[0]==='n'?.4:.24}if(etat==='mort'){st.mort=0;st.mortYaw=s.yaw;st.mortN=1+(Math.random()*6|0)}if(st.etat==='mort')st.fondu=1;st.etat=etat;st.pl=[s.yaw,s.yaw]}
+ if(etat!==st.etat){if(st.etat){for(let i=0;i<NB;i++)Rs[i].copy(R[i]);Xs.copy(X[0]);st.fondu=0;st.fT=etat==='mort'?.10:etat==='voile'?.5:etat[0]==='n'||st.etat[0]==='n'||etat==='chute'?.4:.24}if(etat==='mort'){st.mort=0;st.mortYaw=s.yaw;st.mortN=[1,2,3,5,6][Math.random()*5|0]}if(st.etat==='mort')st.fondu=1;st.etat=etat;st.pl=[s.yaw,s.yaw]}
  // Where he is and which way he looks.
- M.position.set(s.x,s.y-(etat==='sol'?s.eyeFix:0),s.z);M.rotation.set(0,etat==='mort'?st.mortYaw:s.yaw,0);M.updateMatrixWorld();
+ poignee.visible=etat==='tyro'&&!s.corde&&!s.echelle;M.position.set(s.x,s.y-(etat==='sol'?s.eyeFix:0)+(poignee.visible?.02:0),s.z);M.rotation.set(0,etat==='mort'?st.mortYaw:s.yaw,0);M.updateMatrixWorld();
  st.pitch+=(clamp(s.pitch,-1.35,1.35)-st.pitch)*(1-Math.exp(-dt*28));const low=clamp((1.8-s.tall)/.65);st.bas=etat==='sol'?low:0;
  const enAir=!s.ground&&!s.climb&&!s.wet;st.airT=enAir?st.airT+dt:0;if(enAir)st.vy=s.vy;st.air+=((st.airT>.07?1:0)-st.air)*(1-Math.exp(-dt*(enAir?11:16)));if(st.air<.01)st.air=0;if(!enAir&&st.vy<-2.4){st.choc=1;st.force=clamp(-st.vy/9,.25,1.1);st.vy=0}else if(!enAir)st.vy=0;st.choc=Math.max(0,st.choc-dt/.30);
  let arme=false;
@@ -162,32 +168,33 @@ function corps(dt,now){const s=c.etat(),nom=POSE_ETAT[s.mode];
   const kx=1-Math.exp(-dt*7);st.ax+=(mx-st.ax)*kx;st.az+=(mz-st.az)*kx;const pousse=clamp((st.az-mz)*.035,-.16,.16),pen=.03+clamp(-mz,0,9)*.026-clamp(mz,0,5)*.012+pousse+low*(.30+.10*st.mv)+st.air*.12+(st.choc>0?.22*Math.sin(st.choc*PI)*st.force:0);st.pen+=(pen-st.pen)*(1-Math.exp(-dt*9));st.roul+=(clamp((mx-st.ax)*-.03-mx*.010,-.13,.13)-st.roul)*(1-Math.exp(-dt*8));
   if(etat==='grimpe'){const u=clamp(s.climb.t),h=s.climb.b.y-R0-s.y;F[0].lerp(a1.set(-.12,.05+.35*u,.16),.8);F[1].lerp(a1.set(.13,Math.max(.10,h*.5)+.10,-.24),Math.sin(PI*Math.min(1,u*1.2)));st.pen=mix(st.pen,.5,.3)}
   vide();const nu=!s.armed&&!s.geste;if(nu){const r=clamp((v-2)/1.4);ajoute('marche_libre',st.phase,st.mv*(1-r),HAUT);ajoute('court_libre',st.phase,st.mv*r,HAUT);ajoute('vise',st.t/2.7,1-st.mv,HAUT)}else ajoute('vise',st.t/2.7,1,HAUT);
-  const yb=st.mv>.5?-st.psi*st.mv:(st.mid??0)*(1-st.mv),bal=(nu?.03:.085)*st.mv*clamp(v/5)*Math.sin((st.phase+.0)*PI*2)*(1-.7*s.aim),v_=clamp(v/6)*st.mv*.02*Math.sin(st.phase*PI*4);buste(st.pitch+v_,st.pen,yb,bal,st.roul);
+  const yb=mix(st.mid??0,-st.psi,ease(st.mv)),bal=(nu?.03:.085)*st.mv*clamp(v/5)*Math.cos(st.phase*PI*2)*(1-.7*s.aim),v_=clamp(v/6)*st.mv*.02*Math.sin(st.phase*PI*4);buste(st.pitch+v_,st.pen,yb,bal,st.roul);
   /* the cheek on the stock */if(s.aim>.02&&s.armed){R[4].premultiply(tour(AZ,-.13*s.aim));R[5].premultiply(tour(AZ,-.20*s.aim))}
   if(s.recul>0){for(const b of[2,3,6,7,8,9,14,15,16,17,4,5])R[b].premultiply(tour(AX,.030*s.recul*(b===5?.4:1)))}
-  assied(F);tout();LK.forEach((L,i)=>jambe(L,F[i]));arme=hands.visible;if(arme){porte(s,dt);mains(s)}
-  else if(nu){/* arms that hang */const k=1-st.mv;if(k>.01)for(const L of LK){const q=-L.k;bras(L,v3(q*.255,.80-low*.30,-.04-low*.22).applyQuaternion(tour(AY,yb,q3)),paume(L,[q*.05,-1,-.22],[-q,0,-.25],Q()),v3(q*.6,-.1,.8),k)}st.arme=0}
+  assied(F);tout();LK.forEach((L,i)=>jambe(L,F[i]));arme=hands.visible;if(arme){porte(s,dt);mains(s,dt);if(st.fb<1){st.fb=Math.min(1,st.fb+dt/.20);const k=ease(st.fb);for(const b of BRAS){q1.copy(R[b]);R[b].copy(Rs[b]).slerp(q1,k)}tout()}}
+  else if(nu){mR.la=mL.la=0;/* arms that hang */const k=1-st.mv;if(k>.01)for(const L of LK){const q=-L.k;bras(L,v3(q*.255,.80-low*.30,-.04-low*.22).applyQuaternion(tour(AY,yb,q3)),paume(L,[q*.05,-1,-.22],[-q,0,-.25],Q()),v3(q*.6,-.1,.8),k)}st.arme=0}
   if(etat==='grimpe'&&s.climb.t<.75){const h=s.climb.b.y-R0-s.y;bras(K.L,v3(-.24,clamp(h+.06,.4,2.2),-.42),paume(K.L,[.1,.1,-1],[0,-1,-.1],Q()),v3(-.8,-.5,.3),.9*(1-ease((s.climb.t-.5)*4)))}}
- else{POSES[etat.split(':')[0]](s,dt,v);hands.visible=false;st.mv=0}
+ else{POSES[etat.split(':')[0]](s,dt,v);hands.visible=false;st.mv=0;mR.la=mL.la=0;st.quel=null}
  if(st.fondu<1){st.fondu=Math.min(1,st.fondu+dt/st.fT);const k=ease(st.fondu);for(let i=0;i<NB;i++){q1.copy(R[i]);R[i].copy(Rs[i]).slerp(q1,k)}X[0].lerpVectors(Xs,X[0],k);tout()}
- for(let i=0;i<NB;i++){os[i].position.copy(X[i]);os[i].quaternion.copy(R[i])}
+ for(let i=0;i<NB;i++){os[i].position.copy(X[i]);os[i].quaternion.copy(R[i]);Rb[i].copy(R[i])}
  second(s.arm);if(arme){epaule.updateMatrixWorld(true);const G=GUNS.G;G[1].o.visible=G[-1].o.visible=false}rougi.value=0;
- if(s.mode!=='mort'){/* the look of the reload is for the eye, not for the one behind */camera.rotation.set(S.rx,S.ry,S.rz)}repere(dt,s)}
+ if(s.mode!=='mort'){/* the look of the reload is for the eye, not for the one behind */camera.rotation.set(S.rx,S.ry,S.rz)}degage(true);repere(dt,s)}
 // ---------- The eye ----------
 const ray=new T.Ray(v3(),v3()),P0=v3(),cap={start:v3(),end:v3(),radius:.17};
 /** The way is free from the player to there? The length one can go. */
-function libre(o,d,l,m){ray.origin.copy(o);ray.direction.copy(d);const h=W.shot(ray,l+m,c.ride()?.e,true);return h?Math.max(.02,h.distance-m):l}
+function libre(o,d,l,m){ray.origin.copy(o);ray.direction.copy(d);/* what stops the feet, then what one sees: a wall may be in only one of the two */const loin=l>3.3,h=W.shot(ray,l+m,null,true),g=W.shot(ray,h?h.distance:l+m,null,loin?undefined:2),k=g&&!g.wet?g.distance:h?.distance;return k===undefined?l:Math.max(.02,k-m)}
 /** From the eye of the first person, already in place, to the one behind the shoulder. */
 function oeil(dt){const s=c.etat(),p=camera.position,lun=s.arm.scope&&s.armed&&(s.aimIn||s.aim>.35),ok=!!opt.vue3&&!s.film&&!s.pin&&POSE_ETAT[s.mode]&&s.mode!=='missile';S.on=!!opt.vue3&&!s.film&&!!POSE_ETAT[s.mode];
- const veut=ok&&!lun?1:0;S.k+=(veut-S.k)*(1-Math.exp(-dt*(lun?20:s.mode==='voile'||s.mode==='chute'?5:10)));if(veut&&S.k>.997)S.k=1;if(!veut&&S.k<.012)S.k=0;if(s.film){S.k=0}S.croix=1-S.k;if(!S.k){S.d=0;return}
- const k=S.k,V=RECUL,a=s.aim*(s.armed?1:0),t=s.mode==='mort'?V.mort:s.mode==='chute'?V.chute:s.mode==='voile'?V.voile:s.mode==='tyro'?V.tyro:V.debout,o=S.o,e=1-Math.exp(-dt*7),lo=clamp((1.8-s.tall)/.65),cib=i=>{let x=t[i];if(t===V.debout){x=mix(x,V.court[i],s.run);x=mix(x,V.bas[i],lo);x=mix(x,V.vise[i],a)}return x};
+ const veut=ok&&!lun?1:0;S.k+=(veut-S.k)*(1-Math.exp(-dt*(lun?20:s.mode==='voile'||s.mode==='chute'?5:10)));if(veut&&S.k>.997)S.k=1;if(!veut&&S.k<.012)S.k=0;if(s.film||!POSE_ETAT[s.mode]||s.mode==='missile')S.k=0;S.croix=1-S.k;if(!S.k){S.d=0;return}
+ const k=S.k,V=RECUL,a=s.aim*(s.armed?1:0),t=s.mode==='mort'?V.mort:s.mode==='chute'?V.chute:s.mode==='voile'?V.voile:s.mode==='tyro'?V.tyro:s.eau||s.wet?V.eau:V.debout,o=S.o,e=1-Math.exp(-dt*7),lo=clamp((1.8-s.tall)/.65),cib=i=>{let x=t[i];if(t===V.debout){x=mix(x,V.court[i],s.run);x=mix(x,V.bas[i],lo);x=mix(x,V.vise[i],a)}return x};
  for(let i=0;i<3;i++)o[i]+=(cib(i)-o[i])*(a>.02&&a<.98?1-Math.exp(-dt*16):e);S.ci=(S.ci??S.cote)+(S.cote-(S.ci??S.cote))*(1-Math.exp(-dt*9));
- if(s.mode==='mort'){p.y+=1.15*k*.35;camera.rotation.z*=1-k;camera.rotation.x=mix(camera.rotation.x,Math.min(-.22,s.pitch),k)}
+ if(s.mode==='mort'){/* he lies there: one sees him from above */camera.rotation.z*=1-k;camera.rotation.x=mix(camera.rotation.x,Math.min(-.72,s.pitch),k)}
  P0.copy(p);camera.updateMatrixWorld();const d=b1.set(o[0]*S.ci,0,0).applyQuaternion(camera.quaternion);d.y+=o[1];let l=d.length();d.divideScalar(l||1);const lx=libre(P0,d,l,.20);S.x=lx<(S.x??0)?lx:mix(S.x??lx,lx,1-Math.exp(-dt*8));p.addScaledVector(d,S.x*k);
  // Behind: at once when something comes between, softly when the place is free again.
  const b=b2.set(0,0,1).applyQuaternion(camera.quaternion),lb=libre(p,b,o[2],.24);S.l=lb<S.l?lb:S.l+(lb-S.l)*(1-Math.exp(-dt*5));p.addScaledVector(b,S.l*k);
- for(let i=0;i<2;i++){cap.start.copy(p);cap.end.copy(p);let n=0;W.touch(cap,(q,h)=>{p.addScaledVector(q,h);n++});if(!n)break}const g=Math.max(W.terrain(p.x,p.z),-.1)+.24;if(p.y<g)p.y=g;
- /* no room at all: the eye goes back into the head */S.d=p.distanceTo(P0);if(s.mode!=='mort'&&S.d<.55&&k>.6){p.copy(P0);S.d=0}S.rx=camera.rotation.x;S.ry=camera.rotation.y;S.rz=camera.rotation.z}
+ for(let i=0;i<2;i++){cap.start.copy(p);cap.end.copy(p);let n=0;W.touch(cap,(q,h)=>{p.addScaledVector(q,h);n++});if(!n)break}
+ {/* and nothing may hide the head: the frame of a door, a corner */const q=b1.copy(p).sub(P0),l=q.length();if(l>.3){q.divideScalar(l);const f=libre(P0,q,l,.10)/l;S.f=f<S.f?f:S.f+(f-S.f)*(1-Math.exp(-dt*6));p.copy(P0).addScaledVector(q,l*S.f)}}const g=(P0.y<-.05?W.terrain(p.x,p.z):Math.max(W.terrain(p.x,p.z),-.1))+.24;if(p.y<g)p.y=g;
+ /* no room at all: the eye goes back into the head */S.d=p.distanceTo(P0);if(S.d<.45)S.serre=true;else if(S.d>.66)S.serre=false;if(S.serre&&k>.6&&s.mode!=='mort'){p.copy(P0);S.d=0}S.rx=camera.rotation.x;S.ry=camera.rotation.y;S.rz=camera.rotation.z}
 // ---------- The shots ----------
 const garde={n:0,p:v3(),x:0,y:0,z:0},but=v3(),epl=v3(),dir=v3();
 /** The point under the cross, from the eye; what is behind the player or beside him does not count. */
@@ -199,7 +206,10 @@ function vise(y){if(y){if(garde.n++||!S.vu&&S.k<.3||S.k<.02||c.mode!=='sol')retu
 // A small mark where the bullet would really stop, when something hides the muzzle.
 const mq=document.createElement('div'),mire=document.createElement('div');mq.id='obstacle';mq.style.cssText='position:absolute;width:15px;height:15px;margin:-8px 0 0 -8px;display:none;background:linear-gradient(45deg,transparent 43%,#ff4a36 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#ff4a36 43% 57%,transparent 57%);filter:drop-shadow(0 0 1px #000)';mire.style.cssText='position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff;box-shadow:0 0 2px #000;display:none';$('ath').append(mq,mire);let mqT=0;
 function repere(dt,s){const oui=S.k>.6&&s.armed&&s.mode==='sol'&&!s.shop;mire.style.display=oui&&c.dur()&&s.aim>.5?'block':'none';if(!oui){if(mq.style.display!=='none')mq.style.display='none';return}if((mqT-=dt)>0)return;mqT=.066;cible();const d=dir.copy(but).sub(epl),L=d.length();d.divideScalar(L);ray.origin.copy(epl);ray.direction.copy(d);const h=W.shot(ray,L);if(!h||h.distance>L-.5||h.wet){mq.style.display='none';return}const q=a1.copy(epl).addScaledVector(d,h.distance);camera.updateMatrixWorld();q.project(camera);if(q.z>1||Math.hypot(q.x,q.y)<.02){mq.style.display=q.z>1?'none':'block'}else mq.style.display='block';mq.style.left=(q.x*50+50)+'%';mq.style.top=(50-q.y*50)+'%'}
+/* dressed at once: his cloth is built with everything else, while the game loads */habille();
 return Object.assign(S,{oeil,corps,vise,cache,M,epaule,st,X,R,get peau(){return peau},
  change(){opt.vue3=opt.vue3?0:1;c.C.save();S.ditH=(S.ditH??0)+1;if(S.ditH<3)c.BR.log(opt.vue3?'Vue à la troisième personne':'Vue à la première personne')},cotes(){S.cote=opt.epaule=-S.cote;c.C.save()},regle(){S.cote=opt.epaule===-1?-1:1},
  /** What must be built before the match: the cloth, and its shadow with the first picture. */
- matieres(L){habille();cache();chaud=1;L.push(peau,ombre)}})}
+ matieres(L){habille();cache();chaud=1;L.push(peau,ombre,poignee.children[0])},
+ /** The gamepad: « select » held changes the view, let go at once it opens the map; the left stick pressed while aiming changes the shoulder. */
+ manette(B,was,dt,press){if(B[8]?.pressed){S.pT=(was[8]?S.pT??0:0)+dt;if(S.pT>.40&&!S.pF){S.pF=1;press('KeyH')}}else if(was[8]){if(!S.pF)press('KeyM');S.pF=S.pT=0}if(B[10]?.pressed&&!was[10]&&S.vu&&B[6]?.value>.3)press('KeyJ')}})}

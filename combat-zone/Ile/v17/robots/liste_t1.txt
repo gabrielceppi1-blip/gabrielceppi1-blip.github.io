@@ -1,0 +1,5 @@
+{"m":"solo","seed":21,"sec":260,"ms":45000}
+{"m":"survie","carte":"valbrune","seed":22,"sec":260,"ms":45000,"tours":[10,21,50]}
+{"m":"mme","carte":"bourg","seed":23,"sec":200,"ms":30000}
+{"m":"duo","seed":24,"sec":260,"ms":45000}
+{"m":"survie","carte":"ligne","seed":25,"sec":260,"ms":45000,"tours":[100]}
