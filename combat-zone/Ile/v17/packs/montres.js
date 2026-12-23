@@ -5,17 +5,17 @@ import {cover} from './camos.js';
 /** m: model, b: strap, c: case, d: dial, a: accent, e: marks of the dial. */
 export const MONTRES={
  service:{t:'Service',s:'La montre que tout le monde reçoit.',m:'campagne',b:'#23262a',c:'#2b2e30',d:'#121415',a:'#d9d6c8',e:'#dcd9cc',lot:''},
- crete:{t:'Crête',s:'Altimètre, boussole et chronomètre.',m:'altimetre',b:'#c4cbce',c:'#5b6468',d:'#a9b3a8',a:'#c9502a',e:'#15191a'},
+ crete:{t:'Crête',s:'Altimètre, boussole et chronomètre.',m:'altimetre',b:'#c4cbce',c:'#5b6468',d:'#8b977f',a:'#c9502a',e:'#15191a'},
  veille:{t:'Veilleur',s:'Boîtier mat : aucun reflet, aucun bruit.',m:'campagne',b:'#15181b',c:'#0d0f11',d:'#0b0d0f',a:'#8fa6b5',e:'#93a8b4'},
  futaie:{t:'Sous-bois',s:'Bracelet de toile, aiguilles lisibles à l’ombre.',m:'campagne',b:'#4b5130',c:'#5c5a4c',d:'#23281a',a:'#c8b46a',e:'#d8d2a8'},
  octobre:{t:'Automne',s:'Cuir épais, cadran couleur de feuille.',m:'cuir',b:'#7a4322',c:'#8a7a58',d:'#5a2f17',a:'#e0a24a',e:'#ead9b0'},
  tempete:{t:'Grand large',s:'Lunette tournante, étanche à trois cents mètres.',m:'plongee',b:'#1f2a31',c:'#8d989d',d:'#16303f',a:'#d8a53a',e:'#e6ebe6'},
- cordee:{t:'Secouriste',s:'Gros chiffres, gros boutons : elle se lit avec des gants.',m:'digitale',b:'#7e2018',c:'#2a2c2e',d:'#a7b09c',a:'#c23a2a',e:'#14181a'},
+ cordee:{t:'Secouriste',s:'Gros chiffres, gros boutons : elle se lit avec des gants.',m:'digitale',b:'#7e2018',c:'#2a2c2e',d:'#8a9678',a:'#c23a2a',e:'#14181a'},
  fonderie:{t:'Laminoir',s:'Tout en acier, trois compteurs, douze maillons.',m:'chrono',b:'#8e9598',c:'#a2a9ac',d:'#2a2e31',a:'#cf7a2c',e:'#dfe3e3'},
- marais:{t:'Roseau',s:'Écran discret, bracelet qui sèche vite.',m:'digitale',b:'#4a4a2c',c:'#3b3b28',d:'#98a184',a:'#8a8448',e:'#14180f'},
- averse:{t:'Averse',s:'Fine, légère, et l’eau ne lui fait rien.',m:'digitale',b:'#2c3135',c:'#4c5357',d:'#9fabab',a:'#5f8296',e:'#101416'},
- granit:{t:'Paroi',s:'Une masse grise au poignet, rien ne la raye.',m:'altimetre',b:'#3c3d40',c:'#77797c',d:'#a3a89c',a:'#a9975a',e:'#17191a'},
- veteran:{t:'Quatrième section',s:'Vieux cuir, cadran jauni : elle a tout vu.',m:'cuir',b:'#4d2f1c',c:'#a98b4c',d:'#d8c799',a:'#7c2a1a',e:'#2b2115'},
+ marais:{t:'Roseau',s:'Écran discret, bracelet qui sèche vite.',m:'digitale',b:'#4a4a2c',c:'#3b3b28',d:'#7f8b68',a:'#8a8448',e:'#14180f'},
+ averse:{t:'Averse',s:'Fine, légère, et l’eau ne lui fait rien.',m:'digitale',b:'#2c3135',c:'#4c5357',d:'#84918c',a:'#5f8296',e:'#101416'},
+ granit:{t:'Paroi',s:'Une masse grise au poignet, rien ne la raye.',m:'altimetre',b:'#3c3d40',c:'#77797c',d:'#8a907f',a:'#a9975a',e:'#17191a'},
+ veteran:{t:'Quatrième',s:'Vieux cuir, cadran jauni : elle a tout vu.',m:'cuir',b:'#4d2f1c',c:'#a98b4c',d:'#d8c799',a:'#7c2a1a',e:'#2b2115'},
  cendre:{t:'Braise',s:'Acier noirci, une seule aiguille rouge.',m:'plongee',b:'#17191a',c:'#2a2624',d:'#151312',a:'#b5401c',e:'#c9bfb2'}};
 export const MODELES={campagne:'Montre de campagne',altimetre:'Altimètre',cuir:'Chronographe ancien',plongee:'Montre de plongée',digitale:'Montre à affichage',chrono:'Chronographe acier'};
 const RY=.0415,RZ=.047;// half thickness and half width of the wrist, sleeve included
@@ -59,14 +59,14 @@ function affiche(p,M,s,rondo){const on=M.e,off='rgba(20,26,18,.075)',m=Math.floo
 // ---------- Models ----------
 /** An index finger of light: the hand of a watch, from its axis towards twelve. */
 const aiguille=(l,w,q,m,y)=>{const s=new T.Shape;s.moveTo(-w*.35,q);s.lineTo(-w*.5,-l*.72);s.lineTo(0,-l);s.lineTo(w*.5,-l*.72);s.lineTo(w*.35,q);const o=new T.Mesh(new T.ShapeGeometry(s).rotateX(Math.PI/2),m);o.position.y=y;return o};
-const mats={};
+const mats={},fin_=M=>/altimetre|digitale/.test(M.m);
 /** One watch: the object, and tick(seconds of the match, or null for the hour of the player). */
-export function montre(id='service'){const M=MONTRES[id]??MONTRES.service,o=new T.Group,N=mats[id]??=(()=>{const fin=/altimetre|digitale/.test(M.m);return{boit:std(M.c,fin?.15:.92,fin?.62:M.m==='chrono'?.24:.36),som:std(sombre(M.c,.45),.55,.5),acc:std(M.a,.2,.5),aig:std(M.e,.3,.42,{side:T.DoubleSide}),rou:std(M.a,.2,.45,{side:T.DoubleSide}),verre:new T.MeshStandardMaterial({color:0xffffff,metalness:0,roughness:.04,transparent:true,opacity:.10,depthWrite:false}),mur:std(sombre(M.b,.8),0,.8)}})();
+export function montre(id='service'){const M=MONTRES[id]??MONTRES.service,o=new T.Group,N=mats[id]??=(()=>{const fin=fin_(M);return{boit:std(M.c,fin?.15:.92,fin?.62:M.m==='chrono'?.24:.36),som:std(sombre(M.c,.45),.55,.5),acc:std(M.a,.2,.5),aig:std(M.e,.3,.42,{side:T.DoubleSide}),rou:std(M.a,.2,.45,{side:T.DoubleSide}),verre:new T.MeshStandardMaterial({color:0xffffff,metalness:0,roughness:.04,transparent:true,opacity:.10,depthWrite:false}),mur:std(sombre(M.b,.8),0,.8)}})();
  const add=(g,m,x=0,y=0,z=0)=>{const k=new T.Mesh(g,m);k.position.set(x,y,z);o.add(k);return k},H0=RY-.001;
- const[toile,p]=toileDe(D,D),tex=image(toile),cad=new T.MeshStandardMaterial({map:tex,metalness:0,roughness:.5,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.16});
+ const[toile,p]=toileDe(D,D),tex=image(toile),cad=new T.MeshStandardMaterial({map:tex,metalness:0,roughness:.5,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:fin_(M)?.05:.15});
  const disque=(r,y)=>add(new T.CircleGeometry(r,48).rotateX(-Math.PI/2),cad,0,y,0);let H=null,Mi=null,S=null,sub=[],num=0,last=-1;
  const sang=(k,w,e,f)=>add(sangle(w,e,{forme:f}),new T.MeshStandardMaterial({map:peau(k,M),metalness:0,roughness:k==='cuir'?.62:.82}));
- const cornes=(r,w,h)=>{for(const x of[-1,1])for(const z of[-1,1]){const g=boite(.0042,h,.012,.0011).rotateX(z*.42);add(g,N.boit,x*w,H0-.0005,z*(r+.0018))}},couronne=(r,y,k=1)=>{const g=new T.CylinderGeometry(.0030*k,.0030*k,.0044,14).rotateZ(Math.PI/2);add(g,N.boit,r+.0022,y,0)};
+ const cornes=(r,w,h)=>{for(const x of[-1,1])for(const z of[-1,1]){const g=boite(.0040,h,.0092,.0012).rotateX(z*.55);add(g,N.boit,x*w,H0-.0006,z*(r+.0006))}},couronne=(r,y,k=1)=>{const g=new T.CylinderGeometry(.0030*k,.0030*k,.0044,14).rotateZ(Math.PI/2);add(g,N.boit,r+.0022,y,0)};
  const aiguilles=(r,y,w=1,fin=N.rou)=>{H=aiguille(r*.54,.0030*w,r*.12,N.aig,y);Mi=aiguille(r*.84,.0024*w,r*.12,N.aig,y+.0005);S=aiguille(r*.92,.0009,r*.24,fin,y+.0010);o.add(H,Mi,S);add(new T.CylinderGeometry(.0013,.0013,.0018,12),fin,0,y+.0006,0)};
  const verre=(r,y)=>add(tour([[0,.0010],[r*.7,.0008],[r,0]],32),N.verre,0,y,0);
  if(M.m==='campagne'){const r=.0200;sang('toile',.0205,.0024);add(tour([[0,0],[r*.94,0],[r,.0016],[r,.0076],[r*.965,.0094],[r*.90,.0102],[r*.865,.0092]]),N.boit,0,H0,0);cornes(r*.86,.0125,.0052);couronne(r,H0+.0050);disque(r*.875,H0+.0088);CADRAN.campagne(p,M);aiguilles(r*.86,H0+.0094);verre(r*.87,H0+.0112)}
@@ -75,7 +75,7 @@ export function montre(id='service'){const M=MONTRES[id]??MONTRES.service,o=new 
   const c=tour([[r*.99,.0066],[r*1.01,.0078],[r*1.01,.0098],[r*.97,.0110]],96),q=c.attributes.position;for(let i=0;i<q.count;i++){const a=Math.atan2(q.getZ(i),q.getX(i)),k=1+.012*Math.sign(Math.sin(a*30));q.setX(i,q.getX(i)*k);q.setZ(i,q.getZ(i)*k)}c.computeVertexNormals();add(c,N.boit,0,H0,0);
   const[be,bp]=toileDe(D,D);bp.fillStyle=sombre(M.d,.8);bp.fillRect(0,0,D,D);bp.strokeStyle=bp.fillStyle=M.e;for(const i of seq(60))if(i%5)trait(bp,i/60*TAU,232,248,i<15?5:2.5);for(const i of seq(12)){const a=i/12*TAU;bp.save();bp.translate(D/2+Math.sin(a)*234,D/2-Math.cos(a)*234);bp.rotate(a);if(!i){bp.fillStyle=M.a;bp.beginPath();bp.moveTo(-19,-15);bp.lineTo(19,-15);bp.lineTo(0,17);bp.fill();bp.fillStyle=M.e}else if(i%2)bp.fillRect(-4,-14,8,28);else texte(bp,i*5+'',0,0,33);bp.restore()}
   add(new T.RingGeometry(r*.80,r*.975,64).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:image(be),metalness:.2,roughness:.4}),0,H0+.0111,0);add(tour([[r*.80,.0111],[r*.79,.0094]],48),N.som,0,H0,0);disque(r*.80,H0+.0094);CADRAN.plongee(p,M);aiguilles(r*.78,H0+.0100,1.5);verre(r*.80,H0+.0114)}
- else if(M.m==='chrono'){const r=.0212;/* links of the bracelet, one box after the other around the wrist */const n=30,G=boite(.0205,.0030,.0082,.0009),g2=boite(.0085,.0034,.0078,.0009);for(const i of seq(n)){const a=(i+.5)/n*TAU;if(Math.abs(Math.sin(a/2))<.30)continue;const y=Math.cos(a)*RY,z=Math.sin(a)*RZ,nx=Math.atan2(Math.sin(a)*RY,Math.cos(a)*RZ);for(const[g,m]of[[G,N.boit],[g2,N.som]]){const k=add(g,m,0,y,z);k.rotation.x=nx}}
+ else if(M.m==='chrono'){const r=.0212;/* links of the bracelet, one box after the other around the wrist */const n=30,G=boite(.0205,.0030,.0082,.0009),g2=boite(.0085,.0034,.0078,.0009);for(const i of seq(n)){const a=(i+.5)/n*TAU;if(Math.abs(Math.sin(a/2))<.20)continue;const y=Math.cos(a)*RY,z=Math.sin(a)*RZ,nx=Math.atan2(Math.sin(a)*RY,Math.cos(a)*RZ);for(const[g,m]of[[G,N.boit],[g2,N.som]]){const k=add(g,m,0,y,z);k.rotation.x=nx}}
   add(tour([[0,0],[r*.93,0],[r,.0022],[r,.0078],[r*.955,.0100],[r*.88,.0114],[r*.86,.0100]],64),N.boit,0,H0,0);cornes(r*.86,.0122,.0060);couronne(r,H0+.0052,1.1);for(const z of[-.0092,.0092])add(new T.CylinderGeometry(.0018,.0018,.0060,12).rotateZ(Math.PI/2),N.boit,Math.sqrt(r*r-z*z)+.0022,H0+.0052,z);disque(r*.87,H0+.0100);CADRAN.chrono(p,M);aiguilles(r*.85,H0+.0110,1.1);sub=[[-.0065,.0004,.0037],[.0065,.0004,.0037],[0,.0072,.0037]];verre(r*.87,H0+.0124)}
  else if(M.m==='digitale'){sang('resine',.0230,.0036,a=>[1+.32*Math.max(0,Math.cos(a)-.62)/.38,1]);const g=boite(.0400,.0112,.0430,.0062);add(g,N.boit,0,H0,0);add(boite(.0344,.0014,.0366,.0042),N.som,0,H0+.0108,0);for(const x of[-1,1])for(const z of[-1,1])add(boite(.0050,.0044,.0074,.0014),N.acc,x*.0212,H0+.0036,z*.0108);add(new T.PlaneGeometry(.0290,.0290).rotateX(-Math.PI/2),cad,0,H0+.01235,.0008);for(const z of[-.0190,.0190])add(boite(.0190,.0010,.0022,.0009),N.acc,0,H0+.0112,z);const v=add(new T.PlaneGeometry(.0300,.0300).rotateX(-Math.PI/2),N.verre,0,H0+.0127,.0008);v.renderOrder=1;num=1}
  else{const r=.0242;sang('resine',.0240,.0036,a=>[1+.30*Math.max(0,Math.cos(a)-.62)/.38,1]);add(tour([[0,0],[r*.90,0],[r,.0024],[r,.0086],[r*.96,.0108],[r*.86,.0122],[r*.82,.0112]],64),N.boit,0,H0,0);for(const a of[.62,-.62,Math.PI-.62,Math.PI+.62]){const k=add(boite(.0052,.0050,.0078,.0016),N.som,Math.cos(a)*(r+.0008),H0+.0034,Math.sin(a)*(r+.0008));k.rotation.y=-a}for(const i of seq(4)){const a=i*Math.PI/2,k=add(boite(.0030,.0012,.0046,.0007),N.acc,Math.sin(a)*r*.91,H0+.0110,Math.cos(a)*r*.91);k.rotation.y=a}disque(r*.83,H0+.0114);verre(r*.83,H0+.0120);num=2}
@@ -86,10 +86,10 @@ export function montre(id='service'){const M=MONTRES[id]??MONTRES.service,o=new 
 // ---------- On the wrist of the player ----------
 /** The watch worn on the left wrist, seen in the first person. G: the two hands of the weapons. ready: what a thing held in the hands needs. */
 export function bracelet({G,ready}){const nid=new T.Group,faites={};let cur=null;const h=G?.[-1];if(!h)return{met(){},tick(){}};
- // The dial is on the inside of the wrist, like soldiers wear it: that is the side one sees while holding a rifle.
- h.bones[0].add(nid);nid.position.set(.0025,.0005,.0135);
- nid.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,0,-1),new T.Vector3(1,0,0),new T.Vector3(0,-1,0)));
- return{nid,get cur(){return cur},met(id){id=id==='aucune'?'':MONTRES[id]?id:'service';if(cur?.id===id)return;if(cur)cur.o.visible=false;cur=null;if(!id)return;const m=faites[id]??=(()=>{const m=montre(id);nid.add(m.o);ready?.(m.o);return m})();m.o.visible=true;cur=m},tick(s){cur?.tick(s)}}}
+ h.bones[0].add(nid);nid.position.set(.0020,-.0005,.0135);nid.scale.setScalar(.955);
+ // A hand under the fore-end shows the inside of its wrist: the dial is there, like soldiers wear it. A hand on a grip shows the top of it. It only changes with the weapon, when both hands are down.
+ const X=new T.Vector3(0,0,-1),Y=new T.Vector3,B=new T.Matrix4,tourne=(a,b)=>{Y.set(a,b,0).normalize();nid.quaternion.setFromRotationMatrix(B.makeBasis(X,Y,new T.Vector3().crossVectors(X,Y)))};let cote=-1;const place=k=>{if(k===cote)return;cote=k;k?tourne(-.50,.86):tourne(.765,-.644)};place(0);
+ return{nid,get cur(){return cur},met(id){id=id==='aucune'?'':MONTRES[id]?id:'service';if(cur?.id===id)return;if(cur)cur.o.visible=false;cur=null;if(!id)return;const m=faites[id]??=(()=>{const m=montre(id);nid.add(m.o);ready?.(m.o);return m})();m.o.visible=true;cur=m},tick(s,a){if(a&&!a.none&&a.left)place(a.left.c==='garde'?0:1);cur?.tick(s)}}}
 const M_={t:{value:null},k:{value:new T.Vector4(0,2,1,1)},c:{value:new T.Color(1,1,1)}};
 /** The sleeve and the glove of the first person: the sleeve can take the cloth of the outfit. Called once, before the first picture. */
 export function manche(m){M_.t.value=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);M_.t.value.needsUpdate=true;const old=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{old?.call(m,s,r);s.uniforms.mMot=M_.t;s.uniforms.mK=M_.k;s.uniforms.mGant=M_.c;s.fragmentShader='uniform sampler2D mMot;uniform vec4 mK;uniform vec3 mGant;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec2 u=vMapUv;float z=smoothstep(.440,.452,u.y)*(1.-smoothstep(.930,.940,u.x)),g=dot(diffuseColor.rgb,vec3(.3,.59,.11));vec3 q=texture2D(mMot,u*mK.y).rgb*mK.z*clamp(pow(g*7.,.30),.55,1.35);diffuseColor.rgb=mix(diffuseColor.rgb*mix(vec3(1.),mGant,1.-z),q,z*mK.x);}')};

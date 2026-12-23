@@ -1,0 +1,9 @@
+Quad (corps, guidon, roues ; repeint et allégé par nous) : « Quad Bike 3d » de Deepu.Dra, Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/aa9d465112c8419a832f204e0d97fa52
+Moteur du quad (ralenti, régime) : ATV_Engine_Idle_2 et ATV_Engine_Medium_Rev de mickyman5000, Freesound, CC0, https://freesound.org/people/mickyman5000/sounds/340669/ et /340668/
+Sous l'eau (fond) : « Underwater ambience » de Merrick079, Freesound, CC0, https://freesound.org/people/Merrick079/sounds/567347/
+Plongeon : « water splash » de audiosmedia (CC0, https://freesound.org/people/audiosmedia/sounds/243519/), « jump-into-water » de yurkobb (CC0, https://freesound.org/people/yurkobb/sounds/280219/)
+Sortie de l'eau : « Foley_Natural_Water_Jump_Mono » de Nox_Sound (CC0, https://freesound.org/people/Nox_Sound/sounds/585744/)
+Brasses : « POOL SWIMMING R-L » de tbsounddesigns (CC0, https://freesound.org/people/tbsounddesigns/sounds/530158/)
+Souffle à la surface : « Gasp Inhale » de u3190 (CC0, https://freesound.org/people/u3190/sounds/169931/)
+Bulles : « Bubbles 001 » de ristooooo1 (CC0, https://freesound.org/people/ristooooo1/sounds/539823/)
+Mouvements (nage, brasse, conduite), bâche, échelles, image sous l'eau : faits par nous.

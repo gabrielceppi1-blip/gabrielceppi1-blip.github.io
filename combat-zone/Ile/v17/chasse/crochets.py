@@ -23,3 +23,10 @@ function spread(n){if(!N)return;const M=N.m;if(KW!==W.solids||KC.size>2e5){KW=W.
 ("if(M.has(k))continue;const at=(r,X,y,Z,lo)=>","if(M.has(k))continue;if(o.p!==undefined){if(o.p===1)M.set(k,null);else if(!o.p){M.set(k,{x:o.x,y:g,z:o.z,n:me,d:me.d+CE,w:o.w});N.q.push([i+a,j+b,g])}continue}const at=(r,X,y,Z,lo)=>"),
 ("at(.25,X,g,Z,.62);if(W.touch(cap)){M.set(k,null);continue}}if(wall||me.w){at(.2,(X+me.x)/2,(g+me.y)/2,(Z+me.z)/2,.75);if(W.touch(cap))continue}M.set(k,{x:X,","at(.25,X,g,Z,.62);if(W.touch(cap)){o.p=1;M.set(k,null);continue}}if(wall||me.w){at(.2,(X+me.x)/2,(g+me.y)/2,(Z+me.z)/2,.75);if(W.touch(cap)){o.p=2;continue}}o.p=0;o.x=X;o.z=Z;o.w=wall;M.set(k,{l:nm,x:X,"),
 ])
+# A film whose vehicles or people have gone (jump to another round with the test menu, somebody who leaves) ends, and the game goes on: it froze the picture.
+ed(R+'cinema.js',[
+("function step(dt){if(!S.on)return;S.t+=dt;","const casse=e=>{console.warn('film',e);if(!S.on)X.vol=null;try{stop(true)}catch{}},step=dt=>{try{pas(dt)}catch(e){casse(e)}},view=cam=>{try{return vue(cam)}catch(e){casse(e);return false}};\nfunction pas(dt){if(!S.on)return;S.t+=dt;"),
+("function view(cam){if(!S.on&&X.vol){","function vue(cam){if(!S.on&&X.vol){"),
+])
+ed(R+'jeu.js',[("const TEST=triche({BR,AI,W,","const TEST=triche({BR,AI,W,film:()=>CINE.stop(false),")])
+ed(R+'triche.js',[("function aller(n){const v=V(),w=n-1;","function aller(n){const v=V(),w=n-1;c.film();")])

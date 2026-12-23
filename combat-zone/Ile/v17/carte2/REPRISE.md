@@ -19,5 +19,9 @@ Dans un vrai navigateur sans mon atelier : `page.addInitScript(()=>{localStorage
 - (14:56 UTC) Carrière en gradins droits et habillée (53 ensembles), champs de neige garnis (211 ensembles), traces de skis et de pas dans la neige, barrage avec coulures ; bâtiment du radar renommé `poste_radar` (il y avait déjà un `radar` dans plus_finale.json, qui l'écrasait) ; villages.js pose gouttières, coffrets, antennes, fils (decor.js) dans 10 lieux ; murs et clôtures en l'air retirés ; 346 portes, 3 mauvaises (dont le bateau du duel).
 - Essais/dessins2.js (page aveugle) : 765 à 1079 dessins dans la pire direction, contre 1224 à 1416 sur l'île de la V1.6 (même mesure).
 - Ami qui arrive avec l'autre map : sa page se recharge et il rejoint la salle (essais/deux.js, vu). Hôte qui change de map avec un ami dans la salle : corrigé, essai deux2.js en cours.
+- (15:12 UTC) Hôte qui change de map avec un ami : les deux pages rechargent, se retrouvent dans la même salle et jouent (deux2.js, deux3.js, vus). « Au hasard » : 2e partie lancée toute seule sur l'autre map (hasard.js, vu). Zombies Ligne 13 puis mme puis Battle Royale depuis la map 2 : 0 erreur.
+- Dernier cercle : il se ferme maintenant jusqu'à zéro en 30 s (regles.js) ; avant, 1 à 6 bots restaient vivants sans fin dans 1,5 m, sur l'île aussi (essais/finales.js). Fins de zone à plus de 34 m du bord.
+- essais/ensemble.sh : mes modifications après celles de chasse, tir… : aucun conflit à 15:08.
+- 12 parties entières (graines 21 à 32) sans erreur ; dernière série : graines 41 à 52, bis/robots.log.
 ## Reste
-- essais/hasard.js (« Au hasard »), images ile_1.webp et ile_2.webp (vues essais : carte_a:58,-24,318,24,1,62 pour la map 2 ; île : -150,-430,22,38,-8), 12 photos finales, 10 parties de robots sur la dernière version, passage par une petite map (zombies) puis retour.
+- vues/g : images des cartes du menu (f/ile_1.webp, f/ile_2.webp) et page du menu en 3 tailles (essais/seance3.sh) ; dernières photos (essais/seance2.sh, dossier vues/h).

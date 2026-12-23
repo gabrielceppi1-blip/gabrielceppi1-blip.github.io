@@ -20,13 +20,13 @@ ed(R+'compte.js',[
 ed(R+'heros.js',[
 ("import {bytes,json,v3} from './monde.js';","import {bytes,json,v3} from './monde.js';\nimport {cover} from './camos.js';"),
 ("/** Length in seconds of what is not a loop;","""/** The cloth of an outfit can take a pattern (camos.js), the folds stay; the helmet and the straps only take the shade. For each body: how bright its cloth is, how much of its own drawing stays. */
-const REF={soldat:[20,.50],soldat2:[10,.22],raid:[8,.42]},vide=(()=>{const t=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);t.needsUpdate=true;return t})(),motif=(u,w)=>{const q=w?.m,r=REF[w?.g]??REF.soldat;u.mq.value.set(q?.e?1:0,q?.e||1,r[0],q?.v??1);u.mp.value=r[1];u.mot.value=q?.e?cover(q.k):vide};
+const REF={soldat:[20,.50],soldat2:[10,.22],raid:[8,.42]},vide=(()=>{const t=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);t.needsUpdate=true;return t})(),motif=(u,w)=>{const q=w?.m,r=REF[w?.g]??REF.soldat;u.mq.value.set(q?.e?1:0,q?.e||1,r[0],q?.v??1);u.mp.value=r[1];u.ms.value=q?.s??.85;u.mot.value=q?.e?cover(q.k):vide};
 /** Length in seconds of what is not a loop;"""),
-("const u={ton:{value:new T.Color(1,1,1)},vif:{value:1}}","const u={ton:{value:new T.Color(1,1,1)},vif:{value:1},mot:{value:vide},mq:{value:new T.Vector4(0,1,1,1)},mp:{value:.5}}"),
+("const u={ton:{value:new T.Color(1,1,1)},vif:{value:1}}","const u={ton:{value:new T.Color(1,1,1)},vif:{value:1},mot:{value:vide},mq:{value:new T.Vector4(0,1,1,1)},mp:{value:.5},ms:{value:1}}"),
 ("attribute vec2 plis;varying vec2 vP;'","attribute vec2 plis;varying vec2 vP;varying vec3 vRp,vRn;'"),
 ("#include <uv_vertex>\\nvP=plis;'","#include <uv_vertex>\\nvP=plis;vRp=position;vRn=normal;'"),
-("varying vec2 vP;uniform vec3 ton;uniform float vif;'","varying vec2 vP;varying vec3 vRp,vRn;uniform vec3 ton;uniform float vif,mp;uniform sampler2D mot;uniform vec4 mq;'"),
-("diffuseColor.rgb,vif)*ton;","diffuseColor.rgb,vif)*ton;vec3 w=pow(abs(normalize(vRn)),vec3(4.));w/=w.x+w.y+w.z;vec3 q=vRp*mq.y;vec3 t=texture2D(mot,q.zy).rgb*w.x+texture2D(mot,q.xz).rgb*w.y+texture2D(mot,q.xy).rgb*w.z;c=mix(c,t*mq.w*clamp(pow(max(g,0.)*mq.z,mp),.32,1.7),mq.x);"),
+("varying vec2 vP;uniform vec3 ton;uniform float vif;'","varying vec2 vP;varying vec3 vRp,vRn;uniform vec3 ton;uniform float vif,mp,ms;uniform sampler2D mot;uniform vec4 mq;'"),
+("diffuseColor.rgb,vif)*ton;","diffuseColor.rgb,vif)*ton;vec3 w=pow(abs(normalize(vRn)),vec3(4.));w/=w.x+w.y+w.z;vec3 q=vRp*mq.y;vec3 t=texture2D(mot,q.zy).rgb*w.x+texture2D(mot,q.xz).rgb*w.y+texture2D(mot,q.xy).rgb*w.z;t=mix(vec3(dot(t,vec3(.3,.59,.11))),t,ms);c=mix(c,t*mq.w*clamp(pow(max(g,0.)*mq.z,mp),.32,1.7),mq.x);"),
 ("m.material.userData.u.vif.value=w.s}","m.material.userData.u.vif.value=w.s;motif(m.material.userData.u,m===S.m[0]?w:{g:w.g})}"),
 ])
 ed(R+'vitrine.js',[
@@ -38,8 +38,8 @@ ed(R+'jeu.js',[
 ("import {showcase} from './vitrine.js';","import {showcase} from './vitrine.js';\nimport {TEINTES} from './heros.js';\nimport {bracelet,manche,etoffe} from './montres.js';"),
 ("handMaterials.push(skinM);","handMaterials.push(skinM);manche(skinM);"),
 ("group:hands});ready(hands);","group:hands});ready(hands);const MO=bracelet({G:GUNS.G,ready});"),
-("for(const m of handMaterials)m.envMapIntensity=.95-.5*light;","for(const m of handMaterials)m.envMapIntensity=.95-.5*light;if(hands.visible)MO.tick(BR.G.on?BR.G.t:null);"),
-("arm:()=>arm,apply:applied,","porte:(m,t)=>{MO.met(m);const q=TEINTES[t]?.m;etoffe(q?.e?q.k:'',{e:(q?.e??1)*.62,v:q?.v??1})},arm:()=>arm,apply:applied,"),
+("for(const m of handMaterials)m.envMapIntensity=.95-.5*light;","for(const m of handMaterials)m.envMapIntensity=.95-.5*light;if(hands.visible)MO.tick(BR.G.on?BR.G.t:null,arm);"),
+("arm:()=>arm,apply:applied,","porte:(m,t)=>{MO.met(m);const q=TEINTES[t]?.m;etoffe(q?.e?q.bras??q.k:'',{e:q?.be??(q?.e??1)*.62,v:q?.v??1,gant:q?.gant})},arm:()=>arm,apply:applied,"),
 ("const cz=window.cz={","const cz=window.cz={MO,"),
 ])
 ed(R+'menu.js',[

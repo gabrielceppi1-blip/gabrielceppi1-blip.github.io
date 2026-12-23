@@ -21,7 +21,7 @@ ed(M,[
 NEIGE="""if(monts>.5){vec3 m=texture2D(ombre,(w+448.5)/897.).rgb;vec3 l=%(feuille)s;%(c)s=mix(%(c)s,l,smoothstep(.30,.80,m.g+(n-%(n0)s)*%(nk)s)*.78*(1.-smoothstep(.35,.65,k.b)));%(roche)s
      float ng=smoothstep(.34,.60,m.b+%(grain)s);%(c)s=mix(%(c)s,vec3(.345,.390,.465)*%(eclat)s,ng);%(fin)s}
     """
-un(R+'nature.js',("import * as T from 'three';","import * as T from 'three';\nimport {uMonts} from './iles.js';"))
+un(R+'nature.js',("import * as T from 'three';","import * as T from 'three';\nimport {uMonts,ILE} from './iles.js';"))
 un(R+'nature.js',("{sol:uSol,ombre:uOmbre,masque:uMasque,mc:uC,mr:uR,humide});","{sol:uSol,ombre:uOmbre,masque:uMasque,mc:uC,mr:uR,humide,monts:uMonts});"))
 un(R+'nature.js',("uniform float humide;float gR;","uniform float humide,monts;float gR;"))
 un(R+'nature.js',("  col*=mix(.50,1.,smoothstep(-.05,.45,vW.y));","  "+NEIGE%dict(feuille="texture(mc,vec3(uv,2.)).rgb*vec3(1.75,1.10,.55)",c='col',n0='.5',nk='.7',roche='',grain='(n3-.5)*.35+(n-.5)*.25',eclat='(.74+.34*hh+.24*n2+.10*n)',fin='gP*=1.-ng;gR=mix(gR,.62,ng);gN=mix(gN,(texture(mr,vec3(w*.105,7.)).xy-.5)*1.5+(texture(mr,vec3(w*.021,7.)).xy-.5)*.9,ng);'
@@ -31,7 +31,10 @@ un(R+'nature.js',("{temps,sol:uSol,haut:uHaut,oeil:eye,","{monts:uMonts,temps,so
 un(R+'nature.js',("uniform vec3 oeil;uniform float temps;uniform vec4 pas[8];","uniform vec3 oeil;uniform float temps,monts;uniform vec4 pas[8];"))
 un(R+'nature.js',("gy=texture2D(haut,u).r;gd=length(gw-oeil.xz);","gy=texture2D(haut,u).r;gd=length(gw-oeil.xz);if(monts>.5){vec2 pe=vec2(textureLod(haut,u+vec2(.00145,0.),0.).r,textureLod(haut,u+vec2(0.,.00145),0.).r)-gy;q*=(1.-smoothstep(.22,.42,textureLod(ombre,u,0.).b))*(1.-smoothstep(1.,1.7,length(pe)));k.r*=1.-smoothstep(.25,.45,textureLod(ombre,u,0.).b);}"))
 # cliffs seen from three sides (no stretched stone), a drier ground: the sky is clear
-un(R+'nature.js',("vec2 g=vec2(w.x*.8+w.y*.6,vW.y*1.25)*.17;vec3 r1=mix(texture(mc,vec3(g,6.)).rgb,texture(mc,vec3(w*.13,6.)).rgb,.35);vec3 r2=texture(mr,vec3(g,6.)).xyz;","${uMonts.value?'vec3 tn=pow(abs(inverseTransformDirection(normalize(vNormal),viewMatrix)),vec3(5.));tn/=tn.x+tn.y+tn.z;vec2 g1=vec2(w.y,vW.y)*.15,g2=vec2(w.x,vW.y)*.15,g3=w*.15;vec3 r1=texture(mc,vec3(g1,6.)).rgb*tn.x+texture(mc,vec3(g2,6.)).rgb*tn.z+texture(mc,vec3(g3,6.)).rgb*tn.y;r1=mix(r1,(texture(mc,vec3(g1*.23,6.)).rgb*tn.x+texture(mc,vec3(g2*.23,6.)).rgb*tn.z+texture(mc,vec3(g3*.23,6.)).rgb*tn.y),.45);vec3 r2=texture(mr,vec3(g1,6.)).xyz*tn.x+texture(mr,vec3(g2,6.)).xyz*tn.z+texture(mr,vec3(g3,6.)).xyz*tn.y;':'vec2 g=vec2(w.x*.8+w.y*.6,vW.y*1.25)*.17;vec3 r1=mix(texture(mc,vec3(g,6.)).rgb,texture(mc,vec3(w*.13,6.)).rgb,.35);vec3 r2=texture(mr,vec3(g,6.)).xyz;'}"))
+un(R+'nature.js',("vec2 g=vec2(w.x*.8+w.y*.6,vW.y*1.25)*.17;vec3 r1=mix(texture(mc,vec3(g,6.)).rgb,texture(mc,vec3(w*.13,6.)).rgb,.35);vec3 r2=texture(mr,vec3(g,6.)).xyz;","${ILE===2?'vec3 tn=pow(abs(inverseTransformDirection(normalize(vNormal),viewMatrix)),vec3(5.));tn/=tn.x+tn.y+tn.z;vec2 g1=vec2(w.y,vW.y)*.15,g2=vec2(w.x,vW.y)*.15,g3=w*.15;vec3 r1=texture(mc,vec3(g1,6.)).rgb*tn.x+texture(mc,vec3(g2,6.)).rgb*tn.z+texture(mc,vec3(g3,6.)).rgb*tn.y;r1=mix(r1,(texture(mc,vec3(g1*.23,6.)).rgb*tn.x+texture(mc,vec3(g2*.23,6.)).rgb*tn.z+texture(mc,vec3(g3*.23,6.)).rgb*tn.y),.45);vec3 r2=texture(mr,vec3(g1,6.)).xyz*tn.x+texture(mr,vec3(g2,6.)).xyz*tn.z+texture(mr,vec3(g3,6.)).xyz*tn.y;':'vec2 g=vec2(w.x*.8+w.y*.6,vW.y*1.25)*.17;vec3 r1=mix(texture(mc,vec3(g,6.)).rgb,texture(mc,vec3(w*.13,6.)).rgb,.35);vec3 r2=texture(mr,vec3(g,6.)).xyz;'}"))
+un(R+'nature.js',("*smoothstep(.55,.95,humide+wet*.6);col*=1.-.42*dw;","*smoothstep(.55,.95,humide+wet*.6)*mix(1.,smoothstep(.47,.60,n2+(n-.5)*.25),monts);col*=1.-.42*dw;"))
+# no green moss on the stones of the snow
+un(R+'nature.js',("smoothstep(.34,.74,up.y*.78+(n-.5)*.85+(h-.5)*.35+.06)*${k.toFixed(2)};","smoothstep(.34,.74,up.y*.78+(n-.5)*.85+(h-.5)*.35+.06)*${k.toFixed(2)}${ILE===2?'*(1.-smoothstep(.12,.40,texture2D(blanc,(vW.xz+448.5)/897.).b))':''};"))
 un(R+'nature.js',("humide.value=K?.humide??(K?.zom?.62:.42);","humide.value=K?.humide??(K?.zom?.62:uMonts.value?.27:.42);"))
 un(R+'nature.js',("uMasque.value=home;humide.value=.42}","uMasque.value=home;humide.value=uMonts.value?.27:.42}"))
 un(R+'nature.js',("if(n==='sapin'){if(r<.045)","if(n==='sapin'&&q[5]>7&&uMonts.value)put(r<.05?'arbre_mort':h<.42?'sapin_n1':h<.74?'sapin_n2':'sapin_n3',q);else if(n==='sapin'){if(r<.045)"))
@@ -47,6 +50,7 @@ if un(M,("{sol:uHaut,on:{value:waves},temps}","{sol:uHaut,on:{value:waves},temps
 un(M,("HALLS={hangar:","HALLS={hall_acier:[[-19.7,-1,-11.7],[19.7,11.1,11.7],.55],poste_radar:[[-5,-.5,-5],[5,3.15,5],.5],hangar:"))
 # Snow on the roofs, the rocks and the firs of the heights.
 un(M,("    if(/chainlink.*wire/.test(n))ao+=","    if(ILE===2&&kind!=='in'&&kind!=='meuble'){s.uniforms.blanc=uOmbre;s.uniforms.monts=uMonts;head+='uniform sampler2D blanc;uniform float monts;';ao+=`{float q=monts*smoothstep(.40,.75,texture2D(blanc,(vW.xz+448.5)/897.).b)*smoothstep(${leaf?'.05,.75':'.42,.72'},inverseTransformDirection(normal,viewMatrix).y)*smoothstep(${kind==='hall'?hall[1][1].toFixed(1)+','+(hall[1][1]+.3).toFixed(1):/^rock/.test(n)?'-9.,-8.':leaf?'.6,2.6':'2.2,2.5'},vLoc.y);vec3 u=vec3(.37,.415,.49)/max(diffuseColor.rgb,vec3(.004));reflectedLight.directDiffuse*=mix(vec3(1.),u,q);reflectedLight.indirectDiffuse*=mix(vec3(1.),u,q);}`+(n==='Beton'?`{float q=smoothstep(-1.,-3.,vLoc.y),x=vLoc.x,y=-vLoc.y,a=sin(x*1.9+sin(x*.61)*2.6+sin(x*.23)*4.1),c=sin(x*.47+1.7+sin(x*.11)*3.),d=smoothstep(.15,1.,a)*(.45+.55*smoothstep(-.4,.8,c))*smoothstep(0.,5.,y)*(.55+.45*sin(y*.17+x*.31)),e=smoothstep(.03,.0,abs(fract(y/2.5)-.5)-.0)+smoothstep(.012,.0,abs(fract(x/7.)-.5)),w=smoothstep(22.,31.,y+1.6*sin(x*.8));vec3 u=mix(vec3(.30,.285,.255)/max(diffuseColor.rgb,vec3(.04)),vec3(1.),.42)*(1.-.46*d)*(1.-.22*min(e,1.))*mix(vec3(1.),vec3(.50,.56,.42),w)*(.90+.14*sin(x*.13)*sin(y*.21));reflectedLight.directDiffuse*=mix(vec3(1.),u,q);reflectedLight.indirectDiffuse*=mix(vec3(1.),u,q);}`:'')}\n    if(/chainlink.*wire/.test(n))ao+="))
+un(M,("+(/chainlink.*wire/.test(n)?'w':'')","+(/chainlink.*wire/.test(n)?'w':'')+(ILE===2&&n==='Beton'?'D':'')"))
 un(M,("HOUSE=/^(pont_rail|","HOUSE=/^(digue|viaduc|hall_acier|poste_radar|citerne|gare_[hb]|pylone|pont_rail|"))
 un(M,("const c=k.tree||/buisson/.test(n)?","const c=(uMonts.value&&PL.teintes?.[n]?.[t])||(k.tree||/buisson/.test(n))?(uMonts.value&&PL.teintes?.[n]?.[t])||"))
 un(M,("if(!/^Feuilles|^Loin|glass/.test(p.m)||k.tree)o.instanceColor=ic","if(ILE===2&&k.tree?/^Feuilles|^Loin/.test(p.m):!/^Feuilles|^Loin|glass/.test(p.m)||k.tree)o.instanceColor=ic"))
@@ -101,6 +105,8 @@ tous(R+'regles.js',[
  ("c.compte.a.zones??={}","c.compte.a[ILE===2?'zones2':'zones']??={}"),
  ("wall.scale.set(z.r,95,z.r)","wall.scale.set(z.r,SOL.mur,z.r)"),
 ])
+# The last circle closes completely in half a minute: without it four or five bots that run from the gas stay alive in it for ever, and who watches never sees the end (seen on both maps).
+if lu(R+'regles.js').count("if(G.end){outside(dt);return}")==1: ed(R+'regles.js',[("if(G.end){outside(dt);return}","if(G.end){G.zone.r=Math.max(0,G.zone.r-dt*.05);outside(dt);return}")])
 # The zone never ends against the edge one cannot pass.
 tous(R+'fins.js',[
  ("/** The places: dry,","import {SOL} from './iles.js';\n/** The places: dry,"),

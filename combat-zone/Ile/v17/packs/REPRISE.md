@@ -8,3 +8,7 @@ Commencé à 14:49 UTC, à rendre à 16:39 UTC au plus tard.
 - images : pack_<id>.webp (grande image), fond_<id>.webp (carte de joueur), heros_buste_<tenue>.webp, faites dans l'atelier puis composées par essais/compose.py.
 ## Fait
 (rien encore)
+15:07 : neuf/packs.js, neuf/montres.js, neuf/boutique.js et crochets.py écrits ; page aveugle : achat, équiper, aperçu marchent (essais/base.js, 0 erreur). Labo sans le jeu : `node essais/labo/labo.cjs "x.jpg::montres(['crete'])"` (motifs, emblèmes, montres).
+Les heros_buste_<pack>.webp de f/ sont des BOUCHE-TROUS : à refaire avec essais/tirage.js (page vraie) puis essais/compose.py (pack_*.webp, fond_*.webp).
+ATTENTION : pendant les photos, f/ contient des liens vers donnees/beau (liste dans essais/beau.txt) : les enlever avant de rendre.
+15:17 : essais/tirage.js (page vraie, essais/quoi.json dit quoi) → essais/tires/*.webp ; essais/compose.py → f/pack_*.webp et f/fond_*.webp (très beau). Problème : la page vraie perd son contexte 3D sur le pack « marais » (en cours de recherche, essais/dbg2.js). f/ contient des copies « beau » des armes (liste essais/beau.txt) À ENLEVER avant de rendre.

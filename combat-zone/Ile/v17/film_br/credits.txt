@@ -1,0 +1,5 @@
+FILM DE VICTOIRE DU BATTLE ROYALE (v1.7)
+« US Army UH-60M Black Hawk low poly model » : WTigerTw — https://sketchfab.com/3d-models/854bf0feee5b42dc92ac5329976f7942 — CC Attribution 4.0 (modifié : peinture refaite, inscriptions effacées, vitres, version de loin)
+« Suspense Orchestral Soundtrack - Hurricane » : MusicByMisterbates — https://freesound.org/people/MusicByMisterbates/sounds/608813/ — CC0 1.0 (extrait de 38 s : musique_sacre.mp3)
+Voix du pilote « Héron Un » (voix_sb_*.mp3) : synthèse gratuite faite sur place (Qwen3-TTS, licence Apache 2.0), même voix que dans la v1.5
+Bruit du fumigène (fumi.mp3) : fait par nous
