@@ -1,5 +1,5 @@
 // Several robots in the same match, each on its own page. args: {T:['a','b','c'],m:'survie',carte:'ligne',sec:300,dur:0}
-const fs=require('fs'),A=globalThis.ARGS_??{T:Object.keys(P),m:'survie',carte:'ligne',sec:240};const T=A.T??Object.keys(P),NOM=['Karim','Lucas','Inès','Yanis'],src=fs.readFileSync('/tmp/claude-0/s/676820219990/scratchpad/v17/robots/robot_page.js','utf8');
+const fs=await import('fs'),A=globalThis.ARGS_??{T:Object.keys(P),m:'survie',carte:'ligne',sec:240};const T=A.T??Object.keys(P),NOM=['Karim','Lucas','Inès','Yanis'],src=fs.readFileSync('/tmp/claude-0/s/676820219990/scratchpad/v17/robots/robot_page.js','utf8');
 const sleep=t=>new Promise(r=>setTimeout(r,t)),ev=(n,f,a)=>P[n].evaluate(f,a),out=[],log=(...a)=>out.push(a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ')),all=(f,L=T,a)=>Promise.all(L.map(n=>ev(n,f,a)));
 for(const[i,n]of T.entries())await ev(n,k=>{cz.C.a.nom=k;if(cz.BR.G.on)cz.quit();cz.NET.quitterSalon()},NOM[i]);await sleep(500);
 const code=await ev(T[0],async o=>{await cz.NET.creer({mode:o.m,carte:o.carte??''});if(o.dur)cz.NET.regler({dur:1});return cz.NET.room.code},A);for(const n of T.slice(1)){let ok=false;for(let k=0;k<3&&!ok;k++)ok=await ev(n,c=>cz.NET.rejoindre(c),code);if(!ok)log('PAS ENTRÉ',n,await ev(n,()=>cz.NET.room.message))}
