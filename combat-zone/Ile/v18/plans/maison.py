@@ -1,6 +1,7 @@
 import sys; sys.path.insert(0, "/tmp/claude-0/s/676820219990/scratchpad/v18/outils")
 from maisons import *
 M = Maison('maison', garder=True)
+M.sans_anciens()
 Z = .15
 O = M.espace(-4.28, -2.78, .9, 2.78, Z, 2.86, nom='pièce à vivre', mur='Papier raye creme', sol='Parquet use')
 C = M.espace(1.03, -2.78, 4.28, 2.78, Z, 2.86, nom='chambre', mur='Papier fleurs', sol='Vieux plancher')

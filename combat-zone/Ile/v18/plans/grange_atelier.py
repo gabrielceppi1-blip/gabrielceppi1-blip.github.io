@@ -86,7 +86,7 @@ M.au_mur('armoire_c', 'n', 2.75, s=.85) if 0 else M.au_mur('commode_c', 'n', 2.3
 M.lampe('lampe_indus', 1.1, -1.6, s=.8); M.lampe('lampe_indus', 3.2, -1.2, s=.8)
 # ---- the workshop
 M.r = ate; M.poutres(ate, 4, sens='y', s=.14)
-M.au_mur('etabli', 'e', 2.35); M.au_mur('perceuse', 'e', 1.75, z=.90, e=.04, s=.9, col=False); M.au_mur('boite_outils', 'e', 2.95, z=.92, e=.2, col=False); M.au_mur('rayon_c', 'n', 2.45); M.meuble('servante', 1.95, 2.35, 78); M.meuble('coffre_outils', 1.95, 2.35, 78, z=.90, s=.9, col=False); M.au_mur('rack', 'w', 1.55); M.au_mur('fut', 'n', .75); M.au_mur('fut', 's', 2.35); M.au_mur('fut', 's', 3.05); M.au_mur('bidon', 's', 2.35, z=.93, e=.2, col=False)
+M.au_mur('etabli', 'e', 2.35); M.au_mur('perceuse', 'e', 1.75, z=.90, e=.04, s=.9, col=False); M.au_mur('boite_outils', 'e', 2.95, z=.92, e=.2, col=False); M.au_mur('rayon_c', 'n', 2.45); M.meuble('servante', 2.3, 2.45, 84); M.meuble('coffre_outils', 2.3, 2.45, 84, z=.90, s=.9, col=False); M.au_mur('rack', 'w', 1.55); M.au_mur('fut', 'n', .75); M.au_mur('fut', 's', 2.35); M.au_mur('fut', 's', 3.05); M.au_mur('bidon', 's', 2.35, z=.93, e=.2, col=False)
 for n, x, z, e in (('carton', 1.65, .67, .08), ('bidon', 2.95, .67, .12), ('bidon', 3.3, .67, .12), ('caisse_a', 1.8, 1.33, .12), ('casier_b', 2.9, 1.10, .1), ('carton', 3.2, 1.76, .06), ('boite_outils', 2.1, .67, .1)): M.au_mur(n, 'n', x, z=z, e=e, col=False)
 for n, y, z, e in (('bidon', 1.35, .45, .1), ('casier_b', 1.65, .45, .08), ('carton', 1.55, .93, .03), ('conserves', 1.35, 1.43, .2), ('boite_outils', 1.55, 1.91, .1)): M.au_mur(n, 'w', y, z=z, e=e, col=False)
 objet(M, 'jantes', 3.55, 1.05, 0); M.lampe('lampe_indus', 1.6, 2.5, s=.8); M.lampe('lampe_indus', 3.4, 2.6, s=.8)

@@ -1,7 +1,7 @@
 #!/bin/bash
 # bash faire18.sh : v18/Tout = the 1.7.1 with the bridge + doors and houses + drops and classes + corrections of the verifier + the version number
 S=/tmp/claude-0/s/676820219990/scratchpad; cd $S/v18; python3 portes/faire_portes.py; rm -rf Tout.n; cp -r Base Tout.n; cp portes/neuf/*.js Tout.n/; [ -d largages/neuf ] && cp largages/neuf/*.js Tout.n/
-for j in portes/corr_portes.json largages/corr_largages.json verif/corr_verif.json corr_fin.json; do [ -f $j ] && python3 $S/v171/moi/appliquer.py Tout.n $j; done 2>&1 | tee sortie_faire.txt
+for j in portes/corr_portes.json largages/corr_largages.json ia/corr_ia18.json verif/corr_verif.json corr_fin.json; do [ -f $j ] && python3 $S/v171/moi/appliquer.py Tout.n $j; done 2>&1 | tee sortie_faire.txt
 python3 - <<'P'
 import re,glob
 R='/tmp/claude-0/s/676820219990/scratchpad/v18/Tout.n/';n=0

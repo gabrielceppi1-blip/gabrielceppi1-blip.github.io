@@ -31,6 +31,19 @@ def abrite(M, maille=.9):
     decoupe(M); M.abrite(maille=maille)
     for k in [k for k in M.L if k[0] == "abri"]:                          # normals of the model that look away from their own face make a black light
         T = M.L[k]; n = np.cross(T[:, 1, :3] - T[:, 0, :3], T[:, 2, :3] - T[:, 0, :3]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); bad = (T[..., 3:6].mean(1) * n).sum(1) < .3; T[bad, :, 3:6] = n[bad][:, None]
+def habille(M, r, mur=None, sol=None, plafond=None, quoi="."):
+    """After abrite(): new clothes for the walls, floor and ceiling of a room of a ready-made model (quoi: which of its materials)."""
+    for k in [k for k in M.L if k[0] == "abri" and re.search(quoi, k[1])]:
+        T = M.L[k]; n = np.cross(T[:, 1, :3] - T[:, 0, :3], T[:, 2, :3] - T[:, 0, :3]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); q = T[..., :3].mean(1) + n * .05; done = np.zeros(len(T), bool)
+        ins = (q[:, 0] > r["x0"] - .03) & (q[:, 0] < r["x1"] + .03) & (q[:, 1] > r["y0"] - .03) & (q[:, 1] < r["y1"] + .03) & (q[:, 2] > r["z"] - .03) & (q[:, 2] < r["z"] + r["h"] + .05)
+        for sel, m in ((np.abs(n[:, 2]) < .35, mur), (n[:, 2] > .7, sol), (n[:, 2] < -.7, plafond)):
+            g = ins & sel & ~done
+            if not m or m == k[1] or not g.any(): continue
+            X = T[g].copy(); P = X[..., :3]; nn = n[g]; f = metres(m)
+            if m == mur: u = np.stack([-nn[:, 1], nn[:, 0], 0 * nn[:, 0]], 1); u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-9); X[..., 6] = (P * u[:, None]).sum(2) / f; X[..., 7] = -P[..., 2] / f
+            else: X[..., 6] = P[..., 0] / f; X[..., 7] = -P[..., 1] / f
+            X[..., 3:6] = nn[:, None]; M.tri("abri", m, X); done |= g
+        M.L[k] = T[~done]
 def objet(M, n, x, y, a=0, z=0., s=1., col=True, garde=None):
     """A thing of the game's own packs (not of the furniture sheet) placed in the last room said."""
     A, _, b = source(n); an = math.radians(a); at = np.array([x, y, M.r["z"] + z]); s = np.array([s, s, s] if np.isscalar(s) else s); Q = []
@@ -59,7 +72,7 @@ def vraie(M, side, x, c, w, h, z, e=.10, dp=.03, col=None, prof=.16, garde=None,
 def cache(M, x, y, z): M.poly([(x, y, z), (x + .2, y, z), (x + .2, y + .2, z), (x, y + .2, z)], "Plafond", "in", col=False)      # one small hidden face: without a baked face the light is not made
 # A shack of boards on two floors: kitchen and store below, stairs of concrete and wood, bedroom, sitting room and covered terrace above. Its two iron doors turn now.
 M = Maison('maison_bois', garder=True); Z, E = .10, 3.16
-k = [k for k in M.L if k[0] == "near" and k[1].endswith("tilesglass")][0]; T = M.L[k]; n = np.cross(T[:, 1, :3] - T[:, 0, :3], T[:, 2, :3] - T[:, 0, :3]); s = np.linalg.norm(n, axis=1) / 2; ym = T[..., 1].mean(1); go = ((s > .03) | (np.abs(ym - 3.95) < .2) | (np.abs(ym + 3.72) < .2)) & (np.abs(n[:, 2]) < .2 * s) & ~((np.abs(T[..., 0].mean(1) - .55) < .2) & (T[..., 1].mean(1) > .5) & (T[..., 1].mean(1) < 2.)); M.L[k] = T[~go]; M.tri("near", "Vitrage glass", T[go])          # the black panes let one see through
+k = [k for k in M.L if k[0] == "near" and k[1].endswith("tilesglass")][0]; T = M.L[k]; n = np.cross(T[:, 1, :3] - T[:, 0, :3], T[:, 2, :3] - T[:, 0, :3]); s = np.linalg.norm(n, axis=1) / 2; c = T[..., :3].mean(1); toile = (c[:, 0] > .57) & ((c[:, 1] > 3.6) | (c[:, 1] < -3.4)) & (c[:, 2] > 3.7); go = (((s > .03) & (np.abs(n[:, 2]) < .2 * s)) | toile) & ~((np.abs(c[:, 0] - .55) < .2) & (c[:, 1] > .5) & (c[:, 1] < 2.)); M.L[k] = T[~go]; M.tri("near", "Vitrage glass", T[go])          # the black panes let one see through
 kuh = M.espace(-4.53, -3.46, .15, .66, Z, 2.98, nom='cuisine'); sto = M.espace(-4.53, .73, .15, 3.73, Z, 2.98, nom='remise'); esc = M.espace(.17, .77, 3.37, 3.59, Z, 2.98, nom='escalier')
 ch = M.espace(-4.73, .16, .48, 3.91, E, 2.51, nom='chambre'); sal = M.espace(-4.73, -3.67, .48, .08, E, 2.51, nom='salon'); ter = M.espace(.54, -3.67, 3.75, 3.91, E, 2.51, nom='terrasse')
 vraie(M, 'n', -2.575, 3.83, 1.12, 2.16, Z, e=.10, dp=.03, prof=.15, style='metal', bois='Tole verte', seuil='Bois sombre', son='metal')
@@ -68,8 +81,8 @@ abrite(M, .9)
 M.hulls.append((1.9, 2.2, 1.45, 1.4, 0., Z, Z + 2., 'escalier', True)); M.hulls.append((2.1, 2.2, 1.6, 1.65, 0., E, E + 1., 'trémie', True))
 # ---- the kitchen
 M.r = kuh; M.au_mur('cuisine_evier', 'w', -1.62); M.au_mur('frigo_b', 's', -4.15); M.au_mur('gaziniere', 's', -3.45); M.au_mur('marmite', 's', -3.45, z=.87, e=.3, col=False)
-M.meuble('table_e', -2.05, -1.35, 0); M.meuble('chaise_c', -2.45, -.62, 0); M.meuble('chaise_c', -1.6, -.68, 12); M.meuble('chaise_c', -2.05, -2.1, 180); M.meuble('bol', -2.35, -1.35, 0, z=.77, col=False); M.meuble('cruche', -1.5, -1.25, 200, z=.77, col=False); M.meuble('vivres', -1.95, -1.4, 10, z=.77, col=False)
-M.au_mur('buffet_b', 'e', -2.98); M.au_mur('poele_masse', 'e', -.92, s=.78); M.au_mur('horloge_mur', 'e', -2.0, z=1.9); M.au_mur('table_d', 'n', -3.4); M.au_mur('radio', 'n', -3.4, z=.84, e=.15, col=False); M.au_mur('cadre_b', 'n', -2.3, z=1.45); M.au_mur('portemanteau', 's', -1.0, z=1.55); M.lampe('lampe_indus', -2.0, -1.4, s=.8)
+M.meuble('table_e', -2.12, -1.75, 90, s=.92); M.meuble('chaise_c', -2.72, -1.4, 90); M.meuble('chaise_c', -2.72, -2.15, 84); M.meuble('chaise_c', -2.12, -.72, 4); M.meuble('bol', -2.1, -2.1, 0, z=.71, col=False); M.meuble('cruche', -2.05, -1.25, 200, z=.71, col=False); M.meuble('vivres', -2.1, -1.65, 85, z=.71, col=False)
+M.au_mur('buffet_b', 'e', -2.98); M.au_mur('poele_masse', 'e', -1.72, s=.72); M.au_mur('horloge_mur', 'e', -.75, z=1.9); M.au_mur('table_d', 'n', -3.4); M.au_mur('radio', 'n', -3.4, z=.84, e=.15, col=False); M.au_mur('cadre_b', 'n', -2.3, z=1.45); M.au_mur('portemanteau', 's', -1.0, z=1.55); M.lampe('lampe_indus', -2.0, -1.6, s=.8)
 # ---- the store behind the front door
 M.r = sto; M.au_mur('etabli', 'w', 2.05); M.au_mur('boite_outils', 'w', 1.5, z=.92, e=.2, col=False); M.au_mur('rack', 'e', 2.95); M.au_mur('carton', 'e', 2.8, z=.45, col=False); M.au_mur('bidon', 'e', 3.15, z=.93, e=.12, col=False); M.au_mur('casier_b', 'e', 2.8, z=.93, e=.08, col=False); M.au_mur('vivres', 'e', 2.95, z=1.43, e=.2, col=False); M.au_mur('caisse_b', 'n', -1.15); M.au_mur('caisse_a', 'n', -1.15, z=.46, e=.08, col=False)
 M.au_mur('tonneau', 's', -2.25); M.au_mur('seau', 's', -2.9); M.au_mur('banc', 's', -3.7) if 0 else M.au_mur('coffre_outils', 's', -3.55); M.lampe('lampe_indus', -1.6, 2.2, s=.75)

@@ -119,6 +119,9 @@ def porte_haute(M, side, x, w, h, z, r=3):
     a, b = x - w / 2, x + w / 2; M.r = R[r]; got, c, q, r_ = M.ouvre(side, a, b, z, z + h); o = M.open[-1]; M.reveal(o, 'Pierre de taille', seuil='Pierre de taille'); e = abs(q - c); f = .05; F_ = M.local(side, c)
     for p, q_ in (((a, 0, z), (a + f, min(.14, e), z + h)), ((b - f, 0, z), (b, min(.14, e), z + h)), ((a + f, 0, z + h - f), (b - f, min(.14, e), z + h))): M.bloc(side, c, p, q_, 'Bois peint')
     for p, q_ in (((a - .09, -.02, z), (a, .02, z + h + .09)), ((b, -.02, z), (b + .09, .02, z + h + .09)), ((a, -.02, z + h), (b, .02, z + h + .09))): M.bloc(side, q, p, q_, 'Bois peint', layer='meuble')
+    for i in range(4):          # the sill, whole and out to the balcony: its edge was black
+        for d0, d1 in ((.0, e + .004),): M.bloc(side, c, (a + .004 + i * (w - .008) / 4, d0, z - .03), (a + .004 + (i + 1) * (w - .008) / 4, d1, z + .004), 'Pierre de taille', layer='meuble')
+    if r == 3: M.bloc(side, c, (a + .004, -.100, z - .055), (b - .004, .002, z + .008), 'Pierre de taille')          # outside (depth counts inwards from the outer face): daylight, not the baked light
     W_, H_, t_ = w - 2 * f - .006, h - f - .012, .045; n = f"porte_{M.kind}_{len(M.portes)}"; M.assets[n] = M.feuille('vitree', W_, H_, t_, 'Bois peint', None, None, -1); t = b - f - .003 if side in 'se' else a + f + .003; X_, Y_, _ = F_(t, .04 + t_ / 2, 0)
     M.portes.append(dict(x=round(X_, 3), y=round(Y_, 3), z=round(z + .006, 3), a=ANG[side], w=round(W_, 3), h=round(H_, 3), s=-1, o=95, m=n, t='bois', d=[round(v, 2) for v in F_(x, 0, 0)[:2]], v=side)); M.sweep.append((X_, Y_, W_, ANG[side], -1, z))
 D = dict(style='vitree', bois='Bois peint', battants=2, cadre='Bois peint', tableau='Pierre de taille')

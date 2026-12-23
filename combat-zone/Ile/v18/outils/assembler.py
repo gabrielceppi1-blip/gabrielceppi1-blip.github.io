@@ -2,7 +2,7 @@
 plus_dedans.json/.bin (houses and leaves), the furniture, pictures of light, materials; portes.json / butin.json of both maps."""
 import json, os, sys, glob, shutil, numpy as np
 S = "/tmp/claude-0/s/676820219990/scratchpad"; V = S + "/v18"; P = sys.argv[1].rstrip("/"); only = sys.argv[2:]
-OPEN = set("maison etage residence immeuble cabane baraque caserne cabanon maison_rondins maison_bois maison_verte maison_brulee manoir vieille_ferme grange_atelier bunker garage villa mairie epicerie commerce".split())   # one could already go in: on the small maps their doors stay open
+OPEN = set("maison etage residence immeuble cabane baraque caserne cabanon maison_rondins maison_bois maison_verte maison_brulee manoir vieille_ferme grange_atelier cabane_tole bunker garage villa mairie epicerie commerce".split())   # one could already go in: on the small maps their doors stay open
 A, M, blob, D, B, used = {}, {}, bytearray(), {}, {}, set()
 for f in sorted(glob.glob(V + "/pack/*.json")):
     k = os.path.basename(f)[:-5]

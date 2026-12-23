@@ -192,7 +192,7 @@ M.lampe('lampe_indus', 2.9, -2.6, s=.8)
 M.r = san
 for y in (.22, .92): M.au_mur('lavabo', 'w', y)
 M.au_mur('toilettes', 'w', 1.92); M.au_mur('toilettes', 'w', 2.76)
-for y in (1.45, 2.32): M.box((A, y, E + .12), (-5.02, y + .035, E + 1.95), 'Planches blanches', layer='meuble'); M.box((-5.06, y - .01, E), (-5.0, y + .045, E + 1.98), 'Bois peint', layer='meuble', col=False); hublot(-4.9, 1.2)
+for y in (1.45, 2.32): M.box((A + .02, y, E + .12), (-5.40, y + .035, E + 1.95), 'Planches blanches', 'sntb', 'meuble', False); M.box((-5.40, y, E + .12), (-5.063, y + .035, E + 1.95), 'Planches blanches', 'sntb', 'meuble', False); M.box((A, y, E + .12), (-5.02, y + .035, E + 1.95), 'Noir', 'snwet', '', True); M.box((-5.06, y - .01, E), (-5.0, y + .045, E + 1.98), 'Bois peint', layer='meuble', col=False); hublot(-4.9, 1.2)
 M.r = foy
 M.meuble('tapis_0', 3.9, 2.2, 90, s=.85); M.meuble('canape_c', 3.75, .95, 180, s=.92) if 0 else M.meuble('canape_c', 3.9, 3.3, 0, s=.9); M.meuble('table_basse_b', 3.9, 2.15, 0); M.au_mur('meuble_tv', 's', 4.72, s=(.80, 1, 1)); M.au_mur('tele_a', 's', 4.72, z=.68, col=False); M.meuble('fauteuil_c', 2.15, 2.1, 75, s=.88)
 M.meuble('table_b', -.6, 2.0, 0); M.meuble('chaise_c', -.6, 1.15, 180); M.meuble('chaise_c', -1.4, 2.1, 90); M.meuble('chaise_c', .22, 2.1, 270); M.meuble('bol', -.6, 2.0, 0, z=.78, col=False); M.au_mur('biblio_a', 's', 1.55)

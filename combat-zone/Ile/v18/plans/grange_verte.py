@@ -17,6 +17,22 @@ def pose(M, nom, x, y, a=0, z=0., s=1., col=True, r=None):
 def face(M, pts, m, vers, layer="in", col=True):
     """A flat face seen from the side it looks to (vers)."""
     q = np.array(pts, float); n = np.cross(q[1] - q[0], q[2] - q[0]); q = q if n @ np.array(vers, float) > 0 else q[::-1]; M.poly(q, m, layer, col)
+_box = Maison.box
+def _boite(self, a, b, m, faces="snwetb", layer="near", col=True, k=None):
+    """The same box; a big one is cut in squares, or its corners alone (in the floor, under a beam) would give it their darkness."""
+    lo, hi = np.minimum(a, b).astype(float), np.maximum(a, b).astype(float); d = np.sort(hi - lo)
+    if layer != "meuble" or d[2] < 1.2 or (d[0] < .17 and d[1] < .6): return _box(self, a, b, m, faces, layer, col, k)
+    if col: _box(self, a, b, m, faces, "", True, k)
+    for f in faces:
+        ax = dict(w=0, e=0, s=1, n=1, b=2, t=2)[f]; u, v = [i for i in range(3) if i != ax]; c = (hi if f in "ent" else lo)[ax]; out = np.zeros(3); out[ax] = 1 if f in "ent" else -1; U, V = [np.linspace(lo[i], hi[i], max(1, int(math.ceil((hi[i] - lo[i]) / .85))) + 1) for i in (u, v)]
+        for p, q in zip(U, U[1:]):
+            for s, t in zip(V, V[1:]):
+                L = []
+                for x, y in ((p, s), (q, s), (q, t), (p, t)): w = np.zeros(3); w[ax], w[u], w[v] = c, x, y; L.append(tuple(w))
+                n = np.cross(np.subtract(L[1], L[0]), np.subtract(L[2], L[0])); L = L if n @ out > 0 else L[::-1]
+                if ax != 2: i = min(range(4), key=lambda i: (round(L[i][2], 4), 0 if abs(L[(i + 1) % 4][2] - L[i][2]) < 1e-6 else 1)); L = L[i:] + L[:i]
+                self.poly(L, m, layer, False, k=k)
+Maison.box = _boite
 def barreaux(M, pas=.52):
     """Nobody walks or jumps through a pane: thin bars that one only bumps into, close enough for a body, not for a bullet."""
     for o in M.open:

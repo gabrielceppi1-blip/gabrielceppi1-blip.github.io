@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0, "/tmp/claude-0/s/676820219990/scratchpad/v18/outils")
 from maisons import *
 G_ = ('green_metal_rust_gris.webp', 'green_metal_rust_n.webp')      # smooth metals: the plate of the game is a chequered one
-matiere('Fonte', *G_, [.075, .08, .085], .7, 2.); matiere('Acier lisse', *G_, [.20, .21, .23], .5, 2.); matiere('Bronze', *G_, [.17, .125, .055], .5, 2.)
+matiere('Fonte', *G_, [.075, .08, .085], .7, 2.); matiere('Acier lisse', *G_, [.20, .21, .23], .5, 2.); matiere('Bronze', *G_, [.088, .070, .036], .40, 2.)
 matiere('Papier', None, None, [.74, .71, .62], .9, 1.); matiere('Cire', None, None, [.86, .80, .64], .6, 1.)
 # ----- small helpers (same block in every plan of this series) -----
 def boite(M, x, y, w, d, an, lo, hi, nom, col=True):
@@ -169,7 +169,7 @@ def debris(n, x, y, a, s, z=0.):
     pose(M, n, x, y, a, z, s, col=False); X_, Y_, w, d, an, lo, hi, _, _ = M.hulls.pop(); boite(M, X_, Y_, w * .62, d * .62, an, Z, Z + (hi - lo) * .55, 'gravats')
 debris('terre_gravats_b', -3.1, -9.8, 30, .55); debris('terre_gravats_b', 9.2, 2.6, 200, .62); debris('terre_gravats', -9.0, 9.2, 80, .5); debris('toit_effondre', 8.4, -8.6, 25, .62)
 # the bell that fell down the shaft
-v = np.array([.55, .25, .80]); v /= np.linalg.norm(v); tour(M, [(.74, 0), (.80, .02), (.66, .22), (.52, .55), (.46, .92), (.36, 1.08), (.12, 1.16), (.10, 1.30), (0, 1.32)], 'Bronze', np.array([.85, -9.9, Z + .22]), v, 26); tour(M, [(.74, 0), (.60, .22), (.47, .55), (.40, .95), (0, 1.05)][::-1], 'Metal rouille', np.array([.85, -9.9, Z + .22]), v, 26); boite(M, 1.15, -9.75, .85, .75, 0, Z, Z + 1.35, 'cloche')
+v = np.array([.55, .25, .80]); v /= np.linalg.norm(v); tour(M, [(.74, 0), (.80, .02), (.785, .07), (.73, .10), (.695, .16), (.712, .175), (.690, .20), (.60, .36), (.52, .55), (.485, .74), (.505, .755), (.503, .785), (.475, .80), (.46, .92), (.44, 1.0), (.36, 1.08), (.22, 1.13), (.12, 1.16), (.10, 1.30), (0, 1.32)], 'Bronze', np.array([.85, -9.9, Z + .22]), v, 26); tour(M, [(.74, 0), (.60, .22), (.47, .55), (.40, .95), (0, 1.05)][::-1], 'Metal rouille', np.array([.85, -9.9, Z + .22]), v, 26); boite(M, 1.15, -9.75, .85, .75, 0, Z, Z + 1.35, 'cloche')
 for a, l, x, y, z in ((20, 3.4, -1.6, -8.4, .10), (75, 2.6, -.3, -11.0, .08), (140, 2.9, 2.6, -8.3, .12)): c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); M.bar((x - c * l / 2, y - s * l / 2, Z + z), (x + c * l / 2, y + s * l / 2, Z + z + .35), .10, 'Bois sombre', 'meuble', True)
 for i, y in enumerate((-5.6, -4.3, -1.7, -.3)):
     if i != 2: M.meuble('banc_eglise', -2.35, y, 180 + (i % 3 - 1) * 4)

@@ -225,7 +225,7 @@ class Maison:
             c = float(np.median([h for h in L])) if L else q + s * .2; c = max(L, key=lambda h: s * h if s * h < s * c + .12 else -9e9) if L else c
         if s * (c - q) < .04: c = q + s * .04
         u, v = (c + s * av, q - s * .03); lo3, hi3 = ((a, min(u, v), lo), (b, max(u, v), hi)) if side in "sn" else ((min(u, v), a, lo), (max(u, v), b, hi)); got = self.ote(lo3, hi3) if ote else {}
-        if corps: u2 = c + s * corps; lo4, hi4 = ((a, min(u2, v), lo + .01), (b, max(u2, v), hi)) if side in "sn" else ((min(u2, v), a, lo + .01), (max(u2, v), b, hi)); self.col = clip(self.col, lo4, hi4)[0]          # the rough shape one bumps into stands further out than the wall
+        if corps: u2 = c + s * corps; lo4, hi4 = ((a, min(u2, v), lo + .07), (b, max(u2, v), hi)) if side in "sn" else ((min(u2, v), a, lo + .07), (max(u2, v), b, hi)); self.col = clip(self.col, lo4, hi4)[0]          # the rough shape one bumps into stands further out than the wall
         self.open.append(dict(ax="x" if side in "sn" else "y", c0=c, c1=q, a=a, b=b, lo=lo, hi=hi, side=side, r=r)); return got, c, q, r
     def reveal(self, o, m, layer="near", seuil=None):
         """The four sides of the hole, between the front and the room."""
@@ -364,6 +364,12 @@ class Maison:
         else: self.meuble(n, x, y, 0, z, s, None, r); zl = r["z"] + z + h * .9
         if eclaire: self.lamps.append([x, y, zl + .12])
     # ----- end -----
+    def sans_anciens(self, esc=None):
+        """garder=True, right after the rooms are known: the old furniture is gone from the picture, but not from what one bumps into; takes it away there too (it comes after the house in the list; esc: the box of the stairs, which stay)."""
+        T = self.col[..., :3]; c = T.mean(1); A = np.array([q[1].min(0) for q in self.quads]).min(0) + .23, np.array([q[1].max(0) for q in self.quads]).max(0) - .23; ins = ((c[:, :2] > A[0][:2]) & (c[:, :2] < A[1][:2])).all(1) & (c[:, 2] > A[0][2] - .25) & (c[:, 2] < A[1][2] + .1); on = np.zeros(len(T), bool)
+        for m, q, uv, n in self.quads: on |= (np.abs((T - q[0]) @ n).max(1) < .012) & ((T.min(1) >= q.min(0) - .03) & (T.max(1) <= q.max(0) + .03)).all(1)
+        st = np.zeros(len(T), bool) if esc is None else (c[:, 0] > esc[0]) & (c[:, 1] > esc[1]) & (c[:, 0] < esc[2]) & (c[:, 1] < esc[3]); L = np.where(ins & ~on & ~st)[0]
+        if len(L): k = L.min(); self.col = self.col[~(ins & (np.arange(len(T)) >= k))]; print(f"  old furniture: {len(T) - len(self.col)} faces of {len(T)} no longer in the way (from {k})")
     def walls(self):
         for r in self.rooms:
             x0, y0, x1, y1, z, h = (r[k] for k in ("x0", "y0", "x1", "y1", "z", "h"))
@@ -395,7 +401,7 @@ class Maison:
         """A man of 1.80 m passes through every door, even when the painted one is small: what stops him is cut wider than what one sees."""
         for o in self.open:
             if not o.get("porte"): continue
-            m, w = (o["a"] + o["b"]) / 2, max(o["b"] - o["a"], .90) / 2; s = OUT[o["side"]][1 if o["side"] in "sn" else 0]; u, v = o["c0"] + s * 1.9, o["c1"] - s * .06; lo, hi = o["lo"] + .015, max(o["hi"], o["lo"] + 2.08)
+            m, w = (o["a"] + o["b"]) / 2, max(o["b"] - o["a"], .90) / 2; s = OUT[o["side"]][1 if o["side"] in "sn" else 0]; u, v = o["c0"] + s * 1.9, o["c1"] - s * .06; lo, hi = o["lo"] + .07, max(o["hi"], o["lo"] + 2.08)
             A, B = ((m - w, min(u, v), lo), (m + w, max(u, v), hi)) if o["side"] in "sn" else ((min(u, v), m - w, lo), (max(u, v), m + w, hi)); self.col = clip(self.col, A, B)[0]
             # Lower, in front: no riser one does not see (the rough box of a building); the gentle slopes of perron() come instead.
             n = np.cross(self.col[:, 1, :3] - self.col[:, 0, :3], self.col[:, 2, :3] - self.col[:, 0, :3]); st = np.abs(n[:, 2]) < .60 * np.maximum(np.linalg.norm(n, axis=1), 1e-9); v = o["c0"] + s * .06; w += .12
@@ -418,12 +424,12 @@ class Maison:
             q["marches"], q["av"] = round(z - cur, 2), round(last + .08 if last else 0., 2)
             if q["s"] < 0: continue
             # A gentle slope, felt and not seen, on every riser of more than a hand and at the end of the steps: nobody stumbles on the way in.
-            w = q["w"] / 2 + .14 if not any(p["s"] < 0 and p["v"] == q["v"] and p["d"] == q["d"] for p in self.portes) else q["w"] + .14; R = []
+            w = q["w"] / 2 + .14 if not any(p["s"] < 0 and p["v"] == q["v"] and p["d"] == q["d"] for p in self.portes) else q["w"] + .14; R = []; e = 0.
             for (t0, h0), (t1, h1) in zip(prof, prof[1:]):
                 d = h0 - h1
-                if d > .11: R.append((t0 + .02, h0, t0 + .02 + d * 1.5, h1))
+                if d > .11: s_ = max(e, t0 + .02); e = s_ + d * 1.5; R.append((s_, h0, e, h1))          # each slope starts where the one above ends: no lip between them
                 elif d < -.11: R.append((t1 - .02 + d * 1.5, h0, t1 - .02, h1))
-            R.append((last + .06 if last else .0, cur, (last + .06 if last else .0) + .66, cur - .44))
+            s_ = max(e, last + .06 if last else .0); R.append((s_, cur, s_ + .66, cur - .44))
             for t0, h0, t1, h1 in R:
                 P = lambda t_, u, h: (x + nx * t_ - ny * u, y + ny * t_ + nx * u, h); k = [P(t0, -w, h0), P(t0, w, h0), P(t1, w, h1), P(t1, -w, h1)]; n_ = np.cross(np.subtract(k[1], k[0]), np.subtract(k[2], k[0])); k = k if n_[2] > 0 else k[::-1]; self.col = np.concatenate([self.col, fan([np.array([*v, 0, 0, 1, 0, 0]) for v in k])])
     def butin(self, step=.5):
@@ -444,6 +450,42 @@ class Maison:
                     for q in self.trap:
                         if ok and q[0] - .35 < x < q[2] + .35 and q[1] - .35 < y < q[3] + .35 and abs(q[4] - z) < .3: ok = False
                     if ok: out.append([round(float(x), 2), round(float(y), 2), round(z, 3)])
+        return out
+    def atteint(self, spots, P=.1):
+        """Only the places one can really walk to (a man of 0.6 m, floor by floor)."""
+        C = self.col[..., :3]; x0, y0 = min(r["x0"] for r in self.rooms) - 1.2, min(r["y0"] for r in self.rooms) - 1.2; x1, y1 = max(r["x1"] for r in self.rooms) + 1.2, max(r["y1"] for r in self.rooms) + 1.2; W, H = int((x1 - x0) / P) + 1, int((y1 - y0) / P) + 1; out = []
+        for z in sorted(set(round(s[2], 2) for s in spots)):
+            lo, hi = z + .16, z + 1.55; T = C[(C[..., 2].max(1) > lo) & (C[..., 2].min(1) < hi)]; B = np.zeros((H, W), bool)
+            for t in T:
+                e = max(np.linalg.norm(t[1] - t[0]), np.linalg.norm(t[2] - t[0]), np.linalg.norm(t[2] - t[1])); n = min(160, max(2, int(e / .07))); u, v = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, n + 1)); k = u + v <= 1.0001; Q = t[0] + u[k][:, None] * (t[1] - t[0]) + v[k][:, None] * (t[2] - t[0]); Q = Q[(Q[:, 2] >= lo) & (Q[:, 2] <= hi)]; i, j = ((Q[:, 1] - y0) / P).round().astype(int), ((Q[:, 0] - x0) / P).round().astype(int); g = (i >= 0) & (i < H) & (j >= 0) & (j < W); B[i[g], j[g]] = True
+            D = np.zeros_like(B)
+            for a in range(-3, 4):
+                for b in range(-3, 4):
+                    if a * a + b * b <= 9.1: D[max(0, a):H + min(0, a), max(0, b):W + min(0, b)] |= B[max(0, -a):H + min(0, -a), max(0, -b):W + min(0, -b)]
+            ins = np.zeros_like(D)
+            for q in self.rooms:
+                if abs(q["z"] - z) > .06: continue
+                ins[int((q["y0"] - y0) / P):int((q["y1"] - y0) / P) + 1, int((q["x0"] - x0) / P):int((q["x1"] - x0) / P) + 1] = True
+                if q["tremie"]: a, c, b, d = q["tremie"]; D[int((c - y0) / P) + 1:int((d - y0) / P), int((a - x0) / P) + 1:int((b - x0) / P)] = True
+            # the largest place one can walk in: grown from every free point at once, label by label
+            L = np.where(~D, np.arange(1, H * W + 1).reshape(H, W), 0)
+            while True:
+                M = L.copy()
+                for ax, s in ((0, 1), (0, -1), (1, 1), (1, -1)):
+                    R = np.roll(L, s, ax); R[(0 if s > 0 else -1) if ax == 0 else slice(None), (0 if s > 0 else -1) if ax == 1 else slice(None)] = 0; M = np.maximum(M, R)
+                M[D] = 0
+                for _ in range(6):                             # jump: every point takes the label its own label has
+                    F = M.ravel(); K = np.maximum(F, np.where(F > 0, F[np.maximum(F, 1) - 1], 0)); M = K.reshape(H, W)
+                if (M == L).all(): break
+                L = M
+            q = L[ins & (L > 0)]
+            if not len(q): continue
+            v, n = np.unique(q, return_counts=True); best = L == v[n.argmax()]
+            for s in spots:
+                if abs(s[2] - z) < .02:
+                    i, j = int(round((s[1] - y0) / P)), int(round((s[0] - x0) / P))
+                    if best[max(0, i - 2):i + 3, max(0, j - 2):j + 3].any(): out.append(s)
+        if len(out) < len(spots): self.note.append(f"{len(spots) - len(out)} places of {len(spots)} out of reach, left out")
         return out
     def verifie(self, spots):
         say = self.note.append
@@ -472,7 +514,7 @@ class Maison:
         if len(spots) < 4: say(f"only {len(spots)} free places on the floor")
     def fini(self, lum=None):
         """Writes the pack of this building, what the light needs, and says what looks wrong."""
-        self.walls(); self.col = np.concatenate([self.col] + self.extra) if self.extra else self.col; self.larges(); self.perron(); spots = self.butin(); self.verifie(spots); A = {}; blob = bytearray(); mats = {}
+        self.walls(); self.col = np.concatenate([self.col] + self.extra) if self.extra else self.col; self.larges(); self.perron(); spots = self.atteint(self.butin()); self.verifie(spots); A = {}; blob = bytearray(); mats = {}
         def store(a):
             while len(blob) % 4: blob.append(0)
             k = len(blob); blob.extend(a.tobytes()); return k
@@ -526,7 +568,11 @@ class Maison:
                 for q in FILES:
                     if m in pack(q)[0]["mats"]: M[m] = pack(q)[0]["mats"][m]; break
                 else: self.note.append("unknown material " + m)
-        D = [[p["d"][0], p["d"][1], p["v"]] for p in self.portes if p["s"] > 0]; json.dump(dict(assets=A, mats=M, butin={self.kind: spots}, portes={self.kind: D}), open(f"{PACK}/{self.kind}.json", "w"), separators=(",", ":")); open(f"{PACK}/{self.kind}.bin", "wb").write(blob); 
+        z0 = min([r["z"] for r in self.rooms] + [p["z"] for p in self.portes]) if self.portes else 0; D = []
+        for p in sorted(self.portes, key=lambda p: -p["s"]):          # one line for each doorway of the ground floor, whatever the side of its hinges
+            q = [p["d"][0], p["d"][1], p["v"]]
+            if q not in D and p["z"] < z0 + 1.3: D.append(q)
+        json.dump(dict(assets=A, mats=M, butin={self.kind: spots}, portes={self.kind: D}), open(f"{PACK}/{self.kind}.json", "w"), separators=(",", ":")); open(f"{PACK}/{self.kind}.bin", "wb").write(blob); 
         t = {l: sum(p["i"] // 3 for p in v) for l, v in parts.items()}; s = sum((r["x1"] - r["x0"]) * (r["y1"] - r["y0"]) for r in self.rooms); t["furniture"] = tri; print(f"{self.kind}: {len(self.rooms)} rooms {s:.0f} m2, {len(self.portes)} leaves, triangles {t}, col {len(c) // 9}, lamps {len(self.lamps)}, places {len(spots)}, {len(blob) / 1e6:.2f} Mo")
         for n in dict.fromkeys(self.note): print("  !", n)
 def place(quads, size):

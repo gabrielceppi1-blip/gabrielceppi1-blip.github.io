@@ -20,6 +20,30 @@ def adoucit(kind, R=.8, part=.5, suie=None, fond=None):
     if suie and g and g["k"] >= 0:                         # the furniture too
         P = np.concatenate([q for it in g["l"] for _, q, _, _ in pose(it)]); v = b[g["k"]:g["k"] + len(P) * 3].reshape(-1, 3); l = (v / 255.) ** 2 + (np.array(fond) if fond is not None else 0); v[:] = (np.sqrt(np.clip(l * suie(P, None)[:, None], 0, 1)) * 255).round().astype(np.uint8)
     b.tofile(f + ".bin")
+def decoupe(M, grand=.5):
+    """Before M.abrite(): the big faces that run through several rooms (floors, ceilings, walls) are cut along the rooms, so that none stays in the light of the outside."""
+    for k in [k for k in M.L if k[0] == "near" and not k[1].startswith(("Vitrage", "Feuilles"))]:
+        T = M.L[k]; P = T[..., :3]; e = np.max([np.linalg.norm(P[:, i] - P[:, (i + 1) % 3], axis=1) for i in range(3)], 0); S_ = T[e > grand]
+        if not len(S_): continue
+        for r in M.rooms: a, b = clip(S_, (r["x0"] - .04, r["y0"] - .04, r["z"] - .05), (r["x1"] + .04, r["y1"] + .04, r["z"] + r["h"] + .05)); S_ = np.concatenate([a, b])
+        M.L[k] = np.concatenate([T[e <= grand], S_])
+def abrite(M, maille=.9):
+    decoupe(M); M.abrite(maille=maille)
+    for k in [k for k in M.L if k[0] == "abri"]:                          # normals of the model that look away from their own face make a black light
+        T = M.L[k]; n = np.cross(T[:, 1, :3] - T[:, 0, :3], T[:, 2, :3] - T[:, 0, :3]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); bad = (T[..., 3:6].mean(1) * n).sum(1) < .3; T[bad, :, 3:6] = n[bad][:, None]
+def habille(M, r, mur=None, sol=None, plafond=None, quoi="."):
+    """After abrite(): new clothes for the walls, floor and ceiling of a room of a ready-made model (quoi: which of its materials)."""
+    for k in [k for k in M.L if k[0] == "abri" and re.search(quoi, k[1])]:
+        T = M.L[k]; n = np.cross(T[:, 1, :3] - T[:, 0, :3], T[:, 2, :3] - T[:, 0, :3]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); q = T[..., :3].mean(1) + n * .05; done = np.zeros(len(T), bool)
+        ins = (q[:, 0] > r["x0"] - .03) & (q[:, 0] < r["x1"] + .03) & (q[:, 1] > r["y0"] - .03) & (q[:, 1] < r["y1"] + .03) & (q[:, 2] > r["z"] - .03) & (q[:, 2] < r["z"] + r["h"] + .05)
+        for sel, m in ((np.abs(n[:, 2]) < .35, mur), (n[:, 2] > .7, sol), (n[:, 2] < -.7, plafond)):
+            g = ins & sel & ~done
+            if not m or m == k[1] or not g.any(): continue
+            X = T[g].copy(); P = X[..., :3]; nn = n[g]; f = metres(m)
+            if m == mur: u = np.stack([-nn[:, 1], nn[:, 0], 0 * nn[:, 0]], 1); u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-9); X[..., 6] = (P * u[:, None]).sum(2) / f; X[..., 7] = -P[..., 2] / f
+            else: X[..., 6] = P[..., 0] / f; X[..., 7] = -P[..., 1] / f
+            X[..., 3:6] = nn[:, None]; M.tri("abri", m, X); done |= g
+        M.L[k] = T[~done]
 def objet(M, n, x, y, a=0, z=0., s=1., col=True, garde=None):
     """A thing of the game's own packs (not of the furniture sheet) placed in the last room said."""
     A, _, b = source(n); an = math.radians(a); at = np.array([x, y, M.r["z"] + z]); s = np.array([s, s, s] if np.isscalar(s) else s); Q = []
@@ -40,6 +64,11 @@ def tombe(M, n, x, y, z=0., a=0, axe=0, t=90, s=1., col=True):
     Q = np.concatenate([T[..., :3].reshape(-1, 3) for _, T in L]); lo, hi = Q.min(0), Q.max(0); at = np.array([x - (lo[0] + hi[0]) / 2, y - (lo[1] + hi[1]) / 2, M.r["z"] + z - lo[2]])
     for m, T in L: T[..., :3] += at; M.tri("meuble", m, T)
     lo, hi = lo + at, hi + at; M.hulls.append(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2, 0., lo[2], hi[2], n, bool(col))); col and M.box(lo + (.05, .05, 0), hi - (.05, .05, .02), "Noir", "snwet", "", True)
+def vraie(M, side, x, c, w, h, z, e=.10, dp=.03, col=None, prof=.16, garde=None, **k):
+    """The closed leaf that the model shows in a hole of its wall becomes the leaf that turns. garde: materials that belong to the leaf."""
+    F = M.local(side, c); A, B = F(x - w / 2, -prof, z + .006), F(x + w / 2, prof, z + h); lo, hi = np.minimum(A, B), np.maximum(A, B); got = {}
+    for q in [q for q in M.L if q[0] == "near" and (garde is None or re.search(garde, q[1]))]: M.L[q], i = clip(M.L[q], lo, hi); len(i) and got.__setitem__(q, i)
+    M.col = clip(M.col, *(col or (lo, hi)))[0]; M.porte_la(side, x, c, w, h, z, e=e, dp=dp, vieille=False, **k); n = f"porte_{M.kind}_{len(M.portes) - 1}"; q = M.portes[-1]; q["w"] = round(w - .006, 3); M.assets[n] = M.feuille("sienne", w - .006, h - .014, .045, None, got, (side, c, x - w / 2, z, w, h), 1)
 def cache(M, x, y, z): M.poly([(x, y, z), (x + .2, y, z), (x + .2, y + .2, z), (x, y + .2, z)], "Plafond", "in", col=False)      # one small hidden face: without a baked face the light is not made
 # A log house after the fire: soot on the walls, a hole burnt through the ceiling, black beams and ash on the floor, iron that did not burn; somebody camped there since.
 M = Maison('maison_brulee', garder=True); Z = .57; rng = np.random.default_rng(5)
@@ -60,7 +89,7 @@ M.r = gra; M.extra.append(fan([np.array([*p, 0, 0, 1, 0, 0]) for p in ((.3, 1.1,
 M.au_mur('gaziniere', 'e', -.75); M.lampe('lanterne', 1.30, -.72, z=.88); M.au_mur('buffet_b', 'e', -1.65, s=.95); tombe(M, 'chaise_c', .85, 3.55, 0, 35, 0, 90); tombe(M, 'table_f', .75, .02, 0, 80, 1, 97, s=.9); M.au_mur('poele', 'n', 1.2, e=.08)
 # ---- the room of the iron bed
 M.r = ch1
-M.meuble('lit_fer', -2.15, -1.12, 180, s=.96); tombe(M, 'armoire_a', -1.62, .05, 0, 180, 0, -90, s=.8); M.au_mur('chevet_a', 's', -1.35); poutre((-.95, -.9, Z + .05), (-2.55, -.35, 1.85), .06); tombe(M, 'miroir', -1.15, -1.55, 0, 60, 0, 88, col=False)
+M.meuble('lit_fer', -2.15, -1.12, 180, s=.96); tombe(M, 'chevet_a', -1.05, .55, 0, 20, 0, -90); M.au_mur('chevet_a', 's', -1.35); poutre((-1.35, .75, Z + .05), (-2.62, .15, 1.95), .06); tombe(M, 'miroir', -1.15, -1.55, 0, 60, 0, 88, col=False)
 # ---- somebody slept here since
 M.r = ch2
 M.box((-2.55, 1.30, Z + .005), (-1.72, 3.15, Z + .075), 'Rideau lin', 'snwet', 'meuble', False, k=.5); M.box((-2.50, 1.32, Z + .075), (-1.78, 1.70, Z + .15), 'Rideau lin', 'snwet', 'meuble', False, k=.5); M.box((-2.57, 2.05, Z + .076), (-1.66, 3.17, Z + .10), 'Finale lit toile', 'snwet', 'meuble', False)
@@ -71,6 +100,8 @@ cache(M, -2, 0, 3.3 + .34); M.fini(lum=32)
 def bruit(P, s): return .5 + .25 * (np.sin(P[:, 0] * 2.1 * s + 1.3 * np.sin(P[:, 1] * 1.7 * s)) + np.sin(P[:, 1] * 1.9 * s + 2.1 + 1.1 * np.sin(P[:, 2] * 2.3 * s + P[:, 0] * s)))
 def suie(P, N):
     """Smoke climbs: black under the ceiling, lighter at the foot of the walls; everything is blacker where the fire was."""
-    feu = np.exp(-(((P[:, 0] - .6) / 1.6) ** 2 + ((P[:, 1] - 1.4) / 2.4) ** 2)); h = np.clip((P[:, 2] - Z - .7) / 1.9, 0, 1); k = np.clip(.15 + .62 * h + .55 * feu + .5 * (bruit(P, 1.) - .5), 0, 1); k = np.where(P[:, 1] < -2.4, k * .6, k); camp = (P[:, 0] < -.7) & (P[:, 1] > 1.0); k = np.where(camp, k * .7, k); f = 1 - .86 * k
-    return f if N is not None else np.where(camp & (P[:, 2] < 1.3), 1., np.clip(f * .5, .10, .5))
-adoucit(M.kind, suie=suie, fond=(.020, .022, .025))
+    feu = np.exp(-(((P[:, 0] - .6) / 1.6) ** 2 + ((P[:, 1] - 1.4) / 2.4) ** 2)); h = np.clip((P[:, 2] - Z - .7) / 1.9, 0, 1); k = np.clip(.44 + .55 * h + .55 * feu + .75 * (bruit(P, 1.) - .5), 0, 1); k = np.where(P[:, 1] < -2.4, k * .75, k); camp = (P[:, 0] < -.7) & (P[:, 1] > 1.0); k = np.where(camp, k * .85, k); f = 1 - .90 * k
+    if N is not None: return f
+    g = np.where(camp & (P[:, 2] < 1.3), 1., np.clip(f * .5, .10, .5)); four = (P[:, 0] > .85) & (P[:, 1] > -1.1) & (P[:, 1] < -.4) & (P[:, 2] < Z + .875)          # the white stove went black too
+    return np.where(four, .07, g)
+adoucit(M.kind, suie=suie, fond=(.040, .043, .048))
