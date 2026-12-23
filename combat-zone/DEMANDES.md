@@ -147,7 +147,9 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [x] Échap ouvre le menu dans tous les modes ; bouton LANCER et arsenal réparés sur petit écran
 
 ## Pour la v1.3 (demandé le 22/12)
-- [ ] Mode zombies : s'inspirer des modes survie / opérations spéciales de MW 2019 et MW3 2011 (rythme, armurerie, vagues, objectifs) ; nos propres noms, cartes et sons.
-- [ ] Battle Royale : s'inspirer uniquement de Call of Duty Mobile.
+- [x] Mode zombies, esprit survie / opérations spéciales : départ au pistolet avec de l'argent, armurerie qui se débloque de vague en vague, défi à chaque vague, objectif toutes les 3 vagues (position à tenir, matériel, bombe), bilan payé, tourelle et mines à poser, 25 s de pause. (Sources lues limitées : pas de vidéo possible, plusieurs guides bloqués.)
+- [x] Battle Royale, esprit CoD Mobile : 6 spécialités avec pouvoir (touche X), bornes d'amélioration, gilets et sacs à niveaux 1 à 3, plaque d'identité du pote pour le relever sur place.
+- [ ] Battle Royale, idées suivantes : gros monstre gardien d'un butin sur l'île, brouilleur contre les véhicules, vue à la troisième personne.
 - [ ] Captures d'écran que le joueur doit envoyer pour le shop zombies : adapter.
+- [ ] Ses « trucs importants » pour la v1.3 : pas encore dits.
 - [ ] Steam : version Windows (.exe) à fabriquer, autre nom de jeu, frais de 100 $.
