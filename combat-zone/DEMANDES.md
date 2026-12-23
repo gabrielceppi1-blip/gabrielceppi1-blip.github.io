@@ -186,3 +186,27 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] Fin de manche zombies : grand tableau à droite, bien plus gros : zombies tués, tirs à la tête, dégâts (dont dans la tête), précision, points gagnés, dégâts reçus ; colonne du collègue seulement si on est deux
 - [ ] Zombies, atouts par niveaux (5) : grand chargeur (30 → 40 max), plus de chargeurs sur soi ; prix doux aux 2 premiers niveaux puis exponentiel (≈ 500, 800, 1200…) ; tous les autres atouts sur la même logique, proportionnés au mode
 - [ ] Zombies « addictif » : armurerie refaite, carrée et belle ; caisse mystère, bonus lâchés par les zombies, enchaînements qui rapportent
+- [ ] (v1.5) manche 100 et exfiltration, voir plus bas
+- [ ] Donner un sens à l'argent en fin de partie (manche 16+) : forge, recrues, plan d'évasion ; difficulté et argent cohérents ; sauvegarde toutes les 5 manches
+- [x] Atouts au milieu à gauche en colonne ; argent plus gros (ne doit jamais être caché)
+- [ ] Entrepôts et maisons trop vides, trop pareils ; caisses rangées (pas buggées par terre), pots de fleurs, objets partout. L'église est parfaite, c'est le niveau à atteindre
+- [ ] Le perso galère à monter les collines
+
+## v1.5 (demandé pendant la v1.4)
+- [ ] Zombies : manche 100 et grande exfiltration (hélicos, soldats, pick-up)
+- [ ] Zombies : 2 maps en plus, dans l'esprit « bus qui relie des lieux dans le brouillard » et « petite ville en ruine » (notre propre plan)
+- [ ] Les derniers gros morceaux
+- [ ] Graphismes : chercher de très bons modèles 3D gratuits (Sketchfab/Objaverse, Poly Haven, GitHub…), monter fortement le niveau, densité et détails partout, rendu proche d'un jeu mobile récent
+- PERMANENT : à chaque version, patch note (corrigé / ajouté) AVEC des captures d'écran
+- [ ] (v1.4) Animation de plaque : enlever le gros truc en plus, juste la plaque qui rentre dans le gilet ; touche maintenue = plaques en continu jusqu'à gilet plein
+- [ ] Manches qui évoluent (plan du joueur) : 1-2 petits zombies ; 3 petits + chiens ; 4 un peu plus costauds ; 5 uniquement 2 hélicos ; 6 gros zombies + chiens ; 7-9 gros zombies, explosifs, de plus en plus nombreux ; 10 un seul mastodonte ; 11-14 zombies plus forts ; 15 deux mastodontes + zombie qui se protège (tir critique hors garde, pas de tête quand il se protège) ; 16-17 encore plus gros ; puis 3 hélicos ; 20 mastodontes + zombies ; 25+ tout ensemble, exponentiel. Après chaque mastodonte les zombies sont plus forts
+- [ ] Chiens (une manche sur 2-3) : ils sautent dessus, joueur au sol, touche E pour leur craquer le cou, sinon leur tirer dessus
+- [ ] IA zombies encore plus fluide, cible = le joueur même au bout de la rue ; les tourelles deviennent des cibles
+- [ ] Quêtes de la partie : plus belles, mieux faites, moins envahissantes
+- [ ] Machines à atouts réparties sur la map, à allumer avec un générateur à mettre en marche ; 6 atouts au maximum par joueur : gros costaud (tenir 6-8 coups au lieu de 2), réanimation rapide, course, recharge rapide, double coup (chaque balle compte double), pierre tombale (à deux : si on meurt et qu'on revient à la manche suivante, elle est à l'endroit de la mort et rend tous les atouts sauf elle-même). Mourir = perdre tous ses atouts. NOS noms et nos dessins
+- [ ] L'armurerie actuelle « c'est vraiment pas mal » : la garder pour AMÉLIORER les atouts
+- [ ] Stand AVION : symbole d'avion sur la carte ET à l'écran (repère qui suit le regard) : visée rapide, atouts d'armes…, groupe d'intervention léger à la mitraillette (3000 $), groupe lourd blindé, gros casques, très résistant (5000 $)
+- [ ] Stand GRENADE : tout l'explosif : C4, tourelle, lance-grenades, lance-roquettes
+- [x] (v1.4) Zombies qui disparaissent quand on court et réapparaissent à côté : supprimé, ils courent derrière le joueur
+- [ ] v1.5, le bond : chercher soi-même des modèles gratuits (GitHub, Sketchfab, Poly Haven…) : armes, voitures, terrains, objets et intérieurs de maison beaucoup plus réalistes ; Battle Royale « zinzin » avec ses coffres ; mode zombies amélioré à fond
+- [ ] **v1.6** : après zombies et Battle Royale (v1.5), le même bond pour le MULTIJOUEUR (graphismes, armes, contenu)

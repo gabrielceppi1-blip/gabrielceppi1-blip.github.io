@@ -18,51 +18,69 @@ export const ARMS=[
  {n:'BL-30',m:'bl',mag:'bl_chargeur',bolt:'bl_culasse',grip:[-.062,-.085,.40],hand:['garde',.30,-.012,.034],well:[.093,-.100],muzzle:[.861,0],port:[.085,.006],rail:[.09,.0215],side:[.36,-.010,.024],under:[.36,-.046],opt:'bl_lunette',cal:'762',size:7,wait:1.02,hand2:1,snd:'tir5',rate:1.12,up:.028,wob:.0072,wide:.045,zoom:60,load:2.4,mob:.46},
  {n:'SL-7',m:'sl',mag:'sl_chargeur',stock:'sl_crosse',grip:[-.048,-.095,.42],hand:['garde',.27,-.002,.035],well:[.104,-.122],muzzle:[.5865,0],port:[.05,.010],rail:[.04,.0443],side:[.30,.0,.030],under:[.30,-.037],opt:'opt_point',cal:'762',size:20,wait:.108,auto:1,snd:'tir2',rate:.92,up:.0104,wob:.0048,wide:.013,zoom:27,load:2.25,mob:.56},
  {n:'AX-3',m:'ax',mag:'ax_chargeur',grip:[-.070,-.080,.30],hand:['poing',.162,-.090,.018],well:[-.19,-.150],muzzle:[.3579,0],port:[-.20,.010],rail:[.03,.047],side:[.20,.006,.030],under:0,opt:'opt_holo',cal:'556',size:30,wait:.082,auto:1,snd:'tir1',rate:.94,up:.0056,wob:.0034,wide:.0125,zoom:28,load:2.45,mob:.68},
- {n:'SA-12',m:'sa',grip:[-.075,-.095,.36],hand:['garde',.275,-.030,.028],well:[.05,-.06],muzzle:[.625,0],port:[.06,.004],rail:[.12,.0195],side:[.40,-.028,.026],under:null,opt:'opt_point',cal:'12',size:8,wait:.30,shell:1,shot:8,snd:'tir5',rate:1.4,up:.024,wob:.0085,wide:.040,spread:.036,zoom:14,load:.50,mob:.58}];
+ {n:'SA-12',m:'sa',grip:[-.075,-.095,.36],hand:['garde',.275,-.030,.028],well:[.05,-.06],muzzle:[.625,0],port:[.06,.004],rail:[.12,.0195],side:[.40,-.028,.026],under:null,opt:'opt_point',cal:'12',size:8,wait:.30,shell:1,shot:8,snd:'tir5',rate:1.4,up:.024,wob:.0085,wide:.040,spread:.036,zoom:14,load:.50,mob:.58},
+ // Against the dead only: six barrels that must first gather speed.
+ {n:'GT-7',m:'mini',barrels:'mini_canons',spin:1,grip:[-.166,.093,.10],hand:['garde',.085,.118,.018],well:[.02,-.10],muzzle:[.655,0],port:[.05,-.02],rail:[.0,.11],side:[.2,.0,.05],under:null,opt:'',iron:[.16,-.1],cal:'762',size:400,wait:.036,auto:1,snd:'tir2',rate:1.35,up:.0026,wob:.0040,wide:.030,zoom:4,load:5.2,mob:.12,hipz:-.22,hipy:-.02}];
 const LIST=ARMS;
 /** Bigger magazines, against the dead. */
 export const BOOST={size:1};
 /** Fresh weapons, for a display that must not touch those of the player. */
-const RAW=ARMS.map(a=>({...a}));export const spare=()=>RAW.map(a=>({...a}));
+const RAW=ARMS.map(a=>({...a}));/** Between the two pistols, in metres. */
+const GAP=.27;export const gap=GAP;
+export const spare=()=>RAW.map(a=>({...a}));
 /** Every piece of a weapon as it lies on the ground or hangs on a soldier: [asset, x, y, z]. */
-export const pieces=a=>[[a.m],...['mag','slide','bolt','pump','stock','extra','iron3'].filter(k=>a[k]&&!(k==='iron3'&&a.opt)).map(k=>[a[k]]),...a.drum?[[a.drum,0,a.axis,0]]:[],...a.opt?[/_lunette$/.test(a.opt)?[a.opt]:[a.opt,0,a.rail[1],-a.rail[0]]]:[]];
+export const pieces=a=>[[a.m],...['mag','slide','bolt','pump','stock','extra','iron3','barrels'].filter(k=>a[k]&&!(k==='iron3'&&a.opt)).map(k=>[a[k]]),...a.drum?[[a.drum,0,a.axis,0]]:[],...a.opt?[/_lunette$/.test(a.opt)?[a.opt]:[a.opt,0,a.rail[1],-a.rail[0]]]:[]];
 /** What a weapon found on the island already carries, from its rarity. */
 export function found(a,lv,mine={}){const s={optique:mine.optique??a.opt};const put=(k,v)=>{if(fits(a,v))s[k]=v};if(lv>=1){put('dessous','poignee');put('chargeur','rapide')}if(lv>=2){put('museau',a.cal==='9'?'silencieux':'compensateur');put('chargeur','grand');put('laser','laser');if(!s.optique)put('optique','opt_point')}return s}
 /** What can be fitted. e: effects, multiplied (or added for size and zoom). lv: level of the weapon needed. */
-export const PLACES=[['museau','Museau'],['canon','Canon'],['optique','Optique'],['laser','Laser'],['dessous','Sous le canon'],['chargeur','Chargeur'],['balles','Munitions'],['crosse','Crosse']];
+export const PLACES=[['museau','Museau'],['canon','Canon'],['optique','Optique'],['laser','Laser'],['dessous','Sous le canon'],['chargeur','Chargeur'],['balles','Munitions'],['detente','Poignée arrière'],['crosse','Crosse']];
 export const PARTS={
  silencieux:{t:'Silencieux',p:'museau',lv:2,d:'Tir étouffé, presque pas de flamme. Les ennemis t’entendent beaucoup moins.',e:{quiet:1,range:.9,up:.92,mob:.95}},
  compensateur:{t:'Compensateur',p:'museau',lv:4,d:'Retient l’arme pendant les rafales.',e:{up:.72,wob:.85}},
  frein:{t:'Frein de bouche',p:'museau',lv:6,vu:'compensateur',d:'L’arme ne monte presque plus. Elle est un peu moins précise sans viser.',e:{up:.62,wide:1.12}},
  silencieux_lourd:{t:'Silencieux lourd',p:'museau',lv:9,vu:'silencieux',d:'Discret sans perdre de portée, mais long et lourd.',e:{quiet:1,range:1.06,up:.88,mob:.86}},
+ cache_flamme:{t:'Cache-flamme',p:'museau',lv:3,vu:'compensateur',d:'Ton tir se voit moins et part plus droit, mais l’arme remonte un peu plus.',e:{wide:.88,range:1.06,up:1.06}},
+ etrangleur:{t:'Étrangleur',p:'museau',lv:3,vu:'compensateur',d:'Les plombs restent groupés : tu tues de plus loin. L’arme est moins vive.',e:{spread:.66,range:1.22,mob:.93}},
  canon_long:{t:'Canon long',p:'canon',lv:2,d:'Tes balles gardent leur force bien plus loin. L’arme est plus lente à lever.',e:{range:1.3,up:.93,mob:.88}},
  canon_court:{t:'Canon court',p:'canon',lv:3,d:'Arme vive et maniable de près. Elle perd de la portée.',e:{range:.8,up:1.08,mob:1.18,wide:.86}},
  canon_lourd:{t:'Canon lourd',p:'canon',lv:7,d:'Épais et stable : parfait pour les longues rafales.',e:{range:1.14,up:.82,wob:.74,mob:.84}},
- opt_point:{t:'Point rouge',p:'optique',lv:1,d:'Vitre ouverte et point rouge. Parfait de près.',e:{zoom:0}},
- opt_holo:{t:'Holographique',p:'optique',lv:3,d:'Grand cercle lumineux, très lisible en mouvement.',e:{zoom:3}},
- opt_x4:{t:'Lunette ×4',p:'optique',lv:5,d:'Pour les collines et les toits.',e:{zoom:20,wide:1.05},scope:4},
- opt_x6:{t:'Lunette ×6',p:'optique',lv:7,d:'Très longue distance.',e:{zoom:32,wide:1.1,mob:.92},scope:6},
+ opt_point:{t:'Point rouge',p:'optique',lv:1,d:'Vitre ouverte et point rouge. Ton arme se lève vite, elle grossit peu.',e:{zoom:0,mob:1.03,wide:1.03}},
+ opt_holo:{t:'Holographique',p:'optique',lv:3,d:'Grand cercle lumineux, très lisible en mouvement. Un peu plus lourd.',e:{zoom:3,wob:.95,mob:.97}},
+ opt_mini:{t:'Mini point rouge',p:'optique',lv:2,vu:'opt_point',d:'Minuscule et léger : l’arme se lève plus vite, mais elle secoue un peu plus.',e:{zoom:-3,mob:1.09,up:1.05}},
+ opt_x2:{t:'Holo ×2',p:'optique',lv:4,vu:'opt_holo',d:'Le cercle lumineux qui grossit deux fois. Bon partout, un peu lourd.',e:{zoom:11,range:1.05,wob:.93,mob:.93}},
+ opt_x3:{t:'Lunette ×3',p:'optique',lv:4,vu:'opt_x4',d:'Compacte, idéale à moyenne distance.',e:{zoom:14,range:1.06,up:.96,mob:.93,wide:1.03},scope:3},
+ opt_x4:{t:'Lunette ×4',p:'optique',lv:5,d:'Pour les collines et les toits. Plus lente à lever.',e:{zoom:20,range:1.10,up:.95,mob:.88,wide:1.08},scope:4},
+ opt_x6:{t:'Lunette ×6',p:'optique',lv:7,d:'Très longue distance. Lourde, et mauvaise de près.',e:{zoom:32,range:1.18,up:.92,wide:1.18,mob:.80},scope:6},
  ksr_lunette:{t:'Lunette ×8',p:'optique',lv:1,d:'La grande lunette du fusil de précision.',e:{zoom:0},scope:8,only:['LR-50']},
  bl_lunette:{t:'Lunette ×7',p:'optique',lv:1,d:'La lunette d’origine, large et lumineuse.',e:{zoom:0},scope:8,only:['BL-30']},
- laser:{t:'Laser',p:'laser',lv:3,d:'Bien plus précis sans viser. Attention, on voit le point rouge.',e:{wide:.62}},
+ laser:{t:'Laser',p:'laser',lv:3,d:'Bien plus précis sans viser. Attention, on voit le point rouge.',e:{wide:.62,mob:.97}},
+ laser_tactique:{t:'Laser tactique',p:'laser',lv:6,vu:'lampe',d:'Tu vises et tu dégaines plus vite, et tu tires mieux sans viser. Il pousse l’arme sur le côté.',e:{wide:.78,mob:1.10,wob:1.08}},
  poignee:{t:'Poignée verticale',p:'dessous',lv:2,d:'Mieux tenue, mieux contrôlée.',e:{up:.86,wob:.72,mob:.97}},
  poignee_angle:{t:'Poignée inclinée',p:'dessous',lv:4,d:'Tu vises et tu sors ton arme plus vite.',e:{mob:1.13,up:.95}},
+ poignee_courte:{t:'Poignée courte',p:'dessous',lv:6,vu:'poignee',d:'Légère : tu restes précis en tirant sans viser et l’arme reste vive.',e:{wide:.86,mob:1.05,up:.95}},
  bipied:{t:'Bipied',p:'dessous',lv:8,d:'L’arme est posée, solide comme un roc. Lourd à transporter.',e:{up:.66,wob:.55,mob:.82}},
  petit:{t:'Chargeur léger',p:'chargeur',lv:2,vu:'',d:'Moins de balles, mais une arme plus vive et une recharge plus courte.',e:{size:.67,load:.86,mob:1.13}},
  grand:{t:'Grande capacité',p:'chargeur',lv:6,d:'Beaucoup plus de balles, mais recharge et visée plus lentes.',e:{size:1.5,load:1.18,mob:.90}},
+ double_tambour:{t:'Double tambour',p:'chargeur',lv:10,vu:'grand',d:'Deux fois plus de balles. Très lourd et très long à changer.',e:{size:2,load:1.42,mob:.80}},
  sans_crosse:{t:'Sans crosse',p:'crosse',lv:3,d:'Bien plus rapide à sortir et à viser. L’arme bouge beaucoup plus.',e:{up:1.38,wob:1.45,mob:1.22}},
- crosse_lourde:{t:'Crosse lestée',p:'crosse',lv:6,d:'L’arme ne bouge presque plus, mais elle est lourde.',e:{up:.84,wob:.70,mob:.86}},
+ crosse_lourde:{t:'Crosse lestée',p:'crosse',lv:6,vu:'',d:'L’arme ne bouge presque plus, mais elle est lourde.',e:{up:.84,wob:.70,mob:.86}},
  crosse_legere:{t:'Crosse évidée',p:'crosse',lv:2,d:'Tu vises plus vite. L’arme secoue un peu plus.',e:{mob:1.13,up:1.09}},
+ akimbo:{t:'Akimbo',p:'crosse',lv:5,vu:'',d:'Une arme dans chaque main : deux fois plus de balles et de tirs. Impossible de viser, moins précis, recharge longue.',e:{size:2,load:1.35,wide:1.9,range:.82,mob:.94}},
+ adhesif:{t:'Grip en caoutchouc',p:'detente',lv:2,vu:'',d:'La main ne glisse plus : l’arme monte moins, mais elle se lève moins vite.',e:{up:.90,wob:.92,mob:.96}},
+ bande:{t:'Bande adhésive',p:'detente',lv:3,vu:'',d:'Tu vises plus vite. L’arme bouge un peu plus.',e:{mob:1.08,wob:1.08}},
+ detente_legere:{t:'Détente légère',p:'detente',lv:5,vu:'',d:'L’arme tire plus vite, mais elle est plus difficile à tenir.',e:{wait:.91,up:1.08,wob:1.06}},
+ detente_lourde:{t:'Détente lourde',p:'detente',lv:7,vu:'',d:'Chaque balle frappe plus fort, à un rythme plus lent.',e:{wait:1.12,flesh:1.12,pierce:1.12}},
  rapide:{t:'Recharge rapide',p:'chargeur',lv:4,d:'Chargeur avec tirette : recharge un tiers plus vite.',e:{load:.68}},
  perforantes:{t:'Perforantes',p:'balles',lv:7,d:'Traversent les plaques et blessent les véhicules.',e:{pierce:1.35,up:1.06}},
  expansives:{t:'Expansives',p:'balles',lv:5,d:'Plus de dégâts sur la chair, moins sur les plaques.',e:{flesh:1.18,pierce:.8}},
  haute_vitesse:{t:'Haute vitesse',p:'balles',lv:4,d:'Balles plus rapides : elles frappent plus fort de loin.',e:{range:1.24,up:1.07}},
  subsoniques:{t:'Subsoniques',p:'balles',lv:6,d:'Un tir étouffé, même sans silencieux. Moins de portée.',e:{quiet:1,range:.78,up:.9}},
- tracantes:{t:'Traçantes',p:'balles',lv:2,d:'Tu vois chaque balle partir : facile de corriger ton tir.',e:{trace:1}}};
-const OPT={opt_point:{z:.0445,at:.036,eye:.15,r:.016},opt_holo:{z:.0465,at:-.012,eye:.13,r:.017,holo:1},opt_x4:{z:.054,at:-.08,eye:.06},opt_x6:{z:.0445,at:-.139,eye:.06},ksr_lunette:{z:.040,at:-.137,eye:.06},bl_lunette:{z:.0168,at:-.093,eye:.06}};
+ lourdes:{t:'Balles lourdes',p:'balles',lv:8,d:'Elles frappent plus fort partout, mais secouent l’arme et portent moins loin.',e:{flesh:1.10,pierce:1.10,up:1.14,range:.9}},
+ tracantes:{t:'Traçantes',p:'balles',lv:2,d:'Tu vois chaque balle partir : facile de corriger ton tir. Les ennemis aussi te voient.',e:{trace:1,wob:.95}}};
+const OPT={opt_point:{z:.0445,at:.036,eye:.15,r:.016},opt_holo:{z:.0465,at:-.012,eye:.13,r:.017,holo:1},opt_x4:{z:.054,at:-.08,eye:.06},opt_x3:{z:.054*.86,at:-.08*.86,eye:.06},opt_mini:{z:.0445*.74,at:.036*.74,eye:.15,r:.016*.74},opt_x2:{z:.0465,at:-.012,eye:.12,r:.017,holo:1},opt_x6:{z:.0445,at:-.139,eye:.06},ksr_lunette:{z:.040,at:-.137,eye:.06},bl_lunette:{z:.0168,at:-.093,eye:.06}};
 /** Bare barrel in front of each weapon, in metres: what can be made longer or shorter. Measured on the models. */
 const TUBE={};export const tube=a=>TUBE[a.n]??1;
-export const fits=(a,k)=>{const d=PARTS[k];if(d.only)return d.only.includes(a.n);if(d.p==='dessous')return!!a.under;if(d.p==='canon')return!a.small&&!a.six&&tube(a)>0;if((k==='silencieux_lourd'||k==='frein')&&(a.six||a.small))return false;if(k==='petit')return!a.six&&!a.shell;if(k==='bipied')return!!a.under&&(a.auto||a.hand2);if(d.p==='crosse')return!!a.stock;if(a.six&&(k==='grand'||k==='silencieux'||k==='compensateur'))return false;if(k==='rapide'||k==='grand')return!a.shell||k==='grand';if(a.small&&(k==='opt_x4'||k==='opt_x6'||k==='opt_holo'))return false;return true};
+export const fits=(a,k)=>{const d=PARTS[k];if(d.only)return d.only.includes(a.n);if(a.spin)return false;if(k==='akimbo')return!!a.small;if(d.p==='detente')return!(k==='detente_legere'||k==='detente_lourde')||!a.hand2&&!a.pump;if(k==='etrangleur')return!!a.shot;if(k==='cache_flamme')return!a.six&&!a.small&&!a.shot;if(k==='double_tambour')return!!a.auto&&a.size<100;if(k==='crosse_lourde'||k==='crosse_legere')return!a.small;if(d.p==='dessous')return!!a.under;if(d.p==='canon')return!a.small&&!a.six&&tube(a)>0;if((k==='silencieux_lourd'||k==='frein')&&(a.six||a.small))return false;if(k==='petit')return!a.six&&!a.shell;if(k==='bipied')return!!a.under&&(a.auto||a.hand2);if(d.p==='crosse')return!!a.stock;if(a.six&&(k==='grand'||k==='silencieux'||k==='compensateur'))return false;if(k==='rapide'||k==='grand')return!a.shell||k==='grand';if(a.small&&(k==='opt_x4'||k==='opt_x6'||k==='opt_holo'||k==='opt_x2'||k==='opt_x3'))return false;return true};
 // ---------- Hands ----------
 // Fingers: bend of each joint in degrees, index first. Thumb: turns of its first bone, then bends.
 const D=Math.PI/180,CURL={
@@ -93,8 +111,8 @@ const at=(o,p,z=0)=>{o.position.set(0,p[1],-p[0]);return o},parts={};
 const ring=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{h:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float h;void main(){float r=length(u),w=fwidth(r)*1.2,d=1.-smoothstep(.035,.035+w,r),c=h*(1.-smoothstep(.022,.022+w,abs(r-.52))),t=h*(1.-smoothstep(.02,.02+w,min(abs(u.x),abs(u.y))))*step(.52,r)*step(r,.68);float k=max(d,max(c,t));gl_FragColor=vec4(vec3(7.,.42,.16)*k,k);}'});
 const glass=new T.MeshBasicMaterial({color:0x7fb0c8,transparent:true,opacity:.055,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});
 const beamM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;void main(){float a=1.-abs(u.x*2.-1.);gl_FragColor=vec4(vec3(2.6,.10,.05)*a*a*(1.-u.y)*.30,1.);}'});
-for(const a of ARMS){a.base={size:a.size,up:a.up,wob:a.wob,wide:a.wide,zoom:a.zoom,load:a.load,mob:a.mob};a.o=new T.Group;a.core=single(a.m);a.o.add(a.core);if(a.extra)a.o.add(single(a.extra));a.fit={};
-  for(const[k,f]of[['mag','mo'],['slide','so'],['bolt','bo'],['pump','po'],['drum','dr'],['stock','st']])if(a[k]){a[f]=single(a[k]);a.o.add(a[f])}
+for(const a of ARMS){a.base={size:a.size,up:a.up,wob:a.wob,wide:a.wide,zoom:a.zoom,load:a.load,mob:a.mob,wait:a.wait,spread:a.spread??0};a.o=new T.Group;a.core=single(a.m);a.o.add(a.core);if(a.extra)a.o.add(single(a.extra));a.fit={};
+  for(const[k,f]of[['mag','mo'],['slide','so'],['bolt','bo'],['pump','po'],['drum','dr'],['stock','st'],['barrels','ro']])if(a[k]){a[f]=single(a[k]);a.o.add(a[f])}
   a.opts={};a.kind='';bore(a);a.o.visible=false;group.add(a.o);a.set={optique:a.opt}}
 /** The barrel itself: the bare tube before the muzzle is stretched, shortened or thickened. The model stays one piece. */
 function read(a){a.core.updateMatrixWorld(true);const I=new T.Matrix4().copy(a.core.matrixWorld).invert(),L=[];a.core.traverse(m=>{if(m.isMesh)L.push({m,g:m.geometry,M:new T.Matrix4().multiplyMatrices(I,m.matrixWorld)})});return L};
@@ -106,50 +124,55 @@ function forge(a,kind){if(!a.raw)return 0;const[f0,y0]=a.muzzle,l=a.tube,s=-(f0-
 /** Mounts a choice {museau, optique, …} on a weapon and works out what it changes. */
 function fitOut(a,set={}){a.set={optique:a.opt,...set};for(const k in a.set)if(a.set[k]&&(!PARTS[a.set[k]]||!fits(a,a.set[k])||PARTS[a.set[k]].p!==k))a.set[k]=k==='optique'?a.opt:'';
   const e={quiet:0,range:1,pierce:1,flesh:1,trace:0};Object.assign(a,a.base,e);let zoom=0;
-  for(const k in a.set){const d=PARTS[a.set[k]];if(!d)continue;for(const s in d.e){const v=d.e[s];if(s==='zoom')zoom=v;else if(s==='quiet'||s==='trace')a[s]=v;else a[s]*=v}}
-  a.size=a.set.chargeur==='grand'&&a.big||Math.round(a.size);if(own)a.size=Math.round(a.size*BOOST.size);if(a.st)a.st.visible=a.set.crosse!=='sans_crosse';if(a.dr)a.dr.position.set(0,a.axis,0);a.zoom+=a.set.optique===a.opt?0:zoom;a.max=a.size;{const k=a.set.canon||'';if(k!==a.kind){a.longer=forge(a,k);a.kind=k}}const MZ=[a.muzzle[0]+(a.kind?a.longer:0),a.muzzle[1]];if(own){if(EN.mains)a.load*=.75;if(EN.sang)a.wide*=.65}
-  for(const k in a.fit)a.fit[k].visible=false;const show=(k,p,s=1)=>{let o=a.fit[k];if(!o){o=a.fit[k]=single(k==='laser'?'lampe':PARTS[k]?.vu||k);(a.so&&PARTS[k]?.p==='optique'?a.so:a.o).add(o);group.userData.fresh?.(o)}o.visible=true;at(o,p).scale.setScalar(s);return o};
-  const mu=a.set.museau;a.tip=[...MZ];if(mu){const k=/^silencieux/.test(mu),s=(mu==='silencieux_lourd'?1.22:mu==='frein'?1.12:1)*(k?(a.small?.72:a.scope0?1:.92):a.small?.8:a.cal==='12'?1.3:1.05),y=MZ[0]-(k?.012:.03);show(mu,[y,MZ[1]],s);a.tip[0]=y+(k?.189:.06)*s}
+  for(const k in a.set){const d=PARTS[a.set[k]];if(!d)continue;for(const s in d.e){const v=d.e[s];if(s==='zoom')zoom=v;else if(s==='quiet'||s==='trace')a[s]=v;else a[s]*=v}}a.two=a.set.crosse==='akimbo';
+  a.size=a.set.chargeur==='grand'&&a.big?a.big*(a.two?2:1):Math.round(a.size);if(own)a.size=Math.round(a.size*BOOST.size);if(a.st)a.st.visible=a.set.crosse!=='sans_crosse';if(a.dr)a.dr.position.set(0,a.axis,0);a.zoom+=a.set.optique===a.opt?0:zoom;if(a.set.optique&&a.set.optique===a.opt){const d=PARTS[a.opt].e;for(const s in d)if(s!=='zoom')a[s]/=d[s]}a.max=a.size;{const k=a.set.canon||'';if(k!==a.kind){a.longer=forge(a,k);a.kind=k}}const MZ=[a.muzzle[0]+(a.kind?a.longer:0),a.muzzle[1]];if(own){if(EN.mains)a.load*=.75;if(EN.sang)a.wide*=.65}
+  for(const k in a.fit)a.fit[k].visible=false;const show=(k,p,s=1)=>{let o=a.fit[k];if(!o){o=a.fit[k]=single(/^laser/.test(k)?'lampe':PARTS[k]?.vu||k);(a.so&&PARTS[k]?.p==='optique'?a.so:a.o).add(o);group.userData.fresh?.(o)}o.visible=true;at(o,p).scale.setScalar(s);return o};
+  const mu=a.set.museau;a.tip=[...MZ];if(mu){const k=/^silencieux/.test(mu),s=(mu==='silencieux_lourd'?1.22:mu==='frein'?1.12:mu==='cache_flamme'?.86:mu==='etrangleur'?1.1:1)*(k?(a.small?.72:a.scope0?1:.92):a.small?.8:a.cal==='12'?1.3:1.05),y=MZ[0]-(k?.012:.03);show(mu,[y,MZ[1]],s);a.tip[0]=y+(k?.189:.06)*s}
   const op=a.set.optique,O=OPT[op];a.scope=PARTS[op]?.scope??0;a.dot=null;if(a.iron3){(a.irons??=a.o.children[a.o.children.length]??single(a.iron3));if(!a.irons.parent)a.o.add(a.irons);a.irons.visible=!op}
-  if(op){const s=a.small?.62:1,h=a.rail[1];show(op,/_lunette$/.test(op)?[0,0]:[a.rail[0],h],s);const y0=/_lunette$/.test(op)?.034:h,x0=/_lunette$/.test(op)?.04:a.rail[0];a.sight=y0+O.z*s;a.eye=-(O.eye+(a.small?.16:0))-(-(x0+O.at*s));a.dot=O.r?{p:[x0+O.at*s,a.sight],r:O.r*s,holo:O.holo??0}:null}
+  if(op){const s=(a.small?.62:1)*(op==='opt_mini'?.74:op==='opt_x3'?.86:1),h=a.rail[1];show(op,/_lunette$/.test(op)?[0,0]:[a.rail[0],h],s);const y0=/_lunette$/.test(op)?.034:h,x0=/_lunette$/.test(op)?.04:a.rail[0];const q=op==='opt_mini'?s/.74:op==='opt_x3'?s/.86:s;a.sight=y0+O.z*q;a.eye=-(O.eye+(a.small?.16:0))-(-(x0+O.at*q));a.dot=O.r?{p:[x0+O.at*q,a.sight],r:O.r*q,holo:O.holo??0}:null}
   else{a.sight=a.iron?.[0]??a.rail[1]+.035;a.eye=a.iron?.[1]??-.12}
-  if(a.set.laser)show('laser',a.small?[a.side[0],a.side[1]]:[a.side[0],a.side[1]+.004],a.small?1:.86).position.x=a.side[2]?a.side[2]+.008:0;if(a.fit.laser)a.fit.laser.rotation.z=a.side[2]?Math.PI/2:0;
-  if(a.set.dessous)show(a.set.dessous,a.under);if(a.mo){const g=a.set.chargeur==='grand';a.mo.scale.set(1,g?1.34:a.set.chargeur==='petit'?.80:1,1);a.mo.userData.y=g?(a.well[1]+.10)*-.34*(a.small?.1:1)*.0:0}
+  if(a.fit.laser)a.fit.laser.visible=false;if(a.set.laser)show('laser',a.small?[a.side[0],a.side[1]]:[a.side[0],a.side[1]+.004],a.small?1:.86).position.x=a.side[2]?a.side[2]+.008:0;if(a.fit.laser)a.fit.laser.rotation.z=a.side[2]?Math.PI/2:0;
+  if(a.set.dessous)show(a.set.dessous,a.under,a.set.dessous==='poignee_courte'?.72:1);if(a.mo){const d=a.set.chargeur==='double_tambour',g=d||a.set.chargeur==='grand';a.mo.scale.set(d?1.9:1,g?1.34:a.set.chargeur==='petit'?.80:1,1);a.mo.userData.y=g?(a.well[1]+.10)*-.34*(a.small?.1:1)*.0:0}
   // Where the hands go.
   const[gx,gy,gt]=a.grip,F=V(0,-Math.sin(gt*.75),-Math.cos(gt*.75));if(a.small)F.set(-.10,.26,-.96).normalize();a.right=grab(1,V(0,gy+(a.small?-.016:.012),-gx-(a.small?.0:.006)),F,V(-1,0,0),.030,'tir');a.rightPull={...a.right,c:'tire'};
-  const L=a.set.dessous==='poignee'?['poing',a.under[0],a.under[1]-.055,.018]:a.set.dessous==='poignee_angle'?['garde',a.under[0]-.01,a.under[1]-.008,.026]:a.hand,[how,lx,ly,lr]=L;
+  const L=a.set.dessous==='poignee'?['poing',a.under[0],a.under[1]-.055,.018]:a.set.dessous==='poignee_courte'?['poing',a.under[0],a.under[1]-.038,.018]:a.set.dessous==='poignee_angle'?['garde',a.under[0]-.01,a.under[1]-.008,.026]:a.hand,[how,lx,ly,lr]=L;
   a.left=how==='garde'?grab(-1,V(0,ly-lr,-lx),V(.80,.10,-.60),V(.02,1,.10),.013,'garde'):how==='poing'?grab(-1,V(0,ly,-lx+.008),V(.05,-.05,-1),V(1,0,.05),lr+.014,'poing'):grab(-1,V(.0,ly-.026,-lx-.006),V(.24,.16,-.95),V(1,0,.22),.040,'appui');
   a.atMag=grab(-1,V(a.dr?-.045:0,a.well[1]-(a.small?0:.02),-a.well[0]),V(.05,.10,-1),V(1,.05,.05),a.cal==='556'&&a.size>=100?.05:.030,'charg');a.away={w:a.atMag.w.clone().add(V(-.10,-.34,.16)),q:a.atMag.q,c:'charg'};
   const bx=a.slide?[-.045,.022]:a.n==='VK-7'?[.13,.10]:[-.02,.03];a.atBolt=grab(-1,V(-.012,bx[1]+.012,-bx[0]),V(.55,-.25,-.75),V(.45,-.85,0),.028,'charg');
-  a.hip=[a.small?.105:.125,-.150-a.grip[1]*(a.small?.35:.62)+(a.hipy??(a.small?.035:0))-(a.rail[1]-.03)*.6,(a.small?-.365:-.275)+a.grip[0]*.72+(a.hipz??0)];return a}
-const now={1:{w:V(),q:new T.Quaternion},[-1]:{w:V(),q:new T.Quaternion}},ELBOW={1:V(.19,-.36,.34),[-1]:V(-.24,-.36,.26)},LOW={1:V(.13,-.50,.22),[-1]:V(-.20,-.48,.18)};let low=false;
+  a.hip=[a.small?.105:.125,-.150-a.grip[1]*(a.small?.35:.62)+(a.hipy??(a.small?.035:0))-(a.rail[1]-.03)*.6,(a.small?-.365:-.275)+a.grip[0]*.72+(a.hipz??0)];if(a.two){a.hip[0]=GAP/2;a.hip[2]+=.02;a.dot=null}pair(a,gx,gy,F);return a}
+// ---------- One in each hand ----------
+/** The second one: a copy of all the pieces of the first, that follows their movements. */
+function pair(a,gx,gy,F){if(a.twin){a.o.remove(a.twin);a.twin=null}if(!a.two)return;const g=a.twin=new T.Group,L=a.o.children.slice();a.pairs=L.map(o=>{const c=o.clone(true);g.add(c);return[o,c]});a.o.add(g);if(own)g.position.x=-GAP;else{g.position.set(-.05,.052,-.055);g.rotation.x=.10}
+  group.userData.fresh?.(g);a.left=grab(-1,V(-GAP,gy-.016,-gx),V(-F.x,F.y,F.z),V(1,0,0),.030,'tir');a.leftPull={...a.left,c:'tire'}}
+const now={1:{w:V(),q:new T.Quaternion},[-1]:{w:V(),q:new T.Quaternion}},ELBOW={1:V(.19,-.36,.34),[-1]:V(-.24,-.36,.26)},LOW={1:V(.13,-.50,.22),[-1]:V(-.20,-.48,.18)};let low=false;const SIDE={1:V(.52,-.20,.12),[-1]:V(-.55,-.16,.06)};let apart=false;
 const inv=new T.Quaternion,dir=V(),out=V(),z0=V(0,0,1);
 /** Puts a hand in its place: fingers, wrist, and a forearm that goes down to the elbow. */
 function pose(side){const h=G[side],s=now[side],B=h.bones;h.o.position.copy(s.w);h.o.quaternion.copy(s.q);const A=h.C[s.a],C=h.C[s.b];for(let i=0;i<15;i++)B[i+3].quaternion.copy(A[i]).slerp(C[i],s.k);
-  dir.copy((low?LOW:ELBOW)[side]);group.updateMatrix();out.copy(s.w);dir.sub(out).normalize();inv.copy(s.q).invert();dir.applyQuaternion(inv);b1.fromArray([B[2-1].position.x,B[1].position.y,B[1].position.z]).normalize();B[0].quaternion.identity();
+  dir.copy((apart?SIDE:low?LOW:ELBOW)[side]);group.updateMatrix();out.copy(s.w);dir.sub(out).normalize();inv.copy(s.q).invert();dir.applyQuaternion(inv);b1.fromArray([B[2-1].position.x,B[1].position.y,B[1].position.z]).normalize();B[0].quaternion.identity();
   // The wrist takes the bend: the bone of the forearm hangs from the hand.
   B[1].position.copy(h.arm??=B[1].position.clone());qa.setFromUnitVectors(b1.copy(h.arm).normalize(),dir);B[1].position.applyQuaternion(qa);B[1].quaternion.copy(qa);h.bend=qa}
 const KEYS=[[0,'left'],[.17,'atMag'],[.24,'atMag'],[.40,'away'],[.50,'away'],[.66,'atMag'],[.74,'atMag'],[.83,'atBolt'],[.90,'atBolt',1],[1,'left']],SHELL=[[0,'left'],[.35,'away'],[.75,'atMag'],[.85,'atMag'],[1,'left']];
 const DRUM=[[0,'left'],[.10,'atMag'],[.22,'atMag'],[.36,'away'],[.52,'away'],[.66,'atMag'],[.86,'atMag'],[1,'left']],tmp=V();
 /** One picture of the weapon in hand. s: {reload 0..1 or -1, kick, bolt 0..1, pull, empty}. */
-function show(a,s){for(const b of ARMS)b.o.visible=b===a;if(G)for(const k in G)G[k].o.visible=!!a;if(!a)return;low=!!a.small;let L=a.left,R=s.pull?a.rightPull:a.right,magK=0;
-  if(a.so)a.so.position.z=s.kick>.25||s.empty&&s.reload<.86?.030:0;
+function show(a,s){for(const b of ARMS)b.o.visible=b===a;if(G)for(const k in G)G[k].o.visible=!!a;if(!a)return;low=!!a.small;apart=!!a.spin;let L=a.two&&s.pullL?a.leftPull:a.left,R=s.pull?a.rightPull:a.right,magK=0;
+  const left=a.two&&a.last<0;if(a.so)a.so.position.z=s.kick>.25&&!left||s.empty&&s.reload<.86?.030:0;if(a.ro)a.ro.rotation.z=a.angle??0;const dip=a.two&&s.reload>=0?ease(clamp(Math.min(s.reload,1-s.reload)*4.5,0,1))*.42:0;a.o.position.y=-dip;
   const l=now[-1],r=now[1];mix(R,R,0,r);mix(L,L,0,l);
   if(a.pump){const k=s.bolt>0?Math.sin(clamp((s.bolt-.28)/.5,0,1)*Math.PI):0;a.po.position.z=k*.085;l.w.z+=k*.085}
   if(a.dr){const t=s.reload,o=t>=0?ease(clamp(Math.min(t-.10,.88-t)*9,0,1)):0,want=((a.turn??0)*Math.PI/3);a.spin=(a.spin??0)+(want-(a.spin??0))*.35;a.dr.rotation.z=a.spin+(t>.80?(t-.80)*22*(t<.95):0);a.dr.position.set(-.034*o,a.axis-.014*o,.004*o)}
   if(a.hand2&&s.bolt>0){const t=clamp((s.bolt-.12)/.76,0,1),go=ease(clamp(Math.min(t,1-t)*5,0,1)),turn=ease(clamp(Math.min(t-.18,.86-t)*9,0,1)),slip=ease(clamp(Math.min(t-.30,.74-t)*7,0,1));a.bo.rotation.z=turn*.9;a.bo.position.z=slip*.075;
     const b=a.atKnob??=grab(1,V(.052,.0,-.03),V(-.35,.25,-.9),V(-.8,-.5,0),.03,'charg');mix(R,b,go,r);r.w.z+=slip*.075;r.w.y+=turn*.03}else if(a.hand2){a.bo.rotation.z=0;a.bo.position.z=0}
   else if(a.bo)a.bo.position.z=s.kick>.35?.07:0;
-  if(s.reload>=0){const K=a.shell?SHELL:a.dr?DRUM:KEYS,t=s.reload;let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const k=ease(clamp((t-K[i][0])/(K[i+1][0]-K[i][0]),0,1));mix(a[K[i][1]],a[K[i+1][1]],k,l);
+  if(dip){l.w.y-=dip;r.w.y-=dip}if(s.reload>=0&&!a.two){const K=a.shell?SHELL:a.dr?DRUM:KEYS,t=s.reload;let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const k=ease(clamp((t-K[i][0])/(K[i+1][0]-K[i][0]),0,1));mix(a[K[i][1]],a[K[i+1][1]],k,l);
     if(!a.shell){if(a.hand2||a.slide===undefined&&!a.bo&&t>.74){/* handle on the side */}
       const pulled=t>.235&&t<.67;if(a.mo){a.mo.visible=!(t>.40&&t<.47);if(pulled)a.mo.position.copy(tmp.copy(l.w).sub(a.atMag.w));else a.mo.position.set(0,0,0)}
       const c=t>.83&&t<.90?ease((t-.83)/.07):t>=.90&&t<.93?1-(t-.90)/.03:0;if(t>.80&&!a.dr){l.w.z+=c*.07;if(a.so&&c>0)a.so.position.z=c*.030;else if(a.bo&&!a.hand2)a.bo.position.z=c*.07}}}
   else if(a.mo){a.mo.visible=true;a.mo.position.set(0,0,0)}
+  if(a.twin)for(const[o,c]of a.pairs){c.position.copy(o.position);c.quaternion.copy(o.quaternion);c.scale.copy(o.scale);if(c!==o)c.visible=o.visible;if(o===a.so)c.position.z=s.kick>.25&&left||s.empty&&s.reload<.86?.030:0}
   if(G){pose(1);pose(-1)}}
 const mark=new T.Mesh(new T.PlaneGeometry(1,1),ring),pane=new T.Mesh(new T.CircleGeometry(1,24),glass),beam=new T.Mesh(new T.PlaneGeometry(.0035,1).translate(0,.5,0).rotateX(-Math.PI/2),beamM);for(const o of[mark,pane,beam]){o.visible=false;o.frustumCulled=false;group.add(o)}mark.renderOrder=6;
 /** Red dot and laser. */
 function light(a,aim){mark.visible=!!(a?.dot&&aim>.35);if(mark.visible){mark.position.set(0,a.dot.p[1],-a.dot.p[0]-.004);mark.scale.setScalar(a.dot.holo?.021:.013);ring.uniforms.h.value=a.dot.holo}pane.visible=!!a?.dot;if(pane.visible){pane.position.set(0,a.dot.p[1],-a.dot.p[0]);pane.scale.setScalar(a.dot.r)}
-  beam.visible=!!a?.set.laser;if(beam.visible){beam.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);beam.scale.set(1,1,9)}}
+  beam.visible=!!a?.set.laser&&!a.two;pane.visible&&=!a.two;if(beam.visible){beam.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);beam.scale.set(1,1,9)}}
 for(const a of ARMS)fitOut(a);
 /** The left hand leaves the weapon and holds something else: p in the axes of the group. */
 function free(p,f,n,off,c,side=-1,k=1,elbow){if(!G)return;const l=now[side],g=grab(side,p,f,n,off,c);if(k>=.999)mix(g,g,0,l);else{l.w.lerp(g.w,k);l.q.slerp(g.q,k);if(l.k>.5)l.a=l.b;l.b=c;l.k=k}

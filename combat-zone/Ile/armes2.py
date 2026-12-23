@@ -93,4 +93,7 @@ for (y0, z0), (y1, z1) in zip(P, P[1:] + P[:1]): A.poly([(-.0115, y0, z0), (-.01
 for i in range(5): A.box((-.0125, .014 - i * .011, -.038 - .001 * i), (.0125, .018 - i * .011, -.028 - .002 * i), gris, .1)
 A = Asset("bipied"); A.box((-.014, -.022, -.018), (.014, .022, 0), gris, .1); A.bar((-.03, 0, -.014), (.03, 0, -.014), .006, gris)
 for s in (-1, 1): A.bar((s * .024, 0, -.014), (s * .062, .012, -.115), .0062, noir); A.bar((s * .062, .012, -.115), (s * .080, .017, -.165), .0042, gris); A.box((s * .080 - .010, .008, -.172), (s * .080 + .010, .028, -.162), noir, .1); A.bar((s * .050, .008, -.082), (s * .053, .009, -.090), .0085, gris)
+# --- GT-7: rotary machine gun carried by hand, its turning barrels ---
+O = ready("8f008c3e"); mt = memo({o.data.materials[0].name: "Arme GT7" for o in O}, gain=1.15); M = S(.00095) @ turn(180) @ T((2.9, -150, -76.3)); rot = [o for o in O if o.name.startswith(("stvol_low", "kozhuh_low"))]
+put("mini", [o for o in O if o not in rot], M, mt, 15000, 1500); put("mini_canons", rot, M, mt, 7000, 500); _m.clear()
 write("armes2")

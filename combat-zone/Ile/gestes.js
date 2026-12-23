@@ -1,15 +1,13 @@
 // What the two hands do besides shooting: a plate slid into the vest, a bandage rolled around the arm, a grenade thrown, a thing picked up.
 import * as T from 'three';
-import {gear} from './equipement.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=k=>k*k*(3-2*k),ramp=(t,a,b)=>ease(clamp((t-a)/(b-a)));
 /** Value of a list of keys [t, …numbers] at time t. */
 const at=(K,t)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const k=ease(clamp((t-K[i][0])/(K[i+1][0]-K[i][0])));return K[i].slice(1).map((v,j)=>v+(K[i+1][j+1]-v)*k)};
 export function gestures({GUNS,W,hands,ready,play}){
  const all=new T.Group,M=new T.Matrix4,M2=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,q=new T.Quaternion,p=V(),f=V(),n=V(),e=V();hands.add(all);
  const own=o=>{o.visible=false;all.add(o);return o},one=k=>own(W.single(k));
- const plaque=one('plaque_balle'),poche=own(new T.Group),rabat=new T.Group,rouleau=one('bandage_rouleau'),bras=own(new T.Group),veste=own(new T.Group);
+ const plaque=one('plaque_balle'),poche=own(new T.Group),rabat=new T.Group,rouleau=one('bandage_rouleau'),bras=own(new T.Group);
  poche.add(W.single('pochette'));rabat.add(W.single('pochette_rabat'));poche.add(rabat);
- for(const{g,m}of gear().gilet)veste.add(new T.Mesh(g,m));{const c=new T.Mesh(new T.CapsuleGeometry(.13,.22,6,20),new T.MeshStandardMaterial({color:0x23261f,roughness:.95}));c.scale.set(1.18,1,.42);c.position.y=-.06;veste.add(c)}
  // The bandage grows turn by turn: its triangles are put in the order of the hand that goes round.
  let wrap;{const s=W.single('bandage_bras').children[0],g=s.geometry.index?s.geometry.toNonIndexed():s.geometry.clone(),P=g.attributes.position,c=P.count/3,L=[];for(let i=0;i<c;i++){const m=k=>(P.array[i*9+k]+P.array[i*9+3+k]+P.array[i*9+6+k])/3,z=m(2),a=(Math.atan2(m(1),m(0))/6.2832+1)%1;L.push([z+a*.052,i])}
   L.sort((a,b)=>a[0]-b[0]);for(const k in g.attributes){const A=g.attributes[k],s=A.itemSize*3,o=A.array.slice();L.forEach(([,i],j)=>A.array.set(o.subarray(i*s,i*s+s),j*s))}s.material.side=T.DoubleSide;wrap=new T.Mesh(g,s.material);wrap.userData.n=c;bras.add(wrap)}
@@ -21,17 +19,13 @@ export function gestures({GUNS,W,hands,ready,play}){
  const hand=(side,P,F,N,off,c,k,elbow)=>GUNS.free(p.copy(P).applyMatrix4(M),f.copy(F).applyQuaternion(Q),n.copy(N).applyQuaternion(Q),off,c,side,k,elbow&&e.copy(elbow).applyMatrix4(M));
  function down(a,k){if(!a.o)return;a.o.position.y=-.55*k;a.o.position.z=.10*k;a.o.rotation.x=-.7*k;if(k>.97)a.o.visible=false}
  let was=null,step=0;const cue=(b,i,t,T0,...L)=>{if(was!==b){was=b;step=0}if(step===i&&t>=T0){step++;for(const[s,v,r]of L)play(s,v,r)}};
- function plate(b,t){const g=ramp(t,0,.16)*(1-ramp(t,.86,1)),[vy,vz,va]=at([[0,-.80,-.24,.5],[.20,-.44,-.31,.80],[.86,-.44,-.31,.80],[1,-.85,-.22,.5]],t),hit=t>.70&&t<.80?Math.sin((t-.70)/.10*Math.PI)*.022:0;
-  put(veste,0,vy-hit,vz,va,Math.PI);const R=q.setFromEuler(E.set(va,Math.PI,0,'YXZ')).clone(),in_=(x,y,z)=>V(x,y,z).applyQuaternion(R).add(V(0,vy-hit,vz));
-  const slot=k=>in_(0,.44-.40*k,.150),A=at([[0,-.30,-.62,-.34],[.24,-.05,-.075,-.45],[.42,-.03,-.065,-.46],[1,-.03,-.065,-.46]],t),go=ramp(t,.42,.56),dn=ramp(t,.58,.74),C=V(...A).lerp(slot(dn),go);
-  const [rx,ry,rz]=at([[0,.9,.5,.3],[.24,-.10,.45,.10],[.33,-.02,-.35,-.06],[.42,-.05,.05,0],[.56,va,0,0],[1,va,0,0]],t);put(plaque,C.x,C.y,C.z,rx,ry,rz);plaque.visible=t<.90;const w=q.setFromEuler(E.set(rx,ry,rz,'YXZ')).clone(),r=(x,y,z)=>V(x,y,z).applyQuaternion(w);
-  // Left: carries the plate by its side, then pushes it down with the palm.
-  const push=ramp(t,.55,.64),end=ramp(t,.84,.98),L=r(-.105,-.045,.006).add(C).lerp(r(-.055,.168,.0).add(C),push);
-  hand(-1,L,r(.55,.70,-.35).lerp(r(.75,.05,-.62),push),r(.62,-.05,-.78).lerp(V(0,-1,-.1),push),.028+.006*push,'appui',g*(1-end)+0);
-  // Right: opens the pocket of the vest, waits, then pushes too and pats twice.
-  const pat=t>.76&&t<.90?Math.abs(Math.sin((t-.76)/.07*Math.PI))*.045:0,o=ramp(t,.12,.28),h=ramp(t,.30,.42),z=ramp(t,.55,.64),pull=ramp(t,.24,.36)*(1-ramp(t,.40,.5));
-  const S=in_(-.105,.17,.175+.05*pull).lerp(V(.17,-.27,-.36),h).lerp(r(.060,.170,0).add(C).add(V(0,pat,0)),z);hand(1,V(.14,-.42,-.32).lerp(S,o),V(-.45,.25,-.85).lerp(V(-.72,.05,-.66),z),V(-.35,-.90,-.1).lerp(V(0,-1,-.1),z),.034,'appui',g);
-  cue(b,0,t,.05,['pas1',.35,1.7]);cue(b,1,t,.26,['herbe0',.7,1.5]);cue(b,2,t,.60,['recharge',.45,.8]);cue(b,3,t,.73,['recharge0',.9,.55],['pas1',.55,1.5]);cue(b,4,t,.80,['pas1',.35,1.8]);return g}
+ /** The plate alone: shown for a moment, then pushed down into the vest, against the chest. */
+ function plate(b,t){const g=(b.next?1:ramp(t,0,.14))*(1-ramp(t,.84,1)),[x,y,z,rx,rz]=at([[0,-.17,-.62,-.40,.7,.35],[.26,-.02,-.205,-.56,-.10,.07],[.40,0,-.215,-.54,-.16,0],[.52,0,-.270,-.46,-.38,0],[.74,0,-.520,-.36,-.34,0],[1,0,-.62,-.24,-.34,0]],t),hit=t>.74&&t<.84?Math.sin((t-.74)/.10*Math.PI)*.020:0,C=V(x,y-hit,z);
+  put(plaque,C.x,C.y,C.z,rx,0,rz);plaque.visible=t<.82;const w=q.setFromEuler(E.set(rx,0,rz,'YXZ')).clone(),r=(i,j,k)=>V(i,j,k).applyQuaternion(w),push=ramp(t,.40,.54),off=ramp(t,.80,1);
+  // Left: carries it by the side, then both palms push on its upper edge.
+  const L=r(-.108,-.03,.006).lerp(r(-.062,.150,.012),push).add(C).add(V(-.05*off,-.10*off,0));hand(-1,L,r(.50,.74,-.35).lerp(r(.52,-.10,-.82),push),r(.62,-.05,-.78).lerp(V(0,-1,-.05),push),.028,'appui',g,V(-.40,-.66,-.12));
+  const o=ramp(t,.20,.48),P=V(.24,-.52,-.30).lerp(r(.066,.152,.012).add(C),o).add(V(.05*off,-.10*off,0));hand(1,P,V(-.40,.10,-.9),V(-.15,-.98,-.1),.030,'appui',g,V(.42,-.66,-.12));
+  cue(b,0,t,.04,['pas1',.3,1.8]);cue(b,1,t,.46,['herbe0',.55,1.6]);cue(b,2,t,.60,['recharge',.4,.85]);cue(b,3,t,.74,['recharge0',.95,.55],['pas1',.6,1.4]);return g}
  const POIGNET=V(.02,-.125,-.43),COUDE=V(-.415,-.44,-.15),LONG=COUDE.clone().sub(POIGNET).normalize(),UP=V(0,1,0).addScaledVector(LONG,-LONG.y).normalize(),SIDE=V().crossVectors(LONG,UP).normalize();
  function heal(b,t){const g=ramp(t,0,.10)*(1-ramp(t,.93,1)),open=ramp(t,.155,.235),[x,y,z,a]=at([[0,-.12,-.66,-.32,.3],[.11,-.035,-.215,-.40,-.42],[.36,-.035,-.215,-.40,-.42],[.46,-.16,-.72,-.30,.2]],t);
   poche.visible=t<.46;if(poche.visible){put(poche,x,y,z,a,.12,.03);rabat.rotation.x=open*2.05}const w=q.setFromEuler(E.set(a,.12,.03,'YXZ')).clone(),r=(i,j,k)=>V(i,j,k).applyQuaternion(w),O=V(x,y,z);
@@ -65,5 +59,5 @@ export function gestures({GUNS,W,hands,ready,play}){
  function quick(s){const t=s.t/s.T;if(s.k==='lance'){const g=ramp(t,0,.08)*(1-ramp(t,.62,1)),P=at([[0,-.27,.03,-.20],[.30,-.09,.10,-.60],[.55,-.02,-.10,-.62],[1,-.12,-.40,-.40]],t),k=ramp(t,.05,.30);hand(-1,V(...P),V(.05,.95,-.1).lerp(V(.22,-.10,-1),k),V(.1,.05,-1).lerp(V(.05,-.95,-.4),k),.03,k>.3?'ouvert':'charg',g)}
   else{const g=ramp(t,0,.35)*(1-ramp(t,.6,1)),P=at([[0,-.12,-.34,-.40],[.42,-.05,-.20,-.62],[1,-.12,-.42,-.34]],t);hand(-1,V(...P),V(.15,-.35,-1),V(.15,-1,.1),.03,t>.42?'charg':'ouvert',g)}}
  /** b: what the player is busy with. Returns true when the weapon is out of sight. */
- function tick(a,b,dt){for(const o of all.children)o.visible=false;if(shot&&(shot.t+=dt)>=shot.T)shot=null;let g=0;if(b){shot=null;eye(...(b.k==='plaque'?[.17,-.20]:b.k==='soin'?[.06,-.14]:[.03,-.06]));const t=clamp(1-b.t/b.T);g=b.k==='plaque'?plate(b,t):b.k==='soin'?heal(b,t):work(b,t)}else{was=null;if(shot){eye();quick(shot)}}down(a,g);return g>.05}
- return{tick,fly,start,get on(){return!!shot},own:{plaque,poche,rabat,rouleau,bras,bande,veste}}}
+ function tick(a,b,dt){for(const o of all.children)o.visible=false;if(shot&&(shot.t+=dt)>=shot.T)shot=null;let g=0;if(b){shot=null;eye(...(b.k==='plaque'?[.02,-.02]:b.k==='soin'?[.06,-.14]:[.03,-.06]));const t=clamp(1-b.t/b.T);g=b.k==='plaque'?plate(b,t):b.k==='soin'?heal(b,t):work(b,t)}else{was=null;if(shot){eye();quick(shot)}}down(a,g);return g>.05}
+ return{tick,fly,start,get on(){return!!shot},own:{plaque,poche,rabat,rouleau,bras,bande}}}
