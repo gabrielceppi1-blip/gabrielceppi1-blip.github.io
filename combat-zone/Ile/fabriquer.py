@@ -53,6 +53,8 @@ files.update({n: f"{D}/../pers/{n}" for n in sorted(os.listdir(D + "/../pers"))}
 files.update({n + ".mp3": os.path.join(os.path.dirname(os.path.abspath(__file__)), "sons", n + ".mp3") for n in "avion saut chute voile toile atterrit atterrit_herbe".split()})
 files.update({n + ".mp3": f"{E}/sons/{n}.mp3" for n in "tir0 tir1 tir2 tir5 pompe recharge recharge0 pas0 pas1 pas2 pas3 herbe0 herbe1".split()})
 V = D + "/vignettes"; files.update({n: f"{V}/{n}" for n in sorted(os.listdir(V))} if os.path.isdir(V) else {})
+# Everything the later versions add, ready for the page: packs of objects (plus_*.json, .bin and their pictures), voices, sounds, maps. They win over a file of the same name.
+P = D + "/../plus"; files.update({n: f"{P}/{n}" for n in sorted(os.listdir(P))} if os.path.isdir(P) else {})
 # One element for each file: the browser never has to hold them all as one program, and each is let go once read.
 data = "</script>\n" + "\n".join(f'<script type="b" data-f="{n}">{base64.b64encode(open(p, "rb").read()).decode()}</script>' for n, p in files.items()) + "\n<script>for(const e of document.querySelectorAll('script[data-f]'))FICHIERS[e.dataset.f]=e;"
 open(PAGE, "w").write(open(os.path.dirname(os.path.abspath(__file__)) + "/page.html").read().replace("LANCEMENT", "data:image/webp;base64," + base64.b64encode(open(os.path.dirname(os.path.abspath(__file__)) + "/images/lancement.webp", "rb").read()).decode()).replace("/*FICHIERS*/", data).replace("/*JEU*/", open(JS).read().replace("</script", "<\\/script")))
