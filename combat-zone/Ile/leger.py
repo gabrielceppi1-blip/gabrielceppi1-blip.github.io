@@ -8,19 +8,19 @@ h = open(SRC).read(); page = open(HERE + "/page.html").read().replace("LANCEMENT
 js = h[h.index("FICHIERS[e.dataset.f]=e;" + mid) + len("FICHIERS[e.dataset.f]=e;" + mid):len(h) - len(tail)].replace("<\\/script", "</script")
 F = {n: base64.b64decode(t) for n, t in re.findall(r'<script type="b" data-f="([^"]*)">([^<]*)</script>', h)}
 # The relief stays on the weapons only.
-drop, keep = set(), {"gants_n.webp", "gants_r.webp", "sol_relief.webp"}
+drop, keep = {n for n in F if re.fullmatch(r'piste_.*_[nr]\.webp', n) and n != 'piste_sol_n.webp'}, {"gants_n.webp", "gants_r.webp", "sol_relief.webp"}
 for n in F:
     if not n.endswith(".json") or not F[n].startswith(b'{"assets"'): continue
     for m in json.loads(F[n])["mats"].values():
         for k in ("relief", "rugosite_metal"):
             if k in m: (keep if n in ("armes.json", "armes2.json") else drop).add(m[k])
         if "couleur" in m: keep.add(m["couleur"])
-drop |= {n for n in F if re.fullmatch(r"p_.*_n\.webp", n)} | {"route_relief.webp"}; drop -= keep
-UI = re.compile(r"menu_|carte|sol\.webp|ombre|lum_")
+drop |= {n for n in F if re.fullmatch(r"p_.*_n\.webp", n)} | {"route_relief.webp"}; drop -= keep; drop |= {'film.webm'} if 'film_tel.webm' in F else set()
+UI = re.compile(r"piste_ciel|film|menu_|carte|sol\.webp|ombre|lum_")
 def small(t):
     n, d = t
     if not n.endswith(".webp") or UI.match(n): return n, d
-    i = Image.open(io.BytesIO(d)); cap = 1024 if n.startswith(("p_", "gants", "ciel", "sol_")) or "loin" in n or "feuilles" in n.lower() else 512
+    i = Image.open(io.BytesIO(d)); cap = 1024 if n.startswith(("p_", "heros", "piste_", "gants", "ciel", "sol_", "heros_")) or "loin" in n or "feuilles" in n.lower() else 512
     if max(i.size) <= cap: return n, d
     s = cap / max(i.size); o = io.BytesIO(); i.resize((round(i.width * s), round(i.height * s)), Image.LANCZOS).save(o, "webp", quality=80); return n, o.getvalue()
 LOAD = """window.CZ_LEGER=1;window.FICHIERS={};(async()=>{const L=await(await fetch('f/liste.json')).json(),b=document.getElementById('barre'),t=document.getElementById('texte');let n=0,all=L.reduce((s,x)=>s+x[1],0),i=0;
@@ -29,7 +29,7 @@ await Promise.all(Array.from({length:8},one));const s=document.createElement('sc
 if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/f")
     with ProcessPoolExecutor(4) as p: files = dict(p.map(small, [(n, d) for n, d in F.items() if n not in drop], chunksize=16))
-    order = sorted(files.items(), key=lambda t: -len(t[1]))      # numbers as names: no accent or space to trip on
+    order = sorted(files.items(), key=lambda t: (t[0] != 'film_tel.webm', -len(t[1])))      # numbers as names: no accent or space to trip on
     for i, (n, d) in enumerate(order): open(f"{OUT}/f/{i}", "wb").write(d)
     json.dump([[n, len(d)] for n, d in order], open(OUT + "/f/liste.json", "w"), separators=(",", ":")); open(OUT + "/jeu.js", "w").write(js)
     open(OUT + "/index.html", "w").write(a.replace("window.FICHIERS={};", LOAD) + mid.replace("</script><script>", "</script>") + tail.replace("</script>", "", 1))

@@ -3,6 +3,7 @@
 import * as T from 'three';
 import {EN} from './atouts.js';
 import {charge} from './explosif.js';
+import {recharges,DOIGTS} from './recharges.js';
 import {plus} from './forge.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t);
 export const ARMS=[
@@ -88,8 +89,8 @@ const TUBE={};export const tube=a=>TUBE[a.n]??1;
 export const fits=(a,k)=>{const d=PARTS[k];if(d.only)return d.only.includes(a.n);if(a.spin||a.obus)return false;if(k==='akimbo')return!!a.small;if(d.p==='detente')return!(k==='detente_legere'||k==='detente_lourde')||!a.hand2&&!a.pump;if(k==='etrangleur')return!!a.shot;if(k==='cache_flamme')return!a.six&&!a.small&&!a.shot;if(k==='double_tambour')return!!a.auto&&a.size<100;if(k==='crosse_lourde'||k==='crosse_legere')return!a.small;if(d.p==='dessous')return!!a.under;if(d.p==='canon')return!a.small&&!a.six&&tube(a)>0;if((k==='silencieux_lourd'||k==='frein')&&(a.six||a.small))return false;if(k==='petit')return!a.six&&!a.shell;if(k==='bipied')return!!a.under&&(a.auto||a.hand2);if(d.p==='crosse')return!!a.stock;if(a.six&&(k==='grand'||k==='silencieux'||k==='compensateur'))return false;if(k==='rapide'||k==='grand')return!a.shell||k==='grand';if(a.small&&(k==='opt_x4'||k==='opt_x6'||k==='opt_holo'||k==='opt_x2'||k==='opt_x3'))return false;return true};
 // ---------- Hands ----------
 // Fingers: bend of each joint in degrees, index first. Thumb: turns of its first bone, then bends.
-const D=Math.PI/180,CURL={
- tir:{f:[[12,42,28],[40,82,50],[42,84,50],[44,84,50]],p:[-10,38,-8,18,14]},
+const D=Math.PI/180,CURL={...DOIGTS,
+ tir:{f:[[1,10,6],[40,82,50],[42,84,50],[44,84,50]],p:[-10,38,-8,18,14]},
  tire:{f:[[14,58,40],[40,82,50],[42,84,50],[44,84,50]],p:[-10,38,-8,18,14]},
  gros:{f:[[14,40,26],[24,62,46],[26,64,46],[28,64,46]],p:[-14,30,-4,14,10]},
  poing:{f:[[38,80,48],[40,82,50],[42,84,50],[44,84,50]],p:[-8,40,-10,20,16]},
@@ -112,12 +113,12 @@ function grab(side,p,f,n,off,c){const F=b1.copy(f).normalize(),P=b2.copy(n).addS
   m2.makeBasis(V(0,0,1),V(0,1,0),V(side>0?-1:1,0,0)).transpose();const q=new T.Quaternion().setFromRotationMatrix(m1.multiply(m2));return{w:p.clone().addScaledVector(F,-.093).addScaledVector(P,-off),q,c}}
 const mix=(a,b,k,o)=>{o.w.copy(a.w).lerp(b.w,k);o.q.copy(a.q).slerp(b.q,k);o.a=a.c;o.b=b.c;o.k=k;return o};
 export function arsenal({single,gants,material,group,reticle=true,arms:ARMS=LIST}){const own=ARMS===LIST;
-const G=gants?gloves(gants.info,gants.raw,material):null;if(G)for(const k in G)group.add(G[k].o);
+const G=gants?gloves(gants.info,gants.raw,material):null;if(G)for(const k in G)group.add(G[k].o);const RC=recharges({group,single,grab,own:own&&!!G});
 const at=(o,p,z=0)=>{o.position.set(0,p[1],-p[0]);return o},parts={};
 const ring=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{h:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float h;void main(){float r=length(u),w=fwidth(r)*1.2,d=1.-smoothstep(.035,.035+w,r),c=h*(1.-smoothstep(.022,.022+w,abs(r-.52))),t=h*(1.-smoothstep(.02,.02+w,min(abs(u.x),abs(u.y))))*step(.52,r)*step(r,.68);float k=max(d,max(c,t));gl_FragColor=vec4(vec3(7.,.42,.16)*k,k);}'});
 const glass=new T.MeshBasicMaterial({color:0x7fb0c8,transparent:true,opacity:.055,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});
 const beamM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;void main(){float a=1.-abs(u.x*2.-1.);gl_FragColor=vec4(vec3(2.6,.10,.05)*a*a*(1.-u.y)*.30,1.);}'});
-for(const a of ARMS){a.base={size:a.size,up:a.up,wob:a.wob,wide:a.wide,zoom:a.zoom,load:a.load,mob:a.mob,wait:a.wait,spread:a.spread??0};a.o=new T.Group;a.core=single(a.m);a.o.add(a.core);if(a.extra)a.o.add(single(a.extra));a.fit={};
+for(const a of ARMS){a.base={size:a.size,up:a.up,wob:a.wob,wide:a.wide,zoom:a.zoom,load:a.load,mob:a.mob,wait:a.wait,spread:a.spread??0};a.o=new T.Group;a.core=single(a.m);a.o.add(a.core);RC.coupe(a);if(a.extra)a.o.add(single(a.extra));a.fit={};
   for(const[k,f]of[['mag','mo'],['slide','so'],['bolt','bo'],['pump','po'],['drum','dr'],['stock','st'],['barrels','ro']])if(a[k]){a[f]=single(a[k]);if(a.obus&&k==='mag')a[f].userData.acc=1;a.o.add(a[f])}
   a.opts={};a.kind='';bore(a);a.o.visible=false;group.add(a.o);a.set={optique:a.opt}}
 /** The barrel itself: the bare tube before the muzzle is stretched, shortened or thickened. The model stays one piece. */
@@ -145,22 +146,22 @@ function fitOut(a,set={}){a.set={optique:a.opt,...set};for(const k in a.set)if(a
   a.left=how==='garde'?grab(-1,V(0,ly-lr,-lx),V(.80,.10,-.60),V(.02,1,.10),.013,'garde'):how==='poing'?grab(-1,V(0,ly,-lx+.008),V(.05,-.05,-1),V(1,0,.05),lr+.014,'poing'):grab(-1,V(.0,ly-.026,-lx-.006),V(.24,.16,-.95),V(1,0,.22),.040,'appui');
   a.atMag=grab(-1,V(a.dr?-.045:0,a.well[1]-(a.small?0:.02),-a.well[0]),V(.05,.10,-1),V(1,.05,.05),a.cal==='556'&&a.size>=100?.05:.030,'charg');a.away={w:a.atMag.w.clone().add(V(-.10,-.34,.16)),q:a.atMag.q,c:'charg'};
   const bx=a.slide?[-.045,.022]:a.n==='VK-7'?[.13,.10]:[-.02,.03];a.atBolt=grab(-1,V(-.012,bx[1]+.012,-bx[0]),V(.55,-.25,-.75),V(.45,-.85,0),.028,'charg');
-  a.hip=[a.small?.105:.125,-.150-a.grip[1]*(a.small?.35:.62)+(a.hipy??(a.small?.035:0))-(a.rail[1]-.03)*.6,(a.small?-.365:-.275)+a.grip[0]*.72+(a.hipz??0)];if(a.two){a.hip[0]=GAP/2;a.hip[2]+=.02;a.dot=null}pair(a,gx,gy,F);return a}
+  a.hip=[a.small?.105:.125,-.150-a.grip[1]*(a.small?.35:.62)+(a.hipy??(a.small?.035:0))-(a.rail[1]-.03)*.6,(a.small?-.365:-.275)+a.grip[0]*.72+(a.hipz??0)];if(a.two){a.hip[0]=GAP/2;a.hip[2]+=.02;a.dot=null}pair(a,gx,gy,F);RC.poigne(a);return a}
 // ---------- One in each hand ----------
 /** The second one: a copy of all the pieces of the first, that follows their movements. */
-function pair(a,gx,gy,F){if(a.twin){a.o.remove(a.twin);a.twin=null}if(!a.two)return;const g=a.twin=new T.Group,L=a.o.children.slice();a.pairs=L.map(o=>{const c=o.clone(true);g.add(c);return[o,c]});a.o.add(g);if(own)g.position.x=-GAP;else{g.position.set(-.05,.052,-.055);g.rotation.x=.10}
+function pair(a,gx,gy,F){if(a.twin){a.o.remove(a.twin);a.twin=null}if(!a.two)return;const g=a.twin=new T.Group,L=a.o.children.slice();a.pairs=L.map(o=>{const c=RC.jumeau(o);g.add(c);return[o,c]});a.o.add(g);if(own)g.position.x=-GAP;else{g.position.set(-.05,.052,-.055);g.rotation.x=.10}
   group.userData.fresh?.(g);a.left=grab(-1,V(-GAP,gy-.016,-gx),V(-F.x,F.y,F.z),V(1,0,0),.030,'tir');a.leftPull={...a.left,c:'tire'}}
 const now={1:{w:V(),q:new T.Quaternion},[-1]:{w:V(),q:new T.Quaternion}},ELBOW={1:V(.19,-.36,.34),[-1]:V(-.24,-.36,.26)},LOW={1:V(.13,-.50,.22),[-1]:V(-.20,-.48,.18)};let low=false;const SIDE={1:V(.52,-.20,.12),[-1]:V(-.55,-.16,.06)};let apart=false;
 const inv=new T.Quaternion,dir=V(),out=V(),z0=V(0,0,1);
 /** Puts a hand in its place: fingers, wrist, and a forearm that goes down to the elbow. */
 function pose(side){const h=G[side],s=now[side],B=h.bones;h.o.position.copy(s.w);h.o.quaternion.copy(s.q);const A=h.C[s.a],C=h.C[s.b];for(let i=0;i<15;i++)B[i+3].quaternion.copy(A[i]).slerp(C[i],s.k);
-  dir.copy((apart?SIDE:low?LOW:ELBOW)[side]);group.updateMatrix();out.copy(s.w);dir.sub(out).normalize();inv.copy(s.q).invert();dir.applyQuaternion(inv);b1.fromArray([B[2-1].position.x,B[1].position.y,B[1].position.z]).normalize();B[0].quaternion.identity();
+  RC.coude(dir.copy((apart?SIDE:low?LOW:ELBOW)[side]),side);group.updateMatrix();out.copy(s.w);dir.sub(out).normalize();inv.copy(s.q).invert();dir.applyQuaternion(inv);b1.fromArray([B[2-1].position.x,B[1].position.y,B[1].position.z]).normalize();B[0].quaternion.identity();
   // The wrist takes the bend: the bone of the forearm hangs from the hand.
   B[1].position.copy(h.arm??=B[1].position.clone());qa.setFromUnitVectors(b1.copy(h.arm).normalize(),dir);B[1].position.applyQuaternion(qa);B[1].quaternion.copy(qa);h.bend=qa}
 const KEYS=[[0,'left'],[.17,'atMag'],[.24,'atMag'],[.40,'away'],[.50,'away'],[.66,'atMag'],[.74,'atMag'],[.83,'atBolt'],[.90,'atBolt',1],[1,'left']],SHELL=[[0,'left'],[.35,'away'],[.75,'atMag'],[.85,'atMag'],[1,'left']];
 const DRUM=[[0,'left'],[.10,'atMag'],[.22,'atMag'],[.36,'away'],[.52,'away'],[.66,'atMag'],[.86,'atMag'],[1,'left']],tmp=V();
 /** One picture of the weapon in hand. s: {reload 0..1 or -1, kick, bolt 0..1, pull, empty}. */
-function show(a,s){for(const b of ARMS)b.o.visible=b===a;if(G)for(const k in G)G[k].o.visible=!!a;if(!a)return;low=!!a.small;apart=!!a.spin;let L=a.two&&s.pullL?a.leftPull:a.left,R=s.pull?a.rightPull:a.right,magK=0;
+function show(a,s){const s0=s;if(a&&!a.obus&&(s.reload>=0||a.hand2&&s.bolt>0))s={...s,reload:-1,kick:s.reload>=0?0:s.kick,bolt:0};for(const b of ARMS)b.o.visible=b===a;if(G)for(const k in G)G[k].o.visible=!!a;if(!a)return;low=!!a.small;apart=!!a.spin;let L=a.two&&s.pullL?a.leftPull:a.left,R=s.pull?a.rightPull:a.right,magK=0;
   const left=a.two&&a.last<0;if(a.so)a.so.position.z=s.kick>.25&&!left||s.empty&&s.reload<.86?.030:0;if(a.ro)a.ro.rotation.z=a.angle??0;const dip=a.two&&s.reload>=0?ease(clamp(Math.min(s.reload,1-s.reload)*4.5,0,1))*.42:0;a.o.position.y=-dip;
   const l=now[-1],r=now[1];mix(R,R,0,r);mix(L,L,0,l);
   if(a.pump){const k=s.bolt>0?Math.sin(clamp((s.bolt-.28)/.5,0,1)*Math.PI):0;a.po.position.z=k*.085;l.w.z+=k*.085}
@@ -174,14 +175,14 @@ function show(a,s){for(const b of ARMS)b.o.visible=b===a;if(G)for(const k in G)G
       const c=t>.83&&t<.90?ease((t-.83)/.07):t>=.90&&t<.93?1-(t-.90)/.03:0;if(t>.80&&!a.dr){l.w.z+=c*.07;if(a.so&&c>0)a.so.position.z=c*.030;else if(a.bo&&!a.hand2)a.bo.position.z=c*.07}}}
   else if(a.mo){a.mo.visible=true;a.mo.position.set(0,0,0)}
   if(a.twin)for(const[o,c]of a.pairs){c.position.copy(o.position);c.quaternion.copy(o.quaternion);c.scale.copy(o.scale);if(c!==o)c.visible=o.visible;if(o===a.so)c.position.z=s.kick>.25&&left||s.empty&&s.reload<.86?.030:0}
-  if(G){pose(1);pose(-1)}}
+  RC.tick(a,s0,l,r);if(G){pose(1);pose(-1)}}
 const mark=new T.Mesh(new T.PlaneGeometry(1,1),ring),pane=new T.Mesh(new T.CircleGeometry(1,24),glass),beam=new T.Mesh(new T.PlaneGeometry(.0035,1).translate(0,.5,0).rotateX(-Math.PI/2),beamM);for(const o of[mark,pane,beam]){o.visible=false;o.frustumCulled=false;group.add(o)}mark.renderOrder=6;
 /** Red dot and laser. */
-function light(a,aim){mark.visible=!!(a?.dot&&aim>.35);if(mark.visible){mark.position.set(0,a.dot.p[1],-a.dot.p[0]-.004);mark.scale.setScalar(a.dot.holo?.021:.013);ring.uniforms.h.value=a.dot.holo}pane.visible=!!a?.dot;if(pane.visible){pane.position.set(0,a.dot.p[1],-a.dot.p[0]);pane.scale.setScalar(a.dot.r)}
+function light(a,aim){mark.visible=!!(a?.dot&&aim>.35);if(mark.visible){mark.position.set(0,a.dot.p[1],-a.dot.p[0]-.004);mark.scale.setScalar(a.dot.holo?.021:.013);ring.uniforms.h.value=a.dot.holo}pane.visible=!!a?.dot&&!a.leve;if(pane.visible){pane.position.set(0,a.dot.p[1],-a.dot.p[0]);pane.scale.setScalar(a.dot.r)}
   beam.visible=!!a?.set.laser&&!a.two;pane.visible&&=!a.two;if(beam.visible){beam.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);beam.scale.set(1,1,9)}}
 for(const a of ARMS)fitOut(a);
 /** The left hand leaves the weapon and holds something else: p in the axes of the group. */
 function free(p,f,n,off,c,side=-1,k=1,elbow){if(!G)return;const l=now[side],g=grab(side,p,f,n,off,c);if(k>=.999)mix(g,g,0,l);else{l.w.lerp(g.w,k);l.q.slerp(g.q,k);if(l.k>.5)l.a=l.b;l.b=c;l.k=k}
  if(elbow){const E=low?LOW:ELBOW,old=E[side];E[side]=old.clone().lerp(elbow,k);pose(side);E[side]=old}else pose(side)}
 function sink(d){for(const k of[1,-1])now[k].w.y-=d}
-return{fitOut,show,light,free,sink,G,ARMS}}
+return{RC,bouge:RC.bouge,fitOut,show,light,free,sink,G,ARMS}}

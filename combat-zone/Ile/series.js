@@ -38,7 +38,7 @@ function give(k){if(!S.stock.includes(k))S.stock.push(k)}
 /** On the tiny maps the box needs less room. */
 const room=()=>{for(let i=0;i<14;i++){const q=c.clearing(AI.player.x,AI.player.z,1.5,17);if(q&&W.here.edge(q[0],q[1])<-1.2&&[[.8,0],[-.8,0],[0,.8],[0,-.8]].every(([x,z])=>W.under(q[0]+x,120,q[1]+z,200)<W.terrain(q[0],q[1])+.4))return q}return null};
 function use(k=best()){if(!S.on||!k||!S.stock.includes(k)||G.dead||c.mode!=='sol'||S.nuke)return false;if(S.arena&&c.phase()!=='jeu')return true;const s=def(k);if(k==='helico'&&gun.on){c.log('Un hélico te couvre déjà');return true}if(k==='frappe'&&!strike())return true;S.stock.splice(S.stock.indexOf(k),1);
-  if(k==='drone'){c.CH().launch(AI.player);c.say('DRONE EN L’AIR',2)}else if(k==='largage'){const q=W.here?.K.mini?room():c.clearing(AI.player.x,AI.player.z,4,16);if(q&&(!W.here||W.here.edge(q[0],q[1])<(W.here.K.mini?-.8:-3))){c.CH().parcel(...q,true);c.say('LARGAGE EN ROUTE',2)}else{S.stock.push(k);c.log('Pas de place ici : va dans un endroit dégagé')}}else if(k==='missile')c.launch();else if(k==='helico')call();else if(k==='nuke')atom();c.tone(740,.1,.12);return true}
+  if(k==='drone'){c.CH().launch(AI.player);c.say('DRONE EN L’AIR',2)}else if(k==='largage'){const q=W.here?.K.mini?room():c.clearing(AI.player.x,AI.player.z,4,16);if(q&&(!W.here||W.here.edge(q[0],q[1])<(W.here.K.mini?-.8:-3))){c.CH().parcel(...q,true);c.say('LARGAGE EN ROUTE',2)}else{S.stock.push(k);c.log('Pas de place ici : va dans un endroit dégagé')}}else if(k==='missile')c.launch();else if(k==='helico')call();else if(k==='nuke'){c.event?.('nukes');atom()}c.tone(740,.1,.12);return true}
 // ---------- Bombing run ----------
 const jets=[];
 /** Where it hurts most: the enemy with the most friends around, never on one's own feet. */
@@ -67,7 +67,7 @@ function mushroom(dt){if(!cloud.g.visible)return;const t=cloud.t+=dt,up=1-Math.e
   q.o.position.set(x,y,q.cap?q.z:x*Math.tan(q.a)*.6);if(!q.cap)q.o.position.z=Math.sin(q.a)*Math.hypot(x,1);q.o.scale.setScalar(s);q.m.rotation+=q.w*dt;const k=clamp(heat*(q.cap?1.15:.9)-(q.skirt?.5:0)*(1-heat)-q.r*.25,0,1);col.copy(grey).multiplyScalar(.7+.5*q.s).lerp(hot,k*k);q.m.color.copy(col);q.m.opacity=clamp(t*2,0,1)*(q.skirt?.6:.92)}}
 const siren=t=>{for(let i=0;i<8;i++)setTimeout(()=>S.nuke>0&&c.tone(t+i*34,.16,.2),i*60)};
 /** t: it was called by the friend, on the other computer. */
-function atom(t){S.echo=!!t;if(!t&&!S.arena)G.safe=Math.max(G.safe??0,10);if(!t)c.net?.on&&c.net.send({k:'atome'});S.nuke=8.99;S.last=9;c.drum();$('atome').style.display='block';$('atome').className='f';$('atome').querySelector('p').textContent='FRAPPE NUCLÉAIRE';c.feed?.(t||'Toi','BOMBE NUCLÉAIRE',0,true,false)}
+function atom(t){S.echo=!!t;if(!t&&!S.arena)G.safe=Math.max(G.safe??0,17);if(!t)c.net?.on&&c.net.send({k:'atome'});S.nuke=8.99;S.last=9;c.drum();$('atome').style.display='block';$('atome').className='f';$('atome').querySelector('p').textContent='FRAPPE NUCLÉAIRE';c.feed?.(t||'Toi','BOMBE NUCLÉAIRE',0,true,false)}
 function count(dt){if(S.nuke>0){S.nuke-=dt;const n=Math.ceil(S.nuke);if(n!==S.last&&n>0){S.last=n;$('atome').querySelector('strong').textContent=n;siren(n%2?300:420)}if(S.nuke<=0)burst()}
   if(S.glare>0){S.glare-=dt;$('blanc').style.opacity=clamp(S.glare/1.6,0,1);if(S.glare<=0)$('blanc').style.opacity=0}
   if(S.after>0){S.after-=dt;c.shake(.02+.05*clamp(S.after/6,0,1));if(S.after<=0&&S.arena&&!S.echo)c.win('BOMBE NUCLÉAIRE')}mushroom(dt)}

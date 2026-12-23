@@ -1,0 +1,697 @@
+[
+ {
+  "d": "salon",
+  "n": 0,
+  "t": "Dès la première partie, l'image du jeu s'arrête : le salon jette les images de l'arme, et elles ne peuvent pas être renvoyées à la carte graphique",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "vitrine.js",
+    "ancien": "h.o.traverse(m=>{m.geometry?.dispose();for",
+    "nouveau": "h.o.traverse(m=>{if(!m.isSkinnedMesh)return;/* the weapon is the one of the match: its squeezed pictures cannot be sent twice */m.geometry.dispose();for"
+   }
+  ],
+  "e": "Sur une page où les images compressées marchent : ouvrir BATTLE ROYALE (le soldat s'affiche), puis lancer une partie. Avant : l'erreur « reading 'width' » revient à chaque image. Après : l'image bouge ; quitter, rouvrir ARMES, relancer. Raccourci dans la console : cz.V.rest() puis cz.draw(.03,performance.now()) ne doit rien lancer.",
+  "p": "Essayé de réfuter, sans succès. show(true) appelle V.rest(), qui parcourt man.o. L'arme y est (heros.js arme() fait o.add(a.o)). Ses matériaux sortent du cache M de monde.js, et camos.js/paint ne fait que cloner le matériau : les textures sont donc bien celles de l'arme en partie. rugosite_metal est chargée sans full, donc passe par press.make, et serre.js vide mipmaps après le premier envoi. J'ai fait tourner le vrai vitrine.js, piste.js, heros.js et fusils.js dans node, avec le vrai three r170 et une fausse carte graphique : après V.rest(), dessiner une scène de jeu avec le m4 donne « Cannot read properties of undefined (reading 'width') » ; le retour au salon plante aussi. Avec la correction : partie, retour ARMES et retour Battle Royale passent. Sans effet là où la compression n'est pas disponible (squeezer rend null). La correction couvre aussi les armes des amis. Les formes de l'arme restent sur la carte, c'est négligeable. Ancien texte présent une seule fois, y compris dans final/Tout."
+ },
+ {
+  "d": "salon",
+  "n": 1,
+  "t": "Les portraits des tenues sont refaits en 3D, même en pleine partie, alors que les images toutes prêtes sont dans le jeu et ne servent jamais",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "vitrine.js",
+    "ancien": "import {heros} from './heros.js';",
+    "nouveau": "import {heros,portrait as buste} from './heros.js';"
+   },
+   {
+    "fichier": "vitrine.js",
+    "ancien": "if(pics[key])return pics[key];if(!bustes[t]&&TENUES[t])",
+    "nouveau": "if(pics[key])return pics[key];try{const p=buste(t);if(p)return pics[key]=p}catch{}if(!bustes[t]&&TENUES[t])"
+   }
+  ],
+  "e": "Dans la page : cz.V.bust('acier') doit rendre tout de suite une image « data:image/webp;base64,UklGR… », la même au deuxième appel. Ouvrir OPÉRATEURS et l'armurerie en partie : les visages ne changent plus sous les yeux.",
+  "p": "Dans le code figé, bust() fabrique un second soldat complet et rend chaque portrait en 3D. regles.js et recrues.js passent bien bust:'soldat', 'raid', 'soldat2' et 'acier' par V.bust pendant la partie. Personne n'importe portrait() de heros.js. Les 9 fichiers heros_buste_*.webp existent dans plus15 (300x380) ; je les ai regardés, ils sont propres et complets. bytes() les relit sans les effacer, et l'ancien chemin reste en secours. Vérifié dans node : V.bust('acier') rend maintenant l'image du fichier, sans 3D. ATTENTION : dans v15/final/Tout, quelqu'un a déjà corrigé la même chose autrement (import {heros,portrait}, et bust() rend portrait(t)). Ne pas appliquer ces deux remplacements par-dessus : les anciens textes n'y existent plus."
+ },
+ {
+  "d": "salon",
+  "n": 2,
+  "t": "Gel de l'écran quand on ouvre la première page avec le soldat (Battle Royale, Armes, Caserne…), et de nouveau après chaque partie",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "piste.js",
+    "ancien": "for(const k in M)M[k].dispose?.();",
+    "nouveau": ""
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);",
+    "nouveau": "gl.setRenderTarget(phone?null:r);/* the scene of the menus too, and its puddles: without this its first page freezes */try{gl.compile(V.scene,V.cam);if(!phone){const m=V.cam.clone();m.layers.set(1);gl.compile(V.scene,m)}}catch{}gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);"
+   }
+  ],
+  "e": "Page chargée sans CZ_RAPIDE (sinon QUICK saute cette étape). Noter cz.gl.info.programs.length avant et après le premier clic sur BATTLE ROYALE : la hausse doit être d'une dizaine, pas d'une soixantaine. Refaire après une partie : presque pas de hausse.",
+  "p": "MENU.plein est vrai sur « jouer » et « ligne » : la boucle n'appelle pas V.draw. Au démarrage, seule la scène du jeu est préparée. Compté dans node : la première image du salon fabrique 60 programmes d'un coup. Après rest(), le retour en refabrique 36 (23 + 2 + 11), contre 9 si piste.js ne jette plus ses matériaux. La correction proposée était incomplète : gl.compile avec V.cam laisse encore 35 programmes à la première image, car le reflet des flaques utilise une caméra qui ne voit que la couche 1, donc d'autres lampes et d'autres programmes. En préparant aussi cette caméra, il n'en reste que 13. gl.compile ne bloque pas et ne lance rien de dangereux ; le try protège le démarrage. L'envoi des images de la piste reste à faire au premier affichage, donc une petite attente peut subsister. Je n'ai pas pu mesurer la durée du gel. L'erreur est gênante, pas cassante."
+ },
+ {
+  "d": "salon",
+  "n": 3,
+  "t": "Le salon ignore « Effets de lumière : Aucun » et le mode allégé après un plantage",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "vitrine.js",
+    "ancien": "phone||opt&&opt.ombres===0&&!opt.coins",
+    "nouveau": "phone||window.CZ_PRUDENT>0||!!opt&&(opt.ombres===0||!opt.rendu)"
+   },
+   {
+    "fichier": "heros.js",
+    "ancien": "...(phone?{resizeWidth",
+    "nouveau": "...(phone||window.CZ_PRUDENT>0?{resizeWidth"
+   },
+   {
+    "fichier": "piste.js",
+    "ancien": "low=phone||LEGER;",
+    "nouveau": "low=phone||LEGER||window.CZ_PRUDENT>0;"
+   }
+  ],
+  "e": "Réglages > Image > Effets de lumière : Aucun, puis page BATTLE ROYALE : plus de reflet du soldat dans les flaques ni de flou au loin ; remettre Complets, ils reviennent. Pour le mode allégé : localStorage.cz_prudent=1, recharger (sans #test), le salon doit s'afficher sans erreur.",
+  "p": "OPTIONS (compte.js) n'a pas de réglage « coins » ; le bon nom est « rendu » (0, 1 ou 2), et jeu.js coupe bien Finish quand il vaut 0. Rien dans vitrine.js, piste.js ou heros.js ne lit CZ_PRUDENT ; il ne réduit que les images de monde.js et le jeu. Vérifié dans node : avec rendu=0, l'ancien code fait toujours le reflet des flaques et 60 programmes ; le nouveau n'en fait que 34, sans reflet. Avec CZ_PRUDENT=1, tout tourne sans erreur (piste sans reliefs, comme au téléphone, images du soldat à 1024). !!opt garde un vrai booléen dans la clé de taille de fit(), et le changement de réglage est pris à l'image suivante. À savoir : un PC annoncé à 4 Go, ou une page fermée de force une fois, aura donc un salon plus simple (sans flou, reflets ni ombres de coins)."
+ },
+ {
+  "d": "salon",
+  "n": 4,
+  "t": "Les amis du groupe n'apparaissent jamais à côté du soldat : la fonction existe mais rien ne l'appelle",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "V.wear(tab==='operateurs'?pick:me.tenue,n,C.gun(n).set,C.gun(n).camo)}}",
+    "nouveau": "V.wear(tab==='operateurs'?pick:me.tenue,n,C.gun(n).set,C.gun(n).camo);V.equipe((groupe()?.joueurs??[]).filter(j=>!j.moi).map(j=>({nom:j.nom}))).catch(()=>{})}}"
+   }
+  ],
+  "e": "Sans réseau, page BATTLE ROYALE : await cz.V.equipe([{nom:'A'},{nom:'B'},{nom:'C'}]) puis une photo : trois soldats armés, pieds au sol, derrière le joueur. Puis cz.V.equipe([]) : ils partent. Ensuite avec deux pages dans la même salle privée.",
+  "p": "Confirmé : equipe() et noms() n'existent que dans vitrine.js, aucun autre fichier ne les appelle. C'est un branchement oublié plus qu'une panne. groupe() est bien accessible dans stage(), joueurs contient nom et moi (reseau.js view), et le menu se redessine à chaque changement de salle (menu.js, onRoom). equipe() ne refait rien si la liste n'a pas changé. J'ai fait tourner le chemin dans node : 3 amis créés, dessinés plusieurs images, rest(), retour au salon, puis groupe vidé : aucune erreur, et chaque nom a une place à l'écran. Ils ne se voient que sur la page Battle Royale (les autres pages concernées sont opaques), avec la tenue Ombre et la CR-4, sans nom affiché. À appliquer seulement avec la correction de rest() ci-dessus, et après un coup d'œil : les panneaux de gauche et de droite peuvent cacher les amis. Peut attendre sans risque."
+ },
+ {
+  "d": "salon",
+  "n": 5,
+  "t": "Les ombres du salon sont calculées pour rien : deux fois une image sur deux, et aussi sur la page de l'arme seule",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "vitrine.js",
+    "ancien": "S.background=new T.Color(0,0,0);",
+    "nouveau": "S.background=new T.Color(0,0,0);PI.sun.shadow.autoUpdate=false;PI.sun.shadow.needsUpdate=true;"
+   },
+   {
+    "fichier": "vitrine.js",
+    "ancien": "gl.shadowMap.needsUpdate=!guns;",
+    "nouveau": "PI.sun.shadow.needsUpdate=!guns;"
+   },
+   {
+    "fichier": "vitrine.js",
+    "ancien": "S.environmentIntensity=.5;PP.draw(a?[a]:[],m,1);",
+    "nouveau": "S.environmentIntensity=.5;PI.sun.shadow.needsUpdate=true;PP.draw(a?[a]:[],m,1);"
+   },
+   {
+    "fichier": "vitrine.js",
+    "ancien": "PI.libre()}}}",
+    "nouveau": "PI.libre();PI.sun.shadow.needsUpdate=true}}}"
+   }
+  ],
+  "e": "Page BATTLE ROYALE : l'ombre du soldat et de l'avion doit être là et suivre ses gestes. Aller sur ARMES puis revenir, lancer une partie puis revenir : l'ombre est toujours là. Sur ARMES, cz.V.piste.sun.shadow.needsUpdate reste faux.",
+  "p": "jeu.js ligne 46 met gl.shadowMap.autoUpdate=true et la lampe de la piste garde shadow.autoUpdate vrai ; dans three r170 il faut autoUpdate ET needsUpdate faux pour sauter le calcul. needsUpdate mis à faux par vitrine.js et piste.js ne sert donc à rien. Compté dans node, avant : 2,1,2,1 calculs d'ombres par image avec le soldat, et 1 par image sur ARMES. Après : 1 par image avec le soldat, 0 sur ARMES, et l'ombre est bien refaite après une partie et après un portrait. Le reflet des flaques prend l'ombre de l'image d'avant, invisible. Une lampe sans carte d'ombre est acceptée par three. Les autres scènes ne sont pas touchées, car le réglage est posé sur la lampe du salon seulement. Dans v15/final/Tout, le troisième texte est devenu « S.environmentIntensity=.5;PP.draw([a],m,1); » : y mettre « S.environmentIntensity=.5;PI.sun.shadow.needsUpdate=true;PP.draw([a],m,1); »."
+ },
+ {
+  "d": "menus",
+  "n": 0,
+  "t": "Entrée et Espace ne font rien dans les menus alors que le bas de l’écran annonce « ↵ Choisir »",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(!/^F\\d|Escape/.test(e.code))e.preventDefault();if(!e.repeat)push(letter(e))});",
+    "nouveau": "if(!/^F\\d|Escape/.test(e.code)&&!(!e.repeat&&/^(Enter|NumpadEnter|Space)$/.test(e.code)&&e.target.closest?.('#menu button')&&$('salon')?.style.display!=='block'))e.preventDefault();if(!e.repeat)push(letter(e))});"
+   }
+  ],
+  "e": "Menu, flèches jusqu'à une carte de mode, Entrée : la page s'ouvre ; pareil avec Espace. En pause, garder Entrée enfoncée sur « Retour au menu » : seul « Sûr ? » apparaît.",
+  "p": "Je n'ai trouvé aucun autre endroit qui traite ces touches : l'écouteur du menu (capture) n'a pas de cas Entrée/Espace, celui de ecrans.js ne vaut que pour l'écran de fin, puis jeu.js l.214 annule tout sauf F1-F12/Échap hors INPUT. Essai dans une mini page (pas le jeu) : code actuel = 0 clic. La correction proposée marche, mais Entrée gardée enfoncée donne alors 6 clics (« Retour au menu » serait confirmé tout seul). Je l'ai réécrite avec !e.repeat : 1 seul clic, Espace compris."
+ },
+ {
+  "d": "menus",
+  "n": 1,
+  "t": "Hardcore : l’écran reste rouge sang et clignote pendant toute la partie, même avec toute sa vie",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "G.hp<35?.35+.15*Math.sin(G.t*5):0)",
+    "nouveau": "G.hp<(DUR.on?12:35)?.35+.15*Math.sin(G.t*5):0)"
+   }
+  ],
+  "e": "DUR.veut=1 (bouton Hardcore), mode mme : après quelques secondes sans être touché, document.getElementById('sang').style.opacity doit valoir 0 ; avec cz.BR.G.hp=8 il clignote.",
+  "p": "modes.js me() met G.hp=DUR.vie=30, full()=30, et regles.js l.259 allume #sang dès que G.hp<35. La règle body.dur de style.js ne cache pas #sang, et DUR.on reste à 1 jusqu'à AM.stop. Correction juste, texte unique, DUR déjà importé dans regles.js."
+ },
+ {
+  "d": "menus",
+  "n": 2,
+  "t": "Mode test : « Invincible », « Ennemis gelés » et « Balles sans fin » restent actifs dans les parties suivantes, même en ligne",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "triche.js",
+    "ancien": "let was=false,n=0;",
+    "nouveau": "let was=false,n=0;const oublie=()=>{was=false;ferme();AI.S.fige=false;S.gel=S.dieu=S.balles=false};"
+   },
+   {
+    "fichier": "triche.js",
+    "ancien": "if(!G.on){if(was){was=false;ferme();AI.S.fige=false;S.gel=S.dieu=S.balles=false}return}was=true;",
+    "nouveau": "if(!G.on){if(was)oublie();return}if((S.on||S.gel||S.dieu||S.balles)&&c.enLigne())oublie();was=true;"
+   },
+   {
+    "fichier": "triche.js",
+    "ancien": "return{S,tick,",
+    "nouveau": "return{S,tick,oublie,"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "function finale(t){const zid=",
+    "nouveau": "function finale(t){TEST.oublie();const zid="
+   }
+  ],
+  "e": "Zombies, touche O, activer Invincible et Zombies gelés, quitter, relancer une partie : cz.TEST.S.dieu, cz.TEST.S.gel et cz.AI.S.fige doivent être faux et les zombies marchent.",
+  "p": "La remise à zéro est seulement dans triche.tick quand G.on est faux. Seul, l'écran de fin bloque tick (SC.hold), puis finale() met mode='menu' et tick sort avant TEST.tick. Au lancement suivant, mode='sol' et BR.begin (G.on=true) sont dans le même appel : la branche n'est jamais vue. Seuls l'entraînement libre et une fin de partie en ligne la déclenchent. finale et TEST sont dans la même portée (vérifié dans le paquet construit) et finale n'est jamais appelée avant que TEST existe. J'ajoute S.on au contrôle en ligne pour fermer aussi un panneau resté ouvert quand un ami arrive. Gravité moyenne : il faut s'être servi du mode test."
+ },
+ {
+  "d": "menus",
+  "n": 3,
+  "t": "Le défi du jour « Détruire un véhicule » ne peut jamais être réussi",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(mine)BR.log('Véhicule détruit');",
+    "nouveau": "if(mine)BR.log('Véhicule détruit');else if(BR.G.on&&c.by?.player)MENU.event('vehicule');"
+   }
+  ],
+  "e": "Mode solo : cz.wreck(cz.cars[0],1e5,cz.AI.player) puis lire cz.C.a.stats.vehicule (1), et cz.C.a.fait.vehicule si le défi est tiré ce jour-là.",
+  "p": "Aucun event('vehicule') dans les sources ; les véhicules ne meurent que dans burst() de jeu.js. AI.player a bien player:true, c.by garde le dernier tireur pendant l'incendie, et les véhicules sont retirés sur les petites cartes : pas de faux compte. Calcul refait : 8 jours sur 30, dont le 23/12. La correction est valide. Un invité en ligne reste non compté (l'hôte fait exploser le véhicule, avec un auteur sans player), ce n'est pas aggravé."
+ },
+ {
+  "d": "menus",
+  "n": 4,
+  "t": "Caserne : le grand chiffre « Par mort » est faux, les morts du multijoueur ne sont pas comptées",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "if(r.won)s.victoires++;else s.morts++;",
+    "nouveau": "if(r.won)s.victoires++;s.morts+=r.deaths??(r.won?0:1);"
+   },
+   {
+    "fichier": "modes.js",
+    "ancien": "kills:p.k,why:`",
+    "nouveau": "kills:p.k,deaths:p.d,why:`"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "kills:p.k,place:99}",
+    "nouveau": "kills:p.k,deaths:p.d,place:99}"
+   }
+  ],
+  "e": "Match mme, mourir 3 fois, quitter : cz.C.a.stats.morts doit augmenter de 3.",
+  "p": "menu.js result() est le seul endroit qui touche stats.morts : +1 par partie non gagnée, alors que chaque élimination du multijoueur compte dans stats.kills. Le vrai nombre est dans V.P[0].d ; chez un invité, mirror() le recopie et trie le joueur en premier, donc p.d est bon aussi. Les autres modes ne donnent pas deaths et gardent l'ancien compte grâce à ??. Les anciens comptes gardent leur chiffre passé."
+ },
+ {
+  "d": "menus",
+  "n": 5,
+  "t": "Pause à la manette (et au clavier) : confirmer « Retour au menu » relance la partie",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "b.tagName+JSON.stringify(b.dataset):'';",
+    "nouveau": "b.tagName+JSON.stringify({...b.dataset,quit:b.dataset.quit&&1,ferme:b.dataset.ferme&&1}):'';"
+   }
+  ],
+  "e": "Pause, flèche bas jusqu'à « Retour au menu », Entrée (ou A) : le contour reste sur « Sûr ? », deuxième appui : retour au menu.",
+  "p": "Le nom retenu par nomDe() contient data-quit, qui passe de 0 à 1 (et ferme de 2 à 1) au redessin. refocus() ne retrouve pas le bouton, il n'y a pas de .ici en pause, donc il prend le premier : REPRENDRE. La classe clavier reste, car un clic de manette ou de clavier a e.detail=0. Vérifié en node : avec la correction, le nom est le même avant et après, et les autres boutons ne changent pas."
+ },
+ {
+  "d": "menus",
+  "n": 6,
+  "t": "La flèche « Retour » des Options se trompe de page pendant un match, et aussi après un essai au stand",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "function retour(){if(win)win='';else if(place)",
+    "nouveau": "function retour(){if(win)win='';else if(c.started()){tab='pause';de=''}else if(place)"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "tab==='options'&&c.started()?'options':'pause'",
+    "nouveau": "tab==='options'&&de==='pause'?'options':'pause'"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "else if(tab==='pause'||tab==='mort')tab=venu;draw()}",
+    "nouveau": "else{if(tab==='pause'||tab==='mort')tab=venu;if(de==='pause')de=''}draw()}"
+   }
+  ],
+  "e": "Armes > Essayer au stand > Échap > Options > Échap > Retour au menu, puis Échap : on arrive à l'accueil. Autre : cz.MENU.go('options'), cz.begin('mme'), puis cz.show(false) : la page PAUSE s'affiche ; Options puis la flèche ramène à PAUSE.",
+  "p": "A) Quand la partie d'un ami démarre pendant qu'on est sur Options, tab reste 'options' avec de='br'/'jouer'. pause(true) garde alors Options, et retour() met une page d'accueil que draw() affiche en plein match. B) Pause > Options > Échap laisse de='pause' ; au stand, pas de résultat, donc tab redevient 'arsenal' et Échap suit de='pause', que draw() rend comme Options. Les deux corrections proposées sont justes. J'en ajoute une à la racine de A : Échap en match ne rouvre Options que si on y est entré depuis la pause (de==='pause'), sinon il montre bien PAUSE."
+ },
+ {
+  "d": "menus",
+  "n": 7,
+  "t": "Hardcore : la touche M ouvre une grande carte invisible, et la touche Échap suivante ne met plus en pause",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(c==='KeyM'){big=!big;",
+    "nouveau": "if(c==='KeyM'&&(big||!DUR.on||BR.CH.fly)){big=!big;"
+   }
+  ],
+  "e": "Hardcore, cz.press('KeyM') : document.getElementById('carte').className reste vide ; Échap ouvre la pause du premier coup. En Standard, M ouvre toujours la grande carte.",
+  "p": "BR.press ne prend pas KeyM, donc jeu.js met big=true alors que style.js cache #carte avec !important (body.dur:not(.oeil)). Échap passe alors par la branche « carte ouverte » de pointerlockchange, qui appelle resume() au lieu de la pause. BR.CH est bien exposé avec fly, et DUR est importé dans jeu.js. La correction laisse toujours refermer la carte."
+ },
+ {
+  "d": "menus",
+  "n": 8,
+  "t": "Hardcore : la touche 3 répond « Gilet plein : trouve un gilet de meilleur niveau »",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "if(G.armor>=capA()){log(capA()<150?",
+    "nouveau": "if(G.armor>=capA()){log(DUR.on?'Pas de gilet en Hardcore':capA()<150?"
+   }
+  ],
+  "e": "Hardcore, cz.press('Digit3') : le journal dit « Pas de gilet en Hardcore ».",
+  "p": "BR.press envoie la touche 3 à use('plaque'). En Hardcore capA()=0 et G.armor=0, donc 0>=0, puis 0<150 choisit la phrase du Battle Royale. Correction juste, texte unique."
+ },
+ {
+  "d": "menus",
+  "n": 9,
+  "t": "Hardcore avec un ami : sa barre de vie au-dessus de la tête est à 30 % alors qu’il a toute sa vie",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "reseau.js",
+    "ancien": "u.firstChild.style.width=clamp(a.hp??100,0,100)+'%'",
+    "nouveau": "u.firstChild.style.width=clamp((a.hp??100)*(DUR.on?100/DUR.vie:1),0,100)+'%'"
+   }
+  ],
+  "e": "Deux pages en salle, mme Hardcore : la barre de l'ami est pleine après une réapparition, à moitié avec 15 points de vie.",
+  "p": "mine() envoie Math.ceil(G.hp), 30 au plus en Hardcore, et mark() l'écrit directement en pour cent. Rien dans body.dur ne cache cette barre. DUR est importé dans reseau.js, et DUR.on vaut aussi 1 chez l'invité (modes.js begin prend net().dur). La valeur par défaut reste bornée à 100."
+ },
+ {
+  "d": "menus",
+  "n": 10,
+  "t": "Écran de fin de la Mêlée générale : « 3e » est affiché avec le mot SCORE",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "t.score?[t.score,'SCORE']",
+    "nouveau": "t.score?[t.score,/\\de/.test(t.score)?'PLACE':'SCORE']"
+   }
+  ],
+  "e": "Finir une mêlée générale : « 3e » avec PLACE dessous ; finir un mme : « 50 à 40 » avec SCORE.",
+  "p": "modes.js close() donne score='3e' ou '1er' en mêlée et jeu.js end() met toujours SCORE dessous. L'expression proposée reconnaît 1er, 3e, 10e et pas « 50 à 40 » (testé). Quitter la partie ne passe pas par cet écran."
+ },
+ {
+  "d": "menus",
+  "n": 11,
+  "t": "Les textes du Battle Royale annoncent « jusqu’à 4 amis » alors que c’est 4 joueurs en tout",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "L’Île, seul ou en équipe jusqu’à 4 amis.",
+    "nouveau": "L’Île, seul ou en équipe jusqu’à 4 joueurs."
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": ":'Avec un bot, ou jusqu’à 4 amis'",
+    "nouveau": ":'Avec un bot, ou jusqu’à 3 amis'"
+   }
+  ],
+  "e": "Lire le panneau Battle Royale de l'accueil et la carte « Équipe ».",
+  "p": "reseau.js : MAX=4 avec soi-même dans R.J, et roomy() refuse à partir de 4. Les deux textes sont uniques et les nouveaux sont exacts."
+ },
+ {
+  "d": "menus",
+  "n": 12,
+  "t": "Premier lancement : si le pseudo est refusé, tout ce qu’on a tapé est effacé",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "C.save();c.ding()}draw()});",
+    "nouveau": "C.save();c.ding()}draw();if(err)$('c_nom').value=t});"
+   }
+  ],
+  "e": "Compte neuf, taper « Bo » puis valider : l'erreur s'affiche et « Bo » est toujours dans la case.",
+  "p": "L'écouteur submit redessine la page, et create() remplit la case avec me.nom, encore vide. Le formulaire n'existe que dans create() ; en cas d'erreur le compte est toujours neuf, donc #c_nom existe après draw(), et t est dans la même fonction. Correction sûre."
+ },
+ {
+  "d": "menus",
+  "n": 13,
+  "t": "Les tirs à la tête mortels ne comptent ni au Battle Royale ni contre les zombies",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "if(a.team==='z'){Z.kill(a,head",
+    "nouveau": "if(a.team==='z'){if(head)c.event('tetes');Z.kill(a,head"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "pay(100);say('ÉLIMINÉ · '+a.name,2);",
+    "nouveau": "if(head)c.event('tetes');pay(100);say('ÉLIMINÉ · '+a.name,2);"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "pay(100);say('ÉLIMINÉ · '+a.name,1.6);",
+    "nouveau": "if(head)c.event('tetes');pay(100);say('ÉLIMINÉ · '+a.name,1.6);"
+   }
+  ],
+  "e": "En zombies puis en solo : cz.AI.damage(un ennemi vivant,1e5,cz.AI.player,true), et cz.C.a.stats.tetes augmente de 1 à chaque fois ; sans le dernier true, il ne bouge pas.",
+  "p": "Trouvé en chemin. Le seul event('tetes') est dans modes.js l.58 (multijoueur). Dans regles.js fallen(), les branches Battle Royale et zombies n'envoient que 'kills' ou 'zombies'. Pourtant la page Défis dit « Tirs à la tête mortels · Dans tous les modes », et le même compteur sert au défi de carrière et à la Caserne. Le défaut existait déjà dans la version d'avant. head arrive bien jusqu'à fallen, et il est vide pour les explosions et le Grand nettoyage. Les 3 textes sont uniques et le jeu se construit sans erreur avec toutes les corrections ensemble ; je n'ai pas joué une partie."
+ },
+ {
+  "d": "finitions",
+  "n": 0,
+  "t": "Mode test : « Invincible », « Ennemis gelés » et « Balles sans fin » restent allumés à la partie suivante, même en ligne avec des amis, sans pouvoir les couper",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "triche.js",
+    "ancien": "if(!G.on){if(was){was=false;ferme();AI.S.fige=false;S.gel=S.dieu=S.balles=false}return}was=true;",
+    "nouveau": "/* another match: nothing of the last one stays, G.open is new each time */if(!G.on||was&&was!==G.open){if(was){was=false;ferme();AI.S.fige=false;S.gel=S.dieu=S.balles=false}if(!G.on)return}was=G.open;"
+   }
+  ],
+  "e": "Zombies alone: cz.TEST.ouvre(), press « Activer » on the frozen line, cz.quit(), start another match, let one tick pass: cz.AI.S.fige, cz.TEST.S.gel, S.dieu and S.balles must all be false.",
+  "p": "Not refuted. TEST.tick is only called by jeu.tick, which returns first if the mouse is free or mode==='menu'. finish/quit call stop() (G.on=false) then finale() (mode='menu') or SC.final (hold=true, no tick). BR.begin sets G.on=true in the same call that gives the mode back, so tick never sees G.on false. AI.S.fige is written only in triche.js, and AI.clear() does not touch it. ia.js freezes everything that is not team 0/ally/remote, so a host freezes the enemies for his friends too, and ouvre() refuses online. G.open is a new Set only in BR.begin (never reassigned during a match), so it is a safe mark. The correction occurs exactly once, its syntax was checked, and online it only resets local test values."
+ },
+ {
+  "d": "finitions",
+  "n": 1,
+  "t": "Mode test : changer de manche pendant que l'armée est là fige tout le jeu",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "soldats.js",
+    "ancien": "function stop(){L.length=0;",
+    "nouveau": "/** They leave the world with their groups: a soldier without a group breaks the pictures. */\nfunction stop(){for(const a of L){const i=AI.actors.indexOf(a);if(i>=0)AI.actors.splice(i,1);a.alive=false}L.length=0;"
+   }
+  ],
+  "e": "Zombies alone: cz.TEST.aller(21), let the film end, set a.ammo=5 on some of cz.AI.actors.filter(a=>a.armee), then cz.TEST.aller(31) and go(5): no page error, and cz.AI.actors.filter(a=>a.armee).length is 0.",
+  "p": "The bug is real, but the claim overstates it. aller() calls AR.stop()/EX.stop(), then troupes.stop(), which empties L and GR and leaves the soldiers alive in AI.actors with their brain. relais(a) then reads GR[a.s.g].M on undefined and AI.tick throws, so BR.tick and draw are skipped for that picture. a.wake is set again just before the error, so it is not every picture. I replayed the real soldats.js at 60 pictures/s over 10 s: 6 % of pictures lost with one low magazine, 28 % with five, 64 % with fifteen. The game jerks and runs slowly rather than stopping dead. In every case the 15 soldiers stay as statues, and 15 more arrive at the next round 21. With the correction, no actor stays and no error occurs. It is safe elsewhere: BR.stop calls AI.clear() right after, the setTimeout of debarque tests a.alive, and the loop of AI.tick accepts missing entries. I only changed the comment."
+ },
+ {
+  "d": "finitions",
+  "n": 2,
+  "t": "Reprendre une partie gardée puis quitter repaie toujours toute la partie (la correction 14 n'est faite qu'à moitié)",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "r.xp=Math.round(r.time/60*40)+r.crates*25+r.targets*20+r.duels*150+(r.kills??0)*(r.wave?6:60)+(r.wave??0)*60+",
+    "nouveau": "/* a kept game taken up again: what it has already paid does not count twice */const j=r.deja??{};r.xp=Math.round(Math.max(0,r.time-(j.t??0))/60*40)+r.crates*25+r.targets*20+r.duels*150+Math.max(0,(r.kills??0)-(j.k??0))*(r.wave?6:60)+Math.max(0,(r.wave??0)-(j.w??0))*60+"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "s.temps+=r.time;",
+    "nouveau": "s.temps+=Math.max(0,r.time-(j.t??0));"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "q.k+=r.kills??0;",
+    "nouveau": "q.k+=Math.max(0,(r.kills??0)-(j.k??0));"
+   }
+  ],
+  "e": "Reach a kept round (cz.TEST.aller(21) then go(3) is enough), cz.quit(), note cz.C.a.argent, take the game up again from the lobby and quit at once: the coins must not move by more than 1 or 2.",
+  "p": "Not refuted. sauve.paye() writes o.deja, take() puts G.deja back, and finish() sends deja, but menu.result never reads it (« deja » is only in sauve.js and regles.js). G.t, G.kills and V.wave are restored by take(), so the whole game is paid again each time. I ran the corrected result() in node: 3400 XP / 1870 coins the first time, 0 when resumed and quit at once, 1100 for five more rounds, and the other modes are unchanged. No online effect, since deja is null there. The play time and the kills by mode were counted twice in the same way, so I added those two small changes (they use the const j of the first one: apply the three together)."
+ },
+ {
+  "d": "finitions",
+  "n": 3,
+  "t": "Mode test : « Échap : fermer » ouvre la pause par-dessous, et les boutons de la pause ne répondent plus",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(!phone&&(BR.G.shop||big)&&!BR.G.dead){if(BR.G.shop)",
+    "nouveau": "if(!phone&&(BR.G.shop||big||TEST.S.on)&&!BR.G.dead){TEST.ferme();if(BR.G.shop)"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "else if((BR.G.shop||big)&&BR.G.on&&!BR.G.dead&&document.hasFocus()){",
+    "nouveau": "else if((BR.G.shop||big||TEST.S.on)&&BR.G.on&&!BR.G.dead&&document.hasFocus()){TEST.ferme();"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(p){started=true;paused=false}else{SC.leave();",
+    "nouveau": "if(p){started=true;paused=false}else{TEST.ferme();SC.leave();"
+   }
+  ],
+  "e": "Mouse held in a zombie match: O, then Escape. The panel closes and the match goes on without the pause. In the workshop: cz.TEST.ouvre(); cz.show(false) → cz.TEST.S.on is false and #essai is hidden.",
+  "p": "Not refuted by reading; the browser behaviour was not tried in the page. When the mouse is held, the browser uses Escape to free it, so the page only gets pointerlockchange. The branch that resumes the match tests only shop and big, so show(false) opens the pause and nothing closes the panel. triche's capture listeners on window stop mousedown, mouseup and click while S.on is true, so the pause buttons never receive them. In full screen with the locked keyboard, jeu.js's listener runs first and also opens the pause. TEST is a const declared later, but none of the three places is reached before the start ends: the key handler returns first when nothing is started, the mouse is not held yet, and show() is only called from events. ferme() is harmless when the panel is already closed. finale() goes through show(false), so the end of a match closes it too. Each old text occurs once and the syntax is good."
+ },
+ {
+  "d": "finitions",
+  "n": 4,
+  "t": "Le vent, le feu, le moteur du bus, l'avion ou la pluie continuent pendant la pause, et parfois sans fin dans le menu",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "function hum(dt){if(!audio)return;alentour(dt);",
+    "nouveau": "/** Behind the menu nothing is drawn any more: whatever turns without end is hushed there, and comes back with the first picture. */\nlet muet=0;function calme(){if(!audio||muet)return;muet=1;for(const g of[...['rail','diesel','mini','wind','pluie','blade'].map(n=>loops[n].g),loops.eg,loops.lg,loops.sfx])g.gain.setTargetAtTime(0,audio.currentTime,.12)}\nfunction hum(dt){if(!audio)return;if(muet){muet=0;loops.sfx.gain.setTargetAtTime(opt.effets,audio.currentTime,.12)}alentour(dt);"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "loops.sfx.gain.value=o.effets;",
+    "nouveau": "if(!muet)loops.sfx.gain.value=o.effets;"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(!MENU.plein)V.draw(real,now);if(MENU.where)MENU.wires();return}if(++seen>4){",
+    "nouveau": "calme();if(!MENU.plein)V.draw(real,now);if(MENU.where)MENU.wires();return}if(++seen>4){calme();"
+   }
+  ],
+  "e": "Ligne 13 zombie match, Escape: the wind dies in less than half a second and comes back on « Reprendre ». Leave a Battle Royale while in the plane: silence in the menu, but the menu clicks are still heard. Then start another match: shots and steps are heard.",
+  "p": "Not refuted. Every bed and loop gets its volume only in hum(), called only by draw(). With the menu shown, the loop returns after 4 pictures in pause, and at once when !started, except when the lobby flies over a map (CINE.vol). Nothing suspends the audio or lowers the volumes; the only audio.suspend() is when the app closes. So the last volume stays: wind and fire in pause, plane, parachute, engine or rain in the menu after leaving. The menu's own sounds use tone(), wired to master, so muting the effects channel does not touch them, and no menu music uses that channel. All the nodes named exist as soon as sound() has run. hum() gives everything back at the first picture. Online, the match keeps ticking and the positional sounds go to master, so they stay. One improvement: when an effects slider is moved in the menu, the channel now stays muted instead of being reopened for a moment, because hum() takes the new setting on return."
+ },
+ {
+  "d": "finitions",
+  "n": 5,
+  "t": "Mode test : aller à une manche efface la vraie partie gardée et fausse le record de la carte",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "triche.js",
+    "ancien": "function aller(n){const v=V(),w=n-1;vide();",
+    "nouveau": "function aller(n){const v=V(),w=n-1;G.essai=true;vide();"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "risen:0,deja:null,",
+    "nouveau": "risen:0,deja:null,essai:false,"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "won,deja:G.deja,",
+    "nouveau": "won,deja:G.deja,essai:G.essai,"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "gagne(){c.net?.on||SA.drop(W.here?.id);",
+    "nouveau": "gagne(){c.net?.on||G.essai&&!SA.get(W.here?.id)?.essai||SA.drop(W.here?.id);"
+   },
+   {
+    "fichier": "sauve.js",
+    "ancien": "'cur','t','deja'];",
+    "nouveau": "'cur','t','deja','essai'];"
+   },
+   {
+    "fichier": "sauve.js",
+    "ancien": "if((sure+=dt)<1.2)return;sure=0;done=V.wave;",
+    "nouveau": "if((sure+=dt)<1.2)return;sure=0;/* rounds jumped to with the test menu never replace a true game */{const r=get(c.carte());if(G.essai&&r&&!r.essai)return}done=V.wave;"
+   },
+   {
+    "fichier": "salon.js",
+    "ancien": "if(!r||t.wave>r.manche||t.wave===r.manche&&t.kills>r.tues)recs()",
+    "nouveau": "if(!t.essai&&(!r||t.wave>r.manche||t.wave===r.manche&&t.kills>r.tues))recs()"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "s.vague=Math.max(s.vague,r.wave??0)",
+    "nouveau": "s.vague=Math.max(s.vague,r.essai?0:r.wave??0)"
+   },
+   {
+    "fichier": "survie.js",
+    "ancien": "if(w>V.best){",
+    "nouveau": "if(w>V.best&&!G.essai){"
+   },
+   {
+    "fichier": "survie.js",
+    "ancien": "if(V.wave>V.best){",
+    "nouveau": "if(V.wave>V.best&&!G.essai){"
+   }
+  ],
+  "e": "Put a true kept game (cz.C.a.parties.ligne with manche 40, no essai), start Ligne 13 alone, cz.TEST.aller(21), go(3): parties.ligne.manche is still 40. Then cz.quit(): cz.C.a.records.ligne and stats.vague have not moved. Without a kept game, the same steps keep round 20 with essai:true.",
+  "p": "Not refuted. After aller(21), V.wave=20 and V.wait=24.5, so sauve.tick calls keep(), which writes all()[id] without looking. I replayed it on the real sauve.js: a kept round 40 becomes round 20. With the correction the round 40 stays, and a test game is still kept when there is no true one. salon.fin writes the record with any higher round. The proposed correction missed three things. 1) Winning by « Hélicos de la fin » calls SA.drop, which deletes the true kept game. 2) menu.result also raises stats.vague, used for the home screen's best round and for the exploits. 3) survie.js writes cz_vague, which is copied into stats.vague at the next start. I added them. G.essai is set back to false at each BR.begin, always stays false online, and old kept games without this field still load. Each old text occurs once and the syntax is good."
+ },
+ {
+  "d": "finitions",
+  "n": 6,
+  "t": "Mode test : « Aller à · Armurerie » n'y va jamais, et casse la partie si une tourelle ou une mine est posée",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "triche.js",
+    "ancien": "const s=W.shops?.[0]??BR.K?.L?.[0];return s?[s.x,-s.z]:K().depart?.[0]",
+    "nouveau": "const s=W.PL.inst.caisse_armee?.[0];return s?[s[0],s[1]]:K().depart?.[0]"
+   }
+  ],
+  "e": "Zombies alone, place a turret, press O then « Aller à · Armurerie »: cz.state.x and z are numbers close to cz.W.PL.inst.caisse_armee[0], and cz.BR.offer().t is « Armurerie » (within about 2 m).",
+  "p": "Not refuted. The world object has no « shops » (its return gives PL and here), so W.shops?.[0] is always undefined. BR.K.L holds the turrets and mines, which have p but no x or z, giving [undefined, NaN]. nearFree then computes a NaN index, wall[NaN] is undefined, so it returns NaN; j>=0 is false, and va(undefined, …, NaN) writes NaN into the body of the player. With nothing placed, it falls back to the starting point. W.PL.inst.caisse_armee is the list regles.offer uses with the same axes (x, north), and both zombie maps have several. The format is the one lieu() expects."
+ },
+ {
+  "d": "finitions",
+  "n": 7,
+  "t": "Battle Royale : on peut mourir du gaz juste après avoir tué tout le monde avec la bombe nucléaire",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "series.js",
+    "ancien": "G.safe=Math.max(G.safe??0,10)",
+    "nouveau": "G.safe=Math.max(G.safe??0,17)"
+   }
+  ],
+  "e": "Battle Royale alone, on the ground: cz.BR.G.phase=5, cz.BR.G.zone={x:900,z:900,r:2}, cz.BR.G.hp=60, cz.BR.SR.atom() (or give then use « nuke »), go(17): the result is « VICTOIRE », without a duel.",
+  "p": "Not refuted. G.safe=10 starts with the 8.99 s countdown, and victory waits until SR.S.after (6.4 s) is over, which makes 15.4 s in all: about 5.4 s without protection. outside() calls hurt(16 or 20, …, direct) once a second; hurt is stopped only by G.safe, and the armour is skipped. That is about 80 to 100 points for a player already weakened by the zone. Dead and alone, the victory test needs !G.dead, so after the delay startDuel() is called although nobody is left. 17 s covers the whole scene, both counters fall with the same dt, and G.safe has no other effect in a Battle Royale. The multijoueur modes do not go through this branch."
+ },
+ {
+  "d": "finitions",
+  "n": 8,
+  "t": "Deuxième départ en hélico : le commandant annonce « Manche 100 » alors qu'on est à la manche 110",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "...(V.wave>=FINALE?EXFIL.cent:[])",
+    "nouveau": "...(V.wave===FINALE?EXFIL.cent:[])"
+   }
+  ],
+  "e": "cz.BR.SV.V.wave=110, cz.BR.EX.set({plan:0,apres:110}), V.wait=24, go(2): the first radio words are not « Manche 100 ». With wave=100 and apres 0, they are.",
+  "p": "Not refuted. EXFIL.cent holds only ex_100 (« Manche 100. Tu as tenu parole. À mon tour. »). start() adds it whenever V.wave>=100, and rate() sets the next passage at V.wave+10, so it is said again at 110, 120 and so on. With ===, it is said at round 100 only, and the later departures keep ex_1 and ex_2, which name no round. Same thing for the guest, who starts with his own V.wave."
+ },
+ {
+  "d": "recharges",
+  "n": 0,
+  "t": "Rechargement à vide : l'image se fige une demi-seconde (erreur « y0 » de null) quand une arme retrouve un chargeur déjà utilisé",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "recharges.js",
+    "ancien": "o.userData.k=k;a.forme=null;",
+    "nouveau": "o.userData.k=k;a.forme=a.rk=null;"
+   }
+  ],
+  "e": "In a page: take the CR-4, let it be drawn once, then call MENU's fit with {chargeur:'grand'} and again with {} (or hover « Grande capacité » in ARMES > Chargeur, then start a game). Empty the magazine and reload: before, « Cannot read properties of null (reading 'y0') » and a frozen picture; after, no error and the old magazine falls.",
+  "p": "I tried to refute it and could not. allonge() sets a.forme=null and removes a.garni when the magazine scale changes, but keeps a.rk. prises() then returns the old a.rk (same key: set + size), so neither mesure() nor garnis() runs again. magasin() reads a.forme.y0 while the magazine falls. Nothing else recalculates a.forme. The path is real: arsenal() does c.fit(set), c.fit(preview), c.fit(set), and equip()/found()/mine() do the same between two games. Run in node with the real models: 20 % of the pictures are lost on CR-4 and LR-50, 16 % on P-9 (from 0.09 to 0.28 of the reload). After the correction: 0 %. It also brings back the cartridges at the top of the magazine, which were lost too. The old text occurs once. A regression of 56 reloads (8 weapons, all magazines, cut, busy, weapon change) gives 0 anomaly with all the corrections together."
+ },
+ {
+  "d": "recharges",
+  "n": 1,
+  "t": "Akimbo : pendant le rechargement, les mains se décollent des deux pistolets",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "gestes.js",
+    "ancien": "function down(a,k){if(!a.o)return;",
+    "nouveau": "function down(a,k){if(!a.o||!k&&a.two)return;"
+   },
+   {
+    "fichier": "recharges.js",
+    "ancien": "if(a.shell&&a.o.position.z)a.o.position.z=0",
+    "nouveau": "if(a.o.position.z)a.o.position.z=0"
+   }
+  ],
+  "e": "P-9 with Akimbo, fire a few rounds, reload, and take a picture at 10 %, 40 % and 60 % of the reload: the gloves must stay closed on the two grips. Then change weapon in the middle of a reload and come back: both pistols in their usual place.",
+  "p": "Confirmed. In the same picture jeu.js calls GUNS.show (RC.tick > paire > deux places a.o and the hands), then GE.tick, which always ends with down(a,g). With g=0 it still writes a.o.position.z=0 and a.o.rotation.x=0. Measured in node with the real down(): gap between hand and pistol 7.3 cm / 26° at t=0.10, 13.8 cm / 18° at t=0.40, 14.2 cm on the left at t=0.60. After correction: 0 everywhere. The second line is necessary: without down(), a weapon changed in the middle of a reload keeps up to 8.9 cm on z (seen in the regression). With it, everything comes back to 0 after a full reload, a cut one, and a gesture in the middle. For weapons that are not akimbo nothing changes, down() still sets z every picture. Both old texts occur once."
+ },
+ {
+  "d": "recharges",
+  "n": 2,
+  "t": "Akimbo au stand de tir : le pistolet gauche est invisible",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "fusils.js",
+    "ancien": "a.pairs=L.map(o=>{const c=o.clone(true);g.add(c);return[o,c]})",
+    "nouveau": "a.pairs=L.map(o=>{const U=[];o.traverse(m=>{U.push(m.userData);m.userData={}});const c=o.clone(true),D_=U.slice();o.traverse(m=>{m.userData=U.shift()});c.traverse(m=>{m.userData={...D_.shift()}});g.add(c);return[o,c]})"
+   }
+  ],
+  "e": "ARMES > P-9 > Akimbo, factory paint, then « Essayer au stand »: two pistols must be visible. In the page: arm.twin.traverse(m => m.isMesh && m.material.isMaterial) must be true for every piece after two calls of MENU.mine().",
+  "p": "Confirmed. three.js Object3D.copy does userData=JSON.parse(JSON.stringify(...)), so in pair() the clone receives a plain object in userData.nu. dress() keeps it (??=), and paint(nu,'usine') returns it as the material. It has no « visible » property, so the renderer skips the mesh. In node: from the second fitOut+dress, 3 pieces out of 3 of the left pistol have no real material; after correction 0, on 3 passes in a row. With another paint the defect is hidden, because copies is found by uuid. equip() clones again without repainting and hides it, but the shooting range does begin('sol') right after mine() without a new fitOut. The same thing happens in the 3D view of the menu (vitrine.js weapon() and wear(): fitOut then dress). The correction keeps the same traversal order, gives back the userData of the originals (checked: the 6 nu are identical, no userData object shared) and keeps « acc » for the forge. It also avoids turning the vertices into text at each fitOut. The old text occurs once."
+ },
+ {
+  "d": "recharges",
+  "n": 3,
+  "t": "Petit à-coup au début de chaque rechargement : tout le chargeur est transformé en texte",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "recharges.js",
+    "ancien": "{const o=a[k]=c.clone(true);o.visible=false;group.add(o)}",
+    "nouveau": "{const o=a[k]=new T.Group;for(const m of c.children)if(m.isMesh){const n=new T.Mesh(m.geometry,m.material);n.frustumCulled=false;o.add(n)}o.visible=false;group.add(o)}"
+   }
+  ],
+  "e": "In a page, time GUNS.show on the first picture of a reload with the CR-4 (or put a counter on T.BufferGeometry.prototype.toJSON): 0 call after the correction. Then look at an empty reload of the CR-4 and an akimbo P-9 reload: the old magazines must still fall, with their paint.",
+  "p": "Confirmed. prepare() does c.clone(true) on the magazine, whose meshes hold userData.g (a whole BufferGeometry, put there by allonge()), userData.L and userData.nu (a material). three.js turns all of it into text, then reads it back. Measured in node: first picture of the CR-4 reload 12.2 ms before, 1.2 ms after; P-9 2.6 then 0.5; VP-45 3.7 then 0.2. On phones serre.js returns null for the relief (etc && kind==='n'), so that texture is a plain picture, and Material.toJSON encodes it again in PNG through toDataURL: read in three.js and in serre.js, not measured. The correction is safe: single() returns a flat group of meshes without transform, layers and shadows are the default ones for the hands, the scale of the magazine is 1 after allonge(), and mo2/mo3 only show the falling magazine (the cartridges at its top were hidden in it anyway). The MG-5 and the GT-7 never show mo2. The old text occurs once."
+ },
+ {
+  "d": "recharges",
+  "n": 4,
+  "t": "Les cartouches prennent la peinture de l'arme (dorées, neige, acier forgé…)",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "recharges.js",
+    "ancien": "const brass=new T.MeshStandardMaterial({color:",
+    "nouveau": "const brass=new T.MeshStandardMaterial({name:'Laiton',color:"
+   },
+   {
+    "fichier": "recharges.js",
+    "ancien": "copper=new T.MeshStandardMaterial({color:",
+    "nouveau": "copper=new T.MeshStandardMaterial({name:'Laiton rouge',color:"
+   }
+  ],
+  "e": "MG-5 with the paint « Neige » or « Or gravé »: hold it once, finish the game, start a second one. The belt on the left must still be brass. Same thing after a passage at the forge.",
+  "p": "Confirmed. a.garni, a.belt and a.culots are added under a.o at the first drawing with materials that have no name. At the next dress(a.o, …) (mine() at each start of a game, or the forge) paint() repaints them, since it only spares materials by name. In node with the paint « or »: 6 pieces repainted on CR-4, 18 on MG-5, 12 on RX-6; 0 after the correction. acier() for the forge goes through the same test in paint(), so it is covered too. The check in forge.js hud() stays satisfied, because material === nu. No other code reads these names. On the RX-6 the brass heads are put back at each picture by culots(), so only the primers were affected there. Both old texts occur once."
+ },
+ {
+  "d": "recharges",
+  "n": 5,
+  "t": "Plus aucune munition et tir maintenu : un bip continu",
+  "vrai": true,
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(BR.reserve(arm)<=0){tone(900,.05,.05);",
+    "nouveau": "if(BR.reserve(arm)<=0){tone(900,.05,.05);if(!arm.ammo)wait=Math.max(wait,.25);"
+   }
+  ],
+  "e": "In a game: cz.BR.G.bag[the calibre of the CR-4]=0, ammo=0, cz.keys.M0=1, go(1). Count the oscillators created (wrap audio.createOscillator): about one per picture before, 4 per second after.",
+  "p": "Confirmed by reading the whole path. tick() calls shoot() at each picture when go && fire && wait<=0 && a.auto. shoot() with ammo<=0 calls doReload() and leaves without setting wait. doReload() sees reserve 0, plays tone(900,.05,.05) and leaves, reload stays at 0, so it starts again at the next picture. tone() has no limiter and nothing changes weapon by itself. The three-barrel weapon (a.spin) and the akimbo have their own « !held » test and are not affected. The same line exists in the previous version. The correction is safe: wait is a module variable declared before, it goes down in tick() even when empty, and with an empty magazine and no reserve no shot is delayed. If ammunition is picked up, the reload itself lasts longer than 0.25 s. The old text occurs once and the file still compiles."
+ }
+]

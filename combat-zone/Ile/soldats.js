@@ -44,5 +44,6 @@ function mene(G,dt){const M=G.M.filter(a=>a.alive);if(!M.length)return;if(G.bond
 let count=0;function tick(dt){if(!L.length)return;if((S.at-=dt)<0){S.at=.2;S.F=foes();for(const z of S.F)z.vise=0;for(const a of L)if(a.alive&&a.target)a.target.vise=(a.target.vise??0)+1}for(const G of GR)if(G)mene(G,dt)}
 /** Off the vehicle: a small jump to the ground, then he belongs to his group. */
 function descend(a,b,w){a.s.saut={t:0,T:.55,a:[a.x,a.y,a.z],b,w};a.s.bord=null;a.hidden=false}
-function stop(){L.length=0;GR.length=0;S.F=[]}
+/** They leave the world with their groups: a soldier without a group breaks the pictures. */
+function stop(){for(const a of L){const i=AI.actors.indexOf(a);if(i>=0)AI.actors.splice(i,1);a.alive=false}L.length=0;GR.length=0;S.F=[]}
 return{L,GR,add,tick,avance,descend,stop,alive:()=>L.reduce((n,a)=>n+(a.alive?1:0),0)}}

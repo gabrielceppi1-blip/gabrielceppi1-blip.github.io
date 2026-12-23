@@ -1,6 +1,6 @@
 // A match against the dead played alone is kept every five rounds, one for each map, in the player's account. It can be taken up again from the menu as often as one likes.
 const copy=o=>o===undefined?undefined:JSON.parse(JSON.stringify(o));
-const KEEP=['cash','armor','plates','kits','nades','mines','missiles','revive','risen','bag','at','jus','kills','deaths','cur','t','deja'];
+const KEEP=['cash','armor','plates','kits','nades','mines','missiles','revive','risen','bag','at','jus','kills','deaths','cur','t','deja','essai'];
 export function keeper(c){const{G,ARMS,V}=c,parts={},EVERY=5;let done=0,sure=0;
 const all=()=>c.compte.a.parties??={};
 /** What another module must remember: get() gives plain data, set(data) puts it back. */
@@ -16,5 +16,5 @@ const list=()=>Object.values(all()).filter(o=>o?.v===1&&o.manche>0).sort((a,b)=>
 function paye(){const o=all()[c.carte()];if(o&&done&&o.manche===done){o.deja={t:o.t??0,k:o.kills??0,w:o.manche};c.compte.save()}}
 function drop(id){delete all()[id];c.compte.save()}
 /** A little after the end of the round, once its money has been paid. */
-function tick(dt){if(c.net?.on||G.dead||!(V.wait>0)||!V.wave||V.wave%EVERY||done===V.wave){sure=0;return}if((sure+=dt)<1.2)return;sure=0;done=V.wave;if(keep())c.log('Partie sauvegardée · manche '+V.wave)}
+function tick(dt){if(c.net?.on||G.dead||!(V.wait>0)||!V.wave||V.wave%EVERY||done===V.wave){sure=0;return}if((sure+=dt)<1.2)return;sure=0;/* rounds jumped to with the test menu never replace a true game */{const r=get(c.carte());if(G.essai&&r&&!r.essai)return}done=V.wave;if(keep())c.log('Partie sauvegardée · manche '+V.wave)}
 return{add,keep,take,list,get,drop,paye,tick,begin(){done=0;sure=0}}}

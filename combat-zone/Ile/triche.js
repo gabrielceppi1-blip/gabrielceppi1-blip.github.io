@@ -6,10 +6,10 @@ const V=()=>BR.SV.V,z=()=>AI.actors.filter(a=>a.alive&&a.team==='z').length,rest
 /** Takes the dead away without a sound. n: how many may stay. */
 function vide(n=0){let k=0;for(let i=AI.actors.length;i--;){const a=AI.actors[i];if(a.team==='z'&&(!a.alive||++k>n)){a.alive=false;AI.actors.splice(i,1)}}BR.SV.BT.free?.()}
 function ciel(){for(const h of BR.SV.sky){h.on=false;h.down=0;h.o.visible=false}}
-function aller(n){const v=V(),w=n-1;vide();ciel();if(BR.EX.S.on){const p=BR.EX.get();BR.EX.stop();BR.EX.set(p)}if(BR.AR.S.on||w===20){BR.AR.stop()}BR.TE.S.der=-1;BR.EX.S.der=-1;if(w%15===0)BR.TE.S.faits=BR.TE.S.faits.filter(x=>x!==w/15-1);Object.assign(v,{left:0,boss:0,heli:0,dogs0:0,flot:false,alone:0,wave:w,wait:w===20||w>0&&w%15===0||w>=BR.EX.due()?24.5:3});c.say('MANCHE '+n+' DANS '+Math.round(v.wait)+' s',2.5)}
+function aller(n){const v=V(),w=n-1;G.essai=true;vide();ciel();if(BR.EX.S.on){const p=BR.EX.get();BR.EX.stop();BR.EX.set(p)}if(BR.AR.S.on||w===20){BR.AR.stop()}BR.TE.S.der=-1;BR.EX.S.der=-1;if(w%15===0)BR.TE.S.faits=BR.TE.S.faits.filter(x=>x!==w/15-1);Object.assign(v,{left:0,boss:0,heli:0,dogs0:0,flot:false,alone:0,wave:w,wait:w===20||w>0&&w%15===0||w>=BR.EX.due()?24.5:3});c.say('MANCHE '+n+' DANS '+Math.round(v.wait)+' s',2.5)}
 function rester(n){const v=V();n=Math.max(0,n);if(v.wait>0){c.say('Attends que la manche commence',2);return}const l=z();if(n<l)vide(n);v.boss=0;v.left=Math.max(0,n-z());v.dogs0=0;if(!n){v.heli=0;ciel()}v.total=Math.max(v.total,n)}
 function lieu(p){if(!p)return;const x=p[0],q=-p[1],j=AI.nearFree(x,q),X=j>=0?AI.X(j):x,Z=j>=0?AI.Z(j):q;c.va(X,W.floor(X,Z,W.terrain(X,Z)+2.2),Z);ferme()}
-const K=()=>W.here?.K??{},LIEUX=()=>[['Armurerie',()=>{const s=W.shops?.[0]??BR.K?.L?.[0];return s?[s.x,-s.z]:K().depart?.[0]}],['Générateur',()=>K().gen],['Stand grenade',()=>K().grenade],['Forge',()=>K().forge],['Stand avion',()=>K().avion],['Bus',()=>{const b=BR.BU?.car?.p;return K().arrets&&b?[b.x,-b.z]:null}],['Terrain des hélicos',()=>K().exfil?.place]].filter(l=>l[1]());
+const K=()=>W.here?.K??{},LIEUX=()=>[['Armurerie',()=>{const s=W.PL.inst.caisse_armee?.[0];return s?[s[0],s[1]]:K().depart?.[0]}],['Générateur',()=>K().gen],['Stand grenade',()=>K().grenade],['Forge',()=>K().forge],['Stand avion',()=>K().avion],['Bus',()=>{const b=BR.BU?.car?.p;return K().arrets&&b?[b.x,-b.z]:null}],['Terrain des hélicos',()=>K().exfil?.place]].filter(l=>l[1]());
 const bool=(k,t)=>[t,S[k]?'OUI':'NON',[[S[k]?'Arrêter':'Activer',()=>{S[k]=!S[k];if(k==='gel')AI.S.fige=S.gel},S[k]]]];
 function lignes(){const L=[],z_=G.survie;if(z_){L.push(['Manche',S.but,[[-10],[-1],[1],[10]].map(([n])=>[(n>0?'+':'−')+Math.abs(n),()=>S.but=Math.min(150,Math.max(1,S.but+n))]).concat([['Y ALLER',()=>{aller(S.but);ferme()},1]])]);
   L.push(['Aller direct','',[1,10,16,21,31,50,100].map(n=>[''+n,()=>{S.but=n;aller(n);ferme()}])]);
@@ -28,7 +28,7 @@ const stop=x=>{x.preventDefault();x.stopImmediatePropagation()};
 addEventListener('keydown',x=>{if(/INPUT|TEXTAREA/.test(x.target.tagName))return;if(x.code==='KeyO'&&!x.repeat&&(S.on||c.joue())){stop(x);S.on?ferme():ouvre();return}if(!S.on)return;if(x.code==='Escape'){ferme();return}if(!/^(Arrow|Key[WASDZQ])/.test(x.code))stop(x)},true);
 addEventListener('mousemove',x=>{if(!S.on)return;x.stopImmediatePropagation();if(document.pointerLockElement){S.x=Math.min(innerWidth-4,Math.max(0,S.x+x.movementX));S.y=Math.min(innerHeight-4,Math.max(0,S.y+x.movementY))}else{S.x=x.clientX;S.y=x.clientY}vise()},true);
 addEventListener('mousedown',x=>{if(!S.on)return;stop(x);if(x.button)return;vise();const b=S.s;if(b){F[+b.dataset.i]?.();c.tic();if(S.on){H='';dessine()}}},true);for(const k of['mouseup','click','wheel','contextmenu'])addEventListener(k,x=>{if(S.on)stop(x)},{capture:true,passive:false});
-let was=false,n=0;
+let was=false,n=0;const oublie=()=>{was=false;ferme();AI.S.fige=false;S.gel=S.dieu=S.balles=false};
 /** Each picture. */
-function tick(dt){if(!G.on){if(was){was=false;ferme();AI.S.fige=false;S.gel=S.dieu=S.balles=false}return}was=true;if(S.on||S.dieu){G.safe=Math.max(G.safe??0,.5)}if(S.balles&&!c.arme().none&&c.arme().ammo<c.arme().size)c.arme().ammo=c.arme().size;if(S.on&&(n-=dt)<0){n=.3;dessine()}}
-return{S,tick,ouvre,ferme,aller,rester,lignes}}
+function tick(dt){if(!G.on){if(was)oublie();return}if((S.on||S.gel||S.dieu||S.balles)&&c.enLigne())oublie();was=true;if(S.on||S.dieu){G.safe=Math.max(G.safe??0,.5)}if(S.balles&&!c.arme().none&&c.arme().ammo<c.arme().size)c.arme().ammo=c.arme().size;if(S.on&&(n-=dt)<0){n=.3;dessine()}}
+return{S,tick,oublie,ouvre,ferme,aller,rester,lignes}}

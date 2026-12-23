@@ -33,3 +33,28 @@ import re
 for f in('page.html','jeu.js','android/AndroidManifest.xml'):
     p=R+f;t=open(p,encoding='utf8').read();n=t.count('1.4.2');t=t.replace('1.4.2','1.5');open(p,'w',encoding='utf8').write(t)
 ed(R+'jeu.js',[(".join('.')+'-4'",".join('.')+'-5'")])
+ed(R+'fabriquer.py',[('P = D + "/../plus"; files','P = os.environ.get("PLUS") or D + "/../plus"; files')])
+if os.path.exists(R+'exploits.js'):
+    ed(R+'menu.js',[("${rang()}${maSpe()}${mesArmes()}</div><div class=\"droit\">${bilan()}","${rang()}${maSpe()}${mesArmes()}<p class=\"inf\">La zone finit à <b>120 endroits</b> différents.<br><b>25 éliminations</b> sans mourir : la <b>nuke</b>.</p></div><div class=\"droit\">${bilan()}")])
+    ed(R+'style.js',[("#menu .grade{padding:16u 18u 18u;","#menu .inf{margin:0;padding:11u 15u;background:rgba(9,11,13,.62);border-left:3px solid var(--ac);font-size:15u;line-height:1.4}@media(max-height:480px){#menu .inf{display:none}}#menu .grade{padding:16u 18u 18u;")])
+
+# The second hunt: the menus, the lobby, the reloads, the last additions
+if os.path.exists(R+'exploits.js') and os.path.exists(me+'corrections2.json'):
+    for o in json.load(open(me+'corrections2.json')):
+        for c in o['c']:
+            s=open(R+c['fichier'],encoding='utf8').read()
+            if s.count(c['ancien'])!=1: print('À REVOIR',o['i'],o['t'][:70],'|',c['fichier'],s.count(c['ancien']),'fois'); continue
+            ed(R+c['fichier'],[(c['ancien'],c['nouveau'])])
+
+# The sounds of the arrival of the army (v1.4.8) come back
+if os.path.exists(R+'armee.js'):
+    s=open(R+'armee.js',encoding='utf8').read()
+    if 'pickup_arrive' not in s:
+        ed(R+'armee.js',[("CV.depart(K.route,3);const y=","CV.depart(K.route,3);c.sound('pickup_arrive',{x:P.x,y:W.terrain(P.x,P.z)+1,z:P.z},2.6);const y="),
+        ("function debarque(){if(!TR.L.length)return;","function debarque(){CV.L.forEach((q,i)=>setTimeout(()=>c.sound('portiere_ouvre',q.p,1.3),i*260+120));setTimeout(()=>CV.L[0]&&c.sound('bottes',CV.L[0].p,.9),700);if(!TR.L.length)return;")])
+
+# Found by playing the assembled game
+if 'end(q){q.key.visible=false;' in open(R+'quetes.js',encoding='utf8').read():
+    ed(R+'quetes.js',[("end(q){q.key.visible=false;","end(q){if(q.key)q.key.visible=false;")])
+
+ed(R+'jeu.js',[("window.cz={TEST,","window.cz={TEST,DUR,")])
