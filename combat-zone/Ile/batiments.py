@@ -69,7 +69,7 @@ def house(name, nx, ny, floors, skin, roofmat, sides, stairs_=None, walls=(), in
             n = len(A.col); A.poly([(x - .3, y, z - .02), (x - .3, y + 1.15, z - .02), (x + 4.9, y + 1.15, z + 3), (x + 4.9, y, z + 3)][::-1], stairs, 2, "", True); A.poly([(x - .3, y, z - .02), (x - .3, y + 1.15, z - .02), (x + 4.9, y + 1.15, z + 3), (x + 4.9, y, z + 3)], stairs, 2, "", True)
             A.rail((x + .2, y + 1.13, z + .1), (x + 4.7, y + 1.13, z + 2.85), .95, cable)
         if h and f:
-            A.rail((h[0], h[3], z), (h[2], h[3], z), 1., cable); A.rail((h[0], h[1], z), (h[0], h[3], z), 1., cable)
+            A.rail((h[0], h[3], z), (h[2], h[3], z), 1., cable); (f == floors - 1 and not flat_) and A.rail((h[0], h[1], z), (h[0], h[3], z), 1., cable)
         for ax, p, a, c, doors in (walls[f] if f < len(walls) else ()):
             wl = inner[f % len(inner)]; ed = [a] + [v for d in sorted(doors) for v in (d - .55, d + .55)] + [c]
             seg = [(ed[i], ed[i + 1], 0, 2.86) for i in range(0, len(ed), 2)] + [(d - .55, d + .55, 2.12, 2.86) for d in doors]

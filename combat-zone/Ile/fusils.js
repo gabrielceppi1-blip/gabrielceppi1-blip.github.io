@@ -150,5 +150,7 @@ function light(a,aim){mark.visible=!!(a?.dot&&aim>.35);if(mark.visible){mark.pos
   beam.visible=!!a?.set.laser;if(beam.visible){beam.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);beam.scale.set(1,1,9)}}
 for(const a of ARMS)fitOut(a);
 /** The left hand leaves the weapon and holds something else: p in the axes of the group. */
-function free(p,f,n,off,c){if(!G)return;const l=now[-1],g=grab(-1,p,f,n,off,c);mix(g,g,0,l);pose(-1)}
-return{fitOut,show,light,free,G,ARMS}}
+function free(p,f,n,off,c,side=-1,k=1,elbow){if(!G)return;const l=now[side],g=grab(side,p,f,n,off,c);if(k>=.999)mix(g,g,0,l);else{l.w.lerp(g.w,k);l.q.slerp(g.q,k);if(l.k>.5)l.a=l.b;l.b=c;l.k=k}
+ if(elbow){const E=low?LOW:ELBOW,old=E[side];E[side]=old.clone().lerp(elbow,k);pose(side);E[side]=old}else pose(side)}
+function sink(d){for(const k of[1,-1])now[k].w.y-=d}
+return{fitOut,show,light,free,sink,G,ARMS}}

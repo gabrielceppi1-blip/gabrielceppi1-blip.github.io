@@ -27,11 +27,13 @@ def flight(A, x, y, z, dx, dy, n, rise, w, m, layers="near far"):
     L = Vector((dx, dy, 0)); s = Vector((-dy, dx, 0)).normalized() * w / 2; p = Vector((x, y, z))
     for i in range(n):
         q = p + L * ((i + .5) / n) + Vector((0, 0, rise * (i + 1) / n)); u = L.normalized() * (L.length / n * .55)
-        c = [q - u - s, q + u - s, q + u + s, q - u + s]; A.poly(c, m, 1.5, "near", False); A.poly([v - Vector((0, 0, .04)) for v in c[::-1]], m, 1.5, "near", False); 
+        c = [q - u - s, q + u - s, q + u + s, q - u + s]; A.poly(c, m, 1.5, "near", False); A.poly([v - Vector((0, 0, .04)) for v in c[::-1]], m, 1.5, "near", False)
         A.poly([c[3], c[0], c[0] - Vector((0, 0, .05)), c[3] - Vector((0, 0, .05))], m, 1.5, "near", False)
     e = Vector((0, 0, rise))
     for k in (-1, 1): A.bar(p + s * k, p + L + e + s * k, .06, m, layers)
-    c = [p - s - L.normalized() * .25, p + L + e - s, p + L + e + s, p + s - L.normalized() * .25]; A.poly(c, m, 2, "far" if "far" in layers else "", True); A.poly(c[::-1], m, 2, "", True)
+    c = [p - s - L.normalized() * .25, p + L + e - s, p + L + e + s, p + s - L.normalized() * .25]; A.poly(c, m, 2, "far" if "far" in layers else "", False)
+    a, b, up = p - L * (1.1 / n), p + L * (1 - 1.1 / n) + e, Vector((0, 0, .01))                       # over the edge of every step, flat on the last one
+    for q in ([a - s, b - s, b + s, a + s], [b - s, p + L * 1.02 + e - s, p + L * 1.02 + e + s, b + s]): q = [v + up for v in q]; A.poly(q, m, 2, "", True); A.poly(q[::-1], m, 2, "", True)
     return p, L, s, e
 
 

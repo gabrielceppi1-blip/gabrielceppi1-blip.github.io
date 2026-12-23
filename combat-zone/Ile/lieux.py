@@ -76,7 +76,7 @@ def portail(A, a, b, h, y, up, m=tolegrise): A.box((a, y, up), (b, y + .08, h), 
 A = Asset("centre"); X, Y, H = 20., 13., 5.6; A.M = T((0, 0, .1)); A.box((-X - .4, -Y - .4, -2.), (X + .4, Y + .4, -.01), beton, 3, "snwe"); A.box((-X, -Y, -.05), (X, Y, 0), sol, 2.4, "t"); A.box((-X - .4, -Y - .4, -.06), (X + .4, Y + .4, -.012), dalle, 3, "t")
 S = cotes(-X, -Y, X, Y); DOORS = {}
 front = [(-18.6, -13.2, .5, 3.4), (-12, -6.4, .5, 3.4), (-3.6, 3.6, 0, 3.9), (6.4, 11.6, .5, 3.4), (12.8, 18.6, .5, 3.4)]
-mur(A, *S["s"], H + 1.1, clair, clair, front, .3, 3., anthracite); mur(A, *S["n"], H + 1.1, brique, clair, [(-3, -.4, 0, 2.9), (10, 13.4, 0, 3.4), (-14, -12.6, 0, 2.3)], .3, 2.4, anthracite)
+mur(A, *S["s"], H + 1.1, clair, clair, front, .3, 3., anthracite); mur(A, *S["n"], H + 1.1, brique, clair, [(-3, -.4, 0, 2.9), (10, 13.4, 0, 3.4), (-14, -12.6, 0, 2.3), (-4.1, -3.02, H, H + 1.1)], .3, 2.4, anthracite)
 mur(A, *S["e"], H + 1.1, brique, clair, [(-8.6, -7.2, 0, 2.3), (0, 3, 1.2, 2.8), (5, 8, 1.2, 2.8)], .3, 2.4, anthracite); mur(A, *S["w"], H + 1.1, brique, clair, [(-6, -4.6, 0, 2.3), (0, 3, 2.4, 3.4), (5, 8, 2.4, 3.4)], .3, 2.4, anthracite)
 b = A.M
 A.M = b @ S["s"][0]
@@ -86,7 +86,7 @@ panneau(A, enseigne("marche", "SUPER  MARCHÉ", (150, 34, 28)), -17.2, -8, -.14,
 store(A, 6.2, 11.8, 0, 3.7, rayer); 
 for x in (-X, X - .001): A.box((min(x, x * .985), -.08, 0), (max(x, x * .985), 0, H + 1.1), taille, 1.2, "swe", col=False)
 A.box((-X - .1, -.12, H + .9), (X + .1, .42, H + 1.2), anthracite, 2, "snwetb", col=False)
-for k in "new": A.M = b @ S[k][0]; L = S[k][1] / 2; A.box((-L - .1, -.12, H + .9), (L + .1, .42, H + 1.2), anthracite, 2, "snwetb", col=False); A.box((-L, -.05, 0), (L, 0, .5), beton, 2, "st", col=False) if k != "n" and False else None
+for k in "new": A.M = b @ S[k][0]; L = S[k][1] / 2; [A.box((p_, -.12, H + .9), (q_, .42, H + 1.2), anthracite, 2, "snwetb", col=False) for p_, q_ in (((-L - .1, -4.1), (-3.02, L + .1)) if k == "n" else ((-L - .1, L + .1),))]; A.box((-L, -.05, 0), (L, 0, .5), beton, 2, "st", col=False) if k != "n" and False else None
 A.M = b @ S["e"][0]; [vitrine(A, a, a + 3, 1.2, 2.8, .12, 1.) for a in (0, 5)]; A.M = b @ S["w"][0]; [vitrine(A, a, a + 3, 2.4, 3.4, .12, 1.) for a in (0, 5)]; A.M = b
 for r_ in ((-X, -Y, -3, Y), (3, -Y, 14.2, Y), (14.2, -Y, X, 8.6), (17., 8.6, X, Y), (-3, -Y, 3, -8), (-3, 4, 3, Y)): A.box((r_[0], r_[1], H - .25), (r_[2], r_[3], H), roof, 4, "t"); A.box((r_[0], r_[1], H - .4), (r_[2], r_[3], H - .39), ceiling, 3, "b")
 A.box((14.2, 8.6, H - .4), (17., Y, H), beton, 2, "", col=False)
@@ -147,7 +147,7 @@ DOORS["depot"] = [(0, -8.5, "s"), (7, 8.5, "n"), (-9, 8.5, "n")]
 A = Asset("garage"); X, Y, H = 7.5, 5., 4.6; A.box((-X - .3, -Y - .3, -1.6), (X + .3, Y + .3, .06), dalle, 3, "snwet"); S = cotes(-X, -Y, X, Y); A.M = T((0, 0, .06)); b = A.M
 mur(A, *S["s"], H, brune, clair, [(-6.8, -3., 0, 3.2), (-2.2, 1.6, 0, 3.2), (2.6, 3.7, 0, 2.2), (4.4, 6.8, 1., 2.3)], .24, 2.2, anthracite); mur(A, *S["n"], H, brune, clair, [(-4.4, -3.2, 0, 2.2), (0, 3, 2., 3.2)], .24, 2.2); mur(A, *S["e"], H, brune, clair, [(-2, 1, 1.1, 2.6)], .24, 2.2); mur(A, *S["w"], H, brune, clair, [], .24, 2.2)
 A.M = b @ S["s"][0]; portail(A, -6.8, -3., 3.2, .1, 2.7, rouge); portail(A, -2.2, 1.6, 3.2, .1, 1.2, rouge); A.M = b @ S["s"][0]; vitrine(A, 4.4, 6.8, 1., 2.3, .1, 1.2); panneau(A, enseigne("garage", "GARAGE  DU  LAC", (30, 52, 96)), -5.6, 1.6, -.12, 3.55, 4.45)
-for k in "snwe": A.M = b @ S[k][0]; L = S[k][1] / 2; [angle(A, s * L, s, 0, H) for s in (-1, 1)]; A.box((-L - .1, -.1, H - .05), (L + .1, .34, H + .5), taille, 1.2, "snwetb")
+for k in "snwe": A.M = b @ S[k][0]; L = S[k][1] / 2; [angle(A, s * L, s, 0, H) for s in (-1, 1)]; [A.box((p_, -.1, H - .05), (q_, .34, H + .5), taille, 1.2, "snwetb") for p_, q_ in (((-3.6, L + .1),) if k == "e" else ((-L - .1, L + .1),))]; k == "e" and A.box((-L - .1, -.1, H - .05), (-3.6, .34, H), taille, 1.2, "snwetb")
 A.M = b; A.box((-X, -Y, H - .2), (X, Y, H), roof, 4, "tb"); cloison2 = [mur(A, T((2.3, 0, 0)) @ turn(-90), 9.6, H - .2, clair, clair, [(-1.6, -.5, 0, 2.2)], .14, 3.)]
 A.box((-5.9, -1.4, 0), (-5.6, 1.6, 2.4), jaune, 1); A.box((-4.2, -1.4, 0), (-3.9, 1.6, 2.4), jaune, 1); A.whole("covered_car", T((.0, .4, 0)), 900, 0, "meuble", True); [meuble(A, "steel_frame_shelves_01", x, 4.3, 0, .1) for x in (-6.2, -3.9, .6)]; [meuble(A, "old_tyre", -6.9, y, 0, 1, z) for y in (-3.6, -2.9) for z in (0, .2, .4)]; meuble(A, "metal_office_desk", 5.4, 1, 90); meuble(A, "drawer_cabinet", 6.9, 3.4, -90); meuble(A, "barrel_03", 1.7, 4.2); meuble(A, "portable_generator", -1.4, 4.2)
 lampes(A, (-5, -.6, 5), (-2, 2), H - .22); p, L, s, e = flight(A, 8.5, 4.4, -.06, 0, -8., 24, H + .06, 1.2, grille); A.rail(p - s, p - s + L + e, 1.05, jaune); A.box((7.4, -5.1, H - .1), (9.1, -3.6, H), grille, 2, "snwetb"); A.rail((9.1, -5.1, H), (9.1, -3.6, H), 1.05, jaune); A.rail((7.5, -5.1, H), (9.1, -5.1, H), 1.05, jaune); [A.box((x - .06, -5. , -1), (x + .06, -4.9, H), acier, 1, "snwe") for x in (9,)]
@@ -156,7 +156,7 @@ DOORS["garage"] = [(-4.9, -Y, "s"), (3.8, Y, "n")]
 A = Asset("commerce"); X, Y, H = 8., 5., 4.; A.box((-X - .3, -Y - .3, -1.6), (X + .3, Y + .3, .06), pierre, 2.4, "snwe"); A.box((-X - .3, -Y - .3, .0), (X + .3, Y + .3, .06), dalle, 3, "t"); S = cotes(-X, -Y, X, Y); A.M = T((0, 0, .06)); b = A.M
 F = [(-7.3, -1.2, 0, 2.8), (1.2, 7.3, 0, 2.8)]; mur(A, *S["s"], H, creme, clair, F, .24, 3., taille); mur(A, *S["n"], H, creme, clair, [(-5.6, -4.4, 0, 2.2), (4.4, 5.6, 0, 2.2)], .24, 3.); mur(A, *S["e"], H, creme, clair, [(-1.1, 1.1, .9, 2.4)], .24, 3.); mur(A, *S["w"], H, creme, clair, [(-1.1, 1.1, .9, 2.4)], .24, 3.)
 for k in "snwe":
-    A.M = b @ S[k][0]; L = S[k][1] / 2; [angle(A, s * L, s, 0, H) for s in (-1, 1)]; A.box((-L - .12, -.14, H - .1), (L + .12, .36, H + .14), taille, 1.2, "snwetb"); A.box((-L, 0, H + .14), (L, .24, H + .95), creme, 3, "sn"); A.box((-L - .05, -.05, H + .95), (L + .05, .3, H + 1.05), taille, 1.2, "snwetb")
+    A.M = b @ S[k][0]; L = S[k][1] / 2; [angle(A, s * L, s, 0, H) for s in (-1, 1)]; A.box((-L - .12, -.14, H - .1), (L + .12, .36, H + .14), taille, 1.2, "snwetb"); [(A.box((p_ if p_ > -L else -L, 0, H + .14), (q_, .24, H + .95), creme, 3, "snwe"), A.box((p_ - .05, -.05, H + .95), (q_ + .05, .3, H + 1.05), taille, 1.2, "snwetb")) for p_, q_ in (((-L, 4.25), (5.9, L)) if k == "n" else ((-L, L),))]
     if k in "ew": fenetre(A, -1.1, 1.1, .9, 2.4)
 A.M = b @ S["s"][0]
 for i, (n, c, st) in enumerate((("BOULANGERIE", (120, 66, 28), rayer), ("ÉPICERIE", (32, 84, 58), rayev))): a, c1 = F[i][0], F[i][1]; vitrine(A, a, c1, 0, 2.8, .1, 1.5, (a + (3.0 if i == 0 else 1.5), a + (4.7 if i == 0 else 3.1))); panneau(A, enseigne(n.lower(), n, c), a + .5, c1 - .5, -.12, 3.1, 3.8); store(A, a - .1, c1 + .1, -.02, 3.05, st)
@@ -227,7 +227,27 @@ for s_ in (-1, 1): tube(A, (s_ * 11.4, 31.5, dk + 3.7), (s_ * 11.4, 37, dk + 3.7
 A.box((-3, -31.4, dk), (3, -29.6, dk + 1.2), acier, 2); [tube(A, (x - .7, -30.5, dk + 1.5), (x + .7, -30.5, dk + 1.5), .6, rouille, 14) for x in (-1.6, 1.6)]; A.bar((0, -33.5, dk), (0, -33.5, dk + 8.5), .12, blanc)
 # ---------- Ready-made models ----------
 A = modele("maison_bois", "7f496b30", .92, 0, 24000, 2600, None, 2048, "mesh"); A = modele("cabanon", "64f09376", .56, 0, 2700, 700, None, 2048, "mesh"); modele("epicerie", "0ed14367", .62, 0, 12700, 1800, lambda o: "Ground" not in o.data.materials[0].name, 2048, "mesh", ground=0.)
-modele("guet", "042f327a", .0105, 0, 6100, 1400, None, 2048, "mesh"); modele("chateau_eau", [o for o in ready("2a3963db") if (lambda b: b[1][0] < -18)(box_of([o]))], .5, 0, 9000, 1600, None, 1024, "box"); modele("antenne", "e0bd9e8f", .02, 0, 12000, 2200, None, 1024, "box")
+A = modele("guet", "042f327a", .0105, 0, 6100, 1400, None, 2048, "mesh")
+def libre(t, F):
+    """Is a triangle out of the way of somebody on these slopes (x0, y0, x1, y1, along, z0, z1)?"""
+    n = min(60, max(6, int(max((t[0] - t[1]).length, (t[1] - t[2]).length, (t[2] - t[0]).length) / .08)))
+    for i in range(n + 1):
+        for j in range(n + 1 - i):
+            v = t[0] + (t[1] - t[0]) * (i / n) + (t[2] - t[0]) * (j / n)
+            for x0, y0, x1, y1, k, z0, z1 in F:
+                if min(x0, x1) < v.x < max(x0, x1) and min(y0, y1) < v.y < max(y0, y1):
+                    u = (v.x - x0) / (x1 - x0) if k == "x" else (v.y - y0) / (y1 - y0); z = z0 + (z1 - z0) * u
+                    if z - .35 < v.z < z + 2.05: return False
+    return True
+F = [(1.5, -1.95, -1.0, -.92, "x", .0, 4.12), (-1.97, -.78, -1.0, 1.05, "y", 4.12, 7.18), (-.35, 1.03, 1.5, 1.95, "x", 7.18, 10.33)]; Q = F + [(-1.97, -1.97, -.95, -.7, "x", 4.12, 4.13), (-1.97, 1.0, -.3, 1.95, "x", 7.18, 7.19), (1.45, .4, 1.95, 1.95, "x", 10.33, 10.34), (1.5, -1.95, 2.9, -.92, "x", .0, .01)]
+A.col = [t for t in A.col if libre(t, Q)]
+for key, L in A.g.items():                                    # the brace right in front of the steps goes: one had to walk through it
+    for i, (P, N, U) in enumerate(L):
+        k = np.repeat([libre([Vector(v) for v in t], [(2.05, -1.7, 2.9, -.7, "x", .8, .81)]) for t in P.reshape(-1, 3, 3)], 3); print("ENLEVE", key, int((~k).sum() // 3)); L[i] = (P[k], N[k], U[k])
+for x0, y0, x1, y1, k, z0, z1 in Q[:6]: q = [(x0, y0, z0), (x1, y0, z1 if k == "x" else z0), (x1, y1, z1), (x0, y1, z0 if k == "x" else z1)]; A.poly(q, bois, 2, "", True); A.poly(q[::-1], bois, 2, "", True)
+def garde(p, q): A.col.extend([[Vector(p), Vector(q), Vector(q) + Vector((0, 0, 1))], [Vector(p), Vector(q) + Vector((0, 0, 1)), Vector(p) + Vector((0, 0, 1))]])
+for p, q in (((.9, -.92, 1.), (-.6, -.92, 3.5)), ((-1., -.3, 5.), (-1., .6, 6.5)), ((.1, 1.03, 8.), (1.3, 1.03, 10.0)), ((1.5, -1.97, 0), (-1.97, -1.97, 4.1)), ((-1.98, -1.97, 4.1), (-1.98, 1.95, 7.2)), ((-1.98, 1.97, 7.2), (1.97, 1.97, 10.3)), ((-.4, 1.0, 10.33), (1.4, 1.0, 10.33)), ((1.98, 1.97, 10.33), (1.98, .3, 10.33)), ((-.5, 1.0, 10.33), (-.5, 1.95, 10.33))): garde(p, q)
+modele("chateau_eau", [o for o in ready("2a3963db") if (lambda b: b[1][0] < -18)(box_of([o]))], .5, 0, 9000, 1600, None, 1024, "box"); modele("antenne", "e0bd9e8f", .02, 0, 12000, 2200, None, 1024, "box")
 modele("manufacture", "0dafa7aa", .0088, 90, 40000, 9000, None, 2048, "box", tourne=True); modele("halle", "4bb58f75", 1.3, 0, 36000, 9000, lambda o: "Object007" not in o.name and "Plane014" not in o.name, 2048, "box"); modele("minoterie", "08a4f422", .62, 0, 1080, 1080, lambda o: o.name.startswith("Object_2"), 2048, "box")
 modele("car_brule", "fdf39ca8", .8, 90, 14000, 1800, None, 1024, "box"); modele("camion", "f953c51a", 1.05, 0, 8400, 1300, None, 2048, "box"); modele("bulldozer", "2137d93b", .0105, 0, 12000, 1500, None, 1024, "box"); modele("echafaudage", "56c63eb1", .0072, 0, 9000, 1800, None, 1024, "mesh")
 def tente():

@@ -78,7 +78,7 @@ water.onBeforeCompile=s=>{Object.assign(s.uniforms,{sol:uHaut,on:{value:waves},t
 const sea=new T.Mesh(new T.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),water);sea.receiveShadow=!phone;sea.renderOrder=2;scene.add(sea);
 // ---------- Materials ----------
 await step('Murs et matières…',22);
-const files=['batiments','objets','lieux','village','rues0','rues1','rues2','rues3','train','armes','armes2'].map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer})),PL=json('placements.json');
+const files=['batiments','objets','lieux','village','rues0','rues1','rues2','rues3','train','armes','armes2','soins'].map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer})),PL=json('placements.json');
 const base={},M={},HALLS={hangar:[[-15.7,-1,-17.2],[15.7,8.6,17.2],.42],entrepot:[[-10.4,-1,-7.4],[10.4,5.7,7.4],.34],conteneur_ouvert:[[-3.0,-1,-1.19],[3.0,2.53,1.19],.3],usine:[[-21.8,-1,-12.8],[21.8,8.7,12.8],.40],prefa:[[-2.96,.1,-1.26],[2.96,2.7,1.26],.42],prefa_double:[[-2.96,.1,-2.06],[2.96,5.4,.46],.42],eglise:[[-5.98,.3,-3.95],[5.98,5.3,8.95],.60,[[-3.3,.3,-10],[3.3,11.7,8.6]],[[-9.1,.3,-9.9],[9.1,8.65,-4.1]],[[-3.8,.3,-14.6],[3.8,10.8,-9.9]],[[-2.7,.3,9.1],[2.7,6.8,14.9]]],shop:[[-3,.1,-1.8],[3,3.2,1.9],.9],station:[[-7.8,-1,-8.8],[5.8,3.6,-2.85],.62],centre:[[-19.7,-1,-12.7],[19.7,5.25,12.7],.62],depot:[[-12.85,-1,-8.35],[12.85,7.7,8.35],.46],garage:[[-7.3,-1,-4.8],[7.3,4.45,4.8],.5],commerce:[[-7.8,-1,-4.8],[7.8,3.85,4.8],.58],controle:[[-2.8,-1,-2.8],[2.8,13.2,2.8],.42],vieille_station:[[-3,-9,-3],[-2.9,-8,-2.9],1],tunnel:[[-3.4,-1,-18.4],[3.4,6.4,.2],.10],mirador:[[-1.9,5.4,-1.9],[1.9,8,1.9],.7]};
 const LUM={};for(const n of['cabane','maison','baraque','etage','caserne','immeuble','residence'])LUM[n]=tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});
 const RUES=new Set(files.slice(4).flatMap(f=>Object.keys(f.D.mats)));
@@ -139,7 +139,7 @@ const EXACT=/^(halle|minoterie|manufacture|antenne|eolienne|chateau_eau|car_brul
 const both=(f,i,out)=>{for(const o of[0,3,6,0,6,3])out.push(f[i+o],f[i+o+1],f[i+o+2])};
 /** The triangles of an object: those made to bump into, and those one sees but that nobody had thought of (beds, desks, rails). */
 function octree(a){const c=a.col;if(!c.n)return null;if(solid[a.name])return solid[a.name];const v=skinOf(a.name),exact=v&&EXACT.test(a.name),f=new Float32Array(a.bin,c.p,c.n*9),g=new Float32Array(c.n*9);let n=0;const t=new T.Triangle;if(!exact)for(let i=0;i<c.n*9;i+=9){[t.a,t.b,t.c].forEach((q,k)=>{q.set(f[i+k*3],f[i+k*3+2],-f[i+k*3+1]);q.toArray(g,n+k*3)});if(t.getArea()>1e-6)n+=9}
-  let o=exact?null:new Solid(g.slice(0,n));if(v){const more=[];if(exact)for(let i=0;i<v.f.length;i+=9)both(v.f,i,more);else missing(o,v.f,more);if(more.length){const old=o?.f??[],m=new Float32Array(old.length+more.length);m.set(old);m.set(more,old.length);o=new Solid(m)}}
+  let o=exact?null:new Solid(g.slice(0,n));if(v){const more=[];if(exact)for(let i=0;i<v.f.length;i+=9)both(v.f,i,more);else if(a.name!=='guet')missing(o,v.f,more);if(more.length){const old=o?.f??[],m=new Float32Array(old.length+more.length);m.set(old);m.set(more,old.length);o=new Solid(m)}}
   let r=0;const lo=v3(1e9,1e9,1e9),hi=v3(-1e9,-1e9,-1e9),q=v3();for(let i=0;i<o.f.length;i+=3){q.fromArray(o.f,i);r=Math.max(r,Math.hypot(q.x,q.z));lo.min(q);hi.max(q)}return solid[a.name]={o,r,lo:lo.y,hi:hi.y,box:new T.Box3(lo,hi)}}
 /** What is seen more than a hand away from all that stops. */
 function missing(o,f,out){const A=v3(),B=v3(),C=v3(),P=v3(),N=v3(),ab=v3(),ac=v3();
