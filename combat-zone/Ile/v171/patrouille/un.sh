@@ -1,0 +1,3 @@
+# bash un.sh <folder> <sources in v171> <port> <ile> script.js [args] : one blind page on these sources, one script, closed
+cd /tmp/claude-0/s/676820219990/scratchpad/v171/patrouille; export DOSSIER=$PWD/$1 PORT=$3 BASE=/tmp/claude-0/s/676820219990/scratchpad/v171/$2; AT=/tmp/claude-0/s/676820219990/scratchpad/v17/outils/m2/at_libre.sh; mkdir -p $DOSSIER/neuf $DOSSIER/essais; [ -e $DOSSIER/f ] || ln -s /tmp/claude-0/s/676820219990/scratchpad/v171/patrouille/f $DOSSIER/f; rm -f $DOSSIER/crochets.py
+bash ../../v15/outils/refaire.sh $DOSSIER | tail -1; GENRE=aveugle bash $AT ouvrir; bash $AT neuf mode=rien ile=$4; cp essais/$5 $DOSSIER/essais/; cd $DOSSIER; timeout 170 bash $AT run essais/$5 s=150 ${6:+"args=$6"}; bash $AT fermer; echo FINI

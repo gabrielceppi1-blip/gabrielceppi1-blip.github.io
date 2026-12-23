@@ -1,0 +1,24 @@
+# Writes corr_relance.json: dead in the Battle Royale, one more match at once, without going back to the menu; with a friend, for two.
+import json
+S='/tmp/claude-0/s/676820219990/scratchpad/v171/';L=[]
+def ed(f,o,n):
+    t=open(S+'Base/'+f,encoding='utf8').read();assert t.count(o)==1,(f,t.count(o),o[:90]);L.append([f,o,n])
+J='jeu.js'
+ed(J,"else if(m){BR.stop();board();BR.begin(m==='duo');opening(m)}}","else if(m){joue=m;document.body.classList.remove('fini');BR.stop();board();BR.begin(m==='duo');opening(m)}}\n/** One more match at once, the same: alone, with the bot, or with the friend as soon as he is through. */\nlet joue='solo',bilanBR=false;function encore(){const r=NET.room,m=joue;if(r&&r.etat!=='rien'&&r.joueurs?.length>1){NET.encore();if(BR.G.on)MENU.dit?.('Ça relance dès que ton pote a fini.');return}bilanBR=false;if(BR.G.on)BR.quit();SC.clear();const i=autre();if(i)va(i,{lance:m});else begin(m)}\naddEventListener('keydown',e=>{if(e.code!=='KeyN'||e.repeat||$('menu').style.display!=='none'&&!bilanBR||!bilanBR&&!(mode==='spec'&&BR.G.on&&!BR.G.survie&&!BR.G.arene))return;e.stopImmediatePropagation();encore()},true);\n{const e=document.createElement('button');e.id='relance';e.innerHTML='RELANCER<b>N</b>';e.onclick=()=>encore();$('ath').append(e)}")
+ed(J,"document.body.classList.add('spec');MENU.dead({...r,im:still('solo')});","document.body.classList.add('spec','fini');MENU.dead({...r,im:still('solo')});")
+ed(J,"watched=null;document.body.classList.remove('spec');asking++;","watched=null;bilanBR=false;document.body.classList.remove('spec','fini');asking++;")
+ed(J,"mode='mort';for(const k in keys)keys[k]=0;const z=t.wave,","mode='mort';for(const k in keys)keys[k]=0;const z=t.wave;bilanBR=!t.mode&&!z;const ")
+ed(J,"SC.final({im:t.mode?still():still(z?'survie':'solo'),won:t.won,","SC.final({encore:bilanBR,im:t.mode?still():still(z?'survie':'solo'),won:t.won,")
+ed(J,"state:()=>({br:BR.G.on,","state:()=>({duo:BR.G.duo,br:BR.G.on,")
+ed(J,"quit:()=>quit(),invite:","quit:()=>quit(),encore:()=>encore(),invite:")
+ed('ecrans.js',"pour continuer</div>`);go=then;","pour continuer</div>${o.encore?'<div class=\"relance\">RELANCER<b>N</b></div>':''}`);go=then;")
+ed('menu.js',"joueurs encore en vie. La partie continue jusqu’au dernier.</p></div></section>`;","joueurs encore en vie. La partie continue jusqu’au dernier.</p></div><button class=\"relance\" data-encore=\"1\">RELANCER<small>Battle Royale · ${s.duo?'à deux':'solo'}</small></button></section>`;")
+ed('menu.js',"if(d.win0)win='';if(d.quit!==undefined){","if(d.win0)win='';if(d.encore){out=null;for(const a of ARMS)c.paint(a,C.gun(a.n).camo);c.encore();return}if(d.quit!==undefined){")
+ed('style.js',".arret small{display:block;",".relance{position:absolute;right:calc(var(--m,0px) + 40u);bottom:120u;min-width:480u;padding:26u 34u;border:0;background:var(--ac,#ffb629);color:#14181a;font:700 46u/1.05 Cz,Arial;letter-spacing:.02em;text-align:center;text-shadow:none;cursor:pointer}.relance:hover{filter:brightness(1.1)}.relance b{display:inline-block;margin-left:18u;padding:2u 14u;font-size:30u;vertical-align:middle;color:var(--ac);background:#14181a}.arret .relance small{margin-top:8u;font-size:24u;color:inherit;opacity:.8}.arret small{display:block;")
+ed('hud.js',"#morts{right:48u;top:96u;font-size:22u;font-weight:600}","#relance{display:none;position:fixed;right:48u;bottom:48u;padding:14u 24u;border:0;background:var(--ac);color:#14181a;font:700 34u/1.1 Cz,Arial;text-shadow:none;pointer-events:auto;cursor:pointer}#relance b{display:inline-block;margin-left:14u;padding:1u 12u;font-size:24u;vertical-align:middle;color:var(--ac);background:#14181a}body.spec.fini #relance{display:block}#morts{right:48u;top:96u;font-size:22u;font-weight:600}")
+N='reseau.js'
+ed(N,"case'oui':if(R.etat!=='partie'){","case'encore':R.encore=1;R.message=j.nom+' relance…';publish();setTimeout(relance,1300);break;\n  case'oui':if(R.etat!=='partie'){")
+ed(N,"/** Host: back to the room, for another one. */\nfunction home(){","/** One more with the same people: at once if nobody plays any more, or as soon as the match is over for everybody. */\nfunction relance(){if(!R?.host||!R.encore||R.etat!=='salon'||g.BR.G.on)return;R.encore=0;R.mode=N.mode;R.dur=!!N.dur;go()}\nfunction encore(){if(!R)return;if(R.host){R.encore=1;R.message='Ça relance…';publish();relance()}else hubb.send({k:'encore'},hostLink)}\n/** Host: back to the room, for another one. */\nfunction home(){if(R.encore)setTimeout(relance,1300);")
+ed(N,"'regle','go','pret','fini','parti']);","'regle','go','pret','fini','parti','encore']);")
+ed(N,"creer,rejoindre,chercher,ile,rouvre,pret,regler,lancer,","creer,rejoindre,chercher,ile,rouvre,pret,regler,lancer,encore,")
+json.dump(L,open(S+'moi/corr_relance.json','w'),ensure_ascii=False,indent=1);print(len(L),'corrections relance')

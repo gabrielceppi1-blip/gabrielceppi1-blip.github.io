@@ -1,0 +1,87 @@
+[
+ [
+  "regles.js",
+  "function feed(a,b,head,ua,ub){const e=document.createElement('div');e.innerHTML=(a?`<b class=\"${a==='Toi'?'moi':ua===true?'nous':ua===false?'eux':''}\">${a}</b> ${head?'◎':'▸'} `:'')+`<span class=\"${b==='Toi'?'moi':ub===true?'nous':ub===false?'eux':''}\">${b}</span>`;$('morts').append(e);while($('morts').children.length>5)$('morts').firstChild.remove();setTimeout(()=>e.remove(),5200)}",
+  "/** When nobody did it: what the others read, what the dead man reads. */\nconst SEUL=[[/chute|tomb/i,'est mort de dégâts de chute','es mort de dégâts de chute'],[/zone|gaz/i,'est mort dans la zone','es mort dans la zone'],[/noy/i,'s’est noyé','t’es noyé'],[/train|bus/i,'a été renversé','as été renversé'],[/accident/i,'est mort dans un accident','es mort dans un accident'],[/explos|véhicule/i,'a sauté dans une explosion','as sauté dans une explosion']];\n/** Who killed whom, with what. ua, ub: on our side or not; by: the one who did it; why: the reason of a death without a killer. */\nfunction feed(a,b,head,ua,ub,by,why){const net=t=>String(t).replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m])),N=(t,u)=>`<b class=\"${u===true?'nous':u===false?'eux':''}\">${net(t)}</b>`,moi=b==='Toi',q=AI.S.cause??'';let h;\n if(a&&a!==b){const v=q==='vehicule'?'écrasé':AI.S.boum?'fait exploser':'tué',w=v==='tué'?by?.player?ARMS[held()?.a]?.n:by?.arm?.n:'';h=(a==='Toi'?`<b class=\"moi\">Tu</b> as ${v} ${N(b,ub)}`:moi?`${N(a,ua)} <b class=\"moi\">t’a ${v}</b>`:`${N(a,ua)} a ${v} ${N(b,ub)}`)+(w?` <i>${net(w)}</i>`:'')+(head?' <u>tête</u>':'')}\n else{const s=SEUL.find(k=>k[0].test(why||q||(AI.S.boum?'explosion':'')));h=moi?`<b class=\"moi\">Tu ${s?s[2]:'es mort'}</b>`:`${N(b,ub)} ${s?s[1]:'est mort'}`}\n const e=document.createElement('div');e.innerHTML=h;$('morts').append(e);while($('morts').children.length>6)$('morts').firstChild.remove();setTimeout(()=>e.style.opacity=0,6400);setTimeout(()=>e.remove(),7000)}"
+ ],
+ [
+  "regles.js",
+  "feed(by?.player?'Toi':by?.name??'',a.name,head,by?.team===0,a.ally);",
+  "feed(by?.player?'Toi':by?.name??'',a.name,head,by?.team===0,a.ally,by);"
+ ],
+ [
+  "regles.js",
+  "feed(by?.player?'Toi':by?.name??'La zone',a.name,head);",
+  "feed(by?.player?'Toi':by?.name??'',a.name,head,by?.ally||undefined,a.ally||undefined,by);"
+ ],
+ [
+  "regles.js",
+  "feed(why.replace('Éliminé par ',''),'Toi');",
+  "feed(by?.name??'','Toi',0,undefined,undefined,by,why);"
+ ],
+ [
+  "regles.js",
+  "feed(by?.name??'','Toi');",
+  "feed(by?.name??'','Toi',0,undefined,undefined,by,why);"
+ ],
+ [
+  "modes.js",
+  "by?rec(by)?.team===0:0,a.team===0);",
+  "by?rec(by)?.team===0:0,a.team===0,by);"
+ ],
+ [
+  "modes.js",
+  "\"Toi\",0,by?.team===0,true);",
+  "\"Toi\",0,by?.team===0,true,by,why);"
+ ],
+ [
+  "ia.js",
+  "a.hp-=d;if(a.hp<=0)kill(a,null)}}",
+  "a.hp-=d;if(a.hp<=0){S.cause='zone';kill(a,null);S.cause=''}}}"
+ ],
+ [
+  "ia.js",
+  "}else{a.vy=0;a.y+=(g-a.y)*Mat",
+  "}else{if(near&&a.vy<-13&&!a.ally&&!a.brain&&!a.puppet&&!a.remote&&a.team!=='z'&&!a.nage){a.hp-=(-a.vy-12)*11;if(a.hp<=0){S.cause='chute';kill(a,null);S.cause=''}}a.vy=0;a.y+=(g-a.y)*Mat"
+ ],
+ [
+  "jeu.js",
+  "AI.damage(a,Math.abs(ride.v)*11,AI.player);",
+  "AI.S.cause='vehicule';AI.damage(a,Math.abs(ride.v)*11,AI.player);AI.S.cause='';"
+ ],
+ [
+  "hud.js",
+  "#morts{right:48u;top:96u;font-size:22u;font-weight:600}",
+  "#morts{left:40u;right:auto;top:486u;text-align:left;font-size:24u;line-height:1.25;font-weight:600}#morts i{font-style:normal;opacity:.62;margin-left:6u}#morts u{text-decoration:none;color:var(--ac);margin-left:6u}"
+ ],
+ [
+  "hud.js",
+  "#morts div{padding:4u 14u;margin-bottom:4u;background:rgba(8,11,13,.58);border-right:4u solid var(--li)}",
+  "#morts div{padding:4u 14u;margin:0 0 4u;background:rgba(8,11,13,.58);border-left:4u solid var(--li);transition:opacity .55s}"
+ ],
+ [
+  "jeu.js",
+  "let last=performance.now(),seen=0,shown=0;",
+  "/** This match waits for nobody: with friends, and in the Battle Royale. */\nconst court=()=>NET.on||BR.G.on&&!BR.G.survie&&!BR.G.arene&&!SC.hold;\nlet last=performance.now(),seen=0,shown=0;"
+ ],
+ [
+  "jeu.js",
+  "if(++seen>4){calme();if(NET.on)tick(real);return}",
+  "if(++seen>4){calme();if(court())tick(real);return}"
+ ],
+ [
+  "jeu.js",
+  "function tick(dt){if(!on()&&!NET.on||mode==='menu')return;",
+  "function tick(dt){if(!on()&&!court()||mode==='menu')return;"
+ ],
+ [
+  "jeu.js",
+  "if(document.hidden&&NET.on&&!cz.manual){",
+  "if(document.hidden&&started&&court()&&!cz.manual){"
+ ],
+ [
+  "menu.js",
+  "</small><h1>PAUSE</h1><p>Ta partie est gardée. ${c.net?.on?'Tes amis continuent de jouer.':'Rien ne bouge tant que tu es ici.'}</p>",
+  "</small><h1>${s.br&&!s.survie&&!s.arene?'MENU':'PAUSE'}</h1><p>${s.br&&!s.survie&&!s.arene?'La partie continue sans toi : reviens vite, on peut te tuer pendant ce temps.':'Ta partie est gardée. '+(c.net?.on?'Tes amis continuent de jouer.':'Rien ne bouge tant que tu es ici.')}</p>"
+ ]
+]
