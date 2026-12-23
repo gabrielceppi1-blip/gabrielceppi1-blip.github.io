@@ -1,0 +1,4 @@
+"m":"survie","carte":"ligne","seed":61,"sec":2400,"ms":120000,"vie":70,"im":1
+"m":"survie","carte":"valbrune","seed":62,"sec":2400,"ms":120000,"vie":70,"im":1
+"m":"solo","seed":63,"sec":1500,"ms":60000,"vie":70,"im":1
+"m":"duo","seed":64,"sec":1500,"ms":60000,"vie":70,"im":1
