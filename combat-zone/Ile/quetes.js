@@ -57,7 +57,7 @@ function fail(q,why){if(S.q!==q)return;S.q=null;clear(q,false);S.next=V.wave+2;S
 function draw1(){for(let i=0;i<4;i++){if(!S.bag.length)S.bag=Object.keys(K).filter(k=>!(K[k].solo&&c.net?.on&&c.net.guest)).sort(()=>Math.random()-.5);const k=S.bag.pop(),q={k,v:0,n:1,t:0,open:7,wave:V.wave};if(K[k].go(q)===false){q.L??=[];clear(q,false);continue}S.q=q;S.made++;c.tone(520,.12,.35);c.tone(780,.09,.5);return true}S.next=V.wave+1;return false}
 const calm=n=>n%5!==0&&n!==18&&n!==21;
 function tick(dt){S.clock=(S.clock??0)+dt;const q=S.q;if(S.end&&(S.end.t0-=dt)<=0)S.end=null;if(!q){if(V.wave>=S.next&&V.wait<=0&&calm(V.wave)&&!G.dead&&!c.film?.on){S.wait=(S.wait??7)-dt;if(S.wait<=0){S.wait=7;draw1()}}return}
- if(c.film?.on)return;q.t+=dt;q.open=Math.max(0,q.open-dt);K[q.k].tick?.(q,dt);if(S.q===q&&V.wave>q.wave+3&&q.k!=='tenir')fail(q,'La piste est froide')}
+ if(c.film?.on)return;q.t+=dt;q.open=Math.max(0,q.open-dt);K[q.k].tick?.(q,dt);if(S.q===q&&V.wave>q.wave+3&&!q.in)fail(q,'La piste est froide')}
 function offer(){const q=S.q;return q&&K[q.k].offer?.(q)||null}
 function begin(){stop();Object.assign(S,{next:2,bag:[],done:0,made:0,end:null,wait:7,page:-1})}
 function stop(){if(S.q){const q=S.q;S.q=null;clear(q,false)}S.end=null;for(const k in pool)for(const o of pool[k])o.visible=false;box.style.display='none';was='';for(const e of tags)e.style.display='none';ring.visible=beams.visible=false}
