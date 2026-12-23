@@ -165,10 +165,10 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - Multi = classes et niveaux d'armes, comme les autres jeux de tir ; zombies = améliorations à l'armurerie. Trois systèmes séparés.
 
 ## v1.4 (demandé, à faire)
-- [ ] Plus d'accessoires et de viseurs, chacun change les statistiques de l'arme (plus ET moins), avec les barres affichées, pour TOUTES les armes
-- [ ] Akimbo : deux pistolets en même temps
-- [ ] Minigun en mode zombies
-- [ ] Coffres au sommet des tours d'observation (relancer butin.js après la réparation des escaliers)
+- [x] Plus d'accessoires et de viseurs, chacun change les statistiques de l'arme (plus ET moins), avec les barres affichées, pour TOUTES les armes
+- [x] Akimbo : deux pistolets en même temps
+- [x] Minigun en mode zombies
+- [x] Coffres au sommet des tours d'observation (relancer butin.js après la réparation des escaliers)
 - [ ] Boutique : packs complets (plusieurs armes, accessoires montés, camouflage, tenue), esprit Combat Master ; pas une seule arme dorée. Il envoie des photos : s'en inspirer, sans copier noms ni dessins
 
 ### v1.4 : photos de référence des menus (reçues le 23/12) — même organisation et même style, nos propres images, noms et armes
@@ -180,17 +180,17 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] PROFIL : Principal, Déblocage de niveaux (frise), Progrès des armes (fiche par arme), Statistiques (gros chiffres + liste), Prestige
 - [ ] OPTIONS en pastilles : Jeu, Graphique, Contrôles, Son (barres segmentées), Manette, Compte
 - [ ] MES AMIS, PARTIE PERSONNALISÉE (mode, carte, durée, joueurs), RÉCOMPENSES QUOTIDIENNES sur 7 jours
-- [ ] Échap dans l'armurerie / le shop : retour direct dans le jeu, sans menu « Reprendre »
+- [x] Échap dans l'armurerie / le shop : retour direct dans le jeu, sans menu « Reprendre »
 - [ ] GRAPHISMES « de zinzin » : vrais arbres, vrais bâtiments, à partir de modèles 3D gratuits existants ; le jeu ne doit plus rien avoir à voir. Montrer avant / après
-- [ ] IA des zombies refaite à 100 % : ils viennent sur toi (pas à côté), en ligne droite, sans zigzag ni passer à côté, et t’encerclent quand ils sont plusieurs
-- [ ] Fin de manche zombies : grand tableau à droite, bien plus gros : zombies tués, tirs à la tête, dégâts (dont dans la tête), précision, points gagnés, dégâts reçus ; colonne du collègue seulement si on est deux
-- [ ] Zombies, atouts par niveaux (5) : grand chargeur (30 → 40 max), plus de chargeurs sur soi ; prix doux aux 2 premiers niveaux puis exponentiel (≈ 500, 800, 1200…) ; tous les autres atouts sur la même logique, proportionnés au mode
-- [ ] Zombies « addictif » : armurerie refaite, carrée et belle ; caisse mystère, bonus lâchés par les zombies, enchaînements qui rapportent
+- [x] IA des zombies refaite à 100 % : ils viennent sur toi (pas à côté), en ligne droite, sans zigzag ni passer à côté, et t’encerclent quand ils sont plusieurs
+- [x] Fin de manche zombies : grand tableau à droite, bien plus gros : zombies tués, tirs à la tête, dégâts (dont dans la tête), précision, points gagnés, dégâts reçus ; colonne du collègue seulement si on est deux
+- [x] Zombies, atouts par niveaux (5) : grand chargeur (30 → 40 max), plus de chargeurs sur soi ; prix doux aux 2 premiers niveaux puis exponentiel (≈ 500, 800, 1200…) ; tous les autres atouts sur la même logique, proportionnés au mode
+- [x] Zombies « addictif » : armurerie refaite, carrée et belle ; caisse mystère, bonus lâchés par les zombies, enchaînements qui rapportent
 - [ ] (v1.5) manche 100 et exfiltration, voir plus bas
 - [ ] Donner un sens à l'argent en fin de partie (manche 16+) : forge, recrues, plan d'évasion ; difficulté et argent cohérents ; sauvegarde toutes les 5 manches
 - [x] Atouts au milieu à gauche en colonne ; argent plus gros (ne doit jamais être caché)
 - [ ] Entrepôts et maisons trop vides, trop pareils ; caisses rangées (pas buggées par terre), pots de fleurs, objets partout. L'église est parfaite, c'est le niveau à atteindre
-- [ ] Le perso galère à monter les collines
+- [x] Le perso galère à monter les collines
 
 ## v1.5 (demandé pendant la v1.4)
 - [ ] Zombies : manche 100 et grande exfiltration (hélicos, soldats, pick-up)
@@ -198,19 +198,19 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - [ ] Les derniers gros morceaux
 - [ ] Graphismes : chercher de très bons modèles 3D gratuits (Sketchfab/Objaverse, Poly Haven, GitHub…), monter fortement le niveau, densité et détails partout, rendu proche d'un jeu mobile récent
 - PERMANENT : à chaque version, patch note (corrigé / ajouté) AVEC des captures d'écran
-- [ ] (v1.4) Animation de plaque : enlever le gros truc en plus, juste la plaque qui rentre dans le gilet ; touche maintenue = plaques en continu jusqu'à gilet plein
-- [ ] Manches qui évoluent (plan du joueur) : 1-2 petits zombies ; 3 petits + chiens ; 4 un peu plus costauds ; 5 uniquement 2 hélicos ; 6 gros zombies + chiens ; 7-9 gros zombies, explosifs, de plus en plus nombreux ; 10 un seul mastodonte ; 11-14 zombies plus forts ; 15 deux mastodontes + zombie qui se protège (tir critique hors garde, pas de tête quand il se protège) ; 16-17 encore plus gros ; puis 3 hélicos ; 20 mastodontes + zombies ; 25+ tout ensemble, exponentiel. Après chaque mastodonte les zombies sont plus forts
-- [ ] Chiens (une manche sur 2-3) : ils sautent dessus, joueur au sol, touche E pour leur craquer le cou, sinon leur tirer dessus
-- [ ] IA zombies encore plus fluide, cible = le joueur même au bout de la rue ; les tourelles deviennent des cibles
+- [x] (v1.4) Animation de plaque : enlever le gros truc en plus, juste la plaque qui rentre dans le gilet ; touche maintenue = plaques en continu jusqu'à gilet plein
+- [x] Manches qui évoluent (plan du joueur) : 1-2 petits zombies ; 3 petits + chiens ; 4 un peu plus costauds ; 5 uniquement 2 hélicos ; 6 gros zombies + chiens ; 7-9 gros zombies, explosifs, de plus en plus nombreux ; 10 un seul mastodonte ; 11-14 zombies plus forts ; 15 deux mastodontes + zombie qui se protège (tir critique hors garde, pas de tête quand il se protège) ; 16-17 encore plus gros ; puis 3 hélicos ; 20 mastodontes + zombies ; 25+ tout ensemble, exponentiel. Après chaque mastodonte les zombies sont plus forts
+- [x] Chiens (une manche sur 2-3) : ils sautent dessus, joueur au sol, touche E pour leur craquer le cou, sinon leur tirer dessus
+- [x] IA zombies encore plus fluide, cible = le joueur même au bout de la rue ; les tourelles deviennent des cibles
 - [ ] Quêtes de la partie : plus belles, mieux faites, moins envahissantes
-- [ ] Machines à atouts réparties sur la map, à allumer avec un générateur à mettre en marche ; 6 atouts au maximum par joueur : gros costaud (tenir 6-8 coups au lieu de 2), réanimation rapide, course, recharge rapide, double coup (chaque balle compte double), pierre tombale (à deux : si on meurt et qu'on revient à la manche suivante, elle est à l'endroit de la mort et rend tous les atouts sauf elle-même). Mourir = perdre tous ses atouts. NOS noms et nos dessins
-- [ ] L'armurerie actuelle « c'est vraiment pas mal » : la garder pour AMÉLIORER les atouts
-- [ ] Stand AVION : symbole d'avion sur la carte ET à l'écran (repère qui suit le regard) : visée rapide, atouts d'armes…, groupe d'intervention léger à la mitraillette (3000 $), groupe lourd blindé, gros casques, très résistant (5000 $)
+- [x] Machines à atouts réparties sur la map, à allumer avec un générateur à mettre en marche ; 6 atouts au maximum par joueur : gros costaud (tenir 6-8 coups au lieu de 2), réanimation rapide, course, recharge rapide, double coup (chaque balle compte double), pierre tombale (à deux : si on meurt et qu'on revient à la manche suivante, elle est à l'endroit de la mort et rend tous les atouts sauf elle-même). Mourir = perdre tous ses atouts. NOS noms et nos dessins
+- [x] L'armurerie actuelle « c'est vraiment pas mal » : la garder pour AMÉLIORER les atouts
+- [x] Stand AVION : symbole d'avion sur la carte ET à l'écran (repère qui suit le regard) : visée rapide, atouts d'armes…, groupe d'intervention léger à la mitraillette (3000 $), groupe lourd blindé, gros casques, très résistant (5000 $)
 - [ ] Stand GRENADE : tout l'explosif : C4, tourelle, lance-grenades, lance-roquettes
 - [x] (v1.4) Zombies qui disparaissent quand on court et réapparaissent à côté : supprimé, ils courent derrière le joueur
 - [ ] v1.5, le bond : chercher soi-même des modèles gratuits (GitHub, Sketchfab, Poly Haven…) : armes, voitures, terrains, objets et intérieurs de maison beaucoup plus réalistes ; Battle Royale « zinzin » avec ses coffres ; mode zombies amélioré à fond
 - [ ] **v1.6** : après zombies et Battle Royale (v1.5), le même bond pour le MULTIJOUEUR (graphismes, armes, contenu)
-- [ ] **(v1.4, permanent) SAUVEGARDE** : réglages, statistiques, achats gardés tout seuls quand on quitte ET d'une version à l'autre. Une mise à jour ne doit jamais rien effacer
+- [x] **(v1.4, permanent) SAUVEGARDE** : réglages, statistiques, achats gardés tout seuls quand on quitte ET d'une version à l'autre. Une mise à jour ne doit jamais rien effacer
 - [ ] (v1.5) Menus « dégueulasses » : refaire avec de bonnes références et de belles images libres de droits (GitHub, banques d'images gratuites), d'après ses 16 photos
 - [ ] (v1.5) GRAND SAUT GRAPHIQUE (« de la 0.3 à la 2.0, de Xbox 360 à Series X ») : remplacer arbres, herbe, textures, tours d'observation, maisons, hélicos, personnages par de bien meilleurs modèles libres ; avant/après en captures. Ensuite : packs avec montres etc.
 - [ ] (v1.5) Personnages dignes d'un Call of : muscles, vrais visages, vrai squelette, beaux mouvements. Le jeu ne doit plus du tout ressembler à l'actuel
@@ -238,3 +238,4 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - **Salon des zombies avant la partie (V1.5, d'après sa vidéo du 23/12)** : 1) vue du ciel de l'île dans la brume (pas de planète qui tourne), on choisit le lieu / la carte ; 2) on choisit le mode ; 3) salon : titre « CARTE / MODE » en haut à gauche, dessous PRÊT, CLASSEMENTS, CARTE ; à droite la liste « 1 joueur (4 max) » avec les pseudos et des places « Recherche de joueur… » ; en bas à gauche l'état de la recherche, l'image de la carte, puis le compte à rebours 4, 3, 2, 1. **Partie privée** aussi : on crée la sienne et on invite ses potes. Il veut un **vrai système de recherche de joueurs** (trouver des inconnus en ligne), jusqu’à 4 joueurs. **Partie privée** = ce qu’on a déjà aujourd’hui : avec ses potes, et on peut ajouter des bots (jusqu’à 3 coéquipiers bots). **Partie en ligne** = la recherche de joueurs. Temps annoncé : +2 h, V1.5 ≈ 6 h 30. Dessins et noms à nous.
 - V1.4 : HTML uniquement, pas d'APK pour l'instant (il l'a dit le 23/12).
 - **Accords donnés le 23/12 (avant de dormir)** : cette nuit seulement la V1.4 puis attendre ; mettre chaque version testée sur le lien `combat/` ; voix du commandant (V1.5) = synthèse gratuite avec effet radio, pas d'ElevenLabs ; clé Sketchfab enregistrée dans l'environnement (téléchargements des modèles gratuits OK, ne prendre que CC Attribution ou CC0, jamais NonCommercial).
+- **Téléphone : on s'en moque pour l'instant (dit le 23/12)** : la V1.4 est testée sur PC, seul et à deux.
