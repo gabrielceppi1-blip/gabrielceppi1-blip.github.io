@@ -28,3 +28,8 @@ ed(R+'regles.js',[
 ("atom:n=>SR.atom(n)","atom:(n,ami)=>{if(!G.arene&&!ami)G.duelDone=true;SR.atom(n)}"),
 ])
 ed(R+'reseau.js',[("case'atome':if(G.on&&G.arene)g.BR.atom(a.name);","case'atome':if(G.on&&!G.survie)g.BR.atom(a.name,a.ally);")])
+# The number of the version, everywhere
+import re
+for f in('page.html','jeu.js','android/AndroidManifest.xml'):
+    p=R+f;t=open(p,encoding='utf8').read();n=t.count('1.4.2');t=t.replace('1.4.2','1.5');open(p,'w',encoding='utf8').write(t)
+ed(R+'jeu.js',[(".join('.')+'-4'",".join('.')+'-5'")])
