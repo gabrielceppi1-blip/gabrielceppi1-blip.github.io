@@ -3,7 +3,7 @@
 const LIEUX={
 // ---------- The square: monument, café, town hall, church ----------
 place:`monument 1 4 0;commerce_cafe 18 28 0;mairie_ecole -27 5 90;eglise_creuse -11 41 0;immeuble_eventre 27 12.5 -90;maison_eventree 27 -13 -90;etage -14 -23.5 180;commerce 14 -28 180;
-terre_gravats_b -7 -2 0;terre_paves 9 9 40;kiosque_musique -10.5 5.5 90;etal_a 8 14.5 20;etal_b 4.2 17.2 -8;etal_c 12.4 9.6 75;terrasse 16.6 20.4 0;terrasse 13.2 18.8 40;banc_vert -4.6 11.5 60;banc_vert 7.5 -1.5 -70;banc_bois -5.5 -2 130;reverbere -14.5 -4.5 0;reverbere 15.5 17.5 180;reverbere -14.5 17.5 0;reverbere 15.5 -5.5 180;auto_brulee 11.5 -2.5 35;auto_retournee 9.5 -10.3 -50;velo -4 19.5 20;cartons 17.8 21.2 40;sacs_sable 5.5 -10.5 8;barriere_ville -12 9.5 80;cabine_tel 15.5 21.5 0;poubelle_zinc 14 13 0;bois_arbre -16.5 13.5 40;bois_arbre 15.6 5.5 200`,
+terre_gravats_b -7 -2 0;terre_paves 9 9 40;kiosque_musique -10.5 5.5 90;etal_b 4.2 17.2 -8;etal_c 12.4 9.6 75;terrasse 16.6 20.4 0;terrasse 13.2 18.8 40;banc_vert -4.6 11.5 60;banc_vert 7.5 -1.5 -70;banc_bois -5.5 -2 130;reverbere -14.5 -4.5 0;reverbere 15.5 17.5 180;reverbere -14.5 17.5 0;reverbere 15.5 -5.5 180;auto_brulee 11.5 -2.5 35;auto_retournee 9.5 -10.3 -50;velo -4 19.5 20;cartons 17.8 21.2 40;sacs_sable 5.5 -10.5 8;barriere_ville -12 9.5 80;cabine_tel 15.5 21.5 0;poubelle_zinc 14 13 0;bois_arbre -16.5 13.5 40;bois_arbre 15.6 5.5 200`,
 // ---------- South: the way in, the coach across the road ----------
 sud:`car_brule 1.5 -76 72;panneau_ville 5.6 -57.5 -6;maison_basse -18 -54 180;residence 17 -55 180;reverbere -4.8 -34 0;reverbere 4.8 -50 180;break_bleu -4.6 -61 12;auto_blanche 5 -45.5 160;terre_gravats 8.5 -47 0;barrage -7.5 -66 60;barrage -7 -64 100;poteau_couche -8 -36.5 200;caisse_armee 9.7 -57.6 270;sacs_noirs 5.6 -36.5 0;bac_vert 4.8 -37.6 10;bac_brun 5.6 -38 80;muret_ruine_b -7.5 -47 90;toit_effondre -26.5 -47.5 30;barricade 11.5 -47.8 4;linge -6 -58.5 80`,
 // ---------- West: the street the army will take, the school yard, the back gardens ----------
@@ -11,7 +11,7 @@ ouest:`maison_eventree -35 -21.5 180;maison -50 -21.5 180;maison_bourg -77 8 90;
 // ---------- North-west: the graveyard, a gutted building, the alley ----------
 nordouest:`immeuble_eventre -47 28.5 -90;etage -70 36 90;tombe_a -23 32 0;tombe_b -25.2 32.3 4;tombe_a -27.5 32 -3;tombe_b -30 32.2 0;tombe_b -23 37 0;tombe_a -25.300 37.3 6;tombe_a -27.7 36.8 0;tombe_b -30.2 37.2 -5;tombe_a -23.2 42 3;tombe_b -25.6 41.8 0;tombe_a -30 42.1 8;bois_arbre -33.5 40 10;cloture_bois -27 27.6 0;banc_bois -21.5 27.3 180;muret_ruine_b -35.5 33 90;car_brule -59.5 47 118;maison_bourg -36 65 180;maison_ruine -53.5 60.5 215;camionnette -57 22 176;reverbere -51 40.5 200;caisse_armee -64 32.6 90;terre_briques -41 38.5 30;toit_effondre -38 23.8 90;benne_usee -54 34.5 90;linge -39.5 45.8 -30`,
 // ---------- North: the street behind the church, the barricade of the last ones ----------
-nord:`maison_eventree 21.5 66.5 0;maison_basse -8.5 68 0;barricade 5 74.5 5;barricade 9.6 74.9 -6;auto_brulee 1.6 76 80;fourgon_noir 12 71.5 100;reverbere 2.2 33 0;reverbere 11.5 45 180;reverbere 2.8 61 0;camionnette 1.6 43 -4;terre_gravats 2 29.5 0;terre_gravats_b 11.6 39.5 0;muret_ruine_c 24.5 35.4 4;muret_ruine_b 29 35.6 0;tonneaux 14 36 90;cartons 21 34.2 0;caisse_b 17 34.6 20;abribus_bleu -4 58 200;velo 12.4 50.6 60;sacs_noirs 12.8 34.2 0;poubelle_metal 24.8 25.2 0`,
+nord:`maison_eventree 21.5 66.5 0;maison_basse -8.5 68 0;barricade 5 74.5 5;barricade 9.6 74.9 -6;auto_brulee 1.6 76 80;camion_armee 12.6 71.5 100;reverbere 2.2 33 0;reverbere 11.5 45 180;reverbere 2.8 61 0;camionnette 1.6 43 -4;terre_gravats 2 29.5 0;terre_gravats_b 11.6 39.5 0;muret_ruine_c 24.5 35.4 4;muret_ruine_b 29 35.6 0;tonneaux 14 36 90;cartons 21 34.2 0;caisse_b 17 34.6 20;abribus_bleu -4 58 200;velo 12.4 50.6 60;sacs_noirs 12.8 34.2 0;poubelle_metal 24.8 25.2 0`,
 // ---------- North-east: the stadium, open to the sky ----------
 stade:`but 38.4 54 -90;but 73.6 54 90;lampadaire 41 71 -60;lampadaire 71 71 -120;lampadaire 71.5 38 120;banc_bois 49 72.5 180;banc_bois 53 72.7 180;banc_bois 57 72.5 180;ambulance 38.5 45.5 205;tente 76.800 67.6 0;cabanon 33.5 61.5 -90`,
 // ---------- East: the checkpoint that did not hold ----------
@@ -44,12 +44,12 @@ export default{id:'valbrune',zom:1,t:'Valbrune',s:'Une petite ville en ruine, la
  libre:[[-9,-7],...POSTES.machines,...POSTES.tels,...[POSTES.gen,POSTES.avion,POSTES.grenade,POSTES.forge].flatMap(large),...Array.from({length:49},(_,i)=>[56+(i%7-3)*5,54+((i/7|0)-3)*5])],
  // The light: the sun has just gone behind the western hills.
  soir:{cap:[-.86,.27,-.20]},
- air:{brume:[.098,.118,.150],dens:.0098,soleil:[1,.60,.40],force:1.35,lum:1.65,ciel:.5,teinte:[.6,.7,.9]},
+ air:{brume:[.098,.118,.150],dens:.0098,soleil:[1,.60,.40],force:1.35,lum:1.9,ciel:.5,teinte:[.6,.7,.9]},
  feux:[[11.500,-2.500,1.15,19,.75],[3,-75,1.4,15,1.2],[-59.500,47,1.3,17,1.4],[48.500,-5.200,1.1,0,.7],[72,-3,1,17,.3],[24.500,-10,.8,0],[-46,31,.9,0],[7.200,75,.9,0,.8]],
  fumees:[[27,12,8,1.8],[-27,-2,6,1.5]],
- cierge:[-11,49.6,1.9],bougies:[[-10.500,49.700,1.42],[-11.400,49.700,1.42],[-11.800,49.500,1.42],[-10,49.500,1.42]],
+ cierge:[-11,49.6,1.9],bougies:[[-10.500,49.700,1.57],[-11.400,49.700,1.60],[-11.800,49.500,1.53],[-10,49.500,1.58]],
  lampes:[[-14.500,17.500,0,'clignote'],[4.800,-50,180,'fixe']],
  o:[...Object.values(LIEUX),...MURS,...ECLATS].join(';').replace(/\n/g,''),
  semis:[['rocher_0',26],['terre_planches',18],['terre_eclats_a',16],['terre_gravats_b',12],['caisse',10],['fut',9],['sacs_noirs',9],['pneu',14],['poubelle_zinc',5],['jerrican',4],['buisson_1',34],['buisson_3',36],['bois_mort',14],['cartons',4]],
  loin:'maison_bourg -98 8 90;residence -101 -24 90;maison -97 -43 70;etage -76 -70 140;maison_bourg -50 -84 165;etage -24 -93 175;maison 15 -93 185;residence 35 -88 195;etage 62 -79 208;maison_bourg 93 -63 240;maison 101 -38 265;residence 103 14 270;etage 99 41 272;maison_bourg 97 65 285;etage 64 92 -6;maison 42 97 0;residence 21 95 -4;maison_bourg -13 94 5;etage -36 91 14;maison -62 80 32;maison_bourg -85 66 42;etage -101 42 80;chateau_eau 118 92 0;immeuble_angle -120 -70 60',
- ceinture:[['bois_arbre',8],['arbre_a',50],['arbre_b',44],['sapin',52]]};
+ ceinture:[['bois_arbre',16],['arbre_a',26],['arbre_b',22],['sapin',92]]};

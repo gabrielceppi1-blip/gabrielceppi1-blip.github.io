@@ -111,11 +111,24 @@ def houses_off(I, B, S, up, H, REAL):
             for j in range(int(b[0] + h) - 20, int(b[0] + h) + 21):
                 p = (j - h, h - i); k = 0 if inside(p, Q) else max(0, gap(Q, [(p[0] + u, p[1] + v) for u, v in ((-.01, -.01), (.01, -.01), (.01, .01), (-.01, .01))])); f = 1 if k < 1.6 else 1 - min(1, (k - 1.6) / 4); f = f * f * (3 - 2 * f); rd = min(1, max(0, (R.near(*p)[0] - HALF) / 1.2)); H[i, j] += (level - H[i, j]) * f * rd
     return H
+def under_roads(H, up, bridge):
+    """The earth never shows through the tar."""
+    H = H.copy(); h = (H.shape[0] - 1) // 2; n = 0
+    for r, f in zip(up, bridge):
+        for k in range(len(r) - 1):
+            if f[k] or f[k + 1]: continue
+            (x0, y0, z0), (x1, y1, z1) = r[k], r[k + 1]; u, v = x1 - x0, y1 - y0; l = u * u + v * v or 1
+            for i in range(int(h - max(y0, y1)) - 3, int(h - min(y0, y1)) + 5):
+                for j in range(int(min(x0, x1) + h) - 3, int(max(x0, x1) + h) + 5):
+                    x, y = j - h, h - i; t = ((x - x0) * u + (y - y0) * v) / l
+                    if not -.1 <= t <= 1.1: continue
+                    if math.hypot(x - x0 - u * t, y - y0 - v * t) < 3.5 and -.035 < H[i, j] - z0 - (z1 - z0) * t < .14: H[i, j] = z0 + (z1 - z0) * t - .055; n += 1
+    print("RETOUCHE sol sous les routes", n); return H
 def fix(I, wires, V, SHOPS, J, H, REAL, SIZE, OUT, DUEL, B, PLACE):
     """Returns the roads, the wires (some with less slack) and the heights of the ground."""
     S = shapes(os.environ.get("CZ_PACKS", OUT)); T = Track(J)
     # The model of the pole stands beside its own origin: here it is worked on as if it were in the middle, and put right at the end.
-    OFF = float(np.mean([p[0] for p in S["poteau"]["pied"]])); [S["poteau"].update({k: [(x - OFF, y) for x, y in S["poteau"][k]]}) for k in ("bas", "pied", "haut")]; up = T.roads_up(); G2 = T.ground_up(H, up); G2 = houses_off(I, B, S, up, G2, REAL); old, G = Ground(H), Ground(G2); RAIL = json.load(open(OUT + "/rail.json"))
+    OFF = float(np.mean([p[0] for p in S["poteau"]["pied"]])); [S["poteau"].update({k: [(x - OFF, y) for x, y in S["poteau"][k]]}) for k in ("bas", "pied", "haut")]; up = T.roads_up(); G2 = T.ground_up(H, up); G2 = under_roads(houses_off(I, B, S, up, G2, REAL), up, J["bridge"]); old, G = Ground(H), Ground(G2); RAIL = json.load(open(OUT + "/rail.json"))
     PL = dict(routes=up, rail=dict(voie=RAIL["rail"], tunnels=RAIL["tunnels"])); far = lambda q: math.hypot(q[0] - DUEL[0], q[1] - DUEL[1]) > 60
     # The ground has risen beside the crossings: what stands there follows.
     for n, L in I.items():
@@ -250,7 +263,18 @@ def fix(I, wires, V, SHOPS, J, H, REAL, SIZE, OUT, DUEL, B, PLACE):
                 if not L: break
                 b = min(L, key=lambda b: HALF - min(abs(b[0]), abs(b[1])) if b[0] * b[1] > 0 else -1); B.remove(b); q = b[2][1]; W.move(b[2][0], q, "passage etroit", 7., None, HALF - 1. if b[2][0] in AUTO else HALF + .1) if q in I[b[2][0]] else None
     # ---------- On the slopes ----------
-    for n in ("mirador", "abribus_bleu", "portique", "toboggan", "toboggan_tubes", "tourniquet", "table_pique", "botte", "botte_ronde", "cartons", "poubelle_metal", "banc_vert", "banc_bois", "chariot_cafe", "velo", "tricycle", "sacs_sable", "tente", "groupe", "tonneaux", "balisage", "fourgon_noir", "herissons"):
+    foot = lambda q: G(*turned(q, [(.67, -9.1)])[0]) - q[2]                     # the watchtowers: the first step of the stairs on the ground
+    for q in list(I.get("mirador", [])):
+        if abs(foot(q)) < .35: continue
+        W.drop(q); best = None
+        for da in (0, 180, 90, -90):
+            for x in np.arange(-12, 12.1, 1.):
+                for y in np.arange(-12, 12.1, 1.):
+                    p = [round(q[0] + float(x), 2), round(q[1] + float(y), 2), 0, q[3] + da, *q[4:]]; p[2] = round(G(p[0], p[1]), 3); w = abs(foot(p)) * 3 + .1 * math.hypot(x, y) + (.4 if da else 0)
+                    if abs(foot(p)) > .3 or best and w > best[0] or any(not -.9 < G(*k) - p[2] < 1.2 for k in turned(p, [(u, v) for u in (-1.6, 1.4) for v in (-1.6, 1.4)])) or not W.good("mirador", p): continue
+                    best = (w, p)
+        W.log.append(("mirador", q[:4], "a", best and best[1][:4], round(foot(q), 2))); q[:] = best[1] if best else q; W.add("mirador", q)
+    for n in ("abribus_bleu", "portique", "toboggan", "toboggan_tubes", "tourniquet", "table_pique", "botte", "botte_ronde", "cartons", "poubelle_metal", "banc_vert", "banc_bois", "chariot_cafe", "velo", "tricycle", "sacs_sable", "tente", "groupe", "tonneaux", "balisage", "fourgon_noir", "herissons"):
         for q in list(I.get(n, [])):
             if not far(q) or q[2] > G(q[0], q[1]) + 1.6: continue
             g = [G(*p) for p in turned(q, S[n]["pied"])]

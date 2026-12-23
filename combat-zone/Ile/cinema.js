@@ -25,7 +25,7 @@ function view(cam){if(!S.on&&X.vol){const q=X.vol();cam.position.set(...q.p);cam
 // ---------- Words heard on the radio while one goes on playing ----------
 let said=[],until=0,clock=0;
 /** L: [{qui, dit, voix, d}], one after the other. fin(): after the last one. */
-function talk(L,fin){said=L.slice();until=0;S.after=fin}
+function talk(L,fin){/* somebody is saying what matters: these words wait for the end of it */if(S.after&&!fin){said.push(...L);return}const f=S.after;said=L.slice();until=0;S.after=fin;f?.()}
 function hush(){said=[];until=0;S.after=null;radio.style.display='none'}
 function words(dt){clock+=dt;if(clock<until)return;if(!said.length){if(radio.style.display!=='none')radio.style.display='none';if(S.after){const f=S.after;S.after=null;f()}return}const w=said.shift();until=clock+(w.d??Math.max(2.2,w.dit.length*.062))+(w.pause??.25);radio.innerHTML=(w.qui?`<b>${esc(w.qui)}</b>`:'')+esc(w.dit);radio.style.display='block';if(w.voix)c.voice?.(w.voix)}
 /** vol: a flight over the map, for the menus: a function that gives {p: where, v: towards, f: field}. */

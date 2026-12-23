@@ -10,14 +10,14 @@ export const AVANT=20,DERNIERE=25;
 /** How many have fallen at the end of each of their rounds: left alone, and when the player stays with them. */
 const SEULS=[0,4,8,12,15,15],AIDES=[0,2,5,9,12,15];
 /** c: {W, AI, PP, G, V, scene, camera, body, film, say, log, pay, puff, boom, sound, tone, stand(x,y,z,yaw), left() (dead still to come), gift() (what is given besides the money), net, speak}. */
-export function armee(c){const{W,AI,G,V,scene,body}=c,S={done:false,on:false,n:0,morts:0,garde:.4,marge:0,cash:0,camp:null,dire:14},CV=convoi({W,AI,scene,puff:c.puff,boom:c.boom,sound:c.sound,log:c.log,get camera(){return c.camera}});
+export function armee(c){const{W,AI,G,V,scene,body}=c,S={done:false,on:false,n:0,morts:0,garde:.4,marge:0,cash:0,camp:null,dire:14},CV=convoi({W,AI,scene,puff:c.puff,boom:c.boom,sound:c.sound,log:c.log,perdu:q=>{if(c.net?.on&&!guest())c.net.send({k:'armee',m:q.i})},get camera(){return c.camera}});
 const TR=troupes({W,AI,PP:c.PP,V,sound:c.sound,where:()=>[0,0,0,0],but});const guest=()=>!!(c.net?.on&&c.net.guest),crates=[];
 /** Where each group goes: the first keeps the vehicles, the second walks with the player, the third with the other player or on the flank. */
 function but(g){const C=S.camp;if(!S.on||c.film.on||!C)return C?[C.x,C.z,14]:null;const p=AI.player,m=c.mate?.();if(g.n===0)return[C.x,C.z,14];const q=g.n===2&&m?m:p.alive?p:m;if(!q)return[C.x,C.z,14];if(g.n===1||q===m)return[q.x,q.z,13];const w=TR.GR[1]?.dir??q.yaw;return[q.x+Math.cos(w)*9,q.z-Math.sin(w)*9,17]}
 /** The ground of the scene: where the leader stops, and the player a few steps in front of him. */
 function lieu(){const K=W.here.K.armee,C=chemin(K.route),[x,z,w]=C.at(C.L),s=(c.net?.on&&c.net.pid)||0;let best=null;for(let d=6.2;d<10&&!best;d+=.8)for(const k of[.55,-.55,.85,-.85,.25,-.25,1.2,-1.2]){const g=w+k,X=x-Math.sin(g)*d,Z=z-Math.cos(g)*d,j=AI.ix(X,Z);if(AI.free(j)&&!AI.wall[j]&&Math.abs(W.floor(X,Z,W.terrain(X,Z)+2)-W.terrain(X,Z))<.5&&!W.shot(new T.Ray(v3(X,W.terrain(X,Z)+1.5,Z),v3(x-X,0,z-Z).normalize()),d-3.2)){best=[X,Z];break}}best??=[x-Math.sin(w)*7,z-Math.cos(w)*7];const side=[0,1.3,-1.3,2.6][s],a=Math.atan2(-(x-best[0]),-(z-best[1]));return{C,x,z,w,p:[best[0]+Math.cos(a)*side,best[1]-Math.sin(a)*side],a}}
 function start(remote){const K=W.here?.K.armee;if(!K||S.on||S.done)return false;const P=lieu();Object.assign(S,{on:true,done:true,n:0,morts:0,garde:.4,marge:0,P,camp:{x:P.x,z:P.z},cash:(20+(Math.random()*11|0))*500,remote:!!remote});if(!remote&&c.net?.on)c.net.send({k:'armee'});
- CV.depart(K.route,3);c.sound('pickup_arrive',{x:P.x,y:W.terrain(P.x,P.z)+1,z:P.z},2.6);const y=W.floor(...P.p,W.terrain(...P.p)+2);c.stand(P.p[0],y,P.p[1],P.a);
+ CV.depart(K.route,3);const y=W.floor(...P.p,W.terrain(...P.p)+2);c.stand(P.p[0],y,P.p[1],P.a);
  if(!remote)for(let i=0;i<15;i++){const q=CV.L[i/5|0],k=i%5,a=TR.add(i/5|0,k,NAMES[i],{bord:()=>CV.siege(q,k),cache:k<2,lv:4,hp:i?460:900});a.shield=d=>d*vuln(a)}
  film(P);return true}
 // ---------- The film ----------
@@ -39,7 +39,7 @@ function film(P){const q=CV.L,L=P.C.L,V0=11,tm=Math.max(2,(L*.5+4)/V0),ti=L/V0+2
  shot(S8[1]+.5,{de:cam(-.62,.52,1.72),a:cam(-.45,.40,1.68),vers:()=>{const b=B();return[b[0],b[1]-.05,b[2]]},fov:40,fov2:34});
  S.T=u;c.film.play({plans:fl,textes:w,chaque(dt){if(V.wait>0&&!guest())V.wait=Math.max(V.wait,18);CV.tick(dt);S.vu=true},fin})}
 /** Everybody off: those of the back jump first, then the cab. */
-function debarque(){CV.L.forEach((q,i)=>setTimeout(()=>c.sound('portiere_ouvre',q.p,1.3),i*260+120));setTimeout(()=>c.sound('bottes',CV.L[0].p,.9),700);if(!TR.L.length)return;TR.L.forEach((a,i)=>{const q=CV.L[i/5|0],k=i%5;setTimeout(()=>{if(!a.alive||!a.s?.bord)return;const b=CV.bas(q,k),w=Math.atan2(-(b[0]-q.p.x),-(b[2]-q.p.z));if(a.hidden){const s=CV.siege(q,k);[a.x,a.y,a.z]=[(s[0]+b[0])/2,b[1]+.25,(s[2]+b[2])/2]}TR.descend(a,b,w);if(a===TR.L[0])a.s.role=parle},(i/5|0)*260+k*330+R(0,160))})}
+function debarque(){if(!TR.L.length)return;TR.L.forEach((a,i)=>{const q=CV.L[i/5|0],k=i%5;setTimeout(()=>{if(!a.alive||!a.s?.bord)return;const b=CV.bas(q,k),w=Math.atan2(-(b[0]-q.p.x),-(b[2]-q.p.z));if(a.hidden){const s=CV.siege(q,k);[a.x,a.y,a.z]=[(s[0]+b[0])/2,b[1]+.25,(s[2]+b[2])/2]}TR.descend(a,b,w);if(a===TR.L[0])a.s.role=parle},(i/5|0)*260+k*330+R(0,160))})}
 /** The sergeant walks up to the player and stays in front of him. */
 function parle(a,dt){const P=S.P,f=[-Math.sin(P.a),-Math.cos(P.a)],x=P.p[0]+f[0]*1.75,z=P.p[1]+f[1]*1.75,d=Math.hypot(x-a.x,z-a.z);a.low=false;a.target=null;a.aimp=0;a.wx=a.wz=0;if(d>.25){if(d>3.5&&!a.path&&!a.asked)AI.travel(a,x,z);if(d>3.5&&a.path)AI.follow(a,3.2,dt);else{a.path=null;AI.go(a,x,z,Math.min(2.2,.8+d),dt,.2)}a.look=Math.atan2(-a.wx,-a.wz)}else a.look=Math.atan2(-(P.p[0]-a.x),-(P.p[1]-a.z))}
 const ground=[];function caisse(d,h){const k=S.K??[S.P.x,W.terrain(S.P.x,S.P.z),S.P.z,0];return[k[0]+Math.sin(k[3]+.7)*d,k[1]+h,k[2]+Math.cos(k[3]+.7)*d]}
@@ -55,14 +55,14 @@ const at=(L,n)=>L[clamp(n,0,L.length-1)];
 function destin(dt){const n=V.wave-AVANT;if(n<1||guest())return;const alive=TR.alive(),near=AI.player.alive&&TR.L.reduce((k,a)=>k+(a.alive&&Math.hypot(a.x-AI.player.x,a.z-AI.player.z)<26?1:0),0)>=Math.min(2,alive);S.garde+=((near?1:0)-S.garde)*Math.min(1,dt/40);const p=V.wait>0?1:clamp(1-c.left()/Math.max(1,V.total),0,1),w=L=>at(L,n-1)+(at(L,n)-at(L,n-1))*p,want=w(SEULS)*(1-S.garde)+w(AIDES)*S.garde;S.morts=15-alive;S.marge=want-S.morts;
  // Nobody attacks them, or the time is over: those the player does not see fall first.
  S.retard=S.marge>1.8||n>=5&&p>.9&&alive?(S.retard??0)+dt:0;if(S.retard>(n>=5?2.2:9)){S.retard=0;let b=null,bd=0;for(const a of TR.L){if(!a.alive)continue;const d=Math.hypot(a.x-c.camera.position.x,a.z-c.camera.position.z);if(d>bd&&(n>5||!AI.sight({x:c.camera.position.x,y:c.camera.position.y,z:c.camera.position.z,eye:0},a))){bd=d;b=a}}if(b)AI.damage(b,1e5,null)}
- if(!alive){S.on=false;S.fini=2.5}}
+ if(!alive&&S.on){S.on=false;S.fini=2.5}}
 /** What they shout; never two at once. */
 function crie(dt){if((S.dire-=dt)>0)return;S.dire=R(13,24);if(c.film.talking||V.wait>0)return;const p=AI.player,a=TR.L.filter(a=>a.alive&&a.target&&Math.hypot(a.x-p.x,a.z-p.z)<30);if(a.length){const o=suite([pick(SOLDATS.combat.filter(k=>k!=='s_c4'))],W.here.id)[0];c.film.talk([{...o,qui:pick(a).name}])}}
-function tick(dt){if(S.fini>0&&(S.fini-=dt)<=0&&!c.film.talking)c.film.talk(suite(RADIO.perdus,W.here.id));if(!c.film.on&&CV.L.length)CV.tick(dt);
+function tick(dt){if(S.fini>0&&!c.film.talking&&(S.fini-=dt)<=0)c.film.talk(suite(RADIO.perdus,W.here.id));if(!c.film.on&&CV.L.length)CV.tick(dt);
  if(!S.on){if(!S.done&&!guest()&&V.wave===AVANT&&V.wait>0&&V.wait<25&&!G.dead&&!c.film.on&&W.here?.K.armee)start();if(!TR.L.length)return}
  if(guest())return;TR.tick(dt);if(c.film.on)return;destin(dt);if(S.on)crie(dt);
  for(const a of TR.L)if(!a.alive&&!a.s.tombe){a.s.tombe=true;const p=AI.player;if(Math.hypot(a.x-p.x,a.z-p.z)<26&&!c.film.talking&&Math.random()<.45){const k=pick(SOLDATS.chute);if(k!=='s_m5'||a.name.includes('Moreau'))c.film.talk([{...suite([k],W.here.id)[0],qui:a.name}])}}
  // With the last soldier the last vehicles go too.
  if(!S.on&&CV.L.some(q=>!q.mort)&&(S.reste=(S.reste??0)+dt)>14){S.reste=0;CV.saute(CV.L.find(q=>!q.mort))}}
 function stop(){CV.stop();TR.stop();for(const o of ground)o.visible=false;Object.assign(S,{on:false,done:false,fini:0,donne:false,K:null,camp:null,reste:0,retard:0,dire:14})}
-return{S,CV,TR,start,tick,stop,net(o){if(o.k==='armee')start(true)},get:()=>S.done&&V.wave>AVANT?1:0,set(v){S.done=!!v}}}
+return{S,CV,TR,start,tick,stop,net(o){if(o.m>=0){if(CV.L[o.m])CV.saute(CV.L[o.m],true)}else start(true)},get:()=>S.done&&V.wave>AVANT?1:0,set(v){S.done=!!v}}}

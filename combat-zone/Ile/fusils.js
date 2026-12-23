@@ -118,7 +118,7 @@ const ring=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.Ad
 const glass=new T.MeshBasicMaterial({color:0x7fb0c8,transparent:true,opacity:.055,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});
 const beamM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;void main(){float a=1.-abs(u.x*2.-1.);gl_FragColor=vec4(vec3(2.6,.10,.05)*a*a*(1.-u.y)*.30,1.);}'});
 for(const a of ARMS){a.base={size:a.size,up:a.up,wob:a.wob,wide:a.wide,zoom:a.zoom,load:a.load,mob:a.mob,wait:a.wait,spread:a.spread??0};a.o=new T.Group;a.core=single(a.m);a.o.add(a.core);if(a.extra)a.o.add(single(a.extra));a.fit={};
-  for(const[k,f]of[['mag','mo'],['slide','so'],['bolt','bo'],['pump','po'],['drum','dr'],['stock','st'],['barrels','ro']])if(a[k]){a[f]=single(a[k]);a.o.add(a[f])}
+  for(const[k,f]of[['mag','mo'],['slide','so'],['bolt','bo'],['pump','po'],['drum','dr'],['stock','st'],['barrels','ro']])if(a[k]){a[f]=single(a[k]);if(a.obus&&k==='mag')a[f].userData.acc=1;a.o.add(a[f])}
   a.opts={};a.kind='';bore(a);a.o.visible=false;group.add(a.o);a.set={optique:a.opt}}
 /** The barrel itself: the bare tube before the muzzle is stretched, shortened or thickened. The model stays one piece. */
 function read(a){a.core.updateMatrixWorld(true);const I=new T.Matrix4().copy(a.core.matrixWorld).invert(),L=[];a.core.traverse(m=>{if(m.isMesh)L.push({m,g:m.geometry,M:new T.Matrix4().multiplyMatrices(I,m.matrixWorld)})});return L};

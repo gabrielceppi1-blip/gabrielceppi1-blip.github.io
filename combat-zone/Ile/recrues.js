@@ -13,7 +13,7 @@ function jump(r){const K=ROLES[r.q],p=r.at??AI.player,g=R(0,6.28),x=p.x+Math.cos
  const i=L.indexOf(r),gun=r.q==='bot'?n<4?[9,6,3][i%3]:n<10?[0,10,7][i%3]:n<20?[1,8,12][i%3]:[8,12,8][i%3]:K.g,hp=Math.round(K.hp*k),a=AI.add(r.k,{team:0,ally:true,slot:5+i,troupe:r.q,recrue:1,owner:r.at,name:r.name,hp,max:hp,armor:Math.round(K.ar*k),size:K.size??1,sure:K.sure,lv:Math.min(24,n*.4+r.lv*2.2)});r.a=a;AI.arm(a,gun);const tx=j>=0?AI.X(j):x,tz=j>=0?AI.Z(j):z;AI.drop(a,tx+R(-6,6),85+i*5,tz+R(-6,6),tx,tz)}
 /** at: another player, when it is not the one of this computer. */
 function hire(q,at){if(q==='r_niveau'){if(!at){S.lv=Math.min(TOP,S.lv+1)}for(const r of L)if((r.at??null)===(at??null)){r.lv=Math.min(TOP,r.lv+1);if(r.a?.alive){r.a.max=Math.round(r.a.max*1.3);r.a.hp=r.a.max;r.a.lv+=2.2;r.a.armor+=100}}if(guest()&&!at)c.net.troupe(q);return}
- if(guest()&&!at){L.push({q,name:ROLES[q].t,lv:S.lv,loin:1});c.net.troupe(q);return}const K=ROLES[q],r={q,at,k:pick(K.k),name:K.t+(at?.name?' de '+at.name:''),lv:at?0:S.lv,a:null};L.push(r);jump(r)}
+ if(guest()&&!at){L.push({q,name:ROLES[q].t,lv:S.lv,loin:1});c.net.troupe(q);return}const K=ROLES[q],r={q,at,k:pick(K.k),name:K.t+(at?.name?' de '+at.name:''),lv:at?Math.max(0,...L.filter(o=>o.at===at).map(o=>o.lv)):S.lv,a:null};L.push(r);jump(r)}
 /** Players of a private match that nobody has taken. */
 function bots(n){for(let i=0;i<n;i++){const K=ROLES.bot,r={q:'bot',k:K.k[i%3],name:'Bot '+NAMES[(S.nb=(S.nb??Math.random()*6|0)+1)%6],lv:0,a:null};L.push(r);jump(r)}}
 const has=q=>L.some(r=>r.q===q&&!r.at),price=()=>Math.round(6000*[1,1.8,3,5,8][Math.min(4,S.lv)]/100)*100;

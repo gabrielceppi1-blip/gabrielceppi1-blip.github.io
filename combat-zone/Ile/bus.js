@@ -1,5 +1,4 @@
 // The line bus of the zombie map: it goes round by itself, stops at every place, carries whoever stands in it or on it, and runs over the dead.
-import {pose as repere} from './reperes.js';
 import * as T from 'three';
 import {v3} from './monde.js';
 import {Solid} from './solide.js';
@@ -42,13 +41,13 @@ const left=()=>{const q=ahead();return q?((q.s-B.s)%L+L)%L:1e9};
 function pose(first){at(B.s+FRONT,u);at(B.s+BACK,w);const x=u.x-w.x,z=u.z-w.z,l=Math.hypot(x,z)||1,yaw=Math.atan2(-x,-z),q=car.was??={},n=first||!car.on;const k=-BACK/l,X=w.x+x*k,Z=w.z+z*k,Y=w.y+(u.y-w.y)*k;q.x=n?X:car.p.x;q.y=n?Y:car.p.y;q.z=n?Z:car.p.z;q.yaw=n?yaw:car.yaw;car.p.set(X,Y,Z);car.yaw=yaw;car.pitch=Math.atan2(u.y-w.y,l);car.on=true;at(B.s+FRONT+2.5,t0);car.steer=clamp(ang(Math.atan2(-(t0.x-u.x),-(t0.z-u.z))-yaw),-.6,.6);
  e.x=X;e.y=Y;e.z=Z;e.c=Math.cos(yaw);e.s=Math.sin(yaw);e.lo=Y+shape.lo;e.hi=Y+shape.hi;e.dx=X-q.x;e.dz=Z-q.z}
 /** Everything comes from one place on the road, one speed and one clock: two computers that agree on them see the same bus. */
-function advance(d){if(B.wait>0){B.v=0;B.wait-=d;if(B.wait<=0){B.wait=0;leave()}return}
+function advance(d){if(B.wait>0){B.v=0;B.wait-=d;if(B.wait<=0){if(guest()){B.wait=.001;return}B.wait=0;leave()}return}
  let m=LIM[B.s|0]??TOP;for(let i=2;i<22;i+=3)m=Math.min(m,Math.sqrt(LIM[(B.s+i|0)%N]**2+2*BRAKE*i));const g=left();m=Math.min(m,Math.sqrt(2*BRAKE*Math.max(0,g-.05))+.15);
- B.v+=clamp(m-B.v,-BRAKE*1.8*d,ACC*d);B.v=Math.max(.15,B.v);const s=Math.min(B.v*d,g);B.s=(B.s+s)%L;B.dist+=s;if(g-s<.03&&STOPS.length){B.s=ahead().s;stopHere()}}
+ B.v+=clamp(m-B.v,-BRAKE*1.8*d,ACC*d);B.v=Math.max(.15,B.v);const s=Math.min(B.v*d,g);B.s=(B.s+s)%L;B.dist+=s;if(g-s<.03&&STOPS.length){B.s=ahead().s;if(guest())B.v=0;else stopHere()}}
 function stopHere(){B.v=0;B.wait=WAIT;c.sound('bus_air',car.p,.8);if(aboard(body.start))say(ahead().t.toUpperCase(),2.2)}
 function leave(){B.at=(B.at+1)%STOPS.length;c.sound('bus_klaxon',car.p,.9);c.sound('bus_air',car.p,.5,1.3)}
 /** One small step, a hundred times a second when the player walks: nobody goes through a wall. */
-function move(d){if(!B.on)return;advance(d);pose();if(lift)climb(d);if(car.was&&(e.dx||e.dz)){for(const a of AI.actors)if(a.alive&&!a.puppet&&a.state!=='saut'&&aboard(a,-.35)){const m=carry(e,a);if(!m)continue;a.x+=m.x;a.y+=m.y;a.z+=m.z;const y=car.yaw-car.was.yaw;a.yaw+=y;if(a.look!==undefined)a.look+=y;a.sol=undefined;a.path=null}}
+function move(d){if(!B.on)return;advance(d);pose();if(lift)climb(d);if(car.was&&(e.dx||e.dz)){for(const a of AI.actors)if(a.alive&&!a.puppet&&a.state!=='saut'&&aboard(a,-.35)){const m=carry(e,a);if(!m)continue;a.x+=m.x;a.y+=m.y;a.z+=m.z;const y=car.yaw-car.was.yaw;a.yaw+=y;if(a.look!==undefined)a.look+=y;a.sol=undefined;a.path=null}c.bagage?.(p=>aboard(p)?carry(e,p):null,car.yaw-car.was.yaw)}
  free(d)}
 /** Up the ladder behind: hand over hand, then on the roof. */
 let lift=null;function climb(d){lift.t+=d;const k=Math.min(1,lift.t/.95),g=Math.max(0,(lift.t-.95)/.2);if(G.dead||c.mode!=='sol'){lift=null;return}if(lift.t>lift.n){lift.n+=.24;play('pas1',.35,1.2)}world(.64,(ROOF+.06)*k,-5.72+.95*Math.min(1,g),t0);c.stand(t0.x,t0.y,t0.z,car.yaw);if(g>=1)lift=null}
@@ -94,7 +93,7 @@ function tick(dt){if(!B.on)return;ride=aboard(body.start)?1:0;crush(dt);
 /** Leaves at once. The host decides; the guest asks. */
 function go(){if(!B.on||B.wait<1.2)return false;B.wait=.6;return true}
 function offer(){if(!B.on||G.shop||lift)return null;local(body.start,l0);if(Math.abs(l0.x-.64)<1&&l0.z>-6.9&&l0.z<-5.3&&l0.y<1.3&&B.v<4)return{t:'Monter sur le toit du bus',f:()=>{lift={t:0,n:0}}};if(B.wait<=1.2)return null;if(!aboard(body.start)||l0.z<3||l0.x>1.2||l0.y>3)return null;const m=Math.ceil(B.wait);return{t:`Faire partir le bus · ${PRICE} $`+(G.cash<PRICE?` (il part tout seul dans ${m} s)`:` · prochain arrêt : ${STOPS[(B.at+1)%STOPS.length].t}`),f:()=>{if(G.cash<PRICE){tone(160,.2,.18);return}G.cash-=PRICE;tone(620,.12,.15);if(guest())c.net.send({k:'bus'});go();c.event('bus')}}}
-let said='';function hud(){if(!B.on)return;const p=body.start,d=Math.hypot(car.p.x-p.x,car.p.z-p.z),q=ahead(),next=B.wait>0?STOPS[(B.at+1)%STOPS.length]:q;let ok=false;if(!ride&&!G.dead&&!G.shop&&!G.pin&&c.mode==='sol'&&d>7){const v=u.set(car.p.x,car.p.y+4.1,car.p.z).project(c.camera),out=v.z>1;if(out){v.x*=-1;v.y=-1}const X=clamp(out?v.x>0?92:23:v.x*50+50,23,92),Y=clamp(50-v.y*50,16,X<30||X>70?66:74);repere(mark,X,Y);const t=Math.round(d)+' m · '+(B.wait>0?`à l’arrêt ${Math.ceil(B.wait)} s`:`vers ${q.t}`),i=mark.lastChild;if(i.textContent!==t)i.textContent=t;ok=true}mark.style.display=ok?'block':'none';
+let said='';function hud(){if(!B.on)return;const p=body.start,d=Math.hypot(car.p.x-p.x,car.p.z-p.z),q=ahead(),next=B.wait>0?STOPS[(B.at+1)%STOPS.length]:q;let ok=false;if(!ride&&!G.dead&&!G.shop&&!G.pin&&c.mode==='sol'&&d>7){const v=u.set(car.p.x,car.p.y+4.1,car.p.z).project(c.camera),out=v.z>1;if(out){v.x*=-1;v.y=-1}const X=clamp(out?v.x>0?92:23:v.x*50+50,23,92),Y=clamp(50-v.y*50,16,X<30||X>70?66:74);mark.style.left=X+'%';mark.style.top=Y+'%';const t=Math.round(d)+' m · '+(B.wait>0?`à l’arrêt ${Math.ceil(B.wait)} s`:`vers ${q.t}`),i=mark.lastChild;if(i.textContent!==t)i.textContent=t;ok=true}mark.style.display=ok?'block':'none';
  const t=ride&&!G.dead&&!G.shop?B.wait>0?`<b>${q.t}</b> · départ dans ${Math.ceil(B.wait)} s · prochain arrêt : ${next.t}`:`Prochain arrêt : <b>${next.t}</b> · ${Math.round(left()*B.long/L)} m`:'';if(t!==said){said=t;plaque.innerHTML=t;plaque.style.display=t?'block':'none'}}
 function chart(mp,x,big,yaw){if(!B.on)return;mp.save();for(const q of STOPS){const p=P[q.s];mp.save();mp.translate(x(p[0]),x(p[2]));mp.scale(W.ic,W.ic);mp.rotate(big?0:-yaw);mp.fillStyle='#ffb547';mp.strokeStyle='#10161a';mp.lineWidth=1.5;mp.beginPath();mp.arc(0,0,big?6:4,0,7);mp.fill();mp.stroke();if(big){mp.font='800 15px Arial';mp.textAlign='center';mp.lineWidth=4;mp.strokeStyle='rgba(0,0,0,.75)';mp.fillStyle='#fff';mp.strokeText(q.t.toUpperCase(),0,-12);mp.fillText(q.t.toUpperCase(),0,-12)}mp.restore()}
  mp.translate(x(car.p.x),x(car.p.z));mp.scale(W.ic,W.ic);mp.rotate(-car.yaw);mp.fillStyle='#ffb547';mp.strokeStyle='#10161a';mp.lineWidth=2;const a=big?7:5.5,b=a*2.300;mp.beginPath();mp.moveTo(-a,b);mp.lineTo(-a,-b*.7);mp.lineTo(0,-b*1.25);mp.lineTo(a,-b*.7);mp.lineTo(a,b);mp.closePath();mp.fill();mp.stroke();mp.restore()}
@@ -108,5 +107,5 @@ function sing(){if(!gain||!ac)return;const d=c.camera.position.distanceTo(car.p)
 /** For the network: where on the road (centimetres), speed, seconds left at the stop, next stop. */
 const state=()=>B.on?[Math.round(B.s*100),Math.round(B.v*100),Math.round(B.wait*10),B.at]:null;
 /** The guest's bus follows the host's: gently when it is close, at once when it is far. */
-function mirror(a){if(!a||!B.on)return;const[s,v,q,n]=[a[0]/100,a[1]/100,a[2]/10,a[3]];let d=((s-B.s)%L+L*1.5)%L-L/2;if(Math.abs(d)>6){B.s=s;B.v=v;car.on=false}else{B.s=(B.s+d*.12+L)%L;B.v+=(v-B.v)*.3}if(q>0&&B.wait<=0&&Math.abs(d)<1.5){B.s=s;B.wait=q}else if(q>0)B.wait+=(q-B.wait)*.5;else if(B.wait>0)B.wait=0;B.at=n}
+function mirror(a){if(!a||!B.on)return;const[s,v,q,n]=[a[0]/100,a[1]/100,a[2]/10,a[3]];let d=((s-B.s)%L+L*1.5)%L-L/2;if(Math.abs(d)>6){B.s=s;B.v=v;car.on=false}else{B.s=(B.s+d*.12+L)%L;B.v+=(v-B.v)*.3}B.at=n;if(q>0&&B.wait<=0&&Math.abs(d)<1.5){B.s=s;stopHere();B.wait=q}else if(q>0)B.wait+=(q-B.wait)*.5;else if(B.wait>0){B.wait=0;c.sound('bus_klaxon',car.p,.9);c.sound('bus_air',car.p,.5,1.3)}}
 return{B,begin,stop,tick,move,carry,draw,hud,chart,offer,state,mirror,go,way,aboard,local,world,listen,get car(){return car},get stops(){return STOPS},get long(){return B.long},get road(){return P}}}

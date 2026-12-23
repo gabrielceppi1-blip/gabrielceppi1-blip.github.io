@@ -1,0 +1,551 @@
+[
+ {
+  "i": 13,
+  "t": "Lire un dossier pendant l'appel du commandant bloque la partie : la manche suivante ne part plus jamais",
+  "c": [
+   {
+    "fichier": "cinema.js",
+    "ancien": "function talk(L,fin){said=L.slice();until=0;S.after=fin}",
+    "nouveau": "function talk(L,fin){/* somebody is saying what matters: these words wait for the end of it */if(S.after&&!fin){said.push(...L);return}const f=S.after;said=L.slice();until=0;S.after=fin;f?.()}"
+   }
+  ],
+  "e": "In a zombie match: cz.BR.SV.V.wave=15, V.wait=25, cz.BR.Z.QU.force('dossiers'), cz.BR.TE.ring(0) then cz.BR.TE.pick(true). After 3 s call the f() of the dossier offer. Before: TE.S.parle stays true and V.wait stays at 5. After: the call goes to its end, the dossier text follows, the 1500 $ arrive and round 16 starts."
+ },
+ {
+  "i": 1,
+  "t": "Deuxième exfiltration cassée : hélicos invisibles, « MONTE DANS L'HÉLICO » dès le début",
+  "c": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "b=r[Math.max(0,n-2)];Object.assign(S,{on:true,",
+    "nouveau": "b=r[Math.max(0,n-2)];for(const h of H){h.sol=h.part=0;h.o.visible=false}Object.assign(S,{on:true,"
+   }
+  ],
+  "e": "Laisser partir les hélicos (75 s), mettre V.wave=110 et V.wait=24 : le siège doit durer environ 78 s, puis les hélicos se posent visibles. Même essai en quittant avec l'hélico posé puis en recommençant."
+ },
+ {
+  "i": 2,
+  "t": "En ligne, l'ami qui s'échappe avec l'hôte voit une défaite",
+  "c": [
+   {
+    "fichier": "reseau.js",
+    "ancien": "/^(VICTOIRE|ÉLIMINÉS|VOUS AVEZ)/.test(t)",
+    "nouveau": "/^(VICTOIRE|ÉLIMINÉS|VOUS AVEZ|EXFILTRATION)/.test(t)"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "finish(t||'SURVIE TERMINÉE',false)}else{",
+    "nouveau": "finish(t||'SURVIE TERMINÉE',!!won)}else{"
+   }
+  ],
+  "e": "À deux, réussir l'exfiltration (ou chez l'invité appeler BR.over(1,'','EXFILTRATION RÉUSSIE') pendant le film) : les deux écrans montrent « Victoire / EXFILTRATION RÉUSSIE »."
+ },
+ {
+  "i": 4,
+  "t": "La manche 101 commence pendant le film de fin et fausse le résultat",
+  "c": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "CV.tick(dt);if(!guest())TR.tick(dt);const u=",
+    "nouveau": "CV.tick(dt);if(!guest()){V.wait=Math.max(V.wait,20);TR.tick(dt)}const u="
+   }
+  ],
+  "e": "Réussir l'exfiltration à la manche 100 : aucun tambour pendant le film, l'écran final affiche 100."
+ },
+ {
+  "i": 5,
+  "t": "Carte Ligne 13 : les pick-up de l'exfiltration s'arrêtent l'un dans l'autre",
+  "c": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "for(const q of CV.L)q.fin=Math.max(4,q.fin-(E.r??16)+1);",
+    "nouveau": "const b=E.route.at(-1),cut=Math.max(0,(E.r??16)-1-Math.hypot(b[0]-E.place[0],b[1]-E.place[1]));for(const q of CV.L)q.fin=Math.max(4,q.fin-cut);"
+   }
+  ],
+  "e": "Ligne 13, lancer l'exfiltration, attendre 45 s : trois pick-up garés l'un derrière l'autre au bord du terrain (EX.CV.L.map(q=>q.p.x) : -89, -81.5, -74)."
+ },
+ {
+  "i": 6,
+  "t": "Le brouillard reste presque effacé si le film de fin est interrompu",
+  "c": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "S.phase='film';S.monte=true;if(!guest())c.flot(false);",
+    "nouveau": "S.phase='film';S.monte=true;S.air=[scene.fog.density,W.loin];if(!guest())c.flot(false);"
+   },
+   {
+    "fichier": "exfil.js",
+    "ancien": "fin(){fog.density=d0;W.loin=far0;fini();",
+    "nouveau": "fin(){fog.density=d0;W.loin=far0;S.air=null;fini();"
+   },
+   {
+    "fichier": "exfil.js",
+    "ancien": "function stop(){CV.stop();TR.stop();",
+    "nouveau": "function stop(){if(S.air){scene.fog.density=S.air[0];W.loin=S.air[1];S.air=null}CV.stop();TR.stop();"
+   }
+  ],
+  "e": "Pendant le film de fin (après 15 s), quitter la partie : scene.fog.density et W.loin doivent retrouver leur valeur d'avant, la brume est là à la partie suivante sur la même carte."
+ },
+ {
+  "i": 7,
+  "t": "Le téléphone sonne en même temps que l'exfiltration (manches 60 et 75)",
+  "c": [
+   {
+    "fichier": "telephone.js",
+    "ancien": "&&S.der!==V.wave&&!c.film.on&&!c.film.talking){",
+    "nouveau": "&&S.der!==V.wave&&!c.prise?.()&&!c.film.on&&!c.film.talking){"
+   },
+   {
+    "fichier": "telephone.js",
+    "ancien": "if(!guest()&&V.wave>S.depuis+2){",
+    "nouveau": "if(!guest()&&(V.wave>S.depuis+2||c.prise?.()>1)){"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "const TE=telephone({...c,G,",
+    "nouveau": "const TE=telephone({...c,prise:()=>EX.S.on?2:SV.V.wave>=EX.due()?1:0,G,"
+   }
+  ],
+  "e": "EX.S.plan=4, finir la manche 60 : seule l'exfiltration démarre. Avec plan=3, laisser sonner à la manche 60 puis acheter une étape : l'exfiltration démarre et le téléphone se tait."
+ },
+ {
+  "i": 8,
+  "t": "Une étape du plan d'évasion peut être payée pour rien",
+  "c": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "no:()=>S.plan>=5?'Le plan est complet.':'',",
+    "nouveau": "no:()=>S.plan>=5?'Le plan est complet.':V.wave>=due()?'Les hélicos arrivent déjà.':Math.max(FINALE-10*(S.plan+1),S.apres)>=due()?'Le prochain départ est déjà fixé à la manche '+due()+'.':'',"
+   }
+  ],
+  "e": "EX.S.apres=110 à la manche 101, ouvrir l'armurerie, page Évasion : achat refusé avec « Le prochain départ est déjà fixé à la manche 110. », l'argent ne bouge pas. À la manche 10 sans échec, l'achat marche toujours."
+ },
+ {
+  "i": 9,
+  "t": "Dans le film de fin, on se voit rester au sol pendant que l'hélico décolle",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "AI.draw(camera,CINE.on&&mode==='sol'?SELF:outside()",
+    "nouveau": "if(CINE.on&&BR.EX.S.monte)for(const a of NET.others??[])a.hidden=true;AI.draw(camera,CINE.on&&mode==='sol'?BR.EX.S.monte?null:SELF:outside()"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "const yes=(mode==='sol'||mode==='spec'&&false)&&!ride&&!climb;",
+    "nouveau": "const yes=(mode==='sol'||mode==='spec'&&false)&&!ride&&!climb&&!(CINE.on&&BR.EX.S.monte);"
+   }
+  ],
+  "e": "Monter dans l'hélico et prendre une image au premier plan du film (2 à 5 s) : ni joueur, ni ombre, ni ami à côté de l'appareil. Vérifier qu'au film de la manche 21 on se voit toujours."
+ },
+ {
+  "i": 10,
+  "t": "« Bastide ? Bastide, répondez… » n'est jamais dit quand la colonne est morte",
+  "c": [
+   {
+    "fichier": "armee.js",
+    "ancien": "if(!alive){S.on=false;S.fini=2.5}}",
+    "nouveau": "if(!alive&&S.on){S.on=false;S.fini=2.5}}"
+   },
+   {
+    "fichier": "armee.js",
+    "ancien": "if(S.fini>0&&(S.fini-=dt)<=0&&!c.film.talking)c.film.talk(",
+    "nouveau": "if(S.fini>0&&!c.film.talking&&(S.fini-=dt)<=0)c.film.talk("
+   }
+  ],
+  "e": "À la manche 21, tuer les 15 soldats (AI.damage(a,1e5,null) sur AR.TR.L) : 2,5 s plus tard le commandant appelle Bastide, une seule fois."
+ },
+ {
+  "i": 11,
+  "t": "En ligne, l'invité est payé deux fois pour la même manche à la fin d'une exfiltration",
+  "c": [
+   {
+    "fichier": "survie.js",
+    "ancien": "else if(wait>0&&ow<=0&&w>0){c.pay(",
+    "nouveau": "else if(wait>0&&ow<=0&&w>0&&V.paye!==w){V.paye=w;c.pay("
+   },
+   {
+    "fichier": "survie.js",
+    "ancien": "kind:'',flot:false});V.met.clear()",
+    "nouveau": "kind:'',flot:false,paye:0});V.met.clear()"
+   }
+  ],
+  "e": "Chez l'invité, appeler SV.mirror avec la manche 100 et wait 30, puis 0, puis 30 : une seule paie. Puis manche 101 et wait 30 : payé."
+ },
+ {
+  "i": 12,
+  "t": "En ligne, l'invité n'est pas prévenu que les hélicos sont repartis",
+  "c": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "else if(o.a==='rate'){S.apres=o.n;S.phase='rate';S.t=0;",
+    "nouveau": "else if(o.a==='rate'){S.apres=o.n;S.phase='rate';S.t=0;c.say('LES HÉLICOS SONT REPARTIS · prochain passage manche '+o.n,5);"
+   }
+  ],
+  "e": "À deux, ne pas monter pendant 75 s : les deux joueurs lisent « LES HÉLICOS SONT REPARTIS · prochain passage manche 110 »."
+ },
+ {
+  "i": 15,
+  "t": "Acheter une arme avec deux armes pleines : celle qui tombe au pied de la caisse ne peut plus être ramassée",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "if(G.survie){{const o=EX.offer()??TE.offer()??BU.offer()",
+    "nouveau": "if(G.survie){{/* the weapon right under one's feet comes before the armoury */const sous=()=>{if(G.shop)return null;let b=null,d=.8;for(const i of G.items)if(i.k==='arme'&&!i.f&&Math.abs(i.y-feet())<1.3){const e=Math.hypot(i.x-body.start.x,i.z-body.start.z);if(e<d){d=e;b=i}}return b&&{t:'Prendre '+ARMS[b.a].n+(b.lv?' +'+b.lv:'')+FO.etoiles(b),f:()=>takeGun(b)}};const o=EX.offer()??TE.offer()??sous()??BU.offer()"
+   }
+  ],
+  "e": "Zombie map, G.cash=1e5, two weapons. Stand against the case, buy('*CR-4'), close the shop without moving: cz.BR.offer().t must be 'Prendre ...' and give the old weapon back with its level. One metre aside it must be 'Armurerie' again."
+ },
+ {
+  "i": 16,
+  "t": "« Grand nettoyage » (3 500 $) rapporte deux à trois fois son prix : on gagne de l'argent en vidant la carte sans tirer",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "const pay=(n,t)=>{if(G.survie){",
+    "nouveau": "const pay=(n,t)=>{if(G.balai&&(!t||/^Encha/.test(t)))return;if(G.survie){"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "say('GRAND NETTOYAGE',2.5);c.drum();c.shake(.25);for(const a of[...AI.actors])if(a.alive&&a.team==='z')AI.damage(a,a.boss?1500:1e9,AI.player);shop(null)",
+    "nouveau": "say('GRAND NETTOYAGE',2.5);c.drum();c.shake(.25);/* paid for: these dead bring nothing (for a guest the money comes a little later, from the host) */G.balai=true;for(const a of[...AI.actors])if(a.alive&&a.team==='z')AI.damage(a,a.boss?1500:1e9,AI.player);if(c.net?.on&&c.net.guest)setTimeout(()=>{G.balai=false},1500);else G.balai=false;shop(null)"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "Les mastodontes sont gravement touchés.'",
+    "nouveau": "Les mastodontes sont gravement touchés. Ces zombies-là ne rapportent rien.'"
+   }
+  ],
+  "e": "Round 12, wait until SV.count() is about 40, note G.cash, cz.BR.buy('purge'): the cash must drop by 3 500 $ and stay there (plus the end-of-round bonus or a finished challenge). Then kill one with a bullet: it pays again."
+ },
+ {
+  "i": 19,
+  "t": "Deuxième exfiltration : l'armée ne vient plus, et les soldats de la première restent plantés",
+  "c": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "function tick(dt){if(!S.on){if(!guest()&&K()&&",
+    "nouveau": "function tick(dt){if(!S.on){CV.L.length&&CV.tick(dt);if(!guest())TR.tick(dt);if(!guest()&&K()&&"
+   },
+   {
+    "fichier": "exfil.js",
+    "ancien": "if(S.t>20&&!CV.L.length)colonne();",
+    "nouveau": "if(S.t>20&&!S.vus.colonne){S.vus.colonne=1;CV.stop();colonne()}"
+   },
+   {
+    "fichier": "exfil.js",
+    "ancien": "const q=CV.L[i/5|0];if(!q?.arret)return;a.s.ordre=1;const k=i%5;",
+    "nouveau": "const q=CV.L[a.s.g];if(!q?.arret)return;a.s.ordre=1;const k=a.s.i;"
+   }
+  ],
+  "e": "Start an exfiltration (cz.BR.EX.start()), do not climb in, wait for the helicopters to leave (75 s + 24 s): the soldiers must still turn to new zombies and fire. Then EX.start() again: after 20 s of 'TIENS LE TERRAIN' three pick-ups come and 15 more soldiers get off."
+ },
+ {
+  "i": 20,
+  "t": "Lancer la manche tout de suite après la 5e, la 10e… : la partie n'est pas gardée",
+  "c": [
+   {
+    "fichier": "sauve.js",
+    "ancien": "if((sure+=dt)<2.5)return;",
+    "nouveau": "if((sure+=dt)<1.2)return;"
+   }
+  ],
+  "e": "Solo, finish round 5 and press E at once: 'Partie sauvegardée · manche 5' must appear before round 6 starts, and the save must hold the money of the bonuses."
+ },
+ {
+  "i": 22,
+  "t": "À plusieurs, chaque joueur a son propre bus : le bus n'est jamais transmis par le réseau",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "SV.recruit=n=>RC.bots(n);",
+    "nouveau": "SV.recruit=n=>RC.bots(n);c.net.listen?.('bus',()=>{if(G.on&&G.survie)BU.go()});"
+   },
+   {
+    "fichier": "reseau.js",
+    "ancien": "else if(G.survie)o.w=[",
+    "nouveau": "else if(G.survie)o.bu=g.BR.BU.state(),o.w=["
+   },
+   {
+    "fichier": "reseau.js",
+    "ancien": "if(o.w)g.BR.SV.mirror(o.w);",
+    "nouveau": "if(o.w)g.BR.SV.mirror(o.w);if(o.bu)g.BR.BU.mirror(o.bu);"
+   },
+   {
+    "fichier": "bus.js",
+    "ancien": "function advance(d){if(B.wait>0){B.v=0;B.wait-=d;if(B.wait<=0){B.wait=0;leave()}return}",
+    "nouveau": "function advance(d){if(B.wait>0){B.v=0;B.wait-=d;if(B.wait<=0){if(guest()){B.wait=.001;return}B.wait=0;leave()}return}"
+   },
+   {
+    "fichier": "bus.js",
+    "ancien": "if(g-s<.03&&STOPS.length){B.s=ahead().s;stopHere()}}",
+    "nouveau": "if(g-s<.03&&STOPS.length){B.s=ahead().s;if(guest())B.v=0;else stopHere()}}"
+   },
+   {
+    "fichier": "bus.js",
+    "ancien": "if(q>0&&B.wait<=0&&Math.abs(d)<1.5){B.s=s;B.wait=q}else if(q>0)B.wait+=(q-B.wait)*.5;else if(B.wait>0)B.wait=0;B.at=n}",
+    "nouveau": "B.at=n;if(q>0&&B.wait<=0&&Math.abs(d)<1.5){B.s=s;stopHere();B.wait=q}else if(q>0)B.wait+=(q-B.wait)*.5;else if(B.wait>0){B.wait=0;c.sound('bus_klaxon',car.p,.9);c.sound('bus_air',car.p,.5,1.3)}}"
+   }
+  ],
+  "e": "Deux pages dans la même salle, carte Ligne 13. Comparer cz.BR.BU.B.s et .wait sur les deux : l'écart doit rester sous 1 m environ. Côté invité, payer 250 $ dans le bus : il doit partir sur les deux écrans en moins d'une seconde, avec un seul coup de klaxon chacun."
+ },
+ {
+  "i": 23,
+  "t": "Partie reprise : les tourelles renforcées (6 000 $ puis 15 000 $) et le C4 sont perdus",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "SA.add('recrues',RC.get,RC.set)",
+    "nouveau": "SA.add('explo',()=>({c4:Math.min(6,G.c4+X.S.C.filter(q=>!q.ghost).length),lv:G.tourLv}),o=>{G.c4=o?.c4??0;G.tourLv=o?.lv??1});SA.add('recrues',RC.get,RC.set)"
+   }
+  ],
+  "e": "En solo : cz.BR.G.tourLv=3 ; cz.BR.G.c4=4 ; cz.BR.SA.keep(). Quitter, puis Reprendre : G.tourLv doit valoir 3 et G.c4 4, et une tourelle posée doit avoir 2 200 de vie."
+ },
+ {
+  "i": 24,
+  "t": "Cliquer « Jouer seul » pendant que la carte se charge derrière le salon : la partie commence avant que la carte soit prête",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "async function travelTo(id,doux){",
+    "nouveau": "let voyage=Promise.resolve();\n/** One journey at a time: whoever clicks while a map is being built waits for the end of it. */\nfunction travelTo(id,doux){const p=voyage.then(()=>travel(id,doux));voyage=p.catch(()=>0);return p}\nasync function travel(id,doux){"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "async vue(id){if(CINE.vol){",
+    "nouveau": "async vue(id){const n=this.n=(this.n??0)+1;if(CINE.vol){"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(started||W.here?.id!==id||!SALON.on)return;",
+    "nouveau": "if(n!==this.n||started||W.here?.id!==id||!SALON.on)return;"
+   }
+  ],
+  "e": "Avec une partie gardée qui a des recrues : ouvrir Zombies, choisir la carte et cliquer « Reprendre » tout de suite, pendant l'image figée. Avant la correction, cz.AI.actors ne contient plus les recrues. Après, elles sont là. Vérifier aussi qu'un départ normal, un retour sur l'île et le survol du salon marchent encore."
+ },
+ {
+  "i": 25,
+  "t": "Ce qu'on pose dans le bus reste en l'air quand il repart : tourelle, mine, arme échangée, cadeau lumineux",
+  "c": [
+   {
+    "fichier": "bus.js",
+    "ancien": "a.sol=undefined;a.path=null}}",
+    "nouveau": "a.sol=undefined;a.path=null}c.bagage?.(p=>aboard(p)?carry(e,p):null,car.yaw-car.was.yaw)}"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "const BU=omnibus({W,AI,G,V:SV.V,$,scene,body,say,log,tone,play,c:{",
+    "nouveau": "const BU=omnibus({W,AI,G,V:SV.V,$,scene,body,say,log,tone,play,c:{\n /** What was put down in the bus goes along with it: weapons, machine guns, mines, presents, charges that hold to nothing. */\n bagage(f,t){for(const i of G.items){const m=f(i);if(m){i.x+=m.x;i.y+=m.y;i.z+=m.z}}for(const q of K.L){const m=!q.e&&f(q.p);if(!m)continue;q.o.position.copy(q.p.add(m));q.o.rotation.y=q.yaw+=t;q.bus=1;if(q.cible){q.look+=t;q.cible.x=q.p.x;q.cible.y=q.p.y;q.cible.z=q.p.z}}for(const q of X.S.C){const m=!q.e&&f(q.p);if(m)q.o.position.copy(q.p.add(m))}for(const q of PZ.L){const m=f(q.o.position);if(m)q.o.position.add(m)}},"
+   },
+   {
+    "fichier": "renforts.js",
+    "ancien": "q.p.z-o.p[1])<.3",
+    "nouveau": "q.p.z-o.p[1])<(q.bus?2:.3)"
+   }
+  ],
+  "e": "Ligne 13 : monter dans le bus à l'arrêt, poser une tourelle (X) et une mine (V), échanger une arme, puis faire partir le bus. Tout doit rester en place dans l'allée pendant le trajet, et la tourelle doit tirer depuis le bus. Refaire sur le toit avec du C4 posé en regardant l'horizon."
+ },
+ {
+  "i": 26,
+  "t": "À plusieurs, les amis ne voient ni le C4 posé, ni les roquettes et grenades de 40 en vol, ni le travail à la forge",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "const PZ=presents(",
+    "nouveau": "c.net.listen?.('explo',o=>{if(G.on&&G.survie){X.net(o);FO.net(o)}});\nconst PZ=presents("
+   },
+   {
+    "fichier": "explosif.js",
+    "ancien": "{id:(c.net?.guest?'g':'h')+ ++S.n}",
+    "nouveau": "{id:'p'+(c.net?.pid??0)+'_'+ ++S.n}"
+   },
+   {
+    "fichier": "explosif.js",
+    "ancien": "p:r2(p),n:r2(n),d:r2(d)});log(own()===1",
+    "nouveau": "p:r2(p),n:r2(n),d:r2(d),b:e?.bus?r2(q.l):0});log(own()===1"
+   },
+   {
+    "fichier": "explosif.js",
+    "ancien": "if(S.C.length<20)brick(v3(...o.p),v3(...o.n),v3(...o.d),{id:o.i,ghost:true});",
+    "nouveau": "if(S.C.length<20){const q=brick(v3(...o.p),v3(...o.n),v3(...o.d),{id:o.i,ghost:true}),e=o.b&&W.movers.find(e=>e.bus);if(e){hold(q,e);q.l.set(...o.b)}}"
+   }
+  ],
+  "e": "Deux pages en salle privée : l'un pose un C4 (B). Chez l'autre, cz.BR.X.S.C doit contenir une charge ghost, visible au sol, qui disparaît à la mise à feu (N). Tirer au RK-1 : roquette et fumée visibles chez l'ami. Forger une arme : étincelles et coups de marteau chez l'ami. Refaire avec un C4 collé dans le bus en marche."
+ },
+ {
+  "i": 27,
+  "t": "Lancer le missile guidé depuis le bus en marche fait perdre le bus",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(mode!=='sol'){stand=null;return}",
+    "nouveau": "if(mode!=='sol'&&mode!=='missile'){stand=null;return}"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "yaw+=q.yaw-q.was.yaw}else stand=null;if(!ground&&(standT",
+    "nouveau": "if(mode==='missile')rocket.yaw+=q.yaw-q.was.yaw;else yaw+=q.yaw-q.was.yaw}else stand=null;if(!ground&&mode==='sol'&&(standT"
+   }
+  ],
+  "e": "Ligne 13, dans le bus qui roule : cz.BR.G.missiles=1, touche 5, laisser voler le missile plusieurs secondes. À l'impact on doit être au même endroit dans le bus, tourné comme lui. Refaire sur un wagon du train de l'île et pendant un saut."
+ },
+ {
+  "i": 28,
+  "t": "Forge : s'éloigner pendant le travail affiche « Trop loin : recommence » alors que l'arme est bien forgée et payée",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "G.busy=null;log('Trop loin : recommence')",
+    "nouveau": "G.busy=null;if(b.k!=='forge')log('Trop loin : recommence')"
+   }
+  ],
+  "e": "Courant allumé, payer une étape à la forge puis reculer de 2 m pendant le travail : seul le message « Acier gravé · dégâts ×1,75 » doit apparaître et l'arme revient en main avec son étoile. Reculer pendant le démarrage du générateur doit toujours afficher « Trop loin : recommence »."
+ },
+ {
+  "i": 29,
+  "t": "Partie reprise : la frappe aérienne (2 000 $) et l'hélico d'attaque (4 000 $) achetés et pas encore utilisés sont perdus",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "SA.add('courant',()=>CO.S.on?1:0,()=>{});",
+    "nouveau": "SA.add('courant',()=>CO.S.on?1:0,()=>{});SA.add('series',()=>SR.S.stock,o=>{for(const k of o??[])SR.give(k)});"
+   }
+  ],
+  "e": "En solo : acheter une frappe aérienne, cz.BR.SA.keep(), quitter puis Reprendre : l'icône de la frappe doit être là et la touche 6 doit la déclencher."
+ },
+ {
+  "i": 14,
+  "t": "Argent du compte sans limite : reprendre une partie gardée puis quitter repaie toute la partie",
+  "c": [
+   {
+    "fichier": "sauve.js",
+    "ancien": "'deaths','cur','t'];",
+    "nouveau": "'deaths','cur','t','deja'];"
+   },
+   {
+    "fichier": "sauve.js",
+    "ancien": "function drop(id){",
+    "nouveau": "/** The match is over and its reward given: the game kept from it must not pay the same rounds again. */\nfunction paye(){const o=all()[c.carte()];if(o&&done&&o.manche===done){o.deja={t:o.t??0,k:o.kills??0,w:o.manche};c.compte.save()}}\nfunction drop(id){"
+   },
+   {
+    "fichier": "sauve.js",
+    "ancien": "return{add,keep,take,list,get,drop,tick,",
+    "nouveau": "return{add,keep,take,list,get,drop,paye,tick,"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "at:{},risen:0,bonus:{},vagueP:0,",
+    "nouveau": "at:{},risen:0,deja:null,bonus:{},vagueP:0,"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "const r={title:t,won,why:won?'':G.why,",
+    "nouveau": "if(G.survie)SA.paye();const r={title:t,won,deja:G.deja,why:won?'':G.why,"
+   }
+  ],
+  "e": "Reach the break of round 5 (V.wave=5, V.wait=30, G.kills=100, wait 3 s for the save), quit: the reward is paid. Then Reprendre, Echap, Retour au menu: the end screen must show XP +0 and Pieces +0, twice in a row. Then resume and reload the page after a new save at round 10: the next end pays rounds 6 to 10 once."
+ },
+ {
+  "i": "r1",
+  "t": "Un invité paie sa deuxième recrue ou l'entraînement et ne reçoit rien (erreur chez l'hôte)",
+  "c": [
+   {
+    "fichier": "survie.js",
+    "ancien": "(!q||a.name.startsWith(TROUPE[q].nom))",
+    "nouveau": "(!q||TROUPE[q]&&a.name.startsWith(TROUPE[q].nom))"
+   },
+   {
+    "fichier": "recrues.js",
+    "ancien": "lv:at?0:S.lv",
+    "nouveau": "lv:at?Math.max(0,...L.filter(o=>o.at===at).map(o=>o.lv)):S.lv"
+   }
+  ],
+  "e": "Two pages. The guest gets G.cash=1e5, then BR.buy('r_fusil'), wait for the landing, BR.buy('r_lourd') and BR.buy('r_niveau'). On the host BR.RC.L must hold two entries with at = the guest, both with lv 1. Before, the page error « reading 'nom' » appears on the host."
+ },
+ {
+  "i": "r7",
+  "t": "Gagner une exfiltration avec des amis efface sa propre partie gardée en solo",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "gagne(){SA.drop(W.here?.id);",
+    "nouveau": "gagne(){c.net?.on||SA.drop(W.here?.id);"
+   }
+  ],
+  "e": "Alone: reach round 5 so that the game is kept (BR.SA.get('valbrune') not null). Then win an exfiltration with two pages on the same map: BR.SA.get('valbrune') must still be there. Win alone: it must be gone."
+ },
+ {
+  "i": "r8",
+  "t": "Un ami encore en chargement attire les morts au milieu de la carte",
+  "c": [
+   {
+    "fichier": "survie.js",
+    "ancien": "if(!o.alive||o.team==='z'||o.state==='saut')continue;",
+    "nouveau": "if(!o.alive||o.team==='z'||o.state==='saut'||o.remote&&!o.up)continue;"
+   }
+  ],
+  "e": "On the host, add cz.AI.add('soldat',{remote:true,ally:true,team:0,x:0,y:-50,z:0,brain(){}}), stand 60 m from the centre and start a round: no zombie may have this body as target."
+ },
+ {
+  "i": "r10",
+  "t": "Les pick-up de l'armée détruits restent neufs chez les invités",
+  "c": [
+   {
+    "fichier": "armee.js",
+    "ancien": "log:c.log,get camera(){return c.camera}})",
+    "nouveau": "log:c.log,perdu:q=>{if(c.net?.on&&!guest())c.net.send({k:'armee',m:q.i})},get camera(){return c.camera}})"
+   },
+   {
+    "fichier": "armee.js",
+    "ancien": "net(o){if(o.k==='armee')start(true)}",
+    "nouveau": "net(o){if(o.m>=0){if(CV.L[o.m])CV.saute(CV.L[o.m],true)}else start(true)}"
+   }
+  ],
+  "e": "Two pages after the army has come. On the host: BR.AR.CV.hurt(BR.AR.CV.L[1],1e6). On the guest BR.AR.CV.L[1].mort must become positive and the vehicle must be black and smoking; the others stay intact."
+ },
+ {
+  "i": "r11",
+  "t": "« Ta tourelle est détruite » ne s'affiche jamais, ni chez l'hôte ni chez l'invité",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "weapon:n=>LOOT",
+    "nouveau": "log,weapon:n=>LOOT"
+   },
+   {
+    "fichier": "renforts.js",
+    "ancien": "if(q)gone(q)},stop()",
+    "nouveau": "if(!q)return;gone(q);if(!o.x)return;c.sound('pompe',q.p,1,.5);for(let i=0;i<9;i++)puff(v3(q.p.x,q.p.y+.7,q.p.z),v3(R(-2.5,2.5),R(1,3),R(-2.5,2.5)),.8,1.1,i%3?0x2c2b29:0xff9a40,i%3?0:1);if(!q.ghost)c.log?.('Ta tourelle est détruite')},stop()"
+   }
+  ],
+  "e": "Alone: G.tourelles=1, BR.power2(), BR.K.hurt(BR.K.L[0],1e6): the text appears in #journal. Two pages: the guest puts a turret down, the host does BR.K.hurt on its ghost: smoke and text on the guest's page, no text on the host's."
+ },
+ {
+  "i": "r12",
+  "t": "Chez un invité, le commandant n'annonce jamais les chiens ni les hélicoptères",
+  "c": [
+   {
+    "fichier": "reseau.js",
+    "ancien": "if(G.arene)o.v=g.BR.AM.state()",
+    "nouveau": "if(G.survie)o.hc=[V.heli,V.dogs0];if(G.arene)o.v=g.BR.AM.state()"
+   },
+   {
+    "fichier": "reseau.js",
+    "ancien": "if(o.v&&G.arene)g.BR.AM.mirror(o.v)",
+    "nouveau": "if(o.hc)[g.BR.SV.V.heli,g.BR.SV.V.dogs0]=o.hc;if(o.v&&G.arene)g.BR.AM.mirror(o.v)"
+   }
+  ],
+  "e": "Two pages with BR.TE.S.faits=[0] on both. On the host V.wave=16, wait=.1 (round 17 has dogs), go(5): on the guest BR.TE.S.dits must contain 'chiens'. Same with V.wave=17 for 'helico' (round 18)."
+ },
+ {
+  "i": "r13",
+  "t": "L'invité garde en mémoire tous les zombies morts et les reparcourt à chaque message",
+  "c": [
+   {
+    "fichier": "reseau.js",
+    "ancien": "if(a.alive&&(a.miss=(a.miss??0)+1)>6){a.alive=false;a.hidden=true;a.dead=30}",
+    "nouveau": "if((a.miss=(a.miss??0)+1)>6&&a.alive){a.alive=false;a.hidden=true;a.dead=30}else if(a.miss>900)ids.delete(id)"
+   }
+  ],
+  "e": "Two pages, kill a whole round on the host, go(70) on both. ids is not reachable from the page: add a temporary console.log(ids.size) in apply() and check that it falls back to the number of the living."
+ }
+]

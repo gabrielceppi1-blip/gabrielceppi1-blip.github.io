@@ -24,7 +24,7 @@ $('series').addEventListener(phone?'touchstart':'click',e=>{const b=e.target.clo
 const foes=()=>AI.actors.filter(a=>a.alive&&!a.hidden&&!a.ally&&a.team!==0&&!a.duel),def=k=>STREAKS.find(s=>s.id===k),goal=s=>Math.max(2,s.n-S.less);
 // ---------- Screen ----------
 let shown='';
-function draw(){const e=$('series'),L=S.arena?STREAKS:STREAKS.filter(s=>S.stock.includes(s.id)),h=S.on&&!G.dead?L.map(s=>{const r=S.stock.includes(s.id);return`<div class="${s.id} ${r?'pret':S.n>=goal(s)?'fait':''}" data-s="${s.id}" ${r?`data-k="${best()===s.id?'6':''}"`:''}>${icon(s.id)}${S.arena&&!r?`<i>${goal(s)}</i>`:''}</div>`}).reverse().join(''):'';e.className=h?'on':'';if(h!==shown){shown=h;e.innerHTML=h}}
+function draw(){const e=$('series'),L=S.arena?STREAKS:STREAKS.filter(s=>S.stock.includes(s.id)||s.id==='nuke'&&!G.survie&&S.n>9),h=S.on&&!G.dead?L.map(s=>{const r=S.stock.includes(s.id);return`<div class="${s.id} ${r?'pret':S.n>=goal(s)?'fait':''}" data-s="${s.id}" ${r?`data-k="${best()===s.id?'6':''}"`:''}>${icon(s.id)}${!r&&(S.arena||s.id==='nuke')?`<i>${S.arena?goal(s):S.n+'/25'}</i>`:''}</div>`}).reverse().join(''):'';e.className=h?'on':'';if(h!==shown){shown=h;e.innerHTML=h}}
 function prize(k,b,t,d){const e=$('prix');e.className='';e.innerHTML=`<div class="i">${icon(k)}</div><b>${b}</b><strong>${t}</strong><small>${d}</small>`;void e.offsetWidth;e.className='v'}
 function medal(t,big){const e=document.createElement('div');e.textContent=t;if(big)e.className='p';$('medailles').append(e);while($('medailles').children.length>4)$('medailles').firstChild.remove();setTimeout(()=>e.remove(),1700)}
 const best=()=>{const L=STREAKS.filter(s=>S.stock.includes(s.id));return(L.filter(s=>s.id!=='helico'||!gun.on).at(-1)??L.at(-1))?.id};
@@ -32,7 +32,7 @@ const best=()=>{const L=STREAKS.filter(s=>S.stock.includes(s.id));return(L.filte
 const MULTI={2:'DOUBLÉ',3:'TRIPLÉ',4:'QUADRUPLÉ',5:'CARNAGE'};
 function kill(a,head){const now=G.t,far=Math.hypot(a.x-body.start.x,a.z-body.start.z);S.kills=S.kills.filter(t=>now-t<4);S.kills.push(now);const m=S.kills.length;S.n++;S.best=Math.max(S.best,S.n);let pts=100;const L=[];
   if(head){pts+=50;L.push('EN PLEINE TÊTE')}if(m>1){pts+=50*(m-1);L.push(MULTI[Math.min(5,m)])}if(far>45){pts+=50;L.push('TIR LOINTAIN · '+Math.round(far)+' m')}if(S.killer===a.name){pts+=50;L.push('VENGEANCE');S.killer=null}if(G.hp<25&&!G.dead)L.push('SURVIVANT');medal('+'+pts,true);for(const t of L)medal(t);
-  if(!S.arena)return;const s=STREAKS.find(s=>goal(s)===S.n);if(s){if(!S.stock.includes(s.id))S.stock.push(s.id);prize(s.id,`${S.n} D’AFFILÉE`,s.t,phone?'Touche l’icône pour l’utiliser':'Touche 6 pour l’utiliser');[523,659,784,1046].forEach((f,i)=>setTimeout(()=>c.tone(f,.13,.35),i*75));if(s.id==='nuke')c.drum()}}
+  const s=S.arena?STREAKS.find(s=>goal(s)===S.n):!G.survie&&S.n===25?def('nuke'):null;if(s){if(!S.stock.includes(s.id))S.stock.push(s.id);prize(s.id,`${S.n} D’AFFILÉE`,s.t,phone?'Touche l’icône pour l’utiliser':'Touche 6 pour l’utiliser');[523,659,784,1046].forEach((f,i)=>setTimeout(()=>c.tone(f,.13,.35),i*75));if(s.id==='nuke')c.drum()}}
 function lost(by){S.n=0;S.kills=[];S.killer=by?.name}
 function give(k){if(!S.stock.includes(k))S.stock.push(k)}
 /** On the tiny maps the box needs less room. */
@@ -67,12 +67,12 @@ function mushroom(dt){if(!cloud.g.visible)return;const t=cloud.t+=dt,up=1-Math.e
   q.o.position.set(x,y,q.cap?q.z:x*Math.tan(q.a)*.6);if(!q.cap)q.o.position.z=Math.sin(q.a)*Math.hypot(x,1);q.o.scale.setScalar(s);q.m.rotation+=q.w*dt;const k=clamp(heat*(q.cap?1.15:.9)-(q.skirt?.5:0)*(1-heat)-q.r*.25,0,1);col.copy(grey).multiplyScalar(.7+.5*q.s).lerp(hot,k*k);q.m.color.copy(col);q.m.opacity=clamp(t*2,0,1)*(q.skirt?.6:.92)}}
 const siren=t=>{for(let i=0;i<8;i++)setTimeout(()=>S.nuke>0&&c.tone(t+i*34,.16,.2),i*60)};
 /** t: it was called by the friend, on the other computer. */
-function atom(t){S.echo=!!t;if(!t)c.net?.on&&c.net.send({k:'atome'});S.nuke=8.99;S.last=9;c.drum();$('atome').style.display='block';$('atome').className='f';$('atome').querySelector('p').textContent='FRAPPE NUCLÉAIRE';c.feed?.(t||'Toi','BOMBE NUCLÉAIRE',0,true,false)}
+function atom(t){S.echo=!!t;if(!t&&!S.arena)G.safe=Math.max(G.safe??0,10);if(!t)c.net?.on&&c.net.send({k:'atome'});S.nuke=8.99;S.last=9;c.drum();$('atome').style.display='block';$('atome').className='f';$('atome').querySelector('p').textContent='FRAPPE NUCLÉAIRE';c.feed?.(t||'Toi','BOMBE NUCLÉAIRE',0,true,false)}
 function count(dt){if(S.nuke>0){S.nuke-=dt;const n=Math.ceil(S.nuke);if(n!==S.last&&n>0){S.last=n;$('atome').querySelector('strong').textContent=n;siren(n%2?300:420)}if(S.nuke<=0)burst()}
   if(S.glare>0){S.glare-=dt;$('blanc').style.opacity=clamp(S.glare/1.6,0,1);if(S.glare<=0)$('blanc').style.opacity=0}
   if(S.after>0){S.after-=dt;c.shake(.02+.05*clamp(S.after/6,0,1));if(S.after<=0&&S.arena&&!S.echo)c.win('BOMBE NUCLÉAIRE')}mushroom(dt)}
 function burst(){S.nuke=0;S.glare=3.1;S.after=6.4;$('atome').style.display='none';const e=c.camera,d=v3(0,0,-1).applyQuaternion(e.quaternion);d.y=0;d.normalize();cloud.g.position.set(e.position.x+d.x*330,0,e.position.z+d.z*330);cloud.g.visible=true;cloud.t=0;c.drum();for(const[f,v,t]of[[34,.9,5],[48,.7,4],[27,.9,6],[70,.4,2.5]])c.tone(f,v,t);for(const q of[0,350,900])setTimeout(()=>c.bang(e.position),q);
-  if(!S.echo)for(const a of foes())AI.damage(a,1e5,AI.player);c.say('',0)}
+  if(!S.echo){const by=S.arena?AI.player:{name:'Bombe nucléaire'};for(const a of foes())AI.damage(a,1e5,by)}c.say('',0)}
 function begin(arena){stop();Object.assign(S,{n:0,best:0,stock:[],kills:[],on:true,arena,nuke:0,after:0,glare:0,killer:null,less:EN.presse?1:0})}
 function stop(){S.on=false;S.stock=[];S.nuke=S.after=S.glare=0;gun.on=false;if(gun.o)gun.o.visible=false;for(const j of jets){j.on=j.roar=false;j.b.length=0;j.o.visible=false}cloud.g.visible=false;$('atome').style.display='none';$('blanc').style.opacity=0;$('medailles').textContent='';$('prix').className='';draw()}
 function tick(dt){if(!S.on)return;runs(dt);fly(dt);count(dt);draw()}

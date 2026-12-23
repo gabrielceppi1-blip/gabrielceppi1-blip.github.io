@@ -266,3 +266,5 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - **(23/12, 06:22 UTC) MODE TEST, touche O** : « un petit mode menu » pour tout essayer : choisir la manche, voir et changer le nombre de zombies restants, l'argent, geler les zombies, etc. Fait dans la V1.4.9 (`triche.js`), seulement quand on joue seul. À GARDER dans les versions suivantes tant qu'il teste.
 - **(23/12, 06:30 UTC)** Question : combien de crédits ElevenLabs pour tout refaire (zombies, Battle Royale, cartes) avec de belles images et de beaux personnages ? Estimation seulement, RIEN à dépenser sans son accord.
 - **(23/12, 06:35 UTC) « Reprends la V1.5 sans ElevenLabs »** : aucun appel à ElevenLabs, même pour un prix.
+- **(23/12, 06:43 UTC) VALIDÉ : la manche 21 avec l'armée alliée est réussie.** Ne plus changer son déroulement (seulement des bugs, s'il y en a).
+- **(23/12, 06:50 UTC)** Il n'a plus envie de tester lui-même : il veut **voir les images et le petit film (départ en hélico) en MP4**, envoyés dans la conversation. Le suivi ne montre que ce qui RESTE à faire ; le patch note ne garde que V1.5, V1.6, V1.7.

@@ -19,12 +19,12 @@ function dome(){const o=new T.Mesh(new T.SphereGeometry(1150,48,32),new T.Shader
  }`}));o.frustumCulled=false;o.renderOrder=-1;return o}
 // ---------- Smoke, ash, sparks: everything moves in the graphics card ----------
 const ADD=o=>{o.frustumCulled=false;g.add(o);own.push(o);return o};
-function smoke(S){puffs??=[1,3].map(s=>{const t=cloud(s,false);t.colorSpace=T.NoColorSpace;return t});const n=phone?12:22,N=S.length*n,P=new Float32Array(N*4),Q=new Float32Array(N*3);S.forEach((s,i)=>{for(let j=0;j<n;j++){const k=i*n+j;P.set([s.x,s.y,s.z,s.s],k*4);Q.set([(j+R(0,.6))/n,Math.random(),s.k??1],k*3)}});
+function smoke(S){puffs??=[1,3].map(s=>{const t=cloud(s,false);t.colorSpace=T.NoColorSpace;return t});const n=phone?12:30,N=S.length*n,P=new Float32Array(N*4),Q=new Float32Array(N*3);S.forEach((s,i)=>{for(let j=0;j<n;j++){const k=i*n+j;P.set([s.x,s.y,s.z,s.s],k*4);Q.set([(j+R(0,.6))/n,Math.random(),s.k??1],k*3)}});
  const q=new T.InstancedBufferGeometry;q.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));q.setIndex([0,1,2,0,2,3]);q.setAttribute('src',new T.InstancedBufferAttribute(P,4));q.setAttribute('age',new T.InstancedBufferAttribute(Q,3));q.instanceCount=N;
  const m=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:U.t,f:U.f,a:{value:puffs[0]},b:{value:puffs[1]}},vertexShader:`uniform float t;attribute vec4 src;attribute vec3 age;varying vec2 u;varying float l,o,s,z,k;void main(){float T=mix(9.,17.,min(1.,src.w*.45));l=fract(t/T+age.x);s=age.y;k=age.z;float w=src.w;
    vec3 p=src.xyz+vec3(l*l*7.+(s-.5)*w*.6,(1.-pow(1.-l,1.5))*(6.+7.*w),l*l*3.2+(fract(s*7.)-.5)*w*.6);p.x+=sin(t*.5+s*40.+l*5.)*.5*l;float r=w*(.38+l*2.5)*(.8+.4*fract(s*13.)),q=(s-.5)*2.4*l+s*6.28;vec2 c=vec2(cos(q),sin(q)),e=vec2(position.x*c.x-position.y*c.y,position.x*c.y+position.y*c.x);
    vec4 v=viewMatrix*vec4(p,1.);v.xy+=e*r;z=-v.z;u=position.xy*.5+.5;o=smoothstep(0.,.10,l)*pow(1.-l,1.3)*smoothstep(1.5,6.,z);gl_Position=projectionMatrix*v;}`,
-  fragmentShader:`uniform sampler2D a,b;uniform vec3 f;varying vec2 u;varying float l,o,s,z,k;void main(){vec4 q=s<.5?texture2D(a,u):texture2D(b,u);vec3 c=mix(vec3(.030,.029,.031),vec3(.17,.175,.19),l*.55)*(q.r*1.3+.25)*(.45+k*.45);c+=vec3(1.05,.33,.06)*exp(-l*17.)*q.r*k;c=mix(c,f,1.-exp(-pow(z*.0105,2.)));float A=q.a*o*.95*k;if(A<.004)discard;gl_FragColor=vec4(c,A);
+  fragmentShader:`uniform sampler2D a,b;uniform vec3 f;varying vec2 u;varying float l,o,s,z,k;void main(){vec4 q=s<.5?texture2D(a,u):texture2D(b,u);vec3 c=mix(vec3(.030,.029,.031),vec3(.17,.175,.19),l*.55)*(q.r*1.3+.25)*(.45+k*.45);c+=vec3(1.05,.33,.06)*exp(-l*17.)*q.r*k;c=mix(c,f,1.-exp(-pow(z*.0105,2.)));float A=q.a*o*.80*k;if(A<.004)discard;gl_FragColor=vec4(c,A);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`});const o=ADD(new T.Mesh(q,m));o.renderOrder=3}
