@@ -1,0 +1,162 @@
+[
+[
+"coffres.js",
+"return{all,drops,tick,",
+"return{cloth,lineM,all,drops,tick,"
+],
+[
+"ia.js",
+"if(S.arene){S.arene(a,dt);return}",
+"if(S.arene){S.arene(a,dt);return}if(S.colis?.(a,dt))return;"
+],
+[
+"jeu.js",
+"classe:()=>MENU.classe,",
+"classe:()=>MENU.classe,change:()=>MENU.change(),avion:plane,"
+],
+[
+"modes.js",
+"function me(first){",
+"function me(first){c.change?.();"
+],
+[
+"style.js",
+"export const CSS=(RAW+STYLE)",
+"import {STYLE_CL} from './classes.js';\nexport const CSS=(RAW+STYLE+STYLE_CL)"
+],
+[
+"compte.js",
+"const K='cz_compte',",
+"import {complete,range} from './classes.js';\nconst K='cz_compte',"
+],
+[
+"compte.js",
+"...(a[k]??[])])];return o}",
+"...(a[k]??[])])];return complete(o)}"
+],
+[
+"compte.js",
+"a.rev=Math.max(a.rev",
+"range(a);a.rev=Math.max(a.rev"
+],
+[
+"compte.js",
+"const code=()=>{",
+"const code=()=>{range(a);"
+],
+[
+"compte.js",
+"function replace(b){",
+"function replace(b){/* saved by an older version, which knows nothing of the classes: they are kept */if(!b.classes&&a.classes&&b.id===a.id)b={...b,classes:a.classes,choix:a.choix};"
+],
+[
+"regles.js",
+"import {market} from './magasin.js';",
+"import {comptoir,largages} from './largages.js';"
+],
+[
+"regles.js",
+"MK=market({",
+"MK=comptoir({"
+],
+[
+"regles.js",
+"// ---------- Shop ----------",
+"const LA=largages(c,{G,CH,say,log,capA,capB,capP,capK,feet,tenue:dressed,shop:s=>shop(s),put:(k,q)=>put(k,q),jette:(...a)=>throwAway(...a),pose:(...a)=>drop(...a)});\n// ---------- Shop ----------"
+],
+[
+"regles.js",
+"CH.tick(dt);K.tick(dt)",
+"CH.tick(dt);LA.tick(dt);K.tick(dt)"
+],
+[
+"regles.js",
+"CH.draw(dt,gilt);",
+"CH.draw(dt,gilt);LA.draw(dt,FV.S.on);"
+],
+[
+"regles.js",
+"{t:'Fermer le shop',f:()=>shop(null)}",
+"{t:'Fermer le shop',f:()=>shop(null)};{const o=LA.offer();if(o)return o}"
+],
+[
+"regles.js",
+"fo:o.fo}",
+"fo:o.fo,ca:o.ca}"
+],
+[
+"regles.js",
+"fo:s.fo,",
+"fo:s.fo,ca:s.ca,"
+],
+[
+"regles.js",
+"FO.dress(a);",
+"FO.dress(a);LA.teinte(a,s);"
+],
+[
+"regles.js",
+"CH.stop();K.stop()",
+"CH.stop();LA.debut();K.stop()"
+],
+[
+"regles.js",
+"CH.stop();CT.stop()",
+"CH.stop();LA.stop();CT.stop()"
+],
+[
+"regles.js",
+"for(const d of CH.drops){",
+"LA.chart(mp,u,big,c.yaw);for(const d of CH.drops){"
+],
+[
+"regles.js",
+"return{GF,FV,",
+"return{LA,GF,FV,"
+],
+[
+"menu.js",
+"import {etal,FONDS} from './boutique.js';",
+"import {etal,FONDS} from './boutique.js';\nimport {prend,propre,rangee} from './classes.js';"
+],
+[
+"menu.js",
+"<aside class=\"fiche\">${h}</aside>",
+"<aside class=\"fiche\">${h}</aside>${classes('rg1')}"
+],
+[
+"menu.js",
+"tab==='arsenal'?arsenal():",
+"tab==='arsenal'?arsenal()+(place||sous==='atouts'||sous==='spe'?'':classes('rg2')):"
+],
+[
+"menu.js",
+"Quitter le jeu'}</button></div></section>`",
+"Quitter le jeu'}</button></div>${s.arene?`<div class=\"chx\"><h4>Tes classes</h4><p>${neuve?`<b>${esc(me.classes[me.choix].nom)}</b> : tu la prends à ${s.arene==='rd'?'la prochaine manche':'ton prochain retour au combat'}.`:`Choisis-en une : tu la prends à ${s.arene==='rd'?'la prochaine manche':'ton prochain retour au combat'}.`}</p>${classes('rgp')}</div>`:''}</section>`"
+],
+[
+"menu.js",
+"let de='';",
+"let de='';\n/** The five classes; another one chosen during a match is taken at the next return to it. */\nlet neuve=false;const classes=cl=>rangee(me,o=>V.pic(o,420,170),cl);function change(){if(neuve){neuve=false;mine()}}"
+],
+[
+"menu.js",
+"if(d.spe){me.spe=d.spe;",
+"if(d.classe&&+d.classe!==me.choix&&prend(me,+d.classe)){C.save();if(c.started())neuve=true;else mine();if(!sous&&tab==='arsenal'){gun=me.classe[0];sort='toutes'}}if(d.spe){me.spe=d.spe;"
+],
+[
+"menu.js",
+"root.addEventListener('input',e=>{const k=e.target.dataset.set;",
+"root.addEventListener('change',e=>{const n=e.target.dataset.nomcl;if(n)e.target.value=me.classes[+n].nom});\nroot.addEventListener('input',e=>{{const n=e.target.dataset.nomcl;if(n){me.classes[+n].nom=propre(e.target.value,+n);C.save();return}}const k=e.target.dataset.set;"
+],
+[
+"menu.js",
+"if(ecrit&&e.code!=='Escape')",
+"if(ecrit&&f.dataset.nomcl&&/^(Escape|Enter|NumpadEnter)$/.test(e.code)){f.blur();e.preventDefault();e.stopImmediatePropagation();return}\n if(ecrit&&e.code!=='Escape')"
+],
+[
+"menu.js",
+"return{BQ,back,manette,",
+"return{change,BQ,back,manette,"
+]
+]
