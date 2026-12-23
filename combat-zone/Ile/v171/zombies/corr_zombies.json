@@ -26,13 +26,8 @@
 ],
 [
 "jeu.js",
-"calme();if(NET.on)tick(real);return",
-"calme();/* the last friend has left: the match waits again */if(NET.on&&(NET.guest||NET.others.length))tick(real);return"
-],
-[
-"menu.js",
-"c.net?.on?'Tes amis continuent de jouer.'",
-"c.net?.on&&(c.net.guest||c.net.others.length)?'Tes amis continuent de jouer.'"
+"TEST.tick(dt);if(CINE.on)",
+"/* the last friend has left: the pause holds the match again */if(!on()&&NET.host&&!NET.others.length&&(BR.G.survie||BR.G.arene))return;TEST.tick(dt);if(CINE.on)"
 ],
 [
 "regles.js",

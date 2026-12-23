@@ -82,6 +82,6 @@
  [
   "menu.js",
   "</small><h1>PAUSE</h1><p>Ta partie est gardée. ${c.net?.on?'Tes amis continuent de jouer.':'Rien ne bouge tant que tu es ici.'}</p>",
-  "</small><h1>${s.br&&!s.survie&&!s.arene?'MENU':'PAUSE'}</h1><p>${s.br&&!s.survie&&!s.arene?'La partie continue sans toi : reviens vite, on peut te tuer pendant ce temps.':'Ta partie est gardée. '+(c.net?.on?'Tes amis continuent de jouer.':'Rien ne bouge tant que tu es ici.')}</p>"
+  "</small><h1>${s.br&&!s.survie&&!s.arene?'MENU':'PAUSE'}</h1><p>${s.br&&!s.survie&&!s.arene?'La partie continue sans toi : reviens vite, on peut te tuer pendant ce temps.':'Ta partie est gardée. '+(c.net?.on&&c.net.others.length?'Tes amis continuent de jouer.':'Rien ne bouge tant que tu es ici.')}</p>"
  ]
 ]

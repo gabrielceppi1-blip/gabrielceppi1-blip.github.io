@@ -9,6 +9,8 @@ ed('air.js',"depot9:['gris',{cap:[.55,.55,.62],force:3.6,soleil:[1,.93,.84],lum:
 ed('air.js',"usine:['gris',{cap:[-.60,.48,.60],force:3.8,soleil:[1,.88,.72],lum:1.85,brume:[.37,.39,.40],chaud:[.30,.24,.16],film:{bal:[1.02,1,.96],sat:.98}}]","usine:['jour',{cap:[-.66,.44,.52],soleil:[1,.82,.59],force:6.8,mouille:.6,flaques:-.3,brume:[.40,.47,.58]}]")
 ed('air.js',"base:['gris',{cap:[.50,.42,.70],force:3.6,soleil:[1,.90,.78],lum:1.9,brume:[.40,.45,.50],film:{bal:[.97,1,1.04]}}]","base:['jour',{cap:[.58,.46,.60],soleil:[1,.87,.69],force:6.7,brume:[.40,.51,.68],film:{bal:[.985,1,1.02]}}]")
 ed('air.js',"ruines:['gris',{cap:[.62,.36,.66],force:4.2,soleil:[1,.82,.62],lum:1.8,brume:[.38,.38,.38],chaud:[.38,.28,.18],dens:.006,film:{sat:.92}}]","ruines:['feu',{cap:[.72,.27,.50],soleil:[1,.66,.39],force:7,lum:2.6,teinte:[1.05,.88,.80],brume:[.46,.36,.36],chaud:[.80,.42,.17],dens:.0052,haut:[-.02,.17,.93],sous:[.20,.16,.13],rais:.7,plancher:[.115,.105,.115],film:{expo:1.26,ct:.20,sat:1.10,froid:[-.005,.000,.014],chaud:[1.06,1,.91]}}]")
+ed('air.js',"chantier:['doux',{cap:[-.80,.42,.30],soleil:[1,.78,.50],force:5.4}]","chantier:['jour',{cap:[-.80,.40,.36],soleil:[1,.78,.52],force:7,brume:[.42,.48,.57]}]")
+ed('air.js',"casse:['doux',{cap:[.75,.44,.40],soleil:[1,.80,.54],force:5}]","casse:['jour',{cap:[.76,.40,.42],soleil:[1,.78,.53],force:7,mouille:.5,flaques:-.3,brume:[.42,.48,.56]}]")
 # ---- the maps read what is added to them
 ed('cartes.js',"import {PLUS,PEU} from './decor_liste.js';","import {PLUS,PEU,MULTI} from './decor_liste.js';")
 ed('cartes.js',"if(A.valise&&PLUS[id])read(PLUS[id].o.replace(/\\n/g,''));","if(A.valise&&PLUS[id])read(PLUS[id].o.replace(/\\n/g,''));const MU=A.valise&&A.grue_quai&&A.helico_geant?MULTI[id]:null;if(MU?.o)read(MU.o);")

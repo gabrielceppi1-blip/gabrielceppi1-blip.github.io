@@ -2,7 +2,7 @@
  [
   "jeu.js",
   "else if(m){BR.stop();board();BR.begin(m==='duo');opening(m)}}",
-  "else if(m){joue=m;document.body.classList.remove('fini');BR.stop();board();BR.begin(m==='duo');opening(m)}}\n/** One more match at once, the same: alone, with the bot, or with the friend as soon as he is through. */\nlet joue='solo',bilanBR=false;function encore(){const r=NET.room,m=joue;if(r&&r.etat!=='rien'&&r.joueurs?.length>1){NET.encore();if(BR.G.on)MENU.dit?.('Ça relance dès que ton pote a fini.');return}bilanBR=false;if(BR.G.on)BR.quit();SC.clear();const i=autre();if(i)va(i,{lance:m});else begin(m)}\naddEventListener('keydown',e=>{if(e.code!=='KeyN'||e.repeat||$('menu').style.display!=='none'&&!bilanBR||!bilanBR&&!(mode==='spec'&&BR.G.on&&!BR.G.survie&&!BR.G.arene))return;e.stopImmediatePropagation();encore()},true);\n{const e=document.createElement('button');e.id='relance';e.innerHTML='RELANCER<b>N</b>';e.onclick=()=>encore();$('ath').append(e)}"
+  "else if(m){joue=m;document.body.classList.remove('fini');BR.stop();board();BR.begin(m==='duo');opening(m)}}\n/** One more match at once, the same: alone, with the bot, or with the friend as soon as he is through. */\nlet joue='solo',bilanBR=false;function encore(){const r=NET.room,m=joue;if(r&&r.etat!=='rien'&&r.joueurs?.length>1){NET.encore();if(BR.G.on){MENU.dit?.('Ça relance dès que ton pote a fini.');BR.log('Ça relance dès que ton pote a fini')}return}bilanBR=false;if(BR.G.on)BR.quit();SC.clear();const i=autre();if(i)va(i,{lance:m});else begin(m)}\naddEventListener('keydown',e=>{if(e.code!=='KeyN'||e.repeat||$('menu').style.display!=='none'&&!bilanBR||!bilanBR&&!(mode==='spec'&&BR.G.on&&!BR.G.survie&&!BR.G.arene))return;e.stopImmediatePropagation();encore()},true);\n{const e=document.createElement('button');e.id='relance';e.innerHTML='RELANCER<b>N</b>';e.onclick=()=>encore();$('ath').append(e)}"
  ],
  [
   "jeu.js",
@@ -23,6 +23,11 @@
   "jeu.js",
   "SC.final({im:t.mode?still():still(z?'survie':'solo'),won:t.won,",
   "SC.final({encore:bilanBR,im:t.mode?still():still(z?'survie':'solo'),won:t.won,"
+ ],
+ [
+  "jeu.js",
+  "if(watched){yaw=watched.yaw;pitch=-.12}document.body.classList.add('spec')},wake:()=>{document.body.classList.remove('spec');",
+  "if(watched){yaw=watched.yaw;pitch=-.12}document.body.classList.add('spec');document.body.classList.toggle('fini',BR.G.on&&!BR.G.survie&&!BR.G.arene)},wake:()=>{document.body.classList.remove('spec','fini');"
  ],
  [
   "jeu.js",

@@ -2,7 +2,7 @@
 // node pat.cjs <page.html> <1|2|ligne|valbrune> <how many> <folder>   GRAINE=n Q=1 W=960 H=540
 const {chromium}=require('playwright');(async()=>{const F=process.argv[2],M=process.argv[3],N=+process.argv[4],O=__dirname+'/'+process.argv[5]+'/',T0=Date.now(),say=(...a)=>console.log(((Date.now()-T0)/1000).toFixed(0)+' s',...a);require('fs').mkdirSync(O,{recursive:true});
 const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--mute-audio','--autoplay-policy=no-user-gesture-required']}),p=await b.newPage({viewport:{width:+(process.env.W??960),height:+(process.env.H??540)}});p.on('pageerror',e=>say('ERREUR',e.message.slice(0,200)));p.on('crash',()=>{say('PAGE MORTE');process.exit(2)});
-const zom=!/^[12]$/.test(M);await p.addInitScript(i=>{try{localStorage.cz_ile=i}catch{}},zom?'1':M);await p.goto('file://'+F);await p.waitForFunction(()=>window.cz?.ready,null,{timeout:400000});say('prête');
+const zom=!/^[12]$/.test(M);await p.addInitScript(i=>{try{localStorage.cz_ile=i}catch{}},zom?'1':M);await p.goto(F.startsWith('http')?F:'file://'+F);await p.waitForFunction(()=>window.cz?.ready,null,{timeout:400000});say('prête');
 await p.evaluate(()=>{cz.manual=true;if(cz.C.a&&!cz.C.a.nom)cz.C.a.nom='Renard';window.D=(n=2)=>{for(let i=0;i<n;i++)cz.mode==='menu'?cz.V.draw(1/30,performance.now()+i*33):cz.draw(1/60,performance.now()+i*17)}});
 if(await p.$('#c_nom')){await p.click('#c_nom');await p.keyboard.type('Renard');await p.keyboard.press('Enter');await p.waitForTimeout(1200)}
 await p.addStyleTag({content:'body.photo #ath,body.photo #radio,body.photo #hud{visibility:hidden!important}'});

@@ -1,0 +1,37 @@
+[
+[
+"compte.js",
+"if(first){const t=await store('readonly',s=>s.get('compte'));if(t){try{replace(JSON.parse(t));first=false}catch{}}}ok()",
+"{/* browser storage full: the third copy may be the newest */const t=await store('readonly',s=>s.get('compte'));try{const b=t&&JSON.parse(t);if(b&&(first||b.id===a.id&&(b.rev??0)>(a.rev??0))){replace(b);first=false}}catch{}}ok()"
+],
+[
+"compte.js",
+"if(old&&read(K))localStorage.setItem(K2,old);",
+"if(old&&read(K))try{localStorage.setItem(K2,old)}catch{localStorage.removeItem(K2)}"
+],
+[
+"regles.js",
+"SA.add('courant',()=>CO.S.on?1:0,()=>{})",
+"SA.add('courant',()=>CO.S.on?{t:CO.S.tomb?.L}:0,o=>{/* the perks that waited at the tombstone */for(const k of o?.t??[])(G.jus??={})[k]=1})"
+],
+[
+"jeu.js",
+"p:[z?t.title:t.why].filter(Boolean)",
+"p:[z?t.title:t.why,z&&/est parti/.test(t.why)&&t.why].filter(Boolean)"
+],
+[
+"salon.js",
+"'Jouer seul','Ta partie se garde toute seule, toutes les 5 manches.'",
+"'Jouer seul',s?'Une nouvelle partie. À la manche 5, elle remplace celle qui est gardée.':'Ta partie se garde toute seule, toutes les 5 manches.'"
+],
+[
+"jeu.js",
+"TEST.tick(dt);if(CINE.on)",
+"/* the last friend has left: the pause holds the match again */if(!on()&&NET.host&&!NET.others.length&&(BR.G.survie||BR.G.arene))return;TEST.tick(dt);if(CINE.on)"
+],
+[
+"regles.js",
+"tourelle:G.tourelles+'/2'",
+"tourelle:G.tourelles+'/'+Math.max(2,G.tourelles)"
+]
+]

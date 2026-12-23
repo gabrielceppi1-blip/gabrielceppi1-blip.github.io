@@ -25,6 +25,16 @@
   "ruines:['feu',{cap:[.72,.27,.50],soleil:[1,.66,.39],force:7,lum:2.6,teinte:[1.05,.88,.80],brume:[.46,.36,.36],chaud:[.80,.42,.17],dens:.0052,haut:[-.02,.17,.93],sous:[.20,.16,.13],rais:.7,plancher:[.115,.105,.115],film:{expo:1.26,ct:.20,sat:1.10,froid:[-.005,.000,.014],chaud:[1.06,1,.91]}}]"
  ],
  [
+  "air.js",
+  "chantier:['doux',{cap:[-.80,.42,.30],soleil:[1,.78,.50],force:5.4}]",
+  "chantier:['jour',{cap:[-.80,.40,.36],soleil:[1,.78,.52],force:7,brume:[.42,.48,.57]}]"
+ ],
+ [
+  "air.js",
+  "casse:['doux',{cap:[.75,.44,.40],soleil:[1,.80,.54],force:5}]",
+  "casse:['jour',{cap:[.76,.40,.42],soleil:[1,.78,.53],force:7,mouille:.5,flaques:-.3,brume:[.42,.48,.56]}]"
+ ],
+ [
   "cartes.js",
   "import {PLUS,PEU} from './decor_liste.js';",
   "import {PLUS,PEU,MULTI} from './decor_liste.js';"
