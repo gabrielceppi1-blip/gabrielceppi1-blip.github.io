@@ -433,7 +433,7 @@ function chart(){const S=mc.width=mc.height=big?760:220,x=ride?ride.p.x:mode==='
   mp.translate(u(x),u(z));mp.rotate(-yaw);const a=small?W.here?.K.zom?(big?2:1.1)*W.ic:big?.24:.28:big?2:1.1;mp.scale(a,a);mp.fillStyle='#fff';mp.strokeStyle='#000';mp.beginPath();mp.moveTo(0,-9);mp.lineTo(6,7);mp.lineTo(0,3);mp.lineTo(-6,7);mp.closePath();mp.fill();mp.stroke();mp.restore()}
 let offered=null,hud=0;
 /** The player has a shadow like everybody. */
-const SELF=PP.make('soldat',{clip:'repos',sol:0});function shadowOf(dt){const yes=(mode==='sol'||mode==='spec'&&false)&&!ride&&!climb;if(!yes)return PP.shade(null);const p=body.start,S=SELF;S.x=p.x;S.y=p.y-R;S.z=p.z;S.yaw=yaw;S.pitch=pitch*.7;S.vx=speed.x;S.vz=speed.z;S.v=Math.hypot(speed.x,speed.z);S.low=!!(keys.KeyC||pad.low);S.reload=reload;S.target=1;S.gun=arm.none?null:arm.n;AI.legs(S);PP.step(S,dt);PP.shade(S)}
+const SELF=PP.make('soldat',{clip:'repos',sol:0});function shadowOf(dt){const yes=(mode==='sol'||mode==='spec'&&false)&&!ride&&!climb;if(!yes)return PP.shade(null);const p=body.start,S=SELF;S.x=p.x;S.y=p.y-R;S.z=p.z;S.yaw=yaw;S.pitch=pitch*.7;S.vx=speed.x;S.vz=speed.z;S.v=Math.hypot(speed.x,speed.z);S.low=!!(keys.KeyC||pad.low);S.reload=CINE.on?0:reload;S.target=CINE.on?null:1;S.gun=CINE.on?arm.none||arm.small||arm.scope?'CR-4':arm.n:arm.none?null:arm.n;if(CINE.on){S.low=false;S.pitch=0}AI.legs(S);PP.step(S,dt);PP.shade(S)}
 const UPV=v3(0,1,0),smooth=k=>{k=clamp(k,0,1);return k*k*(3-2*k)};
 /** When the canopy opens one sees oneself from outside for a moment: 1 far behind, 0 in the head. */
 const outside=()=>mode!=='voile'?0:Math.min(smooth(veilT/.2),1-smooth((veilT-OUT)/.42));
