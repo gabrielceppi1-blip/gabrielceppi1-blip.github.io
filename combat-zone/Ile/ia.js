@@ -176,7 +176,7 @@ let turn=0;const alive=()=>actors.reduce((n,a)=>n+(a.alive&&!a.ally?1:0),0);
 function tick(dt){turn++;if(turn%1800===0)for(let i=0;i<pain.length;i++)pain[i]>>=1;Object.assign(player,c.me());S.list=player.alive?[player,...actors]:actors;player.noise=Math.max(0,player.noise-dt);solve(phone?1:2);ST.work(phone?1:2);const px=c.camera.position.x,pz=c.camera.position.z;
   for(let i=actors.length;i--;){const a=actors[i];if(!a)continue;if(!a.alive&&a.remote){a.dead+=dt;if(a.dead<3)PP.step(a,dt);if(a.dead>6)a.hidden=true;continue}if(!a.alive){a.dead+=dt;if(a.dead<.75&&a.gx!==undefined){const k=dt*(1-a.dead/.75),x=a.x+a.gx*k,z=a.z+a.gz*k;if(room(a,x,z,.2)){a.x=x;a.z=z}}if(a.dead<3)PP.step(a,dt);if(a.dead>(c.mode==='survie'?7:22)){a.y-=dt*.4;a.sol=undefined;if(a.dead>(c.mode==='survie'?9:25))actors.splice(i,1)}continue}
     const d2=Math.min(Math.hypot(a.x-px,a.z-pz),c.net?.near(a.x,a.z)??1e9),near=d2<(phone?55:90)||a.ally;let q=dt;if(!near){a.lag=(a.lag??0)+dt;if((turn+a.id)%4)continue;q=Math.min(.2,a.lag);a.lag=0}
-    a.noise=Math.max(0,a.noise-q);if(a.state==='saut'&&!a.puppet){falling(a,q);PP.step(a,q);continue}if(a.brain){a.brain(a,q,near);PP.step(a,q);continue}
+    if(S.fige&&a.team!==0&&!a.ally&&!a.remote){a.vx=a.vz=a.v=0;PP.step(a,0);continue}a.noise=Math.max(0,a.noise-q);if(a.state==='saut'&&!a.puppet){falling(a,q);PP.step(a,q);continue}if(a.brain){a.brain(a,q,near);PP.step(a,q);continue}
     if(a.state==='avion')continue;
     a.wake-=q;if(a.wake<=0){a.wake=d2<220?R(.22,.4):R(.7,1.1);if(a.arm)watch(a)}
     a.wx??=0;a.wz??=0;live(a,q);slipping(a);const k=Math.min(1,q*9);a.vx+=((a.wx||0)-a.vx)*k;a.vz+=((a.wz||0)-a.vz)*k;a.x+=a.vx*q;a.z+=a.vz*q;a.v=Math.hypot(a.vx,a.vz);
