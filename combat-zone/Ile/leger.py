@@ -11,9 +11,9 @@ F = {n: base64.b64decode(t) for n, t in re.findall(r'<script type="b" data-f="([
 drop, keep = {n for n in F if re.fullmatch(r'piste_.*_[nr]\.webp', n) and n != 'piste_sol_n.webp'}, {"gants_n.webp", "gants_r.webp", "sol_relief.webp"}
 for n in F:
     if not n.endswith(".json") or not F[n].startswith(b'{"assets"'): continue
-    for m in json.loads(F[n])["mats"].values():
+    for nom, m in json.loads(F[n])["mats"].items():
         for k in ("relief", "rugosite_metal"):
-            if k in m: (keep if n in ("armes.json", "armes2.json") else drop).add(m[k])
+            if k in m: (keep if n in ("armes.json", "armes2.json") or re.match("Arme|Gants", nom) else drop).add(m[k])
         if "couleur" in m: keep.add(m["couleur"])
 drop |= {n for n in F if re.fullmatch(r"p_.*_n\.webp", n)} | {"route_relief.webp"}; drop -= keep; drop |= {'film.webm'} if 'film_tel.webm' in F else set()
 UI = re.compile(r"piste_ciel|film|menu_|carte|sol\.webp|ombre|lum_")

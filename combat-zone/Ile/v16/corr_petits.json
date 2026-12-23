@@ -33,5 +33,15 @@
   "survie.js",
   "&&Math.abs(t.y-a.y)<1.5*s&&(d<2.2||AI.sight(a,t))){",
   "&&Math.abs(t.y-a.y)<1.5*s&&(AI.sight(a,t)||d<2.2&&AI.sight({x:a.x,y:a.y,z:a.z,eye:.8},{x:t.x,y:t.y,z:t.z,eye:.95}))){"
+ ],
+ [
+  "leger.py",
+  "    for m in json.loads(F[n])[\"mats\"].values():",
+  "    for nom, m in json.loads(F[n])[\"mats\"].items():"
+ ],
+ [
+  "leger.py",
+  "            if k in m: (keep if n in (\"armes.json\", \"armes2.json\") else drop).add(m[k])",
+  "            if k in m: (keep if n in (\"armes.json\", \"armes2.json\") or re.match(\"Arme|Gants\", nom) else drop).add(m[k])"
  ]
 ]
