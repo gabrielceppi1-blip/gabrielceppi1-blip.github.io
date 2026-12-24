@@ -327,3 +327,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **Noms des bots** : jamais les mêmes d'une partie à l'autre (il revoit toujours « Wasabi »), en Battle Royale et en multi. (Le jeu continue de dire quelque part que les places libres sont prises par des bots.)
 - **Clan** : dans la caserne, 4 lettres affichées avant le nom du joueur.
 - **Boutique, personnages** : prix en euros affichés directement (1,99 €, 1,99 €, 2,99 €, 3,99 €, 3,50 €, 3,19 €, 3,49 €). Aucun paiement n'est branché : jamais de faux formulaire de carte, le bouton le dit clairement.
+- **(24/12, 00:41 UTC) Poids sur téléphone** : si le jeu sort sur mobile, il ne doit pas dépasser **2,5 Go, 3 Go au maximum**. Aujourd'hui la version légère pèse 243 Mo (environ 1,9 Go si rien n'était compressé).
