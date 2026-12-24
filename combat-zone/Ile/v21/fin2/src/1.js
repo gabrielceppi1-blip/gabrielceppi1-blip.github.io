@@ -19,7 +19,7 @@ const MATIN={ligne:{brume:[.66,.54,.42],dens:.0029,soleil:[1,.74,.46],force:5.6,
  /** How much light comes back from the sky, shot by shot (1: as in the match). Too dark: turn it up. */
  LAMPES={silence:2.2,encercle:2.6,phares:2.8,percee:2.5,debout:2.6,chars:2.4,armee:1.7,essaim:1.1,cordes:1.8,ciel:2.2,ligne:1.7,colosse:1.55,feu:1.7,rapaces:1.7,calme:1.75,base:1.3,geant:1.35,rampe:1.8,marche:1.85,main:1.8,depart:1.5,escorte:1.3,fin:1.2,bilan:1.2},
  /** How thick the mist is, shot by shot (the others: « dens » of MATIN). */
- BRUME={silence:.017,encercle:.0070,phares:.0165,percee:.0105,debout:.0052,essaim:.0021},
+ BRUME={silence:.017,encercle:.0070,phares:.0165,percee:.0105,debout:.0052,essaim:.0014},
  /** How strong the rising sun is above the hills (0: none), how light the cloth of the soldiers is. */
  LEVER=1,VERT=[1.28,1.30,1.12],ELITE=[1.06,1.10,.94],
  PASSE=1,/** The giant: how many times a man. */GEANT=4.3;

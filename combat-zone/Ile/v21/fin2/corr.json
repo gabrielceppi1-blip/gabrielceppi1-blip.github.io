@@ -10,13 +10,8 @@
   "/** The movements of the second great ending: one picture out of two is enough, or one out of five for those that go round (they are read in between), the big picture of all the movements stays under 4096 lines. The fifth figure of a movement says how much slower it is played. */\nfunction fin2(r,D){if(!window.FICHIERS?.['anim_fin2.json'])return r;const E=json('anim_fin2.json'),q=new Uint16Array(bytes('anim_fin2.bin').slice().buffer),L=q.length/E.images,P=[];for(const k in E.clips){const[s,n,v,b]=E.clips[k],p=b&&n>39?5:n>60?3:n>9?2:1,m=Math.ceil(n/p);D.clips[k]=[D.images+P.length,m,v,b,m/n];for(let i=0;i<m;i++)P.push(s+(b||i<m-1?Math.min(n-1,i*p):n-1))}const o=new Uint16Array(r.length+P.length*L);o.set(r);P.forEach((p,i)=>o.set(q.subarray(p*L,p*L+L),r.length+i*L));D.images+=P.length;return o}\nexport async function people(scene,phone,W,only=null){"
  ],
  [
-  "regles.js",
-  "import {finale} from './finale.js';",
-  "import {finales} from './finale_deux.js';"
- ],
- [
-  "regles.js",
-  "GF=finale({...c,G,V:SV.V,SV,EX,say,log,",
-  "GF=finales({...c,G,V:SV.V,SV,EX,say,log,/* which great ending: 1 or 2 (nothing: 2) */quelle:()=>+(c.fin?.()??2),"
+  "image.js",
+  "vec3 c=min(textureLod(t,u+px*vec2(i&1,i>>1)-px*.5,0.).rgb,vec3(24.));float l=max(c.r,max(c.g,c.b));",
+  "vec3 c=min(textureLod(t,u+px*vec2(i&1,i>>1)-px*.5,0.).rgb,vec3(24.));float l=max(c.r,max(c.g,c.b));/* one bad point must never become a black square */if(!(l>=0.&&l<1e4))continue;"
  ]
 ]

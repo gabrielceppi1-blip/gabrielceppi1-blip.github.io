@@ -13,3 +13,5 @@ bash filme.sh w=960 h=540 de=480 a=600     # images 480 à 599
 - Si les sources changent, vider les images du plan touché : numéros = DEBUT×24 (neuf/finale2_plans.js).
 
 **Images fixes** : `bash relance.sh` ouvre le banc (port 9900), puis `bash voir.sh debout,armee 0.2,0.5,0.9` monte src/, recharge le film dans la page et fait vues/v.jpg ; `bash ph.sh nom '({de:[…],vers:[…],f:60})'` = photo libre.
+
+**Secondes par image** (machine très chargée, 4 à 5 bancs ouverts à la fois) : 640×360 ≈ 2 à 6 s avec `lisse=0 textures=0 ombre=2048 pres=1024`, ≈ 20 s avec `lisse=2 textures=1 ombre=4096` (mesuré sur 9 images de debout). 960×540 et 1280×720 : pas mesurés (arrêté faute de temps) ; le banc doit être seul sur la machine.

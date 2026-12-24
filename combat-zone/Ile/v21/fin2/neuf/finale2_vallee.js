@@ -89,7 +89,7 @@ export function vallee(c,O,{sa=0,niveau=2,x0=6000,y0=400}={}){
   const N=niv([20,34,54],niveau),m=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendEquation:T.AddEquation,uniforms:{bruit:{value:t},age:{value:0},K:{value:new T.Vector4(4,2,1.4,.8)},B:{value:new T.Vector3(4,.6,0)},sol:{value:new T.Vector3(.93,.40,-.12).normalize()},cS:{value:new T.Color(1,.8,.55)},cA:{value:new T.Color(.5,.45,.45)},fogC:{value:new T.Color(.6,.5,.4)},voile:{value:.22},chaud:{value:1},inv:{value:new T.Matrix4}},
    vertexShader:'uniform mat4 inv;varying vec3 vP;varying vec3 vO;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=(inv*w).xyz;vO=(inv*vec4(cameraPosition,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
    fragmentShader:`uniform highp sampler3D bruit;uniform vec4 K;uniform vec3 B,sol,cS,cA,fogC;uniform float age,voile,chaud;varying vec3 vP,vO;
-/* K: height of the cap, its ring, the thickness of the ring, the stem. B: how wide the dust at the foot is, how high. All in hundreds of metres. */
+/* textureLod everywhere: with texture() in a loop the drivers of Windows unroll it all and take seconds. K: height of the cap, its ring, the thickness of the ring, the stem. B: how wide the dust at the foot is, how high. All in hundreds of metres. */
 float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 float nn;
 float champ(vec3 p){float q=length(p.xz),y=p.y-K.x;vec2 c=vec2(q-K.y,y*1.10);float to=length(c)-K.z,do_=length(vec3(p.x,(y-.30*K.z)*1.30,p.z))-(K.y+.42*K.z);float cap=sm(to,do_,.7*K.z);
@@ -97,7 +97,7 @@ float champ(vec3 p){float q=length(p.xz),y=p.y-K.x;vec2 c=vec2(q-K.y,y*1.10);flo
  float pi=length(vec2(max(q-B.x*.55,0.)/max(B.x*.45,.01),p.y/max(B.y*(1.+.5*smoothstep(.3,1.,q/B.x)),.01)))-1.;pi*=B.y*.8;
  float d=sm(cap,ti,.8*K.w),am=mix(.62*K.w,.84*K.z+.55,smoothstep(.45,.85,ys));bool pied=pi<d;if(pied){d=pi;am=.9*B.y;}if(d>am*1.05){nn=.5;return d-am*.52;}
  /* the ring rolls: up in the middle, down outside; the stem climbs */vec3 u;float g;if(pied){u=p*(1.-.10*age/(1.+age*.4));g=.46;}else if(cap<ti){float ro=age*.42*smoothstep(0.,.9*K.y,q)+.3,sa=sin(ro),ca=cos(ro);vec2 e=mat2(ca,-sa,sa,ca)*vec2(q-K.y,y);/* unrolled round the ring; the seam is on the side nobody sees */u=vec3(atan(p.x,-p.z)*K.y*1.35,e.x,e.y);g=.66/K.z;}else{u=vec3(p.x,p.y*.8-age*1.1,p.z);g=.40;}
- vec2 a=texture(bruit,u*g*.60+.13).rg,b=texture(bruit,u*g*1.75+.37).rg;nn=a.r*.60+b.r*.27+b.g*.13;${niveau?'if(d<am*.9)nn+=(texture(bruit,u*g*4.7+.71).g-.5)*.17;':''}return d-am*(nn-.06)*1.02;}
+ vec2 a=textureLod(bruit,u*g*.60+.13,0.).rg,b=textureLod(bruit,u*g*1.75+.37,0.).rg;nn=a.r*.60+b.r*.27+b.g*.13;${niveau?'if(d<am*.9)nn+=(textureLod(bruit,u*g*4.7+.71,0.).g-.5)*.17;':''}return d-am*(nn-.06)*1.02;}
 vec3 braise(float t){return vec3(1.,.40,.085)*pow(t,1.3)*5.+vec3(1.,.72,.30)*pow(t,3.5)*11.+vec3(1.,.93,.78)*pow(t,8.)*24.;}
 void main(){vec3 o=vO,d=normalize(vP-vO);float t=length(vP-vO),R=K.y+K.z*1.9;/* leaves by the cylinder round it, or by the ground */float mx=max(R,B.x*1.5),A=dot(d.xz,d.xz),b=dot(o.xz,d.xz),C=dot(o.xz,o.xz)-mx*mx,D=b*b-A*C;if(D<0.)discard;D=sqrt(D);t=max(t,(-b-D)/A);float fin=(-b+D)/A;if(d.y<0.)fin=min(fin,-o.y/d.y);
  float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),pas=max(.10,K.z*.105)*${(54/N).toFixed(2)};t+=pas*g;vec3 k=vec3(0.);float al=0.;

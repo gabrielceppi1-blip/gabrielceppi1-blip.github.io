@@ -27,7 +27,7 @@ void main(){float z=Z(u);if(z>95.||z<.9){gl_FragColor=vec4(1.,z,0.,1.);return;}v
  gl_FragColor=vec4(mix(A,1.,smoothstep(50.,95.,z)),z,0.,1.);}`,{zz:v(),px:v2(),vf:v2(),nf:v2(),so:v3()},U?{LIGNES:3,PAS:5,TOUCHE:10}:{LIGNES:2,PAS:2,TOUCHE:4});
  this.blur=mat(`varying vec2 u;uniform sampler2D t;uniform vec2 d;void main(){vec2 c=textureLod(t,u,0.).rg;float s=c.x,w=1.;for(int i=1;i<4;i++)for(int j=-1;j<2;j+=2){vec2 q=textureLod(t,u+d*float(i*j),0.).rg;float k=exp(-float(i*i)*.12)*max(0.,1.-abs(q.y-c.y)/(.05*c.y+.05));s+=q.x*k;w+=k;}gl_FragColor=vec4(s/w,c.y,0.,1.);}`,{t:v(),d:v2()});
  // What is brighter than white.
- this.hot=mat(`varying vec2 u;uniform sampler2D t;uniform vec2 px;uniform float seuil;void main(){vec3 s=vec3(0.);for(int i=0;i<4;i++){vec3 c=min(textureLod(t,u+px*vec2(i&1,i>>1)-px*.5,0.).rgb,vec3(24.));float l=max(c.r,max(c.g,c.b));s+=c*max(0.,l-seuil)/max(l,.001)/(1.+l*.08);}gl_FragColor=vec4(s*.25,1.);}`,{t:v(),px:v2(),seuil:{value:1.6}});
+ this.hot=mat(`varying vec2 u;uniform sampler2D t;uniform vec2 px;uniform float seuil;void main(){vec3 s=vec3(0.);for(int i=0;i<4;i++){vec3 c=min(max(textureLod(t,u+px*vec2(i&1,i>>1)-px*.5,0.).rgb,vec3(0.)),vec3(24.));if(!(c.r+c.g+c.b<=100.))c=vec3(0.);/* one broken point must not become a black square */float l=max(c.r,max(c.g,c.b));/* one bad point must never become a black square */if(!(l>=0.&&l<1e4))continue;s+=c*max(0.,l-seuil)/max(l,.001)/(1.+l*.08);}gl_FragColor=vec4(s*.25,1.);}`,{t:v(),px:v2(),seuil:{value:1.6}});
  this.down=mat('varying vec2 u;uniform sampler2D t;uniform vec2 px;void main(){vec3 s=textureLod(t,u,0.).rgb*4.;s+=textureLod(t,u+px,0.).rgb+textureLod(t,u-px,0.).rgb+textureLod(t,u+vec2(px.x,-px.y),0.).rgb+textureLod(t,u+vec2(-px.x,px.y),0.).rgb;gl_FragColor=vec4(s/8.,1.);}',{t:v(),px:v2()});
  this.up=mat('varying vec2 u;uniform sampler2D t;uniform vec2 px;void main(){vec3 s=vec3(0.);for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)s+=textureLod(t,u+px*vec2(i,j),0.).rgb*float((2-abs(i))*(2-abs(j)));gl_FragColor=vec4(s/16.*.9,1.);}',{t:v(),px:v2()});this.up.blending=T.AdditiveBlending;this.up.transparent=true;
  // The sun in the haze: walks from the eye to each point and asks the great shadow, at each step, whether the sun gets there.
@@ -40,7 +40,7 @@ void main(){float z=Z(u),D=min(z,br.x);vec3 v=mat3(mC)*vec3((u*2.-1.)*vf,-1.);fl
  // The print: sharpened, shaded, lit, then the curve of a film, cold shadows and warm lights, and the settings of the player.
  this.last=mat(`varying vec2 u;uniform sampler2D t,ao,gl,ry;uniform vec2 px;uniform float kA,kG,kF,kR,expo,ct,pied,sat,vig,net,con,coul,gra,tps;uniform vec3 cR,bal,froid,chaud;${Z}
 vec3 aces(vec3 c){const mat3 A=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777),B=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);c=A*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);return clamp(B*c,0.,1.);}
-vec3 S(vec2 p){vec3 c=textureLod(t,p,0.).rgb;return c/(1.+max(c.r,max(c.g,c.b)));}
+vec3 S(vec2 p){vec3 c=max(textureLod(t,p,0.).rgb,vec3(0.));if(!(c.r+c.g+c.b<=1e6))c=vec3(0.);return c/(1.+max(c.r,max(c.g,c.b)));}
 void main(){vec3 c=S(u);if(net>.01){vec3 a=S(u+vec2(px.x,0.)),b=S(u-vec2(px.x,0.)),d=S(u+vec2(0.,px.y)),e=S(u-vec2(0.,px.y)),lo=min(c,min(min(a,b),min(d,e))),hi=max(c,max(max(a,b),max(d,e)));vec3 w=sqrt(clamp(min(lo,1.-hi)/max(hi,vec3(1e-3)),0.,1.))*(-.20*net);c=clamp((c+(a+b+d+e)*w)/(1.+4.*w),0.,.995);}
  c/=1.-max(c.r,max(c.g,c.b));${COIN}
  c+=textureLod(gl,u,0.).rgb*kG;if(kR>0.)c+=cR*textureLod(ry,u,0.).r*kR;

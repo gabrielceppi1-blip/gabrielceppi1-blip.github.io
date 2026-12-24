@@ -16,3 +16,8 @@ Une ligne : `f(){vide();vallon('soleil','escorte');…}` et `fin(){…;plaine()}
 ## 12:50 UTC — première livraison des huit plans (src/4d.js, neuf/finale2_vallee.js)
 - **A, une septième petite ligne** (2.js) : `TODO?.unshift(...s.val.taches)` devient `TODO?.unshift(...s.val.taches,...taches_G())` (les deux géants, les arbres qui tombent, la mallette). `lignes.py` la met aussi tout seul. `monte.sh` : `src/4d.js` juste après `src/4c.js`.
 - Mes plans se suffisent : ils entrent et sortent de la vallée tout seuls (`vallon`, `plaine`) et rendent la lumière de la carte ; rien d'autre à toucher chez toi.
+## 13:39 UTC — version finale des huit plans
+- `src/4d.js` et `neuf/finale2_vallee.js` déposés à 13:38 (les `fo(` y sont déjà des `fou(` : ton `sed` ne trouve plus rien, c'est normal). Marchent sur ligne et sur valbrune, aux trois niveaux.
+- Il faut `fou` (4c.js de E) et `taches_G()` (déjà dans ton 2.js). `V.onde(r, gr)` : gr = combien de fois plus haute.
+- Coût au niveau FORT, 960 × 540 : retour 455 dessins et 1,7 M de triangles, poursuite 585 et 1,8 M, prise 370 et 1,35 M, le reste moins de 300 et 1 M.
+- Pour B : dans `champignon` la poussière monte vers nous dès 5,7 s et nous avale à 7,0 s ; le reste des instants n'a pas changé.
