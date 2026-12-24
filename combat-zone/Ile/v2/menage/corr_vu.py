@@ -1,0 +1,20 @@
+import json
+L=[]
+def c(f,o,n): L.append([f,o,n])
+V="(window.VUS??={A:new Set,G:new Set,M:new Set,B:new Set,L:new Set,S:new Set,T:new Set,P:new Set})"
+c('monde.js',"export const bytes=n=>{","export const bytes=n=>{"+V+".L.add(n);")
+c('monde.js',"const base={},M={},","const BASE0={},base=new Proxy(BASE0,{get(o,k){if(typeof k==='string')"+V+".B.add(k);return o[k]}}),M={},")
+c('monde.js',"names.filter(n=>!base[n]).map(faite)","names.filter(n=>!BASE0[n]).map(faite)")
+c('monde.js',"some(p=>!base[p.m])","some(p=>!BASE0[p.m])")
+c('monde.js',"function geometry(p,bin,baked){if(p.geo)return p.geo;","function geometry(p,bin,baked){if(p.geo)return p.geo;p.vu=1;")
+c('monde.js',"function single(n,layer='near',kind='air'){","function single(n,layer='near',kind='air'){"+V+".G.add(n);")
+c('monde.js',"for(const[n,L,skin]of groups){","for(const[n,L,skin]of groups){"+V+".A.add(n);")
+c('monde.js',"garnir(a,k=>A[k])","garnir(a,k=>("+V+".A.add(k),A[k]))")
+c('monde.js',"function material(n,kind,a){","function material(n,kind,a){"+V+".M.add(n);")
+c('jeu.js',"function play(n,v,r=1){","function play(n,v,r=1){"+V+".S.add(n);")
+c('jeu.js',"let voices=0;function at(n,p,v=1,r=1){","let voices=0;function at(n,p,v=1,r=1){"+V+".S.add(n);")
+c('jeu.js',"function bed(n,v,r=1){","function bed(n,v,r=1){"+V+".S.add(n);")
+c('jeu.js',"let voice0=null;function speak(n){","let voice0=null;function speak(n){"+V+".S.add('voix_'+n);")
+c('jeu.js',"function piste(n,v=1){","function piste(n,v=1){"+V+".S.add(n);")
+c('jeu.js',"function musique(n,v=.55,boucle){","function musique(n,v=.55,boucle){"+V+".S.add(n);")
+json.dump(L,open(__file__.replace('.py','.json'),'w'),ensure_ascii=False)

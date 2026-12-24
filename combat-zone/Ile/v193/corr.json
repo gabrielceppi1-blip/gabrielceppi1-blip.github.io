@@ -1,0 +1,17 @@
+[
+ [
+  "regles.js",
+  "SOL=[0,0,0,1,1,1,3,3,",
+  "ARMES_SOL=[0,0,0,1,1,1,3,3,"
+ ],
+ [
+  "regles.js",
+  "pick(SNIPE):pick(SOL)",
+  "pick(SNIPE):pick(ARMES_SOL)"
+ ],
+ [
+  "lieux_esc.js",
+  "const tex=(n,c,q={})=>{const k=n+(c?1:0);",
+  "const tex=(n,c,q={})=>{if(n==='tree_small_02_loin.webp')n='esct_arbre_loin.webp';const k=n+(c?1:0);"
+ ]
+]
