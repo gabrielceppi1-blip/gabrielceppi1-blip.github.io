@@ -422,3 +422,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Derrière un ennemi, appui long : animation de couteau ou autre, on le retourne, plusieurs exécutions différentes, à nous.
 - Le jeu doit être plus carré et plus fluide. Arbres, eau et ciel : c'est bon. Reste maisons, sol, personnages, terrain. « On n'a pas intérêt à se louper. »
 - Question : fait-on la 3D avec Unity ? Réponse : non, Blender et notre moteur, avec le même principe (modèle, squelette, animations).
+- 21 h 25 : il a vu les dix maisons et les sols, « vas-y continue la V2.5 ». Suite lancée : tous les bâtiments et tous les sols de Montambre.
