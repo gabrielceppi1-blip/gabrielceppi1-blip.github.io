@@ -423,3 +423,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Le jeu doit être plus carré et plus fluide. Arbres, eau et ciel : c'est bon. Reste maisons, sol, personnages, terrain. « On n'a pas intérêt à se louper. »
 - Question : fait-on la 3D avec Unity ? Réponse : non, Blender et notre moteur, avec le même principe (modèle, squelette, animations).
 - 21 h 25 : il a vu les dix maisons et les sols, « vas-y continue la V2.5 ». Suite lancée : tous les bâtiments et tous les sols de Montambre.
+- 21 h 28 : « tu vas juste faire 12 maisons ? » → non, environ 45 bâtiments pour Montambre. Il trouve aussi moches les pots de fleurs, les petits objets et surtout le supermarché : « faut des vrais supermarchés, beaux, belle qualité ». Équipe lancée.
