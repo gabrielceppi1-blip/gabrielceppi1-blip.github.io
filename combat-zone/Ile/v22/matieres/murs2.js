@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {US} from './murs.js';
 /** Metres covered by one picture. */
-export const COTE={kit_moellon:2,kit_pierre_taille:2,kit_brique:2,kit_brique_claire:2,kit_crepi:3,kit_crepi_use:3,kit_planches:2,kit_poutre:1.5,kit_tuile:2,kit_tuile_vieille:2,kit_ardoise:2,kit_zinc:2,kit_bois_peint:1,kit_fer:1,kit_pierre_seuil:1,sol_paves:2,sol_paves_place:3,sol_asphalte:4,sol_trottoir:2,sol_bordure:1,sol_gravier:2,sol_boue:3};
+export const COTE={kit_moellon:2,kit_pierre_taille:2,kit_brique:2,kit_brique_claire:2,kit_crepi:3,kit_crepi_use:3,kit_planches:2,kit_poutre:1.5,kit_tuile:2,kit_tuile_vieille:2,kit_ardoise:2,kit_zinc:2,kit_bois_peint:1,kit_fer:1,kit_pierre_seuil:1,sol_paves:2,sol_paves_place:3,sol_asphalte:4,sol_trottoir:2,sol_bordure:1,sol_gravier:2,sol_boue:3,sol_beton:4};
 const GENRE={kit_crepi:'CREPI',kit_crepi_use:'CREPI',kit_tuile:'TOIT',kit_tuile_vieille:'TOIT',kit_ardoise:'TOIT',kit_planches:'BOIS',kit_poutre:'BOIS',kit_bois_peint:'PEINT',kit_zinc:'METAL',kit_fer:'METAL'};
 /** The number of a tint is written in the alpha of the points (number/255). 0 to 15: as it is, then the plasters; the same numbers give the paints of the woodwork. 255 (no colour on the points): as it is. */
 export const ENDUITS=[[1,1,1],[.93,.85,.70],[.86,.71,.52],[.80,.60,.48],[.88,.72,.62],[.72,.76,.70],[.66,.74,.80],[.82,.80,.74],[.92,.88,.76],[.74,.62,.48],[.64,.44,.34],[.78,.80,.66],[.90,.80,.60],[.70,.68,.64],[.86,.84,.86],[.62,.56,.50]];

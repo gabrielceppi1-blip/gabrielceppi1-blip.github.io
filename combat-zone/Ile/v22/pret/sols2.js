@@ -10,16 +10,29 @@ const bruit=(x,z)=>{const h=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453
 // ---------- The shader ----------
 /** Water, mud, moss, relief of each kind of ground (metres of depth). Water: 0 dry, .5 after the rain. */
 const VERT=`#include <project_vertex>
- vW=(modelMatrix*vec4(transformed,1.)).xyz;vLoc=transformed;
+ {vec4 w=vec4(transformed,1.);
+ #ifdef USE_INSTANCING
+ w=instanceMatrix*w;
+ #endif
+ vW=(modelMatrix*w).xyz;}vLoc=transformed;
  #ifdef LIBRE
  vB=vec4((1.-color.r)*1.6,0.,.8+(1.-color.g)*1.3,1.-.6*color.b);
  #ifdef TROTTOIR
  vB.y=(1.-color.r)*1.2;
  #endif
+ #elif defined(FIXE)
+ vB=vec4(9.,0.,99.,1.);
  #else
  vB=bord;
  #endif`;
-const TETE=`varying vec3 vW,vLoc;varying vec4 vB;uniform sampler2D usA,usB,boC;uniform vec4 uS,uP;uniform float uF,uProf,uBoK;float humide=0.;vec2 uvP,dxP,dyP;float hP=1.,oP=1.,sP=1.,lP=0.;vec4 aP;
+const TETE=`varying vec3 vW,vLoc;varying vec4 vB;uniform sampler2D usA,usB,boC;uniform vec4 uS,uP;uniform float uF,uProf,uBoK;
+#ifdef MONTS
+uniform sampler2D tMo;float oM=1.;
+#endif
+#ifdef CAMPAGNE
+uniform sampler2D grC;
+#endif
+float humide=0.;vec2 uvP,dxP,dyP;float hP=1.,oP=1.,sP=1.,lP=0.;vec4 aP;
 float hz(vec2 u){return clamp((textureGrad(roughnessMap,u,dxP,dyP).a-.25)*1.3333,0.,1.);}`;
 const COULEUR=`{vec2 w=vW.xz;lP=length(vViewPosition);
  #if defined(PIERRE)||defined(LIBRE)
@@ -56,7 +69,10 @@ const RELIEF=`{vec2 w=vW.xz,wx=dFdx(w),wy=dFdy(w);vec3 c=diffuseColor.rgb;float 
  {vec3 g=normalize(vNormal);N=normalize(g*nz+mat3(viewMatrix)*(vec3(uS.x,0.,uS.y)*nq.x-vec3(-uS.y,0.,uS.x)*nq.y));}
  #endif
  vec4 dt=vec4(.5);float f1=1.-smoothstep(6.,20.,lP);if(uF>.5&&f1>0.)dt=textureGrad(usB,w*2.1,wx*2.1,wy*2.1);float g=(dt.b-.5)*f1;vec2 q=(dt.xy*2.-1.)*f1*.22;
- c*=mix(vec3(1.03,1.,.95),vec3(.95,1.,1.04),m2.b)*(.76+.42*m2.r)*(.90+.18*m1.r)*(1.+g*.35);
+ c*=mix(vec3(1.03,1.,.95),vec3(.95,1.,1.04),m2.b)*mix(.76+.42*m2.r,.90+.17*m2.r,smoothstep(18.,70.,lP))*(.90+.18*m1.r)*(1.+g*.35);
+ #if defined(MONTS)&&defined(CHAUSSEE)&&!defined(BITUME)
+ c*=vec3(.80,.81,.83);
+ #endif
  float roue=0.,boue=0.,eau=uP.x,mousse=uP.z;
  #ifdef CHAUSSEE
  /* where the wheels go, the stones shine and nothing grows */
@@ -68,6 +84,15 @@ const RELIEF=`{vec2 w=vW.xz,wx=dFdx(w),wy=dFdy(w);vec3 c=diffuseColor.rgb;float 
  float niveau=eau*.85+(m3-.5)*1.6+(m2.b-.5)*.6+(m1.b-.5)*.2-.98;
  #else
  float niveau=eau*1.0+(m3-.5)*1.5+(m1.b-.5)*.35-.80+vB.y*.62;mousse*=.8;boue=uP.y*vB.y*.35;
+ #endif
+ #ifdef CAMPAGNE
+ {float br=(m1.r-.5)*.75+(dt.a-.5)*.30*f1+(m2.b-.5)*.5,ta=smoothstep(.02,.13,d-.32+br*.62);
+  /* the line in the middle, almost gone */
+  float li=smoothstep(.075,.055,abs(vB.z))*step(fract(vB.w/7.5),.42)*smoothstep(.30,.62,m1.b*.55+m2.r*.45+(H-.5)*.5)*smoothstep(-.12,.10,H-.42+(m1.r-.5)*.5);c=mix(c,vec3(.50,.485,.42)*(.8+.3*m1.r),li*.80);
+  /* holes where the stones show */
+  float tr=smoothstep(.69,.75,m1.b*.50+m3*.30+m2.r*.20+smoothstep(1.6,.2,d)*.05);
+  float gv=max(1.-ta,tr);if(gv>.01){vec2 u=w*.5;vec3 o=textureGrad(grC,u,wx*.5,wy*.5).rgb;float l=dot(o,vec3(.33));o=mix(o,vec3(.30,.255,.19)*(.45+l*2.),.38)*(.72+.4*m2.r);float k=smoothstep(.35,.65,gv+(l-.22)*.9*gv*(1.-gv)*4.);c=mix(c,o,k);r=mix(r,.93,k);H=mix(H,clamp(l*2.2-.05-.35*tr,0.,1.),k);N=normalize(mix(N,normalize(vNormal)+mat3(viewMatrix)*vec3(nq.x,0.,nq.y)*1.2,k));q*=1.+1.5*k;boue*=1.-.4*k;niveau+=.30*tr;}
+  c*=1.-.30*smoothstep(.10,.0,abs(ta-.5)*.2)*step(.05,ta)*step(ta,.95);c=mix(c,c*vec3(.80,.81,.83),ta*(1.-gv));}
  #endif
  #ifdef BITUME
  /* old repairs: rectangles of another black, their edges sealed with tar */
@@ -82,12 +107,27 @@ const RELIEF=`{vec2 w=vW.xz,wx=dFdx(w),wy=dFdy(w);vec3 c=diffuseColor.rgb;float 
  /* water: first damp, then the joints, then the stones */
  niveau+=uP.w;float hu=smoothstep(-.60,.02,niveau),fl=smoothstep(.0,.07,niveau-H*.34);c*=mix(vec3(1.),vec3(.56,.555,.55),hu);r=mix(r,min(r,.46),hu*.85);c*=mix(vec3(1.),vec3(.50,.49,.45),fl);r=mix(r-g*.10,.035,fl);oP=mix(oP,1.,fl);sP=mix(sP,1.,fl*.8);
  #ifdef BORD_DOUX
- diffuseColor.a*=mix(1.,smoothstep(-.02,.16,d+(m1.r-.5)*.85+(H-.5)*.22+(dt.a-.5)*.25),step(.02,vB.y));
+ diffuseColor.a*=mix(1.,smoothstep(-.02,.16,d+(m1.r-.5)*.85+(H-.5)*.22+(dt.a-.5)*.25
+ #ifdef CAMPAGNE
+ +.62
+ #endif
+ ),step(.02,vB.y));
+ #endif
+ #ifdef MONTS
+ {/* the shade kept in the picture of the map, the snow of the heights: packed where the wheels go, thick along the edges */vec3 m=texture2D(tMo,(w+448.5)/897.).rgb;oM=m.r;float ng=smoothstep(.34,.60,m.b+(m2.b-.5)*.35+(m1.r-.5)*.25);if(ng>.01){float ep=ng*clamp(.80-.95*roue+(m1.b-.5)*1.1+(m2.r-.5)*.5+.35*exp(-max(d,0.)*1.1)-.30*H,0.,1.);ep=smoothstep(.10,.46,ep);
+  #ifdef TROTTOIR
+  ep=ng*smoothstep(.30,.62,m1.b*.55+m2.r*.30+.30*(1.-smoothstep(0.,.8,vB.y))+.22*(1.-H));
+  #endif
+  c=mix(c,vec3(.345,.390,.465)*(1.30+.22*m1.r+.10*g),ep);r=mix(r,.62,ep);N=normalize(mix(N,normalize(vNormal),ep*.8));oP=mix(oP,1.,ep*.8);sP=mix(sP,1.,ep);humide=0.;fl*=1.-ep;c*=mix(1.,.80,ng*(1.-ep));}}
  #endif
  N=normalize(N+mat3(viewMatrix)*vec3(q.x,0.,q.y)*.5);normal=normalize(mix(N,normalize(vNormal),fl));diffuseColor.rgb=max(c,vec3(0.));roughnessFactor=clamp(r,.035,1.);humide=fl;}`;
-const OMBRE=`{float o=mix(1.,oP,.9);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=mix(o,1.,humide);reflectedLight.directDiffuse*=sP;reflectedLight.directSpecular*=sP;}`;
+const OMBRE=`{float o=mix(1.,oP,.9);
+#ifdef MONTS
+o*=mix(.40,1.,oM);reflectedLight.directDiffuse*=mix(.75,1.,oM);
+#endif
+reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=mix(o,1.,humide);reflectedLight.directDiffuse*=sP;reflectedLight.directSpecular*=sP;}`;
 /** Dresses a ground. genre: CHAUSSEE, TROTTOIR or PIERRE; o: {angle, eau, boue, mousse, mouille, prof, boueT} */
-export function sol2(m,nom,genre,o={}){const k=1/(COTE[nom]??2),a=o.angle??0,P=o.prof??0;m.normalScale.set(1,-1);m.roughness=1;m.metalness=0;m.metalnessMap=null;const u={usA:US.a,usB:US.b,uF:US.fin,boC:{value:o.boueT??m.map},uBoK:{value:1/3},uS:{value:new T.Vector4(Math.cos(a),Math.sin(a),k,0)},uP:{value:new T.Vector4(o.eau??.4,o.boue??.4,o.mousse??.6,o.mouille??0)},uProf:{value:P}},def=`#define ${genre}\n${P>0?'#define CREUX\n':''}${/asphalte/.test(nom)?'#define BITUME\n':''}${o.doux?'#define BORD_DOUX\n':''}${o.libre?'#define LIBRE\n':''}`;m.userData.sol=u;
+export function sol2(m,nom,genre,o={}){const k=1/(COTE[nom]??2),a=o.angle??0,P=o.prof??0;m.normalScale.set(1,-1);m.roughness=1;m.metalness=0;m.metalnessMap=null;const u={usA:US.a,usB:US.b,uF:US.fin,boC:{value:o.boueT??m.map},uBoK:{value:1/3},uS:{value:new T.Vector4(Math.cos(a),Math.sin(a),k,0)},uP:{value:new T.Vector4(o.eau??.4,o.boue??.4,o.mousse??.6,o.mouille??0)},uProf:{value:P}},def=`#define ${genre}\n${P>0?'#define CREUX\n':''}${/asphalte/.test(nom)?'#define BITUME\n':''}${o.doux?'#define BORD_DOUX\n':''}${o.libre?'#define LIBRE\n':''}${o.monts?'#define MONTS\n':''}${o.gravier?'#define CAMPAGNE\n':''}${o.fixe?'#define FIXE\n':''}`;if(o.monts)u.tMo=o.monts;if(o.gravier)u.grC={value:o.gravier};m.userData.sol=u;
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=def+'varying vec3 vW,vLoc;varying vec4 vB;attribute vec4 '+(o.libre?'color':'bord')+';\n'+s.vertexShader.replace('#include <project_vertex>',VERT);
   s.fragmentShader=def+s.fragmentShader.replace('#include <lights_pars_begin>','#include <lights_pars_begin>\n/* float humide */').replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <clipping_planes_pars_fragment>','#include <clipping_planes_pars_fragment>\n'+TETE.replace('varying vec3 vW,vLoc;','varying vec3 vLoc;')).replace('#include <map_fragment>',COULEUR).replace('#include <roughnessmap_fragment>','float roughnessFactor=aP.g;').replace('#include <metalnessmap_fragment>','float metalnessFactor=0.;').replace('#include <normal_fragment_maps>',RELIEF).replace('#include <aomap_fragment>',OMBRE)};
  m.customProgramCacheKey=()=>'sol2'+def;m.needsUpdate=true;return m}
@@ -96,17 +136,25 @@ export async function matiereRue(nom,tex,o={}){const[m,b]=await Promise.all([ima
 const PROF2={sol_paves:.034,sol_paves_place:.022};
 // ---------- The drawing of the place ----------
 /** voies: [{pts:[[x,y]…], l: width between the kerbs, t:[left, right] pavements (0: none, the edge melts into the grass)}]; places: [{pts: the corners, t}]. x to the east, y to the north, as in cartes.js. */
-export function dessin(p){const V=(p.voies??[]).map(v=>{const q=v.pts.map(([x,y])=>[x,-y]),c=[];/* bends made round */for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],d=q[i+1],e=q[Math.min(q.length-1,i+2)],n=Math.max(1,Math.ceil(Math.hypot(d[0]-b[0],d[1]-b[1])/1.5));for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t,f=k=>.5*(2*b[k]+(d[k]-a[k])*t+(2*a[k]-5*b[k]+4*d[k]-e[k])*t2+(3*b[k]-a[k]-3*d[k]+e[k])*t3);c.push(q.length>2?[f(0),f(1)]:[b[0]+(d[0]-b[0])*t,b[1]+(d[1]-b[1])*t])}}c.push(q.at(-1));let L=0;const s=c.map((b,i)=>i?L+=Math.hypot(b[0]-c[i-1][0],b[1]-c[i-1][1]):0);return{l:v.l??5.4,t:v.t??[1.6,1.6],c,s}}),
+export function dessin(p){const V=(p.voies??[]).map(v=>{if(v.brut){/* points close together, [x,y,height]: taken as they are; tg, td: width of the pavements at each point */const c=v.pts.map(([x,y,h])=>[x,-y,h]);let L=0;return{l:v.l??5.4,t:v.t??[1.6,1.6],tg:v.tg,td:v.td,h:1,c,s:c.map((b,i)=>i?L+=Math.hypot(b[0]-c[i-1][0],b[1]-c[i-1][1]):0)}}const q=v.pts.map(([x,y])=>[x,-y]),c=[];/* bends made round */for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],d=q[i+1],e=q[Math.min(q.length-1,i+2)],n=Math.max(1,Math.ceil(Math.hypot(d[0]-b[0],d[1]-b[1])/1.5));for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t,f=k=>.5*(2*b[k]+(d[k]-a[k])*t+(2*a[k]-5*b[k]+4*d[k]-e[k])*t2+(3*b[k]-a[k]-3*d[k]+e[k])*t3);c.push(q.length>2?[f(0),f(1)]:[b[0]+(d[0]-b[0])*t,b[1]+(d[1]-b[1])*t])}}c.push(q.at(-1));let L=0;const s=c.map((b,i)=>i?L+=Math.hypot(b[0]-c[i-1][0],b[1]-c[i-1][1]):0);return{l:v.l??5.4,t:v.t??[1.6,1.6],c,s}}),
   P=(p.places??[]).map(q=>({t:q.t??0,c:q.pts.map(([x,y])=>[x,-y])}));
  const poly=(c,x,z)=>{let d=1e9,s=1;for(let i=0,j=c.length-1;i<c.length;j=i++){const ex=c[j][0]-c[i][0],ez=c[j][1]-c[i][1],wx=x-c[i][0],wz=z-c[i][1],t=Math.min(1,Math.max(0,(wx*ex+wz*ez)/(ex*ex+ez*ez||1)));d=Math.min(d,(wx-ex*t)**2+(wz-ez*t)**2);const a=z>=c[i][1],b=z<c[j][1],k=ex*wz>ez*wx;if(a&&b&&k||!a&&!b&&!k)s=-s}return s*Math.sqrt(d)};
  /* nearest point of a street: distance, side, metres along it. Its free ends go on three metres, then everything is cut */
- const voie=(v,x,z)=>{let b=1e9,r=null;const c=v.c;for(let i=1;i<c.length;i++){const A=c[i-1],B=c[i],dx=B[0]-A[0],dz=B[1]-A[1],q=dx*dx+dz*dz||1;let t=((x-A[0])*dx+(z-A[1])*dz)/q;const m=Math.sqrt(q);t=Math.min(i===c.length-1&&v.f1?1+4/m:1,Math.max(i===1&&v.f0?-4/m:0,t));const X=x-A[0]-dx*t,Z=z-A[1]-dz*t,d=X*X+Z*Z;if(d<b){b=d;r={la:(X*-dz+Z*dx)/m,s:v.s[i-1]+m*t}}}r.d=Math.sqrt(b);return r};
+ const voie=(v,x,z)=>{let b=1e9,r=null;const c=v.c;for(let i=1;i<c.length;i++){const A=c[i-1],B=c[i],dx=B[0]-A[0],dz=B[1]-A[1],q=dx*dx+dz*dz||1;let t=((x-A[0])*dx+(z-A[1])*dz)/q;const m=Math.sqrt(q);t=Math.min(i===c.length-1&&v.f1?1+4/m:1,Math.max(i===1&&v.f0?-4/m:0,t));const X=x-A[0]-dx*t,Z=z-A[1]-dz*t,d=X*X+Z*Z;if(d<b){b=d;r={la:(X*-dz+Z*dx)/m,s:v.s[i-1]+m*t,i,q:Math.min(1,Math.max(0,t))}}}r.d=Math.sqrt(b);if(v.h)r.h=c[r.i-1][2]+(c[r.i][2]-c[r.i-1][2])*r.q;const g=r.la<0?v.tg:v.td;r.t=g?g[r.i-1]+(g[r.i]-g[r.i-1])*r.q:v.t[r.la<0?0:1];return r};
  const bouts=[];V.forEach((v,i)=>{for(const f of[0,1]){const e=f?v.c.at(-1):v.c[0],n=f?v.c.at(-2):v.c[1],m=Math.hypot(e[0]-n[0],e[1]-n[1])||1,libre=!P.some(q=>poly(q.c,...e)<.3)&&!V.some((o,j)=>j!==i&&voie(o,...e).d<o.l/2+.3);v['f'+f]=libre;if(libre)bouts.push({x:e[0],z:e[1],dx:(e[0]-n[0])/m,dz:(e[1]-n[1])/m,r:v.l/2+Math.max(...v.t)+1.6})}});
  const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25},R=p.rayon??2.6;
  /** All that is known of a point: d inside the kerb (+) or out (-), e inside the pavement (+), t width of the pavement here, la and s along the nearest street, fin before the cut (+). */
- const lit=(x,z)=>{let D=1e9,E=1e9,la=99,s=0,best=1e9,tr=0,n=0;for(const v of V){const r=voie(v,x,z),a=r.d-v.l/2,t=v.t[r.la<0?0:1];if(a<best){best=a;la=r.la;s=r.s;tr=t}if(a<.4)n++;D=smin(D,a,R);E=smin(E,t>.05?a-.18-t:a+.0,R)}for(const q of P){const a=poly(q.c,x,z);if(a<best){best=a;tr=q.t;la=99}if(a<1)la=99;D=smin(D,a,R);E=smin(E,q.t>.05?a-.18-q.t:a,R)}if(n>1)la=99;let fin=9;for(const b of bouts){const X=x-b.x,Z=z-b.z,k=X*b.dx+Z*b.dz;if(Math.abs(-X*b.dz+Z*b.dx)<b.r+2&&k>-4&&k<16)fin=Math.min(fin,-k)}return{d:-D,e:-E,t:tr,la,s,fin}};
+ const lit=(x,z)=>{let D=1e9,E=1e9,la=99,s=0,best=1e9,tr=0,n=0,hs=0,hw=0;for(const v of V){const r=voie(v,x,z),a=r.d-v.l/2,t=r.t;if(v.h){const w=1/(r.d*r.d+.04)**2;hs+=r.h*w;hw+=w}if(a<best){best=a;la=r.la;s=r.s;tr=t}if(a<.4)n++;D=smin(D,a,R);E=smin(E,t>.05?a-.18-t:a+.0,R)}for(const q of P){const a=poly(q.c,x,z);if(a<best){best=a;tr=q.t;la=99}if(a<1)la=99;D=smin(D,a,R);E=smin(E,q.t>.05?a-.18-q.t:a,R)}if(n>1)la=99;let fin=9;for(const b of bouts){const X=x-b.x,Z=z-b.z,k=X*b.dx+Z*b.dz;if(Math.abs(-X*b.dz+Z*b.dx)<b.r+2&&k>-4&&k<16)fin=Math.min(fin,-k)}return{d:-D,e:-E,t:tr,la,s,fin,h:hw?hs/hw:0}};
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const v of V)for(const[x,z]of v.c){const m=v.l/2+4;x0=Math.min(x0,x-m);x1=Math.max(x1,x+m);z0=Math.min(z0,z-m);z1=Math.max(z1,z+m)}for(const q of P)for(const[x,z]of q.c){x0=Math.min(x0,x-4);x1=Math.max(x1,x+4);z0=Math.min(z0,z-4);z1=Math.max(z1,z+4)}
  return{V,P,lit,boite:[x0,z0,x1,z1]}}
+const LOIN={d:-9,e:-9,t:0,la:99,s:0,fin:9,h:0};
+/** The drawing read once for all on a grid of half a metre; far from the streets nothing is computed. */
+export function trame(D,pas=.5){const[x0,z0,x1,z1]=D.boite,nx=Math.ceil((x1-x0)/pas),nz=Math.ceil((z1-z0)/pas),N=(nx+1)*(nz+1),X=new Float32Array(N),Z=new Float32Array(N),d=new Float32Array(N),e=new Float32Array(N),fin=new Float32Array(N),h=new Float32Array(N),I=new Array(N);let pres=null;
+ if(D.V.every(v=>v.h)&&!D.P.length){const w=Math.ceil((x1-x0)/8)+1,m=new Uint8Array(w*(Math.ceil((z1-z0)/8)+1));for(const v of D.V)for(const[x,z]of v.c)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const i=((x-x0)/8|0)+a,j=((z-z0)/8|0)+b;if(i>=0&&i<w&&j>=0)m[j*w+i]=1}pres=(x,z)=>m[((z-z0)/8|0)*w+((x-x0)/8|0)]}
+ for(let j=0,k=0;j<=nz;j++)for(let i=0;i<=nx;i++,k++){X[k]=x0+i*pas;Z[k]=z0+j*pas;const r=I[k]=!pres||pres(X[k],Z[k])?D.lit(X[k],Z[k]):LOIN;d[k]=r.d;e[k]=r.e;fin[k]=r.fin;h[k]=r.h}
+ /** The same as lit, read on the grid: a hundred times faster, exact to a centimetre. */
+ const vl=(x,z)=>{const u=Math.min(nx-.001,Math.max(0,(x-x0)/pas)),v=Math.min(nz-.001,Math.max(0,(z-z0)/pas)),i=u|0,j=v|0,a=u-i,b=v-j,k=j*(nx+1)+i,m=f=>(f[k]*(1-a)+f[k+1]*a)*(1-b)+(f[k+nx+1]*(1-a)+f[k+nx+2]*a)*b,q=I[k+(a>.5?1:0)+(b>.5?nx+1:0)],o=x<x0||x>x1||z<z0||z>z1;if(o)return LOIN;return{d:m(d),e:m(e),fin:m(fin),t:q.t,la:q.la,s:q.s,h:m(h)}};
+ return{D,pas,nx,nz,N,X,Z,d,e,fin,h,I,vl}}
 /** Follows a line of the drawing (where f crosses zero): chains of points, the side f>0 on the left. */
 function chaines(X,Z,nx,nz,f,ok){const pts=new Map,suite=new Map;const cle=(i,j,h)=>(j*(nx+1)+i)*2+h,pt=(i,j,h)=>{const k=cle(i,j,h);if(!pts.has(k)){const a=j*(nx+1)+i,b=h?a+nx+1:a+1,t=f[a]/(f[a]-f[b]);pts.set(k,[X[a]+(X[b]-X[a])*t,Z[a]+(Z[b]-Z[a])*t])}return k},sg=(a,b)=>{if(a!==b)suite.set(a,b)};
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+1,c=b+nx+1,d=a+nx+1;if(ok&&!ok(a,b,c,d))continue;const m=(f[a]>0?1:0)|(f[b]>0?2:0)|(f[c]>0?4:0)|(f[d]>0?8:0);if(!m||m===15)continue;const B=()=>pt(i,j,0),D=()=>pt(i+1,j,1),H=()=>pt(i,j+1,0),G=()=>pt(i,j,1);
@@ -125,21 +173,21 @@ class Tas{constructor(){this.p=[];this.n=[];this.u=[];this.b=[];this.i=[]}get k(
  * Lays the streets. c: {terrain(x,z), tex, images (murs2.js), phone}. p: voies, places (see dessin), sol, solPlace, solTrottoir (names), h height of the kerb (.14), eau 0…1, boue, mousse, feuilles, herbe 0…1, regards [[x,y]…], grilles: metres between two (24), bateaux [[x,y,radius]…] kerbs lowered in front of a gate, graine.
  * Gives {groupe, solide (an entry for the grid of monde.js: W.nail(solide,true), or solids/grid as in lieux_esc.js), hauteur(x,z): what one stands on or null, dans(x,z): true where no grass may grow, mats}.
  */
-export async function rue(c,p){const D=dessin(p),{lit}=D,hk=p.h??.14,G=new T.Group,al=alea(p.graine??7),M={},T0=c.terrain,bat=(x,z)=>{let k=1;for(const[a,b,r=1.6]of p.bateaux??[])k=Math.min(k,.22+.78*lisse(r-.5,r+.5,Math.hypot(x-a,z+b)));return k};G.name='rue';
- const nS=p.sol??'sol_paves',nP=p.solPlace??nS,nT=p.solTrottoir??'sol_trottoir',noms=[...new Set([nS,nP,nT,'sol_bordure','sol_boue'])];const lire=c.images??images;await Promise.all(noms.map(async n=>M[n]=await lire(n,c.tex)));
- const v0=D.V[0],angle=p.angle??(v0?Math.atan2(v0.c.at(-1)[1]-v0.c[0][1],v0.c.at(-1)[0]-v0.c[0][0]):0),opt={angle,eau:p.eau??.4,boue:p.boue??.4,mousse:p.mousse??.6,boueT:M.sol_boue.map},fond=(x,z)=>T0(x,z)+.045,haut=(x,z,d)=>fond(x,z)+.055*lisse(0,1.6,d),dessus=(x,z,d)=>fond(x,z)+hk*bat(x,z)+Math.min(.03,Math.max(0,-d)*.014);
+export async function rue(c,p){const TR=p.trame??trame(dessin(p),p.pas??.5),D=TR.D,{lit}=D,hk=p.h??.14,G=new T.Group,al=alea(p.graine??7),M={},T0=c.terrain,bat=(x,z)=>{let k=c.creux?c.creux(x,z):1;for(const[a,b,r=1.6]of p.bateaux??[])k=Math.min(k,.22+.78*lisse(r-.5,r+.5,Math.hypot(x-a,z+b)));return k};G.name='rue';
+ const nS=p.sol??'sol_paves',nP=p.solPlace??nS,nT=p.solTrottoir??'sol_trottoir',PV=p.parvis??[],nV=p.solParvis??'sol_paves_place',noms=[...new Set([nS,nP,nT,'sol_bordure','sol_boue',...(PV.length?[nV]:[])])];const lire=c.images??images;await Promise.all(noms.map(async n=>M[n]=await lire(n,c.tex)));
+ const v0=D.V[0],angle=p.angle??(v0?Math.atan2(v0.c.at(-1)[1]-v0.c[0][1],v0.c.at(-1)[0]-v0.c[0][0]):0),opt={angle,eau:p.eau??.4,boue:p.boue??.4,mousse:p.mousse??.6,boueT:M.sol_boue.map,monts:p.monts},fond=c.fond??((x,z)=>T0(x,z)+.045),haut=(x,z,d)=>fond(x,z)+.055*lisse(0,1.6,d),dessus=c.dessus??((x,z,d)=>fond(x,z)+hk*bat(x,z)+Math.min(.03,Math.max(0,-d)*.014));
  // The drawing on a grid of half a metre.
- const pas=p.pas??.5,[x0,z0,x1,z1]=D.boite,nx=Math.ceil((x1-x0)/pas),nz=Math.ceil((z1-z0)/pas),N=(nx+1)*(nz+1),X=new Float32Array(N),Z=new Float32Array(N),d=new Float32Array(N),e=new Float32Array(N),fin=new Float32Array(N),I=new Array(N);for(let j=0,k=0;j<=nz;j++)for(let i=0;i<=nx;i++,k++){X[k]=x0+i*pas;Z[k]=z0+j*pas;const r=I[k]=lit(X[k],Z[k]);d[k]=r.d;e[k]=r.e;fin[k]=r.fin}
- /** The same as lit, read on the grid: a hundred times faster, exact to a centimetre. */const vl=(x,z)=>{const u=Math.min(nx-.001,Math.max(0,(x-x0)/pas)),v=Math.min(nz-.001,Math.max(0,(z-z0)/pas)),i=u|0,j=v|0,a=u-i,b=v-j,k=j*(nx+1)+i,m=f=>(f[k]*(1-a)+f[k+1]*a)*(1-b)+(f[k+nx+1]*(1-a)+f[k+nx+2]*a)*b,q=I[k+(a>.5?1:0)+(b>.5?nx+1:0)],h=x<x0||x>x1||z<z0||z>z1;return{d:h?-9:m(d),e:h?-9:m(e),fin:h?9:m(fin),t:q.t,la:q.la,s:q.s}};
+ const{pas,nx,nz,N,X,Z,d,e,fin,I,vl}=TR;
  const dansPlace=(x,z)=>D.P.some(q=>{let s=false;const c=q.c;for(let i=0,j=c.length-1;i<c.length;j=i++)if((c[i][1]>z)!==(c[j][1]>z)&&x<(c[j][0]-c[i][0])*(z-c[i][1])/(c[j][1]-c[i][1])+c[i][0])s=!s;return s});
  /* a square of the grid cut by lines: what is left has f>0 for each f */
  const coupe=(P,f)=>{const o=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],u=f(a),v=f(b);if(u>=0)o.push(a);if(u>=0!==v>=0){const t=u/(u-v);o.push(a.map((q,k)=>q+(b[k]-q)*t))}}return o};
- const tas={dur:new Tas,doux:new Tas,place:new Tas,trot:new Tas},S=[];/* corner of a square: x, z, d, e, fin, la, s, soft */
- const coin=k=>[X[k],Z[k],d[k],e[k],fin[k],I[k].la,I[k].s,I[k].t>.05?0:1],tri=(a,b,c)=>S.push(...a,...b,...c);
+ const tas={dur:new Tas,doux:new Tas,place:new Tas,trot:new Tas,parvis:new Tas},S=[];/* corner of a square: x, z, d, e, fin, la, s, soft */
+ const coin=k=>[X[k],Z[k],d[k],e[k],fin[k],I[k].la,I[k].s,I[k].t>.05?0:1],tri=p.sansSolide?()=>{}:(a,b,c)=>S.push(...a,...b,...c);
  const pose=(t,P,y,b)=>{if(P.length<3)return;const o=P.map(q=>{const h=y(q);return t.pt(q[0],h,q[1],0,1,0,q[0],q[1],b(q))}),p3=i=>t.p.slice(i*3,i*3+3);for(let i=1;i<o.length-1;i++){t.i.push(o[0],o[i+1],o[i]);tri(p3(o[0]),p3(o[i+1]),p3(o[i]))}};
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,q=[a,a+1,a+nx+2,a+nx+1],mx=Math.max(...q.map(k=>d[k])),fm=Math.min(...q.map(k=>fin[k]));if(Math.max(...q.map(k=>fin[k]))<0)continue;const Q=q.map(coin),doux=Q.some(k=>k[7])&&Q.some(k=>k[2]<2.2)||fm<2.2;
   if(mx>(doux?-.7:.03)){const lm=Q.map(k=>Math.abs(k[5])),jo=Math.max(...lm)<20&&Math.max(...Q.map(k=>k[6]))-Math.min(...Q.map(k=>k[6]))<3;const pl=nP!==nS&&dansPlace(X[a]+pas/2,Z[a]+pas/2)&&!doux;const tt=pl?tas.place:doux?tas.doux:tas.dur,at=k=>[k[4]<k[2]?k[4]:k[2],doux?Math.max(k[7],k[4]<2.2?1:0):0,jo?k[5]:99,k[6]],R0=coupe(Q,k=>k[4]);if(doux)pose(tt,R0,k=>haut(k[0],k[1],k[2])-(k[7]?0:.05*lisse(.30,.08,k[2])),at);else{pose(tt,coupe(R0,k=>k[2]-.285),k=>haut(k[0],k[1],k[2]),at);/* it goes on under the gutter, a little lower */pose(tt,coupe(coupe(R0,k=>.285-k[2]),k=>k[2]-.03),k=>haut(k[0],k[1],k[2])-.05*lisse(.285,.10,k[2]),at)}}
-  if(Q.some(k=>!k[7])){let R=coupe(coupe(coupe(Q,k=>k[3]),k=>-.165-k[2]),k=>k[4]);R=R.filter(k=>1);if(R.length>2)pose(tas.trot,R,k=>dessus(k[0],k[1],k[2]),k=>[-k[2]-.18,k[3],0,1])}}
+  /* a square: its paving begins behind the kerb and takes the place of the pavement */const pv=PV.find(f=>f(X[a]+pas/2,Z[a]+pas/2)>0||q.some(k=>f(X[k],Z[k])>0));if(pv){const R=coupe(coupe(coupe(Q,k=>-.165-k[2]),k=>k[4]),k=>pv(k[0],k[1]));if(R.length>2)pose(tas.parvis,R,k=>dessus(k[0],k[1],k[2]),k=>[-k[2]-.18,Math.max(.6,pv(k[0],k[1])),0,1])}
+  if(Q.some(k=>!k[7])){let R=coupe(coupe(coupe(Q,k=>k[3]),k=>-.165-k[2]),k=>k[4]);if(pv)R=coupe(R,k=>-pv(k[0],k[1]));R=R.filter(k=>1);if(R.length>2)pose(tas.trot,R,k=>dessus(k[0],k[1],k[2]),k=>[-k[2]-.18,k[3],0,1])}}
  // ---------- Stones of the kerb and of the gutter ----------
  const B=new Tas,ligne=chaines(X,Z,nx,nz,d,(a,b,c,q)=>Math.min(fin[a],fin[b],fin[c],fin[q])>-.4),bordes=[];
  const pierre=(a,b,prof,y,L,ton,n1)=>{/* prof: [distance from the line, height, what the water does]; the ends of the stone are cut by a hair */const dx=(b[0]-a[0])/L,dz=(b[1]-a[1])/L,nX=dz,nZ=-dx,cu=.013,sec=[[0,-.016],[cu,0],[L-cu,0],[L,-.016]],o=al()*9,r=[];let s0=0;const sv=prof.map((q,i)=>s0+=i?Math.hypot(q[0]-prof[i-1][0],q[1]-prof[i-1][1]):0);
@@ -153,10 +201,10 @@ export async function rue(c,p){const D=dessin(p),{lit}=D,hk=p.h??.14,G=new T.Gro
    const Y=dessus(mx,mz,0),y=(p,o,h)=>[p[0]+nX*s*o,h,p[1]+nZ*s*o],yb=fond(mx,mz)-.01,q0=y(a,-.17,yb),q1=y(b,-.17,yb),q2=y(b,.01,Y),q3=y(a,.01,Y),q4=y(b,.2,Y),q5=y(a,.2,Y);if(s>0){tri(q0,q1,q2);tri(q0,q2,q3);tri(q3,q2,q4);tri(q3,q4,q5)}else{tri(q0,q2,q1);tri(q0,q3,q2);tri(q3,q4,q2);tri(q3,q5,q4)}}}
  // ---------- Back of the pavement: earth that goes down to the meadow ----------
  const A=new Tas,dos=chaines(X,Z,nx,nz,e,(a,b,c,q)=>Math.min(fin[a],fin[b],fin[c],fin[q])>-.2);
- for(const l of dos){const pt=egrene(l,.8);let pr=null;for(let i=0;i<pt.length;i++){const a=pt[Math.max(0,i-1)],b=pt[Math.min(pt.length-1,i+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let nX=(b[1]-a[1])/m,nZ=-(b[0]-a[0])/m;const[x,z]=pt[i],r=vl(x,z);if(vl(x+nX*.2,z+nZ*.2).e>r.e){nX=-nX;nZ=-nZ}if(r.t<.05||r.fin<.05){pr=null;continue}const y=dessus(x,z,r.d),la=.55+.25*bruit(x*.7,z*.7),o=[[-.04,.006,1.3],[.05,.012,1.0],[la*.55,-.07,.5],[la,-hk-.09,-.25]].map(([u,h,b])=>A.pt(x+nX*u,u>.3?Math.max(y+h,T0(x+nX*u,z+nZ*u)-.03):y+h,z+nZ*u,nX*.35,.93,nZ*.35,x,z,[b,1,99,0]));if(pr){const t=(p,q,r)=>{const f=i=>A.p.slice(i*3,i*3+3),[P,Q,R]=[f(p),f(q),f(r)],up=(Q[2]-P[2])*(R[0]-P[0])-(Q[0]-P[0])*(R[2]-P[2])>0;A.i.push(...(up?[p,q,r]:[p,r,q]));tri(...(up?[P,Q,R]:[P,R,Q]))};for(let k=0;k<3;k++){t(pr[k],pr[k+1],o[k]);t(pr[k+1],o[k+1],o[k])}}pr=o}}
+ for(const l of dos){const pt=egrene(l,.8);let pr=null;for(let i=0;i<pt.length;i++){const a=pt[Math.max(0,i-1)],b=pt[Math.min(pt.length-1,i+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let nX=(b[1]-a[1])/m,nZ=-(b[0]-a[0])/m;const[x,z]=pt[i],r=vl(x,z);if(vl(x+nX*.2,z+nZ*.2).e>r.e){nX=-nX;nZ=-nZ}if(r.t<.05||r.fin<.05||PV.some(f=>f(x,z)>-.4)){pr=null;continue}const y=dessus(x,z,r.d),la=(c.fond?1.25:.55)+.25*bruit(x*.7,z*.7),o=[[-.04,.006,1.3],[.05,.012,1.0],[la*.55,-.07,.5],[la,-hk-.09,-.25]].map(([u,h,b])=>A.pt(x+nX*u,u>.3?Math.max(y+h,T0(x+nX*u,z+nZ*u)-.03):y+h,z+nZ*u,nX*.35,.93,nZ*.35,x,z,[b,1,99,0]));if(pr){const t=(p,q,r)=>{const f=i=>A.p.slice(i*3,i*3+3),[P,Q,R]=[f(p),f(q),f(r)],up=(Q[2]-P[2])*(R[0]-P[0])-(Q[0]-P[0])*(R[2]-P[2])>0;A.i.push(...(up?[p,q,r]:[p,r,q]));tri(...(up?[P,Q,R]:[P,R,Q]))};for(let k=0;k<3;k++){t(pr[k],pr[k+1],o[k]);t(pr[k+1],o[k+1],o[k])}}pr=o}}
  // ---------- Meshes ----------
  const po={polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2},met=(t,n,g,o,x={},ro=1)=>{if(!t.i.length)return null;const m=Object.assign(M[n].clone(),x);m.name=n;sol2(m,n,g,o);const q=new T.Mesh(t.geo(),m);q.receiveShadow=true;q.renderOrder=ro;q.name=n+' '+g;G.add(q);return q},pr=n=>c.phone?0:PROF2[n]??0;
- met(tas.dur,nS,'CHAUSSEE',{...opt,prof:pr(nS)},po);met(tas.place,nP,'CHAUSSEE',{...opt,prof:pr(nP),eau:opt.eau*.9},po);met(tas.doux,nS,'CHAUSSEE',{...opt,prof:pr(nS),doux:1},{...po,transparent:true,depthWrite:false});met(tas.trot,nT,'TROTTOIR',{...opt,angle:p.angleTrottoir??angle,prof:pr(nT)},po);const bo=met(B,'sol_bordure','PIERRE',opt);if(bo)bo.castShadow=false;
+ met(tas.dur,nS,'CHAUSSEE',{...opt,prof:pr(nS)},po);met(tas.place,nP,'CHAUSSEE',{...opt,prof:pr(nP),eau:opt.eau*.9},po);met(tas.doux,nS,'CHAUSSEE',{...opt,prof:pr(nS),doux:1},{...po,transparent:true,depthWrite:false});met(tas.trot,nT,'TROTTOIR',{...opt,angle:p.angleTrottoir??angle,prof:pr(nT)},po);met(tas.parvis,nV,'TROTTOIR',{...opt,prof:pr(nV)},po);const bo=met(B,'sol_bordure','PIERRE',opt);if(bo)bo.castShadow=false;
  met(A,'sol_boue','CHAUSSEE',{...opt,boue:0,eau:opt.eau*.5,mousse:1,doux:1},{...po,transparent:true,depthWrite:false});
  // ---------- Cast iron: covers in the street, grates in the gutter ----------
  const F=new Tas,carre=(x,z,y,ux,uz,w,h,u0,v0,u1,v1)=>{const vx=-uz,vz=ux,k=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>F.pt(x+ux*a*w/2+vx*b*h/2,y,z+uz*a*w/2+vz*b*h/2,0,1,0,a<0?u0:u1,b<0?v0:v1));F.i.push(k[0],k[2],k[1],k[0],k[3],k[2])};
@@ -164,7 +212,7 @@ export async function rue(c,p){const D=dessin(p),{lit}=D,hk=p.h??.14,G=new T.Gro
  {let s=(p.grilles??24)*.4;for(const b of bordes){s+=b.L;if(s>(p.grilles??24)&&b.L>.8){s=0;const x=(b.a[0]+b.b[0])/2-b.nX*.19,z=(b.a[1]+b.b[1])/2-b.nZ*.19;carre(x,z,haut(x,z,.19)+.026,(b.b[0]-b.a[0])/b.L,(b.b[1]-b.a[1])/b.L,.62,.34,0,.5,.62,.84)}}}
  if(F.i.length&&c.fontes!==0){const m=await lire('sol_fontes',c.tex);m.transparent=true;m.depthWrite=false;m.metalnessMap=m.roughnessMap;m.metalness=1;m.roughness=1;Object.assign(m,{polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5});const o=new T.Mesh(F.geo(),m);o.receiveShadow=true;o.renderOrder=2;o.name='fontes';G.add(o)}
  // ---------- Dead leaves: the wind takes them to the gutter and to the foot of the walls ----------
- const nf=(p.feuilles??.6)*(c.phone?.35:1);if(nf>0){const Q=new Tas,C=[],feuille=(x,z,y,k=1)=>{const a=al()*6.28,t=(.045+al()*.055)*k,co=Math.cos(a),si=Math.sin(a),n=al()*10|0,u=n%4*.25,v=(n>>2)*.25,bx=(al()-.5)*.5,bz=(al()-.5)*.5,pl=al()*.18,g=.62+al()*.5,L=[[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1]].map(([i,j])=>{const X=i*t,W=j*t;C.push(g,g*(.86+al()*.14),g*.9);return Q.pt(x+co*X-si*W,y+.004+(Math.abs(i)*pl+(i*bx+j*bz)*.4+.14)*t,z+si*X+co*W,-i*pl*co,1,-i*pl*si,u+(i+1)*.125,v+(j+1)*.125)});Q.i.push(L[0],L[3],L[1],L[1],L[3],L[4],L[1],L[4],L[2],L[2],L[4],L[5])};
+ const PVd=(x,z)=>PV.some(f=>f(x,z)>0),nf=(p.feuilles??.6)*(c.phone?.35:1);if(nf>0){const Q=new Tas,C=[],feuille=(x,z,y,k=1)=>{const a=al()*6.28,t=(.045+al()*.055)*k,co=Math.cos(a),si=Math.sin(a),n=al()*10|0,u=n%4*.25,v=(n>>2)*.25,bx=(al()-.5)*.5,bz=(al()-.5)*.5,pl=al()*.18,g=.62+al()*.5,L=[[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1]].map(([i,j])=>{const X=i*t,W=j*t;C.push(g,g*(.86+al()*.14),g*.9);return Q.pt(x+co*X-si*W,y+.004+(Math.abs(i)*pl+(i*bx+j*bz)*.4+.14)*t,z+si*X+co*W,-i*pl*co,1,-i*pl*si,u+(i+1)*.125,v+(j+1)*.125)});Q.i.push(L[0],L[3],L[1],L[1],L[3],L[4],L[1],L[4],L[2],L[2],L[4],L[5])};
   for(const b of bordes){const mx=(b.a[0]+b.b[0])/2,mz=(b.a[1]+b.b[1])/2,k=lisse(.42,.80,bruit(mx*.23+3,mz*.23));for(let i=0,n=(1.5+k*46)*nf*b.L;i<n;i++){const t=al(),o=-Math.abs(al()*al())*.62-.03,x=b.a[0]+(b.b[0]-b.a[0])*t+b.nX*o,z=b.a[1]+(b.b[1]-b.a[1])*t+b.nZ*o;feuille(x,z,haut(x,z,-o)+.014+al()*k*.030)}}
   for(const l of dos)for(const[x,z]of egrene(l,.8)){const r=vl(x,z);if(r.t<.05||r.fin<.2)continue;const k=lisse(.45,.8,bruit(x*.27+9,z*.27+4));for(let i=0,n=(.8+k*26)*nf;i<n;i++){const X=x+(al()-.5)*1.1,W=z+(al()-.5)*1.1,q=vl(X,W);if(q.e>0&&q.d<-.2)feuille(X,W,dessus(X,W,q.d)+al()*k*.020)}}
   for(let i=0,n=N*.05*nf;i<n;i++){const k=al()*N|0;if(fin[k]<.2)continue;const x=X[k]+al()*pas,z=Z[k]+al()*pas,r=vl(x,z);if(r.d>.4)feuille(x,z,haut(x,z,r.d));else if(r.d<-.25&&r.e>.1)feuille(x,z,dessus(x,z,r.d))}
@@ -178,5 +226,5 @@ export async function rue(c,p){const D=dessin(p),{lit}=D,hk=p.h??.14,G=new T.Gro
   for(const[t,n]of[[tas.dur,nS],[tas.place,nP]]){const J=JOINTS[n];if(!J||!t.i.length)continue;const k=COTE[n],co=Math.cos(angle),si=Math.sin(angle),vu=new Set;for(let i=0;i<t.p.length;i+=12){const x=t.p[i],z=t.p[i+2],u=Math.floor((co*x+si*z)/k),v=Math.floor((-si*x+co*z)/k),q=u+','+v;if(vu.has(q))continue;vu.add(q);for(const[a,b]of J){if(al()>.5*nh)continue;const U=(u+a)*k,W=(v+b)*k,X_=co*U-si*W,Z_=si*U+co*W,m=bruit(X_*.21+5,Z_*.21+8);if(m<.50)continue;const r=vl(X_,Z_);if(r.d<.35||r.fin<.3||Math.abs(Math.abs(r.la)-.8)<.35||(n===nP)!==(nP!==nS&&dansPlace(X_,Z_)))continue;touffe(X_,Z_,haut(X_,Z_,r.d)-.012,.018+al()*.045*(m*1.6),5+al()*4|0)}}}
   const g=Q.geo();g.deleteAttribute('bord');g.deleteAttribute('uv');g.setAttribute('color',new T.Float32BufferAttribute(C,3));const o=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.8}));plat(o.material);o.receiveShadow=true;o.name='herbe des joints';o.renderOrder=2;G.add(o)}
  // ---------- What one walks on ----------
- const f=new Float32Array(S),bx=new T.Box3;for(let i=0;i<f.length;i+=3)bx.expandByPoint(new T.Vector3(f[i],f[i+1],f[i+2]));const ce=bx.getCenter(new T.Vector3),r=Math.hypot(bx.max.x-ce.x,bx.max.z-ce.z)+.1;for(let i=0;i<f.length;i+=3){f[i]-=ce.x;f[i+2]-=ce.z}const solide={o:new Solid(f,true),x:ce.x,y:0,z:ce.z,c:1,s:0,k:1,r,lo:bx.min.y,hi:bx.max.y,n:'rue',b:new T.Box3(new T.Vector3(bx.min.x-ce.x,bx.min.y,bx.min.z-ce.z),new T.Vector3(bx.max.x-ce.x,bx.max.y,bx.max.z-ce.z))};solide.R=Math.hypot(r,(solide.hi-solide.lo)/2);
+ if(p.sansSolide)return{groupe:G,mats:M,dessin:D};const f=new Float32Array(S),bx=new T.Box3;for(let i=0;i<f.length;i+=3)bx.expandByPoint(new T.Vector3(f[i],f[i+1],f[i+2]));const ce=bx.getCenter(new T.Vector3),r=Math.hypot(bx.max.x-ce.x,bx.max.z-ce.z)+.1;for(let i=0;i<f.length;i+=3){f[i]-=ce.x;f[i+2]-=ce.z}const solide={o:new Solid(f,true),x:ce.x,y:0,z:ce.z,c:1,s:0,k:1,r,lo:bx.min.y,hi:bx.max.y,n:'rue',b:new T.Box3(new T.Vector3(bx.min.x-ce.x,bx.min.y,bx.min.z-ce.z),new T.Vector3(bx.max.x-ce.x,bx.max.y,bx.max.z-ce.z))};solide.R=Math.hypot(r,(solide.hi-solide.lo)/2);
  return{groupe:G,solide,dessin:D,hauteur:(x,z)=>{const r=vl(x,z);if(r.fin<0)return null;return r.d>0?haut(x,z,r.d):r.t>.05&&r.e>0?dessus(x,z,r.d):null},dans:(x,z,m=0)=>{const r=vl(x,z);return r.fin>0&&(r.d>m||r.t>.05&&r.e>m)},mats:M}}

@@ -1,6 +1,6 @@
 """Light of an interior: sky through the windows and lamps, on the walls (a picture) and on every point of the furniture. blender python cuire.py <kind> [samples]"""
 import bpy, json, sys, numpy as np, logging, os
-logging.disable(logging.INFO); D = "/tmp/claude-0/s/676820219990/scratchpad/v22/maisons/cuisson"; NAME = sys.argv[1]; SPP = int(sys.argv[2]) if len(sys.argv) > 2 else 128
+logging.disable(logging.INFO); D = "/tmp/claude-0/s/676820219990/scratchpad/v22/maisons/cuisson"; NAME = sys.argv[1]; SPP = min(int(sys.argv[2]) if len(sys.argv) > 2 else 128, int(os.environ.get("SPP_MAX", 12)))
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; j = json.load(open(f"{D}/lum_{NAME}.json")); S, Q = j["size"], j["quads"]
 def mesh(n, v, f):
     m = bpy.data.meshes.new(n); m.from_pydata(v, [], f); o = bpy.data.objects.new(n, m); sc.collection.objects.link(o); return o

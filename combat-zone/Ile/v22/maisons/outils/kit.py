@@ -2,7 +2,7 @@
 from base import *
 EP = .35
 # how many tiles one picture holds (across, up) and where they start: a tile of the model wears one tile of the picture
-TUILES = dict(kit_tuile=dict(nx=6, ny=8, ox=.5 / 12, oy=-.005, prof="plate", dec=.25), kit_tuile_vieille=dict(nx=11, ny=6, ox=.058, oy=.055, prof="canal"), kit_ardoise=dict(nx=13 / 6, ny=20.33, ox=0., oy=.0088, prof="plate"), kit_zinc=dict(nx=4, ny=1, ox=0., oy=0., prof="joint"))
+TUILES = dict(kit_tuile=dict(nx=6, ny=8, ox=.5 / 12, oy=-.005, prof="plate", dec=.25), kit_tuile_vieille=dict(nx=11, ny=6, ox=.058, oy=.055, prof="canal"), kit_ardoise=dict(nx=13 / 6, ny=20.33, ox=0., oy=.0088, prof="plate"), kit_zinc=dict(nx=4, ny=1, ox=0., oy=0., prof="joint"), kit_planches=dict(nx=9, ny=5, ox=0., oy=0., prof="plate"))
 try: TUILES.update(json.load(open(ICI + "/outils/tuiles.json")))
 except FileNotFoundError: pass
 def vitre(B, r, x0, x1, y0, y1, z, genre=0, num=None, mat="kit_vitre"):
@@ -15,6 +15,7 @@ def vitre(B, r, x0, x1, y0, y1, z, genre=0, num=None, mat="kit_vitre"):
 def mur(B, r, x0, x1, y0, y1, mat, t=0, trous=(), plans=(), pas=.5):
     """A wall in small squares (its corners carry the damp and the streaks), with holes and leaning tops: plans = [(a, b, c)] keeps a x + b y <= c."""
     if B.loin: pas = 3.
+    if B.moyen: pas = 1.3
     def lignes(a, b, coins):
         L = sorted({round(v, 4) for v in [a, b, *[c for c in coins if a < c < b]]}); o = [L[0]]
         for v in L[1:]:
@@ -45,13 +46,13 @@ def tableau(B, r, h, mat, t, prof):
     F([(a, b, 0), (a, b, -prof), (a, d, -prof), (a, d, 0)]); F([(c, b, -prof), (c, b, 0), (c, d, 0), (c, d, -prof)]); F([(a, d, -prof), (c, d, -prof), (c, d, 0), (a, d, 0)]); F([(a, b, 0), (c, b, 0), (c, b, -prof), (a, b, -prof)])
 def arc(B, r, h, f, mat, t, prof):
     """The top of a hole becomes a low arch: f = its rise."""
-    a, b, c, d = h; w = (c - a) / 2; R_ = (w * w + f * f) / (2 * f); m = (a + c) / 2; n = 8; X = [a + (c - a) * i / n for i in range(n + 1)]; Y = [d - f + math.sqrt(max(0, R_ * R_ - (x - m) ** 2)) - (R_ - f) for x in X]
+    a, b, c, d = h; w = (c - a) / 2; R_ = (w * w + f * f) / (2 * f); m = (a + c) / 2; n = 8 if w < 1. or B.moyen else 18; X = [m - w * math.cos(math.pi * i / n) if n > 8 else a + (c - a) * i / n for i in range(n + 1)]; Y = [d - f + math.sqrt(max(0, R_ * R_ - (x - m) ** 2)) - (R_ - f) for x in X]
     for i in range(n): B.face(r, [(X[i], Y[i], 0), (X[i + 1], Y[i + 1], 0), (X[i + 1], d, 0), (X[i], d, 0)], mat, t); B.face(r, [(X[i], Y[i], -prof), (X[i + 1], Y[i + 1], -prof), (X[i + 1], Y[i + 1], 0), (X[i], Y[i], 0)], mat, t)
     return X, Y
 def volet(B, r, w, h, g, genre, t, ang, manque=0):
     """A shutter, its hinge at the origin; g: +1 opens to the right, -1 to the left; ang: how far it is from the wall (radians)."""
     q = r.ry(-g * ang); e = .035; X = lambda a, b: (a, b) if g > 0 else (-b, -a); m = "kit_bois_peint"; b = lambda a, c, y0, y1, z0, z1, f="xXyYzZ", fil="y": B.boite(q, *X(a, c), y0, y1, z0, z1, m, f, t, fil)
-    if B.loin: return b(0, w, 0, h, 0, e, "Zz")
+    if B.loin or B.moyen: return b(0, w, 0, h, 0, e, "Zz" if B.loin else "xXZz")
     if genre == "planches":
         n = max(3, round(w / .13))
         for i in range(n):
@@ -73,29 +74,41 @@ def volet(B, r, w, h, g, genre, t, ang, manque=0):
             else: b(c, w - c, y0, y1, .010, .022, "zZ"); b(c + .035, w - c - .035, y0 + .035, y1 - .035, .004, .031, "xXyYzZ")
     for y in (h * .16, h * .84): B.boite(q, *X(-.02, w * .55), y, y + .03, e, e + .006, "kit_fer", "xXyYZ")
 def fenetre(B, r, x, y, w, h, o, vrai=False):
+    B.simple = bool(o.get("leger"))
+    try: return fenetre_(B, r, x, y, w, h, o, vrai)
+    finally: B.simple = False
+def fenetre_(B, r, x, y, w, h, o, vrai=False):
     """A window with its hole. o: materials and manner. Gives the hole back."""
-    a, b, c, d = x - w / 2, y, x + w / 2, y + h; H = (a, b, c, d); prof = EP if vrai else .24; m, t = o["mur"], o.get("t", 0); bois, tb = "kit_bois_peint", o.get("tb", 8); u = o.get("tour", "pierre"); pi = o.get("pierre", "kit_pierre_taille"); tp = o.get("tp", 0); g = o.get("genre", 0)
+    a, b, c, d = x - w / 2, y, x + w / 2, y + h; H = (a, b, c, d); prof = EP if vrai else .24; rr = B.loc(r.p(x, y)); m, t = o["mur"], o.get("t", 0); bois, tb = "kit_bois_peint", o.get("tb", 8); u = o.get("tour", "pierre"); pi = o.get("pierre", "kit_pierre_taille"); tp = o.get("tp", 0); g = o.get("genre", 0)
     vm = "Vitrage glass" if vrai else "kit_vitre"
     if B.loin:
-        B.boite(r, a, c, b, d, 0, .015, "kit_bois_peint", "Z", o.get("tb", 8)); k = .07; vitre(B, r, a + k, c - k, b + k, d - k, .02, g); B.boite(r, x - .035, x + .035, b, d, 0, .03, "kit_bois_peint", "Z", o.get("tb", 8)); B.boite(r, a, c, b + h * .52, b + h * .52 + .05, 0, .03, "kit_bois_peint", "Z", o.get("tb", 8))
-        if u != "rien": B.boite(r, a - .14, c + .14, d, d + .2, 0, .03, pi if u != "bois" else "kit_poutre", "Z", tp); B.boite(r, a - .1, c + .1, b - .1, b, 0, .06, pi, "ZY", tp)
+        B.boite(r, a, c, b, d, 0, .015, "kit_bois_peint", "Z", o.get("tb", 8)); k = .07; vitre(B, r, a + k, c - k, b + k, d - k, .02, g)
+        if u != "rien": B.boite(r, a - .14, c + .14, d, d + .2, 0, .03, pi if u != "bois" else "kit_poutre", "Z", tp); B.boite(r, a - .1, c + .1, b - .1, b, 0, .06, pi, "Z", tp)
         if o.get("volets"): [volet(B, r.a(a if s < 0 else c, b, .04), w / 2, h, s, "", o.get("tv", 1), 0) for s in (-1, 1)]
         return H
     f = o.get("arc", 0.); tab = pi if u in ("pierre", "bloc") else m; tableau(B, r, H, tab, tp if u in ("pierre", "bloc") else t, prof); f and arc(B, r, H, f, m, t, prof)
     # frame, two leaves, bars
-    q = r.a(0, 0, -.225 if not vrai else -.20); k = .05; n = 2 if w > .72 else 1; e = lambda *v: B.boite(q, *v, tb and tb or 0)
-    bx = lambda x0, x1, y0, y1, z0, z1, ff="xXyYzZ" if vrai else "xXyYZ", fil="y", ch=0.: B.boite(q, x0, x1, y0, y1, z0, z1, bois, ff, tb, fil, ch)
+    q = r.a(0, 0, -.225 if not vrai else -min(.20, EP - .06)); k = .05; n = 2 if w > .72 else 1; e = lambda *v: B.boite(q, *v, tb and tb or 0)
+    lg = o.get("leger")
+    def bx(x0, x1, y0, y1, z0, z1, ff="xXyYzZ" if vrai else "xXyYZ", fil="y", ch=0.):
+        """lg: a window high up or shut for good: no bevels, thin bars without sides."""
+        if lg: ch = 0; ff = "Z" if min(x1 - x0, y1 - y0) < .03 else "xXZ" if fil == "y" else "yYZ"
+        B.boite(q, x0, x1, y0, y1, z0, z1, bois, ff, tb, fil, ch)
     bx(a, a + k, b, d, -.03, .035); bx(c - k, c, b, d, -.03, .035); bx(a + k, c - k, d - k - f * .5, d, -.03, .035, fil="x"); bx(a + k, c - k, b, b + k, -.03, .045, fil="x")
     y1 = d - k - f * .5; imp = o.get("imposte") and h > 1.7
     if imp: yi = b + h * .74; bx(a + k, c - k, yi, yi + .06, -.03, .045, fil="x")
     ouv = o.get("ouvert", 0) and not vrai
-    for i in range(n):
-        x0, x1 = a + k + (w - 2 * k) * i / n, a + k + (w - 2 * k) * (i + 1) / n; s = .042
-        for lo, hi, nb in ([(b + k, yi, o.get("bars", 2)), (yi + .06, y1, 0)] if imp else [(b + k, y1, o.get("bars", 2))]):
-            bx(x0, x0 + s, lo, hi, -.012, .022, ch=.008); bx(x1 - s, x1, lo, hi, -.012, .022, ch=.008); bx(x0 + s, x1 - s, lo, lo + s * 1.35, -.012, .022, fil="x", ch=.008); bx(x0 + s, x1 - s, hi - s, hi, -.012, .022, fil="x", ch=.008)
-            for j in range(1, nb + 1): z = lo + s + (hi - lo - 2 * s) * j / (nb + 1); bx(x0 + s, x1 - s, z - .011, z + .011, -.004, .014, "yYzZ" if vrai else "yYZ", "x")
-            if o.get("croix") and nb: z = (x0 + x1) / 2; bx(z - .011, z + .011, lo + s, hi - s, -.004, .014, "xXzZ" if vrai else "xXZ")
-    if n == 2: bx((a + c) / 2 - .024, (a + c) / 2 + .024, b + k, yi if imp else y1, .02, .036); B.boite(q, (a + c) / 2 - .012, (a + c) / 2 + .012, b + h * .42, b + h * .42 + .11, .036, .055, "kit_fer", "xXyYZ")
+    if B.moyen:                                              # from 45 m on: the bars are flat
+        for z in np.linspace(b, d - f * .5, o.get("bars", 2) + 2)[1:-1]: B.boite(q, a + k, c - k, z - .018, z + .018, 0, .012, bois, "Z", tb, "x")
+        n == 2 and B.boite(q, x - .04, x + .04, b, d, 0, .02, bois, "Z", tb, "y")
+    else:
+        for i in range(n):
+            x0, x1 = a + k + (w - 2 * k) * i / n, a + k + (w - 2 * k) * (i + 1) / n; s = .042
+            for lo, hi, nb in ([(b + k, yi, o.get("bars", 2)), (yi + .06, y1, 0)] if imp else [(b + k, y1, o.get("bars", 2))]):
+                bx(x0, x0 + s, lo, hi, -.012, .022, ch=.008); bx(x1 - s, x1, lo, hi, -.012, .022, ch=.008); bx(x0 + s, x1 - s, lo, lo + s * 1.35, -.012, .022, fil="x", ch=.008); bx(x0 + s, x1 - s, hi - s, hi, -.012, .022, fil="x", ch=.008)
+                for j in range(1, nb + 1): z = lo + s + (hi - lo - 2 * s) * j / (nb + 1); bx(x0 + s, x1 - s, z - .011, z + .011, -.004, .014, "yYzZ" if vrai else "yYZ", "x")
+                if o.get("croix") and nb: z = (x0 + x1) / 2; bx(z - .011, z + .011, lo + s, hi - s, -.004, .014, "xXzZ" if vrai else "xXZ")
+    if n == 2 and not B.moyen: bx((a + c) / 2 - .024, (a + c) / 2 + .024, b + k, yi if imp else y1, .02, .036); B.boite(q, (a + c) / 2 - .012, (a + c) / 2 + .012, b + h * .42, b + h * .42 + .11, .036, .055, "kit_fer", "xXyYZ")
     vitre(B, q, a + k * .6, c - k * .6, b + k * .6, d - k * .6, .004, g, mat=vm)
     # sill
     sm = o.get("appui", pi); B.boite(r, a - .07, c + .07, b - .075, b + .012, 0, .085, sm, "xXyYZ", tp, "x", .012); B.face(r, [(a, b + .012, 0), (c, b + .012, 0), (c, b + .035, -.19), (a, b + .035, -.19)], sm, tp); coule(B, r, a - .05, c + .05, b - .07, 1.25 + B.r.random() * .8, .95)
@@ -103,6 +116,7 @@ def fenetre(B, r, x, y, w, h, o, vrai=False):
     if u == "pierre":                                        # jambs of cut stone, long and short, and a lintel in one piece or with a key
         y0 = b; i = B.r.randrange(2); lim = d if not f else d - f * .4
         while y0 < lim - .05:
+            if B.moyen: [B.boite(r, *((a - .2, a) if s < 0 else (c, c + .2)), b, lim, 0, .024, pi, "Z", tp) for s in (-1, 1)]; break
             z = min(lim, y0 + .27 + B.r.random() * .07); z = lim if lim - z < .12 else z; l = .26 if i % 2 else .15
             for s in (-1, 1): x0, x1 = (a - l, a) if s < 0 else (c, c + l); B.boite(r, x0, x1, y0 + .003, z - .003, -.01, .022 + B.r.random() * .008, pi, "Z", tp, "x", .012, cz=.05)
             y0 = z; i += 1
@@ -112,8 +126,9 @@ def fenetre(B, r, x, y, w, h, o, vrai=False):
     elif u == "bois":
         B.boite(r, a - .22, c + .22, d - .005, d + .19, -.02, .035, "kit_poutre", "xXyYZ", 0, "x", .012)
     elif u == "bloc":                                        # a plain moulded band
-        for x0, x1, y0, z in ((a - .13, a, b, d), (c, c + .13, b, d), (a - .13, c + .13, d, d + .14)): B.boite(r, x0, x1, y0, z, 0, .03, pi, "Z", tp, "x", .012, cz=.05)
+        for x0, x1, y0, z in ((a - .13, a, b, d), (c, c + .13, b, d), (a - .13, c + .13, d, d + .14)): B.boite(r, x0, x1, y0, z, 0, .03, pi, "xXyYZ" if B.simple else "Z", tp, "x", .012, cz=.05)
         if o.get("corniche"): B.boite(r, a - .2, c + .2, d + .14, d + .2, 0, .10, pi, "xXyYZ", tp, "x", .02); B.boite(r, a - .16, c + .16, d + .2, d + .235, 0, .06, pi, "xXYZ", tp, "x", .02)
+    elif u == "brique" and B.moyen: B.boite(r, a - .12, c + .12, d - .02, d + .22, 0, .02, o.get("brique", "kit_brique"), "Z")
     elif u == "brique":                                      # bricks on end over the hole
         mb = o.get("brique", "kit_brique"); n_ = max(6, int((w + .3) / .078)); R_ = (w * w / 4 + (f or .05) ** 2) / (2 * (f or .05)); top = d
         for i in range(n_ + 1):
@@ -123,9 +138,9 @@ def fenetre(B, r, x, y, w, h, o, vrai=False):
         for s in (-1, 1):
             if o.get("perdu") == s: 
                 B.boite(r.a(a - .06 if s < 0 else c + .02, b + h * .8, 0), 0, .04, 0, .05, 0, .05, "kit_fer"); continue
-            an = B.r.uniform(.03, .16) if B.r.random() < .72 else B.r.uniform(.5, 1.5); q = r.a(a - .01 if s < 0 else c + .01, b + .01, .045); q = q.rz(B.r.uniform(.05, .09) * s) if o.get("penche") == s else q; volet(B, q, w / 2, h - .02 - f * .6, s, o["volets"], o.get("tv", 1), an, B.r.random() < .16)
+            an = rr.uniform(.03, .16) if rr.random() < .72 else rr.uniform(.5, 1.5); q = r.a(a - .01 if s < 0 else c + .01, b + .01, .045); q = q.rz(rr.uniform(.05, .09) * s) if o.get("penche") == s else q; volet(B, q, w / 2, h - .02 - f * .6, s, o["volets"], o.get("tv", 1), an, rr.random() < .16)
     if o.get("planches"):                                    # nailed up
-        for i in range(3): z = b + h * (.2 + .28 * i); B.boite(r.a(x, z, .0).rz(B.r.uniform(-.14, .14)), -w / 2 - .16, w / 2 + .16, -.08, .08, .03 + .02 * (i % 2), .055 + .02 * (i % 2), "kit_planches", "xXyYZ", 0, "x")
+        for i in range(3): z = b + h * (.2 + .28 * i); B.boite(r.a(x, z, .0).rz(rr.uniform(-.14, .14)), -w / 2 - .16, w / 2 + .16, -.08, .08, .03 + .02 * (i % 2), .055 + .02 * (i % 2), "kit_planches", "xXyYZ", 0, "x")
     if o.get("grille"):                                      # iron bars
         nb = max(3, int(w / .14))
         for i in range(1, nb): z = a + w * i / nb; B.tube([r.p(z, b + .02, -.06), r.p(z, d - f - .01, -.06)], .009, "kit_fer", 5)
@@ -133,22 +148,22 @@ def fenetre(B, r, x, y, w, h, o, vrai=False):
     if o.get("jardiniere"):
         B.boite(r, a + .02, c - .02, b + .02, b + .19, .0, .17, "kit_bois_peint" if o["jardiniere"] == 1 else "kit_zinc", "xXyYZz", o.get("tv", 1), "x"); B.boite(r, a + .05, c - .05, b + .15, b + .172, .03, .14, "kit_poutre", "Y")
     return H
-def marches(B, r, x, w, haut, mat="kit_pierre_seuil", t=0, giron=.32, prof=.0, coll=True, murs=False):
+def marches(B, r, x, w, haut, mat="kit_pierre_seuil", t=0, giron=.32, prof=.0, coll=True, murs=False, sous=0):
     """Steps in front of a door whose sill is haut above the ground. The top one is a landing."""
-    n = max(1, math.ceil(haut / .175 - .02)); h = haut / n; pal = .62
+    n = max(1, math.ceil(haut / .175 - .02)); h = haut / n; pal = .62; n0 = n; n += sous
     for i in range(n):
         y1 = haut - i * h; z1 = pal + i * giron; e = .10 * i; B.boite(r, x - w / 2 - e, x + w / 2 + e, y1 - h - (.0 if i < n - 1 else .25), y1 - .002, 0, z1, mat, "xXZ" if B.loin else "xXZ", t, "x", .0)
-        if not B.loin:                                       # the nose of the step, round and a little worn
+        if not B.loin and not B.moyen:                       # the nose of the step, round and a little worn
             B.face(r, [(x - w / 2 - e, y1, 0 if i == 0 else z1 - giron - .05), (x - w / 2 - e, y1, z1 - .01), (x + w / 2 + e, y1, z1 - .01), (x + w / 2 + e, y1, 0 if i == 0 else z1 - giron - .05)], mat, t); B.boite(r, x - w / 2 - e - .02, x + w / 2 + e + .02, y1 - .055, y1, z1 - .02, z1 + .025, mat, "xXyYZ", t, "x", .018)
         else: B.face(r, [(x - w / 2 - e, y1, 0), (x - w / 2 - e, y1, z1), (x + w / 2 + e, y1, z1), (x + w / 2 + e, y1, 0)], mat, t)
     if coll:                                                 # a gentle slope under the feet, two closed sides
-        z0, z1 = pal, pal + n * giron + .12; k = .02; q = lambda *a: r.P(np.array(a, float)); a, b = x - w / 2, x + w / 2; B.bute(q((a, haut, -.05), (a, haut, z0), (b, haut, z0), (b, haut, -.05))); B.bute(q((a, haut, z0), (a, -.05, z1), (b, -.05, z1), (b, haut, z0)))
-        for s in (a, b): B.bute(q((s, -.2, 0), (s, haut, 0), (s, haut, z0), (s, -.05, z1), (s, -.2, z1)))
+        z0, z1 = pal, pal + n * giron + .12; k = .02; yb = haut - n * h - .05; q = lambda *a: r.P(np.array(a, float)); a, b = x - w / 2, x + w / 2; B.bute(q((a, haut, -.05), (a, haut, z0), (b, haut, z0), (b, haut, -.05))); B.bute(q((a, haut, z0), (a, yb, z1), (b, yb, z1), (b, haut, z0)))
+        for s in (a, b): B.bute(q((s, yb - .2, 0), (s, haut, 0), (s, haut, z0), (s, yb, z1), (s, yb - .2, z1)))
     return pal + n * giron
 def panneau(B, q, w, h, style, t, mat="kit_bois_peint", dos=False):
     """The leaf of a door lying in the frame q (0..w, 0..h), its front at z = 0."""
     ff = "xXyYzZ" if dos else "xXyYZ"; b = lambda x0, x1, y0, y1, z0, z1, fil="y", ch=0., m=mat, tt=t: B.boite(q, x0, x1, y0, y1, z0, z1, m, ff, tt, fil, ch)
-    if B.loin: return b(0, w, 0, h, -.04, 0)
+    if B.loin or B.moyen: return b(0, w, 0, h, -.04, 0, m=mat)
     if style == "planches":
         n = max(4, round(w / .15))
         for i in range(n): b(w * i / n + .002, w * (i + 1) / n - .002, 0, h, -.045, B.r.uniform(-.004, .002), ch=.006)
@@ -157,7 +172,7 @@ def panneau(B, q, w, h, style, t, mat="kit_bois_peint", dos=False):
         n = max(3, round(w / .24))
         for i in range(n): b(w * i / n + .002, w * (i + 1) / n - .002, 0, h, -.05, 0, ch=.008)
         for i in range(n * 2 + 1):
-            for j in range(9): z = B.r.uniform(-.004, .004); B.boite(q, .05 + (w - .1) * i / (n * 2) - .014, .05 + (w - .1) * i / (n * 2) + .014, .14 + (h - .28) * j / 8 - .014 + z, .14 + (h - .28) * j / 8 + .014 + z, 0, .016, "kit_fer", "xXyYZ", ch=.008)
+            for j in range(9): z = B.r.uniform(-.004, .004); B.boite(q, .05 + (w - .1) * i / (n * 2) - .014, .05 + (w - .1) * i / (n * 2) + .014, .14 + (h - .28) * j / 8 - .014 + z, .14 + (h - .28) * j / 8 + .014 + z, 0, .016, "kit_fer", "Z", ch=.008, cz=.03)
     else:
         c = .115; b(0, c, 0, h, -.045, 0, ch=.006); b(w - c, w, 0, h, -.045, 0, ch=.006); Y = [0, .22, h * .42, h * .42 + .12, h - .12, h]
         for y0, y1 in ((Y[0], Y[1]), (Y[2], Y[3]), (Y[4], Y[5])): b(c, w - c, y0, y1, -.045, 0, "x", .006)
@@ -175,12 +190,13 @@ def porte(B, r, x, seuil, w, h, o, vrai=False, battants=1):
     """A front door in its hole: jambs, frame, leaf (left out when it is a true one, M.porte_la hangs it), sill, steps."""
     a, b, c, d = x - w / 2, seuil, x + w / 2, seuil + h; H = (a, b, c, d); u = o.get("tour", "pierre"); pi = o.get("pierre", "kit_pierre_taille"); tp = o.get("tp", 0); m, t = o["mur"], o.get("t", 0); imp = o.get("imposte", 0); f = o.get("arc", 0.); rec = .16
     if B.loin:
-        panneau(B, r.a(a, b, .03), w, h, "", o.get("tpo", 3)); u != "rien" and B.boite(r, a - .2, c + .2, d, d + .22, 0, .04, pi if u != "bois" else "kit_poutre", "Z", tp); seuil > .06 and not o.get("sansm") and marches(B, r, x, w + .5, seuil, coll=False); return H
+        panneau(B, r.a(a, b, .03), w, h, "", o.get("tpo", 3)); u != "rien" and B.boite(r, a - .2, c + .2, d, d + .22, 0, .04, pi if u != "bois" else "kit_poutre", "Z", tp); seuil > .06 and not o.get("sansm") and marches(B, r, x, w + .5, seuil, coll=False, sous=o.get("sous", 0)); return H
     tableau(B, r, H, pi if u in ("pierre", "bloc") else m, tp if u in ("pierre", "bloc") else t, EP if vrai else rec + .06); f and arc(B, r, H, f, m, t, EP if vrai else .24)
     oo = dict(o); oo.pop("volets", 0)
     if u == "pierre":
         y0 = b; i = 0; lim = d - f * .4
         while y0 < lim - .05:
+            if B.moyen: [B.boite(r, *((a - .25, a) if s < 0 else (c, c + .25)), b, lim, 0, .036, pi, "Z", tp) for s in (-1, 1)]; break
             z = min(lim, y0 + .36 + B.r.random() * .1); z = lim if lim - z < .16 else z; l = .32 if i % 2 else .19
             for s in (-1, 1): x0, x1 = (a - l, a) if s < 0 else (c, c + l); B.boite(r, x0, x1, y0 + .003, z - .003, -.01, .035 + B.r.random() * .01, pi, "Z", tp, "x", .016, cz=.06)
             y0 = z; i += 1
@@ -192,6 +208,7 @@ def porte(B, r, x, seuil, w, h, o, vrai=False, battants=1):
     elif u == "bloc":
         for x0, x1, y0, z in ((a - .16, a, b, d), (c, c + .16, b, d), (a - .16, c + .16, d, d + .18)): B.boite(r, x0, x1, y0, z, 0, .04, pi, "xXyYZ", tp, "x", .012)
         B.boite(r, a - .24, c + .24, d + .18, d + .26, 0, .13, pi, "xXyYZ", tp, "x", .025)
+    elif u == "brique" and B.moyen: B.boite(r, a - .12, c + .12, d, d + .22, 0, .02, o.get("brique", "kit_brique"), "Z")
     elif u == "brique":
         n_ = int((w + .3) / .078); mb = o.get("brique", "kit_brique")
         for i in range(n_ + 1): p = i / n_ - .5; B.boite(r.a(x + p * (w + .24), d, 0).rz(-p * .2), -.034, .034, -.004, .22, -.01, .014 + B.r.random() * .01, mb, "Z", 0, "y", .006, None, .04)
@@ -203,7 +220,7 @@ def porte(B, r, x, seuil, w, h, o, vrai=False, battants=1):
         ww = (w - 2 * k) / battants
         for i in range(battants): panneau(B, q.a(a + k + ww * i + .002, b + .015, -.01), ww - .004, yp - b - .02, o.get("porte", "panneaux"), o.get("tpo", 3))
     B.boite(r, a - .02, c + .02, b - .10, b + .012, -EP, .06, o.get("seuilm", "kit_pierre_seuil"), "xXyYZ", 0, "x", .015)
-    if seuil > .06: o.get("sansm") or marches(B, r, x, w + (.5 if u != "brique" else .4), seuil)
+    if seuil > .06: o.get("sansm") or marches(B, r, x, w + (.5 if u != "brique" else .4), seuil, sous=o.get("sous", 0))
     return H
 def auvent(B, r, x, y, w, prof, genre, o):
     """What keeps the rain off a door."""
@@ -219,9 +236,10 @@ def auvent(B, r, x, y, w, prof, genre, o):
 def tuiles(B, r, poly, mat, usure=1., t=0, evite=None, pct=.004):
     """A slope covered with true tiles. poly: its outline in the frame (X along the gutter, Y up the slope), turning left."""
     T = TUILES[mat]; k = COTE[mat]; W, H = k / T["nx"], k / T["ny"]; P = T["prof"]; X, Y = [p[0] for p in poly], [p[1] for p in poly]; x0, x1, y0, y1 = min(X), max(X), min(Y), max(Y); rnd = B.r
-    if B.loin or P == "joint":
-        q = [np.array(p) for p in poly]; B.face(r, poly, mat, t)
-        if P == "joint" and not B.loin:
+    if B.loin or B.moyen or P == "joint":
+        q = [np.array(p) for p in poly]; nappe(B, r, poly, .0 if B.loin or P == "joint" else .04, mat, True, 2.4)
+        if B.moyen: xs = [p[0] for p in poly if p[1] < y0 + .02]; B.boite(r, min(xs), max(xs), y0 - .01, y0 + .03, -.02, .045, mat, "yZ", t)
+        if P == "joint" and not B.loin and not B.moyen:
             i = math.ceil(x0 / W)
             while i * W < x1:
                 x = i * W; s = [p[1] for p in coupe(coupe(poly, 1, 0, x + .001), -1, 0, -x + .001)]
@@ -229,6 +247,7 @@ def tuiles(B, r, poly, mat, usure=1., t=0, evite=None, pct=.004):
                 i += 1
         return
     PR = dict(romane=[(0, .0), (.07, .030), (.17, .046), (.29, .040), (.39, .006), (.97, .002), (1., .0)], canal=[(0, .004), (.30, .036), (.62, .034), (1., .0)], plate=[(0, 0), (1, 0)])[P]; ep = dict(romane=.022, canal=.018, plate=.016 if mat == "kit_tuile" else .009)[P]; rec = .045 if P != "plate" else .06
+    if mat == "kit_ardoise" and (x1 - x0) * (y1 - y0) > 45: T = {**T, "ny": T["ny"] / 2}; H = k / T["ny"]          # a large roof: two rows of the picture on each row in relief
     j0, j1 = math.floor((y0 - .001) / H), math.ceil(y1 / H); PR0 = PR; nk = len(PR); px = np.array([p[0] for p in PR]) * W; pz = np.array([p[1] for p in PR]); nx = np.gradient(pz, px); acc = {}
     V, N, U, F = [], [], [], []
     for j in range(j0, j1):
@@ -253,7 +272,7 @@ def tuiles(B, r, poly, mat, usure=1., t=0, evite=None, pct=.004):
                     for m in range(nk): xx = xa + px[m] - (yy - ya) * tl; V.append((xx, yy, zz + pz[m])); N.append((-nx[m], (ep + .008) / H, 1.)); U.append((u0 + px[m] / k, v0 + (1 - (yy - ya - gl) / (H + rec)) / T["ny"] * .999))
                 for m in range(nk - 1): F += [(n0 + m, n0 + m + 1, n0 + nk + m + 1), (n0 + m, n0 + nk + m + 1, n0 + nk + m)]
                 n1 = len(V)                                  # the lower edge one sees from the street
-                if nk == 3: V += [(V[n0][0], ya + gl, .0), (V[n0 + 2][0], ya + gl, .0), V[n0 + 2], V[n0 + 1], V[n0]]; N += [(0, -1., .15)] * 5; U += [(U[n0 + m][0], v0 + e / T["ny"]) for m, e in ((0, .93), (2, .93), (2, .985), (1, .985), (0, .985))]; F += [(n1, n1 + 1, n1 + 2), (n1, n1 + 2, n1 + 3), (n1, n1 + 3, n1 + 4)]; continue
+                if nk == 3: V += [(V[n0][0], ya + gl, .004), (V[n0 + 2][0], ya + gl, .004), V[n0 + 2], V[n0 + 1], V[n0]] if j < j0 + 9 else [(V[n0][0], ya + gl, .012), (V[n0 + 2][0], ya + gl, .012), V[n0 + 1]]; m_ = 5 if j < j0 + 9 else 3; N += [(0, -1., .15)] * m_; U += [(U[n0 + m][0], v0 + e / T["ny"]) for m, e in ((0, .93), (2, .93), (2, .985), (1, .985), (0, .985))[:m_]]; F += [(n1, n1 + 1, n1 + 2)] + ([(n1, n1 + 2, n1 + 3), (n1, n1 + 3, n1 + 4)] if m_ == 5 else []); continue
                 for m in range(nk): x_, z_ = V[n0 + m][0], V[n0 + m][2]; V.append((x_, ya + gl, z_)); N.append((0, -1., .15)); U.append((U[n0 + m][0], v0 + .985 / T["ny"])); V.append((x_, ya + gl, z_ - ep if P != "canal" or j > j0 else pz[m] * .55)); N.append((0, -1., .15)); U.append((U[n0 + m][0], v0 + .93 / T["ny"]))
                 for m in range(nk - 1): z = n1 + 2 * m; F += [(z + 1, z + 3, z + 2), (z + 1, z + 2, z)]
                 if P == "plate" and abs(tl) > .03: V += [(xa, ya, 0), V[n0], V[n0 + nk], (xa, yb, 0)]; N += [(-1, 0, .2)] * 4; U += [U[n0]] * 4; z = len(V) - 4; F += [(z, z + 1, z + 2), (z, z + 2, z + 3)]
@@ -268,28 +287,30 @@ def faitiere(B, p, q, mat, t=0, rad=.115, evite=None):
     if B.loin or L < .1: return
     if mat == "kit_ardoise": mat = "kit_zinc"
     if mat == "kit_zinc": B.tube([p + u * L * i / 8 for i in range(9)], .06, "kit_zinc", 8, t, True); s = np.cross(u, (0, 0, 1)); s /= np.linalg.norm(s); [B.tri("kit_zinc", [p + g * s * .05, q + g * s * .05, q + g * s * .2 - np.array([0, 0, .14]), p + g * s * .2 - np.array([0, 0, .14])][::-g], (g * s * .6 + np.array([0, 0, .8])), [(0, 0), (L / 2, 0), (L / 2, .1), (0, .1)][::-g], t) for g in (-1, 1)]; return
-    n = max(1, round(L / .36))
+    n = max(1, round(L / (.36 if not B.moyen else 2.)))
     for i in range(n):
         a, b = p + u * (L * i / n - .03), p + u * (L * (i + 1) / n); e = np.array([0, 0, B.r.uniform(-.006, .008)]); B.tube([a + e, b + e], [rad + .012, rad - .006], mat, 8, t, True, -1.75, 1.75, (0, 0, 1))
 def gouttiere(B, a, b, mat="kit_zinc", rad=.072, retour=0):
     """A half round gutter from a to b with its hooks."""
     a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b - a); u = (b - a) / L; n = max(2, int(L / 1.2)); pen = np.array([0, 0, -.03]); P = [a + (b - a) * i / n + pen * i / n + np.array([0, 0, B.r.uniform(-.006, .004) if 0 < i < n else 0]) for i in range(n + 1)]
     if B.loin: return
+    if B.moyen: return B.tube([P[0], P[-1]], rad, mat, 8)
     B.tube(P, rad, mat, 8, 0, False, math.pi / 2, math.pi * 1.5); B.tube(P, rad - .006, mat, 8, 0, False, math.pi * 1.5, math.pi / 2)
     for p, g in ((P[0], -1), (P[-1], 1)): A = np.linspace(math.pi / 2, math.pi * 1.5, 9); e = np.array([0, 0, 1.]); s = np.cross(u, e); Q = [p + (e * math.cos(z) + s * math.sin(z)) * rad for z in A]; B.tri(mat, Q[::g], u * g, np.zeros((9, 2)), 0); B.tri(mat, Q[::-g], -u * g, np.zeros((9, 2)), 0)
     s = np.cross(u, (0, 0, 1.)); B.tube([p + s * rad for p in P], .011, mat, 5); B.tube([p - s * rad for p in P], .008, mat, 4)
-    for i in range(max(2, int(L / .7))): z = a + u * (L * (i + .5) / max(2, int(L / .7))); B.tube([z + (np.array([0, 0, 1.]) * math.cos(k) + s * math.sin(k)) * (rad + .006) + pen * .5 for k in np.linspace(math.pi / 2, math.pi * 1.5, 6)], .008, "kit_fer", 4)
+    for i in range(max(2, int(L / 1.1))): z = a + u * (L * (i + .5) / max(2, int(L / 1.1))); B.tube([z + (np.array([0, 0, 1.]) * math.cos(k) + s * math.sin(k)) * (rad + .006) + pen * .5 for k in np.linspace(math.pi / 2, math.pi * 1.5, 5)], .008, "kit_fer", 3)
 def descente(B, r, x, y, recul, mat="kit_zinc", bas=.0, casse=False):
     """A down pipe from the gutter (y, at recul in front of the wall) along the wall to the ground."""
     if B.loin: return
     z = .085; P = [(x, y, recul), (x, y - .10, recul), (x, y - .28 - recul * .4, z + .03), (x, y - .4 - recul * .4, z)]; yb = .28 + bas; P += [(x, yb + .12, z), (x, yb, z + .02), (x, yb - .12, z + .16)]; B.tube([r.p(*p) for p in P], .046, mat, 9, 0, True)
     B.tour(r.p(x, y - .1, recul), [(.05, -.07), (.085, .02), (.09, .06)], mat, 9)
-    n = max(2, int((y - 1) / 1.9))
+    n = 0 if B.moyen else max(2, int((y - 1) / 1.9))
     for i in range(n): h = .8 + (y - 1.6) * i / max(1, n - 1); B.tube([r.p(x, h, z), r.p(x, h + .045, z)], .054, mat, 9, 0, True); B.boite(r, x - .015, x + .015, h + .01, h + .035, 0, z, "kit_fer", "xXyYZ")
     a, b = r.p(x - .28, 0, -.1), r.p(x + .28, 0, .5); B.humide.append((min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1]), 0 if not casse else 0, y, .75 if casse else .45))
 def coin(B, r, x, g, y0, y1, mat, t=0, l0=.44, l1=.26, h=.31, saillie=.026):
     """Corner stones up an edge of a front: g = +1 the edge is on the left (stones go right), -1 on the right. Two fronts meet: the long and the short ones alternate."""
     if B.loin: return B.boite(r, *((x, x + .34) if g > 0 else (x - .34, x)), y0, y1, 0, .02, mat, "Z", t)
+    if B.moyen: h *= 2
     n = max(1, round((y1 - y0) / h)); h = (y1 - y0) / n
     for i in range(n):
         l = (l0 if (i + (g > 0)) % 2 else l1) + ((i * 7919) % 5) * .012; a, b = (x - saillie, x + l) if g > 0 else (x - l, x + saillie); B.boite(r, a, b, y0 + h * i + .004, y0 + h * (i + 1) - .004, -.01, saillie, mat, "Z", t, "x", .014, cz=.05)
@@ -337,11 +358,12 @@ def garde(B, r, x0, x1, y, z, h=1., genre="fer", t=0):
     if B.loin: return B.boite(r, x0, x1, y, y + h, z - .02, z, ("kit_bois_peint" if t else "kit_planches") if genre != "fer" else "kit_fer", "Zz", t, "y")
     L = x1 - x0
     if genre == "fer":
-        B.boite(r, x0, x1, y + h - .015, y + h + .015, z - .025, z + .025, "kit_fer"); B.boite(r, x0, x1, y + .08, y + .10, z - .01, z + .01, "kit_fer"); n = max(2, int(L / .12))
+        B.boite(r, x0, x1, y + h - .015, y + h + .015, z - .025, z + .025, "kit_fer"); B.boite(r, x0, x1, y + .08, y + .10, z - .01, z + .01, "kit_fer"); n = max(2, int(L / (.12 if not B.moyen else .3)))
         for i in range(n + 1): x = x0 + L * i / n; k = .014 if i in (0, n) else .007; B.boite(r, x - k, x + k, y if i in (0, n) else y + .1, y + h, z - k, z + k, "kit_fer", "xXzZ")
-        for i in range(n):
+        for i in range(0 if B.moyen else n):
             if i % 3 == 1: x = x0 + L * (i + .5) / n; B.tube([r.p(x + math.cos(a) * .045, y + h * .55 + math.sin(a) * .045, z) for a in np.linspace(0, 2 * math.pi, 9)], .006, "kit_fer", 4)
     else:                                                    # boards with a cut-out, as on the chalets
+        if B.moyen: return B.boite(r, x0, x1, y + .06, y + h, z, z + .024, "kit_bois_peint" if t else "kit_planches", "xXzZY", t, "y")
         B.boite(r, x0, x1, y + h - .05, y + h + .02, z - .06, z + .05, "kit_poutre", fil="x", ch=.01); B.boite(r, x0, x1, y + .06, y + .13, z - .035, z + .0, "kit_poutre", fil="x"); n = max(3, round(L / .155)); w = L / n
         for i in range(n):
             x = x0 + w * i; e = w * .13; dc = (B.r.random() * 3, B.r.random() * 3)
@@ -361,7 +383,7 @@ def balcon(B, r, x, y, w, prof, genre="fer", t=0, mat="kit_pierre_taille", bras=
     for s, X in ((-1, a + .04), (1, b - .04)): q = R(r.p(X, 0, 0), r.z * s, r.y); garde(B, q, *((0.02, prof - .05) if s > 0 else (-prof + .05, -.02)), y, 0. if not bois else -.0, .98, g, t)
     B.bloc(r, a, b, y - .2, y, 0, prof); B.bloc(r, a, b, y, y + 1., prof - .07, prof); B.bloc(r, a, a + .06, y, y + 1., 0, prof); B.bloc(r, b - .06, b, y, y + 1., 0, prof); coule(B, r, a, b, y - .2, 1.6, .8)
 def lanterne(B, r, x, y, t=0):
-    if B.loin: return
+    if B.loin or B.moyen: return
     B.boite(r, x - .04, x + .04, y - .02, y + .16, 0, .02, "kit_fer"); B.tube([r.p(x, y + .10, .02), r.p(x, y + .17, .10), r.p(x, y + .19, .2), r.p(x, y + .13, .24)], .008, "kit_fer", 5); q = r.p(x, y - .14, .24); B.tour(q, [(.0, .27), (.03, .25), (.10, .20), (.10, .185), (.075, .185)], "kit_fer", 6); B.tour(q, [(.055, 0), (.075, .185)], "Vitrage glass", 6); [B.tube([q + np.array([math.cos(a) * .056, math.sin(a) * .056, 0]), q + np.array([math.cos(a) * .076, math.sin(a) * .076, .185])], .006, "kit_fer", 4) for a in np.arange(6) * math.pi / 3]; B.tube([q + np.array([0, 0, .0]), q + np.array([0, 0, .11])], .016, "kit_bois_peint", 6, 8, True); B.tour(q, [(.0, -.03), (.06, -.015), (.06, .01)], "kit_fer", 6)
 def cable(B, P, Q, mou=.12, rad=.009, n=10):
     P, Q = np.array(P, float), np.array(Q, float); B.loin or B.tube([P + (Q - P) * i / n - np.array([0, 0, mou * 4 * (i / n) * (1 - i / n)]) for i in range(n + 1)], rad, "kit_fer", 4)

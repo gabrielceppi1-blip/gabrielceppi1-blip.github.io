@@ -3,3 +3,6 @@ Poly Haven (https://polyhaven.com, CC0) : castle_wall_varriation (kit_moellon), 
 ambientCG (https://ambientcg.com, CC0) : Metal052C (kit_zinc), Metal046B (kit_fer), Concrete012 (kit_pierre_seuil, relief de sol_bordure), Granite002A (sol_bordure), Gravel035 (sol_gravier), LeafSet009 et LeafSet010 (sol_feuilles).
 Faits par nous : plaques et grilles (sol_fontes), affiches, publicités peintes, fissures (murs_traces2), murs2.js, sols2.js, traces2.js. La ville de Val-Cendré, ses commerces et ses fêtes sont inventés.
 Les caractères des affiches sont ceux de Liberation (licence SIL OFL), dessinés dans l'image.
+
+Deuxième partie, les sols de Montambre (24 décembre). Toujours des photos CC0 de Poly Haven : large_square_pattern_01 (sol_beton), leafy_grass (nat_sol0), leaves_forest_ground (nat_sol2), brown_mud_03 (nat_sol3), rocks_ground_09 (nat_sol4), river_small_rocks (nat_sol5), marble_cliff_03 (nat_sol6), rocks_ground_01 (nat_sol8), snow_02 (nat_sol9). nat_sol1 et nat_sol7 sont ceux de la 2.1, agrandis.
+Faits par nous : sols_monts.js (rues, trottoirs, routes, cours et quai), les corrections de nature.js et de monde.js. Montambre, ses villages et leurs noms sont inventés.

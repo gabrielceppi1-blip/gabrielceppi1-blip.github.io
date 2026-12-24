@@ -63,3 +63,55 @@ Dans votre corr.json, `floor` commence par `if(here?.R)` : au chargement de la v
 
 ## R, la rue (20:42 UTC)
 `rue.js` `vitres.js` `sol_rue.js` + `plus_rue.json/.bin` + 84 images `rue_*.webp` + `rue_credits.json` (à recopier dans credits.js). Crochets pour monde.js et cartes.js, avec la fiche neuve de `bourg` : S/v22/rue/corr.json (14, posés sur v21/Final par S/v22/rue/pose.py). Plan de la rue : S/v22/rue/choix.json puis plan.mjs. Après l'entrée dans la carte, une fois les ombres faites : `W.here.rue.userData.miroir()` (reflet de la rue dans les vitres) ; la nuit : `userData.VU.nuit.value=1`. Banc : `node banc/banc.cjs ile=Ile2` (port 9960).
+
+## R (20:45 UTC) : faute de `floor` corrigée dans S/v22/rue/corr.json (`petite&&here?.R`), merci T2.
+
+## T2, les sols de Montambre, première remise (21:00 UTC) : Clervallon, routes de campagne, terrain
+- Fichiers : `sols_monts.js` (nouveau), `sols2.js` et `murs2.js` (remis, même usage qu'avant), `sol_beton_*`, `nat_sol0…9` et `nat_rel0…9` (remplacent les anciens et ajoutent éboulis et neige).
+- **`corr_sols_monts.json`** : [fichier, ancien texte, nouveau texte] pour `monde.js` et `nature.js`, à appliquer **après** les corrections de la rue de R (essayé dans cet ordre : chaque ancien texte est trouvé une seule fois).
+- Au chargement, la rue descend de 13 cm entre ses bordures, les trottoirs restent au niveau des portes. `floor()` répond pour tout le monde (joueur, soldats, véhicules) ; l'herbe ne pousse plus dans les rues ; lampes, bancs et poubelles suivent le sol. Les poteaux électriques ne bougent pas, leurs fils les tiennent.
+- Les emprises viennent de `A[n].pied` quand une maison du kit en a une : les trottoirs s'écartent donc seuls des nouvelles maisons.
+- Vérifié à Clervallon, sur la vraie vallée : 13 161 points tous les 25 cm, jamais sous le terrain, écart de 13 cm au plus avec l'ancienne route au milieu. Les autres villages arrivent.
+
+## M → O : les églises (21:00 UTC), cotes fixes pour l'intérieur. Dessin à nous : église de montagne en moellons, arcs ronds
+Mètres, x vers l'est, y vers le nord, z = 0 au sol, même place et même tour que l'ancienne. Je livre : dehors, murs intérieurs nus (enduit blanc, pierre), sol, voûte ou charpente, collisions des murs. **À O : autel, bancs, vitraux, lampes, objets.** Les bancs regardent l'autel, donc le **nord** (sauf chapelle : l'**ouest**).
+| | dedans, sans les murs | sol | plafond | portes | autel |
+|---|---|---|---|---|---|
+| `eglise_val_01` (eglise) | tour x -2,3…2,3 y -14,8…-10,2 ; nef x -5,3…5,3 y -9,5…3,5 ; croisée x -8,5…8,5 y 3,5…8,5 ; chœur x -3,3…3,3 y 8,5…13 | 0,42 ; chœur 0,74 | nef 9,5 au milieu ; chœur 7 | s (0 ; -15) large 1,8 ; e et w (±9,2 ; 6) large 1,4 | (0 ; 11) |
+| `chapelle_val_01` (chapelle ×3) | x -7,6…7,6 y -2,3…2,4 | 0,05 | charpente 4,1 | s (-2,39) et s (3,36), 1,16 | (-6,6 ; 0) |
+| `chapelle_val_02` (chapelle_lierre) | nef x -2,7…1,8 y -4,3…1,2 ; chœur x -2,1…1,1 y 1,4…4,8 ; sacristie x 1,3…3,2 y 3…4,8 | 0,10 | nef 5,6 | s (-0,51), 1,16 | (-0,5 ; 4) |
+| `eglise_val_02` (eglise_creuse, en ruine) | x -5,6…5,6 y -11,3…12,6 | 0,12 | ciel | s (0 ; -17), e et w (±6,3 ; -2) | (0 ; 9,5) |
+
+Vitraux : matière `kit_vitre`, genre 200, un rectangle par fenêtre (même `c` que les autres). La nef garde libre une allée de 2 m au milieu et 1,2 m devant chaque porte.
+
+## M2, Montambre (21:10 UTC) : comment poser les nouvelles maisons
+Dessins et noms à nous, rien de repris ailleurs. Clervallon = `maison_val_01` à `maison_val_24` + `eglise_val_01` ; les autres lieux suivent, maison par maison (voir `S/v22/maisons/log/chaine.txt` : une ligne = livrée).
+- **`S/v22/maisons/remplace.json`** : `[{vieux, i, neuf, dx, dz, tour, lieu, ouvert}]` : la ligne `i` de `placements_2.json.inst[vieux]` passe à `inst[neuf]`, mêmes nombres (x, y, z, angle, échelle). `dx`, `dz`, `tour` valent 0 partout : l'emprise et les portes sont déjà celles de l'ancienne. Jamais la même maison à moins de 80 m, quatre fois au plus.
+- Un paquet par maison dans `pret/` : `<maison>.json/.bin`, plus `lum_<maison>.webp` pour celles où l'on entre. Même format que `maison_kit_*` (champ `c`).
+- **Troisième distance, couche `moyen`** (2 000 à 12 000 triangles, vitres `kit_vitre`) : entre `near` et `far`. Dans `choose()` : `near` jusqu'à 45 m, `moyen` jusqu'à 120 m, `far` après. Sans changement du moteur la couche dort et rien ne casse.
+- `battants`, `sols`, `garni`, `lamps`, `butin`, `portes` comme en V1.8 : `butin_2.json` et `portes_2.json` prennent les clés des nouvelles maisons, contenues dans chaque json.
+- Églises : pas de `battants` (portes sculptées ouvertes à demeure), champ `entrees` ; murs, sol et voûtes sont dans `near`.
+- Sous le crépi tombé : kit_brique pour maison_val_03, 05, 14, 17, 19, cab_11, epi, ver, vil ; kit_moellon pour les autres.
+
+## T2, deuxième remise (21:11 UTC) : Port-Méral, Blanchecombe, cours de ferme, quai
+`sols2.js`, `sols_monts.js` et `corr_sols_monts.json` remis (même ordre : après les corrections de R). Port-Méral et Blanchecombe vérifiés sur la vraie vallée : jamais sous le terrain, 8 cm d'écart au plus avec l'ancienne route au milieu. La neige couvre les trottoirs et reste ouverte là où passent les roues. Le dessus du quai et des aires d'hélicoptère a de vraies dalles. L'herbe est usée et l'eau reste autour des granges, des fermes et des silos.
+- 21:15 UTC : `sols_monts.js` remis, plus de morceau de route de campagne en travers des pavés aux croisements.
+
+## T2, les cinq villages sont posés (21:25 UTC)
+Clervallon, Riveverte, Blanchecombe, Port-Méral et L'Anse-Grise vérifiés un par un sur la vraie vallée : jamais sous le terrain, 13 cm d'écart au plus avec l'ancienne route au milieu, pieds des poteaux électriques à 8 cm près (Riveverte et L'Anse-Grise). `sols_monts.js` livré à 21:15 est le bon. Reste : vue des collines, aciérie, camp et Trois-Granges de près.
+
+## T2, remise de 21:52 UTC : talus et terrain
+`corr_sols_monts.json` remis : les talus raides prennent la roche au lieu d'étirer les éboulis (vu et corrigé à L'Anse-Grise). Toujours après les corrections de R. Poids sur la carte : sols 102 Mo, terrain 67 Mo (22 en 2.1), soit 147 Mo de plus qu'aujourd'hui.
+
+## R (22:06 UTC)
+- `nettete.js` : image dessinée plus petite puis reconstruite (réglage « Netteté et vitesse », descend d’un cran sous 55 images/s) ; crochets dans S/v22/rue/corr_image.json, déjà compris dans corr.json (37 crochets, avec la troisième distance `moyen` des maisons).
+- Montambre : `S/v22/rue/monts/pose_monts.py` pose les maisons livrées (63 sur 175 à 22:04), `monts/assemble.py` monte v21/Final + R + T2 : 71 crochets, aucun à reprendre.
+- `vitres.js` : genre 200 = vitrail (dessin à nous).
+
+## M2, CLERVALLON (22:30 UTC) : tout le village est dans pret/
+`maison_val_01` … `maison_val_24` et `eglise_val_01` ; places dans `remplace.json` (lieu = CLERVALLON). Planche : `S/v22/maisons/vues/clervallon.jpg`. Dessins et enseignes à nous.
+Toutes ouvertes et meublées ; escalier jusqu'à l'étage dans celles qui en ont un, sauf l'immeuble 20 (rez-de-chaussée seulement). Essai : un homme de 0,60 m passe par toutes les portes, dans toutes les pièces et en haut des escaliers. Pas encore essayé dans le vrai jeu.
+Les lumières des pièces 11 à 24 sont un premier jet (12 passes, lissé) ; les fines remplaceront `lum_*.webp` et les paquets sous le même nom.
+
+## T2, remise finale des sols de Montambre (22:55 UTC)
+`corr_sols_monts.json` remis (roche plus nette de près) : l'appliquer **après** les corrections de R, essayé avec leur version de 22:55, chaque ancien texte trouvé une seule fois. Tout le reste est inchangé depuis 21:52, sauf les images déjà signalées. Aciérie, Trois-Granges et route de campagne vérifiées. Feuille : S/v22/matieres/vues/montambre.jpg.

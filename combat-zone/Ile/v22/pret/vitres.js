@@ -16,7 +16,7 @@ vec3 papier(float k){return k<.17?vec3(.52,.44,.30):k<.33?vec3(.30,.37,.30):k<.5
 `;
 const CORPS=`
 {vec3 Nw=normalize(vWn),Bw=normalize(vec3(0.,1.,0.)-Nw*Nw.y),Tw=cross(Bw,Nw),V=normalize(vWp-cameraPosition);
- vec2 dim=max(vC.gb*4.,vec2(.2));float id=floor(vC.r*255.+.5)+graine,shop=step(.25,vC.a);vec2 m=vM;
+ vec2 dim=max(vC.gb*4.,vec2(.2));float id=floor(vC.r*255.+.5)+graine,shop=step(.25,vC.a)*step(vC.a,.6);vec2 m=vM;
  float a1=vh(id),a2=vh(id+17.),a3=vh(id+31.),a4=vh(id+47.),a5=vh(id+59.),a6=vh(id+71.),fin=clamp(max(fwidth(m.x),fwidth(m.y))*40.,0.,1.);
  /* --- light that comes in from the street --- */
  vec3 ciel=getIBLIrradiance(normalize(normal))*RECIPROCAL_PI,sol=vec3(0.),Ls=vec3(0.,0.,1.);
@@ -69,6 +69,10 @@ const CORPS=`
  vec2 e=min(m,dim-m);vec2 ep=min(fract(m/cw),1.-fract(m/cw))*cw;float bo=smoothstep(.16,.0,min(ep.x,ep.y)),pl=vno(vec2(m.x*31.+id,m.y*1.6))*.6+vno(m*7.+id)*.4,sale=clamp(bo*.42*(.4+pl)+.03+.20*smoothstep(.55,.95,pl)*(.4+.6*a2),0.,.5)*vg;
  vec3 pou=vec3(.30,.275,.225)*(ciel+sol*max(Ls.z,0.)*.55);
  vec3 fond=mix(piece*mix(1.,.86,vg),re,F*vg);fond=mix(fond,pou,sale*.34);fond=mix(fond,(ciel+sol*.5)*.75,clamp(fel,0.,1.)*.55);
+ if(vC.a>.6){/* a church window (200): lozenges of coloured glass held by lead, a wheel of petals in the upper part, a border; our own drawing */vec2 q=m,c0=vec2(dim.x*.5,dim.y-dim.x*.62);float bd=min(min(q.x,dim.x-q.x),min(q.y,dim.y-q.y)),cel=.17,pl=0.;vec2 l=vec2(q.x+q.y*.62,q.x-q.y*.62)/cel,k=floor(l),j=abs(fract(l)-.5);float bord_=min(.5-j.x,.5-j.y)*cel,ton=vh2(k+id),ro=length(q-c0)/(dim.x*.40);vec3 v_=ton<.30?vec3(.10,.22,.46):ton<.52?vec3(.52,.36,.09):ton<.72?vec3(.12,.34,.20):ton<.88?vec3(.46,.10,.08):vec3(.62,.60,.50);
+  if(ro<1.){float an=atan(q.y-c0.y,q.x-c0.x)*8./6.2832,ip=floor(an+.5),f=abs(an-ip);bord_=min(min((.5-f)*ro*dim.x*.30,abs(ro-.34)*dim.x*.40),(1.-ro)*dim.x*.40);v_=ro<.34?vec3(.60,.42,.10):mod(ip,2.)<.5?vec3(.12,.20,.48):vec3(.50,.11,.10);}
+  if(bd<.075){v_=mod(floor((q.x+q.y)/.15),2.)<.5?vec3(.50,.36,.12):vec3(.10,.20,.38);bord_=min(bd,abs(bd-.075));}float plomb=smoothstep(.006+fwidth(q.x),.002,bord_);v_*=.75+.5*vno(q*9.+id);
+  vec3 vi=v_*(ciel*.34+sol*max(Ls.z,0.)*.22)+v_*mix(0.,1.,nuit)*vec3(1.,.70,.40)*.55;fond=mix(mix(vi,vec3(.018),plomb),re,F*.55*(1.-plomb));}
  reflectedLight.directDiffuse=vec3(0.);reflectedLight.indirectDiffuse=vec3(0.);reflectedLight.indirectSpecular=vec3(0.);reflectedLight.directSpecular*=vg*(1.-sale)*.8;totalEmissiveRadiance=fond;}
 `;
 let mat=null;

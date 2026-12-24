@@ -81,12 +81,30 @@ class Corps:
                 for e in s.croupes: sg = 1 if f.x @ s.F[e].z > 0 else -1; th = (s.Z - s.croupes[e][0]) / s.croupes[e][1]; q = coupe(q, sg * th, sn, s.croupes[e][0] - h0 + th * s.L / 2)
             else:
                 for e in (s.A, s.Bs): sg = 1 if f.x @ s.F[e].z > 0 else -1; q = coupe(q, sg * s.tan(e), sn, s.he(e) - h0 + s.tan(e) * s.P / 2)
-            polys[side] = q; ev = s.evite.get(side); tuiles(B, r, q, s.toit_, s.usure, s.tt, (lambda a, b, r=r, ev=ev: any(e(r.p(a, b)) for e in ev)) if ev else None)
+            polys[side] = q; ev = s.evite.get(side); tr = getattr(s, "trou_toit", None); f_ = (lambda a, b, r=r, ev=ev or [], side=side: any(e(r.p(a, b)) for e in ev) or bool(tr and tr(side, a, b))) if ev or tr else None
+            if tr and (B.loin or B.moyen):                   # from far: squares of roof, the open ones left out
+                xs, ys = [p[0] for p in q], [p[1] for p in q]; n1, n2 = max(2, round((max(xs) - min(xs)) / (2.4 if B.loin else 1.2))), max(2, round((max(ys) - min(ys)) / (2.4 if B.loin else 1.2)))
+                for i in range(n1):
+                    for j in range(n2):
+                        a, b, c_, d = min(xs) + (max(xs) - min(xs)) * i / n1, min(xs) + (max(xs) - min(xs)) * (i + 1) / n1, min(ys) + (max(ys) - min(ys)) * j / n2, min(ys) + (max(ys) - min(ys)) * (j + 1) / n2; w_ = list(q)
+                        if tr(side, (a + b) / 2, (c_ + d) / 2): continue
+                        for h_ in ((1, 0, b), (-1, 0, -a), (0, 1, d), (0, -1, -c_)): w_ = coupe(w_, *h_) if w_ else w_
+                        if len(w_) > 2: B.face(r, [(*v, .04) for v in w_], s.toit_, s.tt); B.face(r, [(*v, -.05) for v in w_][::-1], "kit_planches", 0, "x")
+            else: tuiles(B, r, q, s.toit_, s.usure, s.tt, f_)
             B.dep = None; B.bute(r.P([(*p, .03) for p in q])); B.dep = s.flechi() if not B.loin else None
-            if not B.loin: nappe(B, r, q, -.012, "kit_planches")
-            nappe(B, r, q, -.065, "kit_planches", False)
+            if not tr:
+                if not B.loin: nappe(B, r, q, -.012, "kit_planches")
+                nappe(B, r, q, -.065, "kit_planches", False)
+            else:
+                xs, ys = [p[0] for p in q], [p[1] for p in q]; ligne = lambda k, v: [p[k] for p in coupe(coupe(q, *((1, 0, v + .03) if k else (0, 1, v + .03))), *((-1, 0, -v + .03) if k else (0, -1, -v + .03)))]
+                for x in np.arange(min(xs) + .15, max(xs) - .05, 1.3 if B.loin else .65):
+                    l_ = ligne(1, x); l_ and B.boite(r, x - .045, x + .045, min(l_) + .03, max(l_) - .02, -.17, -.045, "kit_poutre", "xXzZyY" if not B.loin else "Zz", 0, "y")
+                for y in np.arange(min(ys) + .2, max(ys) - .1, 99 if B.loin or B.moyen else .36):
+                    l_ = ligne(0, y)
+                    if l_ and B.r.random() < .86: a, b = min(l_) + .05, max(l_) - .05; m_ = (a + b) / 2 + B.r.uniform(-1, 1); [B.boite(r, u, v, y - .02, y + .02, -.045, -.018, "kit_planches", "yYZz", 0, "x") for u, v in ((a, m_ - B.r.uniform(0, .5)), (m_, b)) if v - u > .3 and B.r.random() < .9]
             y0 = -ov
-            if not B.loin:                                   # the ends of the rafters, seen from below
+            if B.moyen: xs = [p[0] for p in q if p[1] < y0 + .02]; B.boite(r, min(xs), max(xs), y0 - .012, y0 + .012, -.17, .012, "kit_planches", "yz", 0, "x")
+            elif not B.loin:                                 # the ends of the rafters, seen from below
                 xa, xb = min(p[0] for p in q if p[1] < y0 + .02), max(p[0] for p in q if p[1] < y0 + .02); n = max(2, round((xb - xa - .3) / chevrons))
                 for i in range(n + 1): x = xa + .15 + (xb - xa - .3) * i / n; ym = [p[1] for p in coupe(coupe(q, 1, 0, x + .04), -1, 0, -x + .04)]; ym = min(.30, max(ym) - .06) if ym else -9; ym > y0 + .1 and B.boite(r, x - .038, x + .038, y0 + .03, ym, -.175, -.066, "kit_poutre", "xXyz", 0, "y")
                 B.boite(r, xa, xb, y0 - .012, y0 + .012, -.17, .012, "kit_planches", "yzYZxX", 0, "x")
@@ -95,9 +113,9 @@ class Corps:
                 for g in (-1, 1):                            # board along the edge of a gable
                     ge = [e for e in s.G if (f.x @ s.F[e].z > 0) == (g > 0)][0]; e = [] if ge in s.croupes and s.croupes[ge][0] <= s.HA + .3 else [p[1] for p in q if abs(p[0] - Lx * g) < .02]
                     if len(e) > 1 and max(e) - min(e) > .3:
-                        n = 1 if B.loin else 5; a, b = min(e), max(e)
+                        n = 1 if B.loin else 2 if B.moyen else 5; a, b = min(e), max(e)
                         for i in range(n): B.boite(r, *((Lx - .03, Lx) if g > 0 else (-Lx, -Lx + .03)), a + (b - a) * i / n, a + (b - a) * (i + 1) / n, -.21, .02, rive, "xXzZ" if not B.loin else "xX", s.tb, "y")
-                        if s.toit_ in ("kit_tuile", "kit_tuile_vieille") and not B.loin:
+                        if s.toit_ in ("kit_tuile", "kit_tuile_vieille") and not B.loin and not B.moyen:
                             n = int((b - a) / .36)
                             for i in range(n): p, z = r.p(Lx * g - .03 * g, a + (b - a) * i / n - .02, .035), r.p(Lx * g - .03 * g, a + (b - a) * (i + 1) / n, .025); B.tube([p, z], [.095, .082], s.toit_, 8, s.tt, True, -math.pi, math.pi, r.z)
         # ridge and hips
@@ -169,14 +187,15 @@ def marquise_toile(B, r, x0, x1, y, prof, t):
     B.tube([r.p(x0, y + dy, prof), r.p(x1, y + dy, prof)], .018, "kit_fer", 6, 0, True); B.boite(r, x0, x1, y - .06, y + .05, 0, .09, "kit_zinc", "xXyYZ")
     for x in (x0 + .06, x1 - .06): B.tube([r.p(x, y - .55, .02), r.p(x, y - .62, prof * .5), r.p(x, y + dy - .01, prof)], .012, "kit_fer", 5)
 def corniche(C, y, mat=None, t=0, s=.16, sides="snew", modillons=.55):
-    B = C.B; mat = mat or C.pierre
+    B = C.B; mat = mat or C.pierre; B.simple = y > 5.
     for side in sides:
         f = C.F[side]; w = C.lg[side] / 2
-        if B.loin: B.boite(f, -w - s, w + s, y, y + .22, 0, s, mat, "xXyYZ", t); continue
+        if B.loin or B.moyen: B.boite(f, -w - s, w + s, y, y + .22, 0, s, mat, "xXyYZ", t); continue
         for a, b, e in ((0, .08, s * .45), (.08, .17, s * .8), (.17, .24, s + .04)): B.boite(f, -w - e, w + e, y + a, y + b, 0, e, mat, "xXyYZ", t, "x", .02)
         if modillons:
             n = round(2 * w / modillons)
             for i in range(n + 1): x = -w + .08 + (2 * w - .16) * i / n; B.boite(f, x - .055, x + .055, y - .15, y, 0, s * .75, mat, "xXyZ", t, "x", .03)
+    B.simple = False
 def bande(C, y, h=.14, s=.05, mat=None, t=0, sides="snew", moulure=True):
     for side in sides: w = C.lg[side] / 2 + s; bandeau(C.B, C.F[side], -w, w, y, h, s, mat or C.pierre, t, moulure)
 def pilastre(C, side, x, w, y0, y1, s=.12, mat=None, t=0, tete=True):
@@ -187,7 +206,7 @@ def pilastre(C, side, x, w, y0, y1, s=.12, mat=None, t=0, tete=True):
 def verriere(C, side, x, y, w, h, arc_=.22, vrai=False, brique="kit_brique", tbr=0):
     """A tall workshop window of thin iron bars under a low arch."""
     B, r = C.B, C.F[side]; H = (x - w / 2, y, x + w / 2, y + h); C.H[side].append(H); a, b, c, d = H
-    if B.loin: vitre(B, r, a, c, b, d, .02, 120); B.boite(r, a - .14, c + .14, d, d + .42, 0, .03, brique, "Z", tbr); B.boite(r, a - .08, c + .08, b - .09, b, 0, .08, C.pierre, "YZ"); [B.boite(r, v - .02, v + .02, b, d, 0, .03, "kit_fer", "Z") for v in (a + w * .33, a + w * .67)]; return H
+    if B.loin or B.moyen: vitre(B, r, a, c, b, d, .02, 120); B.boite(r, a - .14, c + .14, d, d + .42, 0, .03, brique, "Z", tbr); B.boite(r, a - .08, c + .08, b - .09, b, 0, .08, C.pierre, "YZ"); [B.boite(r, v - .02, v + .02, b, d, 0, .03, "kit_fer", "Z") for v in (a + w * .33, a + w * .67)]; return H
     tableau(B, r, H, C.mur_, C.t, .22); arc_ and arc(B, r, H, arc_, C.mur_, C.t, .22); q = r.a(0, 0, -.17); vitre(B, q, a, c, b, d, 0, 120); k = .022; nx, ny = max(2, round(w / .42)), max(3, round(h / .40)); bx = lambda *v: B.boite(q, *v, "kit_fer", "xXyYZ")
     for u, v in ((a, a + .05), (c - .05, c)): bx(u, v, b, d, -.02, .035)
     for u, v in ((b, b + .05), (d - .05 - arc_ * .3, d)): bx(a, c, u, v, -.02, .035)
@@ -201,7 +220,7 @@ def verriere(C, side, x, y, w, h, arc_=.22, vrai=False, brique="kit_brique", tbr
 def grande_porte(C, side, x, w, h, t=1, genre="coulisse", s0=.05):
     """The big door of a barn or a workshop, on its rail in front of the wall."""
     B, r = C.B, C.F[side]
-    if B.loin: return panneau(B, r.a(x - w / 2, 0, .08), w, h, "", t)
+    if B.loin or B.moyen: return panneau(B, r.a(x - w / 2, 0, .08), w, h, "", t)
     B.boite(r, x - w / 2 - .12, x + w * .95, h + .14, h + .20, .03, .10, "kit_fer", "xXyYZ"); n = 2 if w > 2.4 else 1; ww = w / n
     for i in range(n):
         q = r.a(x - w / 2 + ww * i + (.012 if i else 0), s0, .10); m = "kit_bois_peint"; k = max(4, round(ww / .19))
@@ -223,7 +242,7 @@ def appentis(C, side, x0, x1, hh, prof, bas=2.15, toit=None):
                 if (g < 0 and i == 0) or (g > 0 and i == n): continue
                 q = R(f.p(x, bas - .75, prof - .085), (f.x * g * .7 + f.y * .7) / .99, (f.y * .7 - f.x * g * .7) / .99); q = R(q.o, q.x, np.cross(f.z, q.x), f.z); B.boite(q, 0, .8, -.04, .04, -.04, .04, "kit_poutre", "yYzZ", 0, "x")
     B.boite(f, x0, x1, bas - .18, bas - .0, prof - .17, prof + .0, "kit_poutre", "xXyYzZ", 0, "x", .012)
-    if B.loin: return B.boite(f, x0 + .3, x1 - .5, 0, 1.3, 0, .5, "kit_poutre", "xXYZ")
+    if B.loin or B.moyen: return B.boite(f, x0 + .3, x1 - .5, 0, 1.3, 0, .5, "kit_poutre", "xXYZ")
     for i in range(max(2, round((x1 - x0) / .7))): x = x0 + .1 + (x1 - x0 - .2) * i / max(1, round((x1 - x0) / .7) - 1); B.boite(r, x - .04, x + .04, -.26, L, -.16, -.05, "kit_poutre", "xXyz", 0, "y")
     a, b = x0 + .4, x1 - .6; y = .08
     for j in range(8):                                       # split logs, their ends towards us

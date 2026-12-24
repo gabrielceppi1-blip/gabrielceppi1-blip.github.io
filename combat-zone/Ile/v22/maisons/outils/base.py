@@ -29,8 +29,11 @@ def coupe(poly, a, b, c):
     return out if len(out) > 2 else []
 class Bati:
     """All that is built: triangles by layer and material, what stops people, sources of streaks and of damp."""
-    def __init__(s, seed=0, loin=False):
-        s.r = random.Random(seed); s.loin = loin; s.T = {}; s.col = []; s.dep = None; s.coul = []; s.humide = []; s.nvit = 0; s.couche = "near"; s.trous = {}
+    def __init__(s, seed=0, loin=False, moyen=False):
+        s.r = random.Random(seed); s.loin = loin; s.moyen = moyen; s.seed = seed; s.T = {}; s.col = []; s.dep = None; s.coul = []; s.humide = []; s.nvit = 0; s.couche = "near"; s.trous = {}; s.simple = False; s.suie = []
+    def loc(s, p):
+        """Dice that depend only on the place: the same at the three distances."""
+        return random.Random(int(round(p[0] * 20)) * 7919 + int(round(p[1] * 20)) * 104729 + int(round(p[2] * 20)) * 1299709 + s.seed)
     def tri(s, mat, P, N, U, t=0, X=None):
         """P: places [n,3], N one normal or n, U [n,2] (already divided), X: triangles."""
         P = np.asarray(P, float); n = len(P)
@@ -54,19 +57,22 @@ class Bati:
         s.tri(mat, P, n, uv, t)
     def boite(s, r, x0, x1, y0, y1, z0, z1, mat, f="xXyYzZ", t=0, fil=None, ch=0., dec=None, cz=None):
         """A box in a frame. f: faces wanted. fil: the axis its grain follows ('x','y','z'). ch: chamfer of the edges of the front (Z)."""
-        if s.loin: ch = 0
+        if s.loin or s.moyen or s.simple: ch = 0
+        if s.moyen:
+            e = sorted((x1 - x0, y1 - y0, z1 - z0))
+            if e[2] < .16 or e[1] < .03: return
         d = dec or (s.r.random() * 3, s.r.random() * 3); uvp = None
         if mat == "kit_pierre_taille":                       # one stone of the picture on each stone of the house
             w, h, L = x1 - x0, y1 - y0, z1 - z0
-            if w > 1.05 and h < .6 and not s.loin:
+            if w > 1.3 and h < .6 and not s.loin and not s.moyen and not s.simple:
                 n = max(2, round(w / .8)); e = [x0 + w * i / n + (s.r.uniform(-.08, .08) if 0 < i < n else 0) for i in range(n + 1)]
                 for i in range(n): s.boite(r, e[i] + (.002 if i else 0), e[i + 1] - (.002 if i < n - 1 else 0), y0, y1, z0, z1, mat, f.replace("x", "" if i else "x").replace("X", "" if i < n - 1 else "X"), t, fil, ch, None, cz)
                 return
-            if h > .6 and w < .6 and not s.loin:
+            if h > .6 and w < .6 and not s.loin and not s.moyen and not s.simple:
                 n = max(2, round(h / .42)); e = [y0 + h * i / n + (s.r.uniform(-.05, .05) if 0 < i < n else 0) for i in range(n + 1)]
                 for i in range(n): s.boite(r, x0, x1, e[i] + (.002 if i else 0), e[i + 1] - (.002 if i < n - 1 else 0), z0, z1, mat, f, t, fil, ch, None, cz)
                 return
-            if w <= 1.05 and h <= .7:
+            if w <= 1.3 and h <= .7 and not s.simple:
                 q = [b for b in PIERRES if (b[2] - b[0]) * 2 >= w * .92 and (b[3] - b[1]) * 2 >= h * .92] or [b for b in PIERRES if (b[2] - b[0]) * 2 >= w * .75] or [PIERRES[5], PIERRES[19]]; b = q[s.r.randrange(len(q))]; ku, kv = min(.5, (b[2] - b[0]) / w), min(.5, (b[3] - b[1]) / h); u0, v0 = b[0] + (b[2] - b[0] - ku * w) * s.r.random(), b[1] + (b[3] - b[1] - kv * h) * s.r.random(); lu, lv = b[2] - u0, b[3] - v0
                 uvp = lambda Q, g: None if (g in "yY" and L > .36) or (g in "xX" and L > .7) else [(u0 + min(lu, ((z1 - q[2]) % .8 if g in "xX" else q[0] - x0) * ku), v0 + min(lv, ((z1 - q[2]) % .35 if g in "yY" else y1 - q[1]) * kv)) for q in Q]
         a = min(ch, (x1 - x0) / 3, (y1 - y0) / 3); b = min(cz or ch, (z1 - z0) * .8); zf = z1 - b
@@ -84,6 +90,9 @@ class Bati:
     def tube(s, pts, rad, mat, n=8, t=0, bouts=False, a0=0., a1=2 * math.pi, ref=None):
         """A pipe along points; a0..a1: only a part of the round (a gutter); ref: which way the angle 0 looks."""
         if s.loin: n = max(3, n // 3)
+        if s.moyen:
+            if np.max(rad) < .011: return
+            n = max(4, n // 2); bouts = False
         P = np.asarray(pts, float); rad = np.broadcast_to(np.asarray(rad, float), (len(P),)); T = np.gradient(P, axis=0) if len(P) > 2 else np.repeat(P[1:] - P[:1], 2, 0); T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
         A = np.linspace(a0, a1, n + 1); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); k = COTE.get(mat, 1); V, N, U = [], [], []; up = np.array(ref if ref is not None else ((0, 0, 1) if abs(T[0][2]) < .9 else (1, 0, 0)), float)
         for i, p in enumerate(P):
@@ -94,6 +103,7 @@ class Bati:
     def tour(s, o, prof, mat, n=10, t=0):
         """Something turned on a lathe, standing at o: (radius, height)."""
         if s.loin: n = 4
+        if s.moyen: n = max(5, n // 2)
         A = np.linspace(0, 2 * math.pi, n + 1); V, N, U = [], [], []; k = COTE.get(mat, 1); m = n + 1
         for i, (a, h) in enumerate(prof): q, w = prof[max(0, i - 1)], prof[min(len(prof) - 1, i + 1)]; d = (w[1] - q[1], -(w[0] - q[0])); l = math.hypot(*d) or 1; V.append(np.stack([o[0] + np.cos(A) * a, o[1] + np.sin(A) * a, np.full(m, o[2] + h)], 1)); N.append(np.stack([np.cos(A) * d[0] / l, np.sin(A) * d[0] / l, np.full(m, d[1] / l)], 1)); U.append(np.stack([A * .1 / k, np.full(m, -h / k)], 1))
         X = [q for i in range(len(prof) - 1) for j in range(n) for q in ((i * m + j, i * m + j + 1, (i + 1) * m + j + 1), (i * m + j, (i + 1) * m + j + 1, (i + 1) * m + j))]; s.tri(mat, np.concatenate(V), np.concatenate(N), np.concatenate(U), t, X)
@@ -137,6 +147,7 @@ def couleurs(B, graine=0, rayons=18):
         if re_toit(k[1]): r = np.maximum(r, np.clip((bruit(P, .55, graine + 3) - .56) * 3.2, 0, .85) * (N[:, 2] > .2))
         c_ = np.zeros(len(P))
         for x0, y0, x1, y1, zb, zh, f in B.coul: ins = (P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] > y0) & (P[:, 1] < y1) & (z < zh + .02) & (z > zb); c_ = np.maximum(c_, ins * f * np.clip((z - zb) / max(zh - zb, .01), 0, 1) * (.5 + .7 * b2))
+        for x0, y0, x1, y1, z0, z1, f in B.suie: ins = (P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] > y0) & (P[:, 1] < y1) & (z > z0) & (z < z1); s = np.maximum(s, ins * f * (.62 + .5 * b1) * np.clip((z1 - z) / max(.35 * (z1 - z0), .2), 0, 1))
         out[k] = np.stack([np.clip(r, 0, 1) * 255, np.clip(c_, 0, 1) * 255, np.clip(s * 1.15, 0, 1) * 255, T[..., 8].reshape(-1)], 1).reshape(-1, 3, 4)
         if k[1] == "kit_vitre": out[k] = T[..., 9:13] if T.shape[2] > 9 else out[k]
     return K, out
