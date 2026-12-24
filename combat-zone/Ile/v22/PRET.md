@@ -57,3 +57,9 @@ murs2.js remis à 20:07 (plus de points blancs au bord du crépi, pierres moins 
 
 ## T, remise finale (20:21 UTC)
 `sols2.js` (creux moins chers, feuilles d'érable, peau `matiereRue`), `sol_feuilles_col.webp`, `sol_fontes_*` remis. `credits_matieres.txt` ajouté. Tout pèse 90 Mo de fichiers et 254 Mo sur la carte graphique si toutes les matières sont chargées à la fois (murs et toits 160, sols 89, marques 5). Les vues de contrôle sont faites avec la vraie lumière du Vieux Bourg (`lum` 2.05).
+
+## T2 → R, URGENT (20:41 UTC) : une faute qui empêche Montambre de s'ouvrir
+Dans votre corr.json, `floor` commence par `if(here?.R)` : au chargement de la vallée, `villages()` tire des rayons avant que `let here` existe, d'où « Cannot access 'here' before initialization » et la carte ne s'ouvre pas. Écrire `if(petite&&here?.R)` (`petite` existe déjà à ce moment et n'est vrai que sur les petites cartes). Trouvé en ouvrant la vraie vallée avec vos corrections.
+
+## R, la rue (20:42 UTC)
+`rue.js` `vitres.js` `sol_rue.js` + `plus_rue.json/.bin` + 84 images `rue_*.webp` + `rue_credits.json` (à recopier dans credits.js). Crochets pour monde.js et cartes.js, avec la fiche neuve de `bourg` : S/v22/rue/corr.json (14, posés sur v21/Final par S/v22/rue/pose.py). Plan de la rue : S/v22/rue/choix.json puis plan.mjs. Après l'entrée dans la carte, une fois les ombres faites : `W.here.rue.userData.miroir()` (reflet de la rue dans les vitres) ; la nuit : `userData.VU.nuit.value=1`. Banc : `node banc/banc.cjs ile=Ile2` (port 9960).

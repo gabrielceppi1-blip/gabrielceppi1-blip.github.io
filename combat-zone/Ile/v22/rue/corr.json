@@ -1,0 +1,72 @@
+[
+[
+"monde.js",
+"import {la,toutLa,souffle} from './avant.js';",
+"import {la,toutLa,souffle} from './avant.js';\nimport {mur2} from './murs2.js';\nimport {vitre} from './vitres.js';\nimport {rue,accroche,objetsDeRue} from './rue.js';\nimport {solRue,pose as poseRue} from './sol_rue.js';"
+],
+[
+"monde.js",
+"if(p.k!==undefined)g.setAttribute('eclat',",
+"if(p.c!==undefined)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4),4,true));if(p.k!==undefined)g.setAttribute('eclat',"
+],
+[
+"monde.js",
+"if(M[key])return M[key];if(/ n_/.test(n))",
+"if(M[key])return M[key];if(n==='kit_vitre')return M[key]=vitre();if(/^kit_(?!enseigne)/.test(n)&&kind==='air'){const f=/brique|05|06|07|08/.test(a)?'kit_brique':'kit_moellon';return M[key]=mur2(Object.assign(base[n].clone(),{name:key}),n,{fond:/crepi/.test(n)?base[f]??null:null,fondNom:f,chute:.5})}if(/ n_/.test(n))"
+],
+[
+"monde.js",
+"const m=plan(id,A,json('portes.json'));",
+"if(ILE<9)objetsDeRue(A,base);const m=plan(id,A,json('portes.json'));"
+],
+[
+"monde.js",
+"const I=NAT.bois(m,terrain,r);",
+"if(m.K.rue){m.R=await solRue({m,terrain,extra,tex});A.rue_sol??={name:'rue_sol',vue:null,parts:{near:[]},col:{n:0}};m.R.solide.n='rue_sol';nail(m.R.solide,true);poseRue(m,A,m.R,terrain);accroche(m,A,(x,z)=>m.R.hauteur(x,z)??terrain(x,z))}const I=NAT.bois(m,terrain,r);"
+],
+[
+"monde.js",
+"}tarmac(m.routes,m.routes.map(()=>[]),extra);for(const[i,d]of m.dalles.entries())await slab(d,extra,i);",
+"}if(!m.K.rue){tarmac(m.routes,m.routes.map(()=>[]),extra);for(const[i,d]of m.dalles.entries())await slab(d,extra,i)}"
+],
+[
+"monde.js",
+"material,extra,shot});if(m.K.esc)",
+"material,extra,shot});if(m.K.rue)m.rue=await rue({m,A,terrain:(x,z)=>m.R.hauteur(x,z)??terrain(x,z),extra,gl,scene,shot,tex});if(m.K.esc)"
+],
+[
+"cartes.js",
+"const size=k=>{const P=A[k]?.parts;if(!P)return null;",
+"const size=k=>{const P=A[k]?.parts;if(!P)return null;if(A[k].pied){const[a,b,c,d]=A[k].pied;return{x0:a,y0:b,x1:c,y1:d}}"
+],
+[
+"monde.js",
+"function floor(x,z,y){const h=terrain(x,z),",
+"function floor(x,z,y){if(here?.R){const q=here.R.hauteur(x,z);if(q!==null)return q}const h=terrain(x,z),"
+],
+[
+"monde.js",
+"const near=(k.house?D.big:",
+"const near=(k.house?A[k.n].pied?46:D.big:"
+],
+[
+"cartes.js",
+"h+=(e.h-h)*t*t*(3-2*t)}return h};",
+"h+=(e.h-h)*t*t*(3-2*t)}return K.rue?creux(K.rue,x,y,h):h};"
+],
+[
+"cartes.js",
+"for(const b of H){if(a===b||a.k==='chantier'||",
+"for(const b of H){if(a===b||K.rue&&A[a.k].pied&&A[b.k].pied||a.k==='chantier'||"
+],
+[
+"cartes.js",
+"import {ESC} from './liste_esc.js';",
+"import {ESC} from './liste_esc.js';\nimport {creux} from './sol_rue.js';"
+],
+[
+"cartes.js",
+"{id:'bourg',t:'Vieux Bourg',s:'La place, l’église et ses ruelles',n:12,lim:[[-37,-34],[12,-40],[36,-31],[42,4],[35,33],[2,40],[-30,36],[-43,10]],bord:'muret',autour:'village',terre:.25,\n dalles:[['pave',0,0,30,26],['pave',-21,-3,18,9,4],['pave',20,3,18,9,-6]],routes:[[[-2,-60],[-3,-38],[-1,-24],[0,-12]],[[1,12],[4,26],[9,40],[14,60]]],A:[2,-33],B:[-6,33],sites:[[-24,16],[22,14]],\n o:`chapelle -23 6 90;fontaine 0 3 0;mairie 6 19 0;maison_bourg -16 -14 90;maison_bourg 16 -14 -90;maison_bourg -10 22 0;etage 24 -4 -90;etage -29 -14 90;commerce 24 22 0;epicerie -24 -29 180;maison 12 -29 180;maison 28 -22 -90;etage -27 28 0;cabine_tel 9 9 0;banc_vert -7 6 30;banc_vert 7 -4 -30;banc_bois -6 -5 60;chariot_cafe 5 6 200;table_pique -4 9 0;parasol 10 2 0;parasol 11 -5 0;auto_bleue -9 -9 100;auto_rouge 10 -21 170;camionnette 13 7 95;break_bleu -1 30 80;fourgon -13 -29 20;reverbere -9 11 0;reverbere 11 11 0;reverbere -10 -7 0;reverbere 10 -8 0;arbre_a -6 1 0;arbre_a 5 -1 40;arbre_b 34 8 0;arbre_a -36 -4 0;barrage -2 -20 15;barriere_ville 3 -18 0;barriere_ville 2 14 0;sacs_sable -1 -11 0;poubelle_zinc -12 8 0;distributeur 15.6 -4 -90;velo -9 -13 90;velo 12 -10 10;telephone -11 -21 90`,\n semis:[['bac_vert',4],['bac_brun',3],['velo',4],['sacs_noirs',3],['borne_feu',2],['buisson_0',6],['buisson_1',6],['caisse',3],['banc_bois',3]]},\n",
+"{id:'bourg',t:'Vieux Bourg',s:'La place, l’église et ses ruelles',n:12,lim:[[-37,-34],[12,-40],[36,-31],[42,4],[35,33],[2,40],[-30,36],[-43,10]],bord:'muret',autour:'village',terre:.25,plat:1,\n rue:{\"axe\":[[-7.5,-66],[-6.2,-52],[-2.6,-40],[0.6,-30],[1.6,-21],[0.2,-12]],\"demi\":2.6,\"trottoir\":1.9,\"niveau\":5,\"creuse\":0.14,\"place\":[[-15,-11.6],[-4.6,-12.6],[5.4,-12.6],[15,-11],[17,14],[-8,15.5],[-17,15]],\"linge\":[[[-0.19,-25.14],[2.99,-25.5],5.4],[[-3.79,-38.47],[-0.75,-39.46],5.6],[[-6.14,-29.37],[-5.9,-28.4],4.6]],\"cables\":[[[-0.35,-17.73],[2.81,-17.23],6.2],[[-1.28,-30.94],[1.8,-31.78],6.4]],\"fumees\":[[9,-16],[0.6,19.6]],\"miroir\":[1,-20],\"boite\":[5,8,24],\"traces\":[[\"m_lavoir\",1,-27.6,2.6,-1,0.1,0.9],[\"m_quincaillerie\",9.6,-6,5,0,-1,3.2],[\"m_tomme\",-14.5,-8,3.4,0.5,-1,2.4],[\"a_fete\",-0.5,-16.4,1.7,-1,0.05],[\"a_marche\",-0.5,-15.7,1.65,-1,0.05],[\"a_refuge\",1.8,-22.6,1.7,1,0],[\"a_chat\",1.8,-23.4,1.62,1,0],[\"a_eau\",0.6,-25.2,1.7,-1,0],[\"f_haute\",1.8,-25.6,3.4,1,0],[\"f_coin\",1,-28,2.6,-1,0],[\"m_limonade\",14,-1,3.2,1,0,2.2],[\"c_rouille\",1.6,-20.2,4.6,1,0]],\"regards\":[[1.3,-25.5],[-2.5,-6.5]]},\n portes:{\"maison_kit_02\":[[-1.7,-4.7,\"s\"],[-1.7,4.7,\"n\"]],\"maison_kit_04\":[[0,-4.1,\"s\"],[-2.29,4.1,\"n\"]]},ceinture:[[\"maison_kit_01\",4],[\"maison_kit_05\",4],[\"maison_kit_03\",3],[\"maison_kit_07\",4],[\"maison_kit_06\",3],[\"maison_kit_10\",3],[\"arbre_a\",60],[\"arbre_b\",46],[\"sapin\",20]],dalles:[[\"pave\",0,1,32,27]],routes:[[[-7.5,-66],[-7.36,-64.06],[-7.18,-61.31],[-6.95,-58.13],[-6.63,-54.9],[-6.2,-52],[-5.62,-49.44],[-4.91,-46.96],[-4.12,-44.56],[-3.33,-42.24],[-2.6,-40],[-1.72,-37.34],[-0.84,-34.81],[-0.04,-32.38],[0.6,-30],[1.06,-27.68],[1.39,-25.44],[1.57,-23.23],[1.6,-21],[1.39,-18.54],[0.96,-15.94],[0.51,-13.62],[0.2,-12]],[[1,17],[4,26],[9,40],[14,60]]],A:[-3,-33],B:[-6,33],sites:[[-24,16],[22,14]],\n o:`maison_kit_04 -7.38 -18.11 99.93;maison_kit_05 -6.93 -24.2 84;maison_kit_07 -10.11 -33.16 70.64;maison_kit_01 -12.12 -42.29 71.44;maison_kit_10 -14.8 -52.56 82.07;maison_kit_03 -16.28 -62.46 86.39;maison_kit_09 9.83 -13.83 -79.24;maison_kit_01 10.06 -24.47 -93.96;maison_kit_06 6.36 -41.54 -108.3;maison_kit_10 2.55 -51.4 -104.88;maison_kit_05 1.51 -57.81 -95.31;maison_kit_03 -10.2 20.2 0;maison_kit_02 -0.6 20.4 0;maison_kit_08 9.8 20.2 0;maison_kit_07 21.2 5.4 -90;maison_kit_06 21 -7.2 -90;rue_velo -2.57 -21.93 89.5;rue_pot_grand -3.21 -27.69 79.14;rue_bois -4.85 -33.94 70.72;rue_tonneau -5.5 -35.89 70.86;rue_table 4.82 -14.78 -79.24;rue_chaise 4.66 -13.97 21.16;rue_chaise 4.93 -15.96 -160.07;rue_plante 5.75 -20.9 -88.58;rue_poubelles -7.33 -41.33 71.2;rue_seau 5.36 -27.39 -98.61;rue_arrosoir 5.3 -27.66 -38.96;rue_echelle 2.91 -36.38 -109.21;rue_tonneau 2.09 -38.79 -109.04;rue_tonneau 1.87 -39.52 -68.65;rue_velo 1.12 -42.16 72.03;rue_banc 5.36 -26.57 -97.53;rue_chat 5.41 -26.31 -112.16 0.575;rue_tonneau -2.82 -26.15 81.39;rue_etal 7.6 -4.6 -62;rue_cagette_poires 7.02 -3.77 -67 0.815;rue_cagette_poivrons 7.37 -4.16 -63 0.815;rue_panier 7.49 -4.66 -59 0.815;rue_cagette_poivrons 7.83 -5.04 -66 0.815;rue_cagette_poires 7.96 -5.54 -62 0.815;rue_cagette 6.43 -4.43 -50;rue_cagette 6.46 -4.44 -57 0.19;rue_cagette_poires 7.09 -5.72 -70;rue_etal 9.6 -0.4 -84;rue_cagette_poires 9.38 0.58 -89 0.815;rue_cagette_poivrons 9.55 0.1 -85 0.815;rue_panier 9.48 -0.41 -81 0.815;rue_cagette_poivrons 9.65 -0.9 -88 0.815;rue_cagette_poires 9.59 -1.41 -84 0.815;rue_cagette 8.58 0.2 -72;rue_cagette 8.6 0.18 -79 0.19;rue_cagette_poires 8.7 -1.25 -92;chapelle -23 6 90;fontaine 0 3 0;rue_lampadaire -5.4 -9.5 0;rue_lampadaire 8 9.5 0;rue_lampadaire -9.5 11 0;arbre_a -7.5 0.5 0;arbre_b 12.6 9.6 40;arbre_a 8.6 -29.5 0;auto_bleue -11.5 -7.6 100;muret 7.4 -31.2 0;rue_bac 4.2 14.6 0;rue_tonneau 13.4 -9.4 0;banc_vert -4.6 -4.2 24;banc_vert -8.5 6.5 60;rue_bac -5.6 -8.2 10;rue_pot_grand -3.1 -5.4 40;rue_table -9.3 -3.4 0;rue_chaise -9.9 -2.7 40;rue_chaise -8.4 -3.8 200;rue_panier 5.5 -6.4 20;rue_cagette_poivrons 5.3 -5.6 70`,\n semis:[[\"buisson_0\",4],[\"buisson_1\",5],[\"caisse\",2]]},\n"
+]
+]
