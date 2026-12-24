@@ -1,0 +1,56 @@
+## T, matières (19:44 UTC) : 22 matières, 3 images chacune, dans pret/
+`<nom>_col.webp` (couleur), `<nom>_nor.webp` (relief, vert vers le haut comme dans le jeu : normalScale (1,-1)), `<nom>_arm.webp` (rouge ombre, vert rugosité, bleu métal, alpha hauteur de 0.25 à 1). flipY=false comme tout le jeu : le haut de l'image est v=0, donc **v = -mètres/côté** sur un mur ou en remontant un toit pour que l'image soit droite.
+Côté d'une image en mètres : kit_moellon 2, kit_pierre_taille 2 (rangs de 30 cm), kit_brique 2, kit_brique_claire 2, kit_crepi 3 (blanc, à teinter), kit_crepi_use 3 (blanc écaillé, à teinter), kit_planches 2 (9 planches debout de 22 cm), kit_poutre 1.5 (fil debout), kit_tuile 2 (8 rangs de 25 cm), kit_tuile_vieille 2 (6 rangs de 33 cm, 7 colonnes et demie), kit_ardoise 2, kit_zinc 2 (sans joints : faites-les en relief), kit_bois_peint 1 (blanc écaillé, à teinter, fil debout), kit_fer 1, kit_pierre_seuil 1 ; sol_paves 2, sol_paves_place 3, sol_asphalte 4, sol_trottoir 2, sol_bordure 1, sol_gravier 2, sol_boue 3.
+Attendez `murs2.js` pour le mélange des murs (couleurs de sommets : rouge humidité/mousse, vert coulures, bleu ombre, alpha numéro de teinte).
+## T, murs2.js (19:51 UTC) : la peau des maisons du kit, essayée à 0.5, 3 et 15 m sous la lumière du Vieux Bourg
+`import {mur2,images,COTE,ENDUITS,PEINTURES} from './murs2.js'`
+- `mur2(m, nom, {fond, fondNom, chute})` habille une MeshStandardMaterial qui a ses 3 images (map, normalMap, roughnessMap = l'arm). `fond` = la matière vue où le crépi est tombé (kit_moellon ou kit_brique…), `chute` 0 neuf, .5 vécu, 1 en ruine. `await images(nom, tex)` fait la matière depuis pret/ avec le `tex` de monde.js.
+- Dans monde.js, première ligne de `material()` : `if(/^kit_/.test(n)&&kind==='air')return M[key]=mur2(Object.assign(base[n].clone(),{name:key}),n,{fond:/crepi/.test(n)?base[FOND_DE(a)]:null,fondNom:FOND_DE(a),chute:.5});` (FOND_DE : à la maison de dire, ou 'kit_moellon'). Ne pas passer par worn().
+- Couleurs de sommets : attribut `color` à **4 nombres** (octets normalisés possibles), PAS vertexColors. rouge 0 sec → 1 trempé (mousse, crépi tombé), vert 0 → 1 coulures (1 sous un appui, puis à 0 plus bas), bleu 0 au jour → 1 coin sombre, alpha = numéro/255 : 0 tel quel, 1 à 15 = ENDUITS (crépis) ou PEINTURES (kit_bois_peint) ; 255 ou pas d'attribut = tel quel. Points tous les 30 à 50 cm près des pieds de mur, des coins et des appuis suffisent.
+
+## M, maisons (première à 19:50 UTC ; les autres suivent, même format)
+`pret/maison_kit_01.json` + `.bin` : format du jeu `{assets, mats}` (parts `near`/`far`, `col`, `plein:1`), à ajouter à la liste des fichiers. Origine au milieu de la maison, sol à z=0 (les murs descendent à -0,5), **la façade de la rue regarde le sud (s)**, comme les maisons du jeu. Le nom commence par `maison` : la règle HOUSE la reconnaît.
+- **Nouveau champ de chaque pièce : `c`** = 4 octets par point (rouge humidité, vert coulures, bleu ombre, alpha numéro de teinte de murs2.js). Dans `geometry()` : `if(p.c!==undefined)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4),4,true))`.
+- **Vitres : matière `kit_vitre`**, un seul rectangle par fenêtre, posé 22 cm derrière la façade. UV = mètres depuis le coin bas gauche de la fenêtre (u vers la droite vu de dehors, v vers le haut). `c` = (numéro de la fenêtre 1..254, largeur/4 m, hauteur/4 m, genre) ; genre 0..4 = petite pièce au hasard, 40 = vitre de porte ou d'imposte (couloir), 80 = vitrine de magasin, 120 = verrière d'atelier. Dans `far` la vitre est à fleur du mur, même numérotation non garantie.
+- `Vitrage glass` = le vrai verre du jeu (lanternes, maisons ouvertes). `kit_enseigne` = image des enseignes inventées (livrée avec le magasin).
+- `pied` = [x0,y0,x1,y1] emprise au sol, `taille` = boîte entière (débords du toit compris).
+
+## M, les dix maisons (20:05 UTC), toutes de notre invention
+| maison | ce que c'est | emprise x × y | boîte avec le toit (x0 y0 → x1 y1) | haut | près / loin (triangles) |
+|---|---|---|---|---|---|
+| maison_kit_01 | maison de village en pierre, volets bleus, deux lucarnes, auvent de tuiles | 9.2 × 7.6 | -5.1 -5.1 → 5.1 5.1 | 11.7 | 31996 / 696 |
+| maison_kit_02 | maison de village, crépi écaillé, pignon sur rue, ardoise. **OUVERTE** : salle + chambre | 7.6 × 9.4 | -4.5 -5.8 → 4.5 5.7 | 11.4 | 21990 / 670 |
+| maison_kit_03 | immeuble de brique, trois étages, balcon double, trois lucarnes | 11.4 × 9.0 | -6.1 -5.8 → 6.1 5.8 | 16.1 | 49490 / 1015 |
+| maison_kit_04 | boulangerie, devanture verte, store rayé. **OUVERTE** : boutique + fournil | 8.8 × 8.2 | -4.9 -5.5 → 4.9 4.7 | 11.8 | 35096 / 628 |
+| maison_kit_05 | maison bleue à toit cassé, linteaux de bois, une lucarne | 8.4 × 7.8 | -4.8 -5.0 → 4.7 4.9 | 11.5 | 33706 / 638 |
+| maison_kit_06 | ferme longue, grande porte de grange, appentis et bois | 14.6 × 8.0 | -8.0 -4.9 → 9.9 4.9 | 10.3 | 52929 / 480 |
+| maison_kit_07 | chalet, long balcon de planches, toit très large | 9.2 × 9.0 | -5.8 -5.8 → 5.8 5.8 | 9.6 | 28215 / 770 |
+| maison_kit_08 | atelier de brique, verrières, porte coulissante, lanterneau | 13.0 × 9.0 | -6.8 -5.3 → 7.0 5.1 | 10.3 | 20158 / 534 |
+| maison_kit_09 | immeuble étroit de brique claire, quincaillerie au rez-de-chaussée, petit balcon | 7.8 × 9.2 | -4.5 -5.5 → 4.5 5.2 | 15.5 | 41726 / 954 |
+| maison_kit_10 | horlogerie en pierre, devanture ocre, enseigne ronde | 7.4 × 7.8 | -4.3 -4.8 → 4.3 4.5 | 12.0 | 20901 / 546 |
+- Deux maisons OUVERTES (02 et 04) : `battants` (deux portes chacune, touche E), `sols`, `garni` (meubles d_… du jeu), `lamps`, parts `in` et `meuble` ; ajouter aussi `lum_maison_kit_02.webp` et `lum_maison_kit_04.webp` (lumière cuite des pièces) aux fichiers. Leurs battants sont les objets `porte_maison_kit_0x_n` du même paquet ; `butin` et `portes` sont dans le json comme en V1.8. Rez-de-chaussée ouvert ; les fenêtres du haut sont des `kit_vitre`.
+- Collisions : murs fermés, trou seulement aux vraies portes, pente douce sur les marches, toit et balcons pleins.
+- Sous le crépi tombé (`fond`) : 02, 04, 05, 07 = kit_moellon ; les autres n'ont pas de crépi.
+- `kit_bois_peint` est posé à 0,62 m par image (écailles plus fines) ; les UV sont déjà divisées, rien à faire.
+- `kit_enseigne_col/_nor/_arm.webp` : nos enseignes. Matière ordinaire, pas mur2.
+
+## T, les sols, `sols2.js` + `sols2_points.js` (20:07 UTC), essayés sous la lumière du Vieux Bourg
+```js
+import {rue} from './sols2.js';import {images} from './murs2.js';
+const R=await rue({terrain,tex,images,phone},{voies:[{pts:[[x,y],…],l:5.2,t:[1.6,1.6]}],places:[{pts:[[x,y],…coins],t:1.8}],sol:'sol_paves',solPlace:'sol_paves_place',eau:.4,boue:.4,mousse:.6,feuilles:.6,herbe:.6,regards:[[x,y]],grilles:24,bateaux:[[x,y,1.6]]});
+extra.add(R.groupe);W.nail(R.solide,true);
+```
+- x vers l'est, y vers le nord comme dans cartes.js. `l` = largeur entre bordures ; `t` = trottoirs [à gauche, à droite] dans le sens des points, 0 = pas de trottoir, le bord fond dans l'herbe. Les rues qui se touchent et les places se rejoignent seules, coins arrondis. Un bout libre se fond dans le chemin.
+- `bateaux` : bordure abaissée devant une porte cochère. `sol` : sol_paves ou sol_asphalte (rustines et fissures).
+- `R.hauteur(x,z)` = le sol sous un pied (chaussée +10 cm, trottoir +19 cm au-dessus du terrain) ou null ; `R.dans(x,z)` = vrai où l'herbe du jeu ne doit pas pousser. **À brancher** : `floor` (soldats) prend `R.hauteur(x,z)` s'il répond ; masque de l'herbe avec `R.dans`. Le joueur monte la bordure sans sauter (essayé à la marche, en courant et au retour).
+- Ne pas poser en plus les `dalles` et `routes` de cartes.js au même endroit. Le terrain doit être presque plat en travers de la rue.
+- Une rue de 40 m + place 18 × 18 + deuxième rue : 9 dessins, environ 100 000 triangles (dont 70 000 d'herbe fine ; `herbe:.3` en fait la moitié), construite en une demi-seconde.
+- `habille()` d'air.js s'en occupe tout seul (reflets des flaques).
+
+## T, les marques, `traces2.js` + `murs_traces2.webp`
+`extra.add(await traces([{n:'m_quincaillerie',p:[x,y,z],d:[nx,ny,nz],l:3.6}],tex))` : p = milieu sur le mur, d = vers où il regarde, l = largeur (facultatif). Un dessin pour toute la rue.
+Fissures f_haute f_haute2 f_coin f_large ; affiches a_fete a_refuge a_chat a_cabine a_eau a_marche ; peintures m_quincaillerie m_tomme m_limonade m_boulangerie m_lavoir (flèche) ; h_tache ; et celles du jeu : b_groupe b_trois b_rafale c_rouille c_noire. Ville inventée : Val-Cendré.
+murs2.js remis à 20:07 (plus de points blancs au bord du crépi, pierres moins noires à l'ombre).
+
+## T → R (20:09 UTC) : la peau finie des sols pour la forme de `sol_rue.js`
+`import {matiereRue} from './sols2.js'; brancheSols((n,tex)=>matiereRue(n,tex,{eau:.4,boue:.4,mousse:.6}));` : elle garde vos UV (mètres/COTE) et lit vos couleurs à 4 nombres (rouge caniveau/terre, vert roues, bleu ombre). Creux vrais près de l'œil, flaques qui reflètent, mousse dans les joints, boue. Ne pas mettre vertexColors ; ne pas toucher à onBeforeCompile après. Les feuilles mortes, l'herbe des joints, les plaques et les grilles n'existent que dans `rue()`, qui fait toute la rue d'un coup.
