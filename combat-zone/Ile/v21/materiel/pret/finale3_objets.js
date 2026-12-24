@@ -4,7 +4,7 @@ import {OBJETS,objet} from './finale_objets.js';
 import {OBJETS2} from './finale2_objets.js';
 /** roues: hubs, front axle first, left then right; braque: how much each axle steers (1: all); tourelle.place: from the body; canon.place: from the turret; bouche: end of the gun, from the gun; echappement: where the smoke comes out; barre: the rails. */
 export const OBJETS3={
- camion:{taille:[2.83,2.35,6.96],bas:0.329,roues:[[1.117,0.548,-1.95],[-1.117,0.548,-1.95],[1.117,0.548,1.311],[-1.117,0.548,1.311],[1.117,0.548,2.585],[-1.117,0.548,2.585]],rayon:0.549,roue:'camion_roue',braque:[1,0,0],plancher:1.374,barre:[1.37,2.51,0.12,3.52],bancs:[0.5,1.824],phares:[[-0.835,1.28,-2.86],[0.835,1.28,-2.86]],echappement:[-1.15,0.7,-0.15],sieges:[[-0.47,1.52,-0.87,0],[0.47,1.52,-0.87,0]],fanion:[-1.37,1.62,3.47]},
+ camion:{taille:[2.83,2.35,6.96],bas:0.329,roues:[[1.117,0.548,-1.95],[-1.117,0.548,-1.95],[1.117,0.548,1.311],[-1.117,0.548,1.311],[1.117,0.548,2.585],[-1.117,0.548,2.585]],rayon:0.549,roue:'camion_roue',braque:[1,0,0],plancher:1.374,barre:[1.37,2.51,0.12,3.52],sortie:[[-0.5,1.374,3.25,3.142],[0.5,1.374,3.25,3.142]],phares:[[-0.835,1.28,-2.86],[0.835,1.28,-2.86]],echappement:[-1.15,0.7,-0.15],sieges:[[-0.47,1.52,-0.87,0],[0.47,1.52,-0.87,0]],fanion:[-1.37,1.62,3.47]},
  camion_roue:{taille:[0.49,1.1,1.1],bas:-0.549},
  camion_barres:{taille:[2.79,0.79,3.47],bas:1.75},
  camion_bache:{taille:[2.82,1.84,3.49],bas:1.374},
@@ -12,8 +12,8 @@ export const OBJETS3={
  blinde_roue:{taille:[0.42,1.22,1.22],bas:-0.61},
  blinde_tourelle:{taille:[2.19,0.85,2.44],bas:-0.01},
  blinde_canon:{taille:[0.66,0.52,2.35],bas:-0.279},
- insurge:{taille:[2.94,2.3,5.28],bas:0.35,roues:[[-1.275,0.643,-1.655],[1.275,0.643,-1.655],[-1.275,0.643,1.664],[1.275,0.643,1.664]],rayon:0.643,roue:'insurge_roue',braque:[1,0],plancher:1.32,marchepied:[1.29,0.72,-0.86,0.98],barre_dehors:[0.86,2.22,-0.74,0.74],tourelle:{objet:'insurge_tourelle',place:[0.0,2.416,0.557]},canon:{objet:'insurge_arme',place:[0.0,0.511,-0.899]},bouche:[0.0,0.06,-0.805],tireur:[0.0,1.627,-0.017],phares:[[-0.86,1.34,-2.52],[0.86,1.34,-2.52]],feux:[[-0.45,1.7,-2.55],[-0.15,1.7,-2.55],[0.15,1.7,-2.55],[0.45,1.7,-2.55]],echappement:[-0.62,0.75,2.3]},
- insurge_roue:{taille:[0.62,1.3,1.3],bas:-0.65},
+ insurge:{taille:[2.94,2.3,5.28],bas:0.35,roues:[[-1.275,0.643,-1.655],[1.275,0.643,-1.655],[-1.275,0.643,1.664],[1.275,0.643,1.664]],rayon:0.643,roue:'insurge_roue',braque:[1,0],plancher:1.32,marchepied:[1.29,0.72,-0.86,0.98],barre_dehors:[0.86,2.22,-0.74,0.74],tourelle:{objet:'insurge_tourelle',place:[0.0,2.416,0.557]},canon:{objet:'insurge_arme',place:[0.0,0.511,-0.899]},bouche:[-0.002,0.009,-0.805],tireur:[0.0,1.627,-0.017],phares:[[-0.86,1.34,-2.52],[0.86,1.34,-2.52]],feux:[[-0.45,1.7,-2.55],[-0.15,1.7,-2.55],[0.15,1.7,-2.55],[0.45,1.7,-2.55]],echappement:[-0.62,0.75,2.3]},
+ insurge_roue:{taille:[0.64,1.3,1.3],bas:-0.65},
  insurge_tourelle:{taille:[1.19,0.61,1.53],bas:0.0},
  insurge_arme:{taille:[0.33,0.21,1.44],bas:-0.08},
 };
