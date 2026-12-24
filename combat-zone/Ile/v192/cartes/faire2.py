@@ -26,7 +26,7 @@ for (c, m), v in C.T.items():
     P = np.concatenate([p for p, _ in v]); U = np.concatenate([u for _, u in v]); ar = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1); g = ar > 2e-7; P, U = P[g], U[g]
     if MAT[m].get('verre') or MAT[m].get('eau'): c = 'verre'
     if MAT[m].get('feuille'): c = 'feuil'
-    N = normales(P)
+    N = normales(P, 80 if m in ('bache', 'neige_m', 'cimes', 'couverture', 'tun_roche', 'tun_neige', 'def_neige') else 42)
     if c == 'menu' and not m.startswith(('def_', 'tun_', 'cimes', 'herbe_loin', 'ballast')):    # long pieces take the light in more than their two ends
         for _ in range(5):
             le = np.stack([np.linalg.norm(P[:, (k + 1) % 3] - P[:, k], axis=1) for k in range(3)], 1); b_ = le.max(1) > COUPE
@@ -99,11 +99,11 @@ else:
     PO = cuit('POSITION', 1); NO = cuit('NORMAL', 1); COUV = (np.abs(NO[..., :3]).sum(2) > .01) & (NO[..., 3] > .5) if NO[..., 3].max() > 0 else np.abs(NO[..., :3]).sum(2) > .01; NO[..., :3] = NO[..., :3] * 2 - 1; dit('places et normales', round(float(COUV.mean()), 2), 'de la feuille')
     eteint(True, False); CI = cuit('DIFFUSE', SPP, {'DIRECT', 'INDIRECT'})[..., :3]; dit('ciel et lampes', CI[COUV].mean(0).round(3)); VE = {}
     for o in (om, of):
-        if o: VE[o.name] = sommets(o, max(12, SPP), {'DIRECT', 'INDIRECT'})
+        if o: VE[o.name] = sommets(o, 14, {'DIRECT', 'INDIRECT'})
     if C.soleil_:
-        eteint(False, True); SI = cuit('DIFFUSE', SPP, {'INDIRECT'})[..., :3]; CI = CI + SI; dit('rebonds du soleil', SI[COUV].mean(0).round(3))
+        eteint(False, True); SI = cuit('DIFFUSE', max(5, SPP * 6 // 10), {'INDIRECT'})[..., :3]; CI = CI + SI; dit('rebonds du soleil', SI[COUV].mean(0).round(3))
         for o in (om, of):
-            if o: VE[o.name] += sommets(o, max(12, SPP), {'INDIRECT'})
+            if o: VE[o.name] += sommets(o, 8, {'INDIRECT'})
     LU = CI
     # The grain goes away without crossing an edge: neighbours count when they are near in space and look the same way.
     def lave(A, tours=(1, 2, 4), sp=.10):
@@ -125,7 +125,13 @@ else:
 def soude(E, ls, doux=True):
     "One light for one place (points that touch and look the same way), softened along the shape on 15 cm, never black beside a lit neighbour."
     P = np.concatenate([l[2] for l in ls]).reshape(-1, 3); N = np.concatenate([l[4] for l in ls]).reshape(-1, 3); k = np.concatenate([np.round(P / .004), np.round(N * 2.2)], 1).astype(np.int32); _, f_, i = np.unique(k, axis=0, return_index=True, return_inverse=True); i = i.ravel(); K_ = len(f_); n = np.bincount(i); V_ = np.stack([np.bincount(i, E[:, c]) / n for c in range(3)], 1)
-    if doux:
+    if doux:                                                # corners buried in another piece: the light of the nearest free points that look the same way
+        from mathutils.kdtree import KDTree
+        lv = V_.mean(1); noir_ = lv < .10 * np.median(lv); Q = P[f_]; NQ = N[f_]; li = np.flatnonzero(~noir_); kd = KDTree(len(li)); [kd.insert(Q[z], q) for q, z in enumerate(li)]; kd.balance(); n_ = 0; V3 = V_.copy()
+        for z in np.flatnonzero(noir_):
+            v = [(li[q], d) for _, q, d in kd.find_n(Q[z], 24) if d < .45 and NQ[li[q]] @ NQ[z] > .6][:6]
+            if v: w = np.array([1 / (d + .02) for _, d in v]); V3[z] = np.maximum(V3[z], (V_[[q for q, _ in v]] * w[:, None]).sum(0) / w.sum() * .85); n_ += 1
+        V_ = V3; dit('coins noirs repris', n_, 'sur', int(noir_.sum()))
         t = i.reshape(-1, 3); a = np.concatenate([t[:, 0], t[:, 1], t[:, 2]]); b = np.concatenate([t[:, 1], t[:, 2], t[:, 0]]); Q = P[f_]; d = np.linalg.norm(Q[a] - Q[b], axis=1); w = np.exp(-(d / .15) ** 2) * .8; A, B = np.concatenate([a, b]), np.concatenate([b, a]); w = np.concatenate([w, w]); sw = 1 + np.bincount(A, w, K_)
         for _ in range(4): V_ = np.stack([(V_[:, c] + np.bincount(A, w * V_[B, c], K_)) / sw for c in range(3)], 1)
         for _ in range(3):

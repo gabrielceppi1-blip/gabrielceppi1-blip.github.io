@@ -6,10 +6,10 @@ for _f in ('/tmp/claude-0/s/676820219990/scratchpad/v192/MESSAGE.txt', '/tmp/cla
 from atelier import *
 import atelier, xatlas, warnings; warnings.filterwarnings('ignore')
 ID = sys.argv[1]; NIV = sys.argv[2] if len(sys.argv) > 2 else 'essai'; SANS = 'sans_lumiere' in sys.argv; D = f'{S}/v192/cartes/{ID}'; SO = D + ('/essai' if 'dans_essai' in sys.argv else '/sortie'); os.makedirs(SO, exist_ok=True)
-TAILLE, SPP = dict(essai=(640, 10), moyen=(1024, 14), final=(1408, 20))[NIV]; T0 = time.time()
+TAILLE, SPP = dict(essai=(640, 10), moyen=(1024, 14), final=(1088, 13))[NIV]; T0 = time.time()
 def dit(*a): print(f'{time.time() - T0:6.1f} s', *a, flush=True)
 if os.path.isdir(D + '/tex'): atelier.TEX.insert(0, D + '/tex')
-bpy.ops.wm.read_factory_settings(use_empty=True); C = Carte(ID); ns = dict(vars(atelier)); ns.update(C=C, ICI=D); src = open(D + '/plan.py').read(); exec(compile(src, D + '/plan.py', 'exec'), ns); ns['plan'](C); dit('plan fait', {f'{c} {m}': sum(len(p) for p, _ in v) for (c, m), v in C.T.items()} if '-v' in sys.argv else '', sum(sum(len(p) for p, _ in v) for v in C.T.values()), 'triangles')
+bpy.ops.wm.read_factory_settings(use_empty=True); C = Carte(ID.replace('_e', '')); ns = dict(vars(atelier)); ns.update(C=C, ICI=D); src = open(D + '/plan.py').read(); exec(compile(src, D + '/plan.py', 'exec'), ns); ns['plan'](C); dit('plan fait', {f'{c} {m}': sum(len(p) for p, _ in v) for (c, m), v in C.T.items()} if '-v' in sys.argv else '', sum(sum(len(p) for p, _ in v) for v in C.T.values()), 'triangles')
 
 # ---------- Points and normals ----------
 def normales(P, angle=42):
@@ -115,6 +115,16 @@ else:
             A = np.where(Q[..., None], s_ / w_, A)
         return A
     pas = 8. / TAILLE * 5; sys.path.insert(0, '/tmp/claude-0/s/676820219990/scratchpad/v192/cartes'); from oidn4 import debruite; ml_ = LU.mean(2); LU = np.maximum(debruite(LU, COUV & (ml_ > .03 * float(np.median(ml_[COUV]))), int(os.environ.get('FILS', '3'))), 0); dit('grain enlevé (OIDN)')
+    # Narrow strips (mouldings, reveals, edges) were mixed with their neighbours of the picture: they take the mean of what is near them in space and looks the same way.
+    from scipy import ndimage; from scipy.spatial import cKDTree
+    lb, nb = ndimage.label(COUV); ob = ndimage.find_objects(lb); ar_ = np.bincount(lb.ravel(), minlength=nb + 1); fin_ = np.zeros(nb + 1, bool)
+    for i_, o_ in enumerate(ob): fin_[i_ + 1] = o_ is not None and ar_[i_ + 1] / max(o_[0].stop - o_[0].start, o_[1].stop - o_[1].start) < 13
+    M_ = fin_[lb] & COUV; Y_, X_ = np.nonzero(M_)
+    if len(Y_):
+        Pm, Nm, Lm = PO[Y_, X_, :3], NO[Y_, X_, :3], LU[Y_, X_]; tr = cKDTree(np.concatenate([Pm, Nm * .9], 1)); k_ = 40; dd, jj = tr.query(np.concatenate([Pm, Nm * .9], 1), k=k_, distance_upper_bound=.55, workers=2); ok = np.isfinite(dd); jj = np.where(ok, jj, 0)
+        for _ in range(4): w_ = np.where(ok, np.exp(-(dd / .30) ** 2), 0)[..., None]; Lm = (Lm[jj] * w_).sum(1) / w_.sum(1)
+        LU[Y_, X_] = Lm
+    dit('bandes étroites', int(fin_.sum()), 'morceaux', len(Y_), 'points')
     for _ in range(6):                                       # a few points beyond the edges, so that nothing dark bleeds in
         if COUV.all(): break
         s_ = np.zeros_like(LU); n_ = np.zeros(COUV.shape, np.float32)

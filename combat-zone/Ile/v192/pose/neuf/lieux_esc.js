@@ -4,6 +4,7 @@ import {Solid} from './solide.js';
 import {ESC} from './liste_esc.js';
 import {poseEsc} from './cartes_esc.js';
 import {defile,neige} from './defile.js';
+import {ouvre} from './serre_esc.js';
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),R=(a,b)=>a+Math.random()*(b-a);
 /** Before plan(): the edge, the starts and the flag of the place, as its builder left them. */
 export function fiche(id,json){const K=ESC.find(k=>k.id===id);if(!K)return null;const c=json(`plus_esc_${id}.json`).carte;Object.assign(K,{lim:c.lim??K.lim,A:c.A??K.A,B:c.B??K.B,drapeau:c.drapeau??K.drapeau,vide:c.vide,meteo:c.meteo,vent:c.vent,feuille:c});return K}
@@ -16,16 +17,16 @@ export async function pose(m,o){const K=m.K,id=m.id,y0=K.y0??5,P=new Map,gris=()
  const fait=async g=>{for(;;){const r=g.next();if(r.done)return r.value;await o.souffle()}};
  /* its own pictures are given back at the end; those of the game are shared with the rest */
  const tex=(n,c,q={})=>{const k=n+(c?1:0);if(!P.has(k))P.set(k,(/^esc/.test(n)?o.tex(n,c,{...q,libre:1}):o.tex(n,c,q)).catch(e=>{console.warn('lieu',id,n,e.message);return gris()}));return P.get(k)};
- const h0=performance.now(),E=await poseEsc(id,{lire:o.bytes,json:o.json,tex,y0,phone:o.phone,souffle:o.souffle});E.o.traverse(q=>{if(q.isMesh&&/def_|tun_|fumee|lueur|cimes/.test(q.name))q.castShadow=false});
+ const h0=performance.now(),E=await poseEsc(id,{lire:(n,J)=>ouvre(o.bytes(n),J),json:o.json,tex,y0,phone:o.phone,souffle:o.souffle});E.o.traverse(q=>{if(q.isMesh&&/def_|tun_|fumee|lueur|cimes/.test(q.name))q.castShadow=false});
  const h1=performance.now(),nom='esc_'+id,corps=await fait(Solid.doux(E.col)),vue=await fait(Solid.doux(E.vue,true)),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];let r=0;for(const f of[E.col,E.vue])for(let i=0;i<f.length;i+=3){if(f===E.vue&&Math.max(Math.abs(f[i]),Math.abs(f[i+2]))>60)continue;r=Math.max(r,Math.hypot(f[i],f[i+2]));for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],f[i+k]);hi[k]=Math.max(hi[k],f[i+k])}}
  const e={o:corps,v:vue,x:0,y:0,z:0,c:1,s:0,k:1,r,lo:lo[1],hi:hi[1],n:nom,b:new T.Box3(new T.Vector3(...lo),new T.Vector3(...hi)),R:1e4};o.solids.push(e);const C=o.CELL;for(let i=Math.floor((lo[0]-3)/C);i<=Math.floor((hi[0]+3)/C);i++)for(let j=Math.floor((lo[2]-3)/C);j<=Math.floor((hi[2]+3)/C);j++){const q=i*4096+j;(o.grid.get(q)??o.grid.set(q,[]).get(q)).push(e)}
  o.A[nom]={name:nom,parts:{near:[]},col:{n:1},vue};o.extra.add(E.o);
  // What runs past the train, what falls from the sky.
- const D=id==='train'?defile(E):null,N=K.meteo==='neige'&&!o.phone?neige({vent:K.vent??[1.2,.4],dedans:(K.feuille.dedans??DEDANS[id]??[]).map(([a,b,c,d,h])=>[a,b,c,d,h+y0])}):null;if(D)E.o.position.y=y0;if(N)o.extra.add(N.o);
- let son=null,force=null,ciel=0,dens=0;const L0=E.lum.value;m.E=E;m.D=D;window.CHRONO=[Math.round(h1-h0),Math.round(performance.now()-h1)];
+ const D=id==='train'?defile(E):null,N=K.meteo==='neige'&&!o.phone?neige({vent:K.vent??(D?[-22,0]:[1.2,.4]),dedans:(K.feuille.dedans??DEDANS[id]??[]).map(([a,b,c,d,h])=>[a,b,c,d,h+y0])}):null;if(D)E.o.position.y=y0;if(N)o.extra.add(N.o);
+ let son=null;const L0=E.lum.value,air=airDe(K);m.E=E;m.D=D;window.CHRONO=[Math.round(h1-h0),Math.round(performance.now()-h1)];
  /** Each picture. s: {sun, scene, audio, sortie, bruit (a second of noise), at}. */
  m.vif=(dt,eye,h,s)=>{dt=Math.min(.1,dt);E.tick(dt);N?.tick(dt,eye,h);if(s.audio&&!son)son=sons(id,s,y0,K);son?.tick(dt,eye,D);
-  if(D){D.tick(dt,eye.x);if(force===null){force=s.sun.intensity;ciel=s.scene.environmentIntensity;dens=s.scene.fog.density}s.sun.intensity=force*D.soleil;s.scene.environmentIntensity=ciel*(1-.75*D.noir);E.lum.value=L0*(1-.30*D.noir+.45*D.eclair)}};
+  if(D){D.tick(dt,eye.x);s.sun.intensity=air.force*D.soleil;s.scene.environmentIntensity=air.lum*(1-.75*D.noir);E.lum.value=L0*(1-.30*D.noir+.45*D.eclair)}};
  const was=m.sort;m.sort=()=>{m.sort=was;was?.();son?.fin();son=null;delete o.A[nom];const M=new Set;E.o.traverse(q=>{if(q.material)M.add(q.material);if(q.isMesh)q.geometry.dispose()});for(const q of M)q.dispose();N?.o.geometry.dispose();N?.o.material.dispose();for(const[k,p]of P)if(/^esc/.test(k))p.then(t=>t.dispose());P.clear()};return E}
 /** Where no flake is seen: [x0, x1, z0, z1, top], heights from the main floor. */
 const DEDANS={train:[[-16.2,-5.8,-1.95,1.95,2.95],[5.8,16.2,-1.95,1.95,2.95],[-23.7,-17.2,-1.95,1.95,2.95],[17.2,23.7,-1.95,1.95,2.95]],toits:[[-3,3,-3,3,3.4],[-6.4,6.4,4.4,10,-.2]]};

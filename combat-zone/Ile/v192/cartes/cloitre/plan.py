@@ -9,7 +9,7 @@ def plan(C):
     mat_l('taille', 'large_sandstone_blocks_01', 1.7, (1.18, 1.18, 1.10), gris=.3, relief=1.3, dessus='mousse', mouille=.25)
     mat_j('bloc', 'concrete_floor_02', 1.9, (1.70, 1.66, 1.48), relief=1.1, dessus='mousse', mouille=.3)
     mat_l('sol', 'brown_mud_02', 2.4, (2.2, 2.05, 1.8), mouille=1., td=768, tn=512)
-    mat_l('sousbois', 'leaves_forest_ground', 2.4, (1.15, 1.05, .88), dessus='mousse', mouille=.7, tn=640, qn=70)
+    mat_l('sousbois', 'leaves_forest_ground', 2.4, (1.55, 1.42, 1.20), dessus='mousse', mouille=.7, tn=640, qn=70)
     mat_j('pre', 'leafy_grass', 2.2, (.72, .94, .40), relief_de='', dessus='mousse', mouille=.5)
     mat_l('dalle', 'monastery_stone_floor', 2.6, (2.3, 2.26, 2.06), gris=.7, relief=1.4, dessus='mousse', mouille=.85)
     mat_l('chaux', 'worn_mossy_plasterwall', 2.4, (1.38, 1.36, 1.25), arm=False, tn=512)
@@ -17,6 +17,7 @@ def plan(C):
     matiere('ecorce', None, 1.4, (1.05, 1.07, .92), jeu='n_ecorce_hetre.webp', dessus='mousse')
     lierre_matiere(); MAT['lierre']['teinte'] = [3.3, 3.3, 2.2]; matiere('filet', None, 1, (.80, .88, .90), .05, verre=1, opacite=.34)
     MO = ('mur', 'bloc', 'mur', 'taille')
+    matiere('coupe', None, 1, (.36, .26, .15), .9)
     # ---------- The ground ----------
     def sol_f(x, y):
         x, y = np.asarray(x, np.float64), np.asarray(y, np.float64); n = fbm(x * .45 + 3, y * .45 + 9) - .5; n2 = fbm(x * 1.6, y * 1.6 + 4) - .5
@@ -167,7 +168,7 @@ def plan(C):
     for k in range(19):                                      # the roots in the air
         a = rad(360 * k / 19 + R.uniform(-14, 14)); o = T0 + V(-.05, -.04, .1); l = R.uniform(.45, 1.15); D = (V(.76, .62, 0).cross(V(0, 0, 1)) * math.cos(a) + V(0, 0, 1) * math.sin(a) - V(.45, .37, 0) * R.uniform(.2, .8)).normalized(); w = V(R.uniform(-.25, .25), R.uniform(-.25, .25), R.uniform(-.3, .2)); tronc(C, [o + D * .15, o + D * l * .45, o + D * l * .8 + w * .5, o + D * l * 1.1 + w], [.15, .085, .045, .012], 'ecorce', 6, 1.3, False, c='menu')
     # west yard: wood stack, carved stones on beams; east yard: broken cart, bench
-    buches(C, -17.4, 3.4, f(-17.4, 3.4) - .03, 2.9, 1.05, 91); buches(C, -17.4, 6.7, f(-17.4, 6.7) - .03, 2.6, .85, 88)
+    buches(C, -17.4, 3.4, f(-17.4, 3.4) - .03, 2.9, 1.05, 91, ecorce='ecorce', coupe='coupe'); buches(C, -17.4, 6.7, f(-17.4, 6.7) - .03, 2.6, .85, 88, ecorce='ecorce', coupe='coupe')
     boite(C, 17.2, 4.9, 0, 1.7, 5.6, 1.0)
     for y in (-6.3, -4.4): C.poutre((-17.9, y, .09), (-15.2, y + .1, .10), .16, .18, 'bois', use=.012)
     for x, y, lx, ly, h, m in ((-17.3, -5.3, .7, 2.1, .62, 'bloc'), (-16.4, -5.35, .6, 1.8, .45, 'taille'), (-15.6, -5.4, .55, 1.5, .7, 'bloc')): pave(C, x, y, .18, lx, ly, h, m, tour=R.uniform(-4, 4), irr=.02); pave(C, -x, y, .0, lx, ly, h + .18, m, tour=R.uniform(-4, 4), irr=.02)
@@ -243,6 +244,7 @@ def plan(C):
     for n_ in list(MAT):
         if 'Loin n_' in n_: t_ = [.72, .63, .56] if 'bouleau' in n_ else [.86, .74, .62] if 'hetre' in n_ or 'erable' in n_ else [.80, .84, .80] if 'sapin' in n_ else [.86, .84, .76]; MAT[n_]['teinte'] = t_
     # ---------- Light, places ----------
+    C.reglage = dict(lift=(2.6, .50, .15), haut=(.72, .36), plancher=.5, rebond=2.8, teinte=(1., .97, .90), feuil=.85, soleil=1.3, appoint=[(s * 7.2, 6.4, 1.5, 2.6, .42, (1, .88, .72), (-8.8, 5.2, -.1, 8.8, 7.8, 3.2)) for s in (-1, 1)] + [(s * 2.4, 6.4, 1.6, 3.2, .24, (1, .88, .72), (-8.8, 5.2, -.1, 8.8, 7.8, 3.2)) for s in (-1, 1)] + [(s * 2.4, 9.1, 1.5, 2.8, .24, (1, .84, .64), (-4.7, 7.7, -.1, 4.7, 10.5, 3.2)) for s in (-1, 1)])
     C.soleil((.28, -.80, .36), (1, .83, .62), 6.0); C.ciel((.50, .62, .80), (.78, .84, .86), 3.0)
     C.air(image='aube', lum=1.9, brume=[.40, .47, .48], chaud=[.85, .66, .42], dens=.016, base=0, fonte=.11, rase=.75, haut=[-.02, .30, .9], sous=[.09, .085, .065], teinte=[.92, 1, .98], mouille=.9, flaques=.1, rais=1.3, plancher=[.07, .075, .075], film=dict(expo=1.34, sat=1.10, ct=.20, froid=[-.005, .001, .010], chaud=[1.04, 1, .94]))
     def moussu(P, N, clair):
@@ -250,4 +252,4 @@ def plan(C):
         return np.clip(lisse(.46, .78, m) * (.80 - .22 * haut) + .10 * haut * (z > .3), 0, .72)
     C.masque(moussu)
     C.limites(list(lim.exterior.coords)[:-1]); C.departs([-16.2, -1, 0, 0], [16.2, -1, 0, 180], [0, -1.95, 0]); C.priorite.append(rect(-11.2, 8.4, 11.2, 11.6)); C.niveaux = [(rect(-11.3, 8.35, 11.3, 11.6), 3.3)]
-    C.camera('puits', (-5.3, -4.2, 1.6), (0, .5, 1.7)); C.camera('terrasse', (-7.6, 9.6, 4.9), (2, 0, .8)); C.camera('vivier', (-6.6, -11.7, 1.25), (3, -7.2, 1.5))
+    C.camera('puits', (-8.0, -7.2, 1.65), (-3.5, 6, 2.1)); C.camera('terrasse', (-8.0, 10.8, 4.9), (3, 6, 3.9)); C.camera('vivier', (-6.6, -11.7, 1.25), (3, -7.2, 1.5))

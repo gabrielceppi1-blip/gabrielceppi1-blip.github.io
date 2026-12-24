@@ -138,13 +138,15 @@ def grille(C, x, y, z, l, h, tour=0., mat='rouille', pas=.13, arc_=.35):
 def enduit_simple(C, tol=.022):
     import inspect, textwrap, types
     s = textwrap.dedent(inspect.getsource(type(C).enduit)).replace("if p.area > .03])", f"if p.area > .03]).simplify({tol})"); d = {}; exec(compile(s, 'enduit_l', 'exec'), globals(), d); C.enduit = types.MethodType(d['enduit'], C)
-def berceau(C, x0, y0, x1, y1, z, f, mat, n=16, trous=None, pas=1.0, c='gros'):
+def berceau(C, x0, y0, x1, y1, z, f, mat, n=16, trous=None, pas=1.0, c='gros', revers=None, lunettes=()):
     """A barrel vault along x whose picture is not stretched (laid along the curve)."""
     w = (y1 - y0) / 2; cy = (y0 + y1) / 2; t = np.sin(np.linspace(-pi / 2, pi / 2, n + 1)); ys = cy + w * t; zs = z + f * np.sqrt(np.maximum(0, 1 - t * t)); L = np.concatenate([[0], np.cumsum(np.hypot(np.diff(ys), np.diff(zs)))]); xs = np.linspace(x0, x1, max(2, int((x1 - x0) / pas)) + 1); T, U = [], []; m = MAT[mat]['m']
     for i in range(len(xs) - 1):
         for j in range(n):
             if trous is not None and trous.contains(Point((xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2)): continue
-            p = [(xs[i], ys[j], zs[j]), (xs[i + 1], ys[j], zs[j]), (xs[i + 1], ys[j + 1], zs[j + 1]), (xs[i], ys[j + 1], zs[j + 1])]; u = [(xs[i] / m, L[j] / m), (xs[i + 1] / m, L[j] / m), (xs[i + 1] / m, L[j + 1] / m), (xs[i] / m, L[j + 1] / m)]; T += [[p[0], p[2], p[1]], [p[0], p[3], p[2]]]; U += [[u[0], u[2], u[1]], [u[0], u[3], u[2]]]
+            h_ = lambda a, b: max([zs[b]] + [zl + math.sqrt(max(0., rl * rl - (xs[a] - xl) ** 2)) for xl, zl, rl in lunettes if abs(xs[a] - xl) < rl])      # lunettes: arches that cut into the vault (x, foot, radius)
+            p = [(xs[i], ys[j], h_(i, j)), (xs[i + 1], ys[j], h_(i + 1, j)), (xs[i + 1], ys[j + 1], h_(i + 1, j + 1)), (xs[i], ys[j + 1], h_(i, j + 1))]; u = [(xs[i] / m, L[j] / m), (xs[i + 1] / m, L[j] / m), (xs[i + 1] / m, L[j + 1] / m), (xs[i] / m, L[j + 1] / m)]; T += [[p[0], p[2], p[1]], [p[0], p[3], p[2]]]; U += [[u[0], u[2], u[1]], [u[0], u[3], u[2]]]
+            if revers is not None and revers.contains(Point((xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2)): q = [np.array(k) + [0, 0, .012] for k in p]; T += [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]; U += [[u[0], u[1], u[2]], [u[0], u[2], u[3]]]
     C.tri(T, mat, U, c, True)
 def echelle_(C, x, y, z, h, tour=0., penche=12., l=.42, mat='bois'):
     d = V(math.cos(rad(tour)), math.sin(rad(tour)), 0); k = V(-d.y, d.x, 0); up = (V(0, 0, 1) * math.cos(rad(penche)) + k * math.sin(rad(penche))); o = V(x, y, z)

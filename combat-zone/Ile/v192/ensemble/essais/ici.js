@@ -1,0 +1,1 @@
+return JSON.stringify({pret:!!cz.ready,mode:cz.mode,on:cz.BR.G.on,t:cz.BR.G.t,net:cz.NET.on,etat:cz.NET.room?.etat,hote:cz.NET.host,msg:cz.NET.room?.message,autres:cz.NET.others?.map(a=>a.name),carte:cz.W.here?.id,charge:document.getElementById('charge').style.display+' '+document.getElementById('texte').textContent,mem:Math.round(performance.memory?.usedJSHeapSize/1e6)})

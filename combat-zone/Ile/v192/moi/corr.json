@@ -23,5 +23,55 @@
   "jeu.js",
   "version:'v1.9.1'",
   "version:'v1.9.2'"
+ ],
+ [
+  "entree.js",
+  "S.T.push(S.D*(.10+.86*((i-Math.random()*.7)/(tot-1))**.85));",
+  "S.T.push(petit?S.D*(.10+.86*((i-Math.random()*.7)/(tot-1))**.85):0);if(!petit)S.T=rejoint(tot-1);"
+ ],
+ [
+  "entree.js",
+  "const moi=()=>(typeof C.a.clan==='string'",
+  "/** Sixty places are not filled in three seconds: 15 seconds to a minute and a half, drawn each time. A few are there already, then they come by small groups, with holes. */\nconst rejoint=n=>{const R=Math.random,D=15000+R()*75000,T=[];for(let k=4+R()*10|0;k--;)T.push(400+R()*2200);while(T.length<n-1){const t=2600+(D-3400)*R()**.92;for(let g=1+R()*4|0;g--&&T.length<n-1;)T.push(Math.min(D-400,t+R()*600))}T.push(D);return T};\nconst moi=()=>(typeof C.a.clan==='string'"
+ ],
+ [
+  "etabli.js",
+  "r=B.userData.r*B.parent.scale.x,az=Math.atan2(n.x,n.z)/D",
+  "r=B.userData.r*B.parent.scale.x*/* the whole bag is seen, not only the badge */(q==='spe'?2.5:3.1),az=Math.atan2(n.x,n.z)/D"
+ ],
+ [
+  "etabli.js",
+  "az:az+(q==='spe'?14:-11)",
+  "az:az+(q==='spe'?14:q==='atout2'?13:-11)"
+ ],
+ [
+  "etabli.js",
+  "pivot.position.copy(BP);if(vol){vol.k-=dt/.62;",
+  "pivot.position.copy(BP);/* a bag is looked at: the weapon and its stand leave the picture, they were in front of it */{const v=/^atout/.test(vue_)?1:0,e0=ecart;ecart+=(v-ecart)*(1-Math.exp(-dt*7));if(Math.abs(ecart-v)<.002)ecart=v;pied.position.y=ecart*1.15;pivot.position.y+=ecart*1.15;if(ecart!==e0)ombres()}if(vol){vol.k-=dt/.62;"
+ ],
+ [
+  "etabli.js",
+  "const lisse={y:0,p:0,oy:9,op:9}",
+  "let ecart=0;const lisse={y:0,p:0,oy:9,op:9}"
+ ],
+ [
+  "etabli.js",
+  "vise=vers(plan(vue_));cur={...vise};vit={};vol=null;",
+  "vise=vers(plan(vue_));cur={...vise};vit={};vol=null;ecart=/^atout/.test(vue_)?1:0;"
+ ],
+ [
+  "fusils.js",
+  "a.zoom+=a.set.optique===a.opt?0:zoom;",
+  "/* a sniper rifle's own zoom is the one of its own scope: with another sight one starts again from an ordinary rifle (the two added together went below zero: everything was upside down) */if(a.set.optique!==a.opt)a.zoom=(a.base.zoom>45?26:a.zoom)+zoom;a.zoom=Math.min(a.zoom,66);"
+ ],
+ [
+  "jeu.js",
+  "75-arm.zoom)-wide0)*aim;",
+  "Math.max(8,75-arm.zoom))-wide0)*aim;"
+ ],
+ [
+  "fusils.js",
+  "export const fits=(a,k)=>{const d=PARTS[k];",
+  "/** Submachine guns and shotguns only take the small sights. */\nconst COURTES=/^(Vector|MP5|UMP45|MP9|Scorpion EVO|M870|M1014)$/;\nexport const fits=(a,k)=>{const d=PARTS[k];if((d.scope||k==='opt_x2')&&COURTES.test(a.n))return false;"
  ]
 ]

@@ -283,6 +283,48 @@ Rue_Test : immeubles, escaliers de secours, voitures bâchées, poteaux, mobilie
 - Affiches, chiffres, cibles en papier, panneaux : dessinés par notre code (neuf/stand_salle.js, fonctions atlas et cible).
 - Lumière (f/stand_lum.bin) : calculée par nous (banc/cuire_page.js). Écho de la galerie : fabriqué par le code.
 
+## Version 1.9.2
+### Le Cloître
+- Le Cloître : images et modèles libres (CC0)
+- Poly Haven (https://polyhaven.com, CC0) : mossy_stone_wall, large_sandstone_blocks_01, monastery_stone_floor, brown_mud_02, leaves_forest_ground, aerial_grass_rock, worn_mossy_plasterwall (images)
+- Fontaine, arcades, voûtes, tombeau, chapiteaux, hêtre couché, charrette, bûches, grille : faits par nous (code).
+- Les autres images et objets sont ceux que le jeu avait déjà (voir ses crédits).
+### La Rotonde
+- La Rotonde : images de matières, toutes CC0 (domaine public), Poly Haven, https://polyhaven.com
+- factory_brick, painted_worn_brick, castle_brick_07, concrete_floor_worn_001
+- Affiches, plaques, cadrans, inscriptions : dessinés par nous (plan.py). La locomotive, le pont tournant, la halle, le wagon, la chaudière : construits par nous. Fûts, caisses, établis, arbres, cheminée au loin : objets que le jeu a déjà.
+### La Grande Serre
+- La Grande Serre (serre)
+- Images et modèles : Poly Haven (polyhaven.com), licence CC0
+- brown_mud_02, cobblestone_pavement, old_stone_wall_02, rock_pitted_mossy, rusty_metal_02 (images)
+- fern_02, garden_hose_wall_mounted_01 (modèles)
+- Images déjà dans le jeu : briques, enduit, carrelage, planches, tôle, métal, écorce, herbes, arbres au loin
+- Faites par nous (code) : feuilles et palmes, vitres sales, lierre, fleurs, nénuphars, rocaille, structure de fer
+### Toits Blancs
+- Toits Blancs : images et modèles, tous CC0 (domaine public), Poly Haven, https://polyhaven.com
+- castle_wall_slates, old_stone_wall_02, yellow_plaster_02, worn_plaster_wall, red_brick_03, grey_roof_tiles_02, metal_plate_02, cobblestone_pavement, snow_02, snow_floor, weathered_planks (images : neige et bois retravaillés par nous)
+- Tableaux du peintre, fumée des cheminées : dessinés par nous (toiles.py). Objets : ceux que le jeu a déjà.
+### Le Chai
+- Le Chai : images et modèles libres (CC0)
+- Poly Haven (https://polyhaven.com, CC0) : rustic_stone_wall_02, sandstone_blocks_05, roof_09, monastery_stone_floor, brown_mud_02, aerial_grass_rock (images) ; wicker_basket_02, wooden_bucket_01 (modèles)
+- Tonneaux, foudres, pressoir, charrette, remorque, bûches, bouteilles, raisins, vignes, murs et voûtes : faits par nous (code).
+- Les autres images et objets sont ceux que le jeu avait déjà (voir ses crédits).
+### Le Rapide de 22 h 10
+- Le Rapide de 22 h 10 : images de matières, toutes CC0 (domaine public), Poly Haven, https://polyhaven.com
+- blue_metal_plate, rosewood_veneer1, dark_paneled_wood, metal_plate_02, weathered_planks, castle_brick_07, old_stone_wall_02, rock_pitted_mossy, snow_02 (la neige est retravaillée par nous)
+- Plaques émaillées, carte de la ligne, petits tableaux, chaîne de montagnes : dessinés par nous (plan.py). Le train, les lits, les tables, les bagages : construits par nous. Sapins, rochers, chaises : objets que le jeu a déjà.
+### Lendemain de Bal
+- Lendemain de Bal (palace)
+- Images et modèles : Poly Haven (polyhaven.com), licence CC0
+- marble_01, snow_02 (images)
+- Chandelier_01 (modèle)
+- Images déjà dans le jeu : parquet, planches, papier damas, papier rayé, lin, crépi, carrelage, plâtre peint, écorce
+- Faites par nous (code) : quatre marines peintes, givre des vitres, palmes, lierre des guirlandes, fontaine et héron, piano, violoncelle, contrebasse, manteaux, draps
+### Dernier Acte
+- Dernier Acte : images et modèles, tous CC0 (domaine public), Poly Haven, https://polyhaven.com
+- marble_01 (veines du sol de marbre), modèle marble_bust_01
+- Décor peint, affiches, damas des murs, marbre en losanges, faisceaux des projecteurs : dessinés par nous (toiles.py, images.py). Objets : ceux que le jeu a déjà.
+
 ## Programmes libres
 - three.js (MIT)
 - PeerJS (MIT)

@@ -1,0 +1,2 @@
+# bash tout.sh <ms> maps... : bots then walks on each place, in the open page
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/pose; . ./moi.sh; ms=$1; shift; for k in "$@"; do timeout 175 bash $AT run essais/bots.js s=170 "args={\"k\":\"$k\",\"ms\":$ms}" 2>&1 | cut -c1-3500; [ -n "$MARCHE" ] && timeout 175 bash $AT run essais/marche.js s=170 "args={\"k\":\"$k\",\"ms\":$MARCHE}" 2>&1 | cut -c1-2500; done; echo FINI $(date -u +%H:%M:%S)

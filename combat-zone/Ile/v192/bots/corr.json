@@ -1,0 +1,282 @@
+[
+[
+"humains.js",
+"// The others play like people:",
+"import {ruses} from './ruses.js';\n// The others play like people:"
+],
+[
+"humains.js",
+"vu:[.26,.70],react:[.32,.72],p:.27",
+"vu:[.12,.34],react:[.20,.42],p:.27"
+],
+[
+"humains.js",
+"vu:[.16,.46],react:[.22,.52],p:.37",
+"vu:[.07,.20],react:[.13,.27],p:.37"
+],
+[
+"humains.js",
+"vu:[.10,.32],react:[.16,.38],p:.46",
+"vu:[.06,.16],react:[.12,.24],p:.46"
+],
+[
+"humains.js",
+"vu:[.07,.24],react:[.12,.28],p:.51",
+"vu:[.05,.15],react:[.10,.21],p:.51"
+],
+[
+"humains.js",
+"abri:.12,peur:24",
+"abri:.25,peur:24"
+],
+[
+"humains.js",
+"abri:.45,peur:40",
+"abri:.62,peur:40"
+],
+[
+"humains.js",
+"abri:.80,peur:48",
+"abri:.86,peur:48"
+],
+[
+"humains.js",
+"fige:.42,",
+"fige:.36,"
+],
+[
+"humains.js",
+"fige:.24,",
+"fige:.15,"
+],
+[
+"humains.js",
+"fige:.13,",
+"fige:.08,"
+],
+[
+"humains.js",
+"fige:.07,",
+"fige:.05,"
+],
+[
+"humains.js",
+"const SAC=[[8,8,3,1],[11,7,2,0],[7,8,4,1]];",
+"const SAC=[[3,6,8,3],[6,8,5,1],[3,6,8,3],/* the infected: their match was weighed with these */[7,8,4,1]];"
+],
+[
+"humains.js",
+"SAC[S.neuf?1:S.arene?2:0]",
+"SAC[S.arene&&S.skill>1.15?3:S.neuf?1:S.arene?2:0]"
+],
+[
+"humains.js",
+"let sac=[],now=0;",
+"let sac=[],now=0;const U=ruses({S,c,wall,ix,free,linked,line,way,sight,actors,humain:t=>!!(t.player||t.remote)});"
+],
+[
+"humains.js",
+"a.h_kits=S.arene?1:2;a.h_mal=9}",
+"a.h_kits=S.arene?1:2;a.h_mal=9;U.naitre(a,n)}"
+],
+[
+"humains.js",
+"const vide=()=>{sac=[]};",
+"const vide=()=>{sac=[];U.vide()};"
+],
+[
+"humains.js",
+"const reste=b=>humain(b)?100:",
+"const reste=b=>humain(b)?U.vie(b):"
+],
+[
+"humains.js",
+"foule(a,t)<(now-(t.h_al??-9)<1.4?1:2);",
+"foule(a,t)<(now-(t.h_al??-9)<.9?2:3);"
+],
+[
+"humains.js",
+"/** Two at a time, and one alone while",
+"/** Three at a time, and two while"
+],
+[
+"humains.js",
+"if(entre(a,t))return duel(a,t,d,run);",
+"if(entre(a,t))return duel(a,t,d,run);if(humain(t))return U.chance(a,t,d,run);"
+],
+[
+"humains.js",
+"if(d<11)return 6+",
+"if(humain(t))return U.rafale(a,d);if(d<11)return 6+"
+],
+[
+"humains.js",
+"E?R(...h.pause)*(1+d/60):R(.16",
+"E?R(...h.pause)*(1+d/60):p?U.pause(a,d):R(.16"
+],
+[
+"humains.js",
+"if(p&&!tour(a,t)){a.hold=R(.25,.7)",
+"if(p&&!tour(a,t)){a.hold=R(.2,.5)"
+],
+[
+"humains.js",
+"c.lob?.(a,p);return true};",
+"c.lob?.(a,p);return true};/* a person: see ruses.js */const jette=(a,t,p)=>U.grenade(t)&&jet(a,p)&&U.grenade(t,1);"
+],
+[
+"humains.js",
+"Math.random()<h.grenade)jet(a,t)}",
+"Math.random()<h.grenade)jette(a,t,t)}"
+],
+[
+"humains.js",
+"Math.random()<h.grenade*.7)jet(a,{",
+"Math.random()<h.grenade*.8)jette(a,t,{"
+],
+[
+"humains.js",
+"fini=V<45&&!vide_,",
+"fini=(V<45||humain(t)&&U.recharge(a,t,d))&&!vide_,"
+],
+[
+"humains.js",
+"&&a.hp+a.armor<V,M=mine(a);",
+"&&a.hp+a.armor<V,M=mine(a);if(U.combat(a,t,d,dt,M))return;"
+],
+[
+"humains.js",
+"a.state='abri';a.peek=[a.x,a.z,a.y];a.heal=0;a.sit=mal",
+"a.state='abri';a.peek=U.sortie(a,t,q);a.heal=0;a.sit=mal"
+],
+[
+"humains.js",
+"t:R(5,9)};if(a.inside)return;",
+"t:h.n&&humain(t)?R(8,14):R(5,9)};if(a.inside)return;"
+],
+[
+"humains.js",
+"if(h.n&&!humain(t)&&(reste(t)<55||t.reload>.6)",
+"if(humain(t))a.h_vite=U.court(a);if(h.n&&(reste(t)<55||t.reload>.6)"
+],
+[
+"humains.js",
+"function oeil(a,q){const h=a.hu,P=a.path;",
+"function oeil(a,q){const h=a.hu,P=a.path;{const g=U.coin(a);if(g!==null)return g}"
+],
+[
+"humains.js",
+"function detour(a,x,z){if(!S.arene||a.last||a.via||S.busy?.(a)||Math.random()>.35)return null;",
+"function detour(a,x,z){if(!S.arene)return null;const u=U.detour(a,x,z);if(a.last||a.via||S.busy?.(a)||Math.random()>u)return null;"
+],
+[
+"humains.js",
+"const s=signe(),w=d*R(.18,.42)",
+"const s=U.bord(a,x,z),w=d*R(.18,.42)"
+],
+[
+"humains.js",
+"detour,tick(dt){now+=dt}}}",
+"detour,dose:U.dose,rythme:U.rythme,tick(dt){now+=dt;U.tick(dt)}}}"
+],
+[
+"humains.js",
+"a.low=false;a.h_vs=R(2.3,3.9);",
+"a.low=false;a.h_vs=humain(a.target??0)?U.vif(a):R(2.3,3.9);"
+],
+[
+"humains.js",
+"a.h_mal=0;a.h_soin=0;if(a.target||",
+"a.h_mal=0;a.h_soin=0;if(a.target)U.touche(a,by);if(a.target||"
+],
+[
+"humains.js",
+"if(humain(b)&&!lui&&foule(a,b)>1)s*=1.5;",
+"if(humain(b)&&!lui&&foule(a,b)>1)s*=1.5;s*=U.poids(b);"
+],
+[
+"humains.js",
+"if(a.last||a.h_mal<1||dehors(a)||c.zone().closing)a.h_camp=0;",
+"if(a.last||a.h_mal<1||dehors(a)||c.zone().closing||U.tard(a))a.h_camp=0;"
+],
+[
+"humains.js",
+"(z.left??99)>20&&",
+"(z.left??99)>20&&!U.tard(a)&&"
+],
+[
+"humains.js",
+"*(a.alarm===b||a.target?.45:1)*(1+Math.min(1.2,d/70)",
+"*(a.alarm===b||a.target?k>1.5?1:.45:1)*(S.arene?.78:1)*(1+Math.min(1.2,d/70)"
+],
+[
+"humains.js",
+"return R(...h.react)*(1+Math.min(.8,d/110))",
+"return R(...h.react)*(Math.abs(e)>1.5?1.6:S.arene?.74:1)*(1+Math.min(.8,d/110))"
+],
+[
+"mouvement.js",
+"(neuf?[0,.15,.35,.55]",
+"(neuf?[0,.25,.5,.65]"
+],
+[
+"humains.js",
+"S.niveaux=NIVEAUX;",
+"S.niveaux=NIVEAUX;S.paire=U.paire;"
+],
+[
+"modes.js",
+"\n const L=(team()?(a.team===0?foes()",
+"\n const pr=team()&&AI.S.paire?.(a);if(pr)return[...spot(pr,5),1];const L=(team()?(a.team===0?foes()"
+],
+[
+"ia.js",
+"if(t.player){c.hurt(dm*.5,a);",
+"if(t.player){c.hurt(dm*H.dose(a,t,dm),a);"
+],
+[
+"ia.js",
+"else if(t.remote)damage(t,dm*.5,a);",
+"else if(t.remote)damage(t,dm*H.dose(a,t,dm),a);"
+],
+[
+"ia.js",
+"a.wake=d2<220?R(.22,.4):R(.7,1.1);",
+"a.wake=a.hu?H.rythme(a,d2):d2<220?R(.22,.4):R(.7,1.1);"
+],
+[
+"ia.js",
+"a.want=null;a.stuck=0;trace(a)}}",
+"a.want=null;a.stuck=0;if(a.hu&&main)sors(a);trace(a)}}\n/** The nearest place from where one can go everywhere. */\nconst lie=(x,z)=>{const i=ix(x,z);if(free(i)&&linked(i))return i;let b=-1,B=1e9;for(let r=1;r<25&&b<0;r++)for(let p=-r;p<=r;p++)for(const q of Math.abs(p)===r?Array.from({length:2*r+1},(_,k)=>k-r):[-r,r]){const j=i+p*N+q;if(!free(j)||!linked(j))continue;const d=Math.hypot(X(j)-x,Z(j)-z);if(d<B){B=d;b=j}}return b};\n/** Shut in a yard, behind a fence, on a rock: no way leads out of there, and he would stay until the gas comes. Straight over to the nearest true ground; if that fails and nobody can see it, he is there. */\nfunction sors(a){const i=ix(a.x,a.z);if(a.path?.length&&(wall[i]||linked(i))){a.clos=0;return}const j=lie(a.x,a.z);if(j<0)return;a.clos=(a.clos??0)+1;if(a.clos>1){const e=c.camera.position,D=Math.min(Math.hypot(a.x-e.x,a.z-e.z),c.net?.near(a.x,a.z)??1e9);if(D>90||D>18&&!(c.net?.on)&&!sight({x:e.x,y:e.y,z:e.z,eye:0},a)){a.x=X(j);a.z=Z(j);a.y=W.floor(a.x,a.z,a.y+1.5);a.sol=undefined;a.clos=0}}a.path=[[X(j),Z(j)]];a.pi=0}"
+],
+[
+"ia.js",
+"const k=nearFree(a.x+R(-2,2),a.z+R(-2,2));if(k>=0&&linked(k)){a.x=X(k);a.z=Z(k)",
+"let k=nearFree(a.x+R(-2,2),a.z+R(-2,2));if(a.hu&&main&&(k<0||!linked(k)))k=lie(a.x,a.z);if(k>=0&&linked(k)){a.x=X(k);a.z=Z(k)"
+],
+[
+"jeu.js",
+"return{ride:!!ride,x:p.x,y:ride?p.y:p.y-R",
+"return{ride:!!ride,reload,x:p.x,y:ride?p.y:p.y-R"
+],
+[
+"cerveaux.js",
+"clamp(.40+a.c.bruit*.42,.04,.85):.45;",
+"clamp((.40+a.c.bruit*.42)*(a.hp>70&&a.armor>49?1.35:a.armor<20||a.hp<55?.45:1),.04,.92):.45;/* strong: he goes and sees; weak: he lets them */"
+],
+[
+"cerveaux.js",
+"{urgence(a,z);if(a.id%8===k0)repense(a,z)}",
+"{urgence(a,z);suit(a,z);if(a.id%8===k0)repense(a,z)}"
+],
+[
+"cerveaux.js",
+"/** How fast he goes there: at his own pace",
+"/** The circle has moved while he was running towards the old one: he turns towards the new one. */\nfunction suit(a,z){const t=cercle(z),e=a.path?.[a.path.length-1];if(a.state!=='fuite'||!e||a.c_cer===t||a.asked)return;a.c_cer=t;if(dedans({x:e[0],z:e[1]},t,-2)||dedans(a,t))return;const p=coin(a,z,1);if(p)travel(a,...p)}\n/** How fast he goes there: at his own pace"
+],
+[
+"plaques.js",
+"envie:[[18,46,28,8],[6,36,40,18],[2,20,46,32],[0,10,40,50]],pose:[2.9,2.2,1.8,1.5]",
+"envie:[[14,44,32,10],[4,28,44,24],[0,14,46,40],[0,6,36,58]],pose:[2.7,1.9,1.5,1.3]"
+]
+]

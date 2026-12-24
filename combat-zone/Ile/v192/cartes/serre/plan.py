@@ -8,11 +8,11 @@ def dans_nef(y, z): return abs(y) < 5.98 and z < H(y) - .03
 def plan(C):
     R = C.R; N3 = np.array
     J_ = lambda n, m, t, rug=1., suf='', **k: dict(tex=None, m=m, teinte=t, rug=rug, jeu=n + '_d.webp', relief_jeu=n + '_n.webp', **k)
-    matiere('fonte', None, 1.5, (1.02, 1.06, 1.0), .9, jeu='esct_rusty_metal_02_g4_d.webp', relief_jeu='rusty_metal_02_n.webp'); matiere('fonte2', None, 1.5, (.98, 1.02, .96), .9, jeu='esct_rusty_metal_02_g4_d.webp', double=1); matiere('fonte_noire', **J_('rusty_metal_02', 1.5, (.34, .32, .31), .8)); matiere('platre_s', **J_('grey_plaster_02', 2.6, (1.42, 1.44, 1.28), .9)); matiere('mousse', None, 1.7, (1.0, 1.22, .46), 1., jeu='leafy_grass_d.webp'); matiere('vase', None, 2.6, (.98, 1.0, .80), jeu='esct_brown_mud_02_d_768q74.webp', relief_jeu='esct_brown_mud_02_n_512q74.webp', arm_jeu='esct_brown_mud_02_a_384q70.webp')
-    matiere('carrelage', **J_('floor_tiles_06', 2.2, (.95, .97, .92), .6, dessus='vase', mouille=.5)); matiere('pierre_s', None, 3., (1.16, 1.21, 1.17), jeu='esct_old_stone_wall_02_d_768q74.webp', relief_jeu='esct_old_stone_wall_02_n_512.webp', arm_jeu='esct_old_stone_wall_02_a.webp', dessus='mousse', mouille=.4); matiere('mur_b', **J_('plus_grenade_red_brick_03', 1.5, (1.42, 1.22, 1.08), .95, dessus='mousse')); matiere('roche_s', None, 2.4, (.66, .70, .60), relief=1.2, lisse_n=68, jeu='esct_rock_pitted_mossy_g7_d_768q74.webp', relief_jeu='esct_rock_pitted_mossy_n_640q74.webp', arm_jeu='esct_rock_pitted_mossy_a_384q70.webp', dessus='mousse', mouille=.35)
-    matiere('dalle_t', None, 2.6, (1.25, 1.26, 1.20), jeu='esct_cobblestone_pavement_d_512.webp', relief_jeu='esct_cobblestone_pavement_n_512.webp', arm_jeu='esct_cobblestone_pavement_a.webp', dessus='mousse', mouille=.9); matiere('larmee', **J_('metal_plate', 1.4, (1.7, 1.7, 1.6), .7)); matiere('tole_s', **J_('corrugated_iron_03', 2.4, (.80, .82, .78), .6)); matiere('bois_s', **J_('worn_planks', 2.2, (.92, .90, .84), .9))
-    matiere('vitre', None, 1, (1, 1, 1), .20, jeu='esct_serre_vitres_d.webp', verre=1, opacite=1.); matiere('feuilles_s', None, 1, (1.12, .98, .84), .8, jeu='esct_serre_feuilles_d.webp', relief_jeu='esct_serre_feuilles_n.webp', feuille=1, coupe=.42)
-    matiere('eau', None, 3., (.060, .078, .050), .16, eau=1, opacite=.80); matiere('tronc', None, .8, (2.1, 1.95, 1.6), .95, jeu='n_ecorce_chene.webp'); matiere('stipe', None, .7, (1.2, 1.36, .74), .9, jeu='n_ecorce_chene.webp'); matiere('tige_s', None, 1, (.10, .16, .05), .8); matiere('terreau', None, 2.6, (.60, .54, .44), jeu='esct_brown_mud_02_d_768q74.webp', relief_jeu='esct_brown_mud_02_n_512q74.webp', arm_jeu='esct_brown_mud_02_a_384q70.webp'); matiere('herbe_s', None, 3.2, (.60, .66, .46), .95, jeu='leafy_grass_d.webp'); matiere('argile', None, 1, (.40, .17, .09), .85); matiere('noir_s', None, 1.2, (.55, .82, .26), .95, jeu='leafy_grass_d.webp')
+    matiere('fonte', None, 1.5, (1.02, 1.06, 1.0), .9, jeu='esct_rusty_metal_02_g4_d.webp', relief_jeu='rusty_metal_02_n.webp'); matiere('fonte2', None, 1.5, (.98, 1.02, .96), .9, jeu='esct_rusty_metal_02_g4_d.webp', double=1); matiere('fonte_noire', **J_('rusty_metal_02', 1.5, (.34, .32, .31), .8)); matiere('platre_s', **J_('grey_plaster_02', 2.6, (1.42, 1.44, 1.28), .9)); matiere('mousse', None, 1.7, (1.25, 1.55, .60), 1., jeu='leafy_grass_d.webp'); matiere('vase', None, 2.6, (.98, 1.0, .80), jeu='esct_brown_mud_02_d_768q74.webp', relief_jeu='esct_brown_mud_02_n_512q74.webp', arm_jeu='esct_brown_mud_02_a_384q70.webp')
+    matiere('carrelage', **J_('floor_tiles_06', 2.2, (.95, .97, .92), .6, dessus='vase', mouille=.5)); matiere('pierre_s', None, 3., (1.16, 1.21, 1.17), jeu='esct_old_stone_wall_02_d_768q74.webp', relief_jeu='esct_old_stone_wall_02_n_512.webp', arm_jeu='esct_old_stone_wall_02_a.webp', dessus='mousse', mouille=.4); matiere('mur_b', **J_('plus_grenade_red_brick_03', 1.5, (1.46, 1.40, 1.20), .95, dessus='mousse')); matiere('roche_s', None, 2.4, (.66, .70, .60), relief=1.2, lisse_n=68, jeu='esct_rock_pitted_mossy_g7_d_768q74.webp', relief_jeu='esct_rock_pitted_mossy_n_640q74.webp', arm_jeu='esct_rock_pitted_mossy_a_384q70.webp', dessus='mousse', mouille=.35)
+    matiere('dalle_t', None, 2.6, (1.25, 1.26, 1.20), jeu='esct_cobblestone_pavement_d_512.webp', relief_jeu='esct_cobblestone_pavement_n_512.webp', arm_jeu='esct_cobblestone_pavement_a.webp', dessus='mousse', mouille=.9); matiere('larmee', **J_('metal_plate', 1.4, (1.7, 1.7, 1.6), .7)); matiere('tole_s', **J_('corrugated_iron_03', 2.4, (.80, .82, .78), .6)); matiere('bois_s', **J_('worn_planks', 2.2, (1.42, 1.50, 1.45), .9))
+    matiere('vitre', None, 1, (1, 1, 1), .20, jeu='esct_serre_vitres_d.webp', verre=1, opacite=1.); matiere('feuilles_s', None, 1, (1.95, 1.80, 1.36), .8, jeu='esct_serre_feuilles_d.webp', relief_jeu='esct_serre_feuilles_n.webp', feuille=1, coupe=.42)
+    matiere('eau', None, 3., (.060, .078, .050), .16, eau=1, opacite=.80); matiere('tronc', None, .8, (2.1, 1.95, 1.6), .95, jeu='n_ecorce_chene.webp'); matiere('stipe', None, .7, (1.2, 1.36, .74), .9, jeu='n_ecorce_chene.webp'); matiere('tige_s', None, 1, (.10, .16, .05), .8); matiere('terreau', None, 2.6, (.95, .86, .70), jeu='esct_brown_mud_02_d_768q74.webp', relief_jeu='esct_brown_mud_02_n_512q74.webp', arm_jeu='esct_brown_mud_02_a_384q70.webp'); matiere('herbe_s', None, 3.2, (.60, .66, .46), .95, jeu='leafy_grass_d.webp'); matiere('argile', None, 1, (.40, .17, .09), .85); matiere('noir_s', None, 1.2, (.25, .54, .15), .95, jeu='leafy_grass_d.webp')
     LOIN = dict(chene=(15.6, 1., 2, 4), erable=(13.5, 1., 2, 4), hetre=(14.8, .5, 2, 4), bouleau=(12.8, .5, 2, 4), peuplier=(19.8, .5, 2, 4)); [matiere('loin ' + k, None, 1, (1.3, 1.3, 1.25), .9, jeu=f'arbre_{k}_loin.webp', feuille=1, coupe=.35) for k in LOIN]
     def loin(n, x, y, z, t=1.):
         h, q, li, co = LOIN[n]; a0 = C.R.uniform(0, 180)
@@ -119,7 +119,7 @@ def plan(C):
         for _ in range(n):
             x, y = R.uniform(x0, x1), R.uniform(y0, y1)
             if shape.contains(Point(x, y)): a = R.uniform(0, 6.28); X, Y = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0); g = R.random() < .55; t = R.uniform(.8, 1.3) if g else R.uniform(.9, 1.9); carte(V(x, y, .012 + R.uniform(0, .010) + (.012 if g else 0)) - Y * t / 2, X, Y, t, t, 1 if g else 2)
-    def pot(x, y, z, r=.13, h=.22, penche=(0, 0)): C.tour(x, y, z, [(r * .62, 0), (r * .94, h * .78), (r * 1.08, h * .80), (r * 1.06, h), (r * .8, h * .84), (0, h * .80)], 'argile', 9, 'menu', False, penche=penche)
+    def pot(x, y, z, r=.13, h=.22, penche=(0, 0)): C.tour(x, y, z, [(r * .62, 0), (r * .94, h * .78), (r * 1.08, h * .80), (r * 1.06, h), (0, h * .80)], 'argile', 7, 'menu', False, penche=penche)
     def colonne_f(x, y, z1, r=.09, base=True, n=9):
         if base: C.plaque((x, y, Z0 + .34), (1, 0, 0), (0, 1, 0), rect(-.225, -.225, .225, .225), .68, 'pierre_s', use if False else None) if False else C.plaque((x, y, Z0 + .34), (1, 0, 0), (0, 1, 0), rect(-.225, -.225, .225, .225), .68, 'pierre_s', casse=.0)
         b = Z0 + .68; C.tour(x, y, 0, [(r * 2.1, b), (r * 2.1, b + .06), (r * 1.1, b + .24), (r, 1.7), (r * 1.35, 1.75), (r * .95, 1.84), (r * .86, z1 - .62), (r * 1.25, z1 - .57), (r * .95, z1 - .50), (r * 2.1, z1 - .09), (r * 2.1, z1)], 'fonte', n, 'menu', False); q = .11; C.dur([[(x + a * q, y + b_ * q, b), (x + c * q, y + d * q, b), (x + c * q, y + d * q, z1)] for a, b_, c, d in ((-1, -1, 1, -1), (1, -1, 1, 1), (1, 1, -1, 1), (-1, 1, -1, -1))] + [[(x + a * q, y + b_ * q, b), (x + c * q, y + d * q, z1), (x + a * q, y + b_ * q, z1)] for a, b_, c, d in ((-1, -1, 1, -1), (1, -1, 1, 1), (1, 1, -1, 1), (-1, 1, -1, -1))])
@@ -322,7 +322,7 @@ def plan(C):
     for x, y, h, p, c in ((-13.2, 1.9, 4.4, .6, 80), (13.2, 1.7, 4.8, .5, 200), (-3.9, -5.3, 2.9, .5, 100), (6.2, -5.3, 3.5, .4, 60)): palmier(x, y, Z0 + .2, h, 15, 2.3, .12, p, c)
     for x, y, h in ((-9.4, .2, .9), (9.4, .2, .7)): bananier(x, y, .85, h, 7, 1.5)
     for x, y, h in ((-6.4, -5.25, 1.7), (-5.3, -5.3, 1.2), (4.2, -5.25, 1.6), (5.2, -5.3, 1.1), (-9.6, 2.5, 1.5), (-8.6, 2.5, 1.0), (9.0, 2.5, 1.7), (9.8, 2.5, .9), (-13.2, 1.2, 1.6), (-13.2, 2.4, 1.9), (13.2, 1.0, 1.8), (13.2, 2.3, 1.5)): bananier(x, y, .38, h, 7, 1.7)
-    for x, y, z, n in ((-6.9, -5.3, .4, 7), (-4.6, -5.2, .4, 9), (6.9, -5.2, .4, 9), (3.8, -5.3, .4, 7), (-10.0, 2.5, .4, 7), (-8.2, 2.4, .4, 8), (8.3, 2.5, .4, 9), (10.0, 2.4, .4, 6), (-13.2, 1.8, .4, 8), (13.2, 1.7, .4, 8), (-2.9, -1.3, 1.9, 9), (2.6, -1.5, 1.8, 8), (-3.3, 1.4, 1.7, 8), (3.4, 1.3, 1.6, 9), (0, 4.2, 2.4, 9), (-2.2, 4.1, 2.0, 7), (2.3, 4.1, 2.1, 7), (.9, -.9, 2.3, 7), (-11.7, -2.2, .95, 11), (11.7, -2.2, .95, 11), (-2.6, -10.0, .85, 7), (2.7, -10.0, .85, 8)): massif(x, y, z, n)
+    for x, y, z, n in ((-6.9, -5.3, .4, 7), (-4.6, -5.2, .4, 9), (6.9, -5.2, .4, 9), (3.8, -5.3, .4, 7), (-10.0, 2.5, .4, 7), (-8.2, 2.4, .4, 8), (8.3, 2.5, .4, 9), (10.0, 2.4, .4, 6), (-13.2, 1.8, .4, 8), (13.2, 1.7, .4, 8), (-2.9, -1.3, 1.9, 9), (2.6, -1.5, 1.8, 8), (-3.3, 1.4, 1.7, 8), (3.4, 1.3, 1.6, 9), (0, 4.2, 2.4, 9), (-2.2, 4.1, 2.0, 7), (2.3, 4.1, 2.1, 7), (.9, -.9, 2.3, 7), (11.7, -2.2, .95, 7), (-2.6, -10.0, .85, 7), (2.7, -10.0, .85, 8)): massif(x, y, z, n)
     lianes((-14, -3.2, 4.9), (-5.2, -3.2, 4.9), 16); lianes((-14, 3.2, 4.9), (-5.2, 3.2, 4.9), 12); lianes((5.2, -3.2, 4.9), (14, -3.2, 4.9), 11); lianes((5.2, 3.2, 4.9), (14, 3.2, 4.9), 15)
     for i in range(46):
         a = R.uniform(-55, 235); q = 4.5 if R.random() < .7 else 5.86
@@ -342,20 +342,60 @@ def plan(C):
     def charme(x, y, rx, ry, h, n):
         k = 14; T = []; f = R.uniform(0, 9); P = []
         for j in range(8):
-            t = j / 7; w = (1 - .55 * t ** 3) * (.80 + .20 * math.sin(min(1, t * 2.4) * pi / 2)) if j < 7 else .30
-            P.append([V(x + math.copysign(abs(math.cos(a)) ** .6, math.cos(a)) * rx * w * (1 + .30 * (float(fbm(a * 1.3 + f, t * 3)) - .5)), y + math.copysign(abs(math.sin(a)) ** .6, math.sin(a)) * ry * w * (1 + .30 * (float(fbm(a * 1.3 + f + 4, t * 3)) - .5)), h * t * (1 + (.12 * math.sin(a * 2 + f) if j == 7 else 0))) for a in np.linspace(0, 2 * pi, k + 1)])
+            t = j / 7; w = (1 - .30 * t ** 4) * (.86 + .14 * math.sin(min(1, t * 2.4) * pi / 2)) if j < 7 else .46
+            P.append([V(x + math.copysign(abs(math.cos(a)) ** .6, math.cos(a)) * rx * w * (1 + .16 * (float(fbm(a * 1.3 + f, t * 3)) - .5)), y + math.copysign(abs(math.sin(a)) ** .6, math.sin(a)) * ry * w * (1 + .16 * (float(fbm(a * 1.3 + f + 4, t * 3)) - .5)), h * t * (1 + (.12 * math.sin(a * 2 + f) if j == 7 else 0))) for a in np.linspace(0, 2 * pi, k + 1)])
         for j in range(7):
             for i in range(k): T += [[P[j][i], P[j][i + 1], P[j + 1][i + 1]], [P[j][i], P[j + 1][i + 1], P[j + 1][i]]]
         for i in range(k): T.append([P[7][i], P[7][i + 1], V(x, y, h * 1.02)])
         C.tri([[list(q) for q in t] for t in T], 'noir_s', None, 'menu', True)
         for _ in range(n):
-            j = R.randrange(0, 7); i = R.randrange(k); u, v = R.random(), R.random(); p = P[j][i].lerp(P[j][i + 1], u).lerp(P[j + 1][i].lerp(P[j + 1][i + 1], u), v); o = (V(p.x - x, p.y - y, 0).normalized() * (1 if j < 6 else .4) + V(0, 0, .1 if j < 6 else 1.)).normalized(); X = o.cross(V(0, 0, 1)); X = X.normalized() if X.length > .05 else V(1, 0, 0); Y = (V(0, 0, -1 if j < 5 else .7) + o * R.uniform(.15, .8) + X * R.uniform(-.7, .7)).normalized(); e = R.uniform(.34, .60); q = R.randrange(4)
+            j = R.randrange(0, 7); i = R.randrange(k); u, v = R.random(), R.random(); p = P[j][i].lerp(P[j][i + 1], u).lerp(P[j + 1][i].lerp(P[j + 1][i + 1], u), v); o = (V(p.x - x, p.y - y, 0).normalized() * (1 if j < 6 else .4) + V(0, 0, .1 if j < 6 else 1.)).normalized(); X = o.cross(V(0, 0, 1)); X = X.normalized() if X.length > .05 else V(1, 0, 0); Y = (V(0, 0, -1 if j < 6 else -.2) + o * R.uniform(.25, .95) + X * R.uniform(-.8, .8)).normalized(); e = R.uniform(.24, .42); q = R.randrange(4)
             C.carte_feuille(p + o * .05 - Y * e * .4, X, Y, e, e, ((q % 2) * .5 + .004, (q // 2) * .5 + .004, (q % 2) * .5 + .496, (q // 2) * .5 + .496), 'lierre')
-    charme(-5.6, -8.9, .62, 1.15, 2.5, 760); charme(5.6, -8.9, .66, 1.1, 2.7, 760)
+    def pousses(x, y, rx, ry, h, n):                             # the crown and its wild shoots
+        for i in range(n):
+            a = R.uniform(0, 6.28); k = math.sqrt(R.random()) * .92; p = V(x + math.cos(a) * rx * k * .85, y + math.sin(a) * ry * k * .85, h * (1.0 - .10 * k * k)); lo = i % 5 == 0; o = (V(math.cos(a), math.sin(a), 0) * k + V(0, 0, 1.3 if lo else .5)).normalized(); X = o.cross(V(math.cos(a + 1.3), math.sin(a + 1.3), .1)).normalized(); e = R.uniform(.45, .75) if lo else R.uniform(.30, .46); q = R.randrange(4); u, v = (q % 2) * .5, (q // 2) * .5
+            C.carte_feuille(p - o * e * .25, X, o, e * (.7 if lo else 1), e, (u + .004, v + .496, u + .496, v + .004), 'lierre')
+    pousses(-5.6, -8.9, .62, 1.15, 2.45, 190); pousses(5.6, -8.9, .66, 1.1, 2.6, 190)
+    charme(-5.6, -8.9, .62, 1.15, 2.45, 1250); charme(5.6, -8.9, .66, 1.1, 2.6, 1250)
     # objects of the gardeners
     M = O + '/modeles/'; mod = lambda n, *a, **k: C.modele(f'{M}{n}/{n}.gltf', *a, m_tex=512, **k)
     for x, y, d in ((-16.0, -5.2, 0), (15.6, -5.3, 0), (-18.05, .2, 90), (18.05, -.6, 90)): C.objet('d_banc', x, y, SOL, d, 1.25)
-    for x, y, d in ((-13.55, 11.0, 0), (-7.3, 11.2, 0), (-3.4, 6.45, 180), (3.6, 6.45, 180), (8.0, 11.2, 0), (13.3, 11.0, 0), (-17.4, 11.7, 0), (17.2, 11.7, 0)): C.objet('d_etagere_a', x, y, SOL, d) if abs(y - 11) > .3 or True else None
+    def etagere(x, y, l=1.5, h=1.95, p_=.34):              # planks, pots, jars: what a gardener keeps
+        for i in (-1, 1):
+            for j in (-1, 1): C.poutre((x + i * (l / 2 - .03), y + j * (p_ / 2 - .03), SOL), (x + i * (l / 2 - .03), y + j * (p_ / 2 - .03), h), .05, .05, 'bois_s', 'menu')
+        for k in range(4):
+            z = .18 + k * .52; C.plaque((x, y, SOL + z), (1, 0, 0), (0, 1, 0), rect(-l / 2, -p_ / 2, l / 2, p_ / 2), .032, 'bois_s', c='menu', dur=False); u = -l / 2 + .12
+            while u < l / 2 - .1 and k < 4:
+                r_ = R.uniform(.05, .10); g = R.random()
+                if g < .52: pot(x + u + r_, y + R.uniform(-.05, .05), SOL + z + .018, r_, r_ * R.uniform(1.6, 2.1))
+                elif g < .72: C.tour(x + u + r_, y, SOL + z + .018, [(r_ * .7, 0), (r_ * .72, r_ * 1.8), (r_ * .40, r_ * 2.1), (r_ * .40, r_ * 2.5), (0, r_ * 2.5)], 'verre_v', 8, 'menu', False)
+                elif g < .84: C.plaque((x + u + r_, y, SOL + z + .075), (1, 0, 0), (0, 1, 0), rect(-r_, -.10, r_, .10), .11, 'bois_s', c='menu', dur=False)
+                u += r_ * 2 + R.uniform(.01, .10)
+        q = [(x + i, y + j) for i, j in ((-l / 2, -p_ / 2), (l / 2, -p_ / 2), (l / 2, p_ / 2), (-l / 2, p_ / 2))]; [murdur(q[i], q[(i + 1) % 4], 0, h) for i in range(4)]
+    matiere('verre_v', None, 1, (.16, .30, .22), .15)
+    for x, y in ((-12.9, 11.25), (-7.0, 11.35), (-3.4, 6.5), (3.6, 6.5), (7.8, 11.35), (13.0, 11.25), (-17.2, 11.6), (17.0, 11.6), (-16.2, 6.55), (16.4, 6.55)): etagere(x, y)
+    for x, y in ((-11.6, 8.0), (-11.6, 9.6), (-7.2, 7.6), (-7.2, 9.9), (7.2, 8.3), (11.6, 7.7), (11.6, 9.9), (-2.4, 8.0), (2.4, 7.7), (7.2, 10.2)):   # herbs that dry under the beams
+        for i in range(3): yy = y + i * .30; tige((x, yy, 2.88), (x, yy, 2.62), .006, 3); [fronde((x, yy, 2.64), a + R.uniform(-20, 20), R.uniform(.42, .66), -62, 22, R.choice(('morte', 'morte', 'morte', 'palme')), .20, 2) for a in (0, 60, 120, 180, 240, 300)]
+    FL = {}
+    def fleurs(pts, n, m, r=.16, t=(.05, .085), pend=0.):       # flowers that climb and hang: three folded petals each
+        pts = [V(p) for p in pts]; seg = [(b - a).length for a, b in zip(pts, pts[1:])]; Lt = sum(seg)
+        for _ in range(n):
+            s = R.random() * Lt; k = 0
+            while s > seg[k] and k < len(seg) - 1: s -= seg[k]; k += 1
+            a = R.uniform(0, 6.28); c = pts[k].lerp(pts[k + 1], s / seg[k]) + V(math.cos(a), math.sin(a), 0) * r * R.uniform(.55, 1.25) + V(0, 0, R.uniform(-.06, .06) - pend * R.random() ** 1.6); N = (V(math.cos(a), math.sin(a), R.uniform(-.2, .7))).normalized(); X = N.cross(V(0, 0, 1)).normalized(); Y = N.cross(X); e = R.uniform(*t); g = R.uniform(0, 6)
+            for i in range(3): b = g + i * 2.094; d = X * math.cos(b) + Y * math.sin(b); w = X * math.cos(b + 1.57) + Y * math.sin(b + 1.57); FL.setdefault(m, []).extend([[c, c + d * e * .62 + w * e * .46 + N * e * .3, c + d * e * 1.15 + N * e * .12], [c, c + d * e * 1.15 + N * e * .12, c + d * e * .62 - w * e * .46 + N * e * .3]])
+    for m_, c_ in (('fl_rose', (.80, .16, .36)), ('fl_rose2', (.92, .42, .55)), ('fl_blanc', (.92, .90, .80)), ('fl_orange', (.90, .36, .07)), ('fl_jaune', (.95, .72, .14))): matiere(m_, None, 1, c_, .75, double=1)
+    G_ = lambda a0, a1, z: [(5.86 * math.cos(rad(a)), 5.86 * math.sin(rad(a)), z) for a in np.linspace(a0, a1, 9)]
+    for m_, k_ in (('fl_rose', 420), ('fl_rose2', 260)): fleurs(G_(176, 222, 3.45), k_, m_, .20, pend=.75); fleurs([(-7, 3.2, .8), (-7, 3.2, 4.9), (-10.4, 3.2, 5.0)], k_ // 2, m_, .24)
+    fleurs(G_(-46, -8, 3.45), 420, 'fl_blanc', .20, pend=.8); fleurs([(10.5, -3.2, .8), (10.5, -3.2, 4.9), (7.2, -3.2, 5.0)], 300, 'fl_blanc', .22); fleurs([(-14, -5.9, 4.1), (-9.6, -5.9, 4.1)], 260, 'fl_jaune', .16, pend=.6); fleurs([(7.5, -6.1, 4.1), (13.5, -6.1, 4.1)], 300, 'fl_rose2', .18, pend=.7)
+    for x, y, z in ((-6.4, -5.2, .9), (-4.4, -5.2, .9), (6.7, -5.2, .9), (4.0, -5.2, .9), (-9.9, 2.5, .9), (8.6, 2.5, .9), (-13.2, 2.0, .95), (13.2, 1.4, .95), (-2.5, -10.0, 1.2), (2.7, -10.0, 1.2), (-2.6, 1.5, 2.6), (2.9, 1.4, 2.5)):   # tall stems with one bright head
+        for i in range(4): a = R.uniform(0, 6.28); p0 = V(x, y, z - .5); p1 = p0 + V(math.cos(a) * .30, math.sin(a) * .22, R.uniform(.55, .95)); tige(p0, p1, .007, 3, B3); fleurs([p1, p1 + V(0, 0, .05)], 5, R.choice(('fl_orange', 'fl_orange', 'fl_jaune')), .03, (.09, .14))
+    for x, y in ((-7.6, 1.2), (-5.9, -2.9), (-11.0, -.9), (-12.6, -3.0), (8.1, 1.0), (6.2, -2.8), (11.2, .6), (12.4, -3.1), (-2.6, -3.9), (2.9, -3.6), (-10.9, 1.4), (9.9, -1.2)):   # water lilies
+        g = R.uniform(0, 6); m_ = R.choice(('fl_blanc', 'fl_blanc', 'fl_rose2'))
+        for rg, (n_, l_, h_) in enumerate(((8, .15, .045), (7, .11, .085), (5, .06, .10))):
+            for i in range(n_): b = g + rg * .4 + i * 6.283 / n_; d = V(math.cos(b), math.sin(b), 0); w = V(-d.y, d.x, 0); c = V(x, y, .035); FL.setdefault(m_, []).extend([[c, c + d * l_ * .55 - w * l_ * .26 + V(0, 0, h_ * .7), c + d * l_ + V(0, 0, h_)], [c, c + d * l_ + V(0, 0, h_), c + d * l_ * .55 + w * l_ * .26 + V(0, 0, h_ * .7)]])
+        for i in range(6): a = R.uniform(0, 6.28); FL.setdefault('fl_jaune', []).append([V(x, y, .04), V(x + math.cos(a) * .035, y + math.sin(a) * .035, .10), V(x + math.cos(a + .6) * .035, y + math.sin(a + .6) * .035, .10)])
+    for m_ in FL: C.tri(np.array([[list(p_) for p_ in t] for t in FL[m_]], np.float32), m_, None, 'menu')
     for s, y0 in ((-1, 8.0), (1, 8.0)):                          # potting benches
         for x, y, l in ((s * 11.2, 6.75, 2.6), (s * 7.4 + s * 3.0, 11.0, .01)):
             if l < .1: continue
@@ -391,8 +431,8 @@ def plan(C):
         if p: C.T.setdefault(('menu', m), []).extend(p)
         if not g: del C.T[c, m]
     C.soleil((.15, -.55, .8), (1, .97, .92), 1.6); C.ciel((.86, .92, .98), (.90, .94, .92), 1.35)
-    C.air(image='gris', lum=2.4, dens=.0085, brume=[.92, .97, .95], haut=[-.02, .85, .78], chaud=[.20, .20, .17], base=0, fonte=.12, rase=.6, mouille=1, flaques=.4, rais=.5, teinte=[1, 1.03, 1], sous=[.10, .12, .08], film=dict(expo=1.72, sat=1.04, ct=.2))
-    C.releve = (1.1, .22, .05, (1., 1.02, .96)); C.eau_clair = .42; C.soleil_faible = True
+    C.air(image='gris', lum=2.4, dens=.0085, brume=[.92, .97, .95], haut=[-.02, .85, .78], chaud=[.20, .20, .17], base=0, fonte=.12, rase=.6, mouille=1, flaques=.4, rais=.5, teinte=[1, 1.03, 1], sous=[.10, .12, .08], film=dict(expo=1.86, sat=1.12, ct=.13, pied=.55))
+    C.releve = (1.5, .32, .085, (1.02, 1.02, .95)); C.eau_clair = .42; C.soleil_faible = True
     C.masque(lambda P, N, clair: np.where(P[..., 2] < -.10, lisse(.40, .62, fbm(P[..., 0] * .55, P[..., 1] * .55, 3.)) * .9, lisse(.55, .72, fbm(P[..., 0] * 1.1, P[..., 1] * 1.1, P[..., 2] * 1.1) + .10 * lisse(.8, -.1, P[..., 2]) + .09 * lisse(.5, .9, N[..., 2]) - .12 * (np.abs(P[..., 1] - 9.1) < 2.9))))
     C.limites([(-18.45, -11.45), (18.45, -11.45), (18.45, 11.95), (-18.45, 11.95)]); C.departs([-16.4, 2, SOL, 0], [16.4, 2, SOL, 180], [0, -3.6, Z0])
-    C.camera('nef', (-13.3, -1.6, 1.75), (0, .1, 2.35), 68); C.camera('galerie', (-5.0, 1.3, 5.05), (3.2, -3, .3), 68); C.camera('terrasse', (-9.5, -10.2, 1.6), (2, -3, 2.4))
+    C.camera('nef', (-13.2, -1.15, 1.75), (0, .3, 2.55), 70); C.camera('galerie', (-5.0, 1.3, 5.05), (3.2, -3, .3), 68); C.camera('terrasse', (-1.7, -10.9, 1.65), (.4, 0, 3.3), 68)

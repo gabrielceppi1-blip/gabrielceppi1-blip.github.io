@@ -1,0 +1,112 @@
+"""python3 fais_corr.py : builds corr.json, each old text found exactly once in S/v191/Tout with the earlier ones applied."""
+import json,os
+S='/tmp/claude-0/s/676820219990/scratchpad/';B=S+'v191/Tout/';C=[];T={}
+def x(f,o,n):
+    if f not in T:T[f]=open(B+f,encoding='utf8').read()
+    k=T[f].count(o);assert k==1,(f,k,o[:140]);T[f]=T[f].replace(o,n);C.append([f,o,n])
+# ---------- the rules
+R='regles.js'
+x(R,"import {recruits,VENTE} from './recrues.js';","import {recruits,VENTE} from './recrues.js';import {trio} from './trio.js';")
+x(R,"const CT=contracts({W,G,","/** Three by three (trio.js): G.duo is worth 3. */\nconst T3=trio({W,G,AI,$,PP:c.PP,ARMS,body,say,log,tone,leaveTag:a=>leaveTag(a),comeBack:p=>comeBack(p),out:()=>out(),watch:()=>c.watch(),wake:()=>c.wake(),where:()=>c.where(),vu:()=>c.vu?.(),get net(){return c.net},get camera(){return c.camera},get mode(){return c.mode},get ride(){return c.ride}});\nconst CT=contracts({W,G,")
+x(R,"CT.fell(a,by);feed(","CT.fell(a,by);T3.mort(a,by);feed(")
+x(R,"if(a.ally){leaveTag(a);say('TON POTE","if(a.ally){if(T3.tombe(a))return;leaveTag(a);say('TON POTE")
+x(R,"const tagUp=()=>c.net","const tagUp=()=>G.duo===3?!!G.tag?.a?.alive:c.net")
+x(R,"G.tag=null;if(!g)return;if(c.net?.on){log(","G.tag=null;if(!g||T3.releve(g))return;if(c.net?.on){log(")
+x(R,"{t:'Relever ton pote',f","{t:'Relever '+(G.duo===3?T3.nomTag():'ton pote'),f")
+x(R,"k==='pote'&&G.mate?.alive)return'Ton pote est en vie.'","k==='pote'&&(G.duo===3?T3.tous():G.mate?.alive))return G.duo===3?'Ton équipe est au complet.':'Ton pote est en vie.'")
+x(R,"else if(k==='pote'){if(c.net","else if(k==='pote'){if(T3.ramene());else if(c.net")
+x(R,"c.death({up:G.duo||G.duelDone?","c.death({up:G.duo===3?T3.debouts()?'TON ÉQUIPE SE BAT ENCORE':T3.place()+'e ÉQUIPE SUR 20':G.duo||G.duelDone?")
+x(R,"G.tag=G.mate=null;if(G.survie)SV.releve();else if(!G.arene)AI.releve();","G.tag=G.mate=null;if(G.survie)SV.releve();else if(!G.arene){AI.releve();if(G.duo===3)T3.herite()}")
+x(R,"function comeBack(){const z=G.next??G.zone;let x=z.x,q=z.z;for(","function comeBack(pt){const z=G.next??G.zone;let x=pt?.x??z.x,q=pt?.z??z.z;if(!pt)for(")
+x(R,"G.place=Math.max(2,AI.alive()+1);","G.place=G.duo===3?T3.place():Math.max(2,AI.alive()+1);")
+x(R,"{G.place=AI.alive()+1;G.why='Tu as quitté","{G.place=G.duo===3?T3.place():AI.alive()+1;G.why='Tu as quitté")
+x(R,"AI.S.skill=1;AI.S.hu=!survie;","T3.begin(!survie&&!arene&&duo===3);AI.S.skill=1;AI.S.hu=!survie;")
+x(R,"AI.crowd(c.net?.on?60","AI.crowd(duo===3?57:c.net?.on?60")
+x(R,"say(duo?'DUO : ","say(duo===3?'TRIO : choisis où tu sautes':duo?'DUO : ")
+x(R,"CT.stop();K.stop();Q.stop();Z.stop();G.tag=null;","CT.stop();K.stop();Q.stop();Z.stop();T3.begin(false);G.tag=null;")
+x(R,"place:won?1:G.place||AI.alive()+1,","trio:G.duo===3?T3.avec():'',place:won?1:G.place||(G.duo===3?T3.place():AI.alive()+1),")
+x(R,"zone(dt);if(G.on)CT.tick(dt);","zone(dt);if(G.on)CT.tick(dt);if(G.on&&G.duo===3)pas_(dt,T3);")
+x(R,"(!G.dead||G.duo&&c.net?.on&&!G.spec)","(!G.dead||G.duo&&(c.net?.on||G.duo===3)&&!G.spec)")
+x(R,"else if(G.duo&&!G.mate&&!c.net","else if(G.duo&&G.duo!==3&&!G.mate&&!c.net")
+x(R,"if(!c.net?.on&&G.mate?.state==='saut')","if(G.duo!==3&&!c.net?.on&&G.mate?.state==='saut')")
+x(R,"else if((!m||!m.up&&!m.alive)&&G.lie<=0)","else if((G.duo===3&&!G.survie?!T3.debouts():!m||!m.up&&!m.alive)&&G.lie<=0)")
+x(R,"if(G.spec){if(AI.alive()<=1&&","if(G.spec){if((G.duo===3?T3.equipes():AI.alive())<=1&&")
+x(R,"G.winner=w?.name??'';","G.winner=G.duo===3?T3.vainqueurs():w?.name??'';")
+x(R,"say((G.winner||'Personne')+' gagne la partie',5)","say((G.winner||'Personne')+(/, /.test(G.winner)?' gagnent la partie':' gagne la partie'),5)")
+x(R,"else if(!G.mate?.alive)out();else{","else if(G.duo===3?!T3.debouts():!G.mate?.alive)out();else if(!T3.attend()){")
+x(R,"LA.draw(dt,FV.S.on);if(!G.on)return;","LA.draw(dt,FV.S.on);T3.draw();if(!G.on)return;")
+x(R,"else if(!G.survie){CT.hud();","else if(!G.survie){if(G.duo===3)T3.panneau();CT.hud();")
+x(R,"(c.net?.on?c.net.ups():G.mate","(G.duo===3?T3.debouts():c.net?.on?c.net.ups():G.mate")
+x(R,"G.back?`Retour dans","G.duo===3&&G.back?T3.attente():G.back?`Retour dans")
+x(R,"||Q.shown(a)||","||Q.shown(a)||T3.vu(a)||")
+x(R,"return{get tenu(){return tenu()},","return{T3,get tenu(){return tenu()},")
+# ---------- the bots
+I='ia.js'
+x(I,"a.owner?.alive?a.owner:player;","a.owner?.alive?a.owner:S.trio?.chef()??player;")
+x(I,"if(a.ally){ally(a,dt);return}","if(a.ally){if(!S.trio?.mate(a,dt))ally(a,dt);return}")
+x(I,"team:teams?1+((i+1)>>1)","team:teams===3?1+(i/3|0):teams?1+((i+1)>>1)")
+K='cerveaux.js'
+x(K,"const pair=a=>{","const pair=a=>{if(S.trio)return S.trio.pair(a);")
+x(K,"return{tick,vide,","return{va,tick,vide,")
+# ---------- the game
+J='jeu.js'
+x(J,"mine:n=>C.gun(n),","get ride(){return ride},vu:()=>mode==='spec'?watched:null,mine:n=>C.gun(n),")
+x(J,"k==='solo'||k==='duo'","/^(solo|duo|trio)$/.test(k)")
+x(J,"survie:['ZOMBIES','Tiens le plus","trio:['BATTLE ROYALE · TRIO','20 équipes de trois, une seule gagne','Saute, fouille, reste dans la zone'],survie:['ZOMBIES','Tiens le plus")
+x(J,"BR.begin(m==='duo')","BR.begin(m==='trio'?3:m==='duo')")
+x(J,"if(BR.G.arene&&L.some(","if((BR.G.arene||BR.G.duo===3)&&L.some(")
+x(J,"const k=watched?.killer;","const k=BR.G.duo===3&&AI.actors.some(a=>a.alive&&a.team===0)?null:watched?.killer;")
+x(J,"!(mode==='spec'&&BR.G.on&&!","!(mode==='spec'&&BR.G.on&&!BR.G.back&&!")
+x(J,"t.won?'DERNIER EN VIE':'BATTLE ROYALE'","t.won?t.trio?'DERNIÈRE ÉQUIPE EN VIE':'DERNIER EN VIE':t.trio?'BATTLE ROYALE · TRIO':'BATTLE ROYALE'")
+x(J,"[t.won?'1er':t.place+'e','PLACE']","[(t.won?'1er':t.place+'e')+(t.trio?' sur 20':''),'PLACE']")
+x(J,"z&&/est parti/.test(t.why)&&t.why]","z&&/est parti/.test(t.why)&&t.why,t.trio&&'Avec '+t.trio]")
+x('avant.js',"(|solo|duo|sol)","(|solo|duo|trio|sol)")
+# ---------- the film of the victory
+x('sacre.js',"const M=c.net?.on?","const M=G.duo===3?G.eq?.()??[]:c.net?.on?")
+x('sacre.js',"<span>sur 60</span>","<span>sur ${G.duo===3?'20 équipes':'60'}</span>")
+# ---------- with friends
+N='reseau.js'
+x(N,"if(/^(duo|versus)$/.test(r.m)&&r.i&&r.i!==(g.ile??1)&&r.k","if(/^(duo|trio|versus)$/.test(r.m)&&r.i&&r.i!==(g.ile??1)&&r.k")
+x(N,"if(/^(duo|versus)$/.test(r.m)&&r.i&&r.i!==(g.ile??1)){quitter","if(/^(duo|trio|versus)$/.test(r.m)&&r.i&&r.i!==(g.ile??1)){quitter")
+x(N,"g.load?.(m==='duo'||m==='versus'?null","g.load?.(/^(duo|trio|versus)$/.test(m)?null")
+x(N,"function go(){const m=R.mode","function go(){/* two friends: duo, or trio with a bot; three: trio; four: one team of four */if(/^(duo|trio)$/.test(R.mode)&&R.J.length>2)R.mode=R.J.length>3?'duo':'trio';const m=R.mode")
+x(N,"N.mode==='versus'?'solo':'duo'","N.mode==='versus'?'solo':N.mode==='trio'?'trio':'duo'")
+x(N,"duo:'Battle Royale · en équipe',","duo:'Battle Royale · duo',trio:'Battle Royale · trio',")
+x(N,"${tile('duo',g.pic('carte.webp'),'Votre équipe contre tous')}","${r.joueurs.length===3?'':tile('duo',g.pic('carte.webp'),r.joueurs.length>3?'Votre équipe de quatre contre tous':'Vous deux contre tous').replace(r.joueurs.length>3?' · duo':'',r.joueurs.length>3?' · en équipe':'')}${r.joueurs.length>3?'':tile('trio',g.pic('carte.webp'),r.joueurs.length>2?'Vous trois contre 19 équipes':'Vous deux et un bot')}")
+# ---------- the menus
+x('liste.js',"n>1?'60 joueurs, chacun pour soi, même entre amis':'60 joueurs, un seul gagne',S.mode!=='duo'],['duo',n>2?'Équipe':'Duo',n>1?`Vous ${n===2?'deux':n===3?'trois':'quatre'} contre tous les autres`:'Avec un équipier, ou un ami que tu invites',S.mode==='duo']];",
+"n>1?'60 joueurs, chacun pour soi, même entre amis':'60 joueurs, un seul gagne',S.mode==='solo'],n!==3&&['duo',n>3?'Équipe':'Duo',n>1?`Vous ${n===2?'deux':'quatre'} contre tous les autres`:'Avec un équipier, ou un ami que tu invites',S.mode==='duo'||n>3&&S.mode==='trio'],n<4&&['trio','Trio',n>2?'Vous trois contre 19 équipes':n>1?'Vous deux et un bot, contre 19 équipes':'Avec deux équipiers, contre 19 équipes',S.mode==='trio'||n===3&&S.mode==='duo']].filter(Boolean);")
+x('liste.js',"if(q==='solo'||q==='duo'){","if(/^(solo|duo|trio)$/.test(q)){")
+x('jouer.js',"deux=S.mode==='duo',t=","deux=S.mode!=='solo',t=")
+x('jouer.js',"'Un équipier avec toi, 60 joueurs en bas'","S.mode==='trio'?'Deux équipiers avec toi, 60 joueurs en bas':'Un équipier avec toi, 60 joueurs en bas'")
+x('jouer.js',"['Équipe','data-mode=\"duo\"',{ici:deux}]","[n>2?'Équipe':'Duo','data-mode=\"duo\"',{ici:S.mode==='duo'}],['Trio','data-mode=\"trio\"',{ici:S.mode==='trio'}]")
+x('accueil.js',"r?S.mode==='duo'?`","r?S.mode!=='solo'?`")
+x('accueil.js',"S.mode==='duo'?'60 joueurs, en équipe'","S.mode!=='solo'?'60 joueurs, en équipe'")
+x('accueil.js',"P('duo','Équipe')","P('duo','Duo')+P('trio','Trio')")
+M='menu.js'
+x(M,"mode=me.br==='duo'?'duo':'solo'","mode=/^(duo|trio)$/.test(me.br)?me.br:'solo'")
+x(M,"mode==='duo'?r?'ÉQUIPE DE '+n:'ÉQUIPE':'SOLO'","mode==='trio'?'TRIO':mode==='duo'?r?'ÉQUIPE DE '+n:'DUO':'SOLO'")
+x(M,"r.place<=10","r.place<=(r.trio?3:10)")
+x(M,"r.mode??'Battle royale';","r.mode??(r.trio?'Battle royale trio':'Battle royale');")
+x(M,"Battle Royale · ${s.duo?","Battle Royale · ${s.duo===3?'trio':s.duo?")
+x('autour.js',"Battle Royale, ${s.duo?","Battle Royale, ${s.duo===3?'trio':s.duo?")
+x('autour.js',"${o.place}e sur 60","${o.place}e sur ${s.duo===3?20:60}")
+x('autour.js',"solo:'royale',duo:'royale'","solo:'royale',duo:'royale',trio:'royale'")
+x('autour.js',"<div class=\"cro\">${d.camps?","<div class=\"cro\">${d.m==='trio'?`<div><h4>Ton équipe</h4><div class=\"cli gd trois\">${li(0,3)}</div></div><div><h4>Les autres équipes</h4><div class=\"cli n60\">${li(3,60)}</div></div>`:d.camps?")
+x('autour.js',"<p>${esc(d.p)}</p></div><div class=\"eba\">","<p>${esc(d.p)}</p></div>${d.eq?.length?`<div class=\"en-eq\">${d.eq.map(([n,v,h])=>`<div style=\"--h:${h}\"><b class=\"a-moyen\">${esc(n)}</b><small>${esc(v)}</small></div>`).join('')}</div>`:''}<div class=\"eba\">")
+# ---------- the search, the picture of the place, the first words
+E='entree.js'
+x(E,"import {recherche,trouvee,endroit} from './autour.js';","import {recherche,trouvee,endroit} from './autour.js';import {nomFixe} from './trio.js';")
+x(E,"Reste près de ton équipe et dans la zone blanche.'},","Reste près de ton équipe et dans la zone blanche.'},trio:{n:60,b:'Soyez la dernière équipe debout',p:'20 équipes de trois sautent. Restez ensemble : tant que l’un de vous tient, il peut relever les autres.'},")
+x(E,"t=m==='solo'?'BATTLE ROYALE · SOLO':m==='duo'?'BATTLE ROYALE · '+((c.NET.room?.joueurs?.length??1)>2?'ÉQUIPE':'DUO'):","t=m==='solo'?'BATTLE ROYALE · SOLO':m==='trio'?'BATTLE ROYALE · TRIO':m==='duo'?'BATTLE ROYALE · '+((c.NET.room?.joueurs?.length??1)>2?'ÉQUIPE':'DUO'):")
+x(E,"c.dur()&&m!=='solo'&&m!=='duo'&&","c.dur()&&m!=='solo'&&m!=='duo'&&m!=='trio'&&")
+x(E,"/^(solo|duo)$/.test(m))return seul()","/^(solo|duo|trio)$/.test(m))return seul()")
+x(E,"/^(solo|duo)$/.test(m)?m:''};","/^(solo|duo|trio)$/.test(m)?m:''};")
+x(E,"if(/^(solo|duo)$/.test(m))c.AI.actors","if(m==='trio')c.BR.T3.noms(noms.splice(0,2));if(/^(solo|duo|trio)$/.test(m))c.AI.actors")
+x(E,"if(!/^(solo|duo)$/.test(m)){const q","if(!/^(solo|duo|trio)$/.test(m)){const q")
+x(E,"L.m==='duo'?BUTS.duo.b:BUTS.solo.b","L.m!=='solo'?BUTS.duo.b:BUTS.solo.b")
+x(E,"function lieu(m,id){","""/** The three of them, with their level: the friends of the room, then the bots who take the free places. */
+function eq3(){const J=c.NET.room&&c.NET.room.etat!=='rien'?c.NET.room.joueurs??[]:[],H=c.NET.HUE,L=J.length>1?J.map(j=>[j.nom,(j.moi?'toi, ':'')+'niveau '+j.niveau,H[j.pid]]):[[moi(),'toi, niveau '+(C.level?.().n??1),H[0]]];for(let i=0;L.length<3;i++){const n=J.length>1?nomFixe(c.NET.match*7+i*3):c.BR.T3.S.B[i]?.nom??noms?.[i];if(!n)break;L.push([n,'niveau '+niveauDe(n),H[[0,1,2,3].find(h=>!L.some(q=>q[2]===H[h]))]])}return L}
+function lieu(m,id){""")
+x(E,"up:D.up,b:D.b,p:D.p}):","up:D.up,b:D.b,p:D.p,eq:m==='trio'?eq3():null}):")
+json.dump(C,open('corr.json','w',encoding='utf8'),ensure_ascii=False,indent=0);print(len(C),'corrections')

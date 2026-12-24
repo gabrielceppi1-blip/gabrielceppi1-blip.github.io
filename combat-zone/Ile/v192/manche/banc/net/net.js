@@ -1,0 +1,12 @@
+// The room and the vote with the true network code (reseau.js, lien.js, salon.js) and the true screen of the vote; the game itself is replaced by a shell that says what it is asked to begin.
+import {network} from './reseau.js';import {vote} from './vote.js';import {installe} from './affiche.js';
+const q=new URLSearchParams(location.search),nom=q.get('nom'),$=i=>document.getElementById(i);
+const MAPS=[['cloitre','Le Cloître'],['rotonde','La Rotonde'],['serre','La Grande Serre'],['toits','Toits Blancs'],['chai','Le Chai'],['train','Le Rapide de 22 h 10'],['palace','Lendemain de Bal'],['theatre','Dernier Acte']].map(([id,t])=>({id,t,s:t,esc:1}));
+window.LOG=[];const nul=n=>new Proxy(function(){},{get:(o,k)=>k===Symbol.toPrimitive?()=>'':k===Symbol.iterator?undefined:k==='then'?undefined:nul(n+'.'+String(k)),apply:()=>undefined});
+let VO=null;const G={on:false,arene:true,items:[],bag:{},slots:[null,null],result:null},BR={G,AM:{X:{MA:{}},V:{phase:'jeu'},mate(){}},quit(){G.on=false},stop(){G.on=false},shout(){},FV:{S:{on:false}},GF:{S:{on:false}},CH:{all:[],drops:[]},SV:{V:{},sky:[]},K:{},CO:{},over(){G.on=false}};
+const AI={actors:[],player:{alive:true,x:0,y:0,z:0},S:{},names:()=>['Karnak','[RZL] Mistral','Zephyr77','Le Grizzly','Kobalt','Faucon','Rafale','Bastos','Orage','Lynx','Bruma','Sirocco','Barjo','Condor','Onyx','Marlo'],add:(k,o)=>{const a={kind:k,alive:true,...o};AI.actors.push(a);return a},ang:a=>a,alive:()=>4,arm(){}};
+const g=new Proxy({$,cars:[],ARMS:[],PP:nul('PP'),TR:nul('TR'),AI,BR,version:'essai',ile:2,name:()=>nom,level:()=>12,prestige:()=>0,audio(){},zmaps:()=>[],load:id=>{LOG.push('charge '+id);return new Promise(r=>setTimeout(r,300))},enter(){},gesture(){},stay(){},ding(){},pic:()=>'',map:()=>'',draw:()=>'gare',small:m=>/^(esc|tournoi|mme)$/.test(m),va:(m,k)=>true,zom:c=>c,begin:(m,then,k)=>{LOG.push('DÉBUT '+m+' '+k+' noms '+JSON.stringify(VO.rangs)+' équipe '+N.crew.map(c=>c.nom).join('+'));G.on=true;then()},get vote(){return VO},self:()=>({mode:'sol',x:0,y:0,z:0,yaw:0,pitch:0}),finir(){}},{get:(o,k)=>k in o?o[k]:nul('g.'+String(k))});
+VO=vote({maps:m=>MAPS,pic:id=>'',tic(){},son(){},phone:false,charge:id=>LOG.push('prépare '+id)});
+for(const n of['police_bricolage.woff2','aff_usure.webp','aff_trait_mot.webp','aff_trait_long.webp','aff_trait_fin.webp'])FICHIERS[n]=new Uint8Array(4);
+window.onerror=(m,s,l,c,e)=>LOG.push('ERREUR '+m+' '+(e?.stack??'').split('\n').slice(1,4).join('<'));
+const N=network(g);Object.assign(window,{N,VO,G,PRET:1});

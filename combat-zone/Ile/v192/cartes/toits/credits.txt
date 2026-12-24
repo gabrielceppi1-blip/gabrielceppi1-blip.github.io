@@ -1,0 +1,3 @@
+Toits Blancs : images et modèles, tous CC0 (domaine public), Poly Haven, https://polyhaven.com
+castle_wall_slates, old_stone_wall_02, yellow_plaster_02, worn_plaster_wall, red_brick_03, grey_roof_tiles_02, metal_plate_02, cobblestone_pavement, snow_02, snow_floor, weathered_planks (images : neige et bois retravaillés par nous)
+Tableaux du peintre, fumée des cheminées : dessinés par nous (toiles.py). Objets : ceux que le jeu a déjà.

@@ -1,0 +1,6 @@
+La Grande Serre (serre)
+Images et modèles : Poly Haven (polyhaven.com), licence CC0
+- brown_mud_02, cobblestone_pavement, old_stone_wall_02, rock_pitted_mossy, rusty_metal_02 (images)
+- fern_02, garden_hose_wall_mounted_01 (modèles)
+Images déjà dans le jeu : briques, enduit, carrelage, planches, tôle, métal, écorce, herbes, arbres au loin
+Faites par nous (code) : feuilles et palmes, vitres sales, lierre, fleurs, nénuphars, rocaille, structure de fer

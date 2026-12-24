@@ -9,16 +9,16 @@ def plan(C):
     mat_j('crepi', 'plus_dedans_plaster_stone_wall_01', 3.1, (1.32, 1.15, .90), relief=.75)
     mat_l('taille', 'sandstone_blocks_05', 2.1, (1.02, .93, .77), relief=1.2, tn=640)
     mat_j('bloc', 'concrete_floor_02', 1.9, (1.95, 1.70, 1.28), relief=.9)
-    mat_j('ocre', 'plus_dedans_plaster_stone_wall_01', 2.3, (1.30, .95, .60), relief=.8)
+    mat_j('ocre', 'plus_dedans_plaster_stone_wall_01', 2.3, (1.38, 1.10, .78), relief=.8)
     mat_l('tuile', 'roof_09', 2.0, (1.40, 1.16, 1.0), td=1024, qd=70, tn=512, arm=False)
-    mat_j('bois', 'plus_dedans_old_wood_floor', 1.7, (2.75, 2.45, 2.05), relief=1.2); mat_j('planches', 'plus_dedans_raw_wooden_floor_01', 1.6, (.62, .55, .45), relief=1.1); mat_j('volet', 'plus_dedans_brown_planks_03', 1.3, (1.7, 1.45, 1.12), relief=1.2); mat_j('plancher', 'plus_dedans_raw_wooden_floor_01', 2.4, (.80, .70, .56), relief=1.2)
+    mat_j('bois', 'plus_dedans_old_wood_floor', 1.7, (3.3, 2.95, 2.45), relief=1.2); mat_j('planches', 'plus_dedans_raw_wooden_floor_01', 1.6, (.62, .55, .45), relief=1.1); mat_j('volet', 'plus_dedans_brown_planks_03', 1.3, (1.7, 1.45, 1.12), relief=1.2); mat_j('plancher', 'plus_dedans_raw_wooden_floor_01', 2.4, (1.05, .94, .78), relief=1.2)
     mat_j('paves', 'cobblestone_floor_08', 2.0, (1.02, .94, .80), relief=1.3, dessus='gazon', mouille=.15)
-    mat_l('dalle', 'monastery_stone_floor', 2.4, (2.75, 2.40, 1.95), gris=.7, relief=1.2, mouille=.45)
+    mat_l('dalle', 'monastery_stone_floor', 2.4, (3.2, 2.85, 2.35), gris=.7, relief=1.2, mouille=.45)
     mat_l('sol', 'brown_mud_02', 2.2, (3.1, 2.55, 1.85), td=768, tn=512); matiere('terre', None, 2.2, (3.0, 2.45, 1.75), jeu=MAT['sol']['jeu'], relief_jeu=MAT['sol']['relief_jeu'], dessus='gazon')
     mat_j('douves', 'plus_dedans_brown_planks_03', .95, (1.95, 1.45, 1.0), relief=1.2); mat_j('rouille', 'rusty_metal_02', 1.6, (.62, .50, .42), arm=True, metal=1); mat_j('fonte', 'rusty_metal_02', 1.2, (.26, .25, .255), arm=True, metal=1)
     mat_j('marc', 'plus_ville_rubble', .5, (.34, .035, .075), relief=1.6); matiere('vin', None, 3., (.12, .008, .022), .04, eau=1, opacite=.92); matiere('eau', None, 3., (.055, .062, .050), .03, eau=1, opacite=.80)
     mat_j('toile', 'plus_dedans_rough_linen', .5, (2.6, 1.35, .50), relief=1.); mat_j('bache', 'plus_dedans_rough_linen', .8, (.92, .62, .28), relief=1.)
-    gd, gn = grains(); matiere('raisin', None, .5, (1.9, 1.8, 1.75), .5, jeu=gd, relief_jeu=gn, relief=1.3); matiere('ampoule', None, 1, (1, 1, 1), .5, emission=(9., 5.6, 2.6))
+    gd, gn = grains(); matiere('raisin', None, .5, (1.12, .98, .74), .5, jeu=gd, relief_jeu=gn, relief=1.3); matiere('coupe', None, 1, (.46, .33, .19), .9); matiere('ampoule', None, 1, (1, 1, 1), .5, emission=(9., 5.6, 2.6))
     lierre_matiere(); MAT['lierre']['teinte'] = [3.9, 4.0, 2.7]; matiere('vigne', None, 1, (5.4, 4.0, 1.2), .8, jeu='esct_lierre_d.webp', relief_jeu='esct_lierre_n.webp', feuille=1, coupe=.42); matiere('vigne_r', None, 1, (7.2, 2.7, 1.0), .8, jeu='esct_lierre_d.webp', relief_jeu='esct_lierre_n.webp', feuille=1, coupe=.42)
     MO = ('mur', 'taille', 'mur', 'bloc'); ZL = 3.1; YC = 1.9          # loft, middle of the stairs of the cellar
     lim = Polygon([(-18.5, -12), (18.5, -12), (18.5, 12), (-18.5, 12)]); fosse = rect(-12.62, YC - .92, -7.3, YC + .92); fosses = unary_union([fosse, affinity.scale(fosse, -1, 1, origin=(0, 0))]); chai = rect(-7.3, -5.8, 7.3, 5.8)
@@ -75,6 +75,10 @@ def plan(C):
     tx, ty = -17.0, 10.2; C.tour(tx, ty, -.05, [(1.85, 0), (1.85, .5), (1.72, .55), (1.68, 5.4), (1.80, 5.45), (1.80, 5.62), (1.66, 5.66)], 'crepi', 22); C.tour(tx, ty, 5.55, [(2.15, 0), (1.45, .85), (.75, 1.65), (.06, 2.35)], 'tuile', 22, dur=False)
     # shed: posts, roof
     for x in (-7.8, -3.9): C.poutre((x, -7.1, 0), (x, -7.1, 2.55), .24, .24, 'bois', use=.012, dur=True); pave(C, x, -7.1, -.03, .42, .42, .22, 'bloc', irr=.01); C.poutre((x - .62, -7.1, 2.58), (x, -7.1, 1.85), .12, .14, 'bois', use=.006); C.poutre((x + .62, -7.1, 2.58), (x, -7.1, 1.85), .12, .14, 'bois', use=.006); C.poutre((x, -7.0, 2.72), (x, -11.4, 3.52), .16, .20, 'bois', use=.008)
+    # the gate between the yard and the shed: two pieces of wall, no long view from one yard to the other
+    Mg = mur_nu(C, (-9.7, -8.85), (-9.7, -7.02), 2.3, .45, 'mur', haut=[(0, 2.35), (1.2, 2.3), (1.83, 1.7)], casse=.12, couronne=2.4); revet(C, Mg, 'g', 'ocre', manque=.6, r=(.25, .7)); Mh = C.mur((-9.7, -12.3), (-9.7, -10.7), 2.4, .45, 'mur', haut=[(0, 2.5), (1.0, 2.35), (1.6, 2.35)], casse=.10, couronne=2.)
+    for y in (-8.98, -10.57): pave(C, -9.7, y, -.04, .58, .42, 2.36, 'taille', irr=.012); pave(C, -9.7, y, 2.32, .72, .56, .14, 'bloc', irr=.012)
+    foudre(-4.7, 7.80, .44, 1.75, .70)
     # crates of the shed
     # walls of the domain
     for a, b, h in (((-18.75, 12.3), (-18.75, -12.3), 2.5), ((-18.7, -12.25), (-8.3, -12.25), 2.5)):
@@ -87,9 +91,9 @@ def plan(C):
     S1 = mur_nu(C, (7.35, -5.5), (-7.35, -5.5), 6.15, .75, 'mur', ouv=[arc(7.35, 2.0, 2.75), surbaisse(3.75, 1.3, 2.25, .18, 1.05), surbaisse(10.95, 1.3, 2.25, .18, 1.05), fen_arc(3.75, .7, 3.7, .9), fen_arc(10.95, .7, 3.7, .9)]); revet(C, S1, 'g', 'crepi', manque=.45, r=(.35, 1.1), bas=.42); revet(C, S1, 'd', [(('crepi',), dict(manque=.32, zone=rect(0, 3.4, 14.7, 7), r=(.35, 1.1))), (('ocre',), dict(manque=.5, zone=rect(0, 0, 14.7, 3.4), r=(.3, .9)))]); voussoirs(C, S1, 7.35, 1.75, 1.0, .30, .035, 'taille', 13)
     for u in (3.75, 10.95): voussoirs(C, S1, u, 2.09, .65, .22, .03, 'taille', 7, ry=.17); C.plaque(S1['o'] + S1['X'] * u + V(0, 0, 1.02), S1['X'], S1['N'] * -1, rect(-.80, -.45, .80, .45), .09, 'taille', c='menu')
     # floor of the chai, broken above the south nave; the cellar under it
-    tr = tache(0, -3.2, .92, random.Random(5), .30); C.sol(rect(-6.65, -5.15, 6.65, 5.15).difference(tr), 0, 'dalle', .16, dos='mur', tranche='bloc', casse=.05)
+    tr = tache(0, -3.2, .92, random.Random(5), .30); C.sol(rect(-7.34, -5.84, 7.34, 5.84).difference(tr), 0, 'dalle', .16, dos='mur', tranche='bloc', casse=.05)
     C.sol(rect(-6.4, -4.75, 6.4, 4.75), -2.9, 'dalle', .2, dos='')
-    berceau(C, -6.25, -4.6, 6.25, -.33, -1.5, 1.20, 'mur', 20, tr.buffer(.08), .35); colerette(C, tr, -.10, lambda y: -1.5 + 1.2 * math.sqrt(max(0., 1 - ((y + 2.465) / 2.135) ** 2)) - .16, 'mur'); berceau(C, -6.25, .33, 6.25, 4.6, -1.5, 1.20, 'mur', 16, None, 1.2)
+    berceau(C, -6.25, -4.6, 6.25, -.33, -1.5, 1.20, 'mur', 20, tr.buffer(.08), .32, revers=tr.buffer(1.3), lunettes=[(x, -1.62, 1.33) for x in (-4.9, -1.7, 1.7, 4.9)]); colerette(C, tr, -.10, lambda y: -1.5 + 1.2 * math.sqrt(max(0., 1 - ((y + 2.465) / 2.135) ** 2)) - .16, 'mur'); berceau(C, -6.25, .33, 6.25, 4.6, -1.5, 1.20, 'mur', 16, None, .36, lunettes=[(x, -1.62, 1.33) for x in (-4.9, -1.7, 1.7, 4.9)])
     for y in (-4.85, 4.85): C.mur((-6.3, y) if y > 0 else (6.3, y), (6.3, y) if y > 0 else (-6.3, y), 2.7, .5, 'mur', bas=-2.95)
     AR = C.mur((-6.25, 0), (6.25, 0), 2.72, .66, 'taille', bas=-2.95, ouv=[arc(6.25 + x, 2.6, 2.62) for x in (-4.9, -1.7, 1.7, 4.9)]); 
     for x in (-4.9, -1.7, 1.7, 4.9): voussoirs(C, AR, 6.25 + x, 1.32, 1.30, .27, .035, 'taille', 13)
@@ -97,7 +101,7 @@ def plan(C):
     for x in (-3.3, 0, 3.3):
         for a, b in ((-4.6, -.33), (.33, 4.6)): nervure(C, (x, a), (x, b), -1.5, 1.20, .15, .36, 'taille', 14)
     # loft: joists, planks, rail
-    trap = rect(-1.5, .2, 1.5, 1.95); C.sol(unary_union([rect(-4.98, .36, 4.98, 5.14), rect(-6.63, 3.84, 6.63, 5.14)]).difference(trap).difference(tache(3.3, 2.3, .45, random.Random(3), .4)), ZL, 'plancher', .05, dos='plancher', tranche='bois', casse=.012)
+    trap = rect(-1.5, .2, 1.5, 1.95); C.sol(unary_union([rect(-4.98, .36, 4.98, 5.14), rect(-6.63, 3.84, 6.63, 5.14)]).difference(trap).difference(tache(2.55, 1.2, .42, random.Random(3), .4)), ZL, 'plancher', .05, dos='plancher', tranche='bois', casse=.012)
     for x in np.arange(-4.9, 5.0, 1.09): C.poutre((x, 5.4, ZL - .16), (x, 2.0 if abs(x) < 1.6 else .34, ZL - .16), .15, .22, 'bois', use=.008)
     C.poutre((-1.62, 1.98, ZL - .19), (1.62, 1.98, ZL - .19), .16, .26, 'bois', use=.008); [C.poutre((s * 1.60, .4, ZL - .17), (s * 1.60, 2.05, ZL - .17), .14, .24, 'bois', use=.008) for s in (-1, 1)]
     for a, b in ((-4.9, -3.2), (-2.4, -1.55), (1.55, 2.4), (3.2, 4.9)): C.garde((a, .42, ZL), (b, .42, ZL), 1.0, 'bois', 1.0, .032)
@@ -127,7 +131,7 @@ def plan(C):
     for i in range(7): q = 1.86 * (1 - (i / 7.5) ** 1.6); C.tour(R.uniform(-.03, .03), 9.9, 2.84 + i * .17, [(max(.0, q - .55), 0), (q, 0), (q * .985, .175), (max(.0, q - .55), .175)], 'mur_vigne', 14, tourne=i * 11, dur=False)
     C.escalier(0, 6.62, 0, .72, 90, 1.8, giron=.30, mat='bloc', use=.014)
     # vines on wires
-    def rang(x0, x1, y, z=None, hau=1.55, dens=9., trous=(), mats=('vigne', 'vigne', 'vigne', 'vigne_r'), pieds=True, t=(.42, .66)):
+    def rang(x0, x1, y, z=None, hau=1.55, dens=14., trous=(), mats=('vigne', 'vigne', 'vigne', 'vigne_r'), pieds=True, t=(.42, .66)):
         L = x1 - x0; n = max(1, round(L / 2.4)); f = (lambda x: float(sol_f(x, y))) if z is None else (lambda x: z)
         for i in range(n + 1):
             x = x0 + L * i / n
@@ -153,12 +157,13 @@ def plan(C):
     for n_ in MAT:
         if 'peuplier' in n_: MAT[n_]['teinte'] = [.70, .66, .55]
     # ---------- Light, places ----------
-    for x, y, z, c, w_, ra in ((0, -4.5, 1.5, (1, .80, .54), 150, .6), (-5.9, -2.3, 1.7, (.92, .90, .90), 85, .5), (5.9, -2.3, 1.7, (1, .88, .70), 85, .5), (0, 4.7, 1.3, (.86, .90, 1.), 55, .4), (-5.9, 4.3, 4.2, (.95, .92, .88), 70, .4), (5.9, 4.3, 4.2, (1, .88, .70), 70, .4), (-3.6, -4.6, 1.8, (1, .86, .64), 45, .4), (3.6, -4.6, 1.8, (1, .86, .64), 45, .4), (-3.9, -2.4, 6.2, (1, .82, .56), 90, .5), (2.6, -2.2, 6.1, (1, .82, .56), 90, .5), (-2.2, 2.3, 5.6, (1, .84, .60), 80, .5), (2.6, 2.6, 5.6, (1, .84, .60), 80, .5), (0, -3.2, -1.1, (1, .84, .62), 45, .4), (-6.9, 1.9, -1.5, (.90, .92, 1.), 30, .3), (6.9, 1.9, -1.5, (.95, .90, .85), 30, .3), (-5.2, -9.4, 2.2, (1, .84, .60), 95, .6), (5.2, -9.4, 2.2, (1, .84, .60), 95, .6), (0, -7.6, 2.0, (1, .84, .60), 45, .6)): C.lampe(x, y, z, c, w_, ra)
+    for x, y, z, c, w_, ra in ((0, -4.5, 1.5, (1, .80, .54), 150, .6), (-5.9, -2.3, 1.7, (.92, .90, .90), 85, .5), (5.9, -2.3, 1.7, (1, .88, .70), 85, .5), (0, 4.7, 1.3, (.86, .90, 1.), 55, .4), (-5.5, 3.0, 1.9, (1, .86, .66), 70, .5), (5.5, 3.0, 1.9, (1, .86, .66), 70, .5), (-1.9, 3.9, 2.0, (1, .86, .66), 40, .4), (1.9, 3.9, 2.0, (1, .86, .66), 40, .4), (-5.9, 4.3, 4.2, (.95, .92, .88), 70, .4), (5.9, 4.3, 4.2, (1, .88, .70), 70, .4), (-3.6, -4.6, 1.8, (1, .86, .64), 45, .4), (3.6, -4.6, 1.8, (1, .86, .64), 45, .4), (-3.9, -2.4, 6.2, (1, .82, .56), 90, .5), (2.6, -2.2, 6.1, (1, .82, .56), 90, .5), (-2.2, 2.3, 5.6, (1, .84, .60), 80, .5), (2.6, 2.6, 5.6, (1, .84, .60), 80, .5), (0, -3.2, -1.1, (1, .84, .62), 45, .4), (-6.9, 1.9, -1.5, (.90, .92, 1.), 30, .3), (6.9, 1.9, -1.5, (.95, .90, .85), 30, .3), (-5.2, -9.4, 2.2, (1, .84, .60), 95, .6), (5.2, -9.4, 2.2, (1, .84, .60), 95, .6), (0, -7.6, 2.0, (1, .84, .60), 45, .6)): C.lampe(x, y, z, c, w_, ra)
+    C.reglage = dict(lift=(2.4, .48, .13), haut=(.76, .40), plancher=.46, rebond=2.8, teinte=(1, .95, .86), soleil=1.4, appoint=[(s * 4.6, 3.2, 1.4, 2.6, .20, (1, .88, .72), (-6.7, .3, -.1, 6.7, 5.2, 3.2)) for s in (-1, 1)] + [(x, y, -1.7, 2.4, .20, (1, .84, .60), (-6.3, -4.7, -3, 6.3, 4.7, -.2)) for x in (-3.4, 0, 3.4) for y in (-2.4, 2.4)] + [(x, -9.4, 1.4, 2.8, .16, (1, .9, .74), (-8.4, -11.6, -.2, 8.4, -6.8, 3.9)) for x in (-5, 0, 5)])
     C.soleil((-.22, -.86, .40), (1, .74, .44), 6.4); C.ciel((.42, .56, .86), (.92, .80, .62), 1.7)
     C.air(image='doux', lum=2.0, brume=[.44, .42, .40], chaud=[.90, .62, .30], dens=.0055, haut=[-.02, .18, .92], sous=[.17, .15, .09], mouille=.15, rais=1.1, plancher=[.07, .068, .062], film=dict(expo=1.28, sat=1.10, ct=.20, froid=[-.004, .001, .010], chaud=[1.06, 1, .90]))
-    C.masque(lambda P, N, clair: np.clip(lisse(.50, .72, fbm(P[..., 0] * .5, P[..., 1] * .5, P[..., 2] * .5) * .6 + fbm(P[..., 0] * 2.3, P[..., 1] * 2.3, P[..., 2] * 2.3, 2) * .4 + .10 * lisse(5.6, 6.6, P[..., 1]) - .3 * lisse(-6., -5.2, -np.abs(P[..., 1] + 9.2) + 2.6)), 0, .85))
+    C.masque(lambda P, N, clair: np.clip(lisse(.50, .72, fbm(P[..., 0] * .5, P[..., 1] * .5, P[..., 2] * .5) * .6 + fbm(P[..., 0] * 2.3, P[..., 1] * 2.3, P[..., 2] * 2.3, 2) * .4 + .10 * lisse(5.6, 6.6, P[..., 1]) - .3 * lisse(-6., -5.2, -np.abs(P[..., 1] + 9.2) + 2.6)) * (1 - .45 * lisse(.5, .9, N[..., 2]) * (P[..., 2] > .85)), 0, .66))
     C.limites(list(lim.exterior.coords)[:-1]); C.departs([-16.2, 1.5, 0, 0], [16.2, 1.5, 0, 180], [0, -1.65, 0]); C.priorite.append(rect(-7.7, -5.3, 7.7, .33)); C.niveaux = [(rect(-7.7, .36, 7.7, 4.7), -2.9)]
-    C.camera('pressoir', (-5.6, -4.6, 1.6), (1, 1.5, 1.5)); C.camera('cave', (-5.6, 2.6, -1.4), (3, -1, -1.9)); C.camera('cour', (-13.2, -8.4, 1.7), (-5, 1, 2.6))
+    C.camera('pressoir', (1.35, -4.95, 1.7), (-.9, 1.6, 1.35)); C.camera('cave', (-5.6, 2.6, -1.4), (3, -1, -1.9)); C.camera('cour', (-14.6, -7.6, 1.75), (-7.5, 1.5, 2.7))
 def OBJETS(C, sol_f, rang, foudre, MO, ZL, YC):
     """What the harvesters left: each side in its own way."""
     R = C.R; f = lambda x, y: float(sol_f(x, y)); leger(C, 'botte', 0, 3.75, ZL, 4, .95); MAT['J botte Material_004']['teinte'] = [1.7, 1.35, .72]; boite(C, 0, 3.75, ZL, 1.3, .62, .45)
@@ -167,7 +172,7 @@ def OBJETS(C, sol_f, rang, foudre, MO, ZL, YC):
     for y0, n0 in ((4.05, ((-5.2, -3.4), (-1.9, .2), (2.2, 5.0))), (-4.05, ((-5.6, -2.2), (2.0, 5.6)))):
         for a, b in n0:
             for o in (-.28, .28): C.poutre((a - .3, y0 + o, -2.82), (b + .3, y0 + o, -2.82), .12, .14, 'bois', 'menu', use=.008)
-            xs = np.arange(a + .1, b + .05, .78)
+            xs = np.arange(a + .1, b + .05, .78); boite(C, (a + b) / 2, y0, -2.9, b - a + .8, .86, 1.55)
             for x in xs: fut(float(x), y0, -2.75, R.uniform(-3, 3), True)
             for x in xs[:-1]:
                 if R.random() < .55: fut(float(x) + .39, y0, -2.75 + .64, R.uniform(-3, 3), True)
@@ -200,7 +205,7 @@ def OBJETS(C, sol_f, rang, foudre, MO, ZL, YC):
     for s in (-1, 1): leger(C, 'botte', s * 8.55, 4.6, .46, 90 + R.uniform(-10, 10), 1.0)
     for i, (x, y) in enumerate(((15.6, -8.9), (16.4, -8.4), (16.0, -9.7), (16.9, -9.3))): fut(x, y, f(x, y), 0); (fut(16.1, -9.05, .92, 0) if i == 0 else None)
     for x, y in ((-15.8, -9.2), (-16.6, -8.6)): fut(x, y, f(x, y), 0)
-    buches(C, -17.6, -5.2, f(-17.6, -5.2) - .02, 2.9, 1.0, 88); buches(C, 17.6, -5.2, f(17.6, -5.2) - .02, 2.9, 1.0, 92)
+    buches(C, -17.6, -5.2, f(-17.6, -5.2) - .02, 2.9, 1.0, 88, coupe='coupe'); buches(C, 17.6, -5.2, f(17.6, -5.2) - .02, 2.9, 1.0, 92, coupe='coupe')
     for s in (-1, 1):                                          # stacks of crates in the yard, against the south wall of the chai
         for x, y, k in ((9.3, -4.6, 3), (9.95, -4.7, 4), (9.6, -5.25, 3)):
             for i in range(k): cagette(C, s * x, y, f(s * x, y) + .31 * i, R.uniform(-6, 6), raisin=i == k - 1 and R.random() < .7)
@@ -212,8 +217,7 @@ def OBJETS(C, sol_f, rang, foudre, MO, ZL, YC):
             for i in range(k): cagette(C, s * x, y, f(s * x, y) + .31 * i, R.uniform(-8, 8), raisin=i == k - 1)
         boite(C, s * 4.45, -9.0, 0, 1.9, 1.2, 1.0)
     for s in (-1, 1):
-        for i, x in enumerate((3.75, 4.5, 5.25, 6.0)): fut(s * x, 6.24, 0, 0, dur=False); (fut(s * (x + .1), 6.82, 0, 40, dur=False, t=.82) if i != 1 + (s > 0) else None)
-        fut(s * 5.6, 6.3, .90, 0, True, dur=False)
+        for i, x in enumerate((3.75, 4.5)): fut(s * x, 6.24, 0, 0, dur=False); (fut(s * (x + .1), 6.82, 0, 40, dur=False, t=.82) if i != (s > 0) else None)
     for x, y in ((-7.0, -10.7), (-6.2, -10.75), (6.4, -10.7), (7.1, -10.5)): fut(x, y, f(x, y), 0)
     C.objet('echelle', 2.6, -11.1, 0, 5, 1., dur=False) if False else None
     for x, a in ((-2.6, 8), (-2.35, -6), (3.0, 5)): C.poutre((x, -11.0, .02), (x + math.sin(rad(a)) * .5, -11.25, 1.75), .035, .035, 'planches', 'menu'); C.plaque((x + .0, -10.98, .16), (1, 0, 0), (0, .25, 1), rect(-.12, -.16, .12, .16), .02, 'fonte', c='menu', dur=False)
@@ -226,6 +230,25 @@ def OBJETS(C, sol_f, rang, foudre, MO, ZL, YC):
             k = R.uniform(.34, .6); g = R.uniform(-60, 60); i = R.randrange(4); Y0 = (V(0, 0, -1) * math.cos(rad(g)) + V(X) * math.sin(rad(g)) + V(N) * R.uniform(.1, .45)).normalized(); C.carte_feuille(V(o) + V(X) * u + V(0, 0, v) + V(N) * R.uniform(.09, .17) - Y0 * k * .4, V(N).cross(Y0).normalized(), Y0, k, k, ((i % 2) * .5 + .004, (i // 2) * .5 + .004, (i % 2) * .5 + .496, (i // 2) * .5 + .496), R.choice(mats))
     for s in (-1, 1): grimpe((s * 14 - s * .23, -.9, 0), (0, 1, 0), (-s, 0, 0), (0, .6, 5.2, 2.5), 90); grimpe((s * 14 + s * .23, -.9, 0), (0, 1, 0), (s, 0, 0), (2.4, 1.2, 5.2, 2.5), 34); grimpe((s * 7.38, -5.9, 0), (0, 1, 0), (s, 0, 0), (4.8 if s > 0 else 5.9, 2.8, 9.3, 5.4), 70)
     grimpe((-7.3, -5.89, 0), (1, 0, 0), (0, -1, 0), (.2, 2.4, 3.4, 5.9), 130); grimpe((-7.3, -5.89, 0), (1, 0, 0), (0, -1, 0), (9.6, 2.6, 14.4, 5.9), 150); grimpe((-7.3, 5.89, 0), (1, 0, 0), (0, 1, 0), (.4, 2.5, 6.0, 5.8), 110)
+    # shelves with bottles and jugs, under the loft
+    matiere('bouteille', None, 1, (.055, .105, .04), .14); matiere('gres', None, 1, (.46, .30, .17), .45)
+    for x0, y0, lg, tour_ in ((-3.9, 5.08, 1.7, 0), (3.9, 5.08, 1.7, 0)):
+        for z in (1.32, 1.74): C.plaque((x0, y0 - .10, z), (1, 0, 0), (0, 1, 0), rect(-lg / 2, -.13, lg / 2, .13), .035, 'planches', c='menu', dur=False); [C.poutre((x0 + e * lg * .42, y0 + .02, z - .22), (x0 + e * lg * .42, y0 - .20, z - .02), .035, .035, 'bois', 'menu') for e in (-1, 1)]
+        for z in (1.34, 1.76):
+            u = -lg / 2 + .10
+            while u < lg / 2 - .08:
+                k = R.random()
+                if k < .62: C.tour(x0 + u, y0 - .10 + R.uniform(-.04, .04), z, [(.037, 0), (.038, .02), (.037, .185), (.016, .235), (.014, .29), (.0, .29)], 'bouteille', 7, c='menu', dur=False); u += R.uniform(.09, .15)
+                elif k < .78: C.tour(x0 + u + .06, y0 - .10, z, [(.05, 0), (.085, .06), (.09, .14), (.05, .21), (.045, .25), (.06, .27), (.0, .25)], 'gres', 9, c='menu', dur=False); u += .24
+                else: u += .16
+    # the walls of the yards: vines on a trellis, iron rings, a leaning ladder
+    for s in (-1, 1):
+        for y0, y1, n in ((-10.2, -7.2, 80), (-1.6, 2.8, 110), (6.0, 7.2, 34)): grimpe((s * 18.5, 0, 0), (0, 1, 0), (-s, 0, 0), (y0, .5, y1, 2.45), n)
+        for y in np.arange(-1.4, 2.7, .55): C.poutre((s * 18.44, y, .1), (s * 18.44, y, 2.3), .03, .03, 'volet', 'menu')
+        for z in (.7, 1.3, 1.9): C.poutre((s * 18.42, -1.6, z), (s * 18.42, 2.8, z), .03, .03, 'volet', 'menu')
+        grimpe((0, -12.0, 0), (1, 0, 0), (0, 1, 0), (s * 13.2 - 1.7, .6, s * 13.2 + 1.7, 2.5), 80)
+        for x in (10.6, 11.7): C.tour(s * x, -11.97, 1.25, [(.085, -.012), (.097, 0), (.085, .012), (.073, 0), (.085, -.012)], 'fonte', 12, c='menu', dur=False, penche=(82, 0))
+    echelle_(C, -18.1, 4.4, 0, 2.7, 90, 11); echelle_(C, 15.4, -11.75, 0, 2.6, 180, 10)
     # hills of vines beyond, cypress, trees
     for i in range(9):
         y = 17 + i * 3.2

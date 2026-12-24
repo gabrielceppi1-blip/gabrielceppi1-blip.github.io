@@ -6,7 +6,7 @@ for _f in ('/tmp/claude-0/s/676820219990/scratchpad/v192/MESSAGE.txt', '/tmp/cla
 from atelier import *
 import atelier, xatlas
 ID = sys.argv[1]; NIV = sys.argv[2] if len(sys.argv) > 2 else 'essai'; SANS = 'sans_lumiere' in sys.argv; D = f'{S}/v192/cartes/{ID}'; SO = os.environ.get('SO_') or D + '/sortie'; os.makedirs(SO, exist_ok=True)
-TAILLE, SPP = dict(essai=(512, 8), moyen=(1024, 20), final=(1664, 36))[NIV]; T0 = time.time()
+TAILLE, SPP = dict(essai=(512, 8), moyen=(1024, 14), final=(1664, 36))[NIV]; T0 = time.time()
 def dit(*a): print(f'{time.time() - T0:6.1f} s', *a, flush=True)
 if os.path.isdir(D + '/tex'): atelier.TEX.insert(0, D + '/tex')
 bpy.ops.wm.read_factory_settings(use_empty=True); C = Carte(ID); ns = dict(vars(atelier)); ns.update(C=C, ICI=D); src = open(D + '/plan.py').read(); exec(compile(src, D + '/plan.py', 'exec'), ns); ns['plan'](C); dit('plan fait', {f'{c} {m}': sum(len(p) for p, _ in v) for (c, m), v in C.T.items()} if '-v' in sys.argv else '', sum(sum(len(p) for p, _ in v) for v in C.T.values()), 'triangles')
@@ -88,9 +88,49 @@ def eteint(soleil, reste):
     if C.soleil_: os_.hide_render = soleil
     for o in OL: o.hide_render = reste
     bg.inputs[1].default_value = 0. if reste else fo
-import hashlib as hl
+_poids = np.array([.2126, .7152, .0722], np.float32); DIRS = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], np.float32)
+class Champ:
+    """The mean light of a place for each of six directions, on a grid: splat then read."""
+    def __init__(s, pas): s.pas = pas; s.k = []; s.v = []
+    def cases(s, P, N, omni):
+        g = P / s.pas; b = np.floor(g).astype(np.int64); f = g - b; W = np.ones((len(P), 6), np.float32) if omni else np.clip(N @ DIRS.T, 0, 1) ** 2 + 1e-3 * 0
+        for c in range(8):
+            o = np.array([c & 1, c >> 1 & 1, c >> 2 & 1]); w = np.prod(np.where(o, f, 1 - f), 1); q = b + o + 512; kk = (q[:, 0] << 40) | (q[:, 1] << 20) | q[:, 2]
+            for d in range(6):
+                m = np.flatnonzero(W[:, d] * w > 1e-3)
+                if len(m): yield m, kk[m] * 6 + d, (W[m, d] * w[m]).astype(np.float32)
+    def pose(s, P, N, V, w0):
+        for m, k, w in s.cases(P, N, False): w = w * w0[m]; s.k.append(k); s.v.append(np.concatenate([V[m] * w[:, None], w[:, None]], 1))
+    def ferme(s): k = np.concatenate(s.k); v = np.concatenate(s.v); s.K, i = np.unique(k, return_inverse=True); i = i.ravel(); s.V = np.stack([np.bincount(i, v[:, c]) for c in range(4)], 1).astype(np.float32); s.k = s.v = None
+    def lit(s, P, N, omni=False):
+        out = np.zeros((len(P), 4), np.float32)
+        for m, k, w in s.cases(P, N, omni):
+            j = np.searchsorted(s.K, k); j[j == len(s.K)] = 0; ok = s.K[j] == k; m = m[ok]; a = s.V[j[ok]] * w[ok][:, None]
+            for c in range(4): out[:, c] += np.bincount(m, a[:, c], len(P))
+        return out[:, :3] / np.maximum(out[:, 3:], 1e-6), out[:, 3]
+import hashlib as hl, glob
+REB = getattr(C, 'reglage', {}).get('rebond', 2.6)                # the bounce of the sun, a little richer than nature
 _h = hl.md5(); [_h.update(np.ascontiguousarray(l[2]).tobytes()) or _h.update(l[1].encode()) or _h.update(np.round(np.array(couleur(l[1])), 3).tobytes()) for l in L]; _h.update(repr((C.lampes, C.soleil_, C.ciel_, TW, TH, SPP)).encode()); CACHE = f'{D}/tmp/lumiere_{_h.hexdigest()[:12]}.npz'
 if SANS: LU = np.ones((TH, TW, 3), np.float32) * .5; PO = NO = np.zeros((TH, TW, 4), np.float32); VE = {o.name: np.full((len(o.data.vertices), 3), .5, np.float32) for o in (om, of, ol) if o}; COUV = np.ones((TH, TW), bool)
+elif os.environ.get('VIEUX') and not os.path.exists(CACHE) and any('VP_menu' in np.load(f).files for f in glob.glob(D + '/tmp/lumiere_*.npz')):
+    # small touches: the light of the last cooking is laid on the new shapes (same place, same side), nothing is cooked again
+    f_ = [f for f in sorted(glob.glob(D + '/tmp/lumiere_*.npz'), key=os.path.getmtime) if 'VP_menu' in np.load(f).files][-1]; z_ = np.load(f_); PO = cuit('POSITION', 1); NO = cuit('NORMAL', 1); COUV = (np.abs(NO[..., :3]).sum(2) > .01) & (NO[..., 3] > .5) if NO[..., 3].max() > 0 else np.abs(NO[..., :3]).sum(2) > .01; NO[..., :3] = NO[..., :3] * 2 - 1
+    c0 = z_['COUV']; p0, n0, l0 = [z_[k][c0].astype(np.float32)[:, :3] for k in ('PO', 'NO', 'LU')]; w0 = np.ones(len(p0), np.float32); pm, nm, vm_ = z_['VP_menu'], z_['VN_menu'].astype(np.float32), z_['VE_menu']; pf, vf = z_['VP_feuil'], z_['VE_feuil']
+    def tire(P, N, sources, omni=False, pas=(.11, .24, .55, 1.3)):
+        out = np.zeros((len(P), 3), np.float32); reste = np.arange(len(P))
+        for h in pas:
+            H = Champ(h); [H.pose(a, b, c, np.full(len(a), k, np.float32)) for a, b, c, k in sources]; H.ferme(); v, w = H.lit(P[reste], N[reste], omni); ok = w > .02; out[reste[ok]] = v[ok]; reste = reste[~ok]
+            if not len(reste): break
+        dit('lumière reprise de', os.path.basename(f_), 'sans modèle :', len(reste), 'sur', len(P)); return out
+    q_ = COUV.ravel(); LU = np.zeros((TH * TW, 3), np.float32); LU[q_] = tire(PO[..., :3].reshape(-1, 3)[q_], NO[..., :3].reshape(-1, 3)[q_], [(p0, n0, l0, 1.)]); LU = LU.reshape(TH, TW, 3); VE = {}
+    pn = np.concatenate([l[2] for l in MENU]).reshape(-1, 3); nn_ = np.concatenate([l[4] for l in MENU]).reshape(-1, 3); VE['menu'] = tire(pn, nn_, [(pm, nm, vm_, 1.), (p0[::3], n0[::3], l0[::3], .02)])
+    pn = np.concatenate([l[2] for l in FEUIL]).reshape(-1, 3); up_ = np.tile(np.array([[0, 0, 1.]], np.float32), (len(pn), 1)); VE['feuil'] = tire(pn, up_, [(pf, np.tile(np.array([[0, 0, 1.]], np.float32), (len(pf), 1)), vf, 1.)], pas=(.3, .8, 2., 6.))
+    for _ in range(6):
+        if COUV.all(): break
+        s_ = np.zeros_like(LU); n_ = np.zeros(COUV.shape, np.float32)
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)): r = np.roll(COUV, (dy, dx), (0, 1)); s_ += np.roll(LU, (dy, dx), (0, 1)) * r[..., None]; n_ += r; PO = np.where((~COUV & r)[..., None], np.roll(PO, (dy, dx), (0, 1)), PO); NO = np.where((~COUV & r)[..., None], np.roll(NO, (dy, dx), (0, 1)), NO)
+        z = ~COUV & (n_ > 0); LU[z] = s_[z] / n_[z][:, None]; COUV = COUV | z
+    CACHE = 'rien'
 elif os.path.exists(CACHE):
     z_ = np.load(CACHE); PO, NO, COUV, LU = [z_[k].astype(np.float32) if k != 'COUV' else z_[k] for k in ('PO', 'NO', 'COUV', 'LU')]; VE = {k[3:]: z_[k] for k in z_.files if k.startswith('VE_')}; dit('lumière déjà cuite', CACHE)
 else:
@@ -99,9 +139,9 @@ else:
     for o in (om, of, ol):
         if o: VE[o.name] = sommets(o, max(8, SPP), {'DIRECT', 'INDIRECT'})
     if C.soleil_:
-        eteint(False, True); SI = cuit('DIFFUSE', SPP, {'INDIRECT'})[..., :3]; CI = CI + SI; dit('rebonds du soleil', SI[COUV].mean(0).round(3))
+        eteint(False, True); SI = cuit('DIFFUSE', SPP, {'INDIRECT'})[..., :3]; CI = CI + SI * REB; dit('rebonds du soleil', SI[COUV].mean(0).round(3))
         for o in (om, of, ol):
-            if o: VE[o.name] += sommets(o, max(8, SPP), {'INDIRECT'})
+            if o: VE[o.name] += REB * sommets(o, max(8, SPP), {'INDIRECT'})
     LU = CI
     # The grain goes away without crossing an edge: neighbours count when they are near in space and look the same way.
     def lave(A, tours=(1, 2, 4), sp=.10):
@@ -124,37 +164,17 @@ def soude(E, ls):
     P = np.concatenate([l[2] for l in ls]).reshape(-1, 3); N = np.concatenate([l[4] for l in ls]).reshape(-1, 3); k = np.concatenate([np.round(P / .004), np.round(N * 2.2)], 1).astype(np.int32); _, i = np.unique(k, axis=0, return_inverse=True); i = i.ravel(); n = np.bincount(i); return np.stack([(np.bincount(i, E[:, c]) / n)[i] for c in range(3)], 1).astype(np.float32)
 if not SANS:
     if om: VE['menu'] = soude(VE['menu'], MENU)
-    if of: VE['feuil'] = soude(VE['feuil'], FP)
-if not SANS and not os.path.exists(CACHE):
-    import glob; [os.remove(f) for f in sorted(glob.glob(D + '/tmp/lumiere_*.npz'), key=os.path.getmtime)[:-1]]; os.makedirs(D + '/tmp', exist_ok=True); np.savez(CACHE, PO=PO.astype(np.float32), NO=NO.astype(np.float16), COUV=COUV, LU=LU.astype(np.float16), **{'VE_' + k: v for k, v in VE.items()}); dit('lumière gardée')
-# ---------- The light made readable: no black hole anywhere, no speckle on small things ----------
-_poids = np.array([.2126, .7152, .0722], np.float32); DIRS = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], np.float32)
-class Champ:
-    """The mean light of a place for each of six directions, on a grid: splat then read."""
-    def __init__(s, pas): s.pas = pas; s.k = []; s.v = []
-    def cases(s, P, N, omni):
-        g = P / s.pas; b = np.floor(g).astype(np.int64); f = g - b; W = np.ones((len(P), 6), np.float32) if omni else np.clip(N @ DIRS.T, 0, 1) ** 2 + 1e-3 * 0
-        for c in range(8):
-            o = np.array([c & 1, c >> 1 & 1, c >> 2 & 1]); w = np.prod(np.where(o, f, 1 - f), 1); q = b + o + 512; kk = (q[:, 0] << 40) | (q[:, 1] << 20) | q[:, 2]
-            for d in range(6):
-                m = np.flatnonzero(W[:, d] * w > 1e-3)
-                if len(m): yield m, kk[m] * 6 + d, (W[m, d] * w[m]).astype(np.float32)
-    def pose(s, P, N, V, w0):
-        for m, k, w in s.cases(P, N, False): w = w * w0[m]; s.k.append(k); s.v.append(np.concatenate([V[m] * w[:, None], w[:, None]], 1))
-    def ferme(s): k = np.concatenate(s.k); v = np.concatenate(s.v); s.K, i = np.unique(k, return_inverse=True); i = i.ravel(); s.V = np.stack([np.bincount(i, v[:, c]) for c in range(4)], 1).astype(np.float32); s.k = s.v = None
-    def lit(s, P, N, omni=False):
-        out = np.zeros((len(P), 4), np.float32)
-        for m, k, w in s.cases(P, N, omni):
-            j = np.searchsorted(s.K, k); j[j == len(s.K)] = 0; ok = s.K[j] == k; m = m[ok]; a = s.V[j[ok]] * w[ok][:, None]
-            for c in range(4): out[:, c] += np.bincount(m, a[:, c], len(P))
-        return out[:, :3] / np.maximum(out[:, 3:], 1e-6), out[:, 3]
+    if of and len(VE['feuil']) == sum(len(l[2]) * 3 for l in FP): VE['feuil'] = soude(VE['feuil'], FP)
 if 'loin' in VE:                                             # both kinds of leaves, in the order of L
     a_, b_, o_ = 0, 0, []
     for l in FEUIL:
         n_ = len(l[2]) * 3
         if loin_(l): o_.append(VE['loin'][b_:b_ + n_]); b_ += n_
         else: o_.append(VE['feuil'][a_:a_ + n_]); a_ += n_
-    VE['feuil'] = np.concatenate(o_)
+    VE['feuil'] = np.concatenate(o_); del VE['loin']
+if not SANS and CACHE != 'rien' and (not os.path.exists(CACHE) or 'VP_menu' not in np.load(CACHE).files):
+    os.path.exists(CACHE) and os.remove(CACHE); [os.remove(f) for f in sorted(glob.glob(D + '/tmp/lumiere_*.npz'), key=os.path.getmtime)[:-1]]; VPN = {k + n: (np.concatenate([l[i] for l in ls_]).reshape(-1, 3).astype(t)) for n, ls_ in (('menu', MENU), ('feuil', FEUIL)) for k, i, t in (('VP_', 2, np.float32), ('VN_', 4, np.float16))}; os.makedirs(D + '/tmp', exist_ok=True); np.savez(CACHE, PO=PO.astype(np.float32), NO=NO.astype(np.float16), COUV=COUV, LU=LU.astype(np.float16), **{'VE_' + k: v for k, v in VE.items()}, **VPN); dit('lumière gardée')
+# ---------- The light made readable: no black hole anywhere, no speckle on small things ----------
 REG = dict(plancher=.42, lift=(1.6, .40, .06), teinte=(1, .98, .95), feuil=.95, pas=.9); REG.update(getattr(C, 'reglage', {}))
 if not SANS:
     lum_ = lambda A: A @ _poids; ks = np.flatnonzero(COUV.ravel()); sub = ks[::max(1, len(ks) // 260000)]; Ps, Ns, Ls = PO[..., :3].reshape(-1, 3)[sub], NO[..., :3].reshape(-1, 3)[sub], LU.reshape(-1, 3)[sub].astype(np.float32); ls = lum_(Ls); med = float(np.median(ls)); G1 = Champ(REG['pas']); G1.pose(Ps, Ns, Ls, ls / (ls + .15 * med)); G1.ferme(); G2 = Champ(.34); G2.pose(Ps, Ns, Ls, .5 * ls / (ls + .25 * med)); sm = {}
@@ -164,13 +184,18 @@ if not SANS:
     G2.ferme()
     def plancher(A, P, N, k, omni=False):
         l = lum_(A); R_, w = G1.lit(P, N, omni); r_ = lum_(R_) * k; r_ = np.where(w > 1e-4, r_, .3 * med); l2 = (l ** 3 + r_ ** 3) ** (1 / 3); c = np.where((r_ > 1e-4)[:, None], R_ * k / np.maximum(r_, 1e-4)[:, None], 1.); return A + (l2 - l)[:, None] * c
-    def monte(A): g_, s_, f_ = REG['lift']; l = lum_(A)[:, None]; return A * (1 + g_ * np.exp(-l / s_)) + f_ * np.array(REG['teinte'], np.float32)
+    def monte(A):
+        g_, s_, f_ = REG['lift']; T_, p_ = REG.get('haut', (9., 1.)); l = lum_(A)[:, None]; B = A * (1 + g_ * np.exp(-l / s_)) + f_ * np.array(REG['teinte'], np.float32); m = lum_(B)[:, None]; w = np.log1p(np.exp((m - T_) / .12)) * .12; return B * np.maximum(m - w * (1 - p_), 1e-4) / np.maximum(m, 1e-4)      # the open air a little lower: the sun shows
+    def appoint(A, P, N, feuille=False):
+        for x, y, z, ray, k, co, bo in REG.get('appoint', ()):     # a soft light without a source, only inside its box
+            d = np.array([x, y, z], np.float32) - P; q = np.linalg.norm(d, axis=1); w = k * np.exp(-(q / ray) ** 2) * (.8 if feuille else .5 + .5 * (d * N).sum(1) / np.maximum(q, .05)); w = np.where(((P > np.array(bo[:3])) & (P < np.array(bo[3:]))).all(1), w, 0); A = A + w[:, None].astype(np.float32) * np.array(co, np.float32)
+        return A
     if 'menu' in sm:
-        P, N = sm['menu']; F, w = G2.lit(P, N); v = VE['menu']; t = np.where(w > .05, .80, 0)[:, None]; v = v * (1 - t) + F * t; VE['menu'] = monte(plancher(v, P, N, REG['plancher'])).astype(np.float32)
+        P, N = sm['menu']; F, w = G2.lit(P, N); v = VE['menu']; t = np.where(w > .05, .80, 0)[:, None]; v = v * (1 - t) + F * t; VE['menu'] = appoint(monte(plancher(v, P, N, REG['plancher'])), P, N).astype(np.float32)
     if 'feuil' in sm:
         P, N = sm['feuil']; F, w = G1.lit(P, N, True); v = VE['feuil'] * .5 + F * .5; VE['feuil'] = (monte(np.maximum(v, F * REG['feuil'])) * REG.get('feuil_x', 1.)).astype(np.float32)
     A = LU.reshape(-1, 3).astype(np.float32); B_ = np.empty_like(A[ks])
-    for i in range(0, len(ks), 400000): q = ks[i:i + 400000]; B_[i:i + 400000] = monte(plancher(A[q], PO[..., :3].reshape(-1, 3)[q], NO[..., :3].reshape(-1, 3)[q], REG['plancher']))
+    for i in range(0, len(ks), 400000): q = ks[i:i + 400000]; B_[i:i + 400000] = appoint(monte(plancher(A[q], PO[..., :3].reshape(-1, 3)[q], NO[..., :3].reshape(-1, 3)[q], REG['plancher'])), PO[..., :3].reshape(-1, 3)[q], NO[..., :3].reshape(-1, 3)[q])
     A[ks] = B_; LU = A.reshape(LU.shape); l = lum_(LU[COUV]); dit('lumière lisible : 5 % au-dessous de', np.percentile(l, 5).round(2), 'milieu', np.median(l).round(2), '95 % ', np.percentile(l, 95).round(2)); sys.path.insert(0, S + '/v192/cartes'); from oidn4 import bouche; LU = bouche(LU, COUV, 4)
 LUM = float(np.clip(np.percentile(LU[COUV].max(1), 99.7) * 1.15, .6, 24)); MA = np.zeros((TH, TW), np.float32)
 if C.mask is not None and not SANS: ref = max(1e-3, float(np.percentile(LU[COUV].mean(1), 92))); MA = np.clip(np.asarray(C.mask(PO[..., :3], NO[..., :3], np.clip(LU.mean(2) / ref, 0, 1)), np.float32) * np.ones((TH, TW), np.float32), 0, 1)
@@ -248,7 +273,7 @@ if A and Bp and F:
         inf['nav'] = dict(n=NN, pas=CS, p=range_(nav), vide=-32768)
 rap.append(f'triangles : {sum(d["i"] // 3 for d in parts)} (gros {sum(d["i"] // 3 for d in parts if d["c"] == "gros")}, menu {sum(d["i"] // 3 for d in parts if d["c"] == "menu")}, feuilles {sum(d["i"] // 3 for d in parts if d["c"] == "feuil")}) ; chocs : {len(KB)} ; matières : {len(parts)}')
 inf.update(ciel=round(fo * float(np.mean(hb) + np.mean(bb)) / 2, 3), lum=dict(f=f'esc_{ID}_lum.webp', max=round(LUM, 4)), cam=C.cam); inf.setdefault('air', {})
-if C.soleil_: (a, b, c), q, f = C.soleil_; inf['air'].update(cap=[a, c, -b], soleil=list(q), force=f)
+if C.soleil_: (a, b, c), q, f = C.soleil_; f = f * REG.get('soleil', 1.); inf['air'].update(cap=[a, c, -b], soleil=list(q), force=f)
 else: inf['air'].setdefault('cap', [.3, .9, .2]); inf['air'].update(force=0., soleil=[1, 1, 1])
 inf['lampes'] = [[round(v, 3) for v in (x, y, z)] + [list(c), wt] for x, y, z, c, wt, r, cone, vers in C.lampes]
 noms = []

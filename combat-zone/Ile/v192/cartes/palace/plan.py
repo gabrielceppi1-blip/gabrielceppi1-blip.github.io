@@ -2,13 +2,13 @@
 def plan(C):
     R = C.R
     J_ = lambda n, m, t, rug=1., d='_d', r=True, **k: dict(tex=None, m=m, teinte=t, rug=rug, jeu=n + d + '.webp', relief_jeu=(n + '_n.webp') if r else None, **k)
-    matiere('neige', None, 2.4, (1.12, 1.15, 1.20), .95, jeu='esct_snow_02_d.webp', relief_jeu='esct_toits_neige_n_512.webp'); matiere('neige_t', None, 2.4, (1.10, 1.14, 1.20), .95, jeu='esct_snow_02_d.webp', relief_jeu='esct_toits_neige_n_512.webp', passe=.62, luit=(.62, .70, .82)); matiere('ivoire', **J_('painted_plaster_wall', 3.0, (1.62, 1.58, 1.36), .85, relief=.45)); matiere('stuc', **J_('painted_plaster_wall', 1.7, (1.80, 1.78, 1.62), .7, relief=.25)); matiere('plafond', **J_('painted_plaster_wall', 3.6, (1.70, 1.72, 1.60), .95, relief=.3))
+    matiere('neige', None, 2.4, (1.12, 1.15, 1.20), .95, jeu='esct_snow_02_d.webp', relief_jeu='esct_toits_neige_n_512.webp'); matiere('neige_t', None, 2.4, (1.10, 1.14, 1.20), .95, jeu='esct_snow_02_d.webp', relief_jeu='esct_toits_neige_n_512.webp', passe=.62, luit=(.62, .70, .82)); matiere('ivoire', **J_('painted_plaster_wall', 3.0, (1.62, 1.61, 1.44), .85, relief=.45)); matiere('stuc', **J_('painted_plaster_wall', 1.7, (1.80, 1.78, 1.62), .7, relief=.25)); matiere('plafond', **J_('painted_plaster_wall', 3.6, (1.70, 1.72, 1.60), .95, relief=.3))
     matiere('damas', None, .95, (.72, 1.0, .88), .8, jeu='plus_dedans_papier_damas.webp'); matiere('raye', None, 1.3, (.92, .84, .68), .85, jeu='plus_dedans_papier_raye.webp'); matiere('marbre', 'marble_01', 2.8, (1.02, 1.03, 1.0), .75, gris=.6, dessus='neige'); matiere('damier', **J_('floor_tiles_06', 2.2, (1.2, 1.16, 1.06), .55))
     matiere('parquet', **J_('plus_dedans_herringbone_parquet', 1.7, (1.34, 1.26, 1.04), .50, dessus='neige')); matiere('plancher', **J_('plus_dedans_wood_floor', 2.0, (1.30, 1.16, .92), .6)); matiere('acajou', **J_('plus_dedans_dark_wooden_planks', 1.5, (1.9, 1.12, .66), .45)); matiere('bois_e', **J_('plus_dedans_wood_floor_worn', 1.6, (.8, .66, .52), .75))
     matiere('or', None, 1, (.85, .62, .28), .36, metal=1); matiere('fer', None, 1, (.22, .27, .24), .6); matiere('bronze', None, 1.5, (.46, .37, .20), .42, jeu='green_metal_rust_gris.webp', relief_jeu='green_metal_rust_n.webp'); matiere('laque', None, 1, (.045, .036, .034), .10); matiere('blanc', None, 1, (.82, .80, .72), .5)
     matiere('drap', **J_('plus_dedans_rough_linen', .9, (2.65, 1.80, 1.06), .95, lisse_n=88)); matiere('drap2', **J_('plus_dedans_rough_linen', .9, (2.65, 1.80, 1.06), .95, double=1)); matiere('lin', **J_('plus_dedans_rough_linen', .8, (2.3, 1.50, .80), .95, double=1)); matiere('tapis', **J_('plus_dedans_rough_linen', .5, (.24, .42, .22), 1.)); matiere('tapis_b', **J_('plus_dedans_rough_linen', .5, (1.3, .62, .16), 1.))
-    matiere('gris_v', None, 1, (1, 1, 1), .12, jeu='esct_palace_givre_d.webp', verre=1, opacite=1.); matiere('glace', None, .8, (.74, .95, 1.06), .10, relief=1.5, jeu='esct_snow_02_d.webp', relief_jeu='esct_toits_neige_n_512.webp', lisse_n=86, luit=(.95, 1.05, 1.12)); matiere('glace_sol', None, 2.4, (.40, .54, .60), .10, jeu='painted_plaster_wall_d.webp'); matiere('globe', None, 1, (1, 1, 1), .4, emission=(2.2, 1.6, .95)); matiere('feuilles_s', None, 1, (1.05, 1.02, .92), .75, jeu='esct_serre_feuilles_d.webp', relief_jeu='esct_serre_feuilles_n.webp', feuille=1, coupe=.42); matiere('stipe', None, .7, (.95, .92, .72), .9, jeu='n_ecorce_chene.webp')
-    matiere('terreau', None, 1.2, (.12, .09, .06), .95); [matiere('conf' + str(i), None, 1, c, .6, double=1) for i, c in enumerate(((.80, .58, .22), (.86, .82, .70), (.62, .30, .28)))]; [matiere('drap_m' + str(i), tex=None, m=1, teinte=c, rug=.95, lisse_n=86) for i, c in enumerate(((.050, .042, .036), (.16, .115, .070), (.075, .095, .085), (.22, .20, .17), (.10, .030, .028)))]; matiere('cuir', None, 1, (.19, .085, .035), .5); matiere('facade', **J_('plus_dedans_white_stucco_02', 3., (.82, .80, .76), .95)); matiere('volet', None, 1, (.11, .17, .16), .8)
+    matiere('gris_v', None, 1, (1, 1, 1), .12, jeu='esct_palace_givre_d.webp', verre=1, opacite=1.); matiere('glace', None, .8, (.74, .95, 1.06), .10, relief=1.5, jeu='esct_snow_02_d.webp', relief_jeu='esct_toits_neige_n_512.webp', lisse_n=86, luit=(.95, 1.05, 1.12)); matiere('glace_sol', None, 2.4, (.40, .54, .60), .10, jeu='painted_plaster_wall_d.webp'); matiere('globe', None, 1, (1, 1, 1), .4, emission=(2.2, 1.6, .95)); matiere('feuilles_s', None, 1, (1.75, 1.64, 1.30), .75, jeu="esct_serre_feuilles_d.webp", relief_jeu='esct_serre_feuilles_n.webp', feuille=1, coupe=.42); matiere('stipe', None, .7, (.95, .92, .72), .9, jeu='n_ecorce_chene.webp')
+    matiere('terreau', None, 1.2, (.12, .09, .06), .95); [matiere('conf' + str(i), None, 1, c, .6, double=1) for i, c in enumerate(((.80, .58, .22), (.86, .82, .70), (.62, .30, .28)))]; [matiere('drap_m' + str(i), **J_('plus_dedans_rough_linen', .45, (c[0] * 2.95, c[1] * 2.0, c[2] * 1.18), .95, lisse_n=86, relief=1.3)) for i, c in enumerate(((.17, .15, .14), (.42, .30, .17), (.16, .25, .21), (.52, .47, .38), (.30, .075, .070)))]; matiere('fourrure', None, .5, (.92, .84, .70), 1., jeu='esct_snow_02_d.webp', lisse_n=80); matiere('tableau', None, 1, (1, 1, 1), .55, jeu='esct_palace_tableaux_d.webp'); matiere('cuir', None, 1, (.19, .085, .035), .5); matiere('facade', **J_('plus_dedans_white_stucco_02', 3., (.82, .80, .76), .95)); matiere('volet', None, 1, (.11, .17, .16), .8)
 
     # ---------- Small tools ----------
     L = {}                                                       # thin things gathered by material
@@ -98,7 +98,7 @@ def plan(C):
     def drap(bs, z=0., marge=.27, pas=.12, mat='drap', dur=True):
         """A sheet thrown over boxes (x, y, l, p, h, degrees): its top a little slack, its sides in real folds, its hem lying on the floor."""
         for x, y, l, p, h, d in bs:
-            ro = min(.10, l * .3, p * .3); co = rect(-l / 2 + ro, -p / 2 + ro, l / 2 - ro, p / 2 - ro).buffer(ro, 5).exterior; T_ = co.length; n = max(28, int(T_ / .062)); f0 = R.uniform(0, 6); k1 = max(5, round(T_ / .30)); k2 = max(7, round(T_ / .19)); c, s = math.cos(rad(d)), math.sin(rad(d)); m_ = MAT[mat]['m']; rows = []; hv = h - .012
+            ro = min(.10, l * .3, p * .3); co = rect(-l / 2 + ro, -p / 2 + ro, l / 2 - ro, p / 2 - ro).buffer(ro, 5).exterior; T_ = co.length; n = max(28, int(T_ / .074)); f0 = R.uniform(0, 6); k1 = max(5, round(T_ / .30)); k2 = max(7, round(T_ / .19)); c, s = math.cos(rad(d)), math.sin(rad(d)); m_ = MAT[mat]['m']; rows = []; hv = h - .012
             pts = [co.interpolate(T_ * (1 - i / n)) for i in range(n)]; an = [math.atan2(q.y, q.x) for q in pts]; nx = [];
             for i in range(n): a, b = pts[i - 1], pts[(i + 1) % n]; e = math.hypot(b.x - a.x, b.y - a.y) or 1; nx.append(((b.y - a.y) / e, -(b.x - a.x) / e))
             on = [math.sin(2 * pi * k1 * i / n + f0 + 1.3 * math.sin(6 * pi * i / n)) * .62 + math.sin(2 * pi * k2 * i / n + 2 * f0) * .38 for i in range(n)]; hem = [float(fbm(math.cos(6.28 * i / n) * 2 + f0, math.sin(6.28 * i / n) * 2, 0, 2)) for i in range(n)]
@@ -143,12 +143,24 @@ def plan(C):
         C.tour(x, y, z, [(bac * .72, 0), (bac * .80, .04), (bac * .92, hb * .8), (bac * 1.04, hb * .84), (bac * 1.04, hb), (bac * .86, hb), (bac * .8, hb * .9), (0, hb * .9)], 'bronze', 16, 'menu', False); C.tuyau([(x, y, z + hb * .85), (x + R.uniform(-.04, .04), y, z + hb + h)], .05, 'stipe', 9, 'menu')
         for i in range(n): k = i / n; fronde((x, y, z + hb + h * (1 - .15 * k)), i * 137.5 + R.uniform(-15, 15), Lg * R.uniform(.8, 1.08), 78 - 50 * k, 70 + 44 * k)
         if dur: boitedur(x, y, z, bac * 1.7, bac * 1.7, hb + h)
-    def lampe_g(x, y, z, r=.15, w=0, c=(1, .70, .40)):           # a globe of opal on a brass stem
+    def lampe_g(x, y, z, r=.15, w=0, c=(1, .77, .52)):           # a globe of opal on a brass stem
         C.tour(x, y, z - r, [(0, 0), (r * .62, r * .22), (r * .97, r * .75), (r * .97, r * 1.25), (r * .62, r * 1.78), (r * .4, r * 1.95)], 'globe', 12, 'menu', False); C.tour(x, y, z + r * .86, [(r * .5, 0), (r * .5, .04), (.02, .08), (.018, .40)], 'or', 9, 'menu', False)
         if w: C.lampe(x, y, z - r - .12, c, w)
     def cadre_tableau(o, X, l, h, mat='damas', ep=.07):
         o, X = V(o), V(X).normalized(); N = X.cross(V(0, 0, 1)); C.plaque(o + N * .02, X, V(0, 0, 1), rect(-l / 2, -h / 2, l / 2, h / 2), .02, mat, dur=False, c='menu')
         for a, b, c, d in ((-1, -1, 1, -1), (-1, 1, 1, 1), (-1, -1, -1, 1), (1, -1, 1, 1)): C.poutre(o + N * .035 + X * a * l / 2 + V(0, 0, b * h / 2), o + N * .035 + X * c * l / 2 + V(0, 0, d * h / 2), ep, .05, 'or', 'menu')
+    def tableau(o, X, l, h, k):                                  # one of our four seascapes in its gilt frame
+        o, X = V(o), V(X).normalized(); N = X.cross(V(0, 0, 1)); a = o + N * .03; u, v = (k % 2) * .5, (k // 2) * .5; r_ = min(1, h / l); e = .25 * (1 - r_); c_ = [a - X * l / 2 - V(0, 0, h / 2), a + X * l / 2 - V(0, 0, h / 2), a + X * l / 2 + V(0, 0, h / 2), a - X * l / 2 + V(0, 0, h / 2)]; t = [(u + .004, 1 - (v + .496 - e)), (u + .496, 1 - (v + .496 - e)), (u + .496, 1 - (v + .004 + e)), (u + .004, 1 - (v + .004 + e))]
+        C.tri([[list(c_[i]) for i in g_] for g_ in ((0, 1, 2), (0, 2, 3))], 'tableau', [[t[i] for i in g_] for g_ in ((0, 1, 2), (0, 2, 3))], 'menu')
+        for a_, b_, c1, d_ in ((-1, -1, 1, -1), (-1, 1, 1, 1), (-1, -1, -1, 1), (1, -1, 1, 1)): C.poutre(o + N * .035 + X * a_ * (l / 2 + .03) + V(0, 0, b_ * (h / 2 + .03)), o + N * .035 + X * c1 * (l / 2 + .03) + V(0, 0, d_ * (h / 2 + .03)), .10, .06, 'or', 'menu')
+    def lambris(o, X, Lg, trous=(), h=1.02):                     # oak panelling at the foot of a wall
+        o, X = V(o), V(X).normalized(); N = X.cross(V(0, 0, 1)); x = 0
+        for a, b in sorted(trous) + [(Lg, Lg)]:
+            if a - x > .25:
+                C.plaque(o + X * x + N * .012, X, V(0, 0, 1), rect(0, 0, a - x, h), .024, 'acajou', '', dur=False, c='gros'); n = max(1, round((a - x) / .92)); e = (a - x) / n
+                for z, l_, d_ in ((h, .06, .06), (.10, .20, .045), (h - .12, .09, .038)): C.plaque(o + X * ((x + a) / 2) + N * d_ / 2 + V(0, 0, z), X, V(0, 0, 1), rect(-(a - x) / 2, -l_ / 2, (a - x) / 2, l_ / 2), d_, 'acajou', '', c='menu', dur=False)
+                for i in range(n + 1): C.plaque(o + X * (x + min(max(e * i, .05), a - x - .05)) + N * .019 + V(0, 0, h / 2), X, V(0, 0, 1), rect(-.05, -h / 2 + .19, .05, h / 2 - .1), .038, 'acajou', '', c='menu', dur=False)
+            x = max(x, b)
     def verse():
         for m in list(L): C.tri(np.array([[list(p) for p in t] for t in L[m]], np.float32), m, None, 'menu'); del L[m]
         if VI: C.tri(np.array([[list(p) for p in t] for t in VI], np.float32), 'gris_v', np.array(VU, np.float32), 'verre'); VI.clear(); VU.clear()
@@ -196,9 +208,13 @@ def plan(C):
     for a, b in zip(q, q[1:]): barre(a, b, (0, -1, 0), .07, .04, 'or')
     for x in (-4.8, -6.4): z = (x + 9) * .6; barre((x, 2.262, .12), (x, 2.262, z - .30), (0, -1, 0), .07, .04, 'or')
     # lobby: outer walls and tall windows
-    f = [(21.25, 1.5, 1.3, 3.4), (16.65, 1.5, 1.3, 3.4), (11.65, 1.5, 1.3, 3.4), (3.6, 1.3, 4.2, 1.9)]; W = C.mur((-18.75, -12.25), (-18.75, 12.25), 6.9, .4, 'ivoire', ouv=[fen_arc(*k) for k in f]); C.corniche(W, 6.1, 'd', .22, .30, 'stuc'); C.corniche(W, 0, 'd', .03, .20, 'marbre', 8.6, 24.3); [fenetre_g((-18.75, -12.25, 0), (0, 1, 0), *k) for k in f]; panneaux((-18.55, 12.05, 0), (0, -1, 0), 15.6, [(2.3, 3.8), (6.9, 8.4), (11.9, 13.4)], .34, 4.6, 1.5, None, 'stuc')
+    f = [(21.25, 1.5, 1.3, 3.4), (16.65, 1.5, 1.3, 3.4), (11.65, 1.5, 1.3, 3.4), (3.6, 1.3, 4.2, 1.9)]; W = C.mur((-18.75, -12.25), (-18.75, 12.25), 6.9, .4, 'ivoire', ouv=[fen_arc(*k) for k in f]); C.corniche(W, 6.1, 'd', .22, .30, 'stuc'); C.corniche(W, 0, 'd', .03, .20, 'marbre', 8.6, 24.3); [fenetre_g((-18.75, -12.25, 0), (0, 1, 0), *k) for k in f]; panneaux((-18.55, -3.55, 0), (0, 1, 0), 15.6, [(11.75, 13.35), (7.15, 8.75), (2.15, 3.75)], 1.14, 4.5, 1.5, 'damas')
     W = C.mur((-18.95, 12.25), (-12.0, 12.25), 6.9, .4, 'ivoire'); C.corniche(W, 6.1, 'd', .22, .30, 'stuc'); panneaux((-18.55, 12.05, 0), (1, 0, 0), 6.0, [], .34, 2.9, 1.9, 'raye'); W = C.mur((-12.0, -12.25), (-18.95, -12.25), 6.9, .4, 'ivoire', ouv=[fen_arc(2.4, 1.6, .9, 3.6)]); fenetre_g((-12.0, -12.25, 0), (-1, 0, 0), 2.4, 1.6, .9, 3.6)
     C.sol(rect(-18.95, -12.45, -12.0, 12.45), 6.7, 'plafond', .3, 'plafond')
+    lambris((-18.55, -12.05, 0), (0, 1, 0), 24.1); lambris((-18.55, 12.05, 0), (1, 0, 0), 6.05); lambris((-12.5, -12.05, 0), (-1, 0, 0), 6.05, [(1.25, 2.95)])
+    for i, (y, z, l_, h_) in enumerate(((11.0, 2.5, 1.35, 1.0), (6.7, 2.55, 1.35, 1.0), (2.1, 2.55, 1.35, 1.0), (-2.45, 2.5, 1.45, 1.05), (-5.3, 2.9, 1.3, .95))): tableau((-18.52, y, z), (0, 1, 0), l_, h_, i % 4)
+    for i, (x, l_) in enumerate(((-16.7, 1.5), (-14.2, 1.2))): tableau((x, 12.02, 3.75), (1, 0, 0), l_, l_ * .72, (i + 1) % 4)
+    for y in (-10.2, -7.0, -1.2, 2.4, 6.0, 9.6): boite(-15.55, y, 6.42, 6.4, .24, .28, 'stuc')
     # service stair and passage upstairs
     C.escalier(-17.5, -10.6, 0, 3.6, 90, 1.7, 6. / 21, 'bois_e', False, limon='acajou', ep=.045); C.sol(unary_union([rect(-18.55, -4.62, -12.5, -2.9), rect(-12.5, -4.5, -12.0, -2.9)]), 3.6, 'parquet', .26, 'plafond', 'stuc'); rampe((-16.6, -10.6, 0), (-16.6, -4.6, 3.6), .95, .16); rampe((-16.6, -4.6, 3.6), (-12.5, -4.6, 3.6), .95); rampe((-18.5, -2.92, 3.6), (-12.5, -2.92, 3.6), .95)
     for x in (-16.55, -13.6):
@@ -271,6 +287,7 @@ def plan(C):
     # the fountain, frozen
     fx, fy = 0., -.6; C.tour(fx, fy, 0, [(2.72, 0), (2.72, .08), (2.62, .12), (2.62, .38), (2.72, .42), (2.76, .46), (2.76, .52), (2.16, .52), (2.20, .44), (2.22, .20)], 'marbre', 48); C.plaque((fx, fy, .35), (1, 0, 0), (0, 1, 0), Point(0, 0).buffer(2.23, 20), .04, 'glace_sol', '')
     C.tour(fx, fy, .36, [(.62, 0), (.62, .10), (.40, .18), (.28, .42), (.34, .48), (1.05, .54), (1.44, .62), (1.50, .70), (1.44, .70), (1.0, .60), (.30, .58), (.20, .72), (.17, 1.10), (.24, 1.22), (.60, 1.27), (.82, 1.33), (.86, 1.40), (.80, 1.40), (.5, 1.32), (.18, 1.32), (.13, 1.50), (.11, 1.84), (.18, 1.94), (.36, 2.00), (.40, 2.06), (.35, 2.06), (.12, 2.0), (.08, 2.10)], 'bronze', 26)
+    def glacon(x, y, z, l, q): C.tour(x, y, z, [(0, -l), (q * .55, -l * .42), (q, 0)], 'glace', 6, 'menu', False)
     def voile_glace(rr, z0, z1, k, am, n=96, trou_a=(), J=9):   # curtains of ice: ribs, bulges, ragged mouths near the water
         A = np.linspace(0, 2 * pi, n + 1); f0 = R.uniform(0, 6); P = []
         def ray(a, t):
@@ -279,8 +296,8 @@ def plan(C):
         ouvre = lambda i, j: any(abs((i + .5) / n - q) < w * math.sqrt(max(0., 1 - ((j + .5) / J / h_) ** 2)) for q, w, h_ in trou_a)
         C.tri([[list(p) for p in t] for j in range(J) for i in range(n) if not ouvre(i, j) for t in ([P[j][i], P[j][i + 1], P[j + 1][i + 1]], [P[j][i], P[j + 1][i + 1], P[j + 1][i]])], 'glace', None, 'menu')
         C.tri([[list(p) for p in t] for j in range(J) for i in range(n) if not ouvre(i, j) and any(ouvre((i + e) % n, j) for e in (-2, -1, 0, 1, 2)) for t in ([P[j + 1][i + 1], P[j][i + 1], P[j][i]], [P[j + 1][i], P[j + 1][i + 1], P[j][i]])], 'glace', None, 'menu')
-    voile_glace(1.42, .36, 1.07, 22, .055, 110, ((.13, .045, .62), (.38, .03, .4), (.60, .05, .7), (.84, .035, .5)), 8); voile_glace(.80, .98, 1.77, 15, .07, 72, ((.30, .05, .55), (.72, .06, .7)), 8); voile_glace(.36, 1.70, 2.43, 9, .08, 40, (), 6)
-    def glacon(x, y, z, l, q): C.tour(x, y, z, [(0, -l), (q * .55, -l * .42), (q, 0)], 'glace', 6, 'menu', False)
+    voile_glace(1.42, .36, 1.07, 22, .055, 144, ((.16, .040, .60), (.62, .045, .66)), 11); voile_glace(.80, .98, 1.77, 15, .07, 84, ((.36, .05, .5),), 9)
+    for a0, w_, z_, rr in ((.16, .040, .80, 1.40), (.62, .045, .84, 1.40), (.36, .05, 1.38, .76)): [glacon(fx + math.cos(6.283 * a) * rr * 1.02, fy + math.sin(6.283 * a) * rr * 1.02, z_ + R.uniform(-.02, .05), R.uniform(.16, .40), R.uniform(.022, .042)) for a in np.linspace(a0 - w_ * 1.1, a0 + w_ * 1.1, 12)]; voile_glace(.36, 1.70, 2.43, 9, .08, 40, (), 6)
     for rr, z, n, lm in ((1.50, 1.04, 54, .42), (.86, 1.76, 34, .5), (.40, 2.42, 16, .36)):
         for i in range(n): a = (i + R.random()) / n * 2 * pi; glacon(fx + math.cos(a) * rr, fy + math.sin(a) * rr, z, lm * R.uniform(.25, 1), R.uniform(.018, .038))
     for rr, z in ((1.40, 1.05), (.76, 1.76), (.33, 2.42)): C.tour(fx, fy, z, [(rr, 0), (rr * .8, .05), (rr * .35, .06), (0, .05)], 'neige', 20, 'menu', False)
@@ -290,7 +307,7 @@ def plan(C):
         for i in range(n + 1):
             t = i / n; p = a.lerp(b, t) - V(0, 0, 4 * fl * t * (1 - t)); an = R.uniform(0, 6.28); X = V(math.cos(an), math.sin(an), 0); e = R.uniform(.17, .26); k = R.randrange(4); Y = (V(0, 0, -1) + V(R.uniform(-.6, .6), R.uniform(-.6, .6), 0)).normalized(); X = Y.cross(X.cross(Y)).normalized(); u, v = (k % 2) * .5, (k // 2) * .5; C.carte_feuille(p - Y * e * .5, X, Y, e, e, (u + .004, v + .004, u + .496, v + .496), 'lierre')
             if i % 9 == 4: C.tour(p.x, p.y, p.z - .10, [(0, 0), (.035, .02), (.045, .045), (.035, .07), (0, .09)], 'or', 7, 'menu', False)
-        for q in (a, b): C.plaque(q - V(0, 0, .02), (b - a).normalized(), V(0, 0, 1), Polygon([(0, 0), (-.16, .09), (-.17, -.07), (0, 0), (.17, -.07), (.16, .09)]).buffer(.006), .02, 'conf1', c='menu', dur=False); C.tri([[q + V(0, 0, 0), q + V(.05, .02, -.34), q + V(-.03, .02, -.36)]], 'conf1', None, 'menu')
+        for q in (a, b): C.plaque(q - V(0, 0, .02), (b - a).normalized(), V(0, 0, 1), Polygon([(0, 0), (-.16, .09), (-.17, -.07), (0, 0), (.17, -.07), (.16, .09)]).buffer(.006, 1), .02, 'conf1', c='menu', dur=False); C.tri([[q + V(0, 0, 0), q + V(.05, .02, -.34), q + V(-.03, .02, -.36)]], 'conf1', None, 'menu')
     for x0, x1 in ((-8.0, -4.8), (-4.8, -1.6), (-1.6, 1.6), (1.6, 4.8), (4.8, 8.0)): guirlande((x0, VS + .13, 3.44), (x1, VS + .13, 3.44), R.uniform(.30, .38))
     for s in (-1, 1): [guirlande((s * 9.37, y0, 3.44), (s * 9.37, y1, 3.44), .34) for y0, y1 in ((VS, -2.0), (-2.0, 1.2), (1.2, VN))]
     for s in (-1, 1): guirlande((s * 3.05, 2.15, 3.44), (s * .02, 2.15, 3.44), .30)
@@ -312,7 +329,7 @@ def plan(C):
             if i % 7 in (0, 1, 3, 4, 5): k = f(-.62 + i * .036 + .018, -1.09, .73); boite(k.x, k.y, .73, .016, .09, .012, 'laque', d)
         for a, b in ((-.60, -.85), (.60, -.85), (-.35, .75)): k = f(a, b, 0); C.tour(k.x, k.y, 0, [(.05, 0), (.035, .06), (.06, .35), (.075, .62)], 'laque', 10, 'menu', False)
         k = f(0, 0, 0); boitedur(k.x, k.y, 0, 1.5, 2.1, 1.0, d)
-    piano(-6.4, -2.6, 25); a = rad(25); drap([(-6.4 - math.sin(a) * .45, -2.6 + math.cos(a) * .45, 1.45, 1.05, 1.02, 25)], 0, .30, .12, dur=False); boite(-5.72, -3.95, .42, .62, .32, .06, 'tapis', 25); [tige((-5.72 + i * .22, -3.95 + j * .12, 0), (-5.72 + i * .2, -3.95 + j * .1, .42), .016, 5, 'laque') for i in (-1, 1) for j in (-1, 1)]
+    piano(-6.4, -2.6, 25); a = rad(25); drap([(-6.4 - math.sin(a) * .52 - math.cos(a) * .02, -2.6 + math.cos(a) * .52, 1.64, 1.10, 1.02, 25)], 0, .30, .12, dur=False); boite(-5.72, -3.95, .42, .62, .32, .06, 'tapis', 25); [tige((-5.72 + i * .22, -3.95 + j * .12, 0), (-5.72 + i * .2, -3.95 + j * .1, .42), .016, 5, 'laque') for i in (-1, 1) for j in (-1, 1)]
     # gilded chairs stacked under a sheet in the east
     drap([(6.4, -2.6, 1.45, 1.9, .94, -25), (6.15, -2.35, .5, .5, 1.10, 10)], 0, .28, .12); [chaise(6.4 + i, -2.6 + j, z, k) for i, j, z, k in ((-1.15, -.75, 0, 40), (-.95, .85, 0, 130), (1.05, -.65, 0, -60), (1.10, .75, 0, 200))]
     for s in (-1, 1): drap([(s * 8.2 - s * .10, .6, .78, 1.9, .46, 0), (s * 8.55, .6, .22, 1.95, .92, 0)], 0, .26, .12); fantome(s * 4.9, -6.4, 2.1, .36)
@@ -320,6 +337,16 @@ def plan(C):
         boite(s * 4.6, 6.1, 0, 2.0, 1.9, .30, 'acajou', c='gros', dur=True); barre((s * 4.6 - 1.0, 5.14, .28), (s * 4.6 + 1.0, 5.14, .28), (0, -1, 0), .05, .02, 'or')
         for i, (dx, dy, d) in enumerate(((-.6, -.4, 200), (.2, -.5, 180), (.7, .2, 150), (-.2, .4, 185))): x, y = s * 4.6 + dx, 6.1 + dy; tige((x, y, .30), (x, y, 1.28), .012, 5, 'fer'); [tige((x, y, .42), (x + math.cos(rad(k)) * .24, y + math.sin(rad(k)) * .24, .31), .009, 3, 'fer') for k in (0, 120, 240)]; q = V(math.cos(rad(d)), math.sin(rad(d)), 0); C.plaque((x, y, 1.36), q, V(q.y * .5, -q.x * .5, 1), rect(-.24, -.15, .24, .17), .012, 'fer', c='menu', dur=False); C.plaque(V(x, y, 1.385) + V(q.y, -q.x, 0) * -.018, q, V(q.y * .5, -q.x * .5, 1), rect(-.19, -.12, .20, .15), .004, 'blanc', c='menu', dur=False) if i % 2 == 0 else None
         chaise(s * 4.6 + .35, 6.5, .30, 170); chaise(s * 4.6 - .55, 6.35, .30, 190)
+    # the cello and the double bass that nobody came back for
+    matiere('vernis', **J_('plus_dedans_wood_floor', 1.1, (1.75, .80, .36), .30, relief=.3))
+    def corde(x, y, z, d, e, pen):
+        M = Matrix.Rotation(rad(d), 3, 'Z') @ Matrix.Rotation(rad(-pen), 3, 'X'); o = V(x, y, z); f = lambda a, b, c: o + M @ (V(a, b, c) * e); X, Z, N = M @ V(1, 0, 0), M @ V(0, 0, 1), M @ V(0, -1, 0)
+        co = unary_union([affinity.scale(Point(0, .34).buffer(.225, 9), 1, .92), affinity.scale(Point(0, .72).buffer(.175, 9), 1, .95), rect(-.125, .3, .125, .75)]).difference(unary_union([Point(-.235, .555).buffer(.095, 7), Point(.235, .555).buffer(.095, 7)])).simplify(.004); co = affinity.scale(co, e, e, origin=(0, 0))
+        C.plaque(f(0, 0, 0), X, Z, co, .17 * e, 'vernis', c='menu', dur=False); C.plaque(f(0, -.092, 0), X, Z, co.buffer(.012 * e, 2), .012 * e, 'vernis', c='menu', dur=False)
+        C.poutre(f(0, -.10, .80), f(0, -.075, 1.42), .042 * e, .035 * e, 'laque', 'menu'); C.poutre(f(0, -.07, 1.36), f(0, -.02, 1.52), .05 * e, .05 * e, 'vernis', 'menu'); C.poutre(f(0, -.115, .16), f(0, -.13, .38), .05 * e, .018 * e, 'laque', 'menu'); C.plaque(f(0, -.125, .47), X, Z, rect(-.05 * e, -.045 * e, .05 * e, .045 * e), .012 * e, 'plancher', c='menu', dur=False); tige(f(0, 0, -.16), f(0, 0, .14), .008, 5, 'or')
+        for i in range(4): tige(f(-.018 + i * .012, -.135, .38), f(-.012 + i * .008, -.095, 1.40), .0018, 3, 'or')
+        [tige(f(s * .10, -.104, .50), f(s * .085, -.104, .62), .006 * e, 3, 'laque') for s in (-1, 1)]
+    corde(-5.35, 6.72, .48, 12, 1.0, 14); corde(5.45, 6.74, .58, -14, 1.28, 12)
     # tea room
     for s in (-1, 1): table_ronde(s * 2.4, -9.0); table_ronde(s * 5.6, -10.4, ch=2 if s > 0 else 3); table_ronde(s * 9.4, -8.95, ch=3 if s > 0 else 2)
     for x, y, d in ((-3.4, -9.7, 30), (-1.7, -8.2 - .2, 200), (3.5, -9.6, -40), (6.8, -10.0, 80), (-6.9, -10.2, 270), (10.6, -9.4, 60), (-10.5, -9.5, 300), (-8.3, -11.2, 10), (8.0, -11.2, 170)): chaise(x, y, 0, d)
@@ -331,8 +358,13 @@ def plan(C):
         y0 = -10.55 + i * .53; q = V((-1) ** i * .32, 1, 0).normalized(); C.plaque((0 + 0, y0 + .265, 1.02), q, V(0, 0, 1), rect(-.27, -.94, .27, .94), .03, 'damas', dur=True, c='menu'); [C.poutre(V(0, y0 + .265, .08 if k < 2 else .08) + q * j * .275, V(0, y0 + .265, 1.98) + q * j * .275, .05, .05, 'acajou', 'menu') for k, j in enumerate((-1, 1))]; [C.poutre(V(0, y0 + .265, z) - q * .275, V(0, y0 + .265, z) + q * .275, .05, .06, 'acajou', 'menu') for z in (.10, 1.96)]
     # cloakroom: coats, wall of trunks, brass numbers
     def manteau(x, y, z, d, m, l=1.0):
-        n = 16; A = np.linspace(0, 2 * pi, n + 1); M = Matrix.Rotation(rad(d), 3, 'Z'); f0 = R.uniform(0, 6); P = [[V(x, y, z) + M @ V(math.cos(a) * lx * (1 + .10 * math.sin(a * 4 + f0) * w), math.sin(a) * ly * (1 + .22 * math.sin(a * 5 + f0) * w), -h) for a in A] for lx, ly, h, w in ((.03, .03, .0, 0), (.10, .055, .035, 0), (.19, .08, .09, 0), (.235, .10, .17, .15), (.225, .10, .55 * l, .6), (.265, .13, 1.12 * l, 1))]; met(m, [t for k in range(5) for i in range(n) for t in ([P[k + 1][i], P[k + 1][i + 1], P[k][i + 1]], [P[k + 1][i], P[k][i + 1], P[k][i]])])
+        n = 13; A = np.linspace(0, 2 * pi, n + 1); M = Matrix.Rotation(rad(d), 3, 'Z'); f0 = R.uniform(0, 6); P = [[V(x, y, z) + M @ V(math.cos(a) * lx * (1 + .10 * math.sin(a * 4 + f0) * w), math.sin(a) * ly * (1 + .22 * math.sin(a * 5 + f0) * w), -h) for a in A] for lx, ly, h, w in ((.03, .03, .0, 0), (.10, .055, .035, 0), (.19, .08, .09, 0), (.235, .10, .17, .15), (.225, .10, .55 * l, .6), (.265, .13, 1.12 * l, 1))]; met(m, [t for k in range(5) for i in range(n) for t in ([P[k + 1][i], P[k + 1][i + 1], P[k][i + 1]], [P[k + 1][i], P[k][i + 1], P[k][i]])])
         for s in (-1, 1): p = V(x, y, z) + M @ V(s * .20, 0, -.14); q = V(x, y, z) + M @ V(s * .30, .04, -.72 * l); tige(p, q, .060, 9, m, .046)
+        if R.random() < .45: P2 = [[V(x, y, z) + M @ V(math.cos(a) * lx, math.sin(a) * ly, -h) for a in A] for lx, ly, h in ((.06, .05, .0), (.135, .10, .03), (.16, .12, .09), (.11, .09, .14))]; met('fourrure', [t for k in range(3) for i in range(n) for t in ([P2[k + 1][i], P2[k + 1][i + 1], P2[k][i + 1]], [P2[k + 1][i], P2[k][i + 1], P2[k][i]])])
+        for s in (-1, 1):
+            f_ = lambda a, b, h: V(x, y, z) + M @ V(a, s * b, -h)
+            for g_ in (-1, 1): t = [f_(g_ * .012, .118, .13), f_(g_ * .115, .108, .20), f_(g_ * .02, .128, .58 * l)]; met(m, [t, t[::-1]])
+            [met('or', [[f_(.021, .136 + .012 * k_, h_ + .014), f_(.049, .136 + .012 * k_, h_ + .014), f_(.049, .136 + .012 * k_, h_ - .014)], [f_(.021, .136 + .012 * k_, h_ + .014), f_(.049, .136 + .012 * k_, h_ - .014), f_(.021, .136 + .012 * k_, h_ - .014)]][::1] + [[f_(.049, .136 + .012 * k_, h_ - .014), f_(.049, .136 + .012 * k_, h_ + .014), f_(.021, .136 + .012 * k_, h_ + .014)], [f_(.021, .136 + .012 * k_, h_ - .014), f_(.049, .136 + .012 * k_, h_ - .014), f_(.021, .136 + .012 * k_, h_ + .014)]]) for k_ in range(3) for h_ in ((.62 + .14 * k_) * l,)]
         tige(V(x, y, z), V(x, y, z + .07), .006, 3)
     for s in (-1, 1):
         for x in (8.2, 9.3, 10.4):
@@ -354,9 +386,19 @@ def plan(C):
     for i in range(35): y, z = -7.32 + (i % 7) * .24, 1.32 + (i // 7) * .21; tige((-12.58, y, z), (-12.62, y, z + .01), .006, 3); (R.random() < .7) and (ruban((-12.61, y, z), (-12.61, y, z - .07), (1, 0, 0), .014), ruban((-12.612, y, z - .06), (-12.612, y + .01, z - .13), (1, 0, 0), .04, 'conf1'))
     # reading room in the east
     boite(14.2, -5.5, .70, .84, 2.3, .06, 'acajou', c='gros'); [boite(14.2 + i * .32, -5.5 + j * .95, 0, .09, .09, .70, 'acajou') for i in (-1, 1) for j in (-1, 1)]; boite(14.2, -5.5, .28, .10, 1.9, .10, 'acajou'); [C.objet('d_livres_a', 14.2 + i, -5.5 + j, .76, k, dur=False) for i, j, k in ((.1, -.6, 20), (-.1, .5, 80))]; lampe_g(14.2, -5.0, 1.30, .12); C.tour(14.2, -5.0, .76, [(.09, 0), (.09, .02), (.02, .05), (.018, .42)], 'or', 10, 'menu', False); [chaise(14.2 + i, -5.5 + j, 0, k) for i, j, k in ((-.75, -.4, -90), (-.8, .6, -70), (.8, .1, 95))]
-    for y in (6.9, 8.4): C.objet('d_biblio_a', 12.82, y, 0, -90)
+    for i, c_ in enumerate(((.30, .10, .07), (.10, .20, .16), (.42, .30, .16), (.13, .14, .22), (.55, .47, .34))): matiere('livre' + str(i), None, 1, c_, .7)
+    def biblio(x, y, sx, l=1.42, h=2.25, p_=.36):                # a book case and its books, some leaning, some lying
+        boite(x, y, 0, p_, l, .10, 'acajou'); boite(x, y, h, p_ + .08, l + .08, .07, 'acajou'); boite(x - sx * (p_ / 2 - .015), y, .1, .03, l, h - .1, 'acajou'); [boite(x, y + s * (l / 2 - .02), .1, p_, .04, h - .1, 'acajou') for s in (-1, 1)]; boitedur(x, y, 0, p_, l, h)
+        for k in range(6):
+            z = .10 + k * .36; boite(x, y, z, p_ - .02, l - .08, .028, 'acajou'); v = -l / 2 + .06
+            while v < l / 2 - .10:
+                g = R.random()
+                if g < .10: v += R.uniform(.05, .16); continue
+                if g < .17 and v < l / 2 - .32: [boite(x + sx * .03, y + v + .12, z + .03 + i * .035, .17, .23, .033, 'livre' + str(R.randrange(5)), R.uniform(-8, 8)) for i in range(R.randrange(2, 5))]; v += .27; continue
+                e = R.uniform(.022, .052); hh = R.uniform(.19, .29); boite(x + sx * R.uniform(.02, .05), y + v + e / 2, z + .028, .17, e - .002, hh, 'livre' + str(R.randrange(5))); v += e
+    for y in (6.95, 8.45): biblio(12.70, y, 1)
     for x, y, d in ((-13.1, 7.4, 90), (13.2, 3.2, -60)): C.objet('d_fauteuil_a', x, y, 0, d)
-    C.objet('d_console', -12.85, 5.6, 0, 90); C.objet('d_cheminee_a', 18.25, 2.0, 0, -90); C.objet('d_canape_b', -17.9, 1.9, 0, 90); C.objet('d_canape_b', 17.6, 6.7, 0, -90); C.objet('d_malle', -16.9, 10.9, 0, 12); C.objet('d_malle', 16.8, 10.9, 0, 160); C.objet('d_horloge', 0, 7.35, 3.6, 0)
+    C.objet('d_console', -12.85, 5.6, 0, 90); C.objet('d_cheminee_a', 18.25, 2.0, 0, -90); [drap([(s_ * 17.75, y_, .80, 1.85, .47, 0), (s_ * 18.12, y_, .24, 1.9, .93, 0)], 0, .24, .12) for s_, y_ in ((-1, 1.6), (1, 6.6))]; C.objet('d_malle', -16.9, 10.9, 0, 12); C.objet('d_malle', 16.8, 10.9, 0, 160); C.objet('d_horloge', 0, 7.35, 3.6, 0)
     for x, y in ((-15.9, 7.6), (-17.6, 11.2), (15.7, 7.4), (17.8, 11.0), (-13.2, -11.2), (13.2, -11.2)): palmier(x, y, 0, .8, 1.3, 13, .28, .52)
     for x, y in ((-11.2, -6.7), (11.2, -6.7), (-11.2, 6.8), (11.2, 6.8)): palmier(x, y, 0, .7, 1.2, 13, .27, .5)
     for x, y in ((-11.2, 6.7), (11.2, 6.7), (-10.9, -6.7), (10.9, -6.7)): palmier(x, y, 3.6, .7, 1.1, 11, .25, .46)
@@ -375,6 +417,8 @@ def plan(C):
         ballon(x, y, .0, R.uniform(.11, .17), 'bal' + str(R.choice((0, 0, 1, 1, 2, 3))), R.uniform(-25, 25), R.uniform(.72, 1.))
     for x, y, z in ((-7.2, 6.1, 3.28), (-6.9, 5.9, 3.28), (-7.1, 5.6, 3.28), (7.6, 5.8, 3.28), (7.3, 6.2, 3.28), (-10.8, -.2, 3.28), (-10.6, .2, 3.28), (10.7, 2.6, 3.28), (-3.4, -9.4, 4.18), (-3.1, -9.7, 4.18), (5.1, -9.0, 4.18), (5.4, -9.3, 4.18), (9.0, -10.6, 4.18)):   # the last ones still hold to the ceilings, their string hanging
         r_ = R.uniform(.13, .17); ballon(x, y, z - r_ * 2.05, r_, 'bal' + str(R.choice((0, 1, 1, 2))), R.uniform(-6, 6)); C.cable((x, y, z - r_ * 2.05), (x + R.uniform(-.1, .1), y + R.uniform(-.1, .1), z - R.uniform(1.0, 1.5)), .0, .003, 'blanc', 3)
+    for i, (x, z, l_, s_) in enumerate(((-7.2, 2.0, 1.2, 1), (-2.5, 1.95, 1.4, 1), (2.5, 1.95, 1.4, 1), (7.2, 2.0, 1.2, 1), (-9.4, 1.9, 1.3, -1), (-5.6, 1.9, 1.1, -1), (0, 2.3, 1.3, -1), (5.6, 1.9, 1.1, -1), (9.4, 1.9, 1.3, -1))): tableau((x, 12.05 if s_ > 0 else 8.1, z), (s_, 0, 0), l_, l_ * .70, i % 4)
+    lambris((-12.0, 12.05, 0), (1, 0, 0), 24.0, h=.92); lambris((12.0, 8.1, 0), (-1, 0, 0), 24.0, [(8.70, 10.50), (13.50, 15.30)], h=.92)
     # what the ball has left: confetti, streamers, masks, glasses
     for i in range(1500):
         if i < 500: a, q = R.uniform(0, 6.28), 2.2 * math.sqrt(R.random()); x, y, z = fx + math.cos(a) * q, fy + math.sin(a) * q, .374
@@ -390,11 +434,21 @@ def plan(C):
     masque_ = Polygon([(math.cos(a) * .10 * (1 + .25 * math.cos(2 * a)), math.sin(a) * .055 + (.02 if abs(math.cos(a)) > .6 else 0)) for a in np.linspace(0, 6.28, 18)]).buffer(0).difference(unary_union([Point(-.045, .005).buffer(.018, 3), Point(.045, .005).buffer(.018, 3)]))
     for x, y, z, d in ((.9, -3.05, .535, 20), (-2.35, -1.4, .535, 80), (-6.0, -2.3, 1.05, 40), (4.2, -8.7, .02, 130), (-14.0, -4.8, 1.05, 100)): C.plaque((x, y, z), (math.cos(rad(d)), math.sin(rad(d)), .05), (-math.sin(rad(d)), math.cos(rad(d)), .12), masque_, .006, R.choice(('or', 'conf1')), c='menu', dur=False)
     for x, y, z in ((-1.9, -2.3, .52), (-2.05, -2.2, .52), (2.4, .4, .52), (-.6, -3.1, .52), (-6.9, -3.1, .98), (4.9, -3.4, 0)): C.tour(x, y, z, [(.034, 0), (.034, .004), (.005, .010), (.004, .10), (.026, .125), (.030, .17), (.027, .17), (.02, .13), (0, .122)], 'glace', 10, 'menu', False)
+    C.terre(tache(7.4, 1.6, .42, R, .25, 18), lambda x, y: .004 + .10 * np.clip(1 - (np.hypot(np.asarray(x) - 7.4, np.asarray(y) - 1.6) / .42) ** 1.4, 0, 1), 'conf1', .14, False, 'menu')
+    for _ in range(160): a, q = R.uniform(0, 6.28), .55 * R.random() ** .8; x, y = 7.4 + math.cos(a) * q, 1.6 + math.sin(a) * q; w = R.uniform(.014, .028); z = .012 + .10 * max(0, 1 - (q / .42) ** 1.4); u, v = V(math.cos(a * 5), math.sin(a * 5), R.uniform(-.4, .4)) * w, V(-math.sin(a * 5), math.cos(a * 5), R.uniform(-.4, .4)) * w; p = V(x, y, z); met('conf' + str(R.randrange(3)), [[p - u - v, p + u - v, p + u + v], [p - u - v, p + u + v, p - u + v]])
+    C.poutre((8.05, 1.35, .10), (9.32, 1.18, 1.42), .032, .032, 'plancher', 'menu'); C.plaque((7.98, 1.36, .07), (.13, 1, 0), (-.25, .03, 1), Polygon([(-.20, -.07), (.20, -.07), (.15, .07), (-.15, .07)]), .06, 'cuir', c='menu', dur=False)
     # lamps
     for s in (-1, 1): lampe_g(s * 9.3, 10.0, 2.72, .15, 60); lampe_g(s * 4.4, 10.2, 2.72, .15, 46); lampe_g(s * 15.6, 6.2, 4.7, .19, 120); lampe_g(s * 15.4, -1.2, 4.7, .19, 110); lampe_g(s * 6.2, 6.0, 2.85, .13, 34); lampe_g(s * 2.6, 7.35, 5.6, .12, 22); lampe_g(s * 15.0, -8.0, 4.7, .19, 90)
     [tige((s * x, y, 5.2), (s * x, y, 6.4), .012, 5) for s in (-1, 1) for x, y in ((15.6, 6.2), (15.4, -1.2), (15.0, -8.0))]
     # ================= OUTSIDE =================
     C.terre(Polygon([(-70, -12.6), (70, -12.6), (70, -40), (-70, -40)]), lambda x, y: -.35 - lisse(-23, -30, y) * 2.2 + (fbm(x * .25, y * .25) - .5) * .25, 'neige', 4., False, 'menu'); C.terre(unary_union([rect(-70, -12.6, -19.0, 45), rect(19.0, -12.6, 70, 45), rect(-19.0, 12.5, 19.0, 45)]), lambda x, y: -.30 + (fbm(x * .2, y * .2) - .5) * .3, 'neige', 5., False, 'menu')
+    # the sea, its foam, a headland and its lighthouse
+    matiere('mer_p', None, 17., (.075, .150, .175), .22, relief=.75, relief_jeu='esct_toits_neige_n_512.webp', jeu='esct_snow_02_d.webp'); matiere('roche_p', None, 9., (.42, .40, .38), .95, jeu='esct_snow_02_d.webp', relief_jeu='esct_toits_neige_n_512.webp')
+    for x0, x1 in zip(np.linspace(-420, 420, 13), np.linspace(-420, 420, 13)[1:]): [C.tri([[(x0, b_, -2.32), (x0, a_, -2.32), (x1, a_, -2.32)], [(x0, b_, -2.32), (x1, a_, -2.32), (x1, b_, -2.32)]], 'mer_p', None, 'menu') for a_, b_ in ((-60, -27), (-120, -60), (-420, -120))]
+    for k in range(5): xs_ = np.linspace(-80, 80, 41); ys_ = [-28.9 - k * 1.9 - 1.1 * math.sin(x * .21 + k * 2) - .7 * math.sin(x * .53 + k) for x in xs_]; w_ = [(.30 + .34 * abs(math.sin(x * .37 + k * 1.3))) * (1 - k * .13) for x in xs_]; C.tri([t for i in range(40) for t in ([(xs_[i], ys_[i], -2.28), (xs_[i + 1], ys_[i + 1], -2.28), (xs_[i + 1], ys_[i + 1] + w_[i + 1], -2.28)], [(xs_[i], ys_[i], -2.28), (xs_[i + 1], ys_[i + 1] + w_[i + 1], -2.28), (xs_[i], ys_[i] + w_[i], -2.28)])], 'neige', None, 'menu')
+    def cap_(x, y): x, y = np.asarray(x), np.asarray(y); d = np.hypot((x - 46) / 26., (y + 78) / 13.); return -2.9 + 8.5 * np.clip(1 - d ** 2.4, 0, 1) ** .55 * (.78 + .44 * fbm(x * .13, y * .13))
+    C.terre(affinity.scale(Point(46, -78).buffer(26, 16), 1, .52), cap_, 'neige', 2.6, False, 'menu'); C.terre(affinity.scale(Point(46, -78).buffer(27, 16), 1, .54), lambda x, y: np.minimum(cap_(x, y) + .5, 1.6 + 1.5 * fbm(np.asarray(x) * .3, np.asarray(y) * .3)), 'roche_p', 2.6, False, 'menu')
+    zc = float(cap_(33., -77.)); C.tour(33, -77, zc - .5, [(1.35, 0), (1.25, 1.0), (.98, 7.6), (1.30, 7.9), (1.30, 8.2), (.80, 8.2), (.80, 9.5), (1.0, 9.6), (.1, 10.4), (0, 10.9)], 'facade', 14, 'menu', False); C.tour(33, -77, zc + 7.75, [(.70, 0), (.70, 1.2)], 'globe', 10, 'menu', False); boite(36.5, -77.5, float(cap_(36.5, -77.5)) - .5, 4.2, 2.6, 2.6, 'facade')
     for i in range(12): a = -36 + i * 6.05; C.plaque((a + 3, -22.4, .02), (1, 0, 0), (0, 1, 0), rect(-2.95, -.2, 2.95, .2), .20, 'facade', c='menu', dur=False); C.plaque((a + 3, -22.4, .62), (1, 0, 0), (0, 1, 0), rect(-2.95, -.18, 2.95, .18), .14, 'facade', c='menu', dur=False); boite(a, -22.4, -.4, .5, .5, 1.25, 'facade'); C.plaque((a + 3, -22.4, .72), (1, 0, 0), (0, 1, 0), rect(-2.95, -.2, 2.95, .2), .07, 'neige', c='menu', dur=False); [boite(a + .55 + k * .54, -22.4, .1, .14, .14, .48, 'facade') for k in range(10)]
     for x in (-22, -13, -4.4, 4.4, 13, 22): C.tour(x, -20.6, -.35, [(.16, 0), (.16, .3), (.07, .5), (.05, 3.4), (.10, 3.45), (.02, 3.6)], 'fer', 9, 'menu', False); C.tour(x, -20.6, 3.25, [(.05, 0), (.17, .16), (.17, .42), (.04, .56), (0, .7)], 'blanc', 9, 'menu', False); C.tour(x, -20.6, 3.82, [(.20, 0), (.10, .08), (0, .10)], 'neige', 9, 'menu', False)
     for i, x in enumerate((-10.6, -8.2, 8.6, 11.0, 13.4)): m = ('volet', 'blanc', 'volet', 'raye', 'blanc')[i]; boite(x, -19.0, -.3, 1.6, 1.5, 2.1, m); C.tri([[(x - .95, -19.9, 1.75), (x, -19.9, 2.5), (x, -18.1, 2.5)], [(x - .95, -19.9, 1.75), (x, -18.1, 2.5), (x - .95, -18.1, 1.75)], [(x, -19.9, 2.5), (x + .95, -19.9, 1.75), (x + .95, -18.1, 1.75)], [(x, -19.9, 2.5), (x + .95, -18.1, 1.75), (x, -18.1, 2.5)]], 'neige', None, 'menu'); boite(x, -18.24, -.2, .8, .04, 1.8, 'acajou')
@@ -412,8 +466,8 @@ def plan(C):
         if p: C.T.setdefault(('menu', m), []).extend(p)
         if not g: del C.T[c, m]
     C.soleil((.30, -.92, .27), (1, .84, .62), 8.6); C.ciel((.66, .74, .88), (.84, .86, .88), 1.6); C.infos['mer'] = 's'
-    C.air(image='jour', lum=1.3, dens=.011, brume=[.34, .37, .41], chaud=[.74, .58, .38], base=0, fonte=.02, rase=1, haut=[-.02, .30, .92], sous=[.13, .125, .115], rais=1.9, teinte=[.90, .97, 1.06], mouille=.15, flaques=0, plancher=[.075, .078, .085], film=dict(expo=1.62, sat=1.08, froid=[-.004, .001, .008], chaud=[1.05, 1, .93]))
+    C.air(image='jour', lum=1.3, dens=.0075, brume=[.34, .37, .41], chaud=[.74, .58, .38], base=0, fonte=.02, rase=1, haut=[-.02, .30, .92], sous=[.13, .125, .115], rais=1.9, teinte=[.90, .97, 1.06], mouille=.15, flaques=0, plancher=[.075, .078, .085], film=dict(expo=1.62, sat=1.10, ct=.13, pied=.5, froid=[-.004, .001, .008], chaud=[1.05, 1, .93]))
     C.releve = (1.3, .30, .07, (1.06, 1., .92))
     C.masque(lambda P, N, clair: lisse(3.3, 1.5, np.hypot(P[..., 0] - 1.7, (P[..., 1] + 2.6) * 1.1) + (fbm(P[..., 0] * 1.4, P[..., 1] * 1.4) - .5) * 2.6) * (N[..., 2] > .6) * (P[..., 2] < 1.) * .95)
     C.limites([(-18.5, -12.0), (18.5, -12.0), (18.5, 12.0), (-18.5, 12.0)]); C.departs([-16.2, 3.0, 0, 0], [16.2, 3.0, 0, 180], [0, -5.3, 0])
-    C.camera('fontaine', (-8.2, -4.3, 1.6), (1, 0, 2.0)); C.camera('galerie', (-10.8, 5.7, 5.2), (3, -3, .8)); C.camera('the', (-11.2, -8.6, 1.6), (3, -10.4, 1.3))
+    C.camera('fontaine', (-8.2, -4.3, 1.6), (1, 0, 2.0)); C.camera('galerie', (-10.5, 5.6, 5.2), (3, -3, .8), 68); C.camera('the', (-11.2, -11.2, 1.65), (3, -9.0, 1.35), 68)

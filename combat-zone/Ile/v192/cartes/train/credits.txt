@@ -1,0 +1,3 @@
+Le Rapide de 22 h 10 : images de matières, toutes CC0 (domaine public), Poly Haven, https://polyhaven.com
+blue_metal_plate, rosewood_veneer1, dark_paneled_wood, metal_plate_02, weathered_planks, castle_brick_07, old_stone_wall_02, rock_pitted_mossy, snow_02 (la neige est retravaillée par nous)
+Plaques émaillées, carte de la ligne, petits tableaux, chaîne de montagnes : dessinés par nous (plan.py). Le train, les lits, les tables, les bagages : construits par nous. Sapins, rochers, chaises : objets que le jeu a déjà.

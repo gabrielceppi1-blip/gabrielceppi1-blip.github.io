@@ -1,0 +1,2 @@
+<body style="background:#3a2a3a;margin:10px;color:#fff;font:14px sans-serif"><div id=a style="display:grid;grid-template-columns:repeat(8,150px);gap:6px;text-align:center"></div><script type=module>
+import {ATOUTS,signe} from './neuf/atouts.js';import {ecusson} from './p_ecu.js';a.innerHTML=Object.keys(ATOUTS).map(k=>'<div>'+ecusson(k,130)+'<br>'+ATOUTS[k].t+'<br>'+signe(k,26)+'</div>').join('')</script>
