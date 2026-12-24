@@ -78,5 +78,15 @@
   "regles.js",
   "function begin(duo,survie=false,arene=''){",
   "function begin(duo,survie=false,arene=''){AI.S.dose=1;"
+ ],
+ [
+  "piste.js",
+  "r=gl.getRenderTarget(),L=[0,1].map(i=>{const e=new T.PerspectiveCamera;",
+  "r=gl.getRenderTarget(),Q=[0,1].map(i=>{const e=new T.PerspectiveCamera;"
+ ],
+ [
+  "piste.js",
+  "Promise.race([Promise.all(L),new Promise(r=>setTimeout(r,20000))]).catch(()=>0).then(()=>{g.visible=true})",
+  "Promise.race([Promise.all(Q),new Promise(r=>setTimeout(r,20000))]).catch(()=>0).then(()=>{g.visible=true})"
  ]
 ]
