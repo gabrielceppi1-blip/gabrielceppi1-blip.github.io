@@ -389,3 +389,8 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **V1.9.2, essais (24 décembre, 05:46 UTC)** : on ne vérifie que l'Escarmouche dans cette version. La chasse aux bugs de tous les autres modes, c'est la V2.
 - **Façon de travailler (24 décembre, 06:43 UTC)** : ne plus envoyer de messages qui ne servent à rien. Autant d'équipes qu'on veut, mais jamais au-delà de la limite des 5 heures : il dort, le travail ne doit pas s'arrêter.
 - **V2, le programme (24 décembre, 06:55 UTC)** : lire tout le code, enlever les textes, maps, images et modèles 3D qui ne servent plus, avec un bilan complet et les Mo gagnés. Plein de bots, dans l'ordre : multi, Battle Royale, zombies, autres modes. 2 ou 3 équipes par mode, moitié moins d'effort. Plus nerveux, sans bug de collision ni de map, pas d'escalier devant une porte.
+
+## 24 décembre, 12 h 40 : V2.1, la grande fin n° 2
+- « Pas besoin de m'envoyer des corrections » : pas de fichier intermédiaire, seulement une version finie.
+- La grande fin de la manche 100 lui plaît beaucoup, il en veut une deuxième « encore beaucoup plus extraordinaire, un truc de zinzin » : beaucoup plus d'hélicos, des soldats debout sur les pick-up « un peu comme l'armée », l'arrivée du capitaine gardée, puis le départ en mieux.
+- Elle s'appelle « grande fin n° 2 », elle va dans la V2.1 à côté de la n° 1. Il regarde les deux et dit laquelle garder.
