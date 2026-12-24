@@ -19,7 +19,7 @@ for a, b in ((-3.72, -2.66), (.53, 1.58), (2.65, 3.73)): M.fenetre('s', a, b, 1.
 for a, b in ((-3.72, -2.66), (-1.6, -.55), (.53, 1.6), (2.65, 3.72)): M.fenetre('s', a, b, 4.45, 6.42, tableau='Pierre de taille', rideaux=True)
 for a, b in ((2.82, 3.58), (.66, 1.45)): M.fenetre('n', a, b, 1.2, 2.85, rideaux=.8)
 M.fenetre('n', 2.84, 3.56, 4.4, 5.05, croisillons=0); M.fenetre('n', -3.5, -2.72, 4.45, 6.05)
-M.passage('y', 0, .12, -3.6, -2.6); M.passage('x', 1.6, 1.72, -1.6, -.7); M.passage('y', 0, .12, 2.9, 3.8); M.passage('x', .4, .52, 1.7, 3.1, h=2.3)
+M.passage('y', 0, .12, -3.6, -2.6, z=Z); M.passage('x', 1.6, 1.72, -1.6, -.7, z=Z); M.passage('y', 0, .12, 2.9, 3.8, z=Z); M.passage('x', .4, .52, 1.7, 3.1, h=2.3, z=Z)
 M.passage('y', -2., -1.88, .1, 1., z=E); M.passage('x', -.6, -.48, -.2, .7, z=E); M.passage('x', -.6, -.48, 3., 3.9, z=E); M.passage('x', 1.6, 1.72, 1.4, 2.3, z=E); M.passage('x', 1.6, 1.72, -3.2, -2.35, z=E)
 M.r = hall; M.escalier(-3.95, -4.9, 'n', Z, E - Z, 1., rampe='d'); x0, y0, x1, y1 = T
 for a, b in (((x1, y0, E), (x1, y1, E)), ((x0, y0, E), (x1, y0, E))): M.garde_corps(a, b, 1.)

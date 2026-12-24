@@ -3,8 +3,8 @@ import * as T from 'three';
 const stack=new Int32Array(256),a=new T.Vector3,b=new T.Vector3,c=new T.Vector3,A=new T.Vector3,B=new T.Vector3,P=new T.Vector3,Q=new T.Vector3,R=new T.Vector3,S=new T.Vector3,W=new T.Vector3,tri=new T.Triangle(a,b,c),plane=new T.Plane,found=[];
 const clamp=x=>x<0?0:x>1?1:x;
 /** Nearest points of two segments. */
-function nearest(p,q,u,v,o1,o2){R.subVectors(q,p);S.subVectors(v,u);W.subVectors(u,p);const k=R.dot(S),l=R.dot(R),m=S.dot(S),d=S.dot(W),e=R.dot(W),g=m*l-k*k;let t1,t2;
-  if(Math.abs(g)<1e-10){const x=-d/m,y=(k-d)/m;if(Math.abs(x-.5)<Math.abs(y-.5)){t1=0;t2=x}else{t1=1;t2=y}}else{t1=(d*k+e*m)/g;t2=(t1*k-d)/m}
+function nearest(p,q,u,v,o1,o2,juste){R.subVectors(q,p);S.subVectors(v,u);W.subVectors(u,p);const k=R.dot(S),l=R.dot(R),m=S.dot(S),d=S.dot(W),e=R.dot(W),g=m*l-k*k;let t1,t2;
+  if(Math.abs(g)<1e-10){const x=-d/m,y=(k-d)/m;if(Math.abs(x-.5)<Math.abs(y-.5)){t1=0;t2=x}else{t1=1;t2=y}}else{t1=((juste?-d:d)*k+e*m)/g;t2=(t1*k-d)/m}
   t2=clamp(t2);t1=clamp(t1);o1.copy(R).multiplyScalar(t1).add(p);o2.copy(S).multiplyScalar(t2).add(u)}
 export class Solid{
   /** f: nine numbers per triangle. */
@@ -31,8 +31,8 @@ export class Solid{
   capsuleIntersect(cap){const{box:X,node:N}=this,r=cap.radius,x0=Math.min(cap.start.x,cap.end.x)-r,x1=Math.max(cap.start.x,cap.end.x)+r,y0=Math.min(cap.start.y,cap.end.y)-r,y1=Math.max(cap.start.y,cap.end.y)+r,z0=Math.min(cap.start.z,cap.end.z)-r,z1=Math.max(cap.start.z,cap.end.z)+r;let sp=0,n=0;stack[sp++]=0;
     while(sp){const m=stack[--sp],i=m*6;if(X[i]>x1||X[i+3]<x0||X[i+1]>y1||X[i+4]<y0||X[i+2]>z1||X[i+5]<z0)continue;const k=N[m*2+1];if(!k){stack[sp++]=N[m*2];stack[sp++]=m+1}else for(let j=0;j<k;j++)found[n++]=(N[m*2]+j)*9}
     if(!n)return false;A.copy(cap.start);B.copy(cap.end);let hit=false;const push=(v,d)=>{hit=true;A.addScaledVector(v,d);B.addScaledVector(v,d)};
-    for(let i=0;i<n;i++){this.get(found[i]);tri.getPlane(plane);let d1=plane.distanceToPoint(A),d2=plane.distanceToPoint(B),back=false;if(d1<0&&d2<0&&Math.abs(plane.normal.y)<.6){back=true;d1=-d1;d2=-d2}/* a wall stops from both sides, stairs and floors from above */d1-=r;d2-=r;if(d1>0&&d2>0||d1<-r&&d2<-r)continue;
+    for(let i=0;i<n;i++){this.get(found[i]);tri.getPlane(plane);let d1=plane.distanceToPoint(A),d2=plane.distanceToPoint(B),back=false;if(d1<0&&d2<0&&Math.abs(plane.normal.y)<.6){back=true;d1=-d1;d2=-d2}/* a wall stops from both sides, stairs and floors from above */d1-=r;d2-=r;/* the head under a floor or a flight of stairs: pushed down, never up through it */if(!back&&plane.normal.y>.6&&d1<-2*r&&d2>-2*r&&d2<-d1-2*r&&tri.containsPoint(B)){push(plane.normal,-d2-2*r);continue}if(d1>0&&d2>0||d1<-r&&d2<-r)continue;
       P.copy(A).lerp(B,Math.abs(d1/(Math.abs(d1)+Math.abs(d2))));if(tri.containsPoint(P)){push(plane.normal,Math.abs(Math.min(d1,d2))*(back?-1:1));continue}
-      for(let e=0;e<3;e++){nearest(A,B,e?e>1?c:b:a,e?e>1?a:c:b,P,Q);const d=P.distanceTo(Q);if(d<r){push(P.sub(Q).normalize(),r-d);break}}}
+      for(let e=0;e<3;e++){nearest(A,B,e?e>1?c:b:a,e?e>1?a:c:b,P,Q,Math.abs(plane.normal.y)<.1);const d=P.distanceTo(Q);if(d<r){push(P.sub(Q).normalize(),r-d);break}}}
     if(!hit)return false;const v=new T.Vector3().addVectors(A,B).sub(cap.start).sub(cap.end).multiplyScalar(.5),depth=v.length();return{normal:v.normalize(),depth}}
 }

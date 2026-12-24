@@ -107,4 +107,5 @@ body #salon{background:rgba(10,13,15,.94);color:var(--tx);font:500 24u/1.35 var(
 body.dur #viseur,body.dur #touche,body.dur #arme,body.dur #vie,body.dur #places,body.dur #dou,body.dur .degat,body.dur #infos .ent,body.dur:not(.oeil) #carte,body.dur #medailles .p{display:none!important}
 @media (prefers-reduced-motion:reduce){#menu *{animation:none!important;transition:none!important}}
 `;
-export const CSS=(RAW+STYLE).replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');
+import {STYLE_CL} from './classes.js';
+export const CSS=(RAW+STYLE+STYLE_CL).replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');

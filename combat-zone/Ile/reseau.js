@@ -76,7 +76,7 @@ function carsMove(dt){for(const c of g.cars){if(!(c.other>0)||!c.to||c===g.ride(
 // ---------- Things on the ground ----------
 const flat=i=>{const{on,l,f,...o}=i;for(const k of['x','y','z'])o[k]=f2(o[k]);o.r=f2(o.r);if(on){o.on=g.TR.cars.indexOf(on);o.l=[f2(l.x),f2(l.y),f2(l.z)]}return o};
 const back=o=>{if(o.on!==undefined){o.on=g.TR.cars[o.on];o.l=v3(...o.l)}return o};
-const world=()=>{const G=g.BR.G;return{k:'monde',items:G.items.map(flat),coffres:g.BR.CH.all.map(q=>[f2(q.x),f2(q.y),f2(q.z),q.b?1:0,f2(q.r),q.open?1:0]),avion:g.planeOf(),moi:(s=>[s.x,s.y,s.z])(g.self()),co:G.survie?g.BR.CO.S.src:undefined,el:G.survie&&g.BR.CO.S.on?1:0,pose:g.BR.K.L.map(q=>({t:q.k,p:[f2(q.p.x),f2(q.p.y),f2(q.p.z)],a:f2(q.yaw),d:f2(q.t),l:q.lv??0}))}};
+const world=()=>{const G=g.BR.G;return{k:'monde',pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),items:G.items.map(flat),coffres:g.BR.CH.all.map(q=>[f2(q.x),f2(q.y),f2(q.z),q.b?1:0,f2(q.r),q.open?1:0]),avion:g.planeOf(),moi:(s=>[s.x,s.y,s.z])(g.self()),co:G.survie?g.BR.CO.S.src:undefined,el:G.survie&&g.BR.CO.S.on?1:0,pose:g.BR.K.L.map(q=>({t:q.k,p:[f2(q.p.x),f2(q.p.y),f2(q.p.z)],a:f2(q.yaw),d:f2(q.t),l:q.lv??0}))}};
 // ---------- What comes in ----------
 /** Words of the room: heard at any time. The others only count during the match. */
 const ROOM=new Set(['toc','etat','salut','bienvenue','non','salle','ile','charge','oui','regle','go','pret','fini','parti','encore']);
@@ -86,7 +86,8 @@ function hear(o,link){const w=asks.get(link);if(w){asks.delete(link);w(o);return
  const a=body(from);if(a)play(o,a,from)}
 /** o: the message, a: the body of the one who sent it. */
 function play(o,a,from){const G=g.BR.G;if(EAR[o.k]){if(G.on)EAR[o.k](o,a);return}switch(o.k){
- case'monde':if(!N.guest||!G.on)break;G.items.length=0;for(const i of o.items)G.items.push(back(i));g.BR.CH.all.length=0;for(const[x,y,z,b,r,op]of o.coffres)g.BR.CH.all.push({x,y,z,b,r,o:op,open:!!op,g:op?9:0});for(const q of o.pose??[])g.BR.K.ghost(q);if(G.arene)break;if(o.avion)g.planeIs(o.avion);else g.near(o.moi,N.pid);if(o.co)g.BR.CO.begin(o.co);if(o.el)g.BR.CO.start(true);break;
+ case'porte':g.portes?.from(o.i,o.o);break;
+ case'monde':for(const i of o.pt??[])g.portes?.from(i,1);if(!N.guest||!G.on)break;G.items.length=0;for(const i of o.items)G.items.push(back(i));g.BR.CH.all.length=0;for(const[x,y,z,b,r,op]of o.coffres)g.BR.CH.all.push({x,y,z,b,r,o:op,open:!!op,g:op?9:0});for(const q of o.pose??[])g.BR.K.ghost(q);if(G.arene)break;if(o.avion)g.planeIs(o.avion);else g.near(o.moi,N.pid);if(o.co)g.BR.CO.begin(o.co);if(o.el)g.BR.CO.start(true);break;
  case's':N.last=performance.now();if(!G.on)break;if(N.host){a.m=o.m;theirs(a,o.m);if(o.c){carsIn(o.c,from);a.c=o.c}break}theirs(a,o.m);for(const[p,m]of o.p??[])if(p!==N.pid)theirs(body(p),m);if(o.c)carsIn(o.c,0);for(const[p,L]of o.cg??[])if(p!==N.pid)carsIn(L,p);if(o.a)apply(o);break;
  case'qui':if(N.host&&Array.isArray(o.L))for(const i of o.L)told.delete(i);break;
  case'tir':{const s=person(o.i);if(!G.on||!s&&!o.p)break;const p=o.p?v3(...o.p):g.muzzle(s),q=v3(...o.q);g.tracer(p,q,o.c);if(!s){if(o.s)g.sound(o.s,p,1);break}if(o.s&&s.sT!==performance.now())g.sound(o.s,p,.8);s.noise=1.6;s.recul=1;if(s.remote)s.shown=1;break}
@@ -210,6 +211,7 @@ Object.assign(N,{moi:()=>g.self().mode,tick,over,send,tous,hub:hubb,person,body,
  taken(i){if(N.on&&i.id!==undefined)send({k:'pris',i:i.id})},
  chest(q,far){if(N.on)send({k:'coffre',i:g.BR.CH.all.indexOf(q),h:f2(q.h??0),far:far?1:0})},
  parcel(c,own){if(!N.on)return;c.nid='c'+N.pid+'_'+(N.np=(N.np??0)+1);send({k:'colis',x:f2(c.p.x),z:f2(c.p.z),own:own?1:0,i:c.nid})},
+ porte(i,o){if(N.on)send({k:'porte',i,o})},
  parcelOpen(c){if(N.on&&c.nid)send({k:'colisouvert',i:c.nid})},
  shot(p,q,cal,snd){if(N.on)send({k:'tir',i:'P'+N.pid,q:P3(q),c:cal,s:snd,...(p?{p:P3(p)}:{})})},
  /** A shot of the host's world, for those near enough to see it. */

@@ -20,7 +20,7 @@ UI = re.compile(r"piste_ciel|film|menu_|carte|sol(_2)?\.webp|ombre|lum_|pack_|fo
 def small(t):
     n, d = t
     if not n.endswith(".webp") or UI.match(n): return n, d
-    i = Image.open(io.BytesIO(d)); cap = 1024 if n.startswith(("p_", "heros", "piste_", "gants", "ciel", "sol_", "heros_")) or "loin" in n or "feuilles" in n.lower() else 512
+    i = Image.open(io.BytesIO(d)); cap = 2048 if n.startswith("plus_dedans_meubles") else 1024 if n.startswith(("p_", "heros", "piste_", "gants", "ciel", "sol_", "heros_")) or "loin" in n or "feuilles" in n.lower() else 512
     if max(i.size) <= cap: return n, d
     s = cap / max(i.size); o = io.BytesIO(); i.resize((round(i.width * s), round(i.height * s)), Image.LANCZOS).save(o, "webp", quality=80); return n, o.getvalue()
 LOAD = """window.CZ_LEGER=1;window.FICHIERS={};(async()=>{const L=await(await fetch('f/liste.json')).json(),b=document.getElementById('barre'),t=document.getElementById('texte');let n=0,all=L.reduce((s,x)=>s+x[1],0),i=0;

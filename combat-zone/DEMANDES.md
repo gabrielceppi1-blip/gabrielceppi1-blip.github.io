@@ -318,3 +318,12 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **Mode Infecté** en plus.
 - **Armes selon le mode** : Escarmouche = armes au hasard (le seul mode). Battle Royale = armes trouvées par terre ; les armes à soi (achetées, améliorées) uniquement dans les **largages**, pas dans le shop.
 - **Zombies** : très bien fait, on n'y touche pas pour l'instant.
+- **(24/12, 00:26 UTC) Page de suivi** : la mettre à jour le plus souvent possible, dès qu'un truc est fait, et qu'elle bouge **toute seule** même s'il reste dessus. Écriture courte, versions avec « temps estimé », détails cachés derrière un bouton.
+- **(24/12, 00:26 UTC, avec une vidéo d'un autre jeu en référence, jamais copiée ni gardée dans le projet) Lancement d'une partie** : aujourd'hui « c'est un peu dégueulasse, tu sais pas où t'es, tu sais pas ce que tu fais, tu comprends pas ». À faire, avec nos images et notre style à nous :
+  1. on clique sur une partie → la **recherche** se fait dans le menu (le soldat reste là), avec le nombre de joueurs, le temps, et un bouton pour quitter la recherche ;
+  2. puis une **grande image de la map** avec son nom et le mode ;
+  3. puis on arrive en jeu avec « en attendant les autres joueurs » et ce qu'il faut faire **écrit clairement**, avant que la partie commence vraiment.
+- **(24/12, 00:29 UTC) Bots plus intelligents** : « ça se voit trop que c'est des bots ». Mélanger les niveaux (recrue, intermédiaire, confirmé, expert) dans une même partie.
+- **Noms des bots** : jamais les mêmes d'une partie à l'autre (il revoit toujours « Wasabi »), en Battle Royale et en multi. (Le jeu continue de dire quelque part que les places libres sont prises par des bots.)
+- **Clan** : dans la caserne, 4 lettres affichées avant le nom du joueur.
+- **Boutique, personnages** : prix en euros affichés directement (1,99 €, 1,99 €, 2,99 €, 3,99 €, 3,50 €, 3,19 €, 3,49 €). Aucun paiement n'est branché : jamais de faux formulaire de carte, le bouton le dit clairement.

@@ -1,8 +1,8 @@
 // The two great maps of the Battle Royale: which one this page has built, and how one goes to the other (the page loads again).
 // Each file of the island has a brother with _2. The one that is chosen takes the plain names, before anybody reads them.
 const F=window.FICHIERS,SET=['hauteur.bin','sol.webp','ombre.webp','carte.webp','placements.json','portes.json','butin.json'],two=n=>n.replace('.','_2.'),mem=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch{}};
-/** Is the second map in this copy of the game? */
-export const DEUX=SET.every(n=>F[two(n)]);
+/** One map only since the 1.8: the valley. Everything that offered the choice is asleep (true wakes it up again, with the files of the island). */
+export const DEUX=false;
 /** « Au hasard »: the map is drawn for each match; a page that has just been opened has already drawn its own. */
 export const hasard=v=>{if(v!==undefined){mem('cz_hasard',v?'1':'0');if(v)deja=1}return DEUX&&mem('cz_hasard')==='1'};
 if(hasard()&&!(()=>{try{return sessionStorage.cz_retour}catch{}})())mem('cz_ile',Math.random()<.5?'1':'2');
@@ -10,7 +10,7 @@ let deja=0;
 /** Before a match: the other map if the dice say so, else 0. */
 export const autre=()=>hasard()&&deja++&&Math.random()<.5?3-ILE:0;
 /** 1: the island, 2: the valley. */
-export const ILE=DEUX&&mem('cz_ile')==='2'?2:1;
+export const ILE=F[two('hauteur.bin')]?2:1;
 if(ILE===2)for(const n of SET)[F[n],F[two(n)]]=[F[two(n)],F[n]];
 export const ILES={1:{t:'L’Île',s:'La mer tout autour, dix villages, un train',im:'ile_1.webp'},2:{t:'Montambre',s:'Montagnes enneigées, lac, barrage et port',im:'ile_2.webp'}};
 /** The name, in the files, of what belongs to an island. */

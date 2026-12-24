@@ -1,4 +1,5 @@
 // The player's account: a unique number, and everything that must never be lost. Kept on this computer, in two places.
+import {complete,range} from './classes.js';
 const K='cz_compte',K2='cz_compte_copie',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const sum=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)};
 export const newId=()=>{const r=crypto.getRandomValues(new Uint8Array(8));return'CZ-'+[...r].map(v=>ABC[v%32]).join('').replace(/(.{4})/,'$1-')};
@@ -6,7 +7,7 @@ export const OPTIONS={sens:1,vise:1,x4:1,x8:1,invY:0,basVise:0,tir:0,tirLong:0,b
 const blank=()=>({v:1,id:newId(),nom:'',cree:Date.now(),xp:0,argent:1500,camos:['usine'],tenues:['ombre','sable','raid'],tenue:'ombre',emblemes:['chevron'],embleme:'chevron',packs:[],montres:['service'],montre:'service',fonds:['base'],fond:'base',armes:{},classe:['CR-4','P-9'],atouts:['leger','blinde','sang'],spe:'medecin',passe:{xp:0,pris:[]},amis:[],jour:'',fait:{},pris:{},vitrine:[],stats:{parties:0,victoires:0,kills:0,morts:0,temps:0,tirs:0,touches:0,tetes:0,vague:0,duels:0,top10:0},histoire:[],vu:{},rev:0,options:{...OPTIONS,touches:{}}});
 const read=k=>{try{const t=localStorage.getItem(k);if(!t)return null;const i=t.indexOf('|'),d=t.slice(i+1);return sum(d)===t.slice(0,i)?JSON.parse(d):null}catch{return null}};
 /** Anything missing in an older account is filled in, nothing is thrown away. */
-function whole(a){const b=blank(),o={...b,...a};for(const k of['stats','passe','fait','pris','vu','armes'])o[k]={...b[k],...a[k]};o.options={...OPTIONS,...a.options,touches:{...a.options?.touches}};for(const k of['camos','tenues','emblemes','packs','montres','fonds'])o[k]=[...new Set([...b[k],...(a[k]??[])])];return o}
+function whole(a){const b=blank(),o={...b,...a};for(const k of['stats','passe','fait','pris','vu','armes'])o[k]={...b[k],...a[k]};o.options={...OPTIONS,...a.options,touches:{...a.options?.touches}};for(const k of['camos','tenues','emblemes','packs','montres','fonds'])o[k]=[...new Set([...b[k],...(a[k]??[])])];return complete(o)}
 export function account(){
 let a=read(K)??read(K2),db=null,first=false,broken=false;
 if(!a){a=blank();first=true;try{const p=JSON.parse(localStorage.getItem('cz_profil')??'null'),o=JSON.parse(localStorage.getItem('cz_options')??'null');if(p){a.xp=p.xp??0;a.jour=p.jour??'';a.fait=p.fait??{}}if(o)Object.assign(a.options,o);a.stats.vague=+(localStorage.getItem('cz_vague')??0)}catch{}}
@@ -20,11 +21,11 @@ const other=()=>{const b=read(K);return b&&b.id===a.id&&(b.rev??0)>a.rev?b:null}
 let dirty='';const look=()=>JSON.stringify({...a,rev:0});
 addEventListener('storage',e=>{if(e.key!==K||!e.newValue)return;const b=other();if(b){replace(b);dirty=look();for(const f of listen)f(a)}else{const c=read(K);if(c&&c.id===a.id&&(c.rev??0)<a.rev)setTimeout(save,300)}});
 try{navigator.storage?.persist?.()}catch{}
-function save(leaving){if(leaving===true){if(other()||look()===dirty)return}a.rev=Math.max(a.rev,read(K)?.rev??0)+1;dirty=look();const d=JSON.stringify(a),t=sum(d)+'|'+d;try{const old=localStorage.getItem(K);if(old&&read(K))try{localStorage.setItem(K2,old)}catch{localStorage.removeItem(K2)}localStorage.setItem(K,t);broken=false}catch{broken=true}clearTimeout(mirror);mirror=setTimeout(()=>store('readwrite',s=>s.put(d,'compte')),300);for(const f of listen)f(a)}
+function save(leaving){if(leaving===true){if(other()||look()===dirty)return}range(a);a.rev=Math.max(a.rev,read(K)?.rev??0)+1;dirty=look();const d=JSON.stringify(a),t=sum(d)+'|'+d;try{const old=localStorage.getItem(K);if(old&&read(K))try{localStorage.setItem(K2,old)}catch{localStorage.removeItem(K2)}localStorage.setItem(K,t);broken=false}catch{broken=true}clearTimeout(mirror);mirror=setTimeout(()=>store('readwrite',s=>s.put(d,'compte')),300);for(const f of listen)f(a)}
 /** Takes the place of the account, inside the same object: everybody keeps seeing it. */
-function replace(b){const w=whole(b),o=a.options;for(const k in a)delete a[k];Object.assign(a,w);a.options=Object.assign(o,w.options)}
+function replace(b){/* saved by an older version, which knows nothing of the classes: they are kept */if(!b.classes&&a.classes&&b.id===a.id)b={...b,classes:a.classes,choix:a.choix};const w=whole(b),o=a.options;for(const k in a)delete a[k];Object.assign(a,w);a.options=Object.assign(o,w.options)}
 dirty=look();addEventListener('pagehide',()=>save(true));addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
-const code=()=>{const d=JSON.stringify(a);return'CZ1.'+sum(d)+'.'+btoa(unescape(encodeURIComponent(d)))};
+const code=()=>{range(a);const d=JSON.stringify(a);return'CZ1.'+sum(d)+'.'+btoa(unescape(encodeURIComponent(d)))};
 function restore(t){try{const[p,h,b]=t.trim().split('.');if(p!=='CZ1')return false;const d=decodeURIComponent(escape(atob(b)));if(sum(d)!==h)return false;const o=JSON.parse(d);if(!/^CZ-/.test(o.id))return false;replace(o);save();return true}catch{return false}}
 const need=n=>500+n*120,level=x=>{let n=1;while(x>=need(n)&&n<1000){x-=need(n);n++}return{n,x,m:need(n)}};
 const wneed=n=>350+n*150,gun=n=>a.armes[n]??={xp:0,set:{},camo:'usine',kills:0},wlevel=n=>{let x=gun(n).xp,l=1;while(l<20&&x>=wneed(l)){x-=wneed(l);l++}return{n:l,x:l<20?x:1,m:l<20?wneed(l):1}};
