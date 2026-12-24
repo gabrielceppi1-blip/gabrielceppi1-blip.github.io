@@ -303,5 +303,10 @@
 "monde.js",
 "names=Object.keys(all).filter(n=>",
 "names=Object.keys(all).filter(n=>!/* replaced in V2.5: nobody wears them any more */(all['Arme M4 corps']&&/^Arme (CR4 [abc]|CR4 balles|VK7|LR50|SG12|MG5|KP9|RX6|RX6 balles|barillet|BL30|AX3|XM1014_FINAL_Material__47)$/.test(n))).filter(n=>"
+],
+[
+"regles.js",
+"reserve:a=>G.on?G.bag[a.cal]:Infinity,spend:(a,n)=>{if(G.on)G.bag[a.cal]-=n}",
+"reserve:a=>G.on?G.bag[a.cal]??0:Infinity,spend:(a,n)=>{if(G.on&&n>0)G.bag[a.cal]=(G.bag[a.cal]??0)-n}"
 ]
 ]

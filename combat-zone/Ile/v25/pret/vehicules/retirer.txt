@@ -1,0 +1,6 @@
+plus_quad.bin
+plus_quad.json
+plus_quad_Quad_arm_.webp
+plus_quad_Quad_col.webp
+plus_quad_Quad_feux_col.webp
+plus_quad_Quad_nor.webp
