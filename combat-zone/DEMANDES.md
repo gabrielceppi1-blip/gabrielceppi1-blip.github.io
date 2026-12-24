@@ -370,3 +370,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 
 ## V2 : « la version juste d'après, tu feras full correction de bug »
 - Jouer à deux sans plantage ni saccades, 500 à 800 bots avec photo de leur écran (Battle Royale et zombies d'abord), tous les bugs envoyés en photo.
+- **« Kill confirmé » garde son nom** (réponse du joueur, 24 décembre) : ne plus proposer de le changer.
