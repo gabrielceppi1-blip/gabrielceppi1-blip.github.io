@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v25/armes; for u in "$@"; do /tmp/claude-0/s/676820219990/scratchpad/blender/env/bin/python -I outils/iles.py dl/$u/m.glb log/il_$u.jpg > log/il_$u.txt 2>&1; tail -1 log/il_$u.txt; done; echo FINI
