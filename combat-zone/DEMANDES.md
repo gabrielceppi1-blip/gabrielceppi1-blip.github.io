@@ -395,3 +395,6 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - La grande fin de la manche 100 lui plaît beaucoup, il en veut une deuxième « encore beaucoup plus extraordinaire, un truc de zinzin » : beaucoup plus d'hélicos, des soldats debout sur les pick-up « un peu comme l'armée », l'arrivée du capitaine gardée, puis le départ en mieux.
 - Elle s'appelle « grande fin n° 2 », elle va dans la V2.1 à côté de la n° 1. Il regarde les deux et dit laquelle garder.
 - 12 h 50 : « 10 fois plus impressionnante, époustouflante. Des soldats, des camions, des insurgents, des camions blindés… je veux la totale », même si c'est lourd pour les téléphones et les PC. Il faut donc trois niveaux : à fond, moyen, léger.
+- 13 h 15 : « mets toutes tes équipes dessus, c'est trop, 19 heures ».
+- Dernier acte demandé : quand on est déjà parti avec l'hélico, deux gros boss arrivent encore, l'armée s'enfuit, on sort une bombe nucléaire. « Je veux limite avoir l'impression de voir un film. »
+- Durée : « grand max 2 minutes 30 » pour toute la grande fin n° 2.

@@ -54,3 +54,40 @@ This wins over the numbers above.
 Length: up to 185 s. Weight of new data: up to 24 MB together (B 20, A 4).
 **Cost**: three levels, chosen from the setting of the pictures and the measured speed: FORT (all of the above; up to 4 times n° 1), MOYEN (about half of the crowd), LÉGER (as n° 1: phone, small card, light version of the link). The same film, the same story at each level; only the copies in the background change. Never a stop of more than a third of a second: everything ready in small pieces beforehand; if the film falls under 24 pictures a second for two seconds, one level down by itself, without a jump one can see.
 **Time**: B delivers at 14:50 UTC, A at 15:45 UTC. Order if time is short: debout, armee, essaim, percee, colosse/feu, rapaces, depart/escorte; the rest may stay near n° 1.
+
+# FIVE TEAMS (12:25 UTC, the player: « mets toutes tes équipes dessus, c'est trop, 19 heures »). This wins over the hours and shares above.
+Everybody hands in at **14:00 UTC**; pieces are given as soon as they are good, not at the end.
+| team | folder, port | does | touches |
+|---|---|---|---|
+| A mise en scène 1 | S/v21/fin2, 9900 | silence, encercle, phares, percee, debout, chars, **armee**, essaim, cordes, ciel, ligne; the frame (src/1, 2, 3, 5, 6), levels, FILM.md; joins everything | src/1,2,3,4a,5,6.js |
+| E mise en scène 2 | S/v21/fin2b, 9920 | colosse, feu, rapaces, calme, base, geant, rampe, marche, main, depart, escorte, fin | src/4b.js, src/4c.js only, given to A's src/ by rename |
+| B poses, voix, son | S/v21/materiel, 9910 | poses left (accroche, saute_benne), music, beds of noises, mix | pret/ |
+| C véhicules | S/v21/vehicules, 9940 | camion, blinde, insurge, their far copies, places of the men | pret/ of materiel: plus_finale3.*, finale3_objets.js |
+| F foule | S/v21/foule, 9930 | finale2_foule.js: hundreds of soldiers, dead, vehicles with men, helicopters, parachutes as copies; three levels | pret/ of materiel: finale2_foule.js |
+**The crowd module (F), fixed form**: `foule(c,O,{niveau})` → `{taches:[f,…] (small pieces that make it ready), met(kind,i,x,y,z,yaw,clip,phase,{roll,pitch,s,tint}), compte(kind,n), tick(dt), niveau(n) (0 léger, 1 moyen, 2 fort: how many are really drawn), vu(on), libere()}`. Kinds: `soldat`, `mort`, `helico`, `parachute`, `camion`, `blinde`, `insurge`, `technique`, `char` (vehicles with their standing men already on them). Clips at least: soldat `debout, court, marche, vise, tire, salut, leve_bras, genou`; mort `court, marche, tombe`. Everything baked from the true bodies and objects of the game at the start (poses in a picture read by the vertex shader), lit by the sun, mist and shadows as the rest, one draw per kind and distance.
+**Memory**: a drawing bench of the whole map takes about 4.7 GB and there are 16: A and E may each keep one; B, C and F use benches without the map (under 1.5 GB). `free -m` must show the need plus 1500 before opening; close what you do not use.
+
+# LAST ACT, ADDED BY THE PLAYER (12:35 UTC): « même quand on est parti avec l'hélico, qu'on voie des trucs de fou encore… t'as encore 2 boss qui arrivent… on sort une bombe nucléaire… je veux limite avoir l'impression de voir un film »
+After `main` the film looks finished: that is the trap. Then the biggest part. **Team G** (S/v21/fin2c, port 9950, file src/4d.js) makes it; `escorte` and `fin` stay with E, `depart` too, but `depart` now stops at 6 s in the middle of the joy.
+| shot | s | what one sees |
+|---|---|---|
+| depart (E) | 6 | they walk up the ramp, the helicopter rises, the army waves… the picture starts to shake. |
+| retour (G) | 8 | Seen from the ramp, then from the ground: on both sides of the valley the forest falls, TWO Behemoths come out together, a last tide behind them. Everybody below runs to the vehicles. « Il y en a deux autres ! » |
+| poursuite (G) | 13 | « À toutes les unités, quittez la vallée ! » The whole army leaves at full speed: lorries, armoured lorries, insurgents, pick-ups, men standing and hanging on, firing BACKWARDS; the two giants run behind, kick wrecks away, a jump over a broken bridge or a mound; the helicopter flies just above them. Camera among the wheels, then from the bed of a pick-up looking back, a giant filling the picture. |
+| prise (G) | 9 | One giant jumps and his hand closes on the ramp: the helicopter tilts, everything slides. He (us) lies on the ramp, the commander holds him by the vest; he empties the big gun into the fingers; the hand lets go. |
+| ordre (G) | 7 | Calm inside. The commander opens a metal case, takes off a cover: a switch. He turns it towards him. « C'est ta guerre. À toi de la finir. » The thumb presses. |
+| bombe (G) | 6 | One jet, very high, alone in the blue. The bomb comes off, falls, slow, the two giants tiny in the plain far below; silence, only wind. « Fermez les yeux. » |
+| eclair (G) | 3 | White. Everything stops: the birds, the blades, their two shapes against the light. No sound at all. |
+| champignon (G) | 11 | The cloud grows, golden and orange, as high as the sky; the ring of the blast runs over the forest, trees lying down in a wave, towards us. |
+| onde (G) | 9 | It catches the helicopters: glass, alarms, the big one turns on itself and falls, trees touch its belly… the pilot catches it. « L'onde arrive ! Tenez bon ! » |
+| escorte (E) | 10 | Out of the dust into the sun: forty helicopters in a V, the column safe on the road below, headlights, men standing and shouting; far behind, the cloud. |
+| fin (E) | 9 | Valley, flag, « LA GUERRE EST FINIE / TU AS GAGNÉ ». |
+The bomb falls in a far plain behind the hills, outside the map: the base stays standing (needed for « Continuer »). No real place, no real country, no people hurt in the picture. The mushroom of the 25-kill bomb of the game (effets.js) may help.
+G also makes `finale2_vallee.js`: a wide landscape for all the shots in the air (hills over 3 to 4 km, thousands of trees as copies, a winding road, a river, mist, the same light), used by E for `escorte`.
+Lines for B (same way as the others): Soldat « Il y en a deux autres ! » ; Keravel « À toutes les unités : quittez la vallée ! Maintenant ! » ; Héron Un « Il nous tient ! Il nous tient ! » ; Keravel « Je te tiens. Tire ! » ; Keravel « C'est ta guerre. À toi de la finir. » ; Rapace Un « Bombe larguée. Fermez les yeux. » ; Héron Un « L'onde arrive ! Tenez bon ! » ; Keravel « Regarde. Cette fois, c'est fini. » Music: joy cut dead at `retour`, then the fastest drums of the film, nothing at all from `eclair` for 4 s, the blast coming late, then the great theme for `escorte`.
+Length of the whole now up to 260 s. Hours: A, B, C, E, F 14:00 UTC; G 14:25 UTC.
+**Memory**: three drawing benches (A, E, G) do not fit with the full pictures: G and E open theirs with the reduced pictures (data of the light version of the link, S/web/legerv2, or the smallest « textures » setting): under 2.5 GB each.
+
+# LENGTH, BY THE PLAYER (12:45 UTC): « grand max 2 minutes 30 ». THIS TABLE WINS OVER ALL THE LENGTHS ABOVE. Total 148 s.
+silence 3 · encercle 5 · phares 3.5 · percee 4.5 · debout 6.5 · chars 3.5 · armee 7.5 · essaim 6 · cordes 2.5 · ciel 2.5 · (ligne: gone, its best picture goes into the start of colosse) · colosse 6.5 · feu 5.5 · rapaces 8 · calme 4 · base 2.5 · geant 5 · rampe 2.5 · marche 3 · main 5.5 · depart 4 · retour 6 · poursuite 9 · prise 6 · ordre 5 · bombe 4 · eclair 2 · champignon 7.5 · onde 6 · escorte 5 · fin 6.5
+A film cut like a trailer: every shot begins in the middle of its action, one strong picture each, no waiting. A shot may take one second from its neighbour of the same team, the total never goes over 150 s. Few words: at most one short line in a shot, 16 lines in the whole film; a line may run over the cut. What was made longer is cut to its best seconds, not played faster.

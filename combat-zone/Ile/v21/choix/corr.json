@@ -1,0 +1,47 @@
+[
+ [
+  "regles.js",
+  "import {finale} from './finale.js';",
+  "import {finales} from './finales.js';"
+ ],
+ [
+  "regles.js",
+  "GF=finale({...c,G,",
+  "GF=finales({...c,G,"
+ ],
+ [
+  "triche.js",
+  "['Grande fin',()=>{aller(101);ferme()}]",
+  "['Grande fin n° 1',()=>fin(1)],['Grande fin n° 2',()=>fin(2)]"
+ ],
+ [
+  "triche.js",
+  "function rester(n){",
+  "/** One of the two great endings, at once. */\nfunction fin(n){if(BR.GF.S.reste)BR.GF.stop();BR.GF.choisit(n);aller(101);ferme();c.say('GRANDE FIN N° '+n+' : elle arrive',4)}\nfunction rester(n){"
+ ],
+ [
+  "triche.js",
+  "return{S,tick,oublie,ouvre,",
+  "return{S,tick,oublie,fin,ouvre,"
+ ],
+ [
+  "liste.js",
+  "<small>${b}</small></button>`).join('')}</div>`;",
+  "<small>${b}</small></button>`).join('')}${k==='zombies'&&X.c.fin?`<small class=\"jl-fin\">Regarder la fin de la manche 100, sans jouer</small>`+ligne([['Grande fin n° 1','data-zfin=\"1\"',{}],['Grande fin n° 2','data-zfin=\"2\"',{}]]):''}</div>`;"
+ ],
+ [
+  "liste.js",
+  "if(d.zlieu){me.vu.zlieu=d.zlieu;C.save();X.draw();return true}return false}",
+  "if(d.zlieu){me.vu.zlieu=d.zlieu;C.save();X.draw();return true}if(d.zfin){ouvert='';X.c.fin(J.lieu(),+d.zfin);return true}return false}"
+ ],
+ [
+  "liste.js",
+  "#menu .jl-p{position:absolute;",
+  "#menu .jl-fin{margin-top:26u;font-size:22u;font-weight:600;opacity:.85}#menu .jl-p{position:absolute;"
+ ],
+ [
+  "jeu.js",
+  "reprendre:s=>BR.SA.take(s),",
+  "reprendre:s=>BR.SA.take(s),/* straight to the film of round 100, for the eyes only */fin:(l,n)=>begin('survie',undefined,l,()=>TEST.fin(n)),"
+ ]
+]
