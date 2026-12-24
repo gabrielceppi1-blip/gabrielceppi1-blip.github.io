@@ -1,0 +1,1 @@
+await cz.travelTo(A.k);return cz.W.doors.filter(d=>d.house===A.n).map(d=>[d.id,d.lock,d.open,d.q.m,"x"+d.x.toFixed(2),"z"+d.z.toFixed(2),"y"+d.y.toFixed(2),"yaw"+(d.yaw*57.3).toFixed(0),"s"+d.q.s,"w"+d.q.w,"h"+d.q.h,"up"+d.e.up,"r"+d.e.r.toFixed(2),"v"+d.q.v,d.q.z,JSON.stringify(d.q.d)].join(" ")).join("\n")
