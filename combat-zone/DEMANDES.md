@@ -425,3 +425,8 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - 21 h 25 : il a vu les dix maisons et les sols, « vas-y continue la V2.5 ». Suite lancée : tous les bâtiments et tous les sols de Montambre.
 - 21 h 28 : « tu vas juste faire 12 maisons ? » → non, environ 45 bâtiments pour Montambre. Il trouve aussi moches les pots de fleurs, les petits objets et surtout le supermarché : « faut des vrais supermarchés, beaux, belle qualité ». Équipe lancée.
 - 21 h 30 : photos des cinq corps envoyées (homme et femme). Conseil donné : le 5, bras un peu réduits. En attente de son choix.
+- 21 h 33 : grosse évolution des décors, version PC d'abord. De vraies maisons, de vrais parcs de jeux, de vrais wagons, des routes en pavés, des panneaux, des trottoirs, des lumières. Pas de trucs collés sans rapport : comme dans la vraie vie, plus immersif.
+- La majorité des bâtiments s'ouvrent, pas forcément tous (remplace « toutes les maisons »). Il aime déjà l'intérieur des maisons actuelles.
+- Le jeu PC peut peser 5 à 8 Go. Mobile bien plus tard : 2 à 3 Go, avec des modes à télécharger à part.
+- Il veut le DLSS : pas possible dans un navigateur, on fait notre propre agrandissement d'image.
+- Corps : pas encore de numéro donné. On avance avec le 5, facile à changer pour le 1, 2 ou 3.

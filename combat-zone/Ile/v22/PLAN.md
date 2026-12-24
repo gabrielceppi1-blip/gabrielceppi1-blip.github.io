@@ -22,3 +22,9 @@ Two teams go on, the street of R stays the reference for how all is put together
  - Near under 40,000 triangles, middle about 6,000 from 45 m, far under 900 from 120 m (many are seen at once from the hills).
 **T2, grounds of Montambre** (S/v22/matieres): the streets of the villages with `rue()` (Clervallon, the port, the station…), kerbs, pavements, squares; country roads with worn asphalt, soft edges, puddles, gravel; paths; mud round the farms; quay stones; better rock, earth and scree for the terrain, detail near the eye, no repetition seen from the hills; snow zone too. Ways, slopes and heights stay (bots, vehicles, train): only the skin and the 10 to 19 cm of the streets change, with `hauteur()` for the feet of everybody.
 Hand in: first village (Clervallon) whole at 22:30 UTC, everything at 02:30 UTC. One line in S/v22/PRET.md per delivery.
+
+# CHANGED BY THE PLAYER (20:33 UTC)
+- Not every building must open, « mais la majorité » : about 70 % open and furnished (all those near the ways and the loot), the others closed with their false rooms behind the panes. He likes the insides of today (« t'avais géré de ouf »): keep that style, better materials.
+- « Il manque les routes en pavés, les panneaux, les trottoirs, les lumières »: paved streets in the old villages, kerbs and pavements wherever there are houses.
+- « Pas des trucs collés qui n'ont rien à voir »: things stand where they would in real life, each place tells what people did there.
+- The PC version may weigh several GB; the graphics card and the loading time stay the limit (700 MB more on the card for a match).
