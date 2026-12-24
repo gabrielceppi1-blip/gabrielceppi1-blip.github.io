@@ -430,3 +430,5 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Le jeu PC peut peser 5 à 8 Go. Mobile bien plus tard : 2 à 3 Go, avec des modes à télécharger à part.
 - Il veut le DLSS : pas possible dans un navigateur, on fait notre propre agrandissement d'image.
 - Corps : pas encore de numéro donné. On avance avec le 5, facile à changer pour le 1, 2 ou 3.
+- 21 h 33 : le poids compte quand même, jamais plus de 6 à 7 Go sur PC.
+- « Voilà, parfait, même le train un peu plus carré, tout parfait » → plan validé, corps 5 gardé pour l'homme et la femme, et le train qui roule est refait plus propre, avec ses wagons.
