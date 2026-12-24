@@ -414,3 +414,11 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Constat : cabane posée 25 fois, maison 12 fois, chalet 11 fois, maison en rondins 9 fois. Vitres plates, toits flous, herbe collée à la route sans trottoir. Il reste 32 Mo avant la limite de 400.
 - Proposé : une rue d'essai avec avant/après, puis tout Montambre et les maps zombies.
 - 20 h 35 : « même si le jeu pèse 2 gigas, on le fait » → accord pour la V2.2. Rue d'essai lancée au Vieux Bourg, trois équipes. Le poids n'est plus une limite ; si le fichier dépasse 400 Mo, livraison en deux morceaux.
+
+## 24 décembre, 20 h 38 : V2.5, le grand saut graphique
+- Personnages : « super fins, vraiment pas beaux ». Prendre un vrai modèle de base, un homme et une femme, avec squelette, muscles, flexions aux coudes, jambes et hanches, de vraies animations. Choisir ensemble avec des photos. Cette base sert à tous les persos délirants (crocodile, diable, homme barbu en robe).
+- Les skins actuels ne vont pas. Les refaire sur la nouvelle base.
+- Armes : encore plus réalistes, avec les munitions visibles dans les chargeurs.
+- Derrière un ennemi, appui long : animation de couteau ou autre, on le retourne, plusieurs exécutions différentes, à nous.
+- Le jeu doit être plus carré et plus fluide. Arbres, eau et ciel : c'est bon. Reste maisons, sol, personnages, terrain. « On n'a pas intérêt à se louper. »
+- Question : fait-on la 3D avec Unity ? Réponse : non, Blender et notre moteur, avec le même principe (modèle, squelette, animations).
