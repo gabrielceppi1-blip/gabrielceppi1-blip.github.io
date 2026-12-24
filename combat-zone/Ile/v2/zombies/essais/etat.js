@@ -1,0 +1,1 @@
+return JSON.stringify([cz.BR.G.on,cz.NET.room.etat,cz.NET.room.message,cz.NET.room.joueurs.length,cz.NET.on,document.getElementById('texte').textContent,document.getElementById('charge').style.display,cz.W.here?.id])

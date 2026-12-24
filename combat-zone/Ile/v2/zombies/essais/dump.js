@@ -1,0 +1,10 @@
+const fs=globalThis.process.mainModule.require('fs'),D='/tmp/claude-0/s/676820219990/scratchpad/v2/zombies/sim/',out=[];
+for(const id of ['ligne','valbrune']){
+ await P.a.evaluate(async id=>{const zz=ms=>new Promise(r=>setTimeout(r,ms)),W=cz.W,B=cz.BR,G=B.G;if(G.on)B.quit();await zz(500);calm(0);cz.begin('survie',undefined,id);for(let i=0;i<300&&!G.on;i++)await zz(300);for(let i=0;i<100&&document.getElementById('charge').style.display!=='none';i++)await zz(300);calm(1);
+  const S=[],KD={},parts=[];let at=0;const put=f=>{const r=[at,f.length];parts.push(f);at+=f.length;return r},form=o=>{const i=FO.indexOf(o);if(i>=0)return i;FO.push(o);FD.push({at:put(o.f),two:o.two?1:0});return FO.length-1},FO=[],FD=[];
+  const dit=e=>({n:e.n,x:e.x,y:e.y,z:e.z,c:e.c,s:e.s,k:e.k,r:e.r,lo:e.lo,hi:e.hi,R:e.R,leaf:e.leaf?1:0,lock:e.lock?1:0,o:form(e.o),v:e.v?form(e.v):-1,b:e.b?{min:e.b.min,max:e.b.max}:null});
+  const M=W.here,sol=W.solids.map(dit),mov=W.movers.filter(e=>e.n!=='bus').map(dit),bus=W.A.bus?form(W.octree(W.A.bus).o):-1,H=put(Float32Array.from({length:897*897},(_,k)=>W.terrain(k%897-448,(k/897|0)-448)));
+  const N=at,F=new Float32Array(N);let k=0;for(const f of parts){F.set(f,k);k+=f.length}window.DUMP_={J:JSON.stringify({id,sol,mov,bus,H,formes:FD,K:M.K,half:M.half,routes:M.routes,inst:W.PL.inst,shops:W.PL.shops,start:[cz.body.start.x,cz.body.start.y-.28,cz.body.start.z],co:B.CO.S.src,doors:(W.doors??[]).length}),u:new Uint8Array(F.buffer)};
+  window.pris=(a,n)=>{const u=DUMP_.u.subarray(a,a+n);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}},id);
+ const [J,n]=await P.a.evaluate(()=>[DUMP_.J,DUMP_.u.length]);fs.writeFileSync(D+id+'.json',J);const fd=fs.openSync(D+id+'.bin','w');for(let a=0;a<n;a+=6e6)fs.writeSync(fd,Buffer.from(await P.a.evaluate(([a,m])=>pris(a,m),[a,Math.min(6e6,n-a)]),'base64'));fs.closeSync(fd);await P.a.evaluate(()=>{window.DUMP_=null});const j=JSON.parse(J);out.push(id+' '+j.sol.length+' solides '+j.formes.length+' formes '+(n/1e6).toFixed(0)+' Mo '+j.mov.length+' movers portes '+j.doors)}
+return out.join('\n')
