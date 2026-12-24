@@ -333,6 +333,10 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
   - Repart à zéro : le niveau et le grade du joueur, le niveau et les accessoires des autres armes. Pièces et objets gagnés gratuitement : pas enlevés non plus. 10 insignes dessinés pour le jeu.
 - **(24/12, 00:45 UTC) Page Jouer** : « les images elles sont trop longues, ça va tout en bas… c'est bien fait, mais faut que ça soit raccourci et un peu plus petit » → colonne moins large, boutons moins hauts, elle s'arrête vers le milieu de l'écran.
 - **(24/12, 00:47 UTC) Arsenal** : « il est trop mal fait ». Il veut arriver sur **ses classes**, cliquer sur une classe, puis la modifier. Une vidéo arrive pour expliquer.
+- **(24/12, 00:48 UTC) Style des menus** : « ça fait trop IA, ça fait trop carré, ça fait trop pas pro ». Tout le style des menus est à refaire (pas seulement les tailles).
+- **(24/12, 00:51 UTC) Escarmouche** : s'inspirer des règles de l'escarmouche de Modern Warfare 2019 et de Cold War (2 contre 2, même équipement tiré au sort, manches courtes, drapeau au centre à la fin du temps). Règles seulement : maps, noms et écrans à nous.
+- **(24/12, 00:49 UTC) Boutique** : « c'est que des hommes militaires, que du militaire ou des couleurs militaires. Faudrait mettre d'autres trucs ». Varier les personnages (des femmes, des civils, d'autres styles et couleurs). Il envoie des photos pour montrer l'idée ; personnages originaux, jamais une copie.
+- **(24/12, 00:50 UTC) Peintures d'armes de folie** : « des balles traçantes violettes et tout… des trucs de ouf, genre le violet qui bouge sur l'arme… ça peut être une dinguerie » → peintures animées sur les armes, avec la couleur des balles qui va avec, à vendre dans la boutique.
 
 ## V2 (après la V1.9)
 - Jouer à deux sans plantage ni saccades, 500 à 800 bots avec photo de leur écran (Battle Royale et zombies d'abord), tous les bugs envoyés en photo.
