@@ -398,3 +398,6 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - 13 h 15 : « mets toutes tes équipes dessus, c'est trop, 19 heures ».
 - Dernier acte demandé : quand on est déjà parti avec l'hélico, deux gros boss arrivent encore, l'armée s'enfuit, on sort une bombe nucléaire. « Je veux limite avoir l'impression de voir un film. »
 - Durée : « grand max 2 minutes 30 » pour toute la grande fin n° 2.
+- 14 h 50 : il veut la V2.1 dans les 30 minutes, mais carrée, sans bug, jamais bâclée. Toujours lui donner l'heure réelle, sans marge cachée, et la redonner dès qu'elle avance.
+- Question Play Store : peut-il publier Combat Zone si « Dernier Rempart » est refusé ? Réponse donnée : oui, ne rien supprimer, regarder le message de refus avant.
+- V2.1 envoyée à 15 h 04, avec les deux grandes fins. Il doit dire laquelle garder.
