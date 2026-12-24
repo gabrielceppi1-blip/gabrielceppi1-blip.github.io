@@ -437,3 +437,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - 21 h 40 : églises mieux faites, dedans et dehors, et **bancs à l'envers** à corriger dans toutes les églises et chapelles. Ajouter un vrai garage et des stations essence réalistes. (Annule « l'église est parfaite, ne pas y toucher ».)
 - 21 h 42 : « regarde des vidéos YouTube de Warzone et inspire-toi ». Vidéos YouTube impossibles à regarder d'ici : on se sert des images de ses propres vidéos comme repère de qualité, et d'articles sur les techniques des studios. Lieux et dessins à nous.
 - 21 h 43 : livraison de la V2.5 **par le lien GitHub**, pas en plusieurs morceaux à installer. Il veut juste rafraîchir la page pour avoir la mise à jour. Donc qualité complète sur le lien, moins de 1 Go au total.
+- 21 h 50 : il demande pourquoi l'usine, les hangars, les entrepôts du port et les bases ne sont pas refaits → ajoutés à la V2.5, avec une équipe à part (message dicté, compris ainsi).

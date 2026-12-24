@@ -20,3 +20,4 @@ Folder S/v25/decors, deliveries S/v25/pret/. The videos he sent show the LEVEL o
 5. Edges: where two materials meet there is always something (kerb, plinth, weeds, gravel, moulding).
 6. Movement: leaves, washing, cables, smoke, birds, a lamp that swings.
 # THE DELIVERY IS A LINK (20:41 UTC): the player wants to play from GitHub, no file to install, no parts. The whole V2.5 in full quality on the page `combat/` : published site under 1 GB, each file under 100 MB, opened map by map (menu first, then only what the chosen mode needs), kept in the browser's cache; files whose content does not change keep their names so that an update only fetches what is new.
+# TEAM U, factory, port, hangars, military bases (21:50 for the player: « pourquoi tu fais pas ça ? »): nothing is left in the old look. Folder S/v25/industrie, deliveries S/v25/pret/.
