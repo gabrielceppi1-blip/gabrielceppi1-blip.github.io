@@ -1,0 +1,1 @@
+globalThis.RUN_=(globalThis.RUN_??0)+1;for(const n of['a','b'])await globalThis.VV?.[n]?.context().close().catch(()=>{});await(await globalThis.NAV_)?.close().catch(()=>{});globalThis.NAV_=null;globalThis.BUILD_=null;for(const n of['a','b'])if(globalThis.VV)delete globalThis.VV[n];return'pages fermées'

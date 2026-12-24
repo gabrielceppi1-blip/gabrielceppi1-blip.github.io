@@ -181,8 +181,13 @@
 ],
 [
 "reseau.js",
-"function go(){const m=R.mode;",
-"/** Two against two and nobody has chosen the place: the host draws two of them, everybody votes, then the match begins. The bots of the vote are only there to be seen. */\nconst urnes=(but=-1)=>R?.host?R.J.filter(j=>j.link&&j.pid!==but).map(j=>j.link):[];\nfunction voter(m){const r=R,n=Math.max(2,R.J.length),bots=g.AI.names().slice(0,(m==='tournoi'?16:2*n)-R.J.length),q=g.vote.prepare(m,R.J.map(j=>({nom:j.nom,pid:j.pid,niveau:j.niveau})),bots);Object.assign(R,{etat:'compte',force:true,compte:0,message:'On vote pour la map…'});publish();UI.hide();hubb.send({k:'vote',m,q},urnes());montre(m,q,{fin(id){if(R!==r)return;r.elu=id;g.vote.rangs=bots;go()},dit(i){hubb.send({k:'elu',i},urnes())},voix(i){hubb.send({k:'voix',i,p:0},urnes())}})}\nconst montre=(m,q,o)=>g.vote.montre(q,{amis:1,moi:R.me,camps:[Math.max(2,q.G.length),2],up:NOMS[m],quitte:()=>quitterSalon(),...o});\nfunction scrutin(o,from){if(R.host){if(o.k==='voix'){g.vote.recoit(from,o.i|0);hubb.send({k:'voix',i:o.i|0,p:from},urnes(from))}return}if(o.k==='vote'){UI.hide();montre(o.m,o.q,{voix(i){hubb.send({k:'voix',i},hostLink)}})}else if(o.k==='voix')g.vote.recoit(o.p|0,o.i|0);else g.vote.elu(o.i|0)}\nfunction go(){const m=R.mode,elu=R.elu;if(!elu&&g.vote?.faut(m,R.carte)){voter(m);return}R.elu='';g.vote?.ferme();"
+"R.etat='partie';R.loaded=R.force=false;",
+"const elu=R.elu;if(!elu&&g.vote?.faut(m,R.carte)){voter(m);return}R.elu='';g.vote?.ferme();R.etat='partie';R.loaded=R.force=false;"
+],
+[
+"reseau.js",
+"function go(){",
+"/** Two against two and nobody has chosen the place: the host draws two of them, everybody votes, then the match begins. The bots of the vote are only there to be seen. */\nconst urnes=(but=-1)=>R?.host?R.J.filter(j=>j.link&&j.pid!==but).map(j=>j.link):[];\nfunction voter(m){const r=R,n=Math.max(2,R.J.length),bots=g.AI.names().slice(0,(m==='tournoi'?16:2*n)-R.J.length),q=g.vote.prepare(m,R.J.map(j=>({nom:j.nom,pid:j.pid,niveau:j.niveau})),bots);Object.assign(R,{etat:'compte',force:true,compte:0,message:'On vote pour la map…'});publish();UI.hide();hubb.send({k:'vote',m,q},urnes());montre(m,q,{fin(id){if(R!==r)return;r.elu=id;g.vote.rangs=bots;go()},dit(i){hubb.send({k:'elu',i},urnes())},voix(i){hubb.send({k:'voix',i,p:0},urnes())}})}\nconst montre=(m,q,o)=>g.vote.montre(q,{amis:1,moi:R.me,camps:[Math.max(2,q.G.length),2],up:NOMS[m],quitte:()=>quitterSalon(),...o});\nfunction scrutin(o,from){if(R.host){if(o.k==='voix'){g.vote.recoit(from,o.i|0);hubb.send({k:'voix',i:o.i|0,p:from},urnes(from))}return}if(o.k==='vote'){UI.hide();montre(o.m,o.q,{voix(i){hubb.send({k:'voix',i},hostLink)}})}else if(o.k==='voix')g.vote.recoit(o.p|0,o.i|0);else g.vote.elu(o.i|0)}\nfunction go(){"
 ],
 [
 "reseau.js",

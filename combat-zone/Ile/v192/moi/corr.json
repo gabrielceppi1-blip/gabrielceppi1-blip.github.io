@@ -25,16 +25,6 @@
   "version:'v1.9.2'"
  ],
  [
-  "entree.js",
-  "S.T.push(S.D*(.10+.86*((i-Math.random()*.7)/(tot-1))**.85));",
-  "S.T.push(petit?S.D*(.10+.86*((i-Math.random()*.7)/(tot-1))**.85):0);if(!petit)S.T=rejoint(tot-1);"
- ],
- [
-  "entree.js",
-  "const moi=()=>(typeof C.a.clan==='string'",
-  "/** Sixty places are not filled in three seconds: 15 seconds to a minute and a half, drawn each time. A few are there already, then they come by small groups, with holes. */\nconst rejoint=n=>{const R=Math.random,D=15000+R()*75000,T=[];for(let k=4+R()*10|0;k--;)T.push(400+R()*2200);while(T.length<n-1){const t=2600+(D-3400)*R()**.92;for(let g=1+R()*4|0;g--&&T.length<n-1;)T.push(Math.min(D-400,t+R()*600))}T.push(D);return T};\nconst moi=()=>(typeof C.a.clan==='string'"
- ],
- [
   "etabli.js",
   "r=B.userData.r*B.parent.scale.x,az=Math.atan2(n.x,n.z)/D",
   "r=B.userData.r*B.parent.scale.x*/* the whole bag is seen, not only the badge */(q==='spe'?2.5:3.1),az=Math.atan2(n.x,n.z)/D"
@@ -73,5 +63,20 @@
   "fusils.js",
   "export const fits=(a,k)=>{const d=PARTS[k];",
   "/** Submachine guns and shotguns only take the small sights. */\nconst COURTES=/^(Vector|MP5|UMP45|MP9|Scorpion EVO|M870|M1014)$/;\nexport const fits=(a,k)=>{const d=PARTS[k];if((d.scope||k==='opt_x2')&&COURTES.test(a.n))return false;"
+ ],
+ [
+  "ruses.js",
+  "const doux=()=>DOSE*",
+  "/** Two against two, one life a round: two of them on one person is already a lot (measured: as many falls as eliminations). */\nconst doux=()=>DOSE*(S.dose??1)*"
+ ],
+ [
+  "modes.js",
+  "AI.S.dur=DUR.on&&DUR.vie;",
+  "AI.S.dur=DUR.on&&DUR.vie;AI.S.dose=/^(esc|tournoi)$/.test(mode)?.65:1;"
+ ],
+ [
+  "regles.js",
+  "function begin(duo,survie=false,arene=''){",
+  "function begin(duo,survie=false,arene=''){AI.S.dose=1;"
  ]
 ]

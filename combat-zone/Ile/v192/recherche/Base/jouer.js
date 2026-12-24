@@ -1,5 +1,6 @@
 // The poster of the page JOUER, the head of the screen, the filter and the small windows (the look: affiche.js).
 import {grand,action,lien,mots,ligne,colonnes,suite,ombre,fond,p} from './affiche.js';
+import {nomArme} from './noms_armes.js';
 import {LOTS,duJour,prixDe} from './packs.js';
 import {liste} from './liste.js';
 const RAW=`
@@ -62,7 +63,7 @@ function escouade(){const J=X.salle()?.joueurs??[],A=J.filter(j=>!j.moi);return[
 function page(){const v=voie(),r=X.groupe(),hors=k=>!!r&&mode(k)&&!mode(k).net,k=me.classes?.[me.choix];
  return`<div class="a-jouer">${v[4]?fond(v[4],v[1],{l:v[5]}):''}${v[4]?ombre():''}${v[4]?'':grand(v[1],{l:v[5]})}`+mots(VOIES().map(w=>[w[1],`data-voie="${w[0]}"`,{ici:w===v||w[0]===v[0],note:w[2],hors:hors(w[0])}]))
  +suite(action('Lancer la partie','data-partir="1"')+(v[6]?v[6]():'')+`<span class="a-voix">${hors(v[0])?'Pas encore possible avec des amis':v[3]}</span>`)
- +colonnes([[`Défis du jour, encore ${X.left()}`,defis()],leger(),['Classe en main',`<p><b>${esc(k?.nom??'Ma classe')}</b><i>${me.classe.join(', ')}</i></p><p>${lien('Changer de classe','data-tab="arsenal"')}</p>`,'cla'],escouade()])
+ +colonnes([[`Défis du jour, encore ${X.left()}`,defis()],leger(),['Classe en main',`<p><b>${esc(k?.nom??'Ma classe')}</b><i>${me.classe.map(nomArme).join(', ')}</i></p><p>${lien('Changer de classe','data-tab="arsenal"')}</p>`,'cla'],escouade()])
  +`</div>`+X.bas([['Entrée','Lancer'],['F','Filtre'],['I','Inviter'],['A','Onglet d’avant'],['E','Onglet d’après']],'<div class="petits"><button data-go="sol">Entraînement libre</button></div>')}
 /** Starts what is chosen on the page. */
 function lance(){const k=voie()[0];if(k==='zombies'){X.zombies(lieu());return}X.lance(k==='esc'&&me.vu.tournoi&&mode('tournoi')?'tournoi':k)}

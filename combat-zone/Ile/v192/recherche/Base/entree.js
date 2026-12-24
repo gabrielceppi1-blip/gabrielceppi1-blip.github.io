@@ -14,13 +14,14 @@ body.arene #consigne{top:182u}body.sauteur #grand{visibility:hidden}body:has(#du
 @media(max-height:480px){#cherche .cro{display:none}#consigne{top:60u}#consigne b{font-size:44u}}
 @keyframes en_app{from{opacity:0}}@keyframes en_tour{to{transform:rotate(360deg)}}@keyframes en_zoom{from{transform:scale(1)}to{transform:scale(1.11)}}@keyframes en_mont{from{opacity:0;transform:translateY(16px)}}@keyframes en_nom{from{opacity:0;transform:translateX(12px)}}`.replace(/(-?[\d.]+)u\b/g,(_,n)=>`calc(${n}*var(--u))`);
 const LOGO='<svg viewBox="0 0 48 40" fill="currentColor"><path d="M24 0 46 13v9L24 9 2 22v-9z"/><path d="M24 15 46 28v9L24 24 2 37v-9z"/></svg>',esc=t=>String(t??'').replace(/[<&]/g,x=>x==='<'?'&lt;':'&amp;');
+import {nomFixe} from './trio.js';
 /** For each mode: how many places ([with me, against me], or all), the goal, one sentence more. A mode that is not here is told by HOW (jeu.js) and by its own line in MODES. */
 export const BUTS={solo:{n:60,b:'Sois le dernier debout',p:'60 joueurs sautent. Fouille, arme-toi et reste dans la zone blanche.'},duo:{n:60,b:'Soyez la dernière équipe debout',p:'60 joueurs sautent. Reste près de ton équipe et dans la zone blanche.'},trio:{n:60,b:'Soyez la dernière équipe debout',p:'20 équipes de trois sautent. Restez ensemble : tant que l’un de vous tient, il peut relever les autres.'},
 mme:{n:[6,6],b:'Première équipe à 100',p:'Élimine l’équipe adverse. Tu reviens au combat en 3 secondes.',c:'Élimine l’équipe adverse : premiers à 100'},h24:{n:[5,5],b:'Première équipe à 100',p:'Une toute petite carte. Tu reviens au combat en une seconde et demie.',c:'Élimine l’équipe adverse : premiers à 100'},melee:{n:10,b:'Premier à 30 éliminations',p:'Dix joueurs, aucun ami. Tout ce qui bouge est un ennemi.',c:'Élimine tout le monde : premier à 30'},rd:{n:[5,5],b:'Première équipe à 4 manches',p:'Une bombe, deux sites, une seule vie par manche.'},
 esc:{n:[2,2],b:'Première équipe à 6 manches',p:'Deux contre deux, une seule vie par manche. Tout le monde a les mêmes armes.'},tournoi:{n:16,b:'Gagne le tournoi',p:'Huit équipes de deux. Trois manches gagnées et tu passes au tour suivant.'},conf:{n:[5,5],b:'Première équipe à 50 plaques',p:'Ramasse la plaque de chaque ennemi éliminé, et celles de tes alliés pour annuler le point.',c:'Ramasse les plaques ennemies : premiers à 50'},inf:{n:12,b:'Survis pendant trois minutes',p:'Un seul infecté au départ. Chaque joueur touché change de camp : reste avec les autres.'}};
 /** Contour lines of a piece of ground, drawn from a seed: closed, never crossing. */
 function relief(g){const r=()=>(g=(g*16807)%2147483647)/2147483647,A=[2,3,4,5].map(j=>[j,(r()-.5)*.36/Math.sqrt(j-1),r()*6.28,(r()-.5)*.5]),cx=200+(r()-.5)*44,cy=200+(r()-.5)*44;let h='';for(let k=1;k<=10;k++){const P=[];for(let i=0;i<64;i++){const t=i/64*Math.PI*2;let q=1;for(const[j,a,f,d]of A)q+=a*Math.cos(j*t+f+d*k*.35);const R=k*14.2*q,m=k/10;P.push([cx+(200-cx)*m+Math.cos(t)*R,cy+(200-cy)*m+Math.sin(t)*R].map(v=>v.toFixed(1)))}h+=`<path class="lg${k%4===0?' m':''}" d="M${P.join('L')}Z"/>`}return h}
-import {recherche,trouvee,endroit} from './autour.js';import {nomFixe} from './trio.js';
+import {recherche,trouvee,endroit} from './autour.js';
 import {niveauDe} from './manche.js';
 import {vote} from './vote.js';
 import {cartesDe} from './modes_plus.js';
@@ -79,7 +80,7 @@ E.arrive=()=>{E.voyage--;if(I){I.ouvert=now();if(I.m==='sol')I.pret=now()}};
 /** Which match begin() is about to start. */
 E.va=m=>{M=m==='sol'||m==='survie'||modeDe(m)||/^(solo|duo|trio)$/.test(m)?m:''};
 /** Everything is in its place: the picture stays long enough to be read, then the match goes. */
-E.debut=m=>{M='';if(noms){c.AI.names=vrais;vrais=null;if(m==='trio')c.BR.T3.noms(noms.splice(0,2));if(/^(solo|duo|trio)$/.test(m))c.AI.actors.forEach((a,i)=>{if(!a.remote&&noms[i])a.name=noms[i]});noms=null}lecons(m);if(vite())return false;SC.clear();lieu(m,c.ici());I.pret=now();I.net=c.NET.on;SC.garde(!c.NET.on);avance(1,1.6);return true};
+E.debut=m=>{M='';if(noms){c.AI.names=vrais;vrais=null;if(m==='trio'){c.BR.T3.noms(noms.slice(0,2));noms=noms.slice(2)}if(/^(solo|duo|trio)$/.test(m))c.AI.actors.forEach((a,i)=>{if(!a.remote&&noms[i])a.name=noms[i]});noms=null}lecons(m);if(vite())return false;SC.clear();lieu(m,c.ici());I.pret=now();I.net=c.NET.on;SC.garde(!c.NET.on);avance(1,1.6);return true};
 function voir(){const t=now();if(!I)return;if(I.pret){if(!I.net&&I.m!=='sol'&&!SC.hold){oublie();en.style.display='none';return}const lu=t-(I.t0||t),min=/^(esc|tournoi)$/.test(I.m)?700:I.net?2000:I.m==='sol'?1500:3000;if(I.t0&&lu>min&&t-I.pret>900||t-I.pret>6000){SC.garde(false);oublie()}}else if(!E.voyage&&(!c.started()&&t-I.ne>1500||I.ouvert&&t-I.ouvert>60000))oublie()}
 // ---------- 3. The right word at the right time ----------
 let L=null,dit='';const touche=a=>`<kbd>${esc(c.touche(a))}</kbd>`,mot=(h)=>{const y=h?1:0;if(h&&h!==dit){co.innerHTML=h;dit=h}co.classList.toggle('la',!!y)};

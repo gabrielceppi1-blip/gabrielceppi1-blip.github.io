@@ -1,0 +1,1 @@
+for i in "$@"; do bash /tmp/claude-0/s/676820219990/scratchpad/v192/juge/tour.sh $i > /tmp/claude-0/s/676820219990/scratchpad/v192/juge/f/$i.txt 2>&1; date -u >> /tmp/claude-0/s/676820219990/scratchpad/v192/juge/f/$i.txt; done

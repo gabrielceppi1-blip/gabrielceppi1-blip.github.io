@@ -7,7 +7,7 @@
  [
   "entree.js",
   "const N=(memes??c.AI.names(tot-1)).slice(0,tot-1);S={",
-  "const J=memes??c.AI.names(tot+5)/* some only pass */,N=J.slice(0,tot-1);S={"
+  "/* a match that never began has left its names there */if(vrais){c.AI.names=vrais;vrais=noms=null}const J=memes??c.AI.names(tot+5)/* some only pass */,N=J.slice(0,tot-1);S={"
  ],
  [
   "entree.js",
@@ -62,7 +62,12 @@
  [
   "reseau.js",
   "function room(o,from){",
-  "/** How long a word takes to go to the other computer and to come back, truly measured while we wait in the room: the host asks each one every two seconds and tells the figures to all. N.ms: {number of the player: ms}. */\nN.ms={};function sonde(o,from){if(o.k==='ping'){N.ms={};for(const[p,v]of Array.isArray(o.L)?o.L:[])if(+v>=0)N.ms[p===R.me?0:p|0]=Math.round(+v);hubb.send({k:'pong',t:o.t},hostLink);return}const d=performance.now()-o.t;if(R.host&&d>=0&&d<9000)N.ms[from]=N.ms[from]===undefined?Math.round(d):Math.round(N.ms[from]*.6+d*.4)}\nsetInterval(()=>{if(!R||!/^(salon|compte)$/.test(R.etat)){N.ms={};return}if(!R.host)return;const V=R.J.filter(j=>j.link);for(const p in N.ms)if(!V.some(j=>j.pid==p))delete N.ms[p];if(V.length)hubb.send({k:'ping',t:Math.round(performance.now()*10)/10,L:Object.entries(N.ms).map(([p,v])=>[+p,v])},V.map(j=>j.link))},2000);\nfunction room(o,from){if(o.k==='ping'||o.k==='pong'){if((o.k==='ping')!==R.host)sonde(o,from);return}"
+  "/** How long a word takes to go to the other computer and to come back, truly measured while we wait in the room: the host asks each one every two seconds and tells the figures to all. N.ms: {number of the player: ms}. */\nN.ms={};function sonde(o,from){if(o.k==='ping'){N.ms={};for(const[p,v]of Array.isArray(o.L)?o.L:[])if(+v>=0)N.ms[p===R.me?0:p|0]=Math.round(+v);hubb.send({k:'pong',t:o.t},hostLink);return}const d=performance.now()-o.t;if(R.host&&d>=0&&d<9000)N.ms[from]=N.ms[from]===undefined?Math.round(d):Math.round(N.ms[from]*.5+d*.5)}\nsetInterval(()=>{if(!R||!/^(salon|compte)$/.test(R.etat)){N.ms={};return}if(!R.host)return;const V=R.J.filter(j=>j.link);for(const p in N.ms)if(!V.some(j=>j.pid==p))delete N.ms[p];if(V.length)hubb.send({k:'ping',t:Math.round(performance.now()*10)/10,L:Object.entries(N.ms).map(([p,v])=>[+p,v])},V.map(j=>j.link))},2000);\nfunction room(o,from){if(o.k==='ping'||o.k==='pong'){if((o.k==='ping')!==R.host)sonde(o,from);return}"
+ ],
+ [
+  "reseau.js",
+  "R.J=R.J.filter(q=>q!==j);",
+  "R.J=R.J.filter(q=>q!==j);if(R.etat!=='partie')R.message=j.nom+' est parti';"
  ],
  [
   "recherche.js",
@@ -92,7 +97,12 @@
  [
   "salon.js",
   "function draw(){if(!S.on)return;",
-  "/** What moves without drawing the page again: the time since the search began, and the ms, really measured (reseau.js). */\nlet debut=0;setInterval(()=>{const r=R(),ici=S.on&&inside(r)&&!r.prive;if(!ici){debut=0}else debut||=performance.now();if(!S.on)return;const t=e.querySelector('.at-temps'),s=(performance.now()-debut)/1000|0,h=debut?`Temps ${s/60|0}:${String(s%60).padStart(2,'0')}`:'';if(t&&t.textContent!==h)t.textContent=h;for(const u of e.querySelectorAll('[data-ms]')){const v=N.ms?.[u.dataset.ms],w=v===undefined?'':v+' ms';if(u.textContent!==w){u.textContent=w;u.className=v<45?'':v<80?'b':'c'}}},400);\nfunction draw(){if(!S.on)return;"
+  "/** What moves without drawing the page again: the time since the search began, and the ms, really measured (reseau.js). */\nlet debut=0;const vit=()=>{const r=R(),ici=S.on&&inside(r)&&!r.prive;if(!ici){debut=0}else debut||=performance.now();if(!S.on)return;const t=e.querySelector('.at-temps'),s=(performance.now()-debut)/1000|0,h=debut?`Temps ${s/60|0}:${String(s%60).padStart(2,'0')}`:'';if(t&&t.textContent!==h)t.textContent=h;for(const u of e.querySelectorAll('[data-ms]')){const v=N.ms?.[u.dataset.ms],w=v===undefined?'':v+' ms';if(u.textContent!==w){u.textContent=w;u.className=v<45?'':v<80?'b':'c'}}};setInterval(vit,400);\nfunction draw(){if(!S.on)return;"
+ ],
+ [
+  "salon.js",
+  "const i=e.querySelector('input');if(i){if(v)",
+  "vit();const i=e.querySelector('input');if(i){if(v)"
  ],
  [
   "salon.js",

@@ -15,7 +15,7 @@ for n,t in REDUIT.items():
 for m in J['mats'].values():
     for k in 'dna':
         if m.get(k) in nom:m[k]=nom[m[k]]
-RET=dict(rotonde={'noir_loco':dict(teinte=[.094,.095,.102]),'margelle':dict(teinte=[.445,.375,.32]),'paves':dict(teinte=[.45,.375,.32]),'ballast':dict(teinte=[.255,.195,.155]),'fosse':dict(teinte=[.60,.52,.46]),'huile':dict(teinte=[.31,.255,.215])},train={'velours_e':dict(teinte=[.56,.042,.034]),'bois_e':dict(teinte=[1.2,1.95,4.5])})[ID]
+RET=dict(rotonde={'noir_loco':dict(teinte=[.094,.095,.102]),'margelle':dict(teinte=[.445,.375,.32]),'paves':dict(teinte=[.45,.375,.32]),'ballast':dict(teinte=[.255,.195,.155]),'fosse':dict(teinte=[.60,.52,.46]),'huile':dict(teinte=[.31,.255,.215]),'rail':dict(teinte=[.17,.15,.14],rug=.42),'marche':dict(teinte=[.44,.39,.35]),'acier_poli':dict(teinte=[.2,.19,.18])},train={'velours_e':dict(teinte=[.56,.042,.034]),'bois_e':dict(teinte=[1.68,2.73,6.3]),'bois':dict(teinte=[1.485,3.172,6.75]),'bois_f':dict(teinte=[.96,1.8,4.08]),'caoutchouc':dict(teinte=[3.,3.,3.6]),'cuir_n':dict(teinte=[3.3,2.9,2.6]),'rouge_mat':dict(teinte=[.30,.022,.016]),'lambris_n':dict(teinte=[6.75,10.75,8.75]),'laiton':dict(teinte=[.60,.36,.11]),'laiton_t':dict(teinte=[.42,.26,.09])})[ID]
 for m,o in RET.items():J['mats'][m].update(o)
 def tri_(p):
     P=np.frombuffer(bytes(b[p['p']:p['p']+p['n']*8]),np.uint16).reshape(-1,4)[:,:3]/65535*np.array(p['sz'])+np.array(p['mn']);X=np.frombuffer(bytes(b[p['x']:p['x']+p['i']*(4 if p['w'] else 2)]),np.uint32 if p['w'] else np.uint16).reshape(-1,3).copy();return P,X
@@ -87,7 +87,7 @@ if ID=='rotonde':                      # the two flights of the pit: the bots ta
             X,Y=-56+(x+.5)*CS,56-(y+.5)*CS;u=abs(X)*math.cos(math.radians(20))+(-Y)*math.sin(math.radians(20));w=abs(X)*math.sin(math.radians(20))+Y*math.cos(math.radians(20))
             if 3.7<u<7.9 and abs(w)<.80:h[y,x]=round(min(0,max(-2.1,-2.1+(u-4.0)*.175/.30))*100);k+=1
     b[N['p']:N['p']+n*n*2]=h.tobytes();print('marches de la fosse',k)
-CAM=dict(train={'couloir':[-14.3,1.35,1.6,-6,.75,1.35,66],'plateau':[-4.4,2.3,1.7,1,-1.2,1.2,66],'toits':[-11.0,-1.55,5.0,3,1.4,2.6,64]},rotonde={})[ID];CAM.update(json.loads(val('cam','{}')))
+CAM=dict(train={'couloir':[-14.3,1.35,1.6,-6,.75,1.35,66],'plateau':[-4.4,2.3,1.7,1,-1.2,1.2,66],'toits':[-11.0,-1.55,5.0,3,1.4,2.6,64]},rotonde={'fosse':[-1.6,-7.4,1.6,.4,1,2.1,68]})[ID];CAM.update(json.loads(val('cam','{}')))
 for c in K['cam']:
     if c['n'] in CAM:c['p'],c['v'],c['f']=CAM[c['n']][:3],CAM[c['n']][3:6],CAM[c['n']][6]
 json.dump(J,open(SO+f'plus_esc_{ID}.json','w'),separators=(',',':'),ensure_ascii=False);open(SO+f'plus_esc_{ID}.bin','wb').write(b)

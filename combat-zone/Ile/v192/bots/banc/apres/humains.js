@@ -9,7 +9,7 @@ const EUX=[
  {q:.50,pose:.50,suit:.82,marche:.88,pause:[.12,.32],long:[3,8],vise:.10,chasse:4.9},
  {q:.53,pose:.40,suit:.88,marche:.92,pause:[.09,.25],long:[3,7],vise:.12,chasse:5.1}];
 export const NIVEAUX=[
- {t:'recrue',vu:[.12,.34],react:[.20,.42],p:.27,cale:1.5,mene:.36,tete:.04,recul:.050,cadre:.17,vif:6.5,max:5.2,elan:34,rate:.30,trembl:.060,vue:.80,oreille:.70,coin:.15,regard:.30,abri:.25,peur:24,soin:45,saut:.03,fige:.36,bas:.10,change:.10,grenade:.25,cote:.25,guet:.20,erreur:.55,lent:1.35,route:4.3},
+ {t:'recrue',vu:[.10,.29],react:[.18,.37],p:.27,cale:1.5,mene:.36,tete:.04,recul:.050,cadre:.17,vif:6.5,max:5.2,elan:34,rate:.30,trembl:.060,vue:.80,oreille:.70,coin:.15,regard:.30,abri:.25,peur:24,soin:45,saut:.03,fige:.36,bas:.10,change:.10,grenade:.25,cote:.25,guet:.20,erreur:.55,lent:1.35,route:4.3},
  {t:'intermédiaire',vu:[.07,.20],react:[.13,.27],p:.37,cale:1.0,mene:.50,tete:.09,recul:.034,cadre:.12,vif:8.5,max:7,elan:52,rate:.22,trembl:.038,vue:.95,oreille:1,coin:.50,regard:.45,abri:.62,peur:40,soin:60,saut:.07,fige:.15,bas:.15,change:.40,grenade:.50,cote:.35,guet:.25,erreur:.32,lent:1.2,route:3.6},
  {t:'confirmé',vu:[.06,.16],react:[.12,.24],p:.46,cale:.7,mene:.63,tete:.15,recul:.022,cadre:.10,vif:10.5,max:9,elan:76,rate:.15,trembl:.024,vue:1.1,oreille:1.2,coin:.80,regard:.55,abri:.86,peur:48,soin:75,saut:.12,fige:.08,bas:.17,change:.75,grenade:.75,cote:.40,guet:.32,erreur:.18,lent:1.1,route:3.1},
  {t:'expert',vu:[.05,.15],react:[.10,.21],p:.51,cale:.55,mene:.72,tete:.20,recul:.014,cadre:.09,vif:12.5,max:10.5,elan:98,rate:.10,trembl:.016,vue:1.2,oreille:1.35,coin:.95,regard:.62,abri:.92,peur:45,soin:85,saut:.14,fige:.05,bas:.16,change:.90,grenade:.85,cote:.42,guet:.34,erreur:.10,lent:1.03,route:2.9}].map((h,i)=>({...h,...EUX[i]}));

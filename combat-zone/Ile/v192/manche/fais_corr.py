@@ -45,12 +45,13 @@ await souffle();const HUD=ecranDeMatch"""],
 ["reseau.js", "g.tracer(p,q,o.c,o.p?'':s?.peau);", "if(s)g.tir?.(s,p,q,o.c,o.s,s.peau);g.tracer(p,q,o.c,o.p?'':s?.peau);"],
 ["reseau.js", "'fini','parti','encore']);", "'fini','parti','encore','vote','voix','elu']);"],
 ["reseau.js", "function room(o,from){if(R.host){", "function room(o,from){if(/^(vote|voix|elu)$/.test(o.k)){scrutin(o,from);return}if(R.host){"],
-["reseau.js", "function go(){const m=R.mode;", """/** Two against two and nobody has chosen the place: the host draws two of them, everybody votes, then the match begins. The bots of the vote are only there to be seen. */
+["reseau.js", "R.etat='partie';R.loaded=R.force=false;", "const elu=R.elu;if(!elu&&g.vote?.faut(m,R.carte)){voter(m);return}R.elu='';g.vote?.ferme();R.etat='partie';R.loaded=R.force=false;"],
+["reseau.js", "function go(){", """/** Two against two and nobody has chosen the place: the host draws two of them, everybody votes, then the match begins. The bots of the vote are only there to be seen. */
 const urnes=(but=-1)=>R?.host?R.J.filter(j=>j.link&&j.pid!==but).map(j=>j.link):[];
 function voter(m){const r=R,n=Math.max(2,R.J.length),bots=g.AI.names().slice(0,(m==='tournoi'?16:2*n)-R.J.length),q=g.vote.prepare(m,R.J.map(j=>({nom:j.nom,pid:j.pid,niveau:j.niveau})),bots);Object.assign(R,{etat:'compte',force:true,compte:0,message:'On vote pour la map…'});publish();UI.hide();hubb.send({k:'vote',m,q},urnes());montre(m,q,{fin(id){if(R!==r)return;r.elu=id;g.vote.rangs=bots;go()},dit(i){hubb.send({k:'elu',i},urnes())},voix(i){hubb.send({k:'voix',i,p:0},urnes())}})}
 const montre=(m,q,o)=>g.vote.montre(q,{amis:1,moi:R.me,camps:[Math.max(2,q.G.length),2],up:NOMS[m],quitte:()=>quitterSalon(),...o});
 function scrutin(o,from){if(R.host){if(o.k==='voix'){g.vote.recoit(from,o.i|0);hubb.send({k:'voix',i:o.i|0,p:from},urnes(from))}return}if(o.k==='vote'){UI.hide();montre(o.m,o.q,{voix(i){hubb.send({k:'voix',i},hostLink)}})}else if(o.k==='voix')g.vote.recoit(o.p|0,o.i|0);else g.vote.elu(o.i|0)}
-function go(){const m=R.mode,elu=R.elu;if(!elu&&g.vote?.faut(m,R.carte)){voter(m);return}R.elu='';g.vote?.ferme();"""],
+function go(){"""],
 ["reseau.js", "g.small(m)?R.carte&&R.carte!=='tout'?R.carte:g.draw(m):''", "g.small(m)?elu?elu:R.carte&&R.carte!=='tout'?R.carte:g.draw(m):''"],
 ["reseau.js", "function enter(){const n=N.match,", "function enter(){g.vote?.ferme();const n=N.match,"],
 ["reseau.js", "function publish(){if(R?.host){", "function publish(){if(R?R.etat==='salon':g.vote?.on&&g.vote.S.o.amis)g.vote?.ferme();if(R?.host){"],

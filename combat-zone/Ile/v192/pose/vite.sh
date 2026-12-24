@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/pose; . ./moi.sh; PRIO=1 bash page.sh aveugle; for k in train cloitre palace rotonde chai; do timeout 120 bash $AT run essais/bots.js s=110 "args={\"k\":\"$k\",\"ms\":9000}" 2>&1 | cut -c1-1500; done; timeout 100 bash $AT run essais/marche.js s=95 'args={"k":"chai","ms":15000}' | cut -c1-900; echo FINI

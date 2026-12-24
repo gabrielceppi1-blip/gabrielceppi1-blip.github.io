@@ -17,8 +17,9 @@ def plan(C):
     mat_l('sol', 'brown_mud_02', 2.2, (3.1, 2.55, 1.85), td=768, tn=512); matiere('terre', None, 2.2, (3.0, 2.45, 1.75), jeu=MAT['sol']['jeu'], relief_jeu=MAT['sol']['relief_jeu'], dessus='gazon')
     mat_j('douves', 'plus_dedans_brown_planks_03', .95, (1.95, 1.45, 1.0), relief=1.2); mat_j('rouille', 'rusty_metal_02', 1.6, (.62, .50, .42), arm=True, metal=1); mat_j('fonte', 'rusty_metal_02', 1.2, (.26, .25, .255), arm=True, metal=1)
     mat_j('marc', 'plus_ville_rubble', .5, (.34, .035, .075), relief=1.6); matiere('vin', None, 3., (.12, .008, .022), .04, eau=1, opacite=.92); matiere('eau', None, 3., (.055, .062, .050), .03, eau=1, opacite=.80)
-    mat_j('toile', 'plus_dedans_rough_linen', .5, (2.6, 1.35, .50), relief=1.); mat_j('bache', 'plus_dedans_rough_linen', .8, (.92, .62, .28), relief=1.)
+    mat_j('toile', 'plus_dedans_rough_linen', .5, (1.55, .86, .36), relief=1.); mat_j('bache', 'plus_dedans_rough_linen', .8, (.92, .62, .28), relief=1.)
     gd, gn = grains(); matiere('raisin', None, .5, (1.12, .98, .74), .5, jeu=gd, relief_jeu=gn, relief=1.3); matiere('coupe', None, 1, (.46, .33, .19), .9); matiere('ampoule', None, 1, (1, 1, 1), .5, emission=(9., 5.6, 2.6))
+    matiere('prairie', None, 2.6, (1.05, 1.30, .50), jeu=MAT['gazon']['jeu'], relief_jeu=MAT['gazon']['relief_jeu'])
     lierre_matiere(); MAT['lierre']['teinte'] = [3.9, 4.0, 2.7]; matiere('vigne', None, 1, (5.4, 4.0, 1.2), .8, jeu='esct_lierre_d.webp', relief_jeu='esct_lierre_n.webp', feuille=1, coupe=.42); matiere('vigne_r', None, 1, (7.2, 2.7, 1.0), .8, jeu='esct_lierre_d.webp', relief_jeu='esct_lierre_n.webp', feuille=1, coupe=.42)
     MO = ('mur', 'taille', 'mur', 'bloc'); ZL = 3.1; YC = 1.9          # loft, middle of the stairs of the cellar
     lim = Polygon([(-18.5, -12), (18.5, -12), (18.5, 12), (-18.5, 12)]); fosse = rect(-12.62, YC - .92, -7.3, YC + .92); fosses = unary_union([fosse, affinity.scale(fosse, -1, 1, origin=(0, 0))]); chai = rect(-7.3, -5.8, 7.3, 5.8)
@@ -28,7 +29,7 @@ def plan(C):
         d = np.maximum(np.abs(x) - 19.2, 0); dn = np.maximum(y - 12.6, 0); ds = np.maximum(-12.9 - y, 0)
         return z + lisse(0, 30, dn) * 6.5 + lisse(0, 30, ds) * 5.2 - lisse(0, 7, ds) * .9 + lisse(0, 26, d) * (2.2 + 2.0 * fbm(x * .05, y * .05))
     haie = rect(-19, 7.38, 19, 12.4); cour = rect(-19, -12.4, 19, 7.38)
-    C.terre(cour.difference(fosses).difference(chai).difference(rect(-8.4, -12.4, 8.4, -6.6)), sol_f, 'paves', .9); C.terre(rect(-8.4, -12.4, 8.4, -6.6), sol_f, 'sol', .9); C.terre(haie, sol_f, 'terre', .8); C.terre(rect(-60, -52, 60, 56).difference(rect(-19, -12.4, 19, 12.4)), sol_f, 'terre', 3.6, dur=False, c='menu')
+    C.terre(cour.difference(fosses).difference(chai).difference(rect(-8.4, -12.4, 8.4, -6.6)), sol_f, 'paves', .9); C.terre(rect(-8.4, -12.4, 8.4, -6.6), sol_f, 'sol', .9); C.terre(haie, sol_f, 'terre', .8); C.terre(rect(-60, -52, 60, 56).difference(rect(-19, -12.4, 19, 12.4)), sol_f, 'prairie', 3.6, dur=False, c='menu')
     # ---------- West half ----------
     r = C.repere()
     # gable, with the cart door, the loading door of the loft, an oculus; under it the door of the cellar
@@ -177,7 +178,7 @@ def OBJETS(C, sol_f, rang, foudre, MO, ZL, YC):
             for x in xs[:-1]:
                 if R.random() < .55: fut(float(x) + .39, y0, -2.75 + .64, R.uniform(-3, 3), True)
     for x, y in ((-3.3, -.95), (3.3, .98), (.0, 1.0)): fut(x, y, -2.9, R.uniform(0, 360))
-    for x, y, d in ((-.35, -3.05, 10), (.38, -3.3, 80), (.05, -2.75, 40), (-.05, -3.55, 120), (.02, -3.15, 60)): sac(C, x, y, -2.9 + (.0 if d != 60 else .30), d)
+    for x, y, d, z_ in ((-.60, -3.16, 86, .0), (-.03, -3.20, 93, .0), (.53, -3.14, 98, .0), (-.32, -3.20, 97, .215), (.24, -3.16, 84, .22)): sac(C, x, y, -2.9 + z_, d)
     boite(C, 0, -3.15, -2.9, 1.7, 1.5, .55); C.gravats(.75, -2.7, .8, .16, 34, ('taille', 'mur', 'bloc'), (.05, .30), fond='sol', z=-2.9); C.gravats(-.9, -3.7, .6, .10, 18, ('taille', 'mur'), (.05, .24), fond='sol', z=-2.9)
     pt = [(-6.1, -.42, -.62), (-3.3, -.42, -.72), (0, -.42, -.70), (3.3, -.42, -.72), (6.1, -.42, -.62)]; [C.cable(a, b, .14, .009, 'noir', 7) for a, b in zip(pt, pt[1:])]
     for x, y in ((-4.7, -.9), (4.7, -.9), (-4.7, 2.4), (4.7, 2.4), (-.0, 2.4), (0.6, -1.9)): ampoule(C, x, y, -.62 if abs(y) < 1.2 else -.42, 120 if y > 0 else 105)
@@ -272,7 +273,14 @@ def colerette(C, forme, z0, bas, mat, tol=.05):
 def bande(C, x, y, z, l, h, i):
     R = C.R; j = R.randrange(4); a = R.uniform(-.06, .06); C.carte_feuille((x, y, z - .1), V(1, a, 0), V(0, 0, 1), l, h, ((j % 2) * .5 + .05, (j // 2) * .5 + .02, (j % 2) * .5 + .45, (j // 2) * .5 + .40), R.choice(('vigne', 'vigne', 'vigne_r')))
 def sac(C, x, y, z, d):
-    q = C.R.uniform(.9, 1.1); C.tour(x, y, z, [(.0, 0), (.24 * q, .02), (.31 * q, .12), (.30 * q, .24), (.18 * q, .34), (.0, .36)], 'toile', 10, c='menu', dur=False, tourne=d); C.tour(x + .30 * math.cos(rad(d)), y + .30 * math.sin(rad(d)), z, [(.0, 0), (.20 * q, .02), (.27 * q, .12), (.24 * q, .22), (.1, .29), (.0, .30)], 'toile', 10, c='menu', dur=False)
+    """A full sack of corks lying on its side: flat sewn ends with two ears, belly that sags, folds near the seams."""
+    q = C.R.uniform(.9, 1.1); g = np.random.RandomState(int(d * 7 + x * 100) % 9999); nu, nv = 18, 13; k = MAT['toile']['m']; f1, f2, f3 = g.uniform(0, 6.28, 3); V_ = np.linspace(-1, 1, nv); V_ = np.sign(V_) * np.abs(V_) ** .72; P, U = np.zeros((nv, nu + 1, 3)), np.zeros((nv, nu + 1, 2))
+    for i, v in enumerate(V_):
+        s = abs(v); w = .245 * (1 - .20 * s ** 2.2 + .13 * s ** 14); h = .150 * q * (1 - s ** 3.0) ** .62 + .004
+        for j in range(nu + 1):
+            a = 2 * math.pi * j / nu; c, e = math.cos(a), math.sin(a); r = 1 + (.035 * math.sin(3 * a + f1 + 2 * v) + .03 * math.sin(7 * a + f2) * s ** 2 + .02 * math.sin(5 * v + 2 * a + f3)) * (1 - s ** 8); Y = math.copysign(abs(c) ** .82, c) * w * r; Z = math.copysign(abs(e) ** .80, e) * h * r; Z = Z if Z > 0 else Z * .86
+            P[i, j] = (v * .41 * (1 + .03 * abs(c) ** 3 * s), Y, .86 * .150 * q * (1 - .45 * s ** 4) + Z); U[i, j] = (v * .45 / k, a * .19 / k)
+    m = np.array(Matrix.Rotation(rad(d), 3, 'Z')); P = P @ m.T + np.array([x, y, z]); F = lambda Q: np.concatenate([np.stack([Q[:-1, :-1], Q[1:, 1:], Q[1:, :-1]], 2).reshape(-1, 3, Q.shape[-1]), np.stack([Q[:-1, :-1], Q[:-1, 1:], Q[1:, 1:]], 2).reshape(-1, 3, Q.shape[-1])]); C.tri(F(P), 'toile', F(U), 'menu', False)
 def ampoule(C, x, y, z, w):
     C.cable((x, y, z + .22), (x, y, z + .06), .0, .006, 'noir', 1); C.tour(x, y, z, [(.022, .0), (.026, .05), (.02, .07), (0, .07)], 'fonte', 8, c='menu', dur=False); C.tour(x, y, z - .075, [(0, 0), (.026, .012), (.032, .035), (.022, .07), (.018, .078)], 'ampoule', 8, c='menu', dur=False); C.lampe(x, y, z - .16, (1, .68, .36), w, .05)
 def lanterne(C, x, y, z): C.objet('d_lanterne', x, y, z, C.R.uniform(0, 360), 1.1, dur=False)

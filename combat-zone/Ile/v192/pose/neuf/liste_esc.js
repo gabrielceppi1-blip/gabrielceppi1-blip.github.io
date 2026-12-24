@@ -10,6 +10,6 @@ export const ESC=[
  {id:'toits',t:'Toits Blancs',s:'Vieille ville d’Ormont · 17 h 10, il neige',lim:[[-18.5,-11],[18.5,-11],[18.5,11.5],[-18.5,11.5]],A:[-16.3,-4],B:[16.3,-4],nu:1,y0:15.6,tombe:'Tu es tombé du toit',sol:()=>.6},
  {id:'chai',t:'Le Chai',s:'Domaine de Combe-Rousse · 17 h 40, fin des vendanges',lim:[[-18.5,-12],[18.5,-12],[18.5,12],[-18.5,12]],A:[-16.2,1.5],B:[16.2,1.5],autour:'champs',recul:27,ceinture:[['arbre_a',44],['arbre_b',30],['sapin',30],['botte_ronde',14]],sol:creux(-49,49,-42,45,15)},
  {id:'train',t:'Le Rapide de 22 h 10',s:'Ligne des Hautes-Combes · 6 h 20, la nuit s’en va',lim:[[-24.5,-6],[24.5,-6],[24.5,6],[-24.5,6]],A:[-22,-.2],B:[22,-.2],nu:1,tombe:'Tu es tombé du train',sol:()=>.8},
- {id:'palace',t:'Lendemain de Bal',s:'Grand Hôtel des Embruns · 9 h 10, matin d’hiver',lim:[[-18.5,-12],[18.5,-12],[18.5,12],[-18.5,12]],A:[-16.2,3],B:[16.2,3],nu:1,eauLa:1,sol:(x,y,h,d)=>d<16?1.2:-6},
+ {id:'palace',t:'Lendemain de Bal',s:'Grand Hôtel des Embruns · 9 h 10, matin d’hiver',lim:[[-18.5,-12],[18.5,-12],[18.5,12],[-18.5,12]],A:[-16.2,3],B:[16.2,3],nu:1,sol:(x,y,h,d)=>d<16?1.2:-6},
  {id:'theatre',t:'Dernier Acte',s:'Théâtre de Sainte-Orle · 23 h 40, soir de fête',lim:[[-18.5,-12.5],[18.5,-12.5],[18.5,12],[-18.5,12]],A:[-16.4,-2.5],B:[16.4,-2.5],nu:1,sol:()=>1.2}
 ].map(k=>({mini:0,esc:1,n:4,bord:'rien',terre:.3,plat:1,o:'',semis:[],drapeau:[0,0,0],...k,...k.nu?{autour:'ville',ceinture:[]}:{}}));

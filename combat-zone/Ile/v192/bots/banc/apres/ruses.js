@@ -1,22 +1,22 @@
 // Version 1.9.2: what the others do against a person. How sure their hand is in front of him (four levels), what they guess of his state (his plates are broken, he is loading), how two of them take him from two sides, how they come out of a cover by another place, and how the next one avoids the door where the last one fell. Nothing here goes through a wall: every bullet is still stopped by the first thing on its way (fire(), ia.js). The dead and the allied army know nothing of this.
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),R=(a,b)=>a+Math.random()*(b-a),hyp=(a,b)=>Math.sqrt(a*a+b*b),ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
-/** DOSE: one number to make all of them surer or less sure in front of a person. p: how sure he is when everything is right, haut: never more than this share of his bullets; pas: how fast he steps aside while he shoots; cale: seconds to settle on him; suit, glisse: what is left of it when he runs, when he slides; marche: when the bot walks himself; grace: the first bullets after a quiet moment; force: share of the true damage; pause, long: rest between two bursts, bullets in one; court: how fast he goes after him; malin: how often he thinks of something. */
+/** DOSE: one number for all of them in front of a person: .85 and fewer of their bullets hit, and each hurts less. p: how sure he is when everything is right, haut: never more than this share of his bullets; pas: how fast he steps aside while he shoots; cale: seconds to settle on him; suit, glisse: what is left of it when he runs, when he slides; marche: when the bot walks himself; grace: the first bullets after a quiet moment; force: share of the true damage; pause, long: rest between two bursts, bullets in one; court: how fast he goes after him; malin: how often he thinks of something. */
 export const DOSE=1,FACE=[
- {p:2.2,haut:.58,cale:.50,suit:.58,glisse:.48,marche:.74,grace:.4,force:.78,pause:[.22,.55],long:[4,9],court:3.6,pas:[2.3,3.4],malin:0},
+ {p:2.4,haut:.62,cale:.42,suit:.60,glisse:.50,marche:.76,grace:.48,force:.80,pause:[.18,.45],long:[4,9],court:3.6,pas:[2.3,3.4],malin:0},
  {p:2.6,haut:.68,cale:.34,suit:.68,glisse:.58,marche:.82,grace:.52,force:.82,pause:[.14,.36],long:[4,9],court:4.3,pas:[2.7,4.1],malin:.38},
- {p:2.8,haut:.72,cale:.30,suit:.79,glisse:.68,marche:.88,grace:.62,force:.85,pause:[.10,.27],long:[4,9],court:4.8,pas:[3.3,4.7],malin:.62},
- {p:2.8,haut:.76,cale:.25,suit:.87,glisse:.76,marche:.93,grace:.68,force:.86,pause:[.08,.20],long:[5,10],court:5.1,pas:[3.7,5.1],malin:.80}];
+ {p:2.8,haut:.70,cale:.30,suit:.79,glisse:.68,marche:.88,grace:.62,force:.85,pause:[.10,.27],long:[4,9],court:4.8,pas:[3.3,4.7],malin:.62},
+ {p:2.8,haut:.72,cale:.25,suit:.87,glisse:.76,marche:.93,grace:.68,force:.86,pause:[.08,.20],long:[5,10],court:5.1,pas:[3.7,5.1],malin:.80}];
 export function ruses(o){
 const{S,c,wall,ix,free,linked,line,way,sight,actors,humain}=o;let now=0,tour=0,deuil=[],moi=null;
 const f=a=>FACE[a.hu.n];
 /** Gentler with somebody in his first five matches, and among the infected (S.skill is only that high there), where he comes with bare hands. */
-const doux=()=>(S.skill>1.15?.72:1)*(S.neuf?.86:1);
+const doux=()=>DOSE*(S.skill>1.15?.72:1)*(S.neuf?.86:1);
 // ---------- The hand ----------
 /** The first bullets after a quiet moment: he hears them before all of them hurt. */
 const grace=(a,t)=>{const k=now-(t.h_al??-9);return k<.18?f(a).grace:k<.5?(1+f(a).grace)/2:1};
 /** How far a weapon is worth something: nobody is touched by a pistol from the other end of a field. */
 const portee=m=>m.scope?210:m.shot?30:m.cal==='9'?78:135;
-function chance(a,t,d,run){const h=a.hu,F=f(a),m=a.arm,s=m.scope,P=portee(m);if(d>P*1.2)return 0;const e=Math.abs(ang(a.yaw-Math.atan2(a.x-t.x,a.z-t.z)));return clamp(DOSE*F.p*(s?d<12?.8:1.25:1)*S.skill*(1-Math.min(1,d/P)*.88)*(1-.5*Math.exp(-(a.h_suit??0)/F.cale))*(run>6.4?F.glisse:run>4?F.suit:run>1.6?(1+F.suit)/2:1)*(a.v>2?F.marche:1)*((t.eye??1.5)<1.2?.84:1)*(1-Math.min(.35,h.recul*(a.h_br??0)))*clamp(1.15-e*4,.2,1)*(a.air?.5:1)*grace(a,t),.01,F.haut*(S.arene?1.05:1)*doux())}
+function chance(a,t,d,run){const h=a.hu,F=f(a),m=a.arm,s=m.scope,P=portee(m);if(d>P*1.2)return 0;const e=Math.abs(ang(a.yaw-Math.atan2(a.x-t.x,a.z-t.z)));return clamp(F.p*(s?d<12?.8:1.25:1)*S.skill*(1-Math.min(1,d/P)*.88)*(1-.5*Math.exp(-(a.h_suit??0)/F.cale))*(run>6.4?F.glisse:run>4?F.suit:run>1.6?(1+F.suit)/2:1)*(a.v>2?F.marche:1)*((t.eye??1.5)<1.2?.84:1)*(1-Math.min(.35,h.recul*(a.h_br??0)))*clamp(1.15-e*4,.2,1)*(a.air?.5:1)*grace(a,t),.01,F.haut*(S.arene?1.03:1-clamp((d-25)/P,0,1)*.8)*doux())}
 /** The damage he really takes: known here, so that they can guess how he is. */
 function dose(a,t,d){if(!a.hu)return .5;if(t.player)moi=t;const k=f(a).force*(S.dur?.7:1)*doux();t.r_mal=(t.r_mal??0)*Math.exp(-(now-(t.r_t??now))/6)+d*k;t.r_t=now;return k}
 /** What he has left, as somebody who shot at him would guess it: he is patched up after a while. */

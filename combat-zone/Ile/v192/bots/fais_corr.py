@@ -5,7 +5,7 @@ def c(f,o,n): L.append([f,o,n])
 H='humains.js'
 c(H,"// The others play like people:","import {ruses} from './ruses.js';\n// The others play like people:")
 # levels
-c(H,"vu:[.26,.70],react:[.32,.72],p:.27","vu:[.12,.34],react:[.20,.42],p:.27")
+c(H,"vu:[.26,.70],react:[.32,.72],p:.27","vu:[.10,.29],react:[.18,.37],p:.27")
 c(H,"vu:[.16,.46],react:[.22,.52],p:.37","vu:[.07,.20],react:[.13,.27],p:.37")
 c(H,"vu:[.10,.32],react:[.16,.38],p:.46","vu:[.06,.16],react:[.12,.24],p:.46")
 c(H,"vu:[.07,.24],react:[.12,.28],p:.51","vu:[.05,.15],react:[.10,.21],p:.51")
@@ -52,11 +52,16 @@ c(I,"else if(t.remote)damage(t,dm*.5,a);","else if(t.remote)damage(t,dm*H.dose(a
 c(I,"a.wake=d2<220?R(.22,.4):R(.7,1.1);","a.wake=a.hu?H.rythme(a,d2):d2<220?R(.22,.4):R(.7,1.1);")
 c(I,"a.want=null;a.stuck=0;trace(a)}}","a.want=null;a.stuck=0;if(a.hu&&main)sors(a);trace(a)}}\n/** The nearest place from where one can go everywhere. */\nconst lie=(x,z)=>{const i=ix(x,z);if(free(i)&&linked(i))return i;let b=-1,B=1e9;for(let r=1;r<25&&b<0;r++)for(let p=-r;p<=r;p++)for(const q of Math.abs(p)===r?Array.from({length:2*r+1},(_,k)=>k-r):[-r,r]){const j=i+p*N+q;if(!free(j)||!linked(j))continue;const d=Math.hypot(X(j)-x,Z(j)-z);if(d<B){B=d;b=j}}return b};\n/** Shut in a yard, behind a fence, on a rock: no way leads out of there, and he would stay until the gas comes. Straight over to the nearest true ground; if that fails and nobody can see it, he is there. */\nfunction sors(a){const i=ix(a.x,a.z);if(a.path?.length&&(wall[i]||linked(i))){a.clos=0;return}const j=lie(a.x,a.z);if(j<0)return;a.clos=(a.clos??0)+1;if(a.clos>1){const e=c.camera.position,D=Math.min(Math.hypot(a.x-e.x,a.z-e.z),c.net?.near(a.x,a.z)??1e9);if(D>90||D>18&&!(c.net?.on)&&!sight({x:e.x,y:e.y,z:e.z,eye:0},a)){a.x=X(j);a.z=Z(j);a.y=W.floor(a.x,a.z,a.y+1.5);a.sol=undefined;a.clos=0}}a.path=[[X(j),Z(j)]];a.pi=0}")
 c(I,"const k=nearFree(a.x+R(-2,2),a.z+R(-2,2));if(k>=0&&linked(k)){a.x=X(k);a.z=Z(k)","let k=nearFree(a.x+R(-2,2),a.z+R(-2,2));if(a.hu&&main&&(k<0||!linked(k)))k=lie(a.x,a.z);if(k>=0&&linked(k)){a.x=X(k);a.z=Z(k)")
+# an armed one who had to leave went for the nearest gun on the ground, dropped the idea at once because he had one, and began again thirty times a second: he stood there until the gas came
+c(I,"a.i_sauf=zn}else if(!glane(a,zn)){","a.i_sauf=zn}else if(a.arm||!glane(a,zn)){")
 c('jeu.js',"return{ride:!!ride,x:p.x,y:ride?p.y:p.y-R","return{ride:!!ride,reload,x:p.x,y:ride?p.y:p.y-R")
 Q='cerveaux.js'
 c(Q,"clamp(.40+a.c.bruit*.42,.04,.85):.45;","clamp((.40+a.c.bruit*.42)*(a.hp>70&&a.armor>49?1.35:a.armor<20||a.hp<55?.45:1),.04,.92):.45;/* strong: he goes and sees; weak: he lets them */")
 c(Q,"{urgence(a,z);if(a.id%8===k0)repense(a,z)}","{urgence(a,z);suit(a,z);if(a.id%8===k0)repense(a,z)}")
 c(Q,"/** How fast he goes there: at his own pace","/** The circle has moved while he was running towards the old one: he turns towards the new one. */\nfunction suit(a,z){const t=cercle(z),e=a.path?.[a.path.length-1];if(a.state!=='fuite'||!e||a.c_cer===t||a.asked)return;a.c_cer=t;if(dedans({x:e[0],z:e[1]},t,-2)||dedans(a,t))return;const p=coin(a,z,1);if(p)travel(a,...p)}\n/** How fast he goes there: at his own pace")
+c(Q,"return p>1||off/3>z.left-16||z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z)<70+w;","return p>1||off/2.6>z.left-20||z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z)<110+w;")
+c(Q,"return z.left<off/3.1-FERME[p]","return z.left<off/(p<2?2.5:3)-FERME[p]")
+c(Q,"if(off/3.2+9<T&&!(z.closing&&m<12)&&m>0)return;","/* the ways go round the houses and the cliffs */if(off/2.7+12<T&&!(z.closing&&m<12)&&m>0)return;")
 P='plaques.js'
 c(P,"envie:[[18,46,28,8],[6,36,40,18],[2,20,46,32],[0,10,40,50]],pose:[2.9,2.2,1.8,1.5]","envie:[[14,44,32,10],[4,28,44,24],[0,14,46,40],[0,6,36,58]],pose:[2.7,1.9,1.5,1.3]")
 T={}

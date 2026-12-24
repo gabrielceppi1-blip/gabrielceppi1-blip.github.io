@@ -7,7 +7,7 @@
 [
 "humains.js",
 "vu:[.26,.70],react:[.32,.72],p:.27",
-"vu:[.12,.34],react:[.20,.42],p:.27"
+"vu:[.10,.29],react:[.18,.37],p:.27"
 ],
 [
 "humains.js",
@@ -255,6 +255,11 @@
 "let k=nearFree(a.x+R(-2,2),a.z+R(-2,2));if(a.hu&&main&&(k<0||!linked(k)))k=lie(a.x,a.z);if(k>=0&&linked(k)){a.x=X(k);a.z=Z(k)"
 ],
 [
+"ia.js",
+"a.i_sauf=zn}else if(!glane(a,zn)){",
+"a.i_sauf=zn}else if(a.arm||!glane(a,zn)){"
+],
+[
 "jeu.js",
 "return{ride:!!ride,x:p.x,y:ride?p.y:p.y-R",
 "return{ride:!!ride,reload,x:p.x,y:ride?p.y:p.y-R"
@@ -273,6 +278,21 @@
 "cerveaux.js",
 "/** How fast he goes there: at his own pace",
 "/** The circle has moved while he was running towards the old one: he turns towards the new one. */\nfunction suit(a,z){const t=cercle(z),e=a.path?.[a.path.length-1];if(a.state!=='fuite'||!e||a.c_cer===t||a.asked)return;a.c_cer=t;if(dedans({x:e[0],z:e[1]},t,-2)||dedans(a,t))return;const p=coin(a,z,1);if(p)travel(a,...p)}\n/** How fast he goes there: at his own pace"
+],
+[
+"cerveaux.js",
+"return p>1||off/3>z.left-16||z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z)<70+w;",
+"return p>1||off/2.6>z.left-20||z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z)<110+w;"
+],
+[
+"cerveaux.js",
+"return z.left<off/3.1-FERME[p]",
+"return z.left<off/(p<2?2.5:3)-FERME[p]"
+],
+[
+"cerveaux.js",
+"if(off/3.2+9<T&&!(z.closing&&m<12)&&m>0)return;",
+"/* the ways go round the houses and the cliffs */if(off/2.7+12<T&&!(z.closing&&m<12)&&m>0)return;"
 ],
 [
 "plaques.js",

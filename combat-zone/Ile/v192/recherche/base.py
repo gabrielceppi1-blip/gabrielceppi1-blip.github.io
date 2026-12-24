@@ -2,7 +2,7 @@
 import json, os, shutil, glob
 S = '/tmp/claude-0/s/676820219990/scratchpad/'; N = S + 'v192/'; T = N + 'recherche/Base/'
 shutil.rmtree(T, ignore_errors=True); shutil.copytree(S + 'v191/Tout', T, symlinks=True, ignore=shutil.ignore_patterns('__pycache__')); mal = 0
-for d in ('pose', 'manche', 'trio', 'bots', 'atouts', 'moi'):
+for d in ('pose', 'manche', 'trio', 'bots', 'atouts', 'moi', 'mur'):
     for f in sorted(glob.glob(N + d + '/neuf/*')):
         if os.path.isfile(f): shutil.copy(f, T + os.path.basename(f))
     n = 0; p = N + 'moi/' + d + '.json'; p = p if os.path.exists(p) else N + d + '/corr.json'; L = json.load(open(p, encoding='utf8'))

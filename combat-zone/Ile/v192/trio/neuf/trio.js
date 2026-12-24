@@ -38,12 +38,12 @@ function begin(on){Object.assign(S,{on:!!on,B:[],moi:null,att:null,t:0,sautT:0,d
  if(!e){e=document.createElement('div');e.id='trio';$('br').append(e);vues=document.createElement('div');vues.id='trois';$('ath').append(vues)}e.innerHTML='';c.net?.listen?.('trio',recoit);if(!c.net?.on)complete()}
 // ---------- The partners who are bots ----------
 const GENS=['soldat2','raid'],ARME=[0,12];
-function corps(b,o){const a=AI.add(GENS[b.slot],{team:0,ally:true,slot:b.slot,name:b.nom,hue:b.hue,hp:100,armor:100,lv:1,tint:b.slot?[1.02,1,.94]:[.95,1,1.05],sure:1.1,...o});if(!a.arm)AI.arm(a,b.arme??ARME[b.slot]);a.lv=Math.max(a.lv??0,b.lv??1);a.i_poche=2;b.a=a;b.mort=0;b.but=null;b.fait=0;b.monte=null;return a}
+function corps(b,o){const a=AI.add(GENS[b.slot],{team:0,ally:true,slot:b.slot,name:b.nom,hue:b.hue,hp:100,armor:100,lv:1,tint:b.slot?[1.02,1,.94]:[.95,1,1.05],sure:1.1,...o});if(!a.arm)AI.arm(a,b.arme??ARME[b.slot]);a.lv=Math.max(a.lv??0,b.lv??1);a.i_poche=2;b.kits=3;b.a=a;b.mort=0;b.but=null;b.fait=0;b.monte=null;return a}
 const pres=(p,s,d=3)=>{const x=p.x+(s?-d:d),z=p.z+(s?-1.5:d),j=AI.nearFree(x,z);return j>=0?[AI.X(j),AI.Z(j)]:[x,z]};
 /** Out of the plane beside him, or from the sky when he comes later. */
 function saute(b,p,y){const[x,z]=pres(p,b.slot),a=corps(b);AI.drop(a,p.x+(b.slot?-4:4),Math.max(W.terrain(p.x,p.z)+70,y??p.y??0),p.z+(b.slot?-3:4),x,z);return a}
 /** One of ours has fallen: his tag lies there. */
-function tombe(a){if(!actif()||a.remote)return false;const b=S.B.find(b=>b.a===a||b.nom===a.name);if(!b)return false;b.a=a;b.lv=a.lv;b.arme=a.arm?.i;b.mort=G.t||.01;b.but=null;c.leaveTag(a);say(b.nom.toUpperCase()+' EST À TERRE : sa plaque le relève',4);return true}
+function tombe(a){if(!actif()||a.remote)return false;const b=S.B.find(b=>b.a===a||b.nom===a.name);if(!b)return false;b.a=a;b.lv=a.lv;b.arme=a.arm?.i;b.mort=G.t||.01;b.but=null;c.leaveTag(a);say(b.nom.toUpperCase()+' EST À TERRE : ramasse sa plaque pour le relever',4);return true}
 function remet(b,g){const j=AI.nearFree(g.x,g.z),x=j>=0?AI.X(j):g.x,z=j>=0?AI.Z(j):g.z;corps(b,{x,y:W.floor(x,z,(g.y??0)+1.5),z,armor:50});if(G.tag?.a?.name===b.nom)G.tag=null;say(b.nom.toUpperCase()+' EST DEBOUT',2.5);tone(660,.2,.3)}
 /** He has held the tag long enough. False: it is a friend on another computer, the rules do it. */
 function releve(g){const b=S.B.find(b=>b.a===g.a||b.nom===g.a?.name);if(!S.on||!b)return false;g.a.tag=null;if(guest())c.net.send({k:'trio',a:'releve',n:b.nom},0);else remet(b,g);return true}
@@ -62,7 +62,7 @@ function mate(a,dt){if(!actif())return false;const b=de(a);if(!b)return false;co
   if(m.k==='prend'){if((m.t-=dt)<0||!G.items.includes(m.i)){b.but=null;return false}if(va(a,m.x,m.z,5.2,dt,1.2)){b.but=null;if(y<1.6)prend(a,b,m.i)}return true}
   if(m.k==='zone'){if((m.t-=dt)<0||va(a,m.x,m.z,5.4,dt,2.5))b.but=null;return true}}
  if(q)return false;a.wx=a.wz=0;a.low=true;a.look+=Math.sin(G.t*.8+a.id)*dt*.6;return true}
-function prend(a,b,i){if(i.k==='arme'){const o=a.arm&&{a:a.arm.i,lv:a.lv??0};AI.arm(a,i.a);a.lv=i.lv??0;if(i.set)a.set=i.set;AI.S.took?.(i,o,a)}else{if(i.k==='plaque')POCHE.trouve(a);else a.hp=Math.min(100,a.hp+45);AI.S.took?.(i,null,a)}}
+function prend(a,b,i){if(i.k==='arme'){const o=a.arm&&{a:a.arm.i,lv:a.lv??0};AI.arm(a,i.a);a.lv=i.lv??0;if(i.set)a.set=i.set;AI.S.took?.(i,o,a)}else{if(i.k==='plaque')POCHE.trouve(a);else{a.hp=Math.min(100,a.hp+45);b.kits=Math.min(3,(b.kits??0)+1)}AI.S.took?.(i,null,a)}}
 /** Somebody is on his feet again thanks to a partner. */
 function debout(m,a){if(m.h)c.net.bring(m.h);else if(m.b)remet(m.b,m);else retour(a)}
 /** Him: he comes down from the sky, over the partner who called him. */
@@ -77,6 +77,8 @@ function missions(){const V=S.B.filter(b=>b.a?.alive&&!b.monte&&b.a.state!=='sau
  const q=chef();for(const f of F){if(S.B.some(b=>b.but?.k==='releve'&&b.but.moi===f.moi&&b.but.h===f.h&&b.but.b===f.b&&b.a?.alive))continue;let m=null,d=f.b?85:1e9;for(const b of V){if(b.but?.k==='releve')continue;const e=hyp(b.a.x-f.x,b.a.z-f.z);if(e<d){d=e;m=b}}if(!m||f.b&&q&&hyp(q.x-f.x,q.z-f.z)>110)continue;/* in the water nobody kneels */if(f.y<-.4&&W.terrain(f.x,f.z)<-.8)continue;m.but={k:'releve',...f};m.fait=0;m.a.path=null}
  // Too far, or in the water: after a while he pays at the shop instead.
  for(const f of F)if(f.h&&G.t-f.t>45&&V.length){f.h.t3_t=G.t;c.net.bring(f.h)}else if(f.moi&&c.net?.on&&G.t-f.t>45&&V.length)retour(V[0].a)}
+/** Hurt, and nobody in front of him: he heals himself, like the player with his first aid kits. */
+function soigne(b){const a=b.a;if(a.hp>=62||a.target||a.nage||!(b.kits>0)){b.soinT=0;return}if((b.soinT=(b.soinT??0)+.5)<3)return;b.soinT=0;b.kits--;a.hp=Math.min(100,a.hp+55)}
 /** For themselves: plates, a first aid kit, a better weapon he does not want. Never under his feet. */
 function butin(b){const a=b.a,p=chef();b.prendT=R(1.6,3.2);if(!p||a.target||b.but||a.nage||a.y<-.5||hyp(p.vx??0,p.vz??0)>5||hyp(p.x-a.x,p.z-a.z)>26)return;let m=null,B=15;for(const i of G.items){if(i.f||i.on||Math.abs(i.y-a.y)>1.2)continue;const d=hyp(i.x-a.x,i.z-a.z),u=hyp(i.x-player.x,i.z-player.z);if(d>B||u<3||hyp(i.x-p.x,i.z-p.z)>30||(i.t3_non??0)>G.t)continue;if(i.k==='arme'?!((i.lv??0)>(a.lv??0)+.5&&!/MGL|RPG|Minigun/.test(c.ARMS[i.a].n)&&(!player.alive||G.slots.every(s=>s&&(s.lv??0)>=(i.lv??0)))):i.k==='plaque'?!(G.plates>=2&&POCHE.veut(a)):i.k==='soin'?a.hp>70:true)continue;if(!AI.straight(a.x,a.z,i.x,i.z)){i.t3_non=G.t+8;continue}B=d;m=i}if(m){m.t3_non=G.t+9;b.but={k:'prend',i:m,x:m.x,y:m.y,z:m.z,t:7};a.path=null}}
 /** Nobody to follow: at least inside the circle. */
@@ -116,7 +118,7 @@ function tick(dt){if(!actif())return;S.t-=dt;complete();
   vehicule();if(!G.dead)S.moi=null;else if(!S.moi&&!G.spec){const p=c.body.start;S.moi={x:p.x,y:p.y-.28,z:p.z,t:G.t}}
   if(S.att){S.att.t+=dt;const L=S.B.filter(vit);if(!L.length){S.att=null;G.back=0;c.out()}else if(S.att.t>28&&!L.some(b=>b.fait>1)||S.att.t>45)retour(L[0].a)}
   if(c.net?.on&&(S.pvT-=dt)<0){S.pvT=1;const L=S.B.filter(b=>b.a?.alive).map(b=>[b.nom,Math.ceil(b.a.hp),Math.ceil(b.a.armor)]);if(L.length)c.net.send({k:'trio',a:'pv',L})}
-  if(S.t<0){S.t=.5;missions();regarde();bandes();const q=chef();for(const b of S.B)if(b.a?.alive&&b.a.state!=='saut'&&!b.monte){if(!q||b.a.hp<55&&!b.a.target&&hyp(b.a.x-G.zone.x,b.a.z-G.zone.z)>G.zone.r)zone(b);else if((b.prendT-=.5)<0)butin(b)}/* while he opens chests they fill their bags too */if(G.chests-S.coffres>=3){S.coffres=G.chests;for(const b of S.B)if(b.a?.alive){POCHE.trouve(b.a);if((b.a.lv??0)<3)b.a.lv=(b.a.lv??0)+1}}}}
+  if(S.t<0){S.t=.5;missions();regarde();bandes();const q=chef();for(const b of S.B)if(b.a?.alive&&b.a.state!=='saut'&&!b.monte){soigne(b);if(!q||b.a.hp<55&&!b.a.target&&hyp(b.a.x-G.zone.x,b.a.z-G.zone.z)>G.zone.r)zone(b);else if((b.prendT-=.5)<0)butin(b)}/* while he opens chests they fill their bags too */if(G.chests-S.coffres>=3){S.coffres=G.chests;for(const b of S.B)if(b.a?.alive){POCHE.trouve(b.a);b.kits=Math.min(3,(b.kits??0)+1);if((b.a.lv??0)<3)b.a.lv=(b.a.lv??0)+1}}}}
  // The tag he can take: the closest one, of a friend or of a bot.
  if(G.busy?.k!=='tag'){let t=null,d=1e9;for(const a of[...humains(),...S.B.map(b=>b.a)])if(a&&!a.alive&&a.tag&&!(a.remote&&a.up)){const e=hyp(a.tag.x-player.x,a.tag.z-player.z);if(e<d){d=e;t=a.tag}}G.tag=t}const L=equipe();G.mate=L.find(a=>!a.alive)??L[0]??null}
 // ---------- On the screen ----------

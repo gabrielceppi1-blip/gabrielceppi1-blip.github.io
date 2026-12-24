@@ -326,6 +326,16 @@
 ],
 [
 "arsenal.js",
+"const PC='Marche dans tous les modes, dès le début.'",
+"const PC='En Battle Royale comme sur les petites cartes.'"
+],
+[
+"menu.js",
+"Un de chaque couleur. Ils marchent dans tous les modes, dès le début de la partie.",
+"Un de chaque couleur. Ils comptent en Battle Royale et sur les petites cartes."
+],
+[
+"arsenal.js",
 "k===ici?'choisi':''",
 "k===ici?ETOILE:''"
 ],
@@ -388,6 +398,16 @@
 "pages.js",
 "import {EXPLOITS} from './exploits.js';",
 "import {EXPLOITS} from './exploits.js';\nimport {nomArme} from './noms_armes.js';"
+],
+[
+"jouer.js",
+"import {grand,action,lien,mots,ligne,colonnes,suite,ombre,fond,p} from './affiche.js';",
+"import {grand,action,lien,mots,ligne,colonnes,suite,ombre,fond,p} from './affiche.js';\nimport {nomArme} from './noms_armes.js';"
+],
+[
+"jouer.js",
+"${me.classe.join(', ')}",
+"${me.classe.map(nomArme).join(', ')}"
 ],
 [
 "accueil.js",

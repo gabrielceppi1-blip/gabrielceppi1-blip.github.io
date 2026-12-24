@@ -1,18 +1,18 @@
-// The replay (« ralenti »). What everybody does on a small map is kept for eight seconds, twenty times a second: place, look, movement, weapon, life, every shot. When somebody falls, the last moments are seen again through the eyes of the one who did it, with the true bodies and his weapon in the hands.
+// The replay (« ralenti »). What everybody does on a small map is kept for ten seconds, twenty times a second: place, look, movement, weapon, life, every shot. When somebody falls, the last moments are seen again through the eyes of the one who did it, with the true bodies and his weapon in the hands.
 // Nothing is asked of the other computers: each one shows what it has seen itself. Switched off (options), nothing is kept and nothing is counted.
 //   tick(dt)      with the match: keeps one line for each body every twentieth of a second
 //   tir, boum, mort   what happens between two lines
 //   joue(d, o)    shows the death d again; yeux(a) sees with the eyes of a living one; corps() looks at one's own body on the ground
 //   image(dt, now, draw)   draws one picture: jeu.js lends the hands, the eye and the weapon for the time of this picture and takes them back (prete)
 import {v3} from './monde.js';
-const N=172,M=22,F=19,PAS=.05,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),mix=(a,b,k)=>a+(b-a)*k,lisse=k=>(k=clamp(k),k*k*(3-2*k));
+const N=204,M=22,F=19,PAS=.05,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),mix=(a,b,k)=>a+(b-a)*k,lisse=k=>(k=clamp(k),k*k*(3-2*k));
 /* one line: number, x, y, z, yaw, pitch, movement, where in it, its pace, flags, weapon, speed x, speed z, life, aiming, reload, height of the eye, run, cuts */
 const U=0,X=1,Y=2,Z=3,YAW=4,PIT=5,CLIP=6,OU=7,PACE=8,FL=9,GUN=10,VX=11,VZ=12,PV=13,VISE=14,RECH=15,OEIL=16,COURT=17,COUPE=18,BAS=1,VIF=2,SOL=4,CACHE=8,NADE=16,GRIFFE=32,CIBLE=64,GLISSE=128;
 /** c: {W, PP, AI, ARMS, NONE, opt, phone, scene, moi(), prete(o,f), nades, tracer, son(name, place, v), coup(name, v), poussiere(p), sang(p,d), souffle(p,r), glisse(a), marque()}. */
 export function ralenti(c){const{W,PP,AI,ARMS,NONE,opt,phone}=c,CL=Object.keys(PP.clips),IC=new Map(CL.map((k,i)=>[k,i]));
 const S={on:false,t:0,n:0,vu:'',sourd:false,occupe:false,vise:0,fini:null,d:null};let D=null,TT=null,CT=null,num=0,lu=0,acc=0;
 /** Who each number is: name, body, colour, side, weapon… as long as one line speaks of him. */
-const QUI=new Map,TIRS=Array.from({length:220},()=>({t:-1,u:0,a:v3(),b:v3(),c:'',s:'',k:''}));let iT=0;const MORTS=[],BOUMS=[];
+const QUI=new Map,TIRS=Array.from({length:320},()=>({t:-1,u:0,a:v3(),b:v3(),c:'',s:'',k:''}));let iT=0;const MORTS=[],BOUMS=[];
 const actif=()=>!phone&&opt.ralenti!==0,suit=()=>S.on&&actif();
 /** My own body: nobody sees it in the first person, so it is made here, for those who look at me. */
 const MOI=PP.make('soldat',{puppet:1,clip:'repos',hidden:true});let moiVif=false,moiNum=0;
@@ -36,7 +36,7 @@ function garde(){const i=S.n%N,b=i*M*F;let k=0;const s=moi();if(s){ligne(b,k++,m
 const epaule=(a,rech,v)=>a.remote?a.vise?1:0:!a.alive||!a.arm||rech>=0||v>3.6?0:a.puppet?a.noise>.75?1:0:a.target&&a.target!==a&&a.target.alive&&!(a.react>.3)?1:0;
 const BUF={x:0,y:0,z:0,yaw:0,clip:'',t:0};
 /** With the match, at its own pace. */
-function tick(dt){if(!suit()){if(S.on&&S.n)S.n=0;return}S.t+=dt;acc+=dt;/* a window nobody sees draws nothing: the film must not hold the match */if(S.vu==='film'&&S.t-film.t>7.6)coupe();if(acc>=PAS){acc=Math.min(acc-PAS,PAS);garde()}}
+function tick(dt){if(!suit()){if(S.on&&S.n)S.n=0;return}S.t+=dt;acc+=dt;/* a window nobody sees draws nothing: the film must not hold the match */if(S.vu==='film'&&S.t-film.t>9.4)coupe();if(acc>=PAS){acc=Math.min(acc-PAS,PAS);garde()}}
 const de=a=>a?a.player?moiNum:a.r_id||0:0;
 /** A shot: a, from p to q. */
 function tir(a,p,q,cal,snd,peau){if(!suit()||!a)return;const s=TIRS[iT++%TIRS.length];s.t=S.t;s.u=de(a);s.a.copy(p);s.b.copy(q);s.c=cal;s.s=snd||'';s.k=peau||''}
@@ -88,7 +88,7 @@ function joue(d,o={}){if(!suit()||!lisible(d))return false;let t0=d.t-(o.avant??
 function coupe(){const f=S.vu==='film'?film.fin:null;film.fin=null;vide();f?.()}
 function vide(){S.vu='';S.occupe=S.sourd=false;S.d=null;document.body.classList.remove('ralenti','yeux');for(const o of balles)o.visible=false;for(const g of c.nades)g.o.visible=true}
 /** Nobody is on the screen for longer than what is kept. */
-function scene(dt){const d=film.d,avantT=film.t,r0=film.t>d.t-.32&&film.t<d.t+.22?film.lent:1,q=dt*r0;film.t+=q;if(film.t>=film.t1||S.t-film.t>7.9){coupe();return false}S.k=clamp((film.t-film.t0)/(film.t1-film.t0));
+function scene(dt){const d=film.d,avantT=film.t,r0=film.t>d.t-.32&&film.t<d.t+.22?film.lent:1,q=dt*r0;film.t+=q;if(film.t>=film.t1||S.t-film.t>9.6){coupe();return false}S.k=clamp((film.t-film.t0)/(film.t1-film.t0));
  const j=place(film.t),r=lis(d.k,film.t,j);if(!r){coupe();return false}const m=d.qui,exact=!!m?.me||!!m?.pid,o=r.o,g=r.g,h=val(OEIL),vise=val(VISE),rech=D[o+RECH],court=val(COURT),vx=val(VX),vz=val(VZ),f=r.f;habite(q,r,g,vise,rech,h,court,vx,vz,f&BAS,f&GRIFFE,exact);O.yaw_=O.yaw;O.pitch_=O.pitch;
  /* the dead one stays where he fell: the eye that shot him does not leave him */peuple(film.t,q,d.k);const p=FILMS.get(d.v);if(!exact&&p&&p.vu===tour){const v=p.q,vif=v.alive;but.set(v.x,v.y+(vif?v.low?.75:d.tete?1.52:1.18:.35),v.z);attire(q,but,vif?lisse((film.t-(d.t-1.6))/1.1)*.92:.5*Math.max(0,1-(film.t-d.t)*1.6))}
  for(const s of TIRS)if(s.t>avantT&&s.t<=film.t&&!s.vu){s.vu=1;S.sourd=false;c.tracer(s.a,s.b,s.c,s.k);if(s.u===d.k){const a=ARMS[g];if(a)feu(a);c.coup(s.s,a)}else{const q=FILMS.get(s.u);if(q)q.q.recul=1;if(s.s)c.son(s.s,s.a,.8)}c.poussiere(s.b);S.sourd=true}

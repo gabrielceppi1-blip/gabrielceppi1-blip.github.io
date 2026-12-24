@@ -386,8 +386,8 @@
 ],
 [
 "entree.js",
-"import {recherche,trouvee,endroit} from './autour.js';",
-"import {recherche,trouvee,endroit} from './autour.js';import {nomFixe} from './trio.js';"
+"/** For each mode: how many places",
+"import {nomFixe} from './trio.js';\n/** For each mode: how many places"
 ],
 [
 "entree.js",
@@ -417,7 +417,7 @@
 [
 "entree.js",
 "if(/^(solo|duo)$/.test(m))c.AI.actors",
-"if(m==='trio')c.BR.T3.noms(noms.splice(0,2));if(/^(solo|duo|trio)$/.test(m))c.AI.actors"
+"if(m==='trio'){c.BR.T3.noms(noms.slice(0,2));noms=noms.slice(2)}if(/^(solo|duo|trio)$/.test(m))c.AI.actors"
 ],
 [
 "entree.js",

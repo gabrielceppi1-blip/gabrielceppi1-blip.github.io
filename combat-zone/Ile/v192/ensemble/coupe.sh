@@ -1,0 +1,1 @@
+L=/tmp/claude-0/s/676820219990/scratchpad/v192/ensemble/log/tour1.log; for i in $(seq 1 600); do [ "$(grep -c '^== ' $L)" -ge 3 ] && { pkill -f "v192/ensemble/lance.sh"; sleep 1; pkill -f "atelier6.cjs /tmp/claude-0/s/676820219990/scratchpad/v192/ensemble 9700"; break; }; grep -q FINI $L && break; sleep 2; done

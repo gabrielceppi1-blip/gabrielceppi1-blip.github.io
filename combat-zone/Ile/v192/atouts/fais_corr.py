@@ -75,6 +75,8 @@ export function repare(c,L){const A=c.armes;if(!A)return c;if(!arme(A[1])?.small
 ["arsenal.js","#menu .ca.at .n{left:0;right:0;bottom:15u;font-size:25u}","#menu .ars .ca.at .n{left:3u;right:3u;bottom:6u;height:56u;display:grid;place-items:center;white-space:normal;text-wrap:balance;font-size:22u;line-height:1.04}"],
 ["arsenal.js",".ar-ens b{font-size:24u;font-stretch:80%}",".ar-ens b{display:block;font-size:22u;line-height:1.08;font-stretch:78%;white-space:normal;text-wrap:balance;padding:0 6u}"],
 ["arsenal.js","#menu .ca.at .ec{left:50%;top:16u;","#menu .ca.at .ec{left:50%;top:12u;"],
+["arsenal.js","const PC='Marche dans tous les modes, dès le début.'","const PC='En Battle Royale comme sur les petites cartes.'"],
+["menu.js","Un de chaque couleur. Ils marchent dans tous les modes, dès le début de la partie.","Un de chaque couleur. Ils comptent en Battle Royale et sur les petites cartes."],
 ["arsenal.js","k===ici?'choisi':''","k===ici?ETOILE:''"],
 ["arsenal.js","ficheArme=(i,n,x='')=>tetiere(TEXT[n][0],n)","ficheArme=(i,n,x='')=>tetiere(TEXT[n][0],nomArme(n))"],
 ["arsenal.js","aria-label=\"${n} : accessoires et peinture\"","aria-label=\"${nomArme(n)} : accessoires et peinture\""],
@@ -89,6 +91,8 @@ export function repare(c,L){const A=c.armes;if(!A)return c;if(!arme(A[1])?.small
 ["etabli.js","atouts:['leger','blinde','discret']","atouts:['leger','pillard','tenace']"],
 # ---------- the names of the weapons elsewhere ----------
 ["pages.js","import {EXPLOITS} from './exploits.js';","import {EXPLOITS} from './exploits.js';\nimport {nomArme} from './noms_armes.js';"],
+["jouer.js","import {grand,action,lien,mots,ligne,colonnes,suite,ombre,fond,p} from './affiche.js';","import {grand,action,lien,mots,ligne,colonnes,suite,ombre,fond,p} from './affiche.js';\nimport {nomArme} from './noms_armes.js';"],
+["jouer.js","${me.classe.join(', ')}","${me.classe.map(nomArme).join(', ')}"],
 ["accueil.js","import {NEUVES} from './armes_neuves.js';","import {NEUVES} from './armes_neuves.js';\nimport {nomArme} from './noms_armes.js';"],
 ["regles.js","return b&&{t:'Prendre '+ARMS[b.a].n+","return b&&{t:'Prendre '+nomArme(ARMS[b.a].n)+"],
 ["regles.js","if(b)return{t:'Prendre '+ARMS[b.a].n+(","if(b)return{t:'Prendre '+nomArme(ARMS[b.a].n)+("],

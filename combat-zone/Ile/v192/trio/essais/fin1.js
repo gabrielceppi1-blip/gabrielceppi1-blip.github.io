@@ -1,0 +1,5 @@
+// goes on with the match that is there: the film of the victory, the last screen, the history
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),G=cz.BR.G,AI=cz.AI,T3=cz.BR.T3;const r=[];r.push('on '+G.on+' dead '+G.dead+' viv '+AI.alive()+' eq '+T3.equipes()+' film '+cz.CINE.on+' '+cz.BR.FV.S.on);
+if(G.on&&!cz.BR.FV.S.on){for(const a of[...AI.actors])if(a.alive&&!a.ally)AI.damage(a,1e9,AI.player);for(let i=0;i<20;i++)cz.tick(1/30);r.push('film '+cz.CINE.on+' '+cz.BR.FV.S.on)}
+r.push('film avec '+JSON.stringify(cz.BR.FV.st?.L?.map(q=>q.nom)));const t0=performance.now();let n=0;while(G.on&&performance.now()-t0<60000){for(let i=0;i<10;i++)cz.tick(1/20);n+=.5;if(Math.round(n*2)%10===0)await zz(1);if(n>8&&cz.BR.FV.S.on&&n%20<.5)r.push('t '+n)}
+r.push('fin après '+n+' s, G.on '+G.on);await zz(600);r.push('écran '+(document.getElementById('ecran')?.innerText??'').replace(/\n+/g,' | ').slice(0,400));r.push('histoire '+JSON.stringify(cz.C.a.histoire[0])+' parMode '+JSON.stringify(cz.C.a.parMode)+' classe trio du corps '+document.body.className);return r.join('\n')

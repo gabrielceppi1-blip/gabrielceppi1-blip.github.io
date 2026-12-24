@@ -386,3 +386,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **Mémoire de la carte graphique (24 décembre, 05:15 UTC)** : 6 Go, c'est trop, à réduire. But : environ 2 Go avec la même image, au début de la V2.
 - **Lancement, décision (24 décembre, 05:39 UTC)** : au début, uniquement sur le Google Play Store, « pour voir ce que ça donne ». Steam attend (pas les sous pour les 100 $ tout de suite). La version téléphone Android devient donc la première étape après la V2.
 - **Compte Google Play (24 décembre, 05:40 UTC)** : il existe déjà, avec le jeu « Dernier Rempart » (envoyé à Google le 17 décembre, en examen le 20). Rien à payer ni à ouvrir : Combat Zone sera une nouvelle application dans ce même compte.
+- **V1.9.2, essais (24 décembre, 05:46 UTC)** : on ne vérifie que l'Escarmouche dans cette version. La chasse aux bugs de tous les autres modes, c'est la V2.

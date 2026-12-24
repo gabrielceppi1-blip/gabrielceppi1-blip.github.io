@@ -1,0 +1,13 @@
+// Random walks of the player on one place, jumps on every edge: holes, ways out, traps. A {k, n (walks), ms}
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,G=B.G,AI=cz.AI,P=cz.body.start,K=cz.keys,f1=v=>+(+v).toFixed(1);if(cz.W.here?.id!==A.k||!G.on){if(G.on)B.quit();await zz(200);calm(0);cz.begin('esc',undefined,A.k);let ok=0;for(let i=0;i<600&&!ok;i++){await zz(100);ok=G.on&&document.getElementById('charge').style.display==='none'}calm(1);cz.show(true);if(!ok)return'ne part pas'}
+const V=B.AM.V,X=B.AM.X,E=AI.ETG,k=cz.W.here.K,y0=k.y0??5,edge=cz.W.here.edge,T0=performance.now();V.goal=99;const trous=[],dehors=[],pris=[],morts=[],hauts={};let n=0,now=performance.now(),dansVide=0;const R=(a,b)=>a+Math.random()*(b-a);
+for(let i=0;i<600&&V.phase!=='jeu';i++)cz.tick(1/30);
+const pied=()=>cz.AI.player.y,vire=()=>{for(let i=AI.actors.length;i--;)AI.actors.splice(i,1)};
+/* the round goes on for ever: one enemy far under the ground would do, but the clock is simply held */const tient=()=>{V.t=40;V.phase='jeu';G.hp=100;V.safe=0;X.S.anneau=null;G.dead=0;if(!AI.actors.length){}};
+while(n<(A.n??300)&&performance.now()-T0<(A.ms??80000)){vire();const c=E.tous[Math.random()*E.tous.length|0],q=160*160;cz.stand(AI.X(c%q),E.H[c]+.02,AI.Z(c%q),R(0,6.28));V.trous=0;tient();const x0=P.x,z0=P.z,h0=pied();let mort=0,yMin=9e9,cap=R(0,6.28),bas=0;K.KeyW=1;K.ShiftLeft=Math.random()<.7?1:0;
+ for(let i=0;i<30*7;i++){tient();if(i%40===0)cap+=R(-1.3,1.3);cz.look(cap,0);K.Space=Math.random()<.10?1:0;const hp=G.hp;cz.BR.G.hp=100;const tomb=V.trous;try{cz.tick(1/30)}catch(e){if(pris.length<6)pris.push('ERR '+e.message)}
+  const y=pied()-y0;if(k.vide!==undefined&&y<k.vide){dansVide++;mort=1;break}if(V.trous>tomb){trous.push([f1(x0),f1(-z0),'vers',f1(P.x),f1(-P.z)].join(' '));mort=1;break}if(edge(P.x,P.z)>.05&&dehors.length<12){dehors.push([f1(P.x),f1(-P.z),f1(y)].join(' '));break}hauts[Math.round(y)]=(hauts[Math.round(y)]??0)+1}
+ K.KeyW=K.ShiftLeft=K.Space=0;n++;
+ if(!mort){/* can he still leave this place? */for(let i=0;i<20;i++){tient();cz.tick(1/30)}const x=P.x,z=P.z,y=pied();let best=0;for(let d=0;d<8&&best<1.1;d++){K.KeyW=1;for(let i=0;i<40;i++){tient();cz.look(d*.785,0);K.Space=i%14===4?1:0;cz.tick(1/30);best=Math.max(best,Math.hypot(P.x-x,P.z-z))}K.KeyW=K.Space=0;if(best<1.1&&k.vide!==undefined&&pied()<y0+k.vide)break}if(best<1.1)pris.push([f1(x),f1(-z),f1(y-y0)].join(' '))}
+ if(n%6===0)await zz(0)}
+return`${A.k} : ${n} marches ; trous ${trous.length} ${trous.slice(0,10).join(' | ')} ; sorties ${dehors.length} ${dehors.join(' | ')} ; pris ${pris.length} ${pris.slice(0,14).join(' | ')} ; tombés dans le vide ${dansVide} ; hauteurs ${JSON.stringify(hauts)}`;

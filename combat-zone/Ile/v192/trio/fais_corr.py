@@ -96,13 +96,13 @@ x('autour.js',"<div class=\"cro\">${d.camps?","<div class=\"cro\">${d.m==='trio'
 x('autour.js',"<p>${esc(d.p)}</p></div><div class=\"eba\">","<p>${esc(d.p)}</p></div>${d.eq?.length?`<div class=\"en-eq\">${d.eq.map(([n,v,h])=>`<div style=\"--h:${h}\"><b class=\"a-moyen\">${esc(n)}</b><small>${esc(v)}</small></div>`).join('')}</div>`:''}<div class=\"eba\">")
 # ---------- the search, the picture of the place, the first words
 E='entree.js'
-x(E,"import {recherche,trouvee,endroit} from './autour.js';","import {recherche,trouvee,endroit} from './autour.js';import {nomFixe} from './trio.js';")
+x(E,"/** For each mode: how many places","import {nomFixe} from './trio.js';\n/** For each mode: how many places")
 x(E,"Reste près de ton équipe et dans la zone blanche.'},","Reste près de ton équipe et dans la zone blanche.'},trio:{n:60,b:'Soyez la dernière équipe debout',p:'20 équipes de trois sautent. Restez ensemble : tant que l’un de vous tient, il peut relever les autres.'},")
 x(E,"t=m==='solo'?'BATTLE ROYALE · SOLO':m==='duo'?'BATTLE ROYALE · '+((c.NET.room?.joueurs?.length??1)>2?'ÉQUIPE':'DUO'):","t=m==='solo'?'BATTLE ROYALE · SOLO':m==='trio'?'BATTLE ROYALE · TRIO':m==='duo'?'BATTLE ROYALE · '+((c.NET.room?.joueurs?.length??1)>2?'ÉQUIPE':'DUO'):")
 x(E,"c.dur()&&m!=='solo'&&m!=='duo'&&","c.dur()&&m!=='solo'&&m!=='duo'&&m!=='trio'&&")
 x(E,"/^(solo|duo)$/.test(m))return seul()","/^(solo|duo|trio)$/.test(m))return seul()")
 x(E,"/^(solo|duo)$/.test(m)?m:''};","/^(solo|duo|trio)$/.test(m)?m:''};")
-x(E,"if(/^(solo|duo)$/.test(m))c.AI.actors","if(m==='trio')c.BR.T3.noms(noms.splice(0,2));if(/^(solo|duo|trio)$/.test(m))c.AI.actors")
+x(E,"if(/^(solo|duo)$/.test(m))c.AI.actors","if(m==='trio'){c.BR.T3.noms(noms.slice(0,2));noms=noms.slice(2)}if(/^(solo|duo|trio)$/.test(m))c.AI.actors")
 x(E,"if(!/^(solo|duo)$/.test(m)){const q","if(!/^(solo|duo|trio)$/.test(m)){const q")
 x(E,"L.m==='duo'?BUTS.duo.b:BUTS.solo.b","L.m!=='solo'?BUTS.duo.b:BUTS.solo.b")
 x(E,"function lieu(m,id){","""/** The three of them, with their level: the friends of the room, then the bots who take the free places. */

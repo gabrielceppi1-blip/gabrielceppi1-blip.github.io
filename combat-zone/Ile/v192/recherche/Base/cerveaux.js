@@ -113,9 +113,9 @@ function mene(a,dt,z){let b=a.c_but;if(b&&(now>b.fin||b.t!==cercle(z)&&!dedans(b
 // ---------- The circle ----------
 const FERME=[60,55,45,35,30,45];
 /** Must he leave for the next circle now? off: metres to it. The one who still lacks everything stays a little longer. */
-function part(a,off,z){const k=de(a),w=besoin(a)>34?Math.min(a.wary,8):a.wary;const p=Math.min(z.phase,5);if(z.closing)return p>1||off/3>z.left-16||z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z)<70+w;return z.left<off/3.1-FERME[p]*[.72,.3,0,0,0,0][p]+w+(p<2?12:6)}
+function part(a,off,z){const k=de(a),w=besoin(a)>34?Math.min(a.wary,8):a.wary;const p=Math.min(z.phase,5);if(z.closing)return p>1||off/2.6>z.left-20||z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z)<110+w;return z.left<off/(p<2?2.5:3)-FERME[p]*[.72,.3,0,0,0,0][p]+w+(p<2?12:6)}
 /** The wall comes and he is still far outside: nobody goes on shooting there, he breaks off and runs. */
-function urgence(a,z){if(a.brain||a.nage||a.i_lar||a.inside&&a.area?.ready)return;const t=cercle(z),off=hyp(a.x-t.x,a.z-t.z)-t.r;if(off<=0)return;const T=z.closing?z.left:z.left+FERME[Math.min(z.phase,5)],m=z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z);if(off/3.2+9<T&&!(z.closing&&m<12)&&m>0)return;if(a.state==='fuite'&&!a.target){a.wake=Math.max(a.wake,1);return}
+function urgence(a,z){if(a.brain||a.nage||a.i_lar||a.inside&&a.area?.ready)return;const t=cercle(z),off=hyp(a.x-t.x,a.z-t.z)-t.r;if(off<=0)return;const T=z.closing?z.left:z.left+FERME[Math.min(z.phase,5)],m=z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z);/* the ways go round the houses and the cliffs */if(off/2.7+12<T&&!(z.closing&&m<12)&&m>0)return;if(a.state==='fuite'&&!a.target){a.wake=Math.max(a.wake,1);return}
  const b=a.target;if(b&&m>5&&hyp(b.x-a.x,b.z-a.z)<12&&off/3.8<T)return;a.target=a.last=a.via=a.home=a.steps=a.c_but=null;a.h_q=null;a.tient=0;a.low=false;a.wake=R(1.6,3);a.state='fuite';travel(a,...coin(a,z,1)??[t.x,t.z])}
 /** The circle has moved while he was running towards the old one: he turns towards the new one. */
 function suit(a,z){const t=cercle(z),e=a.path?.[a.path.length-1];if(a.state!=='fuite'||!e||a.c_cer===t||a.asked)return;a.c_cer=t;if(dedans({x:e[0],z:e[1]},t,-2)||dedans(a,t))return;const p=coin(a,z,1);if(p)travel(a,...p)}

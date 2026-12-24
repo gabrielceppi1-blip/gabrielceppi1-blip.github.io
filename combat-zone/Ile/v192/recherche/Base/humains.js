@@ -9,7 +9,7 @@ const EUX=[
  {q:.50,pose:.50,suit:.82,marche:.88,pause:[.12,.32],long:[3,8],vise:.10,chasse:4.9},
  {q:.53,pose:.40,suit:.88,marche:.92,pause:[.09,.25],long:[3,7],vise:.12,chasse:5.1}];
 export const NIVEAUX=[
- {t:'recrue',vu:[.12,.34],react:[.20,.42],p:.27,cale:1.5,mene:.36,tete:.04,recul:.050,cadre:.17,vif:6.5,max:5.2,elan:34,rate:.30,trembl:.060,vue:.80,oreille:.70,coin:.15,regard:.30,abri:.25,peur:24,soin:45,saut:.03,fige:.36,bas:.10,change:.10,grenade:.25,cote:.25,guet:.20,erreur:.55,lent:1.35,route:4.3},
+ {t:'recrue',vu:[.10,.29],react:[.18,.37],p:.27,cale:1.5,mene:.36,tete:.04,recul:.050,cadre:.17,vif:6.5,max:5.2,elan:34,rate:.30,trembl:.060,vue:.80,oreille:.70,coin:.15,regard:.30,abri:.25,peur:24,soin:45,saut:.03,fige:.36,bas:.10,change:.10,grenade:.25,cote:.25,guet:.20,erreur:.55,lent:1.35,route:4.3},
  {t:'intermédiaire',vu:[.07,.20],react:[.13,.27],p:.37,cale:1.0,mene:.50,tete:.09,recul:.034,cadre:.12,vif:8.5,max:7,elan:52,rate:.22,trembl:.038,vue:.95,oreille:1,coin:.50,regard:.45,abri:.62,peur:40,soin:60,saut:.07,fige:.15,bas:.15,change:.40,grenade:.50,cote:.35,guet:.25,erreur:.32,lent:1.2,route:3.6},
  {t:'confirmé',vu:[.06,.16],react:[.12,.24],p:.46,cale:.7,mene:.63,tete:.15,recul:.022,cadre:.10,vif:10.5,max:9,elan:76,rate:.15,trembl:.024,vue:1.1,oreille:1.2,coin:.80,regard:.55,abri:.86,peur:48,soin:75,saut:.12,fige:.08,bas:.17,change:.75,grenade:.75,cote:.40,guet:.32,erreur:.18,lent:1.1,route:3.1},
  {t:'expert',vu:[.05,.15],react:[.10,.21],p:.51,cale:.55,mene:.72,tete:.20,recul:.014,cadre:.09,vif:12.5,max:10.5,elan:98,rate:.10,trembl:.016,vue:1.2,oreille:1.35,coin:.95,regard:.62,abri:.92,peur:45,soin:85,saut:.14,fige:.05,bas:.16,change:.90,grenade:.85,cote:.42,guet:.34,erreur:.10,lent:1.03,route:2.9}].map((h,i)=>({...h,...EUX[i]}));
@@ -40,10 +40,10 @@ function choix(a){const h=a.hu,L=S.list;VU.length=0;let la;for(const b of L){if(
 /** Behind his back one hears steps, one does not see. */
 function ignore(a,b,d,k){if(b===a.target||b===a.alarm)return false;const h=a.hu;if(b.noise>0&&d<55*h.oreille)return false;if(k<1.15)return false;const v=Math.hypot(b.vx??0,b.vz??0);return d>(b.ninja?1:v>3.4?8:v>1.6?4.5:1.8)*h.oreille}
 /** Somebody new: it takes a moment before he notices. true: not yet. */
-function tarde(a,b,d){const h=a.hu;if(a.h_q!==b||now-a.h_vu>1.6){a.h_q=b;const v=Math.hypot(b.vx??0,b.vz??0),k=Math.abs(ang(Math.atan2(a.x-b.x,a.z-b.z)-a.yaw));a.h_du=now+R(...h.vu)*(a.alarm===b||a.target?k>1.5?1:.45:1)*(1+Math.min(1.2,d/70)+k*.35)*(d<9?.7:1)*(v<.6?1.35:1)*((b.eye??1.5)<1.2?1.4:1)*(b.noise>0?.7:1)*(a.last?.7:1)}
+function tarde(a,b,d){const h=a.hu;if(a.h_q!==b||now-a.h_vu>1.6){a.h_q=b;const v=Math.hypot(b.vx??0,b.vz??0),k=Math.abs(ang(Math.atan2(a.x-b.x,a.z-b.z)-a.yaw));a.h_du=now+R(...h.vu)*(a.alarm===b||a.target?k>1.5?1:.45:1)*(S.arene?.78:1)*(1+Math.min(1.2,d/70)+k*.35)*(d<9?.7:1)*(v<.6?1.35:1)*((b.eye??1.5)<1.2?1.4:1)*(b.noise>0?.7:1)*(a.last?.7:1)}
  a.h_vu=now;if(now>=a.h_du)return false;a.alarm=b;a.wake=Math.min(a.wake,Math.max(.03,a.h_du-now));return true}
 /** He has seen him: the time to react; the first movement of the hand goes too far or not far enough. */
-function trouve(a,b,d){const h=a.hu,e=ang(Math.atan2(a.x-b.x,a.z-b.z)-a.yaw);a.h_err=e*G()*h.rate*1.2+G()*.03;a.h_suit=h.n*.06;a.strafeT=0;a.h_neuf=1;a.h_dure=a.h_rien=a.h_mur=a.h_nb=0;a.h_tv=undefined;a.h_soin=0;a.tient=0;return R(...h.react)*(Math.abs(e)>1.5?1.6:S.arene?.86:1)*(1+Math.min(.8,d/110))*(a.last?.75:1)}
+function trouve(a,b,d){const h=a.hu,e=ang(Math.atan2(a.x-b.x,a.z-b.z)-a.yaw);a.h_err=e*G()*h.rate*1.2+G()*.03;a.h_suit=h.n*.06;a.strafeT=0;a.h_neuf=1;a.h_dure=a.h_rien=a.h_mur=a.h_nb=0;a.h_tv=undefined;a.h_soin=0;a.tient=0;return R(...h.react)*(Math.abs(e)>1.5?1.6:S.arene?.74:1)*(1+Math.min(.8,d/110))*(a.last?.75:1)}
 /** The look: a mass that starts, brakes, goes a little too far and comes back. */
 function regard(a,q,near){const h=a.hu;if(!near||q>.075){a.yaw+=ang(a.look-a.yaw)*Math.min(1,q*(a.target?8:6));a.h_w=0;return}
  const t=!!a.target||a.state==='combat';let L=a.look;if(t){a.h_err=(a.h_err??0)*Math.exp(-q*(2.6+h.n*1.3));a.h_eq=(a.h_eq??0)*Math.exp(-q*2.4)+G()*h.trembl*Math.sqrt(q)*2.2;L+=a.h_err+a.h_eq*(1.7-Math.min(1,(a.h_suit??0)/h.cale))}

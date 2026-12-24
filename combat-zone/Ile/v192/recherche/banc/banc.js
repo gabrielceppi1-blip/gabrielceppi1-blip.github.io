@@ -173,7 +173,7 @@ body.affiche #adieu{background:#150b1a;font-family:Affiche,sans-serif}
     const [a, b] = DUREE[m2] ?? AUTRES, D = a + (b - a) * R2() ** 1.2, E = [], u2 = (p, q2) => p + R2() * (q2 - p), grande = tot > 24, T = Math.min(grande ? 11 : 7, Math.max(2.4, D * u2(0.16, 0.3)));
     const n = T > 5.5 && R2() < 0.55 ? 3 : T > 3.4 && R2() < 0.8 ? 2 : 1;
     for (let i = 0; i < n; i++) E.push({ t: T * [0, 0.42, 0.72][i] * (n === 2 ? 1.25 : 1), k: "cercle", v: CERCLES[i] });
-    const cer = CERCLES[n - 1], bas = n > 1 ? CERCLES[n - 2] : 18, ms = Math.round(u2(Math.max(19, bas - 6), cer - 3));
+    const cer = CERCLES[n - 1], bas = n > 1 ? CERCLES[n - 2] : 18, ms = Math.round(u2(n > 1 ? bas + 1 : 19, cer - 3));
     if (T > 4.2 && R2() < 0.5) E.push({ t: T * u2(0.8, 0.88), k: "plein", v: Math.round(u2(bas, cer)) });
     E.push({ t: T, k: "salon", v: ms });
     let large = cer;
@@ -274,7 +274,7 @@ body.affiche #cherche .cro .rl.n60{grid-auto-flow:column;grid-template-rows:repe
 body.affiche #cherche .cro .rl.trois{grid-template-columns:repeat(3,314u);column-gap:38u}body.affiche #cherche .cro .rl.trois i{width:314u;font-size:30u;grid-template-columns:minmax(0,1fr) auto 66u}#cherche .cro .rl.trois i>small{margin-left:10u;font-size:18u}body.affiche #cherche .cro:has(.trois){gap:14u;top:34u}body.affiche #cherche .cro:has(.trois) .n60{grid-template-rows:repeat(19,auto)}
 #cherche:has(.n60) .at-trait{width:640u}
 body.affiche #cherche button.va{left:460u;opacity:0;pointer-events:none;transition:opacity .4s}body.affiche #cherche button.va.la{opacity:1;pointer-events:auto}
-@media(max-height:480px){body.affiche #cherche .rq{left:44u;top:auto;bottom:170u}#cherche .rn{left:44u;top:auto;bottom:210u}body.affiche #cherche button.va{left:400u}}`.replace(/(-?\d*\.?\d+)u\b/g, "calc($1*var(--u))");
+@media(max-height:480px){body.affiche #cherche .rq{left:44u;top:auto;bottom:170u}#cherche .rn{left:44u;top:auto;bottom:222u}body.affiche #cherche button.va{left:400u}#cherche .at-trait{bottom:168u!important}#cherche .at-bas{bottom:66u!important}#cherche .at-bas .cpt{display:block!important}body.affiche #cherche .cro:has(.n60){display:none!important}body.affiche #cherche .cro{right:44u;top:24u;gap:12u}body.affiche #cherche .cro .rl i{width:430u;height:38u;font-size:27u;line-height:38u}body.affiche #cherche .cro .rl:has(i:nth-child(13)) i{height:33u;font-size:24u;line-height:33u}}`.replace(/(-?\d*\.?\d+)u\b/g, "calc($1*var(--u))");
   var mis = false;
   var coul = (v) => v < 45 ? "" : v < 70 ? "ms2" : "ms3";
   var ping = (v) => `<u class="${coul(v)}">${v}<small>ms</small></u>`;
