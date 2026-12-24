@@ -444,3 +444,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Il veut l'outil de dessin, pour dessiner lui-même les maps du mode 24/7 : il pense à Nuketown 2025 et à Shipment, « et que tu me les fasses pareil ».
 - Outil refait pour les petites maps et envoyé (maisons, conteneurs, escaliers, départs ; copie dans combat-zone/outils).
 - Réponse donnée : pas de copie de ces deux maps, même à partir d'un dessin. Ses dessins à lui deviennent deux maps originales, et remplacent s'il veut Les Lilas et La Cale. Demander : hauteurs, étages, ambiance.
+- 22 h 10 : il redemande Nuketown 2025 et Shipment à l'identique. Réponse : non, définitif. Proposé deux petites maps originales avec le même rythme : « Le Moulin » (deux bases très proches, un canal au milieu) et « La Fonderie » (carré très serré, couloirs qui se croisent), pour le mode 24/7, juste après la V2.5. En attente de son accord ou de ses dessins.
