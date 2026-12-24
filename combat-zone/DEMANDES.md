@@ -406,3 +406,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Les deux grandes fins : il les montre à ses collègues et dira laquelle garder. Ne rien enlever avant sa réponse.
 - Très déçu par Valbrune. Il veut une troisième map zombies, « exactement la map zombie ville de BO2 ».
 - Réponse donnée : pas de copie identique (map d'un jeu vendu, danger pour le compte Play Store). Proposé : une ville en feu à nous, petite et nerveuse, avec les mêmes sensations. En attente de son accord.
+- Il insiste : jeu gratuit, « au moins pour moi ». Réponse : toujours pas de copie de la map de BO2, même gratuite ou privée. Proposé à la place une ville originale (cinéma, caserne de pompiers, marché couvert, tram déraillé, incendie qui avance), sans la lave, le bar et la banque de la première proposition, trop proches. En attente de son accord.
