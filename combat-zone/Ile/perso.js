@@ -3,6 +3,7 @@ import * as T from 'three';
 import {ARMS,pieces} from './fusils.js';
 import {bytes,json,v3,LEGER} from './monde.js';
 import {bouts} from './nage.js';
+import {vif,atelier} from './eclats.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 /** Where one copy gives way to a lighter one, in metres for somebody of ordinary size. The two last ones are closed skins: no hole, however far. */
 const PAS={soldat:[8,24,60],soldat2:[8,24,60],raid:[8,24,60],chien:[15],colosse:[9,20,42],gonfle:[8,18,38],behemoth:[13,30,70],mort:[6.5,15,36]};
@@ -54,6 +55,8 @@ for(const n in D.gens)if(!only||only.includes(n))await kind(n,n==='behemoth');
 function charge(n){const k=kinds[n];if(k?.img){const f=k.img;k.img=null;f().catch(()=>{k.img=f})}}
 // The weapons follow the last bone.
 const guns={};function gun(name,parts,grip){const L=[];for(const[p,x=0,y=0,z=0]of parts)for(const m of W.single(p,'far').children){const g=m.geometry.clone().translate(x,y-.055-grip[1],z+.083+grip[0]),n=g.attributes.position.count,one=(v,c)=>new T.BufferAttribute(new Float32Array(n*c).fill(0).map((_,i)=>c===1?v:i%c?0:v),c);g.setAttribute('os',one(GUN,2));g.setAttribute('poids',one(1,2));g.setAttribute('haut',one(1,1));g.setAttribute('pli',one(1,1));g.setAttribute('peau',one(0,1));const s=m.material,at=inst();L.push({at,o:mesh(g,skin(new T.MeshStandardMaterial({map:s.map,color:s.color,roughness:s.roughness,metalness:s.metalness,metalnessMap:s.metalnessMap})),at),n:0})}guns[name]=L}
+/** The weapon of a friend in its living paint: the same shapes; the ordinary one until it is ready. */
+const vives={};const vive=a=>{const k=a.gun+'|'+a.peau;if(!vives[k]){const L=guns[a.gun].map(l=>{const at=inst();return{at,o:mesh(l.o.geometry,vif(l.o.material,a.peau),at),n:0}});vives[k]=1;const f=()=>{guns[k]=L};atelier.compile?atelier.compile(L.map(l=>l.o)).then(f):f()}return guns[k]??guns[a.gun]};
 if(!only)for(const a of ARMS)gun(a.n,pieces(a),a.grip);
 // Soft shadow under the feet: the big shadow of the island does not move.
 const c=document.createElement('canvas');c.width=c.height=64;{const p=c.getContext('2d'),g=p.createRadialGradient(32,32,2,32,32,31);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(.5,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');p.fillStyle=g;p.fillRect(0,0,64,64)}
@@ -62,7 +65,7 @@ const f=new T.Frustum,m4=new T.Matrix4,sp=new T.Sphere(v3(),1.4);let fine=1;
 const push=(s,a,col,z=1)=>{if(s.n>=MAX)return;const i=s.n++*4,[A,B,C,D,E]=s.at;A.array[i]=a.x;A.array[i+1]=a.y;A.array[i+2]=a.z;A.array[i+3]=a.yaw;B.array[i]=a.f0;B.array[i+1]=a.f1;B.array[i+2]=a.mix;B.array[i+3]=a.pitch;C.array[i]=col[0];C.array[i+1]=col[1];C.array[i+2]=col[2];C.array[i+3]=a.size*z;D.array[i]=a.f2??a.f1;D.array[i+1]=a.fr??0;D.array[i+2]=a.jambes??0;D.array[i+3]=a.recul??0;E.array[i]=a.penX??0;E.array[i+1]=a.penZ??0;E.array[i+2]=a.bas??0;E.array[i+3]=a.flash>0?a.flash:a.team==='z'?-1:0};
 /** Draws everybody: {kind, x, y, z, yaw, pitch, clip…}. */
 function draw(list,cam,zoom=1){for(const n in kinds)for(const l of kinds[n].lod)l.n=0;for(const n in guns)for(const l of guns[n])l.n=0;blob.count=0;f.setFromProjectionMatrix(m4.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));const e=cam.position,q=(phone?.5:1)*zoom*fine,far=(phone?170:320)*zoom;
-  for(const a of list){if(a.hidden||a.gene)continue;const d=Math.hypot(a.x-e.x,a.y-e.y,a.z-e.z);if(d>far)continue;sp.center.set(a.x,a.y+.95*a.size,a.z);sp.radius=1.5*a.size;if(!f.intersectsSphere(sp))continue;const K=kinds[a.kind]??kinds.zombie1??kinds.soldat2;if(K.img)charge(a.kind);const P=K.pas,m=d/(q*a.size);let i=0;while(i<K.lod.length-1&&m>P[i])i++;push(K.lod[i],a,a.tint,K.ech);if(a.gun&&d<(phone?70:140)*zoom)for(const l of guns[a.gun])push(l,a,W1);if(a.sol!==undefined&&d<90&&blob.count<160)blob.setMatrixAt(blob.count++,m4.makeScale(a.size,1,a.size).setPosition(a.x,a.sol+.03,a.z))}
+  for(const a of list){if(a.hidden||a.gene)continue;const d=Math.hypot(a.x-e.x,a.y-e.y,a.z-e.z);if(d>far)continue;sp.center.set(a.x,a.y+.95*a.size,a.z);sp.radius=1.5*a.size;if(!f.intersectsSphere(sp))continue;const K=kinds[a.kind]??kinds.zombie1??kinds.soldat2;if(K.img)charge(a.kind);const P=K.pas,m=d/(q*a.size);let i=0;while(i<K.lod.length-1&&m>P[i])i++;push(K.lod[i],a,a.tint,K.ech);if(a.gun&&d<(phone?70:140)*zoom)for(const l of a.peau&&!phone?vive(a):guns[a.gun])push(l,a,W1);if(a.sol!==undefined&&d<90&&blob.count<160)blob.setMatrixAt(blob.count++,m4.makeScale(a.size,1,a.size).setPosition(a.x,a.sol+.03,a.z))}
   const end=l=>{l.o.visible=l.n>0;l.o.geometry.instanceCount=l.n;if(l.s){l.s.visible=l.n>0;l.s.userData.n=l.n}if(l.n)for(const a of l.at){a.clearUpdateRanges();a.addUpdateRange(0,l.n*4);a.needsUpdate=true}};for(const n in kinds)kinds[n].lod.forEach(end);for(const n in guns)guns[n].forEach(end);blob.visible=blob.count>0;blob.instanceMatrix.needsUpdate=true}
 /** The shadow of the player, who has no body to see: only the light knows of it. */
 const mine={};let shown=[];

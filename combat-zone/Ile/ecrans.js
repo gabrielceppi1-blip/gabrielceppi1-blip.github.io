@@ -11,6 +11,7 @@ const CSS=`#ecran{display:none;position:fixed;inset:0;z-index:8;overflow:hidden;
 @media(max-height:480px){#ecran .tx{bottom:calc(64*var(--u))}#ecran h1{font-size:calc(100*var(--u))}#ecran .chi{margin-top:calc(14*var(--u))}#ecran .chi b{font-size:calc(46*var(--u))}#ecran.debut .tx{top:calc(30*var(--u));bottom:calc(40*var(--u))}#ecran.debut h1{font-size:calc(84*var(--u))}#ecran.debut p:nth-of-type(2){font-size:calc(36*var(--u))}#ecran.mort h1{font-size:calc(100*var(--u))}#ecran .suite{bottom:calc(20*var(--u))}}
 @keyframes ec_zoom{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes ec_mont{from{opacity:0;transform:translateY(14px)}}@keyframes ec_bar{from{width:0}to{width:100%}}@keyframes ec_app{from{opacity:0}}@keyframes ec_num{0%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.85)}}`;
 import {film} from './film.js';
+import {ecran,apres} from './autour.js';
 export function screens({phone}){
 const st=document.createElement('style');st.textContent=CSS;document.head.append(st);const e=document.createElement('div');e.id='ecran';const n=document.createElement('div');n.id='compte';document.body.append(e,n);
 const RAMPE=14.3;let clock=0,go=null,hold=false,since=0;const esc=t=>String(t??'').replace(/[<&]/g,x=>x==='<'?'&lt;':'&amp;');
@@ -18,18 +19,18 @@ function put(cls,h){clearTimeout(clock);e.className=cls;e.innerHTML=h;e.style.di
 function fade(){clearTimeout(clock);e.style.opacity=0;clock=setTimeout(()=>{e.style.display='none';e.innerHTML=''},450)}
 /** Lets go of the last screen: what had to follow follows. */
 function next(){if(!go)return;const f=go;go=null;hold=false;fade();f()}
-const body=(o,sec)=>`<div class="fd" style="background-image:url(${o.im??''})"></div><div class="vo"></div><div class="tx"><small>${esc(o.up)}</small><h1>${esc(o.t)}</h1>${(o.p??[]).map(x=>`<p>${esc(x)}</p>`).join('')}${o.n?`<div class="chi">${o.n.map(([v,k])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>`:''}</div>${sec?`<div class="bar" style="animation-duration:${sec}s"></div>`:''}`;
+const body=(o,sec)=>ecran?ecran(o,sec):`<div class="fd" style="background-image:url(${o.im??''})"></div><div class="vo"></div><div class="tx"><small>${esc(o.up)}</small><h1>${esc(o.t)}</h1>${(o.p??[]).map(x=>`<p>${esc(x)}</p>`).join('')}${o.n?`<div class="chi">${o.n.map(([v,k])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>`:''}</div>${sec?`<div class="bar" style="animation-duration:${sec}s"></div>`:''}`;
 addEventListener('keydown',k=>{if(go&&performance.now()-since>1200&&/^(Space|Enter|KeyE)$/.test(k.code)){k.preventDefault();k.stopImmediatePropagation();next()}},true);
-for(const k of['mousedown','touchstart'])addEventListener(k,x=>{if(go&&performance.now()-since>1200){x.stopPropagation();next()}},true);
+for(const k of['mousedown','touchstart'])addEventListener(k,x=>{if(go&&x.target?.closest?.('.a-relance')){x.stopPropagation();dispatchEvent(new KeyboardEvent('keydown',{code:'KeyN'}));return}if(go&&performance.now()-since>1200){x.stopPropagation();next()}},true);
 return{
 /** The match waits behind (unless stop is false: two players). */
 start(o,sec=3.8,stop=true){go=null;hold=stop;put('debut',body(o,sec));film({phone}).marche(e,RAMPE);clock=setTimeout(()=>{hold=false;fade()},sec*1000)},
 death(o,sec=3){if(go)return;hold=false;since=performance.now();put('mort',body(o));clock=setTimeout(fade,sec*1000)},
-final(o,then,sec=8){hold=true;since=performance.now();put(o.won?'gagne':'perdu',body(o,sec)+`<div class="suite">${phone?'Touche l’écran':'Clique'} pour continuer</div>${o.encore?'<div class="relance">RELANCER<b>N</b></div>':''}`);go=then;clock=setTimeout(next,sec*1000)},
+final(o,then,sec=8){hold=true;since=performance.now();put(o.won?'gagne':'perdu',body(o,sec)+apres(phone,o.encore));go=then;clock=setTimeout(next,sec*1000)},
 clear(){go=null;hold=false;clearTimeout(clock);e.style.display='none';e.innerHTML='';n.className=''},
 count(t){n.textContent=t;n.className='';void n.offsetWidth;n.className='la'},
 /** Escape: nothing stays above the menu; at the end of a match it goes on at once. */
 leave(){if(go)next();else if(e.className==='debut'||hold){hold=false;clearTimeout(clock);e.style.display='none';e.innerHTML=''}n.className=''},
-get hold(){return hold},
+get hold(){return hold},/** The match waits behind another screen (entree.js). */garde(v){hold=!!v},
 /** The world slows down for a second when one falls. */
 get pace(){return e.className==='mort'&&e.style.opacity==='1'&&performance.now()-since<1100?.35:1}}}

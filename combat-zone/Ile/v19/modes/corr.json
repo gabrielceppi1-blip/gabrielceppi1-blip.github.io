@@ -1,0 +1,242 @@
+[
+[
+"modes.js",
+"import {TIRAGE} from './armes_neuves.js';",
+"import {TIRAGE} from './armes_neuves.js';\nimport {NOUVEAUX,plus} from './modes_plus.js';"
+],
+[
+"modes.js",
+"pose ou désamorce la bombe'}];",
+"pose ou désamorce la bombe'},...NOUVEAUX];"
+],
+[
+"modes.js",
+"function birth(t,first){",
+"function birth(t,first){const xb=X.birth(t,first);if(xb)return xb;"
+],
+[
+"modes.js",
+"g=Math.atan2(p.x,p.z);for(const k of",
+"g=X.cap(p);for(const k of"
+],
+[
+"modes.js",
+"AI.arm(a,V.mode==='melee'||",
+"AI.arm(a,X.arme(rec)??(V.mode==='melee'||"
+],
+[
+"modes.js",
+"GUN():rec.gun);a.free",
+"GUN():rec.gun));a.free"
+],
+[
+"modes.js",
+"const L=c.classe().map(c.gun);",
+"const L=X.armes()??c.classe().map(c.gun);"
+],
+[
+"modes.js",
+"V.streak=0;V.safe=1.5}\n",
+"V.streak=0;V.safe=1.5;X.pose()}\n// The modes of version 1.9 (modes_plus.js): every « X. » below is a question put to them.\nconst X=plus(c,V,{net,guest,mates,foes,birth,face:p=>face(p),under:p=>under(p),bot,me,survey,cells:()=>cells,end:(...a)=>end(...a),spot:(...a)=>spot(...a)});\n"
+],
+[
+"modes.js",
+"AI.S.pace=1;const n=mode==='rd'||mode==='h24'",
+"AI.S.pace=1;if(X.begin(mode))return;const n=mode==='rd'||mode==='h24'||mode==='conf'"
+],
+[
+"modes.js",
+"(mode!=='melee'?'Élimine l’équipe adverse",
+"(mode==='conf'?'Ramasse les plaques des ennemis : premier à '+V.goal:mode!=='melee'?'Élimine l’équipe adverse"
+],
+[
+"modes.js",
+"function aim(a){const r=a.rec;",
+"function aim(a){const r=a.rec,xa=X.aim(a);if(xa)return xa;"
+],
+[
+"modes.js",
+"if(a.free>0){a.free-=dt;a.wx=a.wz=0;return}\n",
+"if(a.free>0){a.free-=dt;a.wx=a.wz=0;return}if(X.think(a,dt))return;\n"
+],
+[
+"modes.js",
+"const PH=['','pret','jeu','bilan','fin'];",
+"const PH=['','pret','jeu','bilan','fin','arbre'];"
+],
+[
+"modes.js",
+"p.a&&!p.a.alive?1:0])]}",
+"p.a&&!p.a.alive?1:0,X.col(p)]),X.state()]}"
+],
+[
+"modes.js",
+"won,tie,why,P]){const p=PH[ph]",
+"won,tie,why,P,plus_]){const p=PH[ph]"
+],
+[
+"modes.js",
+"([name,team,k,d,me,dead])=>({name:",
+"([name,team,k,d,me,dead,pl])=>({pl,name:"
+],
+[
+"modes.js",
+" if(V.phase==='bilan')return;if(p==='pret'){V.wait=w;",
+" if(V.phase==='bilan'||X.mirror(p,w,plus_))return;if(p==='pret'){V.wait=w;"
+],
+[
+"modes.js",
+"if(a.arm&&G.items.length<16",
+"if(a.arm&&!X.sec&&G.items.length<16"
+],
+[
+"modes.js",
+"if(by.rec.run%7===0&&V.mode!=='rd'",
+"if(by.rec.run%7===0&&!X.sec&&V.mode!=='rd'"
+],
+[
+"modes.js",
+" if(V.mode!=='rd'&&a.rec&&!a.remote)a.rec.back=V.mode==='h24'?",
+" X.fell(a,by);if(V.mode!=='rd'&&!X.sec&&a.rec&&!a.remote)a.rec.back=V.mode==='h24'||V.mode==='conf'?"
+],
+[
+"modes.js",
+"function died(why,by){score(by,AI.player);",
+"function died(why,by){score(by,AI.player);if(X.died(why,by))return;"
+],
+[
+"modes.js",
+"1e9:V.mode==='h24'?1.6:3.5",
+"1e9:V.mode==='h24'||V.mode==='conf'?1.6:3.5"
+],
+[
+"modes.js",
+"1.8:V.mode==='h24'?1.3:3)",
+"1.8:V.mode==='h24'||V.mode==='conf'?1.3:3)"
+],
+[
+"modes.js",
+"V.at[1])>2.5)",
+"V.at[1])>(X.sec?.5:2.5))"
+],
+[
+"modes.js",
+"V.wait-=dt;if(V.wait<=0)close();return}\n",
+"V.wait-=dt;if(V.wait<=0)close();return}\n if(X.tick(dt))return;\n"
+],
+[
+"modes.js",
+"if((V.hold-=dt)>0)return;if(tdm()){",
+"if((V.hold-=dt)>0)return;if(team()){"
+],
+[
+"modes.js",
+"c.finish({title:V.tie",
+"c.finish(X.fin({title:V.tie"
+],
+[
+"modes.js",
+"bonus:(V.extra??0)+V.best*20})}",
+"bonus:(V.extra??0)+V.best*20}))}"
+],
+[
+"modes.js",
+"function stop(){V.on=false;",
+"function stop(){X.stop();V.on=false;"
+],
+[
+"modes.js",
+" while(e.children.length<L.length)",
+" X.draw(dt,L);while(e.children.length<L.length)"
+],
+[
+"modes.js",
+"const me=V.P[0];let h;if(V.mode==='melee')",
+"const me=V.P[0];let h=X.hud();if(h);else if(V.mode==='melee')"
+],
+[
+"modes.js",
+"else if(G.dead&&V.phase==='jeu')h+=",
+"else if(X.sec);else if(G.dead&&V.phase==='jeu')h+="
+],
+[
+"modes.js",
+"if(h!==last){last=h;",
+"h+=X.sous()??'';if(h!==last){last=h;"
+],
+[
+"modes.js",
+"if(c.tab()||V.phase==='bilan'){const li=",
+"if((c.tab()||V.phase==='bilan')&&!X.tableau()){const li="
+],
+[
+"modes.js",
+"function chart(mp,u,big){if(V.mode!=='rd')return;",
+"function chart(mp,u,big){X.chart(mp,u,big);if(V.mode!=='rd')return;"
+],
+[
+"modes.js",
+"return{V,mate,",
+"return{X,V,mate,"
+],
+[
+"regles.js",
+"const AM=versus({SR,...c,",
+"const AM=versus({SR,...c,hurt:(...a)=>hurt(...a),"
+],
+[
+"regles.js",
+"if(!G.dead&&G.calm>(EN.tenace?2.2:4.5))",
+"if(!G.dead&&!AM.X.fige&&G.calm>(EN.tenace?2.2:4.5))"
+],
+[
+"jeu.js",
+"import {MODES} from './modes.js';",
+"import {MODES} from './modes.js';\nimport {cartesDe,CONSIGNES} from './modes_plus.js';"
+],
+[
+"jeu.js",
+"rd:['RECHERCHE ET DESTRUCTION'",
+"...CONSIGNES,rd:['RECHERCHE ET DESTRUCTION'"
+],
+[
+"jeu.js",
+"const mini=m==='h24'?1:0,CARTES=ALL.filter(k=>(k.mini??0)===mini),sac=mini?'cz_sac24':'cz_sac';",
+"const CARTES=cartesDe(m,ALL),sac=CARTES.length===ALL.length?'cz_sac_t':CARTES[0].mini?'cz_sac24':'cz_sac';"
+],
+[
+"jeu.js",
+"shotOf(['base','cale','quai7','bourg'][i])",
+"shotOf(['base','cale','quai7','bourg','depot9','usine','lilas','ruines'][i])"
+],
+[
+"jeu.js",
+"tab:()=>!!keys.Tab,",
+"tab:()=>!!keys.Tab,clic:()=>!!(keys.M0||pad.fire),"
+],
+[
+"jeu.js",
+"*(1+.04*BR.lvl('z_leger'))*(wet",
+"*(1+.04*BR.lvl('z_leger'))*BR.AM.X.vite*(wet"
+],
+[
+"jeu.js",
+"BR.G.busy.k!=='forge'||GE.on||",
+"BR.G.busy.k!=='forge'||GE.on||arm.mort||"
+],
+[
+"gestes.js",
+" /** b: what the player is busy with. Returns true",
+" /** The hands of an infected: held out in front, fingers hooked; each blow is given by the other one. */\n let bras_=1,neuf_=null;function griffes(s){const n=performance.now()/1000,t=s?s.t/s.T:0;if(s&&neuf_!==s){neuf_=s;bras_=-bras_}for(const k of[-1,1]){const w=s&&k===bras_?Math.sin(clamp(t*1.25)*Math.PI):0,up=s&&k===bras_?Math.sin(clamp(t*3)*Math.PI)*.12:0,j=Math.sin(n*1.9+k*1.3)*.012+Math.sin(n*4.7+k)*.005;hand(k,V(k*(.185-.20*w),-.185+j+up-.03*w,-.44+Math.cos(n*1.5+k)*.012-.17*w),V(-k*(.10+.42*w),.42-.62*w,-.90),V(-k*.12,-.55-.25*w,-.62),.03,'charg',1,V(k*.34,-.52,-.10))}}\n /** b: what the player is busy with. Returns true"
+],
+[
+"gestes.js",
+"if(shot){eye();quick(shot)}}",
+"if(a.mort){eye();griffes(shot)}else if(shot){eye();quick(shot)}}"
+],
+[
+"gestes.js",
+"T:k==='lance'?.62:.42}",
+"T:k==='lance'?.62:k==='griffe'?.46:.42}"
+]
+]

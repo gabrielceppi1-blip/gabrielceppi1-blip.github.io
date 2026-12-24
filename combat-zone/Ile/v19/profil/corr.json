@@ -1,0 +1,237 @@
+[
+[
+"compte.js",
+"import {complete,range} from './classes.js';",
+"import {complete,range} from './classes.js';\nimport {clan} from './noms.js';"
+],
+[
+"compte.js",
+"nom:'',cree:",
+"nom:'',clan:'',cree:"
+],
+[
+"compte.js",
+"return complete(o)}",
+"/* the clan is clean, the history keeps thirty matches */o.clan=clan(o.clan);o.histoire=(Array.isArray(o.histoire)?o.histoire:[]).slice(0,30);return complete(o)}"
+],
+[
+"ia.js",
+"const NAMES='Karnak,Sombra93,LeRenard,Vortex,Mistral,Nox,Tonio13,Rafale,Zephyr,Grizzly,Kobalt,Spectre,Milo,Corbac,Faucon7,Bastos,Orage,Titan,Lynx,Ramsès,Kenzo,Falco,Bruma,Sirocco,Delta9,Yoru,Barjo,Condor,Malik,Onyx,Pirate,Ragnar,Silex,Turbo,Viking,Wolf,Xeno,Zinedoux,Akira,Brutus,Cobra,Dragan,Ember,Foudre,Gringo,Hydra,Ivan,Jaguar,Kraken,Loco,Mamba,Neron,Ozone,Python,Quartz,Rocco,Samouraï,Tonnerre,Ulysse,Vega,Wasabi'.split(',');",
+"import {tire} from './noms.js';"
+],
+[
+"ia.js",
+"const names=NAMES.slice().sort(()=>Math.random()-.5);",
+"const names=tire(total);"
+],
+[
+"ia.js",
+"names:()=>NAMES.slice().sort(()=>Math.random()-.5)",
+"names:(n=40)=>tire(n)"
+],
+[
+"jeu.js",
+"import {salon} from './salon.js';",
+"import {salon} from './salon.js';\nimport {mien} from './noms.js';"
+],
+[
+"jeu.js",
+"name:()=>C.a.nom||'Joueur'",
+"name:()=>mien(C.a,'Joueur')"
+],
+[
+"jeu.js",
+"nom:()=>C.a.nom||'Toi'",
+"nom:()=>mien(C.a)"
+],
+[
+"sacre.js",
+"import {grade,insigne} from './exploits.js';",
+"import {grade,insigne} from './exploits.js';\nimport {mien} from './noms.js';"
+],
+[
+"sacre.js",
+"(c.compte.a.nom||'Toi')",
+"mien(c.compte.a)"
+],
+[
+"sacre.js",
+"L.push({moi:true,nom:c.compte?.a?.nom||'Toi'",
+"L.push({moi:true,nom:mien(c.compte?.a)"
+],
+[
+"sacre.js",
+"L.push({nom:c.compte?.a?.nom||'Toi'",
+"L.push({nom:mien(c.compte?.a)"
+],
+[
+"reseau.js",
+"import {finder} from './recherche.js';",
+"import {finder} from './recherche.js';\nimport {recu,double} from './noms.js';"
+],
+[
+"reseau.js",
+"const clean=(t,n=16)=>String(",
+"/** Without a length: the name of a player, his clan of four letters in front. */\nconst clean=(t,n)=>n===undefined?recu(t):String("
+],
+[
+"reseau.js",
+"while(R.J.some(j=>j.nom===nom))nom=nom.slice(0,13)+' '+(pid+1);",
+"for(let i=pid+1;R.J.some(j=>j.nom===nom);i+=3)nom=double(nom,i);"
+],
+[
+"menu.js",
+"import {NEUVES,FAMILLES,PAR} from './armes_neuves.js';",
+"import {NEUVES,FAMILLES,PAR} from './armes_neuves.js';\nimport {mien,nu,eviter} from './noms.js';\nimport {persos,euro,EUROS,nomBeau,champClan} from './persos.js';"
+],
+[
+"menu.js",
+"const PASS=[['a',300],['e','viseur'],['c','foret'],['a',400],['t','foret'],['a',400],['c','terre'],['e','ancre'],['a',500],['c','tigre'],['a',500],['e','flamme'],['c','rouille'],['a',600],['t','neige'],['a',600],['c','nuit'],['e','loup'],['a',700],['c','carbone'],['a',700],['e','crane'],['c','noyer'],['a',800],['t','brique'],['a',900],['c','bleui'],['a',1000],",
+"const PASS=[['a',200],['e','viseur'],['c','foret'],['c','urbain'],['t','foret'],['e','etoile'],['c','terre'],['e','ancre'],['a',250],['c','tigre'],['c','hiver'],['e','flamme'],['c','rouille'],['f','granit'],['t','neige'],['a',300],['c','nuit'],['e','loup'],['c','carreaux'],['c','carbone'],['f','averse'],['e','crane'],['c','noyer'],['a',350],['t','brique'],['f','marais'],['c','bleui'],['a',400],"
+],
+[
+"menu.js",
+"if(b>a){me.argent+=250*(b-a);c.log(`Niveau ${b} ! +${250*(b-a)} pièces`)}",
+"if(b>a){me.argent+=170*(b-a);c.log(`Niveau ${b} ! +${170*(b-a)} pièces`)}"
+],
+[
+"menu.js",
+"me.argent+=150;c.log('Défi réussi : '+DAILY[k][0]+' · +300 XP · +150 pièces')",
+"me.argent+=100;c.log('Défi réussi : '+DAILY[k][0]+' · +300 XP · +100 pièces')"
+],
+[
+"menu.js",
+"300 XP et 150 pièces",
+"300 XP et 100 pièces"
+],
+[
+"menu.js",
+"r.or=Math.round(r.xp*.55)",
+"r.or=Math.round(r.xp*(r.wave?.55:.37))/* zombies pay as before */"
+],
+[
+"menu.js",
+"r:k=>TENUES[k].r,p:k=>TENUES[k].p}",
+"r:k=>TENUES[k].r,/* in euros: persos.js */p:()=>0}"
+],
+[
+"menu.js",
+"t:k=>FONDS[k].t,s:'Carte de joueur',r:()=>0,",
+"t:k=>FONDS[k].t,s:'Carte de joueur',r:k=>LOTS[k]?.r??0,"
+],
+[
+"menu.js",
+"const art=(k,v)=>k==='c'?",
+"const art=(k,v)=>k==='f'?`<div class=\"mo\" style=\"background-image:url(${BQ.fond(v)})\"></div>`:k==='c'?"
+],
+[
+"menu.js",
+"me.argent+=Math.round(things[k].p(v)*.4)",
+"me.argent+=Math.round((things[k].p(v)||500)*.4)"
+],
+[
+"menu.js",
+"moi=(me.nom||'J')[0]",
+"moi=nu(me.nom||'J')[0]"
+],
+[
+"menu.js",
+"${esc(j.nom[0]??'?')}",
+"${esc(nu(j.nom)[0]??'?')}"
+],
+[
+"menu.js",
+"<b>${esc(me.nom||'Joueur')}</b><small>NIVEAU",
+"<b>${nomBeau(me)}</b><small>NIVEAU"
+],
+[
+"menu.js",
+"<h2>${esc(me.nom||'Joueur')}</h2>",
+"<h2>${nomBeau(me)}</h2>"
+],
+[
+"menu.js",
+"<span class=\"id\">${me.id}</span></div><div class=\"mieux\">",
+"<span class=\"id\">${me.id}</span></div>${champClan(me)}<div class=\"mieux\">"
+],
+[
+"menu.js",
+"`<button class=\"bt bleu\" data-achat=\"t:${pick}\">${o.lot?'Voir le pack':`${COIN}${fr(o.p)} · Acheter`}</button>`",
+"`<button class=\"bt bleu\" data-achat=\"t:${pick}\">${o.lot?'Voir le pack':euro(pick)}</button>`"
+],
+[
+"menu.js",
+"<div class=\"bloc\"><table class=\"tab hist\"><tr><th>Date</th><th>Mode</th><th>Éliminés</th><th>Durée</th>",
+"<div class=\"bloc\"><h4>Tes 30 dernières parties</h4><table class=\"tab hist\"><tr><th>Date</th><th>Mode</th><th>Éliminés</th><th>Durée</th>"
+],
+[
+"menu.js",
+"if(me.vitrineJour===me.jour&&me.vitrine.length)",
+"if(me.vitrineJour===me.jour&&me.vitrine.length&&!me.vitrine.some(a=>a[0]==='t'))"
+],
+[
+"menu.js",
+"if(sous!=='unite')return BQ.page(sous);",
+"if(sous==='persos')return PE.page(BQ.cachets('persos'));if(sous!=='unite')return BQ.page(sous);"
+],
+[
+"menu.js",
+"function passe(){const n=",
+"function passe(){saison();const n="
+],
+[
+"menu.js",
+"const PCT=v=>",
+"const PE=persos({me,V,C,root:$('menu'),title,pills,bas,NAV,PASS,left});eviter(()=>[me.nom,...me.amis.map(a=>a.nom),...(c.net?.room?.joueurs??[]).map(j=>j.nom)],()=>me.clan);\n/** Steps that gave coins before 1.9 and give a thing now: whoever had already taken them receives the thing too, and keeps the coins. */\nfunction saison(){if(me.passe.v===2)return;for(const i of me.passe.pris){const[k,v]=PASS[i]??['a'];if(k!=='a'&&!me[things[k].own].includes(v))me[things[k].own].push(v)}me.passe.v=2}saison();\nconst PCT=v=>"
+],
+[
+"menu.js",
+"if(win.startsWith('lot:'))h=BQ.fen(win.slice(4));",
+"if(win.startsWith('lot:'))h=BQ.fen(win.slice(4));if(win.startsWith('euro:'))h=PE.fen(win.slice(5));"
+],
+[
+"menu.js",
+"<button class=\"bt\" data-win=\"\">FERMER</button>",
+"<button class=\"bt\" data-win=\"\">${/^euro:/.test(win)?'RETOUR':'FERMER'}</button>"
+],
+[
+"menu.js",
+"function buy(k,v){const t=things[k],p=t.p(v);if(",
+"function buy(k,v){const t=things[k],p=t.p(v);if(!p||"
+],
+[
+"menu.js",
+"function take(i){const[k,v]=PASS[i];",
+"function take(i){saison();const[k,v]=PASS[i];"
+],
+[
+"menu.js",
+"else if(!BQ.vers(k,v))win='achat:'+d.achat}",
+"else if(!BQ.vers(k,v))win=k==='t'?'euro:'+v:'achat:'+d.achat}if(d.euro)win='euro:'+d.euro;if(d.essayer&&TENUES[d.essayer]){win=sous=place='';tab='operateurs';pick=d.essayer}"
+],
+[
+"menu.js",
+"if(ecrit&&f.dataset.nomcl&&",
+"if(ecrit&&(f.dataset.nomcl||f.id==='c_clan')&&"
+],
+[
+"boutique.js",
+"import {bytes,picture} from './monde.js';",
+"import {bytes,picture} from './monde.js';\nimport {mien} from './noms.js';"
+],
+[
+"boutique.js",
+"<b class=\"${me.nom?.length>12?'lg':''}\">${esc(me.nom||'Joueur')}</b>",
+"<b class=\"${mien(me).length>12?'lg':''}\">${esc(mien(me,'Joueur'))}</b>"
+],
+[
+"boutique.js",
+"[['packs','Packs'],['unite','À l’unité']]",
+"[['packs','Packs'],['persos','Personnages'],['unite','À l’unité']]"
+],
+[
+"boutique.js",
+"aller('boutique',d.rayon==='unite'?'unite':'')",
+"aller('boutique',d.rayon==='packs'?'':d.rayon)"
+]
+]

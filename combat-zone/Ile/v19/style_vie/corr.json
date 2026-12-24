@@ -1,0 +1,37 @@
+[
+[
+"menu.js",
+"import {LOTS,EMBLEMES} from './packs.js';",
+"import {LOTS,EMBLEMES} from './packs.js';\nimport {vie} from './vie.js';"
+],
+[
+"menu.js",
+"function defis(){const L=exp()",
+"function defis(){return VIE.defis();const L=exp()"
+],
+[
+"menu.js",
+"function caserne(){const s=me.stats",
+"function caserne(){return VIE.collection();const s=me.stats"
+],
+[
+"menu.js",
+"function passe(){saison();const n=passN()",
+"function passe(){saison();return VIE.passe();const n=passN()"
+],
+[
+"menu.js",
+"me.passe.v=2}saison();",
+"me.passe.v=2}saison();\n/** Pass, collection and challenges on the poster (vie.js). */\nconst VIE=vie({me,C,V,fr,esc,root:$('menu'),things,PASS,STEP,passN,ready,exp,today,DAILY,left,tile,gpic,GUNS,EMB,emb,euro,COLS,hm,champClan,url,zmaps:()=>c.zmaps,BQ:()=>BQ,bas:()=>bas(NAV),PZ:()=>typeof PZ==='undefined'?null:PZ,get colp(){return colp}});"
+],
+[
+"menu.js",
+"??(tab==='arsenal'?'options':tab);const n=",
+"??(tab==='arsenal'?'options':tab==='caserne'&&/^(carte|tenues)$/.test(colp)?'jouer':tab);const n="
+],
+[
+"menu.js",
+"V.wear(tab==='operateurs'?pick:me.tenue,",
+"V.wear(tab==='operateurs'?pick:tab==='caserne'?VIE.tenue:me.tenue,"
+]
+]

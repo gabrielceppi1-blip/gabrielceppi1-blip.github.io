@@ -1,0 +1,3 @@
+# the data of the 1.9 = those of the 1.8 + what each workshop adds (real files of its f/)
+S=/tmp/claude-0/s/676820219990/scratchpad; cd $S; mkdir -p plus19; for f in plus18/*; do b=plus19/$(basename "$f"); [ -e "$b" ] || ln "$f" "$b"; done
+for d in armes_a armes_b armes_c modes menu profil prestige eclats entree style_socle style_arsenal style_pages style_vie style_autour moi; do for f in v19/$d/f/*; do [ -L "$f" ] || [ ! -f "$f" ] || { cmp -s "$f" "plus19/$(basename "$f")" || { cp "$f" "plus19/.n" && mv "plus19/.n" "plus19/$(basename "$f")"; echo "$d $(basename "$f") $(($(stat -c %s "$f")/1000)) ko"; }; }; done; done; ls plus19 | wc -l

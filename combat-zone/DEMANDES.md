@@ -338,5 +338,20 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **(24/12, 00:49 UTC) Boutique** : « c'est que des hommes militaires, que du militaire ou des couleurs militaires. Faudrait mettre d'autres trucs ». Varier les personnages (des femmes, des civils, d'autres styles et couleurs). Il envoie des photos pour montrer l'idée ; personnages originaux, jamais une copie.
 - **(24/12, 00:50 UTC) Peintures d'armes de folie** : « des balles traçantes violettes et tout… des trucs de ouf, genre le violet qui bouge sur l'arme… ça peut être une dinguerie » → peintures animées sur les armes, avec la couleur des balles qui va avec, à vendre dans la boutique.
 
-## V2 (après la V1.9)
+## V1.9 : envoyée le 24/12 à 01:55 UTC (419 Mo), en ligne sur le lien
+
+## V1.9.1 (demandes du 24/12, à partir de 01:57 UTC ; « utilise tous tes agents pour tout faire en même temps »)
+- **Bots** : « qu'ils aient tous un mini cerveau et qu'ils soient tous différemment à des endroits différents de la carte ». Pas 50 sur 60 à l'église : certains dans des maisons perdues, une vingtaine ou une trentaine dans les villes. « Un bot qui voit quelqu'un, il le sèche, comme un vrai joueur » : fini les groupes de 5 ou 6 qui galèrent à se tuer. Trois niveaux : celui qui découvre le jeu, l'intermédiaire, le un peu plus avancé.
+- **2 minutes** avant la première zone, pour s'équiper.
+- **Plus de gilet** : « enlève-moi ce système où faut prendre un gilet pour mettre 3 plaques ».
+- **Glissade avec une touche**, et les mécaniques de mouvement du genre de Warzone (idées seulement, tout est à nous).
+- **De vrais personnages** : un vrai modèle 3D d'homme et un de femme (vrai squelette, vrais bras, vrais muscles, vrai visage), dupliqués pour tous les skins. Les poignets ne se tordent plus quand on tient une arme ; en troisième personne, un bot qui tourne son arme à gauche, à droite ou vers l'arrière ne plisse plus.
+- **La tête, c'est la tête** : un tir à côté ne compte pas comme un tir dans la tête.
+- **L'eau** : la monter un peu au bord des côtes (ou baisser la carte), boucher les trous dans les montagnes où l'on tombe dans l'eau.
+- **Départ en multijoueur** : tant que le chrono des 3 secondes n'est pas fini, on ne bouge pas (sinon ça saccade).
+- **Menu Échap** : un vrai bouton CLASSES qui ouvre une vraie page ; on choisit sa classe, on ne modifie rien. En multijoueur la partie ne s'arrête jamais.
+- **Page de suivi** : enlever la V1.8 et la V1.9 (fait).
+- Déjà prévus : chargement rapide (le menu d'abord), personnages variés dans la boutique, les 4 nouveaux modes avec un pote, relecture de tous les menus, essai du prestige.
+
+## V2 : « la version juste d'après, tu feras full correction de bug »
 - Jouer à deux sans plantage ni saccades, 500 à 800 bots avec photo de leur écran (Battle Royale et zombies d'abord), tous les bugs envoyés en photo.

@@ -1,0 +1,2 @@
+# the data again with the repaired maison_bourg, made beside and then put in plus19
+S=/tmp/claude-0/s/676820219990/scratchpad; cd $S; mkdir -p plus18n; cp plus18/* plus18n/; nice -n 5 python3 v18/outils/assembler.py plus18n && nice -n 5 python3 v18/outils/terrain18.py plus18n && nice -n 5 python3 v18/outils/alleger.py plus18n; n=0; for f in plus18n/*; do b=$(basename "$f"); cmp -s "$f" "plus18/$b" || { cp "$f" "plus19/.b" && mv "plus19/.b" "plus19/$b"; echo "change $b"; n=$((n+1)); }; done; echo "BOURG FINI $n $(date -u +%H:%M:%S)"

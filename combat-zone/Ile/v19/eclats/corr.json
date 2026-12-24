@@ -1,0 +1,227 @@
+[
+[
+"camos.js",
+"import {acier} from './forge.js';",
+"import {acier} from './forge.js';\nimport {VIFS,vif,image} from './eclats.js';"
+],
+[
+"camos.js",
+"// Seamless noise: the edges meet.",
+"for(const k in VIFS){const v=VIFS[k];CAMOS[k]={t:v.t,r:v.r,c:v.c,d:v.d,v:1,m:.35,g:.24,f:n=>image(k,n)}}\n// Seamless noise: the edges meet."
+],
+[
+"camos.js",
+"const C=CAMOS[id],n=m.clone()",
+"const C=CAMOS[id];if(C.v&&!FIGE.on){const q=vif(m,id);copies.set(k,q);return q}const n=m.clone()"
+],
+[
+"camos.js",
+"const copies=new Map;",
+"const copies=new Map;/* phones: the still picture */export const FIGE={on:false};"
+],
+[
+"camos.js",
+"export function dress(o,id){",
+"export function dress(o,id){o.userData.peau=id;"
+],
+[
+"camos.js",
+"t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t})();",
+"t.wrapS=t.wrapT=CAMOS[id]?.v?T.MirroredRepeatWrapping:T.RepeatWrapping;t.anisotropy=4;t.image.suite?.(()=>{t.needsUpdate=true});return t})();"
+],
+[
+"jeu.js",
+"import {dress} from './camos.js';",
+"import {dress,FIGE} from './camos.js';\nimport {eclats,images} from './eclats.js';"
+],
+[
+"jeu.js",
+"const CIEL=atmosphere(",
+"FIGE.on=phone;images(n=>F[n]?picture(bytes(n)):null);\nconst CIEL=atmosphere("
+],
+[
+"jeu.js",
+"varying vec2 u;void main(){float r=length(u)*2.,a=atan(u.y,u.x)",
+"varying vec2 u;uniform vec3 c;void main(){float r=length(u)*2.,a=atan(u.y,u.x)"
+],
+[
+"jeu.js",
+"gl_FragColor=vec4(vec3(6.,3.,.9)*s*s",
+"gl_FragColor=vec4(c*s*s"
+],
+[
+"jeu.js",
+"const flash=new T.Mesh(new T.PlaneGeometry(.24,.24),new T.ShaderMaterial({",
+"const flash=new T.Mesh(new T.PlaneGeometry(.24,.24),new T.ShaderMaterial({uniforms:{c:{value:new T.Color(6,3,.9)}},"
+],
+[
+"jeu.js",
+"const shots=Array.from({length:48}",
+"const EC=eclats({scene,camera,gl,phone}),BLANC=new T.Color(1,1,1);scene.userData.eclats=EC;tracer.setColorAt(0,BLANC);const shots=Array.from({length:48}"
+],
+[
+"jeu.js",
+"t2.set(s.w??1,s.w??1,Math.max(.1,l))));",
+"t2.set(s.w??1,s.w??1,Math.max(.1,l))));tracer.setColorAt(n-1,s.k?.r??BLANC);"
+],
+[
+"jeu.js",
+"tracer.count=n;tracer.instanceMatrix.needsUpdate=true;",
+"tracer.count=n;tracer.instanceMatrix.needsUpdate=tracer.instanceColor.needsUpdate=true;"
+],
+[
+"jeu.js",
+"function tracing(a,b,cal){",
+"function tracing(a,b,cal,k){const q=k?EC.balle(k):null;if(q)EC.tire(a,b,q,a.distanceTo(b)<290);"
+],
+[
+"jeu.js",
+"s.w=1;s.c=cal;",
+"s.w=q?1.7:1;s.c=cal;s.k=q;"
+],
+[
+"jeu.js",
+"s.w=a.trace?2.4:a.quiet?.45:1}",
+"s.w=a.trace?2.4:a.quiet?.45:1;if(s.k=i?feu_:feu_=EC.balle(a)){s.w*=1.6;EC.tire(s.a,t1,s.k,hit&&far<390,a.quiet?.5:N>1?.7:1)}}"
+],
+[
+"jeu.js",
+"let touched=false,wait2=0",
+"let feu_=null,touched=false,wait2=0"
+],
+[
+"jeu.js",
+"flash.visible=true;flash.rotation.z=",
+"flash.visible=true;EC.bouche(flash,glow,EC.balle(a,1));flash.rotation.z="
+],
+[
+"jeu.js",
+"fallen:(a,b,h)=>{SANG.mort(a);",
+"fallen:(a,b,h)=>{SANG.mort(a);if(b&&b!==a&&!(b.player?a.ally:a.ally===b.ally&&a.team===b.team))EC.mort(a,b.player?EC.peau(arm):b.peau);"
+],
+[
+"jeu.js",
+"reload:reload>0,aim:aim>.5}}",
+"reload:reload>0,aim:aim>.5,peau:EC.peau(arm)}}"
+],
+[
+"jeu.js",
+"\n  FEU.tick(dt);for(const d of dust)",
+"\n  EC.tick(aim);FEU.tick(dt);for(const d of dust)"
+],
+[
+"jeu.js",
+"{dress(a.o,k);ready(a.o)},porte:",
+"{dress(a.o,k);ready(a.o);EC.chaud(a)},porte:"
+],
+[
+"jeu.js",
+"{dress(a.o,k);ready(a.o)},get arme()",
+"{dress(a.o,k);ready(a.o);EC.chaud(a)},get arme()"
+],
+[
+"reseau.js",
+"Math.ceil(G.armor),duelling()]",
+"Math.ceil(G.armor),duelling(),...(s.peau?['v:'+s.peau]:[])]"
+],
+[
+"reseau.js",
+"a.pend=!!duel;a.seat=ride;",
+"a.pend=!!duel;a.seat=ride;{const k=m.find(q=>typeof q==='string'&&q.startsWith('v:'))?.slice(2);a.peau=k&&VIFS[k]?k:''}"
+],
+[
+"reseau.js",
+"g.tracer(p,q,o.c);",
+"g.tracer(p,q,o.c,o.p?'':s?.peau);"
+],
+[
+"reseau.js",
+"import {finder} from './recherche.js';",
+"import {finder} from './recherche.js';\nimport {VIFS} from './eclats.js';"
+],
+[
+"perso.js",
+"import {bouts} from './nage.js';",
+"import {bouts} from './nage.js';\nimport {vif,atelier} from './eclats.js';"
+],
+[
+"perso.js",
+"\nif(!only)for(const a of ARMS)gun(",
+"\n/** The weapon of a friend in its living paint: the same shapes; the ordinary one until it is ready. */\nconst vives={};const vive=a=>{const k=a.gun+'|'+a.peau;if(!vives[k]){const L=guns[a.gun].map(l=>{const at=inst();return{at,o:mesh(l.o.geometry,vif(l.o.material,a.peau),at),n:0}});vives[k]=1;const f=()=>{guns[k]=L};atelier.compile?atelier.compile(L.map(l=>l.o)).then(f):f()}return guns[k]??guns[a.gun]};\nif(!only)for(const a of ARMS)gun("
+],
+[
+"perso.js",
+"for(const l of guns[a.gun])push(l,a,W1);if(a.sol",
+"for(const l of a.peau&&!phone?vive(a):guns[a.gun])push(l,a,W1);if(a.sol"
+],
+[
+"loot.js",
+"(i.fo?'*'+i.fo:i.camo??'');",
+"(i.fo?'*'+i.fo:i.camo??i.ca??'');"
+],
+[
+"loot.js",
+"i.fo?'*'+i.fo:i.camo??'usine'",
+"i.fo?'*'+i.fo:i.camo??i.ca??'usine'"
+],
+[
+"regles.js",
+"fo:s.fo,ca:s.ca,n:ARMS[s.a].ammo,used:1}",
+"fo:s.fo,ca:s.ca||peau(ARMS[s.a])||undefined,n:ARMS[s.a].ammo,used:1}"
+],
+[
+"regles.js",
+"import * as T from 'three';",
+"import * as T from 'three';\nimport {peau} from './eclats.js';"
+],
+[
+"vitrine.js",
+"import {dress} from './camos.js';",
+"import {dress} from './camos.js';\nimport {pose} from './eclats.js';"
+],
+[
+"vitrine.js",
+"const e=shoot(P,ortho,w,h);if(!o.gun)",
+"pose(o.gun&&o.camo);const e=shoot(P,ortho,w,h);pose('');if(!o.gun)"
+],
+[
+"menu.js",
+"tile=k=>tiles[k]??=k==='usine'?",
+"tile=k=>tiles[k]??=F[`menu_vif_${k}.webp`]?`url(${url(`menu_vif_${k}.webp`)})`:k==='usine'?"
+],
+[
+"menu.js",
+"<p>Aperçu sur ton ${gun}.",
+"<p>${CAMOS[essai].d??''} Aperçu sur ton ${gun}."
+],
+[
+"menu.js",
+"if(sous==='persos')return",
+"if(sous==='vives')return VI.page(BQ.cachets('vives'));if(sous==='persos')return"
+],
+[
+"menu.js",
+"if(BQ.scene(tab===",
+"if(tab==='boutique'&&sous==='vives'){VI.scene();return}if(BQ.scene(tab==="
+],
+[
+"menu.js",
+"BQ.clic(d,{tab,sous})",
+"VI.clic(d)||BQ.clic(d,{tab,sous})"
+],
+[
+"boutique.js",
+"['unite','À l’unité']",
+"['vives','Peintures vivantes'],['unite','À l’unité']"
+],
+[
+"menu.js",
+"import {CAMOS,RARE,RARES,pattern} from './camos.js';",
+"import {CAMOS,RARE,RARES,pattern} from './camos.js';\nimport {vivantes} from './vivantes.js';"
+],
+[
+"menu.js",
+"\nconst PE=persos({",
+"\nconst VI=vivantes({me,C,V,c,ARMS,title,bas,NAV,fr,COIN,tile,draw,say,mine,ding:()=>c.ding(),essaie(i){last=null;venu='boutique';c.begin('sol',i)}});\nconst PE=persos({"
+]
+]

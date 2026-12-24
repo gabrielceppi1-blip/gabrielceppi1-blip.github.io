@@ -7,15 +7,15 @@ import {signe} from './atouts.js';
 const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=k=>k*k*(3-2*k),ramp=(t,a,b)=>ease(clamp((t-a)/(b-a)));
 /** What the stand sells: name, words, price in the Battle Royale (never), price against the dead, picture. */
 export const EXPLO={c4:['2 charges de C4','Colle-les au sol, sur un mur ou sur une voiture, quatre à la fois. Une seule touche les fait toutes sauter.',0,700,{n:'charge_c4'}],
- obus40:['6 grenades de 40 mm','Pour le LG-6. Elles retombent en cloche et éclatent au premier choc.',0,800,{n:'obus40_lot'}],
- roquette:['2 roquettes','Pour le RK-1. Le seul coup qui fait reculer un mastodonte.',0,1100,{n:'rk_lot'}],
+ obus40:['6 grenades de 40 mm','Pour le MGL. Elles retombent en cloche et éclatent au premier choc.',0,800,{n:'obus40_lot'}],
+ roquette:['2 roquettes','Pour le RPG. Le seul coup qui fait reculer un mastodonte.',0,1100,{n:'rk_lot'}],
  tourplus:['Tourelle renforcée','Toutes tes tourelles, posées ou à venir, deviennent plus solides et plus fortes. Jusqu’à la fin de la partie.',0,6000,{n:'tourelle2'}]};
 const TOUR=[{t:100,far:42,hp:320,force:1},{t:140,far:46,hp:900,force:2.2},{t:180,far:52,hp:2200,force:4.5}],TOURP=[6000,15000],GAINS=[1,1.35,1.8,2.4];
 /** Small picture of the round map and of the screen. */
 const PIC={grenade:new Path2D('M20 9h8v5h-8zM28 9l10 5 3 13-3 1-4-10-7-4zM17.500 6.500a4.500 4.500 0 1 0 .01 9 4.500 4.500 0 1 0-.01-9zm0 2.200a2.300 2.300 0 1 1-.01 4.600 2.300 2.300 0 1 1 .01-4.600zM24 15c8 0 12.500 6 12.500 13.500S31 43 24 43s-12.500-7-12.500-14.500S16 15 24 15z'),forge:new Path2D('M4 17h31c3 0 6-1 9-3v5c-3 5-9 8-15 9v5h5v7H12v-7h5v-5C10 27 5 23 4 17zM10 4h13v7H10zM23 6h15v3H23z')};
 // ---------- Reloading, seen from the eye ----------
 const V=(x,y,z)=>new T.Vector3(x,y,z),key=(K,t)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;return[K[i][1],K[i+1][1],ease(clamp((t-K[i][0])/(K[i+1][0]-K[i][0])))]};
-/** LG-6: one round after the other, pushed into the cylinder. RK-1: a rocket brought up in front, then slid into the tube. */
+/** MGL: one round after the other, pushed into the cylinder. RPG: a rocket brought up in front, then slid into the tube. */
 export function charge(a,s,l,mix,grab,single){const t=s.reload;if(t>=0){if(!(a.lt>=0))a.first=true;else if(t<a.lt-.3)a.first=false}a.lt=t;
  if(a.obus==='g'){a.kk??=(()=>{const p=V(-.048,-.080,.080),f=V(.14,.08,-1),n=V(.66,.74,.05),A=grab(-1,p,f,n,.022,'charg'),B={...A,w:A.w.clone().add(V(0,.004,-.085))};a.rond=single('obus40');a.rond.userData.acc=1;a.o.add(a.rond);a.o.parent.userData.fresh?.(a.rond);return{a:{...A,w:A.w.clone().add(V(-.055,.012,.045))},b:B,z:A.w,o:{...A,w:A.w.clone().add(V(-.19,-.26,.10))}}})();const k=a.kk;a.rond.visible=t>.26&&t<.80;if(t<0)return;
   const last=a.ammo>=a.size-1,[p,q,x]=key([[0,a.first?a.left:k.b],[.28,k.o],[.32,k.o],[.58,k.a],[.64,k.a],[.80,k.b],[1,last?a.left:k.b]],t);mix(p,q,x,l);if(a.rond.visible){a.rond.rotation.x=-Math.PI/2;a.rond.position.set(-.0405,-.0702,-.03).add(l.w).sub(k.z)}return}
@@ -103,12 +103,12 @@ const has=i=>G.slots.some(s=>s?.a===i),fr=n=>n.toLocaleString('fr-FR'),AMMO={obu
 function can(k){if(!G.survie)return EXPLO[k]?'Contre les zombies seulement.':'';if(k==='c4'&&G.c4>=6)return'Ton sac est plein.';if(k==='tourplus'&&lv()>=3)return'Au maximum, jusqu’à la fin de la partie.';const m=AMMO[k];if(m){const a=ARMS[m[0]];if(!has(m[0]))return`Il te faut d’abord le ${a.n}.`;if(G.bag[a.cal]>=c.capB(a.cal))return'Tes poches sont pleines.'}return''}
 /** Heavy rounds cost more to fill up. */
 const price=k=>!G.survie?0:k==='tourplus'?TOURP[Math.min(1,lv()-1)]:k==='munitions'&&(has(LG)||has(RK))?350+(has(LG)?900:0)+(has(RK)?1400:0):0;
-const nom=k=>k==='*LG-6'||k==='*RK-1'?k.slice(1)+' (stand de grenades)':'';
+const nom=k=>k==='*MGL'||k==='*RPG'?k.slice(1)+' (stand de grenades)':'';
 function buy(k,w){if(!G.survie)return false;const p=body.start;if(w>=0&&ARMS[w].obus){const a=ARMS[w];c.takeGun({...c.mineOf(w),set:{},lv:0,x:p.x,y:p.y-.28,z:p.z});G.bag[a.cal]=Math.min(c.capB(a.cal),G.bag[a.cal]+(a.obus==='g'?12:4));log('Attention : l’explosion te blesse aussi de près');return true}
  if(k==='c4'){G.c4=Math.min(6,G.c4+2);log(phone?'Bouton C4 pour coller une charge':'Touche '+c.keyName('KeyB')+' pour coller une charge');return true}const m=AMMO[k];if(m){const cal=ARMS[m[0]].cal;G.bag[cal]=Math.min(c.capB(cal),G.bag[cal]+m[1]);return true}
  if(k==='tourplus'){G.tourLv=lv()+1;say('TOURELLES NIVEAU '+G.tourLv,2);for(const q of c.K.L.filter(q=>q.k==='tourelle'&&!q.ghost)){const o={...TOUR[G.tourLv-1],lv:G.tourLv},r=[q.p.x,q.p.y,q.p.z];if(c.net?.on)c.net.send({k:'renfortfin',t:q.k,p:[r[0],r[2]]});c.K.gone(q);c.K.set('tourelle',...r,q.yaw,o)}return true}return false}
 function card(g){const k=g.id;if(k==='tourplus'){const L=lv();Object.assign(g,{lv:L,max:3,r:'#e2a53a',now:`Vie ${fr(TOUR[L-1].hp)} · dégâts ×${String(TOUR[L-1].force).replace('.',',')}`,next:L<3?`Vie ${fr(TOUR[L].hp)} · dégâts ×${String(TOUR[L].force).replace('.',',')} · ${TOUR[L].t} s`:'',pic:{n:L>1?'tourelle3':'tourelle2'}})}
- else if(k==='munitions'&&(has(LG)||has(RK)))g.d+=' Les grenades de 40 et les roquettes coûtent plus cher à remplir.';else if(k==='c4'){g.r='#a55ad8';g.n||=G.c4+'/6'}else if(AMMO[k]&&!g.n){const a=ARMS[AMMO[k][0]];g.r='#3f86d8';g.n=G.bag[a.cal]+'/'+c.capB(a.cal)}else if(k==='tourelle'&&G.survie&&lv()>1){g.pic={n:'tourelle'+lv()};g.t='Tourelle niveau '+lv()}else if(k==='*LG-6'||k==='*RK-1')g.r='#e2a53a';return g}
+ else if(k==='munitions'&&(has(LG)||has(RK)))g.d+=' Les grenades de 40 et les roquettes coûtent plus cher à remplir.';else if(k==='c4'){g.r='#a55ad8';g.n||=G.c4+'/6'}else if(AMMO[k]&&!g.n){const a=ARMS[AMMO[k][0]];g.r='#3f86d8';g.n=G.bag[a.cal]+'/'+c.capB(a.cal)}else if(k==='tourelle'&&G.survie&&lv()>1){g.pic={n:'tourelle'+lv()};g.t='Tourelle niveau '+lv()}else if(k==='*MGL'||k==='*RPG')g.r='#e2a53a';return g}
 /** The mystery case: once in a while, a heavy one. */
 function rare(L){if(Math.random()>.05)return null;const M=L.filter(i=>ARMS[i].obus);if(!M.length)return null;const i=M[Math.random()*M.length|0],k=ARMS[i].cal;G.bag[k]=Math.min(c.capB(k),(G.bag[k]??0)+(ARMS[i].obus==='g'?12:4));return i}
 let told=0;function vide(a){const n=performance.now();if(n-told<900)return;told=n;log(a.obus==='g'?'Plus de grenades de 40 : achète-en au stand':'Plus de roquettes : achète-en au stand')}

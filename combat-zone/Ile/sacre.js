@@ -6,6 +6,8 @@ import {rnd,semer} from './finale_plans.js';
 import {TEINTES} from './heros.js';
 import {AIRS} from './air.js';
 import {grade,insigne} from './exploits.js';
+import {insigneP} from './insignes.js';
+import {mien} from './noms.js';
 const R=(a,b)=>a+rnd()*(b-a),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),ease=k=>{k=clamp(k);return k*k*(3-2*k)},mix=(a,b,k)=>a+(b-a)*k,pick=L=>L[rnd()*L.length|0];
 // ---------- ALL THAT IS SET BY HAND ----------
 /** [name of the shot, seconds]. The first one is in slow motion: seconds as they are seen. */
@@ -82,7 +84,7 @@ function taches(){semer(41);const s=St={L:[],T:0,k:0,pots:[]},L=[],im=images();O
  const HAB=W.solids.filter(o=>/^(lampadaire|reverbere)|^(maison|etage|residence|immeuble|commerce|mairie|manoir|villa|chalet|longere|isba|ferme|epicerie|baraque|caserne|station|minoterie|usine|manufacture|halle|depot|gare|eglise|hangar|grange|tente|garage|controle|navire|cargo)/.test(o.n)&&!/ruine|brulee/.test(o.n));s.feux=[];
  for(let k=0;k<6;k++)L.push(()=>{for(let i=k;i<HAB.length;i+=6){const o=HAB[i],y=W.terrain(o.x,o.z);if(/^(lamp|rev)/.test(o.n)){s.feux.push([o.x,o.hi-.3,o.z,1.7,1]);continue}for(let n=0;n<4;n++){if(rnd()<.35)continue;const g=R(0,6.283),h=y+R(1.7,Math.max(1.9,Math.min(9,o.hi-y-2.2))),r=o.r+1.5;ray.origin.set(o.x+Math.sin(g)*r,h,o.z+Math.cos(g)*r);ray.direction.set(-Math.sin(g),0,-Math.cos(g));const q=W.shot(ray,r);if(q&&q.distance>.2)s.feux.push([ray.origin.x-Math.sin(g)*(q.distance-.12),h,ray.origin.z-Math.cos(g)*(q.distance-.12),1.25,0])}}});
  // The bodies: him, his friends, the crew.
- L.push(()=>{s.pil=H.pilotes.map(()=>homme('soldat2',{clip:'conduit',tint:[.62,.66,.60]}));s.moi=homme(corps().g,{tint:corps().t,gun:arme()});s.amis=[0,1,2].map(i=>homme(i&1?'soldat':'soldat2',{gun:'CR-4'}))});
+ L.push(()=>{s.pil=H.pilotes.map(()=>homme('soldat2',{clip:'conduit',tint:[.62,.66,.60]}));s.moi=homme(corps().g,{tint:corps().t,gun:arme()});s.amis=[0,1,2].map(i=>homme(i&1?'soldat':'soldat2',{gun:'M4A1'}))});
  L.push(()=>{const q=c.nuit?.()?.CIEL;q?.load?.('ciel_belfast_sunset.webp')?.catch?.(()=>{})});
  // His fine body comes from the hall of the menus, with the weapon he holds now.
  const V=c.vitrine;if(V?.man)L.push(()=>{try{const g=arme(true),q=G.slots?.[G.cur];V.wear(c.compte.a.tenue,g,q?.set??c.compte.gun(g).set,c.compte.gun(g).camo)}catch(x){console.warn(x)}},...Array(24).fill(()=>0),()=>emprunte(),()=>{s.tex=[];s.man?.o.traverse(m=>{for(const M of[].concat(m.material??[]))for(const k in M)if(M[k]?.isTexture&&M[k].image&&!s.tex.includes(M[k]))s.tex.push(M[k])})},...Array(8).fill(()=>{const t=s.tex?.shift();if(t)c.gl?.initTexture(t)}));
@@ -90,7 +92,7 @@ function taches(){semer(41);const s=St={L:[],T:0,k:0,pots:[]},L=[],im=images();O
  L.push(()=>{s.chaud=chauffe()});for(let i=0;i<6;i++)L.push(()=>0);L.push(()=>{s.pret=true});return L}
 const phone_=()=>!!c.phone,corps=()=>{const q=TEINTES[c.compte?.a?.tenue]??TEINTES.ombre,g=(q.c[0]*.3+q.c[1]*.6+q.c[2]*.1);return{g:q.g,t:q.c.map(v=>clamp(mix(g,v,.4+.6*q.s)*1.04,.4,1.7))}};
 /** The name of the weapon he holds. The bodies of the match know few of them. */
-const arme=vrai=>{const a=c.arme,n=a&&!a.none?a.n:c.compte?.a?.classe?.[0]??'CR-4';return vrai?n:c.ARMS.some(q=>q.n===n)&&!a?.obus?n:'CR-4'};
+const arme=vrai=>{const a=c.arme,n=a&&!a.none?a.n:c.compte?.a?.classe?.[0]??'M4A1';return vrai?n:c.ARMS.some(q=>q.n===n)&&!a?.obus?n:'M4A1'};
 function chauffe(){if(!c.gl?.compileAsync)return;const r=new T.WebGLRenderTarget(8,8),o=c.gl.getRenderTarget();try{c.gl.setRenderTarget(c.phone?null:r);const p=c.gl.compileAsync(O,c.camera,scene);c.gl.setRenderTarget(o);return p.catch(()=>0).finally(()=>r.dispose())}catch(x){c.gl.setRenderTarget(o);r.dispose();console.warn(x)}}
 /** Takes the soldier of the menus into the film; rend() puts him back where he was. */
 function emprunte(){const s=St,m=c.vitrine?.man;if(!m||s.man)return;mem={p:m.o.parent,x:m.o.position.clone(),q:m.o.quaternion.clone(),clip:m.clip||'attente'};s.man=m;O.add(m.o);vif(m.o);m.o.visible=false;try{m.play('assis',{fondu:0});m.step(.01)}catch(x){console.warn(x)}}
@@ -105,7 +107,7 @@ function jour(){if(!S.soir)return;S.soir=false;S.n=(S.n??0)+1;const N=c.nuit?.()
 const mm=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0'),nb=n=>Math.round(n).toLocaleString('fr-FR');
 function ecrit(){const s=St,L=lieux();noms.innerHTML=L.map(([t])=>`<div class="nom">${esc(t)}</div>`).join('');s.nom=[...noms.children].map((o,i)=>({o,x:L[i][1],z:-L[i][2],a:0,l:0}));for(const q of s.nom){q.y=Math.max(1,W.terrain(q.x,q.z))}un.innerHTML=`<b>1<sup>er</sup></b><span>sur 60</span><small>${equipe()?'Dernière équipe en vie':'Dernier en vie'}</small>`;
  const l=c.compte.level?.()??{n:1,x:0,m:1},g=grade(l.n,l.x/l.m),v=s.L.find(q=>q.moi),d=v??s.L[0],B=[[`1<em>er</em>`,'SUR 60'],['',G.kills>1?'Éliminations':'Élimination'],['','Dégâts'],['','Durée']];
- moi.innerHTML=`<small>${equipe()?'Dernière équipe en vie':'Dernier en vie'}</small><h1>${esc(d?.nom||'Toi')}</h1><div class="gr">${v?insigne(g.i)+esc(g.t):esc((c.compte.a.nom||'Toi')+' · tombé pour l’équipe')}</div><ul>${B.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>${equipe()?`<div class="eq">Avec <b>${s.L.filter(q=>q!==d).map(q=>esc(q.nom)).join(', ')}</b></div>`:''}`;s.li=[...moi.querySelectorAll('li')];
+ moi.innerHTML=`<small>${equipe()?'Dernière équipe en vie':'Dernier en vie'}</small><h1>${esc(d?.nom||'Toi')}</h1><div class="gr">${v?insigneP(c.compte.a?.prestige,true)+insigne(g.i)+esc(g.t):esc(mien(c.compte.a)+' · tombé pour l’équipe')}</div><ul>${B.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>${equipe()?`<div class="eq">Avec <b>${s.L.filter(q=>q!==d).map(q=>esc(q.nom)).join(', ')}</b></div>`:''}`;s.li=[...moi.querySelectorAll('li')];
  moi.querySelector('h1').style.fontSize=(d?.nom?.length??0)>11?U(Math.max(64,128*11/d.nom.length)):'';
  const M=[...(navigator.getGamepads?.()??[])].some(Boolean);saute.innerHTML=`<span>${c.phone?'Garde le doigt appuyé':M?'Maintiens A':'Maintiens E'} pour passer</span><u><i></i></u>`}
 /** Is something near between the eye and this point of the picture: a man, the machine? */
@@ -182,7 +184,7 @@ const SHOTS={
   t(k,dt){const s=St;vole(s.g1-PORTE()*k*.055,300,s.yh,dt,.07);bordes();const f=assis(dt);s.L.forEach((m,i)=>{if(i||!f)PP.step(m.a,dt)});for(const p of s.pil)PP.step(p,dt)}}};
 // ---------- The film ----------
 /** Everybody who is alive in the team, him first. */
-function qui(){const L=[],s=St,vivant=!G.dead&&!G.spec;if(vivant)L.push({moi:true,nom:c.compte?.a?.nom||'Toi',a:s.moi});const M=c.net?.on?G.duo?c.net.others??[]:[]:G.duo&&G.mate?[G.mate]:[];for(const m of M)if(m.alive&&!m.gone&&(m.up??true)&&L.length<4){const a=s.amis[L.length-(vivant?1:0)]??s.amis[2];if(L.some(q=>q.a===a))continue;if(PP.kinds.includes(m.kind)){a.kind=m.kind}a.tint=m.tint??a.tint;const g=m.arm?.n;if(g&&c.ARMS.some(q=>q.n===g))a.gun=g;L.push({nom:m.name||'Ton équipier',a})}if(!L.length)L.push({nom:c.compte?.a?.nom||'Toi',a:s.moi});return L}
+function qui(){const L=[],s=St,vivant=!G.dead&&!G.spec;if(vivant)L.push({moi:true,nom:mien(c.compte?.a),a:s.moi});const M=c.net?.on?G.duo?c.net.others??[]:[]:G.duo&&G.mate?[G.mate]:[];for(const m of M)if(m.alive&&!m.gone&&(m.up??true)&&L.length<4){const a=s.amis[L.length-(vivant?1:0)]??s.amis[2];if(L.some(q=>q.a===a))continue;if(PP.kinds.includes(m.kind)){a.kind=m.kind}a.tint=m.tint??a.tint;const g=m.arm?.n;if(g&&c.ARMS.some(q=>q.n===g))a.gun=g;L.push({nom:m.name||'Ton équipier',a})}if(!L.length)L.push({nom:mien(c.compte?.a),a:s.moi});return L}
 let bas=null,tient=0,cur=null;
 function joue(remote){if(S.on)return;if(!remote&&G.duo)send({a:'film'});try{lance()}catch(x){rate(x)}}
 /** Something is missing or wrong: the match is won all the same, without the film. */

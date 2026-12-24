@@ -1,0 +1,152 @@
+[
+[
+"menu.js",
+"import {NEUVES,FAMILLES,PAR} from './armes_neuves.js';",
+"import {NEUVES,FAMILLES,PAR} from './armes_neuves.js';\nimport {accueil as jouer} from './accueil.js';"
+],
+[
+"menu.js",
+"let tab='jouer',mode='solo',",
+"let tab='jouer',mode=me.br==='duo'?'duo':'solo',"
+],
+[
+"menu.js",
+"pmode='mme',pcarte='',sort",
+"pmode=me.prive?.[0]??'mme',pcarte=me.prive?.[1]??'',privee=false,sort"
+],
+[
+"menu.js",
+"venu=tab=r.wave?'jouer':r.mode?'ligne':r.place?'br':venu;",
+"venu=tab=r.wave||r.mode||r.place?'jouer':venu;"
+],
+[
+"menu.js",
+"const TABS=[['jouer','Jouer'],['arsenal','Armes'],['operateurs','Opérateurs'],['defis','Défis'],['caserne','Caserne'],['passe','Passe de combat'],['boutique','Boutique']]",
+"const TABS=[['jouer','Jouer'],['passe','Passe de combat'],['arsenal','Arsenal'],['operateurs','Opérateurs'],['boutique','Boutique'],['caserne','Collection'],['defis','Défis']]"
+],
+[
+"menu.js",
+"arsenal:!me.vu.arsenal,",
+"arsenal:!me.vu.arsenal||AC.neuves(),"
+],
+[
+"menu.js",
+"const jours=()=>`",
+"/** The page JOUER, its filter and the marks of the arsenal (accueil.js). */\nconst AC=jouer({me,C,c,V,F,bg,url,fr,esc,title,gpic,groupe,salle,bas:(...a)=>bas(...a),jours:()=>jours(),affiche:()=>BQ.affiche(),last:()=>last,draw:()=>draw(),dur(v){me.dur=v;DUR.veut=v;C.save()},S:{get mode(){return mode},get mmode(){return mmode},get pmode(){return pmode},set pmode(v){pmode=v},get pcarte(){return pcarte},set pcarte(v){pcarte=v}}});\nconst jours=()=>`"
+],
+[
+"menu.js",
+"/** Home: three doors. */\nfunction accueil(){const im=n=>F[n]?url(n):'',z=[me.stats.vague,...Object.values(me.records??{}).map(r=>r.manche)].reduce((a,b)=>Math.max(a,b??0),0);return`<div class=\"trois\"><button data-tab=\"br\"><div class=\"im\" ${bg(im(ILE===2?'ile_2.webp':'menu_ile.webp')||im('carte.webp'))}></div><span><b>Battle royale</b><small>60 joueurs sautent, un seul reste. Seul ou en équipe jusqu’à 4.</small></span></button><button data-tab=\"ligne\"><div class=\"im\" ${bg(im('menu_multi.webp')||c.mapPic('base'))}></div><span><u>STANDARD OU HARDCORE</u><b>Multijoueur</b><small>Match à mort, 24/7, mêlée, bombe. 25 d’affilée et tu lâches la nuke.</small></span></button><button data-zombies=\"1\"><div class=\"im\" ${bg(c.mapPic('valbrune')||im('menu_zombies.webp'))}></div><span>${z?`<u>TON RECORD : MANCHE ${z}</u>`:''}<b>Zombies</b><small>Deux cartes à eux. Tiens jusqu’à la manche 100, ou pars avant.</small></span></button></div><div class=\"droit\">${bilan()}${jours()}${BQ.affiche()}</div>`+bas([['↵','Choisir'],['I','Inviter'],['A','Onglet d’avant'],['E','Onglet d’après']],'<div class=\"petits\"><button data-go=\"sol\">Entraînement libre</button><button data-salon=\"1\">J’ai un code</button><button data-tab=\"options\">Options</button></div>')}\n",
+""
+],
+[
+"menu.js",
+"coches=()=>{const L=(me.rapide??[]).filter(k=>MODES().some(m=>m.id===k));return L.length?L:MODES().map(m=>m.id)}",
+"coches=()=>AC.coches()"
+],
+[
+"menu.js",
+"function lance(){const r=groupe();let m=mode,k='';if(tab==='ligne'){DUR.veut=me.dur?1:0;m=mmode;if(m==='rapide'){let L=coches();if(r)L=L.filter(i=>MODES().find(x=>x.id===i).net);if(!L.length){say('Coche au moins un mode qui se joue avec des amis');return}m=pickOf(L)}",
+"/** q: the band of the page JOUER ('br', 'rapide', 'prive' or a mode). */\nfunction lance(q=''){const r=groupe(),ou=q==='br'?'br':q?'ligne':tab;let m=mode,k='';privee=q==='prive';if(ou==='ligne'){DUR.veut=me.dur&&/^(|rapide|prive)$/.test(q)?1:0;m=q||mmode;if(m==='rapide'){const t=AC.tire(!!r);if(!t){say('Coche au moins un mode qui se joue avec des amis');return}[m,k]=t}"
+],
+[
+"menu.js",
+"if(!(m==='h24'?mini():big()).some(x=>x.id===k))k=''",
+"if(!AC.pour(m).includes(k))k=''"
+],
+[
+"menu.js",
+"else if(m==='h24')k=carte;if(r&&!",
+"else if(m==='h24'&&!q)k=carte;if(r&&!"
+],
+[
+"menu.js",
+"last=null;venu=tab;mine();if(tab==='br'&&c.tirage(m))return;",
+"win='';last=null;venu=tab;mine();if(ou==='br'&&c.tirage(m))return;"
+],
+[
+"menu.js",
+"if(!sous){return title('Armes')+pills(SORTS.map(s=>[s[0],s[1]]),sort,'sort')",
+"if(!sous){AC.vu(gun);return title('Arsenal')+pills(SORTS.map(s=>[s[0],s[1]+AC.point(s[2])]),sort,'sort')"
+],
+[
+"menu.js",
+"niveau ${l.n}</small><h2>${gun}</h2><p>${TEXT",
+"niveau ${l.n}</small><h2 class=\"${AC.long(gun)}\">${gun}</h2><p>${TEXT"
+],
+[
+"menu.js",
+"<button class=\"ar${n===gun?' ici':''}\" data-arme=\"${n}\"><b>${n}</b><em>niv. ${w.n}</em>",
+"<button class=\"ar${n===gun?' ici':''}${AC.long(n)}\" data-arme=\"${n}\"><b>${n}</b>${AC.neuf(n)?'<i class=\"nv\">Nouveau</i>':`<em>niv. ${w.n}</em>`}"
+],
+[
+"menu.js",
+"<u><i style=\"width:${w.x/w.m*100}%\"></i></u></button>`}).join('')}</div>`+bas(NAV)}\n",
+"<u><i style=\"width:${w.x/w.m*100}%\"></i></u></button>`}).join('')}</div>`+AC.fleches()+bas(NAV)}\n"
+],
+[
+"menu.js",
+"title('Caserne')",
+"title('Collection')"
+],
+[
+"menu.js",
+"let h='';if(win==='quitter')",
+"let h=win==='filtre'?AC.filtre():'';if(win==='quitter')"
+],
+[
+"menu.js",
+"<section class=\"fen\">${h}",
+"<section class=\"fen${/^[a-z]+$/.test(win)?' w_'+win:''}\">${h}"
+],
+[
+"menu.js",
+"(tab==='jouer'?accueil():",
+"(tab==='jouer'?AC.page():"
+],
+[
+"menu.js",
+"wires();refocus(was)}",
+"wires();AC.apres();refocus(was)}"
+],
+[
+"menu.js",
+"if(BQ.clic(d,{tab,sous}))return;",
+"if(AC.clic(d)||BQ.clic(d,{tab,sous}))return;"
+],
+[
+"menu.js",
+"if(d.lance){lance();return}",
+"if(d.lance){lance(d.lance==='1'?'':d.lance);return}"
+],
+[
+"menu.js",
+"/^(br|ligne|caserne)$/.test(tab)",
+"/^(jouer|br|ligne|caserne)$/.test(tab)"
+],
+[
+"menu.js",
+"if(d.mode)mode=d.mode;",
+"if(d.mode){me.br=mode=d.mode;C.save()}"
+],
+[
+"menu.js",
+"else if(libre&&k==='j'&&(",
+"else if(libre&&tab==='jouer'&&/^[jfh]$/.test(k??'')){c.tic();if(k==='j')lance('rapide');else{if(k==='f')win='filtre';else{me.dur=me.dur?0:1;DUR.veut=me.dur;C.save()}draw()}}else if(libre&&k==='j'&&("
+],
+[
+"menu.js",
+"return{change,BQ,",
+"return{change,BQ,/** The match that was just asked for is a private one: nobody is looked for. */get prive(){return privee},"
+],
+[
+"page.html",
+"choisis dans ARMES.",
+"choisis dans l’ARSENAL."
+],
+[
+"page.html",
+"que tu as choisi au salon.",
+"que tu as choisi dans l’ARSENAL."
+]
+]

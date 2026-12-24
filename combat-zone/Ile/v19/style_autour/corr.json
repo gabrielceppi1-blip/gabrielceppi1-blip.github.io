@@ -1,0 +1,142 @@
+[
+[
+"menu.js",
+"import {DUR} from './dur.js';",
+"import {DUR} from './dur.js';\nimport * as AU from './autour.js';"
+],
+[
+"menu.js",
+"let h=title('Options','1')+pills(P,page,'page')+'<section class=\"opt\">',side='';",
+"let h=AU.reglages(P,page,c.started()),side='';"
+],
+[
+"menu.js",
+"value=\"${set[k]}\"><em>${f(set[k])}</em>",
+"value=\"${set[k]}\" ${AU.trait(set[k],a,b)}><em>${f(set[k])}</em>"
+],
+[
+"menu.js",
+"if(tab==='options')h+='<div class=\"sombre\"></div>';",
+"if(tab==='options')h+=AU.nuit(live);"
+],
+[
+"menu.js",
+"side=`<h3>Ton compte est à toi</h3><p>Tout est gardé sur ce PC en trois exemplaires : armes, accessoires, camouflages, pièces, niveau et réglages.</p><p>Si tu changes de PC ou que tu effaces ton navigateur, la copie enregistrée te rend tout. Garde-la pour toi : celui qui l’a peut reprendre ton compte.</p><p>La connexion avec Google, Steam et les autres arrivera avec le jeu en ligne.</p>`",
+"side=`<h3>Ton compte est à toi</h3><p>Tout est gardé sur ce PC, en trois exemplaires. Si tu changes de PC ou que tu effaces ton navigateur, la copie enregistrée te rend tout. Garde-la pour toi : celui qui l’a peut reprendre ton compte.</p>`"
+],
+[
+"menu.js",
+"?'#ff8f7c':'#8fd377'}",
+"?'#ff8d6e':'#cfe0a4'}"
+],
+[
+"menu.js",
+"keyName(keyOf(a)):'—'}</button>",
+"keyName(keyOf(a)):'Aucune'}</button>"
+],
+[
+"menu.js",
+"function hold(){const s=c.state();",
+"function hold(){const s=c.state();return AU.arret(tab,s,{out,sure,neuve,me,pic:o=>V.pic(o,420,170),amis:c.net?.on&&c.net.others.length,mode:s.arene?(MODES().find(m=>m.id===s.arene)?.t??'Multijoueur')+(DUR.on?' · Hardcore':''):s.br?s.survie?'Zombies':'Battle Royale':'Entraînement'});"
+],
+[
+"ecrans.js",
+"import {film} from './film.js';",
+"import {film} from './film.js';\nimport {ecran,apres} from './autour.js';"
+],
+[
+"ecrans.js",
+"const body=(o,sec)=>`",
+"const body=(o,sec)=>ecran?ecran(o,sec):`"
+],
+[
+"ecrans.js",
+"body(o,sec)+`<div class=\"suite\">${phone?'Touche l’écran':'Clique'} pour continuer</div>${o.encore?'<div class=\"relance\">RELANCER<b>N</b></div>':''}`);",
+"body(o,sec)+apres(phone,o.encore));"
+],
+[
+"ecrans.js",
+"{if(go&&performance.now()-since>1200){x.stopPropagation();next()}}",
+"{if(go&&x.target?.closest?.('.a-relance')){x.stopPropagation();dispatchEvent(new KeyboardEvent('keydown',{code:'KeyN'}));return}if(go&&performance.now()-since>1200){x.stopPropagation();next()}}"
+],
+[
+"entree.js",
+"export function entree(c){",
+"import {recherche,trouvee,endroit} from './autour.js';\nexport function entree(c){"
+],
+[
+"entree.js",
+"ch.innerHTML=`<div class=\"cga\">",
+"ch.style.setProperty('--k',1/tot);ch.innerHTML=recherche?recherche({up:D.up,tot,camps,m,moi:moi(),nom:petit?choisi?carteDe(id).t:'Carte au hasard':c.lieu.t,sous:petit?choisi?carteDe(id).s:'Elle est tirée au sort':c.lieu.s,im:choisi?im:'',phone:c.phone}):`<div class=\"cga\">"
+],
+[
+"entree.js",
+"if(k!==S.n){q('.cno span').textContent=k;",
+"if(k!==S.n){q('.cno span').textContent=k;ch.style.setProperty('--k',k/S.tot);"
+],
+[
+"entree.js",
+"L[i].classList.add('ok');",
+"L[i]?.classList.add('ok');"
+],
+[
+"entree.js",
+"q('h1').textContent='Partie trouvée';",
+"trouvee(ch,S.id&&!S.choisi?S.im:'');"
+],
+[
+"entree.js",
+"e.style.backgroundImage=`url(${S.im})`;",
+""
+],
+[
+"entree.js",
+"en.innerHTML=`<div class=\"evu\"",
+"en.innerHTML=endroit?endroit({im,t:K?.t??(m==='survie'?'La nuit des morts':c.lieu.t),s:K?.s??(m==='survie'?'':c.lieu.s),up:D.up,b:D.b,p:D.p}):`<div class=\"evu\""
+],
+[
+"salon.js",
+"/** c: {C (account), N (network)",
+"import {zLieux,zSurvol,zMode,zSalle} from './autour.js';\n/** c: {C (account), N (network)"
+],
+[
+"salon.js",
+"document.body.append(e);\nconst R=",
+"document.body.append(e);zSurvol(e);\nconst R="
+],
+[
+"salon.js",
+"function lieu(){return tete(",
+"function lieu(){return zLieux(c.maps.map(m=>{const r=recs()[m.id],s=c.SA().get(m.id);return{id:m.id,t:m.t,s:LIEUX[m.id]?.[1]??m.s??'',im:c.pic(m.id),note:[s&&'partie gardée, manche '+s.manche,r&&'record, manche '+r.manche].filter(Boolean).join(', ')}}),c.maps.some(m=>m.id===S.carte)?S.carte:c.maps[0].id);return tete("
+],
+[
+"salon.js",
+"function mode(){const s=c.SA().get(S.carte);return tete(",
+"function mode(){const s=c.SA().get(S.carte);return zMode({nom:nom(S.carte),dit:S.fin?`Dernière partie : manche ${S.fin.manche}, ${fr(S.fin.tues)} éliminés.`:LIEUX[S.carte]?.[1]??'',code:S.code,erreur:S.dit,rec:S.rec?classement():'',L:[s&&['reprend',`Reprendre, manche ${s.manche+1}`,`gardée du ${date(s.date)}, ${fr(s.cash)} $`,1],['seul','Jouer seul',s?'nouvelle partie, elle remplace la gardée à la manche 5':'elle se garde toutes les 5 manches',!s],['ligne','Partie en ligne','de vrais joueurs, jusqu’à 4'],['prive','Partie privée','avec tes potes, et jusqu’à 3 bots'],!S.code&&['code','J’ai un code',''],['rec',S.rec?'Fermer les classements':'Classements','']]});return tete("
+],
+[
+"salon.js",
+" return tete(esc(nom(r.carte||S.carte)),r.prive?'Privée':'En ligne'",
+" return zSalle({nom:nom(r.carte||S.carte),dit:T,sous:r.message&&r.message.replace(/…$/,'')!==T.replace(/…$/,'')?r.message:cherche&&n<2?'Personne pour l’instant : tu peux attendre, ou lancer maintenant.':'',n:r.etat==='compte'?r.compte:0,bots:r.prive&&r.hote?r.bots:null,rec:S.rec?classement():'',J:J.map(j=>({nom:j.nom,niveau:j.niveau,moi:j.moi,pret:j.pret,hote:j.hote,teinte:HUE[j.pid]??HUE[0]})),vides:Array.from({length:4-n},(_,i)=>i<bots?'Bot':r.prive?'Place libre':'<span class=\"pts\">Recherche de joueur</span>'),L:[r.etat!=='recherche'&&['pret',moi?.pret?'Prêt':'Je suis prêt',moi?.pret?'clique encore pour annuler':n<2&&!r.prive?'la partie part dès qu’un joueur arrive et qu’il est prêt':'',1],r.hote&&(r.prive||n<2)&&r.etat==='salon'&&['lance',n<2?r.prive&&bots?'Lancer avec mes bots':'Lancer maintenant':'Lancer sans attendre',''],r.prive&&r.code&&['lien',S.copie?'Lien copié':'Copier le lien d’invitation','ou donne ce code : '+r.code],r.hote&&r.etat==='salon'&&['carte','Changer de carte',''],['rec',S.rec?'Fermer les classements':'Classements','']]});return tete(esc(nom(r.carte||S.carte)),r.prive?'Privée':'En ligne'"
+],
+[
+"page.html",
+"h1{margin:0;font-size:clamp(34px,6vw,60px)",
+"#charge{color:#f3e9e2;background-color:#150b1a;font:500 calc(24*var(--u))/1.35 Affiche,\"Segoe UI\",sans-serif;text-shadow:0 0 calc(12*var(--u)) rgba(18,8,20,.8)}#charge:before{background:linear-gradient(0deg,rgba(14,7,17,.94),rgba(14,7,17,.56) 27%,rgba(20,10,26,.05) 58%,rgba(20,10,26,.42)),linear-gradient(90deg,rgba(20,10,26,.62),rgba(20,10,26,.10) 58%,transparent)}\n#charge h1{left:calc(88*var(--u));top:auto;bottom:calc(306*var(--u));padding:.12em .2em .16em 0;font-family:Affiche,\"Arial Narrow\",sans-serif;font-weight:800;font-stretch:75%;font-size:calc(344*var(--u));line-height:.8;letter-spacing:-.012em;text-transform:none;white-space:nowrap;text-shadow:none;color:transparent;background:linear-gradient(97deg,#e4d6da 0%,#f6e9da 42%,#f9d0a6 80%,#f2a676 100%);-webkit-background-clip:text;background-clip:text;-webkit-mask:var(--usure,none) 0 0/calc(860*var(--u));mask:var(--usure,none) 0 0/calc(860*var(--u))}#charge h1 b{font-weight:800;color:inherit}#charge.lieu h1{font-size:calc(240*var(--u));bottom:calc(300*var(--u))}\n#charge #sous,#charge.lieu #sous{left:calc(96*var(--u));top:calc(50*var(--u));font-size:calc(24*var(--u));font-weight:500;letter-spacing:0;color:#c6b3c1;text-transform:lowercase}#charge #sous::first-letter{text-transform:uppercase}\n#charge .conseil{left:calc(96*var(--u));right:auto;bottom:calc(112*var(--u));height:calc(190*var(--u));max-width:calc(1200*var(--u))}#charge .conseil b{font-weight:700;font-stretch:78%;font-size:calc(46*var(--u));line-height:1.18;letter-spacing:-.012em;text-transform:none}#charge .conseil p{margin:calc(6*var(--u)) 0 0;max-width:calc(1000*var(--u));font:500 calc(24*var(--u))/1.4 Affiche,\"Segoe UI\",sans-serif;color:#d9cbd6}\n#charge #texte{left:calc(96*var(--u));right:calc(300*var(--u));bottom:calc(96*var(--u));font-size:calc(24*var(--u));color:#c6b3c1}#c_pc{right:calc(96*var(--u));bottom:calc(92*var(--u));font-size:calc(46*var(--u));font-weight:700;font-stretch:78%;letter-spacing:-.012em}#fond{left:calc(78*var(--u));right:calc(78*var(--u));bottom:calc(44*var(--u));height:calc(40*var(--u));background:none}#fond::before{content:\"\";position:absolute;left:calc(18*var(--u));right:calc(18*var(--u));top:50%;height:calc(2*var(--u));background:rgba(243,233,226,.18)}#barre{position:relative;background:none;overflow:hidden}#barre::before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:calc(100vw - 156*var(--u));background:var(--p-long,linear-gradient(#d2491f,#d2491f) 0 50%/100% 40% no-repeat) 0 0/100% 100%}\n@media(max-height:480px){#charge h1{left:calc(38*var(--u));top:auto;bottom:calc(210*var(--u));font-size:calc(230*var(--u))}#charge.lieu h1{font-size:calc(170*var(--u));bottom:calc(210*var(--u))}#charge #sous,#charge.lieu #sous{left:calc(44*var(--u));top:calc(22*var(--u))}#charge .conseil{left:calc(44*var(--u));bottom:calc(80*var(--u));height:calc(120*var(--u))}#charge #texte{left:calc(44*var(--u));bottom:calc(58*var(--u))}#c_pc{right:calc(44*var(--u));bottom:calc(54*var(--u))}#fond{bottom:calc(16*var(--u))}}\nh1{margin:0;font-size:clamp(34px,6vw,60px)"
+],
+[
+"page.html",
+"<h1>COMBAT<br><b>ZONE</b></h1>",
+"<h1>Combat Zone</h1>"
+],
+[
+"page.html",
+"q('barre'),{attributes:true,attributeFilter:['style']});",
+"q('barre'),{attributes:true,attributeFilter:['style']});\n/* The letters and the paint of the poster, as soon as their files are there (they are the first ones). */{const D=document.documentElement,w=[['police_bricolage.woff2'],['aff_usure.webp','--usure'],['aff_trait_long.webp','--p-long']],pose=()=>{for(let i=w.length;i--;){const[k,v]=w[i],e=window.FICHIERS?.[k]??document.querySelector(`script[data-f=\"${k}\"]`);let b=e instanceof Uint8Array?e:null,t='';if(e?.nodeType){if(!e.nextSibling&&document.readyState==='loading')continue;t=e.textContent.trim();if(!t)continue}if(!b&&!t)continue;w.splice(i,1);if(v){if(!t){for(let j=0;j<b.length;j+=8192)t+=String.fromCharCode(...b.subarray(j,j+8192));t=btoa(t)}if(!D.style.getPropertyValue(v))D.style.setProperty(v,`url(data:image/webp;base64,${t})`)}else{b??=Uint8Array.from(atob(t),x=>x.charCodeAt(0));new FontFace('Affiche',b,{weight:'200 800',stretch:'75% 100%'}).load().then(f=>document.fonts.add(f),()=>{})}}return!w.length};if(!pose()){const t=setInterval(()=>{if(pose()||window.cz?.ready)clearInterval(t)},60)}}"
+],
+[
+"ordre.py",
+"        if n.startswith(\"film\"): return 0",
+"        if n in (\"police_bricolage.woff2\", \"aff_usure.webp\", \"aff_trait_long.webp\"): return -1            # the loading screen wears them\n        if n.startswith(\"film\"): return 0"
+]
+]

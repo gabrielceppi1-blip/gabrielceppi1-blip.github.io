@@ -30,7 +30,7 @@ const from=(i,o)=>{const d=(map??[])[i];if(d)toggle(d,o)};
 function push(a){for(const d of near(a.x,a.z,1))if(!d.open&&!d.lock&&Math.abs(d.y-a.y)<1.4&&Math.hypot(d.cx-a.x,d.cz-a.z)<1.35){toggle(d,1);return d}}
 /** A blast throws them open. */
 function souffle(p,r){if(!map||W.here)return;for(const d of near(p.x,p.z,2))if(!d.open&&Math.hypot(d.cx-p.x,d.cz-p.z,d.y+1-p.y)<r)toggle(d,1,true)}
-function tick(dt,L,C=[]){arrive();people=()=>L;autos=C;if(!W.here)for(const c of C)if(Math.abs(c.v)>.4)for(const d of near(c.p.x,c.p.z))if(!d.open&&Math.abs(d.y-c.p.y)<1.7&&Math.hypot(d.cx-c.p.x,d.cz-c.p.z)<3+Math.abs(c.v)*.06)toggle(d,1);if((wait-=dt)<0&&!W.here){wait=.12;for(const a of L)push(a)}for(const d of moving){d.k+=Math.sign(d.open-d.k)*dt*FAST;if(d.open?d.k>=1:d.k<=0){d.k=d.open;moving.delete(d)}}}
+function tick(dt,L,C=[]){arrive();people=()=>L;autos=C;if(!W.here)for(const c of C)if(Math.abs(c.v)>.4)for(const d of near(c.p.x,c.p.z))if(!d.open&&Math.abs(d.y-c.p.y)<1.7&&Math.hypot(d.cx-c.p.x,d.cz-c.p.z)<3+Math.abs(c.v)*.06){toggle(d,1);net?.()?.porte?.(d.id,1)}if((wait-=dt)<0&&!W.here){wait=.12;for(const a of L){const d=push(a);if(d)net?.()?.porte?.(d.id,1)}}for(const d of moving){d.k+=Math.sign(d.open-d.k)*dt*FAST;if(d.open?d.k>=1:d.k<=0){d.k=d.open;moving.delete(d)}}}
 const ease=k=>k*k*(3-2*k);
 /** Draws the leaves of the houses one sees. */
 function draw(){arrive();const n={};for(const d of W.leaves){const L=meshes[d.q.m];if(!L)continue;const c=n[d.q.m]??0;if(c>=MAX)continue;n[d.q.m]=c+1;Q.setFromAxisAngle(UP,d.yaw+d.q.s*d.q.o*Math.PI/180*ease(d.k));M.compose(P.set(d.x,d.y,d.z),Q,S.setScalar(d.s));for(const o of L)o.setMatrixAt(c,M)}

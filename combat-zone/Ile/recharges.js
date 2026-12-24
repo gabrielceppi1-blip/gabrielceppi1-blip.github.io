@@ -1,6 +1,7 @@
 // The reloads seen by the player, weapon by weapon: each one has its own timeline for the hands, the magazine, the moving parts, the attitude of the weapon, the look and the sounds.
 // Axes of the weapon in metres: x right, y up, z back. « O » is the same frame before the weapon turns: what is fixed to the body (the belt, the elbows) lives there.
 import * as T from 'three';
+import {PAR,TOUT} from './armes_neuves.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),ramp=(t,a,b)=>ease(clamp((t-a)/(b-a)));
 /** More shapes of the fingers, same rule as CURL in fusils.js. */
 export const DOIGTS={
@@ -13,23 +14,23 @@ export const DOIGTS={
  sangle:{f:[[30,60,40],[32,62,40],[34,64,40],[36,64,40]],p:[-10,30,-4,14,10]}};
 /** What differs from one weapon to the next. bas: lower edge of the magazine well; axe: way the magazine leaves (x, y, z); arm: how it is made ready again; pieces: loose parts cut from the model [name, box in cm: forward, up, right]. */
 const FICHE={
- 'CR-4':{bas:-.102,axe:[0,-1,.02],fam:'l',arm:'loquet',pt:[-.021,-.022,-.036],cart:'556',pieces:[['levier',-10,6,2,3.6,-4.1,3]],long:.085},
- 'VK-7':{bas:.045,axe:[0,-1,-.10],fam:'k',arm:'droite',bascule:1,pt:[.040,.108,-.136],cart:'762',long:.095},
- 'SL-7':{bas:-.092,axe:[0,-1,-.06],fam:'k',arm:'gauche',pt:[-.030,-.005,-.165],cart:'762',pieces:[['levier',13.4,19.2,-1.4,.4,-2.8,-1.7],['levier',13.4,19.2,-1.4,.4,1.5,2.6]],long:.075},
- 'AX-3':{bas:-.080,axe:[.02,-1,-.10],fam:'l',arm:'gauche',pt:[-.042,.012,-.112],cart:'556',pieces:[['levier',9.6,13,-1,3.4,-5.3,-1.5]],long:.075,T1:[-.125,.165,-.27,.20,.22,-.52]},
- 'KP-9':{bas:-.062,axe:[0,-1,-.14],fam:'s',arm:'claque',pt:[-.034,.031,-.190],cart:'9',long:.072},
- 'UR-45':{bas:-.062,axe:[0,-1,-.22],fam:'s',arm:'gauche',pt:[-.030,.036,-.232],cart:'9',pieces:[['levier',22.4,24,2.8,4.5,-3.3,-.4]],long:.085},
- 'VP-45':{T1:[-.085,.155,-.095,.18,.12,-.48],bas:-.140,axe:[0,-1,.36],fam:'s',arm:'gauche',pt:[-.030,-.009,-.150],cart:'9',pieces:[['levier',10.8,17.5,-1.4,-.4,-3.6,1]],long:.080},
- 'LR-50':{bas:-.080,axe:[0,-1,.10],fam:'h',arm:'verrou',cart:'308',knob:[.050,-.018,-.022]},
- 'BL-30':{bas:-.070,axe:[0,-1,.10],fam:'h',arm:'verrou',cart:'308',knob:[.042,-.040,-.004]},
- 'P-9':{T1:[-.075,.125,-.030,.34,.20,-.42],bas:-.110,axe:[0,-1,.30],fam:'p',arm:'glisse',cart:'9',pist:1},
- 'TK-50':{T1:[-.080,.135,-.035,.34,.20,-.42],bas:-.125,axe:[0,-1,.20],fam:'p',arm:'glisse',cart:'50',pist:1},
- 'RX-6':{fam:'p',arm:'',cart:'357'},
- 'SG-12':{fam:'c',arm:'pompe',port:[0,-.030,-.095]},
- 'SA-12':{fam:'c',arm:'droite',port:[-.005,-.040,-.100],pt:[.030,-.010,-.142],pieces:[['levier',13.7,14.7,-1.5,-.5,.25,2.7]],long:.075},
- 'MG-5':{bas:-.018,axe:[-.12,-1,.05],pivot:[0,.070,-.122],T1:[-.075,.055,-.17,.06,.16,-.30],fam:'m',arm:'gauche',pt:[-.048,.036,.012],cart:'556',pieces:[['couvercle',-20,13,5.45,12,-3.95,3.95],['levier',-10.3,1.3,2.3,5.5,-5.8,-1.3],['perdu',14.5,27.5,10,17.5,-5.8,-2.4]],long:.11},
- 'GT-7':{fam:'m',arm:'',axe:[-1,-.55,.1],T1:[-.02,.055,-.16,.12,.10,-.24],pieces:[['boite',-7.8,7.2,-6.1,-.5,-10.8,-5.1]]}};
-const CART={'556':[.0048,.045,.0125],'762':[.0056,.039,.018],'308':[.0060,.051,.020],'9':[.0049,.019,.010],'50':[.0066,.031,.013],'357':[.0059,.041,.007]};
+ 'M4A1':{bas:-.102,axe:[0,-1,.02],fam:'l',arm:'loquet',pt:[-.021,-.022,-.036],cart:'556',pieces:[['levier',-10,6,2,3.6,-4.1,3]],long:.085},
+ 'AK-47':{bas:.045,axe:[0,-1,-.10],fam:'k',arm:'droite',bascule:1,pt:[.040,.108,-.136],cart:'762',long:.095},
+ 'SCAR-L':{bas:-.092,axe:[0,-1,-.06],fam:'k',arm:'gauche',pt:[-.030,-.005,-.165],cart:'556',pieces:[['levier',13.4,19.2,-1.4,.4,-2.8,-1.7],['levier',13.4,19.2,-1.4,.4,1.5,2.6]],long:.075},
+ 'AUG A3':{bas:-.080,axe:[.02,-1,-.10],fam:'l',arm:'gauche',pt:[-.042,.012,-.112],cart:'556',pieces:[['levier',9.6,13,-1,3.4,-5.3,-1.5]],long:.075,T1:[-.125,.165,-.27,.20,.22,-.52]},
+ 'MP5':{bas:-.062,axe:[0,-1,-.14],fam:'s',arm:'claque',pt:[-.034,.031,-.190],cart:'9',long:.072},
+ 'UMP45':{bas:-.062,axe:[0,-1,-.22],fam:'s',arm:'gauche',pt:[-.030,.036,-.232],cart:'9',pieces:[['levier',22.4,24,2.8,4.5,-3.3,-.4]],long:.085},
+ 'Vector':{T1:[-.085,.155,-.095,.18,.12,-.48],bas:-.140,axe:[0,-1,.36],fam:'s',arm:'gauche',pt:[-.030,-.009,-.150],cart:'9',pieces:[['levier',10.8,17.5,-1.4,-.4,-3.6,1]],long:.080},
+ 'M2010':{bas:-.080,axe:[0,-1,.10],fam:'h',arm:'verrou',cart:'308',knob:[.050,-.018,-.022]},
+ 'L96A1':{bas:-.070,axe:[0,-1,.10],fam:'h',arm:'verrou',cart:'308',knob:[.042,-.040,-.004]},
+ 'M9':{T1:[-.075,.125,-.030,.34,.20,-.42],bas:-.110,axe:[0,-1,.30],fam:'p',arm:'glisse',cart:'9',pist:1},
+ 'Desert Eagle':{T1:[-.080,.135,-.035,.34,.20,-.42],bas:-.125,axe:[0,-1,.20],fam:'p',arm:'glisse',cart:'50',pist:1},
+ 'Magnum 357':{fam:'p',arm:'',cart:'357'},
+ 'M870':{fam:'c',arm:'pompe',port:[0,-.030,-.095]},
+ 'M1014':{fam:'c',arm:'droite',port:[-.005,-.040,-.100],pt:[.030,-.010,-.142],pieces:[['levier',13.7,14.7,-1.5,-.5,.25,2.7]],long:.075},
+ 'M249':{bas:-.018,axe:[-.12,-1,.05],pivot:[0,.070,-.122],T1:[-.075,.055,-.17,.06,.16,-.30],fam:'m',arm:'gauche',pt:[-.048,.036,.012],cart:'556',pieces:[['couvercle',-20,13,5.45,12,-3.95,3.95],['levier',-10.3,1.3,2.3,5.5,-5.8,-1.3],['perdu',14.5,27.5,10,17.5,-5.8,-2.4]],long:.11},
+ 'Minigun':{fam:'m',arm:'',axe:[-1,-.55,.1],T1:[-.02,.055,-.16,.12,.10,-.24],pieces:[['boite',-7.8,7.2,-6.1,-.5,-10.8,-5.1]]},...PAR('recharge')};
+const CART={'556':[.0048,.045,.0125],'762':[.0056,.039,.018],'308':[.0060,.051,.020],'9':[.0049,.019,.010],'50':[.0066,.031,.013],'357':[.0059,.041,.007],...TOUT('cartouches')};
 /** Smooth curve through keys [t, …]: no bump beyond a key, a stop where two keys are equal. sec: arrives at full speed (a knock). */
 const pente=(a,b,c,f)=>{if(!a||!c)return 0;const d=(f(b)-f(a))/(b[0]-a[0]),e=(f(c)-f(b))/(c[0]-b[0]);return d*e<=0?0:2*d*e/(d+e)};
 const seg=(K,t)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;return i};
@@ -41,7 +42,7 @@ export function recharges({group,single,grab,own}){
  if(!own)return{jumeau,coupe(){},poigne(){},tick(){},bouge(){},coude(){}};
  // ---------- Loose parts ----------
  /** Cuts the moving parts out of the model: same vertices, two lists of triangles. */
- function coupe(a){const F=FICHE[a.n];if(a.n==='KP-9')levierKP(a);if(!F?.pieces)return;a.pc={};for(const m of a.core.children.slice()){const g=m.geometry,P=g.attributes.position,I=g.index.array,out={},rest=[];let n=0;
+ function coupe(a){const F=FICHE[a.n];if(a.n==='MP5')levierKP(a);if(F?.objet){const o=single(F.objet);a.pc={levier:o};a.o.add(o)}if(!F?.pieces)return;a.pc={};for(const m of a.core.children.slice()){const g=m.geometry,P=g.attributes.position,I=g.index.array,out={},rest=[];let n=0;
    for(let i=0;i<I.length;i+=3){let k='';for(const[name,z0,z1,y0,y1,x0,x1]of F.pieces){let ok=true;for(let j=0;j<3&&ok;j++){const v=I[i+j],x=P.getX(v)*100,y=P.getY(v)*100,z=-P.getZ(v)*100;ok=z>=z0-.05&&z<=z1+.05&&y>=y0-.05&&y<=y1+.05&&x>=x0-.05&&x<=x1+.05}if(ok){k=name;break}}if(k){(out[k]??=[]).push(I[i],I[i+1],I[i+2]);n++}else rest.push(I[i],I[i+1],I[i+2])}
    if(!n)continue;const copy=L=>{const h=new T.BufferGeometry;for(const k in g.attributes)h.setAttribute(k,g.attributes[k]);h.setIndex(L);h.boundingSphere=g.boundingSphere;return h};m.geometry=copy(rest);
    for(const k in out){if(k==='perdu')continue;const p=a.pc[k]??=(()=>{const o=new T.Group;a.o.add(o);return o})();p.add(new T.Mesh(copy(out[k]),m.material))}}}
@@ -56,17 +57,17 @@ export function recharges({group,single,grab,own}){
  const ch=a=>a.mo??a.pc?.boite;
  function mesure(a){if(a.forme)return a.forme;const L=pts(ch(a));let y0=9,y1=-9;for(const p of L){y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)}const at=(y,e=.012)=>{let a0=9,a1=-9,x0=9,x1=-9;for(const p of L)if(Math.abs(p.y-y)<e){a0=Math.min(a0,p.z);a1=Math.max(a1,p.z);x0=Math.min(x0,p.x);x1=Math.max(x1,p.x)}if(a1<a0)return at(y,e*1.8);return{z:(a0+a1)/2,x:(x0+x1)/2,hx:(x1-x0)/2,hz:(a1-a0)/2}};return a.forme={y0,y1,at}}
  /** The first cartridges, at the lips. */
- function garnis(a,F){if(a.garni||!F.cart||a.n==='MG-5')return;const f=mesure(a),g=a.garni=new T.Group,[r,l,b]=CART[F.cart],c=f.at(f.y1-.012),own_=a.n==='UR-45'||a.n==='BL-30'||a.n==='P-9';if(a.n==='LR-50')for(const s of[-1,1]){const o=balle(F.cart);o.position.set(s*.0056,-.0085-(s>0?.0022:0),-.064);o.rotation.x=.126;g.add(o)}else if(!own_)for(let i=0;i<(F.fam==='s'?2:3);i++){const o=balle(F.cart),s=i%2?-1:1,z=c.z+(l+b)/2;o.position.set(c.x+s*(F.pist?.0010:r*.42),-i*r*1.55-(F.pist?r*.2:r*.55),z);o.rotation.x=a.n==='VK-7'?.10:a.pist?-.06:0;g.add(o)}g.position.y=f.y1;a.mo.add(g);frais(g);g.visible=false}
+ function garnis(a,F){if(a.garni||!F.cart||a.n==='M249')return;const f=mesure(a),g=a.garni=new T.Group,[r,l,b]=CART[F.cart],c=f.at(f.y1-.012),own_=a.n==='UMP45'||a.n==='L96A1'||a.n==='M9';if(a.n==='M2010')for(const s of[-1,1]){const o=balle(F.cart);o.position.set(s*.0056,-.0085-(s>0?.0022:0),-.064);o.rotation.x=.126;g.add(o)}else if(!own_)for(let i=0;i<(F.fam==='s'?2:3);i++){const o=balle(F.cart),s=i%2?-1:1,z=c.z+(l+b)/2;o.position.set(c.x+s*(F.pist?.0010:r*.42),-i*r*1.55-(F.pist?r*.2:r*.55),z);o.rotation.x=a.n==='AK-47'?.10:a.pist?-.06:0;g.add(o)}g.position.y=f.y1;a.mo.add(g);frais(g);g.visible=false}
  // ---------- Places of the hands ----------
  const clef=a=>JSON.stringify(a.set)+a.size;
  function prises(a){if(a.rk)return a.rk;const k=clef(a),F=FICHE[a.n],K=a.rk={k,F,left:a.left,right:a.right};
   autres(a,K,F);
-  if(a.mo&&a.n!=='MG-5'){garnis(a,F);const f=mesure(a),sy=a.mo.scale.y,sx=a.mo.scale.x,y0=f.y0*sy,g=F.pist?y0+.014:Math.max(y0+.030,Math.min((y0+F.bas)/2,F.bas-.035)),c=f.at(clamp(g/sy,f.y0+.005,f.y1-.02));K.c=c;K.y0=y0;K.g=g;
+  if(a.mo&&a.n!=='M249'){garnis(a,F);const f=mesure(a),sy=a.mo.scale.y,sx=a.mo.scale.x,y0=f.y0*sy,g=F.pist?y0+.014:Math.max(y0+.030,Math.min((y0+F.bas)/2,F.bas-.035)),c=f.at(clamp(g/sy,f.y0+.005,f.y1-.02));K.c=c;K.y0=y0;K.g=g;
    if(F.pist)K.mag=grab(-1,V(c.x,y0-.002,c.z-.004),V(.42,.30,-.86),V(.42,.90,.10),.022,'pince');
    else if(a.hand2)K.mag=grab(-1,V(c.x-c.hx*sx,y0+.012,c.z+.012),V(.34,.34,-.88),V(.86,.50,.05),.020,'mag');
    else K.mag=grab(-1,V(c.x-c.hx*sx,g,c.z+.010),V(.20,.24,-.95),V(1,.04,.10),.018,'mag');
    const b=f.at(f.y0+.006);K.claque=grab(-1,V(b.x,y0,b.z+.012),V(.50,.10,-.86),V(.10,1,.05),.020,'plat')}
-  if(a.n==='CR-4')K.tirage=grab(-1,V(-.024,.034,.098),V(.66,.02,-.75),V(.44,-.89,-.05),.020,'crochet');
+  if(F.arm==='loquet')K.tirage=grab(-1,V(...(F.tirage??[-.024,.034,.098])),V(.66,.02,-.75),V(.44,-.89,-.05),.020,'crochet');
   if(F.pt){const[x,y,z]=F.pt;K.pt=F.arm==='droite'?grab(-1,V(x+.016,y-.046,z-.004),V(.10,.97,-.20),V(-.25,.16,.95),.024,'crochet'):F.arm==='loquet'?grab(-1,V(x-.012,y-.026,z+.020),V(.12,.02,-1),V(1,-.10,.05),.018,'plat'):F.arm==='claque'?grab(-1,V(x,y,z+.022),V(.38,.30,-.88),V(.92,-.30,-.10),.022,'crochet'):grab(-1,V(x+.004,y,z+.026),V(.30,.22,-.93),V(.95,-.15,-.25),.026,'crochet')}
   return K}
  /** Places of the weapons that take no plain magazine. */
@@ -74,9 +75,9 @@ export function recharges({group,single,grab,own}){
   if(a.hand2){const[x,y,z]=F.knob;const f=V(-.22,.30,-.93).normalize(),n=V(-.93,.22,.05).normalize();K.knob=grab(1,V(x,y,z).addScaledVector(f,-.046).addScaledVector(n,-.022).addScaledVector(V().crossVectors(f,n),-.018),f,n,.020,'pince')}
   if(a.slide)K.glisse=grab(-1,V(-.010,.020,.040),V(.62,.02,-.78),V(.42,-.90,.05),.020,'sangle');
   if(F.port){const f=V(.26,.34,-.90).normalize(),[x,y,z]=F.port;const n=V(.16,.90,.34).normalize();K.port=grab(-1,V(x,y,z).addScaledVector(f,-.052).addScaledVector(n,-.020).addScaledVector(V().crossVectors(n,f),-.024),f,n,.020,'pince')}
-  if(a.n==='RX-6'){K.baril=grab(-1,V(-.024,.010,-.012),V(.30,.45,-.84),V(.95,.10,.2),.016,'mag');K.tige=grab(-1,V(-.050,-.006,-.070),V(.55,.45,-.70),V(-.25,.25,.93),.026,'plat');const f=V(.30,.40,-.86).normalize(),n=V(.62,.72,.28).normalize();K.six=grab(-1,V(-.047,-.0087,.018).addScaledVector(f,-.050).addScaledVector(n,-.022).addScaledVector(V().crossVectors(n,f),-.030),f,n,.020,'pince')}
-  if(a.n==='MG-5'){const f=mesure(a);K.c=f.at((f.y0+f.y1)/2);K.mag=grab(-1,V(-.052,-.085,-.065),V(.25,.18,-.95),V(.97,.2,.1),.020,'mag');K.claque=K.mag;K.couv=grab(-1,V(-.030,.076,-.012),V(.72,.10,-.68),V(.55,-.83,0),.024,'sangle');K.tape=grab(-1,V(.0,.088,.045),V(.62,-.05,-.78),V(.10,-1,0),.020,'plat');K.bande=grab(-1,V(-.066,.046,-.045),V(.52,.12,-.85),V(.60,.75,0),.022,'pince')}
-  if(a.n==='GT-7'){const f=mesure(a);K.c=f.at((f.y0+f.y1)/2);K.mag=grab(-1,V(-.106,-.030,.010),V(.12,.30,-.95),V(.96,-.05,.1),.020,'mag');K.claque=grab(-1,V(-.108,-.030,.010),V(.10,.30,-.95),V(1,0,.1),.018,'plat')}}
+  if(a.n==='Magnum 357'){K.baril=grab(-1,V(-.024,.010,-.012),V(.30,.45,-.84),V(.95,.10,.2),.016,'mag');K.tige=grab(-1,V(-.050,-.006,-.070),V(.55,.45,-.70),V(-.25,.25,.93),.026,'plat');const f=V(.30,.40,-.86).normalize(),n=V(.62,.72,.28).normalize();K.six=grab(-1,V(-.047,-.0087,.018).addScaledVector(f,-.050).addScaledVector(n,-.022).addScaledVector(V().crossVectors(n,f),-.030),f,n,.020,'pince')}
+  if(a.n==='M249'){const f=mesure(a);K.c=f.at((f.y0+f.y1)/2);K.mag=grab(-1,V(-.052,-.085,-.065),V(.25,.18,-.95),V(.97,.2,.1),.020,'mag');K.claque=K.mag;K.couv=grab(-1,V(-.030,.076,-.012),V(.72,.10,-.68),V(.55,-.83,0),.024,'sangle');K.tape=grab(-1,V(.0,.088,.045),V(.62,-.05,-.78),V(.10,-1,0),.020,'plat');K.bande=grab(-1,V(-.066,.046,-.045),V(.52,.12,-.85),V(.60,.75,0),.022,'pince')}
+  if(a.n==='Minigun'){const f=mesure(a);K.c=f.at((f.y0+f.y1)/2);K.mag=grab(-1,V(-.106,-.030,.010),V(.12,.30,-.95),V(.96,-.05,.1),.020,'mag');K.claque=grab(-1,V(-.108,-.030,.010),V(.10,.30,-.95),V(1,0,.1),.018,'plat')}}
  // ---------- Attitude ----------
  const PIV=V(0,-.05,-.03),B=new T.Matrix4,Bi=new T.Matrix4,Bq=new T.Quaternion,Biq=new T.Quaternion,E=new T.Euler,m=new T.Matrix4,m2=new T.Matrix4,q=new T.Quaternion,q2=new T.Quaternion,p=V(),p2=V(),un=V(1,1,1);
  const corps=[0,0,0,0,0,0],oeil=[0,0,0];
@@ -85,7 +86,7 @@ export function recharges({group,single,grab,own}){
  const G0={w:V(),q:new T.Quaternion,c:''};
  function place(a,K,k,out){const o=k[2]??{},g=typeof k[1]==='string'?K[k[1]]??ceinture(k[1]):k[1];out.w.copy(g.w);out.q.copy(g.q);out.c=o.c??g.c;if(g.O){out.w.applyMatrix4(Bi);out.q.premultiply(Biq);return out}
   if(o.r){const L=K.F.pivot?V(...K.F.pivot):V(0,.085,-.165);q.setFromAxisAngle(p.set(1,0,0),o.r);out.w.sub(L).applyQuaternion(q).add(L);out.q.premultiply(q)}
-  if(o.t){const k=V(...K.F.knob),n=k.clone().applyAxisAngle(p.set(0,0,1),o.t);out.w.sub(k);q.setFromAxisAngle(p.set(0,0,1),o.t*.35);out.w.applyQuaternion(q).add(n);out.q.premultiply(q)}if(o.b){const L=V(-.052,-.016,0);q.setFromAxisAngle(p.set(0,0,1),o.b);out.w.sub(L).applyQuaternion(q).add(L)}
+  if(o.t&&!a.droit){const k=V(...K.F.knob),n=k.clone().applyAxisAngle(p.set(0,0,1),o.t);out.w.sub(k);q.setFromAxisAngle(p.set(0,0,1),o.t*.35);out.w.applyQuaternion(q).add(n);out.q.premultiply(q)}if(o.b){const L=V(-.052,-.016,0);q.setFromAxisAngle(p.set(0,0,1),o.b);out.w.sub(L).applyQuaternion(q).add(L)}
   if(o.d)out.w.addScaledVector(p.set(...K.F.axe).normalize(),o.d);if(o.x)out.w.x+=o.x;if(o.y)out.w.y+=o.y;if(o.z)out.w.z+=o.z;return out}
  const BELT={};
  /** Places fixed to the body. */
@@ -97,7 +98,7 @@ export function recharges({group,single,grab,own}){
  /** B: attitude [t, x, y, z, up, left, lean]. L, R: hands. P: parts. S: sounds. C: knocks [t, x, y, z, up, left, lean]. O: the look. mag: when the old one leaves the hand or falls, when the new one is there. */
  const TL={};
  function ligne(a,vide){const K=prises(a),id=a.n+vide+K.k;if(TL[id])return TL[id];const F=K.F,l=F.fam;let t;
-  if(a.mo&&a.n!=='MG-5'&&!F.pist)t=fusil(a,K,F,vide);else if(F.pist)t=pistolet(a,K,F,vide);else t=a.dr?barillet(a,K,F):a.n==='MG-5'?bande(a,K,F,vide):a.spin?boite(a,K,F):{B:[rest(0),rest(1)],L:[[0,'left'],[1,'left']],P:{},S:[],C:[]};
+  if(a.mo&&a.n!=='M249'&&!F.pist)t=fusil(a,K,F,vide);else if(F.pist)t=pistolet(a,K,F,vide);else t=a.dr?barillet(a,K,F):a.n==='M249'?bande(a,K,F,vide):a.spin?boite(a,K,F):{B:[rest(0),rest(1)],L:[[0,'left'],[1,'left']],P:{},S:[],C:[]};
   return TL[id]=t}
  const rest=t=>[t,0,0,0,0,0,0];
  function fusil(a,K,F,vide){const h=F.long??.08,l=F.fam,D=.30;const T1=F.T1??[-.085,.098,-.045,.20,.14,-.50],mv=(o,t,...d)=>[t,...o.map((v,i)=>v+(d[i]??0))];
@@ -136,10 +137,10 @@ export function recharges({group,single,grab,own}){
    L:[[0,'left'],[n[0]*.8,'left',{x:-.05,y:-.05,c:'ouvert'}],[n[0]+.10,'bas'],[n[0]+.14,'bas'],[n[1],'mag',{d:.13}],[n[2],'mag',{d:.075}],sec([n[3],'mag',{c:'paume'}]),[n[4],'mag',{c:'paume'}],[vide?.76:.92,'left',{x:-.02,y:-.01,c:'ouvert'}],[1,'left']],
    P:{slide:vide?[[0,.030],[.775,.030],sec([.80,0])]:[[0,0],[1,0]]},S:[[n[0]*.7,'sort'],[n[0]+.12,'etui'],[n[2],'touche'],[n[3]-.004,'entre'],...vide?[[.785,'culasse']]:[],[.95,'garde']],C:[[n[3],0,.010,0,.05,0,0],...vide?[[.80,0,.002,-.006,.045,0,.01]]:[]],mag:{chute:n[0]*.75,neuf:n[0]+.13,fin:n[3]}}}
  /** A longer or wider magazine grows below the weapon only: the top must still go in. */
- function allonge(a){const o=a.mo,F=FICHE[a.n];if(!o||a.obus||F?.bas===undefined||a.n==='MG-5')return;const x=o.scale.x,y=o.scale.y,k=x+'_'+y;o.scale.set(1,1,1);if(o.userData.k===k&&!a.twin)return;o.userData.k=k;a.forme=a.rk=null;if(a.garni){o.remove(a.garni);a.garni=null}const b=F.bas,C=x>1.01?mesure(a).at(b-.06).x:0;a.forme=null;
+ function allonge(a){const o=a.mo,F=FICHE[a.n];if(!o||a.obus||F?.bas===undefined||a.n==='M249')return;const x=o.scale.x,y=o.scale.y,k=x+'_'+y;o.scale.set(1,1,1);if(o.userData.k===k&&!a.twin)return;o.userData.k=k;a.forme=a.rk=null;if(a.garni){o.remove(a.garni);a.garni=null}const b=F.bas,C=x>1.01?mesure(a).at(b-.06).x:0;a.forme=null;
   for(const m of o.children){if(!m.isMesh)continue;const g=m.userData.g??=m.geometry;if(k==='1_1'){m.geometry=g;continue}const L=m.userData.L??={};m.geometry=L[k]??=(()=>{const h=g.clone(),P=h.attributes.position;for(let i=0;i<P.count;i++){const v=P.getY(i),u=ease(clamp((b-.004-v)/.030));if(v<b)P.setY(i,b+(v-b)*y*(y>1?1.12:1));P.setX(i,C+(P.getX(i)-C)*(1+(x-1)*u))}h.computeBoundingSphere();h.computeBoundingBox();return h})()}const c=a.twin&&a.pairs.find(k=>k[0]===o)?.[1];if(c)o.children.forEach((m,i)=>{if(m.isMesh&&c.children[i]?.isMesh)c.children[i].geometry=m.geometry})}
  /** The trigger hand, closer to a thick grip. */
- const MAIN={'CR-4':[.011,.003],'SL-7':[.003,.001],'AX-3':[.008,.003],'KP-9':[.008,.003],'LR-50':[.013,.004],'SA-12':[.008,.002],'MG-5':[.015,.005],'BL-30':[.002,.001],'P-9':[.004,.002],'TK-50':[.011,.003],'SG-12':[.006,.002]};
+ const MAIN={'M4A1':[.011,.003],'SCAR-L':[.003,.001],'AUG A3':[.008,.003],'MP5':[.008,.003],'M2010':[.013,.004],'M1014':[.008,.002],'M249':[.015,.005],'L96A1':[.002,.001],'M9':[.004,.002],'Desert Eagle':[.011,.003],'M870':[.006,.002],...PAR('main')};
  function poigne(a){a.rk=null;allonge(a);if(a.right.ok)return;if(a.small){a.right.c='tirp';if(a.two)a.left.c='tirp'}if(a.spin){a.right.c=a.rightPull.c='poing';a.left=grab(-1,V(-.012,.133,-.138),V(.42,-.12,-.90),V(-.05,-.96,-.25),.016,'poing')}a.right.ok=1;const m=MAIN[a.n];if(!m)return;for(const[h,s]of[[a.right,1],[a.rightPull,1],...a.two?[[a.left,-1],[a.leftPull,-1]]:[]])h.w=h.w.clone().add(p.set(m[1]*s,0,-m[0]))}
  // ---------- Every picture ----------
  const POMPE=[[.36,'pompe_ar'],[.68,'pompe_av']],SON=[];let act=null,fin=null,geste=null,av=-1,avb=-1,arme=null;const vues=new Set;
@@ -150,7 +151,7 @@ export function recharges({group,single,grab,own}){
  const prend=h=>({w:h.w.clone().applyMatrix4(B),q:h.q.clone().premultiply(Bq),a:h.a,b:h.b,k:h.k,c:h.k>.5?h.b:h.a,O:1});
  const garde=(a,l,r)=>{fin={t:0,c:corps.slice(),l:prend(l),r:{...prend(r),w:r.w.clone(),q:r.q.clone(),O:0},P:{...etats},K:act?.kr&&[act.kr,act.kl],creux:l.w.x>.012?.13:0,nu:!!act?.nu};const o=ch(a);if(o&&!a.two&&act&&(!o.visible||o.position.lengthSq()>1e-8))fin.m=o.visible?{p:o.position.clone().applyMatrix4(B),q:o.quaternion.clone().premultiply(Bq)}:{p:V(...prises(a).F.axe??[0,-1,0]).normalize().multiplyScalar(.30).applyMatrix4(B),q:Bq.clone()}};
  /** One moving part to its place; what is open is remembered, so that an interrupted gesture closes it again. */
- let etats={};const part=(a,k,v)=>{etats[k]=v;if(k==='slide')a.so.position.z=v;else if(k==='bolt')a.bo.position.z=v;else if(k==='tourne')a.bo.rotation.z=v;else if(k==='pump')a.po.position.z=v;else if(k==='couvercle')couvercle(a,v);else if(k==='ouvre'){a.ouvert=v;barre(a)}else if(k==='belt'){if(a.belt)a.belt.rotation.z=v}else if(a.pc?.[k])a.pc[k].position.z=v};
+ let etats={};const part=(a,k,v)=>{etats[k]=v;if(k==='slide')a.so.position.z=v;else if(k==='bolt')a.bo.position.z=v;else if(k==='tourne')a.bo.rotation.z=a.droit?0:v;else if(k==='pump')a.po.position.z=v;else if(k==='couvercle')couvercle(a,v);else if(k==='ouvre'){a.ouvert=v;barre(a)}else if(k==='belt'){if(a.belt)a.belt.rotation.z=v}else if(a.pc?.[k])a.pc[k].position.z=v};
  function tick(a,s,l,r){corps.fill(0);oeil.fill(0);
   if(!a||a.obus){if(arme&&arme!==a)range(arme);act=fin=geste=null;av=avb=-1;arme=a;pose(corps);if(a&&s.swap>0)leve(a,s,l);return}
   const dt=s.dt??1/60,T_=s.T??a.load*(s.empty?1.2:1),t=s.busy?-1:s.reload,K=prises(a);
@@ -172,7 +173,7 @@ export function recharges({group,single,grab,own}){
  function mele(l,r,f,k,alone){if(alone){for(let j=0;j<6;j++)corps[j]=f.c[j]*k;pose(corps)}for(const[h,g]of[[l,f.l],[r,f.r]]){p.copy(g.w);q.copy(g.q);if(g.O){p.applyMatrix4(Bi);q.premultiply(Biq)}h.w.lerp(p,k);h.q.slerp(q,k);if(alone&&g.O&&f.creux)h.w.y-=f.creux*Math.sin(k*Math.PI);if(k>.5){h.a=g.a;h.b=g.b;h.k=g.k}else if(k>.02){const c=h.k>.5?h.b:h.a;h.a=c;h.b=g.c;h.k=k}}}
  /** The weapon comes up: from the left hip, the front hand joins it last. */
  function leve(a,s,l){const k=ease(clamp(s.swap));corps[0]+=.03*k;corps[1]-=.10*k;corps[3]-=.12*k;corps[4]+=.16*k;corps[5]-=.42*k;pose(corps);const h=ease(clamp(s.swap*1.5-.1));if(a.two||a.spin||!h)return;const b=ceinture('bas');p.copy(b.w).applyMatrix4(Bi);q.copy(b.q).premultiply(Biq);l.w.lerp(p,h);l.q.slerp(q,h)}
- function repos(a){a.o.rotation.set(0,0,0);if(a.o.position.x)a.o.position.x=0;if(a.twin){a.twin.position.set(-GAP,0,0);a.twin.quaternion.identity()}if(a.o.position.z)a.o.position.z=0;const c=ch(a);if(c){c.visible=true;c.position.set(0,0,0);c.quaternion.identity();vis(a.garni,false)}if(a.pc)for(const k in a.pc)if(a.pc[k]!==c||k==='boite'){a.pc[k].position.set(0,0,0);a.pc[k].rotation.set(0,0,0)}if(a.n==='MG-5')couvercle(a,0);if(a.belt){a.belt.rotation.z=0;a.belt.visible=a.ammo>0}if(a.dr)culots(a,true);if(a.pump&&!(avb>=0))a.po.position.z=0}
+ function repos(a){a.o.rotation.set(0,0,0);if(a.o.position.x)a.o.position.x=0;if(a.twin){a.twin.position.set(-GAP,0,0);a.twin.quaternion.identity()}if(a.o.position.z)a.o.position.z=0;const c=ch(a);if(c){c.visible=true;c.position.set(0,0,0);c.quaternion.identity();vis(a.garni,false)}if(a.pc)for(const k in a.pc)if(a.pc[k]!==c||k==='boite'){a.pc[k].position.set(0,0,0);a.pc[k].rotation.set(0,0,0)}if(a.n==='M249')couvercle(a,0);if(a.belt){a.belt.rotation.z=0;a.belt.visible=a.ammo>0}if(a.dr)culots(a,true);if(a.pump&&!(avb>=0))a.po.position.z=0}
  /** The same pieces in another object, without what is written on them (three.js would turn it into text). */
  const copie=c=>{const o=new T.Group;for(const m of c.children)if(m.isMesh){const n=new T.Mesh(m.geometry,m.material);n.frustumCulled=false;o.add(n)}return o};
  function prepare(a){const c=ch(a);if(c&&!a.shell){for(const k of a.two?['mo2','mo3']:['mo2']){const o=a[k]=copie(c);o.visible=false;group.add(o)}}
@@ -238,7 +239,7 @@ export function recharges({group,single,grab,own}){
  const bq=new T.Quaternion;
  /** Turns the whole weapon, and the look by a hair. */
  function bouge(hands,camera,play){if(corps.some(v=>v)){hands.position.add(p.setFromMatrixPosition(B).applyQuaternion(hands.quaternion));hands.quaternion.multiply(Bq)}camera.rotation.x+=oeil[0];camera.rotation.y+=oeil[1];camera.rotation.z+=oeil[2];
-  for(const[n,f,k]of SON.splice(0)){const b=bruit(n,f);if(b)play?.(b[0],b[1],b[2]*(k==='TK-50'?.86:1))}}
+  for(const[n,f,k]of SON.splice(0)){const b=bruit(n,f);if(b)play?.(b[0],b[1],b[2]*(k==='Desert Eagle'?.86:1))}}
  /** The elbows stay with the body when the weapon turns: from the frame O to that of the weapon. */
  const bas_=V(.34,-.52,.30);const coude=(v,side)=>{if(side>0&&arme?.spin&&act)v.lerp(bas_,ease(clamp(Math.min(act.s*3,(1-av)*8))));const E=(act?.tl??geste?.tl)?.E;if(side<0&&E){const u=act?av:geste.t/geste.T,k=Math.min(ramp(u,E[0],E[0]+.10),1-ramp(u,E[1],E[1]+.10));v.lerp(p.set(E[2],E[3],E[4]),k)}return v.applyMatrix4(Bi)};
  return{jumeau,neuf:()=>vues.clear(),coupe,poigne,tick,bouge,coude,FICHE,prises,ligne:a=>{for(const k in TL)delete TL[k]},get B(){return B}}}

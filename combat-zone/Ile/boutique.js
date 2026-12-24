@@ -6,6 +6,8 @@ import {CAMOS,RARE,RARES} from './camos.js';
 import {TENUES} from './vitrine.js';
 import {ARMS,PARTS,PLACES,fits} from './fusils.js';
 import {bytes,picture} from './monde.js';
+import {mien} from './noms.js';
+import {insigneP} from './insignes.js';
 const RAW=`
 #menu .bqv{position:absolute;overflow:hidden;left:var(--m);top:calc(var(--hh) + 184u);width:1120u;bottom:262u;background:#14191c;border:1px solid var(--li);border-bottom:6u solid var(--r)}
 #menu .bqi{position:absolute;inset:0;background:center/cover}#menu .bqv:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,11,12,.93),rgba(8,11,12,.66) 30%,transparent 55%),linear-gradient(0deg,rgba(8,11,12,.62),transparent 40%)}
@@ -34,8 +36,8 @@ const court=t=>t.replace('Pistolet mitrailleur','Pistolet mitr.').replace('Fusil
 const pm=k=>{if(F[`montre_${k}.webp`])return url(`montre_${k}.webp`);V.more['montre_'+k]??=()=>{const g=new T.Group,w=montre(k);w.tick(608);w.o.rotation.x=1.15;g.add(w.o);return g};return V.pic({n:'montre_'+k},240,240)};
 /** Everything a pack holds, in the order of the page. */
 function objets(k){const L=LOTS[k];return[...L.a.map(([n,set],i)=>({g:'arme',n,set,t:n,s:TEXT[n]?.[0]??'Arme',im:`<i class="bqo"><img src="${img(`pack_${k}_${i}.webp`)||V.pic({gun:n,set,camo:k},420,170)}" alt=""></i>`})),{g:'camo',t:CAMOS[k].t,s:'Camouflage',im:`<i class="bqo m" style="background-image:${tile(k)}"></i>`},{g:'tenue',t:TENUES[k].t,s:'Tenue',im:`<i class="bqo h"><img src="${V.bust(k)}" alt=""></i>`},{g:'montre',t:MONTRES[k].t,s:'Montre',im:`<i class="bqo"><img src="${pm(k)}" alt=""></i>`},{g:'embleme',t:X.EMB[k][0],s:'Emblème',im:`<i class="bqo">${emb(k)}</i>`},{g:'fond',t:FONDS[k].t,s:'Carte de joueur',im:`<i class="bqo f" ${bg(fond(k))}></i>`}]}
-const cachets=cur=>pills([['packs','Packs'],['unite','À l’unité']],cur,'rayon'),prix=(k,J)=>`${COIN}${k===J&&prixDe(k,J)<LOTS[k].p?`<s>${fr(LOTS[k].p)}</s>`:''}${fr(prixDe(k,J))}`;
-const carte=(k,e=me.embleme)=>`<div class="cj" ${bg(fond(k))}>${emb(e)}<b class="${me.nom?.length>12?'lg':''}">${esc(me.nom||'Joueur')}</b><i>Niveau ${C.level().n}</i></div>`;
+const cachets=cur=>pills([['packs','Packs'],['persos','Personnages'],['vives','Peintures vivantes'],['unite','À l’unité']],cur,'rayon'),prix=(k,J)=>`${COIN}${k===J&&prixDe(k,J)<LOTS[k].p?`<s>${fr(LOTS[k].p)}</s>`:''}${fr(prixDe(k,J))}`;
+const carte=(k,e=me.embleme)=>`<div class="cj" ${bg(fond(k))}>${emb(e)}<b class="${mien(me).length>12?'lg':''}">${esc(mien(me,'Joueur'))}</b><i>Niveau ${C.level().n}${insigneP(me.prestige)}</i></div>`;
 /** The packs. */
 function packs(){const J=duJour(me);if(!LOTS[pick])pick=J;const k=pick,L=LOTS[k],own=acquis(k),I=objets(k);return'<div class="sombre"></div>'+title('Boutique','',`Nouveau pack du jour dans ${left()}`)+cachets('packs')
  +`<section class="bqv" style="--r:${RARE[L.r]}"><div class="bqi" ${bg(plan(k))}></div><div class="bqt">${k===J&&!own?'<u>PACK DU JOUR · −20 %</u>':''}<small>${RARES[L.r]} · ${I.length} objets</small><h2>${L.t}</h2><p>${L.s}</p></div><div class="bqa">${own?porte(k)?'<button class="bt v" disabled>Équipé en entier</button>':`<button class="bt bleu" data-toutporter="${k}">Tout équiper</button>`:`<button class="bt bleu" data-lot="${k}">${prix(k,J)}</button>`}<button class="bt" data-apercu="0">Voir en 3D</button></div></section>`
@@ -90,12 +92,12 @@ const affiche=()=>{const k=duJour(me);return acquis(k)?'':`<button class="bqj" d
 /** Goes to the pack that holds something. */
 function vers(g,k){if(!LOTS[k])return false;pick=k;vue=objetsNus(k).findIndex(o=>o.g==={c:'camo',t:'tenue',m:'montre',f:'fond',e:'embleme'}[g]);aller('boutique','pack');return true}
 /** The buttons of these pages; true when it was one of them. */
-function clic(d,etat){if(d.rayon){aller('boutique',d.rayon==='unite'?'unite':'');draw();return true}if(d.tab==='boutique'&&etat.tab==='boutique'){aller('boutique','');draw();return true}
+function clic(d,etat){if(d.rayon){aller('boutique',d.rayon==='packs'?'':d.rayon);draw();return true}if(d.tab==='boutique'&&etat.tab==='boutique'){aller('boutique','');draw();return true}
  if(d.vitrine){pick=d.vitrine;vue=0;aller('boutique','');draw();return true}if(d.pack){pick=d.pack;vue=0;draw();return true}if(d.apercu!==undefined){vue=+d.apercu;aller('boutique','pack');draw();return true}if(d.vue!==undefined){vue=+d.vue;draw();return true}
  if(d.lot){X.fenetre('lot:'+d.lot);draw();return true}if(d.prendre){if(prend(d.prendre,+d.prix)){X.fenetre('');pick=d.prendre;say(LOTS[pick].t+' : le pack est à toi')}else draw();return true}
  if(d.toutporter){if(acquis(d.toutporter))tout(d.toutporter);return true}if(d.porter1!==undefined){if(acquis(pick)){met(pick,objetsNus(pick)[+d.porter1]);X.mine();C.save();X.ding()}draw();return true}
  /* the weapon of the pack in the hands, before buying it; one's own come back with the next match */if(d.essaie!==undefined){const o=objetsNus(pick)[+d.essaie],a=arme(o.n);X.mine();c.fit(a,o.set);c.paint(a,pick);c.porte?.(pick,pick);X.essaie(X.ARMS.indexOf(a));return true}
  if(d.montre){me.montre=d.montre;X.mine();C.save();draw();return true}if(d.fond){me.fond=d.fond;C.save();draw();return true}return false}
-return{lots:LOTS,modele,brode,affiche,page:s=>s==='pack'?apercu():packs(),cachets,scene,clic,vers,fen,col,fond,carte,acquis,prend,tout,objets,get pick(){return pick},set pick(k){pick=k},get vue(){return vue},set vue(v){vue=v}}}
+return{porte,mis,lots:LOTS,modele,brode,affiche,page:s=>s==='pack'?apercu():packs(),cachets,scene,clic,vers,fen,col,fond,carte,acquis,prend,tout,objets,get pick(){return pick},set pick(k){pick=k},get vue(){return vue},set vue(v){vue=v}}}
 /** Every pack holds only what can be mounted: the list of what is wrong, for the tests. */
 export const controle=()=>IDS.flatMap(k=>LOTS[k].a.flatMap(([n,s])=>{const a=ARMS.find(a=>a.n===n);return Object.entries(s).filter(([q,v])=>!PARTS[v]||PARTS[v].p!==q||!fits(a,v)).map(([q,v])=>`${k} ${n} ${q}=${v}`)}));

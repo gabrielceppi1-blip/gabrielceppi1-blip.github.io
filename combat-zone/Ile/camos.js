@@ -1,6 +1,7 @@
 // Weapon finishes. Each one is a small picture made here, laid over the metal from three sides at once.
 import * as T from 'three';
 import {acier} from './forge.js';
+import {VIFS,vif,image} from './eclats.js';
 export const RARE=['#9aa3a8','#5fae4b','#3f8fe0','#a45ee5','#e8a72c'],RARES=['Commun','Rare','Épique','Légendaire','Prestige'];
 export const CAMOS={
  usine:{t:'Sortie d’usine',r:0,c:0},
@@ -19,6 +20,7 @@ export const CAMOS={
  sang:{t:'Rescapé',r:3,c:4200,p:['#4a4744','#4a4744','#5d0f0b','#3c3a38'],k:'gouttes',s:3,g:.5,m:.5},
  or:{t:'Or gravé',r:4,c:9000,p:['#c08a2a','#d9a640','#8f6218','#e6bd62'],k:'grave',s:3,g:.2,m:1},
  obsidienne:{t:'Obsidienne',r:4,c:9000,p:['#0c0b10','#171520','#4a1d16','#08070a'],k:'fissures',s:3,g:.12,m:.35}};
+for(const k in VIFS){const v=VIFS[k];CAMOS[k]={t:v.t,r:v.r,c:v.c,d:v.d,v:1,m:.35,g:.24,f:n=>image(k,n)}}
 // Seamless noise: the edges meet.
 export const rnd=s=>()=>(s=Math.imul(s^s>>>15,2246822507)+0x9e3779b9|0,((s^s>>>13)>>>0)/4294967296);
 export function field(n,cells,seed,oct=4){const f=new Float32Array(n*n);let amp=1,sum=0;const r=rnd(seed);for(let o=0;o<oct;o++){const c=Math.max(1,Math.round(cells*2**o)),g=Float32Array.from({length:c*c},r);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n*c,v=y/n*c,i=u|0,j=v|0,a=u-i,b=v-j,s=a*a*(3-2*a),t=b*b*(3-2*b),i1=(i+1)%c,j1=(j+1)%c;f[y*n+x]+=amp*((g[j*c+i]*(1-s)+g[j*c+i1]*s)*(1-t)+(g[j1*c+i]*(1-s)+g[j1*c+i1]*s)*t)}sum+=amp;amp*=.5}for(let i=0;i<f.length;i++)f[i]/=sum;return f}
@@ -37,14 +39,14 @@ export function pattern(id,n=512){const C=CAMOS[id]??TISSUS[id];if(C.f)return C.
   else if(C.k==='fissures'){const w=Math.abs(a[i]-.5),z=Math.abs(b[i]-.5);c=w<.007||z<.005?P[2]:a[i]>.55?P[1]:P[0];if(w<.0025)c=[190,70,30]}
   k*=.86+.28*f[i];d[i*4]=c[0]*k;d[i*4+1]=c[1]*k;d[i*4+2]=c[2]*k;d[i*4+3]=255}
  p.putImageData(im,0,0);return e}
-const made={};export const cover=id=>made[id]??=(()=>{const t=new T.CanvasTexture(pattern(id));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t})();
-const copies=new Map;
+const made={};export const cover=id=>made[id]??=(()=>{const t=new T.CanvasTexture(pattern(id));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=CAMOS[id]?.v?T.MirroredRepeatWrapping:T.RepeatWrapping;t.anisotropy=4;t.image.suite?.(()=>{t.needsUpdate=true});return t})();
+const copies=new Map;/* phones: the still picture */export const FIGE={on:false};
 /** The same material, painted. */
-export function paint(m,id){if(!id||id==='usine'||id[0]!=='*'&&!CAMOS[id]||/optique|holo|verre|glass|point|balles|lampe|douille|Laiton|rouge/i.test(m.name)||m.transparent)return m;const k=m.uuid+id;if(copies.has(k))return copies.get(k);if(id[0]==='*'){const q=acier(m,+id[1]);copies.set(k,q);return q}const C=CAMOS[id],n=m.clone(),t=cover(id),G=(C.g??.62).toFixed(3),Me=(C.m??.18).toFixed(3),before=m.onBeforeCompile;n.name=m.name;
+export function paint(m,id){if(!id||id==='usine'||id[0]!=='*'&&!CAMOS[id]||/optique|holo|verre|glass|point|balles|lampe|douille|Laiton|rouge/i.test(m.name)||m.transparent)return m;const k=m.uuid+id;if(copies.has(k))return copies.get(k);if(id[0]==='*'){const q=acier(m,+id[1]);copies.set(k,q);return q}const C=CAMOS[id];if(C.v&&!FIGE.on){const q=vif(m,id);copies.set(k,q);return q}const n=m.clone(),t=cover(id),G=(C.g??.62).toFixed(3),Me=(C.m??.18).toFixed(3),before=m.onBeforeCompile;n.name=m.name;
  n.onBeforeCompile=(s,r)=>{before?.call(m,s,r);s.uniforms.camo={value:t};s.uniforms.camoG={value:+G};s.uniforms.camoM={value:+Me};s.vertexShader='varying vec3 vCp,vCn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCp=position;vCn=normal;');
   s.fragmentShader='varying vec3 vCp,vCn;uniform sampler2D camo;uniform float camoG,camoM;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
   {vec3 w=pow(abs(normalize(vCn)),vec3(5.));w/=w.x+w.y+w.z;vec3 q=vCp*5.2;vec3 c=texture2D(camo,vec2(vCn.x>0.?-q.z:q.z,q.y)).rgb*w.x+texture2D(camo,q.xz).rgb*w.y+texture2D(camo,q.xy).rgb*w.z;float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=c*(.55+.9*smoothstep(.0,.16,l));}`)
   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,camoG,.72);`).replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,camoM,.85);`)};
  n.customProgramCacheKey=()=>(m.customProgramCacheKey?.()??'')+'camo';/* one shader for all the paintings */copies.set(k,n);return n}
 /** Paints a whole weapon, attachments left as they are. */
-export function dress(o,id){o.traverse(m=>{if(!m.isMesh||id?.[0]==='*'&&m.parent?.userData.acc)return;m.userData.nu??=m.material;m.material=Array.isArray(m.userData.nu)?m.userData.nu.map(x=>paint(x,id)):paint(m.userData.nu,id)})}
+export function dress(o,id){o.userData.peau=id;o.traverse(m=>{if(!m.isMesh||id?.[0]==='*'&&m.parent?.userData.acc)return;m.userData.nu??=m.material;m.material=Array.isArray(m.userData.nu)?m.userData.nu.map(x=>paint(x,id)):paint(m.userData.nu,id)})}

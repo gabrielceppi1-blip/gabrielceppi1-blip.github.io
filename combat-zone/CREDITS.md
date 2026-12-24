@@ -231,6 +231,27 @@ Rue_Test : immeubles, escaliers de secours, voitures bâchées, poteaux, mobilie
 - Papiers peints, affiches, plans des pièces, portes et lumières : faits pour ce jeu
 - Sons de portes (Freesound, CC0) : 321086 (BenjaminNelan), 266682 (wjtaylor), 15419 (pagancow), 425089 (NeoSpica)
 
+## Version 1.9
+- FAMAS-F1 — Yevhenii Levchenko — https://sketchfab.com/3d-models/604fb1cbdced48028c736b3eac6e0c4f — CC Attribution 4.0 — modifié (poignée avant retirée, couleurs)
+- HK 416 A7 (free download) — r4m — https://sketchfab.com/3d-models/a16768f0ffa24737a4fe324a411cfbd9 — CC Attribution 4.0 — modifié (chargeur et cartouches en trop retirés, écritures effacées, allégé)
+- G36C- Stealth | Game Ready Asset — Alpha One — https://sketchfab.com/3d-models/0221fa4f36914ed5abe9d980e4162144 — CC Attribution 4.0 — modifié (lunette, silencieux, lampe et poignée retirés, bout de canon refait, couleurs)
+- FN FAL StG.58 — G.Salmon — https://sketchfab.com/3d-models/c067fa4b31784ab08e1a99d0b293af9b — CC Attribution 4.0 — modifié (bois foncé)
+- M16 A4 — Gintoki1234 — https://sketchfab.com/3d-models/e6e96d6214c24134999691d22933c5c7 — CC Attribution 4.0 — modifié (cartouches retirées, allégé)
+- Ak-12 (Low-Poly) - (Game Ready) 4k HD, PBR — ICEDICE — https://sketchfab.com/3d-models/2773c2d8528241488e8e384cd151c41e — CC Attribution 4.0 — modifié (allégé, couleurs)
+- MP9 : MP9 — Firewarden3D — https://sketchfab.com/3d-models/653b54b4278a4855bcb841702f25544b — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- Scorpion EVO : CZ Scorpion EVO 3 S1 — Artem Goyko — https://sketchfab.com/3d-models/fc8f5444abd54c37ae672c12b08a0560 — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- SVD : SVD_FULL — binh6675 — https://sketchfab.com/3d-models/306d7c8a716f411cb73e28dfaaa16581 — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- Ballista : FN Ballista Sniper Rifle — Yevhen Avramenko — https://sketchfab.com/3d-models/49aa8bfa6efb4f0798708540cd4c9f4a — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- VKS : VKS Vykhlop Sniper Rifle — Vasily — https://sketchfab.com/3d-models/8ce54d069240477583af1214c763700d — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- PKM Machine Gun — Li Zheng — https://sketchfab.com/3d-models/79bc67a78b434e65950f0257fe5f09a5 — CC Attribution 4.0 — modifié
+- M60 | Free game-ready — Matej Ondra — https://sketchfab.com/3d-models/3bd29c932abf42078d0f757d9553cadf — CC Attribution 4.0 — modifié
+- Rpk74M — petresco — https://sketchfab.com/3d-models/e2a9707c19954e9882ed6448e28553d9 — CC Attribution 4.0 — modifié
+- G19 Gen 5 — Berkcan — https://sketchfab.com/3d-models/a1de8f1e71934f08bc2e3f4258a8e45e — CC Attribution 4.0 — modifié
+- M1911 pistol — e.belous — https://sketchfab.com/3d-models/80a0b8a6c4314da4a7b3a7cfe6cec1d4 — CC Attribution 4.0 — modifié
+- Cz 75 classic and modern editions — e.belous — https://sketchfab.com/3d-models/60e9d1a73be84cdbb20a4f606aea3a67 — CC Attribution 4.0 — modifié
+- Lettres : Bricolage Grotesque (SIL Open Font License 1.1)
+- Images des menus, insignes de prestige, peintures animées, tableau du tournoi, plaques : faits pour ce jeu
+
 ## Programmes libres
 - three.js (MIT)
 - PeerJS (MIT)
