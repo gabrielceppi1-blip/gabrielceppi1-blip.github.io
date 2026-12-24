@@ -407,3 +407,9 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Très déçu par Valbrune. Il veut une troisième map zombies, « exactement la map zombie ville de BO2 ».
 - Réponse donnée : pas de copie identique (map d'un jeu vendu, danger pour le compte Play Store). Proposé : une ville en feu à nous, petite et nerveuse, avec les mêmes sensations. En attente de son accord.
 - Il insiste : jeu gratuit, « au moins pour moi ». Réponse : toujours pas de copie de la map de BO2, même gratuite ou privée. Proposé à la place une ville originale (cinéma, caserne de pompiers, marché couvert, tram déraillé, incendie qui avance), sans la lave, le bar et la banque de la première proposition, trop proches. En attente de son accord.
+
+## 24 décembre, 20 h 33 : V2.2, maisons, sols et textures
+- « Toutes les maisons se ressemblent, les fenêtres c'est dégueulasse, les textures aussi. » Maisons, bâtiments, sols, pavés et objets restent « cheap du début du jeu ». Les arbres et la verdure, c'est bon.
+- Il vise le niveau de détail de ses vidéos : des maisons mieux faites, de plusieurs catégories, une map plus vivante. Il demande des propositions.
+- Constat : cabane posée 25 fois, maison 12 fois, chalet 11 fois, maison en rondins 9 fois. Vitres plates, toits flous, herbe collée à la route sans trottoir. Il reste 32 Mo avant la limite de 400.
+- Proposé : une rue d'essai avec avant/après, puis tout Montambre et les maps zombies.
