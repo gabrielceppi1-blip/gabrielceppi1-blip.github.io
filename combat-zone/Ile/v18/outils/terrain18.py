@@ -7,7 +7,8 @@ def ter(h, x, y):
     c, r = min(max(x + 448, 0), 895.99), min(max(-y + 448, 0), 895.99); i, j = int(r), int(c); a, b = r - i, c - j; return (h[i, j] * (1 - b) + h[i, j + 1] * b) * (1 - a) + (h[i + 1, j] * (1 - b) + h[i + 1, j + 1] * b) * a
 SMALL = ("buisson", "herbe", "caisse", "poubelle", "bac_", "banc", "carton", "sac", "fut", "tonneau", "pneu", "jerrican", "velo", "barriere", "cone", "rocher", "souche", "arbre", "sapin", "bois_", "palissade", "cloture", "muret", "poteau", "chaise", "linge", "benne", "botte", "gabion", "bidons", "valise", "diable", "table_pique", "parasol", "reverbere", "lampadaire", "distributeur", "telephone", "cabine_tel", "borne", "conteneur_", "etagere", "casiers", "munitions", "grillage", "voiture", "auto_", "break_", "tas_", "echelle", "chariot", "servante", "casier", "tricycle", "machine_cafe")
 for n, (hf, pf) in enumerate((("hauteur.bin", "placements.json"), ("hauteur_2.bin", "placements_2.json")), 1):
-    J = json.load(open(f"{S}/plus17/{pf}")); bas, haut = (J["bas"], J["haut"]) if n == 2 else (-9, 45); h = load(f"{S}/plus17/{hf}", bas, haut); inst = J["inst"]; low = steps = away = 0; far = []; DO = []
+    J = json.load(open(f"{S}/plus17/{pf}")); bas, haut = (J["bas"], J["haut"]) if n == 2 else (-9, 45); h = load(f"{S}/plus17/{hf}", bas, haut); inst = J["inst"]; h0 = h.copy(); low = steps = away = down = 0; far = []; DO = []
+    if n == 2 and "maison_russe" not in inst: L = inst["maison_bardage"]; inst["maison_russe"] = [L.pop(3), L.pop(1)]          # same walls, another inside: two of the five become the Russian house
     roads = [(p, q) for r in J["routes"] for p, q in zip(r, r[1:])]
     for k, a in D.items():
         for m in inst.get(k, []):
@@ -38,6 +39,12 @@ for n, (hf, pf) in enumerate((("hauteur.bin", "placements.json"), ("hauteur_2.bi
         if drop > .42:
             c = min(range(1, 9), key=lambda c: abs(c * .34 - drop) + (9 if c * .34 < drop - .2 else 0)); far.append((round(drop, 2), k))
             if c <= 8: ang = m[3] + dict(s=0, n=180, e=90, w=270)[q["v"]]; X, Y = W(x + nx * d0, y + ny * d0); inst.setdefault(f"marches_{c}", []).append([round(X, 3), round(Y, 3), round(z - q.get("marches", 0) * s - .02, 3), round(ang % 360, 2), 1., 0.]); steps += 1
+    for name, L in inst.items():                             # what stands on the ground that went down goes down with it
+        if name in D or name.startswith("marches"): continue
+        for o in L:
+            if abs(o[0]) > 446 or abs(o[1]) > 446: continue
+            a_, b_ = ter(h0, o[0], o[1]), ter(h, o[0], o[1])
+            if a_ - b_ > .03 and abs(o[2] - a_) < 1.2: o[2] = round(o[2] - (a_ - b_), 3); down += 1
     for f in (hf, pf):
         import os; os.path.exists(P + "/" + f) and os.remove(P + "/" + f)
-    np.round((np.clip(h, bas, haut) - bas) / (haut - bas) * 65535).astype("<u2").tofile(P + "/" + hf); json.dump(J, open(P + "/" + pf, "w"), separators=(",", ":")); print(f"map {n}: {len(DO)} portes, {low} points du sol abaissés, {steps} escaliers, {away} objets écartés, plus hauts", sorted(far, reverse=True)[:8])
+    np.round((np.clip(h, bas, haut) - bas) / (haut - bas) * 65535).astype("<u2").tofile(P + "/" + hf); json.dump(J, open(P + "/" + pf, "w"), separators=(",", ":")); print(f"map {n}: {len(DO)} portes, {low} points du sol abaissés, {steps} escaliers, {away} objets écartés, {down} objets redescendus, plus hauts", sorted(far, reverse=True)[:8])

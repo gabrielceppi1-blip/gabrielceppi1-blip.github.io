@@ -1,0 +1,6 @@
+// Who starts where on a small map, and can he leave: every starting place walked in eight directions.
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,G=B.G,W=cz.W,out=[];if(G.on)B.quit();await zz(400);calm(0);cz.begin(A?.m??'mme',undefined,A?.carte??'hameau');for(let i=0;i<150&&!G.on;i++)await zz(200);for(let i=0;i<40&&document.getElementById('charge').style.display!=='none';i++)await zz(200);await zz(600);calm(1);
+const P=cz.AI.player,b=cz.body;for(let i=0;i<40;i++)cz.tick(1/30);out.push('départ '+[b.start.x,b.start.y,b.start.z].map(v=>v.toFixed(1))+' mode '+cz.mode+' solide '+W.here?.id);
+const libre=(x,y,z)=>{let m=0;for(let k=0;k<8;k++){cz.go(x,y+.03,z);cz.look(k*.785,0);for(const q in cz.keys)cz.keys[q]=0;cz.keys.KeyW=1;for(let i=0;i<60;i++)cz.tick(1/30);cz.keys.KeyW=0;m=Math.max(m,Math.hypot(b.start.x-x,b.start.z-z))}return m};
+if(A?.ou){for(const[x,y,z]of A.ou){const L=W.solids.filter(e=>Math.hypot(e.x-x,e.z-z)<e.r+.5).map(e=>e.n+' '+e.x.toFixed(1)+','+(-e.z).toFixed(1)+(e.leaf?' battant':''));out.push([x,y,z]+' sol '+W.floor(x,z,y+2).toFixed(2)+' va jusqu’à '+libre(x,y,z).toFixed(1)+' m, autour '+L.join(' ; '))}}
+const D=W.here?.K?.departs??W.here?.K?.spawns??null;out.push('clés '+Object.keys(W.here?.K??{}).join(','));B.quit();return out.join('\n')

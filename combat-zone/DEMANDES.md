@@ -295,3 +295,26 @@ Le soldat n° 1 reste tel quel. Nouveau géant = mutant, gardé.
 - **(23/12, 21:00 UTC) V1.8 EN COURS** : maisons et immeubles où on entre (portes avec E, pièces, coffres) et largages stratégiques avec les classes du multi.
 - **(23/12, 21:31 UTC, photo) Bug du pont** : « il y a un mur invisible sur le pont… il n'y a pas de voiture et rien du tout… ça me casse les couilles » → V1.7.2 (en ligne 21:46, fichier envoyé 22:03) : la pente du ravin sous le pont faisait glisser le joueur en arrière ; barrières des ponts inclinées avec la route ; robot sur les 52 routes des deux maps, aucun autre mur invisible.
 
+- **(23/12, 23:26 UTC)** « Supprime les anciens patch notes avant la V7.1 » → la page de suivi ne garde que V1.7.1, V1.7.2 et V1.8.
+- **(23/12, 23:30 UTC)** « T'auras fini avant 3 h » → V1.8 promise pour 3 h chez lui au plus tard (02:00 UTC).
+- **(23/12, 23:31 UTC) L'ÎLE EST RETIRÉE DU BATTLE ROYALE** (« la carte L'Île on s'en tape, enlève-la du Battle Royale ») : il ne reste que MONTAMBRE, plus de choix de map ni de tirage au hasard dans le menu. Les maps du multi et des zombies ne bougent pas. (Code : `DEUX=false` dans iles.js ; les fichiers de L'Île ne sont plus dans le jeu.)
+- **(24/12, 00:00 UTC) RETOUR APRÈS AVOIR JOUÉ À DEUX (V1.7.2, avec son collègue)** : seul, c'est « plutôt fluide » ; **à deux** (Battle Royale et multi), ça **saccade** et ça a **fait planter** le jeu. Il demande de le régler pour la V2 ; décidé et annoncé : traité EN PREMIER dans la V1.9. (Question posée : chez qui ça a planté, et avec quel message ?)
+- **(24/12, 00:00 UTC) V1.9 = CHASSE AUX BUGS GÉANTE, sans nouveauté** : « le plus de bots possible, même 800 », qui **capturent leur écran** partout sur la map ; au moindre défaut vu, corriger. Exemple qu'il a vu : **le train décollé** (wagon 1 devant, wagon 2 à 200 m derrière, wagon 3 à 400 m). Aucun bug de porte. « Tu me corriges tous les bugs qu'il peut y avoir. » Annoncé : 800 bots l'un après l'autre avec une photo chacun (pas 800 d'un coup). Après, la **V2** : carte blanche.
+  - **(24/12, 00:02 UTC, précisions)** : ça a planté chez les deux. Un cas précis en ZOMBIES à deux : lui fait **Échap** (ou autre chose), le jeu bugue, il se retrouve hors de la partie ; son collègue, tué, **reste en attente qu'il tue les zombies** (la partie ne finit jamais). Plein de saccades à deux en zombies, un peu moins en Battle Royale. Il veut des essais avec **deux bots qui jouent ensemble**. **PUBLICATION VOULUE DANS LA JOURNÉE DU 24/12** : « je veux que le jeu soit digne d'être publié ».
+- **(24/12, 00:06 UTC)** « Envoie-moi la nouvelle V1.8 et fais les corrections pour la V1.9 » → V1.8 fermée tout de suite avec ce qui est prêt. Il enverra ses bugs **en photo** : tous vont dans la V1.9.
+- **(24/12, 00:07 UTC) Priorité de la V1.9** : le plus de bots possible (« même 500 ») surtout en **BATTLE ROYALE** et en **ZOMBIES** : « c'est vraiment ces deux modes qui doivent être terminés ». Le multijoueur « ça passe », il vient après.
+
+## V1.9 (demandée le 24/12 à 00:16 UTC, « en super rapide, même s'il y a des bugs, tu me fais pas de correction, je vais voir ce que ça donne »)
+Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec photos) passent dans la **V2**.
+- **Chargement** : trop long. Arriver vite dans le menu, et charger le reste derrière pendant qu'il choisit sa partie.
+- **Arsenal** (nouveau nom de la page ARMES) : plus de « Toutes ». Seulement : fusil d'assaut, mitraillette, fusil à pompe, précision, mitrailleuse, arme de poing.
+  - Fusils d'assaut : au moins 7. SCAR-L, M4, et **AK-47** (plus « VK »).
+  - Mitraillettes : MSMC, MP9, Vector.
+  - Précision : un automatique, un à verrou, et des snipers comme la Ballista et le DSR-50.
+  - Mitrailleuses : 3 ou 4. Armes de poing : 2 ou 3 de plus. Fusil à pompe : bon.
+  - « Inspire-toi des armes de BO2, tu prends le même nom. » → vrais noms d'armes réelles, modèles et dessins à nous.
+- **Menu** : ordre Jouer, Passe de combat, Arsenal, Opérateurs, Boutique, Collection. Caserne et bannières : bien, ne pas toucher. Historique : garder 30 parties. Passe de combat : il donne beaucoup trop de pièces, réduire pour une économie stable.
+- **Page Jouer** : à la place de « Multi », un bouton **JOUER** avec un **filtre** à côté pour choisir à quoi on joue. Dessous, dans l'ordre : Battle Royale ; Kill confirmé (24/7 sur les deux mini-maps) ; Escarmouche (2 contre 2, armes tirées au sort, comme le mode du même nom ailleurs) ; Tournoi escarmouche (8 équipes de 2, avec un temps, 8 → 4 → 2 → 1, vrais joueurs en ligne, sinon des bots) ; Zombies.
+- **Mode Infecté** en plus.
+- **Armes selon le mode** : Escarmouche = armes au hasard (le seul mode). Battle Royale = armes trouvées par terre ; les armes à soi (achetées, améliorées) uniquement dans les **largages**, pas dans le shop.
+- **Zombies** : très bien fait, on n'y touche pas pour l'instant.
