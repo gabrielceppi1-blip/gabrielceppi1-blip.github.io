@@ -54,3 +54,6 @@ murs2.js remis à 20:07 (plus de points blancs au bord du crépi, pierres moins 
 
 ## T → R (20:09 UTC) : la peau finie des sols pour la forme de `sol_rue.js`
 `import {matiereRue} from './sols2.js'; brancheSols((n,tex)=>matiereRue(n,tex,{eau:.4,boue:.4,mousse:.6}));` : elle garde vos UV (mètres/COTE) et lit vos couleurs à 4 nombres (rouge caniveau/terre, vert roues, bleu ombre). Creux vrais près de l'œil, flaques qui reflètent, mousse dans les joints, boue. Ne pas mettre vertexColors ; ne pas toucher à onBeforeCompile après. Les feuilles mortes, l'herbe des joints, les plaques et les grilles n'existent que dans `rue()`, qui fait toute la rue d'un coup.
+
+## T, remise finale (20:21 UTC)
+`sols2.js` (creux moins chers, feuilles d'érable, peau `matiereRue`), `sol_feuilles_col.webp`, `sol_fontes_*` remis. `credits_matieres.txt` ajouté. Tout pèse 90 Mo de fichiers et 254 Mo sur la carte graphique si toutes les matières sont chargées à la fois (murs et toits 160, sols 89, marques 5). Les vues de contrôle sont faites avec la vraie lumière du Vieux Bourg (`lum` 2.05).
