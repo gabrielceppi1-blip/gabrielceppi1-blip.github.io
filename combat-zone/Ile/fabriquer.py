@@ -57,6 +57,10 @@ V = D + "/vignettes"; files.update({n: f"{V}/{n}" for n in sorted(os.listdir(V))
 P = os.environ.get("PLUS") or D + "/../plus"; files.update({n: f"{P}/{n}" for n in sorted(os.listdir(P))} if os.path.isdir(P) else {})
 if os.environ.get('OTER') and os.path.exists(os.environ['OTER']):
     for n in open(os.environ['OTER'], encoding='utf8').read().split('\n'): files.pop(n.strip(), None)
+H_=os.path.dirname(os.path.abspath(__file__))
+if os.path.exists(H_+'/otes.txt'):      # the great clean-up of the V2: what nobody asks for any more
+    for n in open(H_+'/otes.txt',encoding='utf8').read().split('\n'): files.pop(n.strip(),None)
+if os.path.exists(P+'/film_tel.webm'): files.pop('film_tel.webm',None)      # leger.py takes it from there
 # One element for each file: the browser never has to hold them all as one program, and each is let go once read.
 # The shapes are packed (half their weight); the page opens them itself, a few at a time, before the game starts.
 import zlib

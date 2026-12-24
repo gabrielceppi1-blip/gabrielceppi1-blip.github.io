@@ -1,7 +1,7 @@
 // The threads between the computers. No server of ours: a free public relay only helps them find each other, then they talk directly.
 // One of them is the middle of the star: every link ends there. Without internet: a long code is copied from one to the other and back.
 import {Peer} from 'peerjs';
-const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]},BIG=48000,FULL=30000,SILENT=18;/* FULL: more than that waits to leave, about half a second: a picture of the world is skipped rather than shown late */
+const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]},BIG=48000,FULL=30000,SILENT=45;/* FULL: more than that waits to leave, about half a second: a picture of the world is skipped rather than shown late */
 /** What went wrong, in words. '' : nothing to say. */
 export const WHY={absent:'Aucune partie avec ce code. Vérifie les lettres, et que ton ami a bien laissé sa fenêtre ouverte.',net:'Pas d’internet sur ce PC.',muet:'Le relais ne répond pas. Réessaie dans une minute.',sourd:'La salle est trouvée, mais les deux PC n’arrivent pas à se parler. Mettez-vous sur la même box (même Wi‑Fi), puis réessayez.',vieux:'Ce navigateur ne sait pas faire. Ouvre le jeu avec Chrome ou Edge.'};
 const KIND={'peer-unavailable':'absent','unavailable-id':'pris',network:'net','server-error':'muet','socket-error':'muet','socket-closed':'muet','browser-incompatible':'vieux'};
@@ -10,7 +10,7 @@ export function hub(on){
 const L=new Map,doors=new Set,kind=e=>e.type==='network'&&navigator.onLine?'muet':KIND[e.type]??'muet';let n=0,timer=0,calm=0,door=null,client=null,turn=0;const waits=new Map;
 const mk=id=>new Peer(id,{config:ICE,debug:0,...(window.CZ_RELAIS??{})}),nap=t=>new Promise(r=>setTimeout(r,t)),attends=(f,ms)=>{let k=ms/250;const i=setInterval(()=>{if(--k<=0){clearInterval(i);f()}},250)};
 // ---------- One link ----------
-function beat(){for(const[id,l]of L){try{l.put('.')}catch{}if(++l.seen>(performance.now()<calm?75:SILENT))lost(id,'Plus de nouvelles de l’autre PC')}if(!L.size){clearInterval(timer);timer=0}}
+function beat(){for(const[id,l]of L){try{l.put('.')}catch{}if(++l.seen>(performance.now()<calm?165:SILENT))lost(id,'Plus de nouvelles de l’autre PC')}if(!L.size){clearInterval(timer);timer=0}}
 function add(put,shut,left,coming){const id=++n;L.set(id,{put,shut,left,seen:0,parts:[]});timer||=setInterval(beat,1000);on.open(id,coming);return id}
 function lost(id,why){const l=L.get(id);if(!l)return;L.delete(id);try{l.shut()}catch{}on.closed(id,why);tidy()}
 /** Nothing that comes from outside may carry a tag of a page: names and reasons are shown on the screen. */
@@ -44,4 +44,4 @@ function close(id){const l=L.get(id);if(!l)return;L.delete(id);try{l.shut()}catc
 /** Everything is cut, without a word. */
 function reset(){shutDoor();for(const id of[...L.keys()])close(id);for(const f of[...waits.values()])f('muet');waits.clear();try{client?.destroy()}catch{}client=null;for(const d of doors)try{d.p.destroy()}catch{}doors.clear();clearInterval(timer);timer=0}
 addEventListener('pagehide',()=>{try{reset()}catch{}});
-return{/** The line of this one is choked. */full:id=>(L.get(id)?.left()??0)>FULL,/** A map is being opened: a slow computer says nothing for a while, and has not left. */patience(s=60){calm=performance.now()+s*1000},open,shutDoor,visit,send,close,reset,offer,answer,accept,nap,get size(){return L.size},get door(){return door?.id??''}}}
+return{/** The line of this one is choked. */full:id=>(L.get(id)?.left()??0)>FULL,/** A map is being opened: a slow computer says nothing for a while, and has not left. */patience(s=150){calm=performance.now()+s*1000},open,shutDoor,visit,send,close,reset,offer,answer,accept,nap,get size(){return L.size},get door(){return door?.id??''}}}

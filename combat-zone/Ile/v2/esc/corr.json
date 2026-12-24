@@ -1,0 +1,32 @@
+[
+[
+"solide.js",
+"depth=v.length();return{normal:v.normalize(),depth}}",
+"depth=v.length();/* two walls that push back to the same point leave a noise of a billionth, which could look up: one stood on nothing in the corners and climbed the walls by jumping */if(depth<1e-5)return false;return{normal:v.normalize(),depth}}"
+],
+[
+"lieux_esc.js",
+"neige({vent:K.vent??(D?[-22,0]:[1.2,.4]),",
+"neige({n:2200,taille:.036,vent:K.vent??(D?[-22,0]:[1.2,.4]),"
+],
+[
+"jeu.js",
+"s.updateProjectionMatrix();sun.shadow.normalBias=m?.K.zom?.06:id?.035:",
+"s.near=lieu?560:60;s.far=lieu?700:1200;s.updateProjectionMatrix();sun.shadow.normalBias=m?.K.zom?.06:lieu?.02:id?.035:"
+],
+[
+"jeu.js",
+"sun.shadow.bias=id?-.0002:-.0006;",
+"sun.shadow.bias=lieu?-.00012:id?-.0002:-.0006;"
+],
+[
+"cartes.js",
+"X=x-Math.cos(a)*1.3,Y=y-Math.sin(a)*1.3;",
+"e=(j%2)*.014+i*.004,X=x-Math.cos(a)*(1.3+e),Y=y-Math.sin(a)*(1.3+e);/* a hair apart: two paints in the same plane flicker */"
+],
+[
+"cartes.js",
+"things.push(['conteneur_'+'abc'[q++%3],X,Y,d,h,1])",
+"things.push(['conteneur_'+'abc'[q++%3],X,Y,d,h+e*.5,1])"
+]
+]

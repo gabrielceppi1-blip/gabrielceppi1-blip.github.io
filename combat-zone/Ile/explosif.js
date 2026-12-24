@@ -8,7 +8,7 @@ import {nomArme} from './noms_armes.js';
 const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=k=>k*k*(3-2*k),ramp=(t,a,b)=>ease(clamp((t-a)/(b-a)));
 /** What the stand sells: name, words, price in the Battle Royale (never), price against the dead, picture. */
 export const EXPLO={c4:['2 charges de C4','Colle-les au sol, sur un mur ou sur une voiture, quatre à la fois. Une seule touche les fait toutes sauter.',0,700,{n:'charge_c4'}],
- obus40:['6 grenades de 40 mm','Pour le MGL. Elles retombent en cloche et éclatent au premier choc.',0,800,{n:'obus40_lot'}],
+ obus40:['6 grenades de 40','Pour le MGL. Elles retombent en cloche et éclatent au premier choc.',0,800,{n:'obus40_lot'}],
  roquette:['2 roquettes','Pour le RPG. Le seul coup qui fait reculer un mastodonte.',0,1100,{n:'rk_lot'}],
  tourplus:['Tourelle renforcée','Toutes tes tourelles, posées ou à venir, deviennent plus solides et plus fortes. Jusqu’à la fin de la partie.',0,6000,{n:'tourelle2'}]};
 const TOUR=[{t:100,far:42,hp:320,force:1},{t:140,far:46,hp:900,force:2.2},{t:180,far:52,hp:2200,force:4.5}],TOURP=[6000,15000],GAINS=[1,1.35,1.8,2.4];
@@ -135,4 +135,5 @@ function stop(){for(const q of S.L){q.o.visible=false;pool[q.k].push(q.o)}S.L.le
 function net(o){if(!G.on||!G.survie)return;if(o.a==='tir'){const p=v3(...o.p);launch(o.t==='r'?'r':'g',p,v3(...o.v),true);c.sound(o.t==='r'?'lance_r':'lance_g',p,1);for(let i=0;i<4;i++)puff(p,v3(R(-1,1),R(.2,1),R(-1,1)),.8,1,0xb9b6ac)}else if(o.a==='c4'){if(S.C.length<20){const q=brick(v3(...o.p),v3(...o.n),v3(...o.d),{id:o.i,ghost:true}),e=o.b&&W.movers.find(e=>e.bus);if(e){hold(q,e);q.l.set(...o.b)}}c.sound('recharge0',v3(...o.p),.6,.8)}else if(o.a==='c4x'){const q=S.C.find(q=>q.ghost&&q.id===o.i);if(q)gone(q)}}
 /** Pictures of the shop. */
 function photos(m){m.obus40_lot=()=>{const g=new T.Group;for(let i=0;i<6;i++){const o=W.single('obus40');o.position.set((i%3-1)*.056,.05,(i/3|0)*.056-.028);g.add(o)}return g};m.rk_lot=()=>{const g=new T.Group;for(const s of[-1,1]){const o=W.single('rk_fusee');o.position.set(s*.062,s*.012,s*.05);g.add(o)}return g};for(const n of[2,3])m['tourelle'+n]=()=>{const o=c.K.model('tourelle'+n);o.head.rotation.y=.35;return o}}
-return{S,ST,photos,begin,stop,offer,chart,hud,draw,press,fire,tenir,vide,can,price,buy,card,rare,nom,net,stick,blow,force,tour:()=>({...TOUR[lv()-1],lv:lv()}),tick(dt){fly(dt);charges(dt);smoke(dt)}}}
+const tiedes=()=>{for(const k of['g','r'])if(!pool[k].length){const o=make(k);o.visible=false;pool[k].push(o)}if(!bricks.length&&!S.C.length){const q=brick(v3(0,-50,0),v3(0,1,0),v3(0,0,1));gone(q)}return[pool.g[0],pool.r[0],bricks[0]].filter(Boolean)};
+return{tiedes,S,ST,photos,begin,stop,offer,chart,hud,draw,press,fire,tenir,vide,can,price,buy,card,rare,nom,net,stick,blow,force,tour:()=>({...TOUR[lv()-1],lv:lv()}),tick(dt){fly(dt);charges(dt);smoke(dt)}}}

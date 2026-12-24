@@ -40,7 +40,7 @@ function fin(choc){if(!M.on)return;M.on=false;dipV-=choc?1.2:.6;c.shake(choc?.03
 /** Cut. debout: by the player, who gets his run back at once. */
 function coupe(debout){if(!M.on)return;M.on=false;if(debout){leve=1;lache();c.play('herbe1',.22,1.15)}}
 /** First in each step of the legs: the keys, the beginning and the end. Returns true when one is low. */
-function bas(dt){t+=dt;const C=keys.KeyC||pad.low?1:0,G=keys.KeyQ?1:0,q=courir(),v=Math.hypot(speed.x,speed.z),bascule=opt.basAccroupi||pad.low||p0,tenu=c.tenu();fat=Math.max(0,fat-dt*.75);tampon-=dt;suite-=dt;if(!C)leve=0;const neuf=C&&!c0||G&&!g0;
+function bas(dt){t+=dt;const C=keys.KeyC||pad.low?1:0,G=keys.KeyQ?1:0,q=courir(),v=Math.hypot(speed.x,speed.z),bascule=opt.basAccroupi||pad.low||p0,tenu=c.tenu();fat=Math.max(0,fat-dt*.95);tampon-=dt;suite-=dt;if(!C)leve=0;const neuf=C&&!c0||G&&!g0;
  if(M.on){if(tenu||c.arme.spin)coupe();else if(M.t>.1&&(neuf||C<c0&&bascule||q&&!r0))coupe(1);else if(M.v<3.3||M.t>2.3||opt.glisse&&!C&&!G)fin()}
  else if(neuf){tampon=.2;/* asked for in the air: it waits for the ground */vol=c.sol||c.mouille?0:1}else if(vol&&!c.sol&&(C||G))tampon=.2;if(!C&&!G||c.sol&&tampon<=0)vol=0;
  if(!M.on&&c.sol&&!c.mouille&&!tenu&&!c.arme.spin&&(c.tall>1.25||vol)){if(tampon>0&&v>(G?3.4:4.6)&&(G||rapide>0||q&&c.axis().f>.3))part();else if(suite>0&&(C||G)&&v>6)part(0)}
@@ -61,10 +61,10 @@ function saute(){sol0=Math.min(sol0,p.y-R);if(!M.on)return;M.on=false;leve=1;lac
 /** The run key has been pressed: it cuts a slide; twice quickly, one sprints. */
 function course(deja){if(M.on){if(M.t>.1){coupe(1);if(opt.basCourt)keys.ShiftLeft=1;tapT=t}return}if(deja||t-tapT<.34){envie=1;tapT=-9;if(opt.basCourt)keys.ShiftLeft=1}else tapT=t}
 /** How much faster than the ordinary run: four seconds, then one gets one's breath back. */
-function elan(fast,dt){if(vus<2&&(court=fast?court+dt:Math.min(0,court))>2.2){court=-90;appris(vus+1);c.dit()}if(fast){rapide=.25;if(opt.sprintAuto&&force>=FORCE)envie=1}else if((rapide-=dt)<0)envie=0;const y=fast&&envie&&force>0&&!c.arme.spin&&(c.recharge<=0||EN.fonceur&&!W.here?.K.zom);if(y){force-=dt;repos=1.1;if(force<=0)envie=0}else if((repos-=dt)<0){const F=EN.sprinteur&&!W.here?.K.zom?2*FORCE:FORCE;force=Math.min(F,force+dt*F/5.5)};/* the weapon comes down again before it shoots: a tenth of a second, a little more for a heavy one */if(sp>.6&&!fast&&c.feu)c.attends(.07+.10*clamp(1.3-(c.arme.mob??1),0,1));sp+=((y?1:0)-sp)*Math.min(1,dt*(y?8:14));M.sprint=sp;return 1+.15*sp}
+function elan(fast,dt){if(vus<2&&(court=fast?court+dt:Math.min(0,court))>2.2){court=-90;appris(vus+1);c.dit()}if(fast){rapide=.25;if(opt.sprintAuto&&force>=FORCE)envie=1}else if((rapide-=dt)<0)envie=0;const y=fast&&envie&&force>0&&!c.arme.spin&&(c.recharge<=0||EN.fonceur&&!W.here?.K.zom);if(y){force-=dt;repos=1.1;if(force<=0)envie=0}else if((repos-=dt)<0){const F=EN.sprinteur&&!W.here?.K.zom?2*FORCE:FORCE;force=Math.min(F,force+dt*F/5.5)};/* the weapon comes down at once for whoever shoots: the first bullet never waited, only the second one did */sp+=((y?1:0)-sp)*Math.min(1,dt*(y?10:c.feu?32:18));M.sprint=sp;return 1+.15*sp}
 // ---------- Walls ----------
 /** The edge in front, if the hands can take it: from the ground, and in the air too as long as it is no higher than from the ground. */
-function prise(sol){if(c.tenu())return null;if(!sol){if(airT<.05||--prT>0)return null;prT=3}const l=c.ledge();if(!l||!sol&&l.b.y-R>sol0+2.06)return null;l.T=clamp(.16+.10*(l.b.y-l.a.y),.2,.36);l.ve=clamp(Math.hypot(speed.x,speed.z)*.72,2.2,6.2);coupe();mur=1;c.geste();return l}
+function prise(sol){if(c.tenu())return null;if(!sol){if(airT<.05||--prT>0)return null;prT=3}const l=c.ledge();if(!l||!sol&&l.b.y-R>sol0+2.06)return null;l.T=clamp(.14+.085*(l.b.y-l.a.y),.18,.31);l.ve=clamp(Math.hypot(speed.x,speed.z)*.72,2.2,6.2);coupe();mur=1;c.geste();return l}
 /** Up there: whoever still pushes goes on over it. Not on a train. */
 function sorti(l){if(!l?.ve||c.train||c.axis().f<.2)return;speed.x=-Math.sin(c.yaw)*l.ve;speed.z=-Math.cos(c.yaw)*l.ve}
 // ---------- Each picture ----------

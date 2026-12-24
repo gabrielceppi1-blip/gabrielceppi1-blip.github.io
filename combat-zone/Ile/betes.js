@@ -15,7 +15,7 @@ function pinned(dt){const p=G.pin;if(!p)return;const a=p.a;if(!a.alive||G.dead||
 /** The turn of a dog: true when it does something else than run; 2 when it is in the air. */
 function dog(a,t,d,dt){if(a.grab){if(G.pin?.a===a)return 2;a.grab=false}
  if(a.hold>0){t=a.on??t;a.hold-=dt;const w=Math.atan2(-(a.x-t.x),-(a.z-t.z));if(!t.alive||!t.remote)a.hold=0;a.x=t.x-Math.sin(w)*.95;a.z=t.z-Math.cos(w)*.95;a.y=a.sol=t.y;a.yaw=w+Math.PI;PP.play(a,'c_mord');return 2}
- if(a.leap){const L=a.leap;L.t+=dt;const k=L.t/L.T;if(k>.22){const m=Math.min(1,dt/(L.T*.78));a.x+=L.x*m;a.z+=L.z*m;const u=clamp((k-.22)/.78,0,1);a.y=L.y0+(L.y1-L.y0)*u+2.6*u*(1-u);a.sol=L.y0+(L.y1-L.y0)*u}
+ if(a.leap){const L=a.leap;L.t+=dt;const k=L.t/L.T;if(k>.22){const m=Math.min(1,dt/(L.T*.78));{const X=a.x+L.x*m,Z=a.z+L.z*m;if(!AI.wall[AI.ix(X,Z)]||AI.wall[AI.ix(a.x,a.z)]){a.x=X;a.z=Z}else L.x=L.z=0}const u=clamp((k-.22)/.78,0,1);a.y=L.y0+(L.y1-L.y0)*u+2.6*u*(1-u);a.sol=L.y0+(L.y1-L.y0)*u}
   if(!L.hit&&k>.4&&d<1.05&&Math.abs(t.y-a.y)<1.6){L.hit=true;if(t.player){if(!pin(a))c.hurt(a.force,a)}else if(t.remote&&c.net?.on){c.net.pin(a,t);a.on=t;a.hold=7.5}else if(t.turret)c.hitTurret(t,a.force);else AI.damage(t,a.force*1.5,a)}
   if(k>=1){a.leap=null;a.rest=R(1.7,3);a.vx=a.vz=0}return 2}
  a.rest=(a.rest??0)-dt;if(a.rest<0&&d>2.1&&d<5&&Math.abs(t.y-a.y)<1.1&&!(t.player&&(G.pin||G.safe>0))&&AI.sight(a,t)){const T_=.62,x=t.x+(t.vx??0)*.42-a.x,z=t.z+(t.vz??0)*.42-a.z,l=Math.hypot(x,z)||1,m=Math.min(5.6,Math.max(1,l-.55));a.leap={t:0,T:T_,x:x/l*m,z:z/l*m,y0:a.y,y1:clamp(t.y,a.y-.8,a.y+.8)};a.look=a.yaw=Math.atan2(-x,-z);PP.play(a,'c_saut',1.08,true);c.bark(a,1.25);return 2}
@@ -47,4 +47,5 @@ const shields=[],suits=[];
 function dress(){let k=0,j=0;for(const a of AI.actors){if(!a.alive||a.hidden)continue;if(a.type==='garde'&&k<6){const o=shields[k]??=shieldModel();k++;const low=a.bris>0||a.hit>0?1:0;a.bas2=(a.bas2??0)+(low-(a.bas2??0))*.18;const b=a.bas2,s=a.size,f=.50*s;o.visible=true;o.scale.setScalar(s);o.position.set(a.x-Math.sin(a.yaw)*f-Math.cos(a.yaw)*.30*b,a.y+(1.12-.42*b)*s,a.z-Math.cos(a.yaw)*f+Math.sin(a.yaw)*.30*b);o.rotation.set(-.06-.35*b,a.yaw+.5*b,.35*b,'YXZ')}
   else if(a.type==='lourd'&&j<8){const o=suits[j]??=armourModel();j++;for(const p of o){p.q.visible=true;PP.hold(a,p.q.matrix,p.bone);p.q.matrixWorldNeedsUpdate=true}}}
  for(;k<shields.length;k++)shields[k].visible=false;for(;j<suits.length;j++)for(const p of suits[j])p.q.visible=false}
-return{pin,free,snap,pinned,dog,guard,dress,tick(dt){for(const a of AI.actors)if(a.bris>0)a.bris-=dt},stop(){free();for(const o of shields)o.visible=false;for(const L of suits)for(const p of L)p.q.visible=false}}}
+function tiedes(){if(!shields.length){const o=shieldModel();o.visible=false;shields.push(o)}if(!suits.length){const L=armourModel();for(const p of L)p.q.visible=false;suits.push(L)}return[shields[0],...suits[0].map(p=>p.q)]}
+return{tiedes,pin,free,snap,pinned,dog,guard,dress,tick(dt){for(const a of AI.actors)if(a.bris>0)a.bris-=dt},stop(){free();for(const o of shields)o.visible=false;for(const L of suits)for(const p of L)p.q.visible=false}}}

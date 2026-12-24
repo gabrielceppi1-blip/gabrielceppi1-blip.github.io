@@ -25,4 +25,4 @@ function tick(dt){if(S.n){S.t-=dt;if(S.t<=0){S.n=0;$('chaine').style.display='no
   const p=body.start;for(let i=L.length;i--;){const q=L[i];q.t-=dt;if(q.t<=0){drop(i);continue}if(!G.dead&&Math.hypot(q.o.position.x-p.x,q.o.position.z-p.z)<1.5&&Math.abs(q.o.position.y-p.y)<2.2){take(q);drop(i)}}}
 function draw(now){for(const q of L){q.s.position.y=1.05+Math.sin(now/420)*.09;{const w=.8+.2*Math.sin(now/180);q.o.halo.scale.setScalar(w*1.05);q.o.halo.rotation.y=now/900;q.o.glow.material.opacity=w*.75}q.g=(q.g??0)-1;if(q.g<0){q.g=7;c.puff?.(q.o.position.clone().add({x:(Math.random()-.5)*.7,y:.2+Math.random()*.6,z:(Math.random()-.5)*.7}),new T.Vector3(0,1.1,0),.07,.9,new T.Color(GIFTS[q.k][2]).getHex(),1)}q.o.visible=q.t>6||Math.sin(q.t*11)>-.2}}
 function stop(){while(L.length)drop(0);Object.assign(S,{n:0,t:0,best:0,given:0,wave:-1,dry:0});$('chaine').style.display='none';$('cadeau').className=''}
-return{S,L,kill,tick,draw,stop,leave}}
+return{tiedes:()=>{const m=light.clone();m.uniforms={k:{value:new T.Color}};return[new T.Mesh(tube,m)]},S,L,kill,tick,draw,stop,leave}}

@@ -12,6 +12,7 @@ export function bouts(r,D,lit){if(!F['anim_eau.bin'])return glissade(r,D);const 
 export function flotte(a,g){const n=g<(a.nage?-1.08:-1.24)&&a.kind!=='chien'&&!(a.size>1.35);if(n&&!a.nage)a.ventre=0;a.nage=n?1:0;return n?NIV+.03*Math.sin((a.t??0)*PI2+a.id):g}
 /** Nobody swims for pleasure: straight to the nearest bank, slowly, without shooting. A friend swims along with the one he follows. */
 export function nager(W,a,chef,dt){if(a.ally&&chef?.alive&&Math.hypot(chef.x-a.x,chef.z-a.z)>3&&(chef.nage||W.terrain(chef.x,chef.z)<-.6)){const dx=chef.x-a.x,dz=chef.z-a.z,l=Math.hypot(dx,dz);a.wx=dx/l*2.5;a.wz=dz/l*2.5;a.look=Math.atan2(-dx,-dz);return}
+ /* his way goes through the river: across, not back to the bank he comes from */if(a.path?.gue&&a.pi<a.path.length){const p=a.path[a.pi],dx=p[0]-a.x,dz=p[1]-a.z,l=Math.hypot(dx,dz)||1;a.wx=dx/l*2.5;a.wz=dz/l*2.5;a.look=Math.atan2(-dx,-dz);a.low=false;a.slip=null;return}
  if(!(a.riveT>0)){a.riveT=2.5;a.rive=null;const g0=Math.random()*PI2;for(let r=2;r<190&&!a.rive;r+=r<30?2:6)for(let i=0;i<16;i++){const g=g0+i*PI2/16,x=a.x+Math.cos(g)*r,z=a.z+Math.sin(g)*r;if(Math.abs(x)<440&&Math.abs(z)<440&&W.terrain(x,z)>-.35){const X=a.x+Math.cos(g)*(r+2.5),Z=a.z+Math.sin(g)*(r+2.5);a.rive=[X,Z];break}}}
  a.riveT-=dt;if(!a.rive)return;const dx=a.rive[0]-a.x,dz=a.rive[1]-a.z,l=Math.hypot(dx,dz)||1;a.wx=dx/l*2.1;a.wz=dz/l*2.1;a.look=Math.atan2(-dx,-dz);a.low=false;a.slip=null}
 /** Their movement in the water. nage: 1 at the surface, 2 under it, 3 going down, 4 going up. */

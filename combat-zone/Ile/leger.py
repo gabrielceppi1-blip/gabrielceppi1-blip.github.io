@@ -8,6 +8,8 @@ sys.path.insert(0, HERE); from dense import lit; from html import unescape; from
 h = open(SRC, "rb").read().decode("latin-1"); page = open(HERE + "/page.html", encoding="utf8").read().replace("LANCEMENT", "data:image/webp;base64," + __import__("base64").b64encode(open(HERE + "/images/lancement.webp", "rb").read()).decode()); a, b = page.split("/*FICHIERS*/"); mid, tail = b.split("/*JEU*/")
 js = h[h.index("window.CZ_JEU=()=>{") + len("window.CZ_JEU=()=>{"):h.rindex("\n};CZ_PLI.then(")].replace("<\\/script", "</script")
 F = {unescape(n): (decompress if z else bytes)(lit(t.encode("latin-1"), int(k))) for z, k, n, t in re.findall(r'<script type="b"( data-z)? data-n="([0-9]+)" data-f="([^"]*)">([^<]*)</script>', h)}; del h
+FT=os.environ.get('PLUS','')+'/film_tel.webm'      # the film of the phones is not in the big page
+if 'film_tel.webm' not in F and os.path.exists(FT): F['film_tel.webm']=open(FT,'rb').read()
 # The relief stays on the weapons only.
 drop, keep = {n for n in F if re.fullmatch(r'piste_.*_[nr]\.webp', n) and n != 'piste_sol_n.webp'}, {"gants_n.webp", "gants_r.webp", "sol_relief.webp"}
 for n in F:

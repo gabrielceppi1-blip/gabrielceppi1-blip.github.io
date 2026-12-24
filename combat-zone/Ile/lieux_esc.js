@@ -22,7 +22,7 @@ export async function pose(m,o){const K=m.K,id=m.id,y0=K.y0??5,P=new Map,gris=()
  const e={o:corps,v:vue,x:0,y:0,z:0,c:1,s:0,k:1,r,lo:lo[1],hi:hi[1],n:nom,b:new T.Box3(new T.Vector3(...lo),new T.Vector3(...hi)),R:1e4};o.solids.push(e);const C=o.CELL;for(let i=Math.floor((lo[0]-3)/C);i<=Math.floor((hi[0]+3)/C);i++)for(let j=Math.floor((lo[2]-3)/C);j<=Math.floor((hi[2]+3)/C);j++){const q=i*4096+j;(o.grid.get(q)??o.grid.set(q,[]).get(q)).push(e)}
  o.A[nom]={name:nom,parts:{near:[]},col:{n:1},vue};o.extra.add(E.o);
  // What runs past the train, what falls from the sky.
- const D=id==='train'?defile(E):null,N=K.meteo==='neige'&&!o.phone?neige({vent:K.vent??(D?[-22,0]:[1.2,.4]),dedans:(K.feuille.dedans??DEDANS[id]??[]).map(([a,b,c,d,h])=>[a,b,c,d,h+y0])}):null;if(D)E.o.position.y=y0;if(N)o.extra.add(N.o);
+ const D=id==='train'?defile(E):null,N=K.meteo==='neige'&&!o.phone?neige({n:2200,taille:.036,vent:K.vent??(D?[-22,0]:[1.2,.4]),dedans:(K.feuille.dedans??DEDANS[id]??[]).map(([a,b,c,d,h])=>[a,b,c,d,h+y0])}):null;if(D)E.o.position.y=y0;if(N)o.extra.add(N.o);
  let son=null;const L0=E.lum.value,air=airDe(K);m.E=E;m.D=D;window.CHRONO=[Math.round(h1-h0),Math.round(performance.now()-h1)];
  /** Each picture. s: {sun, scene, audio, sortie, bruit (a second of noise), at}. */
  m.vif=(dt,eye,h,s)=>{dt=Math.min(.1,dt);E.tick(dt);N?.tick(dt,eye,h);if(s.audio&&!son)son=sons(id,s,y0,K);son?.tick(dt,eye,D);
