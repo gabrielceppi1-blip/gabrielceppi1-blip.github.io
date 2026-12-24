@@ -1,0 +1,1 @@
+cz.C.a.nom='Karim';cz.C.save();cz.NET.ui.create('');for(let i=0;i<14;i++){await new Promise(r=>setTimeout(r,300));if(cz.NET.room.code)break}return[cz.NET.room.etat,cz.NET.room.code,cz.NET.room.message,document.querySelectorAll('#salon .m button').length]

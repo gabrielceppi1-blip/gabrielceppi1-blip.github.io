@@ -1,0 +1,3 @@
+# bash photos.sh <leger|plein> <map> state… : the true pictures of the moments of a round
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/manche; . ./moi.sh; G=$1; M=$2; shift 2; [ "$G" = plein ] && G=; if ! curl -s -m 2 http://127.0.0.1:$PORT/liste.json > /dev/null; then bash ../../v15/outils/refaire.sh $DOSSIER | tail -1 | cut -c1-60; GENRE=$G bash $AT ouvrir; bash $AT neuf mode=rien ile=2 w=${LW:-1120} h=${LH:-630} 2>&1 | tail -1 | cut -c1-300; D=1; fi
+for e in "$@"; do timeout 170 bash $AT run essais/etat_film.js s=160 "args={\"m\":\"esc\",\"k\":\"$M\",\"etat\":\"${e%%:*}\",\"debut\":${D:-0}$( [[ $e == *:* ]] && echo ",${e#*:}")}" 2>&1 | cut -c1-900; D=0; timeout 100 bash $AT photo vues/v_${e%%:*}.jpg q=88 2>&1 | tail -2 | cut -c1-300; done; date -u +%H:%M:%S

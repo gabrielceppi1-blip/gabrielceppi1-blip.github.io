@@ -1,0 +1,27 @@
+[
+ [
+  "heros.js",
+  "(phone||window.CZ_PRUDENT>0?1024:(navigator.deviceMemory??8)<8||gl.capabilities.maxTextureSize<8192?2048:0)",
+  "(phone||window.CZ_PRUDENT>0?1024:/* the reliefs never need more than 2048: 64 MB less each on the card */!color||(navigator.deviceMemory??8)<8||gl.capabilities.maxTextureSize<8192?2048:0)"
+ ],
+ [
+  "page.html",
+  "<title>Combat Zone v1.9.1</title>",
+  "<title>Combat Zone v1.9.2</title>"
+ ],
+ [
+  "page.html",
+  "content:\"v1.9.1\"",
+  "content:\"v1.9.2\""
+ ],
+ [
+  "page.html",
+  "MULTIJOUEUR · v1.9.1</div>",
+  "MULTIJOUEUR · v1.9.2</div>"
+ ],
+ [
+  "jeu.js",
+  "version:'v1.9.1'",
+  "version:'v1.9.2'"
+ ]
+]

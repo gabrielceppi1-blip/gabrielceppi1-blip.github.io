@@ -1,0 +1,751 @@
+name | pack | size x y z in metres | foot z | triangles | materials
+abribus | rues0 | 3.6 1.74 2.7 | 0.0 | 770 | abribus bus_stop_lt, abribus lambert1_001
+abribus_bleu | rues1 | 5.6 2.12 2.69 | -0.0 | 7994 | abribus_bleu Roof_002, abribus_bleu Seats, abribus_bleu Things
+ambulance | rues2 | 2.12 5.2 2.34 | 0.0 | 2450 | Ajour ambulance Material_24
+antenne | lieux | 6.47 6.55 33.29 | 0.0 | 11999 | antenne tower_1, antenne tower_2
+antenne_tv | plus_murs | 1.54 1.47 3.09 | -0.6 | 152 | Bric a, Galva, Metal rouille
+applique | plus_murs | 0.27 0.14 0.43 | -0.0 | 1100 | Bric a, Bric b
+arbre_a | objets | 5.65 7.96 9.44 | -1.5 | 1811 | Bois arbre_a, Feuilles arbre_a
+arbre_b | objets | 10.97 10.99 10.74 | -1.6 | 1992 | Bois arbre_b.001, Feuilles arbre_b
+arbre_bouleau | plus_nature_b | 5.71 5.71 12.8 | -0.36 | 3126 | Bois n_arbre_bouleau, Feuilles n_arbre_bouleau
+arbre_chene | plus_nature_b | 11.35 12.19 15.62 | -0.37 | 4784 | Bois n_arbre_chene, Feuilles n_arbre_chene
+arbre_erable | plus_nature_b | 8.15 8.69 13.47 | -0.36 | 3712 | Bois n_arbre_erable, Feuilles n_arbre_erable
+arbre_hetre | plus_nature_b | 8.22 7.54 14.83 | -0.35 | 3728 | Bois n_arbre_hetre, Feuilles n_arbre_hetre
+arbre_mort | plus_nature_a | 8.17 8.21 10.97 | -0.37 | 1314 | Bois n_arbre_mort, Feuilles n_arbre_mort
+arbre_peuplier | plus_nature_b | 4.67 4.73 19.76 | -0.36 | 3458 | Bois n_arbre_peuplier, Feuilles n_arbre_peuplier
+argent | batiments | 0.39 0.17 0.09 | 0.0 | 48 | Etiquette billet, Etiquette croix, Etiquette tranche
+armoire | objets | 1.11 0.52 1.34 | 0.0 | 700 | utility_box_02
+arret_13 | plus_bus | 0.62 0.56 2.9 | -0.2 | 52 | Acier sombre, Beton, Panneaux bus
+attaque | objets | 6.74 15.88 3.57 | 0.0 | 15088 | Heli attaque
+auto_blanche | rues1 | 2.01 4.6 1.37 | 0.0 | 10999 | Vitrage glass, auto_blanche large_car_body_mat, auto_blanche large_car_wheels_m
+auto_bleue | rues0 | 2.13 4.8 1.45 | -0.0 | 16017 | auto_bleue Material, auto_bleue brake, auto_bleue chair1
+auto_brulee | rues3 | 2.56 4.46 1.16 | 0.0 | 8999 | auto_brulee Material_98
+auto_calee | rues0 | 1.8 4.7 1.34 | 0.0 | 2000 | Ajour auto_calee Material_24
+auto_retournee | rues3 | 2.44 4.4 1.55 | -0.0 | 9000 | auto_retournee Material_99_001
+auto_rouge | rues3 | 1.79 4.2 1.49 | -0.0 | 11994 | Ajour auto_rouge Details_Transparen, auto_rouge Bottom, auto_rouge CarBody
+automate | machines | 0.63 0.63 1.86 | 0.0 | 7600 | Machine automate0.001, Machine automate1
+auvent | rues1 | 4.72 6.79 5.48 | -2.4 | 918 | Pierre de mur, auvent Roof, auvent Wall
+avion | objets | 31.23 18.68 7.72 | -3.31 | 11005 | Avion Cylinder003__0, Avion Material, Avion Material001
+bac_bleu | rues0 | 0.65 0.68 1.12 | 0.0 | 1898 | bac_bleu lambert1
+bac_brun | rues3 | 0.76 0.84 1.12 | 0.0 | 2998 | bac_brun Material_Rubbish_B
+bac_compost | rues1 | 0.63 0.63 1.1 | 0.0 | 1028 | bac_compost compost
+bac_fleurs | village | 2.52 0.96 1.14 | -0.2 | 272 | Etiquette fleurs, Pierre de taille
+bac_gris | rues2 | 0.56 0.58 1.08 | -0.0 | 980 | bac_gris TrashCanGrey_002
+bac_marine | rues2 | 0.56 0.58 1.08 | -0.0 | 980 | bac_marine TrashCanBlue_001
+bac_ouvert | rues3 | 0.89 1.03 1.65 | 0.0 | 2998 | bac_ouvert Material_Rubbish_B
+bac_plein | rues1 | 0.85 0.89 1.35 | 0.0 | 3192 | bac_plein garbage_001
+bac_recyclage | rues1 | 0.63 0.63 1.1 | 0.0 | 1028 | bac_recyclage recycle_002
+bac_roulant | rues1 | 1.27 1.11 1.1 | 0.0 | 2010 | bac_roulant trash_can_mat
+bac_vert | rues2 | 0.56 0.58 1.08 | -0.0 | 980 | bac_vert TrashCanGreen
+balisage | rues0 | 2.41 3.34 1.67 | -0.0 | 11963 | balisage Cones_Mat, balisage Cones_Mat_wEmissiv
+balise | objets | 3.18 3.18 6.81 | -1.25 | 1199 | lateral_sea_marker
+balise_piste | plus_finale | 0.69 0.33 0.29 | 0.0 | 632 | Finale acier, Finale balise jaune, Finale noir
+balle_556 | objets | 0.01 0.01 0.01 | -0.0 | 120 | Cuivre
+balle_762 | objets | 0.01 0.02 0.01 | -0.0 | 120 | Cuivre
+balle_9 | objets | 0.01 0.01 0.01 | -0.0 | 120 | Cuivre
+banc_bois | rues0 | 1.5 0.64 0.52 | 0.0 | 1978 | banc_bois Stainless_Steel, banc_bois Wood
+banc_vert | rues2 | 2.05 0.47 0.6 | 0.0 | 2898 | banc_vert Bench_Metal, banc_vert Bench_Wood
+bandage_bras | soins | 0.13 0.18 0.13 | -0.07 | 7458 | Soin Bande
+bandage_rouleau | soins | 0.06 0.07 0.06 | -0.03 | 752 | Soin Rouleau
+baraque | plus_dedans | 22.13 7.5 6.22 | -1.45 | 3628 | Beton, Bois peint, Boiserie
+baraque_bois | plus_dedans | 8.0 9.0 6.95 | -2.4 | 5401 | Ajour baraque_bois House_1_Alpha, Bois sombre, Pierre de mur
+barbeles | plus_ville | 3.82 1.17 1.25 | 0.0 | 1068 | barbeles object_0
+barque | rues1 | 1.65 3.7 0.76 | 0.0 | 4999 | barque DefaultMaterial
+barrage | lieux | 0.75 1.33 1.35 | 0.0 | 700 | barrage Roadblocks_2
+barricade | plus_ville | 5.87 1.91 2.25 | -0.06 | 3471 | Ruine poutre, Sofa_01, WoodenTable_01
+barriere | objets | 1.55 0.64 0.83 | -0.01 | 500 | concrete_road_barrier
+barriere_b | objets | 1.56 0.44 1.11 | -0.0 | 700 | concrete_road_barrier_02
+barriere_grille | rues1 | 1.85 0.75 1.04 | 0.0 | 208 | Ajour barriere_grille smallfences_002
+barriere_rouge | rues1 | 1.85 0.62 0.93 | 0.0 | 176 | Ajour barriere_rouge smallfences
+barriere_tole | rues1 | 1.85 0.75 1.04 | 0.0 | 220 | Ajour barriere_tole smallfences_001
+barriere_ville | rues2 | 2.6 0.74 1.05 | 0.0 | 1500 | barriere_ville lambert1
+bateau_peche | rues2 | 2.81 7.0 4.91 | 0.0 | 8996 | Vitrage glass, bateau_peche GreenLight, bateau_peche MainColor
+benne | lieux | 2.2 1.12 2.34 | -0.0 | 2592 | benne Dumpster_01
+benne_noire | rues2 | 2.16 1.61 1.42 | 0.0 | 5579 | benne_noire 6Y_dumpster_tex_00
+benne_pleine | rues3 | 2.2 1.49 1.43 | 0.0 | 540 | benne_pleine Material_009, benne_pleine Material_013, benne_pleine Material_014
+benne_usee | rues0 | 1.9 1.25 1.86 | 0.0 | 2468 | benne_usee Dumpster
+benne_verte | rues2 | 1.72 1.21 1.14 | 0.0 | 5600 | benne_verte 4Y_dumpster_tex
+betonniere | lieux | 1.73 1.09 1.64 | -0.0 | 2397 | betonniere Cement_Mixer
+bidons | plus_murs | 1.11 0.45 0.56 | -0.0 | 2496 | Bric a, Bric b
+bois_arbre | plus_ville | 5.25 4.28 7.89 | -1.11 | 8107 | Ajour bois_arbre Tree_1Mat, Ajour bois_arbre Tree_2Mat, bois_arbre Tree_0Mat
+bois_mort | objets | 3.05 0.28 0.29 | -0.03 | 1500 | dead_tree_trunk
+bombe | plus_finale | 0.47 3.27 0.47 | -0.23 | 4340 | Finale bombe ailettes, Finale bombe bague, Finale bombe corps
+borne_feu | rues1 | 0.45 0.37 0.82 | 0.0 | 4992 | borne_feu TT_checker_2048x20
+borne_incendie | plus_murs | 0.31 0.36 0.9 | -0.0 | 2595 | Bric a
+botte | rues0 | 1.3 0.62 0.45 | 0.0 | 780 | botte Material_004
+botte_ronde | rues0 | 1.93 2.28 1.7 | -0.0 | 2400 | botte_ronde Material_003
+bouclier | plus_finale | 0.64 0.21 1.35 | 0.0 | 2640 | Finale bouclier details, Finale bouclier lights, Finale bouclier shield
+bouteilles_gaz | plus_murs | 1.33 0.66 0.55 | -0.0 | 2998 | Bric a
+brancard | plus_bus | 2.05 0.91 1.31 | 0.0 | 1799 | brancard Colchao, brancard Lencol, brancard MetalBranco
+break_armee | rues1 | 2.51 5.3 1.88 | 0.0 | 17943 | break_armee Material, break_armee Material2, break_armee Material3
+break_bleu | rues0 | 1.79 4.2 1.48 | 0.0 | 13991 | Vitrage glass, break_bleu Body, break_bleu Wheel
+bricole | plus_dedans | 15.05 15.75 9.51 | -2.4 | 9615 | Bois sombre, Pierre de mur, Pierre de taille
+buggy | plus_finale | 2.33 4.31 1.53 | 0.29 | 14865 | Finale buggy caisse, Finale buggy dessous, Finale buggy interieur
+buggy_roue | plus_finale | 0.34 0.95 0.95 | -0.48 | 2100 | Finale buggy dessous
+buisson_0 | objets | 1.48 1.37 1.68 | -0.02 | 3299 | searsia_lucida, searsia_lucida_leaves, searsia_lucida_twigs
+buisson_1 | objets | 1.55 1.29 1.71 | -0.03 | 1252 | shrub_02
+buisson_2 | objets | 0.99 0.95 2.18 | -0.28 | 3939 | searsia_lucida, searsia_lucida_leaves, searsia_lucida_twigs
+buisson_3 | objets | 1.22 1.11 1.15 | -0.01 | 6048 | searsia_lucida, searsia_lucida_leaves, searsia_lucida_twigs
+buisson_nu | plus_nature_c | 3.29 3.09 1.25 | -0.11 | 336 | Bois n_buisson_nu, Feuilles n_buisson_nu
+buisson_or | plus_nature_c | 3.31 3.26 1.74 | -0.11 | 378 | Bois n_buisson_or, Feuilles n_buisson_or
+buisson_roux | plus_nature_c | 3.36 2.94 1.56 | -0.11 | 378 | Bois n_buisson_roux, Feuilles n_buisson_roux
+bulldozer | lieux | 3.36 8.46 3.53 | -0.0 | 11998 | Vitrage glass, bulldozer Black_Metal, bulldozer Flashing
+bunker | plus_dedans | 12.57 10.27 4.35 | -0.0 | 5184 | Fer, bunker Bunker, bunker Vents_system
+bus | plus_bus | 3.31 12.1 3.64 | 0.24 | 23087 | Acier sombre, Bus carrosserie, Bus interieur
+bus_roue | plus_bus | 0.41 1.23 1.23 | -0.62 | 753 | Bus roues
+but | plus_ville | 5.3 1.37 2.25 | 0.0 | 48 | Ruine boiserie, Ruine fer
+cabane | plus_dedans | 7.13 7.39 6.22 | -1.45 | 848 | Beton, Bois peint, Boiserie
+cabane_tole | plus_dedans | 9.52 4.5 6.09 | -2.4 | 1094 | Bois sombre, Pierre de mur, cabane_tole Build
+cabanon | plus_dedans | 10.3 5.85 6.81 | -0.0 | 2190 | Bois sombre, cabanon 1ST_Building, cabanon 2ND_Building
+cabine_cable | plus_carte2 | 1.9 2.4 4.3 | -4.2 | 96 | Acier sombre, Peinture rouge, Vitrage glass
+cabine_tel | rues1 | 0.98 1.01 2.35 | -0.0 | 1649 | cabine_tel Material_002, cabine_tel Material_003, cabine_tel Material_004
+caddies | lieux | 2.6 0.62 0.97 | -0.0 | 8982 | Caddie Chrome, Caddie Griff, Caddie material
+caisse | objets | 1.22 0.62 0.58 | -0.06 | 525 | wooden_crate_01
+caisse_armee | objets | 1.49 0.62 0.5 | -0.04 | 899 | wooden_military_crate
+caisse_b | objets | 0.69 1.51 0.58 | -0.01 | 700 | wooden_crate_02
+camera_mur | plus_murs | 0.17 0.55 0.29 | 0.0 | 900 | Bric a, Bric b
+camion | lieux | 3.21 7.95 3.44 | 0.0 | 8400 | camion Ural
+camion_armee | rues3 | 2.85 7.0 3.38 | 0.0 | 13999 | camion_armee 27608a35_dds, camion_armee 6bd0da5e_dds, camion_armee 79bf1742_dds
+camion_couche | plus_ville | 3.48 7.0 2.89 | 0.09 | 12996 | camion_armee 27608a35_dds, camion_armee 6bd0da5e_dds, camion_armee 79bf1742_dds
+camionnette | rues0 | 1.83 4.39 1.83 | 0.0 | 4799 | camionnette Material_23
+canape_dehors | plus_murs | 2.73 0.93 1.12 | -0.0 | 2600 | Bric a
+car_brule | lieux | 3.49 11.77 3.04 | 0.0 | 13999 | car_brule materialsrustedmet, car_brule metalmetal_tile, car_brule vehbus_01
+cargo | batiments | 16.24 59.41 19.0 | -1.6 | 2468 | Acier sombre, Caillebotis, Metal rouille
+carton | objets | 0.58 0.77 0.51 | -0.28 | 200 | cardboard_box_01
+cartons | rues3 | 2.9 2.54 1.66 | 0.0 | 3300 | cartons MAT_Cardboard_001
+caserne | plus_dedans | 12.26 13.5 11.7 | -1.45 | 16119 | Acier sombre, Beton, Bois peint
+casiers | plus_murs | 1.18 0.62 0.74 | 0.0 | 2800 | Bric a
+casque_lourd | machines | 0.33 0.39 0.33 | 0.0 | 8994 | Machine casque_lourd0, Machine casque_lourd1, Machine casque_lourd2
+centre | lieux | 40.8 32.62 9.37 | -1.9 | 8356 | Acier sombre, Alu sombre, Beton
+chaise_bois | plus_bus | 0.42 0.42 0.92 | 0.0 | 64 | Planches grises
+chaise_plastique | plus_murs | 0.65 0.63 0.88 | -0.0 | 1100 | Bric a
+chaises_plastique | plus_murs | 1.71 1.06 0.96 | -0.02 | 2900 | Bric a
+chalet | plus_dedans | 8.21 12.5 11.39 | -2.4 | 16545 | Bois sombre, Pierre de mur, Vitrage glass
+chalutier | batiments | 4.58 14.2 7.65 | -0.9 | 166 | Cable, Peinture blanche, Peinture jaune
+chalutier_rouge | rues3 | 5.85 15.99 8.22 | -0.0 | 13990 | chalutier_rouge accessoires, chalutier_rouge aerations, chalutier_rouge bateau_peche_coque
+chantier | batiments | 24.6 17.43 12.62 | -1.6 | 4346 | Acier sombre, Beton, Dalle
+chapelle | plus_dedans | 16.5 7.11 9.56 | -2.4 | 26079 | Bois sombre, Fer, Pierre de mur
+chapelle_lierre | plus_dedans | 10.25 13.25 13.37 | -2.4 | 34261 | Bois sombre, Crepi creme, Pierre de mur
+charge_c4 | plus_grenade | 0.19 0.29 0.09 | 0.0 | 4000 | Arme C4
+chariot | lieux | 1.95 5.32 3.35 | 0.0 | 5997 | chariot forkAforklift_body, chariot forkAinitialShadin, chariot lambert3
+chariot_cafe | rues1 | 2.99 1.12 2.19 | -0.0 | 13991 | Ajour chariot_cafe coffee-props, Ajour chariot_cafe grinding, chariot_cafe chair
+chariot_outils | plus_murs | 1.35 0.87 0.97 | -0.0 | 3000 | Bric a
+chasseur | plus_finale | 11.19 15.99 4.77 | -1.06 | 9765 | Finale chasseur peau, Finale noir, Vitrage finale chasseur
+chateau_eau | lieux | 5.6 5.6 21.75 | 0.0 | 8993 | chateau_eau Tower
+cheminee | batiments | 5.2 5.2 32.5 | -1.5 | 766 | Acier sombre, Beton, Brique
+citerne | plus_carte2 | 16.1 14.13 11.09 | -1.4 | 2658 | Acier sombre, Beton, Caillebotis
+clim | plus_murs | 0.86 0.43 2.83 | -1.9 | 976 | Bric a, Metal rouille, exterior_aircon_unit_rusted_01
+cloture_bois | rues1 | 10.4 0.21 1.2 | 0.0 | 204 | cloture_bois Material_005
+coffret_mur | plus_murs | 0.34 0.1 2.4 | -0.9 | 1820 | Bric a, Bric b
+commerce | lieux | 16.6 12.88 6.87 | -1.6 | 2668 | Acier sombre, Alu sombre, Bois peint
+commerce_cafe | plus_ville | 10.98 10.18 9.24 | -1.48 | 8504 | Brique ruine, Crepi ruine rose, Etiquette enseigne_cafe
+concasseur | plus_bus | 16.25 4.4 8.04 | -0.4 | 372 | Acier sombre, Caoutchouc, Metal rouille
+cone | lieux | 0.51 0.51 0.76 | -0.0 | 400 | cone Orange_Cone
+conteneur_a | objets | 6.1 2.42 2.59 | 0.0 | 308 | Conteneur a
+conteneur_b | objets | 6.1 2.42 2.59 | 0.0 | 308 | Conteneur b
+conteneur_c | objets | 6.1 2.42 2.59 | 0.0 | 308 | Conteneur c
+conteneur_ouvert | objets | 6.14 4.68 2.6 | 0.0 | 84 | Conteneur tole, Planches grises
+controle | lieux | 8.84 8.84 23.36 | -2.0 | 2538 | Acier sombre, Alu sombre, Beton
+d_armoire_a | plus_dedans_meubles | 1.44 0.87 2.1 | -0.0 | 909 | Meubles a
+d_armoire_b | plus_dedans_meubles | 1.71 1.12 2.38 | -0.01 | 1196 | Meubles a
+d_armoire_c | plus_dedans_meubles | 1.83 0.69 2.2 | -0.0 | 1300 | Meubles a
+d_autel | plus_dedans_meubles | 1.9 0.63 2.14 | 0.0 | 1000 | Meubles a
+d_bac_fleurs | plus_dedans_meubles | 0.91 0.41 0.43 | 0.0 | 400 | Meubles b
+d_baignoire | plus_dedans_meubles | 1.69 0.81 0.65 | 0.0 | 1500 | Meubles b
+d_banc | plus_dedans_meubles | 1.17 0.5 0.89 | 0.0 | 499 | Meubles b
+d_banc_eglise | plus_dedans_meubles | 2.1 0.52 1.22 | 0.0 | 1389 | Meubles a
+d_bar | plus_dedans_meubles | 3.1 2.16 2.31 | 0.0 | 1900 | Meubles a
+d_bascule | plus_dedans_meubles | 0.7 0.84 0.99 | 0.0 | 900 | Meubles b
+d_biblio_a | plus_dedans_meubles | 1.38 0.58 2.06 | -0.0 | 899 | Meubles a
+d_bidon | plus_dedans_meubles | 0.26 0.34 0.32 | 0.0 | 200 | Meubles b
+d_boite_outils | plus_dedans_meubles | 0.4 0.27 0.31 | 0.0 | 429 | Meubles b
+d_bol | plus_dedans_meubles | 0.31 0.31 0.1 | 0.0 | 200 | Meubles b
+d_bougeoir | plus_dedans_meubles | 0.1 0.1 0.22 | -0.0 | 300 | Meubles b
+d_bouilloire | plus_dedans_meubles | 0.32 0.25 0.31 | 0.0 | 399 | Meubles b
+d_buffet_a | plus_dedans_meubles | 1.19 0.62 1.18 | -0.0 | 700 | Meubles a
+d_buffet_b | plus_dedans_meubles | 0.8 0.58 2.05 | 0.0 | 698 | Meubles a
+d_buffet_c | plus_dedans_meubles | 1.01 0.61 2.05 | 0.0 | 1699 | Meubles a
+d_bureau | plus_dedans_meubles | 2.0 0.95 0.79 | 0.0 | 689 | Meubles a
+d_bureau_bois | plus_dedans_meubles | 1.62 1.3 0.94 | 0.0 | 822 | Meubles b
+d_buste | plus_dedans_meubles | 0.27 0.3 0.52 | -0.0 | 800 | Meubles b
+d_cadre_a | plus_dedans_meubles | 0.6 0.02 0.46 | -0.0 | 220 | Meubles b
+d_cadre_b | plus_dedans_meubles | 0.67 0.09 0.77 | -0.0 | 221 | Meubles b
+d_caisse_a | plus_dedans_meubles | 0.82 0.41 0.34 | 0.0 | 217 | Meubles b
+d_caisse_b | plus_dedans_meubles | 1.1 0.53 0.46 | -0.0 | 198 | Meubles b
+d_caisse_mil | plus_dedans_meubles | 1.83 0.96 0.32 | -0.01 | 1055 | Meubles b
+d_canape_a | plus_dedans_meubles | 1.57 0.66 0.8 | 0.0 | 1500 | Meubles a
+d_canape_b | plus_dedans_meubles | 1.81 0.82 0.71 | -0.0 | 1498 | Meubles a
+d_canape_c | plus_dedans_meubles | 2.74 0.92 1.11 | -0.0 | 1499 | Meubles a
+d_carton | plus_dedans_meubles | 0.39 0.51 0.34 | 0.0 | 200 | Meubles b
+d_casier_a | plus_dedans_meubles | 0.3 0.41 0.27 | 0.0 | 2963 | Meubles b
+d_casier_b | plus_dedans_meubles | 0.5 0.4 0.25 | 0.0 | 300 | Meubles b
+d_chaise_a | plus_dedans_meubles | 0.44 0.58 0.97 | 0.0 | 700 | Meubles b
+d_chaise_b | plus_dedans_meubles | 0.43 0.54 0.96 | 0.0 | 700 | Meubles b
+d_chaise_c | plus_dedans_meubles | 0.5 0.52 0.99 | -0.0 | 700 | Meubles b
+d_chaise_d | plus_dedans_meubles | 0.58 0.6 1.04 | 0.0 | 599 | Meubles b
+d_chaise_ecole | plus_dedans_meubles | 0.57 0.68 1.01 | -0.0 | 500 | Meubles b
+d_chariot | plus_dedans_meubles | 1.58 1.1 1.38 | -0.01 | 700 | Meubles b
+d_cheminee_a | plus_dedans_meubles | 1.6 0.61 1.24 | 0.0 | 368 | Meubles a
+d_cheminee_b | plus_dedans_meubles | 1.5 0.79 1.49 | 0.0 | 1499 | Meubles a
+d_cheminee_c | plus_dedans_meubles | 1.61 1.01 2.6 | 0.0 | 1493 | Meubles a, Meubles b
+d_chevet_a | plus_dedans_meubles | 0.56 0.43 0.7 | 0.0 | 400 | Meubles b
+d_chevet_b | plus_dedans_meubles | 0.5 0.51 0.62 | 0.0 | 398 | Meubles b
+d_coffre_outils | plus_dedans_meubles | 0.69 0.41 0.65 | 0.0 | 994 | Meubles b
+d_commode_a | plus_dedans_meubles | 1.2 0.58 1.21 | 0.0 | 897 | Meubles a
+d_commode_b | plus_dedans_meubles | 1.29 0.74 0.82 | 0.0 | 720 | Meubles b
+d_commode_c | plus_dedans_meubles | 1.14 0.49 1.88 | 0.0 | 496 | Meubles b
+d_conserves | plus_dedans_meubles | 0.14 0.05 0.08 | 0.0 | 302 | Meubles b
+d_console | plus_dedans_meubles | 1.53 0.6 0.95 | -0.0 | 800 | Meubles b
+d_coussins | plus_dedans_meubles | 0.94 0.45 0.45 | -0.0 | 499 | Meubles b
+d_cruche | plus_dedans_meubles | 0.27 0.16 0.21 | -0.0 | 250 | Meubles b
+d_cuisine_blanche | plus_dedans_meubles | 1.61 0.62 0.98 | -0.0 | 2600 | Meubles a
+d_cuisine_evier | plus_dedans_meubles | 2.25 0.65 1.37 | -0.0 | 1757 | Meubles a
+d_cuisine_plan | plus_dedans_meubles | 1.68 0.65 2.01 | -0.0 | 2174 | Meubles a
+d_cuisine_vaisselier | plus_dedans_meubles | 1.1 0.65 2.01 | 0.0 | 1380 | Meubles a
+d_divan | plus_dedans_meubles | 1.97 0.85 1.13 | -0.0 | 999 | Meubles a
+d_etabli | plus_dedans_meubles | 2.3 0.64 1.97 | -0.0 | 5119 | Meubles b
+d_etagere_a | plus_dedans_meubles | 1.0 0.26 2.08 | 0.0 | 180 | Meubles a
+d_etagere_b | plus_dedans_meubles | 1.08 0.37 1.55 | 0.0 | 697 | Meubles a
+d_etagere_c | plus_dedans_meubles | 0.51 0.37 1.13 | 0.0 | 524 | Meubles b
+d_fauteuil_a | plus_dedans_meubles | 0.85 0.77 1.06 | 0.0 | 1200 | Meubles a
+d_fauteuil_b | plus_dedans_meubles | 0.82 0.99 1.02 | 0.0 | 999 | Meubles b
+d_fauteuil_c | plus_dedans_meubles | 1.01 1.19 1.17 | 0.0 | 1200 | Meubles a
+d_flechettes | plus_dedans_meubles | 0.45 0.04 0.46 | -0.0 | 200 | Meubles b
+d_frigo_a | plus_dedans_meubles | 0.98 0.76 1.82 | -0.0 | 764 | Meubles b
+d_frigo_b | plus_dedans_meubles | 0.68 0.66 1.42 | 0.0 | 839 | Meubles a
+d_fut | plus_dedans_meubles | 0.64 0.64 0.93 | -0.0 | 300 | Meubles b
+d_gaziniere | plus_dedans_meubles | 0.51 0.71 0.86 | 0.0 | 1405 | Meubles a
+d_groupe | plus_dedans_meubles | 0.82 0.57 0.58 | 0.0 | 2075 | Meubles b
+d_gueridon | plus_dedans_meubles | 0.55 0.45 0.55 | 0.0 | 400 | Meubles b
+d_horloge | plus_dedans_meubles | 0.62 0.42 2.19 | 0.0 | 891 | Meubles a
+d_horloge_mur | plus_dedans_meubles | 0.32 0.04 0.32 | -0.0 | 212 | Meubles b
+d_lampadaire | plus_dedans_meubles | 0.6 0.6 1.72 | 0.0 | 799 | Meubles b
+d_lampe_bureau | plus_dedans_meubles | 0.2 0.61 0.89 | 0.0 | 500 | Meubles b
+d_lampe_cage | plus_dedans_meubles | 1.16 0.32 0.73 | 0.01 | 1788 | Meubles b
+d_lampe_indus | plus_dedans_meubles | 0.57 0.6 1.35 | -0.01 | 500 | Meubles b
+d_lampe_tuyau | plus_dedans_meubles | 0.19 0.26 0.37 | -0.0 | 547 | Meubles b
+d_lanterne | plus_dedans_meubles | 0.12 0.1 0.29 | 0.0 | 770 | Meubles b
+d_lavabo | plus_dedans_meubles | 0.49 0.36 1.4 | 0.42 | 1694 | Meubles b
+d_lave_linge | plus_dedans_meubles | 0.71 0.61 0.88 | 0.0 | 502 | Meubles b
+d_lit_a | plus_dedans_meubles | 1.72 2.22 1.01 | 0.0 | 3199 | Meubles a
+d_lit_b | plus_dedans_meubles | 1.53 2.23 1.08 | 0.0 | 2598 | Meubles a
+d_lit_c | plus_dedans_meubles | 1.48 2.73 0.85 | 0.0 | 2928 | Meubles a
+d_lit_fer | plus_dedans_meubles | 0.95 2.01 1.27 | 0.0 | 4798 | Meubles b
+d_lit_gothique | plus_dedans_meubles | 1.49 2.04 1.52 | 0.0 | 1500 | Meubles a
+d_livres_a | plus_dedans_meubles | 0.55 0.16 0.24 | 0.0 | 677 | Meubles b
+d_lustre_a | plus_dedans_meubles | 0.75 0.82 0.8 | 0.0 | 2199 | Meubles b
+d_lustre_b | plus_dedans_meubles | 0.78 0.78 1.04 | 0.0 | 2200 | Meubles b
+d_lustre_c | plus_dedans_meubles | 0.59 0.57 0.88 | -0.0 | 1189 | Meubles b
+d_malle | plus_dedans_meubles | 0.95 0.52 0.63 | 0.0 | 1340 | Meubles b
+d_marmite | plus_dedans_meubles | 0.26 0.18 0.18 | 0.0 | 298 | Meubles b
+d_meuble_tv | plus_dedans_meubles | 2.44 0.53 0.68 | 0.0 | 1224 | Meubles a
+d_micro_ondes | plus_dedans_meubles | 0.53 0.37 0.27 | -0.0 | 443 | Meubles b
+d_miroir | plus_dedans_meubles | 0.49 0.03 0.74 | 0.0 | 500 | Meubles b
+d_panier | plus_dedans_meubles | 0.38 0.29 0.12 | -0.0 | 2170 | Meubles b
+d_pendule | plus_dedans_meubles | 0.34 0.12 0.16 | 0.0 | 392 | Meubles b
+d_perceuse | plus_dedans_meubles | 0.36 0.58 0.9 | -0.0 | 3306 | Meubles b
+d_plafonnier | plus_dedans_meubles | 0.44 0.44 0.95 | -0.0 | 499 | Meubles b
+d_plante_a | plus_dedans_meubles | 0.59 0.63 1.35 | 0.0 | 3033 | Meubles a
+d_plante_b | plus_dedans_meubles | 0.7 0.66 0.84 | -0.0 | 3928 | Meubles a
+d_plante_c | plus_dedans_meubles | 0.17 0.18 0.27 | -0.0 | 1548 | Meubles a
+d_poele | plus_dedans_meubles | 0.59 0.59 0.85 | 0.0 | 700 | Meubles b
+d_poele_cuivre | plus_dedans_meubles | 0.19 0.45 0.05 | -0.0 | 249 | Meubles b
+d_poele_masse | plus_dedans_meubles | 1.16 1.33 2.36 | 0.0 | 800 | Meubles a
+d_portable | plus_dedans_meubles | 0.37 0.27 0.3 | 0.0 | 306 | Meubles b
+d_portemanteau | plus_dedans_meubles | 1.1 0.11 0.31 | -0.0 | 700 | Meubles b
+d_poste_radio | plus_dedans_meubles | 0.56 0.42 0.43 | 0.0 | 2082 | Meubles b
+d_poubelle | plus_dedans_meubles | 0.78 0.56 0.91 | -0.0 | 368 | Meubles b
+d_pupitre | plus_dedans_meubles | 0.71 0.54 0.88 | -0.0 | 500 | Meubles b
+d_rack | plus_dedans_meubles | 0.92 0.6 1.91 | -0.0 | 712 | Meubles b
+d_radio | plus_dedans_meubles | 0.72 0.19 0.47 | 0.0 | 500 | Meubles b
+d_rayon_a | plus_dedans_meubles | 1.11 0.5 2.14 | -0.0 | 400 | Meubles b
+d_rayon_b | plus_dedans_meubles | 0.59 0.5 2.14 | -0.0 | 499 | Meubles b
+d_rayon_c | plus_dedans_meubles | 2.35 0.72 2.31 | -0.0 | 498 | Meubles b
+d_reveil | plus_dedans_meubles | 0.13 0.06 0.17 | -0.0 | 380 | Meubles b
+d_rideaux | plus_dedans_meubles | 1.9 0.37 1.79 | 0.0 | 1498 | Meubles b
+d_seau | plus_dedans_meubles | 0.36 0.34 0.55 | -0.0 | 298 | Meubles b
+d_servante | plus_dedans_meubles | 1.27 0.84 0.96 | 0.01 | 1148 | Meubles b
+d_service_the | plus_dedans_meubles | 0.92 0.48 0.16 | -0.0 | 893 | Meubles b
+d_table_a | plus_dedans_meubles | 1.94 1.2 0.75 | 0.0 | 598 | Meubles a
+d_table_b | plus_dedans_meubles | 1.09 1.09 0.78 | 0.0 | 699 | Meubles a
+d_table_basse_a | plus_dedans_meubles | 1.54 0.97 0.53 | -0.0 | 699 | Meubles b
+d_table_basse_b | plus_dedans_meubles | 1.2 0.6 0.39 | 0.0 | 500 | Meubles b
+d_table_basse_c | plus_dedans_meubles | 1.3 1.3 0.49 | -0.0 | 599 | Meubles b
+d_table_c | plus_dedans_meubles | 1.79 0.65 0.55 | -0.0 | 400 | Meubles b
+d_table_d | plus_dedans_meubles | 1.33 0.59 0.83 | -0.0 | 497 | Meubles b
+d_table_e | plus_dedans_meubles | 1.92 0.91 0.77 | 0.0 | 500 | Meubles b
+d_table_f | plus_dedans_meubles | 1.13 0.71 0.8 | 0.0 | 196 | Meubles b
+d_table_g | plus_dedans_meubles | 0.92 0.44 0.53 | 0.0 | 399 | Meubles b
+d_table_h | plus_dedans_meubles | 0.83 0.52 0.5 | -0.01 | 496 | Meubles b
+d_tableau_noir | plus_dedans_meubles | 0.92 0.76 1.51 | 0.0 | 400 | Meubles b
+d_tabouret_a | plus_dedans_meubles | 0.39 0.41 0.58 | 0.0 | 300 | Meubles b
+d_tabouret_b | plus_dedans_meubles | 0.42 0.44 0.44 | -0.0 | 300 | Meubles b
+d_tabouret_c | plus_dedans_meubles | 0.48 0.49 0.75 | -0.0 | 500 | Meubles b
+d_tabouret_d | plus_dedans_meubles | 0.35 0.35 0.88 | -0.0 | 400 | Meubles b
+d_tapis_0 | plus_dedans_meubles | 2.5 3.54 0.07 | 0.0 | 20 | Meubles b
+d_tapis_1 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_10 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_11 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_12 | plus_dedans_meubles | 2.5 3.54 0.07 | 0.0 | 20 | Meubles b
+d_tapis_13 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_14 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_15 | plus_dedans_meubles | 2.5 3.54 0.07 | 0.0 | 20 | Meubles b
+d_tapis_16 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_17 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_2 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_3 | plus_dedans_meubles | 2.5 3.54 0.07 | 0.0 | 20 | Meubles b
+d_tapis_4 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_5 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_6 | plus_dedans_meubles | 2.5 3.54 0.07 | 0.0 | 20 | Meubles b
+d_tapis_7 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_8 | plus_dedans_meubles | 1.9 2.69 0.06 | 0.0 | 20 | Meubles b
+d_tapis_9 | plus_dedans_meubles | 2.5 3.54 0.07 | 0.0 | 20 | Meubles b
+d_tele_a | plus_dedans_meubles | 0.6 0.47 0.46 | 0.0 | 699 | Meubles b
+d_tele_b | plus_dedans_meubles | 0.4 0.35 0.41 | 0.0 | 599 | Meubles b
+d_toilettes | plus_dedans_meubles | 0.5 0.64 0.78 | 0.0 | 1194 | Meubles b
+d_tonneau | plus_dedans_meubles | 0.76 0.76 0.89 | -0.01 | 880 | Meubles b
+d_valise | plus_dedans_meubles | 1.61 0.23 0.57 | -0.0 | 489 | Meubles b
+d_vase_a | plus_dedans_meubles | 0.2 0.2 0.4 | -0.0 | 260 | Meubles b
+d_vase_b | plus_dedans_meubles | 0.11 0.11 0.41 | 0.0 | 260 | Meubles b
+d_vitrine | plus_dedans_meubles | 2.01 0.64 2.22 | 0.01 | 991 | Meubles a
+d_vivres | plus_dedans_meubles | 0.52 0.11 0.24 | 0.0 | 315 | Meubles b
+depot | lieux | 28.85 21.82 12.32 | -1.9 | 1642 | Acier sombre, Alu sombre, Beton
+detritus | plus_murs | 1.19 1.03 0.31 | -0.01 | 2480 | Bric a
+diable | plus_murs | 0.59 0.69 1.41 | -0.01 | 2400 | Bric a
+digue | plus_carte2 | 92.0 32.44 34.9 | -33.0 | 2486 | Acier sombre, Beton, Caillebotis
+distributeur | rues3 | 0.62 0.71 1.6 | 0.0 | 870 | distributeur Material_017
+douille_556 | objets | 0.01 0.05 0.01 | -0.0 | 220 | Laiton
+douille_762 | objets | 0.01 0.04 0.01 | -0.01 | 220 | Laiton
+douille_9 | objets | 0.01 0.02 0.01 | -0.0 | 180 | Laiton
+drapeau | plus_finale | 2.1 0.0 1.4 | -1.4 | 576 | Finale drapeau
+echafaudage | lieux | 9.48 2.22 2.83 | 0.0 | 8974 | echafaudage Andaime, echafaudage Escadas, echafaudage Wood_001
+echantillon | batiments | 19.5 0.5 0.0 | 0.0 | 20 | Ardoises, Brique brune, Brique rouge
+echantillon2 | lieux | 3.5 0.5 0.0 | 0.0 | 4 | Tole depot bleue, Tole depot jaune, Tole grise
+echelle | lieux | 1.45 0.57 2.21 | 0.0 | 560 | echelle Ladder
+eglise | village | 20.56 32.12 37.6 | -1.98 | 22586 | Alu sombre, Ardoises, Carreaux nef
+eglise_creuse | plus_ville | 14.5 31.67 19.24 | -1.48 | 20984 | Ardoises, Brique ruine, Crepi ruine gris
+eglise_ruine | plus_dedans | 23.5 27.25 26.07 | -2.4 | 17559 | Bois sombre, Brique rouge, Crepi creme
+enseigne_motel | plus_bus | 3.8 0.32 7.0 | -0.4 | 48 | Acier sombre, Panneaux bus, Tole creme
+entrepot | batiments | 22.72 16.82 10.0 | -1.9 | 1492 | Acier sombre, Beton, Brique
+eolienne | rues0 | 3.97 4.85 11.5 | -0.0 | 8975 | eolienne MA_Windrad_Bottom, eolienne MA_Windrad_Top
+epicerie | lieux | 14.96 13.39 6.12 | -0.01 | 12584 | Vitrage glass, epicerie Environments, epicerie Irons
+escabeau | plus_murs | 0.96 0.5 1.33 | 0.0 | 1299 | Bric a
+etage | plus_dedans | 13.13 10.5 11.52 | -1.45 | 7342 | Beton, Bois peint, Boiserie
+etagere_rouillee | plus_murs | 0.92 0.6 1.9 | -0.0 | 1500 | Bric a
+etal_a | village | 3.9 2.82 3.05 | -0.3 | 320 | Etiquette aubergines, Etiquette citrons, Etiquette oranges
+etal_b | village | 3.9 2.82 3.05 | -0.3 | 320 | Etiquette aubergines, Etiquette citrons, Etiquette oranges
+etal_c | village | 3.9 2.82 3.05 | -0.3 | 320 | Etiquette aubergines, Etiquette citrons, Etiquette oranges
+fauteuil_roulant | plus_bus | 1.12 0.73 1.13 | -0.0 | 3022 | fauteuil_roulant wheelchair_old
+ferme_blanche | plus_dedans | 14.82 9.43 12.28 | -2.4 | 4656 | Bois peint, Pierre de mur, Pierre de taille
+feu_passage | train | 1.52 1.27 4.42 | 0.0 | 6024 | Acier galvanise, Coffret du passage, Email blanc
+fontaine | village | 8.6 8.6 5.05 | -0.3 | 1714 | Bronze, Eau de fontaine, Pierre de taille
+forge | plus_grenade | 4.28 2.0 2.74 | -0.0 | 18250 | Forge bati, Forge billot, Forge brique
+fourgon | rues2 | 2.37 5.5 2.22 | 0.0 | 2799 | fourgon Material_105
+fourgon_noir | rues3 | 2.93 6.7 3.02 | 0.0 | 15147 | Vitrage glass, fourgon_noir Larger_Body_Parts, fourgon_noir Main_Body
+fut | objets | 0.64 0.64 0.93 | -0.0 | 500 | barrel_03
+futs_peints | rues1 | 1.65 1.31 1.01 | 0.0 | 2753 | futs_peints 02___Default, futs_peints 03___Default, futs_peints 07___Default
+gabion | objets | 1.38 1.38 1.3 | 0.0 | 306 | Gabion
+gabions | objets | 3.98 1.38 1.3 | 0.0 | 918 | Gabion
+garage | plus_dedans | 16.96 10.6 7.33 | -1.6 | 2136 | Acier sombre, Alu sombre, Brique brune
+gare_basse | plus_carte2 | 12.68 11.42 10.2 | -2.4 | 508 | Acier sombre, Beton, Dalle
+gare_haute | plus_carte2 | 12.68 11.42 10.2 | -2.4 | 508 | Acier sombre, Beton, Dalle
+generateur | machines | 1.46 3.95 1.75 | 0.0 | 1980 | Machine generateur0, Machine generateur1
+gilet_lourd | machines | 0.57 0.42 0.78 | 0.0 | 2900 | Machine gilet_lourd0
+gouttiere | plus_murs | 0.15 0.24 2.92 | 0.02 | 96 | Metal rouille, Zinc
+grange_atelier | plus_dedans | 13.6 12.5 13.63 | -2.4 | 13118 | Bois peint, Bois sombre, Pierre de mur
+grange_verte | plus_dedans | 11.5 14.25 8.51 | -2.4 | 1316 | Bois sombre, Pierre de mur, Pierre de taille
+grillage | objets | 2.03 0.13 2.52 | 0.0 | 388 | modular_chainlink_fence_posts, modular_chainlink_fence_wire
+groupe | objets | 0.99 0.68 0.69 | -0.0 | 1932 | portable_generator, portable_generator_glass
+grue_basse | batiments | 8.44 41.05 32.05 | -1.5 | 3142 | Acier sombre, Beton, Cable
+grue_geante | batiments | 8.44 41.05 56.05 | -1.5 | 5254 | Acier sombre, Beton, Cable
+grue_haute | batiments | 8.44 41.05 41.05 | -1.5 | 3934 | Acier sombre, Beton, Cable
+grue_quai | plus_carte2 | 45.05 13.0 32.13 | 0.02 | 1746 | Acier sombre, Caillebotis, Noir
+grumes | plus_bus | 6.37 2.28 1.2 | -0.0 | 1386 | grumes material
+guet | lieux | 5.44 5.44 13.24 | 0.0 | 6051 | guet Material_0
+hall_acier | plus_carte2 | 41.2 26.06 16.36 | -1.2 | 3834 | Acier sombre, Beton, Caillebotis
+halle | lieux | 19.37 15.99 9.2 | 0.0 | 35988 | halle Material_137, halle Material_139
+halle_peage | plus_bus | 13.04 21.4 6.95 | -0.4 | 1004 | Acier sombre, Beton, Lumiere blanche
+halle_scierie | plus_bus | 26.9 13.07 7.21 | -0.4 | 2134 | Acier sombre, Fer du rail, Lumiere blanche
+hangar | batiments | 32.1 37.35 15.55 | -1.9 | 2540 | Acier sombre, Beton, Caillebotis
+helice | objets | 2.73 1.3 2.7 | -1.37 | 899 | Avion Material003
+helico | objets | 3.63 13.88 3.37 | -0.0 | 10630 | Heli cockpit, Heli texture1, Heli texture2
+helico_geant | plus_finale | 4.96 19.27 6.46 | -0.02 | 18136 | Finale helico cabine, Finale helico coque, Finale zinc
+helico_geant_arriere | plus_finale | 19.37 18.14 0.62 | -0.4 | 1100 | Finale helico coque
+helico_geant_avant | plus_finale | 19.56 17.02 0.62 | -0.4 | 1100 | Finale helico coque
+helico_geant_rampe | plus_finale | 3.88 1.91 1.18 | -0.25 | 898 | Finale helico cabine, Finale helico coque
+heliport | batiments | 15.0 15.0 1.92 | -1.5 | 204 | Beton, Dalle, Peinture blanche
+herbe_0 | objets | 0.26 0.25 0.23 | -0.01 | 1215 | grass_medium_02
+herbe_1 | objets | 0.32 0.36 0.26 | -0.01 | 1299 | grass_medium_02
+herbe_2 | objets | 0.36 0.43 0.4 | -0.0 | 1300 | grass_medium_02
+herissons | rues3 | 6.6 3.0 1.44 | 0.0 | 2935 | herissons hedgehog1
+immeuble | plus_dedans | 15.26 14.05 11.7 | -1.45 | 17976 | Acier sombre, Beton, Bois peint
+immeuble_angle | plus_dedans | 7.94 11.55 21.0 | -2.4 | 7486 | Bois peint, Bois sombre, Fer
+immeuble_eventre | plus_ville | 13.36 11.11 12.35 | -1.48 | 22386 | Armchair_01, Brique ruine, Crepi ruine jaune
+immeuble_ocre | rues3 | 23.4 13.34 16.8 | -2.4 | 1310 | Pierre de taille, immeuble_ocre balcony_side, immeuble_ocre building_main
+immeuble_pierre | plus_dedans | 26.8 11.3 20.98 | -2.4 | 6941 | Bois peint, Bois sombre, Fer
+isba | plus_dedans | 9.4 8.99 8.72 | -2.4 | 8249 | Bois sombre, Pierre de mur, Vitrage glass
+jantes | plus_murs | 0.87 0.77 0.54 | 0.01 | 2700 | Bric a
+jerrican | objets | 0.36 0.17 0.5 | 0.0 | 798 | metal_jerrycan_green
+jetee | plus_carte2 | 3.1 18.0 8.0 | -7.0 | 432 | Planches grises
+jouets | plus_murs | 0.89 0.31 0.6 | -0.0 | 1797 | Bric b
+kiosque | plus_dedans | 4.02 3.89 5.84 | -2.4 | 813 | Acier sombre, Fer, Metal rouille
+kiosque_musique | village | 8.5 9.14 7.4 | -0.6 | 1190 | Fer blanc, Lumiere blanche, Pierre de taille
+lampadaire | objets | 1.78 0.32 6.4 | -0.2 | 88 | Beton, Galva, Lampe
+lance6 | plus_grenade | 0.16 0.66 0.24 | -0.17 | 13496 | LG6 acier, LG6 pieces, LG6 polymere
+lance6_barillet | plus_grenade | 0.17 0.16 0.17 | -0.08 | 1387 | LG6 vert
+linge | plus_ville | 5.09 3.15 2.82 | -0.4 | 5227 | Ruine fer, linge mat_1, linge mat_2
+lit_fer | plus_bus | 2.05 1.26 1.28 | 0.0 | 1840 | lit_fer matress_baked
+lit_medical | plus_finale | 1.19 1.97 1.99 | 0.0 | 5392 | Finale acier, Finale couture, Finale drap
+longere | plus_dedans | 14.4 13.1 11.27 | -2.4 | 7697 | Bois peint, Pierre de mur, Pierre de taille
+machine_cafe | rues0 | 0.61 0.61 1.8 | 0.0 | 3506 | machine_cafe Material_002, machine_cafe coffee_machine
+mairie | plus_dedans | 18.58 13.21 12.08 | -2.4 | 28789 | Bois sombre, Brique rouge, Fer
+mairie_ecole | plus_ville | 22.06 11.73 11.48 | -1.48 | 21288 | Ardoises, Brique ruine, Crepi ruine gris
+maison | plus_dedans | 10.13 7.5 7.68 | -1.45 | 2638 | Beton, Bois peint, Boiserie
+maison_bardage | plus_dedans | 9.2 9.4 8.03 | -2.4 | 5466 | Bois clair, Bois sombre, Pierre de mur
+maison_basse | plus_ville | 13.12 8.5 7.2 | -1.48 | 11301 | Brique ruine, Pierre de mur, Pierre de taille
+maison_bois | plus_dedans | 10.7 10.41 7.54 | 0.0 | 21125 | Bois sombre, Vitrage glass, maison_bois iron
+maison_bourg | plus_dedans | 10.04 12.5 14.33 | -2.4 | 5320 | Bois peint, Pierre de taille, Vitrage glass
+maison_brulee | plus_dedans | 7.21 10.4 8.81 | -2.4 | 6117 | Pierre de mur, Planches grises, maison_brulee Material__247
+maison_eventree | plus_ville | 10.47 10.12 9.92 | -1.48 | 14174 | Brique ruine, Crepi ruine rouge, Pierre de mur
+maison_motel | plus_bus | 32.8 9.12 3.73 | -0.35 | 1822 | Acier sombre, Beton, Boiserie
+maison_rondins | plus_dedans | 11.23 12.25 9.69 | -2.4 | 9303 | Pierre de mur, Planches grises, maison_rondins 04_-_Default
+maison_ruine | plus_dedans | 13.53 9.5 9.14 | -2.4 | 8623 | Beton, Bois sombre, Brique brune
+maison_russe | plus_dedans | 9.2 9.4 8.03 | -2.4 | 5056 | Bois sombre, Pierre de mur, Plancher brut
+maison_sana | plus_bus | 38.4 16.96 11.85 | -0.5 | 6254 | Acier sombre, Ardoises, Beton
+maison_verte | plus_dedans | 8.03 11.6 8.26 | -2.4 | 13553 | Pierre de mur, Planches grises, Vitrage glass
+manoir | plus_dedans | 17.5 10.82 10.78 | -2.4 | 5672 | Bois sombre, Pierre de taille, manoir ID_01
+manufacture | plus_dedans | 30.37 10.22 13.35 | 0.0 | 37096 | Acier sombre, Beton, Brique rouge
+marches_1 | plus_dedans | 1.9 0.87 1.34 | -1.34 | 16 | Pierre de taille
+marches_2 | plus_dedans | 1.9 1.47 1.68 | -1.68 | 32 | Pierre de taille
+marches_3 | plus_dedans | 1.9 2.25 3.05 | -2.02 | 352 | Fer, Pierre de taille
+marches_4 | plus_dedans | 1.9 2.85 3.39 | -2.36 | 432 | Fer, Pierre de taille
+marches_5 | plus_dedans | 1.9 3.45 3.73 | -2.7 | 512 | Fer, Pierre de taille
+marches_6 | plus_dedans | 1.9 4.05 4.07 | -3.04 | 592 | Fer, Pierre de taille
+marches_7 | plus_dedans | 1.9 4.66 4.41 | -3.38 | 688 | Fer, Pierre de taille
+marches_8 | plus_dedans | 1.9 5.25 4.75 | -3.72 | 768 | Fer, Pierre de taille
+marteau_forge | plus_grenade | 0.06 0.23 0.38 | 0.0 | 286 | Forge fer, Forge manche
+mat_drapeau | plus_finale | 0.84 0.84 8.02 | -0.25 | 390 | Finale beton, Finale boule, Finale drisse
+mat_route | rues3 | 0.94 3.68 7.2 | -0.0 | 595 | mat_route blinn1
+mat_tyro | plus_carte2 | 3.24 5.02 4.16 | -0.84 | 168 | Acier sombre, Noir, Peinture jaune
+minoterie | plus_dedans | 15.94 15.67 11.2 | 0.0 | 7464 | Beton, Crepi gris, Fer
+mirador | batiments | 4.8 11.64 9.3 | -1.0 | 412 | Planches, Planches grises, Tole ondulee
+missile_air | plus_finale | 0.42 3.66 0.41 | -0.2 | 2006 | Finale missile
+monument | village | 7.4 7.4 8.6 | -0.5 | 378 | Bronze, Dalles place, Etiquette plaque
+munitions | plus_murs | 1.21 0.58 0.48 | 0.0 | 3281 | Bric a
+munitions_556 | batiments | 0.37 0.19 0.26 | 0.0 | 60 | Acier sombre, Etiquette mun556, Peinture verte
+munitions_762 | batiments | 0.37 0.19 0.26 | 0.0 | 60 | Acier sombre, Etiquette mun762, Peinture verte
+munitions_9 | batiments | 0.37 0.19 0.26 | 0.0 | 60 | Acier sombre, Etiquette mun9, Peinture verte
+mur_pierre | plus_bus | 5.04 0.54 2.38 | -0.8 | 20 | Pierre de mur, Pierre de taille
+muret | batiments | 3.04 0.34 2.15 | -0.8 | 20 | Beton, Enduit gris
+muret_ruine_a | plus_ville | 5.67 2.12 3.94 | -0.5 | 532 | Brique ruine, Crepi ruine rouge, Pierre de taille
+muret_ruine_b | plus_ville | 4.2 2.11 1.85 | -0.5 | 284 | Pierre ruine, Ruine papier
+muret_ruine_c | plus_ville | 3.8 2.13 4.85 | -0.5 | 552 | Brique ruine, Crepi ruine jaune, Pierre de taille
+navire | lieux | 27.32 83.05 23.6 | -1.8 | 5544 | Acier sombre, Coque bleue, Metal rouille
+obus40 | plus_grenade | 0.04 0.04 0.1 | -0.05 | 572 | Douille 40 alu, Obus or, Obus vert
+palette_seule | plus_murs | 1.58 1.46 0.29 | 0.0 | 408 | Planches grises
+palettes | plus_murs | 1.97 1.18 1.15 | -0.14 | 1020 | Planches grises
+palissade | rues2 | 3.4 0.17 1.67 | 0.0 | 1000 | palissade wooden_fence
+panneau | plus_finale | 2.48 0.44 2.72 | -0.3 | 254 | Finale olive, Finale panneau, Finale planches
+panneau_carriere | plus_bus | 2.6 0.12 2.51 | -0.3 | 24 | Panneaux bus, Planches grises
+panneau_ferme | plus_bus | 1.8 0.12 2.5 | -0.3 | 24 | Panneaux bus, Planches grises
+panneau_glissant | plus_murs | 0.4 0.44 0.63 | 0.0 | 228 | Bric b
+panneau_morts | plus_bus | 1.7 0.12 1.8 | -0.3 | 24 | Panneaux bus, Planches grises
+panneau_sana | plus_bus | 2.4 0.12 2.5 | -0.3 | 24 | Panneaux bus, Planches grises
+panneau_scierie | plus_bus | 2.6 0.12 2.51 | -0.3 | 24 | Panneaux bus, Planches grises
+panneau_ville | plus_ville | 2.24 0.1 2.7 | -0.4 | 28 | Etiquette panneau_valbrune, Ruine fer
+panneau_zone | plus_ville | 1.96 0.71 1.97 | -0.01 | 44 | Etiquette panneau_quarantaine, Ruine poutre
+parapet | batiments | 2.08 0.26 1.57 | -0.55 | 28 | Acier sombre, Beton
+parasol | rues3 | 2.81 3.3 2.25 | 0.0 | 4993 | parasol Parasol_fabric, parasol Parasol_frame, parasol Parasol_metaal
+parpaings | plus_murs | 2.54 1.51 0.6 | -0.0 | 208 | Beton, Bric a
+perron | batiments | 2.3 1.8 2.18 | -2.2 | 60 | Beton
+phare | plus_dedans | 15.75 14.0 26.9 | -2.4 | 15725 | Bois peint, Pierre de mur, Pierre de taille
+pickup | objets | 2.25 4.52 1.9 | 0.31 | 4264 | Acier sombre, Kaki, Metal noir
+pile | batiments | 1.6 7.0 10.55 | -11.0 | 20 | Beton
+pile_munitions | plus_finale | 3.6 2.18 1.37 | 0.0 | 9420 | Ajour finale filet, Finale ammo_box, Finale military_crate_m_01
+pilier | plus_bus | 1.0 1.0 3.55 | -0.5 | 24 | Pierre de mur, Pierre de taille
+place | village | 74.4 74.4 2.21 | -2.2 | 736 | Dalles place, Paves, Pierre de taille
+plaque | batiments | 0.4 0.44 0.06 | 0.0 | 32 | Etiquette plaque, Noir
+plaque_balle | soins | 0.23 0.03 0.31 | -0.16 | 884 | Soin Plaque.001
+plaque_egout | plus_murs | 0.76 0.75 0.07 | -0.05 | 699 | Bric b
+pneu | objets | 0.6 0.16 0.6 | -0.3 | 400 | old_tyre
+pochette | soins | 0.12 0.05 0.16 | 0.0 | 2216 | Soin Doublure, Soin Pochette
+pochette_rabat | soins | 0.12 0.05 0.16 | 0.0 | 2140 | Soin Doublure, Soin Pochette
+pont_pierre | rues1 | 4.65 16.0 2.74 | 0.0 | 440 | pont_pierre bridge_UVdefaultMa
+pont_rail | train | 29.28 8.97 8.69 | -7.19 | 3560 | Fer du pont, Metal rouille, Pierre de mur
+ponton | objets | 2.51 3.39 3.84 | -0.95 | 1500 | modular_wooden_pier_planks, modular_wooden_pier_poles.001
+porte_baraque_0 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 336 | Fer, Laiton, Porte verte
+porte_baraque_1 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 336 | Fer, Laiton, Porte verte
+porte_baraque_2 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 336 | Fer, Laiton, Porte verte
+porte_baraque_bois_0 | plus_dedans | 0.93 0.22 1.97 | 0.0 | 110 | Bois sombre, Fer, Laiton
+porte_baraque_bois_1 | plus_dedans | 1.0 0.15 2.01 | 0.0 | 92 | Bois sombre, Fer, Laiton
+porte_barriere | plus_finale | 5.6 0.2 0.28 | -0.13 | 90 | Finale acier, Finale barriere, Finale noir
+porte_base | plus_finale | 11.3 4.0 4.92 | 0.0 | 3488 | Ajour finale grillage, Finale concrete_road_barrier, Finale enseigne
+porte_bricole_0 | plus_dedans | 1.45 0.25 2.63 | -0.0 | 390 | Bois sombre, Fer, Laiton
+porte_bricole_1 | plus_dedans | 0.84 0.15 2.04 | 0.0 | 312 | Fer, Laiton, Planches grises
+porte_bunker_0 | plus_dedans | 1.11 0.17 2.81 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_bunker_1 | plus_dedans | 1.11 0.17 2.81 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_bunker_2 | plus_dedans | 1.11 0.17 2.81 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_bunker_3 | plus_dedans | 1.11 0.17 2.81 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_bunker_4 | plus_dedans | 0.96 0.17 2.63 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_bunker_5 | plus_dedans | 0.96 0.17 2.63 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_cabane_0 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 336 | Bois sombre, Fer, Laiton
+porte_cabane_tole_0 | plus_dedans | 1.49 0.15 2.49 | 0.0 | 360 | Fer, Laiton, Porte grise
+porte_cabanon_0 | plus_dedans | 1.29 0.15 2.18 | 0.0 | 348 | Fer, Laiton, Planches grises
+porte_cabanon_1 | plus_dedans | 1.32 0.15 2.11 | 0.0 | 348 | Fer, Laiton, Porte verte
+porte_caserne_0 | plus_dedans | 1.15 0.17 2.19 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_caserne_1 | plus_dedans | 1.15 0.17 2.19 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_chalet_0 | plus_dedans | 1.37 0.16 2.91 | -0.0 | 212 | Bois sombre, Fer, Laiton
+porte_chapelle_0 | plus_dedans | 1.04 0.35 1.91 | -0.0 | 588 | Bois sombre, Fer, Laiton
+porte_chapelle_1 | plus_dedans | 0.86 0.26 1.91 | -0.0 | 382 | Bois sombre, Fer, Laiton
+porte_chapelle_lierre_0 | plus_dedans | 0.84 0.15 2.06 | 0.0 | 312 | Fer, Laiton, Planches grises
+porte_eglise_ruine_0 | plus_dedans | 1.04 0.15 3.29 | 0.0 | 336 | Fer, Laiton, Planches blanches
+porte_eglise_ruine_1 | plus_dedans | 1.04 0.15 3.29 | 0.0 | 336 | Fer, Laiton, Planches blanches
+porte_eglise_ruine_2 | plus_dedans | 0.69 0.15 2.39 | 0.0 | 300 | Fer, Laiton, Planches grises
+porte_eglise_ruine_3 | plus_dedans | 0.69 0.15 2.39 | 0.0 | 300 | Fer, Laiton, Planches grises
+porte_etage_0 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 216 | Fer, Laiton, Porte bleue
+porte_etage_1 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 208 | Fer, Laiton, Porte blanche
+porte_ferme_blanche_0 | plus_dedans | 0.96 0.15 1.79 | 0.0 | 106 | Bois sombre, Fer, Laiton
+porte_ferme_blanche_1 | plus_dedans | 0.95 0.15 1.77 | 0.0 | 108 | Bois sombre, Fer, Laiton
+porte_ferme_blanche_2 | plus_dedans | 0.47 0.15 1.78 | 0.0 | 86 | Bois sombre, Fer, Laiton
+porte_ferme_blanche_3 | plus_dedans | 0.47 0.15 1.78 | 0.0 | 76 | Bois sombre, Fer, Laiton
+porte_garage_0 | plus_dedans | 1.09 0.15 2.19 | 0.0 | 208 | Alu sombre, Fer, Laiton
+porte_garage_1 | plus_dedans | 1.19 0.17 2.19 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_grange_atelier_0 | plus_dedans | 0.97 0.3 2.0 | 0.0 | 104 | Bois sombre, Fer, Laiton
+porte_grange_atelier_1 | plus_dedans | 0.97 0.28 1.93 | 0.0 | 116 | Bois sombre, Fer, Laiton
+porte_grange_atelier_2 | plus_dedans | 0.75 0.16 1.94 | 0.0 | 104 | Bois sombre, Fer, Laiton
+porte_grange_verte_0 | plus_dedans | 2.04 0.15 2.73 | 0.0 | 84 | Bois sombre, Fer, Laiton
+porte_grange_verte_1 | plus_dedans | 2.04 0.35 2.73 | 0.0 | 86 | Bois sombre, Fer, Laiton
+porte_grange_verte_2 | plus_dedans | 1.2 0.15 1.91 | 0.0 | 80 | Bois sombre, Fer, Laiton
+porte_immeuble_0 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 208 | Fer, Laiton, Porte bleue
+porte_immeuble_1 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 208 | Fer, Laiton, Porte rouge
+porte_immeuble_2 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 216 | Fer, Laiton, Porte verte
+porte_immeuble_angle_0 | plus_dedans | 1.08 0.15 2.77 | 0.0 | 84 | Bois sombre, Fer, Laiton
+porte_immeuble_angle_1 | plus_dedans | 1.08 0.15 2.77 | 0.0 | 84 | Bois sombre, Fer, Laiton
+porte_immeuble_angle_2 | plus_dedans | 1.08 0.15 2.77 | 0.0 | 84 | Bois sombre, Fer, Laiton
+porte_immeuble_angle_3 | plus_dedans | 1.08 0.15 2.77 | 0.0 | 84 | Bois sombre, Fer, Laiton
+porte_immeuble_angle_4 | plus_dedans | 1.08 0.15 2.77 | 0.0 | 100 | Bois sombre, Fer, Laiton
+porte_immeuble_angle_5 | plus_dedans | 1.08 0.15 2.77 | 0.0 | 84 | Bois sombre, Fer, Laiton
+porte_immeuble_angle_6 | plus_dedans | 0.89 0.15 2.09 | 0.0 | 216 | Bois sombre, Fer, Laiton
+porte_immeuble_angle_7 | plus_dedans | 0.89 0.15 2.09 | 0.0 | 216 | Bois sombre, Fer, Laiton
+porte_immeuble_angle_8 | plus_dedans | 0.89 0.15 2.09 | 0.0 | 208 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_0 | plus_dedans | 1.07 0.15 2.74 | 0.0 | 86 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_1 | plus_dedans | 1.07 0.15 2.74 | 0.0 | 82 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_10 | plus_dedans | 0.89 0.15 2.09 | 0.0 | 208 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_11 | plus_dedans | 0.89 0.15 2.09 | 0.0 | 216 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_12 | plus_dedans | 0.89 0.15 2.09 | 0.0 | 216 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_13 | plus_dedans | 0.89 0.15 2.09 | 0.0 | 216 | Fer, Laiton, Planches blanches
+porte_immeuble_pierre_14 | plus_dedans | 0.89 0.15 2.09 | 0.0 | 216 | Fer, Laiton, Planches blanches
+porte_immeuble_pierre_2 | plus_dedans | 1.07 0.15 2.74 | 0.0 | 84 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_3 | plus_dedans | 1.07 0.15 2.74 | 0.0 | 84 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_4 | plus_dedans | 1.07 0.15 2.74 | 0.0 | 102 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_5 | plus_dedans | 1.07 0.15 2.74 | 0.0 | 82 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_6 | plus_dedans | 1.07 0.15 2.07 | 0.0 | 86 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_7 | plus_dedans | 1.07 0.15 2.07 | 0.0 | 82 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_8 | plus_dedans | 1.16 0.15 2.71 | 0.0 | 86 | Bois sombre, Fer, Laiton
+porte_immeuble_pierre_9 | plus_dedans | 1.16 0.15 2.71 | -0.0 | 82 | Bois sombre, Fer, Laiton
+porte_isba_0 | plus_dedans | 0.92 0.16 1.92 | 0.0 | 316 | Bois sombre, Fer, Laiton
+porte_isba_1 | plus_dedans | 0.77 0.15 1.89 | 0.0 | 312 | Fer, Laiton, Planches grises
+porte_kiosque_0 | plus_dedans | 0.67 0.15 1.95 | -0.0 | 100 | Bois sombre, Fer, Laiton
+porte_kiosque_1 | plus_dedans | 0.67 0.15 1.95 | 0.0 | 100 | Bois sombre, Fer, Laiton
+porte_longere_0 | plus_dedans | 1.41 0.15 2.92 | -0.0 | 406 | Bois sombre, Fer, Laiton
+porte_longere_1 | plus_dedans | 0.89 0.15 2.14 | 0.0 | 216 | Fer, Laiton, Peinture verte
+porte_mairie_0 | plus_dedans | 0.7 0.16 2.41 | 0.0 | 300 | Bois sombre, Fer, Laiton
+porte_mairie_1 | plus_dedans | 0.7 0.16 2.41 | 0.0 | 212 | Bois sombre, Fer, Laiton
+porte_mairie_2 | plus_dedans | 0.7 0.16 2.41 | 0.0 | 292 | Bois sombre, Fer, Laiton
+porte_mairie_3 | plus_dedans | 0.7 0.16 2.41 | 0.0 | 206 | Bois sombre, Fer, Laiton
+porte_mairie_4 | plus_dedans | 0.75 0.15 2.2 | 0.0 | 216 | Bois clair, Fer, Laiton
+porte_mairie_5 | plus_dedans | 0.75 0.15 2.2 | 0.0 | 216 | Bois clair, Fer, Laiton
+porte_mairie_6 | plus_dedans | 0.62 0.17 2.4 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_mairie_7 | plus_dedans | 0.62 0.17 2.4 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_maison_0 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 216 | Fer, Laiton, Porte verte
+porte_maison_1 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 216 | Fer, Laiton, Porte peinte
+porte_maison_bardage_0 | plus_dedans | 1.23 0.16 2.54 | 0.0 | 672 | Bois sombre, Fer, Laiton
+porte_maison_bardage_1 | plus_dedans | 0.84 0.15 2.09 | 0.0 | 312 | Fer, Laiton, Planches de mur
+porte_maison_bois_0 | plus_dedans | 1.11 0.18 2.15 | 0.0 | 1330 | Bois sombre, Fer, Laiton
+porte_maison_bois_1 | plus_dedans | 1.26 0.16 2.07 | 0.0 | 120 | Bois sombre, Fer, Laiton
+porte_maison_bourg_0 | plus_dedans | 1.12 0.29 2.24 | -0.0 | 128 | Bois sombre, Fer, Laiton
+porte_maison_bourg_1 | plus_dedans | 0.79 0.15 2.09 | -0.0 | 86 | Bois sombre, Fer, Laiton
+porte_maison_brulee_0 | plus_dedans | 0.85 0.15 2.25 | 0.0 | 312 | Fer, Laiton, Planches grises
+porte_maison_rondins_0 | plus_dedans | 1.13 0.15 2.08 | 0.0 | 336 | Fer, Laiton, Planches grises
+porte_maison_rondins_1 | plus_dedans | 1.13 0.15 2.08 | 0.0 | 336 | Fer, Laiton, Porte bleue
+porte_maison_ruine_0 | plus_dedans | 0.73 0.15 1.96 | 0.0 | 2574 | Bois sombre, Fer, Laiton
+porte_maison_ruine_1 | plus_dedans | 0.73 0.15 1.88 | 0.0 | 1960 | Bois sombre, Fer, Laiton
+porte_maison_russe_0 | plus_dedans | 0.87 0.15 2.5 | 0.0 | 312 | Fer, Laiton, Peinture verte
+porte_maison_russe_1 | plus_dedans | 0.79 0.15 2.04 | 0.0 | 312 | Fer, Laiton, Peinture verte
+porte_maison_verte_0 | plus_dedans | 1.05 0.15 2.01 | 0.0 | 1028 | Bois sombre, Fer, Laiton
+porte_maison_verte_1 | plus_dedans | 1.05 0.16 2.12 | 0.0 | 1006 | Bois sombre, Fer, Laiton
+porte_manoir_0 | plus_dedans | 1.35 0.15 2.27 | 0.0 | 348 | Fer, Laiton, Porte rouge
+porte_manoir_1 | plus_dedans | 1.35 0.15 2.27 | 0.0 | 348 | Fer, Laiton, Porte rouge
+porte_manoir_2 | plus_dedans | 1.37 0.15 2.31 | 0.0 | 360 | Fer, Laiton, Porte verte
+porte_manufacture_0 | plus_dedans | 2.11 0.15 3.92 | -0.0 | 118 | Bois sombre, Fer, Laiton
+porte_manufacture_1 | plus_dedans | 2.11 0.15 3.92 | -0.0 | 164 | Bois sombre, Fer, Laiton
+porte_manufacture_2 | plus_dedans | 0.94 0.17 2.06 | 0.0 | 108 | Acier sombre, Fer, Laiton
+porte_minoterie_0 | plus_dedans | 1.36 0.15 3.21 | 0.0 | 90 | Bois sombre, Fer, Laiton
+porte_minoterie_1 | plus_dedans | 1.36 0.15 3.21 | 0.0 | 92 | Bois sombre, Fer, Laiton
+porte_minoterie_2 | plus_dedans | 1.36 0.15 3.21 | 0.0 | 88 | Bois sombre, Fer, Laiton
+porte_minoterie_3 | plus_dedans | 1.35 0.15 3.21 | 0.0 | 88 | Bois sombre, Fer, Laiton
+porte_phare_0 | plus_dedans | 1.19 0.15 1.88 | 0.0 | 208 | Bois peint, Fer, Laiton
+porte_phare_1 | plus_dedans | 1.19 0.15 1.88 | 0.0 | 208 | Bois peint, Fer, Laiton
+porte_phare_2 | plus_dedans | 1.29 0.15 2.08 | 0.0 | 208 | Bois peint, Fer, Laiton
+porte_phare_3 | plus_dedans | 1.29 0.15 2.08 | 0.0 | 208 | Bois peint, Fer, Laiton
+porte_residence_0 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 208 | Fer, Laiton, Porte verte
+porte_residence_1 | plus_dedans | 1.15 0.15 2.19 | 0.0 | 336 | Fer, Laiton, Porte grise
+porte_serre_0 | plus_dedans | 0.56 0.15 1.96 | 0.0 | 208 | Fer, Laiton, Peinture verte
+porte_serre_1 | plus_dedans | 0.56 0.15 1.96 | 0.0 | 208 | Fer, Laiton, Peinture verte
+porte_serre_2 | plus_dedans | 0.56 0.15 1.96 | 0.0 | 208 | Fer, Laiton, Peinture verte
+porte_serre_3 | plus_dedans | 0.56 0.15 1.96 | 0.0 | 208 | Fer, Laiton, Peinture verte
+porte_vieille_ferme_0 | plus_dedans | 1.35 0.15 2.02 | 0.0 | 148 | Bois sombre, Fer, Laiton
+porte_vieille_ferme_1 | plus_dedans | 1.01 0.15 1.87 | 0.0 | 324 | Fer, Laiton, Planches grises
+porte_villa_0 | plus_dedans | 1.14 0.15 2.13 | 0.0 | 216 | Fer, Laiton, Porte blanche
+porte_villa_1 | plus_dedans | 0.95 0.15 2.21 | 0.0 | 216 | Fer, Laiton, Porte blanche
+porte_villa_2 | plus_dedans | 1.05 0.15 2.23 | 0.0 | 208 | Fer, Laiton, Porte blanche
+porte_villa_3 | plus_dedans | 1.05 0.15 2.23 | 0.0 | 208 | Fer, Laiton, Porte blanche
+porte_villa_4 | plus_dedans | 1.08 0.15 2.18 | 0.0 | 208 | Fer, Laiton, Porte blanche
+portique | rues1 | 5.31 4.91 2.1 | 0.0 | 2294 | portique Scene_-_Root
+poste_radar | plus_carte2 | 14.37 12.81 18.24 | -1.5 | 1208 | Acier sombre, Beton, Caillebotis
+poteau | objets | 1.2 0.56 6.13 | -0.0 | 5218 | modular_electricity_poles, modular_electricity_poles_pieces
+poteau_couche | plus_ville | 9.23 2.05 1.39 | -0.31 | 216 | Ruine fer, Ruine poutre
+poubelle | objets | 0.67 0.6 1.0 | 0.0 | 900 | metal_trash_can_rust
+poubelle_metal | rues0 | 0.93 0.77 0.86 | 0.0 | 690 | poubelle_metal material_0
+poubelle_ouverte | rues1 | 0.96 0.62 0.66 | 0.0 | 698 | poubelle_ouverte Trashcan_MAT_001
+poubelle_zinc | rues1 | 0.6 0.6 0.8 | 0.0 | 720 | poubelle_zinc Trashcan_MAT
+poussette | plus_murs | 0.6 1.13 1.2 | -0.03 | 550 | Bric a
+prefa | batiments | 6.0 3.4 4.12 | -1.4 | 230 | Acier sombre, Beton, Caillebotis
+prefa_double | batiments | 6.44 3.6 6.76 | -1.4 | 736 | Acier sombre, Beton, Caillebotis
+projecteur | plus_finale | 2.75 4.13 4.7 | -0.0 | 9016 | Finale remorque, Lumiere finale projecteur
+pylone | plus_carte2 | 5.2 2.6 19.3 | -5.0 | 624 | Acier sombre, Beton, Noir
+quad | plus_quad | 1.09 2.21 0.86 | 0.24 | 6047 | Quad, Quad feux
+quad_guidon | plus_quad | 0.87 0.27 0.21 | 0.0 | 1100 | Quad
+quad_roue | plus_quad | 0.28 0.61 0.61 | -0.3 | 1240 | Quad
+quai | batiments | 23.98 55.4 9.52 | -9.0 | 242 | Beton, Dalle, Noir
+quatre4 | plus_finale | 2.66 6.46 2.96 | 0.4 | 13395 | Finale 4x4 blindage, Finale 4x4 ferrures, Finale 4x4 feux
+quatre4_roue | plus_finale | 0.44 1.12 1.11 | -0.56 | 1900 | Finale 4x4 roues
+radar | plus_finale | 2.76 4.12 3.01 | -0.0 | 5466 | Finale radar, Finale remorque
+radar_parabole | plus_finale | 2.23 1.53 2.23 | -0.58 | 2186 | Finale radar
+radio | machines | 0.32 0.37 0.34 | 0.0 | 6799 | Machine radio0, Machine radio1, Machine radio2
+rayonnage | lieux | 5.17 3.13 3.72 | -0.0 | 13185 | Rayonnage CardboardA1, Rayonnage CardboardA2, Rayonnage CardboardA3
+residence | plus_dedans | 13.13 10.5 14.52 | -1.45 | 10758 | Beton, Bois peint, Boiserie
+reverbere | rues2 | 0.69 0.31 4.7 | 0.0 | 5197 | Vitrage glass, reverbere lambert2
+rk | plus_grenade | 0.13 0.95 0.24 | -0.17 | 14489 | Arme RK1
+rk_fusee | plus_grenade | 0.08 0.57 0.08 | -0.04 | 3600 | Arme RK1
+rocher_0 | objets | 0.84 1.6 0.71 | -0.09 | 2600 | rock_07
+rocher_1 | objets | 2.32 2.29 1.21 | -0.15 | 2599 | rock_moss_set_01
+rocher_2 | objets | 4.02 6.05 2.64 | -0.29 | 2600 | rock_moss_set_01
+rocher_3 | objets | 4.0 6.61 2.66 | -0.31 | 2600 | rock_moss_set_01
+rotor | objets | 13.16 13.8 0.75 | -0.51 | 3198 | Heli rotor
+rotor_attaque | objets | 14.24 13.72 1.03 | -0.7 | 3229 | Heli attaque
+rotor_queue | objets | 0.29 2.54 2.2 | -0.79 | 1500 | Heli rotor
+rotor_queue_attaque | objets | 0.78 2.91 3.29 | -1.68 | 1388 | Heli attaque
+roue | objets | 0.25 0.82 0.82 | -0.41 | 1072 | Caoutchouc, Kaki, Metal noir
+sac | objets | 0.63 0.56 0.69 | -0.01 | 499 | trashbag
+sac_geant | plus_finale | 0.66 0.39 1.02 | -0.46 | 12619 | Finale natte, Finale radio, Finale sac sangles
+sacs_ciment | plus_murs | 1.2 1.31 0.51 | 0.0 | 2100 | Bric a
+sacs_mur | plus_finale | 3.05 0.73 0.84 | -0.02 | 8904 | Finale jute 0, Finale jute 1, Finale jute 2
+sacs_noirs | rues2 | 0.83 1.36 0.89 | 0.0 | 597 | sacs_noirs garbagebags
+sacs_sable | rues0 | 6.79 7.6 0.91 | 0.0 | 5800 | sacs_sable Sandbags
+sapin | objets | 5.63 5.75 14.82 | -1.5 | 2092 | Bois sapin, Feuilles sapin
+sapin_n1 | plus_nature_a | 5.45 5.26 15.1 | -0.37 | 3440 | Bois n_sapin_n1, Feuilles n_sapin_n1
+sapin_n2 | plus_nature_a | 4.67 4.72 18.19 | -0.36 | 3144 | Bois n_sapin_n2, Feuilles n_sapin_n2
+sapin_n3 | plus_nature_a | 4.3 4.42 10.67 | -0.36 | 2436 | Bois n_sapin_n3, Feuilles n_sapin_n3
+sapin_pin | plus_nature_a | 7.8 8.4 16.9 | -0.39 | 3756 | Bois n_sapin_pin, Feuilles n_sapin_pin
+serre | plus_dedans | 5.5 11.01 9.45 | -2.4 | 9751 | Ajour serre Material_001, Fer, Pierre de taille
+servante | plus_murs | 0.69 0.41 0.65 | 0.0 | 1994 | Bric a
+shop | village | 8.6 5.7 6.65 | -0.86 | 1114 | Acier sombre, Alu sombre, Beton
+silo | batiments | 5.4 5.4 13.1 | -1.5 | 458 | Acier sombre, Beton, Tole grise
+soin | batiments | 0.32 0.3 0.11 | 0.0 | 58 | Etiquette bache, Etiquette croix, Noir
+souche_1 | plus_nature_c | 1.54 1.72 0.62 | 0.0 | 1500 | Mousse souche_1
+souche_2 | plus_nature_c | 1.61 1.47 0.55 | 0.0 | 1499 | Mousse souche_2
+stand_grenade | plus_grenade | 4.15 2.22 2.59 | -0.01 | 27447 | Arme C4, Arme RK1, Caisse munitions
+station | batiments | 16.0 13.0 6.6 | -1.4 | 1366 | Beton, Dalle, Noir
+stere | plus_bus | 3.3 1.62 0.94 | -0.03 | 1736 | stere Log_Pile_PBR
+table_carte | plus_finale | 2.12 1.0 1.63 | 0.0 | 6518 | Finale acier, Finale boussole, Finale carte
+table_nuit | plus_bus | 0.48 0.44 0.62 | 0.0 | 12 | Planches
+table_pique | rues3 | 1.95 1.89 0.75 | 0.0 | 546 | table_pique lambert2SG, table_pique lambert3SG
+tas_planches | plus_bus | 4.34 1.1 1.1 | 0.0 | 108 | Planches, Planches grises
+tas_sable | rues2 | 5.17 5.2 1.29 | -0.01 | 2599 | Ajour tas_sable hromada_pisek_01_3
+tas_terre | rues3 | 4.45 5.0 1.12 | -0.02 | 3399 | Ajour tas_terre hromada_hlina_01_3
+technique | plus_finale | 1.92 4.78 1.63 | 0.17 | 8444 | Finale acier, Finale metal_jerrycan_green, Finale noir
+technique_arme | plus_finale | 1.13 1.64 0.72 | -0.28 | 10177 | Finale acier, Finale arme Box_ammo, Finale arme Set_001
+technique_roue | plus_finale | 0.27 0.65 0.65 | -0.33 | 478 | Finale technique lambert5
+telephone | rues2 | 0.58 0.57 1.75 | 0.0 | 720 | telephone Material_422
+televiseur | plus_murs | 1.21 0.61 0.48 | -0.01 | 2798 | Bric a
+tente | lieux | 6.92 11.88 5.2 | -1.2 | 9362 | Dalle, tente MilitaryTentSubs_i
+tente_poste | plus_finale | 13.2 9.37 4.44 | -0.28 | 3989 | Finale noir, Finale olive, Finale tente bois
+terrasse | village | 3.0 3.0 2.72 | 0.0 | 448 | Alu sombre, Etiquette toile parasol, Osier
+terre_briques | plus_ville | 2.58 2.42 0.87 | 0.0 | 4799 | terre_briques RBPmed_mat
+terre_eclats_a | plus_ville | 4.74 3.93 0.13 | -0.04 | 352 | Brique ruine, Pierre ruine, Ruine poussiere
+terre_eclats_b | plus_ville | 4.26 3.27 0.13 | -0.04 | 232 | Brique ruine, Pierre ruine, Ruine poussiere
+terre_gravats | plus_ville | 5.61 5.17 1.49 | -0.16 | 722 | Brique ruine, Pierre ruine, Ruine gravats
+terre_gravats_b | plus_ville | 4.58 3.65 0.99 | -0.23 | 458 | Brique ruine, Pierre ruine, Ruine gravats
+terre_paves | plus_ville | 2.71 3.0 0.46 | 0.0 | 3599 | terre_paves lambert1
+terre_planches | plus_ville | 3.35 3.31 0.29 | -0.03 | 232 | Brique ruine, Pierre ruine, Ruine poutre
+toboggan | rues2 | 3.5 0.69 2.28 | 0.0 | 1390 | toboggan Scene_-_Root
+toboggan_tubes | rues0 | 6.0 0.79 2.48 | -0.0 | 990 | toboggan_tubes Gorka
+toit_effondre | plus_ville | 5.49 6.34 1.38 | -0.12 | 966 | Brique ruine, Pierre ruine, Ruine gravats
+tombe_1 | plus_bus | 2.07 1.04 0.56 | -0.0 | 180 | tombe Graves
+tombe_2 | plus_bus | 0.15 0.64 0.94 | 0.0 | 268 | tombe Graves
+tombe_3 | plus_bus | 0.35 0.7 1.31 | 0.0 | 640 | tombe Graves
+tombe_a | plus_ville | 0.96 2.14 1.65 | -0.2 | 42 | Pierre de taille
+tombe_b | plus_ville | 0.99 2.05 1.34 | -0.2 | 76 | Pierre de taille, Pierre ruine
+tonneaux | rues0 | 2.91 4.6 1.69 | -0.0 | 11995 | tonneaux MAT_Barrel01, tonneaux MAT_Barrel02, tonneaux MAT_Barrel03-05
+touret | plus_murs | 1.1 1.07 0.67 | 0.0 | 124 | Planches, Planches grises
+tourniquet | rues3 | 2.24 2.3 0.84 | 0.0 | 1528 | tourniquet 02_-_Default
+tracteur | rues1 | 2.01 4.1 2.47 | 0.0 | 1899 | tracteur material_002
+tracteur_rouge | rues2 | 2.52 3.7 2.51 | 0.0 | 12990 | tracteur_rouge backTireM, tracteur_rouge bodyM, tracteur_rouge frontTireM
+train_auto | train | 2.94 12.05 3.19 | 0.32 | 31010 | Acier sombre, Plancher wagon, train_auto Material2
+train_caisses | train | 2.94 12.05 3.43 | 0.32 | 17400 | Acier sombre, Caisse du train, Plancher wagon
+train_citerne | train | 2.7 12.05 3.78 | 0.33 | 23999 | train_citerne Alpha, train_citerne Cistern, train_citerne Wagon
+train_couvert | train | 3.48 9.58 4.75 | 0.33 | 26304 | train_couvert DESK, train_couvert KARKAS, train_couvert krisha
+train_loco | train | 3.01 13.2 4.48 | 0.33 | 30000 | train_loco material
+train_plat | train | 2.94 12.05 1.96 | 0.32 | 17180 | Acier sombre, Plancher wagon, train_citerne Wagon
+tricycle | rues3 | 1.75 0.93 1.25 | 0.0 | 5997 | Ajour tricycle Chain_001, tricycle BicycleBase_001
+trousse | plus_murs | 0.54 0.38 0.1 | 0.0 | 993 | Bric b
+tunnel | train | 17.6 19.15 9.4 | -1.5 | 334 | Ballast, Beton tunnel, Herbe du tunnel
+tuyaux | batiments | 12.0 2.45 5.79 | -1.0 | 216 | Acier sombre, Metal rouille, Peinture blanche
+tuyaux_haut | plus_carte2 | 12.0 4.2 9.0 | -1.0 | 728 | Acier sombre, Beton, Metal rouille
+usine | batiments | 45.72 27.82 16.0 | -1.9 | 4672 | Acier sombre, Beton, Brique
+valise | plus_murs | 0.71 0.35 0.57 | -0.0 | 896 | Bric a
+valises | plus_murs | 1.47 1.25 0.58 | -0.01 | 2291 | Bric a
+velo | rues0 | 1.56 0.5 0.88 | 0.0 | 8993 | velo brake_001, velo detail, velo frame
+viaduc | plus_carte2 | 132.0 7.36 30.3 | -29.0 | 1334 | Pierre de taille, Pierre eglise
+vieille_ferme | plus_dedans | 13.6 9.39 9.24 | -2.4 | 3181 | Bois sombre, Mur use, Pierre de mur
+vieille_station | lieux | 21.33 8.35 5.41 | 0.0 | 4448 | vieille_station lambert2, vieille_station lambert3_001, vieille_station lambert5
+villa | plus_dedans | 13.4 12.33 11.81 | -2.4 | 15814 | Pierre de taille, Vitrage glass, villa Base_Stone
+voie0 | train | 48.13 5.29 0.79 | -0.39 | 1202 | Ballast, Fer du rail, Traverses
+voie1 | train | 44.63 20.26 0.69 | -0.35 | 2228 | Ballast, Boulons, Fer du rail
+voie10 | train | 48.29 7.58 0.81 | -0.42 | 2234 | Ballast, Boulons, Fer du rail
+voie11 | train | 34.51 34.99 1.58 | -0.37 | 2224 | Ballast, Boulons, Fer du rail
+voie12 | train | 16.1 48.09 2.65 | -1.32 | 1202 | Ballast, Fer du rail, Traverses
+voie13 | train | 40.56 28.29 1.34 | -0.9 | 1202 | Ballast, Fer du rail, Traverses
+voie14 | train | 38.53 30.92 1.33 | -0.93 | 1202 | Ballast, Fer du rail, Traverses
+voie15 | train | 38.39 38.17 1.65 | -0.51 | 1956 | Ballast, Boulons, Fer du rail
+voie16 | train | 48.23 11.4 0.99 | -0.38 | 1474 | Ballast, Fer du rail, Traverses
+voie17 | train | 45.03 22.01 1.15 | -0.74 | 1202 | Ballast, Fer du rail, Traverses
+voie18 | train | 45.48 5.69 0.98 | -0.44 | 1126 | Ballast, Fer du rail, Traverses
+voie2 | train | 23.54 46.47 1.07 | -0.45 | 1202 | Ballast, Fer du rail, Traverses
+voie2_0 | plus_carte2 | 48.0 5.0 1.17 | -0.63 | 1202 | Ballast, Fer du rail, Traverses
+voie2_1 | plus_carte2 | 48.02 5.05 1.18 | -0.57 | 1202 | Ballast, Fer du rail, Traverses
+voie2_10 | plus_carte2 | 48.21 10.56 1.83 | -0.93 | 1256 | Ballast, Fer du rail, Traverses
+voie2_11 | plus_carte2 | 48.32 5.83 1.82 | -0.92 | 1202 | Ballast, Fer du rail, Traverses
+voie2_12 | plus_carte2 | 48.15 9.35 1.68 | -0.84 | 1202 | Ballast, Fer du rail, Traverses
+voie2_13 | plus_carte2 | 48.45 8.39 1.79 | -0.92 | 2104 | Ballast, Fer du rail, Platelage
+voie2_14 | plus_carte2 | 46.43 21.61 1.46 | -0.63 | 1202 | Ballast, Fer du rail, Traverses
+voie2_15 | plus_carte2 | 47.02 19.63 0.97 | -0.53 | 1202 | Ballast, Fer du rail, Traverses
+voie2_16 | plus_carte2 | 48.35 6.2 1.24 | -0.64 | 1202 | Ballast, Fer du rail, Traverses
+voie2_17 | plus_carte2 | 45.14 5.0 1.14 | -0.54 | 1126 | Ballast, Fer du rail, Traverses
+voie2_2 | plus_carte2 | 48.16 6.36 0.96 | -0.37 | 1202 | Ballast, Fer du rail, Traverses
+voie2_3 | plus_carte2 | 48.24 6.81 1.63 | -0.85 | 1202 | Ballast, Fer du rail, Traverses
+voie2_4 | plus_carte2 | 48.0 11.45 1.13 | -0.58 | 2094 | Ballast, Fer du rail, Platelage
+voie2_5 | plus_carte2 | 48.34 9.57 1.69 | -0.8 | 2104 | Ballast, Fer du rail, Platelage
+voie2_6 | plus_carte2 | 47.23 17.55 1.21 | -0.8 | 1202 | Ballast, Fer du rail, Traverses
+voie2_7 | plus_carte2 | 46.38 19.99 1.49 | -0.78 | 1256 | Ballast, Fer du rail, Traverses
+voie2_8 | plus_carte2 | 48.25 10.88 1.69 | -0.86 | 1202 | Ballast, Fer du rail, Traverses
+voie2_9 | plus_carte2 | 48.29 11.43 1.78 | -0.88 | 1202 | Ballast, Fer du rail, Traverses
+voie3 | train | 40.88 28.15 2.5 | -0.7 | 1202 | Ballast, Fer du rail, Traverses
+voie4 | train | 38.05 32.62 0.81 | -0.48 | 1202 | Ballast, Fer du rail, Traverses
+voie5 | train | 36.33 32.4 1.7 | -0.71 | 1256 | Ballast, Fer du rail, Traverses
+voie6 | train | 48.07 11.05 1.45 | -0.48 | 1256 | Ballast, Fer du rail, Traverses
+voie7 | train | 23.08 46.13 0.77 | -0.44 | 1202 | Ballast, Fer du rail, Traverses
+voie8 | train | 33.15 39.48 0.77 | -0.43 | 1202 | Ballast, Fer du rail, Traverses
+voie9 | train | 47.87 11.74 1.84 | -0.77 | 1202 | Ballast, Fer du rail, Traverses
+voiture | objets | 1.8 4.43 1.39 | -0.0 | 2998 | covered_car, covered_car.001

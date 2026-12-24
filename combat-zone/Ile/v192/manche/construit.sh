@@ -1,0 +1,2 @@
+# bash construit.sh : corr.json, Ile/ and one bundle, to see that everything holds (no page is opened)
+S=/tmp/claude-0/s/676820219990/scratchpad; cd $S/v192/manche; . ./moi.sh; python3 fais_corr.py || exit 1; bash ../../v15/outils/refaire.sh $DOSSIER 2>&1 | grep -v "^\*\*\*\|^[a-z]* |\|^On «" ; NODE_PATH=$S/view/node_modules:$S/net/node_modules timeout 60 $S/web/npm/node_modules/.bin/esbuild Ile/jeu.js --bundle --format=iife --charset=utf8 --log-level=warning --outfile=log/jeu_essai.js && wc -c log/jeu_essai.js; date -u +%H:%M:%S

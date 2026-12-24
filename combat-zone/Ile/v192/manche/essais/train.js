@@ -1,0 +1,3 @@
+// The wagons follow one another without a hole, all along the track.
+const TR=cz.TR??cz.train,out=[];if(!TR)return 'pas de TR : '+Object.keys(cz).filter(k=>/tr/i.test(k));TR.s=TR.A-6;let pire=0,n=0,ou='';const v0=[];for(let i=0;i<4000;i++){TR.move(.05);const C=TR.cars;for(let k=1;k<C.length;k++){if(!C[k].on||!C[k-1].on)continue;const d=C[k].p.distanceTo(C[k-1].p),e=C[k].h+C[k-1].h+.55,g=d-e;n++;if(Math.abs(g)>Math.abs(pire)){pire=g;ou=k+' à '+C[k].p.x.toFixed(0)+','+(-C[k].p.z).toFixed(0)}}if(i%400===0)v0.push(C.map(c=>c.on?c.p.x.toFixed(0):'-').join(' '))}
+return `écart le pire ${pire.toFixed(2)} m (${ou}) sur ${n} mesures, wagons ${TR.cars.length}\n`+v0.join('\n')

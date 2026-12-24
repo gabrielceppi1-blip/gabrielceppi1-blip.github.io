@@ -1,0 +1,24 @@
+// The replay alone, with false bodies: does the film show what happened? (node, no browser)
+import * as T from 'three';import {ralenti} from './src/ralenti.js';
+globalThis.document={body:{classList:{add(){},remove(){},toggle(){},contains(){return false}}}};
+const CL={repos:[0,60,0,1],court:[60,30,-2.9,1],mort1:[90,60,0,0],vise:[150,60,0,1],recharge:[210,60,0,1]};
+const PP={clips:CL,make:(k,o)=>Object.assign({kind:k,x:0,y:0,z:0,yaw:0,pitch:0,size:1,tint:[1,1,1],clip:'',t:0,speed:1,cuts:0},o),play(a,c,s=1,cut){a.speed=s;if(cut)a.cuts=(a.cuts??0)+1&15;if(a.clip===c&&!cut)return;a.clip=c;a.t=0},step(a,dt){const[,n,,l]=CL[a.clip]??CL.repos;a.t+=dt*30*a.speed/n;if(l)a.t%=1;else a.t=Math.min(a.t,.9999);if(a.flash>0)a.flash-=dt*7},chute:()=>'mort1'};
+const player={player:true,alive:true,x:0,y:0,z:0};const AI={actors:[],player,S:{},legs(a){PP.play(a,a.v>.4?'court':'repos')}};
+const mk=(n,team,x)=>Object.assign(PP.make('raid',{name:n,team,x,alive:true,hp:100,arm:{i:0,load:2,n:'AK'},clip:'repos',id:n}),{});
+const A=mk('Karim',0,3),B=mk('Mistral',1,20),C=mk('Zephyr',1,24);AI.actors.push(A,B,C);const G={dead:0,hp:100};let px=0,yaw=0;
+const ARMS=[{n:'AK',wait:.1,up:.01,mob:1,size:30,ammo:30},{n:'P',small:1,wait:.2,mob:1.1,size:12,ammo:12}],NONE={n:'',size:0,ammo:0};const nades=[];const W={sight:()=>true,under:(x,y,z)=>0,shot:()=>null,single:()=>new T.Object3D};
+let coups=0,sons=0,traces=0,sang=0,marques=[];
+const R=ralenti({W,PP,AI,ARMS,NONE,opt:{ralenti:1},scene:new T.Scene,nades,phone:false,prete:(o,f)=>f(),tracer(){traces++},son(){sons++},coup(){coups++},poussiere(){},sang(){sang++},souffle(){},glisse:()=>false,marque(k){marques.push(k)},moi:()=>({vif:!G.dead,nom:'Moi',kind:'soldat',tint:[1,1,1],x:px,y:0,z:0,yaw,pitch:0,vx:2,vz:0,vy:0,low:false,air:false,glisse:false,rech:-1,pv:G.hp,arme:0,vise:.4,oeil:1.68,court:0})});
+R.commence();const cam=new T.PerspectiveCamera(75,1,.1,100);cam.rotation.order='YXZ';let t=0;const pos=[];
+const tick=dt=>{t+=dt;if(!G.dead)px=2*t;player.x=px;player.alive=!G.dead;A.x=3+Math.sin(t);if(B.alive){B.z=10-Math.min(8,t);B.x=20;B.vz=-1;B.v=1;const dx=px-B.x,dz=0-B.z;B.yaw=Math.atan2(-dx,-dz);B.target=player;pos.push([t,B.x,B.z,B.yaw,px])}for(const a of AI.actors)PP.step(a,dt);R.tick(dt)};
+const v=(x,y,z)=>new T.Vector3(x,y,z);for(let i=0;i<30*9;i++){tick(1/30);if(t>7.5&&i%3===0){R.tir(B,v(B.x,1.4,B.z),v(px,1.2,0),'762','ak47','');if(t>8.4)G.hp-=25}}
+console.log('temps',t.toFixed(2),'lignes',R.lignes,'moi',R.moiNum,'n°',B.r_id);
+G.dead=1e9;const d=R.mort(player,B,false,false);console.log('mort',d.k,d.v,d.qui?.nom,d.victime?.nom,d.arme,'lisible',R.lisible(d));
+R.corps();for(let i=0;i<30;i++){tick(1/30);R.image(1/30,0,()=>R.oeil(cam))}console.log('corps : œil',cam.position.toArray().map(x=>x.toFixed(2)).join(),'moi au sol',R.MOI.clip,R.MOI.t.toFixed(2));
+let fini=0,n=0,er=0,ey=0;console.log('joue',R.joue(d,{avant:3.8,apres:.7,fin(){fini=1}}));let vus=new Set;
+while(!fini&&n<900){tick(1/30);R.image(1/30,0,()=>R.oeil(cam));n++;const f=R.film.t,k=pos.findIndex(p=>p[0]>f);if(R.vu==='film'&&k>0){const a=pos[k-1],b=pos[k],u=(f-a[0])/(b[0]-a[0]);er=Math.max(er,Math.hypot(cam.position.x-(a[1]+(b[1]-a[1])*u),cam.position.z-(a[2]+(b[2]-a[2])*u)));const m=R.liste.find(q=>q.name==='Moi');if(m)er=Math.max(er,Math.abs(m.x-(a[4]+(b[4]-a[4])*u)));for(const q of R.liste)vus.add(q.name+':'+q.clip);ey=Math.max(ey,Math.abs(Math.atan2(Math.sin(cam.rotation.y-b[3]),Math.cos(cam.rotation.y-b[3]))))}}
+console.log('film',n,'images,',(n/30).toFixed(2),'s, écart de place',er.toFixed(3),'m, de regard',(ey*57.3).toFixed(2),'°, corps',[...vus].join(' '),'coups',coups,'sons',sons,'traces',traces,'sang',sang,marques.join());
+console.log('après : vu',R.vu||'rien','sourd',R.sourd);
+/* a second life, then a death by me: the final film with my own eyes */G.dead=0;G.hp=100;for(let i=0;i<30*4;i++){tick(1/30)}C.alive=false;C.hp=0;PP.play(C,'mort1',1,true);const e=R.mort(C,player,true,false);console.log('mienne',e.k===R.moiNum,e.qui?.nom,e.qui?.me,R.derniere()===e);for(let i=0;i<9;i++)tick(1/30);fini=0;n=0;console.log('joue',R.joue(e,{avant:3.2,apres:.8,fin(){fini=1}}));let h=0;while(!fini&&n<900){tick(1/30);R.image(1/30,0,()=>{R.oeil(cam);h=cam.position.y});n++}console.log('film',n,'images, hauteur',h.toFixed(2),'noms',R.noms,'corps',R.corpsDuFilm);
+/* the eyes of the partner */R.tir(A,v(0,1,0),v(1,1,1),'9','x','');console.log('yeux',R.yeux(A));for(let i=0;i<5;i++)R.image(1/30,0,()=>R.oeil(cam));console.log('œil',cam.position.x.toFixed(2),'=',A.x.toFixed(2),'liste sans lui',!R.liste.includes(A)||'film vide',AI.S.film);R.arrete();console.log('arrêt',R.noms,R.corpsDuFilm,AI.S.film);
+{const t0=performance.now();R.commence();for(let i=0;i<20000;i++)tick(1/30);console.log('coût',((performance.now()-t0)/20000*1000).toFixed(1),'µs par pas, noms',R.noms)}

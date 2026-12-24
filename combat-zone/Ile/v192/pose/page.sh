@@ -1,0 +1,2 @@
+# bash page.sh [genre] : builds and opens the page (blind by default)
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/pose; . ./moi.sh; python3 fais_corr.py || exit 1; bash ../../v15/outils/refaire.sh $DOSSIER | head -4; bash $AT fermer >/dev/null; GENRE=${1:-aveugle}; [ $GENRE = plein ] && GENRE=; export GENRE; [ -z "$GENRE" ] && unset GENRE; bash $AT ouvrir; bash $AT neuf mode=rien ile=2 w=${2:-1280} h=${3:-720} 2>&1 | tail -4 | cut -c1-1500; date -u +%H:%M:%S
