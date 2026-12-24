@@ -10,3 +10,5 @@ Folder S/v25/objets, deliveries S/v25/pret/. Everything of our own: invented pro
 Folder S/v25/decors, deliveries S/v25/pret/. The videos he sent show the LEVEL of detail wanted, never a scene to copy: our places, our signs, our town.
 # TEAM P2, the bodies in the game: base 5 (man and woman), arms a little thinner (44 cm); 1, 2, 3 and 5 share one mesh, so another choice of the player changes only the recipe. Folder S/v25/corps.
 # After the test street: the picture itself (smoother edges, sharper from a smaller picture: our own upscaler in the way of the free FSR 1, DLSS does not exist in a browser), lamps, light at dusk.
+# HOW IT ENDS (20:36 UTC): the player wants nothing before the finished V2.5. No picture, no step is sent to him; sheets are for our own checks.
+23:00 UTC finishers and skins start on the first finished body; 01:00 UTC first assembling on Montambre, then every hour; picture and light pass from 21:15 UTC; 05:30 UTC everything in; tests until 09:00 UTC; V2.5 sent at 09:30 UTC (10 h 30 for him).

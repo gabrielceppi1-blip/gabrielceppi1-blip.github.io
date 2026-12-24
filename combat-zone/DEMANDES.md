@@ -432,3 +432,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Corps : pas encore de numéro donné. On avance avec le 5, facile à changer pour le 1, 2 ou 3.
 - 21 h 33 : le poids compte quand même, jamais plus de 6 à 7 Go sur PC.
 - « Voilà, parfait, même le train un peu plus carré, tout parfait » → plan validé, corps 5 gardé pour l'homme et la femme, et le train qui roule est refait plus propre, avec ses wagons.
+- 21 h 35 : « je veux rien recevoir, je veux la version complète… tu me donnes la phase finale, tu me dis juste combien de temps ». Donc plus aucune image ni étape : seulement la V2.5 finie. Il veut aussi une petite évolution graphique en plus (lumière, ombres, netteté). Heure annoncée : 25 décembre vers 10 h 30. Le prévenir seulement si l'heure change.
