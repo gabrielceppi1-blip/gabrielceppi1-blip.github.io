@@ -18,7 +18,7 @@ const LARG={A:44,B:43,C:42,D:43,E:32,F:31,G:43,H:43,I:20,J:27,K:43,L:33,M:63,N:4
 const chasse=t=>{let n=0;for(const c of t)n+=(LARG[c]??41)/100-.012;return n};
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 /** The enormous word (its text is not HTML). */
-export function grand(t,{l=1010,max=380,min=120,b=345,cl='',st=''}={}){t=String(t);const n=chasse(t),s=Math.max(min,Math.min(max,l/n))|0,w=s===max?Math.min(100,Math.max(75,75*Math.min(1.24,l/(n*s)))):75;return`<h1 class="a-grand ${cl}" style="--t:${s};--b:${b};font-stretch:${w.toFixed(0)}%;${st}">${esc(t)}</h1>`}
+export function grand(t,{s=36,b=345,cl='',st=''}={}){t=String(t);const w=78;return`<h1 class="a-grand ${cl}" style="--t:${s};--b:${b};font-stretch:${w.toFixed(0)}%;${st}">${esc(t)}</h1>`}
 const neuf=o=>o?.neuf?'<i class="a-neuf"></i>':'',cl=(o,x='')=>[x,o?.ici?'ici':'',o?.hors?'hors':''].filter(Boolean).join(' ');
 export const action=(t,d='',cls='')=>`<button class="a-action a-moyen ${cls}" ${d}><span>${t}</span></button>`;
 export const lien=(t,d='',cls='')=>`<button class="a-lien ${cls}" ${d}>${t}</button>`;
@@ -39,7 +39,9 @@ function plan(k,m){let e=plans[k];if(!e){e=plans[k]=document.createElement('div'
 /** Puts a drawn page in the menu: the pictures stay, and only what is newly chosen gets its paint pulled. */
 export function pose(e,h){const nom=b=>(b.className.replace(/\b(ici|a-tire)\b/g,'')+JSON.stringify(b.dataset)).replace(/\s+/g,''),avant=new Set([...e.querySelectorAll('.ici')].map(nom));if(!scene){scene=document.createElement('div');scene.className='a-scene'}
  for(const n of[...e.childNodes])if(n!==scene)n.remove();if(scene.parentNode!==e)e.prepend(scene);scene.insertAdjacentHTML('afterend',h);const L=e.querySelectorAll('.ici');for(const b of L)if(!avant.has(nom(b)))b.classList.add('a-tire');
- const f=e.querySelector('.a-fond'),k=f?.dataset.afond??'';if(k){const q=plan(k,decodeURIComponent(f.dataset.amot));if(q.parentNode!==scene)scene.append(q);if(k!==vu){scene.append(q);void q.offsetWidth;q.classList.add('la')}else q.classList.add('la')}
+ montre(e.querySelector('.a-fond')?.dataset.afond??'')}
+/** Another still picture (none: the live scene), without drawing the page again. */
+export function montre(k){if(!scene)return;if(k){const q=plan(k,'');if(q.parentNode!==scene)scene.append(q);if(k!==vu){scene.append(q);void q.offsetWidth;q.classList.add('la')}else q.classList.add('la')}
  if(k!==vu){const va=vu;vu=k;opaque=k?performance.now()+500:0;/* the one that was there goes when the new one covers it */setTimeout(()=>{for(const n in plans)if(n!==vu)plans[n].classList.remove('la')},k?420:0);if(!k&&va)plans[va]?.classList.remove('la')}}
 /** True when a still picture covers everything: the scene behind need not be drawn. */
 export const plein=()=>!!vu&&!!opaque&&performance.now()>opaque&&!!plans[vu]?.children[0].complete&&!!plans[vu].children[0].naturalWidth;
@@ -51,8 +53,8 @@ body.affiche #menu:has(.a-fond) .ombre,body.affiche #menu:has(.a-ombre) .ombre,b
 #menu .a-ombre{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(20,10,26,.80),rgba(20,10,26,.36) 11%,transparent 22%),linear-gradient(0deg,rgba(14,7,17,.80),rgba(14,7,17,.36) 18%,transparent 32%)}#menu .a-ombre.forte{background:rgba(16,8,20,.84)}
 #menu .a-fond{display:none}#menu .a-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}#menu .a-plan{position:absolute;inset:0;opacity:0;transition:opacity .35s ease;will-change:opacity}#menu .a-plan.la{opacity:1}#menu .a-plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:62% 45%}#menu .a-plan.la .loin{animation:a_loin 26s cubic-bezier(.3,0,.5,1) infinite alternate}#menu .a-plan.la .pres{animation:a_pres 26s cubic-bezier(.3,0,.5,1) infinite alternate}@keyframes a_loin{to{transform:scale(1.03)}}@keyframes a_pres{to{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){#menu .a-plan img{animation:none!important}}
 /* the enormous word, printed and worn */
-#menu .a-grand{position:absolute;left:88u;margin:0;font-family:Affiche;font-weight:800;font-size:calc(var(--t)*var(--u));font-stretch:75%;letter-spacing:-.012em;line-height:.8;white-space:nowrap;color:transparent;background:linear-gradient(97deg,#e4d6da 0%,#f6e9da 42%,#f9d0a6 80%,#f2a676 100%);-webkit-background-clip:text;background-clip:text;-webkit-mask:var(--usure) 0 0/860u;mask:var(--usure) 0 0/860u;padding:.12em .2em .16em 0;pointer-events:none;filter:drop-shadow(0 0 22u rgba(34,14,34,.42))}
-#menu .a-grand{bottom:calc((var(--b) - var(--t)*.229)*var(--u))}
+#menu .a-grand{position:absolute;left:96u;margin:0;font-family:Affiche;font-weight:700;font-size:calc(var(--t)*var(--u));font-stretch:75%;letter-spacing:-.012em;line-height:.8;white-space:nowrap;color:#fff8ee;z-index:3;padding:0;pointer-events:none;text-shadow:0 0 14u rgba(18,8,20,.85),0 0 4u rgba(18,8,20,.5)}
+#menu .a-grand{bottom:calc((var(--b) - 8)*var(--u))}
 #menu .a-moyen{font-family:Affiche;font-weight:700;font-stretch:78%;letter-spacing:-.012em;font-size:46u;line-height:1.18}#menu .a-voix{color:var(--mauve)}#menu .a-nb{font-weight:700;color:var(--os)}
 #menu :is(.a-voix,.a-ligne,.a-bas,.a-suite,.a-lien,.a-objets){text-shadow:0 0 12u rgba(18,8,20,.7),0 1u 3u rgba(18,8,20,.45)}
 #menu .a-neuf{display:inline-block;width:9u;height:9u;margin-left:8u;border-radius:50%!important;background:#ff6a35;vertical-align:.42em;box-shadow:0 0 8u rgba(255,106,53,.8)}

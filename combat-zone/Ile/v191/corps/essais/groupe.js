@@ -1,0 +1,2 @@
+// Several people side by side. A.l: [kind, options]
+const L=A.l.map(([k,o],i)=>{const n=A.l.length,a=cz_.acteur({k,arm:'M4A1',n:4,dt:.05,yaw:(o?.yaw??0),...o});a.x=(i-(n-1)/2)*(A.pas??.95)*-1;a.z=o?.z??0;return a});for(const a of L)cz_.PP.charge(a.kind);tuile(L,A.cam,A.w??1600,A.h??700);await new Promise(r=>setTimeout(r,2500));tuile(L,A.cam,A.w??1600,A.h??700);return{[A.f]:cz_.gl.domElement.toDataURL('image/jpeg',.9)}

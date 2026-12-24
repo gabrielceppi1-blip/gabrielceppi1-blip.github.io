@@ -1,4 +1,4 @@
-// The vest and the rucksack one finds on the island: sewn cloth, pouches, straps. Made here, one geometry for each material.
+// The rucksack one finds on the island: sewn cloth, pouches, straps. Made here, one geometry for each material.
 import * as T from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -11,10 +11,10 @@ const panel=(w,h,d,z,s)=>{const g=new RoundedBoxGeometry(w,h,d,8,d*.42),p=g.attr
 const join=L=>mergeGeometries(L.map(g=>g.index?g.toNonIndexed():g));
 /** Lists of {g, m}, about half a metre high, centred. */
 export function gear(){const kaki=cloth('#4d5139','#3d412d'),dark=cloth('#2c2f28','#1f221d'),clip=new T.MeshStandardMaterial({color:0x141616,roughness:.5});
- const vest=[{g:join([panel(.36,.42,.05,.105,1),panel(.36,.42,.05,-.105,-1),box(.055,.05,.24,-.115,.215,0,.02),box(.055,.05,.24,.115,.215,0,.02)]),m:kaki},
+ const vest=()=>[{g:join([panel(.36,.42,.05,.105,1),panel(.36,.42,.05,-.105,-1),box(.055,.05,.24,-.115,.215,0,.02),box(.055,.05,.24,.115,.215,0,.02)]),m:kaki},
   {g:join([box(.085,.13,.045,-.10,-.09,.135),box(.085,.13,.045,0,-.09,.150),box(.085,.13,.045,.10,-.09,.135),box(.16,.055,.02,0,.095,.140),box(.045,.15,.20,-.185,-.08,0),box(.045,.15,.20,.185,-.08,0)]),m:dark},
   {g:join([box(.03,.018,.012,-.10,-.035,.162,.004),box(.03,.018,.012,0,-.035,.177,.004),box(.03,.018,.012,.10,-.035,.162,.004),box(.035,.03,.06,-.115,.236,.05,.006),box(.035,.03,.06,.115,.236,.05,.006)]),m:clip}];
  const bag=[{g:join([box(.32,.46,.17,0,0,0,.055),box(.25,.20,.07,0,-.09,.115,.03),box(.33,.10,.19,0,.215,.005,.04),new T.CylinderGeometry(.055,.055,.36,18).rotateZ(Math.PI/2).translate(0,-.275,.02)]),m:kaki},
   {g:join([box(.055,.25,.11,-.18,-.08,0,.022),box(.055,.25,.11,.18,-.08,0,.022),box(.22,.09,.05,0,.10,.105,.02),box(.05,.42,.025,-.085,0,-.105,.01),box(.05,.42,.025,.085,0,-.105,.01)]),m:dark},
   {g:join([box(.022,.50,.012,-.09,-.01,.152,.004),box(.022,.50,.012,.09,-.01,.152,.004),box(.035,.022,.016,-.09,-.03,.160,.004),box(.035,.022,.016,.09,-.03,.160,.004)]),m:clip}];
- return{gilet:vest,sac:bag}}
+ return{sac:bag}}

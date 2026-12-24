@@ -1,0 +1,4 @@
+Stand de tir (S/v191/stand) : aucun fichier venu d'internet.
+Murs, sol, bois, métal, caisses, sacs, meubles : les images et les objets que le jeu a déjà (leurs auteurs sont dans les crédits du jeu).
+Affiches, chiffres, cibles en papier, panneaux : dessinés par notre code (neuf/stand_salle.js, fonctions atlas et cible).
+Lumière (f/stand_lum.bin) : calculée par nous (banc/cuire_page.js). Écho de la galerie : fabriqué par le code.

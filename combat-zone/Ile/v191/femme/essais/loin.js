@@ -1,0 +1,2 @@
+// The three outfits at the four levels: at 4, 11, 30 and 70 m, through a longer and longer lens.
+const P=[];for(const k of['femme','banquise','eclipse'])for(const[d,f]of[[4,30],[11,10.9],[30,4.0],[70,1.72]])P.push([k+' à '+d+' m',{arm:'M4A1',k,clip:'vise'},[[-d*.55,1.35,-d*.835],[0,.95,-.05],f]]);const u=planche(P.slice(4),4,300,420);await new Promise(r=>setTimeout(r,6000));return{[A.f]:await planche(P,4,300,420)}

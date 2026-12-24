@@ -1,0 +1,4 @@
+import * as T from 'three';import {vif,NOMS,VIFS,pose} from '../ens/Ile/eclats.js';import {dress} from '../ens/Ile/camos.js';
+const gl=new T.WebGLRenderer();gl.debug.checkShaderErrors=true;gl.setSize(64,64);const out=[];
+for(const k of Object.keys(VIFS)){const S=new T.Scene,c=new T.OrthographicCamera(-1,1,1,-1,.01,20);c.position.z=5;S.add(new T.DirectionalLight(0xffffff,3));const g=new T.Group,m=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:0x808080,name:'corps'}));g.add(m);S.add(g);dress(g,k);const t=new T.WebGLRenderTarget(64,64,{type:T.HalfFloatType,samples:4}),q=new Uint16Array(64*64*4);pose(k);gl.setClearColor(0,0);gl.setRenderTarget(t);gl.clear();gl.render(S,c);gl.readRenderTargetPixels(t,0,0,64,64,q);gl.setRenderTarget(null);const i=(32*64+32)*4;out.push(k+' '+[0,1,2,3].map(j=>T.DataUtils.fromHalfFloat(q[i+j]).toFixed(3)).join(' ')+' err '+gl.getContext().getError())}
+window.RES=out.join('\n');

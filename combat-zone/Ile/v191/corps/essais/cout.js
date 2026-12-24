@@ -1,0 +1,4 @@
+// What a crowd costs: 60 bodies from 3 to 130 m, triangles and points drawn, with the shadows.
+const {PP,S,cam,gl,T}=cz_,K=['soldat','soldat2','raid'],L=[];for(let i=0;i<60;i++){const d=3+Math.pow(i/59,1.6)*127,g=(i*2.4)%1.1-.55,a=cz_.acteur({k:K[i%3],arm:'M4A1',clip:'marche',v:1.4,n:2,dt:.03,yaw:i*40,id:i});a.x=Math.sin(g)*d;a.z=-Math.cos(g)*d;L.push(a)}
+gl.setSize(1280,720,false);cam.aspect=16/9;cam.fov=60;cam.position.set(0,1.6,0);cam.lookAt(0,1.4,-10);cam.updateProjectionMatrix();cam.updateMatrixWorld();gl.info.autoReset=false;PP.draw(L,cam,1);gl.render(S,cam);gl.info.reset();const t=performance.now();let n=0;while(performance.now()-t<6000){PP.draw(L,cam,1);gl.render(S,cam);gl.getContext().finish();n++}
+const lod=K.map(k=>PP.corps(k).lod.map(l=>l.n).join('/')).join(' ');return JSON.stringify({triangles:Math.round(gl.info.render.triangles/n),appels:gl.info.render.calls/n,ms:+((performance.now()-t)/n).toFixed(1),niveaux:lod})

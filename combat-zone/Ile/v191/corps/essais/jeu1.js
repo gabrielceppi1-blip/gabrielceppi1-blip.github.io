@@ -1,0 +1,8 @@
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,G=B.G,AI=cz.AI,PP=cz.PP,R={};if(G.on)B.quit();await zz(300);calm(0);cz.begin('mme',undefined,A?.carte??'hameau');for(let i=0;i<200&&!G.on;i++)await zz(200);for(let i=0;i<80&&document.getElementById('charge').style.display!=='none';i++)await zz(200);calm(1);cz.show(true);
+let e=0;const t0=performance.now();for(let i=0;i<30*(A?.sec??14);i++){G.hp=100;cz.tick(1/30)}R.ms_image=+((performance.now()-t0)/(30*(A?.sec??14))).toFixed(1);
+R.mode=cz.mode;R.kinds=PP.kinds.length;const L=AI.actors.filter(a=>a.alive);R.bots=L.length;R.sortes=L.reduce((o,a)=>(o[a.kind]=(o[a.kind]??0)+1,o),{});
+R.corps=Object.fromEntries(['soldat','soldat2','raid','zombie1'].map(n=>[n,PP.corps(n).lod.map(l=>{const A=l.o.geometry.attributes;return[l.o.geometry.index.count/3,A.os.itemSize,A.os.array.reduce((m,v)=>v>m?v:m,0)].join('/')}).join(' ')]));R.base=PP.base('soldat')+' '+PP.base('zombie1');
+const a=L[0];const M=PP.hold(a,new cz.T.Matrix4,9),W=PP.poignet(a,new cz.T.Matrix4),p=new cz.T.Vector3(...[-.5877,1.0456,-.0809]).applyMatrix4(M),q=new cz.T.Vector3().setFromMatrixPosition(W);R.poignet=[p.distanceTo(q).toFixed(3),q.y-a.y].map(Number);
+// the third person: its own skeleton
+cz.opt.vue3=1;for(let i=0;i<20;i++){cz.tick(1/30);cz.draw?.(1/30)}const V=cz.V3;R.vue3=V.peau?[V.peau.skeleton.bones.length,V.peau.geometry.index.count/3,V.peau.skeleton.bones[24].position.toArray().map(v=>+v.toFixed(2)).join(','),V.peau.skeleton.bones[29].position.toArray().map(v=>+v.toFixed(2)).join(',')]:'pas de peau';cz.opt.vue3=0;
+R.memoire=Math.round((performance.memory?.usedJSHeapSize??0)/1e6);return JSON.stringify(R)

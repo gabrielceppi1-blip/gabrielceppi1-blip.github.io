@@ -18,7 +18,7 @@ export const CAMOS={
  damas:{t:'Acier damassé',r:3,c:3800,p:['#8d9296','#4d5256','#b9bdbf','#33373a'],k:'veines',s:4,g:.26,m:1},
  bleui:{t:'Acier bleui',r:3,c:3800,p:['#1d2a49','#2b3d66','#432f55','#19203a'],k:'taches',s:1.3,g:.2,m:1},
  sang:{t:'Rescapé',r:3,c:4200,p:['#4a4744','#4a4744','#5d0f0b','#3c3a38'],k:'gouttes',s:3,g:.5,m:.5},
- or:{t:'Or gravé',r:4,c:9000,p:['#c08a2a','#d9a640','#8f6218','#e6bd62'],k:'grave',s:3,g:.2,m:1},
+ or:{t:'Or gravé',r:4,c:9000,p:['#f0c566','#fbd688','#a06f26','#fff0c4'],k:'grave',s:3,g:.2,m:1},
  obsidienne:{t:'Obsidienne',r:4,c:9000,p:['#0c0b10','#171520','#4a1d16','#08070a'],k:'fissures',s:3,g:.12,m:.35}};
 for(const k in VIFS){const v=VIFS[k];CAMOS[k]={t:v.t,r:v.r,c:v.c,d:v.d,v:1,m:.35,g:.24,f:n=>image(k,n)}}
 // Seamless noise: the edges meet.
@@ -35,7 +35,7 @@ export function pattern(id,n=512){const C=CAMOS[id]??TISSUS[id];if(C.f)return C.
   else if(C.k==='tresse'){const q=16,X=x/q|0,Y=y/q|0,o=(X+Y)%4<2,t=o?(x%q)/q:(y%q)/q;c=o?P[1]:P[0];k=.7+.6*Math.sin(t*3.1416)}
   else if(C.k==='veines'){const w=.5+.5*Math.sin((v*C.s*2+a[i]*3.4)*6.2832),z=b[i];c=P[0].map((q,j)=>q*(1-w)+P[1][j]*w);if(w>.93)c=P[3];if(w<.08)c=P[2];k=.9+.2*z}
   else if(C.k==='gouttes'){c=a[i]>.60||b[i]>.66?P[2]:a[i]<.36?P[3]:P[0]}
-  else if(C.k==='grave'){const w=Math.abs(Math.sin((u*4+Math.sin(v*12.566)*.28)*6.2832)*Math.cos((v*4+Math.sin(u*12.566)*.28)*6.2832));c=w<.10?P[2]:w>.86?P[3]:a[i]>.5?P[1]:P[0]}
+  else if(C.k==='grave'){const A=Math.sin((u*6+Math.sin(v*18.85)*.20)*6.2832),B=Math.sin((v*6+Math.sin(u*18.85)*.20)*6.2832),w=Math.min(Math.abs(A),Math.abs(B)),z=Math.abs(A*B);c=w<.085?P[2]:z>.93?P[3]:a[i]>.5?P[1]:P[0];k=.93+.07*Math.sin((A*B>0?u+v:u-v)*402.12)}
   else if(C.k==='fissures'){const w=Math.abs(a[i]-.5),z=Math.abs(b[i]-.5);c=w<.007||z<.005?P[2]:a[i]>.55?P[1]:P[0];if(w<.0025)c=[190,70,30]}
   k*=.86+.28*f[i];d[i*4]=c[0]*k;d[i*4+1]=c[1]*k;d[i*4+2]=c[2]*k;d[i*4+3]=255}
  p.putImageData(im,0,0);return e}

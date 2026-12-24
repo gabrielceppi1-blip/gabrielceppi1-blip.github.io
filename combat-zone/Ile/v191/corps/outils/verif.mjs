@@ -1,0 +1,3 @@
+import {torsion,allonge,partage,NOS} from './corps_t.mjs';import * as T from 'three';import fs from 'fs';
+const D='/tmp/claude-0/s/676820219990/scratchpad/v191/corps/',J=JSON.parse(fs.readFileSync(D+'sortie/verif.json'));let pire=0,ou='';J.in.forEach((a,k)=>{const m=new Float32Array(NOS*12);m.set(a);torsion(m);for(let i=0;i<m.length;i++){const d=Math.abs(m[i]-J.m[k][i]);if(d>pire){pire=d;ou=J.f[k]+' os '+(i/12|0)}}});console.log('ecart page / outil',pire.toFixed(5),ou);
+const raw=new Uint16Array(fs.readFileSync(D+'f/anim.bin').buffer.slice(0)),n=2556;const t=performance.now(),r=allonge(new Uint16Array(fs.readFileSync(D+'f/anim.bin').slice().buffer),n);console.log('allonge',r.length,(performance.now()-t).toFixed(0)+' ms','NaN',r.some(x=>(x&0x7c00)===0x7c00));

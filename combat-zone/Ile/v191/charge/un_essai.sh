@@ -1,0 +1,2 @@
+# bash un_essai.sh <1|2> script.js [args] : a script on the doors build
+cd /tmp/claude-0/s/676820219990/scratchpad/v191/charge; . ./moi.sh; bash ../../v15/outils/refaire.sh $DOSSIER | tail -1; bash $AT fermer > /dev/null; GENRE=aveugle bash $AT ouvrir > /dev/null; bash $AT neuf mode=rien ile=$1 2>&1 | tail -1 | cut -c1-400; S=$2; shift 2; for a in "$@"; do timeout 175 bash $AT run essais/${a%%=*} s=160 "args=${a#*=}" 2>&1 | cut -c1-6000; done; [ $# = 0 ] && timeout 175 bash $AT run essais/$S s=160 2>&1 | cut -c1-6000; bash $AT fermer; echo FINI $(date -u +%H:%M:%S)

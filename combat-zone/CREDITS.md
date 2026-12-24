@@ -252,6 +252,37 @@ Rue_Test : immeubles, escaliers de secours, voitures bâchées, poteaux, mobilie
 - Lettres : Bricolage Grotesque (SIL Open Font License 1.1)
 - Images des menus, insignes de prestige, peintures animées, tableau du tournoi, plaques : faits pour ce jeu
 
+## Version 1.9.1
+### Les soldats
+- LES SOLDATS DE LA 1.9.1 (un seul homme de base pour toutes les tenues ; licence vérifiée dans le fichier license.txt du modèle : CC BY 4.0, http://creativecommons.org/licenses/by/4.0/ ; modifié : arme, mots et marques retirés, tissus et couleurs repeints avec nos propres motifs, jumelles relevées, squelette et poids refaits, versions allégées)
+- « S.W.A.T. Operator- 4k Followers Special Remaster » par Mateusz Woliński (SpatialNeglect, https://sketchfab.com/jeandiz), CC BY 4.0, https://sketchfab.com/3d-models/swat-operator-4k-followers-special-remaster-f6923917c8014578b1c1cb2b4c249268 (corps « soldat », « soldat2 » et « raid »)
+- Pièces d'autres auteurs, citées par lui, toutes CC BY : gants par bobeer (https://skfb.ly/6TICP), casque par Simon Coenen (https://skfb.ly/JEny), uniforme par Bzovius (https://skfb.ly/6VM8q), cagoule par Shedmon (https://skfb.ly/6R8CW), bottes par Albin (https://blendswap.com/blend/18191), jumelles par VassKacsoHunor (https://skfb.ly/6XssB).
+- Le visage découvert (tenues « raid », « brique », « ocre ») : tête de « Devgru_1 (CC0) » par britdawgmasterfunk (https://sketchfab.com/britdawgmasterfunk), https://sketchfab.com/3d-models/devgru-1-cc0-921b6c4f65af4cd79d5105d67b4219a6 ; son titre dit CC0, son fichier de licence dit CC BY 4.0 : on le cite. Modifié : mise à l'échelle, sourcils, barbe et peau repeints.
+- MOUVEMENTS : Microsoft Rocketbox, licence MIT, https://github.com/microsoft/Microsoft-Rocketbox (inchangés).
+- Restent cités avec la 1.9 : « S.W.A.T. Operator » (9e82fabf…) et « FSB Operator » (43a561e9…) du même auteur : les soldats ne s'en servent plus, d'autres corps du jeu peuvent encore en venir (non vérifié).
+### La femme
+- La femme (Louve, Banquise, Éclipse) : ce qui vient d'ailleurs, tout permet un usage commercial, auteurs cités dans le jeu.
+- Visage, yeux, cils : « Angelica » par DarkNik (NikZava284), CC BY 4.0, https://sketchfab.com/3d-models/angelica-27f75fa94c384000bb6a79a3000f8e80
+- Uniforme, gants, bottes (remodelés à sa taille, repeints) : « S.W.A.T. Operator, 4k Followers Special Remaster » par SpatialNeglect (Mateusz Woliński, jeandiz), CC BY 4.0, https://sketchfab.com/3d-models/swat-operator-4k-followers-special-remaster-f6923917c8014578b1c1cb2b4c249268 (pièces d'origine : gants bobeer, uniforme Bzovius, bottes Albin sur blendswap)
+- Casque et micro, porte-plaques, ceinture, poches, radio (repeints) : « Military_Character_Kit_Textured (CC0) » par britdawgmasterfunk, https://sketchfab.com/3d-models/military-character-kit-textured-cc0-7103a15d0c0141d6b3372e781e2f4e92 (la page dit CC BY 4.0, le titre CC0 : l'auteur est cité)
+- Mèches de cheveux et leur image : « Ponytail Hair for Character » par Marc Sawyer (whitewashstudio), CC BY 4.0, https://sketchfab.com/3d-models/ponytail-hair-for-character-8ddc5c1c6cda49bc80c9f3a675b0a6c4
+- Camouflages, couleurs, chignon, proportions : faits ici.
+### L’établi des classes
+- « Military Tactical Backpack », Liam3D, https://sketchfab.com/3d-models/9fa2da2c42234b58896e8d23393cac24, CC BY 4.0 : sac à dos de montagne (atout 1). Allégé, mis à sa taille, images réduites.
+- « PB34 Satchel Low », SCANIMAT, https://sketchfab.com/3d-models/022662a5e24e4f99bde618ddefe1c7f1, CC BY 4.0 : vieille besace verte (atout 2). Allégé, mis à sa taille, images réduites.
+- « Leather Bag », andree, https://sketchfab.com/3d-models/c1969377971847a5aa98aab13613d424, CC BY 4.0 : cartable de cuir (atout 3). Allégé, mis à sa taille, images réduites.
+- « Metal Tool Box Photoscan PBR », Kless, https://sketchfab.com/3d-models/9eaaee2e4aaa46849346407d26d7a2ba, CC BY 4.0 : coffret de métal (spécialité). Allégé, mis à sa taille, images réduites.
+- « Fighting Ka-Bar knifes », vitvitskyi, https://sketchfab.com/3d-models/b3c3a8c7c28349268f6631567cf01d8a, CC BY 4.0 : couteau de terrain. Allégé, mis à sa taille, images réduites.
+- « Grenade RGD-5 », _Alexandr, https://sketchfab.com/3d-models/886637c9482b4cc4960d0112684baac6, CC BY 4.0 : grenades. Allégé, mis à sa taille, images réduites.
+- « Dogtags - US Vietnam War », Kingy, https://sketchfab.com/3d-models/161efcfc36e84cb28af7d160f7906e88, CC BY 4.0 : plaques d’identité. Allégé, mis à sa taille, images réduites.
+- « Ammunition Box & Ammunition », creationwasteland, https://sketchfab.com/3d-models/74337818454d497a94df96b59125427d, CC BY 4.0 : boîte de munitions. Allégé, mis à sa taille, images réduites.
+- « Dark Wooden Planks », « Rough Linen », « Brown Leather », Poly Haven, https://polyhaven.com, CC0 : le bois, la toile et le cuir de l’établi.
+### Le stand de tir
+- Stand de tir (S/v191/stand) : aucun fichier venu d'internet.
+- Murs, sol, bois, métal, caisses, sacs, meubles : les images et les objets que le jeu a déjà (leurs auteurs sont dans les crédits du jeu).
+- Affiches, chiffres, cibles en papier, panneaux : dessinés par notre code (neuf/stand_salle.js, fonctions atlas et cible).
+- Lumière (f/stand_lum.bin) : calculée par nous (banc/cuire_page.js). Écho de la galerie : fabriqué par le code.
+
 ## Programmes libres
 - three.js (MIT)
 - PeerJS (MIT)

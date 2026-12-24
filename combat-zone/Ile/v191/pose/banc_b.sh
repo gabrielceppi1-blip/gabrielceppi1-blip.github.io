@@ -1,0 +1,3 @@
+# bash banc_b.sh script.js [json] : the bodies bench on its own copy (IleB), so that a page of the game may live at the same time
+cd /tmp/claude-0/s/676820219990/scratchpad/v191/pose; python3 fais_corr.py || exit 1; rm -rf IleB.n; mkdir IleB.n; cp ../Base/*.js ../Base/page.html IleB.n/; cp neuf/*.js IleB.n/; python3 crochets.py IleB.n/ || exit 1; rm -rf IleB; mv IleB.n IleB; for f in neuf/*.js IleB/perso.js IleB/vue3.js IleB/ia.js; do node --input-type=module --check < $f 2>&1 | head -5; done
+SRC=IleB NODE_PATH=/opt/node22/lib/node_modules timeout 115 node banc/corps.cjs essais/$1 "${2:-null}" 2>&1 | grep -v "GPU stall\|three ombres" | cut -c1-1500; date -u +%H:%M:%S

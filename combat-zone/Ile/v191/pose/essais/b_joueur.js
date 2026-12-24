@@ -1,0 +1,8 @@
+// The body of the player seen from the shoulder and from the side, with some weapons, and while he reloads
+const J=await joueur_(),{cam,gl,S,D}=cz_,col=8,w=235,h=300,c=document.createElement('canvas'),q=c.getContext('2d'),L=[];
+const V={g:[[-1.5,1.6,-1.6],[0,1.25,-.2],30],d:[[1.7,1.6,-1.5],[0,1.25,-.1],30],a:[[.75,1.75,1.9],[.1,1.25,0],32]};
+for(const n of A?.w??['M4A1','MP5','M9','M870'])for(const v of['g','d'])L.push([n,{},v]);for(const r of[.2,.42,.68,.88])L.push(['M4A1 '+r,{reload:r},'g'],['M9 '+r,{reload:r},'g']);
+L.push(['regard 60',{yaw0:0,yaw:60*D},'a'],['regard -80',{yaw0:0,yaw:-80*D},'a'],['bas',{pitch:-.8},'d'],['haut',{pitch:.8},'d'],['court',{vz:-5.5,run:1,aim:0},'d'],['cote',{vx:3,aim:0},'a'],['repos',{aim:0,long:1},'g'],['accroupi',{tall:1.15},'g']);
+c.width=col*w;c.height=Math.ceil(L.length/col)*h;const s0={...J.e};let i=0;for(const[t,o,v]of L){const arm=J.ARMS.find(a=>a.n===t.replace(/ \.?0?\.\d+$/,''))??J.ARMS[0];Object.assign(J.e,s0,{arm});const{yaw0,long,...r}=o;const [p,q0,f]=V[v];cam.position.set(...p);cam.lookAt(...q0);const y=(o.yaw??0),cs=Math.cos(y),sn=Math.sin(y);cam.position.set(p[0]*cs+p[2]*sn,p[1],-p[0]*sn+p[2]*cs);cam.lookAt(q0[0]*cs+q0[2]*sn,q0[1],-q0[0]*sn+q0[2]*cs);
+ for(let k=0;k<(long?110:16);k++)J.pas(1/30,yaw0!==undefined&&k<5?{yaw:0}:r);gl.setSize(w,h,false);cam.aspect=w/h;cam.fov=f;cam.updateProjectionMatrix();cam.updateMatrixWorld();cz_.PP.draw([],cam,1);gl.render(S,cam);const x=i%col*w,yy=(i/col|0)*h;q.drawImage(gl.domElement,x,yy);q.fillStyle='rgba(0,0,0,.6)';q.fillRect(x,yy,w,20);q.fillStyle='#ffe28a';q.font='bold 14px sans-serif';q.fillText(t,x+5,yy+15);i++}
+return{[A?.f??'joueur.jpg']:c.toDataURL('image/jpeg',.88)}

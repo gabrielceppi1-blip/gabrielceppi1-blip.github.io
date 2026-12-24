@@ -1,0 +1,1 @@
+const V=[[1.05,1.62,-1.55],[0,1.34,-.22],34],W=[[-1.35,1.62,-.95],[0,1.36,-.18],34];return{'scorpion.jpg':await planche(['Scorpion EVO','CZ 75 Auto'].flatMap(n=>[[n,{arm:n,n:3,dt:.05},V],[n,{arm:n,n:3,dt:.05},W]]),4,300,270)}

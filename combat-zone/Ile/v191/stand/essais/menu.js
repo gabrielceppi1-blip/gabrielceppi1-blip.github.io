@@ -1,0 +1,1 @@
+calm(0);cz.free=false;cz.show(false);cz.free=true;const c=s=>document.querySelector('#menu '+s)?.click();if(A.p){c('[data-std="vue:"]');c(`[data-std="vue:${A.p}"]`)}await new Promise(r=>setTimeout(r,A.ms??900));return cz.MENU.onglet+' '+document.querySelectorAll('#menu button').length

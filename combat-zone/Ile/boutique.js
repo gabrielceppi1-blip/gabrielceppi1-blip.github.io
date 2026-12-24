@@ -96,7 +96,7 @@ function clic(d,etat){if(d.rayon){aller('boutique',d.rayon==='packs'?'':d.rayon)
  if(d.vitrine){pick=d.vitrine;vue=0;aller('boutique','');draw();return true}if(d.pack){pick=d.pack;vue=0;draw();return true}if(d.apercu!==undefined){vue=+d.apercu;aller('boutique','pack');draw();return true}if(d.vue!==undefined){vue=+d.vue;draw();return true}
  if(d.lot){X.fenetre('lot:'+d.lot);draw();return true}if(d.prendre){if(prend(d.prendre,+d.prix)){X.fenetre('');pick=d.prendre;say(LOTS[pick].t+' : le pack est à toi')}else draw();return true}
  if(d.toutporter){if(acquis(d.toutporter))tout(d.toutporter);return true}if(d.porter1!==undefined){if(acquis(pick)){met(pick,objetsNus(pick)[+d.porter1]);X.mine();C.save();X.ding()}draw();return true}
- /* the weapon of the pack in the hands, before buying it; one's own come back with the next match */if(d.essaie!==undefined){const o=objetsNus(pick)[+d.essaie],a=arme(o.n);X.mine();c.fit(a,o.set);c.paint(a,pick);c.porte?.(pick,pick);X.essaie(X.ARMS.indexOf(a));return true}
+ /* the weapon of the pack in the hands, before buying it; one's own come back with the next match */if(d.essaie!==undefined&&d.part===undefined){const o=objetsNus(pick)[+d.essaie],a=arme(o.n);X.mine();c.fit(a,o.set);c.paint(a,pick);c.porte?.(pick,pick);X.essaie(X.ARMS.indexOf(a));return true}
  if(d.montre){me.montre=d.montre;X.mine();C.save();draw();return true}if(d.fond){me.fond=d.fond;C.save();draw();return true}return false}
 return{porte,mis,lots:LOTS,modele,brode,affiche,page:s=>s==='pack'?apercu():packs(),cachets,scene,clic,vers,fen,col,fond,carte,acquis,prend,tout,objets,get pick(){return pick},set pick(k){pick=k},get vue(){return vue},set vue(v){vue=v}}}
 /** Every pack holds only what can be mounted: the list of what is wrong, for the tests. */

@@ -1,0 +1,1 @@
+const out=[];for(const[n,s]of[['scene',cz.scene],['vitrine',cz.V.scene]])s?.traverse(o=>{for(const m of[].concat(o.material??[]))for(const k in m){const t=m[k];if(t?.isTexture&&!t.isRenderTargetTexture&&!t.isDataTexture&&!t.isCompressedTexture&&t.version>0&&!t.image)out.push(n+' '+o.name+' '+m.name+' '+k)}});return out.slice(0,12).join('\n')||'toutes ont une image'

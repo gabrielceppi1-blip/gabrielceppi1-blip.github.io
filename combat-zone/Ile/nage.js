@@ -1,12 +1,12 @@
 // Swimming and diving: the player, the others, the water seen from below, its sounds, and what lies at the bottom. The water is at height 0 on every map.
-import * as T from 'three';
+import {glissade} from './mouvement.js';import * as T from 'three';
 import {v3} from './monde.js';
 import {AIR,PROF} from './air.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),F=window.FICHIERS,PI2=6.28318;
 /** The feet of somebody who swims at the surface: his body lies just above them. */
 export const NIV=-.46;const COURT=.75;
 /** Two more pictures of movements: swimming, riding. */
-export function bouts(r,D,lit){if(!F['anim_eau.bin'])return r;const E=lit('anim_eau.json'),q=new Uint16Array(lit('anim_eau.bin')),o=new Uint16Array(r.length+q.length);o.set(r);o.set(q,r.length);for(const k in E.clips)D.clips[k]=[E.clips[k][0]+D.images,...E.clips[k].slice(1)];D.images+=E.images;return o}
+export function bouts(r,D,lit){if(!F['anim_eau.bin'])return glissade(r,D);const E=lit('anim_eau.json'),q=new Uint16Array(lit('anim_eau.bin')),o=new Uint16Array(r.length+q.length);o.set(r);o.set(q,r.length);for(const k in E.clips)D.clips[k]=[E.clips[k][0]+D.images,...E.clips[k].slice(1)];D.images+=E.images;return glissade(o,D)}
 // ---------- The others ----------
 /** The ground for somebody of the crowd: he floats where he has no footing. */
 export function flotte(a,g){const n=g<(a.nage?-1.08:-1.24)&&a.kind!=='chien'&&!(a.size>1.35);if(n&&!a.nage)a.ventre=0;a.nage=n?1:0;return n?NIV+.03*Math.sin((a.t??0)*PI2+a.id):g}

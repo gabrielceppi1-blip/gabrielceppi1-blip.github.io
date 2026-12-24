@@ -1,0 +1,117 @@
+[
+ [
+  "page.html",
+  "<title>Combat Zone v1.9</title>",
+  "<title>Combat Zone v1.9.1</title>"
+ ],
+ [
+  "page.html",
+  "content:\"v1.9\"",
+  "content:\"v1.9.1\""
+ ],
+ [
+  "page.html",
+  "MULTIJOUEUR · v1.9</div>",
+  "MULTIJOUEUR · v1.9.1</div>"
+ ],
+ [
+  "jeu.js",
+  "version:'v1.9'",
+  "version:'v1.9.1'"
+ ],
+ [
+  "humains.js",
+  "if(h.n>1&&d>6)a.glisse?.([t.x,t.z]);return}",
+  "/* he slides into it, once for each enemy (mouvement.js) */if(h.n>1&&d>6&&a.gl_p!==t){a.gl_p=t;a.gl_c=null;a.gl_t=0}return}"
+ ],
+ [
+  "humains.js",
+  "if(h.n>1)a.glisse?.(q);",
+  "if(h.n>1){a.gl_c=null;a.gl_t=0}"
+ ],
+ [
+  "modes.js",
+  "mode==='melee'?25:mode==='h24'?75:50",
+  "mode==='melee'?30:mode==='h24'?100:100"
+ ],
+ [
+  "entree.js",
+  "h24:{n:[5,5],b:'Première équipe à 75'",
+  "h24:{n:[5,5],b:'Première équipe à 100'"
+ ],
+ [
+  "entree.js",
+  "mme:{n:[6,6],b:'Première équipe à 50'",
+  "mme:{n:[6,6],b:'Première équipe à 100'"
+ ],
+ [
+  "entree.js",
+  "Élimine l’équipe adverse : premiers à 75",
+  "Élimine l’équipe adverse : premiers à 100"
+ ],
+ [
+  "entree.js",
+  "Élimine l’équipe adverse : premiers à 50",
+  "Élimine l’équipe adverse : premiers à 100"
+ ],
+ [
+  "entree.js",
+  "Premier à 25 éliminations",
+  "Premier à 30 éliminations"
+ ],
+ [
+  "entree.js",
+  "Élimine tout le monde : premier à 25",
+  "Élimine tout le monde : premier à 30"
+ ],
+ [
+  "jeu.js",
+  "Chacun pour soi, premier à 25",
+  "Chacun pour soi, premier à 30"
+ ],
+ [
+  "menu.js",
+  "La première à 75 gagne",
+  "La première à 100 gagne"
+ ],
+ [
+  "menu.js",
+  "La première à 50 éliminations gagne",
+  "La première à 100 éliminations gagne"
+ ],
+ [
+  "menu.js",
+  "Le premier à 25 éliminations gagne",
+  "Le premier à 30 éliminations gagne"
+ ],
+ [
+  "modes.js",
+  "5 contre 5 · premier à 75",
+  "5 contre 5 · premier à 100"
+ ],
+ [
+  "modes.js",
+  "6 contre 6 · premier à 50",
+  "6 contre 6 · premier à 100"
+ ],
+ [
+  "modes.js",
+  "Chacun pour soi : premier à 25",
+  "Chacun pour soi : premier à 30"
+ ],
+ [
+  "cerveaux.js",
+  "[.72,.3,0,0,0,0][p]+w}",
+  "[.72,.3,0,0,0,0][p]+w+(p<2?12:6)}"
+ ],
+ [
+  "cerveaux.js",
+  "?a.c?.k==='nerveux'?5.7:5.4:a.c?Math.min(5.2,a.c.pas):5.4}",
+  "?/* outside the circle he runs for his life */off>25&&(z.closing||z.left<off/4)?6.7:a.c?.k==='nerveux'?5.7:5.4:a.c?Math.min(5.2,a.c.pas):5.4}"
+ ],
+ [
+  "corps.js",
+  "femme:[.93,.002,.003,.0355,.0425]",
+  "femme:[.93,.001,.0016,.0327,.0398]"
+ ]
+]

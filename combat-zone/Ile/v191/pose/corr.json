@@ -1,0 +1,127 @@
+[
+[
+"perso.js",
+"import {vif,atelier} from './eclats.js';",
+"import {vif,atelier} from './eclats.js';\nimport {squelette,ligne,tord,humain,limite} from './squelette.js';"
+],
+[
+"perso.js",
+"const MAX=phone?40:70,kinds={},GUN=NB-1;",
+"const MAX=phone?40:70,kinds={},GUN=NB-1,guns={},SQ=squelette({raw,NB,D,kinds,guns,monde:W});"
+],
+[
+"perso.js",
+"vec4 ligne(float f,float b,int r){return texelFetch(anim,ivec2(int(b)*3+r,int(f)),0);}",
+"${ligne(typeof NOS==='undefined'?NB:NOS)}"
+],
+[
+"perso.js",
+"m.onBeforeCompile=s=>{s.uniforms.anim={value:anim};",
+"m.onBeforeCompile=s=>{s.uniforms.anim={value:anim};s.uniforms.pres={value:SQ.tex};"
+],
+[
+"perso.js",
+"deep.onBeforeCompile=s=>{s.uniforms.anim={value:anim};",
+"deep.onBeforeCompile=s=>{s.uniforms.anim={value:anim};s.uniforms.pres={value:SQ.tex};"
+],
+[
+"perso.js",
+"dark=g[Math.min(2,g.length-1)],",
+"dark=(humain(n)&&g.forEach(h=>tord(h)),g[Math.min(2,g.length-1)]),"
+],
+[
+"perso.js",
+"kinds[n]={ech:G.ech??1,",
+"kinds[n]={hum:humain(n),ech:G.ech??1,"
+],
+[
+"perso.js",
+"const guns={};function gun(",
+"function gun("
+],
+[
+"perso.js",
+"B.array[i]=a.f0;B.array[i+1]=a.f1;B.array[i+2]=a.mix;B.array[i+3]=a.pitch;",
+"const h=a.sqS>=0,o=h&&a.sqM===1;/* near the eye: the bones of squelette.js */B.array[i]=h?-a.sqS-1:a.f0;B.array[i+1]=a.f1;B.array[i+2]=h?0:a.mix;B.array[i+3]=o?0:a.pitch;"
+],
+[
+"perso.js",
+"D.array[i+2]=a.jambes??0;D.array[i+3]=a.recul??0;E.array[i]=a.penX??0;E.array[i+1]=a.penZ??0;",
+"D.array[i+2]=o?0:a.jambes??0;D.array[i+3]=o?0:a.recul??0;E.array[i]=o?0:a.penX??0;E.array[i+1]=o?0:a.penZ??0;"
+],
+[
+"perso.js",
+"far=(phone?170:320)*zoom;",
+"far=(phone?170:320)*zoom;if(!phone)SQ.choisit(list,cam,f,zoom);"
+],
+[
+"perso.js",
+"function step(a,dt){",
+"function step(a,dt){a.sqdt=(a.sqdt??0)+dt;"
+],
+[
+"perso.js",
+"own,clips:CL,",
+"own,os:SQ.os,bouche:SQ.bouche,SQ,clips:CL,"
+],
+[
+"perso.js",
+"if(!only)for(const a of ARMS)gun(a.n,pieces(a),a.grip);",
+"if(!only)for(const a of ARMS)gun(a.n,pieces(a),a.grip);if(!phone)SQ.prepare();"
+],
+[
+"perso.js",
+"function hold(a,out,bone=GUN){",
+"function hold(a,out,bone=GUN){if(a.sqS>=0&&SQ.n-a.sqN<2)return SQ.os(a,bone,out);"
+],
+[
+"perso.js",
+"D.array[i+2]=o?0:a.jambes??0;",
+"D.array[i+2]=o?0:limite(a);"
+],
+[
+"ia.js",
+"if(Math.abs(o)>.75)a.pivot=true;",
+"if(Math.abs(o)>.50)a.pivot=true;"
+],
+[
+"ia.js",
+"a.y+(a.low?.95:1.42),a.z-Math.cos(y)*.95+Math.sin(y)*-.12);",
+"a.y+(a.low?.95:1.42),a.z-Math.cos(y)*.95+Math.sin(y)*-.12);PP.bouche?.(a,mz);"
+],
+[
+"ia.js",
+"a.plant=ang(a.plant-o*.14);",
+"a.plant=ang(a.plant-o*(Math.abs(o)>.8?.3:.16));"
+],
+[
+"vue3.js",
+"import {TENUES} from './vitrine.js';",
+"import {TENUES} from './vitrine.js';\nimport {VERS as SUITE,torsions,K as MEMBRES,avec,tient} from './squelette.js';"
+],
+[
+"vue3.js",
+"bras(K.R,wR,gR,pole.set(.62,-.78,.30).applyQuaternion(ch),k);bras(K.L,wL,gL,pole.set(-.66,-.74,.06).applyQuaternion(ch),k)}",
+"avec(R,X);st.neuf=0;tient(MEMBRES.R,wR,gR,pole.set(.60,-.90,.14).applyQuaternion(ch),st,dt,st.sr??=[0,0],.36,.18,k);tient(MEMBRES.L,wL,gL,pole.set(-.56,-.80,.06).applyQuaternion(ch),st,dt,st.sl??=[0,0],.36,.18,k)}"
+],
+[
+"vue3.js",
+"squelette=new T.Skeleton(os,H.map(p=>new T.Matrix4().makeTranslation(-p.x,-p.y,-p.z)));",
+"reel=b=>b>22?SUITE[b-23]:b,/* the bones that share the turn of the hands and of the arms */tors=[0,...SUITE].map(j=>{const b=new T.Bone;b.position.copy(H[j]);M.add(b);return b}),RT=SUITE.map(Q),squelette=new T.Skeleton([...os,...tors],[...H,...[0,...SUITE].map(j=>H[j])].map(p=>new T.Matrix4().makeTranslation(-p.x,-p.y,-p.z)));"
+],
+[
+"vue3.js",
+"const b=A.os.array[i*2],e=L[A.os.array[i*2+1]],",
+"const b=reel(A.os.array[i*2]),e=L[reel(A.os.array[i*2+1])],"
+],
+[
+"vue3.js",
+"q2.premultiply(q1.identity().slerp(q4,.5))}",
+"}/* the turn of the hand runs along the forearm: torsions() */"
+],
+[
+"vue3.js",
+"os[i].quaternion.copy(R[i]);Rb[i].copy(R[i])}",
+"os[i].quaternion.copy(R[i]);Rb[i].copy(R[i])}torsions(R,RT).forEach((q,i)=>{tors[i+1].position.copy(X[SUITE[i]]);tors[i+1].quaternion.copy(q)});"
+]
+]

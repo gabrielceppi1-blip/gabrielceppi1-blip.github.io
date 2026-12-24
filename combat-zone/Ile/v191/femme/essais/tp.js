@@ -1,0 +1,5 @@
+// The third person in a true match: A.t the outfit, A.m seconds, A.pitch, A.vise, A.marche
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,G=B.G,V=cz.V3;if(!G.on||A.neuf){if(G.on)B.quit();await zz(300);calm(0);cz.C.a.tenue=A.t??'sable';cz.C.a.montre=A.montre??'fonderie';cz.begin('mme',undefined,A.carte??'hameau');for(let i=0;i<200&&!G.on;i++)await zz(200);for(let i=0;i<80&&document.getElementById('charge').style.display!=='none';i++)await zz(200)}calm(1);cz.show(true);cz.opt.vue3=1;cz.C.a.tenue=A.t??cz.C.a.tenue;
+const J=cz.AI.actors;for(let i=0;i<30*(A.sec??3);i++){G.hp=100;cz.keys.KeyW=A.marche?1:0;cz.tick(1/30)}cz.keys.KeyW=0;if(A.yaw!==undefined||A.pitch!==undefined)cz.look(A.yaw??0,A.pitch??0);
+let N=performance.now();if(A.go)cz.go(...A.go);for(let i=0;i<(A.img??45);i++){G.hp=100;cz.keys.KeyW=A.marche?1:0;cz.tick(1/30);if(i>(A.img??45)-22)cz.draw(1/30,N+=33)}cz.keys.KeyW=0;
+const nan=V.X.map((p,i)=>isNaN(p.x)?i:-1).filter(i=>i>=0);return JSON.stringify({nan,on:[V.on,V.vu,+V.d.toFixed(2)],p:cz.state,peau:V.peau?.geometry.index.count/3,montre:V.M.children.length})

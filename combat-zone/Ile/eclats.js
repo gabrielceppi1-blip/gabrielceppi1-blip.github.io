@@ -45,8 +45,15 @@ export const VIFS={
    A=mix(vec3(.004,.016,.013)+vec3(.010,.040,.030)*smoothstep(.4,.8,a.r),vec3(.002),sh*.6);A=mix(A,go,al);E=go*al*.16+vec3(.55,.33,.06)*al*pow(max(0.,sin(q.z*11.-t*1.1+a.r*6.)),8.)*.5;R=mix(.10,.26,al);M=mix(.1,.92,al);`},
  laque:{t:'Laque de sang',r:3,c:7500,b:[[1,.035,.05]],i:.2,p:['#2a0205','#b3101a'],d:'Une laque rouge profonde. Pose la main dessus : elle a un pouls.',
   s:`vec4 a=N3(q*1.9),b=N3(q*2.7+(a.rgb-.5)*.55-V*.045),c=N3(q*5.+(b.rgb-.5)*.3-V*.03);float T=fract(t*.62-(-q.z)*.42),pu=exp(-T*6.)+.62*exp(-abs(T-.24)*15.);float v=smoothstep(.80,.97,b.g),v2=smoothstep(.88,.985,c.g)*smoothstep(.35,.6,a.r);
-   A=mix(vec3(.022,.0,.002),vec3(.36,.005,.010),smoothstep(.22,.85,a.r*.6+b.r*.4))*(.35+.75*fr0);A=mix(A,vec3(.008,.0,.001),(v*.8+v2*.5)*(1.-.7*min(1.,pu)));E=vec3(.26,.003,.007)*pu*(.12+.6*a.r)+vec3(1.25,.070,.050)*(v*.70+v2*.35)*pu*(.35+a.r)+vec3(.05,.0,.001)*(v+v2);R=.07;M=.10;`}};
-export const NOMS=Object.keys(VIFS);
+   A=mix(vec3(.022,.0,.002),vec3(.36,.005,.010),smoothstep(.22,.85,a.r*.6+b.r*.4))*(.35+.75*fr0);A=mix(A,vec3(.008,.0,.001),(v*.8+v2*.5)*(1.-.7*min(1.,pu)));E=vec3(.26,.003,.007)*pu*(.12+.6*a.r)+vec3(1.25,.070,.050)*(v*.70+v2*.35)*pu*(.35+a.r)+vec3(.05,.0,.001)*(v+v2);R=.07;M=.10;`},
+ nacre:{t:'Nacre sertie',r:4,c:15000,b:[[1,.80,.50],[1,.93,.86]],i:.5,p:['#8a6530','#efe3d2'],d:'Des perles de nacre serties une à une dans l’or brossé. Elles s’allument quand l’arme tourne.',
+  s:`vec2 g=vA==0?q.zy:vA==1?q.xz:q.xy;vec2 a=g/.0058,s=vec2(1.,1.7320508),A1=mod(a,s)-s*.5,B1=mod(a-s*.5,s)-s*.5;bool k=dot(A1,A1)<dot(B1,B1);vec2 c=k?A1:B1,id=floor((a-c)*4.+.5);float d=length(c)*2.,fw=length(fwidth(a))*1.2,h1=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453),h2=fract(h1*57.31),r=.70+.07*h1,w=vA==0?vW.x:vA==1?vW.y:vW.z;
+   float pl=smoothstep(.56,.80,w),loin=1.-smoothstep(.35,.9,fw),b=(1.-smoothstep(r-.03-fw,r+.03+fw,d))*pl;vec2 m=c*2./r;float z=sqrt(max(.02,1.-min(dot(m,m),.98))),sg=vA==0?sign(vCn.x):vA==1?sign(vCn.y):sign(vCn.z);vec3 n=normalize(vA==0?vec3(sg*z,m.y,m.x):vA==1?vec3(m.x,sg*z,m.y):vec3(m.x,m.y,sg*z)),N0=normalize(vCn);n=normalize(mix(N0,n,loin));
+   vec3 rf=reflect(-V,n);rf.x*=vCn.x>0.?-1.:1.;float ph=max(dot(n,V),0.),e1=pow(max(dot(rf,normalize(vec3(-.62,.70,.34))),0.),26.),e2=pow(max(dot(rf,normalize(vec3(-.66,.22,-.70))),0.),20.),e3=pow(max(dot(rf,normalize(vec3(-.70,-.20,.68))),0.),20.);
+   vec3 ir=.5+.5*cos(6.2832*(vec3(.02,.36,.68)+(1.-ph)*.95+h2*.42+t*.012)),pe=mix(vec3(.80,.73,.67),ir*vec3(1.,.93,1.),.36)*(.10+.62*smoothstep(.05,1.,ph));
+   float br=.86+.20*fract(sin(floor((vA==1?q.x:q.y)*5200.)*12.9898)*43758.5453)*loin,creux=1.-.72*smoothstep(r+.34,r+.02,d)*pl;vec3 or=vec3(1.,.745,.315)*br*creux;vec2 f=fract(q.zy*2600.+q.x*1700.)-.5;float gz=fract(sin(dot(floor(q.zy*2600.+q.x*1700.),vec2(41.3,17.7)))*9371.7),et=smoothstep(.985,1.,cos((dot(V,vec3(31.,23.,37.))+gz*6.2832)*1.))*step(.72,gz)*(1.-smoothstep(.15,.4,length(f)))*(1.-smoothstep(.25,.7,fwidth(q.z*2600.)))*(1.-b);
+   A=mix(or*1.15,pe,b);E=(vec3(1.,.97,.93)*(e1*1.7+e2*.45)+ir*e3*.22)*b*(.35+.65*loin)+vec3(1.,.84,.50)*et*1.9;R=mix(.25,.13,b);M=mix(1.,.0,b);`}};
+export const NOMS=Object.keys(VIFS).filter(k=>k!=='nacre');/* the page of the shop has eight places; the ninth is bought in the ARSENAL */
 /** t: the clock of the paints. e: how much of their own light is left (less when the eye is on the sights). */
 export const HEURE={value:0},FORCE={value:.7};
 let arret=null;/** A still picture is taken at the best moment of its paint; then the clock goes on. */
@@ -63,7 +70,7 @@ export function grain(n=512){if(bruit)return bruit;const F=(cells,seed,oct)=>{co
 const copies=new Map;
 /** The same material, alive. The caller has already left the glass, the lights and the cartridges alone. */
 export function vif(m,k){const key=m.uuid+k;if(copies.has(key))return copies.get(key);const n=m.clone(),before=m.onBeforeCompile,cle=m.customProgramCacheKey?.bind(m);n.name=m.name;
- n.onBeforeCompile=(s,r)=>{before?.call(m,s,r);s.uniforms.vN={value:grain()};s.uniforms.vT=HEURE;s.uniforms.vE=FORCE;
+ n.onBeforeCompile=(s,r)=>{before?.call(m,s,r);/* the materials of the world already have a « vW »: theirs changes its name here, or nothing compiles and the weapon vanishes */for(const k of['vertexShader','fragmentShader'])s[k]=s[k].replace(/\bvW\b/g,'vWm');s.uniforms.vN={value:grain()};s.uniforms.vT=HEURE;s.uniforms.vE=FORCE;
   s.vertexShader='varying vec3 vCp,vCn,vCv;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvCp=position;vCn=normal;vCv=inverse(mat3(modelViewMatrix))*(-mvPosition.xyz);');
   s.fragmentShader='varying vec3 vCp,vCn,vCv;uniform sampler2D vN;uniform float vT,vE;vec3 vL;float vR,vM_;vec3 vW;int vA,vB;float vK;\n/* the picture is laid from the side that faces it; a second side is read only near the edges */vec4 N1(vec3 q,float l,int k){return textureLod(vN,k==0?q.zy:k==1?q.xz:q.xy,l);}vec4 N3(vec3 q){vec3 a=dFdx(q),b=dFdy(q);float l=.5*log2(max(dot(a,a),dot(b,b))*262144.+1e-9)-.35;vec4 r=N1(q,l,vA);if(vK>.0)r=mix(r,N1(q,l,vB),vK);return r;}\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
   {vW=pow(abs(normalize(vCn)),vec3(6.));vW/=vW.x+vW.y+vW.z;vA=vW.x>vW.y&&vW.x>vW.z?0:vW.y>vW.z?1:2;vB=vA==0?(vW.y>vW.z?1:2):vA==1?(vW.x>vW.z?0:2):(vW.x>vW.y?0:1);{float a=vA==0?vW.x:vA==1?vW.y:vW.z,b=vB==0?vW.x:vB==1?vW.y:vW.z;vK=.5*smoothstep(.05,.5,b/(a+b));}vec3 q=vCp,V=normalize(vCv),A=vec3(0.),E=vec3(0.);float t=vT,R=.3,M=0.,fr0=abs(dot(V,normalize(vCn))),l=dot(diffuseColor.rgb,vec3(.3,.59,.11));${VIFS[k].s}
@@ -110,7 +117,7 @@ const grains=mk(g2,NG,`attribute vec4 iA,iB,iC,iD;uniform float t;varying vec2 u
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`);
-const FORME={encre:2,aurore:0,braise:0,foudre:0,huile:2,glace:1,feuilles:1,laque:2},R=x=>(Math.random()-.5)*x;
+const FORME={encre:2,aurore:0,braise:0,foudre:0,huile:2,glace:1,feuilles:1,laque:2,nacre:0},R=x=>(Math.random()-.5)*x;
 function grain1(p,vx,vy,vz,T_,c,z,f,w){const i=nG++%NG,t=sec();met(gA,i,p.x,p.y,p.z,t);met(gB,i,vx,vy,vz,T_);met(gC,i,c.r,c.g,c.b,z);met(gD,i,f,Math.random(),w,0);finG=Math.max(finG,t+T_);grains.visible=true}
 /** One shot from a to b; touche: something stopped it. */
 function tire(a,b,q,touche,fin=1){if(!q)return;const i=nT++%NT,t=sec();met(tA,i,a.x,a.y,a.z,t);met(tB,i,b.x,b.y,b.z,.052*fin);met(tC,i,q.c.r,q.c.g,q.c.b,Math.random());finT=t+.5;trait.visible=true;

@@ -5,7 +5,7 @@ const el=document.createElement('div'),v=document.createElement('video'),o=docum
 v.muted=v.loop=v.playsInline=v.disableRemotePlayback=true;v.defaultMuted=true;v.preload='auto';for(const a of['muted','playsinline','webkit-playsinline','loop'])v.setAttribute(a,'');v.tabIndex=-1;el.append(v,o);
 let ready=false,want=false,dead=false,see=null;const lit=n=>{const e=window.FICHIERS?.[n]??document.querySelector(`script[data-f="${n}"]`);if(!e)return null;
  // Written in the page: it is whole once something follows it.
- if(e.nodeType){if(!e.nextSibling&&document.readyState==='loading')return null;const s=atob(e.textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}return e instanceof Uint8Array?e:null};
+ if(e.nodeType){if(!e.nextSibling&&document.readyState==='loading')return null;return window.CZ_B(e.textContent,+e.dataset.n)}return e instanceof Uint8Array?e:null};
 /** A browser that cannot play it shows its finest picture. */
 const still=()=>{if(dead)return;dead=true;v.remove();const b=lit('film_fixe.webp');if(!b)return;el.style.background=`url(${URL.createObjectURL(new Blob([b],{type:'image/webp'}))}) center/cover`;el.style.opacity=1};
 const play=()=>{if(want&&ready&&!dead)v.play()?.catch(()=>{})};

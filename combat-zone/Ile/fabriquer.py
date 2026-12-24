@@ -60,10 +60,24 @@ if os.environ.get('OTER') and os.path.exists(os.environ['OTER']):
 # One element for each file: the browser never has to hold them all as one program, and each is let go once read.
 # The shapes are packed (half their weight); the page opens them itself, a few at a time, before the game starts.
 import zlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ordre import ordre, TETE
+from dense import code, ascii_page, ascii_js, JS as CZ_B      # the files are 3 % heavier in the page than on the disk, not 33 %: the page is read as windows-1252 and written in bytes
 def tag(n, p):
-    d = open(p, "rb").read(); z = n.endswith(".bin") and len(d) > 30000
-    return f'<script type="b"{" data-z" if z else ""} data-f="{n}">{base64.b64encode(zlib.compress(d, 9) if z else d).decode()}</script>'
-PLI = """window.CZ_PLI=(async()=>{const L=[...document.querySelectorAll('script[data-z]')],un=async()=>{for(let e;e=L.shift();){const s=atob(e.textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);e.textContent='';FICHIERS[e.dataset.f]=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}};await Promise.all([un(),un(),un(),un()])})();window.CZ_RATE=e=>{const t=document.getElementById('texte');if(t)t.textContent=typeof DecompressionStream==='undefined'?'Ton navigateur est trop vieux. Ouvre le jeu avec Chrome, Edge ou Firefox à jour.':'Le fichier du jeu est abîmé : télécharge-le de nouveau.';console.error(e)};"""
-data = "</script>\n" + "\n".join(tag(n, p) for n, p in sorted(files.items(), key=lambda t: not t[0].startswith('film'))) + "\n<script>for(const e of document.querySelectorAll('script[data-f]'))FICHIERS[e.dataset.f]=e;" + PLI
-open(PAGE, "w").write(open(os.path.dirname(os.path.abspath(__file__)) + "/page.html").read().replace("LANCEMENT", "data:image/webp;base64," + base64.b64encode(open(os.path.dirname(os.path.abspath(__file__)) + "/images/lancement.webp", "rb").read()).decode()).replace("/*FICHIERS*/", data).replace("/*JEU*/", "window.CZ_JEU=()=>{" + open(JS).read().replace("</script", "<\\/script") + "\n};CZ_PLI.then(CZ_JEU).catch(CZ_RATE)"))
+    d = open(p, "rb").read(); z = n.endswith(".bin") and len(d) > 30000; d = zlib.compress(d, 9) if z else d
+    return b'<script type="b"%s data-n="%d" data-f="%s">%s</script>' % (b" data-z" if z else b"", len(d), "".join(c if c < "\x7f" else "&#%d;" % ord(c) for c in n).encode(), code(d))
+# The menu, then the program, then all the rest: the browser runs the program as soon as it has read that far, and goes on reading behind the menu.
+HERE = os.path.dirname(os.path.abspath(__file__)); L, K = ordre(files, lambda n: open(files[n], "rb").read()); VU = b"\n<script>CZ_FILES.page()</script>\n"
+def suite(L, each):
+    out, q = [], 0
+    for n in L:
+        s = tag(n, files[n]); out.append(s); q += len(s)
+        if q > each: out.append(VU); q = 0
+    return b"\n".join(out)
+films = [n for n in L[:K] if n.startswith(TETE)]
+data = ascii_js(CZ_B + open(HERE + "/arrivee.js", encoding="utf8").read() + "\nCZ_FILES.note(" + json.dumps([[n, os.path.getsize(files[n])] for n in L], separators=(",", ":")) + f",{K});").encode() + b"</script>\n" + b"\n".join(tag(n, files[n]) for n in films) + VU + suite([n for n in L[:K] if n not in films], 8e6) + b"\n<script>CZ_FILES.page();"
+fin = b"</script>\n" + suite(L[K:], 6e6) + b"\n<script>CZ_FILES.fin()"
+a, b = ascii_page(open(HERE + "/page.html", encoding="utf8").read()).replace("LANCEMENT", "data:image/webp;base64," + base64.b64encode(open(HERE + "/images/lancement.webp", "rb").read()).decode()).split("/*FICHIERS*/"); b, c = b.split("/*JEU*/")
+with open(PAGE, "wb") as f:
+    for t in (a.encode("ascii"), data, b.encode("ascii"), ("window.CZ_JEU=()=>{" + ascii_js(open(JS, encoding="utf8").read().replace("</script", "<\\/script")) + "\n};CZ_PLI.then(CZ_JEU).catch(CZ_RATE)").encode("ascii"), fin, c.encode("ascii")): f.write(t)
 print(len(files), "fichiers", round(os.path.getsize(PAGE) / 1e6, 1), "Mo", sorted(((round(os.path.getsize(p) / 1e3), n) for n, p in files.items()), reverse=True)[:14])

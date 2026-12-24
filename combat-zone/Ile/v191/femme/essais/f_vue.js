@@ -1,0 +1,2 @@
+// Where to stand to look at a woman of the match: x,y,z,tx,ty,tz,fov
+const L=cz.AI.actors.filter(a=>a.alive&&a.kind===(A?.k??'femme'));const o=[];for(const a of L){const s=a.yaw+(A?.g??.5),d=A?.d??2.1,x=a.x-Math.sin(s)*d,z=a.z-Math.cos(s)*d;const libre=!cz.W.shot?.({origin:new cz.T.Vector3(a.x,a.y+1.5,a.z),direction:new cz.T.Vector3(x-a.x,0,z-a.z).normalize()},d);o.push([x,a.y+(A?.h??1.55),z,a.x,a.y+(A?.t??1.28),a.z,A?.f??38].map(v=>+v.toFixed(2)).join(',')+' '+a.clip+' '+a.team+' '+libre)}return o.join('\n')

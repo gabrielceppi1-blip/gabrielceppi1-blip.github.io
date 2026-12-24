@@ -1,0 +1,152 @@
+[
+[
+"modes_plus.js",
+"{id:'esc',t:'Escarmouche',",
+"{id:'esc',t:'Escarmouche',net:1,"
+],
+[
+"modes_plus.js",
+"{id:'tournoi',t:'Tournoi d’escarmouche',",
+"{id:'tournoi',t:'Tournoi d’escarmouche',net:1,"
+],
+[
+"modes_plus.js",
+"{id:'conf',t:'Kill confirmé',",
+"{id:'conf',t:'Kill confirmé',net:1,"
+],
+[
+"modes_plus.js",
+"{id:'inf',t:'Infecté',",
+"{id:'inf',t:'Infecté',net:1,"
+],
+[
+"reseau.js",
+"const NOMS={mme:'Match à mort par équipe',",
+"const NOMS={esc:'Escarmouche',tournoi:'Tournoi d’escarmouche',conf:'Kill confirmé',inf:'Infecté',mme:'Match à mort par équipe',"
+],
+[
+"reseau.js",
+"${tile('duo',g.pic('carte.webp'),",
+"${tile('esc',g.map('depot9'),'Toi et ton ami contre 2, armes au hasard')}${tile('tournoi',g.map('usine'),'8 équipes, une seule gagne')}${tile('conf',g.map('cale'),'Ramassez les plaques des ennemis')}${tile('inf',g.map('ruines'),'Survivez, ou changez de camp')}${tile('duo',g.pic('carte.webp'),"
+],
+[
+"reseau.js",
+"<div class=\"m\" style=\"grid-template-columns:1fr 1fr\">",
+"<div class=\"m tout\">"
+],
+[
+"reseau.js",
+"#salon .m button:last-child{grid-column:1/-1}",
+"#salon .d:has(.tout){grid-template-columns:1fr 2fr}#salon .sb:has(.tout){width:min(calc(1680*var(--u)),94vw)}"
+],
+[
+"modes_plus.js",
+"for(const p of V.P)if(!p.me)naitre(p,true);o.me(true);c.say('INFECTÉ",
+"S.gm=null;if(guest()){S.gm={g1:V.P[0].g1,g2:V.P[0].g2,inf:0};V.P.length=1}else for(const[i,q]of(net()?.crew??[]).filter(q=>q.pid).entries())Object.assign(V.P[1+i],{ami:q.pid,name:q.nom});for(const p of V.P)if(!p.me&&!p.ami)naitre(p,true);o.me(true);c.say('INFECTÉ"
+],
+[
+"modes_plus.js",
+"a.ally=p.team===0}for(const a of AI.actors)if(a.alive)a.alarm=null}",
+"a.ally=p.team===0;if(a.remote)a.mordu=p.inf?1:0}for(const a of AI.actors)if(a.alive)a.alarm=null}\n/** A friend who has changed sides gets up with the look and the walk of the others of his side, on every screen. */\nX.marche=(a,dt)=>{if(!a.sain){a.sain=a.kind;a.kind=MORTS[a.pid%MORTS.length]}if((a.coupT=(a.coupT??0)-dt)>0)return;const q=a.v>3.8?'z_sprint':a.v>1.7?'z_court':a.v>.3?'z_marche':'z_repos';PP.play(a,q,clamp(a.v/({z_sprint:5,z_court:2.6,z_marche:.95}[q]??1),.6,1.6))};c.net?.listen?.('griffe',(m,a)=>{if(a?.mordu){a.coupT=.6;PP.play(a,'z_frappe',1.25,true)}});"
+],
+[
+"modes_plus.js",
+"shield:(d,by)=>by?.player?d:",
+"shield:(d,by)=>by?.player||by?.remote?d:"
+],
+[
+"modes_plus.js",
+"if(p.me){camps();mue()}else{const a=p.a",
+"if(p.me){camps();mue()}else if(p.ami)camps();else{const a=p.a"
+],
+[
+"modes_plus.js",
+"S.coup=.72;S.porte=.17;",
+"S.coup=.72;S.porte=.17;net()?.send({k:'griffe'});"
+],
+[
+"modes_plus.js",
+"else SR.S.n=Math.min(SR.S.n,8);if(V.phase!=='jeu')return;\n",
+"else SR.S.n=Math.min(SR.S.n,8);if(V.phase!=='jeu')return;if(guest()){if(S.av<=0)V.t=Math.max(0,V.t-dt);return}\n"
+],
+[
+"modes_plus.js",
+"(r.back-=dt)<=0&&!r.me){r.a=null;naitre(r,false)}",
+"(r.back-=dt)<=0&&!r.me&&!r.ami){r.a=null;naitre(r,false)}"
+],
+[
+"modes_plus.js",
+"const m=moi();G.dead=3;if(!m.inf){m.inf=1;",
+"const m=moi();G.dead=3;if(!m.inf){m.inf=1;if(S.gm)S.gm.inf=1;"
+],
+[
+"modes_plus.js",
+"V.phase==='arbre'?S.T.E.map(e=>[e.n,e.moi?1:0]):0]:0]:0;",
+"V.phase==='arbre'?S.T.E.map(e=>[e.n,e.moi?1:0]):0]:0]:S.on==='inf'?[f2(S.av),S.dern?S.dern.me?0:S.dern.ami||-1:-1,V.why||'']:0;"
+],
+[
+"modes_plus.js",
+"dit(ev)}return false}\n",
+"dit(ev)}return false}\n if(S.on==='inf'){const m=moi(),av=S.av,L=new Map;S.av=x[0];for(const a of AI.actors)if(a.alive)L.set(a.name,a);for(const q of V.P){q.inf=q.pl?1:0;if(!q.me)q.a=L.get(q.name)??q.a}const pris=m.pl&&!S.gm.inf&&V.phase==='jeu';if(pris)S.gm.inf=1;Object.assign(m,S.gm);camps();if(pris)mue();else if(av>0&&S.av<=0){const q=V.P.find(q=>q.inf);if(q)c.say(q.name+' EST INFECTÉ',3);c.tone(110,.3,1.2);c.tone(147,.2,1.4)}\n  const R_=vivants(),d=R_.length===1&&S.av<=0?R_[0]:null;if(d&&!S.dernier&&V.phase==='jeu')c.say(d.me?'TU ES LE DERNIER SURVIVANT : tiens jusqu’au bout':'DERNIER SURVIVANT : '+d.name,3.6);S.dernier=d;if(p==='bilan'){V.why=x[2];o.end(R_.length?!m.inf:!!m.inf&&x[1]!==net()?.pid);return true}return false}\n"
+],
+[
+"modes_plus.js",
+"X.col=p=>duel()?X.vie(p):p.pl||0;",
+"X.col=p=>duel()?X.vie(p):S.on==='inf'?p.inf?1:0:p.pl||0;"
+],
+[
+"reseau.js",
+"else{a.veil=false;g.AI.legs(a)}",
+"else{a.veil=false;if(a.mordu)g.BR.AM.X.marche(a,dt);else g.AI.legs(a)}"
+],
+[
+"modes_plus.js",
+"X.stop=()=>{ouvre();",
+"/** The host has gone. True: the match goes on here; false: it cannot; undefined: like the ordinary modes. */\nX.releve=nom=>{if(!S.on)return;if(V.phase==='bilan'||!V.P.length)return false;if(S.on==='conf'){S.nev+=1000;for(const q of S.pl)q.name??='un joueur';return}const L=new Map,N=melange(c.names()),teint=t=>{const s=R(.9,1.1);return t?[s,s*.95,s*.9]:[s,s,s]};for(let i=AI.actors.length;i--;){const a=AI.actors[i];if(!a.puppet&&!a.remote)continue;if(a.alive&&!a.remote)L.set(a.name,a);AI.actors.splice(i,1)}V.guest=false;V.raid=25;V.hold=0;S.noms=N;\n for(const r of V.P)if(!r.me){if(r.name===nom)r.name=N.pop()??r.name;Object.assign(r,{ami:0,back:0,a:null,gun:0,tint:teint(r.team),kind:r.team?'raid':pick(['soldat','soldat2'])})}\n if(S.on==='inf'){const F=()=>pick(armesDe(Math.random()<.5?'pompe':'pm'));S.fuite=[null,null,null];S.fT=0;S.dernier=null;V.P.forEach((r,i)=>{if(r.me)return;const p=L.get(r.name);Object.assign(r,{g1:F(),g2:pick(armesDe('poing')),groupe:i%3,premier:0,kind:pick(['soldat','soldat2','raid'])});if(!p){r.back=R(1,2.5);return}const a=naitre(r,false,p);a.hp=Math.min(a.hp,Math.max(1,p.hp));a.yaw=a.look=p.yaw});camps();if(V.phase==='pret')V.wait=Math.max(V.wait,1);return true}\n if(S.T){for(const e of S.T.E)e.f??=e.moi?1:R(.8,1.25);S.tm=S.T.M[S.T.tour].map(()=>R(16,40))}if(V.phase==='arbre')return true;const f=V.us>=V.goal||V.them>=V.goal;S.rang=0;sol(S.nsol??S.ordre[0]);if(f){V.phase='fin';V.wait=1.5;return true}if(V.phase!=='fin')V.round=Math.max(0,V.round-1);manche();return true};\nX.stop=()=>{ouvre();"
+],
+[
+"modes.js",
+"tie,why,P,plus_]){const p=PH[ph];",
+"tie,why,P,plus_]){if(V.mode==='inf'&&V.phase==='bilan')return;const p=PH[ph];"
+],
+[
+"modes.js",
+"function releve(){if(!tdm()||",
+"function releve(nom){const xr=X.releve(nom);if(xr!==undefined)return xr;if(!tdm()&&V.mode!=='conf'||"
+],
+[
+"regles.js",
+"{if(!G.on||G.dead>1e6||G.spec||G.duel||c.film?.on",
+"{if(!G.on||G.dead>1e6&&!G.arene||G.spec||G.duel||c.film?.on"
+],
+[
+"regles.js",
+"G.arene&&!AM.releve()",
+"G.arene&&!AM.releve(nom)"
+],
+[
+"reseau.js",
+"if(N.host&&z&&!z.remote&&z.alive){g.AI.S.boum",
+"if(N.host&&z&&!z.remote&&z.alive&&!(G.arene&&g.BR.AM.V.phase!=='jeu')){g.AI.S.boum"
+],
+[
+"reseau.js",
+"setTimeout(()=>{if(R===r&&need){need.clear();ripe()}},45000)})}",
+"setTimeout(()=>{if(R===r&&need){need.clear();ripe()}},45000)}).catch(e=>{console.error('[carte]',e);if(R!==r||!need)return;const q=g.$('charge');if(q)q.style.display='none';g.stay?.();lache();r.message='La carte ne s’est pas ouverte. Relancez la partie.';publish()})}"
+],
+[
+"jeu.js",
+"import {triche} from './triche.js';",
+"import {triche} from './triche.js';\nimport {garder} from './secours.js';"
+],
+[
+"jeu.js",
+"cz.free=true;if(on())document.exitPointerLock();$('charge').style.display='flex';",
+"cz.free=true;if(on())document.exitPointerLock();garder({C,NET,BR,quit:()=>quit(),carte:()=>W.here?.K.zom&&W.here.id});cz.manual=true;$('charge').style.display='flex';"
+],
+[
+"jeu.js",
+"[8,2,0][PRUDENT],gl.capabilities.maxSamples)});if(PRUDENT<2)",
+"[8,2,0][PRUDENT],gl.capabilities.maxSamples,w*p*h*p>6e6?2:w*p*h*p>2.5e6?4:8)});if(PRUDENT<2)"
+]
+]

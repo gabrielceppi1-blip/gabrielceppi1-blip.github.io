@@ -1,6 +1,7 @@
 // The air of a place: its sky, the haze that takes the colour of the sun, shadows that soften with distance, water on the ground. Every map has its own.
 import * as T from 'three';
 import {bytes,picture} from './monde.js';
+const F_=window.FICHIERS;
 import {ILE,AIR2} from './iles.js';
 /** Read by every material, without a copy: 0-2 where the sun is, 3 time; 4-6 colour of the haze towards it, 7 where all is hidden; 8 foot of the mist, 9 how fast it thins out above, 10 how much it hugs the ground, 11 wet ground; 12 puddles, 13-15 the least light there is anywhere (nobody hides in pure black). */
 export const AIR=new Float32Array(16);
@@ -90,7 +91,7 @@ if(ILE===2)AIRS.ile={...JOUR,...AIR2};
 export function atmosphere({gl,scene,sun,phone}){
  const cache={},U={t:{value:null},brume:{value:0},f:{value:scene.fog.color},nuit:{value:0},tour:{value:0},force:{value:1},vrai:{value:1},mont:{value:new T.Vector2(38,48)},teinte:{value:new T.Vector3(1,1,1)},sous:{value:new T.Vector3(.1,.1,.1)},disque:{value:new T.Vector3(1,.8,.6)},haut:{value:new T.Vector3(-.02,.16,.94)},airZ:{value:AIR}};
  const mat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:U,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:DOME}),dome=new T.Mesh(new T.SphereGeometry(1200,48,24),mat);dome.frustumCulled=false;dome.renderOrder=-1;const V=new T.Vector3;
- const load=n=>cache[n]??=(async()=>{const t=new T.Texture(await picture(bytes(n)));t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter;t.needsUpdate=true;return t})().catch(e=>{console.warn(e);delete cache[n];return U.t.value});
+ const load=n=>cache[n]??=(async()=>{await F_[n]?.attend;const t=new T.Texture(await picture(bytes(n)));t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter;t.needsUpdate=true;return t})().catch(e=>{console.warn(e);delete cache[n];return U.t.value});
  let env=null,film={...FILM},lieu=JOUR;const pm=new T.PMREMGenerator(gl);
  const F={dome,lieu:()=>lieu,get film(){return film},load,
   /** What the shaders read, once a frame. */

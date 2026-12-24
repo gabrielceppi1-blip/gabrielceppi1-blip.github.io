@@ -1,0 +1,162 @@
+[
+[
+"ia.js",
+"import {tire} from './noms.js';",
+"import {tire} from './noms.js';\nimport {cerveaux} from './cerveaux.js';"
+],
+[
+"ia.js",
+"const m=a.hu&&H.detour(a,...a.want),A=",
+"const m=a.hu&&(H.detour(a,...a.want)??C.detour(a,...a.want)),A="
+],
+[
+"ia.js",
+"const e=1+bd*.12;a.last=",
+"if(a.c&&!S.arene&&Math.random()>C.ose(a,b)*1.6)return;const e=1+bd*.12;a.last="
+],
+[
+"ia.js",
+"function home(a){const z=c.zone()",
+"function home(a){if(a.c)return C.maison(a,c.zone())?.h??null;const z=c.zone()"
+],
+[
+"ia.js",
+"function solve(n){while(n-->0&&asks.length){",
+"function solve(n){const t0=performance.now();while(n-->0&&asks.length&&performance.now()-t0<4){"
+],
+[
+"ia.js",
+"function wander(a){const z=c.zone()",
+"function wander(a){a.c_but=null;const q0=S.arene||a.ally?null:C.coin(a);if(q0){travel(a,...q0);return}const z=c.zone()"
+],
+[
+"ia.js",
+"<=(a.brave<.5?3:2)){const q=ST.any",
+"<=C.pieces(a)){const q=ST.any"
+],
+[
+"ia.js",
+"(i.lv??0)>(a.lv??0)+.5:",
+"(i.lv??0)>(a.lv??0)+.5||C.aime(a,i):"
+],
+[
+"ia.js",
+"a.stay=R(1.2,a.brave<.5?6:3)",
+"a.stay=C.reste(a)"
+],
+[
+"ia.js",
+"a.h0.z-a.z)<45&&!z.closing",
+"a.h0.z-a.z)<(a.c?200:45)&&!z.closing"
+],
+[
+"ia.js",
+"(z.closing||z.left<off/4.6+(a.arm?a.wary:Math.min(a.wary,9)))",
+"C.part(a,off,z)"
+],
+[
+"ia.js",
+"if(a.state==='fuite'){if(follow(a,5.4,dt)",
+"if(a.state==='fuite'){if(follow(a,C.presse(a,z),dt)"
+],
+[
+"ia.js",
+"a.hold=R(2.2,5);a.inside=true;loot(a)",
+"a.hold=C.pause(a);a.inside=true;loot(a)"
+],
+[
+"ia.js",
+"follow(a,a.i_sauf===zn||!a.arm?5.4:4.9,dt)",
+"follow(a,a.i_sauf===zn||!a.arm?5.4:C.presse(a,z),dt)"
+],
+[
+"ia.js",
+"a.wx=a.wz=0;const h=z.phase<4?home(a):null;if(h&&",
+"a.wx=a.wz=0;if(C.mene(a,dt,z))return;const h=z.phase<4?home(a):null;if(h&&"
+],
+[
+"ia.js",
+"a.door=h.doors.reduce(",
+"a.door=C.porte(a,h)??h.doors.reduce("
+],
+[
+"ia.js",
+"const r=Math.random();arm(a,r<.28?0:",
+"const r=Math.random();arm(a,a.c?C.arme(a):r<.28?0:"
+],
+[
+"ia.js",
+"function falling(a,dt){",
+"function falling(a,dt){if(a.c&&!a.ally){C.tombe(a,dt);return}"
+],
+[
+"ia.js",
+"let turn=0;const alive=",
+"const C=cerveaux({S,W,wall,ix,X,Z,free,linked,nearFree,actors,HOMES,c,player,travel,follow,vise,PP});\nlet turn=0;const alive="
+],
+[
+"ia.js",
+"turn++;H.tick(dt);",
+"turn++;H.tick(dt);C.tick(dt);"
+],
+[
+"ia.js",
+"const clear=()=>{H.vide();",
+"const clear=()=>{H.vide();C.vide();"
+],
+[
+"ia.js",
+"function plane(p,d){for(const a of actors){",
+"function plane(p,d){C.avion(p,d);for(const a of actors){"
+],
+[
+"ia.js",
+"const t=pick(h.doors).o;drop(a,p.x+R(-2,2),p.y-3,p.z+R(-2,2),...t)",
+"const t=a.c_ou??pick(h.doors).o;drop(a,p.x+R(-2,2),p.y-3,p.z+R(-2,2),...t);if(a.c)C.largue(a)"
+],
+[
+"ia.js",
+"return{releve,straight:",
+"return{C,vol:()=>actors.some(a=>a.alive&&!a.ally&&(a.state==='avion'||a.state==='saut')),releve,straight:"
+],
+[
+"quad.js",
+"a.state!=='fuite'&&a.state!=='aller'||!a.path?.length",
+"a.state!=='fuite'&&a.state!=='aller'&&!a.c_but||!a.path?.length"
+],
+[
+"quad.js",
+"if(Math.random()<.4){a.pasQuad=24;continue}",
+"if(Math.random()<(a.c?.k==='pilote'?0:.4)){a.pasQuad=24;continue}"
+],
+[
+"quad.js",
+"let near2=null,tour=0;",
+"let near2=null,tour=0;AI.S.quads=all;"
+],
+[
+"regles.js",
+"const PHASES=[[90,60,255,2],[70,55,140,4],[55,45,70,7],",
+"/** Before the first one: two whole minutes, from the moment one has his feet on the ground. */\nconst PHASES=[[120,60,255,2],[75,55,140,4],[60,45,70,7],"
+],
+[
+"regles.js",
+"G.left-=dt;if(G.closing){const k=",
+"G.left-=dt;if(!G.phase&&!G.closing){if(!G.pied&&!G.dead&&AI.vol())G.left=PHASES[0][0];else if(G.next&&!G.next.dit){G.next.dit=1;say('DEUX MINUTES pour t’équiper avant la première zone',5)}}if(G.closing){const k="
+],
+[
+"regles.js",
+"`Zone ${G.phase+1}/6 · ${mm(G.left)}`",
+"G.phase?`Zone ${G.phase+1}/6 · ${mm(G.left)}`:`Première zone dans ${mm(G.left)}`"
+],
+[
+"regles.js",
+"Object.assign(AI.S,{chests:",
+"Object.assign(AI.S,{colisR:()=>G.on&&!G.survie&&!G.arene?CH.drops:[],chests:"
+],
+[
+"regles.js",
+"1-G.t/540",
+"1-Math.max(0,G.t-35)/590"
+]
+]

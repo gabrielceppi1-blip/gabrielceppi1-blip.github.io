@@ -1,0 +1,5 @@
+import fs from 'fs';
+const F='../f/',J=n=>JSON.parse(fs.readFileSync(F+n)),D=J('perso.json'),bin=fs.readFileSync(F+'perso.bin');
+const body=r=>{const n=r.nv,S=20,dv=new DataView(bin.buffer,bin.byteOffset+r.v,n*S),p=new Float32Array(n*3),b=new Uint8Array(n*2),w=new Uint8Array(n*2),u=new Uint8Array(n);for(let i=0;i<n;i++){const o=i*S;for(let k=0;k<3;k++)p[i*3+k]=dv.getInt16(o+k*2,true)/32767*2.5;u[i]=dv.getUint8(o+6);for(let k=0;k<2;k++){b[i*2+k]=dv.getUint8(o+16+k);w[i*2+k]=dv.getUint8(o+18+k)}}return{n,p,b,w,u}};
+for(const k of process.argv.slice(2)){const g=body(D.gens[k].lod[1]);console.log('==',k,g.n);const B={};for(let i=0;i<g.n;i++){const b=g.w[i*2]>=g.w[i*2+1]?g.b[i*2]:g.b[i*2+1],q=B[b]??=({n:0,u0:255,u1:0,u:0,lo:[9,9,9],hi:[-9,-9,-9]});q.n++;q.u+=g.u[i];q.u0=Math.min(q.u0,g.u[i]);q.u1=Math.max(q.u1,g.u[i]);for(let c=0;c<3;c++){q.lo[c]=Math.min(q.lo[c],g.p[i*3+c]);q.hi[c]=Math.max(q.hi[c],g.p[i*3+c])}}
+for(const b in B){const q=B[b];console.log(b.padStart(2),String(q.n).padStart(5),'haut',(q.u0/255).toFixed(2),(q.u/q.n/255).toFixed(2),(q.u1/255).toFixed(2),'lo',q.lo.map(v=>v.toFixed(3)).join(' '),'hi',q.hi.map(v=>v.toFixed(3)).join(' '))}}

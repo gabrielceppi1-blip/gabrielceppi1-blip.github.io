@@ -1,8 +1,8 @@
-// Five classes: two weapons each, with their own accessories and paint, and three perks. The one in use is also written where the rest of the game has always read it (a.classe, the set and the paint of each weapon, a.atouts): it is the truth, the class only follows it.
+// Up to ten classes (five at the beginning): two weapons each, with their own accessories and paint, and three perks. The one in use is also written where the rest of the game has always read it (a.classe, the set and the paint of each weapon, a.atouts): it is the truth, the class only follows it.
 import {ARMS,PARTS,fits} from './fusils.js';
 import {CAMOS} from './camos.js';
 import {ATOUTS,signe} from './atouts.js';
-export const NB=5,LONG=14;
+export const NB=5,MAX=10,LONG=14;
 const arme=n=>ARMS.find(a=>a.n===n),bonne=n=>{const a=arme(n);return!!a&&!a.spin&&!a.obus},copie=o=>JSON.parse(JSON.stringify(o??{}));
 /** The level of a weapon, counted as compte.js does. */
 const niveau=x=>{let l=1;while(l<20&&x>=350+l*150){x-=350+l*150;l++}return l};
@@ -19,18 +19,26 @@ export function range(a){const c=a.classes?.[a.choix];if(c)miroir(a,c)}
 function saine(a,c,i){const m=MODELES[i%MODELES.length],ok=(n,small)=>bonne(n)&&!!arme(n).small===small,o={nom:propre(c?.nom,i),armes:[ok(c?.armes?.[0],false)?c.armes[0]:m.armes[0],ok(c?.armes?.[1],true)?c.armes[1]:m.armes[1]],sets:{},camos:{},atouts:[0,1,2].map(r=>ATOUTS[c?.atouts?.[r]]?.r===r?c.atouts[r]:m.atouts[r])};
  for(const n of ARMS.map(a=>a.n)){const s=c?.sets?.[n];if(s&&typeof s==='object'){o.sets[n]={};for(const k in s)if(PARTS[s[k]]?.p===k)o.sets[n][k]=s[k]}if(CAMOS[c?.camos?.[n]])o.camos[n]=c.camos[n]}for(const n of o.armes){o.sets[n]??=monte(a,n,m.p);o.camos[n]??=a.armes?.[n]?.camo??'usine'}return o}
 /** The five classes of an account. An older one keeps what it had, untouched, as the first; the four others are made of weapons he has, with what is unlocked. */
-export function complete(a){const had=Array.isArray(a.classes)&&a.classes.length>0;a.choix=had&&a.choix>=0&&a.choix<NB?a.choix|0:0;
+export function complete(a){const had=Array.isArray(a.classes)&&a.classes.length>0;a.choix=had&&a.choix>=0&&a.choix<Math.min(MAX,a.classes.length)?a.choix|0:0;
  if(!had){const L=MODELES.filter(m=>m.armes[0]!==a.classe?.[0]).slice(0,NB-1);a.classes=[{nom:'Classe 1',armes:[],sets:{},camos:{},atouts:[]},...L.map(m=>vide(a,m))]}
- else{a.classes=a.classes.slice(0,NB).map((c,i)=>i===a.choix&&c&&typeof c==='object'?{...c,nom:propre(c.nom,i),sets:{...c.sets},camos:{...c.camos}}:saine(a,c,i));for(let i=a.classes.length;i<NB;i++)a.classes.push(vide(a,MODELES.find(m=>!a.classes.some(c=>c.armes[0]===m.armes[0]))??MODELES[i]))}
+ else a.classes=a.classes.slice(0,MAX).map((c,i)=>i===a.choix&&c&&typeof c==='object'?{...c,nom:propre(c.nom,i),sets:{...c.sets},camos:{...c.camos}}:saine(a,c,i));
  range(a);return a}
 /** Another class: the one in use is put away as it is, the new one takes its place everywhere. A weapon it does not know keeps what it has. */
-export function prend(a,k){if(!(k>=0&&k<NB)||!a.classes?.[k])return false;range(a);a.choix=k;const c=a.classes[k];a.classe=[...c.armes];a.atouts=[...c.atouts];for(const n in c.sets){const q=a.armes[n]??={xp:0,set:{},camo:'usine',kills:0};q.set=copie(c.sets[n]);q.camo=c.camos[n]??q.camo??'usine'}return true}
+export function prend(a,k){if(!(k>=0)||!a.classes?.[k])return false;range(a);met(a,k);return true}
+/** The class k goes where the game reads it. */
+function met(a,k){a.choix=k;const c=a.classes[k];a.classe=[...c.armes];a.atouts=[...c.atouts];for(const n in c.sets){const q=a.armes[n]??={xp:0,set:{},camo:'usine',kills:0};q.set=copie(c.sets[n]);q.camo=c.camos[n]??q.camo??'usine'}}
+/** A name that no class has yet: the same with a number. */
+const suivant=(a,t)=>{const b=t.replace(/ \d+$/,'').trim();for(let i=2;;i++){const s=' '+i,n=b.slice(0,LONG-s.length).trim()+s;if(!a.classes.some(c=>c.nom===n))return n}};
+/** One more class at the end of the list: the copy of the class « de », or one that is ready to play with a weapon no other has. Its number, or -1 when there are ten already. */
+export function cree(a,de=-1){range(a);if(a.classes.length>=MAX)return-1;let c;if(a.classes[de]){c=copie(a.classes[de]);c.nom=suivant(a,c.nom)}else{const m=MODELES.find(m=>!a.classes.some(q=>q.armes[0]===m.armes[0]))??MODELES[a.classes.length%MODELES.length];c=vide(a,m);if(a.classes.some(q=>q.nom===c.nom))c.nom=suivant(a,'Classe '+a.classes.length)}a.classes.push(c);return a.classes.length-1}
+/** One class less, never the last one. When it was the one in hand, its neighbour comes into the hand. */
+export function supprime(a,k){if(!(a.classes?.length>1)||!a.classes[k])return false;range(a);const la=k===a.choix;a.classes.splice(k,1);if(la)met(a,Math.min(k,a.classes.length-1));else if(k<a.choix)a.choix--;return true}
 /** A class as one looks at it: [{n, set, camo}, …], its accessories in words. */
 export const armesDe=c=>c.armes.map(n=>({n,set:c.sets[n]??{},camo:c.camos[n]??'usine'}));
 export const mots=(n,set)=>{const d=arme(n)?.opt;return Object.entries(set??{}).filter(([,p])=>p&&PARTS[p]&&p!==d).map(([,p])=>PARTS[p].t)};
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 /** The row of the five classes in the menus. pic: the picture of a weapon; cl: where it stands ('rg1' and 'rg2' in the pages, where the name of the one in use can be written; 'rgp' over a match). */
-export function rangee(a,pic,cl){return`<div class="cls ${cl}">${a.classes.map((c,k)=>{const la=k===a.choix,ecrit=la&&cl!=='rgp';return`<div class="cl${la?' ici':''}"><button data-classe="${k}" class="${la?'ici':''}" aria-label="Classe ${esc(c.nom)}"><small>${k+1}</small>${ecrit?'':`<b>${esc(c.nom)}</b>`}${armesDe(c).map((w,i)=>`<span class="w${i}"><img src="${pic({gun:w.n,set:w.set,camo:w.camo})}" alt=""><i>${w.n}</i></span>`).join('')}</button>${ecrit?`<input type="text" data-nomcl="${k}" maxlength="${LONG}" spellcheck="false" autocomplete="off" title="Clique pour changer le nom" aria-label="Nom de la classe" value="${esc(c.nom)}">`:''}</div>`}).join('')}</div>`}
+export function rangee(a,pic,cl){return`<div class="cls ${cl}"${a.classes.length===NB?'':` style="grid-template-columns:repeat(${Math.max(3,a.classes.length)},minmax(0,1fr))"`}>${a.classes.map((c,k)=>{const la=k===a.choix,ecrit=la&&cl!=='rgp';return`<div class="cl${la?' ici':''}"><button data-classe="${k}" class="${la?'ici':''}" aria-label="Classe ${esc(c.nom)}"><small>${k+1}</small>${ecrit?'':`<b>${esc(c.nom)}</b>`}${armesDe(c).map((w,i)=>`<span class="w${i}"><img src="${pic({gun:w.n,set:w.set,camo:w.camo})}" alt=""><i>${w.n}</i></span>`).join('')}</button>${ecrit?`<input type="text" data-nomcl="${k}" maxlength="${LONG}" spellcheck="false" autocomplete="off" title="Clique pour changer le nom" aria-label="Nom de la classe" value="${esc(c.nom)}">`:''}</div>`}).join('')}</div>`}
 export const atoutsDe=c=>c.atouts.map(k=>`<span>${signe(k,26)}${ATOUTS[k].t}</span>`).join('');
 export const STYLE_CL=`
 #menu .cls{position:absolute;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9u}#menu .cl{position:relative;min-width:0}#menu .cl button{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg,rgba(64,74,79,.78),rgba(20,26,29,.90));border:1px solid var(--li);text-align:left}#menu .cl button:hover,#menu .cl button:focus-visible{border-color:#fff}#menu .cl button.ici{border-color:var(--ac);box-shadow:inset 0 -5u var(--ac)}

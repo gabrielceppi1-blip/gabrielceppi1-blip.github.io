@@ -1,0 +1,3 @@
+# bash file.sh <log> <essai=args>… : waits for the suite that runs, then these on the same page (opened again when it has died)
+S=/tmp/claude-0/s/676820219990/scratchpad; cd $S/v191/ensemble; . ./moi.sh; L=$1; shift; : > $L; while pgrep -f "ensemble/suite.sh" > /dev/null; do sleep 1; done
+for a in "$@"; do for k in 1 2 3; do echo "=== $a" >> $L; r=$(timeout 175 bash $AT run essais/${a%%=*} s=165 "args=${a#*=}" 2>&1 | cut -c1-6000); echo "$r" >> $L; echo "$r" | grep -q "crashed\|commence par\|closed" || break; echo "(page morte, je rouvre $(date -u +%H:%M:%S))" >> $L; bash ouvre.sh 2 > log/ouvre.log 2>&1; done; done; echo "FINI $(date -u +%H:%M:%S)" >> $L
