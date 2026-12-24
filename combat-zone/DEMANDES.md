@@ -374,3 +374,7 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **V1.9.2, retours sur la V1.9.1 (24 décembre, 04:48 UTC)** : les bots sont « vraiment un peu trop nuls » : plus forts et plus malins partout (zombies et armée alliée inchangés). Battle Royale : ajouter un mode **Trio**.
 - **V1.9.2, atouts (24 décembre, 04:50 UTC)** : la caméra zoomait « beaucoup trop » sur le sac : reculée. Les atouts portent les noms habituels de son jeu (Pillard, Traqueur, Fantôme…), « mets-les tous » : 24 atouts, chacun avec un vrai effet, dessins toujours à nous. Noms des armes : les vrais noms habituels.
 - **V1.9.2, Battle Royale** : la recherche de joueurs dure entre 15 secondes et 1 minute 30, au hasard.
+- **Bug de visée (24 décembre, 04:56 puis 05:02 UTC)** : dans la lunette, tout est à l'envers, « sur beaucoup d'armes », snipers ET mitraillettes, « c'est pas la première fois ». À réparer tout de suite, fichier corrigé à envoyer sans attendre la V1.9.2.
+- **Mitraillettes** : plus jamais de ×3, ×4, ×6. Seulement les petits viseurs.
+- **La zone du Battle Royale** : « on la voit pas arriver, on la franchit, on perd de la vie ». Elle doit se voir de loin, prévenir avant, et qu'on sache tout de suite qu'on est dedans.
+- **V2, la grande correction** : le maximum de parties jouées par des bots, d'abord Battle Royale et zombies, puis infecté, partie rapide et tout le reste. Textures, armes qui ne s'affichent pas ou bizarrement, balles, personnages, relecture de tout le code. Les maps d'Escarmouche vérifiées une par une.
