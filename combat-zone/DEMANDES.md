@@ -328,8 +328,9 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **Clan** : dans la caserne, 4 lettres affichées avant le nom du joueur.
 - **Boutique, personnages** : prix en euros affichés directement (1,99 €, 1,99 €, 2,99 €, 3,99 €, 3,50 €, 3,19 €, 3,49 €). Aucun paiement n'est branché : jamais de faux formulaire de carte, le bouton le dit clairement.
 - **(24/12, 00:41 UTC) Poids sur téléphone** : si le jeu sort sur mobile, il ne doit pas dépasser **2,5 Go, 3 Go au maximum**. Aujourd'hui la version légère pèse 243 Mo (environ 1,9 Go si rien n'était compressé).
+- **(24/12, 00:43 UTC, précisé à 00:44 : « pour la V1.9, hein ») Prestige** : au **niveau 55**, on peut passer prestige. Une partie « Progrès de prestige » dans la caserne (page Collection). En passant prestige, on **garde une arme** au choix. **10 prestiges** en tout.
+  - Compris ainsi : le niveau du joueur repart à 1, les armes aussi, sauf celle qu'il choisit de garder avec tout ce qu'il a débloqué dessus. Personnages, peintures, pièces et achats restent. 10 insignes dessinés pour le jeu.
+- **(24/12, 00:45 UTC) Page Jouer** : « les images elles sont trop longues, ça va tout en bas… c'est bien fait, mais faut que ça soit raccourci et un peu plus petit » → colonne moins large, boutons moins hauts, elle s'arrête vers le milieu de l'écran.
 
 ## V2 (après la V1.9)
-- **(24/12, 00:43 UTC) Prestige**, « pour la prochaine fois » : au **niveau 55**, on peut passer prestige. Une partie « Progrès de prestige » dans la caserne (page Collection). En passant prestige, on **garde une arme** au choix. **10 prestiges** en tout.
-  - Compris ainsi : le niveau du joueur repart à 1, les armes aussi, sauf celle qu'il choisit de garder avec tout ce qu'il a débloqué dessus. Personnages, peintures, pièces et achats restent. 10 insignes dessinés pour le jeu.
 - Jouer à deux sans plantage ni saccades, 500 à 800 bots avec photo de leur écran (Battle Royale et zombies d'abord), tous les bugs envoyés en photo.
