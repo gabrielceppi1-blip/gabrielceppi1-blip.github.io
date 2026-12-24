@@ -439,3 +439,8 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - 21 h 43 : livraison de la V2.5 **par le lien GitHub**, pas en plusieurs morceaux à installer. Il veut juste rafraîchir la page pour avoir la mise à jour. Donc qualité complète sur le lien, moins de 1 Go au total.
 - 21 h 50 : il demande pourquoi l'usine, les hangars, les entrepôts du port et les bases ne sont pas refaits → ajoutés à la V2.5, avec une équipe à part (message dicté, compris ainsi).
 - 21 h 52 : confirmé, refaire entrepôts, bases militaires, etc. Ajouter aussi les voitures et les camions, ceux qu'on conduit et ceux qui sont garés.
+
+## 24 décembre, 22 h 06 : dessiner deux petites maps
+- Il veut l'outil de dessin, pour dessiner lui-même les maps du mode 24/7 : il pense à Nuketown 2025 et à Shipment, « et que tu me les fasses pareil ».
+- Outil refait pour les petites maps et envoyé (maisons, conteneurs, escaliers, départs ; copie dans combat-zone/outils).
+- Réponse donnée : pas de copie de ces deux maps, même à partir d'un dessin. Ses dessins à lui deviennent deux maps originales, et remplacent s'il veut Les Lilas et La Cale. Demander : hauteurs, étages, ambiance.
