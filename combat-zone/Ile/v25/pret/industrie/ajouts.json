@@ -1,0 +1,122 @@
+[
+{
+"neuf": "poste_route_ind",
+"x": 168.59,
+"y": -270.39,
+"z": 2.91,
+"tour": -92.5,
+"echelle": 1,
+"teinte": 0,
+"lieu": "PORT-MÉRAL"
+},
+{
+"neuf": "poste_route_ind",
+"x": -69.36,
+"y": -34.28,
+"z": 7.59,
+"tour": -257.23,
+"echelle": 1,
+"teinte": 0,
+"lieu": "LES TROIS-GRANGES"
+},
+{
+"neuf": "poste_route_ind",
+"x": -93.21,
+"y": -253.6,
+"z": 12.64,
+"tour": -96.31,
+"echelle": 1,
+"teinte": 0,
+"lieu": "L'ANSE-GRISE"
+},
+{
+"neuf": "poste_route_ind",
+"x": -160.46,
+"y": 246.44,
+"z": 31.85,
+"tour": -125.04,
+"echelle": 1,
+"teinte": 0,
+"lieu": "route du nord"
+},
+{
+"neuf": "poste_route_ind_2",
+"x": 305.87,
+"y": 116.2,
+"z": 30.34,
+"tour": 63.4,
+"echelle": 1,
+"teinte": 0,
+"lieu": "carrière"
+},
+{
+"neuf": "poste_route_ind",
+"x": 127.94,
+"y": 0.81,
+"z": 10.28,
+"tour": 24.59,
+"echelle": 1,
+"teinte": 0,
+"lieu": "route de Clervallon"
+},
+{
+"neuf": "poste_route_ind",
+"x": -197.59,
+"y": -179.5,
+"z": 16.28,
+"tour": 33.01,
+"echelle": 1,
+"teinte": 0,
+"lieu": "route du camp"
+},
+{
+"neuf": "cour_port_ind",
+"x": 150,
+"y": -268,
+"z": 0,
+"tour": 0,
+"echelle": 1,
+"teinte": 0,
+"lieu": "cour_port_ind"
+},
+{
+"neuf": "cour_acierie_ind",
+"x": 286,
+"y": -166,
+"z": 0,
+"tour": 0,
+"echelle": 1,
+"teinte": 0,
+"lieu": "cour_acierie_ind"
+},
+{
+"neuf": "cour_camp_ind",
+"x": -300,
+"y": -246,
+"z": 0,
+"tour": 0,
+"echelle": 1,
+"teinte": 0,
+"lieu": "cour_camp_ind"
+},
+{
+"neuf": "cour_piste_ind",
+"x": -288,
+"y": -274,
+"z": 0,
+"tour": 0,
+"echelle": 1,
+"teinte": 0,
+"lieu": "cour_piste_ind"
+},
+{
+"neuf": "cour_radar_ind",
+"x": 238,
+"y": 321,
+"z": 0,
+"tour": 0,
+"echelle": 1,
+"teinte": 0,
+"lieu": "cour_radar_ind"
+}
+]
