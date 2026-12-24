@@ -1,0 +1,6 @@
+/** The parachute of somebody: full in the air, then falling behind him. */
+function voileA(a,k){St.toiles.setMatrixAt(St.toiles.count++,mat(a.x,a.y+.1,a.z,a.yaw+Math.PI,1))}
+function voileT(a,u){const w=ease(u/1.35),s=1-.25*w;E1.set(-1.42*w,a.pw+Math.PI,0,'YXZ');m4.compose(e1.set(a.px,solY(a.px,a.pz)+.15-w*.35,a.pz),q1.setFromEuler(E1),e2.set(s*(1+.10*w),s*(1-.05*w),Math.max(.06,1-w*.95)*(u>1.2?Math.max(.05,1-(u-1.2)/.5):1)));St.toiles.setMatrixAt(St.toiles.count++,m4)}
+function pose_geant(){const s=St,P=s.P,o=s.geant.o;s.geant.loin(false);o.visible=true;o.position.set(P.x,P.y,P.z);o.rotation.set(0,P.g,0)}
+/** The colonel and his two men come down: k seconds after the first step. */
+function cortege(k){const s=St,P=s.P,sol=OBJETS.helico_geant.plancher,dt=clamp(k-(s.kc??k),0,.1);s.kc=k;[s.colonel,...s.pres].forEach((a,i)=>{const v=1.22,w0=i?-3.2:-4.6,w1=i?-12.6:-14.75,u=i?(i>1?.95:-.95):0,m=clamp((k-(i?.55:0))*v,0,Math.abs(w1-w0)),w=w0-m,[x,z]=s.at(u,w),g=solY(x,z),h=w>-6.2?P.y+sol:w>-8.3?mix(P.y+sol,g,(-6.2-w)/2.1):g,va_=k>(i?.55:0)&&m<Math.abs(w1-w0);a.hidden=false;a.x=x;a.z=z;a.y=a.sol=h;a.yaw=P.g+Math.PI;a.vx=va_?Math.sin(P.g)*v:0;a.vz=va_?Math.cos(P.g)*v:0;PP.play(a,va_?'marche_libre':i?'garde':'mains_dos',va_?v/1.45:1);PP.step(a,dt||1/60);if(!i)s.cw=w})}

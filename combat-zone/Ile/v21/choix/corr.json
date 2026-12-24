@@ -17,7 +17,7 @@
  [
   "triche.js",
   "function rester(n){",
-  "/** One of the two great endings, at once. */\nfunction fin(n){if(BR.GF.S.reste)BR.GF.stop();BR.GF.choisit(n);aller(101);ferme();c.say('GRANDE FIN N° '+n+' : elle arrive',4)}\nfunction rester(n){"
+  "/** One of the two great endings, at once: the stage is made ready in a few seconds, by slices, instead of a piece at each picture. */\nfunction fin(n){if(BR.GF.S.reste)BR.GF.stop();BR.GF.choisit(n);aller(101);ferme();c.say('GRANDE FIN N° '+n+' : elle arrive',4);const suite=()=>{const t=performance.now();let r=BR.GF.n===n&&G.on&&!BR.GF.S.on&&!!BR.GF.prepare;while(r&&performance.now()-t<22)r=BR.GF.prepare();if(r)setTimeout(suite,4)};setTimeout(suite,60)}\nfunction rester(n){"
  ],
  [
   "triche.js",
@@ -27,7 +27,7 @@
  [
   "liste.js",
   "<small>${b}</small></button>`).join('')}</div>`;",
-  "<small>${b}</small></button>`).join('')}${k==='zombies'&&X.c.fin?`<small class=\"jl-fin\">Regarder la fin de la manche 100, sans jouer</small>`+ligne([['Grande fin n° 1','data-zfin=\"1\"',{}],['Grande fin n° 2','data-zfin=\"2\"',{}]]):''}</div>`;"
+  "<small>${b}</small></button>`).join('')}${k==='zombies'&&X.c.fin?`<div class=\"jl-fin\"><small>Voir la fin de la manche 100</small>${ligne([['Grande fin n° 1','data-zfin=\"1\"',{}],['Grande fin n° 2','data-zfin=\"2\"',{}]])}</div>`:''}</div>`;"
  ],
  [
   "liste.js",
@@ -37,7 +37,7 @@
  [
   "liste.js",
   "#menu .jl-p{position:absolute;",
-  "#menu .jl-fin{margin-top:26u;font-size:22u;font-weight:600;opacity:.85}#menu .jl-p{position:absolute;"
+  "#menu .jl-fin{position:absolute;left:0;bottom:calc(100% + 34u);white-space:nowrap}#menu .jl-fin small{display:block;font-size:22u;font-weight:600;opacity:.85;margin-bottom:10u}#menu .jl-p{position:absolute;"
  ],
  [
   "jeu.js",
