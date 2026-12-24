@@ -413,3 +413,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Il vise le niveau de détail de ses vidéos : des maisons mieux faites, de plusieurs catégories, une map plus vivante. Il demande des propositions.
 - Constat : cabane posée 25 fois, maison 12 fois, chalet 11 fois, maison en rondins 9 fois. Vitres plates, toits flous, herbe collée à la route sans trottoir. Il reste 32 Mo avant la limite de 400.
 - Proposé : une rue d'essai avec avant/après, puis tout Montambre et les maps zombies.
+- 20 h 35 : « même si le jeu pèse 2 gigas, on le fait » → accord pour la V2.2. Rue d'essai lancée au Vieux Bourg, trois équipes. Le poids n'est plus une limite ; si le fichier dépasse 400 Mo, livraison en deux morceaux.
