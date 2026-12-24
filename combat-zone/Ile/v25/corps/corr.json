@@ -1,0 +1,32 @@
+[
+ [
+  "perso.js",
+  "import {FEMMES,corpsFemmes} from './femme.js';",
+  "import {FEMMES,corpsFemmes} from './femme.js';\nimport {corps25,mouvements25} from './corps25.js';"
+ ],
+ [
+  "perso.js",
+  "return bouts(fin2(r,D),D,",
+  "return bouts(mouvements25(fin2(r,D),D,json,bytes),D,"
+ ],
+ [
+  "perso.js",
+  "Object.assign(D.gens,corpsFemmes(json,bytes));",
+  "Object.assign(D.gens,corpsFemmes(json,bytes));Object.assign(D.gens,corps25(D,json,bytes));"
+ ],
+ [
+  "perso.js",
+  "W.tex(`p_${n}.webp`,true,{full:1})",
+  "W.tex(`p_${G.img??n}.webp`,true,{full:1})"
+ ],
+ [
+  "perso.js",
+  "W.tex(`p_${G.relief??n}_n.webp`,0,{full:1})",
+  "W.tex(`p_${G.relief??G.img??n}_n.webp`,0,{full:1})"
+ ],
+ [
+  "corps.js",
+  "'acier','ocre'];",
+  "'acier','ocre','garde_vert','rouille','sentinelle','braise_h','braise_f'];"
+ ]
+]

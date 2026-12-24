@@ -40,6 +40,8 @@ def mat(d):
         if d.get('melange'): v.inputs[2].default_value=(1,1,1,1);v.inputs[1].default_value=(*d.get('gain',(.62,.50,.42)),1);L.new(x.outputs[0],v.inputs[2]);L.new(v.outputs[0],B.inputs['Base Color']);bb=N.new('ShaderNodeBump');bb.inputs['Distance'].default_value=.002;bb.inputs['Strength'].default_value=.8;L.new(x.outputs[0],bb.inputs['Height']);L.new(bb.outputs[0],B.inputs['Normal']);B.inputs['Specular IOR Level'].default_value=.25
         else: B.inputs['Base Color'].default_value=(*d['col'],1)
         L.new(x.outputs[1],B.inputs['Alpha']);B.inputs['Roughness'].default_value=.6
+    elif g=='perso':
+        x=tex(d['img']);L.new(x.outputs[0],B.inputs['Base Color']);y=tex(d['rug'],True);L.new(y.outputs[0],B.inputs['Roughness']);B.inputs['Specular IOR Level'].default_value=.4
     elif g=='uni': B.inputs['Base Color'].default_value=(*d['col'],1);B.inputs['Roughness'].default_value=.7
     MA[k]=m;return m
 sol=bpy.data.meshes.new('sol');sol.from_pydata([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[],[(0,1,2,3)]);so=bpy.data.objects.new('sol',sol);S.collection.objects.link(so);sol.materials.append(mat(dict(genre='uni',col=(.115,.150,.122))))

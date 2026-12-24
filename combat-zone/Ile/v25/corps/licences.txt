@@ -30,3 +30,9 @@ MOUVEMENTS
 - CMU : https://mocap.cs.cmu.edu : page des conditions INJOIGNABLE aujourd'hui ; selon des copies, libre meme dans un produit vendu, sans revendre
   les donnees. A RELIRE a la source avant usage. La version FBX de 4TU est NonCommercial : ne pas la prendre.
 - INTERDIT pour nous : LaFAN1 (Ubisoft, CC BY-NC-ND 4.0).
+
+RETENU POUR LE JEU (a mettre dans les credits)
+- Corps : Human Base Meshes, Blender Studio et la communaute Blender (CC0) ; MakeHuman / MPFB (CC0) : aucune citation obligatoire.
+- Peau de depart, yeux, sourcils : MakeHuman system assets (CC0). Habits, equipement, cornes, armures, motifs, visages : faits ici.
+- Mouvements des jambes et du bassin : « 100STYLE » par Ian Mason, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ , https://ianxmason.github.io/100style/ ; modifies (portes sur notre squelette, pas allonges, pieds poses). CITATION OBLIGATOIRE.
+- Tenue des armes : mouvements deja dans le jeu (Microsoft Rocketbox, MIT).

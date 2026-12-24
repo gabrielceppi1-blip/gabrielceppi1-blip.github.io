@@ -11,6 +11,7 @@ def coupe(P,F,o,n,rmax):  # area of the cut of the mesh by the plane (o,n), near
     if len(S)<6: return 0,0
     S=np.array(S);u=np.cross(n,[.3,.9,.2]);u/=np.linalg.norm(u);v=np.cross(n,u);c=S.reshape(-1,3).mean(0);X=np.stack([(S-c)@u,(S-c)@v],-1);A=abs(X[:,0,0]*X[:,1,1]-X[:,0,1]*X[:,1,0]).sum()/2;return A,len(S)
 R={}
+if __name__!="__main__": sys.argv=sys.argv[:1]
 for k in sys.argv[1:]:
     p=cands.fais(k);L=p['L'][0];J=p['J'];K=p['K'];P,Z=L['P'],L['Z'];F=[mh.BF[i] for i in mh.BODY] if k[0]!='4' else L['F'];r={}
     n=lambda v:v/np.linalg.norm(v)
@@ -29,4 +30,4 @@ for k in sys.argv[1:]:
     def tour(b,q,t):
         o=J[b]+(J[q]-J[b])*t;d=n(J[q]-J[b]);f=[g for g in F if np.linalg.norm(P[g[0]]-o)<.25];a=coupe(P,f,o,d,.14)[0];return round(2*np.sqrt(np.pi*a)*100,1)
     r.update(epaules=round(100*sh,1),bras=tour('upperarm_l','lowerarm_l',.5),avantbras=tour('lowerarm_l','hand_l',.25),cuisse=tour('thigh_l','calf_l',.45),mollet=tour('calf_l','foot_l',.3));R[k]=r;print(k,r,flush=True)
-json.dump(R,open(mh.C+'sortie/volume.json','w'))
+if R: json.dump(R,open(mh.C+'sortie/volume.json','w'))
