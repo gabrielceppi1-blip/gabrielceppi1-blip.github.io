@@ -12,3 +12,11 @@ Folder S/v25/decors, deliveries S/v25/pret/. The videos he sent show the LEVEL o
 # After the test street: the picture itself (smoother edges, sharper from a smaller picture: our own upscaler in the way of the free FSR 1, DLSS does not exist in a browser), lamps, light at dusk.
 # HOW IT ENDS (20:36 UTC): the player wants nothing before the finished V2.5. No picture, no step is sent to him; sheets are for our own checks.
 23:00 UTC finishers and skins start on the first finished body; 01:00 UTC first assembling on Montambre, then every hour; picture and light pass from 21:15 UTC; 05:30 UTC everything in; tests until 09:00 UTC; V2.5 sent at 09:30 UTC (10 h 30 for him).
+# WHAT MAKES THE DIFFERENCE (20:40 UTC, read in public articles of studios and artists, to be used in OUR places; the frames of the player's videos are only a measure of the level)
+1. Same sharpness everywhere: about 512 to 1,024 points per metre on what one can touch; nothing blurred next to something sharp.
+2. Several layers on each surface: base, large patches of variation, damp and dirt at the feet, small marks on top (cracks, posters, leaks, tyre marks). A wall without marks looks false.
+3. True values of light: strong sun, cool shade, one warm lamp as an accent; sunbeams that are seen in the dust through windows and doors; light that comes back from the walls.
+4. Things in groups of three to seven with a reason (somebody left in a hurry, somebody defended this door), never one object alone in the middle of nothing.
+5. Edges: where two materials meet there is always something (kerb, plinth, weeds, gravel, moulding).
+6. Movement: leaves, washing, cables, smoke, birds, a lamp that swings.
+# THE DELIVERY IS A LINK (20:41 UTC): the player wants to play from GitHub, no file to install, no parts. The whole V2.5 in full quality on the page `combat/` : published site under 1 GB, each file under 100 MB, opened map by map (menu first, then only what the chosen mode needs), kept in the browser's cache; files whose content does not change keep their names so that an update only fetches what is new.
