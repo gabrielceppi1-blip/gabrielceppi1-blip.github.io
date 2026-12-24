@@ -350,7 +350,11 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **L'eau** : la monter un peu au bord des côtes (ou baisser la carte), boucher les trous dans les montagnes où l'on tombe dans l'eau.
 - **Départ en multijoueur** : tant que le chrono des 3 secondes n'est pas fini, on ne bouge pas (sinon ça saccade).
 - **Menu Échap** : un vrai bouton CLASSES qui ouvre une vraie page ; on choisit sa classe, on ne modifie rien. En multijoueur la partie ne s'arrête jamais.
+- **« Quitter le jeu »** : jamais pendant une partie (seulement « quitter la partie »). Il n'apparaît que dans le menu principal, quand on appuie sur Échap.
 - **Page de suivi** : enlever la V1.8 et la V1.9 (fait).
+- **Personnages, refus de la première ébauche (02:14 UTC)** : « il pue la merde. Regarde ce que fait Combat Master et Call of pour les personnages. Un homme, une femme, et après on les modifiera avec nos textures ». Pas de civils colorés : une base homme et une base femme, vrai modèle 3D, squelette, coudes, bras, muscles, vraies animations, et la montre achetée se pose bien sur le poignet, sans bug. Le niveau de ces jeux est la référence ; les modèles, eux, doivent être libres de droits.
+- **Page Jouer (02:16 UTC)** : plus de mot géant (« Partie rapide », « Battle Royale », « Kill confirmé », « Infecté », « Zombies »), plus de bouton « Lancer la partie » : on clique sur le mode et ça part. Les images sont « vraiment bien faites », on les garde.
+- **Plus aucun mot géant dans les menus (02:18 UTC)** : Défis, Collection (son pseudo), Prestige, Emblèmes (« Chevron »)… « le gros texte en énorme, il sert à rien du tout ». Les chiffres (éliminations, par mort, victoires) restent. « Et sinon, c'est vraiment bien fait tout le reste, j'adore de ouf » : on ne touche pas au reste.
 - Déjà prévus : chargement rapide (le menu d'abord), personnages variés dans la boutique, les 4 nouveaux modes avec un pote, relecture de tous les menus, essai du prestige.
 
 ## V2 : « la version juste d'après, tu feras full correction de bug »
