@@ -1,0 +1,14 @@
+train niveaux [np.float64(0.0), np.float64(0.4)] A [-22.0, -0.2, 0, 0] cases 242
+v01 sous .05 19 % sous .012 5 % moy 0.39
+v02 sous .05 30 % sous .012 7 % moy 0.41
+v03 sous .05 12 % sous .012 1 % moy 0.62
+v04 sous .05 26 % sous .012 5 % moy 0.45
+v05 sous .05 6 % sous .012 0 % moy 0.54
+v06 sous .05 8 % sous .012 1 % moy 0.57
+v07 sous .05 48 % sous .012 4 % moy 0.29
+v08 sous .05 32 % sous .012 7 % moy 0.36
+v09 sous .05 65 % sous .012 44 % moy 0.21
+v10 sous .05 19 % sous .012 1 % moy 0.39
+v11 sous .05 9 % sous .012 1 % moy 0.62
+v12 sous .05 53 % sous .012 4 % moy 0.29
+Thu Dec 24 05:45:16 UTC 2026

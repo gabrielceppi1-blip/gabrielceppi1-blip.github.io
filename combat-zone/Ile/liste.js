@@ -17,7 +17,7 @@ export function liste(X,J){const{me,C,S,AC,root}=X;{const s=document.createEleme
 const VOIES=J.VOIES,mode=J.mode,la=()=>J.voie()[0],hors=k=>!!X.groupe()&&mode(k)&&!mode(k).net,garde=k=>X.c.garde?.(k);let ouvert='',t=0;
 /** What each choice says: [key, name, sentence, last taken]. Nothing for a mode that starts at once. */
 function choix(k){const n=X.groupe()?.joueurs.length??1;
- if(k==='br')return[['solo','Solo',n>1?'60 joueurs, chacun pour soi, même entre amis':'60 joueurs, un seul gagne',S.mode!=='duo'],['duo',n>2?'Équipe':'Duo',n>1?`Vous ${n===2?'deux':n===3?'trois':'quatre'} contre tous les autres`:'Avec un équipier, ou un ami que tu invites',S.mode==='duo']];
+ if(k==='br')return[['solo','Solo',n>1?'60 joueurs, chacun pour soi, même entre amis':'60 joueurs, un seul gagne',S.mode==='solo'],n!==3&&['duo',n>3?'Équipe':'Duo',n>1?`Vous ${n===2?'deux':'quatre'} contre tous les autres`:'Avec un équipier, ou un ami que tu invites',S.mode==='duo'||n>3&&S.mode==='trio'],n<4&&['trio','Trio',n>2?'Vous trois contre 19 équipes':n>1?'Vous deux et un bot, contre 19 équipes':'Avec deux équipiers, contre 19 équipes',S.mode==='trio'||n===3&&S.mode==='duo']].filter(Boolean);
  if(k==='esc'&&mode('tournoi'))return[['esc','2 contre 2','Une seule vie par manche, avec un équipier',!me.vu.tournoi],['tournoi','Tournoi à 8 équipes','Quart, demi-finale, finale : gagne les trois',!!me.vu.tournoi]];
  if(k==='zombies'){const s=garde(J.lieu()),q=me.vu.zqui;return[s&&['reprend',`Reprendre, manche ${s.manche+1}`,'La partie que tu as gardée',q!=='amis'],['seul','Seul',s?'Nouvelle partie, elle remplace la gardée à la manche 5':'La partie part tout de suite',!s&&q!=='amis'],['amis','Avec des joueurs','En ligne ou avec tes amis, jusqu’à 4',q==='amis']].filter(Boolean)}
  return null}
@@ -37,7 +37,7 @@ function ouvre(k){ouvert=k;X.draw();if(root.classList.contains('clavier'))root.q
 root.addEventListener('click',e=>{if(!ouvert)return;const b=e.target.closest('button');if(b?.dataset.tab||b?.dataset.win)ouvert='';else if(!b&&!e.target.closest('.jl-p'))ferme()},true);
 /** Alone, the zombies start straight away on the chosen map, as with cz.begin (the kept game is taken up again if it is the one that was clicked); with players one goes through their room (salon.js). */
 function zombies(q){const l=J.lieu(),s=garde(l);me.vu.zqui=q==='amis'?'amis':'seul';C.save();ouvert='';if(q==='amis'||X.groupe()){X.zombies(l);return}X.c.begin('survie',undefined,l,q==='reprend'&&s?()=>X.c.reprendre(s):undefined)}
-function prend(q){if(q==='solo'||q==='duo'){S.mode=q;C.save();ouvert='';X.lance('br')}else if(q==='esc'||q==='tournoi'){me.vu.tournoi=q==='tournoi'?1:0;C.save();ouvert='';X.lance(q)}else zombies(q)}
+function prend(q){if(/^(solo|duo|trio)$/.test(q)){S.mode=q;C.save();ouvert='';X.lance('br')}else if(q==='esc'||q==='tournoi'){me.vu.tournoi=q==='tournoi'?1:0;C.save();ouvert='';X.lance(q)}else zombies(q)}
 /** Enter, the click on a name, the gamepad: a mode with a choice opens it, then the choice of last time is played. */
 function lance(){clearTimeout(t);const k=la(),L=choix(k);C.save();if(!L||hors(k)){X.lance(k);return}if(ouvert===k)prend((L.find(q=>q[3])??L[0])[0]);else ouvre(k)}
 /** The clicks of the page; true when nothing else has to be done. */

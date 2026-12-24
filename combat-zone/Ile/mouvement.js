@@ -1,6 +1,7 @@
 // How the player moves: the slide, the sprint, the jump that keeps its speed, the walls one goes over, and what the eye and the weapon do meanwhile. The bodies of the others slide too.
 import * as T from 'three';
 import {v3} from './monde.js';
+import {EN} from './atouts.js';
 const R=.28,PI=Math.PI,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),al=(a,b)=>a+Math.random()*(b-a);
 // ---------- The pose of somebody who slides, for the bodies of the matches ----------
 /** The skeleton of the matches at rest: head of each bone, and its parent (the same as in vue3.js). */
@@ -47,7 +48,7 @@ function bas(dt){t+=dt;const C=keys.KeyC||pad.low?1:0,G=keys.KeyQ?1:0,q=courir()
 const O={x:0,z:0};
 /** Where one goes when the legs do not decide: on the ground the slide, in the air the momentum, with a little control. */
 function va(dt,wx,wz){const x=speed.x,z=speed.z,l=Math.hypot(x,z),w=Math.hypot(wx,wz);
- if(M.on&&c.sol){M.t+=dt;u+=dt*(1+clamp(pente*2.2,-.62,.9));let a=2.2+11.5*u+11*pente;if(w>.5){const X=wx/w,Z=wz/w;if(X*M.x+Z*M.z<-.4)a+=8;const g=clamp(M.x*Z-M.z*X,-1,1)*.62*dt,C=Math.cos(g),S=Math.sin(g),n=M.x*C-M.z*S;M.z=M.x*S+M.z*C;M.x=n}M.v=clamp(M.v-a*dt,0,12.2);prevu=M.v*dt;O.x=M.x*M.v;O.z=M.z*M.v;return O}
+ if(M.on&&c.sol){M.t+=dt;u+=dt*(1+clamp(pente*2.2,-.62,.9));let a=(2.2+11.5*u+11*pente)*(EN.leger&&!W.here?.K.zom?.72:1);if(w>.5){const X=wx/w,Z=wz/w;if(X*M.x+Z*M.z<-.4)a+=8;const g=clamp(M.x*Z-M.z*X,-1,1)*.62*dt,C=Math.cos(g),S=Math.sin(g),n=M.x*C-M.z*S;M.z=M.x*S+M.z*C;M.x=n}M.v=clamp(M.v-a*dt,0,12.2);prevu=M.v*dt;O.x=M.x*M.v;O.z=M.z*M.v;return O}
  if(M.on||w<.3||l<.5){O.x=w<.3||M.on?x:wx;O.z=w<.3||M.on?z:wz;return O}const d=(wx*x+wz*z)/w/l,m=d>0?Math.max(w,l*d):w*.6;O.x=wx/w*m;O.z=wz/w*m;return O}
 /** What really happened: walls, steps, the ground that goes away, the landing. */
 function apres(dt,dx,dz,dy,was,drop){const sol=c.sol,l=Math.hypot(dx,dz);if(sol){if(!was&&airT>.12&&drop<-2){dipV-=clamp((-drop-1.5)*.40,0,2.6);const h=dur();if(drop<-3)c.play(h?'pas'+(Math.random()*4|0):'herbe'+(Math.random()*2|0),clamp(-drop*.05,.15,.5),.8)}airT=0;sol0=p.y-R}else airT+=dt;
@@ -60,7 +61,7 @@ function saute(){sol0=Math.min(sol0,p.y-R);if(!M.on)return;M.on=false;leve=1;lac
 /** The run key has been pressed: it cuts a slide; twice quickly, one sprints. */
 function course(deja){if(M.on){if(M.t>.1){coupe(1);if(opt.basCourt)keys.ShiftLeft=1;tapT=t}return}if(deja||t-tapT<.34){envie=1;tapT=-9;if(opt.basCourt)keys.ShiftLeft=1}else tapT=t}
 /** How much faster than the ordinary run: four seconds, then one gets one's breath back. */
-function elan(fast,dt){if(vus<2&&(court=fast?court+dt:Math.min(0,court))>2.2){court=-90;appris(vus+1);c.dit()}if(fast){rapide=.25;if(opt.sprintAuto&&force>=FORCE)envie=1}else if((rapide-=dt)<0)envie=0;const y=fast&&envie&&force>0&&!c.arme.spin&&c.recharge<=0;if(y){force-=dt;repos=1.1;if(force<=0)envie=0}else if((repos-=dt)<0)force=Math.min(FORCE,force+dt*FORCE/5.5);/* the weapon comes down again before it shoots: a tenth of a second, a little more for a heavy one */if(sp>.6&&!fast&&c.feu)c.attends(.07+.10*clamp(1.3-(c.arme.mob??1),0,1));sp+=((y?1:0)-sp)*Math.min(1,dt*(y?8:14));M.sprint=sp;return 1+.15*sp}
+function elan(fast,dt){if(vus<2&&(court=fast?court+dt:Math.min(0,court))>2.2){court=-90;appris(vus+1);c.dit()}if(fast){rapide=.25;if(opt.sprintAuto&&force>=FORCE)envie=1}else if((rapide-=dt)<0)envie=0;const y=fast&&envie&&force>0&&!c.arme.spin&&(c.recharge<=0||EN.fonceur&&!W.here?.K.zom);if(y){force-=dt;repos=1.1;if(force<=0)envie=0}else if((repos-=dt)<0){const F=EN.sprinteur&&!W.here?.K.zom?2*FORCE:FORCE;force=Math.min(F,force+dt*F/5.5)};/* the weapon comes down again before it shoots: a tenth of a second, a little more for a heavy one */if(sp>.6&&!fast&&c.feu)c.attends(.07+.10*clamp(1.3-(c.arme.mob??1),0,1));sp+=((y?1:0)-sp)*Math.min(1,dt*(y?8:14));M.sprint=sp;return 1+.15*sp}
 // ---------- Walls ----------
 /** The edge in front, if the hands can take it: from the ground, and in the air too as long as it is no higher than from the ground. */
 function prise(sol){if(c.tenu())return null;if(!sol){if(airT<.05||--prT>0)return null;prT=3}const l=c.ledge();if(!l||!sol&&l.b.y-R>sol0+2.06)return null;l.T=clamp(.16+.10*(l.b.y-l.a.y),.2,.36);l.ve=clamp(Math.hypot(speed.x,speed.z)*.72,2.2,6.2);coupe();mur=1;c.geste();return l}
@@ -80,5 +81,5 @@ function arme(h,a,aim){const l=1-aim,k=M.k*l,s=sp*c.run*l;if(k>.002){h.position.
 /** One who runs into a fight may slide into it: never the beginners, more often the best ones, and only where the way is free. */
 function bot(a,q,near){if(a.puppet||a.remote)return;if(a.glisse>0){const k=a.gl_d-=q;if(k<=0||a.slip||a.nage||a.air||a.inside||!a.alive||a.v<1.4&&k<.6){a.glisse=0;a.low=false;a.gl_t=al(5,11);return}const v=3.3+4.7*Math.sqrt(k/.8);a.wx=a.gl_x*v;a.wz=a.gl_z*v;a.low=true;return}
  const n=a.hu?.n;if(!(n>0))return;const b=a.target,neuf=!!b&&b!==a.gl_c;a.gl_c=b;a.gl_t=(a.gl_t??al(1,5))-q;if(a.gl_t>0||!near||!a.arm||a.v<4||a.nage||a.air||a.inside||a.slip||a.flee||a.steps)return;const d=b?Math.hypot(b.x-a.x,b.z-a.z):0;if(b&&d<5)return;
- if(Math.random()>(neuf?[0,.15,.35,.55][Math.min(3,n|0)]:b||a.state==='abri'?q*[0,.12,.35,.55][Math.min(3,n|0)]:0))return;const x=a.vx/a.v,z=a.vz/a.v,A=c.AI;for(let r=.6;r<5.6;r+=.6)if(!A.free(A.ix(a.x+x*r,a.z+z*r)))return;if(!A.straight(a.x,a.z,a.x+x*5.2,a.z+z*5.2))return;a.glisse=1;a.gl_d=.8;a.gl_x=x;a.gl_z=z;bot(a,0,near)}
+ if(Math.random()>(neuf?[0,.25,.5,.65][Math.min(3,n|0)]:b||a.state==='abri'?q*[0,.12,.35,.55][Math.min(3,n|0)]:0))return;const x=a.vx/a.v,z=a.vz/a.v,A=c.AI;for(let r=.6;r<5.6;r+=.6)if(!A.free(A.ix(a.x+x*r,a.z+z*r)))return;if(!A.straight(a.x,a.z,a.x+x*5.2,a.z+z*5.2))return;a.glisse=1;a.gl_d=.8;a.gl_x=x;a.gl_z=z;bot(a,0,near)}
 return Object.assign(M,{bas,va,apres,saute,course,elan,prise,sorti,image,arme,bot,coupe,part,/** The size has changed by d: the eye follows it softly. */oeil(d){if(d)lis=clamp(lis-d,-.4,.4)},get force(){return force},get fatigue(){return fat}})}

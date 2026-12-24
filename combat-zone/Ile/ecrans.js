@@ -31,6 +31,6 @@ clear(){go=null;hold=false;clearTimeout(clock);e.style.display='none';e.innerHTM
 count(t){n.textContent=t;n.className='';void n.offsetWidth;n.className='la'},
 /** Escape: nothing stays above the menu; at the end of a match it goes on at once. */
 leave(){if(go)next();else if(e.className==='debut'||hold){hold=false;clearTimeout(clock);e.style.display='none';e.innerHTML=''}n.className=''},
-get hold(){return hold},/** The match waits behind another screen (entree.js). */garde(v){hold=!!v},
+get hold(){return hold},/** The last screen of a match is there. */get finale(){return!!go},/** The match waits behind another screen (entree.js). */garde(v){hold=!!v},
 /** The world slows down for a second when one falls. */
 get pace(){return e.className==='mort'&&e.style.opacity==='1'&&performance.now()-since<1100?.35:1}}}

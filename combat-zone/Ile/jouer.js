@@ -1,5 +1,6 @@
 // The poster of the page JOUER, the head of the screen, the filter and the small windows (the look: affiche.js).
 import {grand,action,lien,mots,ligne,colonnes,suite,ombre,fond,p} from './affiche.js';
+import {nomArme} from './noms_armes.js';
 import {LOTS,duJour,prixDe} from './packs.js';
 import {liste} from './liste.js';
 const RAW=`
@@ -39,16 +40,16 @@ body.affiche #menu .arret{background:linear-gradient(90deg,rgba(15,8,19,.94),rgb
 const DES={ami:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9.500" cy="8" r="3.700"/><path d="M2.800 20c.4-4.200 3-6.300 6.700-6.300 1.500 0 2.800.3 3.900 1M18 13v7M14.500 16.500h7"/></svg>',options:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 7h9.500M18.500 7H21M3 17h2.500M11.500 17H21"/><circle cx="15.500" cy="7" r="2.700"/><circle cx="8.500" cy="17" r="2.700"/></svg>',sortie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.500 4H5v16h7.500M10.500 12H21M17 8l4 4-4 4"/></svg>'};
 /** X: what the menu lends (its state S, its pieces); X.AC: the rules of the quick match (accueil.js). */
 export function jouer(X){const{me,C,c,F,S,fr,esc,AC,root}=X;{const s=document.createElement('style');s.textContent=RAW.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');document.head.append(s)}
-const mode=k=>(c.modes??[]).find(m=>m.id===k),cartes=()=>c.maps??[],court=m=>m.t.replace(' par équipe','').replace('Recherche et destruction','Recherche, destruction'),jouables=()=>(c.modes??[]).filter(m=>!/^(conf|esc|tournoi)$/.test(m.id));
+const mode=k=>(c.modes??[]).find(m=>m.id===k),cartes=()=>(c.maps??[]).filter(k=>!k.esc),court=m=>m.t.replace(' par équipe','').replace('Recherche et destruction','Recherche, destruction'),jouables=()=>(c.modes??[]).filter(m=>!/^(conf|esc|tournoi)$/.test(m.id));
 const pris=()=>(me.cartes??[]).filter(k=>cartes().some(q=>q.id===k));
 // ---------- The head ----------
 function tete(){const l=C.level(),J=(X.salle()?.joueurs??[]).filter(j=>!j.moi),neuf=X.neuf(),pz=X.pz?.()??'';
  return`<div class="haut a-tete"><span class="nom">Combat Zone</span><nav>${X.TABS.map(([k,t])=>`<button data-tab="${k}" class="${X.ici()===k?'ici':''}">${t}${neuf[k]?'<i class="a-neuf"></i>':''}</button>`).join('')}</nav><div class="droite"><button class="sous" data-tab="boutique" title="Tes pièces"><i class="piece"></i><b>${fr(me.argent)}</b></button><button class="qui" data-tab="caserne" data-col="carte" title="${fr(l.x)} sur ${fr(l.m)} XP"><b>${X.nomBeau(me)}</b><span class="a-voix">niveau ${l.n}</span>${pz}</button><button class="des ouv" data-invite="1" title="${J.length?'Avec toi : '+J.map(j=>esc(j.nom)).join(', '):'Inviter un ami'}" aria-label="Inviter un ami">${DES.ami}${J.length?`<i>${J.length+1} sur 4</i>`:''}</button><button class="des" data-tab="options" title="Options" aria-label="Options">${DES.options}</button></div></div>`}
 // ---------- The page ----------
 /** Each way to play: [key, name, small word, sentence, picture, room for the enormous word, what is set under it]. */
-const VOIES=()=>{const r=X.groupe(),n=r?.joueurs.length??1,z=[me.stats.vague,...Object.values(me.records??{}).map(q=>q.manche)].reduce((a,b)=>Math.max(a,b??0),0),k=AC.coches().length,D=pris().length,deux=S.mode==='duo',t=me.vu.tournoi&&mode('tournoi');
+const VOIES=()=>{const r=X.groupe(),n=r?.joueurs.length??1,z=[me.stats.vague,...Object.values(me.records??{}).map(q=>q.manche)].reduce((a,b)=>Math.max(a,b??0),0),k=AC.coches().length,D=pris().length,deux=S.mode!=='solo',t=me.vu.tournoi&&mode('tournoi');
  return[['rapide','Partie rapide',k>1?k+' modes':court(mode(AC.coches()[0])),(D?D+(D>1?' cartes':' carte'):'Toutes les cartes')+(me.dur?', hardcore':''),'',1010,()=>lien('Filtre','data-win="filtre"')],
- ['br','Battle Royale','60 joueurs',r?deux?`À ${n} contre tous`:'Chacun pour soi, même entre amis':deux?'Un équipier avec toi, 60 joueurs en bas':'La portière est ouverte, Montambre est en bas','royale',975,()=>ligne([['Solo','data-mode="solo"',{ici:!deux}],['Équipe','data-mode="duo"',{ici:deux}]])],
+ ['br','Battle Royale','60 joueurs',r?deux?`À ${n} contre tous`:'Chacun pour soi, même entre amis':deux?S.mode==='trio'?'Deux équipiers avec toi, 60 joueurs en bas':'Un équipier avec toi, 60 joueurs en bas':'La portière est ouverte, Montambre est en bas','royale',975,()=>ligne([['Solo','data-mode="solo"',{ici:!deux}],[n>2?'Équipe':'Duo','data-mode="duo"',{ici:S.mode==='duo'}],['Trio','data-mode="trio"',{ici:S.mode==='trio'}]])],
  mode('conf')&&['conf','Kill confirmé','24/7','Ramasse les plaques, sinon ça ne compte pas','confirme',1235],
  mode('esc')&&['esc','Escarmouche',mode('tournoi')?'2 contre 2, tournoi':'2 contre 2',t?'Enchaîne les victoires jusqu’en finale':'Une seule vie par manche','escarmouche',1050,mode('tournoi')&&(()=>ligne([['Partie','data-tournoi="0"',{ici:!t}],['Tournoi','data-tournoi="1"',{ici:t}]]))],
  mode('inf')&&['inf','Infecté','12 joueurs','Reste en vie, ou contamine tout le monde','infecte',985],
@@ -62,7 +63,7 @@ function escouade(){const J=X.salle()?.joueurs??[],A=J.filter(j=>!j.moi);return[
 function page(){const v=voie(),r=X.groupe(),hors=k=>!!r&&mode(k)&&!mode(k).net,k=me.classes?.[me.choix];
  return`<div class="a-jouer">${v[4]?fond(v[4],v[1],{l:v[5]}):''}${v[4]?ombre():''}${v[4]?'':grand(v[1],{l:v[5]})}`+mots(VOIES().map(w=>[w[1],`data-voie="${w[0]}"`,{ici:w===v||w[0]===v[0],note:w[2],hors:hors(w[0])}]))
  +suite(action('Lancer la partie','data-partir="1"')+(v[6]?v[6]():'')+`<span class="a-voix">${hors(v[0])?'Pas encore possible avec des amis':v[3]}</span>`)
- +colonnes([[`Défis du jour, encore ${X.left()}`,defis()],leger(),['Classe en main',`<p><b>${esc(k?.nom??'Ma classe')}</b><i>${me.classe.join(', ')}</i></p><p>${lien('Changer de classe','data-tab="arsenal"')}</p>`,'cla'],escouade()])
+ +colonnes([[`Défis du jour, encore ${X.left()}`,defis()],leger(),['Classe en main',`<p><b>${esc(k?.nom??'Ma classe')}</b><i>${me.classe.map(nomArme).join(', ')}</i></p><p>${lien('Changer de classe','data-tab="arsenal"')}</p>`,'cla'],escouade()])
  +`</div>`+X.bas([['Entrée','Lancer'],['F','Filtre'],['I','Inviter'],['A','Onglet d’avant'],['E','Onglet d’après']],'<div class="petits"><button data-go="sol">Entraînement libre</button></div>')}
 /** Starts what is chosen on the page. */
 function lance(){const k=voie()[0];if(k==='zombies'){X.zombies(lieu());return}X.lance(k==='esc'&&me.vu.tournoi&&mode('tournoi')?'tournoi':k)}

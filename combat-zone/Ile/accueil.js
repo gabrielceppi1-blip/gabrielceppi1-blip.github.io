@@ -1,5 +1,6 @@
 // The page JOUER of version 1.9: one wide band for each way to play, the filter of the quick match, and what the soldier has at his right. Also the small marks and the arrows of the ARSENAL.
 import {NEUVES} from './armes_neuves.js';
+import {nomArme} from './noms_armes.js';
 const RAW=`
 #menu .jeux{position:absolute;left:var(--m);top:calc(var(--hh) + 28u);width:450u;display:flex;flex-direction:column;gap:8u}
 #menu .jx{position:relative;flex:none;height:58u;display:flex;overflow:hidden;background:#0c1012;border:1px solid var(--li);transition:border-color .12s}#menu .jx .im{position:absolute;inset:0;background:center/cover;filter:saturate(.85) brightness(.88);transition:filter .3s,transform 1.1s cubic-bezier(.2,.8,.2,1)}#menu .jx .im.dx{background-size:50.2% auto,50.2% auto;background-repeat:no-repeat;background-position:0 50%,100% 50%}
@@ -28,14 +29,14 @@ const CHEV=s=>`<svg viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke
 const SEULS=/^(conf|esc|tournoi)$/;
 /** X: what the menu lends (its own state S, its drawing, its small pieces). */
 export function accueil(X){const{me,C,c,V,F,S,bg,url,fr,esc,title}=X,root=document.getElementById('menu');{const s=document.createElement('style');s.textContent=RAW.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');document.head.append(s)}
-const modes=()=>c.modes??[],mode=k=>modes().find(m=>m.id===k),cartes=()=>c.maps??[],pick=a=>a[Math.random()*a.length|0],court=m=>m.t.replace(' par équipe','').replace('Recherche et destruction','Recherche, destruction');
+const modes=()=>c.modes??[],mode=k=>modes().find(m=>m.id===k),cartes=()=>(c.maps??[]).filter(k=>!k.esc),pick=a=>a[Math.random()*a.length|0],court=m=>m.t.replace(' par équipe','').replace('Recherche et destruction','Recherche, destruction');
 const ordinaires=()=>modes().filter(m=>!SEULS.test(m.id));
 /** The modes that are ticked; at first the four of always. */
 const coches=()=>{const O=ordinaires(),L=(me.rapide??[]).filter(k=>O.some(m=>m.id===k));return L.length?L:O.filter(m=>m.id!=='inf').map(m=>m.id)};
 /** The maps that are ticked; an empty list: all of them. */
 const choisies=()=>(me.cartes??[]).filter(k=>cartes().some(q=>q.id===k));
 /** The maps where a mode is played. */
-const pour=k=>{const m=mode(k),L=m?.cartes?.filter?.(i=>cartes().some(q=>q.id===i));return L?.length?L:cartes().filter(q=>!!q.mini===(m?.mini!==undefined?!!m.mini:/^(h24|conf)$/.test(k))).map(q=>q.id)};
+const pour=k=>{/* they have places of their own */if(/^(esc|tournoi)$/.test(k))return[];const m=mode(k),L=m?.cartes?.filter?.(i=>cartes().some(q=>q.id===i));return L?.length?L:cartes().filter(q=>!!q.mini===(m?.mini!==undefined?!!m.mini:/^(h24|conf)$/.test(k))).map(q=>q.id)};
 let avant='';
 /** The quick match: [mode, map], '' when the game chooses the map itself; null when nothing of it can be played with friends. */
 function tire(ami){let L=coches();if(ami)L=L.filter(k=>mode(k).net);if(!L.length)return null;const D=choisies(),va=k=>pour(k).filter(i=>D.includes(i));if(D.length)L=L.some(k=>va(k).length)?L.filter(k=>va(k).length):L;const m=pick(L);let P=D.length?va(m):[];if(P.length>1)P=P.filter(k=>k!==avant);avant=P.length?pick(P):'';return[m,avant]}
@@ -45,13 +46,13 @@ const im=n=>F[n]?url(n):'',resume=()=>{const n=coches().length,k=choisies().leng
 const bande=(cl,d,i,t,s,x='')=>`<div class="jx ${cl}"><div class="im${i.includes('),url(')?' dx':''}" style="background-image:${i}"></div><button class="jo" ${d}${/un|de/.test(cl)?'':` title="${s}"`}><b>${t}</b>${/un|de/.test(cl)?`<small>${s}</small>`:''}</button>${x?`<div class="ch2">${x}</div>`:''}</div>`,u=s=>s?`url(${s})`:'none',carte=k=>u(c.mapPic(k));
 function gauche(){const r=X.groupe(),n=r?.joueurs.length??1,hors=k=>r&&!mode(k).net?' hors':'',z=[me.stats.vague,...Object.values(me.records??{}).map(q=>q.manche)].reduce((a,b)=>Math.max(a,b??0),0),L=[],P=(k,t)=>`<button data-mode="${k}" class="${S.mode===k?'la':''}">${t}</button>`;
  L.push(bande('un','data-lance="rapide"',u(im('bande_jouer.webp')||c.mapPic('bourg')),'Jouer',resume(),`<button class="fi${(me.rapide?.length||me.cartes?.length||me.dur)?' plein':''}" data-win="filtre">${REGLAGE}Filtre</button>`));
- L.push(bande('de','data-lance="br"',u(im('ile_2.webp')||im('menu_ile.webp')||im('carte.webp')),'Battle royale',r?S.mode==='duo'?`À ${n} contre tous`:'Chacun pour soi':S.mode==='duo'?'60 joueurs, en équipe':'60 joueurs, un seul reste',P('solo','Solo')+P('duo','Équipe')));
+ L.push(bande('de','data-lance="br"',u(im('ile_2.webp')||im('menu_ile.webp')||im('carte.webp')),'Battle royale',r?S.mode!=='solo'?`À ${n} contre tous`:'Chacun pour soi':S.mode!=='solo'?'60 joueurs, en équipe':'60 joueurs, un seul reste',P('solo','Solo')+P('duo','Duo')+P('trio','Trio')));
  if(mode('conf')){const k=cartes().filter(q=>q.mini).map(q=>c.mapPic(q.id)).filter(Boolean);L.push(bande(hors('conf'),'data-lance="conf"',F['bande_conf.webp']?u(im('bande_conf.webp')):k.length>1?`${u(k[0])},${u(k[1])}`:u(k[0]),'Kill confirmé<u>24/7</u>','Ramasse les plaques. Deux petites cartes, sans pause.'))}
  if(mode('esc'))L.push(bande(hors('esc'),'data-lance="esc"',u(im('bande_esc.webp')||c.mapPic('port')),'Escarmouche<u>2 contre 2</u>','Une seule vie par manche',mode('tournoi')?'<button data-lance="tournoi" title="Enchaîne les victoires jusqu’en finale">Tournoi</button>':''));
  if(mode('inf'))L.push(bande(hors('inf'),'data-lance="inf"',u(im('bande_inf.webp')||c.mapPic('ruines')),'Infecté','Reste en vie, ou contamine tout le monde'));
  L.push(bande('','data-zombies="1"',carte('valbrune')||u(im('menu_zombies.webp')),`Zombies${z?`<u>Record : manche ${z}</u>`:''}`,'Tiens jusqu’à la manche 100, ou pars avant'));return`<div class="jeux">${L.join('')}</div>`}
 const bilan=q=>q?`<div class="bloc bil" title="${esc(q.why??'')}"><h4>Dernière partie${q.dur?'<em class="dur">HARDCORE</em>':''}${X.rang?.()??''}</h4><h2>${q.title}</h2><div><span>${q.wave?'Manche':q.score&&!/e/.test(q.score)?'Score':'Place'}<b>${q.wave||q.score||(q.won?'1er':q.place+'e')}</b></span><span>Éliminés<b>${q.kills??0}</b></span><span>Temps<b>${q.time/60|0}:${String(q.time%60|0).padStart(2,'0')}</b></span><span>XP<b>+${fr(q.xp)}</b></span><span>Pièces<b>+${fr(q.or)}</b></span></div>${X.niveau?.()??''}</div>`:'';
-const classe=()=>{const k=me.classes?.[me.choix];return`<div class="bloc mac"><h4>${esc(k?.nom??'Ma classe')}<button data-tab="arsenal">Modifier</button></h4><div class="ns">${(me.classes??[]).map((q,i)=>`<button data-classe="${i}" class="${i===me.choix?'la':''}" title="${esc(q.nom)}">${i+1}</button>`).join('')}</div><div class="ar2">${me.classe.map(n=>`<button data-tab="arsenal" data-arme="${n}"><img src="${X.gpic(n)}" alt=""><b>${n}</b></button>`).join('')}</div></div>`};
+const classe=()=>{const k=me.classes?.[me.choix];return`<div class="bloc mac"><h4>${esc(k?.nom??'Ma classe')}<button data-tab="arsenal">Modifier</button></h4><div class="ns">${(me.classes??[]).map((q,i)=>`<button data-classe="${i}" class="${i===me.choix?'la':''}" title="${esc(q.nom)}">${i+1}</button>`).join('')}</div><div class="ar2">${me.classe.map(n=>`<button data-tab="arsenal" data-arme="${n}"><img src="${X.gpic(n)}" alt=""><b>${nomArme(n)}</b></button>`).join('')}</div></div>`};
 const amis=()=>{const r=X.salle(),J=(r?.joueurs??[]).filter(j=>!j.moi);return`<div class="bloc ams"><h4>Amis<em>${J.length?'avec toi : '+J.map(j=>esc(j.nom)).join(', '):'jouez jusqu’à 4'}</em></h4><div class="deuxb"><button class="bt" data-invite="1">Inviter</button><button class="bt" data-salon="1">J’ai un code</button></div></div>`};
 const page=()=>gauche()+`<div class="droit acc9">${bilan(X.last())}${classe()}${X.jours()}${amis()}${X.affiche()}</div>`+X.bas([['↵','Choisir'],['J','Jouer'],['F','Filtre'],['I','Inviter'],['A','Onglet d’avant'],['E','Onglet d’après']],'<div class="petits"><button data-go="sol">Entraînement libre</button><button data-tab="options">Options</button></div>');
 // ---------- The filter ----------

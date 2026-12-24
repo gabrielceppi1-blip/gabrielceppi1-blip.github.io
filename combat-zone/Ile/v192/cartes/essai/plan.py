@@ -1,0 +1,23 @@
+# The corner that proves the chain: a piece of ruined cloister, 14 x 12 m. A builder may start from it.
+LIEU = 'Essai · 7 h 20, après la pluie'
+def plan(C):
+    matiere('mousse', 'mossy_cobblestone', 2.2, dessus=None); matiere('mur', 'mossy_stone_wall', 2.4, relief=1.2, dessus='mousse'); matiere('taille', 'old_stone_wall_02', 3., (.92, .93, .92), dessus='mousse'); matiere('sol', 'brown_mud_02', 2.6, mouille=1.); matiere('dallage', 'cobblestone_pavement', 2.4, (1.1, 1.08, 1.02), dessus='mousse', mouille=.8)
+    C.terre(rect(-8, -7, 8, 7), lambda x, y: -.05 + (fbm(x * .5, y * .5) - .5) * .16, 'sol', .5)
+    C.dallage(rect(-7, -3.2, 7, 0.0), .03, 'dallage', (.75, .5), .16, dur=False)
+    N = C.mur((-7, .4), (7, .4), 4.6, .7, 'mur', ouv=[arc(3.2, 2.2, 3.1), arc(8.2, 2.2, 3.1), fen_arc(11.8, 1.1, 1.2, 1.7), trou(6.0, 3.6, .5, 4)], haut=[(0, 5.2), (4, 4.9), (6, 4.2), (9, 4.6), (11, 3.4), (14, 2.4)], casse=.35, claveaux=(.30, .035, 'taille'), couronne=2)
+    C.enduit(N, 'd', 'platre_sale', manque=.45); C.corniche(N, 3.55, 'd', .10, .14, 'taille', 0, 9); C.lierre(N, 'g', dens=9); C.lierre(N, 'd', zone=rect(9, 1.2, 14, 5), dens=9, pend=1.2)
+    W_ = C.mur((-7, -6), (-7, .4), 3.4, .6, 'mur', haut=[(0, 1.2), (3, 2.6), (6.4, 4.8)], casse=.3, couronne=3); C.enduit(W_, 'd', manque=.4)
+    for x in (-4.6, -1.8, 1., 3.8): C.colonne(x, -3.0, .03, 2.5, .15, 'taille', casse=1.1 if x == 1. else None)
+    C.plaque((0, -3.0, 2.72), (1, 0, 0), (0, 0, 1), rect(-5.0, -.16, -1.3, .16), .42, 'taille', casse=.03)
+    for x in (-4.6, -3.4, -2.2): C.poutre((x, -3.1, 2.95), (x, .4, 3.35), .14, .18, 'planches', dur=False, use=.012)
+    C.toit((-5.1, -3.5, 2.95), (-1.6, -3.5, 2.95), (-1.6, .1, 3.45), (-5.1, .1, 3.45), 'vieilles_tuiles', trous=unary_union([trou(2.6, 1.8, .9, 3), trou(3.4, .4, .6, 5)]))
+    C.escalier(5.4, -6.4, 0, 1.75, 90, 1.8, mat='taille'); C.sol(rect(4.5, -3.4, 7, .05), 1.75, 'dallage', .25); C.mur((4.5, -3.3), (4.5, 0), 1.6, .4, 'mur')
+    C.gravats(0.6, -1.4, 1.5, .5, 120, ('mur', 'taille', 'platre_sale'), fond='sol', bois=4); C.eclats(rect(-6, -3, 6, 0), 160, ('mur', 'platre_sale'), .05); C.herbes(rect(-7, -6.5, 4, -3.4), 90, ('herbe', 'fougere', 'ortie', 'herbe'), (.2, .5)); C.herbes(rect(-6.6, -.3, 6.6, .1), 40, ('herbe', 'plante'), (.15, .3))
+    for _ in range(26): C.litiere(C.R.uniform(-6.5, 4), C.R.uniform(-6.5, -.5), .035, C.R.uniform(.6, 1.1))
+    C.objet('fut', -5.8, -1.0, 0, 20); C.objet('palettes', 2.6, -5.2, 0, 14); C.modele(O + '/modeles/wooden_crate_01/wooden_crate_01.gltf', -6.0, -2.4, .03, 25, taille=.8, tris=1500)
+    C.lampe(-3.2, -1.2, 2.4, (1, .66, .34), 45)
+    C.soleil((-.45, -.62, .55), (1, .86, .66), 5.6); C.ciel((.46, .60, .86), (.74, .80, .86), .62)
+    C.air(image='aube', lum=1.7, brume=[.36, .42, .46], chaud=[.75, .56, .36], dens=.012, base=0, fonte=.10, rase=.6, haut=[-.02, .30, .9], sous=[.08, .085, .07], teinte=[.92, .98, 1.04], mouille=.8, flaques=.1, rais=1., plancher=[.06, .066, .07], film=dict(expo=1.3, sat=1.08, ct=.22, froid=[-.006, .001, .012], chaud=[1.04, 1, .94]))
+    C.masque(lambda P, N, clair: lisse(.46, .66, fbm(P[..., 0] * .9, P[..., 1] * .9, P[..., 2] * .9) + .22 * lisse(1.1, .0, P[..., 2]) + .25 * lisse(.5, .9, N[..., 2]) * (P[..., 2] > .4)))
+    C.limites([(-7.6, -6.8), (7.6, -6.8), (7.6, 6.8), (-7.6, 6.8)]); C.departs([-4, -5, 0, 60], [4, 5, 0, 240], [0, -2, 0])
+    C.camera('allee', (-6.2, -4.6, 1.65), (3, -.4, 1.4)); C.camera('arche', (2.2, -5.6, 1.6), (-2, 1, 1.9)); C.camera('jardin', (5.5, 5.4, 1.7), (-2, 0, 1.6)); C.camera('mur', (-3.9, -1.7, 1.6), (-4.6, .1, 1.5), 55)

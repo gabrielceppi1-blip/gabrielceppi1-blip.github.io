@@ -20,7 +20,7 @@ const pool={};
 function set(k,x,y,z,yaw,o={},ghost=false){const m=MODEL[k+o.lv]?k+o.lv:k,g=pool[m]?.pop()??MODEL[m]();g.position.set(x,y,z);g.rotation.y=yaw;g.visible=true;g.traverse(m=>{if(m.isMesh&&!m.material.isShaderMaterial){m.castShadow=true;m.receiveShadow=true;m.userData.vif=true}});scene.add(g);const q={k,m,o:g,p:v3(x,y,z),yaw,t:60,life:60,wait:.8,scan:0,pitch:0,...o,ghost};q.life=q.t;if(k==='tourelle'){q.hp=q.top=o.hp??[320,320,900,2200][o.lv??0]??320;q.cible={x,y,z,vx:0,vz:0,alive:true,eye:.9,team:0,turret:q};q.look=yaw;g.head.rotation.set(0,0,0,'YXZ')}
  if(k==='mur'){const s=W.octree(W.A.gabions);q.e={o:s.o,x,y,z,c:Math.cos(yaw),s:Math.sin(yaw),k:1,r:s.r,lo:y+s.lo,hi:y+s.hi,R:s.r+1.2,n:'gabions'};W.movers.push(q.e)}
  L.push(q);c.sound('recharge0',q.p,.9,.7);if(!ghost&&c.net?.on)c.net.send({k:'renfort',t:k,p:[x,y,z].map(v=>+v.toFixed(2)),a:+yaw.toFixed(3),d:q.t,l:q.lv??0});return q}
-const ghost=o=>set(o.t,...o.p,o.a,{t:o.d,lv:o.l},true);
+const ghost=o=>set(o.t,...o.p,o.a,{t:o.d,lv:o.l,eux:o.e},true);
 /** The dead tear a machine gun down. */
 function hurt(q,h){if(!L.includes(q))return;q.hp-=h;c.sound('pas1',q.p,.8,.7);puff(v3(q.p.x+R(-.2,.2),q.p.y+.9,q.p.z+R(-.2,.2)),v3(R(-2,2),2,R(-2,2)),.25,.4,0xffb060,1);if(q.hp>0)return;const p=[q.p.x,q.p.y,q.p.z];gone(q);if(c.net?.on)c.net.send({k:'renfortfin',t:q.k,p:[p[0],p[2]],x:1});c.sound('pompe',q.p,1,.5);for(let i=0;i<9;i++)puff(v3(p[0],p[1]+.7,p[2]),v3(R(-2.5,2.5),R(1,3),R(-2.5,2.5)),.8,1.1,i%3?0x2c2b29:0xff9a40,i%3?0:1);if(!q.ghost)c.log?.('Ta tourelle est détruite')}
 function gone(q){if(q.cible)q.cible.alive=false;const i=L.indexOf(q);if(i>=0)L.splice(i,1);scene.remove(q.o);(pool[q.m]??=[]).push(q.o);if(q.e){const j=W.movers.indexOf(q.e);if(j>=0)W.movers.splice(j,1)}}

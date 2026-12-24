@@ -64,7 +64,7 @@ const cercle=z=>z.next??z.zone,dedans=(q,t,m=0)=>hyp(q.x-t.x,q.z-t.z)<t.r-m,sec=
 /** Shots and deaths of the last seconds. */
 const frais=(e,t=15)=>now-e.t<t,vont=e=>actors.reduce((n,b)=>n+(b.alive&&b.c_but?.e===e?1:0),0);
 /** The other one of his team, in pairs. */
-const pair=a=>{if(a.c_pair===undefined)a.c_pair=actors.find(b=>b!==a&&b.team===a.team&&!b.ally)??null;return a.c_pair?.alive?a.c_pair:null};
+const pair=a=>{if(S.trio)return S.trio.pair(a);if(a.c_pair===undefined)a.c_pair=actors.find(b=>b!==a&&b.team===a.team&&!b.ally)??null;return a.c_pair?.alive?a.c_pair:null};
 // ---------- What he does next ----------
 /** The house that suits him best now: what it may hold, how far, who is there, the shots, the circle, his character. */
 function maison(a,z,poste){const k=de(a),t=cercle(z),P=z.phase,L=[],m=pair(a),mb=m&&(m.home??m.c_but??m),n=besoin(a),tenu=P||z.closing,loinM=poste?300:n>90?420:230;
@@ -113,10 +113,12 @@ function mene(a,dt,z){let b=a.c_but;if(b&&(now>b.fin||b.t!==cercle(z)&&!dedans(b
 // ---------- The circle ----------
 const FERME=[60,55,45,35,30,45];
 /** Must he leave for the next circle now? off: metres to it. The one who still lacks everything stays a little longer. */
-function part(a,off,z){const k=de(a),w=besoin(a)>34?Math.min(a.wary,8):a.wary;const p=Math.min(z.phase,5);if(z.closing)return p>1||off/3>z.left-16||z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z)<70+w;return z.left<off/3.1-FERME[p]*[.72,.3,0,0,0,0][p]+w+(p<2?12:6)}
+function part(a,off,z){const k=de(a),w=besoin(a)>34?Math.min(a.wary,8):a.wary;const p=Math.min(z.phase,5);if(z.closing)return p>1||off/2.6>z.left-20||z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z)<110+w;return z.left<off/(p<2?2.5:3)-FERME[p]*[.72,.3,0,0,0,0][p]+w+(p<2?12:6)}
 /** The wall comes and he is still far outside: nobody goes on shooting there, he breaks off and runs. */
-function urgence(a,z){if(a.brain||a.nage||a.i_lar||a.inside&&a.area?.ready)return;const t=cercle(z),off=hyp(a.x-t.x,a.z-t.z)-t.r;if(off<=0)return;const T=z.closing?z.left:z.left+FERME[Math.min(z.phase,5)],m=z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z);if(off/3.2+9<T&&!(z.closing&&m<12)&&m>0)return;if(a.state==='fuite'&&!a.target){a.wake=Math.max(a.wake,1);return}
+function urgence(a,z){if(a.brain||a.nage||a.i_lar||a.inside&&a.area?.ready)return;const t=cercle(z),off=hyp(a.x-t.x,a.z-t.z)-t.r;if(off<=0)return;const T=z.closing?z.left:z.left+FERME[Math.min(z.phase,5)],m=z.zone.r-hyp(a.x-z.zone.x,a.z-z.zone.z);/* the ways go round the houses and the cliffs */if(off/2.7+12<T&&!(z.closing&&m<12)&&m>0)return;if(a.state==='fuite'&&!a.target){a.wake=Math.max(a.wake,1);return}
  const b=a.target;if(b&&m>5&&hyp(b.x-a.x,b.z-a.z)<12&&off/3.8<T)return;a.target=a.last=a.via=a.home=a.steps=a.c_but=null;a.h_q=null;a.tient=0;a.low=false;a.wake=R(1.6,3);a.state='fuite';travel(a,...coin(a,z,1)??[t.x,t.z])}
+/** The circle has moved while he was running towards the old one: he turns towards the new one. */
+function suit(a,z){const t=cercle(z),e=a.path?.[a.path.length-1];if(a.state!=='fuite'||!e||a.c_cer===t||a.asked)return;a.c_cer=t;if(dedans({x:e[0],z:e[1]},t,-2)||dedans(a,t))return;const p=coin(a,z,1);if(p)travel(a,...p)}
 /** How fast he goes there: at his own pace when he left early. */
 function presse(a,z){const t=cercle(z),off=hyp(a.x-t.x,a.z-t.z)-t.r;return!a.arm||hyp(a.x-z.zone.x,a.z-z.zone.z)>z.zone.r-9||off>0&&(z.closing||z.left<off/3.4+4)?/* outside the circle he runs for his life */off>25&&(z.closing||z.left<off/4)?6.7:a.c?.k==='nerveux'?5.7:5.4:a.c?Math.min(5.2,a.c.pas):5.4}
 /** Not always the shortest way: a place to pass by, on the side where fewer people are. */
@@ -127,7 +129,7 @@ const porte=(a,h)=>a.c&&h.doors.length>1&&Math.random()<.42?pick(h.doors):null;
 const pieces=a=>{if(a.rooms>8)return 0;if(a.c_tient>now){a.rooms=2;return 99}return a.c?a.c.pieces:a.brave<.5?3:2},reste=a=>a.c?a.c_tient>now?R(4,12):R(...a.c.reste):R(1.2,a.brave<.5?6:3),pause=a=>a.c?a.c_tient>now?a.c_tient-now:R(...a.c.pause):R(2.2,5);
 const arme=a=>pick(FAM[Math.random()<.8?pick(a.c.arme):Math.random()<.6?'assaut':'pm']),aime=(a,i)=>!!a.c&&!!a.arm&&(i.lv??0)>=(a.lv??0)&&a.c.arme.includes(DE[i.a])&&!a.c.arme.includes(DE[a.arm.i]);
 /** Shots close by: does he go and see? Never one more where there are already many. */
-const ose=(a,b)=>a.c?foule(b.x,b.z,40,a)>3||a.c_loin&&!c.zone().phase&&a.c.bruit<.6?.04:clamp(.40+a.c.bruit*.42,.04,.85):.45;
+const ose=(a,b)=>a.c?foule(b.x,b.z,40,a)>3||a.c_loin&&!c.zone().phase&&a.c.bruit<.6?.04:clamp((.40+a.c.bruit*.42)*(a.hp>70&&a.armor>49?1.35:a.armor<20||a.hp<55?.45:1),.04,.92):.45;/* strong: he goes and sees; weak: he lets them */
 // ---------- Now and then ----------
 /** He looks again at what he wants: too many people there, shots, something better. */
 function repense(a,z){if(a.target||a.last||a.i_lar||a.brain||a.inside||!a.arm||!a.c)return;const k=a.c,h=a.state==='aller'?a.home:null,b=a.state==='libre'?a.c_but:null,q=h??b;if(!q)return;const d=hyp(q.x-a.x,q.z-a.z);
@@ -137,6 +139,6 @@ function compagnie(z,q){for(const j of joueurs()){if(!j.alive||j===player&&!play
 /** Every half second: the noises, the dead, a few heads. */
 function tick(dt){if(!actors.length||S.arene||c.mode!=='br')return;now+=dt;if((tour+=dt)<.4)return;const q=tour,z=c.zone();tour=0;if(!z?.on||c.net?.on&&c.net.guest)return;
  for(const a of S.list??actors){if(a.alive&&a.noise>1.05){let e=bruits.find(e=>!e.mort&&hyp(e.x-a.x,e.z-a.z)<30);if(!e)bruits.push(e={x:a.x,z:a.z,n:0,d:now});e.t=now;e.n++}else if(!a.alive&&!a.player&&!a.c_vu){a.c_vu=1;bruits.push({x:a.x,z:a.z,t:now,d:now,mort:1})}}
- bruits=bruits.filter(e=>now-e.t<(e.mort?24:15));k0=(k0+1)%8;for(const a of actors)if(bot(a)&&!vole(a)&&a.arm){urgence(a,z);if(a.id%8===k0)repense(a,z)}if((dir+=q)>2){compagnie(z,dir);dir=0}}
+ bruits=bruits.filter(e=>now-e.t<(e.mort?24:15));k0=(k0+1)%8;for(const a of actors)if(bot(a)&&!vole(a)&&a.arm){urgence(a,z);suit(a,z);if(a.id%8===k0)repense(a,z)}if((dir+=q)>2){compagnie(z,dir);dir=0}}
 if(HOMES.length>30)lieux();
-return{tick,vide,de,lieux,avion,largue,tombe,mene,maison,coin,part,presse,detour,porte,pieces,reste,pause,arme,aime,ose,foule,get bruits(){return bruits}}}
+return{va,tick,vide,de,lieux,avion,largue,tombe,mene,maison,coin,part,presse,detour,porte,pieces,reste,pause,arme,aime,ose,foule,get bruits(){return bruits}}}

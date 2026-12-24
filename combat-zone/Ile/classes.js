@@ -1,28 +1,32 @@
 // Up to ten classes (five at the beginning): two weapons each, with their own accessories and paint, and three perks. The one in use is also written where the rest of the game has always read it (a.classe, the set and the paint of each weapon, a.atouts): it is the truth, the class only follows it.
 import {ARMS,PARTS,fits} from './fusils.js';
 import {CAMOS} from './camos.js';
-import {ATOUTS,signe} from './atouts.js';
+import {ATOUTS,signe,reprend} from './atouts.js';
+import {nomArme} from './noms_armes.js';
 export const NB=5,MAX=10,LONG=14;
 const arme=n=>ARMS.find(a=>a.n===n),bonne=n=>{const a=arme(n);return!!a&&!a.spin&&!a.obus},copie=o=>JSON.parse(JSON.stringify(o??{}));
 /** The level of a weapon, counted as compte.js does. */
 const niveau=x=>{let l=1;while(l<20&&x>=350+l*150){x-=350+l*150;l++}return l};
 /** A short name without anything odd in it. */
 export const propre=(t,i=0)=>{const s=[...String(t??'').normalize('NFC').replace(/[^\p{L}\p{N} _.'’\-]/gu,' ').replace(/\s+/g,' ').trim()].slice(0,LONG).join('').trim();return s||'Classe '+(i+1)};
-const MODELES=[{nom:'Assaut',armes:['AK-47','Desert Eagle'],atouts:['mains','blinde','sang'],p:['compensateur','poignee','rapide','crosse_legere','adhesif']},{nom:'Rapide',armes:['MP5','M9'],atouts:['leger','tenace','discret'],p:['silencieux','crosse_legere','rapide','laser','bande']},{nom:'Tireur',armes:['M2010','Magnum 357'],atouts:['leger','demineur','discret'],p:['silencieux','canon_long','haute_vitesse','adhesif','rapide']},{nom:'Contact',armes:['M870','M9'],atouts:['leger','blinde','sang'],p:['etrangleur','laser','canon_court','adhesif']},{nom:'Appui',armes:['M249','Desert Eagle'],atouts:['pillard','demineur','sang'],p:['compensateur','bipied','poignee','canon_lourd','adhesif']},{nom:'Polyvalente',armes:['M4A1','M9'],atouts:['mains','blinde','sang'],p:['compensateur','poignee','rapide','laser']}];
+const MODELES=[{nom:'Assaut',armes:['AK-47','Desert Eagle'],atouts:['dexterite','pillard','tenace'],p:['compensateur','poignee','rapide','crosse_legere','adhesif']},{nom:'Rapide',armes:['MP5','M9'],atouts:['leger','mains','sprinteur'],p:['silencieux','crosse_legere','rapide','laser','bande']},{nom:'Tireur',armes:['M2010','Magnum 357'],atouts:['spectre','vigilance','concentration'],p:['silencieux','canon_long','haute_vitesse','adhesif','rapide']},{nom:'Contact',armes:['M870','M9'],atouts:['fonceur','instinct','colosse'],p:['etrangleur','laser','canon_court','adhesif']},{nom:'Appui',armes:['M249','Desert Eagle'],atouts:['balistique','ingenieur','quartier'],p:['compensateur','bipied','poignee','canon_lourd','adhesif']},{nom:'Polyvalente',armes:['M4A1','M9'],atouts:['ninja','pillard','traqueur'],p:['compensateur','poignee','rapide','laser']}];
 /** What is already on the weapon stays; on a bare one goes what its level gives. */
 function monte(a,n,L){const q=a.armes?.[n],s=copie(q?.set);if(Object.keys(s).length)return s;const A=arme(n),l=niveau(q?.xp??0);let k=0;for(const p of L)if(k<4&&PARTS[p].lv<=l&&fits(A,p)&&!s[PARTS[p].p]){s[PARTS[p].p]=p;k++}return s}
 const vide=(a,m)=>({nom:m.nom,armes:[...m.armes],sets:Object.fromEntries(m.armes.map(n=>[n,monte(a,n,m.p)])),camos:Object.fromEntries(m.armes.map(n=>[n,a.armes?.[n]?.camo??'usine'])),atouts:[...m.atouts]});
 const miroir=(a,c)=>{c.armes=[...a.classe];c.atouts=[...a.atouts];for(const n in a.armes){c.sets[n]=copie(a.armes[n].set);c.camos[n]=a.armes[n].camo??'usine'}return c};
 /** Told before each save: what was changed in the menus goes into the class in use. */
 export function range(a){const c=a.classes?.[a.choix];if(c)miroir(a,c)}
+/** With « Surarmement » the second weapon may be a main one, but never twice the same; without it, a small one comes back. */
+export const lourde=(n,L)=>L?.[1]==='surarmement'&&bonne(n)&&!arme(n).small;
+export function repare(c,L){const A=c.armes;if(!A)return c;if(!arme(A[1])?.small&&!(lourde(A[1],L)&&A[1]!==A[0]))A[1]=bonne(c.petite)&&arme(c.petite).small?c.petite:'M9';if(arme(A[1])?.small)c.petite=A[1];return c}
 /** One that came from a file or from an older version: everything it names exists, or is replaced. */
-function saine(a,c,i){const m=MODELES[i%MODELES.length],ok=(n,small)=>bonne(n)&&!!arme(n).small===small,o={nom:propre(c?.nom,i),armes:[ok(c?.armes?.[0],false)?c.armes[0]:m.armes[0],ok(c?.armes?.[1],true)?c.armes[1]:m.armes[1]],sets:{},camos:{},atouts:[0,1,2].map(r=>ATOUTS[c?.atouts?.[r]]?.r===r?c.atouts[r]:m.atouts[r])};
+function saine(a,c,i){const m=MODELES[i%MODELES.length],ok=(n,small)=>bonne(n)&&!!arme(n).small===small,o={nom:propre(c?.nom,i),armes:[ok(c?.armes?.[0],false)?c.armes[0]:m.armes[0],ok(c?.armes?.[1],true)||lourde(c?.armes?.[1],c?.atouts)&&c.armes[1]!==c.armes[0]?c.armes[1]:m.armes[1]],petite:ok(c?.petite,true)?c.petite:'M9',sets:{},camos:{},atouts:reprend(c?.atouts,m.atouts)};
  for(const n of ARMS.map(a=>a.n)){const s=c?.sets?.[n];if(s&&typeof s==='object'){o.sets[n]={};for(const k in s)if(PARTS[s[k]]?.p===k)o.sets[n][k]=s[k]}if(CAMOS[c?.camos?.[n]])o.camos[n]=c.camos[n]}for(const n of o.armes){o.sets[n]??=monte(a,n,m.p);o.camos[n]??=a.armes?.[n]?.camo??'usine'}return o}
 /** The five classes of an account. An older one keeps what it had, untouched, as the first; the four others are made of weapons he has, with what is unlocked. */
 export function complete(a){const had=Array.isArray(a.classes)&&a.classes.length>0;a.choix=had&&a.choix>=0&&a.choix<Math.min(MAX,a.classes.length)?a.choix|0:0;
  if(!had){const L=MODELES.filter(m=>m.armes[0]!==a.classe?.[0]).slice(0,NB-1);a.classes=[{nom:'Classe 1',armes:[],sets:{},camos:{},atouts:[]},...L.map(m=>vide(a,m))]}
  else a.classes=a.classes.slice(0,MAX).map((c,i)=>i===a.choix&&c&&typeof c==='object'?{...c,nom:propre(c.nom,i),sets:{...c.sets},camos:{...c.camos}}:saine(a,c,i));
- range(a);return a}
+ a.atouts=reprend(a.atouts);if(Array.isArray(a.classe)){const q=repare({armes:a.classe,petite:a.classes[a.choix]?.petite},a.atouts);a.classe=q.armes}range(a);return a}
 /** Another class: the one in use is put away as it is, the new one takes its place everywhere. A weapon it does not know keeps what it has. */
 export function prend(a,k){if(!(k>=0)||!a.classes?.[k])return false;range(a);met(a,k);return true}
 /** The class k goes where the game reads it. */
@@ -38,7 +42,7 @@ export const armesDe=c=>c.armes.map(n=>({n,set:c.sets[n]??{},camo:c.camos[n]??'u
 export const mots=(n,set)=>{const d=arme(n)?.opt;return Object.entries(set??{}).filter(([,p])=>p&&PARTS[p]&&p!==d).map(([,p])=>PARTS[p].t)};
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 /** The row of the five classes in the menus. pic: the picture of a weapon; cl: where it stands ('rg1' and 'rg2' in the pages, where the name of the one in use can be written; 'rgp' over a match). */
-export function rangee(a,pic,cl){return`<div class="cls ${cl}"${a.classes.length===NB?'':` style="grid-template-columns:repeat(${Math.max(3,a.classes.length)},minmax(0,1fr))"`}>${a.classes.map((c,k)=>{const la=k===a.choix,ecrit=la&&cl!=='rgp';return`<div class="cl${la?' ici':''}"><button data-classe="${k}" class="${la?'ici':''}" aria-label="Classe ${esc(c.nom)}"><small>${k+1}</small>${ecrit?'':`<b>${esc(c.nom)}</b>`}${armesDe(c).map((w,i)=>`<span class="w${i}"><img src="${pic({gun:w.n,set:w.set,camo:w.camo})}" alt=""><i>${w.n}</i></span>`).join('')}</button>${ecrit?`<input type="text" data-nomcl="${k}" maxlength="${LONG}" spellcheck="false" autocomplete="off" title="Clique pour changer le nom" aria-label="Nom de la classe" value="${esc(c.nom)}">`:''}</div>`}).join('')}</div>`}
+export function rangee(a,pic,cl){return`<div class="cls ${cl}"${a.classes.length===NB?'':` style="grid-template-columns:repeat(${Math.max(3,a.classes.length)},minmax(0,1fr))"`}>${a.classes.map((c,k)=>{const la=k===a.choix,ecrit=la&&cl!=='rgp';return`<div class="cl${la?' ici':''}"><button data-classe="${k}" class="${la?'ici':''}" aria-label="Classe ${esc(c.nom)}"><small>${k+1}</small>${ecrit?'':`<b>${esc(c.nom)}</b>`}${armesDe(c).map((w,i)=>`<span class="w${i}"><img src="${pic({gun:w.n,set:w.set,camo:w.camo})}" alt=""><i>${nomArme(w.n)}</i></span>`).join('')}</button>${ecrit?`<input type="text" data-nomcl="${k}" maxlength="${LONG}" spellcheck="false" autocomplete="off" title="Clique pour changer le nom" aria-label="Nom de la classe" value="${esc(c.nom)}">`:''}</div>`}).join('')}</div>`}
 export const atoutsDe=c=>c.atouts.map(k=>`<span>${signe(k,26)}${ATOUTS[k].t}</span>`).join('');
 export const STYLE_CL=`
 #menu .cls{position:absolute;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9u}#menu .cl{position:relative;min-width:0}#menu .cl button{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg,rgba(64,74,79,.78),rgba(20,26,29,.90));border:1px solid var(--li);text-align:left}#menu .cl button:hover,#menu .cl button:focus-visible{border-color:#fff}#menu .cl button.ici{border-color:var(--ac);box-shadow:inset 0 -5u var(--ac)}

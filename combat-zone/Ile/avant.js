@@ -5,7 +5,7 @@ const F=window.FICHIERS,$=i=>document.getElementById(i);
 /** Once these files are there. In a page that has read everything already (the workshop) it is at once. */
 export const la=L=>Promise.all([].concat(L).map(n=>F[n]?.attend));
 /** All that has not come yet, but for the sounds: they are opened as they come. */
-export const toutLa=()=>la(Object.keys(F).filter(n=>!/\.(mp3|glb)$/.test(n)));
+export const toutLa=()=>la(Object.keys(F).filter(n=>!/\.(mp3|glb)$|^(plus_)?esc/.test(n)));
 /** Small slices of work: the menu draws in between. Behind a loading screen, or in a window nobody sees, the slices are longer. */
 let t0=0,court=true;const file=[],canal=new MessageChannel;canal.port1.onmessage=()=>{t0=performance.now();file.shift()?.()};
 export const souffle=(n=court&&!document.hidden?8:45)=>performance.now()-t0<n?undefined:(window.CZ_LENT?.push([performance.now()-t0|0,Error().stack.split('\n').slice(2,5).join('|')]),0)||new Promise(r=>{file.push(r);canal.port2.postMessage(0)});
@@ -47,7 +47,7 @@ export function avant({opt,phone,gl,lance,nom}){
   /* the graphics card can let go here too */gl.domElement.addEventListener('webglcontextlost',e=>{if(plein)return;e.preventDefault();e.stopImmediatePropagation();plein=true;let n=9;try{n=+sessionStorage.relance||0;sessionStorage.relance=n+1}catch{}const c=$('charge');c.classList.remove('fini');c.style.display='flex';c.style.zIndex=99;if(n<2){$('texte').textContent='Ta carte graphique a redémarré. On relance le jeu, ta progression est gardée…';setTimeout(()=>location.reload(),2500)}else $('texte').textContent='Ta carte graphique a encore lâché. Ferme les autres programmes, puis rouvre le jeu.'});
   const e=$('charge');if(/#(test|verif)/.test(location.hash)){e.style.display='none';return}$('barre').style.width='100%';$('texte').textContent='Prêt';/* the picture stays a moment, then melts into the menu */setTimeout(()=>{if(veut)return;e.classList.add('fini');setTimeout(()=>{e.classList.remove('fini');if(!veut&&!window.cz?.occupe)e.style.display='none'},720)},Math.max(200,1800-performance.now()))},
  /** A map of its own is waited for: the pictures and the shaders of the big one can come later. */
- get petit(){return !!veut&&!/^(|solo|duo|sol)$/.test(quoi)},
+ get petit(){return !!veut&&!/^(|solo|duo|trio|sol)$/.test(quoi)},
  /** The game is built: the menu may speak to it. */
  libre(N){pret=true;reseau=N;for(const f of dus.splice(0))f(N)},
  /** A match can start. */

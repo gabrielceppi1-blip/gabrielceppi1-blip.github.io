@@ -1,0 +1,13 @@
+*** 03:45 UTC, FOR THE TEAM OF THE SCREENS: the list of the eight maps has changed (train instead of ardoisiere, palace instead of echouage, theatre at night). id | name | place and hour, in French, ready to be shown:
+cloitre | Le Cloître | Forêt de Valsonne · 7 h 20, après la pluie
+rotonde | La Rotonde | Dépôt de Valmont · 20 h 50, fin août
+serre | La Grande Serre | Jardin botanique de Clairval · 11 h 10, ciel blanc
+toits | Toits Blancs | Vieille ville d’Ormont · 17 h 10, il neige
+chai | Le Chai | Domaine de Combe-Rousse · 17 h 40, fin des vendanges
+train | Le Rapide de 22 h 10 | Ligne des Hautes-Combes · 6 h 20, la nuit s’en va
+palace | Lendemain de Bal | Grand Hôtel des Embruns · 9 h 10, matin d’hiver
+theatre | Dernier Acte | Théâtre de Sainte-Orle · 23 h 40, soir de fête
+On « train » and « toits » a fall kills: text for the feed « Tu es tombé du train » / « Tu es tombé du toit ». ***
+*** 04:57 UTC, FROM THE BOSS, who has seen b_vote, b_plan, b_hud, b_film, b_score: EXCELLENT, exactly his taste. Three things: (1) in the samples of the bench never use the first name « Gabriel »: write « Karim » (files go to the repository); (2) the red edge when hurt is a little too strong over the whole picture: only the edges; (3) check on a true picture that the weapon shown is really the one named. Trio teams, new bots and new perks are being made beside you (S/v192/trio, bots, atouts): nothing to do for you. ***
+*** 05:47 UTC, FROM THE BOSS: the player wants this version to check ONLY the Escarmouche (everything else goes to the V2). So: only the eight maps, the vote, the rounds, the replays, two against two, whole matches. Close every page as soon as it has served. Hand in at 06:05 UTC at the latest with what works. ***
+*** 06:06 UTC, FROM THE BOSS: the final file is built at 06:14 UTC. Close your pages, leave only what works (pose, manche, cartes), run pose/prends.sh a last time if a map has changed, and hand in at 06:12 UTC. ***

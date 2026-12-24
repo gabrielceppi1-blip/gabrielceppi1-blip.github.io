@@ -1,6 +1,6 @@
 // The plates of the bots of the Battle Royale: the same rule as the player. Three at the most, fifty points each, at least one in the pocket when he jumps, no vest to find. How many he bothers to wear goes with his level and his luck; what he picks up goes in his pocket, and he puts it on once nobody is in front of him.
 /** K: out of a hundred, those who stop at none, one, two or three plates: beginner, middle, good, expert. pose: seconds for one plate, the beginner fumbles. deux: how often a search gives two of them. */
-const K={envie:[[18,46,28,8],[6,36,40,18],[2,20,46,32],[0,10,40,50]],pose:[2.9,2.2,1.8,1.5],deux:[.30,.45,.55,.65]},niv=a=>a.hu?.n??1;
+const K={envie:[[14,44,32,10],[4,28,44,24],[0,14,46,40],[0,6,36,58]],pose:[2.7,1.9,1.5,1.3],deux:[.30,.45,.55,.65]},niv=a=>a.hu?.n??1;
 /** How many plates he cares to wear, and what he jumps with: drawn once. */
 function envie(a){if(a.i_max===undefined){const L=K.envie[niv(a)];let r=Math.random()*100;a.i_max=a.ally?3:Math.max(0,L.findIndex(v=>(r-=v)<0));a.i_poche??=Math.random()<.4?2:1}return a.i_max}
 export const POCHE={K,envie,

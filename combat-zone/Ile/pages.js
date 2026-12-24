@@ -8,6 +8,7 @@ import {TENUES} from './vitrine.js';
 import {PARTS,PLACES} from './fusils.js';
 import {FONDS} from './boutique.js';
 import {EXPLOITS} from './exploits.js';
+import {nomArme} from './noms_armes.js';
 import {EUROS,euro} from './persos.js';
 const RAW=`
 /* the line at the foot, from one edge of the screen to the other */
@@ -63,7 +64,7 @@ function persos(){const L=Object.keys(EUROS),k=L.includes(per)?per:per=L.find(q=
  +haut(own?'':g?'Ou sans payer : '+g:'','vt-hl')+pied(L.map(q=>chose('t',q,`data-vtper="${q}"`,{ici:q===k})),'vt-gros')}
 /** The paints, the moving ones first. */
 function peintures(M){const V1=Object.keys(CAMOS).filter(k=>CAMOS[k].v),L=[...V1,...Object.keys(CAMOS).filter(k=>!CAMOS[k].v)],k=CAMOS[peint]?peint:peint=V1[0]??L.find(q=>!possede('c',q))??L[0],n=enMain(),o=CAMOS[k],own=possede('c',k),on=own&&C.gun(n).camo===k,g=gratuit('c',k);
- return M+haut(ligne(guns().map(q=>[q,`data-vtarme="${q}"`,{ici:q===n}])),'vt-d')+suite((own?mets(on,`Sur ton ${n}`,`Peindre ton ${n}`,`data-vtpeint="${n}"`)+lien('Peindre toute la classe','data-vtpeint="*"'):action(o.lot?'Voir le pack':`Acheter <small>${fr(o.c)} pièces</small>`,`data-achat="c:${k}"`))+lien('Essayer au stand','data-vtstand="1"')+voix(o.v?'Elle bouge, et tes balles prennent sa couleur':own?'':g?'Ou sans payer : '+g:''))
+ return M+haut(ligne(guns().map(q=>[nomArme(q),`data-vtarme="${q}"`,{ici:q===n}])),'vt-d')+suite((own?mets(on,`Sur ton ${nomArme(n)}`,`Peindre ton ${nomArme(n)}`,`data-vtpeint="${n}"`)+lien('Peindre toute la classe','data-vtpeint="*"'):action(o.lot?'Voir le pack':`Acheter <small>${fr(o.c)} pièces</small>`,`data-achat="c:${k}"`))+lien('Essayer au stand','data-vtstand="1"')+voix(o.v?'Elle bouge, et tes balles prennent sa couleur':own?'':g?'Ou sans payer : '+g:''))
  +pied(L.map(q=>chose('c',q,`data-vtpnt="${q}"`,{ici:q===k})),'vt-p')}
 const SORTE={e:{cur:'embleme',mettre:'Porter',mis:'Tu le portes',d:k=>`data-emb="${k}"`,L:()=>Object.keys(EMB)},m:{cur:'montre',mettre:'Mettre',mis:'À ton poignet',d:k=>`data-montre="${k}"`,L:()=>Object.keys(MONTRES)},f:{cur:'fond',mettre:'Choisir',mis:'Derrière ton nom',d:k=>`data-fond="${k}"`,L:()=>Object.keys(FONDS)}};
 /** One thing in front, the others in a line: emblems, watches, cards. */

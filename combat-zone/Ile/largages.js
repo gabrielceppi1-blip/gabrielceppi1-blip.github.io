@@ -3,7 +3,7 @@ import * as T from 'three';
 import {v3} from './monde.js';
 import {market} from './magasin.js';
 import {armesDe,mots,atoutsDe} from './classes.js';
-import {choisir} from './atouts.js';
+import {choisir} from './atouts.js';import {nomArme} from './noms_armes.js';
 import {SOL} from './iles.js';
 import {POCHE} from './plaques.js';
 const R=(a,b)=>a+Math.random()*(b-a),VITE=48,LOIN=430,DUREE=90,LV=3,esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -43,7 +43,7 @@ const VEC=FUM.material.uniforms.o.value;
 // ---------- The screen ----------
 const E=(()=>{const st=document.createElement('style');st.textContent=CSS;document.head.append(st);const e=document.createElement('div');e.id='tescl';document.body.append(e);let q=null,x=.5,y=.5;
  const L=()=>[...e.querySelectorAll('.c')],vise=k=>L().forEach((b,i)=>b.classList.toggle('vise',i===k)),sous=()=>document.elementFromPoint(x*innerWidth,y*innerHeight)?.closest?.('#tescl button'),point=()=>{const p=e.querySelector('.poi');if(p){p.style.left=x*100+'%';p.style.top=y*100+'%'}};
- const arme=(w,i)=>{const m=mots(w.n,w.set);return`<span class="a"><img src="${c.pic({gun:w.n,set:w.set,camo:w.camo},420,170)}" alt=""><i>${w.n}</i><em>${m.length?m.map(esc).join(' · '):'Sans accessoire'}</em></span>`};
+ const arme=(w,i)=>{const m=mots(w.n,w.set);return`<span class="a"><img src="${c.pic({gun:w.n,set:w.set,camo:w.camo},420,170)}" alt=""><i>${nomArme(w.n)}</i><em>${m.length?m.map(esc).join(' · '):'Sans accessoire'}</em></span>`};
  const act=b=>{if(!b)return;if(b.dataset.ferme)o.shop(null);else prendre(q,+b.dataset.k)};
  e.addEventListener(phone?'click':'pointerdown',v=>{if(!document.pointerLockElement){v.preventDefault();v.stopPropagation();act(v.target.closest('button'))}});
  return{get on(){return!!q},get q(){return q},ouvre(p){q=p;x=.5;y=.42;document.body.classList.add('choixcl');e.innerHTML=`<header><h2>Tes classes</h2><p>Prends-en une, telle quelle. La partie continue autour de toi.</p></header><div class="rang${A().classes.length>5?' deux':''}" style="grid-template-columns:repeat(${Math.max(3,Math.min(5,A().classes.length))},minmax(0,1fr))">${A().classes.map((cl,i)=>`<button class="c" data-k="${i}"><b>${esc(cl.nom)}</b>${phone?'':`<kbd>${(i+1)%10}</kbd>`}${armesDe(cl).map(arme).join('')}<span class="t">${atoutsDe(cl)}</span></button>`).join('')}</div><footer>${phone?'<button data-ferme="1">Refermer</button>':`<span><kbd>1</kbd>à<kbd style="margin-left:9px">${A().classes.length%10}</kbd>ou un clic : prendre la classe</span><span><kbd>${c.keyName('KeyE')}</kbd>ou<kbd style="margin-left:9px">Échap</kbd>refermer</span>`}</footer>${phone?'':'<svg class="poi" viewBox="0 0 24 24"><path d="M3 2l17 9-7.500 2L9 20z" fill="#fff" stroke="#12181b" stroke-width="1.300"/></svg>'}`;point();vise(phone?-1:Math.min(2,A().classes.length-1))},

@@ -4,6 +4,7 @@ import * as T from 'three';
 import {v3} from './monde.js';
 import {vie} from './manches.js';
 import {signe} from './atouts.js';
+import {nomArme} from './noms_armes.js';
 const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=k=>k*k*(3-2*k),ramp=(t,a,b)=>ease(clamp((t-a)/(b-a)));
 /** What the stand sells: name, words, price in the Battle Royale (never), price against the dead, picture. */
 export const EXPLO={c4:['2 charges de C4','Colle-les au sol, sur un mur ou sur une voiture, quatre à la fois. Une seule touche les fait toutes sauter.',0,700,{n:'charge_c4'}],
@@ -100,7 +101,7 @@ function charges(dt){for(const q of[...S.C]){if(q.e)follow(q);q.w+=dt;q.o.l.visi
 // ---------- What the shop asks ----------
 const has=i=>G.slots.some(s=>s?.a===i),fr=n=>n.toLocaleString('fr-FR'),AMMO={obus40:[LG,6],roquette:[RK,2]},lv=()=>G.tourLv??1;
 /** Why it can not be bought, or nothing. */
-function can(k){if(!G.survie)return EXPLO[k]?'Contre les zombies seulement.':'';if(k==='c4'&&G.c4>=6)return'Ton sac est plein.';if(k==='tourplus'&&lv()>=3)return'Au maximum, jusqu’à la fin de la partie.';const m=AMMO[k];if(m){const a=ARMS[m[0]];if(!has(m[0]))return`Il te faut d’abord le ${a.n}.`;if(G.bag[a.cal]>=c.capB(a.cal))return'Tes poches sont pleines.'}return''}
+function can(k){if(!G.survie)return EXPLO[k]?'Contre les zombies seulement.':'';if(k==='c4'&&G.c4>=6)return'Ton sac est plein.';if(k==='tourplus'&&lv()>=3)return'Au maximum, jusqu’à la fin de la partie.';const m=AMMO[k];if(m){const a=ARMS[m[0]];if(!has(m[0]))return`Il te faut d’abord le ${nomArme(a.n)}.`;if(G.bag[a.cal]>=c.capB(a.cal))return'Tes poches sont pleines.'}return''}
 /** Heavy rounds cost more to fill up. */
 const price=k=>!G.survie?0:k==='tourplus'?TOURP[Math.min(1,lv()-1)]:k==='munitions'&&(has(LG)||has(RK))?350+(has(LG)?900:0)+(has(RK)?1400:0):0;
 const nom=k=>k==='*MGL'||k==='*RPG'?k.slice(1)+' (stand de grenades)':'';

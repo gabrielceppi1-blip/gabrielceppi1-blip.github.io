@@ -1,0 +1,1 @@
+*** 03:45 UTC, ORDER FOR BUILDER 2: your second map is now « train » (cartes/train/brief.md, folder cartes/train) INSTEAD of ardoisiere. Same hour of hand-in; answer with the id train. Rotonde does not change. Do not work on ardoisiere any more. In cartes/train there is also defile.js (what slides past the train: read the part « What runs » of the brief). ***

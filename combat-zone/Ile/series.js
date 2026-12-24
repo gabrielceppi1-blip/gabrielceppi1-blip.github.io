@@ -32,7 +32,7 @@ const best=()=>{const L=STREAKS.filter(s=>S.stock.includes(s.id));return(L.filte
 const MULTI={2:'DOUBLÉ',3:'TRIPLÉ',4:'QUADRUPLÉ',5:'CARNAGE'};
 function kill(a,head){const now=G.t,far=Math.hypot(a.x-body.start.x,a.z-body.start.z);S.kills=S.kills.filter(t=>now-t<4);S.kills.push(now);const m=S.kills.length;S.n++;S.best=Math.max(S.best,S.n);let pts=100;const L=[];
   if(head){pts+=50;L.push('EN PLEINE TÊTE')}if(m>1){pts+=50*(m-1);L.push(MULTI[Math.min(5,m)])}if(far>45){pts+=50;L.push('TIR LOINTAIN · '+Math.round(far)+' m')}if(S.killer===a.name){pts+=50;L.push('VENGEANCE');S.killer=null}if(G.hp<25&&!G.dead)L.push('SURVIVANT');medal('+'+pts,true);for(const t of L)medal(t);
-  const s=S.arena?STREAKS.find(s=>goal(s)===S.n):!G.survie&&S.n===25?def('nuke'):null;if(s){if(!S.stock.includes(s.id))S.stock.push(s.id);prize(s.id,`${S.n} D’AFFILÉE`,s.t,phone?'Touche l’icône pour l’utiliser':'Touche 6 pour l’utiliser');[523,659,784,1046].forEach((f,i)=>setTimeout(()=>c.tone(f,.13,.35),i*75));if(s.id==='nuke')c.drum()}}
+  const s=S.arena?STREAKS.find(s=>goal(s)===S.n):!G.survie&&S.n===25-S.less?def('nuke'):null;if(s){if(!S.stock.includes(s.id))S.stock.push(s.id);prize(s.id,`${S.n} D’AFFILÉE`,s.t,phone?'Touche l’icône pour l’utiliser':'Touche 6 pour l’utiliser');[523,659,784,1046].forEach((f,i)=>setTimeout(()=>c.tone(f,.13,.35),i*75));if(s.id==='nuke')c.drum()}}
 function lost(by){S.n=0;S.kills=[];S.killer=by?.name}
 function give(k){if(!S.stock.includes(k))S.stock.push(k)}
 /** On the tiny maps the box needs less room. */
