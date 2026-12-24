@@ -401,3 +401,8 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - 14 h 50 : il veut la V2.1 dans les 30 minutes, mais carrée, sans bug, jamais bâclée. Toujours lui donner l'heure réelle, sans marge cachée, et la redonner dès qu'elle avance.
 - Question Play Store : peut-il publier Combat Zone si « Dernier Rempart » est refusé ? Réponse donnée : oui, ne rien supprimer, regarder le message de refus avant.
 - V2.1 envoyée à 15 h 04, avec les deux grandes fins. Il doit dire laquelle garder.
+
+## 24 décembre, 20 h 28 : troisième map zombies
+- Les deux grandes fins : il les montre à ses collègues et dira laquelle garder. Ne rien enlever avant sa réponse.
+- Très déçu par Valbrune. Il veut une troisième map zombies, « exactement la map zombie ville de BO2 ».
+- Réponse donnée : pas de copie identique (map d'un jeu vendu, danger pour le compte Play Store). Proposé : une ville en feu à nous, petite et nerveuse, avec les mêmes sensations. En attente de son accord.
