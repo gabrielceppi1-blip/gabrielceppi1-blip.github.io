@@ -475,3 +475,5 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **Personnages 3D mal faits : à refaire.** Il veut contrôler lui-même : lui montrer des images à choisir AVANT de les mettre dans le jeu. Après la V2.6 et ses bugs. Lui demander ce qui le choque le plus (visage, corps, vêtements, mouvements).
 - V2.7 puis V2.8 : packs de skins, packs d'armes, balles traçantes, tout ce qui est payant dans le jeu. **C'est lui qui dira quand et quoi**, ne rien commencer avant.
 - Ensuite, pour lui, le jeu est presque fini : corrections de bugs et petites améliorations.
+- **Ne plus le faire répéter.** Il avait demandé la révolution graphique dès la V1, elle n'est venue qu'à la V2. Faire ce qu'il dit, en grand, du premier coup, sans attendre qu'il envoie des images.
+- Passer nous-mêmes tout le jeu en images (maps, armes, personnages, menus), trouver ce qui est moche et le réparer avant qu'il le signale.
