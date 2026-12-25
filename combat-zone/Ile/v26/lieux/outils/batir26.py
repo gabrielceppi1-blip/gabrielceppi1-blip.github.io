@@ -7,7 +7,7 @@ b.MODULES = []; b.SORTIE = os.environ.get("SORTIE26", ICI26 + "/modeles"); b.MAT
 b.MATS.pop("sol_asphalte", None)
 import importlib
 C = {}
-for m in ("chantiers", "bateau", "radio", "barrage"):
+for m in ("chantiers", "bateau", "radio", "barrage", "ligne13"):
     if os.path.exists(f"{ICI26}/outils/{m}.py"): C.update(importlib.import_module(m).PIECES)
 b.catalogue = lambda: C
 if __name__ == "__main__":
