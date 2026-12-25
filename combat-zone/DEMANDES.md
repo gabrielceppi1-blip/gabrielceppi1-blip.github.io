@@ -521,3 +521,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Continuent, car ça sert partout : poignées des armes, caisses dans les maisons, butin, gilets, maisons qui changent d'un coup, gels, **murs invisibles** (à tous les corriger), beauté générale.
 - « Il faut vraiment faire un travail de finition. »
 - 25 décembre au soir, sur les graphismes : « entre l'ancienne et celle-là, t'as fait un très bon pas. Là, je veux que le pas soit **exceptionnel**. Je veux vraiment que le jeu soit vraiment beau. » Lancé tout de suite : lumière, matières, végétation, ciels, sur tout le jeu.
+  - Ordre pour ce saut graphique : **Battle Royale, puis multijoueur, puis zombies**.
