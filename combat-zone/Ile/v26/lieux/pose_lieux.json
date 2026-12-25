@@ -1,0 +1,8 @@
+{"pieces":[
+{"neuf":"navire_quai","x":184.0,"y":-310.4,"z":0.0,"tour":-90,"echelle":1,"teinte":0,"lieu":"PORT-MÉRAL, second quai"},
+{"neuf":"chantier_1","x":278.91,"y":148.16,"z":31.2,"tour":69.4,"echelle":1,"teinte":0,"lieu":"au-dessus de la carrière"},
+{"neuf":"chantier_2","x":247.0,"y":-62.0,"z":13.83,"tour":-152.8,"echelle":1,"teinte":0,"lieu":"entre l'aciérie et Clervallon"},
+{"neuf":"mat_radio","x":226.5,"y":331.0,"z":111.0,"tour":0,"echelle":1,"teinte":0,"lieu":"RADAR DU GRAND-DUC"},
+{"neuf":"barrage_malrive","x":-234.0,"y":235.0,"z":31.4,"tour":38.45,"echelle":1,"teinte":0,"lieu":"BARRAGE DE MALRIVE"},
+{"neuf":"chantier_3","x":-192,"y":-32,"z":14.32,"tour":60,"echelle":1,"teinte":0,"lieu":"route des TROIS-GRANGES","aplanir":{"demi":[13.4,8.6],"fondu":5}}
+]}

@@ -9,15 +9,15 @@ def terrain(x, y):
     c, r = min(max(x + 448, 0), 895.99), min(max(-y + 448, 0), 895.99); i, j = int(r), int(c); a, b = r - i, c - j; return (H[i, j] * (1 - b) + H[i, j + 1] * b) * (1 - a) + (H[i + 1, j] * (1 - b) + H[i + 1, j + 1] * b) * a
 mk = lambda A: BVHTree.FromPolygons(A.reshape(-1, 3).tolist(), np.arange(len(A) * 3).reshape(-1, 3).tolist(), all_triangles=True)
 def lit(nom):
-    j = json.load(open(f"{MOD}/{nom}.json")); b = np.fromfile(f"{MOD}/{nom}.bin", np.uint8); a = j["assets"][nom]; c = a["col"]; col = b[c["p"]:c["p"] + c["n"] * 36].view(np.float32).reshape(-1, 3, 3).astype(float); D = []
+    j = json.load(open(f"{MOD}/{nom}.json")); b = np.fromfile(f"{MOD}/{nom}.bin", np.uint8); a = j["assets"][nom]; c = a["col"]; col = b[c["p"]:c["p"] + c["n"] * 36].view(np.float32).reshape(-1, 3, 3).astype(float); D = []; DEUX = []
     for l in ("near", "meuble"):
         for p in a["parts"].get(l, []):
             if p["m"] in ("ind_signes", "ind_flaque"): continue
-            Q = b[p["p"]:p["p"] + p["n"] * 8].view(np.uint16).reshape(-1, 4)[:, :3] / 65535. * np.array(p["sz"]) + np.array(p["mn"]); X = b[p["x"]:p["x"] + p["i"] * (4 if p["w"] else 2)].view(np.uint32 if p["w"] else np.uint16).reshape(-1, 3); D.append(Q[X])
-    return j, a, col, np.concatenate(D)
+            Q = b[p["p"]:p["p"] + p["n"] * 8].view(np.uint16).reshape(-1, 4)[:, :3] / 65535. * np.array(p["sz"]) + np.array(p["mn"]); X = b[p["x"]:p["x"] + p["i"] * (4 if p["w"] else 2)].view(np.uint32 if p["w"] else np.uint16).reshape(-1, 3); D.append(Q[X]); DEUX.append(np.full(len(X), "wire" in p["m"]))
+    global DEUXF; DEUXF = np.concatenate(DEUX); return j, a, col, np.concatenate(D)
 def sol_local(nom, a, m=16):
     """The ground round the piece in its own frame: true heights, or the flat ground / the quay written in the sheet."""
-    pose = {q["neuf"]: q for q in json.load(open(ICI + "/pose_lieux.json"))["pieces"]} if os.path.exists(ICI + "/pose_lieux.json") else {}; q = pose.get(nom); x0, y0, x1, y1 = a["pied"]; dalles = a.get("dalles", []); T = []
+    pose = {q["neuf"]: q for q in json.load(open(ICI + "/pose_lieux.json"))["pieces"]} if os.path.exists(ICI + "/pose_lieux.json") else {}; q = pose.get(nom); q = None if q and q.get("aplanir") else q; x0, y0, x1, y1 = a["pied"]; dalles = a.get("dalles", []); T = []
     for (u0, v0, u1, v1, z) in dalles: T += [[(u0, v0, z), (u1, v0, z), (u1, v1, z)], [(u0, v0, z), (u1, v1, z), (u0, v1, z)]]
     if q is None or a.get("eau_partout"):
         if not dalles: g = 60.; T += [[(-g, -g, -.02), (g, -g, -.02), (g, g, -.02)], [(-g, -g, -.02), (g, g, -.02), (-g, g, -.02)]]
@@ -53,17 +53,17 @@ def marche(nom, q=.16, depart=None):
             if b not in ok: ok.add(b); dq.append(b)
     piege = [vu[k] for k in vu if k not in ok]; P = np.array(list(vu.values())); bon, mal = [], []
     for s in j["butin"].get(nom, []): e = (np.hypot(P[:, 0] - s[0], P[:, 1] - s[1]) < .45) & (np.abs(P[:, 2] - s[2]) < .35); (bon if e.any() else mal).append(s)
-    I = P[(P[:, 0] > x0 + .4) & (P[:, 0] < x1 - .4) & (P[:, 1] > y0 + .4) & (P[:, 1] < y1 - .4)]; niv = {}; [niv.__setitem__(round(p[2] * 2) / 2, niv.get(round(p[2] * 2) / 2, 0) + 1) for p in I]; terre = [p for p in I if f and p[2] < f(p[0], p[1]) - .10]
+    I = P[(P[:, 0] > x0 + .4) & (P[:, 0] < x1 - .4) & (P[:, 1] > y0 + .4) & (P[:, 1] < y1 - .4)]; niv = {}; [niv.__setitem__(round(p[2] * 2) / 2, niv.get(round(p[2] * 2) / 2, 0) + 1) for p in I]; bG = mk(G); dessus = lambda p: bG.ray_cast(Vector((p[0], p[1], 90.)), dn, 200.)[0]; terre = [p for p in I if f and (dessus(p) or Vector((0, 0, -999))).z > p[2] + .25]
     print("MARCHE", nom, f"inside {len(I) * q * q:.0f} m2", "heights(m2)", {k: round(v * q * q) for k, v in sorted(niv.items()) if v * q * q > 1.2}, f"loot {len(bon)}/{len(bon) + len(mal)}", "NOT REACHED " + str(mal[:12]) if mal else "", "TRAP " + str(sorted({tuple(round(c) for c in p) for p in piege})[:8]) + f" {len(piege)}" if piege else "nobody trapped", f"UNDER THE GROUND {len(terre)} {[tuple(round(c, 1) for c in p) for p in terre[:3]]}" if terre else "")
     return a, T, D, G, I
 def compare(nom, a, T, D, G, P, n=9000, porte=9.):
     """Rays at the height of the body from places one can stand: the drawing and the collision must stop them at the same place."""
-    rng = np.random.default_rng(3); bT, bD = mk(T), mk(D); inv, fan, tot = {}, {}, 0; P = P[rng.integers(0, len(P), n)]
+    rng = np.random.default_rng(3); bT, bD = mk(T), mk(D); inv, fan, dos, tot = {}, {}, {}, 0; P = P[rng.integers(0, len(P), n)]
     for p in P:
-        h = float(rng.choice([.35, .75, 1.2, 1.6])); g = rng.random() * 2 * math.pi; o = Vector((p[0], p[1], p[2] + h)); d = Vector((math.cos(g), math.sin(g), float(rng.uniform(-.12, .25)))).normalized(); a_ = bT.ray_cast(o, d, porte)[3]; b_ = bD.ray_cast(o, d, porte)[3]; tot += 1
+        h = float(rng.choice([.35, .75, 1.2, 1.6])); g = rng.random() * 2 * math.pi; o = Vector((p[0], p[1], p[2] + h)); d = Vector((math.cos(g), math.sin(g), float(rng.uniform(-.12, .25) if rng.random() < .6 else rng.uniform(-.8, 1.4)))).normalized(); a_ = bT.ray_cast(o, d, porte)[3]; hb = bD.ray_cast(o, d, porte); b_ = hb[3]; tot += 1; b_ is not None and not DEUXF[hb[2]] and hb[1].dot(d) > .02 and dos.__setitem__((round(hb[0].x), round(hb[0].y), round(hb[0].z)), dos.get((round(hb[0].x), round(hb[0].y), round(hb[0].z)), 0) + 1)
         if a_ is not None and (b_ is None or b_ > a_ + .45): c = o + d * a_; inv[(round(c.x), round(c.y), round(c.z))] = inv.get((round(c.x), round(c.y), round(c.z)), 0) + 1
         if b_ is not None and (a_ is None or a_ > b_ + .45): c = o + d * b_; fan[(round(c.x), round(c.y), round(c.z))] = fan.get((round(c.x), round(c.y), round(c.z)), 0) + 1
-    t = lambda K: " ".join(f"{k}x{v}" for k, v in sorted(K.items(), key=lambda q: -q[1])[:9]); print(f"RAYS {nom}: invisible stop {100 * sum(inv.values()) / tot:.1f} % [{t(inv)}]  drawn without stop {100 * sum(fan.values()) / tot:.1f} % [{t(fan)}]")
+    t = lambda K: " ".join(f"{k}x{v}" for k, v in sorted(K.items(), key=lambda q: -q[1])[:9]); print(f"BACKS {nom}: seen from behind {100 * sum(dos.values()) / tot:.2f} % [{t(dos)}]"); print(f"RAYS {nom}: invisible stop {100 * sum(inv.values()) / tot:.1f} % [{t(inv)}]  drawn without stop {100 * sum(fan.values()) / tot:.1f} % [{t(fan)}]")
     V = 0; ex = []; bS = mk(np.concatenate([D, G]))
     for p in P[:4000]:
         h = bS.ray_cast(Vector((p[0], p[1], p[2] + .5)), Vector((0, 0, -1)), 1.0)[3]
