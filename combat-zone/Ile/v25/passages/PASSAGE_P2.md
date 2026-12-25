@@ -40,7 +40,7 @@ Dossier `C=S/v25/corps`. Livraison lue par `v25/assemble.py` : `corr.json`, `neu
 - Ne pas réduire un corps par `fast_simplification` avec ses coutures : motifs brouillés ou trous.
 
 ## Reste, dans l'ordre
-1. Lire la tournée finale ci-dessous ; la relancer (commande 5) si elle n'est pas complète. Si elle échoue, ôter d'abord les ajouts listés en haut.
+1. Tournée finale passée au 3e essai : 8 modes, 0 erreur, les ajouts listés en haut sont donc prouvés. MAIS la page est morte deux fois avant (« Target crashed » : une fois pendant la tournée des modes à 01:30, une fois à l'ouverture). Mémoire de la machine probable (d'autres pages ouvertes), pas prouvé : refaire une tournée seul sur la machine.
 2. Ramener les proches sous 1,5 fois (piste : ne pas écrire les 30 colonnes de doigts au-delà de 16 m).
 3. Voir les nouveaux corps dans le vrai hall, la page Opérateurs et les écrans de fin.
 4. Équipe O : « Ombre » et « Garrigue » portent le même Garde vert, il faut des couleurs à « Ombre ».
