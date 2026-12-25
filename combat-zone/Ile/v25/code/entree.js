@@ -23,7 +23,7 @@ esc:{n:[2,2],b:'Première équipe à 6 manches',p:'Deux contre deux, une seule v
 function relief(g){const r=()=>(g=(g*16807)%2147483647)/2147483647,A=[2,3,4,5].map(j=>[j,(r()-.5)*.36/Math.sqrt(j-1),r()*6.28,(r()-.5)*.5]),cx=200+(r()-.5)*44,cy=200+(r()-.5)*44;let h='';for(let k=1;k<=10;k++){const P=[];for(let i=0;i<64;i++){const t=i/64*Math.PI*2;let q=1;for(const[j,a,f,d]of A)q+=a*Math.cos(j*t+f+d*k*.35);const R=k*14.2*q,m=k/10;P.push([cx+(200-cx)*m+Math.cos(t)*R,cy+(200-cy)*m+Math.sin(t)*R].map(v=>v.toFixed(1)))}h+=`<path class="lg${k%4===0?' m':''}" d="M${P.join('L')}Z"/>`}return h}
 import {endroit} from './autour.js';import {attente,plan,aussitot} from './attente.js';
 import {niveauDe} from './manche.js';
-import {vote} from './vote.js';
+import {vote} from './vote.js';import {LIGNE} from './ligne.js';
 import {cartesDe} from './modes_plus.js';
 export function entree(c){const{$,C,SC}=c;const st=document.createElement('style');st.textContent=CSS;document.head.append(st);
 const mk=(id,p)=>{const e=document.createElement('div');e.id=id;p.append(e);return e},ch=mk('cherche',document.body),en=mk('entree',document.body),co=mk('consigne',$('ath')),now=()=>performance.now(),E={force:0,voyage:0};
@@ -39,7 +39,7 @@ function voter(){const s=S;s.vote=2;const q=VO.prepare(s.m,[{nom:moi(),pid:0,niv
 /** One more match with the same people: they vote again at once. */
 E.encore=m=>{memes=derniers;cherche(m)};
 const moi=()=>(typeof C.a.clan==='string'&&C.a.clan?'['+C.a.clan+'] ':'')+(C.a.nom||'Joueur');
-function cherche(m,g,k){if(S)return;const petit=!!modeDe(m),seul=()=>c.begin(m,g,k);if(vite()||!petit&&!/^(solo|duo|trio)$/.test(m))return seul();if(!petit&&c.echauffe){c.echauffe(m,g);return}c.son();
+function cherche(m,g,k){if(S)return;const petit=!!modeDe(m),seul=()=>c.begin(m,g,k);if(vite()||!petit&&!/^(solo|duo|trio)$/.test(m))return seul();if(!petit&&c.echauffe){LIGNE.mesure();c.echauffe(m,g);return}c.son();
  const choisi=petit&&!!carteDe(k),vo=petit&&VO.faut(m,k),id=petit?choisi?k:vo?null:garde[m]??c.tire(m):null,n=BUTS[m]?.n??modeDe(m)?.n??12,camps=Array.isArray(n)?n:null,tot=camps?camps[0]+camps[1]:n;tour=!tour;const im=image(m,id),D=dire(m);prepare(im);
  /* a match that never began has left its names there */if(vrais){c.AI.names=vrais;vrais=noms=null}const J=memes??c.AI.names(tot+5)/* some only pass */,N=J.slice(0,tot-1);S={m,g,id,vote:vo?1:0,t0:now(),t:0,la:now(),P:(memes?aussitot:plan)(m,tot,camps),tot,choisi,im,N,etat:''};garde[m]=id;memes=null;
  const li=(a,b)=>Array.from({length:b-a},(_,i)=>i+a?`<i class="v" data-i="${i+a}"></i>`:`<i class="moi">${esc(moi())}</i>`).join('');
@@ -89,7 +89,7 @@ function lecons(m){const A=C.a.lecons??={},n=A[m]??0;A[m]=n+1;C.save();document.
 E.tick=dt=>{const G=c.BR.G;if(!L||!G.on||G.dead||G.end||G.spec||c.mode==='spec'){if(L||dit){L=null;dit='';mot('');document.body.classList.remove('sauteur')}return}
  if(!c.joue()||SC.hold)return;L.t+=dt;if(L.mode){mot(L.t<L.dure?L.mode:'');if(L.t>L.dure+1)L=null;return}
  const mode=c.mode,ici=s=>L[s]+=dt;let h='';if(G.hp<L.pv-1)L.coup=3;L.pv=G.hp;L.coup-=dt;
- if(mode==='avion'){ici('air');const att=L.court?2.6:4.2;if(c.grande())L.carte=9;if(L.air<att){const n=Math.min(60,47+Math.floor(L.air/(att-.8)*13));const b=esc(L.m!=='solo'?BUTS.duo.b:BUTS.solo.b);h=n<60?`<small>${b}</small><b>En attendant les autres joueurs<em>${n} / 60</em></b>`:`<small>Tout le monde est là · 60 / 60</small><b>${b}</b>`}else if(!L.court&&L.carte<5){ici('carte');h=c.phone?'<b>Ouvre la carte et choisis où tomber</b>':`<b>Ouvre la carte<kbd class="m">${esc(c.touche('KeyM'))}</kbd>et choisis où tomber</b>`}else if(!L.court||L.saut<4){ici('saut');h=c.phone?'<b>Touche SAUTER pour sauter</b>':`<b>${touche('Space')}pour sauter</b>`}}
+ if(mode==='avion'){ici('air');const att=L.court?2.6:4.2;if(c.grande())L.carte=9;if(L.air<att){/* those who are in the plane, as they are: nobody is waited for here any more, the warm-up did it */const n=c.AI.actors.filter(a=>a.alive).length+1,b=esc(L.m!=='solo'?BUTS.duo.b:BUTS.solo.b);h=`<small>${n} combattants dans l’avion</small><b>${b}</b>`}else if(!L.court&&L.carte<5){ici('carte');h=c.phone?'<b>Ouvre la carte et choisis où tomber</b>':`<b>Ouvre la carte<kbd class="m">${esc(c.touche('KeyM'))}</kbd>et choisis où tomber</b>`}else if(!L.court||L.saut<4){ici('saut');h=c.phone?'<b>Touche SAUTER pour sauter</b>':`<b>${touche('Space')}pour sauter</b>`}}
  else if(mode==='chute'){ici('para');if(!L.court||L.para<3)h=c.phone?'<b>Touche SAUTER pour ouvrir le parachute</b>':`<b>${touche('Space')}pour ouvrir le parachute</b>`}
  else if(mode==='sol'){ici('sol');const nu=!G.slots[0]&&!G.slots[1],calme=L.coup<0&&!c.feu();if(nu&&!L.court&&L.sol>.7&&L.arme<9){if(calme){ici('arme');h='<b>Trouve une arme</b><p>Fouille les maisons : les coffres brillent.</p>'}}else if(L.zone<5&&calme&&(!L.court&&(L.sol>32&&!nu||L.sol>50)||G.outside)){ici('zone');h='<b>Reste dans la zone blanche</b><p>Dehors, tu perds de la vie. La zone est dessinée sur ta carte.</p>'}}
  document.body.classList.toggle('sauteur',mode==='avion'&&!!h);/* one word at a time: what the match has to say goes first */if(c.grande()||G.say>0||$('annonce').style.opacity==='1')h='';mot(h)};

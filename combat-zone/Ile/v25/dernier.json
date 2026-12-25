@@ -773,5 +773,50 @@
 "jeu.js",
 "function dessine(dt,now){const e=camera.position",
 "/** The quality asked for by the picture before: the canvas is wiped and drawn again in one go. */\nlet plusTard=null;function dessine(dt,now){if(plusTard!==null){const q=plusTard;plusTard=null;setQuality(q)}const e=camera.position"
+],
+[
+"jeu.js",
+"pose:(x,z,a)=>{leave();land(x,z,a)},",
+"ciel(x,y,z,a){leave();land(x,z,a);setBody(x,y,z);speed.set(0,-6,0);mode='chute';yaw=a;pitch=-.45;veilT=9},vole:()=>/^(chute|voile)$/.test(mode),/* nothing of the warm-up stays on the ground or in his hands */vide(){leave();climb=zip=null;for(const g of nades.splice(0))scene.remove(g.o);NAGE.arrete();for(const d of dust){d.t=0;d.o.visible=false}for(const s of shots)s.t=0;hits=0;shake=kick=recoil=reload=bolt=swap=wait=0;aim=0;back.x=back.y=0;held=held2=false;for(const a of ARMS){a.ammo=a.size;a.lv=0;a.turn=0}for(const k in keys)keys[k]=0;PT.neuf();toutes();SANG.clear();if(big){big=false;$('carte').className=''}},"
+],
+[
+"avant.js",
+"import {film} from './film.js'; import {PERTE",
+"import {film} from './film.js';import {LIGNE} from './ligne.js'; import {PERTE"
+],
+[
+"avant.js",
+"attente_=n=>`Le jeu se prépare… ${n} %`+(phone",
+"attente_=n=>(/^(solo|duo|trio)$/.test(quoi)?LIGNE.mot(`la map se charge… ${n} %`):`Le jeu se prépare… ${n} %`)+(phone"
+],
+[
+"avant.js",
+"$('texte').textContent='Le jeu se prépare…';vu=-1;",
+"$('texte').textContent=attente_(0);if(/^(solo|duo|trio)$/.test(mode))LIGNE.mesure();vu=-1;"
+],
+[
+"avant.js",
+"court=true;MENU.draw();$('menu').style.display='block';",
+"court=true;LIGNE.mesure(2);MENU.draw();$('menu').style.display='block';"
+],
+[
+"regles.js",
+"plates:survie||arene?0:1",
+"plates:0"
+],
+[
+"entree.js",
+"if(!petit&&c.echauffe){",
+"if(!petit&&c.echauffe){LIGNE.mesure();"
+],
+[
+"entree.js",
+"import {vote} from './vote.js';",
+"import {vote} from './vote.js';import {LIGNE} from './ligne.js';"
+],
+[
+"entree.js",
+"{const n=Math.min(60,47+Math.floor(L.air/(att-.8)*13));const b=esc(L.m!=='solo'?BUTS.duo.b:BUTS.solo.b);h=n<60?`<small>${b}</small><b>En attendant les autres joueurs<em>${n} / 60</em></b>`:`<small>Tout le monde est là · 60 / 60</small><b>${b}</b>`}",
+"{/* those who are in the plane, as they are: nobody is waited for here any more, the warm-up did it */const n=c.AI.actors.filter(a=>a.alive).length+1,b=esc(L.m!=='solo'?BUTS.duo.b:BUTS.solo.b);h=`<small>${n} combattants dans l’avion</small><b>${b}</b>`}"
 ]
 ]
