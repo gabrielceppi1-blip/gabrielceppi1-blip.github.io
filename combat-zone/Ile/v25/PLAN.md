@@ -22,3 +22,8 @@ Folder S/v25/decors, deliveries S/v25/pret/. The videos he sent show the LEVEL o
 # THE DELIVERY IS A LINK (20:41 UTC): the player wants to play from GitHub, no file to install, no parts. The whole V2.5 in full quality on the page `combat/` : published site under 1 GB, each file under 100 MB, opened map by map (menu first, then only what the chosen mode needs), kept in the browser's cache; files whose content does not change keep their names so that an update only fetches what is new.
 # TEAM U, factory, port, hangars, military bases (21:50 for the player: « pourquoi tu fais pas ça ? »): nothing is left in the old look. Folder S/v25/industrie, deliveries S/v25/pret/.
 # TEAM V, cars and lorries (21:52 for the player: « ajoute aussi les voitures et les camions »): those one drives and those that are parked, wrecked or burnt. Folder S/v25/vehicules, deliveries S/v25/pret/.
+
+## 25 DEC, 00:28 UTC: MODELS FROZEN (order of the player: finish earlier, few more models, clean code)
+Kept: 34 houses placed everywhere on Montambre, grounds, industry, shops, places, train, weapons (no new ones), vehicles that exist, three soldiers, fingers/crouch/falls, four finishers, three skins (devil, crocodile, hermit; man and woman).
+Moved to after 2.5: ten further weapons, four further skins, building sites, big ship, mast, dam, zombie maps and small maps with the new houses.
+Hours (UTC): weapons 01:45, houses and vehicles 02:15, bodies/finishers/skins 03:00, Montambre whole 03:30, code review 03:45, then only tests and repairs. Delivery by the link about 09:00.
