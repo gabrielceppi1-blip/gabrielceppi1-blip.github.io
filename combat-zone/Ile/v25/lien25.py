@@ -52,7 +52,12 @@ if __name__ == "__main__":
     tot = [n for n in names[K:] if n in AVANT]; names = names[:K] + tot + [n for n in names[K:] if n not in AVANT]; K += len(tot)
     # the bodies the menu does not show by itself come right after it: whoever chooses one waits for it (heros.js)
     LU = set(open(S + "v25/menu25.txt", encoding="utf8").read().split("\n")); apres = [n for n in names[:K] if n not in LU and re.fullmatch(r"heros_.*_[ab]_[cnr]\.webp|perso_heros_(?!bouge).*\.bin|p_.*\.webp", n)]; t = set(apres); names = [n for n in names[:K] if n not in t] + apres + names[K:]; K -= len(apres)
-    L = [R[n][:4] + [int(i < K), int(n in drop), int(n in tard)] + R[n][4:] for i, n in enumerate(names)]
+    # the match waits neither for the sounds nor for the places of two against two (toutLa, avant.js): last
+    der = lambda n: bool(re.search(r"\.(mp3|glb)$|^(plus_)?esc", n)); names = names[:K] + sorted(names[K:], key=der)
+    # presse25.txt: the pictures the world gives to the card by tex() (page25r4.cjs, PRESSES=): on a first visit they come small, the whole ones follow once the game is there
+    PETITS = set(open(S + "v25/presse25.txt", encoding="utf8").read().split("\n")) if os.path.exists(S + "v25/presse25.txt") else set()
+    PETITS -= {n for n in PETITS if n.replace(".", "_2.") in R or "_2." in n}  # two islands, one name: those stay whole
+    L = [R[n][:4] + [int(i < K), int(n in drop), int(n in tard)] + R[n][4:] + ([1] if len(R[n]) > 5 and i >= K and n in PETITS and n not in tard else []) for i, n in enumerate(names)]
     js = open(JS, "rb").read(); l = json.dumps(L, separators=(",", ":"), ensure_ascii=False).encode(); open(OUT + "/jeu.js", "wb").write(js); open(OUT + "/f/liste.json", "wb").write(l)
     import base64
     page = open(SRC + "/page.html", encoding="utf8").read().replace("LANCEMENT", "data:image/webp;base64," + base64.b64encode(open(SRC + "/images/lancement.webp", "rb").read()).decode()); a, b = page.split("/*FICHIERS*/"); mid, tail = b.split("/*JEU*/")

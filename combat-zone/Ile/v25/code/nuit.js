@@ -3,7 +3,7 @@ import * as T from 'three';
 import {VU} from './vitres.js';
 import {VIE} from './decors2.js';
 import {AIR,AIRS,doux} from './air.js';
-export function night(c){const{scene,sun,FOG,W,camera,phone,CIEL}=c,g=new T.Group;let on=false,spots=[];g.visible=false;
+export function night(c){const{scene,sun,FOG,W,camera,phone,CIEL}=c,g=new T.Group;let on=false,spots=[],pose='';g.visible=false;
 // ---------- Rain ----------
 const N=phone?700:1800,B=26,P=new Float32Array(N*6),Q=new Float32Array(N*2);for(let i=0;i<N;i++){const x=Math.random()*B,y=Math.random()*B,z=Math.random()*B;P.set([x,y,z,x,y,z],i*6);Q[i*2+1]=1}
 const geo=new T.BufferGeometry;geo.setAttribute('position',new T.BufferAttribute(P,3));geo.setAttribute('bout',new T.BufferAttribute(Q,1));
@@ -18,6 +18,8 @@ let air=null;function mood(a){air=a;const lieu=AIRS[W.here?.id??'ile']??AIRS.ile
 function clair(){scene.fog.density=.0008;sun.color.setRGB(1,.88,.73);sun.intensity=4.7;scene.environmentIntensity=1.1;W.loin=1e9}
 mood(null);
 return{CIEL,AIRS,get on(){return on},get air(){return air},mood,clair,
+ /** The lamps of a night to come wait in the scene, dark, and nothing of the night is seen: a lamp that comes later makes every matter be built again. */
+ attend(L){lamps(L);pose=JSON.stringify(L);for(const s of spots){s.intensity=0;s.userData.k.visible=false}rain.visible=false;g.visible=true},
  /** v: night or not. L: where the lamps hang. */
- set(v,L=[]){if(v)lamps(L);else if(on)lamps([]);if(v===on)return;on=v;g.visible=v;CIEL.nuit(v);mood(v?AIRS.nuit:null);if(v)CIEL.lumiere();else air=null},
+ set(v,L=[]){if(v){if(pose!==JSON.stringify(L))lamps(L);else for(const s of spots){if(s.visible)s.intensity=phone?230:260;s.userData.k.visible=true;if(s.castShadow)s.shadow.needsUpdate=true}rain.visible=true}else if(pose){lamps([]);g.visible=false;rain.visible=true}pose='';if(v);else if(on)lamps([]);if(v===on)return;on=v;g.visible=v;CIEL.nuit(v);mood(v?AIRS.nuit:null);if(v)CIEL.lumiere();else air=null},
  tick(dt,roof){AIR[3]=(AIR[3]+dt)%1000;doux(sun.shadow);if(!on)return;U.t.value=(U.t.value+dt)%1000;U.o.value.copy(camera.position);U.a.value=roof?.25:1}}}

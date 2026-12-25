@@ -198,5 +198,245 @@
 "avant.js",
 "if(!MENU.plein)V.draw(dt,now);if(MENU.where)MENU.wires();apres=now+",
 "if(!MENU.plein){V.draw(dt,now);c1=c0}if(MENU.where)MENU.wires();apres=now+"
+],
+[
+"monde.js",
+"import {fond} from './fond.js';",
+"import {fond} from './fond.js';import {brut,prepare,rend as rendBrut,RESERVE} from './reserve.js';"
+],
+[
+"monde.js",
+".map(n=>{let b;return{n,D:json(n+'.json'),/* read when it is first needed */get bin(){return b??=bytes(n+'.bin').buffer}}})",
+".map(n=>({n,D:json(n+'.json'),/* read when it is first needed, given back when nobody reads it any more (reserve.js) */get bin(){return brut(n,bytes)}}))"
+],
+[
+"monde.js",
+"new T.BufferAttribute(new Float32Array(bin,p.u,p.n*2),2));if(p.c!==undefined&&!g.attributes.color)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4),4,true));if(baked)g.setAttribute('lumiere',new T.BufferAttribute(new Float32Array(bin,p.l,p.n*2),2));if(p.k!==undefined)g.setAttribute('eclat',new T.BufferAttribute(new Uint8Array(bin,p.k,p.n*4),4,true));",
+"new T.BufferAttribute(new Float32Array(bin,p.u,p.n*2).slice(),2));/* copies: a view would keep the whole file open */if(p.c!==undefined&&!g.attributes.color)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4).slice(),4,true));if(baked)g.setAttribute('lumiere',new T.BufferAttribute(new Float32Array(bin,p.l,p.n*2).slice(),2));if(p.k!==undefined)g.setAttribute('eclat',new T.BufferAttribute(new Uint8Array(bin,p.k,p.n*4).slice(),4,true));"
+],
+[
+"monde.js",
+"g.setIndex(new T.BufferAttribute(p.w?new Uint32Array(bin,p.x,p.i):new Uint16Array(bin,p.x,p.i),1));g.computeBoundingSphere();return g}",
+"g.setIndex(new T.BufferAttribute((p.w?new Uint32Array(bin,p.x,p.i):new Uint16Array(bin,p.x,p.i)).slice(),1));g.computeBoundingSphere();return g}"
+],
+[
+"monde.js",
+"const A=PEAUX.A={};for(const f of files)for(const n in f.D.assets)A[n]={...f.D.assets[n],get bin(){return f.bin},name:n};",
+"const A=PEAUX.A={},DE={};for(const f of files)for(const n in f.D.assets){A[n]={...f.D.assets[n],get bin(){return f.bin},name:n};DE[n]=f.n}\n/** The files of these objects, open before one builds with them. */const ouvre=L=>prepare(L.map(n=>DE[n]).filter(Boolean));"
+],
+[
+"monde.js",
+"cranes.length=0;PL.inst=m.inst;PL.shops=m.shops;",
+"cranes.length=0;PL.inst=m.inst;PL.shops=m.shops;await ouvre(Object.keys(m.inst));"
+],
+[
+"monde.js",
+"let ic=1;setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200);",
+"let ic=1;setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200);setInterval(()=>{if(window.cz?.ready)rendBrut()},5000);"
+],
+[
+"monde.js",
+"return{serre:press,nat:NAT,",
+"return{RESERVE,serre:press,nat:NAT,"
+],
+[
+"nuit.js",
+"/** v: night or not. L: where the lamps hang. */\n set(v,L=[]){if(v)lamps(L);",
+"/** The lamps of a night to come wait in the scene, dark, and nothing of the night is seen: a lamp that comes later makes every matter be built again. */\n attend(L){lamps(L);pose=JSON.stringify(L);for(const s of spots){s.intensity=0;s.userData.k.visible=false}rain.visible=false;g.visible=true},\n /** v: night or not. L: where the lamps hang. */\n set(v,L=[]){if(v){if(pose!==JSON.stringify(L))lamps(L);else for(const s of spots){if(s.visible)s.intensity=phone?230:260;s.userData.k.visible=true;if(s.castShadow)s.shadow.needsUpdate=true}rain.visible=true}else if(pose){lamps([]);g.visible=false;rain.visible=true}pose='';if(v);"
+],
+[
+"nuit.js",
+"let on=false,spots=[];",
+"let on=false,spots=[],pose='';"
+],
+[
+"jeu.js",
+"BR.BU.lumiere();await chauffe();",
+"BR.BU.lumiere();const LN=m?.K.nuit&&(m.inst.lampadaire??[]).slice(0,4).map(([x,y,z,d])=>{const a=d*Math.PI/180;return[x+Math.cos(a)*1.32,z+6.08,-(y+Math.sin(a)*1.32),x*.35,-y*.35]});if(LN)NIGHT.attend(LN);await chauffe();"
+],
+[
+"jeu.js",
+"NIGHT.set(true,(m.inst.lampadaire??[]).slice(0,4).map(([x,y,z,d])=>{const a=d*Math.PI/180;return[x+Math.cos(a)*1.32,z+6.08,-(y+Math.sin(a)*1.32),x*.35,-y*.35]})),await chauffe(),bake();",
+"NIGHT.set(true,LN),await chauffe(),bake();"
+],
+[
+"avant.js",
+"const k=m.uuid+!!o.isInstancedMesh+!!o.instanceColor+!!o.isSkinnedMesh+!!o.receiveShadow;",
+"const G=o.geometry,a_=G?.attributes??{},k=m.uuid+!!o.isInstancedMesh+!!o.instanceColor+!!o.isSkinnedMesh+!!o.receiveShadow+(a_.color?.itemSize??0)+!!a_.tangent+!!a_.uv1+(G?.morphAttributes?.position?.length??0);"
+],
+[
+"jeu.js",
+"V3.matieres(L);gl.setRenderTarget(phone?null:r);const p=gl.compileAsync({traverse:f=>L.forEach(f),traverseVisible(){}},camera,scene);gl.setRenderTarget(null);await Promise.race([p,new Promise(q=>setTimeout(q,45000))])}",
+"V3.matieres(L);/* in slices, with the pictures: the page never stops for long, however many there are */await tiede(gl,scene,camera,phone?null:r,{traverse:f=>{for(const o of L)f(o)}})}"
+],
+[
+"jeu.js",
+"async function travel(id,doux){await PRET;if((W.here?.id??null)===(id??null))return;NIGHT.set(false);",
+"/* nothing is drawn between two places: a picture of the new one without its lamps built eighty programs that served that picture only */async function travel(id,doux){await PRET;if((W.here?.id??null)===(id??null))return;gel++;try{await trajet(id,doux)}finally{gel--}}\nasync function trajet(id,doux){NIGHT.set(false);"
+],
+[
+"monde.js",
+"try{const b=bytes(n);if(!o.libre&&",
+"try{let b=bytes(n);/* first visit: a small picture has come first, the whole one is fetched once the game is there (lien25.js, presse.js) */const plein=o.libre?null:window.CZ_PLEIN?.get(n);if(!o.libre&&"
+],
+[
+"monde.js",
+"scale:!fin&&sizes<1&&b.length>9e3?sizes:1,",
+"plein,scale:!fin&&sizes<1&&(plein?.z??b.length)>9e3?sizes:1,"
+],
+[
+"monde.js",
+"/_loin/.test(n)?89:0});if(t)return wrap(t)}",
+"/_loin/.test(n)?89:0});if(t){if(window.CZ_TRACE)(window.CZ_PRESSES??=[]).push(n);return wrap(t)}}if(plein)b=await plein.lit().catch(()=>b);"
+],
+[
+"presse.js",
+"cote=0,brut=false,lit=null}={}){",
+"cote=0,brut=false,lit=null,plein=null}={}){"
+],
+[
+"presse.js",
+"moins:f&&!brut&&!cote&&!window.cz?.menu});",
+"moins:f&&!brut&&!cote&&!plein&&!window.cz?.menu});"
+],
+[
+"presse.js",
+"garde||=setInterval(finir,250)}return t};",
+"garde||=setInterval(finir,250)}if(plein){grand.push({t,q,plein,essais:0});if(!guet)guet=setInterval(grandit,1000)}return t};"
+],
+[
+"presse.js",
+"  /** Whoever has the least to do takes the next one. */",
+"  /** First visit: the pictures came small (plein: {lit(): a promise of the whole one}). Once the game is there the whole ones take their place, colours first, two at a time, never two in the same picture of the game. A texture made after this one keeps the small one if it was copied from it. */\n  const grand=[],forme=(k,f,r)=>f?/^n/.test(k)?T.RED_GREEN_RGTC2_Format:T.RGBA_BPTC_Format:etc?r.alpha?T.RGBA_ETC2_EAC_Format:T.RGB_ETC2_Format:k==='n'?T.RED_GREEN_RGTC2_Format:r.alpha?T.RGBA_S3TC_DXT5_Format:T.RGB_S3TC_DXT1_Format,attends=ms=>new Promise(r=>setTimeout(r,ms));let guet=0,tour=Promise.resolve();const suivi={faits:0,rates:0,get reste(){return grand.length}},grandit=()=>{if(!window.cz?.ready)return;clearInterval(guet);guet=0;/* the grounds first, then the colours, then the reliefs */{const rang=e=>/^(sol_|route|murs_|autos2)/.test(e.t.name)?0:e.q.kind==='c'?1:2;grand.sort((a,b)=>rang(a)-rang(b))}const suite=async()=>{for(let e;e=grand.shift();)try{const b=await e.plein.lit(),r=await demande({...e.q,b});if(r.bad)throw Error(r.bad);await(tour=tour.then(async()=>{await attends(document.hidden?0:40);const t=e.t,g=t.userData.rug,change=(t,L,f)=>{t.dispose();t.source=new T.Source(null);t.format=f;charge(t,L);gl.initTexture(t)};change(t,r.levels,forme(e.q.kind,e.q.fin,r));if(g&&r.rug)change(g,r.rug,BC4);suivi.faits++}).catch(x=>{suivi.rates++;console.warn('image entière',x)}))}catch(x){if(e.essais++<5){await attends(4000);grand.push(e)}else suivi.rates++}};suite();suite()};\n  /** Whoever has the least to do takes the next one. */"
+],
+[
+"presse.js",
+"return{etc,hands:pool.length,",
+"return{suivi,etc,hands:pool.length,"
+],
+[
+"monde.js",
+"const ISLE={H,chunks,grid,",
+"/* the ground, the streets and the far mountains of the island: once on the card, nobody in the page reads them again (one walks on H, on the roads and on the solids) */if(ILE===2){const rends=o=>{const g=o.geometry;if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!g)return;if(!g.boundingSphere)g.computeBoundingSphere();for(const b of[...Object.values(g.attributes),g.index])if(b&&!b.isInstancedBufferAttribute&&!b.isInterleavedBufferAttribute&&b.usage===T.StaticDrawUsage)b.onUpload(rend)};for(const c of chunks)c.levels.forEach(l=>rends(l.object));for(const o of fixed.children)if(/^(rues |Lointain)/.test(o.name)||/^(rues |Lointain)/.test(o.material?.name??''))o.traverse(rends)}\nconst ISLE={H,chunks,grid,"
+],
+[
+"avant.js",
+"while(court&&W.size>3&&performance.now()<fin)await Promise.race([...W,tot(2000)]);",
+"while(W.size>(court?3:24)&&performance.now()<fin)await Promise.race([...W,tot(2000)]);"
+],
+[
+"avant.js",
+".catch(()=>0).then(()=>W.delete(p));W.add(p)}catch{}gl.setRenderTarget(r);await souffle()}",
+".catch(()=>0).then(()=>W.delete(p));W.add(p);/* a browser that cannot build them beside the page: one is waited for at a time, or the first picture would wait for all of them at once */if(!seuls)for(const m of[].concat(o.material)){const q=gl.properties.get(m).currentProgram?.program;if(q&&!faits.has(q)){faits.add(q);x.getProgramParameter(q,x.LINK_STATUS)}}}catch{}gl.setRenderTarget(r);await souffle()}"
+],
+[
+"avant.js",
+"export async function tiede(gl,S,cam,cible,objets){const ",
+"const faits=new WeakSet;export async function tiede(gl,S,cam,cible,objets){const x=gl.getContext(),seuls=!!x.getExtension('KHR_parallel_shader_compile'),"
+],
+[
+"monde.js",
+"if(!a?.plein||a.vue!==undefined)continue;await rien();",
+"if(!a?.plein||a.vue!==undefined)continue;await rien();await ouvre([n]);"
+],
+[
+"monde.js",
+"const ouvre=L=>prepare(L.map(n=>DE[n]).filter(Boolean));",
+"const ouvre=L=>prepare(L.map(n=>n==='?meubles'?'plus_dedans_meubles':DE[n]).filter(Boolean));"
+],
+[
+"monde.js",
+"PL.inst=m.inst;PL.shops=m.shops;await ouvre(Object.keys(m.inst));",
+"PL.inst=m.inst;PL.shops=m.shops;"
+],
+[
+"monde.js",
+"inst=autosLieux(NAT.especes(inst,A),A);",
+"inst=autosLieux(NAT.especes(inst,A),A);/* opened beside the page, not in the middle of the building */await ouvre([...Object.keys(inst),'?meubles']);"
+],
+[
+"monde.js",
+"if(!m.K.nu)await relief(3,11);{const r={};for(const n in m.inst)if(A[n]?.col?.n)r[n]=octree(A[n]).r;",
+"if(!m.K.nu)await relief(3,11);/* what one bumps into, piece by piece: made in one go it froze the page for seconds */{const L=Object.keys(m.inst).filter(n=>A[n]?.col?.n);await ouvre(L);for(const n of L){await octreeDoux(A[n]);await souffle()}}{const r={};for(const n in m.inst)if(A[n]?.col?.n)r[n]=octree(A[n]).r;"
+],
+[
+"jeu.js",
+"prestige:()=>C.a.prestige,audio:",
+"prestige:()=>C.a.prestige,/* what he wears, and the body of what a friend wears */tenue:()=>C.a.tenue,habit:t=>{const h=TENUES[t];return h&&t!=='ombre'&&PP.kinds.includes(h.g)?h:null},audio:"
+],
+[
+"reseau.js",
+"pz:rangP(g.prestige?.()),pret:false,la:false}),roomy=",
+"pz:rangP(g.prestige?.()),te:mot(g.tenue?.()),pret:false,la:false}),mot=t=>typeof t==='string'&&/^\\w{1,24}$/.test(t)?t:'',roomy="
+],
+[
+"reseau.js",
+"pz:rangP(g.prestige?.()),c:q.carte||undefined}",
+"pz:rangP(g.prestige?.()),te:g.tenue?.(),c:q.carte||undefined}"
+],
+[
+"reseau.js",
+"pz:rangP(o.pz),pret:false,la:false,link}",
+"pz:rangP(o.pz),te:mot(o.te),pret:false,la:false,link}"
+],
+[
+"reseau.js",
+"j.la?1:0,j.pz??0])}},L)",
+"j.la?1:0,j.pz??0,j.te||''])}},L)"
+],
+[
+"reseau.js",
+"map(([pid,nom,niveau,pret,la,pz])=>({pid,nom:clean(nom),",
+"map(([pid,nom,niveau,pret,la,pz,te])=>({pid,te:mot(te),nom:clean(nom),"
+],
+[
+"reseau.js",
+"pz:j.pz??0,pret:!!j.pret,hote:",
+"pz:j.pz??0,tenue:j.te||'',pret:!!j.pret,hote:"
+],
+[
+"reseau.js",
+"j.pret=!!o.b;count()",
+"j.pret=!!o.b;if(o.te)j.te=mot(o.te);count()"
+],
+[
+"reseau.js",
+"if(j)j.pret=!!b;",
+"if(j){j.pret=!!b;j.te=mot(g.tenue?.())}"
+],
+[
+"reseau.js",
+"k:'oui',b:b?1:0}",
+"k:'oui',b:b?1:0,te:g.tenue?.()}"
+],
+[
+"reseau.js",
+"crew=R.J.map(j=>({pid:j.pid,nom:j.nom}))",
+"crew=R.J.map(j=>({pid:j.pid,nom:j.nom,te:j.te||''}))"
+],
+[
+"reseau.js",
+"N.crew.map(c=>[c.pid,c.nom])",
+"N.crew.map(c=>[c.pid,c.nom,c.te||''])"
+],
+[
+"reseau.js",
+"crew=o.L.map(([pid,nom])=>({pid,nom:clean(nom)}))",
+"crew=o.L.map(([pid,nom,te])=>({pid,nom:clean(nom),te:mot(te)}))"
+],
+[
+"reseau.js",
+"a=g.AI.add(q.pid%2?'soldat2':'soldat',{remote:true,",
+"H=g.habit?.(q.te),a=g.AI.add(H?.g??(q.pid%2?'soldat2':'soldat'),{remote:true,"
+],
+[
+"reseau.js",
+"tint:TINT[q.pid],hidden:true",
+"tint:H?.c??TINT[q.pid],hidden:true"
+],
+[
+"menu.js",
+".map(j=>({nom:j.nom}))).catch",
+".map(j=>({nom:j.nom,tenue:j.tenue}))).catch"
 ]
 ]
