@@ -1,0 +1,2 @@
+#!/bin/bash
+cd $(dirname $0); for f in essais/n_*.js; do { echo 'const ARG={};'; cat essais/n_mes.js essais/n_vif.js; [ $f = essais/n_mes.js -o $f = essais/n_vif.js ] || cat $f; } > log/x.js; node -e "const t=require('fs').readFileSync('log/x.js','utf8');try{new(Object.getPrototypeOf(async()=>{}).constructor)('P','photo','ouvre','joue','errs','HELP','nav','presse',t)}catch(e){console.log('$f',e.message)}"; done; rm -f log/x.js; echo vu

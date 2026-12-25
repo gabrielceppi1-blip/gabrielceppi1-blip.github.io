@@ -322,8 +322,10 @@ def moulin():
         for k in range(10):
             a=x0+(x1-x0)*k/10;z=(4.95+2.2*(k/10 if s_>0 else 1-(k+1)/10))
             c.box('tuiles',a,a+(x1-x0)/10+.06,-7.0,9.0,z,z+.3,f=2)
-            c.box('planches',a+.002,a+(x1-x0)/10+.058,-6.98,8.98,z-.045,z-.002,f=2)   # boards under the tiles
-            for y in (-5.4,-3.9,-2.4,-.9,.6,2.1,3.6,5.1,6.6,8.0): c.box('bois_sombre',a,a+(x1-x0)/10+.06,y-.06,y+.06,z-.16,z-.045,f=2)
+        # under the tiles: lapped boards that follow the slope, on purlins
+        for k in range(44):
+            a=x0+(x1-x0)*k/44;q=(k/44 if s_>0 else 1-(k+1)/44);c.box('planches' if k%3 else 'plancher',a-.006,a+(x1-x0)/44+.006,-6.98,8.98,4.95+2.2*q-.262,4.95+2.2*q-.235,f=2)
+        for q in (.24,.5,.76): a=(x0+(x1-x0)*q if s_>0 else x1-(x1-x0)*q);c.box('bois_sombre',a-.08,a+.08,-6.9,8.9,4.95+2.2*q-.45,4.95+2.2*q-.27,f=2)
     for y in (-6.5,8.5):
         for k in range(5): c.box('pierre',-16+k*.9,-6-k*.9,y-.19,y+.19,4.9+k*.45,4.9+(k+1)*.45,f=2)
     for x,y in ((-11,-2.75),(-11,4.75)): c.bx('bois_sombre',x,y,0,.3,.3,2.86)

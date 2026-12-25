@@ -11,4 +11,5 @@ for n in noms:
     json.dump(j,open(D+'plus_'+n+'.json','w'));shutil.copy(P+n+'.bin',D+'plus_'+n+'.bin');shutil.copy(P+'lum_'+n+'.webp',D)
 for f in os.listdir(P):
     if f.startswith('kit_enseigne26'):shutil.copy(P+f,D)
+shutil.copy(S+'v26/valbrune/outils/carte_valbrune.webp',D)
 print(len(noms),'maisons de la V2.6',round(sum(os.path.getsize(D+f) for f in os.listdir(D))/1e6,1),'Mo')

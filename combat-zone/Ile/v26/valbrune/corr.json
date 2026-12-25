@@ -47,7 +47,7 @@
 [
 "survie.js",
 "a.up=t.y>a.y+1.25&&(cell?",
-"/* twelve seconds under the floor of its prey without finding the stairs: it climbs too */a.dessous=t.y>a.y+1.25&&d<9?(a.dessous??0)+dt:0;a.up=t.y>a.y+1.25&&(a.dessous>12?d<7:cell?"
+"/* Valbrune, houses with a floor above: eight seconds under the feet of its prey without finding the stairs, it climbs too */a.dessous=W.here?.K?.etats&&t.y>a.y+1.8&&d<12?(a.dessous??0)+dt:Math.max(0,(a.dessous??0)-dt);a.up=t.y>a.y+1.25&&(a.dessous>8?d<9:cell?"
 ],
 [
 "rue.js",

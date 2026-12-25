@@ -15,7 +15,7 @@ c('image.js',"uniform vec2 px,vf;uniform vec3 so;${Z}${G}vec3 P(vec2 p)","unifor
 c('image.js',"if(z>95.||z<.9){gl_FragColor=vec4(1.,z,0.,1.);return;}","if(z>95.||z<.9){gl_FragColor=vec4(1.,z,0.,0.);return;}")
 c('image.js',"float m=length(e),o=length(i);h0=max(","float m=length(e),o=length(i),a0=h0,a1=h1;h0=max(")
 c('image.js',"clamp(1.6-1.6*o/R,0.,1.)*step(.018*z*.3,o)));}","clamp(1.6-1.6*o/R,0.,1.)*step(.018*z*.3,o)));${rend('h0','a0','e','m','+q')}${rend('h1','a1','i','o','-q')}}")
-c('image.js',"gl_FragColor=vec4(mix(A,1.,smoothstep(50.,95.,z)),z,0.,1.);}`,{zz:v(),px:v2(),vf:v2(),nf:v2(),so:v3()}","B*=smoothstep(60.,35.,z)/float(LIGNES);gl_FragColor=vec4(mix(A,1.,smoothstep(50.,95.,z)),z,B.r,B.b);}`,{zz:v(),px:v2(),vf:v2(),nf:v2(),so:v3(),im:v(),gi:{value:0}}")
+c('image.js',"gl_FragColor=vec4(mix(A,1.,smoothstep(50.,95.,z)),z,0.,1.);}`,{zz:v(),px:v2(),vf:v2(),nf:v2(),so:v3()}","B*=(1.-smoothstep(35.,60.,z))/float(LIGNES);gl_FragColor=vec4(mix(A,1.,smoothstep(50.,95.,z)),z,B.r,B.b);}`,{zz:v(),px:v2(),vf:v2(),nf:v2(),so:v3(),im:v(),gi:{value:0}}")
 c('image.js',"vec2 c=textureLod(t,u,0.).rg;float s=c.x,w=1.;","vec4 c=textureLod(t,u,0.);vec3 s=c.xzw;float w=1.;")
 c('image.js',"vec2 q=textureLod(t,u+d*float(i*j),0.).rg;float k=","vec4 q=textureLod(t,u+d*float(i*j),0.);float k=")
 c('image.js',"s+=q.x*k;w+=k;}gl_FragColor=vec4(s/w,c.y,0.,1.);}","s+=q.xzw*k;w+=k;}s/=w;gl_FragColor=vec4(s.x,c.y,s.yz);}")
@@ -56,12 +56,12 @@ c('jeu.js',"W.finesse=q;W.detail=phone?","W.finesse=q;AIR[18]=q>0&&!phone?1:0;W.
 c('air.js',"/** A second small map follows the eye with all that moves; it fades out at its edge. */","C.fog_pars_fragment=C.fog_pars_fragment.replace('#endif',NUAGES+'\\n#endif');put('lights_fragment_begin','getDirectionalLightInfo( directionalLight, directLight );','getDirectionalLightInfo( directionalLight, directLight );\\n#if defined( USE_FOG ) && UNROLLED_LOOP_INDEX == 0\\ndirectLight.color*=nuages(vAirD);\\n#endif');\n/** A second small map follows the eye with all that moves; it fades out at its edge. */")
 
 # ---------- the sky one sees: azure, not navy; the clouds stay as they are, the light it gives too ----------
-c('air.js',"vec3 h=f+lueur(normalize(vec3(n.x,max(n.y,0.),n.z)));","if(nuit<.5){float q=clamp((c.b-c.r)/max(c.b,1e-3)*1.5-.25,0.,1.)*vrai*airZ[4].z;if(q>.01){/* the picture of the sky is packed in squares: the blue is made soft again */vec2 y=vec2(atan(n.z,n.x)*.15915494+tour,1.-(90.-max(e,-5.))/95.625);vec3 g=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*.7854+.3;vec3 k=textureLod(t,y+vec2(cos(a),sin(a)*2.)*(i%2==0?.0022:.0046),0.).rgb;g+=k*k*force;}c=mix(c,g*teinte+c-c0,q);}c=mix(c,c*vec3(1.80,1.95,1.66)+vec3(.022,.060,.088),q);}\n vec3 h=f+lueur(normalize(vec3(n.x,max(n.y,0.),n.z)));")
+c('air.js',"vec3 h=f+lueur(normalize(vec3(n.x,max(n.y,0.),n.z)));","if(vrai*airZ[4].z>0.&&nuit<.5){/* the picture of the sky is packed in squares: where it is calm it is made soft again */vec2 y=vec2(atan(n.z,n.x)*.15915494+tour,1.-(90.-max(e,-5.))/95.625);vec3 g=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*.7854+.3,r=i<4?.0022:.0046;vec3 k=textureLod(t,y+vec2(cos(a*3.),sin(a*3.)*2.)*r,0.).rgb;g+=k*k*force;}g*=teinte;float m=dot(g,vec3(.33)),w=abs(dot(c0,vec3(.33))-m)/max(m,.004);c=mix(c,g+c-c0,1.-smoothstep(.08,.30,w));/* the blue, and only what is truly blue, becomes azure */c=mix(c,c*vec3(1.80,1.95,1.66)+vec3(.022,.060,.088),smoothstep(.40,.62,(g.b-g.r)/max(g.b,1e-3)));}\n vec3 h=f+lueur(normalize(vec3(n.x,max(n.y,0.),n.z)));")
 # a puddle in full sun is a mirror, not snow
 c('air.js',"*(1.+ea.x*1.2*smoothstep(.04,.40,dot(normal,geometryViewDir)))","*mix(1.,.72+.7*smoothstep(.04,.40,dot(normal,geometryViewDir)),ea.x)")
 c('lieux_esc.js',"const JOUR={image:'jour',cap:[-.696,.616,.37]","import {LIEUX} from './beaute_air.js';\nconst JOUR={image:'jour',cap:[-.696,.616,.37]")
 c('air.js',"float s=max(dot(n,airZ[0].xyz),0.);c=c*teinte+disque","float s=max(dot(n,airZ[0].xyz),0.);vec3 c0=c*teinte;c=c*teinte+disque")
 # moss on a step grows in patches, it is not a carpet laid with a ruler
-c('murs2.js',"mo=smoothstep(.70,.95,mo);","if(uF>.5)mo-=.62*smoothstep(.93,.99,n0.y)*smoothstep(.60,.40,m2.b*.45+m1.b*.55+g*.12);mo=smoothstep(.70,.95,mo);")
+c('murs2.js',"mo=smoothstep(.70,.95,mo);","if(uF>.5)mo-=.62*smoothstep(.93,.99,n0.y)*(1.-smoothstep(.40,.60,m2.b*.45+m1.b*.55+g*.12));mo=smoothstep(.70,.95,mo);")
 # the watchman of the black picture takes all this away with the rest
 c('jeu.js',"{...levels(),coins:0,lueur:0,rayons:0}","{...levels(),beau:false,coins:0,lueur:0,rayons:0}")

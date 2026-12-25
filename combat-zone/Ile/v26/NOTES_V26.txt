@@ -1,0 +1,5 @@
+COMBAT ZONE v2.6
+- LIGNE 13 refaite : 31 bâtiments où l'on entre au lieu de 16, le péage, le motel, la scierie, le sanatorium et la carrière avec leurs nouveaux décors, brume plus claire, lampes allumées. Le bus, les machines et les deux fins ne changent pas.
+- Les petites cartes rhabillées : nouvelles maisons, nouveaux conteneurs, garages et ateliers ; mêmes passages et mêmes abris. La Cale passe de la nuit au petit matin.
+- Montambre : le grand cargo du port, deux chantiers, des travaux sur la route, le mât radio et le barrage, où l'on entre partout.
+- On ne traverse plus certains murs et objets, et on ne reste plus accroché à d'autres ; l'arme se range devant un mur.

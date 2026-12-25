@@ -1,0 +1,12 @@
+[
+[
+"monde.js",
+"const HOUSE=/^(supermarche|",
+"const HOUSE=/^(cour_fer|parc_man|supermarche|"
+],
+[
+"nature.js",
+"if(/^(rocher|buisson|terre_|bois|botte|auto|break|camion|fourgon|voiture|caisse|ballon)/.test(n))continue;const P=",
+"if(/^(parc_man|rocher|buisson|terre_|bois|botte|auto|break|camion|fourgon|voiture|caisse|ballon)/.test(n))continue;const P="
+]
+]
