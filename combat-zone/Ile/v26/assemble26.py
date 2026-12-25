@@ -23,6 +23,7 @@ PRET=J(V+'pret26.json') if os.path.exists(V+'pret26.json') else {};sans=set(filt
 for x in sans|avec:
     if x not in PARTS and x!='liaisons':sys.exit('partie inconnue : '+x+' ; il y a '+' '.join(PARTS))
 LA=[n for n in PARTS if n not in sans and(PRET.get(n) is True or n in avec)]
+DANS=set(LA)|{n for n in PARTS if n not in sans and PRET.get(n)=='dans la V2.5'}  # for the joints: what V2.5 holds by itself counts too
 for n in PARTS:
     if n not in LA:dit(f"{n:13} laissée de côté : {'sans=' if n in sans else PRET.get(n,'pas encore prête')}")
 LI=J(V+'liaisons26.json') if os.path.exists(V+'liaisons26.json') and 'liaisons' not in sans else {'laisse':[],'corr':[]}
@@ -36,7 +37,7 @@ def qui(f,a):
 def corrige(nom,L,ou=''):
     c={'une fois':0,'déjà':0,'laissée':0};
     for f,a,b,*x in L:
-        if any(q[0]==nom and f==q[1] and a.startswith(q[2]) and set(q[4] if len(q)>4 else[])<=set(LA) for q in LI['laisse']):c['laissée']+=1;continue
+        if any(q[0]==nom and f==q[1] and a.startswith(q[2]) and set(q[4] if len(q)>4 else[])<=DANS for q in LI['laisse']):c['laissée']+=1;continue
         if f not in T:mal.append(f'{nom} : {f} n’existe pas');continue
         k=T[f].count(a)
         if b and b in T[f] and(k==0 or a in b):c['déjà']+=1
@@ -58,7 +59,7 @@ for n in LA:
     if L or q.get('corr'):corrige(n,L)
     if vus:dit(f"{'':13} + {' '.join(sorted(vus))}")
     HIST.append((n,{f:t for f,t in T.items() if avant.get(f)!=t}))
-corrige('liaisons26',[c[:3] for c in LI['corr'] if len(c)<4 or set(c[3])<=set(LA)])
+corrige('liaisons26',[c[:3] for c in LI['corr'] if len(c)<4 or set(c[3])<=DANS])
 # the names of the version, and nobody plays with somebody who has another one
 for f in T:
     if f=='page.html' or f.endswith('.js'):T[f]=re.sub(r'\bv2\.5\b','v2.6',T[f])

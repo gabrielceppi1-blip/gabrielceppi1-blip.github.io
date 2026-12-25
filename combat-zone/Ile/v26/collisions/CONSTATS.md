@@ -73,7 +73,7 @@
 | robot poussé contre un mur (40) | 35 passent derrière | 2 ; joueur jamais dans le robot à la fin (frôle à 0,24 m pendant un pas) |
 | 3e personne dos au mur (13 vues utiles) | 0 mur entre la tête et l'œil | 0 |
 | gens sous un pick-up (20) | - | 0 encore dedans |
-| arme à 40 cm d'un mur (2 murs) | - | reculée de 18 cm, baissée de 29° |
+| arme (M4A1) à 45 cm d'un mur | bout du canon 38 cm dans le mur | 3 cm devant, et jamais dedans de 30 cm à 1,5 m (dans le jeu) ; autres canons par calcul seulement ( à 30 cm du mur, un canon de 95 cm entre encore de 10 cm) |
 
 Les temps par pas varient du simple au double selon la charge de la machine : on ne peut pas dire mieux que « du même ordre ».
 
@@ -82,3 +82,5 @@ Les temps par pas varient du simple au double selon la charge de la machine : on
 - Marche serrée entre deux objets : 9 courses sur 58 032 finissent coincées (12 sur 55 368 avant) ; le jeu les libère au bout de 1,3 s.
 - Wagons qui roulent et autos conduites : leurs formes d'avant. Joueurs entre eux en ligne, amis penchés aux portes : non mesuré.
 - Les parties pas encore entrées (lieux, valbrune, deux_maps, beaute…) apporteront des objets sans boîtes : relancer refait.sh après elles.
+- Arme près d'un mur : la nouvelle pose (reculée puis tournée) est mesurée mais PAS vue. La première version, vue en image, sortait l'arme de l'écran ; elle est remplacée. L'image suivante est tombée sur « Ta carte graphique a lâché » (dessin par le processeur de la machine d'essai, cause non cherchée). Joints, marches et étages : essais en Node, un objet à la fois ou sur sol plat.
+- Le Battle Royale, les zombies et les 6 maps ont tourné avant ce dernier changement d'arme (image seulement) ; Bourg a été rejoué après : 0 erreur.

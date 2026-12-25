@@ -223,5 +223,10 @@
 "murs2.js",
 "mo=smoothstep(.70,.95,mo);",
 "if(uF>.5)mo-=.62*smoothstep(.93,.99,n0.y)*smoothstep(.60,.40,m2.b*.45+m1.b*.55+g*.12);mo=smoothstep(.70,.95,mo);"
+],
+[
+"jeu.js",
+"{...levels(),coins:0,lueur:0,rayons:0}",
+"{...levels(),beau:false,coins:0,lueur:0,rayons:0}"
 ]
 ]

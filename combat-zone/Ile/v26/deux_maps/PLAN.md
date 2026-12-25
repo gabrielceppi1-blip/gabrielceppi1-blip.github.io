@@ -2,9 +2,9 @@
 ## La Fonderie : 32 × 32 m, 5 contre 5, fin de journée
 - Halle de brique à toit ouvert (murs 5,6 m, fermes de fer à 6,1 m). Deux fours (haut 8,8 m) en demi-tour l'un de l'autre.
 - Voies : trois en long (ouest, milieu sous la passerelle, est) coupées par deux tapis à rouleaux (1,05 m) qui ne s'alignent pas.
-- Mouvant : deux couvercles de moule (1,25 m, haut à 2,45 m) par tapis, va-et-vient à 0,45 m/s, réglé sur l'horloge du match.
+- Mouvant : deux couvercles de moule (1,25 m, haut à 2,45 m) par tapis, qui vont ensemble à 0,4 m/s (toujours 0,8 m entre eux), réglés sur l'horloge du match.
 - Hauteur : passerelle à 3 m, 10,4 m de long, un escalier à chaque bout.
-- Abris : moules empilés (1,44 et 2,19 m), poches de fonte, lingots, établis. Plus longue vue : 33,8 m. Départs invisibles l'un à l'autre.
+- Abris : moules et roues dentées empilés, cloches, tuyaux, poches de fonte, lingots, établis. Rigole de fonte sous grille devant chaque four. Plus longue vue : 33,8 m. Départs invisibles l'un à l'autre.
 - Départs : coins sud-ouest et nord-est. Bombe : A (-11 ; -5,5), B (11 ; 5,5).
 ## Le Moulin : 45 × 34 m, 6 contre 6, matin clair d'automne
 - Bief nord-sud de 4 m, 0,55 m de creux (eau au genou : plus lent). Vannage au sud, grilles aux deux bouts.

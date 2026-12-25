@@ -6,8 +6,8 @@ const Y0=5,TAU=Math.PI*2,D2R=Math.PI/180;
 // name: [picture of the game, tint, pictures a metre, roughness, metal, glow]
 const MATS={sol_fonte:['Beton',[.52,.47,.43],.33],brique:['Brique rouge',[.80,.74,.71],.5],brique_noire:['Brique brune',[.86,.76,.70],.5],pierre:['Pierre de mur',[.95,.92,.86],.45],pierre_taille:['Pierre de taille',[1.75,1.62,1.40],.5],
  fer:['Acier sombre',[1.25,1.22,1.2],.8,.6,.35],fonte:['Acier galvanise',[.40,.38,.38],.8,.55,.45],fer_clair:['Acier galvanise',[.85,.85,.85],1,.45,.6],fer_rouille:['Metal rouille',[.60,.50,.45],.8,.75,.3],sable:['Terreau',[.55,.48,.42],1],tole:['Tole ondulee',[.75,.72,.70],.6,.6,.4],
- planches:['Plancher brut',[.98,.86,.70],.5],planches_claires:['Plancher brut',[1.22,1.10,.92],.5],planches_mouillees:['Planches grises',[.55,.50,.45],.5,.45],bois_sombre:['Bois sombre',[1.25,1.02,.80],.6],plancher:['Plancher brut',[.82,.68,.54],.45],tuiles:['Tuiles',[1,.85,.78],.5],
- toile:['Rideau lin',[.92,.66,.44],1.4],ecorce:['Bois sombre',[.75,.62,.50],1.4],paves:['Paves',[.95,.92,.86],.42],sciure:['Terreau',[2.1,1.7,1.1],.35],lit:['Pierre de mur',[.30,.32,.26],.4],herbe_terre:null,
+ planches:['Plancher brut',[.98,.86,.70],.5],planches_claires:['Plancher brut',[1.22,1.10,.92],.5],planches_mouillees:['Planches grises',[.55,.50,.45],.5,.45],bois_sombre:['Bois sombre',[1.25,1.02,.80],.6],plancher:['Plancher brut',[.82,.68,.54],.45],tuiles:['Tuiles',[.80,.74,.70],.5],
+ toile:['Rideau lin',[.95,.62,.36],1.4],ecorce:['Bois sombre',[.75,.62,.50],1.4],paves:['Paves',[.95,.92,.86],.42],sciure:['Terreau',[2.1,1.7,1.1],.35],lit:['Pierre de mur',[.30,.32,.26],.4],herbe_terre:null,
  bronze:['Acier galvanise',[1.05,.74,.36],.8,.42,.75],bronze_vif:['Acier galvanise',[1.5,1.05,.5],1,.3,.8],cuivre:['Acier galvanise',[1.05,.58,.36],1,.45,.7],jaune:['Beton',[1.35,.86,.10],.5],suie:['Beton',[.20,.18,.17],.4],sable_sol:['Terreau',[.78,.60,.45],.6],vert_machine:['Acier galvanise',[.42,.62,.48],1,.6,.3],
  volet:['Plancher brut',[.42,.74,.66],.8],mousse:['Pierre de mur',[.62,.74,.42],.5],
  paille:['Terreau',[2.7,2.05,.95],.9],bout:['Plancher brut',[1.15,.98,.74],1.2],

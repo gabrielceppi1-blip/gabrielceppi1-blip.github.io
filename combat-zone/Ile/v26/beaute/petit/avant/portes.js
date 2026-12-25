@@ -2,13 +2,12 @@
 import * as T from 'three';
 import {v3} from './monde.js';
 export function portes({W,scene,body,at,play,net,say}){
-const M=new T.Matrix4,Q=new T.Quaternion,UP=v3(0,1,0),P=v3(),S=v3(),MAX=48,FAST=2.9,CELL=8,meshes={};let map=null,cells=new Map,moving=new Set,wait=0,hint='';
+const M=new T.Matrix4,Q=new T.Quaternion,UP=v3(0,1,0),P=v3(),S=v3(),MAX=48,FAST=2.9,CELL=8,meshes={};let map=null,combien=0,cells=new Map,moving=new Set,wait=0,hint='';
 /** One set of meshes for each leaf, made at the start: nothing is built while one plays. */
 function mesh(n){return meshes[n]??=W.single(n).children.map(m=>{const o=new T.InstancedMesh(m.geometry,m.material,MAX);o.instanceColor=new T.InstancedBufferAttribute(new Float32Array(MAX*3).fill(1),3);o.count=0;o.visible=false;o.frustumCulled=false;o.matrixAutoUpdate=o.matrixWorldAutoUpdate=false;o.castShadow=o.receiveShadow=true;scene.add(o);return o})}
-for(const n in W.A)for(const q of W.A[n].battants??[])if(W.A[q.m])mesh(q.m);
 const key=(x,z)=>Math.floor(x/CELL)*4096+Math.floor(z/CELL);
 /** The doors of the map one enters. On a small map a house that was shut stays shut, one that was open stays open. */
-function arrive(){if(map===W.doors)return;map=W.doors;cells=new Map;moving.clear();for(const d of map){const k=key(d.cx,d.cz);(cells.get(k)??cells.set(k,[]).get(k)).push(d);d.lock=W.here&&W.A[d.house].ferme?1:0;pose(d,W.here&&!d.lock?1:0,true)}}
+function arrive(){if(map===W.doors&&map.length===combien)return;map=W.doors;combien=map.length;for(const d of map)if(W.A[d.q.m])mesh(d.q.m);cells=new Map;moving.clear();for(const d of map){const k=key(d.cx,d.cz);(cells.get(k)??cells.set(k,[]).get(k)).push(d);d.lock=W.here&&W.A[d.house].ferme?1:0;pose(d,W.here&&!d.lock?1:0,true)}}
 function pose(d,o,now){d.open=o;W.nail(d.e,!o);if(now){d.k=o;moving.delete(d)}else moving.add(d)}
 /** Every door shut again for a new match. */
 function neuf(){arrive();if(!W.here)for(const d of map)pose(d,0,true)}
@@ -35,4 +34,4 @@ const ease=k=>k*k*(3-2*k);
 /** Draws the leaves of the houses one sees. */
 function draw(){arrive();const n={};for(const d of W.leaves){const L=meshes[d.q.m];if(!L)continue;const c=n[d.q.m]??0;if(c>=MAX)continue;n[d.q.m]=c+1;{const g=(d.q.gl??0)*ease(d.k)*d.s;Q.setFromAxisAngle(UP,d.yaw+(d.q.gl?0:d.q.s*d.q.o*Math.PI/180*ease(d.k)));M.compose(P.set(d.x+g*Math.cos(d.yaw),d.y,d.z-g*Math.sin(d.yaw)),Q,S.setScalar(d.s));}for(const o of L)o.setMatrixAt(c,M)}
  for(const k in meshes){const c=n[k]??0;for(const o of meshes[k]){if(o.count===c&&!c)continue;o.count=c;o.visible=c>0;if(c)o.instanceMatrix.needsUpdate=true}}}
-return{offer,tick,draw,neuf,from,souffle,push,arrive,toggle,get all(){return map??[]},near,matieres:()=>Object.values(meshes).flat()}}
+return{offer,tick,draw,neuf,from,souffle,push,arrive,toggle,get all(){return map??[]},near,matieres:()=>{arrive();return Object.values(meshes).flat()}}}

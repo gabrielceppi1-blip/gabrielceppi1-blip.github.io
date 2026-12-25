@@ -5,7 +5,7 @@ const F=window.FICHIERS,$=i=>document.getElementById(i);
 /** Once these files are there. In a page that has read everything already (the workshop) it is at once. */
 export const la=L=>Promise.all([].concat(L).map(n=>F[n]?.attend));
 /** All that has not come yet, but for the sounds: they are opened as they come. */
-export const toutLa=()=>la(Object.keys(F).filter(n=>!F[n]?.tard&&!/\.(mp3|glb)$|^(plus_)?esc/.test(n)));
+export const toutLa=()=>la(Object.keys(F).filter(n=>!F[n]?.tard&&!F[n]?.fond&&!/\.(mp3|glb)$|^(plus_)?esc/.test(n)));
 /** Small slices of work: the menu draws in between. Behind a loading screen, or in a window nobody sees, the slices are longer. */
 /* where a picture takes long (a weak card), the slices grow with it: the world must not get 8 ms between two pictures of half a second */let lent=16;{let p=0;const f=t=>{if(p)lent+=(Math.min(1000,t-p)-lent)*.3;p=t;if(window.cz?.ready)lent=16;else requestAnimationFrame(f)};requestAnimationFrame(f)}
 let t0=0,court=true;const file=[],canal=new MessageChannel;canal.port1.onmessage=()=>{t0=performance.now();file.shift()?.()};

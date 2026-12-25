@@ -8,7 +8,7 @@ python3 - "$AT" "$D" $QUOI <<'P' >> $O
 import subprocess,sys,json,os
 AT,D=sys.argv[1:3]
 V={'fonderie':[['carte_fonderie',-14.4,9.6,14.2,2,5.9,-3,66],['f_coulee',-1.2,6.65,-1.2,-9,5.9,-5.5,74]],
-   'moulin':[['carte_moulin',4.6,9.6,14.8,-5,6.5,0,64],['m_est',1.4,6.65,-8,-7,7.3,1,76],['m_pont',.5,6.75,-10.8,.3,7.0,0,74],['m_grenier',-15,9.65,-7.5,-8,8.6,5,82]]}
+   'moulin':[['carte_moulin',4.6,9.6,14.8,-5,6.5,0,64],['m_est',21,6.65,13,8,6.4,4,76],['m_pont',-7,6.65,-5.5,-12,5.8,1,80],['m_grenier',-15,9.65,-7.5,-8,8.6,5,82]]}
 if len(sys.argv)>3: V={k:V[k] for k in sys.argv[3].split(',')}
 def at(*a,t=600):
     r=subprocess.run(['timeout',str(t),'bash',AT,*a],capture_output=True,text=True);print(a[0],r.stdout[:600],flush=True)

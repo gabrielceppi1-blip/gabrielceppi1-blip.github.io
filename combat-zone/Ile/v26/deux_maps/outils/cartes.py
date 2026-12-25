@@ -83,15 +83,22 @@ class Carte:
                 for e in (-1,1): q2=P_(((i+j)%3-1)*.05+e*(l/2+.004),v);s.cyl('bout',q2[0],q2[1],z,R_*.86,.012,12,axis=yaw,f=2)
         for u in (-l*.36,l*.36):
             for v in (-w/2,w/2): q=P_(u,v);s.bx('bois_sombre',q[0],q[1],0,.09,.09,t+.12,yaw,f=2)
-    def crates(s,x,y,l,w,t,yaw):
-        """two great packing cases, framed"""
-        a=math.radians(yaw);ca,sa=math.cos(a),math.sin(a);P_=lambda u,v:(x+u*ca-v*sa,y+u*sa+v*ca);s.bx('planches',x,y,0,l,w,t,yaw,f=1);n=2;h=t/n
+    def sacks(s,x,y,l,w,t,yaw,z0=0):
+        """sacks of flour, two by two, each layer the other way"""
+        a=math.radians(yaw);ca,sa=math.cos(a),math.sin(a);s.bx('toile',x,y,z0,l-.08,w-.08,t-.02,yaw,f=1);n=max(1,round(t/.24));h=t/n
         for j in range(n):
-            e=.04*(j%2);L_,W_=l-.08-e,w-.08-e;s.bx('planches' if j else 'planches_claires',x,y,j*h+.03,L_,W_,h-.05,yaw,f=2)
+            for i in range(2):
+                for m,k,q in ((0,1,0),(.03,.86,.0)):   # a body and a softer top
+                    u=(i-.5)*l/2 if j%2 else 0;v=0 if j%2 else (i-.5)*w/2;L_,W_=(l/2-.03,w-.04) if j%2 else (l-.05,w/2-.03);s.bx('toile',x+u*ca-v*sa,y+u*sa+v*ca,z0+j*h+m*.6+.004,L_*(1 if not m else .93),W_*(1 if not m else .84),(h-.05) if not m else h-.03,yaw+((i*3+j*5)%5-2)*1.1,f=2)
+    def crates(s,x,y,l,w,t,yaw,z0=0):
+        """two great packing cases, framed"""
+        a=math.radians(yaw);ca,sa=math.cos(a),math.sin(a);P_=lambda u,v:(x+u*ca-v*sa,y+u*sa+v*ca);s.bx('planches',x,y,z0,l,w,t,yaw,f=1);n=2;h=t/n
+        for j in range(n):
+            e=.04*(j%2);L_,W_=l-.08-e,w-.08-e;s.bx('planches' if j else 'planches_claires',x,y,z0+j*h+.03,L_,W_,h-.05,yaw,f=2)
             for v in (-1,1):
-                for z in (.02,h-.13): q=P_(0,v*(W_/2+.02));s.bx('bois_sombre',q[0],q[1],j*h+z,L_+.06,.045,.11,yaw,f=2);q=P_(v*(L_/2+.02),0);s.bx('bois_sombre',q[0],q[1],j*h+z,.045,W_+.06,.11,yaw,f=2)
-                for u in (-1,-.0,1): q=P_(u*(L_/2-.05),v*(W_/2+.02));s.bx('bois_sombre',q[0],q[1],j*h+.1,.11,.045,h-.22,yaw,f=2)
-                for u in (-1,1): q=P_(v*(L_/2+.02),u*(W_/2-.05));s.bx('bois_sombre',q[0],q[1],j*h+.1,.045,.11,h-.22,yaw,f=2)
+                for z in (.02,h-.13): q=P_(0,v*(W_/2+.02));s.bx('bois_sombre',q[0],q[1],z0+j*h+z,L_+.06,.045,.11,yaw,f=2);q=P_(v*(L_/2+.02),0);s.bx('bois_sombre',q[0],q[1],z0+j*h+z,.045,W_+.06,.11,yaw,f=2)
+                for u in (-1,-.0,1): q=P_(u*(L_/2-.05),v*(W_/2+.02));s.bx('bois_sombre',q[0],q[1],z0+j*h+.1,.11,.045,h-.22,yaw,f=2)
+                for u in (-1,1): q=P_(v*(L_/2+.02),u*(W_/2-.05));s.bx('bois_sombre',q[0],q[1],z0+j*h+.1,.045,.11,h-.22,yaw,f=2)
     def straw(s,x,y,l,w,t,yaw):
         a=math.radians(yaw);ca,sa=math.cos(a),math.sin(a);P_=lambda u,v:(x+u*ca-v*sa,y+u*sa+v*ca);s.bx('paille',x,y,0,l,w,t,yaw,f=1);n=4;h=t/n
         for j in range(n):
@@ -105,7 +112,7 @@ class Carte:
         for i in range(n): c=(i+.5)*L/n;s.bx(('planches','planches_mouillees','planches','planches_claires')[(i*7)%4],x0+ux*c,y0+uy*c,.02,L/n-.012,.06,h-.02-.07*((i*5)%3),a,f=2)
         m=max(1,round(L/1.7))
         for i in range(m+1): c=min(max(.06,i*L/m),L-.06);s.bx('bois_sombre',x0+ux*c,y0+uy*c,0,.13,.2,h+.06,a,f=2)
-        for z in (.35,1.65): s.bx('bois_sombre',(x0+x1)/2,(y0+y1)/2,z,L,.15,.12,a,f=2)
+        for z in ((.35,1.65) if h>1.8 else (.6,)): s.bx('bois_sombre',(x0+x1)/2,(y0+y1)/2,z,L,.15,.12,a,f=2)
     def chain(s,x,y,z0,z1):
         n=int((z1-z0)/.13)
         for i in range(n): s.bx('fer',x,y,z0+i*.13,.075 if i%2 else .03,.03 if i%2 else .075,.15,f=2)
@@ -315,6 +322,8 @@ def moulin():
         for k in range(10):
             a=x0+(x1-x0)*k/10;z=(4.95+2.2*(k/10 if s_>0 else 1-(k+1)/10))
             c.box('tuiles',a,a+(x1-x0)/10+.06,-7.0,9.0,z,z+.3,f=2)
+            c.box('planches',a+.002,a+(x1-x0)/10+.058,-6.98,8.98,z-.045,z-.002,f=2)   # boards under the tiles
+            for y in (-5.4,-3.9,-2.4,-.9,.6,2.1,3.6,5.1,6.6,8.0): c.box('bois_sombre',a,a+(x1-x0)/10+.06,y-.06,y+.06,z-.16,z-.045,f=2)
     for y in (-6.5,8.5):
         for k in range(5): c.box('pierre',-16+k*.9,-6-k*.9,y-.19,y+.19,4.9+k*.45,4.9+(k+1)*.45,f=2)
     for x,y in ((-11,-2.75),(-11,4.75)): c.bx('bois_sombre',x,y,0,.3,.3,2.86)
@@ -328,8 +337,8 @@ def moulin():
         c.cyl('pierre',x,y,.89,.98,.32,16,f=1)
         c.cyl('planches',x,y,1.6,.22,.8,4,r2=.65,f=3);c.cyl('bois_sombre',x,y,2.4,.12,.46,8,f=2)
     for x,y in ((-8,6.8),(-8.9,7.4),(-13.5,-5.4),(-12.4,-5.5),(-7.2,-5.2)):
-        c.bx('toile',x,y,0,.8,.55,.62,20);c.bx('toile',x,y,.62,.66,.46,.28,35)
-    c.crates(-12.6,.9,1.6,1.0,1.25,0);c.bx('planches',-7.4,1.2,3.0,1.4,1.0,1.1,0);c.bx('toile',-12.5,6.4,3.0,1.2,.9,1.2,15);c.bx('planches',-10,-3.6,3.0,1.0,1.8,1.2,0)
+        c.sacks(x,y,.84,.6,.72,20);c.sacks(x,y,.66,.46,.24,35,.72)
+    c.crates(-12.6,.9,1.6,1.0,1.25,0);c.crates(-7.4,1.2,1.4,1.0,1.1,0,3.0);c.sacks(-12.5,6.4,1.3,.95,1.2,15,3.0);c.crates(-10,-3.6,1.8,1.0,1.2,90,3.0)
     # ---- the footbridge, from the loft to the timber loft of the sawmill
     fy0,fy1=3.9,5.5
     c.box('planches',-6,7.0,fy0,fy1,2.86,3.0)
@@ -343,8 +352,8 @@ def moulin():
     for y in (-11,-3.5,4): c.box('bois_sombre',7,19,y-.1,y+.1,4.1,4.3)
     for x in (7,11,15,19): c.box('bois_sombre',x-.08,x+.08,-11.3,4.3,4.3,4.45,f=2)
     for k in range(13): c.box('tole',6.7,19.3,-11.5+k*1.22,-11.5+k*1.22+1.2,4.46+.03*(k%2),4.54+.03*(k%2),f=2)
-    c.wall('planches',11,-11,19,-11,2.4,t=.16);c.wall('planches',19,-11,19,4,2.4,t=.16,doors=[(3.0,5.0,0,2.4),(10.5,12.5,0,2.4)]);c.wall('planches',19,4,13,4,2.4,t=.16)
-    c.wall('planches',7,-11,11,-11,1.0,t=.16)
+    c.fence(11,-11,19,-11,2.4);c.fence(19,-11,19,-8,2.4);c.fence(19,-6,19,-.5,2.4);c.fence(19,1.5,19,4,2.4);c.fence(19,4,13,4,2.4)
+    c.fence(7,-11,11,-11,1.0)
     c.box('planches',7,9.4,-.6,5.5,2.86,3.0)
     c.rail(9.4,-.6,9.4,5.5,3.0,'bois_sombre');c.rail(7,3.9,7,-.6,3.0,'bois_sombre');c.rail(7,5.5,9.4,5.5,3.0,'bois_sombre')
     c.stairs('planches',7.2,9.2,-5.6,-.6,0,3.0,'n')
@@ -381,7 +390,7 @@ def moulin():
     # stacks of planks (sacks of flour in the mill) where the long views ran
     for x,y,a in ((4.2,12.1,89),(-5.5,12.6,77),(-3.5,-4.7,84),(4.4,-12.3,93),(4.1,5.8,89),(5.7,-3.2,28),(-3.9,-2.7,112),(10.5,-5.1,118),(3.4,2.7,103),(7.5,.5,91),(-3.8,4.9,21)):
         for i in range(11): c.bx('planches' if i%3 else 'planches_claires',x,y,i*.19,2.4,1.1,.16,a)
-    for i in range(7): c.bx('toile',-7.2,-2.0,i*.3,2.0 if i<5 else 1.5,1.0,.31,32+i%2*5)
+    c.sacks(-7.2,-2.0,2.0,1.0,1.5,32);c.sacks(-7.2,-2.0,1.5,.95,.6,37,1.5)
     # the woodshed and the cart shed: they cut the two long diagonals
     c.fence(-14,-9.6,-9.5,-11.6);c.fence(9.5,11.4,14.5,10.0);c.wall('pierre',-15,11,-11.6,10.2,2.2,t=.45,cop='pierre_taille');c.fence(11,-13,14.5,-12)
     # ---- what makes them a mill and a sawmill (nothing here stops anybody)
@@ -398,7 +407,7 @@ def moulin():
     shutter(-8.4,-6.5,1.2,1.0,0);shutter(-6,.1,1.2,1.0,90);shutter(-8.6,8.5,1.2,1.0,180);shutter(-16,1.4,1.2,1.0,-90)
     shutter(-13.3,-6.5,1.4,3.95,0,.95);shutter(-8.7,-6.5,1.4,3.95,0,.95);shutter(-6,-3.8,1.4,3.95,90,.95);shutter(-9.7,8.5,1.4,3.95,180,.95);shutter(-16,4.8,1.4,3.95,-90,.95);shutter(-16,-1.2,1.4,3.95,-90,.95)
     for k in range(16): c.bx('tuiles',-11,-6.6+k,7.36,.34,.96,.12,0,f=2)   # ridge, chimney
-    c.box('brique',-13.7,-12.9,5.4,6.2,5.6,8.2,f=2);c.box('pierre_taille',-13.8,-12.8,5.3,6.3,8.2,8.34,f=2)
+    c.box('brique',-13.7,-12.9,5.4,6.2,6.24,8.2,f=2);c.box('pierre_taille',-13.8,-12.8,5.3,6.3,8.2,8.34,f=2)
     for x,y in ((-13.5,5.65),(-13.1,5.95)): c.cyl('tuiles',x,y,8.34,.13,.4,12,f=2)
     def lamp(x,y,z,yaw):   # an iron arm and its lantern
         a=math.radians(yaw);dx,dy=math.sin(a),-math.cos(a);c.bx('fer',x+dx*.25,y+dy*.25,z+.42,.04,.5,.04,yaw,f=2);c.bx('lampe',x+dx*.45,y+dy*.45,z+.08,.15,.15,.24,yaw,f=2);c.bx('fer',x+dx*.45,y+dy*.45,z+.32,.22,.22,.05,yaw,f=2);c.bx('fer',x+dx*.45,y+dy*.45,z+.04,.19,.19,.04,yaw,f=2)

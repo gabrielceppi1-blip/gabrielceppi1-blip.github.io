@@ -63,3 +63,5 @@ c('lieux_esc.js',"const JOUR={image:'jour',cap:[-.696,.616,.37]","import {LIEUX}
 c('air.js',"float s=max(dot(n,airZ[0].xyz),0.);c=c*teinte+disque","float s=max(dot(n,airZ[0].xyz),0.);vec3 c0=c*teinte;c=c*teinte+disque")
 # moss on a step grows in patches, it is not a carpet laid with a ruler
 c('murs2.js',"mo=smoothstep(.70,.95,mo);","if(uF>.5)mo-=.62*smoothstep(.93,.99,n0.y)*smoothstep(.60,.40,m2.b*.45+m1.b*.55+g*.12);mo=smoothstep(.70,.95,mo);")
+# the watchman of the black picture takes all this away with the rest
+c('jeu.js',"{...levels(),coins:0,lueur:0,rayons:0}","{...levels(),beau:false,coins:0,lueur:0,rayons:0}")
