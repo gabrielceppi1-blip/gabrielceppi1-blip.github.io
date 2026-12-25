@@ -525,3 +525,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
   - Pour le Battle Royale, ce saut graphique est **seulement pour Montambre 2**, plus rien sur la première.
 - **L'heure défile pendant la partie** et change d'une partie à l'autre : journée, soir, nuit, et **parfois il pleut**. Pareil pour tous les joueurs d'une partie. Nuit toujours lisible (il déteste le noir).
 - **Poids : illimité pour les graphismes**, même 1 Go de plus sur PC s'il le faut. (Le site GitHub est limité à environ 1 Go : prévoir un deuxième endroit pour ces fichiers. Le téléphone garde une version légère.)
+- **Téléphones bas de gamme : à vérifier nous-mêmes.** Ni lui ni ses amis n'en ont. Imiter un vieux téléphone (processeur bridé, peu de mémoire, petit écran), mesurer tous les modes, et réparer jusqu'à ce que ce soit jouable. Ne plus lui demander d'essayer sur un téléphone faible.
