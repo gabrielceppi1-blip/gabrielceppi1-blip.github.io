@@ -1,0 +1,5 @@
+#!/bin/bash
+S=/tmp/claude-0/s/676820219990/scratchpad; cd $S/v25/e1; sleep 20
+bash amis.sh f1 'n_exe.js={}' 'n_voiture.js={"k":["pickup","quad"]}'
+sleep 8; bash amis.sh f2 'n_multi.js={"m":"mme","carte":"usine","tenues":["braise","rivemorte"],"armes":["PKM","Ballista"],"ms":200000,"encore":1}' 'n_multi.js={"m":"conf","carte":"ferme","ms":120000,"part":"b"}' 'n_multi.js={"m":"esc","carte":"palace","ms":150000}' 'n_multi.js={"m":"inf","carte":"marche","ms":150000}' 'n_coop.js={"carte":"valbrune","de":5,"manches":12,"ms":230000,"im":1,"k":10,"lent":1,"mem":1,"part":"b"}'
+sleep 8; NP=3 bash amis.sh f3 'n_amis.js={"pages":["a","b","c"],"m":"trio","fin":"victoire","relance":1,"joue":10}' 'n_amis.js={"pages":["a","b","c"],"m":"trio","fin":"part_a","joue":6,"ferme":1}' 'n_multi.js={"pages":["a","b","c"],"m":"mme","carte":"bourg","tenues":["vieuxgivre","braise","rivemorte"],"armes":["M60","MP9","SVD"],"ms":150000,"part":"a","quand":30000}' 'n_coop.js={"pages":["a","b","c"],"carte":"ligne","de":3,"manches":30,"ms":240000,"im":1,"k":10,"lent":1,"mem":1}'

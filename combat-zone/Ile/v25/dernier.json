@@ -438,5 +438,10 @@
 "menu.js",
 ".map(j=>({nom:j.nom}))).catch",
 ".map(j=>({nom:j.nom,tenue:j.tenue}))).catch"
+],
+[
+"quad.js",
+"if(!(q.busy&&(q.other>0||AI.actors",
+"if(!(q.busy&&(/* nobody counts the time of the others any more once the driver has closed the game */c.net?.on&&q.other>0||AI.actors"
 ]
 ]
