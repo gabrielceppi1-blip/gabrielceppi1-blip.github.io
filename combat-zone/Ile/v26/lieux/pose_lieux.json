@@ -1,8 +1,8 @@
 {"pieces":[
-{"neuf":"navire_quai","x":184.0,"y":-310.4,"z":0.0,"tour":-90,"echelle":1,"teinte":0,"lieu":"PORT-MÉRAL, second quai"},
-{"neuf":"chantier_1","x":278.91,"y":148.16,"z":31.2,"tour":69.4,"echelle":1,"teinte":0,"lieu":"au-dessus de la carrière"},
-{"neuf":"chantier_2","x":247.0,"y":-62.0,"z":13.83,"tour":-152.8,"echelle":1,"teinte":0,"lieu":"entre l'aciérie et Clervallon"},
-{"neuf":"mat_radio","x":226.5,"y":331.0,"z":111.0,"tour":0,"echelle":1,"teinte":0,"lieu":"RADAR DU GRAND-DUC"},
-{"neuf":"barrage_malrive","x":-234.0,"y":235.0,"z":31.4,"tour":38.45,"echelle":1,"teinte":0,"lieu":"BARRAGE DE MALRIVE"},
-{"neuf":"chantier_3","x":-192,"y":-32,"z":14.32,"tour":60,"echelle":1,"teinte":0,"lieu":"route des TROIS-GRANGES","aplanir":{"demi":[13.4,8.6],"fondu":5}}
+{"neuf":"navire_quai","x":184.0,"y":-310.9,"z":0.0,"tour":-90,"lieu":"PORT-MÉRAL, second quai (l'ancien cargo reste devant)","echelle":1,"teinte":0,"oter":[],"a_regarder":[["grue_quai",2],["quai",1]],"arbres_a_oter":[["rocher_3",92],["rocher_0",209]]},
+{"neuf":"chantier_1","x":278.91,"y":148.16,"z":31.2,"tour":69.4,"lieu":"au-dessus de la carrière","remplace":["chantier",0],"echelle":1,"teinte":0,"oter":[["cone",0],["cone",1],["echafaudage",2]],"a_regarder":[],"arbres_a_oter":[]},
+{"neuf":"chantier_2","x":247.0,"y":-62.0,"z":13.83,"tour":-152.8,"lieu":"entre l'aciérie et Clervallon, sous la grue basse","remplace":["chantier",1],"echelle":1,"teinte":0,"oter":[["cone",2],["echafaudage",3]],"a_regarder":[["grue_basse",0]],"arbres_a_oter":[]},
+{"neuf":"chantier_3","x":-192.0,"y":-32.0,"z":14.32,"tour":60,"lieu":"route des TROIS-GRANGES","aplanir":{"demi":[13.4,8.6],"fondu":5},"echelle":1,"teinte":0,"oter":[],"a_regarder":[],"arbres_a_oter":[["arbre_b",213],["buisson_1",207]]},
+{"neuf":"mat_radio","x":226.5,"y":332.1,"z":111.0,"tour":0,"lieu":"RADAR DU GRAND-DUC","remplace":["antenne",0],"echelle":1,"teinte":0,"oter":[["conteneur_a",14],["grillage",346],["grillage",347],["grillage",348],["grillage",349]],"a_regarder":[["gare_haute",0]],"arbres_a_oter":[["sapin",106]]},
+{"neuf":"barrage_malrive","x":-234.0,"y":235.0,"z":31.4,"tour":38.5,"lieu":"BARRAGE DE MALRIVE","remplace":["digue",0],"echelle":1,"teinte":0,"oter":[["lampadaire",11]],"a_regarder":[["break_armee",3],["caisse_armee",11],["lampadaire",10],["lampadaire",11],["lampadaire",12],["lampadaire",13]],"arbres_a_oter":[]}
 ]}

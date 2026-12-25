@@ -3,7 +3,7 @@ import os, sys
 ICI26 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import base26, json
 import batir as b
-b.MODULES = []; b.SORTIE = os.environ.get("SORTIE26", ICI26 + "/modeles"); b.MATS["sol_asphalte"] = dict(teinte=[.1, .1, .1], rugosite=.9, metal=0., verre=False) if 0 else b.MATS.get("ind_peint")
+b.MODULES = []; b.SORTIE = os.environ.get("SORTIE26", ICI26 + "/modeles"); b.MATS["sol_asphalte"] = b.MATS.get("ind_peint")
 b.MATS.pop("sol_asphalte", None)
 import importlib
 C = {}

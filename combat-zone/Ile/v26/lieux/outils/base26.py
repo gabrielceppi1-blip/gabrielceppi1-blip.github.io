@@ -3,7 +3,7 @@ import sys
 sys.path.insert(0, "/tmp/claude-0/s/676820219990/scratchpad/v25/industrie/outils")
 from halles import *
 from objets import *
-FACE = "xXyYzZ"; OUV = []; RAIDES = []; NEUF = ("ind_bois", 14)
+FACE = "xXyYzZ"; OUV = []; RAIDES = []
 def quad(B, P, n, mat, t=0, fil=None, bute=False):
     """A flat face, turned so that it looks towards n."""
     P = [V3(*p) for p in P]; m = np.cross(P[1] - P[0], P[2] - P[0]); m = m if np.linalg.norm(m) > 1e-9 else np.cross(P[2] - P[0], P[-1] - P[0]); P = P if m @ V3(*n) > 0 else P[::-1]; m = N3(np.cross(P[1] - P[0], P[2] - P[0]) if len(P) < 4 or np.linalg.norm(np.cross(P[1] - P[0], P[2] - P[0])) > 1e-9 else np.cross(P[2] - P[0], P[3] - P[0])); u = N3(np.cross((0, 0, 1), m)) if abs(m[2]) < .9 else V3(1, 0, 0); v = np.cross(m, u); k = COTE.get(mat, 1)
@@ -52,13 +52,6 @@ def plancher(B, x0, x1, y0, y1, z, ep=.2, m=DA, t=0, mb=None, tb=0, trous=(), bo
 def raide(B, p0, d, H, w=1.15, t=JAUNE, pente=53., gardes=(1, 1), dessous=True, ts=GRIS):
     """A ship's ladder: steep, but one walks it. p0: middle of the foot. Gives back the length on the ground."""
     L = H / math.tan(math.radians(pente)); RAIDES.append((pente, w)); B.escalier(p0, d, L, H, w, t, ts, marche=.24, gardes=gardes, dessous=dessous); return L
-def echelle(B, p, a, H, t=JAUNE, crin=True, crosse=.95, w=.5):
-    """An upright ladder with its hoops, seen (its place is also given in the sheet of the piece). a: the way one looks when climbing."""
-    if B.loin: return
-    g = math.radians(a); f = V3(math.cos(g), math.sin(g), 0); s_ = V3(-f[1], f[0], 0); p = V3(*p); [B.tube([p + s_ * e * w / 2, p + s_ * e * w / 2 + V3(0, 0, H + crosse)], .025, PE, 6, t) for e in (-1, 1)]
-    if B.pres:
-        [B.tube([p + s_ * -w / 2 + V3(0, 0, z), p + s_ * w / 2 + V3(0, 0, z)], .014, PE, 4, t) for z in np.arange(.25, H + .02, .30)]
-        if crin and H > 3: [B.tube([p + V3(0, 0, z) - f * (.36 + math.cos(k) * .36) + s_ * math.sin(k) * .36 for k in np.linspace(-2.6, 2.6, 7)], .014, PE, 4, t) for z in np.arange(2.3, H + .9, .8)]
 # ---------- drawn letters ----------
 FONTE = {k: [[(int(c[0]), int(c[1])) for c in l.split()] for l in v.split("|")] for k, v in dict(A="00 26 40|12 32", B="00 06 36 45 44 33 03|33 42 41 30 00", C="45 36 16 05 01 10 30 41", D="00 06 26 44 42 20 00", E="46 06 00 40|03 33", F="46 06 00|03 33", G="45 36 16 05 01 10 30 41 43 23", H="00 06|40 46|03 43", I="10 16", J="46 41 30 10 01", K="00 06|46 03 40", L="06 00 40", M="00 06 23 46 40", N="00 06 40 46", O="10 01 05 16 36 45 41 30 10", P="00 06 36 45 44 33 03", Q="10 01 05 16 36 45 41 30 10|22 40", R="00 06 36 45 44 33 03|23 40", S="45 36 16 05 04 13 33 42 41 30 10 01", T="06 46|26 20", U="06 01 10 30 41 46", V="06 20 46", W="06 10 23 30 46", X="00 46|06 40", Y="06 23 46|23 20", Z="06 46 00 40").items()}
 FONTE.update({k: [[(int(c[0]), int(c[1])) for c in l.split()] for l in v.split("|")] for k, v in {"0": "10 01 05 16 36 45 41 30 10", "1": "15 26 20|10 30", "2": "05 16 36 45 44 00 40", "3": "05 16 36 45 44 33 42 41 30 10 01|13 33", "4": "30 36 02 42", "5": "46 06 03 33 42 41 30 10 01", "6": "45 36 16 05 01 10 30 41 42 33 03", "7": "06 46 10", "8": "13 04 05 16 36 45 44 33 13 02 01 10 30 41 42 33", "9": "01 10 30 41 45 36 16 05 04 13 43", "-": "13 33", "É": "46 06 00 40|03 33|27 38", "È": "46 06 00 40|03 33|18 27", "'": "16 15", ".": "10 11", "/": "00 46"}.items()})
@@ -113,7 +106,7 @@ def pile_planches(B, x, y, a=0, L=3.2, n=6, m=5, z=0.):
     if B.loin: return
     r = sols(x, y, z, a); w = .21; W = n * w; q = B.loc((x, y, z)); [B.boite(r, u - .05, u + .05, -W / 2, W / 2, 0, .10, PO, "xXyY") for u in (-L * .38, 0, L * .38)]
     if B.moyen: B.boite(r, -L / 2, L / 2, -W / 2, W / 2, .10, .10 + m * .065, PL, "xXyYZ", fil="x")
-    else: [B.boite(r, -L / 2 + e, L / 2 + e, -W / 2 + i * w + .006, -W / 2 + (i + 1) * w - .006, .10 + k * .065, .10 + k * .065 + .055, NEUF[0], "xX" + ("y" if i == 0 else "") + ("Y" if i == n - 1 else "") + ("Z" if k == m - 1 else ""), NEUF[1]) for k in range(m) for i in range(n) for e in [q.uniform(-.07, .07)]]
+    else: [B.boite(r, -L / 2 + e, L / 2 + e, -W / 2 + i * w + .006, -W / 2 + (i + 1) * w - .006, .10 + k * .065, .10 + k * .065 + .055, PL, "xX" + ("y" if i == 0 else "") + ("Y" if i == n - 1 else "") + ("Z" if k == m - 1 else ""), fil="x") for k in range(m) for i in range(n) for e in [q.uniform(-.07, .07)]]
     B.bloc(r, -L / 2, L / 2, -W / 2, W / 2, 0, .10 + m * .065, "xXyYZ")
 @M
 def brouette(B, x, y, z=0., a=0, t=VERT):
@@ -196,7 +189,7 @@ def coffre(B, x, y, z=0., a=0, t=ROUGE, L=6.06, ouv=3, k="c_fret", W=2.44, H=2.5
         if ouv or B.loin: g = mur(B, p, q, z, z + H, .05, TO, TO, t, t, prof="tole") if ouv else None
         else: g, n = repere(p, q); B.nappe(g, .1, n - .1, z + .12, z + H - .12, TO, t, "tole", dz=.0, amp=.02, rangs=(z,))
         if g is not None and not B.loin and o == 0: n = L; [B.boite(g, *q_, -.058, .035, PE, FACE, t) for q_ in ((.01, n - .01, z, z + .14), (.01, n - .01, z + H - .12, z + H), (-.006, .12, z, z + H), (n - .12, n + .006, z, z + H))]; B.signe(g, k, .8, L - .8, z + H - .75, z + H - .75 + (L - 1.6) * 96 / (960 if k == "c_lignes" else 600), .045)
-    if ouv: B.boite(r, -l, l, -w, w, H, H + .05, PE, FACE, t); B.bloc(r, -l, l, -w, w, H, H + .05); B.boite(r, -l, l, -w, w, .0, .06, PL, "xXyYZ", fil="x"); B.bute([r.p(-l, -w, .06), r.p(l, -w, .06), r.p(l, w, .06), r.p(-l, w, .06)]); B.loin or [quad(B, [r.p(s_ * l, w * v, .06), r.p(s_ * (l + .10 + abs(v - 1) * .0), w * v + v * 1.15, .06), r.p(s_ * (l + .10), w * v + v * 1.15, H), r.p(s_ * l, w * v, H)], n, PE, t) for s_, b in ((-1, 1), (1, 2)) if ouv & b for v in (1, -1) for n in (r.x, -r.x)] if 0 else None
+    if ouv: B.boite(r, -l, l, -w, w, H, H + .05, PE, FACE, t); B.bloc(r, -l, l, -w, w, H, H + .05); B.boite(r, -l, l, -w, w, .0, .06, PL, "xXyYZ", fil="x"); B.bute([r.p(-l, -w, .06), r.p(l, -w, .06), r.p(l, w, .06), r.p(-l, w, .06)])
 def _tableau(s, r, a0, a1, b0, b1, ep, mat, t=0, seuil=True):
     """The thickness of the wall in an opening. In kiti.py (V2.5) these four faces look INTO the wall, so the game does not draw them; here they look at the opening."""
     for q in ([(a0, b0, 0), (a0, b0, -ep), (a0, b1, -ep), (a0, b1, 0)], [(a1, b0, -ep), (a1, b0, 0), (a1, b1, 0), (a1, b1, -ep)], [(a0, b1, 0), (a0, b1, -ep), (a1, b1, -ep), (a1, b1, 0)]) + (([(a0, b0, -ep), (a0, b0, 0), (a1, b0, 0), (a1, b0, -ep)],) if seuil else ()): s.face(r, q, mat, t)

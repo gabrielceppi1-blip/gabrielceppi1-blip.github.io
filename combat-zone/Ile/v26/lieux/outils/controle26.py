@@ -41,7 +41,7 @@ def marche(nom, q=.16, depart=None):
             if not (x0 - m < u < x1 + m and y0 - m < v < y1 + m): continue
             h = pied(u, v, p[2])
             if h is None:
-                h = pied(u, v, p[2], 34.)
+                h = pied(u, v, p[2], float(os.environ.get("CHUTE", 34)))
                 if h is None or not libre(u, v, h): continue
             if h - p[2] > .43: continue
             k = I_(u, v, h)

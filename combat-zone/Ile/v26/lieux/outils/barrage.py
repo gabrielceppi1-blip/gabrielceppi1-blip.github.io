@@ -8,7 +8,7 @@ def face_aval(B, x0, x1, za, zb):
     """The great sloping face towards the gorge."""
     Zs = sorted({za, zb, *[z for z in (-2.6, -7., -12., -18., -25., -31.) if za < z < zb and not B.loin or z == -2.6 and za < z < zb]}); n = max(1, round((x1 - x0) / (4. if B.pres else 12. if B.moyen else 99)))
     for a, b in zip(Zs[:-1], Zs[1:]):
-        [quad(B, [(x0 + (x1 - x0) * i / n, yf(a), a), (x0 + (x1 - x0) * (i + 1) / n, yf(a), a), (x0 + (x1 - x0) * (i + 1) / n, yf(b), b), (x0 + (x1 - x0) * i / n, yf(b), b)], (0, -1, .2), BE if a > -20 else BU) for i in range(n)]
+        [quad(B, [(x0 + (x1 - x0) * i / n, yf(a), a), (x0 + (x1 - x0) * (i + 1) / n, yf(a), a), (x0 + (x1 - x0) * (i + 1) / n, yf(b), b), (x0 + (x1 - x0) * i / n, yf(b), b)], (0, -1, .2), BE) for i in range(n)]
     for a, b in ([(za, zb)] if zb <= -2.6 or za >= -2.6 else [(za, -2.6), (-2.6, zb)]): B.bute([(x0, yf(a), a), (x1, yf(a), a), (x1, yf(b), b), (x0, yf(b), b)])
 def couloir(B, axe, v0, v1, a0, a1, z, h, t0=(), t1=(), bouts="", m=BE, t=0, ti=GRIS, sol=DA):
     """A passage inside the concrete: seen from inside only. axe 'x' runs along x, between y = v0 and v1. t0, t1: doorways (a, b) in the low and the high wall."""
@@ -31,9 +31,9 @@ def tour(B, xa, xb, A=True):
     up = (*D(g(X0), g(X0 + 1.18)), 6.47, 8.35); plancher(B, X0, X1, ya, Y1, .1, .2, DA, 0, BE, trous=[hole], bords=""); B.garde([(xt, 9.42, .1), (g(xa + 2.7), 9.42, .1), (g(xa + 2.7), Y1 - .02, .1)], 1.0, JAUNE)
     if A:
         plancher(B, *D(X0, xl), ya, Y1, h1, .2, DA, 0, BE, bords="X"); raide(B, (xt, 8.75, h2), (-1, 0), h1 - h2, 1.1, JAUNE, pente=48.9); plancher(B, X0, X1, ya, Y1, h2, .2, DA, 0, BE, bords=""); B.garde([(xl - .02, ya + .1, h1), (xl - .02, 8.15, h1)], 1.0, JAUNE)
-        plancher(B, xa - 2.1, xa, 9.2, 10.85, h2, .5, BE); B.loin or (armoire_elec(B, -2.4, 5.35, h2, 180, 1.4, 1.8, .45), caisse(B, -2.3, 10.1, h2, 0, 1.1, .7, .7, ORANGE)); globe(B, -4.2, 6.4, h1 - .02, port=9.) if 0 else globe(B, -4.2, 6.4, -.12, port=9.)
+        plancher(B, xa - 2.1, xa, 9.2, 10.85, h2, .5, BE); B.loin or (armoire_elec(B, -2.4, 5.35, h2, 180, 1.4, 1.8, .45), caisse(B, -2.3, 10.1, h2, 0, 1.1, .7, .7, ORANGE)); globe(B, -4.2, 6.4, -.12, port=9.)
     else:
-        plancher(B, X0, X1, ya, Y1, h1, .2, DA, 0, BE, trous=[(*D(xl, xl - 1.95), ya, 6.6)], bords=""); raide(B, (xt, 5.95, h2), (1, 0), h1 - h2, 1.1, JAUNE, pente=48.9); plancher(B, X0, xl, ya, 6.6, h2, .2, DA, 0, BE, bords=""); mur(B, (X0, 6.6), (xl + 1.2, 6.6), h2, h1 - .2, .1, BE, BE) if 0 else mur(B, (xl + 1.2, 6.6), (X0, 6.6), h2, h1 - .2, .1, BE, BE); B.garde([(xl - 1.98, ya + .08, h1), (xl - 1.98, 6.62, h1), (xl, 6.62, h1)], 1.0, JAUNE)
+        plancher(B, X0, X1, ya, Y1, h1, .2, DA, 0, BE, trous=[(*D(xl, xl - 1.95), ya, 6.6)], bords=""); raide(B, (xt, 5.95, h2), (1, 0), h1 - h2, 1.1, JAUNE, pente=48.9); plancher(B, X0, xl, ya, 6.6, h2, .2, DA, 0, BE, bords=""); mur(B, (xl + 1.2, 6.6), (X0, 6.6), h2, h1 - .2, .1, BE, BE); B.garde([(xl - 1.98, ya + .08, h1), (xl - 1.98, 6.62, h1), (xl, 6.62, h1)], 1.0, JAUNE)
         plancher(B, xb, xb + 1.4, 9.2, 10.85, h1, .5, BE); plancher(B, xb + 1.4, xb + 2.2, 9.2, 10.85, h1 - .22, .5, BE); globe(B, 15., 8.2, -.12, port=8.); globe(B, 14., 5.8, h1 - .22, port=5.); B.loin or [fut(B, x, y, h1, t) for x, y, t in ((13.8, 7.4, BLEU), (13.8, 8.05, ROUGE))]
     # room on the crest
     f, z2 = .1, 3.3; mid = (xa + xb) / 2; W = lambda a, b, z=f: (a, b, z + .95, z + 2.0); k = dict(ep=e, me=EN, mi=EN, te=CREME, ti=CREME, mt=BE, fen=c, cadre=c); dd = (mid - .6, mid + .6, f, f + 2.15); G = quatre(B, xa, xb, ya, yb, f, z2 - .2, dict(s=[dd] + [W(*sorted((g(xa + 4.1), g(xa + 5.4))))], n=[W(*sorted((g(xa + 3.2), g(xa + 5.2))))], w=[W(8.4, 10.) if A else W(9.0, 10.2)], e=[W(6.2, 8.8)]), **k); vt = dict(z=c)
@@ -47,7 +47,7 @@ def tour(B, xa, xb, A=True):
     else:
         plancher(B, xa - .15, xb + .15, ya - .1, yb + .15, z2, .2, DA, 0, EN, CREME, trous=[up]); [(B.boite(SOL, *q, z2, z2 + .95, EN, "xXyYZ", CREME), B.bloc(SOL, *q, z2, z2 + .95, "xXyYZ")) for q in ((xa, xb, ya, ya + .2), (xa, xb, yb - .2, yb), (xa, xa + .2, ya + .2, yb - .2), (xb - .2, xb, ya + .2, 7.2), (xb - .2, xb, 8.6, yb - .2))]; B.garde([(xb - .1, 7.2, z2), (xb - .1, 8.6, z2)], 1.0, ORANGE); u = g(X0 + 1.2); B.garde([(u, 6.5, z2), (u, 8.38, z2), (g(X0 + .02), 8.38, z2)], 1.0, JAUNE); caisse(B, 17.6, 9.8, z2, 10, 1.1, .8, .8, BLEU)
         if not B.loin: B.tube([(13.9, 5.9, z2), (13.9, 5.9, z2 + 1.3)], .06, PE, 7, GRIS); B.tube([(14.0, 5.4, z2 + 1.55), (13.9, 5.8, z2 + 1.5), (13.88, 6.05, z2 + 1.47)], [.30, .28, .10], PE, 14, ORANGE); B.tube([(14.0, 5.40, z2 + 1.55), (14.0, 5.395, z2 + 1.55)], [.27, .0], LA_, 14); etabli(B, 13.7, 7.1, f, 90, 2.0, .7, ORANGE, outils=False); etagere(B, 13.6, 8.9, f, 90, 1.0, .45, 1.9, 4, BLEU)
-    B.dedans += [(X0, ya + .3, X1, Y1, f - .02, z2 - .2), (X0, ya, X1, Y1, h2 - .02, -.1)]; ecriteau(B, G["s"][0] if 0 else R((0, ya, 0), (1, 0, 0), (0, 0, 1)), ["VANNES" if A else "GALERIE"], g(xa + 4.75), 2.62, 1.3, .36, c); ecriteau(B, R((xa, 0, 0), (0, -1, 0), (0, 0, 1)) if A else R((xb, 0, 0), (0, 1, 0), (0, 0, 1)), ["BARRAGE", "DE MALRIVE"], -6.9 if A else 10.0 if 0 else 5.75 if 0 else 9.6, 2.15 if A else 2.0, 1.7, .8, BLEU) if A else ecriteau(B, R((xb, 0, 0), (0, 1, 0), (0, 0, 1)), ["BARRAGE", "DE MALRIVE"], 9.85, 2.1, 1.7, .8, BLEU)
+    B.dedans += [(X0, ya + .3, X1, Y1, f - .02, z2 - .2), (X0, ya, X1, Y1, h2 - .02, -.1)]; ecriteau(B, R((0, ya, 0), (1, 0, 0), (0, 0, 1)), ["VANNES" if A else "GALERIE"], g(xa + 4.75), 2.62, 1.3, .36, c); ecriteau(B, R((xa, 0, 0), (0, -1, 0), (0, 0, 1)) if A else R((xb, 0, 0), (0, 1, 0), (0, 0, 1)), ["BARRAGE", "DE MALRIVE"], -6.9 if A else 9.6, 2.15 if A else 2.0, 1.7, .8, BLEU) if A else ecriteau(B, R((xb, 0, 0), (0, 1, 0), (0, 0, 1)), ["BARRAGE", "DE MALRIVE"], 9.85, 2.1, 1.7, .8, BLEU)
 def barrage(B):
     B.sol_ext = -99.; a, b = SX; zc = -3.
     plancher(B, -46., 46., -4.9, 5., .1, .66, DA, 0, BE, pas=2.6); [B.boite(SOL, -46., 46., s_ * 4.05 - .1, s_ * 4.05 + .1 if s_ > 0 else s_ * 4.05 + .1, .1, .20, BE, "xXyYZ") for s_ in (-1, 1)]; B.loin or [B.ligne(x, 0, x + 2.4, 0, .1, .13, "blanc") for x in np.arange(-44., 44., 5.)]; B.loin or [B.ligne(-45.6, s_ * 3.8, 45.6, s_ * 3.8, .1, .10, "jaune") for s_ in (-1, 1)]
@@ -62,17 +62,17 @@ def barrage(B):
         q = [(yf(-28.) - o, -28.), (-18.9, -29.2), (-18.9, ZB), (yf(-28.), ZB), (yf(-28.), -28.)]; [quad(B, [(x, y, z) for y, z in q], (s_, 0, 0), BE, bute=True) for x, s_ in ((x0, -1), (x1, 1))]; quad(B, [(x0, *q[0]), (x1, *q[0]), (x1, *q[1]), (x0, *q[1])], (0, -.2, 1), BE, bute=True); quad(B, [(x0, *q[1]), (x1, *q[1]), (x1, *q[2]), (x0, *q[2])], (0, -1, 0), BE, bute=True)
         [quad(B, [(x, -4.7, zc), (x, 5., zc), (x, 5., -.56), (x, -4.7, -.56)], (s_, 0, 0), BE, bute=True) for x, s_ in (((x1, 1),) if x0 == a else ((x0, -1),))]; B.bute([(x0, -4.7, -.56), (x1, -4.7, -.56), (x1, -4.7, -2.6), (x0, -4.7, -2.6)]); quad(B, [(x0, -4.7, -.56), (x1, -4.7, -.56), (x1, -4.7, -2.6), (x0, -4.7, -2.6)], (0, -1, 0), BE)
     PC = [(5., zc), (-4.2, zc), (-4.9, -3.4), (yf(-6.), -6.), (yf(-14.), -14.), (yf(-24.), -24.), (-13.3, -28.), (-14.9, -30.2), (-16.8, -30.9), (-18.9, -30.3)]
-    for (y0, z0), (y1, z1) in zip(PC[:-1], PC[1:]): n = V3(0, z1 - z0, y0 - y1) * (1 if y0 - y1 > 0 else -1); [quad(B, [(xa, y0, z0), (xb, y0, z0), (xb, y1, z1), (xa, y1, z1)], n, BU) for xa, xb in ((1., 4.), (4., 7.), (7., 10.))]; B.bute([(1., y0, z0), (1., y1, z1), (10., y1, z1), (10., y0, z0)])
+    for (y0, z0), (y1, z1) in zip(PC[:-1], PC[1:]): n = V3(0, z1 - z0, y0 - y1) * (1 if y0 - y1 > 0 else -1); [quad(B, [(xa, y0, z0), (xb, y0, z0), (xb, y1, z1), (xa, y1, z1)], n, BE) for xa, xb in ((1., 4.), (4., 7.), (7., 10.))]; B.bute([(1., y0, z0), (1., y1, z1), (10., y1, z1), (10., y0, z0)])
     quad(B, [(1., -18.9, -30.3), (10., -18.9, -30.3), (10., -18.9, ZB), (1., -18.9, ZB)], (0, -1, 0), BU, bute=True); B.boite(SOL, 5.2, 5.8, -4.6, 5.9, zc, -.56, BE, "xXyY"); B.bloc(SOL, 5.2, 5.8, -4.6, 5.9, zc, -.56, "xXyY")
     for x0, x1 in ((1.05, 5.15), (5.85, 9.95)):
         B.boite(SOL, x0, x1, 4.1, 4.3, zc + .10, -.62, PE, FACE, BLEU); B.bloc(SOL, x0, x1, 4.1, 4.3, zc + .1, -.6, "xXyY"); B.pres and [B.boite(SOL, x0, x1, 4.3, 4.42, z, z + .1, PE, "xXyYZz", BLEU) for z in (-2.7, -2.0, -1.3)]; B.pres and [B.boite(SOL, x, x + .1, 4.3, 4.45, zc + .1, -.62, PE, "xXyY", BLEU) for x in (x0 + .3, (x0 + x1) / 2, x1 - .4)]
     # crest: walls, rails over the spillway, the gantry for the gates
     for s_ in (-1, 1):
         G = [(-46., .4), (10.6, 46.)] if s_ < 0 else [(-46., -7.2), (-1.2, .4), (10.6, 13.), (19., 46.)]; [parapet(B, *q, s_) for q in G]; B.garde([(.4, s_ * 4.75, .1), (10.6, s_ * 4.75, .1)], 1.1, BLEU, pas=1.3)
-    for x in (3.6, 7.4):
+    for x in (3.0, 8.0):
         for s_ in (-1, 1): B.barre((x, s_ * 4.3, .1), (x, s_ * 4.3, 5.4), (1, 0, 0), .26, .26, PE, JAUNE); B.bloc(SOL, x - .13, x + .13, s_ * 4.3 - .13, s_ * 4.3 + .13, .1, 5.4, "xXyY"); B.loin or B.boite(SOL, x - .3, x + .3, s_ * 4.3 - .2, s_ * 4.3 + .2, .1, .42, PE, "xXyYZ", ORANGE)
         B.ipe((x, -4.6, 5.55), (x, 6.6, 5.55), (0, 0, 1), .44, .24, PE, JAUNE)
-    [B.barre((3.6, y, 5.3), (7.4, y, 5.3), (0, 0, 1), .16, .22, PE, JAUNE) for y in (-4.3, 4.3)]; B.boite(SOL, 3.3, 7.7, 4.6, 5.9, 5.8, 6.5, PE, FACE, ORANGE); B.pres and [B.cable((x, 5.2, 5.8), (x, 5.2, .9), 0, .02) for x in (4.4, 6.6)]; B.loin or B.signe(R((0, 4.58, 0), (1, 0, 0), (0, 0, 1)), "charge", 5.1, 5.9, 5.85, 6.45, .01) if 0 else None
+    [B.barre((3.0, y, 5.3), (8.0, y, 5.3), (0, 0, 1), .16, .22, PE, JAUNE) for y in (-4.3, 4.3)]; B.boite(SOL, 2.7, 8.3, 4.6, 5.9, 5.8, 6.5, PE, FACE, ORANGE); B.pres and [B.cable((x, 5.2, 5.8), (x, 5.2, .9), 0, .02) for x in (4.4, 6.6)]
     # a few covers along the parapets: the middle of the road stays free
     caisse(B, -30., 3.45, .1, 0, 1.6, .9, 1.0, BLEU); fut(B, -28.8, 3.6, .1, ORANGE); parpaings(B, -18.5, -3.5, .1, 0, nz=4); touret(B, 22.5, 3.45, .1, 0, 1.2, .8); caisse(B, 36.5, -3.5, .1, 0, 1.4, .9, .9, ORANGE); sacs(B, -39.5, -3.5, .1, 0, 2, 1, 5, t=CREME)
     # gallery and its passages
