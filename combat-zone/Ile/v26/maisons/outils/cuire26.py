@@ -1,0 +1,2 @@
+"""python cuire26.py <house> [samples] : v22/maisons/outils/cuire.py, lamps and sky a little stronger (the player wants light houses)."""
+s = open("/tmp/claude-0/s/676820219990/scratchpad/v22/maisons/outils/cuire.py").read(); assert "l.energy = 105" in s and ".default_value = 5.2" in s; exec(compile(s.replace("l.energy = 105", "l.energy = 140").replace(".default_value = 5.2", ".default_value = 5.9"), "cuire.py", "exec"))
