@@ -67,7 +67,7 @@ const AVANT=`#ifdef USE_MAP
 #endif
  uVr=0.;
 #ifdef USE_ROUGHNESSMAP
- uVr=uVe*(1.-smoothstep(.215,.26,texture2D(roughnessMap,vRoughnessMapUv).g));
+ if(uVe>0.)uVr=1.-smoothstep(uVe-.02,uVe+.025,texture2D(roughnessMap,vRoughnessMapUv).g);
 #endif
  uMt=max(uMt,uK.w);{vec3 c=diffuseColor.rgb;float y=dot(c,vec3(.3,.59,.11)),hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),sa=(hi-lo)/max(hi,.004);
  uBo=smoothstep(1.7,2.6,c.r/max(c.b,.004))*smoothstep(.008,.026,c.r-c.b);float vif=max(max(uBo,smoothstep(.24,.42,y)),smoothstep(.5,.75,sa)*smoothstep(.02,.05,hi));
@@ -83,7 +83,7 @@ const APRES=`{float ok=step(vUb.w,.95),d=min(min(vUb.x,vUb.y),vUb.z)*250.,l=.09+
 const RUGUEUX=`#include <roughnessmap_fragment>
 {float me=smoothstep(.30,.62,uMt)*(1.-uBo);float r0=roughnessFactor;roughnessFactor=clamp(roughnessFactor,.30,.86);roughnessFactor=mix(roughnessFactor,roughnessFactor*.72,smoothstep(.52,.80,uL.b)*me*.9);roughnessFactor=mix(roughnessFactor,mix(.52,.30,me),uE*.8);roughnessFactor=clamp(roughnessFactor+uCr*.16+(uF.g-.5)*.10,.18,.95);roughnessFactor=mix(roughnessFactor,r0,uVr);}`;
 /** The picture of the paint comes between AVANT and APRES (camos.js puts it right after map_fragment). */
-function peau(M,nom,cal,vitre){const id=M.uuid+(nom??'')+(vitre?'|v':'');if(peaux.has(id))return peaux.get(id);const m=M.clone(),before=M.onBeforeCompile,cle=M.customProgramCacheKey?.bind(M);m.name=M.name;const b=M.name.split('|')[0],[ac,po,k,me=0]=TEINTES[b]??TEINTES.defaut,U=m.userData.usure={uFin:{value:fine()},uMq:{value:marques()},uAc:{value:new T.Vector3(...ac)},uPo:{value:new T.Vector3(...po)},uK:{value:new T.Vector4(moyenne(M.map),k,vitre?.42:1,me)},uMd:{value:VIDE},uMg:{value:VIDE},uMv:{value:VIDE},uVe:{value:vitre?1:0}};
+function peau(M,nom,cal,vitre){const id=M.uuid+(nom??'')+(vitre?'|v':'');if(peaux.has(id))return peaux.get(id);const m=M.clone(),before=M.onBeforeCompile,cle=M.customProgramCacheKey?.bind(M);m.name=M.name;const b=M.name.split('|')[0],[ac,po,k,me=0]=TEINTES[b]??TEINTES.defaut,U=m.userData.usure={uFin:{value:fine()},uMq:{value:marques()},uAc:{value:new T.Vector3(...ac)},uPo:{value:new T.Vector3(...po)},uK:{value:new T.Vector4(moyenne(M.map),k,vitre?.42:1,me)},uMd:{value:VIDE},uMg:{value:VIDE},uMv:{value:VIDE},uVe:{value:vitre?/optique x4/.test(b)?.40:.235:0}};
  m.onBeforeCompile=(s,r)=>{before?.call(M,s,r);U.uK.value.x=moyenne(M.map);Object.assign(s.uniforms,U);s.vertexShader='attribute vec4 bord;varying vec3 vUp,vUn;varying vec4 vUb;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvUp=position;vUn=normal;vUb=bord;');
   s.fragmentShader=TETE+s.fragmentShader.replace('#include <map_fragment>',AVANT+APRES).replace('#include <roughnessmap_fragment>',RUGUEUX).replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(mix(metalnessFactor,min(metalnessFactor,.88),1.-uE),1.,uE*smoothstep(.30,.62,uMt)*(1.-uBo));metalnessFactor*=1.-.6*uCr;metalnessFactor*=1.-uBo;').replace('#include <aomap_fragment>',`#include <aomap_fragment>
 /* what the hands, the sleeves and the ground send back on a weapon held close: the side in the shade stays readable */{float o=1.-uVr;reflectedLight.indirectDiffuse*=1.+.75*o;reflectedLight.indirectSpecular*=1.+.35*o;reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.052,.050,.046)*o*(1.+1.6*smoothstep(.3,.62,uMt)*(1.-uBo));}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>

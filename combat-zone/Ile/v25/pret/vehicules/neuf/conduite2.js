@@ -1,7 +1,7 @@
 // The cars one drives, as one sees them: doors that open when one gets in, a wheel turned by the hands of the driver, lamps, springs, tyres, and what bullets and shocks do to them. The way they move, their places, their life and what is said to the other computers stay in jeu.js: this file only looks at them and draws.
 // Everything that breaks follows from the life that is left (c.hp), so that every computer shows the same without a word more on the network.
 import * as T from 'three';
-import {peauAuto,nombres,teinte,PEINTURES} from './autos2.js';
+import {peauAuto,nombres,teinte} from './autos2.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),doux=t=>t*t*(3-2*t),v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 /** One entry for each model one can drive. roues: [x, z] front left, front right, rear left, rear right; ray: radius; haut: height of the hubs; emp, voie: wheel base and track; portes: hinge [x, z], side, how far they open; volant: middle, axis; phares, feux: [x, y, z]; vitres: in the order they give way; oeil: the eye of the driver; banc: places of the friends; corps: length and radius of what hits the walls. */
 export const MODELES={
@@ -12,7 +12,7 @@ const halo=(()=>{let t=null;return()=>t??=(()=>{const e=document.createElement('
 /** What the lists of the map say: which of the pick-ups are lorries of the army or armoured (the same on every computer). */
 export const modele=(kind,i,A)=>kind!=='pickup'||!A.pickup_corps?null:i%10===3&&A.insurge&&A.insurge_roue?'insurge':i%10===8&&A.camion_barres&&A.camion_roue?'camion':'pickup';
 /** Builds the visible part of a car: near and far groups, and its wheels in o. Returns {near, far, wheels, auto}. */
-export function construis(W,nom,i,o){const M=MODELES[nom],U=nombres(),near=new T.Group,far=new T.Group,q={M,nom,U,vitres:[],portes:[],lampes:[],casse:0,sus:0,sv:0,y0:null,vy0:0,vol:0,brule:false,vus:[]},mine=/^Auto2/.test(W.A[M.objet].parts.near[0].m)||/^Auto2/.test(W.A[M.objet+'_corps']?.parts.near[0].m??'');
+export function construis(W,nom,i,o){const M=MODELES[nom],U=nombres(),near=new T.Group,far=new T.Group,q={M,nom,U,vitres:[],portes:[],lampes:[],casse:0,sus:0,sv:0,y0:null,vy0:0,vol:0,brule:false};
  const peau={};/* the skin of this car alone: its own numbers, the same program for all */const habille=g=>{g.traverse(m=>{if(!m.isMesh)return;const b=m.material;if(/^Auto2/.test(b.name))m.material=peau[b.name]??=peauAuto(new T.MeshStandardMaterial({name:b.name}),{...W.autos2??{},u:U});m.castShadow=!/vitre/.test(b.name);m.receiveShadow=true;m.userData.vif=true});return g};
  if(M.couleurs){const c=M.couleurs[(i*5+(i/8|0))%M.couleurs.length];q.couleur=c;U.uTeinte.value.set(...teinte(c));U.uSale.value=.22+.35*((i*7%5)/4)}
  if(W.A[M.objet+'_corps']){near.add(habille(W.single(M.objet+'_corps')));for(const[n,x,z,a]of M.portes){const g=new T.Group;g.position.set(x,0,z);for(const k of['porte_','vitre_']){const s=habille(W.single(`${M.objet}_${k}${n}`));s.position.set(-x,0,-z);g.add(s);if(k==='vitre_')q.vitres.push([n,s])}near.add(g);q.portes.push({g,a,k:0,but:0,t:0,n})}
@@ -33,6 +33,8 @@ export function parcAuto(c){const{W,cars,AI,PP,camera}=c,all=cars.filter(q=>q.ne
  /** Dents, cracks, broken panes and lamps: from the life that is left. */
  function casse(q,a){const k=clamp(1-q.hp/(q.vie??650),0,1);if(q.dead)return;a.U.uBosse.value=clamp((k-.10)/.6,0,1)*.9;a.U.uCasse.value=k<.12?0:clamp(.15+k,0,.95);const n=k<.40?0:Math.min(a.vitres.length,1+Math.floor((k-.40)/.13));if(n!==a.casse){a.M.vitres.forEach((nom,i)=>{for(const[m,s]of a.vitres)if(m===nom){const la=i>=n;if(s.visible&&!la&&loin(q)<40)eclats(q,s);s.visible=la}});a.casse=n}}
  function eclats(q,s){const b=new T.Box3().setFromObject(s),p=b.getCenter(t1).clone();for(let i=0;i<9;i++)c.puff(t2.set(p.x+(Math.random()-.5)*.6,p.y+(Math.random()-.5)*.3,p.z+(Math.random()-.5)*.6),v3((Math.random()-.5)*2.6,.6+Math.random()*1.4,(Math.random()-.5)*2.6),.10,.35,0xcfe0e0);if(loin(q)<30)c.at?.('verre',q.p,.8,1)}
+ /** The friend who drives this one, seen from another computer. */
+ function chauffeur(q){for(const b of AI.actors)if(b.remote&&b.ride&&b.seat===q.id&&b.alive!==false)return b;return null}
  /** The body of somebody at the wheel (place 0) or beside him (1). It leans with the car. */
  function assieds(b,q,place,dt){const a=etat(q),n=place?a.M.passager:a.M.clip,C=PP.clips[n];if(!C)return false;const N=a.near??q.near;b.x=q.p.x;b.y=q.p.y+N.position.y;b.z=q.p.z;b.yaw=q.yaw;b.sol=undefined;b.hidden=false;b.nage=0;b.clip=n;b.pas=b.jambes=0;b.low=false;b.recul=0;let h;if(C[3]){b.t=((b.t??0)+dt*.5)%1;h=b.t*(C[1]-1.01)}else h=(clamp(a.vol,-1,1)*.5+.5)*(C[1]-1.001);const i=Math.floor(h);b.f0=b.f1=C[0]+i;b.f2=C[0]+Math.min(C[1]-1,i+1);b.fr=h-i;b.mix=1;b.speed=b.v=b.vx=b.vz=0;b.pitch=10;b.surQuad=1;b.penZ=q.pitch+N.rotation.x;b.penX=-q.roll-N.rotation.z;b.gun=null;return true}
  /** Before each picture. */
@@ -42,7 +44,7 @@ export function parcAuto(c){const{W,cars,AI,PP,camera}=c,all=cars.filter(q=>q.ne
   let n=0;for(const q of all){const a=etat(q),d=loin(q);if(!q.o.visible&&d>60)continue;const pres=q.near.visible;for(const w of q.wheels){w.a.visible=pres;w.b.visible=!pres}
    const conduit=q===moi||!!q.busy&&q.other>0,v=q===moi?q.v:q.spd??q.v;if(!pres)continue;casse(q,a);
    // the wheels follow the ground, the body floats on its springs
-   if(q.h&&q.wheels.length>=4){const s=Math.sin(q.pitch),k=Math.sin(q.roll);q.wheels.forEach((w,i)=>{const h=q.h[i];w.but=q.dead||h===undefined?0:q.air?-.10:clamp(h-(q.p.y-s*w.z+k*w.x),-.10,.12)})}
+   if(q.h&&q.wheels.length>=4){const s=Math.sin(q.pitch),k=Math.sin(q.roll);for(let i=0;i<q.wheels.length;i++){const w=q.wheels[i],h=q.h[i];w.but=q.dead||h===undefined?0:q.air?-.10:clamp(h-(q.p.y-s*w.z+k*w.x),-.10,.12)}}
    const y=q.p.y,vy=a.y0===null?0:(y-a.y0)/Math.max(dt,.004);a.y0=y;const ac=clamp((vy-a.vy0)*1.1,-7,7);a.vy0=vy;for(let i=0;i<2;i++){a.sv+=(-120*a.sus-11*a.sv+ac*(i?0:1))*dt/2+(i?0:Math.abs(v)>2&&!q.air?(Math.random()-.5)*Math.min(.5,Math.abs(v)*.03):0);a.sus=clamp(a.sus+a.sv*dt/2,-.055,.085)}
    q.near.position.y=-a.sus-(q.dead?.20:0)-(a.casse>3?.02:0);for(const w of q.wheels){w.off+=(w.but-w.off)*Math.min(1,dt*20);w.g.position.y=a.M.haut+w.off-(q.dead?.05:0)}
    // another computer drives it: its wheel is guessed from the way it turns
@@ -50,9 +52,9 @@ export function parcAuto(c){const{W,cars,AI,PP,camera}=c,all=cars.filter(q=>q.ne
    a.vol+=(clamp(q.steer*1.9,-1,1)-a.vol)*Math.min(1,dt*10);if(a.volant)a.volant.g.quaternion.setFromAxisAngle(a.volant.n,a.vol*1.082);
    for(const p of a.portes){if(p.t>0&&(p.t-=dt)<=0)p.but=0;if(p.k!==p.but){const was=p.k;p.k+=clamp(p.but-p.k,-dt*3.4,dt*4.2);if(was>0&&p.k<=0&&d<30)c.at?.('portiere_ferme',q.p,.8,1)}p.g.rotation.y=p.a*doux(clamp(p.k,0,1))}
    // lamps
-   const U=a.U.uLampes.value,on=conduit&&!q.dead&&!q.noye,fr=on&&(q===moi?c.axis().f<0&&q.v>.5||c.frein?.():(a.v0??v)-v>dt*4&&v>1);a.v0=v;a.tc=((a.tc??0)+dt)%.8;U.x+=((on?1:0)-U.x)*Math.min(1,dt*14);U.y+=((on?fr?1:.28:0)-U.y)*Math.min(1,dt*18);U.z=on&&Math.abs(q.steer)>.22&&Math.abs(v)<9&&a.tc<.4?1:0;const cs=a.U.uCasse.value;for(const l of a.lampes){const k=(l.av?U.x*.8:U.y)*(cs>.6&&l.l.position.x<0?0:1);l.l.visible=k>.03;l.l.material.opacity=k;l.l.scale.setScalar(l.s*(.8+k*.4))}
+   const U=a.U.uLampes.value,on=conduit&&!q.dead&&!q.noye,fr=on&&(q===moi?q.v>.5&&c.axis().f<0:(a.v0??v)-v>dt*4&&v>1);a.v0=v;a.tc=((a.tc??0)+dt)%.8;U.x+=((on?1:0)-U.x)*Math.min(1,dt*14);U.y+=((on?fr?1:.28:0)-U.y)*Math.min(1,dt*18);U.z=on&&Math.abs(q.steer)>.22&&Math.abs(v)<9&&a.tc<.4?1:0;const cs=a.U.uCasse.value;for(const l of a.lampes){const k=(l.av?U.x*.8:U.y)*(cs>.6&&l.l.position.x<0?0:1);l.l.visible=k>.03;l.l.material.opacity=k;l.l.scale.setScalar(l.s*(.8+k*.4))}
    // the people inside
-   if(!film&&!q.dead&&a.M.clip&&d<70){let who=null;if(q===moi)who='moi';else if(q.other>0&&q.busy)who=AI.actors.find(b=>b.remote&&b.ride&&b.seat===q.id&&b.alive!==false)??'un';if(who){const b=corps[n]??=PP.make('soldat',{clip:a.M.clip});if(assieds(b,q,0,dt)){if(who==='moi')b.tint=c.habit?.();else if(who!=='un')b.tint=who.tint;if(!L.includes(b))L.push(b);b.la=1;n++}}}}
+   if(!film&&!q.dead&&a.M.clip&&d<70){let who=null;if(q===moi)who='moi';else if(q.other>0&&q.busy)who=chauffeur(q)??'un';if(who){const b=corps[n]??=PP.make('soldat',{clip:a.M.clip});if(assieds(b,q,0,dt)){if(who==='moi')b.tint=c.habit?.();else if(who!=='un')b.tint=who.tint;if(!L.includes(b))L.push(b);b.la=1;n++}}}}
   for(const b of corps){if(b.la)b.la=0;else{const i=L.indexOf(b);if(i>=0)L.splice(i,1)}}}
  /** The eye of the driver, for the view from inside: true when this car has one. */
  function oeil(q,e){const a=etat(q);if(!a?.M.oeil)return false;t1.set(...a.M.oeil);t1.y+=q.near.position.y;t1.applyEuler(e1.set(q.pitch,q.yaw,q.roll));e.copy(q.p).add(t1);return true}
