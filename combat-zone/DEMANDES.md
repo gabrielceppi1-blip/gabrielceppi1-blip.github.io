@@ -464,3 +464,11 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Mode « Test » : ANNULÉ par lui (« y a pas besoin »). Ne pas le faire ni le reproposer.
 - Accueil du menu : défis du jour bien affichés (comme sur ses images de menus) ; enlever en bas « Classe en main » et « Pack du jour, 20 % de moins » ; « Escouade 1/4 » en haut ; « Inviter un ami » et « J'ai un code » en haut à droite.
 - 25 décembre, 16 h 05 : les 4 skins de la V2.6 sont ANNULÉS (« on s'en bat les couilles »). Machines 2 et 3 du cloud fermées à sa demande : tout dans la même conversation, 5 équipes au maximum, ne plus en créer.
+
+## 25 décembre 2026, 21 h 50 (après la V2.6, première partie)
+- « En ensemble global c'est très très bien fait, c'est très beau. » Il veut maintenant qu'on se concentre sur tous les petits bugs visuels.
+- Montambre, vers l'église, entre le lac et l'église : un grand chemin, une route, et un chemin qui descend. La route continue en haut et on voit sa tranche en descendant. À réparer, et chercher le même défaut partout.
+- AK-47 : des poignées qui volent. Vérifier toutes les armes, avec tous leurs accessoires.
+- Pont du train : mal dessiné, rails coupés, on ne les voit pas. Revoir tout le trajet du train et les rails.
+- V2.7 puis V2.8 : packs de skins, packs d'armes, balles traçantes, tout ce qui est payant dans le jeu. **C'est lui qui dira quand et quoi**, ne rien commencer avant.
+- Ensuite, pour lui, le jeu est presque fini : corrections de bugs et petites améliorations.
