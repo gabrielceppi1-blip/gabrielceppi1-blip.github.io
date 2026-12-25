@@ -498,3 +498,12 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Pour la nouvelle map : maisons **un tout petit peu plus grandes**, pour que tout ait sa place.
 - Nouveaux lieux à modéliser avant : un **stade de foot**, un **château**.
 - But : que les gens kiffent, jouent à la pause, après l'école, avec leurs amis, **aussi sur leur téléphone**. Que ce soit abouti, et que ça attire le plus de monde possible. Donc : agréable et fluide sur téléphone.
+
+## 25 décembre 2026, vers 22 h 20 : l'ordre du travail, fixé par lui
+1. **Régler tous les bugs** d'abord : images, textures, collisions. « On ne peut pas se permettre de livrer un jeu avec des bugs graphiques. »
+   - Une maison à 50 m change de texture d'un coup : le faire **progressivement**, partout. (En cours : v26/fondu.)
+2. **Ensuite, encore une amélioration graphique** de tout le jeu.
+3. **Ensuite, tous les modèles 3D** (stade de foot, manoir, château, cimetière, port à conteneurs avec bateaux, personnages…).
+4. **Ensuite, assembler la nouvelle map.** On doit pouvoir la **choisir** à côté de Montambre une fois finie (message dicté, compris ainsi).
+   - Collines presque toutes franchissables à pied ; les trop hautes ont une tyrolienne.
+   - Château et cimetière ensemble, au bord, sur le côté gauche de la map. Un quartier résidentiel. Un port avec conteneurs et bateaux.
