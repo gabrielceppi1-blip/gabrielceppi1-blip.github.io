@@ -520,14 +520,6 @@
 "place": "Carrefour"
 },
 {
-"thing": "dir_19",
-"x": -91.19,
-"y": -245.62,
-"z": 12.682,
-"turn": 0.0,
-"place": "Carrefour"
-},
-{
 "thing": "dir_20",
 "x": -47.18,
 "y": -244.94,
@@ -664,14 +656,6 @@
 "place": "Entrée de village"
 },
 {
-"thing": "entree_campvaltour",
-"x": -352.72,
-"y": -237.93,
-"z": 14.431,
-"turn": 297.8,
-"place": "Entrée de village"
-},
-{
 "thing": "entree_scieriedeboisdore",
 "x": -240.42,
 "y": -25.64,
@@ -793,9 +777,9 @@
 },
 {
 "thing": "entree_clervallon",
-"x": 139.11,
-"y": 104.21,
-"z": 13.894,
+"x": 140.273,
+"y": 103.263,
+"z": 13.829,
 "turn": 282.7,
 "place": "Entrée de village"
 },
@@ -1051,9 +1035,9 @@
 },
 {
 "thing": "pan_danger",
-"x": 298.284,
-"y": 110.804,
-"z": 30.332,
+"x": 297.802,
+"y": 109.816,
+"z": 29.876,
 "turn": 244.0,
 "place": "Carrière De Rochegrise"
 },
@@ -3793,6 +3777,8 @@
 "pas de place pour pile_traverses (Bord de la voie)",
 "pas de place pour pile_traverses (Bord de la voie)",
 "pas de place pour pile_traverses (Bord de la voie)",
+"pas de place pour dir_19 (Carrefour)",
+"pas de place pour entree_campvaltour (Entrée de village)",
 "poste de contrôle en -275, -201, pente 0.76, objets 0"
 ]
 }
