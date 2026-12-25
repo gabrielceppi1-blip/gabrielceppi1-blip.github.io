@@ -10,7 +10,8 @@ function aides(){if(aide)return;aide=1;const u=URL.createObjectURL(new Blob([(wi
  window.CZ_SEUL=seul}
 return{/** [[name, weight] …] in order; the k first ones are those of the menu: CZ_PLI is kept when they are all there. */
  note(L,k){for(const[n,z]of L){const p=P[n]={n,z:z||1};p.attend=new Promise((ok,no)=>{p.ok=ok;p.no=no});p.attend.catch(()=>{});F[n]=p;all+=p.z}window.CZ_PLI=Promise.all(L.slice(0,k).map(q=>P[q[0]].attend));window.CZ_PLI.catch(()=>{})},
- voici,rate,/** A packed file: f gives it (text or bytes) when a helper is free. */
+ voici,rate,/** A file that is fetched only when somebody waits for it (the link, lien25.js): it does not count in the bar. */
+ tard(n){const p=P[n]={n,z:0};p.attend=new Promise((ok,no)=>{p.ok=ok;p.no=no});p.attend.catch(()=>{});F[n]=p},/** A packed file: f gives it (text or bytes) when a helper is free. */
  plie(n,f){faim.push([n,f]);aides();if(aide===3)window.CZ_SEUL();else suite()},
  /** The elements of the page read so far. */
  page(){for(const e of document.querySelectorAll('script[data-f]:not([data-la])')){e.dataset.la=1;const n=e.dataset.f;if(P[n])P[n].vu=1;if('z'in e.dataset)this.plie(n,()=>{const s={t:e.textContent,n:+e.dataset.n};e.remove();return s});else voici(n,e)}},

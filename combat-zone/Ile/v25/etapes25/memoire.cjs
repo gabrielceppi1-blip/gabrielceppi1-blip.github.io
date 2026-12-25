@@ -1,0 +1,1 @@
+module.exports=async A=>{try{await require('./br2.cjs')(A)}catch(e){A.say('BR RATÉ',(e.stack||'').slice(0,300))}try{await require('./voir.cjs')(A)}catch(e){A.say('VOIR RATÉ',(e.stack||'').slice(0,300))}await require('./memoire0.cjs')(A)}

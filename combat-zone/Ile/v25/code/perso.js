@@ -10,10 +10,11 @@ import {vif,atelier} from './eclats.js';
 import {EXES} from './executions.js';
 import {FEMMES,corpsFemmes} from './femme.js';
 import {corps25,mouvements25} from './corps25.js';
+import {skins25,GENS25} from './skins25.js';
 import {squelette,ligne,tord,humain,limite} from './squelette.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 /** Where one copy gives way to a lighter one, in metres for somebody of ordinary size. The two last ones are closed skins: no hole, however far. */
-const PAS={...Object.fromEntries(HOMMES.map(n=>[n,[6,16.5,46]])),...Object.fromEntries(FEMMES.map(n=>[n,[6,16.5,46]])),chien:[15],colosse:[9,20,42],gonfle:[8,18,38],behemoth:[13,30,70],mort:[6.5,15,36]};
+const PAS={...Object.fromEntries(HOMMES.map(n=>[n,[6,16.5,46]])),...Object.fromEntries([...FEMMES,...GENS25].map(n=>[n,[6,16.5,46]])),chien:[15],colosse:[9,20,42],gonfle:[8,18,38],behemoth:[13,30,70],mort:[6.5,15,36]};
 /** Each of the dead moves in its own way: the same order gives several movements. */
 const SORTES={z_marche:['z_marche','z_marche2','z_marche3','z_marche4'],z_boite:['z_boite','z_boite2'],z_court:['z_court','z_court2','z_court3'],z_sprint:['z_sprint','z_sprint2','z_sprint3'],z_frappe:['z_frappe','z_frappe2','z_frappe3'],z_repos:['z_repos','z_repos2']};
 /** The two giants have a skeleton and movements of their own. */
@@ -60,7 +61,7 @@ const relie=(m,r)=>{m.normalMap=r;const q=m.rug.value=r?.userData.rug??null;if(q
 async function kind(n,later){const G=D.gens[n],relief=!phone&&!LEGER,mat=skin(new T.MeshStandardMaterial({roughness:relief?1:.84,metalness:0,side:n==='chien'?T.FrontSide:T.DoubleSide,color:later?0x4a3a34:0xffffff})),img=async()=>{const[c,r]=await Promise.all([W.tex(`p_${G.img??n}.webp`,true,{full:1}),relief?W.tex(`p_${G.relief??G.img??n}_n.webp`,0,{full:1}):null]);mat.map=c;relie(mat,r);mat.color.set(0xffffff);mat.needsUpdate=true};
  if(G.trou)mat.alphaTest=.42;mat.normalScale.set(1,-1);if(!later)await img();else if(kinds[G.comme]){/* dressed like the outfit it comes from until its own cloth is there */const m=kinds[G.comme].lod[0].o.material;mat.map=m.map;relie(mat,m.normalMap);mat.color.set(0xffffff)}const g=G.lod.map(body),dark=(humain(n)&&g.forEach(h=>tord(h)),g[Math.min(2,g.length-1)]),mince=phone?dark:maigre(dark);
  kinds[n]={hum:humain(n),ech:G.ech??1,pas:PAS[n]??PAS.mort,img:later?img:null,lod:g.map((h,i)=>{const at=inst(),o=mesh(h,G.lod[i].teint?flat:mat,at),fin=!phone&&h!==dark&&i<2;if(fin)o.castShadow=false;return{at,o,n:0,s:fin?ombre(mince,at):null}})}}
-Object.assign(D.gens,corpsFemmes(json,bytes));Object.assign(D.gens,corps25(D,json,bytes));
+Object.assign(D.gens,corpsFemmes(json,bytes));Object.assign(D.gens,corps25(D,json,bytes));Object.assign(D.gens,skins25(json,bytes,D.gens));
 for(const n in D.gens)if(!only||only.includes(n))await kind(n,n==='behemoth'||!!D.gens[n].tard);
 /** The giant is only needed once in a match: his pictures are opened a little before. */
 function charge(n){const k=kinds[n];if(k?.img){const f=k.img;k.img=null;f().catch(()=>{k.img=f})}}

@@ -1,102 +1,202 @@
 [
- [
-  "monde.js",
-  "import {fusion,carreaux,portee} from './economie.js';",
-  "import {fusion,carreaux,portee} from './economie.js';import {fond} from './fond.js';"
- ],
- [
-  "monde.js",
-  "async function build(inst){",
-  "/** The far away houses of the valley, one mesh for each skin (fond.js). */\nconst FOND=fond(scene);\nasync function build(inst){"
- ],
- [
-  "monde.js",
-  "for(const l in a.parts){const im=new T.InstancedBufferAttribute(",
-  "/* the far shapes of a house go in the common meshes; what one sees through stays by itself */const loins={},avec=n=>material(n,HALLS[k.n]?'hall':'air',k.n);seul=p=>p.k!==undefined||p.geo||avec(skin?.[p.m]??p.m).transparent;if(!petite&&k.house&&a.parts.near&&a.parts.far){for(const[l,c]of[['far',1],['loin',2]])if(a.parts[l])loins[c]=a.parts[l].filter(p=>!seul(p)).map(p=>[boxed(geometry(p,a.bin),p,a.name),avec(skin?.[p.m]??p.m),ILE===2?portee(p,a.bin):undefined]);k.fond=FOND.prend(loins,k.mats,k.tint,k.count);k.reste=!!loins[2]}\n  /* what is heavy in a room (over 30 000 triangles in one skin) is a layer of its own, shown from close by */let C=a.parts;if(a.pied&&C.meuble){const gros=p=>(p.i??p.geo?.index?.count??0)>9e4,G=C.meuble.filter(gros);if(G.length){C={...C,meuble:C.meuble.filter(p=>!gros(p)),lourd:G};k.serre=Math.min(a.pied[2]-a.pied[0],a.pied[3]-a.pied[1])/2+14}}\n  for(const l in C){const garde=k.fond!==undefined&&/^(far|loin)$/.test(l)?C[l].filter(seul):C[l];if(!garde.length)continue;const im=new T.InstancedBufferAttribute("
- ],
- [
-  "monde.js",
-  "m.visible=v&&m.count>0;fixed.visible=v};",
-  "m.visible=v&&m.count>0;if(!v)FOND.cache();fixed.visible=v};"
- ],
- [
-  "monde.js",
-  "d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d-r>cull",
-  "d=Math.sqrt(dx*dx+dy*dy+dz*dz),milieu=Y&&d-r<120*zoom*Math.min(1,D.cull);if(k.fond!==undefined)FOND.etat(k.fond+i,d-r>cull||d-r>loin||d-r<near||milieu?0:k.reste&&d-r>far2?2:1);if(d-r>cull"
- ],
- [
-  "monde.js",
-  "if(d-(k.house?r:0)<near||!F){",
-  "if(d-(k.house?r:0)<near||!F&&k.fond===undefined){"
- ],
- [
-  "monde.js",
-  "else{add(Y&&d-r<120*zoom?Y:G&&d-r>far2?G:F,k,i);if(d-r<dm)dm=d-r}",
-  "else{if(k.fond!==undefined)FOND.vue(k.fond+i,(d-r)/zoom);const Z=milieu?Y:G&&d-r>far2?G:k.reste&&d-r>far2?null:F;if(Z)add(Z,k,i);if(d-r<dm)dm=d-r}"
- ],
- [
-  "monde.js",
-  "    flush(k,dm/zoom)}}",
-  "    flush(k,dm/zoom)}if(!here)FOND.envoie()}"
- ],
- [
-  "monde.js",
-  "const near=(k.house?A[k.n].pied?46:D.big:",
-  "const near=(k.house?k.proche?k.proche*Math.min(1,D.big/95):D.big:"
- ],
- [
-  "monde.js",
-  "k.house=HOUSE.test(n);",
-  "k.house=HOUSE.test(n);/* a house with a middle shape is shown whole up to 46 m, a heavy one (over 22 000 triangles) a little less far */if(a.pied)k.proche=a.parts.moyen?46*Math.min(1,Math.max(.6,Math.sqrt(22e3/(a.parts.near.reduce((s,p)=>s+(p.i??0),0)/3)))):46;"
- ],
- [
-  "monde.js",
-  "k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}}",
-  "k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}FOND.pret()}"
- ],
- [
-  "monde.js",
-  "const ms=a.parts[l].map(p=>{const o=new T.InstancedMesh(shape",
-  "const ms=garde.map(p=>{const o=new T.InstancedMesh(shape"
- ],
- [
-  "monde.js",
-  "if(B&&d-r<D.inner*.7)add(B,k,i)",
-  "if(B&&d-r<D.inner*.7)add(B,k,i);if(k.serre&&d<k.serre*k.s[i])add(k.has.lourd,k,i)"
- ],
- [
-  "monde.js",
-  "function flush(k,dm=0){for(const L of k.layers){for(const m of L.ms)",
-  "function flush(k,dm=0){for(const L of k.layers){/* nothing last time, nothing now: nothing to say */if(!L.n&&!L.etait)continue;L.etait=L.n;for(const m of L.ms)"
- ],
- [
-  "monde.js",
-  "const kind=l==='in'?'in':l==='meuble'?'meuble'",
-  "const kind=l==='in'?'in':l==='meuble'||l==='lourd'?'meuble'"
- ],
- [
-  "monde.js",
-  "o.receiveShadow=l!=='in'&&l!=='meuble'&&",
-  "o.receiveShadow=l!=='in'&&l!=='meuble'&&l!=='lourd'&&"
- ],
- [
-  "monde.js",
-  "o.castShadow=l===(k.tree&&a.parts.far?'far':'near')&&",
-  "/* the shadow of the whole valley, drawn once, only needs the middle shape of a house: the near one waits for somebody to come */o.castShadow=l===(k.tree&&a.parts.far?'far':k.house&&a.parts.moyen?'moyen':'near')&&"
- ],
- [
-  "monde.js",
-  "if(L.l===(k.tree&&k.has.far?'far':'near'))",
-  "if(L.l===(k.tree&&k.has.far?'far':k.house&&k.has.moyen?'moyen':'near'))"
- ],
- [
-  "recharges.js",
-  "const L=[],p=V();o.updateMatrixWorld(true);const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;",
-  "const L=[],p=V();/* measured by itself, whatever the eye that carries it is doing */const pere=o.parent;o.parent=null;o.updateMatrixWorld(true);o.parent=pere;const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;"
- ],
- [
-  "munitions.js",
-  "const L=[],p=new T.Vector3;o.updateMatrixWorld(true);const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;",
-  "const L=[],p=new T.Vector3;/* measured by itself, whatever the eye that carries it is doing */const pere=o.parent;o.parent=null;o.updateMatrixWorld(true);o.parent=pere;const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;"
- ]
+[
+"monde.js",
+"import {fusion,carreaux,portee} from './economie.js';",
+"import {fusion,carreaux,portee} from './economie.js';import {fond} from './fond.js';"
+],
+[
+"monde.js",
+"async function build(inst){",
+"/** The far away houses of the valley, one mesh for each skin (fond.js). */\nconst FOND=fond(scene);\nasync function build(inst){"
+],
+[
+"monde.js",
+"for(const l in a.parts){const im=new T.InstancedBufferAttribute(",
+"/* the far shapes of a house go in the common meshes; what one sees through stays by itself */const loins={},avec=n=>material(n,HALLS[k.n]?'hall':'air',k.n);seul=p=>p.k!==undefined||p.geo||avec(skin?.[p.m]??p.m).transparent;if(!petite&&k.house&&a.parts.near&&a.parts.far){for(const[l,c]of[['far',1],['loin',2]])if(a.parts[l])loins[c]=a.parts[l].filter(p=>!seul(p)).map(p=>[boxed(geometry(p,a.bin),p,a.name),avec(skin?.[p.m]??p.m),ILE===2?portee(p,a.bin):undefined]);k.fond=FOND.prend(loins,k.mats,k.tint,k.count);k.reste=!!loins[2]}\n  /* what is heavy in a room (over 30 000 triangles in one skin) is a layer of its own, shown from close by */let C=a.parts;if(a.pied&&C.meuble){const gros=p=>(p.i??p.geo?.index?.count??0)>9e4,G=C.meuble.filter(gros);if(G.length){C={...C,meuble:C.meuble.filter(p=>!gros(p)),lourd:G};k.serre=Math.min(a.pied[2]-a.pied[0],a.pied[3]-a.pied[1])/2+14}}\n  for(const l in C){const garde=k.fond!==undefined&&/^(far|loin)$/.test(l)?C[l].filter(seul):C[l];if(!garde.length)continue;const im=new T.InstancedBufferAttribute("
+],
+[
+"monde.js",
+"m.visible=v&&m.count>0;fixed.visible=v};",
+"m.visible=v&&m.count>0;if(!v)FOND.cache();fixed.visible=v};"
+],
+[
+"monde.js",
+"d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d-r>cull",
+"d=Math.sqrt(dx*dx+dy*dy+dz*dz),milieu=Y&&d-r<120*zoom*Math.min(1,D.cull);if(k.fond!==undefined)FOND.etat(k.fond+i,d-r>cull||d-r>loin||d-r<near||milieu?0:k.reste&&d-r>far2?2:1);if(d-r>cull"
+],
+[
+"monde.js",
+"if(d-(k.house?r:0)<near||!F){",
+"if(d-(k.house?r:0)<near||!F&&k.fond===undefined){"
+],
+[
+"monde.js",
+"else{add(Y&&d-r<120*zoom?Y:G&&d-r>far2?G:F,k,i);if(d-r<dm)dm=d-r}",
+"else{if(k.fond!==undefined)FOND.vue(k.fond+i,(d-r)/zoom);const Z=milieu?Y:G&&d-r>far2?G:k.reste&&d-r>far2?null:F;if(Z)add(Z,k,i);if(d-r<dm)dm=d-r}"
+],
+[
+"monde.js",
+"    flush(k,dm/zoom)}}",
+"    flush(k,dm/zoom)}if(!here)FOND.envoie()}"
+],
+[
+"monde.js",
+"const near=(k.house?A[k.n].pied?46:D.big:",
+"const near=(k.house?k.proche?k.proche*Math.min(1,D.big/95):D.big:"
+],
+[
+"monde.js",
+"k.house=HOUSE.test(n);",
+"k.house=HOUSE.test(n);/* a house with a middle shape is shown whole up to 46 m, a heavy one (over 22 000 triangles) a little less far */if(a.pied)k.proche=a.parts.moyen?46*Math.min(1,Math.max(.6,Math.sqrt(22e3/(a.parts.near.reduce((s,p)=>s+(p.i??0),0)/3)))):46;"
+],
+[
+"monde.js",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}}",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}FOND.pret()}"
+],
+[
+"monde.js",
+"const ms=a.parts[l].map(p=>{const o=new T.InstancedMesh(shape",
+"const ms=garde.map(p=>{const o=new T.InstancedMesh(shape"
+],
+[
+"monde.js",
+"if(B&&d-r<D.inner*.7)add(B,k,i)",
+"if(B&&d-r<D.inner*.7)add(B,k,i);if(k.serre&&d<k.serre*k.s[i])add(k.has.lourd,k,i)"
+],
+[
+"monde.js",
+"function flush(k,dm=0){for(const L of k.layers){for(const m of L.ms)",
+"function flush(k,dm=0){for(const L of k.layers){/* nothing last time, nothing now: nothing to say */if(!L.n&&!L.etait)continue;L.etait=L.n;for(const m of L.ms)"
+],
+[
+"monde.js",
+"const kind=l==='in'?'in':l==='meuble'?'meuble'",
+"const kind=l==='in'?'in':l==='meuble'||l==='lourd'?'meuble'"
+],
+[
+"monde.js",
+"o.receiveShadow=l!=='in'&&l!=='meuble'&&",
+"o.receiveShadow=l!=='in'&&l!=='meuble'&&l!=='lourd'&&"
+],
+[
+"monde.js",
+"o.castShadow=l===(k.tree&&a.parts.far?'far':'near')&&",
+"/* the shadow of the whole valley, drawn once, only needs the middle shape of a house: the near one waits for somebody to come */o.castShadow=l===(k.tree&&a.parts.far?'far':k.house&&a.parts.moyen?'moyen':'near')&&"
+],
+[
+"monde.js",
+"if(L.l===(k.tree&&k.has.far?'far':'near'))",
+"if(L.l===(k.tree&&k.has.far?'far':k.house&&k.has.moyen?'moyen':'near'))"
+],
+[
+"recharges.js",
+"const L=[],p=V();o.updateMatrixWorld(true);const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;",
+"const L=[],p=V();/* measured by itself, whatever the eye that carries it is doing */const pere=o.parent;o.parent=null;o.updateMatrixWorld(true);o.parent=pere;const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;"
+],
+[
+"munitions.js",
+"const L=[],p=new T.Vector3;o.updateMatrixWorld(true);const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;",
+"const L=[],p=new T.Vector3;/* measured by itself, whatever the eye that carries it is doing */const pere=o.parent;o.parent=null;o.updateMatrixWorld(true);o.parent=pere;const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;"
+],
+[
+"jeu.js",
+"version:'v2.1'}))}",
+"version:'v2.5'}))}"
+],
+[
+"jeu.js",
+".join('.')+'-11';oublie();",
+".join('.')+'-12';oublie();"
+],
+[
+"page.html",
+"<title>Combat Zone v2.1</title>",
+"<title>Combat Zone v2.5</title>"
+],
+[
+"page.html",
+"#menu::after{content:\"v2.1\";",
+"#menu::after{content:\"v2.5\";"
+],
+[
+"page.html",
+"MULTIJOUEUR · v2.1</div>",
+"MULTIJOUEUR · v2.5</div>"
+],
+[
+"arrivee.js",
+" voici,rate,/** A packed file",
+" voici,rate,/** A file that is fetched only when somebody waits for it (the link, lien25.js): it does not count in the bar. */\n tard(n){const p=P[n]={n,z:0};p.attend=new Promise((ok,no)=>{p.ok=ok;p.no=no});p.attend.catch(()=>{});F[n]=p},/** A packed file"
+],
+[
+"avant.js",
+"!/\\.(mp3|glb)$|^(plus_)?esc/.test(n))",
+"!F[n]?.tard&&!/\\.(mp3|glb)$|^(plus_)?esc/.test(n))"
+],
+[
+"jeu.js",
+"function draw(dt,now){return RL?",
+"/** now: the clock of the picture. A trial that calls draw() without it made the hands sway by sin(undefined): no number, and the lamp of the shot kept it. */\nfunction draw(dt,now=performance.now()){return RL?"
+],
+[
+"jeu.js",
+"  hands.position.set(a.hip[0]*free+",
+"  if(!Number.isFinite(aim+kick+run+bob+swap+recoil)){aim=kick=run=swap=recoil=0;bob=0}\n  hands.position.set(a.hip[0]*free+"
+],
+[
+"jeu.js",
+"GUNS.bouge(hands,camera,play);{const b=BR.G.on&&BR.G.busy;",
+"GUNS.bouge(hands,camera,play);/* a bad number never stays */if(!Number.isFinite(hands.position.x+hands.position.y+hands.position.z+hands.quaternion.x+hands.quaternion.w)){hands.position.set(a.hip[0],a.hip[1],a.hip[2]);hands.rotation.set(0,0,0)}{const b=BR.G.on&&BR.G.busy;"
+],
+[
+"jeu.js",
+"if(flash.visible)glow.position.copy(flash.getWorldPosition(t1))}",
+"if(flash.visible){flash.getWorldPosition(t1);glow.position.copy(Number.isFinite(t1.x+t1.y+t1.z)?t1:e)}}"
+],
+[
+"monde.js",
+"await Q;await NAT.load();",
+"await Q;/* on a slow line the skins of the ground are still on their way */await la(Object.keys(F).filter(n=>/^(nat_|usure_)/.test(n)));await NAT.load();"
+],
+[
+"heros.js",
+"import {REMPLACE} from './corps25.js';",
+"import {REMPLACE} from './corps25.js';\nimport {la} from './avant.js';"
+],
+[
+"heros.js",
+"async function image(n,color){const fort=",
+"async function image(n,color){await la(n);const fort="
+],
+[
+"heros.js",
+"?REMPLACE[n0]:n0;const g=shape(n)",
+"?REMPLACE[n0]:n0;/* a body nobody has chosen yet may still be on its way */await la(`heros_${n}.json`);await la(`perso_heros_${J(`heros_${n}.json`).de??n}.bin`);const g=shape(n)"
+],
+[
+"avant.js",
+"let t0=0,court=true;const file=[]",
+"/* where a picture takes long (a weak card), the slices grow with it: the world must not get 8 ms between two pictures of half a second */let lent=16;{let p=0;const f=t=>{if(p)lent+=(Math.min(1000,t-p)-lent)*.3;p=t;if(window.cz?.ready)lent=16;else requestAnimationFrame(f)};requestAnimationFrame(f)}\nlet t0=0,court=true;const file=[]"
+],
+[
+"avant.js",
+"export const souffle=(n=court&&!document.hidden?8:45)=>",
+"export const souffle=(n=court&&!document.hidden?Math.min(150,Math.max(8,lent*.5)):Math.max(45,Math.min(250,lent*.6)))=>"
+],
+[
+"credits.js",
+"<b>Modèles 3D sous licence Creative Commons Attribution (Sketchfab), adaptés pour ce jeu</b><br>",
+"<b>Armes de la V2.5</b><br>Modèles 3D (Sketchfab, licence Creative Commons Attribution 4.0, creativecommons.org/licenses/by/4.0), modifiés et allégés pour ce jeu : « Assault rifle M4A1 » : bobeer · « AK-47 - Game Ready Assault Rifle Weapon » : Billy Jackman · « FN SPR A3G » : 8sianDude · « 357 Python Revolver (Rigged/Game Ready) » : Erai · « Remington 870 with Magpul furniture » : rwroclav · « M249 Machine Gun [Game-ready Download] » : Wenedi (^-^)/ · « MP5 Submachine Gun » : Rotuma · « Sniper rifle » : Revver · « Steyr AUG A3 » : Dmitriev Evgeny · « Shotgun BENELLI M4 Super 90 14\" » : drcrazzie<br><br><b>Voitures et camions de la V2.5</b><br>Modèles 3D (Sketchfab, licence Creative Commons Attribution 4.0), modifiés, allégés et sans leurs marques : « Milano '95 - Low poly model » : Daniel Zhabotinsky · « Illinois '90 - Low poly model » : Daniel Zhabotinsky · « Sialia SW '68 - Low poly model » : Daniel Zhabotinsky · « Shvan '92 - Low poly model » : Daniel Zhabotinsky · « LCT 3000 '95 - Low poly model » : Daniel Zhabotinsky · « Lightbody Lifted '85 - Low poly model » : Daniel Zhabotinsky · « Bokaroo '67 - Low poly model » : Daniel Zhabotinsky · « Generic Town Bus » : own.guest · « Shvan '92 Ambulance - Low Poly model » : Daniel Zhabotinsky · « Shvan 92 Traveller - Low poly model » : Daniel Zhabotinsky · « Illinois '90 Police cruiser - Low poly model » : Daniel Zhabotinsky · « Weathered Tractor » : Dmitriy Korotkov · « Quad Bike - UVmapped » : Griffynn<br><br><b>Corps, lieux et objets de la V2.5</b><br>Corps : Human Base Meshes, Blender Studio et la communauté Blender (CC0) · MakeHuman (CC0) · mouvements de tenue : Microsoft Rocketbox, © 2020 Microsoft (licence MIT)<br>Matières et petits objets : Poly Haven et ambientCG (CC0)<br>Sons des exécutions (freesound.org, CC0) : leonelmail, insanity54, bassoonrckr, mmasonghi, foxboyprower, Mediasaur<br>Lettres des enseignes et des étiquettes (SIL Open Font License 1.1) : Lobster, Alfa Slab One, Bebas Neue, Pacifico, Abril Fatface, Bowlby One, Righteous, Rye, Limelight, Yellowtail, Titan One, Luckiest Guy, Passion One, Patua One, Oleo Script, Carlito · Satisfy (Apache 2.0) · DejaVu<br><br><b>Modèles 3D sous licence Creative Commons Attribution (Sketchfab), adaptés pour ce jeu</b><br>"
+],
+[
+"avant.js",
+"let last=performance.now(),apres=0;const l=now=>{if(plein)return;requestAnimationFrame(l);",
+"let last=performance.now(),apres=0,c1=0;const l=now=>{if(plein)return;requestAnimationFrame(l);/* what the card itself takes is only seen at the next turn: under eleven pictures a second the building goes first */if(c1){const q=performance.now()-c1;c1=0;if(q>90)apres=Math.max(apres,performance.now()+Math.min(2500,q*3))}"
+],
+[
+"avant.js",
+"if(!MENU.plein)V.draw(dt,now);if(MENU.where)MENU.wires();apres=now+",
+"if(!MENU.plein){V.draw(dt,now);c1=c0}if(MENU.where)MENU.wires();apres=now+"
+]
 ]

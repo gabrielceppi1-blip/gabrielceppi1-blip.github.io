@@ -39,7 +39,7 @@ export function pattern(id,n=512){const C=CAMOS[id]??TISSUS[id];if(C.f)return C.
   else if(C.k==='fissures'){const w=Math.abs(a[i]-.5),z=Math.abs(b[i]-.5);c=w<.007||z<.005?P[2]:a[i]>.55?P[1]:P[0];if(w<.0025)c=[190,70,30]}
   k*=.86+.28*f[i];d[i*4]=c[0]*k;d[i*4+1]=c[1]*k;d[i*4+2]=c[2]*k;d[i*4+3]=255}
  p.putImageData(im,0,0);return e}
-const made={};export const cover=id=>made[id]??=(()=>{const t=new T.CanvasTexture(pattern(id));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=CAMOS[id]?.v?T.MirroredRepeatWrapping:T.RepeatWrapping;t.anisotropy=4;t.image.suite?.(()=>{t.needsUpdate=true});return t})();
+export const made={};export const cover=id=>made[id]??=(()=>{const t=new T.CanvasTexture(pattern(id));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=CAMOS[id]?.v?T.MirroredRepeatWrapping:T.RepeatWrapping;t.anisotropy=4;t.image.suite?.(()=>{t.needsUpdate=true});return t})();
 const copies=new Map;/* phones: the still picture */export const FIGE={on:false};
 /** The same material, painted. */
 export function paint(m,id){if(!id||id==='usine'||id[0]!=='*'&&!CAMOS[id]||/optique|lunette|holo|verre|glass|point|balles|lampe|douille|Laiton|rouge/i.test(m.name)||m.transparent)return m;const k=m.uuid+id;if(copies.has(k))return copies.get(k);if(id[0]==='*'){const q=acier(m,+id[1]);copies.set(k,q);return q}const C=CAMOS[id];if(C.v&&!FIGE.on){const q=vif(m,id);copies.set(k,q);return q}const n=m.clone(),t=cover(id),G=(C.g??.62).toFixed(3),Me=(C.m??.18).toFixed(3),before=m.onBeforeCompile;n.name=m.name;
