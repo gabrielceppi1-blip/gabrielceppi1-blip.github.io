@@ -16,7 +16,7 @@ PARTS={
  'industrie':{'data':[V+'lieux/industrie_v25/pret']},
  'lieux':P('pose',data=[],outil=['python3',V+'pose/pose.py','seulement=data']),
  'maisons':{'textes':[['peaux25.js',"n!=='kit_enseigne'&&","!n.startsWith('kit_enseigne')&&"]],'data':[V+'maisons/pret']},
- 'ligne13':P('ligne13'),'valbrune':P('valbrune'),'petites_maps':P('petites_maps'),'deux_maps':P('deux_maps'),
+ 'ligne13':P('ligne13'),'valbrune':P('valbrune'),'petites_maps':P('petites_maps',data=[V+'petites_maps/pret',V+'images/petites']),'deux_maps':P('deux_maps'),
  'armes':P('armes'),'skins':P('skins'),'beaute':P('beaute'),'collisions':P('collisions'),
 }
 PRET=J(V+'pret26.json') if os.path.exists(V+'pret26.json') else {};sans=set(filter(None,A.get('sans','').split(',')));avec=set(filter(None,A.get('avec','').split(',')))
@@ -107,12 +107,30 @@ for n in LA:
             if f.rsplit('.',1)[0] in PK:continue
             if f.endswith(('.webp','.webm','.mp3','.glb')) or f.startswith('plus_'):q0+=bool(met(d+'/'+f,f))
     if PARTS[n].get('outil'):
-        ecrit(bu,'butin_2.json');ecrit(po,'portes_2.json')
+        ecrit(bu,'butin_2.json');ecrit(po,'portes_2.json');av={f:os.stat(N+f).st_ino for f in os.listdir(N)}
         r=subprocess.run([*PARTS[n]['outil'],'data='+N],capture_output=True,text=True);dit(f'{n:13} données :',(r.stdout.strip().split('\n') or[''])[-1][:200])
         if r.returncode:mal.append(f'{n} : {(r.stdout+r.stderr).strip()[-600:]}')
         bu,po=J(N+'butin_2.json'),J(N+'portes_2.json')
+        for f in sorted(os.listdir(N)):  # what the step itself has put down
+            if av.get(f)==os.stat(N+f).st_ino:continue
+            neufs.add(f);q0+=1;poids+=os.path.getsize(N+f) if f not in av else 0
+            if f.startswith('plus_') and f.endswith('.json') and f not in av and os.path.exists(N+f[:-5]+'.bin'):
+                K=set(J(N+f)['assets']);sorte[f[:-5]]=(n,K)
+                for k in K:DE[k]=f[:-5]
     if q0:dit(f'{n:13} données : {q0} fichiers neufs, {(poids-a0)/1e6:.1f} Mo')
 ecrit(bu,'butin_2.json');ecrit(po,'portes_2.json')
+# what the lists of the maps ask for: a finished model of V2.2 or V2.5 that the valley does not use is taken from its workshop
+faits=set(re.findall(r'(\w+):(?:\(|0\b)',(re.search(r'const MADE=\{(.*?)\n?\};',T['cartes.js'],re.S) or [0,''])[1]))|set(re.findall(r'A\.(rue_\w+)=',T['rue.js']))
+DEM=set()
+for f in('cartes.js','carte_bus.js','carte_ville.js','decor_liste.js','petites26.js','pose_data.js','deux_data.js'):
+    for l in re.findall(r"\b(?:o|loin):[`']([^`']+)[`']",T.get(f,'')):DEM|={(f,x.split()[0]) for x in l.replace('\n','').split(';') if x.strip() and re.match(r'[a-z]\w*$',x.split()[0])}
+DEM={(f,k) for f,k in DEM if k not in faits};ONT={k for d in(N,BEAU) for f in os.listdir(d) if f.endswith('.json') and open(d+f,'rb').read(10)==b'{"assets":' for k in J(d+f)['assets']}
+for k in sorted({k for f,k in DEM}-ONT-{'arbre_a','arbre_b','sapin'}):
+    for d in(S+'v22/pret/',S+'v25/pret/',S+'v25/pret/industrie/',V+'maisons/pret/'):
+        if os.path.exists(d+k+'.bin'):
+            paquet(d+k,'plus_'+k,'atelier');note.append(f'{k} pris dans {d[len(S):]}, la V2.5 ne le livrait pas')
+            if os.path.exists(d+f'lum_{k}.webp'):met(d+f'lum_{k}.webp',f'lum_{k}.webp')
+            break
 # a new house that no map asks for is not sent
 code='\n'.join(t for f,t in T.items() if f.endswith('.js') and f not in('charge_liste.js','butin.js','credits.js'));pose=set(J(N+'placements_2.json')['inst']);mots=set(re.findall(r'[a-z]\w+',code))
 otes=[]
@@ -125,11 +143,11 @@ for nom,(part,K) in list(sorte.items()):
         otes.append(nom[5:]);del sorte[nom]
 if otes:dit(f'maisons que personne ne demande encore, laissées ({len(otes)}) :',' '.join(otes));ecrit(bu,'butin_2.json');ecrit(po,'portes_2.json')
 # ---------- what is only ever put down on a map: read when one goes there (charge_liste.js, same rule as v25/charge_outils/lots.py) ----------
-ex=re.compile(r'^(cartes.*|carte_.*|decor_liste|liste_esc|monde|autos_lieux|sols_monts|villages|rue|decor|dedans|cartes_esc|lieux_esc|sol_rue|credits|serre_esc|iles|defile|arrivee|charge_.*|pose_data|deux_.*|ville25|butin|collision_formes)\.js$')
+ex=re.compile(r'^(cartes.*|carte_.*|decor_liste|liste_esc|monde|autos_lieux|sols_monts|villages|rue|decor|dedans|cartes_esc|lieux_esc|sol_rue|credits|serre_esc|iles|defile|arrivee|charge_.*|pose_data|petites26|deux_.*|ville25|butin|collision_formes)\.js$')
 lire=lambda t:'\n'.join(l for l in t.split('\n') if 'chantier:10' not in l and "k==='caserne'||k==='hangar'" not in l);s2='\n'.join(lire(t) for f,t in T.items() if f.endswith('.js') and not ex.match(f))
 lit=set(re.findall(r"""['"`]([A-Za-z_][A-Za-z0-9_]*)['"`]""",s2))|set(re.findall(r"[{,\s]([A-Za-z_][A-Za-z0-9_]*):",s2))|set(re.findall(r"W\.A\.([a-z_0-9]+)",s2))
 if 'charge_liste.js' in T:
-    c=T['charge_liste.js'];M=set(re.search(r"new Set\('([^']*)'",c).group(1).split());veut={k for nom,(part,K) in sorte.items() if part in('maisons','ligne13','valbrune','lieux','petites_maps','deux_maps') for k in K}
+    c=T['charge_liste.js'];M=set(re.search(r"new Set\('([^']*)'",c).group(1).split());veut={k for nom,(part,K) in sorte.items() if part in('maisons','ligne13','valbrune','lieux','petites_maps','deux_maps','atelier') for k in K}
     if 'ligne13' in LA:veut|=set(J(V+'ligne13/data/paquets.json')['pas_dans_charge_liste'])
     veut-=M;non={k for k in veut if k in lit};T['charge_liste.js']=re.sub(r"new Set\('[^']*'",lambda m:"new Set('"+' '.join(sorted(M|veut-non))+"'",c);dit(f'charge_liste : {len(M)} + {len(veut-non)} noms'+(f' (nommés dans le programme, lus au début : {" ".join(sorted(non))})' if non else ''))
 # files of the new places: asked for when one goes there, never before the first match (lien26.py)
@@ -155,11 +173,7 @@ for f in la:
                 for m_,d in j['mats'].items():
                     for c in('couleur','relief','rugosite_metal'):
                         if d.get(c) and d[c] not in la:mal.append(f'image absente : {d[c]} ({m_}, {f})')
-faits=set(re.findall(r'(\w+):(?:\(|0\b)',(re.search(r'const MADE=\{(.*?)\n?\};',T['cartes.js'],re.S) or [0,''])[1]))|set(re.findall(r'A\.(rue_\w+)=',T['rue.js']))
-for f in('cartes.js','carte_bus.js','carte_ville.js','decor_liste.js'):
-    noms=set()
-    for l in re.findall(r"\b(?:o|loin):[`']([^`']+)[`']",T.get(f,'')):noms|={x.split()[0] for x in l.replace('\n','').split(';') if x.strip()}
-    for k in sorted(noms-connus-faits):mal.append(f'{f} demande {k}, que personne ne livre')
+for f,k in sorted(DEM-{(f,k) for f,k in DEM if k in connus}):mal.append(f'{f} demande {k}, que personne ne livre')
 for k in sorted(pose-connus):mal.append('objet posé mais inconnu : '+k)
 if A.get('essai'):shutil.rmtree(N);shutil.rmtree(Q)
 else:

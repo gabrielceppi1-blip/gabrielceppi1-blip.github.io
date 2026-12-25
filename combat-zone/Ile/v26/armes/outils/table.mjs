@@ -1,0 +1,8 @@
+import fs from 'fs';const B='/tmp/claude-0/s/676820219990/scratchpad/v25/Final25/',D='/tmp/claude-0/s/676820219990/scratchpad/v26/armes/';
+const f=fs.readFileSync(B+'fusils.js','utf8'),i=f.indexOf('export const ARMS=[')+18;const old=new Function('NEUVES','return '+f.slice(i,f.indexOf('];',i)+1))([]);
+const L=[];for(const n of['a','b','c'])L.push(...(await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(B+`neuves_${n}.js`)).toString('base64'))).L);
+const N=(await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(D+'neuf/neuves_d.js')).toString('base64'))).L;
+const r=fs.readFileSync(B+'regles.js','utf8'),j=r.indexOf('export const DAMAGE={')+20;const DG=new Function('PAR','return '+r.slice(j,r.indexOf('}',j)+1))(()=>({}));
+const F={'M4A1':'assaut','AK-47':'assaut','SCAR-L':'assaut','AUG A3':'assaut','MP5':'pm','Vector':'pm','UMP45':'pm','M1014':'pompe','M870':'pompe','L96A1':'precision','M2010':'precision','M249':'lourde','M9':'poing','Desert Eagle':'poing','Magnum 357':'poing'};
+const T=[...old.map(a=>[F[a.n],a,DG[a.n],'']),...L.map(q=>[q.fam,q.arme,q.degats,'']),...N.map(q=>[q.fam,q.arme,q.degats,'*'])].filter(x=>x[0]);
+for(const k of['assaut','pm','pompe','precision','lourde','poing']){console.log('--',k);for(const[c,a,d,s]of T)if(c===k)console.log((s+a.n).padEnd(14),'deg',d*(a.shot??1),'coups/s',(1/a.wait).toFixed(1),'dps',Math.round(d*(a.shot??1)/a.wait),'x',a.size,'ch',a.shell?a.load+'/c':a.load,'moy',Math.round(d*(a.shot??1)*a.size/(a.size*a.wait+(a.shell?a.load*a.size:a.load))),'up',a.up,'wob',a.wob,'wide',a.wide,'mob',a.mob,'zoom',a.zoom)}

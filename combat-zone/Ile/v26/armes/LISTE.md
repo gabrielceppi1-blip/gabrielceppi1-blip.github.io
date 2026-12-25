@@ -4,12 +4,12 @@ Les classes maigres : pompe (2), mitrailleuses, précision semi-automatique (SVD
 
 | Arme | Classe | Pourquoi |
 |---|---|---|
-| KSG | pompe | bullpup à pompe, 14 coups : tient longtemps |
+| KS7 | pompe | bullpup à pompe, 7 coups : très court, maniable comme une mitraillette |
 | SPAS-12 | pompe | semi-auto puissant, lent à remplir |
 | Saiga-12 | pompe | à chargeur : se recharge d'un coup, moins fort |
 | Five-seveN | poing | 20 balles, porte loin, faible au près |
 | USP45 | poing | calibre 45 équilibré entre Glock et M1911 |
-| Mk14 EBR | précision | semi-auto lourd, 20 coups |
+| M14 | précision | semi-auto à crosse de bois, 20 coups |
 | VSS Vintorez | précision | silencieux d'origine, rafale possible, courte portée |
 | MG42 | mitrailleuse | la cadence la plus haute, difficile à tenir |
 | Thompson | mitraillette | lourde, 45 : frappe fort, lente à viser |

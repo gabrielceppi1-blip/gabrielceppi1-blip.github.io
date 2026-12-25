@@ -1,0 +1,66 @@
+{
+"laisse": [
+[
+"lieux",
+"monde.js",
+"C4=carreaux(chunks,fixed)}if(ILE===2)fixed.add(",
+"même ligne que charge",
+[
+"charge"
+]
+],
+[
+"deux_maps",
+"monde.js",
+"closes=!m.K.zom&&!m.K.esc&&m.edge;await build(I);",
+"même ligne que valbrune",
+[
+"valbrune"
+]
+]
+],
+"corr": [
+[
+"monde.js",
+"await coupe()}if(ILE===2)fixed.add(",
+"await coupe()}if(ILE===2&&PL.lac)fixed.add(nappes({eau:water,ondes:waves,temps,ombre:!phone}));if(ILE===2)fixed.add(",
+[
+"lieux",
+"charge"
+]
+],
+[
+"monde.js",
+"if(m.K.sols)accroche(m,A,terrain,1e9);await build(I);",
+"if(m.K.sols)accroche(m,A,terrain,1e9);await build(I);if(m.K.deux)m.deux=await poseDeux({m,extra,base,faite,nail,A,souffle});",
+[
+"valbrune",
+"deux_maps"
+]
+],
+[
+"sols2.js",
+"import {JOINTS} from './sols2_points.js';",
+"import {JOINTS} from './sols2_points.js';import {uMonts} from './iles.js';",
+[]
+],
+[
+"sols2.js",
+"uniform sampler2D tMo;float oM=1.;",
+"uniform sampler2D tMo;uniform float uMt;float oM=1.;",
+[]
+],
+[
+"sols2.js",
+"float ng=smoothstep(.34,.60,m.b+",
+"float ng=uMt*smoothstep(.34,.60,m.b+",
+[]
+],
+[
+"sols2.js",
+"if(o.monts)u.tMo=o.monts;",
+"if(o.monts){u.tMo=o.monts;/* the snow of the heights: only on the big map; the picture of shade of a small map is white everywhere */u.uMt=uMonts}",
+[]
+]
+]
+}

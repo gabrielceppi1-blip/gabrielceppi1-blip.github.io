@@ -27,7 +27,7 @@
 [
 "image.js",
 "M.sat.value=f.sat;M.vig.value=f.vig;",
-"M.sat.value=f.sat;M.vig.value=f.vig;{const k=o.beau?BEAU.eye*(o.oeil??1):0;M.kL.value=k;M.kU.value=z&&o.beau?BEAU.bord:0;M.kB.value=z&&o.beau&&o.coins>0?BEAU.rebond:0;M.vf.value.set(t*c.aspect,t);M.mC.value.copy(c.matrixWorld);M.oeil.value.copy(c.position);if(k>0)M.lo.value=this.vo.fais((m,r)=>this.run(gl,m,r),inp.texture,o.expo*f.expo)}"
+"M.sat.value=f.sat;M.vig.value=f.vig*(o.beau?.6:1);{const k=o.beau?BEAU.eye*(o.oeil??1):0;M.kL.value=k;M.kU.value=z&&o.beau?BEAU.bord:0;M.kB.value=z&&o.beau&&o.coins>0?BEAU.rebond:0;M.vf.value.set(t*c.aspect,t);M.mC.value.copy(c.matrixWorld);M.oeil.value.copy(c.position);if(k>0)M.lo.value=this.vo.fais((m,r)=>this.run(gl,m,r),inp.texture,o.expo*f.expo)}"
 ],
 [
 "image.js",
@@ -102,7 +102,7 @@
 [
 "image.js",
 "A.nf.value.set(c.near,c.far);A.so.value",
-"A.im.value=inp.texture;A.gi.value=o.beau?1:0;A.nf.value.set(c.near,c.far);A.so.value"
+"A.im.value=inp.texture;A.gi.value=o.beau&&BEAU.rebond>0?1:0;A.nf.value.set(c.near,c.far);A.so.value"
 ],
 [
 "image.js",
@@ -122,7 +122,7 @@
 [
 "air.js",
 "import {ILE,AIR2} from './iles.js';",
-"import {ILE,AIR2} from './iles.js';\nimport {voile,regles} from './beaute_air.js';"
+"import {ILE,AIR2} from './iles.js';\nimport {voile,regles,NUAGES} from './beaute_air.js';"
 ],
 [
 "air.js",
@@ -137,7 +137,7 @@
 [
 "air.js",
 "AIR[11]=phone?0:a.mouille??0;",
-"AIR[11]=phone?0:a.mouille??0;AIR.set(phone?[0,1]:voile(a),16);"
+"AIR[11]=phone?0:a.mouille??0;{const v=phone?[0,1,0]:voile(a);AIR[16]=v[0];AIR[17]=v[1];AIR[19]=v[2]}"
 ],
 [
 "air.js",
@@ -187,11 +187,41 @@
 [
 "lieux_esc.js",
 "return{...JOUR,...a,base:(a.base??0)+(K.y0??5),",
-"return{...JOUR,...a,force:(a.force??JOUR.force)*1.25,oeil:.7,base:(a.base??0)+(K.y0??5),"
+"return{...JOUR,...a,force:(a.force??JOUR.force)*1.25,oeil:.7,...LIEUX[K.id],base:(a.base??0)+(K.y0??5),"
 ],
 [
 "jeu.js",
 "W.finesse=q;W.detail=phone?",
 "W.finesse=q;AIR[18]=q>0&&!phone?1:0;W.detail=phone?"
+],
+[
+"air.js",
+"/** A second small map follows the eye with all that moves; it fades out at its edge. */",
+"C.fog_pars_fragment=C.fog_pars_fragment.replace('#endif',NUAGES+'\\n#endif');put('lights_fragment_begin','getDirectionalLightInfo( directionalLight, directLight );','getDirectionalLightInfo( directionalLight, directLight );\\n#if defined( USE_FOG ) && UNROLLED_LOOP_INDEX == 0\\ndirectLight.color*=nuages(vAirD);\\n#endif');\n/** A second small map follows the eye with all that moves; it fades out at its edge. */"
+],
+[
+"air.js",
+"vec3 h=f+lueur(normalize(vec3(n.x,max(n.y,0.),n.z)));",
+"if(nuit<.5){float q=clamp((c.b-c.r)/max(c.b,1e-3)*1.5-.25,0.,1.)*vrai*airZ[4].z;if(q>.01){/* the picture of the sky is packed in squares: the blue is made soft again */vec2 y=vec2(atan(n.z,n.x)*.15915494+tour,1.-(90.-max(e,-5.))/95.625);vec3 g=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*.7854+.3;vec3 k=textureLod(t,y+vec2(cos(a),sin(a)*2.)*(i%2==0?.0022:.0046),0.).rgb;g+=k*k*force;}c=mix(c,g*teinte+c-c0,q);}c=mix(c,c*vec3(1.80,1.95,1.66)+vec3(.022,.060,.088),q);}\n vec3 h=f+lueur(normalize(vec3(n.x,max(n.y,0.),n.z)));"
+],
+[
+"air.js",
+"*(1.+ea.x*1.2*smoothstep(.04,.40,dot(normal,geometryViewDir)))",
+"*mix(1.,.72+.7*smoothstep(.04,.40,dot(normal,geometryViewDir)),ea.x)"
+],
+[
+"lieux_esc.js",
+"const JOUR={image:'jour',cap:[-.696,.616,.37]",
+"import {LIEUX} from './beaute_air.js';\nconst JOUR={image:'jour',cap:[-.696,.616,.37]"
+],
+[
+"air.js",
+"float s=max(dot(n,airZ[0].xyz),0.);c=c*teinte+disque",
+"float s=max(dot(n,airZ[0].xyz),0.);vec3 c0=c*teinte;c=c*teinte+disque"
+],
+[
+"murs2.js",
+"mo=smoothstep(.70,.95,mo);",
+"if(uF>.5)mo-=.62*smoothstep(.93,.99,n0.y)*smoothstep(.60,.40,m2.b*.45+m1.b*.55+g*.12);mo=smoothstep(.70,.95,mo);"
 ]
 ]

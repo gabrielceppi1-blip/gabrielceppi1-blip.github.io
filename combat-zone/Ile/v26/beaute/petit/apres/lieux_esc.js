@@ -9,9 +9,10 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),R=(a,b)=>a+Math.random()*(b-a
 /** Before plan(): the edge, the starts and the flag of the place, as its builder left them. */
 export function fiche(id,json){const K=ESC.find(k=>k.id===id);if(!K)return null;const c=json(`plus_esc_${id}.json`).carte;Object.assign(K,{lim:c.lim??K.lim,A:c.A??K.A,B:c.B??K.B,drapeau:c.drapeau??K.drapeau,vide:c.vide,meteo:c.meteo,vent:c.vent,feuille:c});return K}
 /** The words of air.js for this place. */
+import {LIEUX} from './beaute_air.js';
 const JOUR={image:'jour',cap:[-.696,.616,.37],soleil:[1,.83,.61],force:6.6,lum:2.05,teinte:[1.18,1.14,1.02],brume:[.40,.50,.66],chaud:[.55,.42,.27],dens:.00135,base:0,fonte:.020,rase:.65,haut:[-.02,.16,.94],sous:[.17,.155,.115],rais:.35,plancher:[.075,.080,.090]},FILM={expo:1.32,ct:.17,sat:1.09,froid:[-.004,.001,.010]};
 /* the foot of the mist is given from the main floor of the place */
-export const airDe=K=>{const a=K.feuille.air??{};return{...JOUR,...a,force:(a.force??JOUR.force)*1.25,oeil:.7,base:(a.base??0)+(K.y0??5),film:{...FILM,...a.film}}};
+export const airDe=K=>{const a=K.feuille.air??{};return{...JOUR,...a,force:(a.force??JOUR.force)*1.25,oeil:.7,...LIEUX[K.id],base:(a.base??0)+(K.y0??5),film:{...FILM,...a.film}}};
 /** Puts the place in the world. o: what monde.js lends {json, bytes, tex, souffle, extra, solids, grid, CELL, A, phone}. */
 export async function pose(m,o){const K=m.K,id=m.id,y0=K.y0??5,P=new Map,gris=()=>{const t=new T.DataTexture(new Uint8Array([128,128,255,255]),1,1);t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t};
  const fait=async g=>{for(;;){const r=g.next();if(r.done)return r.value;await o.souffle()}};

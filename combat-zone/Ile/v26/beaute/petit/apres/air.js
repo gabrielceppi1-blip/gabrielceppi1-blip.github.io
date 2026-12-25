@@ -3,7 +3,7 @@ import * as T from 'three';
 import {bytes,picture} from './monde.js';
 const F_=window.FICHIERS;
 import {ILE,AIR2} from './iles.js';
-import {voile,regles} from './beaute_air.js';
+import {voile,regles,NUAGES} from './beaute_air.js';
 /** Read by every material, without a copy: 0-2 where the sun is, 3 time; 4-6 colour of the haze towards it, 7 where all is hidden; 8 foot of the mist, 9 how fast it thins out above, 10 how much it hugs the ground, 11 wet ground; 12 puddles, 13-15 the least light there is anywhere (nobody hides in pure black). */
 export const AIR=new Float32Array(24);
 /** The depth of the last picture, half as wide: smoke, dust and fire read it to melt where they touch something. */
@@ -14,7 +14,7 @@ export const MIR={pic:{value:null},mP:{value:new T.Matrix4},mK:{value:0}};
 export const LUEUR=`uniform vec4 airZ[6];
 vec3 lueur(vec3 v){float s=max(dot(v,airZ[0].xyz),0.),a=s*s,b=a*a*a*a;return airZ[1].rgb*(a*.20+b*.36+b*b*b*.60);}
 /* d: from the eye to the point; oy: height of the eye; f: the cold colour; k: how thick. The colour of the haze, and how much of it. */
-vec4 brume(vec3 d,float oy,vec3 f,float k){float L=length(d),a=max(oy-airZ[2].x,-4.)*airZ[2].y,b=max(oy+d.y-airZ[2].x,-4.)*airZ[2].y,q=b-a,h=abs(q)<.01?exp(-a):(exp(-a)-exp(-b))/q,t=k*L,p=exp(-t*t*mix(1.,h,airZ[2].z));if(airZ[4].x>0.)p*=1.-airZ[4].x*(1.-exp(-L*airZ[4].y))*mix(1.,h,airZ[2].z*.6);return vec4(f+lueur(d/max(L,.001)),max(1.-p,smoothstep(airZ[1].w*.62,airZ[1].w*.97,L)));}
+vec4 brume(vec3 d,float oy,vec3 f,float k){float L=length(d),a=max(oy-airZ[2].x,-4.)*airZ[2].y,b=max(oy+d.y-airZ[2].x,-4.)*airZ[2].y,q=b-a,h=abs(q)<.01?exp(-a):(exp(-a)-exp(-b))/q,t=k*L,p=exp(-t*t*mix(1.,h,airZ[2].z));if(airZ[4].z>0.)p*=1.-airZ[4].x*(1.-exp(-L*airZ[4].y))*mix(1.,h,airZ[2].z*.6);return vec4(f+lueur(d/max(L,.001)),max(1.-p,smoothstep(airZ[1].w*.62,airZ[1].w*.97,L)));}
 `;
 const C=T.ShaderChunk,put=(k,a,b)=>{if(!C[k].includes(a))console.warn('three',k);C[k]=C[k].replace(a,b)};
 // ---------- Haze: in place of the plain fog, in every material ----------
@@ -31,6 +31,7 @@ put('shadowmap_pars_fragment','shadowCoord.z += shadowBias;','vec3 sx=dFdx(shado
 			vec2 q=vec2(cos(w),sin(w))*R*r;float c=shadowCoord.z+dot(q,pl)-unpackRGBAToDepth(textureLod(shadowMap,shadowCoord.xy+q,0.));if(c>0.){D+=c;n+=1.;}else if(r<.5)s.x+=1.;else if(r<.8)s.y+=1.;else s.z+=1.;}
 		float P=mix(shadowRadius/4.5,max(D/max(n,1.)*shadowRadius/R.x,.9*px.x/R.x),suit),w1=smoothstep(.22,.6,P),w2=smoothstep(.55,1.,P);shadow=n<.5?1.:(s.x+w1*s.y+w2*s.z)/(4.+5.*w1+7.*w2);
 		`+s.slice(b);else console.warn('three ombres')}
+C.fog_pars_fragment=C.fog_pars_fragment.replace('#endif',NUAGES+'\n#endif');put('lights_fragment_begin','getDirectionalLightInfo( directionalLight, directLight );','getDirectionalLightInfo( directionalLight, directLight );\n#if defined( USE_FOG ) && UNROLLED_LOOP_INDEX == 0\ndirectLight.color*=nuages(vAirD);\n#endif');
 /** A second small map follows the eye with all that moves; it fades out at its edge. */
 {const k='directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ]',s=C.lights_fragment_begin,i=s.indexOf(k);if(i>0){const e=s.indexOf(';',i)+1;C.lights_fragment_begin=s.slice(0,e)+`
 		#if UNROLLED_LOOP_INDEX == 0 && NUM_DIR_LIGHT_SHADOWS > 1
@@ -53,7 +54,7 @@ uniform sampler2D prof,pic;uniform mat4 mP;uniform float mK;
 /* What stands behind the puddle, taken from the last picture: longer and longer steps along the ray, then back to the edge. */
 vec4 miroir(vec3 p,vec3 n){vec3 r=reflect(normalize(p),n);if(mK<.5||r.z>.3)return vec4(0.);float a=0.,b=.14+.008*length(p);
  for(int i=0;i<18;i++){vec3 q=p+r*b;vec4 c=mP*vec4(q,1.);vec2 u=c.xy/c.w*.5+.5;if(q.z>-.3||u.x<0.||u.x>1.||u.y<0.||u.y>1.)break;float d=-q.z-textureLod(prof,u,0.).g;if(d>0.&&d<max((b-a)*1.3,.4)){for(int j=0;j<4;j++){float m=(a+b)*.5;q=p+r*m;c=mP*vec4(q,1.);vec2 w=c.xy/c.w*.5+.5;if(-q.z>textureLod(prof,w,0.).g){b=m;u=w;}else a=m;}vec2 e=min(u,1.-u);return vec4(min(textureLod(pic,u,0.).rgb,vec3(5.)),smoothstep(0.,.08,min(e.x,e.y))*smoothstep(.3,.05,r.z));}a=b;b*=1.33;}return vec4(0.);}
-#define MIROIR if(ea.x>.02){vec4 mi=miroir(-vViewPosition,normal);radiance=mix(radiance,mi.rgb,mi.a*ea.x)*(1.+ea.x*1.2*smoothstep(.04,.40,dot(normal,geometryViewDir)));}{vec3 e=reflectedLight.directSpecular;float m=max(e.r,max(e.g,e.b)),k=mix(.55,2.6,smoothstep(.75,1.,ea.x));if(m>k)reflectedLight.directSpecular=e*(k/m);}
+#define MIROIR if(ea.x>.02){vec4 mi=miroir(-vViewPosition,normal);radiance=mix(radiance,mi.rgb,mi.a*ea.x)*mix(1.,.72+.7*smoothstep(.04,.40,dot(normal,geometryViewDir)),ea.x);}{vec3 e=reflectedLight.directSpecular;float m=max(e.r,max(e.g,e.b)),k=mix(.55,2.6,smoothstep(.75,1.,ea.x));if(m>k)reflectedLight.directSpecular=e*(k/m);}
 #else
 #define MIROIR {vec3 e=reflectedLight.directSpecular;float m=max(e.r,max(e.g,e.b)),k=mix(.55,2.6,smoothstep(.75,1.,ea.x));if(m>k)reflectedLight.directSpecular=e*(k/m);}
 #endif`;
@@ -74,7 +75,8 @@ put('lights_physical_fragment','vec3 dxy = max( abs( dFdx( nonPerturbedNormal ) 
 const DOME=`uniform sampler2D t;uniform vec3 f,teinte,sous,disque,haut;uniform float nuit,tour,force,vrai;uniform vec2 mont;varying vec3 d;
 ${LUEUR}void main(){vec3 n=normalize(d);float e=asin(clamp(n.y,-1.,1.))*57.29578;e=e<mont.x?e*mont.y/mont.x:mont.y+(e-mont.x)*(90.-mont.y)/(90.-mont.x);
  vec3 c=textureLod(t,vec2(atan(n.z,n.x)*.15915494+tour,1.-(90.-max(e,-5.))/95.625),0.).rgb;c*=c*8.*force;if(nuit>.5){float g=dot(c,vec3(.33));c=vec3(.10,.15,.25)*g*.16+vec3(.005,.008,.015);}
- float s=max(dot(n,airZ[0].xyz),0.);c=c*teinte+disque*vrai*(smoothstep(.99990,.99996,s)*30.+pow(s,1400.)*1.4+pow(s,120.)*.16);
+ float s=max(dot(n,airZ[0].xyz),0.);vec3 c0=c*teinte;c=c*teinte+disque*vrai*(smoothstep(.99990,.99996,s)*30.+pow(s,1400.)*1.4+pow(s,120.)*.16);
+ if(nuit<.5){float q=clamp((c.b-c.r)/max(c.b,1e-3)*1.5-.25,0.,1.)*vrai*airZ[4].z;if(q>.01){/* the picture of the sky is packed in squares: the blue is made soft again */vec2 y=vec2(atan(n.z,n.x)*.15915494+tour,1.-(90.-max(e,-5.))/95.625);vec3 g=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*.7854+.3;vec3 k=textureLod(t,y+vec2(cos(a),sin(a)*2.)*(i%2==0?.0022:.0046),0.).rgb;g+=k*k*force;}c=mix(c,g*teinte+c-c0,q);}c=mix(c,c*vec3(1.80,1.95,1.66)+vec3(.022,.060,.088),q);}
  vec3 h=f+lueur(normalize(vec3(n.x,max(n.y,0.),n.z)));c=mix(c,h,(1.-smoothstep(haut.x,haut.y,n.y))*haut.z);c=mix(mix(h,sous,(1.-vrai)*smoothstep(.02,-.10,n.y)),c,smoothstep(-.03,.0,n.y));
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
@@ -105,7 +107,7 @@ export function atmosphere({gl,scene,sun,phone}){
   /** What the shaders read, once a frame. */
   sync(loin){V.copy(sun.position).sub(sun.target.position).normalize().toArray(AIR,0);AIR[7]=Math.min(loin,1e6)},
   /** The colours of the haze and of the ground, from the words of a map. */
-  regle(a){const s=a.soleil??[1,.9,.75],k=(a.force??2)*.13,c=a.chaud??s.map((v,i)=>v*v*k*[1,.9,.75][i]);AIR.set(c,4);AIR[8]=a.base??lieu.base??0;AIR[9]=a.fonte??lieu.fonte??.03;AIR[10]=a.rase??.5;AIR[11]=phone?0:a.mouille??0;AIR.set(phone?[0,1]:voile(a),16);AIR[12]=a.flaques??0;AIR.set(a.plancher??lieu.plancher??[.03,.034,.042],13);U.disque.value.set(...s).multiplyScalar(Math.min(1,(a.force??2)*.3));U.teinte.value.set(...a.teinte??[1,1,1]);U.force.value=a.eclat??1;U.brume.value=a.ciel??0;U.sous.value.set(...a.sous??[.10,.095,.08]);const h=a.haut??(a.ciel!==undefined?[-.01,.13+1.37*a.ciel,1-.6*a.ciel]:[-.02,.16,.94]);U.haut.value.set(...h);const f=a.film??lieu.film??{};film={...FILM,...f}},
+  regle(a){const s=a.soleil??[1,.9,.75],k=(a.force??2)*.13,c=a.chaud??s.map((v,i)=>v*v*k*[1,.9,.75][i]);AIR.set(c,4);AIR[8]=a.base??lieu.base??0;AIR[9]=a.fonte??lieu.fonte??.03;AIR[10]=a.rase??.5;AIR[11]=phone?0:a.mouille??0;{const v=phone?[0,1,0]:voile(a);AIR[16]=v[0];AIR[17]=v[1];AIR[19]=v[2]}AIR[12]=a.flaques??0;AIR.set(a.plancher??lieu.plancher??[.03,.034,.042],13);U.disque.value.set(...s).multiplyScalar(Math.min(1,(a.force??2)*.3));U.teinte.value.set(...a.teinte??[1,1,1]);U.force.value=a.eclat??1;U.brume.value=a.ciel??0;U.sous.value.set(...a.sous??[.10,.095,.08]);const h=a.haut??(a.ciel!==undefined?[-.01,.13+1.37*a.ciel,1-.6*a.ciel]:[-.02,.16,.94]);U.haut.value.set(...h);const f=a.film??lieu.film??{};film={...FILM,...f}},
   /** Goes to a map (null: the island): the right picture, turned so that its sun is ours, and the light it gives. */
   async va(id){const a=lieu=AIRS[id??'ile']??JOUR,[n,p]=NOMS[a.image];sun.position.set(...a.cap).normalize().multiplyScalar(630);U.t.value=await load(n);for(const k in cache)if(k!==n)cache[k].then(t=>t!==U.t.value&&t?.dispose());const c=V.set(...a.cap).normalize(),e=Math.asin(c.y)*180/Math.PI;U.mont.value.set(e,p);U.tour.value=.5-Math.atan2(c.z,c.x)/6.28318530718;scene.fog.color.setRGB(...a.brume);F.regle(a);F.sync(1e6);F.lumiere()},
   /** The light of the sky on everything, and in what shines. */
