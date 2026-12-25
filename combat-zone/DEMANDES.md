@@ -507,3 +507,10 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 4. **Ensuite, assembler la nouvelle map.** On doit pouvoir la **choisir** à côté de Montambre une fois finie (message dicté, compris ainsi).
    - Collines presque toutes franchissables à pied ; les trop hautes ont une tyrolienne.
    - Château et cimetière ensemble, au bord, sur le côté gauche de la map. Un quartier résidentiel. Un port avec conteneurs et bateaux.
+
+## 25 décembre 2026, vers 22 h 30 : butin (en cours, v26/caisses)
+- Coffres **toujours aux mêmes endroits**, sur toutes les maps. En général 2 par maison, parfois il en manque un.
+- Contenu vraiment au hasard. Légendaire : 1 ou 2 % par coffre, et **2 ou 3 légendaires par ville** : armes bien améliorées, bonne cadence.
+- **Gilets niveau 2 et 3 encore là alors qu'il avait demandé de les enlever** (V1.9.1) : plus aucun, dans aucun mode.
+- Objets qui traversaient les murs : corrigé en grande partie avec la V2.6, à finir (169 cas).
+- **But à terme : que quelqu'un rachète le jeu**, d'ici 6 mois à 1 an, avec des joueurs dedans. Sinon le garder et le continuer. Donc droits propres : modèles et sons à licence vérifiée et auteurs cités, tout le reste à nous ; noms repris de Call of (atouts, modes) et noms de vraies armes à revoir avant une vente ou le Play Store.
