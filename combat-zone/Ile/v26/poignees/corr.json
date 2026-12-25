@@ -1,0 +1,92 @@
+[
+ [
+  "fusils.js",
+  "import {plus} from './forge.js';",
+  "import {plus} from './forge.js';\nimport {tient,allonge,recolle,BOUT} from './montures.js';"
+ ],
+ [
+  "fusils.js",
+  "...a.opt?[/_lunette$/.test(a.opt)?[a.opt]:[a.opt,0,a.rail[1],-a.rail[0]]]:[]];",
+  "...a.opt?/_lunette$/.test(a.opt)?[[a.opt]]:(q=>q?[[a.opt,0,q.y,-q.x],...q.m?[[q.m]]:[]]:[[a.opt,0,a.rail[1],-a.rail[0]]])(tient(a,'o',PARTS[a.opt]?.vu||a.opt)):[]];"
+ ],
+ [
+  "fusils.js",
+  "poignee_angle:{t:'Poignée inclinée',p:'dessous',lv:4,",
+  "poignee_angle:{t:'Poignée inclinée',p:'dessous',lv:4,vu:'mt_angle',"
+ ],
+ [
+  "fusils.js",
+  "bipied:{t:'Bipied',p:'dessous',lv:8,",
+  "bipied:{t:'Bipied',p:'dessous',lv:8,vu:'mt_bipied',"
+ ],
+ [
+  "fusils.js",
+  "(a.so&&PARTS[k]?.p==='optique'?a.so:a.o).add(o)",
+  "(a.so&&(PARTS[k]?.p==='optique'||/^mt_.*_o$/.test(k))?a.so:a.o).add(o)"
+ ],
+ [
+  "fusils.js",
+  "o.visible=true;at(o,p).scale.setScalar(s);return o};\n",
+  "o.visible=true;at(o,p).scale.setScalar(s);return o},cale=(c,k,s)=>{const q=tient(a,c,k,s);if(q?.m)show(q.m,[0,0]);return q};\n"
+ ],
+ [
+  "fusils.js",
+  "h=a.rail[1];show(op,/_lunette$/.test(op)?[0,0]:[a.rail[0],h],s);const y0=/_lunette$/.test(op)?.034:h,x0=/_lunette$/.test(op)?.04:a.rail[0];",
+  "lu=/_lunette$/.test(op),q_=lu?null:cale('o',PARTS[op].vu||op,s),h=q_?q_.y:a.rail[1];show(op,lu?[0,0]:[q_?q_.x:a.rail[0],h],s);if(op==='opt_x6')show('mt_semelle',[q_?q_.x:a.rail[0],h],s);const y0=lu?.034:h,x0=lu?.04:q_?q_.x:a.rail[0];"
+ ],
+ [
+  "fusils.js",
+  "if(a.set.laser)show('laser',a.small?[a.side[0],a.side[1]]:[a.side[0],a.side[1]+.004],a.small?1:.86).position.x=a.side[2]?a.side[2]+.008:0;",
+  "if(a.set.laser){const s=a.small?1:.86,q=cale('l','lampe',s);show('laser',q?[q.x,q.y]:a.small?[a.side[0],a.side[1]]:[a.side[0],a.side[1]+.004],s).position.x=q?q.z:a.side[2]?a.side[2]+.008:0}"
+ ],
+ [
+  "fusils.js",
+  "if(a.set.dessous)show(a.set.dessous,a.under,a.set.dessous==='poignee_courte'?.72:1);",
+  "const sd=a.set.dessous,U_=sd&&cale(sd==='bipied'?'b':'d',PARTS[sd].vu||sd,sd==='poignee_courte'?.72:1),U=U_?[U_.x,U_.y]:a.under;if(sd)show(sd,U,sd==='poignee_courte'?.72:1);"
+ ],
+ [
+  "fusils.js",
+  "a.mo.userData.y=g?(a.well[1]+.10)*-.34*(a.small?.1:1)*.0:0}",
+  "a.mo.userData.y=0;if(!own||a.n==='M249'){const b=RC.FICHE?.[a.n]?.bas;if(b!==undefined)allonge(a.mo,b,a.mo.scale.x,a.mo.scale.y)}}"
+ ],
+ [
+  "fusils.js",
+  "['poing',a.under[0],a.under[1]-.055,.018]",
+  "['poing',U[0],U[1]-.055,.018]"
+ ],
+ [
+  "fusils.js",
+  "['poing',a.under[0],a.under[1]-.038,.018]",
+  "['poing',U[0],U[1]-.038,.018]"
+ ],
+ [
+  "fusils.js",
+  "['garde',a.under[0]-.01,a.under[1]-.008,.026]",
+  "['garde',U[0]-.006,U[1]-.030,.012]"
+ ],
+ [
+  "fusils.js",
+  "beam.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);",
+  "{const l=a.fit.laser.position;beam.position.set(a.side[2]?l.x+.014:0,l.y+(a.side[2]?0:-.014),l.z-.03)}"
+ ],
+ [
+  "recharges.js",
+  "if(!own)return{jumeau,coupe(){}",
+  "if(!own)return{jumeau,FICHE,coupe(){}"
+ ],
+ [
+  "etabli.js",
+  "rayon.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);",
+  "{const l=a.fit.laser.position;rayon.position.set(a.side[2]?l.x+.014:0,l.y+(a.side[2]?0:-.014),l.z-.03)}"
+ ],
+ [
+  "fusils.js",
+  "a.opts={};a.kind='';bore(a);",
+  "a.opts={};a.kind='';recolle(a);bore(a);"
+ ],
+ [
+  "fusils.js",
+  "y=MZ[0]-(k?.012:.03);show(mu,[y,MZ[1]],s);",
+  "B_=BOUT[a.n],y=(B_?B_[0]+(a.kind?a.longer:0):MZ[0])-(k?.012:.03);show(mu,[y,B_?B_[1]:MZ[1]],s).position.x=B_?B_[2]:0;"
+ ]
+]

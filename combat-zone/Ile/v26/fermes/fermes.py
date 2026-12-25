@@ -36,7 +36,6 @@ def donnees(D):
         f=D+'plus_'+p['neuf']+'.json'
         if not os.path.exists(f) or not os.path.exists(f[:-5]+'.bin'):mal.append('paquet absent : plus_'+p['neuf']);continue
         j=J(f);a=j['assets'][p['neuf']];p['pied'],p['taille']=a['pied'],a['taille'];p['mats']=[(q['m'],q['mn'][2]+q['sz'][2],q['i']) for q in a['parts']['near']];p['cour']=p['neuf'].startswith(('cour_','parc_'))
-        if p['cour'] and not a.get('decor'):a['decor']=1;ecrit(j,'plus_'+p['neuf']+'.json')  # a place, not a block: the bots feel its walls one by one (ia.js)
     # loot that would lie inside a stall or a stack of hay; doors whose landing stands high above the ground
     bu,po=J(D+'butin_2.json'),J(D+'portes_2.json')
     for k,L in PL_.get('butin_oter',{}).items():

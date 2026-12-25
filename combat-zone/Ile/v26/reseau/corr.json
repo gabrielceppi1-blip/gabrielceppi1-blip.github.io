@@ -97,7 +97,7 @@
 [
 "salon.js",
 "const T=r.etat==='recherche'?",
-"const T=r.attend?'Leur partie est en cours':r.etat==='recherche'?"
+"const T=r.attend?'Ils jouent en ce moment':r.etat==='recherche'?"
 ],
 [
 "salon.js",
@@ -122,7 +122,7 @@
 [
 "reseau.js",
 "if(!a.muet&&d>(a.venu?6000:N.ech?9e9:25000)){a.muet=true;",
-"if(!a.muet&&d>(a.venu?6000:N.ech?9e9:25000)){a.muet=true;a.tenait=a.alive;"
+"if(!a.muet&&d>(a.venu?6000:N.ech?9e9:25000)){a.muet=true;a.tenait=a.alive&&a.venu?n:0;"
 ],
 [
 "reseau.js",
@@ -132,12 +132,27 @@
 [
 "reseau.js",
 "pending:{get:()=>N.others.some(a=>a.pend)},",
-"pending:{get:()=>N.others.some(a=>a.pend)},/* somebody who was up says nothing any more, and may be back in a moment */espoir:{get:()=>N.others.some(a=>a.muet&&a.tenait)},"
+"pending:{get:()=>N.others.some(a=>a.pend)},/* somebody who was up says nothing any more, and may be back in a moment */espoir:{get:()=>N.others.some(a=>a.muet&&a.tenait&&performance.now()-a.tenait<45000)},"
+],
+[
+"reseau.js",
+",was=N.on,ech=N.ech;N.ech=0;hostLink=0;R=null;hubb.reset();",
+",was=N.on,ech=N.ech,code=R.prive&&R.code||'';N.ech=0;hostLink=0;R=null;hubb.reset();"
+],
+[
+"reseau.js",
+"}else{last=t;publish()}}\n// ---------- The room",
+"}else{last=t+(was&&code&&/^Connexion/.test(t)?' Pour le retrouver, rejoins avec le code '+code+'.':'');publish()}}\n// ---------- The room"
 ],
 [
 "regles.js",
 "&&G.lie<=0){G.lost=",
 "&&G.lie<=0&&!c.net.espoir){G.lost="
+],
+[
+"jeu.js",
+"MENU.wait(false);MENU.dit?.(coupee(e))}",
+"MENU.wait(false);try{NET.lache()}catch{}MENU.dit?.(coupee(e))}"
 ],
 [
 "jeu.js",

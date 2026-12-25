@@ -11,13 +11,18 @@ V5=open(S+'v25/assemble.lock');fcntl.flock(V5,fcntl.LOCK_SH)  # V2.5 is not buil
 # ---------- the parts, in their order ----------
 # name: corrections, new code, data folders (packages without « plus_ » take their name in the game), ready-made step on the data
 P=lambda d,**k:{'corr':[V+d+'/corr.json'],'neuf':[V+d+'/neuf'],'data':[V+d+'/data'],**k}
+def OUT(d):
+    """A part whose data are made by a program of its own: <part>/<part>.py seulement=data data=<folder> (as pose.py)."""
+    p=V+d+'/'+d+'.py';return{'outil':['python3',p,'seulement=data']} if os.path.exists(p) else {}
 PARTS={
  'charge':{'corr':[S+'v25/charge_corr.json']},'amis':{'corr':[S+'v25/amis_corr.json']},  # still to come from V2.5: « already there » once dernier.json holds them
  'industrie':{'data':[V+'lieux/industrie_v25/pret']},
  'lieux':P('pose',data=[],outil=['python3',V+'pose/pose.py','seulement=data']),
+ # routes: after the big places, before the farms (its step on the data, if it has one: outil.py code=/data=, same rules as pose.py)
+ 'routes':P('routes',**OUT('routes')),'caisses':P('caisses',**OUT('caisses')),'fermes':P('fermes',**OUT('fermes')),
  'maisons':{'textes':[['peaux25.js',"n!=='kit_enseigne'&&","!n.startsWith('kit_enseigne')&&"]],'data':[V+'maisons/pret']},
  'ligne13':P('ligne13'),'valbrune':P('valbrune'),'petites_maps':P('petites_maps',data=[V+'petites_maps/pret',V+'images/petites']),'deux_maps':P('deux_maps'),
- 'armes':P('armes'),'skins':P('skins'),'beaute':P('beaute'),'collisions':P('collisions'),
+ 'armes':P('armes'),'poignees':P('poignees',**OUT('poignees')),'fondu':P('fondu',**OUT('fondu')),'fluide':P('fluide',corr=[V+'fluide/corr_gels.json',V+'fluide/corr_nets.json']),'reseau':P('reseau'),'skins':P('skins'),'beaute':P('beaute'),'collisions':P('collisions'),
 }
 PRET=J(V+'pret26.json') if os.path.exists(V+'pret26.json') else {};sans=set(filter(None,A.get('sans','').split(',')));avec=set(filter(None,A.get('avec','').split(',')))
 for x in sans|avec:

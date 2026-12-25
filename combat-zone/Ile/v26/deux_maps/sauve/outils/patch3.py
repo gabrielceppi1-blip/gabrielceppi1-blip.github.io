@@ -1,0 +1,45 @@
+import sys,json,re
+D=sys.path[0]+'/..'
+class F:
+    def __init__(s,p):s.p=D+'/'+p;s.t=open(s.p,encoding='utf8').read()
+    def r(s,a,b,n=1):
+        assert s.t.count(a)==n,(s.p,s.t.count(a),a[:90]);s.t=s.t.replace(a,b);return s
+    def w(s):open(s.p,'w',encoding='utf8').write(s.t)
+P=F('neuf/deux_pose.js')
+P.r("brique:['Brique rouge',[.92,.82,.76],.5]","brique:['Brique rouge',[.80,.74,.71],.5]")
+P.r("brique_noire:['Brique brune',[.62,.55,.52],.5]","brique_noire:['Brique brune',[.86,.76,.70],.5]")
+P.r("fer:['Acier sombre',[.62,.62,.64],.8,.55,.55]","fer:['Acier sombre',[1.25,1.22,1.2],.8,.6,.35],fonte:['Acier galvanise',[.40,.38,.38],.8,.55,.45]")
+P.r("fer_rouille:['Metal rouille',[.9,.8,.72],.8,.8,.3]","fer_rouille:['Metal rouille',[.60,.50,.45],.8,.75,.3]")
+P.r("planches:['Planches',[1,.93,.82],.5],planches_claires:['Planches',[1.45,1.25,.95],.5]","planches:['Plancher brut',[.98,.86,.70],.5],planches_claires:['Plancher brut',[1.22,1.10,.92],.5]")
+P.r("plancher:['Plancher',[1,.92,.82],.45]","plancher:['Plancher brut',[.82,.68,.54],.45]")
+P.r("toile:['Rideau lin',[1.05,.95,.74],1.4]","toile:['Rideau lin',[1.45,1.02,.66],1.4]").r("sciure:['Planches',[1.6,1.35,.9],.25]","sciure:['Terreau',[2.1,1.7,1.1],.35]")
+P.r("volet:['Planches',[.42,.66,.58],.8]","volet:['Plancher brut',[.34,.50,.44],.8]")
+P.r("vitre_soir:[null,[.2,.14,.08],1,.3,0,[2.1,1.25,.55]]","vitre_soir:[null,[.30,.20,.12],1,.3,0,[.95,.50,.20]],lampe:[null,[.3,.24,.16],1,.4,0,[2.6,1.7,.8]]")
+P.r("new T.Color(6,2.2,.5)","new T.Color(2.4,.85,.16)")
+P.r("function maille(S,mats,dans,lueurs,ombre=true){","function maille(S,mats,dans,lueurs,ombre=true,clair=null){")
+P.r("c.set([r,v,b],i*3)}","/* what turns its back to the sky, and the rooms: lifted, nobody may hide in the black */const nx=d.n[i*3],ny=d.n[i*3+1],nz=d.n[i*3+2];let q=ny<-.5?1.7:1;if(clair)for(const[a,A_,e,E,l,L,w]of clair){const X_=x+nx*.12,Y_=-(z+nz*.12),Z_=h0(y)+ny*.12;if(X_>a&&X_<A_&&Y_>e&&Y_<E&&Z_>l&&Z_<L){q*=w;break}}c.set([r*q,v*q,b*q],i*3)}")
+P.r("/** Meshes of a soup.","const h0=y=>y-Y0;\n/** Meshes of a soup.")
+P.r("maille(S,mats,H,D.glow);","maille(S,mats,H,D.glow,true,D.clair);")
+P.w()
+C=F('outils/cartes.py')
+C.r("def gears(s,x,y,n,r=.8,mat='fer_rouille'):","def gears(s,x,y,n,r=.8,mat='fonte'):").r("T=22\n","T=16\n").r(",.13,.11,h-.1,math.degrees(a),f=2)",",.16,.15,h-.1,math.degrees(a),f=2)")
+C.t=C.t.replace("mat if i%2 else 'fer'","mat if i%2 else 'fer_rouille'")
+C.r("c.bx('vitre_soir',x*(1-.27/H) if abs(x)==H else x,y*(1-.27/H) if abs(y)==H else y,2.6,2.0,.05,2.2,a,f=2)","""wx,wy=x*(1-.27/H) if abs(x)==H else x,y*(1-.27/H) if abs(y)==H else y;c.bx('vitre_soir',wx,wy,2.6,2.0,.05,2.2,a,f=2)
+            ux,uy=(1,0) if abs(y)==H else (0,1);nx,ny=(-.05 if x==H else .05 if x==-H else 0),(-.05 if y==H else .05 if y==-H else 0)
+            for k in range(6): c.bx('fer',wx+ux*(-1+k*.4)+nx,wy+uy*(-1+k*.4)+ny,2.6,.05 if k%5 else .1,.05,2.2,a,f=2)
+            for k in range(5): c.bx('fer',wx+nx,wy+ny,2.58+k*.54,2.1,.05,.045 if k%4 else .1,a,f=2)
+            c.bx('pierre',wx+nx*1.6,wy+ny*1.6,2.46,2.3,.2,.1,a,f=2)""")
+C.r(";tuyaux -5 14.7 0;tuyaux 5 -14.7 0","")
+C.r("points=getattr(c,'points',[])","points=getattr(c,'points',[]),clair=getattr(c,'clair',[])")
+C.r("    c.glow=[]\n","    c.glow=[]\n    c.clair=[[-15.95,-6.05,-6.45,8.45,-.1,2.9,1.75],[-15.95,-6.05,-6.45,8.45,2.9,8,1.6],[6.9,19.1,-11.1,4.1,-.1,4.6,1.35]]\n")
+C.w()
+K=F('neuf/deux_cartes.js')
+K.r("fonderie:{autour:","fonderie:{/* no grass under the hall */nues:[['x',0,0,34,34]],autour:").r("moulin:{autour:","moulin:{nues:[['x',-11,1,10.6,15.6],['x',13,-3.5,13,16],['x',0,0,5.2,35],['x',-12,11.1,21,4],['x',12,11.1,21,4],['x',-4,-5,4.6,4.6],['x',4,-5,4.6,4.6]],autour:")
+K.w()
+L=json.load(open(D+'/corr.json',encoding='utf8'))
+L=[x for x in L if x[1]!='W.blades.visible=!lieu;']+[["nature.js","for(const[,x,y,w,h,d=0]of K?.dalles??[])","for(const[,x,y,w,h,d=0]of[...K?.dalles??[],...K?.nues??[]])"]]
+for x in L:
+    if x[0]=='air.js':
+        x[2]=x[2].replace("fonderie:{image:'doux'","fonderie:{image:'feu'").replace("teinte:[1.22,1.04,.90]","teinte:[1.15,.96,.90]").replace("lum:2.6,","lum:2.9,").replace("plancher:[.085,.085,.085]","plancher:[.15,.145,.14]").replace("lum:2.15","lum:2.45")
+open(D+'/corr.json','w',encoding='utf8').write('[\n'+',\n'.join('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False) for x in r) +'\n]' for r in L)+'\n]\n')
+B=F('atelier/essais/dm_bouge.js');B.r("if(cz.BR.G.on&&document","if(cz.W.here?.id===k&&cz.BR.G.on&&document");B.w();open(D+'/outils/dm_bouge.js','w').write(B.t)

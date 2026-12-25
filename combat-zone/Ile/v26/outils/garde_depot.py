@@ -1,6 +1,6 @@
 import os,shutil,re,sys
 S="/tmp/claude-0/s/676820219990/scratchpad/v26";R="/home/user/gabrielceppi1-blip.github.io/combat-zone/Ile/v26"
-parts=["deux_maps","collisions","valbrune","armes","beaute","ligne13","outils","fluide","reseau","fermes"]
+parts=["deux_maps","collisions","valbrune","armes","beaute","ligne13","outils","fluide","reseau","fermes","caisses","poignees","fondu","voirie","routes","collisions3"]
 ko=re.compile(r"^(vues.*|photos|log|node_modules|ref.*|atelier.*|essai.*|video.*|Ile|base|src|Essai|Plan|petit.*|src_.*)$")
 ext=(".md",".py",".cjs",".mjs",".sh",".js",".json");n=t=0
 def met(a,b):

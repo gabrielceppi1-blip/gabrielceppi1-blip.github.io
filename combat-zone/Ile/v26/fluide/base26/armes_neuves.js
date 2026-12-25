@@ -3,7 +3,8 @@
 import {L as A} from './neuves_a.js';
 import {L as B} from './neuves_b.js';
 import {L as C} from './neuves_c.js';
-export const NEUVES=[...A,...B,...C];
+import {L as D26} from './neuves_d.js';
+export const NEUVES=[...A,...B,...C,...D26];
 /** The same line of every new weapon, by name. */
 export const PAR=k=>Object.fromEntries(NEUVES.filter(q=>q[k]!==undefined).map(q=>[q.arme.n,q[k]]));
 /** Everything of one kind they bring together. */

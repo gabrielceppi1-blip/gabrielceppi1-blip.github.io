@@ -3,7 +3,9 @@ import json
 B='/tmp/claude-0/s/676820219990/scratchpad/v26/fluide/'
 C=[]
 def c(f,a,b):
-    t=open(B+'base/'+f,encoding='utf8').read();k=t.count(a);assert k==1,(f,k,a[:100]);C.append([f,a,b])
+    for d in('base/','base26/'):
+        t=open(B+d+f,encoding='utf8').read();k=t.count(a);assert k==1,(d,f,k,a[:100])
+    C.append([f,a,b])
 # ---- clones: a picture kept in userData was turned into a PNG and thrown away
 c('jeu.js',"const C=account();await C.ready;","/* clone() of three.js writes userData as text: a picture or a matter kept there was turned into a PNG for nothing (0.4 s at the first page of the workshop). A name is enough */for(const k of[T.Texture,T.Material,T.BufferGeometry,T.Object3D])k.prototype.toJSON=function(){return{uuid:this.uuid,name:this.name}};\nconst C=account();await C.ready;")
 # ---- badges of the workshop: 250 ms each, in one go, and even in the middle of a match
@@ -38,10 +40,40 @@ export class Solid{
   static loin(f,two=false){if(aide===false)return Promise.resolve(null);if(!aide)try{aide=new Worker(URL.createObjectURL(new Blob([AIDE],{type:'text/javascript'})));aide.onmessage=e=>{const[k,b,N,g]=e.data,d=dus.get(k);dus.delete(k);if(d){const s=new Solid;s.two=d.two;s.box=b;s.node=N;s.f=g;d.ok(s)}};aide.onerror=()=>{aide=false;for(const d of dus.values())d.ok(null);dus.clear()}}catch{aide=false;return Promise.resolve(null)}
     return new Promise(ok=>{dus.set(++qui,{ok,two});aide.postMessage([qui,f],[f.buffer])})}
 """)
-c('monde.js',"/** The shapes that bullets meet, for the houses with rooms: made ahead, in the background, never in the middle of a fight. */\nasync function peaux(){const rien=()=>new Promise(r=>setTimeout(r,14));for(const n of Object.keys(PL.inst)){const a=A[n];if(!a?.plein||a.vue!==undefined)continue;await rien();await ouvre([n]);if(a.vue!==undefined)continue;const L=","""/** The shapes that bullets meet, for the houses with rooms and all that is heavy: made ahead, beside the page (solide.js, loin), never in the middle of a fight. ou: the nearest to this place first. */
-let peauxN=0;async function peaux(inst=PL.inst,ou=SOL.depart){const moi=++peauxN,rien=()=>new Promise(r=>setTimeout(r,8)),poids=a=>['near','abri','in','meuble'].flatMap(k=>a.parts[k]??[]).reduce((s,p)=>s+(p.i??0),0),d=n=>inst[n].reduce((m,q)=>Math.min(m,Math.hypot(q[0]-ou[0],-q[1]-ou[1])),1e9),D=Object.keys(inst).filter(n=>A[n]&&(A[n].plein||poids(A[n])>15e3)).map(n=>[n,d(n)]).sort((a,b)=>a[1]-b[1]);for(const[n]of D){const a=A[n];if(a.vue!==undefined)continue;await rien();/* another map is wanted */if(moi!==peauxN)return;await ouvre([n]);if(a.vue!==undefined)continue;const L=""")
-c('monde.js',"M.push(f);await pause()}\n const f=new Float32Array(M.reduce((s,m)=>s+m.length,0));let k=0;for(const m of M){f.set(m,k);k+=m.length}const g=Solid.doux(f,true);","M.push(f);await pause()}\n const f=new Float32Array(M.reduce((s,m)=>s+m.length,0));let k=0;for(const m of M){f.set(m,k);k+=m.length;await pause()}{const s=await Solid.loin(f,true);if(s){if(a.vue===undefined)a.vue=s;continue}if(!f.length){/* the helper took it and died */await rien();if(a.vue===undefined)skinOf(n);continue}}const g=Solid.doux(f,true);")
-c('monde.js',"batie=true;ratee=false;avance('bati',1,1);setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200)}","batie=true;ratee=false;avance('bati',1,1);peaux().catch(e=>console.warn('peaux',e))}")
+T0=open(B+'base/monde.js',encoding='utf8').read();i0=T0.index("/** The shapes that bullets meet, for the houses with rooms: made ahead");i1=T0.index("const solid={};\n",i0)
+c('monde.js',T0[i0:i1],"""/** skinOf without hurry: the triangles are gathered by small steps, their tree is made beside the page (solide.js, loin). only: these layers, the shape is given and not kept. */
+const LOURD=12e3,rien=(ms=8)=>new Promise(r=>setTimeout(r,ms)),trianglesDe=(a,l=['near','abri','in','meuble'])=>l.flatMap(k=>a.parts[k]??[]).reduce((s,p)=>s+(p.i??0),0);
+async function skinDoux(n,only,pas=()=>souffle()){const a=A[n];await ouvre([n]);if(!only&&a.vue!==undefined)return a.vue;const L=(only??['near','abri','in','meuble']).flatMap(k=>a.parts[k]??[]).filter(q=>!q.geo&&!CLEAR.test(q.m)),G=only?[]:(a.parts.meuble??[]).filter(q=>q.geo).map(q=>q.geo);if(!L.length&&!G.length)return only?null:a.vue=null;await pas();const M=[];
+ for(const g of G){M.push(soupe(g));await pas()}for(const p of L){const q=new Uint16Array(a.bin,p.p,p.n*4),X=p.w?new Uint32Array(a.bin,p.x,p.i):new Uint16Array(a.bin,p.x,p.i),f=new Float32Array(p.i*3);let k=0;for(let i=0;i<p.i;i++){const j=X[i]*4;f[k++]=q[j]/65535*p.sz[0]+p.mn[0];f[k++]=q[j+2]/65535*p.sz[2]+p.mn[2];f[k++]=-(q[j+1]/65535*p.sz[1]+p.mn[1])}M.push(f);await pas()}
+ const tout=()=>{const f=new Float32Array(M.reduce((s,m)=>s+m.length,0));let k=0;for(const m of M){f.set(m,k);k+=m.length}return f};let s=await Solid.loin(tout(),true);if(!s){/* no helper here */const g=Solid.doux(tout(),true);for(;;){const r=g.next();if(r.done){s=r.value;break}await pas()}}if(only)return s;return a.vue===undefined?a.vue=s:a.vue}
+/** The shapes that bullets meet, for the houses with rooms and all that is heavy: made ahead, never in the middle of a fight. ou: the nearest to this place first. */
+let peauxN=0;async function peaux(inst=PL.inst,ou=SOL.depart){const moi=++peauxN,d=n=>inst[n].reduce((m,q)=>Math.min(m,Math.hypot(q[0]-ou[0],-q[1]-ou[1])),1e9),D=Object.keys(inst).filter(n=>A[n]&&A[n].vue===undefined&&(A[n].plein||trianglesDe(A[n])>LOURD)).map(n=>[n,d(n)]).sort((a,b)=>a[1]-b[1]);let t=performance.now();const pas=async()=>{if(performance.now()-t>3){await rien();t=performance.now()}};for(const[n]of D){/* another map is wanted */if(moi!==peauxN)return;if(A[n].vue===undefined)await skinDoux(n,null,pas)}}
+""")
+c('monde.js',"function octree(a){const g=formes(a);for(;;){const r=g.next();if(r.done)return r.value}}\nasync function octreeDoux(a,clos){const g=formes(a,clos);","function octree(a){const g=formes(a);for(;;){const r=g.next();if(r.done)return r.value}}\nasync function octreeDoux(a,clos){/* the heavy part first, beside the page */let v0;if(a.col.n&&!clos&&!solid[a.name]&&a.plein!==1&&trianglesDe(a)>LOURD)v0=await skinDoux(a.name,a.plein?['near','abri']:undefined);const g=formes(a,clos,v0);")
+c('monde.js',"function*formes(a,clos){","function*formes(a,clos,v0){")
+c('monde.js',"clos?skinOf(a.name,BRUT):","v0!==undefined?v0:clos?skinOf(a.name,BRUT):")
+c('monde.js',"if(ILE===2){part=()=>avance('bati',.8,1);await villages(","/* the posters and the doors of the villages ask what stops a bullet: the shapes come now, and not in the middle of the first fight */const PX=peaux().catch(e=>console.warn('peaux',e));if(ILE===2){part=()=>avance('bati',.8,1);await Promise.race([PX,rien(9000)]);await villages(")
+c('sols_monts.js',"/fontes/.test(o.name)?70:0,G)}","/fontes/.test(o.name)?70:0,G);await souffle(20)}")
+c('monde.js',"batie=true;ratee=false;avance('bati',1,1);setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200)}","batie=true;ratee=false;avance('bati',1,1)}")
 c('monde.js',"phone:phone||LEGER});here=m;return m}","phone:phone||LEGER});here=m;/* the shapes of its houses, before the first bullet */peaux(m.inst,m.K.depart?.[0]?[m.K.depart[0][0],-m.K.depart[0][1]]:[0,0]).catch(e=>console.warn('peaux',e));return m}")
 c('monde.js',"uMonts.value=ILE===2?1:0;NAT.ile();visible(true);return null}","uMonts.value=ILE===2?1:0;NAT.ile();visible(true);if(batie)peaux().catch(e=>console.warn('peaux',e));return null}")
+# ---- the start of a match: what it asks for is looked at behind the loading screen, a little at a time
+c('regles.js',"const sky=v3(0,1,0),roof=q=>!!W.shot(new T.Ray(v3(q[0],q[1]+1.1,q[2]),sky),18,null,true);","const roof=q=>W.here?couvert(q):ABRI.get(cleA(q))??couvert(q);")
+c('regles.js',"function scatter(){G.items.length=0;","""/** Is there something above this place? Asked for 1 700 places at the start of each match: on the big map nothing of it ever moves, the answers are kept (avance). */
+const HAUT_=v3(0,1,0),couvert=q=>!!W.shot(new T.Ray(v3(q[0],q[1]+1.1,q[2]),HAUT_),18,null,true),ABRI=new Map,cleA=q=>q[0]+' '+q[1]+' '+q[2];
+/** What the start of a Battle Royale asks for, ahead: where the zone may end, which places have a roof, the pictures of the weapons of his classes. pause(): the page takes its breath. */
+async function avance(pause){if(!W.here){ends??=lieux(W,AI);await pause();if(!ABRI.size)for(const kk in W.PL.inst){const k=W.A[kk]?.vieux??kk;if(HOW[k]===undefined||/^grue_/.test(k))continue;for(const[j,m]of W.PL.inst[kk].entries()){if(k==='cargo'&&j===2)continue;const a=m[3]*Math.PI/180,co=Math.cos(a),s=Math.sin(a);for(const q of SPOTS[kk]??SPOTS[k]??[])if(!q[3]){const p=[m[0]+q[0]*co-q[1]*s,m[2]+q[2],-(m[1]+q[0]*s+q[1]*co)];ABRI.set(cleA(p),couvert(p))}await pause()}}}await LA.avance(pause)}
+function scatter(){G.items.length=0;""")
+c('largages.js',"function debut(){","""/** The same pictures, one at a time, before the match asks for them all at once (kept by vitrine.js). */
+async function avance(pause){for(const w of(A().classes??[]).flatMap(armesDe)){try{c.pic({gun:w.n,set:w.set,camo:w.camo},420,170)}catch{}await pause()}}
+function debut(){""")
+c('largages.js',"return{tick,draw,chart,offer,teinte,debut,","return{tick,draw,chart,offer,teinte,avance,debut,")
+c('regles.js',"return{tiedes,T3,get tenu(){return tenu()},LA,","return{tiedes,avance,T3,get tenu(){return tenu()},LA,")
+c('echauffe.js',"import {LIGNE} from './ligne.js';","import {LIGNE} from './ligne.js';import {souffle} from './avant.js';")
+c('echauffe.js',"dit('la map est prête',96);await c.chauffe();if(n!==jeton)return;","dit('la map est prête',96);/* and what the plane will ask for, twenty seconds from now */await BR.avance(()=>souffle(12)).catch(e=>console.warn('avance',e));if(n!==jeton)return;await c.chauffe();if(n!==jeton)return;")
+c('sols_monts.js',"import {images} from './murs2.js';","import {images} from './murs2.js';import {souffle} from './avant.js';")
+# ---- the swings and the glow of the lamps were made at the first picture of the map: now with the rest of it, and their skins are ready too
+c('monde.js',"{if(!LU&&batie&&!petite&&!phone&&!LEGER){if(PL.balancoires?.length)BAL=balancoires({scene,single,L:PL.balancoires});LU=lueurs({scene,L:lampesLieux({PL,A,floor})})}const p=cam.position,","{if(!LU&&batie&&!petite)vivants();const p=cam.position,")
+c('monde.js',"/** Chooses what to draw: nothing behind, simple far away, furniture only close. */\n","const vivants=()=>{if(LU||phone||LEGER)return;if(PL.balancoires?.length)BAL=balancoires({scene,single,L:PL.balancoires});LU=lueurs({scene,L:lampesLieux({PL,A,floor})})};\n/** Chooses what to draw: nothing behind, simple far away, furniture only close. */\n")
+c('monde.js',"villages({A,skinOf,terrain,road,build,tex,material,extra:fixed,shot},PL,phone);part=null;await coupe();","villages({A,skinOf,terrain,road,build,tex,material,extra:fixed,shot},PL,phone);part=null;await coupe();await ouvre((PL.balancoires??[]).map(q=>q[6]??'balancoire_siege'));vivants();await coupe();")
 json.dump(C,open(B+'corr_gels.json','w'),ensure_ascii=False,indent=0);print(len(C))

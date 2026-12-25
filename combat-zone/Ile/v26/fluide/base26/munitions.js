@@ -38,10 +38,10 @@ c=${C(sorte)}*(.35+.65*cyl)*mix(1.,.55,smoothstep(.75,1.,abs(q)));c*=.92+.08*ste
  const m=faire(),o=new T.Mesh(g,m);o.userData.fen=1;return{o,m,vieux:faire(),niveau(n,x=m){x.userData.u.uN.value=Math.min(1,Math.max(0,n))}}}
 
 // ---------- Which cartridge for which weapon ----------
-const PAR_ARME={'M249':'556','PKM':'762R','M60':'308','Minigun':'308','M870':'12','M1014':'12','UMP45':'45','Vector':'45','M1911':'45','AK-47':'762','AK-12':'545','RPK-74M':'545','SVD':'762R','VKS':'127','Desert Eagle':'50','Magnum 357':'357'};
+const PAR_ARME={'KS7':'12','SPAS-12':'12','Saiga-12':'12','USP45':'45','Thompson':'45','AKS-74U':'545','VSS Vintorez':'762','M249':'556','PKM':'762R','M60':'308','Minigun':'308','M870':'12','M1014':'12','UMP45':'45','Vector':'45','M1911':'45','AK-47':'762','AK-12':'545','RPK-74M':'545','SVD':'762R','VKS':'127','Desert Eagle':'50','Magnum 357':'357'};
 export const calibre=a=>PAR_ARME[a.n]??(a.cal==='762'?'308':CALIBRES[a.cal]?a.cal:'556');
 /** The magazines with a window: [width, shift to the back, number of round holes]. The others are plain steel: their rounds are seen at the top. */
-export const FENETRES={'M4A1':[.0090,.002],'SCAR-L':[.0095,0],'HK416':[.0085,0],'M16A4':[.0085,0],'AUG A3':[.0110,0],'G36C':[.0120,0],'FAMAS':[.0095,0],'AK-12':[.0085,.004],'RPK-74M':[.0085,.004],'UMP45':[.0070,.004],'MP9':[.0070,.003],'Scorpion EVO':[.0100,0],'Vector':[.0075,.003],'MP5':[.0070,.002],'M9':[.0062,.004,7],'Glock 19':[.0062,.004,7],'CZ 75 Auto':[.0062,.004,7],'M1911':[.0070,.003,5],'Desert Eagle':[.0080,.003,5]};
+export const FENETRES={'Five-seveN':[.0060,.004,7],'USP45':[.0068,.004,6],'M4A1':[.0090,.002],'SCAR-L':[.0095,0],'HK416':[.0085,0],'M16A4':[.0085,0],'AUG A3':[.0110,0],'G36C':[.0120,0],'FAMAS':[.0095,0],'AK-12':[.0085,.004],'RPK-74M':[.0085,.004],'UMP45':[.0070,.004],'MP9':[.0070,.003],'Scorpion EVO':[.0100,0],'Vector':[.0075,.003],'MP5':[.0070,.002],'M9':[.0062,.004,7],'Glock 19':[.0062,.004,7],'CZ 75 Auto':[.0062,.004,7],'M1911':[.0070,.003,5],'Desert Eagle':[.0080,.003,5]};
 /** How a case leaves the weapon: to the right, up, back (metres a second), turns a second. */
 const JET={fusil:[2.5,1.35,.45,26],kalach:[3.3,1.1,-.75,30],poing:[1.55,2.1,.65,34],lourd:[2.1,.35,.25,24],verrou:[1.35,1.15,.55,15],pompe:[2.3,1.0,.35,17]};
 export const jet=a=>JET[a.hand2?'verrou':a.cal==='12'?'pompe':a.small?'poing':/^(AK|RPK|SVD)/.test(a.n)?'kalach':a.size>=80?'lourd':'fusil'];

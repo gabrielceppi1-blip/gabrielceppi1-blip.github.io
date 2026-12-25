@@ -6,7 +6,9 @@ module.exports=async({p,say,attend,pause,clic,photo,E_})=>{const lit=t=>p.evalua
   if(br){await p.evaluate(()=>cz.MENU.go?.('jouer'));await pause(1200);await clic('#menu [data-voie="br"]',15000);await pause(1500);await clic('#menu .jl-r.ouvre [data-jk="solo"],#menu .jl-r.ouvre [data-mode="solo"]',4000);await attend(()=>cz.ECH.on,420000)||say('PAS D’ÉCHAUFFEMENT')}else{await p.evaluate(()=>{cz.begin('mme',undefined,'usine')});await attend(()=>cz.BR.G.on&&document.getElementById('charge').style.display==='none',300000)||say('PAS DE PARTIE')}
   await attend(()=>window.__d&&performance.now()-__d>22000,150000);await photo(n);say(n,'suite [secondes, niveau, grande image, ce qui est vu]',await p.evaluate(()=>{cancelAnimationFrame(__r);return JSON.stringify(__h)}));await lit(n);await fini()};
  const Q=(E_.QUOI??'a,b,c,d').split(',');
+ if(Q.includes('a0'))await lit('a. première visite, au menu');
  if(Q.includes('a')){await lit('a. première visite, au menu');await joue('a_claire');}
  if(Q.includes('b')){await p.evaluate(()=>{localStorage.removeItem('cz_image');cz.opt.nets=0;cz.opt.netsV=1;cz.C.save()});await recharge('1');await lit('b. compte de la 2.5 (Sans imposé), image sabotée, au menu');await joue('b_noire',E_.BR);}
+ if(Q.includes('c0')){/* the account as the black picture has left it (run nets1) */await p.evaluate(()=>{cz.opt.nets=0;cz.opt.netsV=2;cz.C.save();localStorage.cz_image='1'})}
  if(Q.includes('c')){await recharge('1');await lit('c. visite suivante, au menu');await joue('c_suivante');}
  if(Q.includes('d')){await recharge('');await lit('d. encore une visite, la carte va bien');await p.evaluate(()=>{cz.opt.nets=2;cz.C.save();cz.MENU.apply('nets')});await pause(1500);await lit('d. il choisit Équilibré lui-même');await joue('d_choisie');await recharge('');await lit('d. visite d’après')}}

@@ -8,5 +8,15 @@
 "nature.js",
 "if(/^(rocher|buisson|terre_|bois|botte|auto|break|camion|fourgon|voiture|caisse|ballon)/.test(n))continue;const P=",
 "if(/^(parc_man|rocher|buisson|terre_|bois|botte|auto|break|camion|fourgon|voiture|caisse|ballon)/.test(n))continue;const P="
+],
+[
+"ia.js",
+"|quai|heliport|perron|pile|",
+"|quai|cour_fer|parc_man|heliport|perron|pile|"
+],
+[
+"iles.js",
+" for(let i=0;i<N*N;i++){if(i%N<N-1&&Math.abs(f[i]-f[i+1])>2.4)",
+" /* 2.6: the farm yards and the park of the manor: what stands between two neighbouring squares */{const t=(x,z)=>{const g=W.floor(x,z,W.terrain(x,z)+1);q.start.set(x,g+.62,z);q.end.set(x,g+1.4,z);return W.touch(q)};for(const e of W.solids)if(/^(cour_fer|parc_man)/.test(e.n))for(let x=e.x-e.r;x<=e.x+e.r+1;x+=2)for(let z=e.z-e.r;z<=e.z+e.r+1;z+=2){const i=ix(x,z);if(mur[i])continue;if(t(X(i),Z(i))){mur[i]=1;continue}for(const[b,u,v]of[[1,1,0],[2,0,1]])for(let k=.4;k<1.9;k+=.4)if(t(X(i)+u*k,Z(i)+v*k)){bar[i]|=b;break}}}\n for(let i=0;i<N*N;i++){if(i%N<N-1&&Math.abs(f[i]-f[i+1])>2.4)"
 ]
 ]

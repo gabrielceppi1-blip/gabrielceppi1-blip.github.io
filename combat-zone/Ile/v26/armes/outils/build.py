@@ -146,6 +146,14 @@ for k,c in C.items():
         Q=L[66][0];lo,hi=Q.min(0),Q.max(0);mag+=[i for i in keep if i!=66 and (L[i][0].min(0)>=lo-1).all() and (L[i][0].max(0)<=hi+1).all()]
     for g,ids in(('mag',mag),('slide',c.get('slide')),('bolt',c.get('bolt')),('pump',c.get('pump')),('stock',st),('optic',c.get('optic'))):
         if ids:groups[g]=[i for i in ids if i in body];body-=set(groups[g])
+    bx={i:(lambda Q:(Q.min(0),Q.max(0)))(((L[i][0]@M.T)-off)*sc) for i in keep};mi={i:(b[0]+b[1])/2 for i,b in bx.items()}
+    if k=='vs':  # every bit of the scope goes with the scope (its eyepiece, its screws)
+        perdu=[i for i in body if abs(mi[i]-np.array([-.0222,.0996,.0091])).max()<.003 and len(L[i][0])//3<200];body-=set(perdu);keep=[i for i in keep if i not in perdu];print('ôté',perdu);plus_=[i for i in list(body)+groups['stock'] if mi[i][2]>.052 and mi[i][1]<.25];groups['optic']+=plus_;body-=set(plus_);groups['stock']=[i for i in groups['stock'] if i not in plus_];print('lunette',[(i,len(L[i][0])//3,mi[i].round(3).tolist()) for i in plus_])
+    if k=='ak':
+        plus_=[i for i in body if mi[i][2]<-.12 and mi[i][1]>.08];groups['mag']+=plus_;body-=set(plus_);print('chargeur',plus_)
+    if k=='mg':  # the hanging part of the belt touches the round before it
+        for i in range(3,14):P,N,Uv,m=L[i];L[i]=(P+(np.array([.0040,0,.0040])/sc)@M,N,Uv,m)
+    if k=='mg' and 0:print('bande',[(i,len(L[i][0])//3,(bx[i][0]*1000).round().tolist(),(bx[i][1]*1000).round().tolist()) for i in groups['mag']])
     L,T,_=atlas(k,T,L,keep)
     used={}
     for i in keep:used[L[i][3]]=used.get(L[i][3],0)+len(L[i][0])//3
@@ -169,8 +177,8 @@ for k,c in C.items():
             l=((z[1]-z[2])*-x[2]+(x[2]-x[1])*-z[2])/d;m_=((z[2]-z[0])*-x[2]+(x[0]-x[2])*-z[2])/d
             if min(l,m_,1-l-m_)>=0:v.append(l*A_[0,1]+m_*A_[1,1]+(1-l-m_)*A_[2,1])
         print('lentilles',sorted(round(x,4) for x in v))
-        for y,s_ in((-.050,-1),(max(v)+.0012,1)):
-            pr=[(y,.0002),(y,.0118)] if s_<0 else [(y,.0135),(y,.0002)];P,N,Uu,m=tour(pr,('Arme vss verre',(.5,.5)),z0=cz,k=24);P=P.reshape(-1,3,3)[:,::-1].reshape(-1,3);N=N.reshape(-1,3,3)[:,::-1].reshape(-1,3);ASSETS[a+'_lunette']['near'].append((m,P,N,Uu))
+        for y,s_,cz in((-.1592,-1,.0690),(max(v)+.0012,1,.0744)):
+            pr=[(y,.0002),(y,.0165)] if s_<0 else [(y,.0135),(y,.0002)];P,N,Uu,m=tour(pr,('Arme vss verre',(.5,.5)),z0=cz,k=24);P=P.reshape(-1,3,3)[:,::-1].reshape(-1,3);N=N.reshape(-1,3,3)[:,::-1].reshape(-1,3);ASSETS[a+'_lunette']['near'].append((m,P,N,Uu))
     # measures on the whole weapon
     whole=[p for g,v in ob.items() if g!='optic' for p in v];Q=dense(whole);solid=dense([p for g,v in ob.items() if g not in('mag','optic') for p in v])
     def sec(y,e=.012,q=solid):

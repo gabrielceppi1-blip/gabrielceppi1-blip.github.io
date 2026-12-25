@@ -61,6 +61,14 @@
 "if(o.monts)u.tMo=o.monts;",
 "if(o.monts){u.tMo=o.monts;/* the snow of the heights: only on the big map; the picture of shade of a small map is white everywhere */u.uMt=uMonts}",
 []
+],
+[
+"collision_arme.js",
+" const z=Math.min(.2,k),g=Math.acos(Math.max(.25,1-(k-z)/L));hands.position.z+=z;hands.position.y-=.05*g;hands.position.x+=.06*g;hands.rotation.y+=g*.95;hands.rotation.x-=g*.3}",
+" /* drawn back a little, then the barrel goes up in front of the face, like somebody who squeezes along a wall: turned aside it left the picture */const z=Math.min(.14,k*.6),g=Math.acos(Math.max(.2,1-(k-z)/L));hands.position.z+=z;hands.position.y-=.045*g*Math.min(1,L/.5);hands.position.x-=.02*g;hands.rotation.x+=g;hands.rotation.z+=g*.12;hands.rotation.y+=g*.1}",
+[
+"collisions"
+]
 ]
 ]
 }
