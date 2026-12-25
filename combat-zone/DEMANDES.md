@@ -471,5 +471,7 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Même endroit : dos à l'entrée de l'église, en regardant la route qui descend, les pavés débordent sur les côtés de la butte. Ces côtés doivent être légèrement rocheux, comme les autres pentes de la map. Chercher partout pareil.
 - AK-47 : des poignées qui volent. Vérifier toutes les armes, avec tous leurs accessoires.
 - Pont du train : mal dessiné, rails coupés, on ne les voit pas. Revoir tout le trajet du train et les rails.
+- Précisé ensuite : les packs payants attendront la toute fin, V3 ou V4. **D'abord peaufiner complètement le jeu.**
+- **Personnages 3D mal faits : à refaire.** Il veut contrôler lui-même : lui montrer des images à choisir AVANT de les mettre dans le jeu. Après la V2.6 et ses bugs. Lui demander ce qui le choque le plus (visage, corps, vêtements, mouvements).
 - V2.7 puis V2.8 : packs de skins, packs d'armes, balles traçantes, tout ce qui est payant dans le jeu. **C'est lui qui dira quand et quoi**, ne rien commencer avant.
 - Ensuite, pour lui, le jeu est presque fini : corrections de bugs et petites améliorations.
