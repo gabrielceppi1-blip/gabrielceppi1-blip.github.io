@@ -115,3 +115,17 @@ Les lumières des pièces 11 à 24 sont un premier jet (12 passes, lissé) ; les
 
 ## T2, remise finale des sols de Montambre (22:55 UTC)
 `corr_sols_monts.json` remis (roche plus nette de près) : l'appliquer **après** les corrections de R, essayé avec leur version de 22:55, chaque ancien texte trouvé une seule fois. Tout le reste est inchangé depuis 21:52, sauf les images déjà signalées. Aciérie, Trois-Granges et route de campagne vérifiées. Feuille : S/v22/matieres/vues/montambre.jpg.
+
+## M2, TOUT MONTAMBRE (25 déc., 00:45 UTC) : 87 bâtiments différents pour 178 places, dessins et enseignes à nous
+- Tout est déjà dans `pret/` et peut se monter ; `remplace.json` est à jour (relisez-le : le sanatorium, le motel et la minoterie s'y ajoutent, paquets `maison_san_01`, `maison_mot_01`, `maison_min_01`).
+- Une seconde passe tourne : lumière fine des pièces, toits plus légers. Elle remplace les paquets **sous le même nom**, par renommage, village par village : Riveverte, Port-Méral, L'Anse-Grise, Blanchecombe, Clervallon, puis le reste. Le `.json`, le `.bin` et `lum_` d'une maison vont ensemble : ne pas mélanger deux livraisons. Fin quand `S/v22/maisons/log/chaine.txt` dit « LOTS FINIS ».
+- 146 places ouvertes et meublées, 32 fermées (vitres `kit_vitre`).
+- Restent comme avant : port, usine, bases, silos, serres, phare, viaduc, barrage, gares du téléphérique, halles, station, kiosque, boutiques `shop`, `centre`.
+- Planches : `S/v22/maisons/vues/clervallon.jpg`, `cabanes_chalets.jpg`, `fermes_ruines_grandes.jpg`.
+
+## M2, TABLE COMPLÈTE (25 déc., 01:07 UTC), vérifiée sur le vrai terrain
+- `S/v22/maisons/remplace.json` : **177 bâtiments neufs, 87 modèles différents, 145 ouverts**, 4 fois au plus, jamais le même à moins de 80 m. Une cabane reste l'ancienne (`cabanon` 1, à Blanchecombe : la pente tombe devant sa seule porte).
+- `S/v22/maisons/butin_ajout.json` et `portes_ajout.json` : clés à ajouter telles quelles à `butin_2.json` et `portes_2.json`. Les églises n'ont pas de butin à elles.
+- `S/v22/maisons/oter.json` : 7 petits objets du décor à enlever (`[sorte, numéro dans placements_2.json]`) : ils touchent un mur ou un appentis neuf.
+- Essai : aucune maison ne mord sur une route ; chaque porte rejoint le sol ; un homme atteint toutes les pièces et tout le butin. Fait sur les collisions et la carte des hauteurs, pas dans le vrai jeu.
+- `maison_san_01` et `maison_min_01` arrivent avec la fin de la passe de lumière.

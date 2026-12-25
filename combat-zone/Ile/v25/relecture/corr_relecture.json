@@ -1,0 +1,194 @@
+[
+[
+"murs2.js",
+"const G=GENRE[nom]??'PIERRE',fond=G==='CREPI'&&o.fond?.map?o.fond:null,",
+"const G=GENRE[nom]??'PIERRE',nu=!m.roughnessMap||!m.normalMap/* phones and the light version: the colour alone */,fond=G==='CREPI'&&!nu&&o.fond?.normalMap?o.fond:null,",
+"téléphone : maisons et usines invisibles"
+],
+[
+"murs2.js",
+"HF+s.fragmentShader.replace('#include <metalnessmap_fragment>',",
+"HF+(m.roughnessMap?s.fragmentShader:s.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=roughness*.86;vec4 texelRoughness=vec4(1.,.86,1.,.62);')).replace('#include <metalnessmap_fragment>',",
+"suite"
+],
+[
+"decors2.js",
+"metalnessFactor=metalness*texelRoughness.b;{float ru",
+"\n #ifdef USE_ROUGHNESSMAP\n metalnessFactor=metalness*texelRoughness.b;\n #else\n metalnessFactor=metalness*.8;\n #endif\n {float ru",
+"téléphone : zinc des gares et des stations"
+],
+[
+"monde.js",
+"if(!LU&&!here&&!phone&&!LEGER)",
+"if(!LU&&!petite&&!phone&&!LEGER)",
+"suite"
+],
+[
+"monde.js",
+"L:lampes({PL,A,floor})",
+"L:lampesLieux({PL,A,floor})",
+"suite"
+],
+[
+"monde.js",
+"if(ILE===2&&/^(far|loin)$/.test(l))o.userData.vu=portee(p,a.bin);o.frustumCulled=false;",
+"if(ILE===2&&/^(far|loin)$/.test(l))o.userData.vu=portee(p,a.bin);o.frustumCulled=false;/* it never moves: only its copies do */o.matrixAutoUpdate=o.matrixWorldAutoUpdate=false;",
+"matrices des choses immobiles"
+],
+[
+"portes.js",
+"o.count=0;o.visible=false;o.frustumCulled=false;o.castShadow=o.receiveShadow=true;scene.add(o);return o})}",
+"o.count=0;o.visible=false;o.frustumCulled=false;o.matrixAutoUpdate=o.matrixWorldAutoUpdate=false;o.castShadow=o.receiveShadow=true;scene.add(o);return o})}",
+"suite"
+],
+[
+"economie.js",
+"import * as T from 'three';",
+"import * as T from 'three';\nimport {peauAuto} from './autos2.js';",
+"véhicules lointains dessinés un par un"
+],
+[
+"economie.js",
+"key=m=>m.material.uuid+(m.geometry.index?.count??m.geometry.attributes.position.count);",
+"/* a car of 2.5 has a skin of its own: they are told apart by its name, and their colour goes with the copy */auto=m=>m.material.userData.auto,key=m=>(auto(m)?m.material.name:m.material.uuid)+(m.geometry.index?.count??m.geometry.attributes.position.count),sorte=c=>c.auto?.nom??c.kind;",
+"suite"
+],
+[
+"economie.js",
+"for(const c of cars){if(K[c.kind]||!c.far?.children.length)continue;",
+"for(const c of cars){if(K[sorte(c)]||!c.far?.children.length)continue;",
+"suite"
+],
+[
+"economie.js",
+"const o=p.o=new T.InstancedMesh(p.m.geometry,p.m.material,p.max);",
+"const o=p.o=new T.InstancedMesh(p.m.geometry,auto(p.m)?peauAuto(new T.MeshStandardMaterial({name:p.m.material.name})):p.m.material,p.max);if(auto(p.m))o.instanceColor=new T.InstancedBufferAttribute(new Float32Array(p.max*3),3);",
+"suite"
+],
+[
+"economie.js",
+"K[c.kind]={P,sorte:L.map(key).join()}}",
+"K[sorte(c)]={P,sorte:L.map(key).join()}}",
+"suite"
+],
+[
+"economie.js",
+"prend(c){const k=K[c.kind];",
+"prend(c){const k=K[sorte(c)];",
+"suite"
+],
+[
+"economie.js",
+"L.forEach((m,i)=>{const p=k.P.get(S[i]);p.o.setMatrixAt(p.n++,m.matrixWorld)});return true},",
+"L.forEach((m,i)=>{const p=k.P.get(S[i]);if(p.o.instanceColor)auto(m).uTeinte.value.toArray(p.o.instanceColor.array,p.n*3);p.o.setMatrixAt(p.n++,m.matrixWorld)});return true},",
+"suite"
+],
+[
+"economie.js",
+"o.instanceMatrix.addUpdateRange(0,p.n*16);o.instanceMatrix.needsUpdate=true}}}}}",
+"o.instanceMatrix.addUpdateRange(0,p.n*16);o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true}}}}}",
+"suite"
+],
+[
+"conduite2.js",
+"b.visible=false;w.add(a,b);",
+"a.visible=false;/* image() shows the fine one close by */w.add(a,b);",
+"suite : roues simples de loin"
+],
+[
+"conduite2.js",
+"/** What the lists of the map say:",
+"/** The same shapes for all the cars of a model. */\nconst FORMES=new Map,partage=g=>{const s=g.boundingSphere??(g.computeBoundingSphere(),g.boundingSphere),k=[g.attributes.position.count,g.index?.count,s.center.x.toFixed(4),s.center.y.toFixed(4),s.center.z.toFixed(4),s.radius.toFixed(4)].join();return FORMES.get(k)??(FORMES.set(k,g),g)};\n/** What the lists of the map say:",
+"formes copiées pour chaque voiture"
+],
+[
+"conduite2.js",
+"if(!m.isMesh)return;const b=m.material;",
+"if(!m.isMesh)return;m.geometry=partage(m.geometry);const b=m.material;",
+"suite"
+],
+[
+"conduite2.js",
+"c.o.traverse(m=>{if(!m.isMesh||!/^Auto2/.test(m.material.name))return;",
+"c.o.traverse(m=>{if(!m.isMesh||!/^Auto2/.test(m.material.name))return;m.geometry=partage(m.geometry);",
+"suite"
+],
+[
+"conduite2.js",
+"function image(dt){const L=AI.S.plus??=[],moi=c.ride,film=c.film?.();",
+"function image(dt){const L=AI.S.plus??=[],moi=c.ride,film=c.film?.();if(W.here){for(const b of corps){const i=L.indexOf(b);if(i>=0)L.splice(i,1)}return}",
+"voitures de la vallée sur les petites cartes"
+],
+[
+"sol_rue.js",
+"if(/^(arbre|sapin|buisson)/.test(n)&&0)continue;",
+"",
+"code mort"
+],
+[
+"nage.js",
+"for(const[x,y,z,d]of W.PL.inst.quai??[]){",
+"for(const[x,y,z,d]of Object.keys(W.PL.inst).filter(n=>n==='quai'||W.A[n]?.vieux==='quai').flatMap(n=>W.PL.inst[n])){",
+"échelles du port : le nageur ne pouvait plus sortir de l’eau"
+],
+[
+"contrats.js",
+"['telephone','cabine_tel']",
+"['telephone','cabine_tel','cabine_valcendre']",
+"cabines du contrat téléphone"
+],
+[
+"monde.js",
+"/** One kind of material per use: open air, baked rooms",
+"/** The materials worn only by buildings that do not stand in this valley: read when one enters the small map that has them (build). */const TARD=new Set,VIEUX=/^(maison|etage|residence|immeuble|commerce|garage|epicerie|mairie|manoir|villa|chalet|isba|longere|ferme_|vieille|grange|bricole|cabane|cabanon|baraque|caserne|station|controle|depot|entrepot|hangar|usine|prefa|hall_acier|halle|bunker|mirador|guet|poste_radar|silo)/,COMMUN=/^(Dalle|Paves|Planche|Beton|Brique|Pierre|Crepi|Volets|Tuiles|Ardoises|Vieilles|Tole|Enduit|Sol|Bois|Fer)/;\n/** Asked for before its pictures are there: plain for a moment, then as it should be. */\nfunction tardive(n){base[n]=new T.MeshStandardMaterial({color:0x6e675c,roughness:.9});base[n].name=n;faite(n).then(()=>{const b=base[n];for(const k in M)if(k.startsWith(n+'|')){const o=M[k];for(const c of['map','normalMap','roughnessMap','metalnessMap','metalness','roughness','side','alphaTest'])o[c]=b[c];o.normalScale.copy(b.normalScale);o.color.copy(b.color);o.needsUpdate=true}}).catch(e=>console.warn(n,e))}\n/** One kind of material per use: open air, baked rooms",
+"images des anciens bâtiments chargées pour rien"
+],
+[
+"monde.js",
+"if(QUAI&&n==='Dalle'&&kind==='air'&&/^(quai|heliport)$/.test(a))return QUAI;",
+"if(!base[n]&&all[n])tardive(n);if(QUAI&&n==='Dalle'&&kind==='air'&&/^(quai|heliport)$/.test(a))return QUAI;",
+"suite"
+],
+[
+"monde.js",
+"await Promise.all(names.filter(n=>!base[n]).map(faite));",
+"{const q={};for(const n in A)for(const P of Object.values(A[n].parts))for(const p of P)(q[p.m]??=[]).push(n);for(const m of names)if(q[m]&&!COMMUN.test(m)&&q[m].every(n=>!PL.inst[n]&&VIEUX.test(n)))TARD.add(m)}await Promise.all(names.filter(n=>!base[n]&&!TARD.has(n)).map(faite));",
+"suite"
+],
+[
+"monde.js",
+"async function build(inst){inst=autosLieux(NAT.especes(inst,A),A);const groups=[];",
+"async function build(inst){inst=autosLieux(NAT.especes(inst,A),A);{const L=new Set;for(const n in inst)for(const P of Object.values(A[n]?.parts??{}))for(const p of P)if(TARD.has(p.m)&&!base[p.m])L.add(p.m);await Promise.all([...L].map(faite))}const groups=[];",
+"suite"
+],
+[
+"squelette.js",
+"export const ligne=nb=>",
+"export const ligne=(nb,pli=0)=>",
+"mouvements en colonnes : les téléphones limités à 4 096 lignes ne montraient plus personne"
+],
+[
+"squelette.js",
+"return texelFetch(anim,ivec2(int(b)*3+r,int(f)),0);}",
+"${pli?`int y=int(f);return texelFetch(anim,ivec2(int(b)*3+r+${nb*3}*(y/4096),y%4096),0);`:'return texelFetch(anim,ivec2(int(b)*3+r,int(f)),0);'}}",
+"mouvements en colonnes : les téléphones limités à 4 096 lignes ne montraient plus personne"
+],
+[
+"perso.js",
+"anim=new T.DataTexture(long,NOS*3,D.images,T.RGBAFormat,T.HalfFloatType)",
+"/* some phones take no picture higher than 4096 lines: there the movements lie in several columns */PLI=phone&&D.images>4096?Math.ceil(D.images/4096):0,plie=()=>{const w=NOS*12,o=new Uint16Array(w*PLI*4096);for(let i=0;i<D.images;i++)o.set(long.subarray(i*w,(i+1)*w),(i%4096*PLI+(i/4096|0))*w);return new T.DataTexture(o,NOS*3*PLI,4096,T.RGBAFormat,T.HalfFloatType)},anim=PLI?plie():new T.DataTexture(long,NOS*3,D.images,T.RGBAFormat,T.HalfFloatType)",
+"mouvements en colonnes : les téléphones limités à 4 096 lignes ne montraient plus personne"
+],
+[
+"perso.js",
+"ligne(typeof NOS==='undefined'?NB:NOS)",
+"ligne(typeof NOS==='undefined'?NB:NOS,PLI)",
+"mouvements en colonnes : les téléphones limités à 4 096 lignes ne montraient plus personne"
+],
+[
+"jeu.js",
+"d/=c.dur??1;if(c.dead||d<=0||NET.car(c,d))return;c.hp-=d;",
+"if(c.dead||d<=0||NET.car(c,d))return;/* the armour counts once, on the computer that decides */d/=c.dur??1;c.hp-=d;",
+"blindage compté deux fois quand un ami tire"
+]
+]

@@ -68,6 +68,8 @@ def prend(src,nom):
         genres[k]=nom
         if a.get('pied') and max(a['pied'][2]-a['pied'][0],a['pied'][3]-a['pied'][1])>4:pieds[k]=a['pied']
 prend(S+'v22/rue/sortie/plus_rue','plus_rue')
+# the houses of the Vieux Bourg: asked for by cartes.js, not by the valley
+for f in sorted(glob.glob(K+'maison_kit_*.json')):prend(f[:-5],'plus_'+os.path.basename(f)[:-5])
 for f in sorted(glob.glob(P+'plus_*.json')):prend(f[:-5],os.path.basename(f)[:-5])
 for n in('objets_vie','supermarche',*[os.path.basename(f)[:-5] for f in sorted(glob.glob(P+'boutique_*.json'))]):
     if os.path.exists(P+n+'.bin'):prend(P+n,'plus_'+n)
@@ -149,6 +151,12 @@ for d,f in((P+'armes/',P+'armes/retirer.txt'),(P+'vehicules/',P+'vehicules/retir
         if l and os.path.exists(N+l) and not os.path.exists(d+'data/'+l):os.remove(N+l)
 # ---------- does everything find its files? ----------
 connus=set(genres)|{'arbre_a','arbre_b','sapin'}
+for f in os.listdir(BEAU):
+    # what the build adds and plus21 does not hold
+    if f.endswith('.json') and not os.path.exists(N+f):
+        try:j=J(BEAU+f)
+        except Exception:continue
+        if isinstance(j,dict) and 'assets' in j:connus|=set(j['assets'])
 for f in os.listdir(N):
     if not f.endswith('.json'):continue
     try:j=J(N+f)
@@ -160,6 +168,14 @@ for f in os.listdir(N):
         for m,d in j['mats'].items():
             for c in('couleur','relief','rugosite_metal'):
                 if d.get(c) and not os.path.exists(N+d[c]) and not os.path.exists(BEAU+d[c]):mal.append(f'image absente : {d[c]} ({m}, {f})')
+# the small maps too: every name of their lists (cartes.js, decor_liste.js, liste_esc.js) must be an object, or be made of several (MADE), or by rue.js
+faits=set(re.findall(r'(\w+):(?:\(|0\b)',re.search(r'const MADE=\{(.*?)\n?\};',open(O+'cartes.js',encoding='utf8').read(),re.S).group(1)))|set(re.findall(r'A\.(rue_\w+)=',open(O+'rue.js',encoding='utf8').read()))
+for f in('cartes.js','carte_bus.js','carte_ville.js','decor_liste.js'):
+    if not os.path.exists(O+f):continue
+    c=open(O+f,encoding='utf8').read();noms=set()
+    for l in re.findall(r"\b(?:o|loin):[`']([^`']+)[`']",c):noms|={x.split()[0] for x in l.replace('\n','').split(';') if x.strip()}
+    noms|=set(re.findall(r"\['([a-z]\w+)',\d+\]",c))
+    for n in sorted(noms-connus-faits):mal.append(f'{f} demande {n}, que personne ne livre')
 for k in I:
     if k not in connus and I[k]:mal.append(f'objet posé mais inconnu : {k} x{len(I[k])}')
 # ---------- two buildings in the same place? ----------

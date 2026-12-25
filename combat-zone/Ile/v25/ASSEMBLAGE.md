@@ -16,3 +16,9 @@ Ordre des corrections : R rue et image, T2 sols, O magasins, D lieux, U industri
 - **Relecture** (corr_relecture.json) appliquée en tout dernier. Sept lignes laissées, déjà réglées dans `liaisons.json` : lampadaires (`lampesLieux`), crépi (clé `surBrique`), couleurs en trois exemplaires, `AUTO_CLE`, `SIGNE`. Au relecteur : merci, tout le reste est pris tel quel.
 - **Dans le vrai jeu, sans dessin** : vallée entière, 59 robots, 4 min, 2,7 ms par pas, aucune erreur ; 78 lieux et maisons sur 78 atteints par les robots (aires de jeux, garages, supermarché, boutiques, églises, Clervallon).
 - Vieux Bourg : match complet 100 à 78, aucune erreur (trois fautes du 2.1 réparées : `corr_fautes.json`).
+## 01:28 UTC
+- **Clervallon est ouvert dans le vrai jeu assemblé** (place, église meublée de O, marché et terrasses de D, sols de T2) : `v22/rue/monts/vues/clerv8/`. 267 dessins et 0,58 M de triangles devant l'église.
+- **Vieux Bourg** : ses dix maisons manquaient dans l'assemblage de 01:07 (vu par la relecture, merci). Réparé ; le script vérifie maintenant aussi les listes de toutes les petites cartes.
+- **Mémoire des formes** : la copie des formes dans la page est rendue une fois sur la carte graphique (`liaisons.json`, ligne `shape`). Un seul crochet pour ce travail : la relecture a retiré le sien.
+- **Véhicules** : le tout-terrain de (-211,67 ; 250,3) est posé sur le tablier du pont routier, comme en 2.1 (trois lampadaires à la même hauteur) : rien à bouger. `camion` : deux paquets portent ce nom, celui du film gagne ; les camions garés sont remplacés par ceux de V à la construction (vérification en jeu en cours).
+- **U, à reprendre** : `poste_route_ind` touche `maison_val_06` de 1,3 m vers (-187, -184).

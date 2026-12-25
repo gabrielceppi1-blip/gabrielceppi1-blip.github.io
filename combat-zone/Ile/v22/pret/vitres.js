@@ -3,8 +3,6 @@
 import * as T from 'three';
 /** rue: the street seen from its middle (a cube, made once); ou: where from; nuit: 0 day, 1 night; mir: how strong the street is in the panes. */
 export const VU={rue:{value:null},ou:{value:new T.Vector3},taille:{value:new T.Vector3(15,7,30)},nuit:{value:0},mir:{value:0},graine:{value:3}};
-/** The same draw as the shader: what a window will show. g: side curtains <2.4, net <3.7, half curtain <4.7, slats <5.5, blind <6.1, closed <6.5, nothing. */
-export const tirage=n=>{const h=x=>{let p=(x*.1031+.137)%1;p*=p+33.33;p*=p+p;return p%1},i=n+VU.graine.value;return{g:h(i+59)*8,lampe:h(i+31)>.8,casse:h(i+71)<=.026,meuble:h(i+47)>.25}};
 const HEAD=`uniform samplerCube rue;uniform vec3 ou,taille;uniform float nuit,mir,graine;varying vec3 vWp,vWn;varying vec2 vM;varying vec4 vC;
 float vh(float n){float p=fract(n*.1031+.137);p*=p+33.33;p*=p+p;return fract(p);}
 float vh2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -63,7 +61,7 @@ const CORPS=`
  float vg=1.-trou;vec2 pc=floor(m/cw);float pn=vh2(pc+id);vec3 on=vec3((vno(m*5.+id)-.5)*.034+(vh(pn*77.)-.5)*.018,(vno(m*vec2(4.,2.6)+id*2.)-.5)*.044+(vh(pn*33.)-.5)*.018,0.);if(fel>0.)on.xy+=.10;
  vec3 Ng=normalize(Nw+Tw*on.x+Bw*on.y),R=reflect(V,Ng);float co=max(dot(-V,Ng),0.),F=.135+.865*pow(1.-co,3.6);
  vec3 re=getIBLRadiance(-normalize((viewMatrix*vec4(V,0.)).xyz),normalize((viewMatrix*vec4(Ng,0.)).xyz),.03);
- if(mir>0.){/* the street is a long box around the place where its picture was made */vec3 P=vWp-ou,iv=1./(R+vec3(1e-5)),b=max((taille-P)*iv,(-taille-P)*iv);float k=min(b.x,b.z);vec3 q=P+R*max(k,2.);vec4 s=textureLod(rue,vec3(-q.x,q.y,q.z)*vec3(-1.,1.,1.),.8);re=mix(re,s.rgb,mir*smoothstep(-.02,.0,k));}
+ if(mir>0.){/* the street is a long box around the place where its picture was made */vec3 P=vWp-ou,iv=1./(R+vec3(1e-5)),b=max((taille-P)*iv,(-taille-P)*iv);float k=min(b.x,b.z);vec3 q=all(lessThan(abs(P.xz),taille.xz+1.))?P+R*max(k,2.):R;k=max(k,.1);vec4 s=textureLod(rue,vec3(-q.x,q.y,q.z)*vec3(-1.,1.,1.),.8);re=mix(re,s.rgb,mir*smoothstep(-.02,.0,k));}
  re=min(re,vec3(6.));
  /* dust in the corners, tears of rain */
  vec2 e=min(m,dim-m);vec2 ep=min(fract(m/cw),1.-fract(m/cw))*cw;float bo=smoothstep(.16,.0,min(ep.x,ep.y)),pl=vno(vec2(m.x*31.+id,m.y*1.6))*.6+vno(m*7.+id)*.4,sale=clamp(bo*.42*(.4+pl)+.03+.20*smoothstep(.55,.95,pl)*(.4+.6*a2),0.,.5)*vg;
@@ -90,5 +88,3 @@ vWp=(modelMatrix*w).xyz;vWn=mat3(modelMatrix)*q;vM=uv;vC=color;}`);
  };m.customProgramCacheKey=()=>'kit_vitre';return m}
 /** The picture of the street that the panes give back: made once, when the place is built. ou: middle of the street, at 3 m; taille: half length, height, half width of the box. */
 export function miroirDeRue(gl,scene,ou,taille,cote=256){const r=new T.WebGLCubeRenderTarget(cote,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),c=new T.CubeCamera(.3,400,r),k=VU.mir.value,tm=gl.toneMapping;VU.mir.value=0;gl.toneMapping=T.NoToneMapping;c.position.copy(ou);scene.add(c);c.update(gl,scene);c.removeFromParent();gl.toneMapping=tm;VU.rue.value?.dispose?.();VU.rue.value=r.texture;VU.ou.value.copy(ou);VU.taille.value.copy(taille);VU.mir.value=k||.92;return r}
-/** The numbers of one pane, for whoever builds a geometry: [r, g, b, a] in 0..255. */
-export const chiffres=(n,w,h,genre=0)=>[n%254+1,Math.min(255,Math.round(w/4*255)),Math.min(255,Math.round(h/4*255)),genre];
