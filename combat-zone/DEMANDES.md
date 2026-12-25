@@ -492,3 +492,9 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
   - **Résidentiel** : une vraie allée de maisons. **Village** : maisons collées les unes aux autres, certaines où on n'entre pas, c'est normal pour lui.
   - Aussi buildings, ville, fermes, industrie. Belles routes, beaux chemins.
   - Ambiance : l'esprit du premier chapitre de Fortnite, pas les suivants. Plans, noms et bâtiments à nous. « Que le jeu soit agréable. » « J'ai hâte. »
+
+## 25 décembre 2026, vers 22 h 15 : avant la nouvelle map, refaire la 3D correctement
+- **Caisses et coffres posés n'importe comment**, en plein milieu du passage : à coller contre un mur, partout. Objets un tout petit peu plus petits si besoin. (En cours : v26/caisses.)
+- Pour la nouvelle map : maisons **un tout petit peu plus grandes**, pour que tout ait sa place.
+- Nouveaux lieux à modéliser avant : un **stade de foot**, un **château**.
+- But : que les gens kiffent, jouent à la pause, après l'école, avec leurs amis, **aussi sur leur téléphone**. Que ce soit abouti, et que ça attire le plus de monde possible. Donc : agréable et fluide sur téléphone.
