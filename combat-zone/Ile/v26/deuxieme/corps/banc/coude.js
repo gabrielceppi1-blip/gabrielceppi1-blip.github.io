@@ -1,0 +1,2 @@
+const P=[];for(const[t,k,a]of A.p){P.push([t+' coude droit',{k,arm:a,clip:'vise'},[[2.0,1.45,-.9],[.30,1.30,-.05],22]],[t+' coude gauche',{k,arm:a,clip:'vise'},[[-1.7,1.35,-1.5],[-.18,1.30,-.18],22]],[t+' accroupi',{k,arm:a,clip:'accroupi',low:true},[[2.3,1.1,-2.4],[0,.68,0],30]],[t+' visage',{k,arm:a,clip:'repos',vise:0},[[.22,1.70,-.95],[0,1.62,-.04],24]])}
+return{[A.f]:await planche(P,4,430,430)}

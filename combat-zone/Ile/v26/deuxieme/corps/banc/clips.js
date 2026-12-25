@@ -1,0 +1,1 @@
+const {PP}=cz_,P=[];PP.SQ.max=0;PP.SQ.loin=0;for(const[t,k,clip,cam]of A.p)for(let i=0;i<6;i++)P.push([t+' '+i,{k,clip,t:i/6,arm:'M4A1'},cam==='f'?[[.5,1.2,-4.0],[0,.92,0],30]:[[3.9,1.2,-1.0],[0,.92,0],30]]);return{[A.f]:await planche(P,6,250,330)}

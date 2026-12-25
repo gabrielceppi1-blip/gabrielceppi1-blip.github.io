@@ -1,0 +1,2 @@
+const P=[];for(const[t,n]of A.p){P.push([t+' : en pied',n,'attente',1.2,[-.5,1.15,-3.9],[0,.96,0],28,.15],[t+' : buste',n,'attente',.4,[-.45,1.55,-1.7],[0,1.42,0],26,.1],[t+' : visage',n,'attente',.4,[-.35,1.66,-1.1],[0,1.64,0],22,.1],[t+' : jambes',n,'attente',.4,[-.6,.75,-1.9],[0,.62,0],30,.2],[t+' : marche',n,'marche',.5,[2.0,1.15,-3.5],[0,.96,0],28,0])}
+return{[A.f]:await window[A.hall?'hall':'fiche'](P,5,360,480)}
