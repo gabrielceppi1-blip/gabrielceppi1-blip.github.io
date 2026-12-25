@@ -84,6 +84,17 @@ D.update(
     maison_gra_04=("grange_verte", dict(murs=[(0, BC, 0), (2.8, PL_, 0)], ossature=2.9, coins=(BR, .32, 2.7), toit=dict(mat=V_, pente=.85, ov=.6, og=.6, sag=.12), fen=br(BR), volets="planches", tv=11, tb=9, tpo=11, porte=dict(porte="planches"))),
     maison_rui_04=("maison_ruine", dict(murs=[(0, CU, 1)], soub=(MO, .6), toit=dict(mat=P_, pente=.85, trous=trous_toit(.70, 5.2), usure=4., gout=False, sag=.14), fen=bo(croix=1), volets="planches", tv=3, tb=9, tpo=3, plus=[ruine], ruine=dict(pied=(-5.9, -2.4, -.8, 4.5), contre="e", h=4.0, g=4.4, trous=[("s", .05, 1.2, .08, 2.35), ("w", .5, 1.1, 1.0, 2.4), ("n", -.6, 1.0, 1.0, 2.4)], tas=[((-4.9, -1.0), 1.1, 1.1, .8), ((-2.6, 3.2), 1.5, 1.0, .9)], poutres=[((-5.3, 3.4, 2.7), (-2.9, 1.0, .25)), ((-1.2, .4, 2.5), (-4.0, .9, .3))]))),
 )
+# ---- three large ones: the mountain rest home, the inn by the road, the flour mill
+BASE.update(
+    maison_sana=dict(pied=(-18.1, -6.65, 18.2, 6.65), s0=.10, portes=[("s", 0., 1.8), ("n", 4.6, 1.2), ("e", 0., 1.2)], hs=(3.4, 3.1), ouvert=2, bas=-1.2, pieces=9, pieces2=9),
+    maison_motel=dict(pied=(-16.1, -3.3, 16.2, 3.3), s0=.10, portes=[("s", -2.6, 1.2), ("s", -13., 1.1), ("s", 8., 1.1), ("n", -11.8, 1.1)], hs=(2.9,), ouvert=1, bas=-1.2, pieces=6),
+    minoterie=dict(pied=(-7.4, -7.4, 7.4, 7.35), s0=.08, portes=[("s", 0., 2.6), ("n", 0., 2.6)], hs=(4.3, 3.3), ouvert=1, bas=-1.4, axe="y", dedans="brut", pieces=4, roles=[["grange", "atelier", "remise", "bureau"]]),
+)
+D.update(
+    maison_san_01=("maison_sana", dict(murs=[(0, CR, 8)], coins=(PT, .36), soub=(PT, .7), toit=dict(mat=A_, pente=.72, croupe="demi", ov=.6), fen=pi(croix=1), fw=1.05, fh=1.55, volets="panneaux", tv=10, tb=0, tpo=1, bandeaux=[(-.2, PT, .16)], corniche=PT, lucarnes=[-12., -6., 6., 12.], mluc=PL_, chem=[(-.3, .6, 1.1, .9, BR, 3), (.05, .6, 1.1, .9, BR, 2), (.34, .6, 1.1, .9, BR, 3)], porte=dict(porte="panneaux", corniche=1), balcon=("s", 1, 0., 7.6), clocheton=(0., 0., 1.6, 2.4), pas=2.75, cotes=.8, porches=[dict(cote="s", x=x, w=11.4, prof=2.6, haut=3.35, bas=2.75, sol=False, poteaux=5) for x in (-11.2, 11.2)], roles=[["entree", "cafe", "dortoir", "bureau", "cuisine", "dortoir", "chambre", "remise", "bain"], ["palier", "dortoir", "chambre", "chambre", "bureau", "chambre", "remise", "enfant", "bain"]], fleurs=.35)),
+    maison_mot_01=("maison_motel", dict(murs=[(0, CU, 5), (2.35, PL_, 0)], soub=(MO, .5), toit=dict(mat=P_, pente=.55, ov=.6, og=.6), fen=bo(croix=1), fw=1.0, volets="planches", tv=2, tb=9, tpo=2, porches=[dict(cote="s", x=0., w=31., prof=1.9, haut=2.95, bas=2.45, sol=False, poteaux=8)], panneau=("n", 3., 2.55, 2, 3.), chem=[(-.36, .3, 1., .8, BR, 1), (.1, .3, 1., .8, BR, 2)], usage="maison", roles=[["entree", "chambre", "chambre", "chambre", "cafe", "remise"]], sporte=["panneaux", "panneaux"], bporte=["Porte bleue", "Porte bleue"], pas=2.6, casse=1)),
+    maison_min_01=("minoterie", dict(murs=[(0, BR, 0), (4.2, BC, 0)], coins=(PT, .38), soub=(PT, .7), toit=dict(mat=P_, pente=.62, ov=.5, og=.45), fen=br(PT if 0 else BC), fw=1.2, fh=1.7, tb=6, volets=None, tpo=1, corniche=None, bandeaux=[(-.2, PT, .18)], porte=dict(porte="planches"), porte2=dict(porte="planches"), chem=[(.3, .8, 2.2, .9, BR, 1)], pas=2.9, sporte=["planches", "planches"], bporte=["Porte verte", "Porte verte"])),
+)
 # ---- shut ones, false rooms behind the panes: other colours, other roofs
 def ferme(de, **k): b, d = D[de]; return (b, {**d, "ouvert": 0, "graine": k.pop("graine", 5), **k})
 D.update(

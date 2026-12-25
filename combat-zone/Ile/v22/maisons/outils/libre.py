@@ -75,7 +75,7 @@ def plancher(C, side, x, w, prof, s0, garde_, xp, t=0):
     B, f = C.B, C.F[side]; n = max(1, round(prof / .16)) if not (B.loin or B.moyen) else 1
     for i in range(n): B.boite(f, x - w / 2, x + w / 2, s0 - .05, s0 - .004, prof * i / n + .003, prof * (i + 1) / n - .003, "kit_planches", "xXyYzZ" if i in (0, n - 1) else "Yy", 0, "x")
     B.boite(f, x - w / 2 + .05, x + w / 2 - .05, C.bas, s0 - .05, prof - .22, prof - .10, "kit_poutre" if s0 < .5 else "kit_moellon", "xXzZ", 0, "x"); [B.boite(f, X - .06, X + .06, C.bas, s0 - .05, 0, prof - .2, "kit_planches", "xXZ", 0, "x") for X in (x - w / 2 + .1, x + w / 2 - .1)]
-    B.bloc(f, x - w / 2, x + w / 2, C.bas, s0, 0, prof, "xXyYZ"); a, b = xp - .8, xp + .8; marches(B, f.a(0, 0, prof - .60), xp, 1.6, s0 - .03, "kit_planches" if s0 < .8 else "kit_pierre_seuil", sous=3)
+    B.bloc(f, x - w / 2, x + w / 2, C.bas, s0, 0, prof, "xXyYZ"); a, b = xp - .8, xp + .8; marches(B, f.a(0, 0, prof - .60), xp, 1.6, s0 - .03, "kit_planches" if s0 < .8 else "kit_pierre_seuil", sous=getattr(C, "sous", 3))
     if garde_:
         for u, v in ((x - w / 2 + .03, a - .05), (b + .05, x + w / 2 - .03)):
             if v - u > .3: garde(B, f, u, v, s0, prof - .05, .95, "bois", t); B.bloc(f, u, v, s0, s0 + .95, prof - .08, prof)
@@ -127,7 +127,7 @@ class Maison:
     # ----- the shell -----
     def coque(s, B, near=True):
         d = s.d; ep(s.EP); T = d["toit"]; HA = s.zs[-1] + d.get("genou", .3); cr = d.get("croupes"); G = "ew" if d.get("axe", "x") == "x" else "sn"; ct = T.get("croupe", ""); ZP = (s.D if d.get("axe", "x") == "x" else s.W) / 2 * T.get("pente", .85); cr = None if not ct else {k: ((HA, min(ZP / T.get("pente", .85), (s.W if G == "ew" else s.D) * .42)) if ct == "plein" else (HA + ZP * .5, ZP * .5 / T.get("pente", .85) * .8)) for k in G}
-        M = d["murs"]; C = Corps(B, s.W, s.D, d.get("axe", "x"), HA, T.get("HB") and HA + T["HB"], pente=T.get("pente", .85), ry=T.get("ry", 0.), ov=T.get("ov", .45), og=T.get("og", .35), croupes=cr, mur=M[0][1] if M[0][1] not in ("rondins", "tole") else dict(rondins="kit_poutre", tole="kit_zinc")[M[0][1]], t=M[0][2], toit=T.get("mat", "kit_tuile"), tb=d.get("tb", 8), tv=d.get("tv", 1), tpo=d.get("tpo", 3), pierre=d.get("pierre", "kit_pierre_taille"), sag=T.get("sag", .06), usure=T.get("usure", 1.), cx=s.cx, cy=s.cy, bas=d.get("bas", -1.4), g=random.Random(3), plat=T.get("plat", False)); C.vrais = []; s.C = C; C.trou_toit = T.get("trous"); fo = {**dict(tour="pierre", bars=2), **d.get("fen", {})}; an = d.get("annexe")
+        M = d["murs"]; C = Corps(B, s.W, s.D, d.get("axe", "x"), HA, T.get("HB") and HA + T["HB"], pente=T.get("pente", .85), ry=T.get("ry", 0.), ov=T.get("ov", .45), og=T.get("og", .35), croupes=cr, mur=M[0][1] if M[0][1] not in ("rondins", "tole") else dict(rondins="kit_poutre", tole="kit_zinc")[M[0][1]], t=M[0][2], toit=T.get("mat", "kit_tuile"), tb=d.get("tb", 8), tv=d.get("tv", 1), tpo=d.get("tpo", 3), pierre=d.get("pierre", "kit_pierre_taille"), sag=T.get("sag", .06), usure=T.get("usure", 1.), cx=s.cx, cy=s.cy, bas=d.get("bas", -1.4), g=random.Random(3), plat=T.get("plat", False)); C.sous = d.get("sous", 3); C.vrais = []; s.C = C; C.trou_toit = T.get("trous"); fo = {**dict(tour="pierre", bars=2), **d.get("fen", {})}; an = d.get("annexe")
         matf = lambda y: next(((m, t) for z, m, t in reversed(M) if y >= z - .01), M[0][1:]); vol = d.get("volets"); bf = {i: {**fo, **d.get("fen2", {})} if i else fo for i in range(len(s.hs))}
         for side in "snew":
             for q in s.fen[side]:
@@ -137,13 +137,13 @@ class Maison:
                 elif de < .12: o.update(penche=-1)
                 elif q["i"] and de > 1 - d.get("fleurs", .2): o.update(jardiniere=1 if de < .92 else 2)
                 if q["i"] == 0 and d.get("grille") and not q["vrai"]: o.update(grille=1, volets=None)
-                o["leger"] = q["i"] > 1 or (not q["vrai"] and len(s.fen["s"]) > 9)
+                o["leger"] = q["i"] > 1 or (not q["vrai"] and len(s.fen["s"]) > 9) or s.W > 25
                 v = near and q["vrai"]; H = fenetre(B, C.F[side], s.face(side, q["x"]), q["y"], q["w"], q["h"], C.opt(**o), v); C.H[side].append(H); v and C.vrais.append((side, H))
         dv = d.get("devanture"); po = d.get("porte", {})
         for i, q in enumerate(s.portes):
             side, x, w = q[:3]; t_ = s.face(side, x); v = near and s.ouvert > 0; bt = 2 if w > 1.35 else 1; mm, tt = matf(1.); mm = dict(rondins="kit_poutre", tole="kit_zinc").get(mm, mm)
             if dv and side == dv["cote"] and i == dv.get("porte", 0): lo, hi = dv["de"], dv["a"]; u = sorted((s.face(side, lo), s.face(side, hi))); devanture(C, side, *u, s.s0, min(2.72, s.hs[0] - .42), t_, w, v, dv.get("num", 0), dv.get("t", 1), dv.get("t", 1), dv.get("store")); continue
-            o = {**dict(tour=fo["tour"], porte="panneaux"), **po, **(d.get("porte2", dict(porte="planches", imposte=0)) if i else {}), "mur": mm, "t": tt, "sous": 3, "sansm": any(p["cote"] == side and abs(p["x"] - x) < p["w"] / 2 and p.get("sol", True) for p in d.get("porches", []))}; o["tour"] = "bloc" if mm == "kit_brique" and o["tour"] == "brique" and i == 0 else o["tour"]
+            o = {**dict(tour=fo["tour"], porte="panneaux"), **po, **(d.get("porte2", dict(porte="planches", imposte=0)) if i else {}), "mur": mm, "t": tt, "sous": d.get("sous", 3), "sansm": any(p["cote"] == side and abs(p["x"] - x) < p["w"] / 2 and p.get("sol", True) for p in d.get("porches", []))}; o["tour"] = "bloc" if mm == "kit_brique" and o["tour"] == "brique" and i == 0 else o["tour"]
             C.por(side, t_, s.s0, w, min(2.2 if v or not o.get("imposte") else 2.55, s.hs[0] - .3), v, bt, **o)
         # windows high in the gables
         if not T.get("plat"):

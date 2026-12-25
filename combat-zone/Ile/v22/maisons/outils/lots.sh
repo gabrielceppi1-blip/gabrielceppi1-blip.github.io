@@ -5,9 +5,9 @@ finit() { timeout 600 $P $O/bati.py lum $1 >> $M/log/c_$1.txt 2>&1; W=$($P $O/ma
 export -f coque finit
 ( printf "%s\n" "$@" | xargs -P 3 -I{} bash -c 'coque {}'; touch $M/log/coques_finies ) &
 set -- "$@"; while [ $# -gt 0 ]; do
-  L=""; for n in "$@"; do [ $M/cuisson/coque_$n.pkl -nt $M/log/depart ] || { [ $M/cuisson/coque_$n.pkl -nt $O/libre.py ] && grep -q "^FAIT" $M/log/c_$n.txt; } && L="$L $n"; [ $(echo $L | wc -w) -ge 5 ] && break; done
+  L=""; for n in "$@"; do [ $M/cuisson/coque_$n.pkl -nt $M/log/depart ] || { [ $M/cuisson/coque_$n.pkl -nt $O/libre.py ] && grep -q "^FAIT" $M/log/c_$n.txt; } && L="$L $n"; [ $(echo $L | wc -w) -ge 8 ] && break; done
   if [ -z "$L" ]; then [ -f $M/log/coques_finies ] && break; sleep 5; continue; fi
-  flock $S/v16/blender.lock timeout 1500 bash -c "for n in $L; do $P $O/cuire.py \$n 24 2>&1 | grep 'LUMIERE\|Error' >> $M/log/c_\$n.txt; done"
+  flock $S/v16/blender.lock timeout 1500 bash -c "for n in $L; do $P $O/cuire.py \$n 48 2>&1 | grep 'LUMIERE\|Error' >> $M/log/c_\$n.txt; done"
   printf "%s\n" $L | xargs -P 3 -I{} bash -c 'finit {}'
   R=""; for n in "$@"; do echo " $L " | grep -q " $n " || R="$R $n"; done; set -- $R
 done; echo "$(date -u +%H:%M) LOTS FINIS" >> $M/log/chaine.txt

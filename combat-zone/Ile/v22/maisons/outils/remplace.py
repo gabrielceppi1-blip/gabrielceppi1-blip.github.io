@@ -15,5 +15,7 @@ for k, (O, F) in par.items():
         tout.append(dict(vieux=k, i=i, neuf=n, dx=0, dz=0, tour=0, x=x, y=y, lieu=lieu(x, y), ouvert=int(C is O), pres=round(ecart(n))))
 for k, n in dict(eglise="eglise_val_01", chapelle="chapelle_val_01", chapelle_lierre="chapelle_val_02", eglise_creuse="eglise_val_02").items():
     for i, q in enumerate(I[k]["inst"]): tout.append(dict(vieux=k, i=i, neuf=n, dx=0, dz=0, tour=0, x=q[0], y=q[1], lieu=lieu(*q[:2]), ouvert=1, pres=999)); compte[n] = compte.get(n, 0) + 1
+GARDE = {("cabanon", 1)}                                     # nothing fits: today's model stays (the hill falls away at its only door)
+tout = [t for t in tout if (t["vieux"], t["i"]) not in GARDE]
 json.dump(tout, open(S + "v22/maisons/remplace.json", "w"), ensure_ascii=False, indent=0); mal = [t for t in tout if any(t is not u and t["neuf"] == u["neuf"] and math.hypot(t["x"] - u["x"], t["y"] - u["y"]) < 80 for u in tout)]
 print(len(tout), "buildings replaced by", len(compte), "different ones; open", sum(t["ouvert"] for t in tout), "most used", max(compte.values()), "| same one within 80 m:", [(t["neuf"], t["lieu"], t["x"], t["y"]) for t in mal]); print("unused:", [n for n in D if n not in compte])

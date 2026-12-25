@@ -92,7 +92,7 @@ def fenetre_(B, r, x, y, w, h, o, vrai=False):
     lg = o.get("leger")
     def bx(x0, x1, y0, y1, z0, z1, ff="xXyYzZ" if vrai else "xXyYZ", fil="y", ch=0.):
         """lg: a window high up or shut for good: no bevels, thin bars without sides."""
-        if lg: ch = 0; ff = "Z" if min(x1 - x0, y1 - y0) < .03 else "xXZ" if fil == "y" else "yYZ"
+        if lg: ch = 0; ff = ("Z" if min(x1 - x0, y1 - y0) < .03 else "xXZ" if fil == "y" else "yYZ") + ("z" if vrai else "")
         B.boite(q, x0, x1, y0, y1, z0, z1, bois, ff, tb, fil, ch)
     bx(a, a + k, b, d, -.03, .035); bx(c - k, c, b, d, -.03, .035); bx(a + k, c - k, d - k - f * .5, d, -.03, .035, fil="x"); bx(a + k, c - k, b, b + k, -.03, .045, fil="x")
     y1 = d - k - f * .5; imp = o.get("imposte") and h > 1.7
@@ -255,7 +255,7 @@ def tuiles(B, r, poly, mat, usure=1., t=0, evite=None, pct=.004):
         if ya > y1 - .04: break
         L = coupe(coupe(poly, 0, -1, -(ya + .01)), 0, 1, min(yb, y1)); 
         if not L: continue
-        a, b = min(p[0] for p in L), max(p[0] for p in L); PR = PR0 if j < j0 + 4 or P != "canal" else [(0, .004), (.45, .037), (1., .0)]; nk = len(PR); px = np.array([p[0] for p in PR]) * W; pz = np.array([p[1] for p in PR]); nx = np.gradient(pz, px)
+        a, b = min(p[0] for p in L), max(p[0] for p in L); PR = PR0 if j < j0 + 2 or P != "canal" else [(0, .004), (.45, .037), (1., .0)]; nk = len(PR); px = np.array([p[0] for p in PR]) * W; pz = np.array([p[1] for p in PR]); nx = np.gradient(pz, px)
         for i in range(math.floor((a - x0 - dec) / W), math.ceil((b - x0 - dec) / W) + 1):
             xa = x0 + dec + i * W; xm, ym = xa + W / 2, (ya + yb) / 2
             q = [(xa, ya), (xa + W, ya), (xa + W, min(yb, y1)), (xa, min(yb, y1))]; plein = True; e = len(poly)
@@ -272,7 +272,7 @@ def tuiles(B, r, poly, mat, usure=1., t=0, evite=None, pct=.004):
                     for m in range(nk): xx = xa + px[m] - (yy - ya) * tl; V.append((xx, yy, zz + pz[m])); N.append((-nx[m], (ep + .008) / H, 1.)); U.append((u0 + px[m] / k, v0 + (1 - (yy - ya - gl) / (H + rec)) / T["ny"] * .999))
                 for m in range(nk - 1): F += [(n0 + m, n0 + m + 1, n0 + nk + m + 1), (n0 + m, n0 + nk + m + 1, n0 + nk + m)]
                 n1 = len(V)                                  # the lower edge one sees from the street
-                if nk == 3: V += [(V[n0][0], ya + gl, .004), (V[n0 + 2][0], ya + gl, .004), V[n0 + 2], V[n0 + 1], V[n0]] if j < j0 + 9 else [(V[n0][0], ya + gl, .012), (V[n0 + 2][0], ya + gl, .012), V[n0 + 1]]; m_ = 5 if j < j0 + 9 else 3; N += [(0, -1., .15)] * m_; U += [(U[n0 + m][0], v0 + e / T["ny"]) for m, e in ((0, .93), (2, .93), (2, .985), (1, .985), (0, .985))[:m_]]; F += [(n1, n1 + 1, n1 + 2)] + ([(n1, n1 + 2, n1 + 3), (n1, n1 + 3, n1 + 4)] if m_ == 5 else []); continue
+                if nk == 3: V += [(V[n0][0], ya + gl, .004), (V[n0 + 2][0], ya + gl, .004), V[n0 + 2], V[n0 + 1], V[n0]] if j < j0 + 5 else [(V[n0][0], ya + gl, .012), (V[n0 + 2][0], ya + gl, .012), V[n0 + 1]]; m_ = 5 if j < j0 + 5 else 3; N += [(0, -1., .15)] * m_; U += [(U[n0 + m][0], v0 + e / T["ny"]) for m, e in ((0, .93), (2, .93), (2, .985), (1, .985), (0, .985))[:m_]]; F += [(n1, n1 + 1, n1 + 2)] + ([(n1, n1 + 2, n1 + 3), (n1, n1 + 3, n1 + 4)] if m_ == 5 else []); continue
                 for m in range(nk): x_, z_ = V[n0 + m][0], V[n0 + m][2]; V.append((x_, ya + gl, z_)); N.append((0, -1., .15)); U.append((U[n0 + m][0], v0 + .985 / T["ny"])); V.append((x_, ya + gl, z_ - ep if P != "canal" or j > j0 else pz[m] * .55)); N.append((0, -1., .15)); U.append((U[n0 + m][0], v0 + .93 / T["ny"]))
                 for m in range(nk - 1): z = n1 + 2 * m; F += [(z + 1, z + 3, z + 2), (z + 1, z + 2, z)]
                 if P == "plate" and abs(tl) > .03: V += [(xa, ya, 0), V[n0], V[n0 + nk], (xa, yb, 0)]; N += [(-1, 0, .2)] * 4; U += [U[n0]] * 4; z = len(V) - 4; F += [(z, z + 1, z + 2), (z, z + 2, z + 3)]
