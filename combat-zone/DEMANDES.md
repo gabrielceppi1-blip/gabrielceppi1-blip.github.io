@@ -528,3 +528,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **Téléphones bas de gamme : à vérifier nous-mêmes.** Ni lui ni ses amis n'en ont. Imiter un vieux téléphone (processeur bridé, peu de mémoire, petit écran), mesurer tous les modes, et réparer jusqu'à ce que ce soit jouable. Ne plus lui demander d'essayer sur un téléphone faible.
   - Précisé : pas besoin d'aller jusqu'aux téléphones à 100 €. **Limite basse : Samsung Galaxy S9**, qui doit bien jouer. Il cite aussi le J7 et le « J9 » : bien plus faibles qu'un S9, donc version réduite si possible, sans abîmer le reste.
   - **Corrigé par lui, version définitive : minimum Samsung Galaxy S10 et iPhone X** (il a dit « 8S ou iPhone 10 »). J7, J9 et S9 oubliés. L'iPhone X est le plus juste des deux (3 Go de mémoire, Safari).
+  - Téléphone : tout à la fin, quand il le dira. D'abord améliorer le jeu.
