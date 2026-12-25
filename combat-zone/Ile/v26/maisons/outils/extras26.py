@@ -88,6 +88,8 @@ def poutres(*L):
 def grenier_ouvert(s, B, C, near):
     """Under a broken roof: the boards of the loft, a few rafters."""
     r = SOL.a(0, 0, C.HA + .03); nappe(B, r, [(s.x0 + .1, s.y0 + .1), (s.x1 - .1, s.y0 + .1), (s.x1 - .1, s.y1 - .1), (s.x0 + .1, s.y1 - .1)], 0, "kit_planches")
+    for side in (C.A, C.Bs):                                 # the underside of the slopes: through a hole one sees boards, not the sky
+        r, k, c = C.pente(side); w = C.lg[side] / 2 + .1; run = (C.runA if side == C.A else C.runB); nappe(B, r, [(-w, 0), (w, 0), (w, run / c), (-w, run / c)], -.07, "kit_planches", False, 2.)
 def totem(x, y, num, h=5.2, w=3., t=0, angle=0.):
     """A sign on two posts by the road, seen from both sides."""
     def f(s, B, C, near):

@@ -68,11 +68,11 @@ def essai(nom):
         mc = meu.mean(1) if len(meu) else np.zeros((0, 3)); vides = [r for r in rooms if not any(r[0] < (q[1] + q[3]) / 2 < r[2] and r[1] < (q[2] + q[4]) / 2 < r[3] and r[4] - .1 < q[5] < r[4] + 1.5 for q in L) and not len(mc[(mc[:, 0] > r[0]) & (mc[:, 0] < r[2]) & (mc[:, 1] > r[1]) & (mc[:, 1] < r[3]) & (mc[:, 2] > r[4]) & (mc[:, 2] < r[4] + 1.3)])]; vides and F.append(f"{len(vides)} empty rooms"); "garni" in a and a["garni"]["k"] < 0 and F.append("furniture light to bake")
     # from outside: a face seen from behind first, and the near shape against what stops people
     Bn = bvh(near if not len(ins) else np.concatenate([near, ins]), vit); Bc = bvh(C[np.linalg.norm(np.cross(C[:, 1] - C[:, 0], C[:, 2] - C[:, 0]), axis=1) > 1e-7]); rev = tot = ec = nc = 0; W = max(x1 - x0, y1 - y0) / 2 + 9; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; pts = []
-    for i in range(1500):
+    for i in range(1500):                                    # broken houses: one may look in by the holes of the roof, never see the sky through the house
         t = rng.uniform(0, 2 * math.pi); o = np.array([cx + math.cos(t) * W, cy + math.sin(t) * W, rng.uniform(1.2, 9.)]); g = np.array([rng.uniform(x0, x1), rng.uniform(y0, y1), rng.uniform(.3, max(1., a["taille"][5] * .85))]); d = (g - o) / np.linalg.norm(g - o); e, p = devant(Bn, o, d)
         if p is None: continue
         tot += 1
-        if e is None or e - p > .6: rev += 1; pts.append(tuple(float(v) for v in np.round(o + d * p, 1)))
+        if e is None or e - p > .6 and "_aba_" not in nom: rev += 1; pts.append(tuple(float(v) for v in np.round(o + d * p, 1)))
     for i in range(1200):                                    # at the height of the legs and of the chest
         t = rng.uniform(0, 2 * math.pi); z = rng.uniform(.95, 1.7) + (min(r[4] for r in rooms) if D else 0); s = rng.uniform(-1, 1); o = np.array([cx + math.cos(t) * W - math.sin(t) * s * W * .7, cy + math.sin(t) * W + math.cos(t) * s * W * .7, z]); d = np.array([-math.cos(t), -math.sin(t), 0]); h = Bn.ray_cast(Vector(o), Vector(d), 60.)[3]; k = Bc.ray_cast(Vector(o), Vector(d), 60.)[3]
         if h is None and k is None: continue
