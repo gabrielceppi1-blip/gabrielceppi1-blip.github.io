@@ -514,3 +514,9 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **Gilets niveau 2 et 3 encore là alors qu'il avait demandé de les enlever** (V1.9.1) : plus aucun, dans aucun mode.
 - Objets qui traversaient les murs : corrigé en grande partie avec la V2.6, à finir (169 cas).
 - **But à terme : que quelqu'un rachète le jeu**, d'ici 6 mois à 1 an, avec des joueurs dedans. Sinon le garder et le continuer. Donc droits propres : modèles et sons à licence vérifiée et auteurs cités, tout le reste à nous ; noms repris de Call of (atouts, modes) et noms de vraies armes à revoir avant une vente ou le Play Store.
+
+## 25 décembre 2026, vers 22 h 40 : on ne répare plus Montambre actuelle
+- « Note avant » dans ses messages dictés = **Montambre**. Il veut une **MONTAMBRE 2**, au choix dans le jeu.
+- D'autres routes ont le même défaut que celle de l'église, mais réparer la map actuelle « ça sert à rien du tout » : on fait la nouvelle proprement. Arrêtés : routes, pont du train, fermes et manoir sur Montambre actuelle.
+- Continuent, car ça sert partout : poignées des armes, caisses dans les maisons, butin, gilets, maisons qui changent d'un coup, gels, **murs invisibles** (à tous les corriger), beauté générale.
+- « Il faut vraiment faire un travail de finition. »
