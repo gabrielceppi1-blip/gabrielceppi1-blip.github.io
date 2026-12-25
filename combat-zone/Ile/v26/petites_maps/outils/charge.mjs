@@ -1,0 +1,3 @@
+import {createRequire} from 'module';import {pathToFileURL} from 'url';const V='/tmp/claude-0/s/676820219990/scratchpad/view/node_modules/three/';
+export async function resolve(s,c,n){if(s==='three')return{url:pathToFileURL(V+'build/three.module.js').href,shortCircuit:true};if(s.startsWith('three/addons/'))return{url:pathToFileURL(V+'examples/jsm/'+s.slice(13)).href,shortCircuit:true};if(s.startsWith('three/'))return{url:pathToFileURL(V+s.slice(6)).href,shortCircuit:true};return n(s,c)}
+export async function load(u,c,n){if(u.endsWith('.js')&&(u.includes('/Ile/')||u.includes('/code')))return n(u,{...c,format:'module'});return n(u,c)}

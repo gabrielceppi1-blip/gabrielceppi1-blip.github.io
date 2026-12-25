@@ -116,9 +116,16 @@ def decoupe(et, L):
         if any(croise(q, v) for v in et.bloque) or any(croise(q, v) for t in et.escs for v in t): et.rate = True; return
         et.pieces.remove(r); et.pieces += [(r[0], r[1], c - e, r[3]), (c + e, r[1], r[2], r[3])] if ax == "x" else [(r[0], r[1], r[2], c - e), (r[0], c + e, r[2], r[3])]; et.cloisons.append((ax, c, r))
     et.ouvre()
+def Etage_vide(vide, R0, z, h, portes, *a):
+    """A floor with a place no partition crosses and no furniture fills (a site of the small maps)."""
+    if not vide: return PL.Etage(R0, z, h, portes, *a)
+    zo = PL.zone; PL.zone = lambda sd, r, x, w, *k: x if sd == "vide" else zo(sd, r, x, w, *k)
+    try: e = PL.Etage(R0, z, h, [*portes, ("vide", vide, 0)], *a)
+    finally: PL.zone = zo
+    e.portes = list(portes); return e
 class Maison:
     def __init__(s, nom, d):
-        s.nom, s.d = nom, d; s.g = random.Random(d.get("graine", nom)); s.EP = d.get("ep", .35); s.x0, s.y0, s.x1, s.y1 = d["pied"]; s.W, s.D = s.x1 - s.x0, s.y1 - s.y0; s.cx, s.cy = (s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2; s.s0 = d["s0"]; s.hs = d["hs"]; s.portes = d["portes"]; s.ouvert = d.get("ouvert", 1); s.esc2 = None; s.jard = []; s.zs = [s.s0 + sum(s.hs[:i]) for i in range(len(s.hs) + 1)]; s.etages = []; s.fen = {k: [] for k in "snew"}; s.esc = None; s.annexes = []
+        s.nom, s.d = nom, d; s.g = random.Random(d.get("graine", nom)); s.EP = d.get("ep", .35); s.x0, s.y0, s.x1, s.y1 = d["pied"]; s.W, s.D = s.x1 - s.x0, s.y1 - s.y0; s.cx, s.cy = (s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2; s.s0 = d["s0"]; s.hs = d["hs"]; s.portes = d["portes"]; s.ouvert = d.get("ouvert", 1); s.esc2 = None; s.montees = []; s.jard = []; s.zs = [s.s0 + sum(s.hs[:i]) for i in range(len(s.hs) + 1)]; s.etages = []; s.fen = {k: [] for k in "snew"}; s.esc = None; s.annexes = []
         e = s.EP; R0 = (s.x0 + e, s.y0 + e, s.x1 - e, s.y1 - e); ans = s.ans = d.get("annexes") or ([d["annexe"]] if d.get("annexe") else []); s.trous_an = []; P0 = [(q[0], q[1], q[2]) for q in s.portes]
         for an in ans:                                       # a wing against one side: its own door way through the wall
             a = an["pied"]; side = an["cote"]; k = 0 if side in "sn" else 1; lo, hi = max(a[k], R0[k]) + .3, min(a[k + 2], R0[k + 2]) - .3; tr = (side, an.get("xt", (lo + hi) / 2), min(1.1, hi - lo)); s.trous_an.append(tr); P0 = P0 + [tr] if s.ouvert else P0
@@ -126,7 +133,8 @@ class Maison:
             s.esc2 = None; axe = d.get("axe", "x")
             if d.get("combles"):                             # the attic: a flat ceiling at 2.2 m, as wide as the slopes allow
                 T = d["toit"]; hc = d["combles"].get("h", 2.2); demi = (s.D if axe == "x" else s.W) / 2; b = demi - (hc + DALLE + .1 - d.get("genou", .3)) / T.get("pente", .85) - .08; rc = b * 0 + (demi - b if T.get("croupe") == "plein" else 0); s.R2 = (R0[0] + rc, s.cy - b, R0[2] - rc, s.cy + b) if axe == "x" else (s.cx - b, R0[1] + rc, s.cx + b, R0[3] - rc)
-            for essai in range(4000 if d.get("combles") or d.get("hall") else 30):
+            if d.get("pile"): s.empile(R0, P0)
+            for essai in range(0 if d.get("pile") else 4000 if d.get("combles") or d.get("hall") else 30):
                 g = random.Random(f"{nom}{essai}{d.get('graine', 0)}"); E = PL.escalier(R0, s.hs[0], P0, g) if s.ouvert > 1 else None; box = [(E["box"], E["pied"])] if E else []; e0 = PL.Etage(R0, s.s0, s.hs[0] - DALLE, P0, box, d.get("pieces") if not d.get("plan0") else 1, g); L = [e0]; d.get("plan0") and decoupe(e0, d["plan0"])
                 if E and E["mur"] in d.get("esc_sauf", "") and essai < 3900: continue
                 if d.get("hall") and essai < 3900:
@@ -151,8 +159,22 @@ class Maison:
                 if E and s.ouvert > 1: L.append(PL.Etage(R0, s.zs[1], s.hs[1] - DALLE, [], esc1, d.get("pieces2"), g))
                 if E2: L.append(PL.Etage(s.R2, s.zs[2], hc, [], [(E2["trou"], E2["palier"])], d["combles"].get("pieces", 2), g)); s.esc2 = E2
                 if not any(v.rate for v in L) and (E or s.ouvert < 2): break
-            s.esc, s.etages = E, L; s.ouvert = len(L); s.essais = essai
+            if not d.get("pile"): s.esc, s.etages = E, L; s.ouvert = len(L); s.essais = essai; s.montees = [e_ for e_ in (E, s.esc2) if e_]
         s.fenetres()
+    def empile(s, R0, P0):
+        """Any number of floors one over the other, each flight in its own place; d['terrasse']: a last flight to the flat roof."""
+        d = s.d; N = s.ouvert; nb = d.get("pile"); nf = N - 1 + bool(d.get("terrasse")); large = lambda v, m: (v[0] - m, v[1] - m, v[2] + m, v[3] + m)
+        for essai in range(6000):
+            g = random.Random(f"{s.nom}p{essai}{d.get('graine', 0)}"); E = []; ok = True
+            for i in range(nf):
+                e = PL.escalier(R0, s.hs[i], P0 if i == 0 else [], g, .95 if i else 1., 1.32 if i == 0 else 1.24)
+                if not e or (e["mur"] in d.get("esc_sauf", "") and essai < 5000) or i and any(croise(u, large(v, .7)) for u in (e["box"], e["pied"]) for v in (E[-1]["trou"], E[-1]["palier"])): ok = False; break
+                E.append(e)
+            if not ok: continue
+            L = []
+            for i in range(N): esc = ([(E[i - 1]["trou"], E[i - 1]["palier"])] if i else []) + ([(E[i]["box"], E[i]["pied"])] if i < nf else []); L.append(Etage_vide(d.get("vide") if i == 0 else None, R0, s.zs[i], s.hs[i] - DALLE, P0 if i == 0 else [], esc, nb[min(i, len(nb) - 1)] if isinstance(nb, (list, tuple)) else None, g))
+            if not any(v.rate for v in L): break
+        s.montees = E; s.esc = E[0]; s.etages = L; s.essais = essai
     def face(s, side, v): return dict(s=v - s.cx, n=s.cx - v, e=v - s.cy, w=s.cy - v)[side]
     def fenetres(s):
         d, g = s.d, s.g; f = d.get("fen", {}); w, h = d.get("fw", .95), d.get("fh", 1.35); pas = d.get("pas", 2.5); ans = s.ans; dv = d.get("devanture")
@@ -208,6 +230,7 @@ class Maison:
                 m, t = matf(HA + .6); m = PLAT.get(m, m); H = fenetre(B, C.F[side], d["combles"].get("dx", 0.) * (1 if side in "se" else -1), s.zs[-1] + .85, .95, 1.1, C.opt(**{**fo, "mur": m, "t": t, "volets": vol, "genre": 1, "imposte": 0}), near); C.H[side].append(H); near and C.vrais.append((side, H))
         per = {}; sans = ()
         if s.ouvert and near:
+            if d.get("breche") and d.get("terrasse"): sd, u_, w_ = d["breche"]; u_, w_ = sorted((s.face(sd, u_), s.face(sd, w_))); per.setdefault(sd, []).append((u_, s.zs[-1] + .02, w_, C.HA + .3))
             for side, x, w in s.trous_an: t_ = s.face(side, x); per.setdefault(side, []).append((t_ - w / 2, s.s0, t_ + w / 2, s.s0 + 2.05))
         murs(C, M, sans, per)
         if d.get("coins"): c = d["coins"]; C.coins(mat=c[0], h=c[1] if len(c) > 1 else .31, haut=c[2] if len(c) > 2 else None)
@@ -228,7 +251,8 @@ class Maison:
         for a in d.get("auvents", []) if HA - s.s0 > 3.7 else []: side, x = s.portes[a[0]][:2]; auvent(B, C.F[side], s.face(side, x), s.s0 + 2.95, 1.9, 1.05, a[1], C.o)
         for a in d.get("appentis", []): appentis(C, a[0], *a[1:])
         for x in d.get("lucarnes", []): C.lucarne(C.A if d.get("axe", "x") == "x" else C.Bs, x, HA + .45, .8, 1., tour="rien", volets=None, bars=1, croix=1, ml=d.get("mluc", "kit_planches"), tl=d.get("tl", 0)); d.get("lucn") and C.lucarne(C.Bs if d.get("axe", "x") == "x" else C.A, x, HA + .45, .8, 1., tour="rien", volets=None, bars=1, croix=1, ml=d.get("mluc", "kit_planches"), tl=d.get("tl", 0))
-        if T.get("plat"): corniche(C, HA - .20, s=.22); rambarde_plate(C, .5); [cheminee(B, s.cx + x, s.cy + y, HA - .5, HA + 1.5, .9, .5, C.mur_, C.t, 2) for x, y in ((-s.W * .3, s.D * .2), (s.W * .3, -s.D * .12))]
+        if d.get("terrasse") and s.ouvert: s.terrasse(B, C, near)
+        elif T.get("plat"): corniche(C, HA - .20, s=.22); rambarde_plate(C, .5); [cheminee(B, s.cx + x, s.cy + y, HA - .5, HA + 1.5, .9, .5, C.mur_, C.t, 2) for x, y in ((-s.W * .3, s.D * .2), (s.W * .3, -s.D * .12))]
         else: C.toit(descentes={C.A: d.get("desc", [1]), C.Bs: [-1], **{k: [] for k in "snew" if k not in (C.A, C.Bs)}}, casse=C.A if d.get("casse") else 0, rive=T.get("rive", "kit_bois_peint"), pannes=T.get("pannes", not ct), gout=T.get("gout", True))
         for c in d.get("chem", []): C.chem(c[0] * C.L, c[1], c[2], c[3], .5, c[4], 0, c[5])
         F = C.F["s"]; dv0 = s.portes[0]
@@ -250,6 +274,33 @@ class Maison:
             for x in PL.fenetres(u, v, [(q[1] - q[2] / 2 - .4, q[1] + q[2] / 2 + .4) for q in P], .85, 2.6, .62): vr = near and s.ouvert > 0; H = fenetre(B, C.F[sd], fc(sd, x), s.s0 + .95, .85, min(1.15, h - 1.35), C.opt(**{**fo, "mur": mm, "t": tt, "volets": s.d.get("volets") if v - u > 3 else None}), vr); C.H[sd].append(H); vr and C0.vrais.append((sd, H, C))
             for q in P: C.por(sd, fc(sd, q[1]), s.s0, q[2], 2.1, near and s.ouvert > 0, tour=fo["tour"], porte="planches", mur=mm, t=tt, sous=3)
         murs(C, m, (OPP[side],)); s.d.get("coins") and C.coins(mat=s.d["coins"][0]); C.toit(descentes={C.A: [1], C.Bs: [], **{k: [] for k in "snew" if k not in (C.A, C.Bs)}}, rive=T.get("rive", "kit_bois_peint"), gout=T.get("gout", True)); [C.chem(c[0] * C.L, c[1], c[2], c[3], .5, c[4], 0, c[5]) for c in an.get("chem", [])]; an.get("soub") and C.soubassement(an["soub"][1], an["soub"][0]); return C
+    def cabane(s):
+        """The hut over the last flight: its outline, and the side one leaves it by."""
+        E = s.montees[-1]; q = E["trou"]; k = .16; v = E["vers"]; b = [q[0] - k, q[1] - k, q[2] + k, q[3] + k]; i = dict(w=0, s=1, e=2, n=3)[v]; b[i] = q[i] + (.05 if i > 1 else -.05); return b, v
+    def terrasse(s, B, C, near):
+        """A flat roof one walks on: slab with its hole, wall all round, hut of the stairs."""
+        z = s.zs[-1]; e = .28; w = s.d.get("mur_terrasse", 1.0); F = C.F; W, D = s.W, s.D; x0, y0, x1, y1 = s.x0, s.y0, s.x1, s.y1; M_ = s.d["murs"][-1]
+        for side, f in F.items():
+            l = C.lg[side] / 2; br_ = s.d.get("breche"); S_ = [(-l, l)]
+            if br_ and br_[0] == side: u, v = sorted((s.face(side, br_[1]), s.face(side, br_[2]))); S_ = [(p, q_) for p, q_ in ((-l, u), (v, l)) if q_ - p > .05]; B.face(f, [(u, z + .01, 0), (v, z + .01, 0), (v, z + .01, -e), (u, z + .01, -e)], "kit_pierre_seuil"); [B.boite(f, p - .02, p + .02, z, C.HA, -e, 0, C.mur_, "xX", C.t) for p in (u, v)]; B.bute(f.P(np.array([(u, z, .1), (v, z, .1), (v, z, -e - .1), (u, z, -e - .1)], float)))
+            for p, q_ in S_:
+                B.boite(f, p - .05, q_ + .05, C.HA, C.HA + .1, -e - .05, .08, C.pierre, "xXyYzZ" if not B.loin else "xXYZ", 0, "x", .02); g_ = R(f.p(0, 0, -e), -f.x, f.y); mur(B, g_, max(-q_, -l + e), min(-p, l - e), z, C.HA, C.mur_, C.t, (), (), 1.4); B.bute(g_.P(np.array([(-q_, z, 0), (-p, z, 0), (-p, C.HA + .1, 0), (-q_, C.HA + .1, 0)], float))); B.bute(f.P(np.array([(p, C.HA + .1, 0), (q_, C.HA + .1, 0), (q_, C.HA + .1, -e), (p, C.HA + .1, -e)], float)))
+        if s.montees and s.d.get("terrasse") != "dehors": q = s.montees[-1]["trou"]; P = [(x0, y0, q[0], y1), (q[2], y0, x1, y1), (q[0], y0, q[2], q[1]), (q[0], q[3], q[2], y1)]
+        else: q = None; P = [(x0, y0, x1, y1)]
+        for a, b, c, d_ in P:
+            if c - a > .02 and d_ - b > .02: nx, ny = (1, 1) if B.loin else (max(1, round((c - a) / 2)), max(1, round((d_ - b) / 2))); [B.face(SOL.a(0, 0, z), [(a + (c - a) * i / nx, b + (d_ - b) * j / ny), (a + (c - a) * (i + 1) / nx, b + (d_ - b) * j / ny), (a + (c - a) * (i + 1) / nx, b + (d_ - b) * (j + 1) / ny), (a + (c - a) * i / nx, b + (d_ - b) * (j + 1) / ny)], s.d.get("sol_terrasse", "kit_pierre_seuil")) for i in range(nx) for j in range(ny)]; B.bute([(a, b, z), (c, b, z), (c, d_, z), (a, d_, z)])
+        if q is None: return
+        b, v = s.cabane(); H = z + 2.35; cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2; G = dict(s=(R((cx, b[1], 0), (1, 0, 0), (0, 0, 1)), b[2] - b[0]), n=(R((cx, b[3], 0), (-1, 0, 0), (0, 0, 1)), b[2] - b[0]), e=(R((b[2], cy, 0), (0, 1, 0), (0, 0, 1)), b[3] - b[1]), w=(R((b[0], cy, 0), (0, -1, 0), (0, 0, 1)), b[3] - b[1]))
+        for side, (f, l) in G.items():
+            l /= 2
+            if side == v: B.boite(f, -l, l, z + 2.12, H, -.1, .0, "kit_poutre", "yYzZ", 0, "x"); [B.boite(f, *x, z, H, -.12, .02, "kit_poutre", "xXzZ", 0, "y") for x in ((-l, -l + .1), (l - .1, l))]; continue
+            mur(B, f, -l, l, z, H, M_[1] if M_[1] not in PLAT else PLAT[M_[1]], M_[2], (), (), 1.2); B.bute(f.P(np.array([(-l, z, 0), (l, z, 0), (l, H, 0), (-l, H, 0)], float)))
+        B.boite(SOL.a(0, 0, H), b[0] - .22, b[2] + .22, b[1] - .22, b[3] + .22, 0, .1, "kit_zinc", "xXyYzZ"); B.bute([(b[0], b[1], H + .1), (b[2], b[1], H + .1), (b[2], b[3], H + .1), (b[0], b[3], H + .1)]); B.bute([(b[0], b[1], H), (b[0], b[3], H), (b[2], b[3], H), (b[2], b[1], H)])
+    def gaine(s, M, E, z):
+        """The inner faces of the hut and of the hole of the roof."""
+        q = E["trou"]; v = E["vers"]; lo, hi = z - DALLE, z + 2.35; F = dict(s=[(q[2], q[1]), (q[0], q[1])], n=[(q[0], q[3]), (q[2], q[3])], w=[(q[0], q[1]), (q[0], q[3])], e=[(q[2], q[3]), (q[2], q[1])])
+        for side, (a, b) in F.items(): h = z if side == v else hi; M.poly([(*a, lo), (*b, lo), (*b, h), (*a, h)], "Planches blanches", "meuble", True)
+        M.poly([(q[0], q[1], hi), (q[0], q[3], hi), (q[2], q[3], hi), (q[2], q[1], hi)], "Planches blanches", "meuble", True)
     # ----- the rooms -----
     def interieur(s):
         """The furnished rooms; gives the V1.8 house back, ready for fini()."""
@@ -262,11 +313,12 @@ class Maison:
         for i, et in enumerate(s.etages):
             for p, role in zip(et.pieces, roles[i]):
                 mur_, sol, pla = s.papiers(role, g); tr = E and E["trou"]; dans = lambda: tr and croise(tr, p, .02)
-                bas_ = [None, E and E["trou"], s.esc2 and s.esc2["trou"]][i]; hau = [E and E["trou"], s.esc2 and s.esc2["trou"], None][i]; r = M.piece(*p, z=et.z, h=et.h, mur=mur_, sol=sol, plafond=pla, vide=False, nom=role, tremie=bas_ if bas_ and croise(bas_, p, .02) else None, tremie_h=hau if hau and croise(hau, p, .02) else None); s.rooms.append((r, et, role, p))
+                bas_ = s.montees[i - 1]["trou"] if i else None; hau = s.montees[i]["trou"] if i < len(s.montees) else None; r = M.piece(*p, z=et.z, h=et.h, mur=mur_, sol=sol, plafond=pla, vide=False, nom=role, tremie=bas_ if bas_ and croise(bas_, p, .02) else None, tremie_h=hau if hau and croise(hau, p, .02) else None); s.rooms.append((r, et, role, p))
             for ax, c, a, b, p, q in et.passages: M.passage("y" if ax == "x" else "x", c - .06, c + .06, a, b, z=et.z, bois=bois)
-        for E, z0_, z1_ in [(e_, s.zs[k_], s.zs[k_ + 1]) for k_, e_ in enumerate((s.esc, s.esc2)) if e_]:
+        for E, z0_, z1_ in [(e_, s.zs[k_], s.zs[k_ + 1]) for k_, e_ in enumerate(s.montees)]:
             m = OUT[E["mur"]]; v = OUT[E["vers"]]; gauche = (-v[1], v[0]) == m; ramp = "d" if gauche else "g"; M.escalier(E["x"], E["y"], E["vers"], z0_, E["h"], E["larg"], E["long"], bois if bois.startswith("Bois") else "Bois sombre", ramp); L, h, u0 = E["long"], E["h"], (-1 if gauche else 1) * (E["larg"] / 2); P = lambda t, u, z: (E["x"] + v[0] * t - v[1] * u, E["y"] + v[1] * t + v[0] * u, z0_ + z)
             t0 = L * .22; M.poly([P(t0, u0, 0), P(L, u0, 0), P(L, u0, h - .18), P(t0, u0, h * t0 / L - .08)], "Lambris", "meuble", True, two=True); M.poly([P(L, -E["larg"] / 2 - .03, 0), P(L, E["larg"] / 2 + .03, 0), P(L, E["larg"] / 2 + .03, h - .16), P(L, -E["larg"] / 2 - .03, h - .16)], "Lambris", "meuble", True, two=True)
+            if E is s.montees[-1] and d.get("terrasse"): s.gaine(M, E, z1_); continue
             q = E["trou"]; z = z1_; k = 0 if E["vers"] in "ew" else 1; o = OPP[E["mur"]]; c = bord(q, o); a, b = q[k], q[k + 2]; mk = (lambda t, y_: (t, y_, z)) if k == 0 else (lambda t, y_: (y_, t, z)); M.garde_corps(mk(a, c), mk(b, c), 1., "Bois sombre"); st = a if E["vers"] in "en" else b; M.garde_corps(mk(st, q[1 - k]), mk(st, q[3 - k]), 1., "Bois sombre")
         E = s.esc
         # leaves of the true doors
@@ -282,7 +334,7 @@ class Maison:
         for n, (r, et, role, p) in enumerate(s.rooms):
             rec = Releve(T, J); meuble(PL.Meubleur(rec, r, et, [f[:5] for f in F if f[3] < r["z"] + r["h"] and f[4] > r["z"]], random.Random(f"{s.nom}{n}{role}{d.get('gm', 0)}"), lambda q: T(q)), role); s.degage(rec, et, p); rec.joue(M)
         for i, (r, et, role, p) in enumerate(s.rooms):
-            if d.get("poutres", 1) and r["plafond"] == "Plafond bois" and not any(e_ and croise(e_["trou"], p, .02) for e_ in (s.esc, s.esc2)): M.poutres(r, max(2, round((p[3] - p[1]) / 1.4)), sens="x")
+            if d.get("poutres", 1) and r["plafond"] == "Plafond bois" and not any(e_ and croise(e_["trou"], p, .02) for e_ in s.montees): M.poutres(r, max(2, round((p[3] - p[1]) / 1.4)), sens="x")
         return M
     def degage(s, rec, et, p):
         """Every doorway, door and foot of the stairs of a room must see the others: a man of 0.6 m."""

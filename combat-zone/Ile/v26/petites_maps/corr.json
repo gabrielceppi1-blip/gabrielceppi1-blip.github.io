@@ -1,0 +1,92 @@
+[
+[
+"cartes.js",
+"import {creux} from './sol_rue.js';\n",
+"import {creux} from './sol_rue.js';\nimport {visage} from './petites26.js';\n"
+],
+[
+"cartes.js",
+"BUS,VILLE,...ESC];\n",
+"BUS,VILLE,...ESC];\n/* the new look of the small maps: one table */visage(CARTES,MULTI);\n"
+],
+[
+"cartes.js",
+"box(h,-.35))))continue}",
+"box(h,K.marge??-.35))))continue}"
+],
+[
+"cartes.js",
+"// The fence.\n",
+"if(K.graine!==undefined)seed=K.graine;\n// The fence.\n"
+],
+[
+"cartes.js",
+"things.push(['conteneur_'+'abc'[q++%3],X,Y,d,h+e*.5,1])",
+"things.push(['conteneur_mur_'+'abc'[q++%3],X,Y,d,h+e*.5,1])"
+],
+[
+"cartes.js",
+"for(let i=0;i<12;i++)for(const a of H)for(const b of H)",
+"for(let i=K.graine===undefined?0:12;i<12;i++)for(const a of H)for(const b of H)"
+],
+[
+"cartes.js",
+"for(let i=0;i<40;i++){let n=0;for(const e of loose)",
+"for(let i=K.graine===undefined?0:40;i<40;i++){let n=0;for(const e of loose)"
+],
+[
+"cartes.js",
+"big=e=>e.house||e.k==='halle',box=",
+"big=e=>e.house||e.k==='halle'||e.k==='halle_pet',box="
+],
+[
+"cartes.js",
+"||a.k==='chantier'||",
+"||a.k==='chantier'||a.k==='chantier_pet'||"
+],
+[
+"cartes.js",
+"const RING={port:[['conteneur_a',26],['conteneur_b',26],['caisse_b',10]],village:[['maison',9],['maison_bourg',8],['etage',4],",
+"const RING={port:[['conteneur_ind_a',26],['conteneur_ind_b',26],['caisse_b',10]],village:[['maison_mai_11',5],['maison_val_06',3],['maison_bou_11',3],['maison_eta_11',3],"
+],
+[
+"cartes.js",
+"ville:[['immeuble',8],['residence',8],['immeuble_ocre',4],['etage',6],",
+"ville:[['maison_pet_11',3],['maison_pet_01',2],['maison_pet_09',2],['maison_pet_19',3],['immeuble_ocre',4],['maison_eta_11',4],"
+],
+[
+"cartes.js",
+"industrie:[['entrepot',5],['depot',4],['silo',5],['manufacture',3],",
+"industrie:[['entrepot_ind_1',3],['depot_ind_1',2],['silo_ind_1',6],['maison_pet_06',1],"
+],
+[
+"cartes.js",
+"['cheminee',2],['sapin',30]],foret",
+"['cheminee_ind',2],['sapin',30]],foret"
+],
+[
+"cartes.js",
+"['rocher_3',44],['chalet',4]],champs",
+"['rocher_3',44],['maison_cha_11',2],['maison_cha_12',2]],champs"
+],
+[
+"cartes.js",
+"['ferme_blanche',2],['silo',3],['eolienne',3]",
+"['maison_fer_11',2],['silo_ind_1',3],['eolienne',3]"
+],
+[
+"air.js",
+"import {ILE,AIR2} from './iles.js';\n",
+"import {ILE,AIR2} from './iles.js';\nimport {HEURES} from './petites26.js';\n"
+],
+[
+"air.js",
+"for(const k in DE)AIRS[k]={...JOUR",
+"Object.assign(DE,HEURES);for(const k in DE)AIRS[k]={...JOUR"
+],
+[
+"charge_liste.js",
+"export const POSES=new Set('",
+"export const POSES=new Set('chantier_pet conteneur_mur_a conteneur_mur_b conteneur_mur_c halle_pet maison_pet_01 maison_pet_02 maison_pet_03 maison_pet_04 maison_pet_05 maison_pet_06 maison_pet_07 maison_pet_08 maison_pet_09 maison_pet_10 maison_pet_11 maison_pet_15 maison_pet_17 maison_pet_19 phare_pet serre_pet "
+]
+]
