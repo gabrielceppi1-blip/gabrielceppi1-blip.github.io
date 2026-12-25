@@ -41,13 +41,17 @@ def touche(A, B):
     return True
 NAT = ("sapin", "arbre", "buisson", "rocher", "bois_mort", "l13_bord", "detritus", "plaque_egout", "pan_", "panneau", "mat_route", "tas_", "terre_"); print("== placed", len(I), "things inside, triangles of collision", len(TT))
 # 1. overlaps
-G = [(k, q, emprise(k, q, .12)) for k, q in I if not k.startswith(NAT) and F[k]["col"]]; out = []
+def large(k, q):
+    """The whole of what stops people: porches, pumps and posts stand outside the walls."""
+    A = col(k).reshape(-1, 3); lo, hi = A.min(0), A.max(0); e = q[4]; cs, sn = math.cos(math.radians(q[3])), math.sin(math.radians(q[3])); u, v_ = (lo[0] + hi[0]) / 2 * e, (lo[1] + hi[1]) / 2 * e; return q[0] + u * cs - v_ * sn, q[1] + u * sn + v_ * cs, (hi[0] - lo[0]) / 2 * e, (hi[1] - lo[1]) / 2 * e, cs, sn
+G = [(k, q, large(k, q)) for k, q in I if not k.startswith(NAT) and len(col(k))]; out = []
 for i, (k, q, A) in enumerate(G):
     for l, r, B in G[:i]:
         if math.hypot(A[0] - B[0], A[1] - B[1]) < math.hypot(A[2], A[3]) + math.hypot(B[2], B[3]) and touche(A, B):
             zk, zl = q[2] + boite(k)[1][2] * q[4], r[2] + boite(l)[1][2] * r[4]
             if zk < r[2] + .05 or zl < q[2] + .05: continue
-            c = mk(monde(col(k), q)).overlap(mk(monde(col(l), r)))
+            hors = lambda T: T[[t[:, 2].max() > sol(*t.mean(0)[:2]) + .08 for t in T]]      # steps that are buried do not count
+            c = [hors(monde(col(k), q)), hors(monde(col(l), r))]; c = len(c[0]) and len(c[1]) and mk(c[0]).overlap(mk(c[1]))
             if c and not (k == l and k.startswith(("cloture", "mur_pierre"))): out.append(f"{k}({q[0]:.1f},{q[1]:.1f})/{l}({r[0]:.1f},{r[1]:.1f})")
 print("OVERLAPS", len(out), "; ".join(out[:40]))
 # 2. in the air or sunk

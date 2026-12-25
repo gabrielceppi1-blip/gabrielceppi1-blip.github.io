@@ -28,7 +28,7 @@ Les voitures gardent leur nom : le jeu les change déjà lui-même (autos_lieux.
 | lampadaire | 34, -82.5 | lampadaire_route | 34, -82.5, 100° | v25/pret |
 | table_pique | -18.5, -62 | vie_table_pique_nique | -18.5, -62, 0° | v25/pret |
 | herissons | -52, -92 | herissons_ind | -52, -92, 12° | v25/pret/industrie |
-| (nouveau) |  | maison_val_12 | 55, -91, 188° | v22/pret |
+| (nouveau) |  | maison_rou_21 | 54, -91, 188° | v26/maisons/pret |
 | (nouveau) |  | maison_fer_24 | 75, -78, 118° | v26/maisons/pret |
 | (nouveau) |  | vie_boite_lettres_1 | 50.6, -85.4, 0° | v25/pret |
 | (nouveau) |  | vie_linge | 60.4, -97.4, 20° | v25/pret |
@@ -63,15 +63,17 @@ Les voitures gardent leur nom : le jeu les change déjà lui-même (autos_lieux.
 | banc_bois | 76.5, -14 | banc_ville | 76.5, -14, 90° | v25/pret |
 | lampadaire | 94, -34 | lampadaire_route | 94, -34, 0° | v25/pret |
 | lampadaire | 94.5, -12 | lampadaire_route | 94.5, -12, 0° | v25/pret |
-| cabane | 100, -4 | maison_ron_24 | 101.4, -3.4, 180° | v26/maisons/pret |
+| cabane | 100, -4 | maison_ron_24 | 103.4, -3.4, 90° | v26/maisons/pret |
+| fut | 104.8, -7 | fut | 109.4, -8.6, 0° | ancien objets |
+| fut | 105.4, -6.5 | fut | 110, -8.1, 0° | ancien objets |
 | barriere_ville | 92.6, -40 | barriere_chantier | 92.6, -40, 95° | v25/pret |
 | barriere_ville | 92.6, -37 | barriere_chantier | 92.6, -37, 88° | v25/pret |
-| (nouveau) |  | vieille_station_granval | 100, -68, 235° | v25/pret |
-| (nouveau) |  | maison_fer_21 | 60, -44, 200° | v26/maisons/pret |
+| (nouveau) |  | maison_rou_22 | 101, -69, 235° | v26/maisons/pret |
+| (nouveau) |  | maison_rou_23 | 65, -48, 80° | v26/maisons/pret |
 | (nouveau) |  | pan_essence | 90.5, -57.5, 235° | v25/pret |
 | (nouveau) |  | vie_boite_lettres_0 | 74.4, -33.6, 90° | v25/pret |
 | (nouveau) |  | vie_linge | 63.6, -18.6, 80° | v25/pret |
-| (nouveau) |  | vie_pot_fleurs | 74.6, -25.4, 0° | v25/pret |
+| (nouveau) |  | vie_pot_fleurs | 74.4, -27.2, 0° | v25/pret |
 | (nouveau) |  | vie_jardiniere | 107.6, -38.4, 90° | v25/pret |
 | (nouveau) |  | vie_jardiniere | 107.6, -22.6, 90° | v25/pret |
 | (nouveau) |  | l13_dir_2 | 91.8, 6.2, 0° | v26/ligne13/data |
@@ -100,7 +102,7 @@ Les voitures gardent leur nom : le jeu les change déjà lui-même (autos_lieux.
 | grumes | 98, 12 | grumes | 98.9, 8.6, 92° | ancien plus_bus |
 | grumes | 101.2, 11.6 | grumes | 101.6, 8.4, 88° | ancien plus_bus |
 | grumes | 99.7, 11.8 | grumes | 100.3, 8.5, 90° | ancien plus_bus |
-| tracteur_rouge | 100, 6 | tracteur_rouge | 105.4, 4.6, 220° | ancien rues2 |
+| tracteur_rouge | 100, 6 | tracteur_rouge | 107.6, 6.4, 200° | ancien rues2 |
 | grumes | 108, 26.5 | ôté |  |  |
 | lampadaire | 93.8, 33 | lampadaire_route | 93.8, 33, 0° | v25/pret |
 | rayonnage | 114.5, 57 | ôté |  |  |
@@ -108,7 +110,7 @@ Les voitures gardent leur nom : le jeu les change déjà lui-même (autos_lieux.
 | table_pique | 71, 39.5 | vie_table_pique_nique | 71, 39.5, 30° | v25/pret |
 | (nouveau) |  | maison_fer_25 | 100.5, 73, 245° | v26/maisons/pret |
 | (nouveau) |  | maison_fer_23 | 64, 77.5, 338° | v26/maisons/pret |
-| (nouveau) |  | maison_gra_22 | 62, 39, 0° | v26/maisons/pret |
+| (nouveau) |  | maison_gra_22 | 58.6, 41, 0° | v26/maisons/pret |
 | (nouveau) |  | vie_boite_lettres_2 | 72.6, 68.8, 20° | v25/pret |
 | (nouveau) |  | vie_linge | 57.6, 85.4, 10° | v25/pret |
 | (nouveau) |  | vie_tas_bois | 70.6, 83.4, 60° | v25/pret |
@@ -131,7 +133,7 @@ Les voitures gardent leur nom : le jeu les change déjà lui-même (autos_lieux.
 |---|---|---|---|---|
 | maison_sana | 0, 94 | maison_san_01 | 0, 94, 0° | v22/pret |
 | fontaine | 0, 75.5 | fontaine_valcendre | 0, 75.5, 0° | v25/pret |
-| abribus | 13.5, 66.3 | abribus_valcendre | 13.5, 66.3, 0° | v25/pret |
+| abribus | 13.5, 66.3 | abribus_valcendre | 14.3, 65.2, 0° | v25/pret |
 | arret_13 | 8.5, 65.2 | l13_arret_4 | 8.5, 65.2, 0° | v26/ligne13/data |
 | banc_bois | -7.5, 72 | banc_ville | -7.5, 72, 10° | v25/pret |
 | banc_bois | 7.5, 71.3 | banc_ville | 7.5, 71.3, 350° | v25/pret |
@@ -144,7 +146,7 @@ Les voitures gardent leur nom : le jeu les change déjà lui-même (autos_lieux.
 | gabions | -23.5, 90 | gabions_ind | -23.5, 90, 90° | v25/pret/industrie |
 | gabions | 21.5, 85 | gabions_ind | 21.5, 85, 80° | v25/pret/industrie |
 | sacs_sable | -18.5, 79.5 | sacs_angle | -18.5, 79.5, 160° | v25/pret |
-| (nouveau) |  | maison_val_11 | -46, 76, 0° | v22/pret |
+| (nouveau) |  | maison_val_11 | -46, 78.8, 0° | v22/pret |
 | (nouveau) |  | maison_cha_23 | -74.5, 68.5, 45° | v26/maisons/pret |
 | (nouveau) |  | vie_boite_lettres_1 | -39.6, 69.6, 0° | v25/pret |
 | (nouveau) |  | vie_linge | -52.6, 84.4, 0° | v25/pret |
@@ -178,6 +180,7 @@ Les voitures gardent leur nom : le jeu les change déjà lui-même (autos_lieux.
 | conteneur_a | -119, 26 | conteneur_ind_a | -119, 26, 80° | v25/pret/industrie |
 | conteneur_c | -122, -8 | conteneur_ind_c | -122, -8, 95° | v25/pret/industrie |
 | conteneur_b | -84, -32 | conteneur_ind_b | -84, -32, 10° | v25/pret/industrie |
+| tonneaux | -92, -34 | tonneaux | -90.6, -36.4, 90° | ancien rues0 |
 | lampadaire | -76, -11 | lampadaire_route | -76, -11, 180° | v25/pret |
 | lampadaire | -77, 24 | lampadaire_route | -77, 24, 180° | v25/pret |
 | rayonnage | -108, -35 | ôté |  |  |
@@ -193,7 +196,6 @@ Les voitures gardent leur nom : le jeu les change déjà lui-même (autos_lieux.
 | (nouveau) |  | l13_dir_5 | -64.8, -1.6, 0° | v26/ligne13/data |
 | (nouveau) |  | l13_brasero | -79.6, -8.4, 0° | v26/ligne13/data |
 | (nouveau) |  | l13_brasero | -74.8, 11.4, 0° | v26/ligne13/data |
-| (nouveau) |  | l13_glissiere_b | -83.4, -38.4, 90° | v26/ligne13/data |
 | (nouveau) |  | l13_jalon | -74.8, -18.6, 0° | v26/ligne13/data |
 | (nouveau) |  | l13_jalon | -65.8, 21.4, 0° | v26/ligne13/data |
 | (nouveau) |  | l13_borne_13 | -62.4, 13.6, 90° | v26/ligne13/data |
@@ -211,6 +213,7 @@ Les voitures gardent leur nom : le jeu les change déjà lui-même (autos_lieux.
 | table_pique | -51, -52 | vie_table_pique_nique | -51, -52, 20° | v25/pret |
 | (nouveau) |  | maison_val_05 | -8, 34, 100° | v22/pret |
 | (nouveau) |  | maison_cha_26 | 20, -45, 8° | v26/maisons/pret |
+| (nouveau) |  | maison_rou_24 | 33, 50, 180° | v26/maisons/pret |
 | (nouveau) |  | vie_boite_lettres_1 | 26.6, -50.4, 0° | v25/pret |
 | (nouveau) |  | vie_linge | 12.4, -39.6, 90° | v25/pret |
 | (nouveau) |  | vie_velo_vert | 27, -41.4, 60° | v25/pret |
