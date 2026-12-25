@@ -483,3 +483,12 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Un quartier d'immeubles. Repère donné : l'esprit du premier Fortnite (Tilted Towers, Pleasant Park, Salty Springs, Dusty Depot) : chaque coin a son nom, son style, et on le reconnaît tout de suite. L'idée seulement : plans, noms et bâtiments à nous.
 - « Carré » et « un peu RP » : des lieux crédibles, où on sent que des gens vivent et travaillent, agréables pour les joueurs.
 - Montambre reste en ligne tant que la nouvelle n'est pas prouvée et validée par lui. Lui montrer le plan avant de construire.
+- Début le **26 décembre au soir**, quand la V2.6 et ses bugs sont finis. Map refaite en entier. Précisions données ensuite :
+  - Taille : **au plus la moitié en plus** de Montambre, jamais plus.
+  - **Train** : des rails qui passent près de presque tous les quartiers.
+  - **Collines** où on se bat bien au sniper, avec vue d'en haut sur les autres.
+  - **Tyroliennes**, dont une qui monte tout en haut de la colline ; grues ; tours d'observation (il aime celles qu'on a).
+  - Un **coin neigé**, un coin normal, un **coin d'eau** : lac avec sa petite île (il adore celle qu'on a déjà).
+  - **Résidentiel** : une vraie allée de maisons. **Village** : maisons collées les unes aux autres, certaines où on n'entre pas, c'est normal pour lui.
+  - Aussi buildings, ville, fermes, industrie. Belles routes, beaux chemins.
+  - Ambiance : l'esprit du premier chapitre de Fortnite, pas les suivants. Plans, noms et bâtiments à nous. « Que le jeu soit agréable. » « J'ai hâte. »
