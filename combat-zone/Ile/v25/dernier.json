@@ -443,5 +443,10 @@
 "quad.js",
 "if(!(q.busy&&(q.other>0||AI.actors",
 "if(!(q.busy&&(/* nobody counts the time of the others any more once the driver has closed the game */c.net?.on&&q.other>0||AI.actors"
+],
+[
+"image.js",
+"step(.0031308,c));c=(c-.5)*con+.5;",
+"step(.0031308,c));/* what stands in the shade stays readable: the darkest tones are lifted, black stays black */c*=1.+exp(-8.*dot(max(c,vec3(0.)),vec3(.3,.59,.11)));c=(c-.5)*con+.5;"
 ]
 ]
