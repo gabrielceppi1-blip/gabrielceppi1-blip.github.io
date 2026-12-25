@@ -463,3 +463,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Ses vidéos (dont celles des maps d'escarmouche de BO6) servent de modèle de RESSENTI pour le tir, les déplacements, la visée, les armes, les textures et la beauté du jeu ; pas pour les maps, qui restent les nôtres.
 - Mode « Test » : ANNULÉ par lui (« y a pas besoin »). Ne pas le faire ni le reproposer.
 - Accueil du menu : défis du jour bien affichés (comme sur ses images de menus) ; enlever en bas « Classe en main » et « Pack du jour, 20 % de moins » ; « Escouade 1/4 » en haut ; « Inviter un ami » et « J'ai un code » en haut à droite.
+- 25 décembre, 16 h 05 : les 4 skins de la V2.6 sont ANNULÉS (« on s'en bat les couilles »). Machines 2 et 3 du cloud fermées à sa demande : tout dans la même conversation, 5 équipes au maximum, ne plus en créer.

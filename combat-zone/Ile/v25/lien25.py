@@ -35,7 +35,7 @@ if __name__ == "__main__":
             for k in ("relief", "rugosite_metal"):
                 if k in m: (keep if n in ("armes.json", "armes2.json") or re.match("Arme|Gants", nom) else drop).add(m[k])
             if "couleur" in m: keep.add(m["couleur"])
-    drop |= {n for n in F if re.fullmatch(r"p_.*_n\.webp", n)} | {"route_relief.webp", "film.webm"}; drop -= keep
+    drop |= {n for n in F if re.fullmatch(r"p_.*_n\.webp", n)} | {"route_relief.webp", "film.webm"}; drop -= keep | {n for n in F if n.startswith("sol_")}
     # what was packed the last time and has not changed is kept
     MEM = OUT + ".json"; clef = lambda p: f"{os.path.realpath(p)}|{os.path.getsize(p)}|{os.path.getmtime(p)}"; mem = json.load(open(MEM)) if os.path.exists(MEM) else {}; la = set(os.listdir(OUT + "/f"))
     R = {n: mem[clef(p)] for n, p in F.items() if mem.get(clef(p), [""])[0] == n and set(mem[clef(p)][3::2]) <= la}; print("gardés", len(R), flush=True)
