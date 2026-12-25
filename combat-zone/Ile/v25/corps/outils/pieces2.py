@@ -98,6 +98,8 @@ if faire2('cheveux_braise'): # swept back, a crest on top, a long plait on the b
     o=Piece();coiffe(o,rim_f,lambda a,q:1+1.5*np.exp(-(((a+PI/2)%PI-PI/2)/.35)**2)*(q>.35))
     for i in range(9):
         for d in(-.022,.0,.022): e=.55+i*.20;aa=0 if e<PI/2 else PI;ee=e if e<PI/2 else PI-e;b=CA.pt(np.array([aa]),np.array([ee]),.002)[0]+[d,0,0];n=n1(b-CA.c);meches(o,courbe([b,b+n*.020+[d*.2,0,-.012],b+n*.022+[d*.5,-.002,-.045]],8),.0085,TH,0,k=6)
+    for sg in(-1,1): # two long locks on each side of the face
+        for k_,(a_,e_,dx) in enumerate(((.74,.40,0.),(.90,.30,.012),(1.04,.22,.020))): b=CA.pt(np.array([sg*a_]),np.array([e_]),.002)[0];n=n1(b-CA.c);m1=CA.pt(np.array([sg*(a_+.10)]),np.array([-.06]),.012)[0];m2=CA.pt(np.array([sg*(a_+.06)]),np.array([-.55]),.017)[0];y_=J['neck_01'][1];z_=J['neck_01'][2];meches(o,courbe([b-n*.003,b+n*.010,m1,m2,[sg*(.088+dx),y_+.000,z_+.095-.02*k_],[sg*(.100+dx),y_-.070-.012*k_,z_+.128-.03*k_]],20),.0105,Wtresse,0,k=7)
     b=CA.pt(np.array([PI]),np.array([.05]),.012)[0];L=courbe([b+[0,.02,0],b+[0,-.03,-.028],[0,J['neck_01'][1]-.05,zc-.165*K],[.012,J['spine_03'][1]+.06,zc-.198*K],[.0,J['spine_02'][1]+.02,zc-.198*K]],54);tresse(o,L,.0200,Wtresse,0,5.5);P,F=tube(L[-7:]+[0,-.006,0],[.012,.0125,.012,.0125,.012,.0125,.011],10);o.met(P,F,Wtresse(P),1,4)
     P,F=tube(L[2:5],[.021,.022,.021],12);o.met(P,F,Wtresse(P),1,4);o.fin('cheveux_braise',s)
 if faire2('epaule_braise'): # hers: a great shoulder of three curved blades on the left, a small one on the right
@@ -108,6 +110,9 @@ if faire2('epaule_braise'): # hers: a great shoulder of three curved blades on t
         if sg>0:
             for k_,lg in((-.42,.055),(.0,.085),(.42,.055)): p=T.pt(np.array([.040]),np.array([k_]),.030)[0];n=n1(p-(T.a+T.d*.04));pointe(o,courbe([p-n*.012,p+n*lg*.5,p+n*lg+[0,lg*.35,-lg*.25]],12),.0120,A.rigide(12*8,{f'upperarm_{x}':.70,f'clavicle_{x}':.30}),1,4,k=8)
     o.fin('epaule_braise',s)
+if faire2('queue_braise'):
+    o=Piece();y=J['pelvis'][1]+.015;b=TO.pt(np.array([Yt(y)]),np.array([np.pi]),-.004)[0];L=courbe([b+[0,0,.012],b+[0,-.04,-.100],b+[.02,-.15,-.215],b+[.11,-.26,-.300],b+[.23,-.30,-.315],b+[.34,-.23,-.300],b+[.385,-.11,-.290],b+[.35,-.01,-.290]],64);t=np.linspace(0,1,64)
+    P,F=tube(L,.0235*(1-t)**.6+.0055+.0012*np.sin(t*np.pi*40)*(1-t),12);o.met(P,F,A.rigide(len(P),{'pelvis':1.}),0,5);d=n1(L[-1]-L[-4]);u=n1(np.cross(d,[1,.2,0]));v=np.cross(d,u);B,G=boite(.062,.085,.014,.006,3,(4,5,1),bombe=.003,trap=.98);o.met(L[-1]+B[:,:1]*u+(B[:,1:2]+.034)*d+(B[:,2:]-.007)*v,G,A.rigide(len(B),{'pelvis':1.}),1,4);o.fin('queue_braise',s)
 # ================================================== CROCODILE ==================================================
 def section(z,yc_,w,ht_,hb,n=28,p=.80): a=np.linspace(0,2*PI,n,endpoint=False);c,s_=np.cos(a),np.sin(a);return np.stack([np.sign(c)*abs(c)**p*w,yc_+np.where(s_>0,np.sign(s_)*abs(s_)**p*ht_,s_*hb),np.full(n,z)],1)
 def loft(S,n): m=len(S);P=np.concatenate(S+[S[0].mean(0)[None],S[-1].mean(0)[None]]);F=np.vstack([tri(quads(m,n,True)),[[m*n,(j+1)%n,j] for j in range(n)],[[m*n+1,(m-1)*n+j,(m-1)*n+(j+1)%n] for j in range(n)]]);return P,F
@@ -143,7 +148,7 @@ if faire2('tete_croc'):
         for x in((-.026,.026) if not fem else (0,)): y=np.interp(z,G_[:,0],G_[:,1]+G_[:,3])+KT;b=np.array([x,y-.014,z]);B,G=boite(.012 if fem else .020,h_*1.6,.034,.005,2,(1,3,2),trap=.4);B=B-[0,0,.017];B[:,1]+=h_*.6;B[:,2]=B[:,2]*(1-.62*np.clip(B[:,1]/(h_*1.4),0,1))-.30*np.clip(B[:,1],0,1);o.met(b+B,G,WT(len(B)),0,5)
     o.fin('tete_croc',s)
 if faire2('queue_croc'):
-    o=Piece();y=J['pelvis'][1]+.010;b=TO.pt(np.array([Yt(y)]),np.array([PI]),-.045)[0];l_=1.06 if fem else 1.;L=courbe([b+[0,.0,.02],b+[0,-.06,-.110],b+[.015,-.26,-.235],b+[.055,-.50*l_,-.300],b+[.14,-.66*l_,-.400],b+[.25,-.71*l_,-.540],b+[.33,-.66*l_,-.660]],60);t=np.linspace(0,1,60);r=(.078 if not fem else .066)*(1-t)**.72+.006;P,F=tube(L,r,14);o.met(P,F,A.rigide(len(P),{'pelvis':1.}),0,5);T=n1(np.gradient(L,axis=0))
+    o=Piece();y=J['pelvis'][1]+.010;b=TO.pt(np.array([Yt(y)]),np.array([PI]),-.045)[0];l_=.80 if fem else 1.;L=courbe([b+[0,.0,.02],b+[0,-.05,-.110],b+[.02,-.17*l_,-.235],b+[.09,-.28*l_,-.340],b+[.21,-.335*l_,-.420],b+[.35,-.31*l_,-.460],b+[.47,-.22*l_,-.460],b+[.55,-.11*l_,-.430]],60);t=np.linspace(0,1,60);r=(.078 if not fem else .066)*(1-t)**.72+.006;P,F=tube(L,r,14);o.met(P,F,A.rigide(len(P),{'pelvis':1.}),0,5);T=n1(np.gradient(L,axis=0))
     for i in range(4,57,3 if not fem else 4):
         up=n1(np.array([0,1,-.25])-T[i]*(np.array([0,1,-.25])@T[i]));la=np.cross(up,T[i]);h_=.040*(1-t[i])**.35*(1.15 if fem else 1);
         for x in((-1,1) if t[i]<.55 and not fem else (0,)): c=L[i]+up*r[i]*.86*(1 if x==0 else .90)+la*x*r[i]*.52;B,G=boite(.011,h_*1.5,.040*(1-t[i]*.5),.004,2,(1,3,2),trap=.35);B=B-[0,0,.02*(1-t[i]*.5)];B[:,1]+=h_*.45;B[:,2]=B[:,2]*(1-.70*np.clip(B[:,1]/(h_*1.2),0,1));o.met(c+B[:,:1]*la+B[:,1:2]*n1(up+la*x*.35)+B[:,2:]*T[i],G,A.rigide(len(B),{'pelvis':1.}),1,5)
@@ -243,6 +248,11 @@ if faire2('cheveux_ermite'): # bald on top, long at the sides and back, on the s
     for c in range(2):
         for a0 in np.r_[np.linspace(1.28,2*PI-1.28,44 if c==0 else 36)]:
             a_=(a0+PI)%(2*PI)-PI;q=abs(a_);e=.62-.22*sm(q,1.3,2.0)-.05*c+.06*r_.random();b=CA.pt(np.array([a_]),np.array([e]),.002)[0];n=n1(b-CA.c);m=CA.pt(np.array([a_]),np.array([e-.55]),.014+.006*c)[0];z=J['neck_01'][1]-.030-.055*r_.random()-.03*sm(q,2.0,3.0);f=np.array([np.sin(a_)*.118,z,zc*0+J['neck_01'][2]+np.cos(a_)*.112]);meches(o,courbe([b-n*.004,b+n*.008,m,(m+f)/2+n1((f-CA.c)*[1,0,1])*.014,f,f+n1((f-CA.c)*[1,0,1])*.014-[0,.022,0]],18),.0100,Wtresse,0,k=6)
+    def cote(a0,e0,a1,e1,m=9,h=.006): # a lock that follows the skull from the parting to the side
+        d=lambda a,e:np.array([np.sin(a)*np.cos(e),np.sin(e),np.cos(a)*np.cos(e)]);u,v=d(a0,e0),d(a1,e1);w=np.arccos(np.clip(u@v,-1,1));T=np.array([(np.sin((1-t)*w)*u+np.sin(t*w)*v)/np.sin(w) for t in np.linspace(0,1,m)]);return CA.pt(np.arctan2(T[:,0],T[:,2]),np.arcsin(np.clip(T[:,1],-1,1)),h*np.sin(np.linspace(.12,1,m)*PI*.62))
+    for sg in(-1,1):
+        for i in range(15):
+            q=i/14;e0=.57+q*1.75;back=e0>PI/2;L=cote(sg*(PI-.03) if back else sg*.03,PI-e0 if back else e0,sg*(1.22+.95*q),.16-.05*q+.05*r_.random(),h=.0075+.003*r_.random());meches(o,lisser(L,16),.0118,TH,0,k=6)
     o.fin('cheveux_ermite',s)
 if faire2('tresse_ermite'): # hers: a long grey plait over the left shoulder, locks at the temples
     o=Piece();b=np.array([.062,J['neck_01'][1]+.045,J['neck_01'][2]+.040]);L=courbe([b,b+[.020,-.035,.050],[.090,J['neck_01'][1]-.075,TO.pt(np.array([Yt(hc)]),np.array([.55]),.050)[0][2]+.012],[.088,yc-.01,TO.pt(np.array([Yt(yc)]),np.array([.50]),.056)[0][2]],[.078,J['spine_02'][1]+.005,TO.pt(np.array([Yt(J['spine_02'][1])]),np.array([.45]),.052)[0][2]]],58);L[12:]=hors(L,.046)[12:];L=g1(L,1.6,axis=0,mode='nearest');tresse(o,L,.0190,Wtresse,0,6.);P,F=tube(L[-6:-2],[.0145,.016,.016,.0145],10);o.met(P,F,Wtresse(P),1,1)

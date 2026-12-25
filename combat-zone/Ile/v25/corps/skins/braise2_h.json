@@ -1,0 +1,422 @@
+{
+ "echelle": 1.1,
+ "camo": {},
+ "nom": "Braise",
+ "base": "h",
+ "visage": 2,
+ "graine": 120,
+ "poussiere": [
+  0.2,
+  0.16,
+  0.15
+ ],
+ "couleurs": {
+  "plaque": [
+   0.185,
+   0.115,
+   0.11
+  ],
+  "plaque2": [
+   0.155,
+   0.11,
+   0.108
+  ],
+  "os_": [
+   0.34,
+   0.29,
+   0.24
+  ],
+  "corne": [
+   0.22,
+   0.185,
+   0.165
+  ],
+  "pointe": [
+   0.36,
+   0.3,
+   0.24
+  ],
+  "cuir": [
+   0.235,
+   0.15,
+   0.115
+  ],
+  "sangle": [
+   0.29,
+   0.195,
+   0.145
+  ],
+  "metal": [
+   0.38,
+   0.29,
+   0.19
+  ],
+  "gomme": [
+   0.15,
+   0.125,
+   0.115
+  ],
+  "lueur": [
+   0.9,
+   0.3,
+   0.05
+  ],
+  "peau": [
+   0.36,
+   0.085,
+   0.07
+  ],
+  "toile": [
+   0.235,
+   0.165,
+   0.15
+  ],
+  "drap": [
+   0.265,
+   0.085,
+   0.08
+  ],
+  "crin": [
+   0.115,
+   0.06,
+   0.055
+  ]
+ },
+ "teintes": {
+  "0": "plaque",
+  "1": "os_",
+  "2": "plaque2",
+  "3": "gomme",
+  "4": "metal",
+  "5": "plaque2",
+  "6": "lueur"
+ },
+ "peau": {
+  "image": "middleage_caucasian_male/middleage_lightskinned_male_diffuse.png",
+  "teinte": [
+   0.5,
+   0.15,
+   0.125
+  ],
+  "sature": 0.75,
+  "gain": 0.92,
+  "taches": 0.0,
+  "motif": {
+   "t": "ecorce",
+   "f": 46.0
+  },
+  "braises": {
+   "largeur": 0.0032,
+   "maille": 11.0,
+   "force": 0.55
+  }
+ },
+ "tete": {
+  "place": [
+   0.5,
+   0,
+   1024
+  ],
+  "yeux": [
+   0.9375,
+   0.9375,
+   128
+  ],
+  "iris": "brownlight",
+  "sourcils": "eyebrow009",
+  "poils": {
+   "crane": 0,
+   "barbe": 0.35,
+   "couleur": [
+    0.05,
+    0.03,
+    0.03
+   ]
+  },
+  "oeil": [
+   [
+    0.62,
+    0.16,
+    0.05
+   ],
+   [
+    1.0,
+    0.62,
+    0.12
+   ]
+  ]
+ },
+ "pieces": [
+  {
+   "nom": "chemise",
+   "part": 0,
+   "place": [
+    0,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "pantalon",
+   "part": 0,
+   "place": [
+    0,
+    0.5,
+    1024
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "bottes",
+   "part": 3,
+   "place": [
+    0.75,
+    0,
+    768
+   ],
+   "teintes": {
+    "0": "cuir",
+    "1": "sangle",
+    "3": "gomme",
+    "4": "metal",
+    "5": "cuir"
+   }
+  },
+  {
+   "nom": "gants",
+   "part": 2,
+   "place": [
+    0.4375,
+    0.5,
+    256
+   ],
+   "teintes": {
+    "0": "cuir",
+    "1": "sangle",
+    "2": "plaque2"
+   }
+  },
+  {
+   "nom": "col",
+   "part": 0,
+   "place": [
+    0.4375,
+    0.75,
+    256
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "manchettes",
+   "part": 0,
+   "place": [
+    0.9375,
+    0.125,
+    256
+   ],
+   "teintes": {
+    "0": "toile",
+    "1": "sangle"
+   }
+  },
+  {
+   "nom": "plastron_braise",
+   "part": 1,
+   "place": [
+    0.25,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "plaque",
+    "1": "os_",
+    "2": "plaque2",
+    "3": "gomme",
+    "4": "metal",
+    "5": "plaque2",
+    "6": "lueur"
+   },
+   "motif": {
+    "t": "forge",
+    "chaud": [
+     0.23,
+     0.058,
+     0.042
+    ]
+   },
+   "braises": {
+    "largeur": 0.0052,
+    "maille": 6.5,
+    "force": 0.62
+   }
+  },
+  {
+   "nom": "epaulieres",
+   "part": 1,
+   "place": [
+    0.25,
+    0.5,
+    768
+   ],
+   "teintes": {
+    "0": "plaque",
+    "1": "pointe",
+    "5": "plaque2"
+   },
+   "motif": {
+    "t": "forge",
+    "chaud": [
+     0.23,
+     0.058,
+     0.042
+    ],
+    "zones": [
+     0,
+     5
+    ]
+   },
+   "braises": {
+    "largeur": 0.0052,
+    "maille": 6.5,
+    "force": 0.62
+   }
+  },
+  {
+   "nom": "jambieres",
+   "part": 1,
+   "place": [
+    0.75,
+    0.5,
+    768
+   ],
+   "teintes": {
+    "0": "plaque",
+    "1": "os_",
+    "2": "plaque2",
+    "3": "gomme",
+    "4": "metal",
+    "5": "plaque2",
+    "6": "lueur"
+   },
+   "motif": {
+    "t": "forge",
+    "chaud": [
+     0.23,
+     0.058,
+     0.042
+    ]
+   },
+   "braises": {
+    "largeur": 0.0052,
+    "maille": 6.5,
+    "force": 0.62
+   }
+  },
+  {
+   "nom": "manteau_braise",
+   "part": 1,
+   "place": [
+    0.5,
+    0.75,
+    512
+   ],
+   "teintes": {
+    "0": "drap",
+    "1": "sangle"
+   },
+   "braises": {
+    "largeur": 0.004,
+    "maille": 5.0,
+    "force": 0.3
+   }
+  },
+  {
+   "nom": "cornes",
+   "part": 4,
+   "place": [
+    0.5,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "0": "corne",
+    "1": "plaque2"
+   },
+   "braises": {
+    "largeur": 0.003,
+    "maille": 12.0,
+    "force": 0.45
+   }
+  },
+  {
+   "nom": "queue_braise",
+   "part": 1,
+   "place": [
+    0.625,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "0": "peau",
+    "1": "corne"
+   },
+   "motif": {
+    "t": "ecailles",
+    "f": 95.0,
+    "dos": "peau",
+    "ventre": "peau",
+    "tache": "plaque2",
+    "bandes": 0.4,
+    "zones": [
+     0
+    ]
+   },
+   "braises": {
+    "largeur": 0.0032,
+    "maille": 9.0,
+    "force": 0.45
+   }
+  },
+  {
+   "nom": "ceinture",
+   "part": 1,
+   "place": [
+    0.625,
+    0.75,
+    512
+   ],
+   "teintes": {
+    "0": "plaque2",
+    "1": "sangle",
+    "2": "metal",
+    "4": "metal",
+    "5": "cuir"
+   }
+  }
+ ],
+ "budget": {
+  "gilet": [
+   12500,
+   3600
+  ],
+  "casque": [
+   2400,
+   700
+  ],
+  "peau": [
+   2700,
+   560
+  ]
+ },
+ "eclat": [
+  0.55,
+  0.42
+ ]
+}
