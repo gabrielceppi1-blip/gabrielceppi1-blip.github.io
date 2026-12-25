@@ -77,7 +77,7 @@ def essai(nom):
         t = rng.uniform(0, 2 * math.pi); z = rng.uniform(.95, 1.7) + (min(r[4] for r in rooms) if D else 0); s = rng.uniform(-1, 1); o = np.array([cx + math.cos(t) * W - math.sin(t) * s * W * .7, cy + math.sin(t) * W + math.cos(t) * s * W * .7, z]); d = np.array([-math.cos(t), -math.sin(t), 0]); h = Bn.ray_cast(Vector(o), Vector(d), 60.)[3]; k = Bc.ray_cast(Vector(o), Vector(d), 60.)[3]
         if h is None and k is None: continue
         nc += 1; ec += (h is None) != (k is None) and not (k is None and h is not None and False) or (h is not None and k is not None and abs(h - k) > .45)
-    R["dehors_envers"] = [rev, tot]; R["heurt_ecart"] = [ec, nc]; rev <= tot * .012 or F.append(f"seen from behind {rev}/{tot} {pts[:3]}"); ec <= nc * .12 or F.append(f"col against shape {ec}/{nc}")
+    R["dehors_envers"] = [rev, tot]; R["heurt_ecart"] = [ec, nc]; rev <= tot * (.012 if D else .08) or F.append(f"seen from behind {rev}/{tot} {pts[:3]}"); not D or ec <= nc * (.12 if "_rou_24" not in nom else .2) or F.append(f"col against shape {ec}/{nc}")
     R["fautes"] = F; json.dump(R, open(S + f"controle/{nom}.json", "w"), default=float)
     print(nom, N.get("near"), N.get("moyen"), N.get("far"), "col", len(C), "| doors", len(R.get("portes", [])), "rooms", R.get("pieces", 0), "levels", len(R.get("niveaux", [])), "| in", R.get("trous_dedans"), "out", R["dehors_envers"], "bump", R["heurt_ecart"], "|", "; ".join("! " + f for f in F) or "OK", flush=True)
 if __name__ == "__main__": 

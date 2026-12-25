@@ -6,7 +6,7 @@ from kit import mur, tuiles, enseigne, fenetre, nappe
 from ruines import tas, poutre
 BP = "kit_bois_peint"
 def feuille(B, p, n, u, k, t):
-    """One leaf: four corners, a little folded, seen from outside."""
+    """One leaf (one side only, as on the trees): four corners, a little folded, seen from outside."""
     v = np.cross(n, u); a, b, c, d = p - u * k * .55, p + v * k * .42 + n * k * .18, p + u * k * .6, p - v * k * .42 + n * k * .18
     B.tri(BP, [a, d, c, b] if np.dot(np.cross(d - a, c - a), n) > 0 else [a, b, c, d], n, [(0, 0), (.1, .05), (.2, 0), (.1, -.05)], t)
 def lierre(side, x, w, h, graine=1, dens=1., tons=(7, 7, 1, 7, 4)):
