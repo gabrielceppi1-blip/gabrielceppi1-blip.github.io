@@ -36,7 +36,12 @@ def donnees(D):
             if k.startswith('kit_') and k!='kit_vitre':d.update(couleur=k+'_col.webp',relief=k+'_nor.webp',rugosite_metal=k+'_arm.webp')
             for c in('couleur','relief','rugosite_metal'):
                 if d.get(c) and not os.path.exists(D+d[c]) and not os.path.exists(BEAU+d[c]):mal.append(f'image absente : {d[c]} ({k}, {n})')
-        bu.update(j.get('butin') or {});po[n]=p['portes'];ecrit(j,'plus_'+n+'.json');t=D+'plus_'+n+'.bin'
+        bu.update(j.get('butin') or {});L=bu.get(n,[])
+        for x,y,z,z1 in p.get('butin',[]):
+            q=[v for v in L if v[:3]==[x,y,z]]
+            if len(q)!=1:mal.append(f'{n} : butin {x}, {y} absent')
+            for v in q:v[2]=z1
+        po[n]=p['portes'];ecrit(j,'plus_'+n+'.json');t=D+'plus_'+n+'.bin'
         if os.path.exists(t):os.remove(t)
         shutil.copy(MOD+n+'.bin',t)
     # what stands in the way
@@ -45,6 +50,10 @@ def donnees(D):
             L=I.get(k,[]);q=[v for v in L if math.hypot(v[0]-x,v[1]-y)>.3]
             if len(q)!=len(L)-1:mal.append(f"{p['neuf']} : {k} vers {x}, {y} : {len(L)-len(q)} trouvé")
             I[k]=q
+        for k,x,y,u,w in p.get('pousser',[]):
+            q=[v for v in I.get(k,[]) if math.hypot(v[0]-x,v[1]-y)<.3];g=math.radians(p['tour'])
+            if len(q)!=1:mal.append(f"{p['neuf']} : {k} vers {x}, {y} absent")
+            for v in q:v[0]=round(v[0]+u*math.cos(g)-w*math.sin(g),2);v[1]=round(v[1]+u*math.sin(g)+w*math.cos(g),2)
         for x,y,dx,dy in p.get('quads',[]):
             q=[v for v in pl['quads'] if math.hypot(v[0]-x,v[1]-y)<.3]
             if len(q)!=1:mal.append(f'quad vers {x}, {y} absent')
@@ -89,6 +98,17 @@ def donnees(D):
     U,V=u[eau],v[eau];bo=[float(U.min()-2.5),float(V.min()-2.5),float(U.max()+2.5),float(V.max()+2.5)];autre=(H1<q['z'])&(r<=-4)&(u>bo[0])&(u<bo[2])&(v>bo[1])&(v<bo[3])
     if autre.any():mal.append(f'lac : {int(autre.sum())} m² plus bas que lui sans être à lui')
     h=lambda Z,x,y:(lambda i,j,a,b:(Z[i,j]*(1-b)+Z[i,j+1]*b)*(1-a)+(Z[i+1,j]*(1-b)+Z[i+1,j+1]*b)*a)(int(448-y),int(x+448),448-y-int(448-y),x+448-int(x+448))
+    # under the quay of the ship the earth lay 0.6 to 2.5 m below the slab: the bots took the whole quay for a wall (iles.js feels at the height of the earth)
+    quais=[]
+    for p in PI:
+        if not p.get('quai'):continue
+        k,x,y,z=p['quai'];L=[v for v in I.get(k,[]) if math.hypot(v[0]-x,v[1]-y)<.3]
+        if len(L)!=1:mal.append(f'{k} vers {x}, {y} absent');continue
+        v=L[0];b=pied[k];qa=dict(x=v[0],y=v[1],tour=v[3]);dans=lambda x,y,m,qa=qa,b=b:(lambda uv:(uv[0]>b[0]+m)&(uv[0]<b[2]-m)&(uv[1]>b[1]+m)&(uv[1]<b[3]-m))(loc(qa,x,y))
+        quais.append(dans);M_=dans(X,Y,1.6);H1=np.where(M_,np.maximum(H1,z),H1);print(f"{k} : {int(M_.sum())} m² de terre relevés à {z}");a=0
+        for n in list(I):
+            if n.startswith(('rocher','buisson','souche','bois_mort')):c=len(I[n]);I[n]=[w for w in I[n] if not dans(w[0],w[1],.6)];a+=c-len(I[n])
+        print('  pierres et buissons cachés dans la dalle, ôtés :',a)
     # what stood there follows the ground, what is under the water goes
     ot=[];su=0
     for k in list(I):
@@ -96,7 +116,7 @@ def donnees(D):
         for w in I[k]:
             if max(abs(w[0]),abs(w[1]))<445:
                 a,b=h(H,w[0],w[1]),h(H1,w[0],w[1])
-                if abs(a-b)>.01 and abs(w[2]-a)<2.5:
+                if abs(a-b)>.01 and (w[2]<2.95 and abs(w[2]-a)<.35 if any(d_(w[0],w[1],0) for d_ in quais) else abs(w[2]-a)<2.5):
                     if b<q['z']+.25 and rive(*loc(B,w[0],w[1]))>-3 and not any(f(w[0],w[1])<9 for _,f in plats):ot.append(k);continue
                     w[2]=round(w[2]+b-a,3);su+=1
             L.append(w)
