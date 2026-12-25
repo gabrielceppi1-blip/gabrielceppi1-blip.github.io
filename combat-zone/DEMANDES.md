@@ -448,3 +448,4 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - 22 h 15 : accord pour les deux maps à nous, Le Moulin et La Fonderie, **dans la V2.6**, juste après la V2.5. Ajouter un mode « Test » tout en bas de la liste des modes, pour les essayer avec les bots.
 - 25 décembre, 1 h 23 : travail coupé par la limite d'utilisation de 0 h 05 à 1 h 20 (heure française). Reprise par vagues de six équipes. Nouvelle heure visée pour la V2.5 : 13 h 30.
 - 25 décembre, 1 h 28 : il veut finir plus tôt, sans beaucoup plus de modèles, et un code propre. Modèles gelés ; armes en plus, skins en plus, chantiers, navire, barrage, maps zombies et petites maps passent après la V2.5. Nouvelle heure visée : 10 h.
+- 25 décembre : d'accord pour que les modèles retirés de la V2.5 passent dans la V2.6 (Valbrune et Ligne 13, petites maps, chantiers, navire, antenne, barrage, dix armes, quatre skins, autres maisons), avec Le Moulin, La Fonderie et le mode Test.

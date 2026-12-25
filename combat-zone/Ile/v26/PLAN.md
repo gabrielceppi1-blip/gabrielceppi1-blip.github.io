@@ -9,3 +9,6 @@ A tight square inside a hall with an open roof: moulds, ladles, two furnaces, a 
 Return in 2 s, never in sight of an enemy; no trap, two ways out of every room; houses, grounds, light, bodies and weapons of the V2.5; every mode of the small maps can be played there, the 24/7 first.
 ## Mode « Test » (last line of the page Jouer, under all the modes)
 Choice of the map, of the mode (mêlée générale, équipe, 24/7), number of bots (0 to 11) and their level, time without end or 10 minutes, start at once, alone or with friends. Counts for nothing (no experience, no record, no challenge). Key O: the test menu (invincible, frozen enemies, rounds without end). Key P: « Signaler cet endroit »: keeps the place, the direction and a small picture; at the end one button « Copier mes remarques » gives a text to paste here.
+
+## 25 DEC: ALSO IN V2.6 (the player agreed: « pour la V2.6, tu feras les autres modèles »)
+What was taken out of 2.5: new houses and grounds on Valbrune and Ligne 13 (Valbrune first, it disappoints him), then on the small maps; building sites, big ship, radio mast, dam; ten further weapons; four further skins of our own with one variant each; more houses for the far villages of Montambre (log houses, chalets, farms, manor). With the two maps Le Moulin and La Fonderie and the mode « Test ».
