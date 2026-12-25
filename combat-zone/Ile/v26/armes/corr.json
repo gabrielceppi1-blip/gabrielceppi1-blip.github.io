@@ -1,0 +1,32 @@
+[
+ [
+  "armes_neuves.js",
+  "import {L as C} from './neuves_c.js';",
+  "import {L as C} from './neuves_c.js';\nimport {L as D26} from './neuves_d.js';"
+ ],
+ [
+  "armes_neuves.js",
+  "export const NEUVES=[...A,...B,...C];",
+  "export const NEUVES=[...A,...B,...C,...D26];"
+ ],
+ [
+  "fusils.js",
+  "const COURTES=/^(Vector|MP5|UMP45|MP9|Scorpion EVO|M870|M1014)$/;",
+  "const COURTES=/^(Vector|MP5|UMP45|MP9|Scorpion EVO|M870|M1014|KS7|SPAS-12|Saiga-12|Thompson)$/;"
+ ],
+ [
+  "munitions.js",
+  "const PAR_ARME={",
+  "const PAR_ARME={'KS7':'12','SPAS-12':'12','Saiga-12':'12','USP45':'45','Thompson':'45','AKS-74U':'545','VSS Vintorez':'762',"
+ ],
+ [
+  "matiere_armes.js",
+  " defaut:[GRIS,POLY,.72],\n",
+  " defaut:[GRIS,POLY,.72],\n 'Arme m14 material':[GRIS,BRUN,.22],'Arme m14 Blue':[GRIS,BRUN,.22],'Arme vss':[[.098,.094,.088],BRUN,.30],'Arme tommy lowpoly':[GRIS,BRUN,.25],'Arme aks Krinkov':[[.098,.094,.088],BRUN,.35],'Arme mg42 B_002':[GRIS,BRUN,.40],\n"
+ ],
+ [
+  "credits.js",
+  "<b>Armes de la V2.5</b>",
+  "<b>Armes de la V2.6</b><br>Modèles 3D (Sketchfab, licence Creative Commons Attribution 4.0, creativecommons.org/licenses/by/4.0, sauf mention CC0), modifiés et allégés pour ce jeu : « KOMRAD 12 SAIGA 12 » : Danya · « USP 9mm [reworked] » : dries.puype · « Kel-Tec KS7 » : Vasily · « Special Sniper Rifle VSS Vintorez » : Arms Museum (CC0) · « Franchi SPAS-12 Shotgun » : Faheem Yusuf · « FN Five-Seven » : SkyBearer245 · « Thompson submachine gun » : Kirhl · « M14 RIFLE » : Ecler · « Krinkov - AKS-74u » : N-GONE · « MASCHINENGEWEHR (MG 42) » : drcrazzie<br><br><b>Armes de la V2.5</b>"
+ ]
+]
