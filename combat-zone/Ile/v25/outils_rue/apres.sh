@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/676820219990/scratchpad; for i in $(seq 1 900); do grep -q FINI $S/v22/rue/atelier0/log/mesure.log 2>/dev/null && break; sleep 4; done; cd $S/v22/rue/atelier25; MINI=4500 bash lance.sh vehicules 'vehicules.js={}' > log/vehicules.out 2>&1

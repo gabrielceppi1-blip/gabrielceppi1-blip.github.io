@@ -22,3 +22,5 @@ Ordre des corrections : R rue et image, T2 sols, O magasins, D lieux, U industri
 - **Mémoire des formes** : la copie des formes dans la page est rendue une fois sur la carte graphique (`liaisons.json`, ligne `shape`). Un seul crochet pour ce travail : la relecture a retiré le sien.
 - **Véhicules** : le tout-terrain de (-211,67 ; 250,3) est posé sur le tablier du pont routier, comme en 2.1 (trois lampadaires à la même hauteur) : rien à bouger. `camion` : deux paquets portent ce nom, celui du film gagne ; les camions garés sont remplacés par ceux de V à la construction (vérification en jeu en cours).
 - **U, à reprendre** : `poste_route_ind` touche `maison_val_06` de 1,3 m vers (-187, -184).
+## 04:10 UTC (R2)
+Suite et chiffres dans `S/v25/PASSAGE_R2.md`. Nouveaux dans l'ordre : X exécutions, S skins (pris dès que `pret/skins/` existe), `dernier.json` tout à la fin, `oter_assemblage.json` pour les places. Un verrou protège les pages qui se chargent.

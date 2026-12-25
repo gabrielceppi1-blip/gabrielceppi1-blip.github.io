@@ -1,0 +1,102 @@
+[
+ [
+  "monde.js",
+  "import {fusion,carreaux,portee} from './economie.js';",
+  "import {fusion,carreaux,portee} from './economie.js';import {fond} from './fond.js';"
+ ],
+ [
+  "monde.js",
+  "async function build(inst){",
+  "/** The far away houses of the valley, one mesh for each skin (fond.js). */\nconst FOND=fond(scene);\nasync function build(inst){"
+ ],
+ [
+  "monde.js",
+  "for(const l in a.parts){const im=new T.InstancedBufferAttribute(",
+  "/* the far shapes of a house go in the common meshes; what one sees through stays by itself */const loins={},avec=n=>material(n,HALLS[k.n]?'hall':'air',k.n);seul=p=>p.k!==undefined||p.geo||avec(skin?.[p.m]??p.m).transparent;if(!petite&&k.house&&a.parts.near&&a.parts.far){for(const[l,c]of[['far',1],['loin',2]])if(a.parts[l])loins[c]=a.parts[l].filter(p=>!seul(p)).map(p=>[boxed(geometry(p,a.bin),p,a.name),avec(skin?.[p.m]??p.m),ILE===2?portee(p,a.bin):undefined]);k.fond=FOND.prend(loins,k.mats,k.tint,k.count);k.reste=!!loins[2]}\n  /* what is heavy in a room (over 30 000 triangles in one skin) is a layer of its own, shown from close by */let C=a.parts;if(a.pied&&C.meuble){const gros=p=>(p.i??p.geo?.index?.count??0)>9e4,G=C.meuble.filter(gros);if(G.length){C={...C,meuble:C.meuble.filter(p=>!gros(p)),lourd:G};k.serre=Math.min(a.pied[2]-a.pied[0],a.pied[3]-a.pied[1])/2+14}}\n  for(const l in C){const garde=k.fond!==undefined&&/^(far|loin)$/.test(l)?C[l].filter(seul):C[l];if(!garde.length)continue;const im=new T.InstancedBufferAttribute("
+ ],
+ [
+  "monde.js",
+  "m.visible=v&&m.count>0;fixed.visible=v};",
+  "m.visible=v&&m.count>0;if(!v)FOND.cache();fixed.visible=v};"
+ ],
+ [
+  "monde.js",
+  "d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d-r>cull",
+  "d=Math.sqrt(dx*dx+dy*dy+dz*dz),milieu=Y&&d-r<120*zoom*Math.min(1,D.cull);if(k.fond!==undefined)FOND.etat(k.fond+i,d-r>cull||d-r>loin||d-r<near||milieu?0:k.reste&&d-r>far2?2:1);if(d-r>cull"
+ ],
+ [
+  "monde.js",
+  "if(d-(k.house?r:0)<near||!F){",
+  "if(d-(k.house?r:0)<near||!F&&k.fond===undefined){"
+ ],
+ [
+  "monde.js",
+  "else{add(Y&&d-r<120*zoom?Y:G&&d-r>far2?G:F,k,i);if(d-r<dm)dm=d-r}",
+  "else{if(k.fond!==undefined)FOND.vue(k.fond+i,(d-r)/zoom);const Z=milieu?Y:G&&d-r>far2?G:k.reste&&d-r>far2?null:F;if(Z)add(Z,k,i);if(d-r<dm)dm=d-r}"
+ ],
+ [
+  "monde.js",
+  "    flush(k,dm/zoom)}}",
+  "    flush(k,dm/zoom)}if(!here)FOND.envoie()}"
+ ],
+ [
+  "monde.js",
+  "const near=(k.house?A[k.n].pied?46:D.big:",
+  "const near=(k.house?k.proche?k.proche*Math.min(1,D.big/95):D.big:"
+ ],
+ [
+  "monde.js",
+  "k.house=HOUSE.test(n);",
+  "k.house=HOUSE.test(n);/* a house with a middle shape is shown whole up to 46 m, a heavy one (over 22 000 triangles) a little less far */if(a.pied)k.proche=a.parts.moyen?46*Math.min(1,Math.max(.6,Math.sqrt(22e3/(a.parts.near.reduce((s,p)=>s+(p.i??0),0)/3)))):46;"
+ ],
+ [
+  "monde.js",
+  "k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}}",
+  "k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}FOND.pret()}"
+ ],
+ [
+  "monde.js",
+  "const ms=a.parts[l].map(p=>{const o=new T.InstancedMesh(shape",
+  "const ms=garde.map(p=>{const o=new T.InstancedMesh(shape"
+ ],
+ [
+  "monde.js",
+  "if(B&&d-r<D.inner*.7)add(B,k,i)",
+  "if(B&&d-r<D.inner*.7)add(B,k,i);if(k.serre&&d<k.serre*k.s[i])add(k.has.lourd,k,i)"
+ ],
+ [
+  "monde.js",
+  "function flush(k,dm=0){for(const L of k.layers){for(const m of L.ms)",
+  "function flush(k,dm=0){for(const L of k.layers){/* nothing last time, nothing now: nothing to say */if(!L.n&&!L.etait)continue;L.etait=L.n;for(const m of L.ms)"
+ ],
+ [
+  "monde.js",
+  "const kind=l==='in'?'in':l==='meuble'?'meuble'",
+  "const kind=l==='in'?'in':l==='meuble'||l==='lourd'?'meuble'"
+ ],
+ [
+  "monde.js",
+  "o.receiveShadow=l!=='in'&&l!=='meuble'&&",
+  "o.receiveShadow=l!=='in'&&l!=='meuble'&&l!=='lourd'&&"
+ ],
+ [
+  "monde.js",
+  "o.castShadow=l===(k.tree&&a.parts.far?'far':'near')&&",
+  "/* the shadow of the whole valley, drawn once, only needs the middle shape of a house: the near one waits for somebody to come */o.castShadow=l===(k.tree&&a.parts.far?'far':k.house&&a.parts.moyen?'moyen':'near')&&"
+ ],
+ [
+  "monde.js",
+  "if(L.l===(k.tree&&k.has.far?'far':'near'))",
+  "if(L.l===(k.tree&&k.has.far?'far':k.house&&k.has.moyen?'moyen':'near'))"
+ ],
+ [
+  "recharges.js",
+  "const L=[],p=V();o.updateMatrixWorld(true);const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;",
+  "const L=[],p=V();/* measured by itself, whatever the eye that carries it is doing */const pere=o.parent;o.parent=null;o.updateMatrixWorld(true);o.parent=pere;const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;"
+ ],
+ [
+  "munitions.js",
+  "const L=[],p=new T.Vector3;o.updateMatrixWorld(true);const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;",
+  "const L=[],p=new T.Vector3;/* measured by itself, whatever the eye that carries it is doing */const pere=o.parent;o.parent=null;o.updateMatrixWorld(true);o.parent=pere;const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;"
+ ]
+]

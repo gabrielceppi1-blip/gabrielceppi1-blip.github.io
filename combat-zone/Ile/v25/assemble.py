@@ -5,13 +5,16 @@ import json,os,shutil,glob,subprocess,sys,re,math
 from collections import Counter
 S='/tmp/claude-0/s/676820219990/scratchpad/';V=S+'v25/';P=V+'pret/';K=S+'v22/pret/';A=dict(x.split('=',1) for x in sys.argv[1:] if '=' in x)
 O=V+A.get('out','Final25')+'/';D=S+'plus25/';J=lambda p:json.load(open(p,encoding='utf8'));mal=[];dit=print;BEAU=S+'v15/donnees/beau/'# the oldest pictures, added by the build
+import fcntl;VERROU=open(V+'assemble.lock','w');fcntl.flock(VERROU,fcntl.LOCK_EX)  # a page that loads holds it (shared): the folders are never changed under it
 # ---------- which part wins, in writing ----------
 # order of the corrections: the engine of the street first (it brings the colours of the points), grounds, shops, places, factories, weapons, bodies, cars
-ORDRE=[('R rue, image',S+'v22/rue/corr.json'),('T2 sols',K+'corr_sols_monts.json'),('O magasins',P+'corr_magasins.json'),('D lieux',P+'decors_corr.json'),('U industrie',P+'industrie/corr_industrie.json'),('W armes',P+'armes/corr.json'),('P2 corps',V+'corps/corr.json'),('V véhicules',P+'vehicules/corr.json'),('liaisons',V+'liaisons.json')]
+ORDRE=[('R rue, image',S+'v22/rue/corr.json'),('T2 sols',K+'corr_sols_monts.json'),('O magasins',P+'corr_magasins.json'),('D lieux',P+'decors_corr.json'),('U industrie',P+'industrie/corr_industrie.json'),('W armes',P+'armes/corr.json'),('P2 corps',V+'corps/corr.json'),('V véhicules',P+'vehicules/corr.json'),('X exécutions',P+'executions/corr.json'),('X après corps',P+'executions/corr_apres_corps.json'),('S skins',P+'skins/corr.json'),('liaisons',V+'liaisons.json')]
+# parts still on their way: taken as soon as their folder is there; left aside by name with sans=X,S
+TARD=('X ','S ');SANS=tuple(x+' ' for x in A.get('sans','').split(',') if x);ORDRE=[(n,p) for n,p in ORDRE if not n.startswith(SANS or '\0') and (os.path.exists(p) or not n.startswith(TARD))];LA=[d for n,d in(('X ','executions/'),('S ','skins/')) if n not in SANS and os.path.isdir(P+d)]
 # two teams change the same line: these corrections are left aside, the line that does both is in liaisons.json
 # what the joints have already settled, in their own way
 REPRIS=[*[('relecture',f,a) for f,a in(('monde.js','import {peauDecor,balancoires'),('monde.js','function material(n,kind,a){'),('monde.js',"const key=n+'|'+kind"),('monde.js','const f=/brique'),('monde.js','if(p.c!==undefined)g.setAttribute'),('autos2.js',"'auto2'+(globalThis"),('nettete.js','const sg=globalThis'))],('D lieux','monde.js','function material(n,kind,a){'),('V véhicules','perso.js','return bouts(fin2(r,D),D,')]
-CODE=[K+'*.js',P+'*.js',V+'neuf/*.js',P+'industrie/*.js',P+'armes/neuf/*.js',V+'corps/neuf/*.js',P+'vehicules/neuf/*.js']
+CODE=[K+'*.js',P+'*.js',V+'neuf/*.js',P+'industrie/*.js',P+'armes/neuf/*.js',V+'corps/neuf/*.js',P+'vehicules/neuf/*.js',*[P+d+'neuf/*.js' for d in LA]]
 # shops of O that take the place of a house of M: (old kind, index) -> shop
 BOUTIQUES=J(V+'boutiques.json') if os.path.exists(V+'boutiques.json') else {}
 # ---------- code ----------
@@ -30,15 +33,19 @@ def corrige(nom,p):
         elif k==0 and b in t:n+=1  # another part has already put the very same line
         else:mal.append(f'{nom} : {f}, texte trouvé {k} fois : '+a[:90].replace('\n','⏎'))
     dit(f'{nom:14} {n}/{len(L)} corrections')
-for nom,p in ORDRE[:-1]:corrige(nom,p)
+for nom,p in ORDRE[:-1]:
+    if nom!='X après corps':corrige(nom,p)  # that one speaks of a file of P2, copied just below
 vu={}
 for g in CODE:
     for f in sorted(glob.glob(g)):
         b=os.path.basename(f)
         if b in vu and open(vu[b],'rb').read()!=open(f,'rb').read():mal.append(f'{b} livré deux fois, différent : {vu[b][len(S):]} et {f[len(S):]} (le second est pris)')
         vu[b]=f;shutil.copy(f,T+b)
+for x in ORDRE:
+    if x[0]=='X après corps':corrige(*x)
 corrige(*ORDRE[-1])  # the joints see the text of everybody
-corrige('relecture',V+'relecture/corr_relecture.json')  # the code review, last of all
+corrige('relecture',V+'relecture/corr_relecture.json')  # the code review
+if os.path.exists(V+'dernier.json'):corrige('dernier',V+'dernier.json')  # what the assembled game itself has shown: distances, speed
 for f in sorted(glob.glob(T+'*.js')):
     r=subprocess.run(['node','--input-type=module','--check'],stdin=open(f),capture_output=True,text=True)
     if r.returncode:mal.append(f'SYNTAXE {os.path.basename(f)} : '+r.stderr.strip().split('\n')[0][:160])
@@ -52,7 +59,7 @@ def met(a,n):
 def ecrit(o,n):
     if os.path.exists(N+n):os.remove(N+n)
     json.dump(o,open(N+n,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
-for d in(K,S+'v22/rue/sortie/',P,P+'industrie/',P+'armes/data/',V+'corps/jeu/data/',P+'vehicules/data/'):
+for d in(K,S+'v22/rue/sortie/',P,P+'industrie/',P+'armes/data/',V+'corps/jeu/data/',P+'vehicules/data/',*[P+d+'data/' for d in LA if os.path.isdir(P+d+'data')]):
     for f in os.listdir(d):
         if f.endswith('.webp') or(d.endswith('/data/') and os.path.isfile(d+f)):met(d+f,f)
 bu,po=J(S+'plus21/butin_2.json'),J(S+'plus21/portes_2.json')
@@ -111,6 +118,8 @@ for o in Q['oter']:
     if abs(q[0]-o['x'])>.05 or abs(q[1]-o['y'])>.05:mal.append(f'D : {k} {i} n’est plus à sa place');continue
     if(k,i) in ote:mal.append(f"D veut ôter {k} {i}, remplacé par {ote[(k,i)]} : "+o.get('why','')[:60])
     par.setdefault(k,set()).add(i);od+=1
+# 5. small things that a new wall of M would cut
+for k,i in J(S+'v22/maisons/oter.json'):par.setdefault(k,set()).add(i)
 for k,s in par.items():
     I[k]=[q for i,q in enumerate(I[k]) if i not in s]
     if not I[k]:del I[k]
@@ -141,9 +150,17 @@ if os.path.exists(V+'supermarche_place.json') and 'supermarche' in genres:
         for p in I[k]:
             if loin(p[0],p[1])<q['fondu']:p[2]=niveau(p[0],p[1],p[2])
     I['supermarche']=[[q['x'],q['y'],round(z0,3),q['tour'],1,0]];dit(f"supermarché : sol à {z0:.2f} m, {ot} arbres et buissons ôtés")
+# 6. what the assembled game has shown to be inside a new wall: [thing, x, y (north)], taken away from its place
+for k,x,y in J(V+'oter_assemblage.json') if os.path.exists(V+'oter_assemblage.json') else []:
+    q=[p for p in I.get(k,[]) if math.hypot(p[0]-x,p[1]-y)>.3]
+    if len(q)==len(I.get(k,[])):mal.append(f'assemblage : {k} vers {x}, {y} n’est plus là')
+    else:I[k]=q
 ecrit(pl,'placements_2.json')
 if os.path.exists(P+'decors_butin.json'):
     b=J(P+'decors_butin.json');bu.update(b.get('butin',{}));po.update(b.get('portes',{}))
+for f,q in(('butin',bu),('portes',po)):
+    for k,v in J(S+f'v22/maisons/{f}_ajout.json').items():
+        if k in genres:q[k]=v
 ecrit(bu,'butin_2.json');ecrit(po,'portes_2.json')
 for d,f in((P+'armes/',P+'armes/retirer.txt'),(P+'vehicules/',P+'vehicules/retirer.txt')):
     for l in open(f,encoding='utf8') if os.path.exists(f) else []:

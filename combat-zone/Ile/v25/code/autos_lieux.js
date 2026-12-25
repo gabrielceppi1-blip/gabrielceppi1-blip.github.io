@@ -1,0 +1,21 @@
+// Which of the new cars stands where an old one stood: the same place, the same side, a model of the same size. Drawn from the place itself, so that every computer sees the same street. Sixth number of an object: colour + 16 x state (autos2.js).
+export const COULEURS=['blanc','creme','rouge','bleu','ciel','vert','sauge','ocre','gris','brun','bordeaux','orange','jaune','armee'];
+const N=n=>COULEURS.indexOf(n),B=(...L)=>L.map(N);
+const VILLE=B('blanc','creme','rouge','bleu','ciel','vert','sauge','ocre','gris','brun','bordeaux');
+/** old kind: [[new kind, weight, scale]…], colours, share of clean / dusty / wrecked. */
+const T={auto_blanche:[[['berline',6],['rechange',3],['police',1]],B('blanc','creme','gris'),[.45,.42]],auto_rouge:[[['citadine',6],['rechange',4]],B('rouge','bordeaux','orange'),[.42,.42]],auto_bleue:[[['berline',5],['rechange',3],['citadine',2]],B('bleu','ciel','gris'),[.42,.42]],
+ break_bleu:[[['rechange',7],['tout_terrain',3]],B('bleu','vert','sauge','brun'),[.42,.42]],voiture:[[['citadine',4],['berline',3],['rechange',3],['tout_terrain',2]],VILLE,[.42,.42]],break_armee:[[['tout_terrain',1,1.06]],B('armee'),[.25,.75]],
+ camionnette:[[['fourgon',5,.95],['minibus',3,.93]],B('creme','blanc','vert','ocre','ciel'),[.42,.45]],fourgon:[[['fourgon',5,1.04],['minibus',3]],B('blanc','creme','bleu','sauge'),[.42,.45]],fourgon_noir:[[['livraison',1]],B('blanc'),[.3,.7]],ambulance:[[['ambulance',1]],B('blanc'),[.45,.45]],
+ camion:[[['benne',3,1.08],['citerne',2,1.08],['livraison',3,1.08],['pompiers',1,1.08]],null,[.35,.55]],car_brule:[[['car',1]],B('bordeaux'),[0,0,.35,.65]],camion_couche:[[['livraison_couche',1,1.1]],B('blanc','creme'),[0,0,1]],
+ camion_armee:[[['camion_armee',1]],B('blanc'),[1,0]],auto_brulee:[[['citadine',3],['berline',3],['rechange',3],['tout_terrain',1],['fourgon',1]],VILLE,[0,0,0,1]],auto_calee:[[['berline_cale',1]],B('vert','brun','ciel','creme'),[0,0,1]],auto_retournee:[[['citadine_retournee',1]],VILLE,[0,0,.5,.5]],tracteur:[[['tracteur',1]],B('rouge','vert','bleu'),[.2,.8]],tracteur_rouge:[[['tracteur',1]],B('rouge','rouge','vert','bleu'),[.3,.7]]};
+const FIXE={police:'blanc',ambulance:'blanc',pompiers:'rouge',benne:['orange','jaune','vert'],citerne:['bleu','blanc','vert'],livraison:['blanc','creme','sauge']},SEUL=/_(cale|retournee|couche|armee)$|^tracteur$/;
+const hasard=(x,y,k)=>{let h=Math.imul(Math.round(x*50)|0,73856093)^Math.imul(Math.round(y*50)|0,19349663)^Math.imul(k+7,83492791);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+/** The places that ask for one car and no other (stations, garages, road block of decors_pose.json): x, y, new kind, colour, state. */
+const VOEUX=[[58.649,-8.971,'berline','creme',1],[54.978,-21.549,'fourgon','jaune',0],[71.494,-15.591,'rechange','ciel',0],[-220.989,24.637,'berline_cale','brun',2],[203.715,-160.221,'citadine','rouge',1],[210.904,-167.388,'rechange_epave','sauge',2],[245.651,124.09,'citadine','bleu',1],[244.394,114.016,'rechange_epave','ocre',2],[-278.436,-200.237,'berline_brule','gris',3]];
+/** One old object → [new kind, object]. */
+export function change(n,m){const q=T[n];if(!q)return null;const[x,y,z,a,s=1]=m;const V=VOEUX.find(v=>Math.hypot(v[0]-x,v[1]-y)<.6);if(V)return['auto2_'+V[2],[x,y,z,a,s,N(V[3])+16*V[4]]];const [M,C,E]=q,tot=M.reduce((t,o)=>t+o[1],0);let r=hasard(x,y,1)*tot,i=0;while(i<M.length-1&&(r-=M[i][1])>=0)i++;const[k,,e=1]=M[i];let u=hasard(x,y,2),et=0;const W=E.length<3?[...E,1-E[0]-E[1],0]:E;while(et<3&&(u-=W[et]??0)>=0)et++;
+ const L=FIXE[k]?[FIXE[k]].flat().map(N):C??VILLE,c=L[Math.floor(hasard(x,y,3)*L.length)%L.length];return['auto2_'+k+(et<2||SEUL.test(k)?'':et===2?'_epave':'_brule'),[x,y,z,a,+(s*e).toFixed(3),c+16*et]]}
+/** The lists of a map with the new cars. A: the objects that exist; a kind whose new models are absent stays as it was. */
+export function autosLieux(inst,A){if(!A.auto2_berline)return inst;const o={...inst};for(const n in T){const L=inst[n];if(!L?.length)continue;const reste=[];for(const m of L){const c=change(n,m);if(c&&A[c[0]])(o[c[0]]=o[c[0]]===inst[c[0]]?[...(inst[c[0]]??[])]:o[c[0]]).push(c[1]);else reste.push(m)}if(reste.length)o[n]=reste;else delete o[n]}return o}
+/** Colour and state of one of them, for the copies. */
+export const decode=t=>[COULEURS[(t??0)&15]??'creme',(t??0)>>4];
