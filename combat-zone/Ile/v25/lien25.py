@@ -47,17 +47,20 @@ if __name__ == "__main__":
     # only fetched when somebody waits for them: the other bodies, the arenas, the skins of nothing that stands in the valley. monde25.txt: what the menu and the valley have read (page25.cjs, LUS=)
     LUM = set(open(S + "v25/monde25.txt", encoding="utf8").read().split("\n")); peaux = {m[k] for n, p in F.items() if n.endswith(".json") and open(p, "rb").read(10) == b'{"assets":' for m in json.load(open(p, encoding="utf8"))["mats"].values() for k in ("couleur", "relief", "rugosite_metal") if k in m}
     tard = {n for n in F if n not in LUM and (re.fullmatch(r"heros_.*_[ab]_[cnr]\.webp|perso_heros_(?!bouge).*\.bin|plus_esc.*\.bin", n) or n in peaux and n.endswith(".webp") and not n.startswith(("p_", "arme", "Arme", "gants")))}
+    # charge_lots.json (charge_outils/lots.py): what the big map alone needs, fetched when one goes there (2); the skins of the small maps, behind the rest (3)
+    LOTS = json.load(open(S + "v25/charge_lots.json")) if os.path.exists(S + "v25/charge_lots.json") else {"vallee": [], "lieux": [], "personne": []}; VAL, LIEUX = set(LOTS["vallee"]), set(LOTS["lieux"]); tard |= set(LOTS["personne"]) & set(F)
+    quand = lambda n, i: 0 if i < K else 2 if n in VAL else 3 if n in LIEUX else int(n in tard)
     # [name, weight, packed, file, menu, not for a phone, only when asked for] + [weight, file] of the picture for a phone
     # read at once by the program before the menu, without waiting (executions.js): with the menu, whatever the line does
     tot = [n for n in names[K:] if n in AVANT]; names = names[:K] + tot + [n for n in names[K:] if n not in AVANT]; K += len(tot)
     # the bodies the menu does not show by itself come right after it: whoever chooses one waits for it (heros.js)
     LU = set(open(S + "v25/menu25.txt", encoding="utf8").read().split("\n")); apres = [n for n in names[:K] if n not in LU and re.fullmatch(r"heros_.*_[ab]_[cnr]\.webp|perso_heros_(?!bouge).*\.bin|p_.*\.webp", n)]; t = set(apres); names = [n for n in names[:K] if n not in t] + apres + names[K:]; K -= len(apres)
     # the match waits neither for the sounds nor for the places of two against two (toutLa, avant.js): last
-    der = lambda n: bool(re.search(r"\.(mp3|glb)$|^(plus_)?esc", n)); names = names[:K] + sorted(names[K:], key=der)
+    der = lambda n: 2 if n in LIEUX else int(bool(re.search(r"\.(mp3|glb)$|^(plus_)?esc", n))); names = names[:K] + sorted(names[K:], key=der)
     # presse25.txt: the pictures the world gives to the card by tex() (page25r4.cjs, PRESSES=): on a first visit they come small, the whole ones follow once the game is there
     PETITS = set(open(S + "v25/presse25.txt", encoding="utf8").read().split("\n")) if os.path.exists(S + "v25/presse25.txt") else set()
-    PETITS -= {n for n in PETITS if n.replace(".", "_2.") in R or "_2." in n}  # two islands, one name: those stay whole
-    L = [R[n][:4] + [int(i < K), int(n in drop), int(n in tard)] + R[n][4:] + ([1] if len(R[n]) > 5 and i >= K and n in PETITS and n not in tard else []) for i, n in enumerate(names)]
+    PETITS |= {n for n in VAL | LIEUX if n.endswith(".webp") and not n.startswith("lum_")}; PETITS -= {n for n in PETITS if n.replace(".", "_2.") in R or "_2." in n}  # two islands, one name: those stay whole
+    L = [R[n][:4] + [int(i < K), int(n in drop), quand(n, i)] + R[n][4:] + ([1] if len(R[n]) > 5 and i >= K and n in PETITS and (n not in tard or n in LIEUX) else []) for i, n in enumerate(names)]
     js = open(JS, "rb").read(); l = json.dumps(L, separators=(",", ":"), ensure_ascii=False).encode(); open(OUT + "/jeu.js", "wb").write(js); open(OUT + "/f/liste.json", "wb").write(l)
     import base64
     page = open(SRC + "/page.html", encoding="utf8").read().replace("LANCEMENT", "data:image/webp;base64," + base64.b64encode(open(SRC + "/images/lancement.webp", "rb").read()).decode()); a, b = page.split("/*FICHIERS*/"); mid, tail = b.split("/*JEU*/")
@@ -65,4 +68,4 @@ if __name__ == "__main__":
     open(OUT + "/index.html", "w", encoding="utf8").write(a.replace("window.FICHIERS={};", load) + mid.replace("</script><script>", "</script>") + tail.replace("</script>", "", 1))
     w = lambda c: round(sum(x[1] for x in L if c(x)) / 1e6, 1); T = lambda x: x[7] if len(x) > 7 else x[1]
     tout = [os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(OUT) for f in fs]
-    print(len(L), "fichiers ; PC :", w(lambda x: x[0] != "film_tel.webm"), "Mo, avant le menu", w(lambda x: x[4] and x[0] != "film_tel.webm"), ", sur demande", w(lambda x: x[6]), "; téléphone :", round(sum(T(x) for x in L if not x[5]) / 1e6, 1), "; dossier", round(sum(tout) / 1e6, 1), "Mo, le plus gros", round(max(tout) / 1e6, 1), "Mo")
+    print(len(L), "fichiers ; PC :", w(lambda x: x[0] != "film_tel.webm"), "Mo, avant le menu", w(lambda x: x[4] and x[0] != "film_tel.webm"), ", sur demande", w(lambda x: x[6] in (1, 2)), "dont la grande map", w(lambda x: x[6] == 2), ", derrière", w(lambda x: x[6] == 3), "; téléphone :", round(sum(T(x) for x in L if not x[5]) / 1e6, 1), "; dossier", round(sum(tout) / 1e6, 1), "Mo, le plus gros", round(max(tout) / 1e6, 1), "Mo")

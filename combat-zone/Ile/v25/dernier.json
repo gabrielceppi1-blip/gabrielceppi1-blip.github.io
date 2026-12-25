@@ -1528,5 +1528,295 @@
 "quad.js",
 "if(q.other>0&&q.to&&!(q===mine&&!q.passager))",
 "if(q.other>0&&!(q===mine&&!q.passager))"
+],
+[
+"monde.js",
+"import {la,toutLa,souffle} from './avant.js';",
+"import {la,toutLa,souffle} from './avant.js';import {POSES} from './charge_liste.js';"
+],
+[
+"monde.js",
+"[n+(color?1:0)]??=(async()=>{await la(n);",
+"[n+(color?1:0)]??=(async()=>{try{await la(n)}catch(e){delete cache[n+(color?1:0)];throw e}"
+],
+[
+"monde.js",
+"if(F[`lum_${n}.webp`])LUM[n]=tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});};",
+"if(F[`lum_${n}.webp`])LUM[n]=()=>tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});};"
+],
+[
+"monde.js",
+"const ouvre=L=>prepare(L.map(n=>n==='?meubles'?'plus_dedans_meubles':DE[n]).filter(Boolean));",
+"const ouvre=async L=>{const N=[...new Set(L.map(n=>n==='?meubles'?'plus_dedans_meubles':DE[n]).filter(Boolean))];await la(N.map(n=>n+'.bin'));return prepare(N)};\n/** What one waits for, said to whoever shows it: suivi(kind, done, all); bouge: the last time something came. */let suivi=null,bouge=0,part=null;const avance=(...a)=>{bouge=performance.now();try{suivi?.(...a)}catch{}};\n/** These things and the leaves of their doors. */\nconst avec=inst=>{const S=new Set;for(const n in inst)if(A[n]){S.add(n);for(const q of A[n].battants??[])if(A[q.m])S.add(q.m)}return S};\n/** The files that these objects need and that are not there yet. */\nfunction besoin(inst){const L=new Set;for(const n of avec(inst)){L.add(DE[n]+'.bin').add(`lum_${n}.webp`);for(const P of Object.values(A[n].parts))for(const p of P)if(!p.geo&&TARD.has(p.m)&&!base[p.m])for(const k of['couleur','relief','rugosite_metal'])if(all[p.m][k])L.add(all[p.m][k])}return[...L].filter(n=>F[n]?.attend)}\n/** Fetches them; the weights come from the link (lien25.js). */\nasync function arrive(L){const P=window.CZ_POIDS,R=[...new Set(L)].filter(n=>F[n]?.attend);if(!R.length)return;const z=n=>P?.get(n)??1e5;let a=0,t=0;for(const n of R)t+=z(n);avance('tel',0,t);await Promise.race([new Promise((_,no)=>{lache=no}),Promise.all(R.map(n=>F[n].attend.then(()=>{a+=z(n);avance('tel',a,t)})))]).finally(()=>{lache=null})}let lache=null;"
+],
+[
+"monde.js",
+"const Q=quatre(),bati=toutLa();bati.catch(()=>0);await relief(0,14);await Q;",
+"const Q=quatre(),bati=toutLa();bati.catch(()=>0);await Q;"
+],
+[
+"monde.js",
+"for(const m of names)if(q[m]&&!COMMUN.test(m)&&q[m].every(n=>!PL.inst[n]&&VIEUX.test(n)))TARD.add(m)}",
+"for(const m of names)if(q[m]&&!COMMUN.test(m)&&q[m].every(n=>POSES.has(n)||!PL.inst[n]&&VIEUX.test(n)))TARD.add(m)}"
+],
+[
+"monde.js",
+"for(const n in LUM)lumT[n]=await LUM[n];",
+""
+],
+[
+"monde.js",
+"async function build(inst){inst=autosLieux(NAT.especes(inst,A),A);",
+"async function build(inst){inst=autosLieux(NAT.especes(inst,A),A);await arrive(besoin(inst));await Promise.all(Object.keys(inst).filter(n=>LUM[n]&&!lumT[n]).map(async n=>{lumT[n]=await LUM[n]()}));"
+],
+[
+"monde.js",
+"await ouvre([...Object.keys(inst),'?meubles']);{const L=new Set;for(const n in inst)for(const P of Object.values(A[n]?.parts??{}))",
+"await ouvre([...avec(inst),'?meubles']);{const L=new Set;for(const n of avec(inst))for(const P of Object.values(A[n]?.parts??{}))"
+],
+[
+"monde.js",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}FOND.pret()}",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);part?.(++fait/groups.length);await souffle()}FOND.pret()}"
+],
+[
+"monde.js",
+"for(const[n,L,skin]of groups){const a=A[n];if(a.garni&&!a.garnie)",
+"let fait=0;for(const[n,L,skin]of groups){const a=A[n];if(a.garni&&!a.garnie)"
+],
+[
+"monde.js",
+"if(ILE===2&&!phone)accroche({inst:PL.inst},A,terrain,1e9);await build(PL.inst);NAT.masque(H,PL.inst,A,PL.routes,HOUSE,null);",
+""
+],
+[
+"monde.js",
+"{if(!LU&&!petite&&!phone&&!LEGER){",
+"{if(!LU&&batie&&!petite&&!phone&&!LEGER){"
+],
+[
+"monde.js",
+"await tarmac(PL.routes,PL.ponts,fixed);if(SM)await poseVilles(SM,{tex,phone:phone||LEGER,to:fixed,ombre:uOmbre});\n",
+""
+],
+[
+"monde.js",
+"for(const[i,d]of(PL.dalles??[]).entries()){if(SM?.paves.has(i))continue;await slab(d,fixed,i);fixed.children.at(-1).renderOrder=.5}\nif(ILE===2){await villages(",
+"/** The big map itself, made the first time somebody wants to go there (jeu.js, trajet): its files, its ground, its houses, its roads. Until then the place is empty: heights and nothing else. */\nlet batie=false,encours=null,ratee=false,vue=true,amorcee=false;const grands=()=>[...besoin(PL.inst),...Object.keys(F).filter(n=>F[n]?.tard===2),'horizon_2.bin'].filter(n=>F[n]?.attend);\n/* the page really breathes here, whatever the slice */const coupe=()=>new Promise(r=>setTimeout(r,0));\n/** Its files only, quietly: somebody will want it soon. */const amorce=()=>{if(batie||encours||amorcee||here)return;amorcee=true;Promise.all(grands().map(n=>la(n))).catch(()=>{}).finally(()=>{amorcee=false})};\nasync function vallee(){if(batie)return;return encours??=(async()=>{if(here||petite)throw Error('la grande map : pas d’ici');if(ratee)throw Error('la grande map : page à recharger');\nconst p=(a,b)=>x=>avance('bati',a+(b-a)*Math.min(1,x),1);await arrive(grands());ratee=true;avance('bati',0,1);\nif(ILE===2&&!phone){await ouvre(Object.keys(PL.inst).filter(n=>A[n]?.pied));await souffle();accroche({inst:PL.inst},A,terrain,1e9);await coupe()}await relief(0,14);part=p(.06,.62);await build(PL.inst);part=null;avance('bati',.62,1);await coupe();NAT.masque(H,PL.inst,A,PL.routes,HOUSE,null);await coupe();\nawait tarmac(PL.routes,PL.ponts,fixed);avance('bati',.66,1);await coupe();if(SM)await poseVilles(SM,{tex,phone:phone||LEGER,to:fixed,ombre:uOmbre});avance('bati',.70,1);await coupe();\nfor(const[i,d]of(PL.dalles??[]).entries()){if(SM?.paves.has(i))continue;await slab(d,fixed,i);fixed.children.at(-1).renderOrder=.5}avance('bati',.72,1);await coupe();\nif(ILE===2){part=()=>avance('bati',.8,1);await villages("
+],
+[
+"monde.js",
+"fusion(fixed);C4=carreaux(chunks,fixed)}if(ILE===2)fixed.add(",
+"part=null;await coupe();fusion(fixed);await coupe();C4=carreaux(chunks,fixed);await coupe()}if(ILE===2)fixed.add("
+],
+[
+"monde.js",
+"for(const o of fixed.children)if(/^(rues |Lointain)/.test(o.name)||/^(rues |Lointain)/.test(o.material?.name??''))o.traverse(rends)}\n",
+"for(const o of fixed.children)if(/^(rues |Lointain)/.test(o.name)||/^(rues |Lointain)/.test(o.material?.name??''))o.traverse(rends)}\nbatie=true;ratee=false;avance('bati',1,1);setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200)})().finally(()=>{encours=null;part=null})}\n"
+],
+[
+"monde.js",
+"if(!v)FOND.cache();fixed.visible=v};",
+"if(!v)FOND.cache();fixed.visible=v;vue=v};"
+],
+[
+"monde.js",
+"async function enter(id,maison){if((here?.id??null)===(id??null))return here;",
+"async function enter(id,maison){if((here?.id??null)===(id??null)&&(id||vue))return here;"
+],
+[
+"monde.js",
+"objetsDeRue(A,base);const m=plan(id,A,json('portes.json'));H=m.H;",
+"objetsDeRue(A,base);const m=plan(id,A,json('portes.json'));await arrive(besoin(m.inst));H=m.H;"
+],
+[
+"monde.js",
+"let ic=1;setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200);setInterval(()=>{if(window.cz?.ready)rendBrut()},5000);",
+"let ic=1;setInterval(()=>{/* not while the big map is being made: what it has opened ahead would be shut again */if(window.cz?.ready&&!encours)rendBrut()},5000);"
+],
+[
+"monde.js",
+"async formes(...L){for(const n of L)",
+"async formes(...L){await ouvre(L);for(const n of L)"
+],
+[
+"monde.js",
+"skinOf,enter,get here(){return here},",
+"skinOf,enter,/** The big map: made or not, how it goes, and « never mind » while it is still being fetched. */vallee,amorce,get bati(){return batie},set suivi(f){suivi=f},get bouge(){return bouge},renonce(){lache?.(Error('annulé'))},get here(){return here},"
+],
+[
+"avant.js",
+"toutLa=()=>la(Object.keys(F).filter(n=>!F[n]?.tard&&",
+"toutLa=()=>la(Object.keys(F).filter(n=>!F[n]?.tard&&!F[n]?.fond&&"
+],
+[
+"jeu.js",
+"if((W.here?.id??null)===(id??null)&&(id||!away))return;gel++;let T;",
+"if((W.here?.id??null)===(id??null)&&(id||!away&&W.bati))return;gel++;let T;const t0=performance.now();"
+],
+[
+"jeu.js",
+"new Promise((_,r)=>{T=setTimeout(()=>r(Error('trop long')),window.CZ_VOYAGE??15e4)})",
+"/* as long as something still comes, one waits */new Promise((_,r)=>{T=setInterval(()=>{if(performance.now()-Math.max(t0,W.bouge)>(window.CZ_VOYAGE??15e4))r(Error('trop long'))},1000)})"
+],
+[
+"jeu.js",
+"function travelTo(id,doux){const p=",
+"function travelTo(id,doux){/* the big map was still being fetched: another place is wanted now */if(id)W.renonce();const p="
+],
+[
+"jeu.js",
+" const m=await W.enter(id),lieu=m?.K.esc?m.K:null;",
+" const m=await W.enter(id);if(!id&&!W.bati)await grande();const lieu=m?.K.esc?m.K:null;"
+],
+[
+"jeu.js",
+"async function trajet(id,doux){",
+"/** The big map is made the first time one goes there. What was put down on its empty ground when the game opened finds its true place. */\nasync function grande(){await W.vallee();/* nothing that moves stands there, then only the vehicles, as at the opening of the game */const M=W.movers.splice(0),C=away?away.cars:cars,L=parc(W);W.movers.push(...C.map(c=>c.e));let k=0;for(const c of[...C,...parked])if(c.kind==='quad'){const q=L[k++];if(q){c.home=[q[1],-q[2],q[3]*Math.PI/180];c.id=q[1]+'_'+q[2]}}await souffle();for(let i=0;i<2;i++)for(const c of C){neuve(c);settle(c);await souffle()}await AI.ile();W.movers.splice(0);W.movers.push(...M);await souffle();NAGE.ile()}\n/** What the loading says while something is on its way: true numbers. */\nW.suivi=(k,a,t)=>{if(k==='tel'&&t<4e5)return;const q=k==='tel'?`la map se télécharge… ${Math.round(a/1e6)} / ${Math.max(1,Math.round(t/1e6))} Mo`:`la map se construit… ${Math.round(100*a/t)} %`,p=k==='tel'?4+38*a/t:42+34*a/t;if(ECH?.film){ECH.dit(q,p);return}$('texte').textContent=q[0].toUpperCase()+q.slice(1);$('barre').style.width=p+'%'};\nasync function trajet(id,doux){"
+],
+[
+"jeu.js",
+"&&(away||ENT.voyage)&&m!=='survie'",
+"&&(away||!W.bati||ENT.voyage)&&m!=='survie'"
+],
+[
+"jeu.js",
+"if(!QUICK&&!(froid=AV.petit))await chaud();",
+"if(!QUICK&&!AV.petit)await chaud();froid=!W.bati||AV.petit;"
+],
+[
+"jeu.js",
+"$('charge').style.display='none';if((W.here?.id??null)===(id??null))return;partie++;",
+"$('charge').style.display='none';if((W.here?.id??null)===(id??null)&&(id||W.bati))return;partie++;"
+],
+[
+"jeu.js",
+"MENU.dit?.('La map n’a pas pu se charger. Relance la partie.')}",
+"MENU.dit?.(coupee(e))}\n/** Why a map has not come. */\nconst coupee=e=>/coupé/.test(e?.message??'')||navigator.onLine===false?'Connexion coupée pendant le téléchargement de la map. Vérifie ta connexion, puis relance la partie.':/recharger/.test(e?.message??'')?'La map n’a pas pu se construire. Recharge la page (F5), puis relance la partie.':'La map n’a pas pu se charger. Relance la partie.';"
+],
+[
+"echauffe.js",
+"if(n!==jeton)return;await c.travelTo(null,true).catch(e=>console.warn('échauffement',e));if(n!==jeton)return;if(W.here){/* the island did not come */stop();c.quit();c.dit('La map n’a pas pu se charger. Relance la partie.');return}",
+"if(n!==jeton)return;let faute=null;await c.travelTo(null,true).catch(e=>{faute=e;console.warn('échauffement',e?.message??e)});if(n!==jeton)return;if(W.here||!W.bati){/* the island did not come */stop();c.quit();c.dit(c.coupee(faute));return}"
+],
+[
+"echauffe.js",
+"const annule=()=>{if(!E.film)return;stop();c.quit()};",
+"const annule=()=>{if(!E.film)return;stop();W.renonce();c.quit()};"
+],
+[
+"jeu.js",
+"lieu:ILES[ILE],travelTo,begin,quit:()=>quit(),son:()=>sound(),",
+"lieu:ILES[ILE],travelTo,coupee,chauffe:async()=>{hands.visible=true;await chauffe()},begin,quit:()=>quit(),son:()=>sound(),"
+],
+[
+"ia.js",
+"for(let i=0;i<N*N;i++){const x=X(i),z=Z(i);if(W.terrain(x,z)<-.7&&W.floor(x,z,200)<.5)",
+"let barIle=null;/** Where one walks on the big map: looked at once it is made (jeu.js, grande), in slices. */async function ile(){ETG=null;N=448;CS=2;O=448;isle=null;for(const a of[wall,eau,bar,pain])a.fill(0);\nfor(let i=0;i<N*N;i++){if(i%N===0)await souffle();const x=X(i),z=Z(i);if(W.terrain(x,z)<-.7&&W.floor(x,z,200)<.5)"
+],
+[
+"ia.js",
+"const qD=body.clone();qD.radius=.32;for(const e of W.solids){if(e.leaf||",
+"const qD=body.clone();qD.radius=.32;let ks=0;for(const e of W.solids){if(!(++ks&63))await souffle();if(e.leaf||"
+],
+[
+"ia.js",
+"const barIle=(()=>{const L=new Uint8Array(N*N),",
+"barIle=await(async()=>{const L=new Uint8Array(N*N),"
+],
+[
+"ia.js",
+"for(let i=0;i<N*N-N;i++){if(wall[i])continue;const x=X(i),z=Z(i);for(const[o,b]of[[1,1],[N,2]])",
+"for(let i=0;i<N*N-N;i++){if(i%64===0)await souffle();if(wall[i])continue;const x=X(i),z=Z(i);for(const[o,b]of[[1,1],[N,2]])"
+],
+[
+"ia.js",
+"eau[j]=2;M.push(j)}}L=M}}}\n",
+"eau[j]=2;M.push(j)}}L=M}}}}\n"
+],
+[
+"ia.js",
+"shoot,survey,",
+"shoot,survey,ile,"
+],
+[
+"nage.js",
+"const ECH=[];{const place=[];",
+"const ECH=[];let echelles=null;/** The ladders of the quays: once the big map stands. */function ile(){if(echelles){scene.remove(echelles);echelles=null}ECH.length=0;const place=[];"
+],
+[
+"nage.js",
+"o.castShadow=o.receiveShadow=true;o.frustumCulled=false;scene.add(o)}}\n/** Somebody who pushes",
+"o.castShadow=o.receiveShadow=true;o.frustumCulled=false;scene.add(echelles=o)}}\nif(W.bati)ile();\n/** Somebody who pushes"
+],
+[
+"portes.js",
+"for(const n in W.A)for(const q of W.A[n].battants??[])if(W.A[q.m])mesh(q.m);\n",
+""
+],
+[
+"portes.js",
+"function arrive(){if(map===W.doors)return;map=W.doors;",
+"function arrive(){if(map===W.doors&&map.length===combien)return;map=W.doors;combien=map.length;for(const d of map)if(W.A[d.q.m])mesh(d.q.m);"
+],
+[
+"portes.js",
+"let map=null,cells=new Map,",
+"let map=null,combien=0,cells=new Map,"
+],
+[
+"portes.js",
+"matieres:()=>Object.values(meshes).flat()",
+"matieres:()=>{arrive();return Object.values(meshes).flat()}"
+],
+[
+"reseau.js",
+"setTimeout(()=>{if(R===r&&need){need.clear();ripe()}},45000)",
+"setTimeout(()=>{if(R===r&&need){need.clear();ripe()}},/* the big map may have to be fetched first */N.carte?45000:150000)"
+],
+[
+"ia.js",
+"import {cible} from './touche.js';",
+"import {cible} from './touche.js';import {souffle} from './avant.js';"
+],
+[
+"jeu.js",
+"function rate(id,e){",
+"function rate(id,e){/* he has chosen another place meanwhile */if(e?.message==='annulé')return;"
+],
+[
+"jeu.js",
+"AV.libre(NET);MENU.apply();",
+"/* a room of the Battle Royale: the files of its map come while one waits for the friends */NET.onRoom?.(r=>{if(/^(duo|trio)$/.test(r?.mode))W.amorce()});AV.libre(NET);MENU.apply();"
+],
+[
+"presse.js",
+"grandit=()=>{if(!window.cz?.ready)return;",
+"grandit=()=>{/* never while a map is on its way */if(!window.cz?.ready||window.cz.ENT?.voyage>0)return;"
+],
+[
+"echauffe.js",
+"dit('la map est prête',100);await dors(",
+"/* what the first pictures show is built behind the screen of the search, not after it */dit('la map est prête',96);await c.chauffe();if(n!==jeton)return;dit('la map est prête',100);await dors("
+],
+[
+"echauffe.js",
+"E.stop=stop;",
+"E.dit=dit;E.stop=stop;"
+],
+[
+"reseau.js",
+"if(R===r&&N.ech===1&&N.match===n&&need){need.clear();ripe()}},45000)",
+"if(R===r&&N.ech===1&&N.match===n&&need){need.clear();ripe()}},/* a friend may be fetching the big map for the first time */90000)"
+],
+[
+"nage.js",
+"matieres:()=>[drap,plafond,poudre,bul.o,rings.o]})}",
+"ile,matieres:()=>[drap,plafond,poudre,bul.o,rings.o]})}"
+],
+[
+"sols_monts.js",
+"const mats=[];for(const v of M.L){const{V}=v,R=await rue(",
+"const mats=[];for(const v of M.L){/* one town at a time, the page breathes between two */await new Promise(r=>setTimeout(r,0));const{V}=v,R=await rue("
 ]
 ]
