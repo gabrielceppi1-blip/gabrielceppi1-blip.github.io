@@ -468,6 +468,7 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 ## 25 décembre 2026, 21 h 50 (après la V2.6, première partie)
 - « En ensemble global c'est très très bien fait, c'est très beau. » Il veut maintenant qu'on se concentre sur tous les petits bugs visuels.
 - Montambre, vers l'église, entre le lac et l'église : un grand chemin, une route, et un chemin qui descend. La route continue en haut et on voit sa tranche en descendant. À réparer, et chercher le même défaut partout.
+- Même endroit : dos à l'entrée de l'église, en regardant la route qui descend, les pavés débordent sur les côtés de la butte. Ces côtés doivent être légèrement rocheux, comme les autres pentes de la map. Chercher partout pareil.
 - AK-47 : des poignées qui volent. Vérifier toutes les armes, avec tous leurs accessoires.
 - Pont du train : mal dessiné, rails coupés, on ne les voit pas. Revoir tout le trajet du train et les rails.
 - V2.7 puis V2.8 : packs de skins, packs d'armes, balles traçantes, tout ce qui est payant dans le jeu. **C'est lui qui dira quand et quoi**, ne rien commencer avant.
