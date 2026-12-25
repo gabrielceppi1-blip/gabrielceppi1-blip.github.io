@@ -45,14 +45,14 @@ def cycle(f,sens,v0,nom=None):
     for j in range(R2.shape[1]): r=orth(R2[0,j]@R2[-1,j].T);w_=np.array([r[2,1]-r[1,2],r[0,2]-r[2,0],r[1,0]-r[0,1]])/2;an=np.arcsin(np.clip(np.linalg.norm(w_),0,1));ax=n1(w_) if an>1e-6 else np.array([0,1.,0]);R2[:,j]=np.stack([axe(ax,an*(k-.5))@R2[i,j] for i,k in enumerate(u)])
     print(f.split('/')[-1],'images',a,b,'note %.2f'%e,'vitesse',v.round(2),flush=True);return I,R2[:-1],P[:-1],O,v
 SG=np.diag([-1.,1,-1])
-def porte(nom,cl,src,sens,v0,ancien,cote=1):
+def porte(nom,cl,src,sens,v0,ancien,cote=1,bas=0.):
     """one clip. ancien: the clip of the game whose hold of the weapon is kept"""
     I,R,P,O,v=src if isinstance(src,tuple) else cycle(src,sens,v0);le=np.linalg.norm(O[I['LeftKnee']])+np.linalg.norm(O[I['LeftAnkle']]);lh=np.linalg.norm(H[11]-H[10])+np.linalg.norm(H[12]-H[11]);k=lh/le;V=v*k;n0=len(P);nv=np.linalg.norm(V);pas_=min(1.34,(v0/nv)**.62) if v0 else 1.;N=max(8,int(round(n0*nv/v0*pas_))) if v0 else n0;u=np.arange(N)*n0/N;i0=np.floor(u).astype(int);q=(u-i0)[:,None];i1=(i0+1)%n0
     G=lambda j:orth(R[i0,I[j]]*(1-q[...,None])+R[i1,I[j]]*q[...,None]);X=lambda j:P[i0,I[j]]*(1-q)+P[i1,I[j]]*q
     RG=np.zeros((N,22,3,3));XG=np.zeros((N,22,3));rb=lambda M:SG@M@SG
     RG[:,0]=rb(G('Hips'));hx=X('Hips');sol=min(P[:,I['LeftToe'],1].min(),P[:,I['RightToe'],1].min());pel=(hx-[0,sol,0])*k;pel=pel@SG;pel[:,[0,2]]-=pel[:,[0,2]].mean(0)
     # the mean height of the hips gives the same bend of the knees as the actor
-    hipb=(P[:,I['LeftHip'],1]+P[:,I['RightHip'],1]).mean()/2-(P[:,I['LeftAnkle'],1].min()+P[:,I['RightAnkle'],1].min())/2;XG[:,0]=pel;XG[:,0,1]+=(hipb*k+H[12][1])-pel[:,1].mean();XG[:,0,1]=np.minimum(XG[:,0,1],H[0][1]+.02)
+    hipb=(P[:,I['LeftHip'],1]+P[:,I['RightHip'],1]).mean()/2-(P[:,I['LeftAnkle'],1].min()+P[:,I['RightAnkle'],1].min())/2;XG[:,0]=pel;XG[:,0,1]+=(hipb*k+H[12][1])-pel[:,1].mean();XG[:,0,1]=np.minimum(XG[:,0,1],H[0][1]+.02)-bas
     def suit(c,p): XG[:,c]=XG[:,p]+np.einsum('nij,j->ni',RG[:,p],H[c]-H[p])
     for s,(t,c,f,o) in(('Left',(10,11,12,13)),('Right',(18,19,20,21))):
         suit(t,0)
@@ -102,7 +102,7 @@ if __name__=='__main__':
     B=C+'mouv/100style/';pi=np.pi;cl={}
     porte('marche',cl,B+'Neutral_FW.bvh',0,1.4,'marche');porte('recule',cl,B+'Neutral_BW.bvh',pi,1.4,'recule');porte('gauche',cl,B+'Neutral_SW.bvh',pi/2,1.4,'gauche');porte('droite',cl,B+'Neutral_SW.bvh',-pi/2,1.4,'droite')
     porte('court',cl,B+'Neutral_FR.bvh',0,2.41,'court');porte('sprint',cl,B+'Rushed_FR.bvh',0,3.07,'sprint');porte('courtg',cl,B+'Neutral_SR.bvh',pi/2,2.41,'courtg');porte('courtd',cl,B+'Neutral_SR.bvh',-pi/2,2.41,'courtd');porte('reculec',cl,B+'Neutral_BR.bvh',pi,2.41,'recule')
-    porte('accmarche',cl,B+'Crouched_FW.bvh',0,1.1,'vise');porte('accrecule',cl,B+'Crouched_BW.bvh',pi,1.1,'vise');porte('accgauche',cl,B+'Crouched_SW.bvh',pi/2,1.0,'vise');porte('accdroite',cl,B+'Crouched_SW.bvh',-pi/2,1.0,'vise')
+    porte('accmarche',cl,B+'Crouched_FW.bvh',0,1.1,'accroupi',bas=.235);porte('accrecule',cl,B+'Crouched_BW.bvh',pi,1.1,'accroupi',bas=.235);porte('accgauche',cl,B+'Crouched_SW.bvh',pi/2,1.0,'accroupi',bas=.235);porte('accdroite',cl,B+'Crouched_SW.bvh',-pi/2,1.0,'accroupi',bas=.235)
     campe('vise',cl,'vise',(-.175,-.170),(.200,.165),.050,(.10,-.42));campe('repos',cl,'repos',(-.165,-.060),(.180,.070),.022,(.16,-.24))
     o=0;J={};L=[]
     for n,(M,v,l) in cl.items(): J[n]=[o,len(M),v,l];o+=len(M);L.append(M)

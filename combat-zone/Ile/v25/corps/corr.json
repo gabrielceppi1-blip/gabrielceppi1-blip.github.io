@@ -112,7 +112,7 @@
  [
   "squelette.js",
   "torsions(R,R6);ecris(ligne);return mode}",
-  "torsions(R,R6);moities();{const P=mode===1&&a.gun?prise(a.gun):null;st.ix=(st.ix??0)+((a.recul>.04||a.target&&st.vis>.35?1:0)-(st.ix??0))*(1-Math.exp(-dt*14));avecD=MN.pose(a.kind,P,st,R,X,RD,XD,HD,(a.sqd??0)<LOIN,W,S.n)}ecris(ligne);return mode}\n/** Beyond this many metres the hands are closed once and for all, and the skeleton moves every second picture. */\nconst LOIN=16;let avecD=false;const cuisse=(i,L)=>{const u=a2.copy(L.td).applyQuaternion(R[L.T]);q3.copy(R[0]).invert().premultiply(R[L.T]);RN[i].copy(R[L.T]).premultiply(tour(u,-clamp(autour(q3,u),-1.2,1.2)*.5,q4))};\n/** Half of the turn of a shoulder and of a hip, and the top of the thigh, which hardly turns. */\nfunction moities(){RN[63].copy(R[6]).slerp(R[7],.5);RN[64].copy(R[14]).slerp(R[15],.5);RN[65].copy(R[0]).slerp(R[10],.5);RN[66].copy(R[0]).slerp(R[18],.5);cuisse(67,K.L);cuisse(68,K.R);if(!avecD)for(let i=0;i<30;i++){RD[i].copy(R[i<15?9:17]);HD[i].copy(H[i<15?9:17]);XD[i].copy(X[i<15?9:17])}}"
+  "torsions(R,R6);moities();{const P=mode===1&&a.gun?prise(a.gun):null;st.ix=(st.ix??0)+((a.recul>.04||a.target&&st.vis>.35?1:0)-(st.ix??0))*(1-Math.exp(-dt*14));avecD=MN.pose(a.kind,P,st,R,X,RD,XD,HD,(a.sqd??0)<S.pres,W,S.n)}ecris(ligne);return mode}\n/** Metres (a.sqd: 0.8 of the true ones, one does not change back and forth), longer through a scope. Beyond DOIGTS the fingers keep the ready shape of the weapon; beyond LOIN the skeleton moves every second picture. */\nconst LOIN=12,DOIGTS=5;S.pres=DOIGTS;S.moins=LOIN;let avecD=false;const moitie=(o,a,b)=>{const s=a.dot(b)<0?-1:1;o.set(a.x+b.x*s,a.y+b.y*s,a.z+b.z*s,a.w+b.w*s).normalize()};const cuisse=(i,L)=>{const u=a2.copy(L.td).applyQuaternion(R[L.T]);q3.copy(R[0]).invert().premultiply(R[L.T]);RN[i].copy(R[L.T]).premultiply(tour(u,-clamp(autour(q3,u),-1.2,1.2)*.5,q4))};\n/** Half of the turn of a shoulder and of a hip, and the top of the thigh, which hardly turns. */\nfunction moities(){moitie(RN[63],R[6],R[7]);moitie(RN[64],R[14],R[15]);moitie(RN[65],R[0],R[10]);moitie(RN[66],R[0],R[18]);cuisse(67,K.L);cuisse(68,K.R)}"
  ],
  [
   "squelette.js",
@@ -142,7 +142,7 @@
  [
   "squelette.js",
   "tient(K.R,tr,qr,pole,st,dt,st.sr,P.small?.30:.46,.20);",
-  "tient(K.R,tr,qr,pole,st,dt,st.sr,P.small?.30:.46,.20);if((a.sqd??0)<LOIN)MN.suit(a.kind,P,st,R,X,W);"
+  "tient(K.R,tr,qr,pole,st,dt,st.sr,P.small?.30:.46,.20);if((a.sqd??0)<S.moins)MN.suit(a.kind,P,st,R,X,W);"
  ],
  [
   "squelette.js",
@@ -195,16 +195,6 @@
   "const SENS={accrecule:Math.PI,accgauche:Math.PI/2,accdroite:-Math.PI/2,recule:Math.PI,"
  ],
  [
-  "ia.js",
-  "v=a.low?0:3.3,",
-  "v=a.low?1:3.3,"
- ],
- [
-  "humains.js",
-  "v=a.low?0:fini&&h.n",
-  "v=a.low?1:fini&&h.n"
- ],
- [
   "perso.js",
   "if(/^([zcbm]_)?mort/.test(a.clip)){a.pas=0;a.penX*=.8;a.penZ*=.8}}",
   "if(/^([zcbm]_)?mort/.test(a.clip)){a.pas=0;if(!a.clip.startsWith('mort')||!W.under||a.sol===undefined||a.puppet){a.penX*=.8;a.penZ*=.8}else couche(a,dt)}else if(a.pente){a.pente=null;if(a.pitch>5)a.pitch=0}}\n/** Somebody who has fallen lies on the ground as it is: a slope, stairs. The ground is felt four times around him, once; the whole body turns onto it while he falls. */\nfunction couche(a,dt){if(!a.pente){const c=Math.cos(a.yaw),s=Math.sin(a.yaw),z=a.size||1,h=(x,y)=>{const g=W.under(a.x+(x*c+y*s)*z,a.y+.9,a.z+(-x*s+y*c)*z,2.1),d=(g??a.y)-a.y;return d>-.85&&d<.80?d:0},r=.72,f=(h(0,-r)+h(0,-r*.5)*2-h(0,r)-h(0,r*.5)*2)/(r*4),l=(h(r*.55,0)-h(-r*.55,0))/(r*1.1);a.pente=[-Math.atan(l),Math.atan(f)]}const k=Math.min(1,dt*(a.t>.35?7:2.5));a.pitch=6;a.penX+=(a.pente[0]-a.penX)*k;a.penZ+=(a.pente[1]-a.penZ)*k}"
@@ -226,13 +216,23 @@
  ],
  [
   "squelette.js",
+  "function ecris(l){let o=l*LARG*4;for(let b=0;b<TOUT;b++){const q=",
+  "function ecris(l){const o0=l*LARG*4;let o=o0;for(let b=0;b<TOUT;b++){if(b>32&&b<63){const c=b<48?0:1,M=avecD?MN.L[c]:0;if(M!==null){const h=o0+(c?17:9)*12;if(!M)data.copyWithin(o,h,h+12);else{const m=(b-33-c*15)*12;for(let r=0;r<12;r+=4){const u=data[h+r],v=data[h+r+1],w=data[h+r+2];data[o+r]=u*M[m]+v*M[m+4]+w*M[m+8];data[o+r+1]=u*M[m+1]+v*M[m+5]+w*M[m+9];data[o+r+2]=u*M[m+2]+v*M[m+6]+w*M[m+10];data[o+r+3]=u*M[m+3]+v*M[m+7]+w*M[m+11]+data[h+r+3]}}o+=12;continue}}const q="
+ ],
+ [
+  "squelette.js",
+  "function choisit(list,cam,f,zoom=1){S.n++;",
+  "function choisit(list,cam,f,zoom=1){S.n++;S.pres=DOIGTS*zoom;S.moins=LOIN*zoom;"
+ ],
+ [
+  "squelette.js",
   "const L0=[],sp=",
   "const RANG=Array(MAX).fill(null),L0=[],sp="
  ],
  [
   "squelette.js",
   "for(let i=0;i<n;i++){const a=L0[i];try{a.sqM=pose(a,i);a.sqS=i;a.sqN=S.n}catch(x){S.rate=x;a.sq=null;a.sqS=-1}}",
-  "for(let i=0;i<n;i++)L0[i].sqV=S.n;for(let r=0;r<MAX;r++)if(RANG[r]&&RANG[r].sqV!==S.n)RANG[r]=null;for(let i=0;i<n;i++){const a=L0[i],garde=RANG[a.sqR]===a,r=garde?a.sqR:RANG.indexOf(null);try{if(!garde||a.sqd<LOIN||a.sqM===2||(S.n+r&1)){a.sqM=pose(a,r);RANG[r]=a;a.sqR=r}a.sqS=r;a.sqN=S.n}catch(x){S.rate=x;a.sq=null;a.sqS=-1;if(garde)RANG[r]=null}}"
+  "for(let i=0;i<n;i++)L0[i].sqV=S.n;for(let r=0;r<MAX;r++)if(RANG[r]&&RANG[r].sqV!==S.n)RANG[r]=null;for(let i=0;i<n;i++){const a=L0[i],garde=RANG[a.sqR]===a,r=garde?a.sqR:RANG.indexOf(null);try{if(!garde||a.sqd<S.moins||a.sqM===2||(S.n+r&1)){a.sqM=pose(a,r);RANG[r]=a;a.sqR=r}a.sqS=r;a.sqN=S.n}catch(x){S.rate=x;a.sq=null;a.sqS=-1;if(garde)RANG[r]=null}}"
  ],
  [
   "heros.js",
@@ -248,6 +248,16 @@
   "heros.js",
   "u.eq.value.set(...(POCHE[g]??POCHE.soldat),t&&m===S.m[B?.d.base==='femme'?1:0]?1:0)}",
   "u.eq.value.set(...(B?.d.poche??POCHE[g]??POCHE.soldat),t&&m===S.m[B?.d.base==='femme'&&!B.d.poche?1:0]?1:0)}"
+ ],
+ [
+  "heros.js",
+  "m.frustumCulled=false;m.castShadow=m.receiveShadow=true;/* the woman: nothing",
+  "m.frustumCulled=false;m.castShadow=m.receiveShadow=true;if(b.d.eclat)m.material.color.setScalar(b.d.eclat[i]);/* the woman: nothing"
+ ],
+ [
+  "vitrine.js",
+  "PP.draw(guns?[]:gens,cam,phone?2:1)",
+  "PP.draw(guns?[]:gens,cam,2.2)"
  ],
  [
   "credits.js",

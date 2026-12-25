@@ -9,8 +9,11 @@ for n in sys.argv[1:]:
     j.pop('relief',None);G[n]=j
     for t in(f'p_{n}.webp',f'p_{n}_n.webp'): shutil.copyfile(C+'f/'+t,O+t)
     if n.startswith('braise'): j['tard']=1
-json.dump(dict(gens=G),open(O+'corps25.json','w'),separators=(',',':'));open(O+'corps25.bin','wb').write(b)
+json.dump(dict(gens=G),open(O+'perso_corps25.json','w'),separators=(',',':'));open(O+'perso_corps25.bin','wb').write(b)
 for t in('anim25.json','anim25.bin'): shutil.copyfile(C+'jeu/'+t,O+t)
+shutil.copyfile('/tmp/claude-0/s/676820219990/scratchpad/v25/armes/prises.json',O+'prises25.json')
 t=0
 for f in sorted(os.listdir(O)): s=os.path.getsize(O+f);t+=s;print(f,round(s/1e6,2),'Mo')
 print('total',round(t/1e6,1),'Mo')
+
+os.system(f'{sys.executable} {C}outils/normales.py {C}jeu/data/perso_corps25.json {C}jeu/data/perso_corps25.bin')  # no point without a normal

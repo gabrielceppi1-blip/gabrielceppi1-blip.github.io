@@ -1,6 +1,6 @@
 """mh.py: bodies on the MakeHuman / MPFB topology (CC0). metres, x = left of the person, y up, z forward"""
 import numpy as np,gzip,json,os,glob
-C='/tmp/claude-0/s/676820219990/scratchpad/v25/corps/'; D=C+'dl/mpfb/data/'; A=C+'dl/mhassets/'
+C='/tmp/claude-0/s/676820219990/scratchpad/v25/corps/'; D=C+'matiere/mpfb/'; A=C+'matiere/mh/'
 def obj(f):
     V=[];T=[];F=[];FT=[];G=[];g=''
     for l in open(f,encoding='utf8',errors='ignore'):
