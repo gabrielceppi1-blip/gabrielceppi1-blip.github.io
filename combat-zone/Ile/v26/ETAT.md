@@ -7,9 +7,9 @@ Assemblée sur la V2.5 de 15:53 UTC, lien `S/web/lien26` de 17:10 : 759 Mo dont 
 | industrie réparée | dedans (déjà dans la V2.5 du jour) | entrepôts et baraques de LIGNE 13 entrés | vue dans la grande map | 0 |
 | maisons | dedans, 13 sur 47 envoyées : les autres dès qu'une carte les demande | les morts entrent partout | | 21 |
 | ligne13 | dedans, 16/16 | manches 1 à 100, deux fins, bus, 33 places, 32 bâtiments, 10 vues regardées, page du lien | vitesse sur une vraie carte, téléphone, à deux | 1,5 |
-| petites_maps | dedans, 18/18 | 17 cartes, équipe contre équipe 45 s chacune avec robots : 0 erreur, 0 bloqué | matchs entiers ; vitesse | 32 |
-| collisions, parties 1 et 2 | dedans, 23/23 | COLL | | 0 |
-| lieux (pose) | dedans, 58/58 | trois Battle Royale entiers (59 robots, 612 à 702 s, 0 erreur), dernière zone au chantier 2, au barrage, au navire : robots près des six lieux, aucun coincé | vu en image dans la 2.6 ; la couleur du pont arrière du navire viendra de l'équipe beauté | 8,5 |
+| petites_maps | dedans, 18/18 | 17 cartes, équipe contre équipe 40 à 45 s chacune avec robots : 0 erreur, 0 bloqué ; 8 cartes regardées | matchs entiers ; vitesse | 32 |
+| collisions, parties 1 et 2 | dedans, 23/23 | sur le lien de 17:10 : LIGNE 13 (manches, deux fins, bus, 32 bâtiments), 17 petites cartes, un Battle Royale (fin au chantier 1) : 0 erreur, 0 bloqué | | 0 |
+| lieux (pose) | dedans, 58/58 | quatre Battle Royale entiers (59 robots, 612 à 702 s, 0 erreur), dernière zone au chantier 1, au chantier 2, au barrage, au navire : robots près des six lieux, aucun coincé | vu en image dans la 2.6 ; la couleur du pont arrière du navire viendra de l'équipe beauté | 8,5 |
 | valbrune | s'assemble (10/10, essai), pas annoncée prête ; ancienne Valbrune : manches 2 à 100, 0 erreur | non | | |
 | deux_maps | s'assemble (15/15, essai), pas annoncée prête | non | | |
 | armes | s'assemble (6/6, essai), pas annoncée prête | non | | 6,6 |

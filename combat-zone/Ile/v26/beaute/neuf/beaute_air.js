@@ -8,4 +8,4 @@ export function regles(AIRS){/* by day the sun is stronger; the eye that opens g
 /** The clouds pass between the sun and the ground: wide soft shades, 160 m from one to the next, five steps a second. The time comes back to zero every 1000 s: the two numbers of turns are whole, nothing jumps. */
 export const NUAGES=`float nuages(vec3 d){if(airZ[4].z*airZ[4].w<=0.)return 1.;vec2 p=(cameraPosition.xz+d.xz)*.039;p.x+=airZ[0].w*.13823;return 1.-airZ[4].w*smoothstep(.15,1.35,sin(p.x+1.7*sin(p.y*.63+.4))+sin(p.y*1.13+1.4*sin(p.x*.5+2.1)));}`;
 /** The words of 2.6 on the places of two against two. Le Cloître: a clear morning, not a lead sky over white stone. */
-export const LIEUX={cloitre:{brume:[.60,.655,.67],chaud:[1.0,.76,.46],teinte:[1.04,1.08,1.06],haut:[-.02,.40,.88]}};
+export const LIEUX={cloitre:{eclat:1.35,brume:[.68,.76,.84],chaud:[1.0,.76,.46],teinte:[1.04,1.08,1.06],haut:[-.02,.40,.88]}};

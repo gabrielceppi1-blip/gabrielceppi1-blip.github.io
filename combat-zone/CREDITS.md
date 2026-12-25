@@ -437,6 +437,18 @@ Faits par nous : benne, marchepieds et barres de insurge, moyeux des roues, cami
 - AUG A3 : « Steyr AUG A3 », Dmitriev Evgeny, https://sketchfab.com/3d-models/steyr-aug-a3-62ca412c88a64c0287774496b7f351fc
 - M1014 : « Shotgun BENELLI M4 Super 90 14" », drcrazzie, https://sketchfab.com/3d-models/shotgun-benelli-m4-super-90-14-a4cb85ebf36c40f9af47dd3e38d340a2
 
+### Dix armes de la V2.6 (Sketchfab, CC BY 4.0 sauf mention CC0, toutes modifiées et allégées, sans leurs marques)
+- KOMRAD 12 SAIGA 12 — Danya — https://sketchfab.com/3d-models/komrad-12-saiga-12-2bd3f94f5ba34188a7dfb02fe45445c1 — CC Attribution 4.0
+- USP 9mm [reworked] — dries.puype — https://sketchfab.com/3d-models/usp-9mm-reworked-2ef34291ddf04f248610bbc778c72c0a — CC Attribution 4.0
+- Kel-Tec KS7 — Vasily — https://sketchfab.com/3d-models/kel-tec-ks7-3c5981de236446f09c40e717236d9b87 — CC Attribution 4.0
+- Special Sniper Rifle VSS Vintorez — Arms Museum — https://sketchfab.com/3d-models/special-sniper-rifle-vss-vintorez-4d5d8c1b7b79429abfa4816f18330089 — CC0 Public Domain 4.0
+- Franchi SPAS-12 Shotgun — Faheem Yusuf — https://sketchfab.com/3d-models/franchi-spas-12-shotgun-4e5281a2f4394251a8858749f31854a9 — CC Attribution 4.0
+- FN Five-Seven — SkyBearer245 — https://sketchfab.com/3d-models/fn-five-seven-5bf3b69005444bb18d9e9df7111aa3d3 — CC Attribution 4.0
+- Thompson submachine gun — Kirhl — https://sketchfab.com/3d-models/thompson-submachine-gun-914b7507bfc0400192f68a0b32183e02 — CC Attribution 4.0
+- M14 RIFLE — Ecler — https://sketchfab.com/3d-models/m14-rifle-94920332fc7a4d63939b88a8a54baead — CC Attribution 4.0
+- Krinkov - AKS-74u — N-GONE — https://sketchfab.com/3d-models/krinkov-aks-74u-9f88c016b5524e36850e1961a249dbf1 — CC Attribution 4.0
+- MASCHINENGEWEHR (MG 42) — drcrazzie — https://sketchfab.com/3d-models/maschinengewehr-mg-42-a7c6b122b8654160a72e19a783fb6b9d — CC Attribution 4.0
+
 ### Voitures et camions (Sketchfab, CC BY 4.0, tous modifiés, allégés, sans leurs marques)
 - petite voiture (ARVANE) : « Milano '95 - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/milano-95-low-poly-model-122a22d210234596ad23623588d0d166
 - berline et voiture de police municipale : « Illinois '90 - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/illinois-90-low-poly-model-d604871eee5b4181bb298163b0b675b7
