@@ -522,3 +522,5 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - « Il faut vraiment faire un travail de finition. »
 - 25 décembre au soir, sur les graphismes : « entre l'ancienne et celle-là, t'as fait un très bon pas. Là, je veux que le pas soit **exceptionnel**. Je veux vraiment que le jeu soit vraiment beau. » Lancé tout de suite : lumière, matières, végétation, ciels, sur tout le jeu.
   - Ordre pour ce saut graphique : **Battle Royale, puis multijoueur, puis zombies**.
+  - Pour le Battle Royale, ce saut graphique est **seulement pour Montambre 2**, plus rien sur la première.
+- **L'heure défile pendant la partie** et change d'une partie à l'autre : journée, soir, nuit, et **parfois il pleut**. Pareil pour tous les joueurs d'une partie. Nuit toujours lisible (il déteste le noir).
