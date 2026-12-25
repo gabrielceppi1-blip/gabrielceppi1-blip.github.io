@@ -1,0 +1,414 @@
+{
+ "echelle": 1.1,
+ "camo": {},
+ "nom": "Rive-Morte",
+ "base": "f",
+ "visage": 1,
+ "graine": 60,
+ "poussiere": [
+  0.3,
+  0.27,
+  0.19
+ ],
+ "couleurs": {
+  "dos": [
+   0.12,
+   0.225,
+   0.2
+  ],
+  "tache": [
+   0.05,
+   0.095,
+   0.095
+  ],
+  "ventre": [
+   0.55,
+   0.52,
+   0.38
+  ],
+  "dent": [
+   0.8,
+   0.74,
+   0.58
+  ],
+  "gueule": [
+   0.36,
+   0.11,
+   0.1
+  ],
+  "oeil": [
+   0.92,
+   0.66,
+   0.05
+  ],
+  "veste": [
+   0.255,
+   0.215,
+   0.165
+  ],
+  "veste2": [
+   0.2,
+   0.165,
+   0.125
+  ],
+  "pant": [
+   0.175,
+   0.185,
+   0.165
+  ],
+  "cuir": [
+   0.2,
+   0.135,
+   0.085
+  ],
+  "sangle": [
+   0.3,
+   0.235,
+   0.145
+  ],
+  "metal": [
+   0.42,
+   0.34,
+   0.18
+  ],
+  "gomme": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "echarpe": [
+   0.33,
+   0.115,
+   0.07
+  ]
+ },
+ "teintes": {
+  "0": "dos"
+ },
+ "peau": {
+  "image": "middleage_caucasian_female/middleage_lightskinned_female_diffuse.png",
+  "teinte": [
+   0.25,
+   0.28,
+   0.17
+  ],
+  "sature": 0.3,
+  "gain": 0.6,
+  "taches": 0.0
+ },
+ "tete": {
+  "cache": 1,
+  "place": [
+   0.9375,
+   0.25,
+   256
+  ],
+  "yeux": [
+   0.9375,
+   0.9375,
+   64
+  ],
+  "iris": "brownlight",
+  "sourcils": "eyebrow009",
+  "poils": {
+   "crane": 0,
+   "barbe": 0
+  }
+ },
+ "pieces": [
+  {
+   "nom": "chemise",
+   "part": 0,
+   "place": [
+    0,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "veste2"
+   },
+   "motif": {
+    "t": "rags",
+    "f": 62.0,
+    "g": 7.5,
+    "seuil": 0.6,
+    "graine": 1,
+    "dos": "dos",
+    "ventre": "ventre",
+    "tache": "tache",
+    "bandes": 0.6,
+    "hanche": 0.89,
+    "buste": 1
+   }
+  },
+  {
+   "nom": "pantalon",
+   "part": 0,
+   "place": [
+    0,
+    0.5,
+    1024
+   ],
+   "teintes": {
+    "0": "pant"
+   },
+   "motif": {
+    "t": "rags",
+    "f": 62.0,
+    "g": 7.5,
+    "seuil": 0.625,
+    "graine": 4,
+    "dos": "dos",
+    "ventre": "ventre",
+    "tache": "tache",
+    "bandes": 0.6,
+    "hanche": 0.89,
+    "buste": 1
+   }
+  },
+  {
+   "nom": "bottes",
+   "part": 3,
+   "place": [
+    0.75,
+    0,
+    768
+   ],
+   "teintes": {
+    "0": "cuir",
+    "1": "sangle",
+    "3": "gomme",
+    "4": "metal",
+    "5": "cuir"
+   }
+  },
+  {
+   "nom": "gants",
+   "part": 2,
+   "place": [
+    0.4375,
+    0.5,
+    256
+   ],
+   "teintes": {
+    "0": "dos",
+    "1": "cuir",
+    "2": "tache"
+   },
+   "motif": {
+    "t": "ecailles",
+    "f": 115.0,
+    "dos": "dos",
+    "ventre": "ventre",
+    "tache": "tache",
+    "bandes": 0.3,
+    "zones": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "nom": "griffes",
+   "part": 2,
+   "place": [
+    0.4375,
+    0.625,
+    128
+   ],
+   "teintes": {
+    "0": "dent"
+   }
+  },
+  {
+   "nom": "tete_croc",
+   "part": 4,
+   "place": [
+    0.25,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "dos",
+    "1": "dent",
+    "2": "ventre",
+    "3": "gomme",
+    "4": "oeil"
+   },
+   "motif": {
+    "t": "ecailles",
+    "f": 74.0,
+    "dos": "dos",
+    "ventre": "ventre",
+    "tache": "tache",
+    "bandes": 0.65,
+    "v": [
+     1.535,
+     0.045
+    ],
+    "zones": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "nom": "queue_croc",
+   "part": 1,
+   "place": [
+    0.25,
+    0.5,
+    768
+   ],
+   "teintes": {
+    "0": "dos",
+    "1": "tache"
+   },
+   "motif": {
+    "t": "ecailles",
+    "f": 44.0,
+    "dos": "dos",
+    "ventre": "ventre",
+    "tache": "tache",
+    "bandes": 0.7
+   }
+  },
+  {
+   "nom": "dos_croc",
+   "part": 1,
+   "place": [
+    0.625,
+    0.5,
+    256
+   ],
+   "teintes": {
+    "0": "tache"
+   },
+   "motif": {
+    "t": "ecailles",
+    "f": 60.0,
+    "dos": "dos",
+    "ventre": "ventre",
+    "tache": "tache",
+    "bandes": 0.3
+   }
+  },
+  {
+   "nom": "veste_dechiree",
+   "part": 1,
+   "place": [
+    0.5,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "veste"
+   },
+   "motif": {
+    "t": "rags",
+    "f": 62.0,
+    "g": 7.5,
+    "seuil": 0.655,
+    "graine": 9,
+    "dos": "dos",
+    "ventre": "ventre",
+    "tache": "tache",
+    "bandes": 0.6,
+    "hanche": 0.89,
+    "buste": 1
+   }
+  },
+  {
+   "nom": "cartouchiere",
+   "part": 1,
+   "place": [
+    0.5,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "1": "cuir",
+    "4": "metal"
+   }
+  },
+  {
+   "nom": "ceinture",
+   "part": 1,
+   "place": [
+    0.6875,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "0": "cuir",
+    "1": "sangle",
+    "2": "metal",
+    "4": "metal",
+    "5": "veste2"
+   }
+  },
+  {
+   "nom": "manchettes",
+   "part": 0,
+   "place": [
+    0.9375,
+    0.125,
+    256
+   ],
+   "teintes": {
+    "0": "veste2",
+    "1": "sangle"
+   }
+  },
+  {
+   "nom": "echarpe",
+   "part": 0,
+   "place": [
+    0.5,
+    0.75,
+    512
+   ],
+   "teintes": {
+    "0": "echarpe"
+   },
+   "motif": {
+    "t": "laine",
+    "f": 4.0,
+    "part": 0.0,
+    "pieces": [
+     "echarpe"
+    ]
+   }
+  }
+ ],
+ "budget": {
+  "casque": [
+   8600,
+   1700
+  ],
+  "gilet": [
+   11800,
+   3400
+  ],
+  "peau": [
+   500,
+   120
+  ],
+  "yeux": [
+   40,
+   20
+  ],
+  "gants": [
+   4200,
+   950
+  ],
+  "cagoule": [
+   60,
+   30
+  ]
+ },
+ "eclat": [
+  0.55,
+  0.42
+ ]
+}

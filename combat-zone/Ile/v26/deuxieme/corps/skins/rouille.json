@@ -1,0 +1,307 @@
+{
+ "nom": "Rouille",
+ "base": "h",
+ "camo": {
+  "toile": [
+   [
+    0.55,
+    0.5,
+    0.44
+   ],
+   [
+    0.46,
+    0.3,
+    0.21
+   ],
+   [
+    0.33,
+    0.26,
+    0.21
+   ],
+   [
+    0.68,
+    0.62,
+    0.53
+   ]
+  ]
+ },
+ "couleurs": {
+  "sangle": [
+   0.36,
+   0.31,
+   0.26
+  ],
+  "poche": [
+   0.42,
+   0.35,
+   0.28
+  ],
+  "coque": [
+   0.37,
+   0.33,
+   0.29
+  ],
+  "gomme": [
+   0.14,
+   0.14,
+   0.13
+  ],
+  "metal": [
+   0.3,
+   0.3,
+   0.29
+  ],
+  "plaque": [
+   0.4,
+   0.35,
+   0.3
+  ],
+  "cuir": [
+   0.3,
+   0.24,
+   0.19
+  ],
+  "gant": [
+   0.34,
+   0.29,
+   0.25
+  ],
+  "verre": [
+   0.3,
+   0.17,
+   0.09
+  ],
+  "etoffe": [
+   0.56,
+   0.27,
+   0.17
+  ]
+ },
+ "teintes": {
+  "0": "plaque",
+  "1": "sangle",
+  "2": "coque",
+  "3": "gomme",
+  "4": "metal",
+  "5": "poche",
+  "6": "verre"
+ },
+ "peau": {
+  "image": "middleage_caucasian_male/middleage_lightskinned_male_diffuse.png",
+  "teinte": [
+   0.93,
+   0.89,
+   0.86
+  ],
+  "gain": 1.0
+ },
+ "tete": {
+  "place": [
+   0.5,
+   0.0,
+   1024
+  ],
+  "yeux": [
+   0.9375,
+   0.9375,
+   128
+  ],
+  "iris": "grey",
+  "sourcils": "eyebrow009",
+  "poils": {
+   "crane": 1,
+   "barbe": 0.3,
+   "couleur": [
+    0.1,
+    0.075,
+    0.055
+   ]
+  },
+  "cicatrices": []
+ },
+ "pieces": [
+  {
+   "nom": "chemise",
+   "part": 0,
+   "place": [
+    0,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "pantalon",
+   "part": 0,
+   "place": [
+    0,
+    0.5,
+    1024
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "porte_plaque",
+   "part": 1,
+   "place": [
+    0.25,
+    0,
+    1024
+   ]
+  },
+  {
+   "nom": "poches_avant",
+   "part": 1,
+   "place": [
+    0.25,
+    0.5,
+    768
+   ]
+  },
+  {
+   "nom": "ceinture",
+   "part": 1,
+   "place": [
+    0.75,
+    0.5,
+    768
+   ]
+  },
+  {
+   "nom": "bottes",
+   "part": 3,
+   "place": [
+    0.75,
+    0,
+    768
+   ],
+   "teintes": {
+    "0": "cuir",
+    "1": "sangle",
+    "3": "gomme",
+    "4": "metal",
+    "5": "gant"
+   }
+  },
+  {
+   "nom": "gants",
+   "part": 2,
+   "place": [
+    0.6875,
+    0.5,
+    256
+   ],
+   "teintes": {
+    "0": "gant",
+    "1": "sangle",
+    "2": "coque"
+   }
+  },
+  {
+   "nom": "genouilleres",
+   "part": 1,
+   "place": [
+    0.4375,
+    0.5,
+    256
+   ]
+  },
+  {
+   "nom": "epaules",
+   "part": 0,
+   "place": [
+    0.4375,
+    0.625,
+    256
+   ],
+   "teintes": {
+    "0": "toile",
+    "5": "poche"
+   }
+  },
+  {
+   "nom": "casque_b",
+   "part": 4,
+   "place": [
+    0.5,
+    0.5,
+    768
+   ],
+   "teintes": {
+    "0": "toile",
+    "1": "sangle",
+    "2": "coque",
+    "4": "metal",
+    "5": "plaque"
+   }
+  },
+  {
+   "nom": "lunettes",
+   "part": 5,
+   "place": [
+    0.6875,
+    0.625,
+    256
+   ],
+   "teintes": {
+    "1": "sangle",
+    "2": "coque",
+    "6": "verre"
+   }
+  },
+  {
+   "nom": "cache_cou",
+   "part": 6,
+   "place": [
+    0.4375,
+    0.75,
+    256
+   ],
+   "teintes": {
+    "0": "etoffe"
+   }
+  },
+  {
+   "nom": "sac_dos",
+   "part": 1,
+   "place": [
+    0.6875,
+    0.75,
+    256
+   ]
+  },
+  {
+   "nom": "poches_jambes",
+   "part": 0,
+   "place": [
+    0.9375,
+    0.0,
+    256
+   ],
+   "teintes": {
+    "0": "toile",
+    "2": "coque"
+   }
+  },
+  {
+   "nom": "manchettes",
+   "part": 0,
+   "place": [
+    0.9375,
+    0.125,
+    256
+   ],
+   "teintes": {
+    "0": "toile",
+    "1": "sangle"
+   }
+  }
+ ],
+ "visage": 3,
+ "graine": 40,
+ "echelle": 0.85
+}

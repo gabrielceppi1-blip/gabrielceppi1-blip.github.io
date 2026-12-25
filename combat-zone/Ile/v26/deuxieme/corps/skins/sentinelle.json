@@ -1,0 +1,320 @@
+{
+ "nom": "Sentinelle",
+ "base": "f",
+ "camo": {
+  "toile": [
+   [
+    0.6,
+    0.62,
+    0.57
+   ],
+   [
+    0.42,
+    0.48,
+    0.44
+   ],
+   [
+    0.3,
+    0.35,
+    0.32
+   ],
+   [
+    0.74,
+    0.72,
+    0.64
+   ]
+  ]
+ },
+ "couleurs": {
+  "sangle": [
+   0.44,
+   0.45,
+   0.36
+  ],
+  "poche": [
+   0.5,
+   0.5,
+   0.39
+  ],
+  "coque": [
+   0.4,
+   0.43,
+   0.37
+  ],
+  "gomme": [
+   0.14,
+   0.14,
+   0.13
+  ],
+  "metal": [
+   0.3,
+   0.3,
+   0.29
+  ],
+  "plaque": [
+   0.45,
+   0.47,
+   0.38
+  ],
+  "cuir": [
+   0.45,
+   0.36,
+   0.26
+  ],
+  "gant": [
+   0.42,
+   0.42,
+   0.36
+  ],
+  "verre": [
+   0.16,
+   0.2,
+   0.2
+  ],
+  "cheveu": [
+   0.3,
+   0.17,
+   0.1
+  ]
+ },
+ "teintes": {
+  "0": "plaque",
+  "1": "sangle",
+  "2": "coque",
+  "3": "gomme",
+  "4": "metal",
+  "5": "poche",
+  "6": "verre"
+ },
+ "peau": {
+  "image": "young_caucasian_female/young_lightskinned_female_diffuse.png",
+  "teinte": [
+   1.0,
+   0.98,
+   0.96
+  ],
+  "gain": 0.98,
+  "taches": 1.0
+ },
+ "tete": {
+  "place": [
+   0.5,
+   0.0,
+   1024
+  ],
+  "yeux": [
+   0.9375,
+   0.9375,
+   128
+  ],
+  "iris": "grey",
+  "sourcils": "eyebrow004",
+  "poils": {
+   "crane": 0,
+   "barbe": 0,
+   "couleur": [
+    0.22,
+    0.13,
+    0.08
+   ]
+  },
+  "cicatrices": [
+   [
+    0.036,
+    -0.022,
+    0.01,
+    0.5
+   ]
+  ]
+ },
+ "pieces": [
+  {
+   "nom": "chemise",
+   "part": 0,
+   "place": [
+    0,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "pantalon",
+   "part": 0,
+   "place": [
+    0,
+    0.5,
+    1024
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "porte_plaque",
+   "part": 1,
+   "place": [
+    0.25,
+    0,
+    1024
+   ]
+  },
+  {
+   "nom": "poches_avant",
+   "part": 1,
+   "place": [
+    0.25,
+    0.5,
+    768
+   ]
+  },
+  {
+   "nom": "ceinture",
+   "part": 1,
+   "place": [
+    0.75,
+    0.5,
+    768
+   ]
+  },
+  {
+   "nom": "bottes",
+   "part": 3,
+   "place": [
+    0.75,
+    0,
+    768
+   ],
+   "teintes": {
+    "0": "cuir",
+    "1": "sangle",
+    "3": "gomme",
+    "4": "metal",
+    "5": "gant"
+   }
+  },
+  {
+   "nom": "casque_a",
+   "part": 4,
+   "place": [
+    0.5,
+    0.5,
+    768
+   ],
+   "teintes": {
+    "0": "toile",
+    "1": "sangle",
+    "2": "coque",
+    "4": "metal",
+    "5": "plaque"
+   }
+  },
+  {
+   "nom": "gants",
+   "part": 2,
+   "place": [
+    0.6875,
+    0.5,
+    256
+   ],
+   "teintes": {
+    "0": "gant",
+    "1": "sangle",
+    "2": "coque"
+   }
+  },
+  {
+   "nom": "radio_tete",
+   "part": 7,
+   "place": [
+    0.6875,
+    0.625,
+    256
+   ],
+   "teintes": {
+    "1": "sangle",
+    "2": "coque",
+    "3": "gomme",
+    "5": "poche"
+   }
+  },
+  {
+   "nom": "genouilleres",
+   "part": 1,
+   "place": [
+    0.4375,
+    0.5,
+    256
+   ]
+  },
+  {
+   "nom": "epaules",
+   "part": 0,
+   "place": [
+    0.4375,
+    0.625,
+    256
+   ],
+   "teintes": {
+    "0": "toile",
+    "5": "poche"
+   }
+  },
+  {
+   "nom": "col",
+   "part": 0,
+   "place": [
+    0.4375,
+    0.75,
+    256
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "chignon",
+   "part": 8,
+   "place": [
+    0.6875,
+    0.75,
+    256
+   ],
+   "teintes": {
+    "0": "cheveu",
+    "1": "sangle"
+   }
+  },
+  {
+   "nom": "poches_jambes",
+   "part": 0,
+   "place": [
+    0.9375,
+    0.0,
+    256
+   ],
+   "teintes": {
+    "0": "toile",
+    "2": "coque"
+   }
+  },
+  {
+   "nom": "manchettes",
+   "part": 0,
+   "place": [
+    0.9375,
+    0.125,
+    256
+   ],
+   "teintes": {
+    "0": "toile",
+    "1": "sangle"
+   }
+  }
+ ],
+ "visage": 1,
+ "graine": 80,
+ "echelle": 1.1
+}
