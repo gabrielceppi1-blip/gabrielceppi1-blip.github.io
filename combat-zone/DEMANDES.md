@@ -451,3 +451,13 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - 25 décembre : d'accord pour que les modèles retirés de la V2.5 passent dans la V2.6 (Valbrune et Ligne 13, petites maps, chantiers, navire, antenne, barrage, dix armes, quatre skins, autres maisons), avec Le Moulin, La Fonderie et le mode Test.
 - 25 décembre, vers 2 h : il veut tout de suite une map plate « Test », seulement pour lui, avec toutes les nouveautés exposées dans le jeu : panneaux, armes améliorées à prendre en main, soldats en 3D, bâtiments, etc. Rapide, sans user trop de crédits. On y ajoute les nouveautés au fur et à mesure.
 - 25 décembre, 2 h 08 : la map « Test » (expo des nouveautés) est annulée, trop longue à venir. On continue la V2.5. Le mode Test de la V2.6 reste prévu.
+
+## 25 décembre 2026, 11 h 50 (V2.5, retours du joueur sur son PC)
+- « Error creating WebGL context » à la première ouverture ; F5 l'a débloqué. Écran noir en Battle Royale : revenu avec « Netteté et vitesse » sur « Sans ».
+- Il devait lancer 2 ou 3 fois le Battle Royale avant qu'il parte.
+- Échauffement avant le Battle Royale : clic → recherche avec le ping, juste le temps que la map charge → pré-partie sur la map, tout le monde arrive petit à petit en parachute, on peut s'entretuer, on revient → puis l'avion, et tout repart de zéro (0 plaque, 100 % de vie), rien de la pré-partie ne compte.
+- La recherche de partie doit charger le Battle Royale : ne plus charger Montambre dès l'ouverture du jeu, seulement quand on clique sur Battle Royale (c'est le plus lourd). À faire après la pré-partie complète.
+- Un bouton pour sprinter (aujourd'hui : deux appuis vite sur la touche courir).
+- Tirer et tuer doit donner envie : s'inspirer de ses vidéos (ressenti quand on touche et quand on tue), et surtout les snipers (une balle, la gestion de la balle). « Ça donne pas envie de jouer. »
+- Prochaine version : collisions correctes entre notre personnage et les objets (murs, meubles, véhicules, décors).
+- Ses vidéos (dont celles des maps d'escarmouche de BO6) servent de modèle de RESSENTI pour le tir, les déplacements, la visée, les armes, les textures et la beauté du jeu ; pas pour les maps, qui restent les nôtres.

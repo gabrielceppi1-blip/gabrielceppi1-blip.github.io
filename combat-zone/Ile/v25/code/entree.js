@@ -39,7 +39,7 @@ function voter(){const s=S;s.vote=2;const q=VO.prepare(s.m,[{nom:moi(),pid:0,niv
 /** One more match with the same people: they vote again at once. */
 E.encore=m=>{memes=derniers;cherche(m)};
 const moi=()=>(typeof C.a.clan==='string'&&C.a.clan?'['+C.a.clan+'] ':'')+(C.a.nom||'Joueur');
-function cherche(m,g,k){if(S)return;const petit=!!modeDe(m),seul=()=>c.begin(m,g,k);if(vite()||!petit&&!/^(solo|duo|trio)$/.test(m))return seul();c.son();
+function cherche(m,g,k){if(S)return;const petit=!!modeDe(m),seul=()=>c.begin(m,g,k);if(vite()||!petit&&!/^(solo|duo|trio)$/.test(m))return seul();if(!petit&&c.echauffe){c.echauffe(m,g);return}c.son();
  const choisi=petit&&!!carteDe(k),vo=petit&&VO.faut(m,k),id=petit?choisi?k:vo?null:garde[m]??c.tire(m):null,n=BUTS[m]?.n??modeDe(m)?.n??12,camps=Array.isArray(n)?n:null,tot=camps?camps[0]+camps[1]:n;tour=!tour;const im=image(m,id),D=dire(m);prepare(im);
  /* a match that never began has left its names there */if(vrais){c.AI.names=vrais;vrais=noms=null}const J=memes??c.AI.names(tot+5)/* some only pass */,N=J.slice(0,tot-1);S={m,g,id,vote:vo?1:0,t0:now(),t:0,la:now(),P:(memes?aussitot:plan)(m,tot,camps),tot,choisi,im,N,etat:''};garde[m]=id;memes=null;
  const li=(a,b)=>Array.from({length:b-a},(_,i)=>i+a?`<i class="v" data-i="${i+a}"></i>`:`<i class="moi">${esc(moi())}</i>`).join('');
