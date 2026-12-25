@@ -767,7 +767,7 @@
 [
 "jeu.js",
 "refais:()=>{NET_=IMG.niveau?0:opt.nets??2;setQuality(quality)}",
-"refais:()=>{NET_=IMG.niveau?0:opt.nets??2;plusTard=quality}"
+"refais:()=>{/* the option says what is really shown */if(IMG.niveau)opt.nets=0,C.save?.();NET_=IMG.niveau?0:opt.nets??2;plusTard=quality}"
 ],
 [
 "jeu.js",
@@ -893,5 +893,260 @@
 "page.html",
 "'Appuie deux fois vite sur la touche pour courir : quatre secondes à fond, puis tu reprends ton souffle.'",
 "'Garde la touche Courir : quatre secondes à fond, puis tu reprends ton souffle. Tu peux la changer dans Options.'"
+],
+[
+"liste.js",
+"#menu .jl-r:nth-child(n+4) .jl-p{top:auto;bottom:0}}\n",
+"#menu .jl-r:nth-child(n+4) .jl-p{top:auto;bottom:0}}\n/* home: the squad and the friends at the top, beside the number of players; the challenges of the day as three clear cards */\n#menu .jh{position:absolute;z-index:9;right:316u;top:8u;height:38u;display:flex;align-items:center;gap:14u;white-space:nowrap}#menu .jh-e{display:flex;align-items:baseline;gap:8u;margin-right:8u;font-size:24u;font-weight:600;color:#fff8ee;text-shadow:0 0 10u rgba(16,8,20,.95),0 0 3u rgba(16,8,20,.8)}#menu .jh-e b{font-weight:800}#menu .jh-e i{font-style:normal;font-weight:500;font-size:21u;color:#ffd9c6;max-width:330u;overflow:hidden;text-overflow:ellipsis}\n#menu .jh button{height:36u;padding:0 18u;border-radius:19u;font-size:22u;font-weight:700;line-height:1;background:#f3e9e2;color:#3a1f3a;border:2u solid #f3e9e2}#menu .jh button[data-invite]{background:#d9532a;border-color:#ff9a72;color:#fff}#menu .jh button:hover{filter:brightness(1.12)}#menu.clavier .jh button:focus{box-shadow:0 0 0 4u #ffd35c}\n#menu .defj{position:absolute;z-index:3;left:96u;bottom:52u;width:1260u;max-width:calc(100% - 192u);transition:opacity .18s}#menu .jl.ouvert~.defj{opacity:0;pointer-events:none}\n#menu .defj h4{display:flex;align-items:baseline;gap:20u;margin:0 0 10u;font:700 30u/1.2 Affiche;letter-spacing:0;color:#fff8ee;text-shadow:0 0 12u rgba(16,8,20,.95)}#menu .defj h4 small{font:500 22u/1.2 Affiche;color:#ffd9c6}#menu .defj>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16u}\n#menu .dj{display:flex;flex-direction:column;justify-content:space-between;gap:10u;padding:14u 18u;border-radius:14u;background:rgba(246,237,230,.95);color:#3a1f3a;border-bottom:6u solid #d9532a;box-shadow:0 8u 22u rgba(30,10,30,.28);text-shadow:none}#menu .dj b{display:block;font-weight:700;font-size:25u;line-height:1.15;min-height:2.3em}\n#menu .dj-b{display:flex;align-items:center;gap:12u}#menu .dj-b i{flex:1;height:14u;border-radius:7u;background:rgba(90,50,80,.2);overflow:hidden}#menu .dj-b u{display:block;height:100%;background:linear-gradient(90deg,#d9532a,#f08a3c)}#menu .dj-b em{font-style:normal;font-weight:800;font-size:24u;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}\n#menu .dj>span{font-weight:700;font-size:21u;line-height:1.2;color:#a63d17;white-space:nowrap}\n#menu .dj.ok{background:rgba(222,240,205,.96);border-bottom-color:#3f8a3a}#menu .dj.ok u{background:#3f8a3a}#menu .dj.ok>span{color:#2c6a28}\n@media(max-height:480px){#menu .jh{right:44u;top:80u}#menu .defj{left:auto;right:44u;bottom:14u;width:540u}#menu .defj>div{grid-template-columns:1fr;gap:8u}#menu .defj h4{font-size:24u;margin-bottom:6u}#menu .defj h4 small{font-size:19u}#menu .dj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4u 12u;padding:7u 12u;border-bottom-width:4u}#menu .dj b{font-size:20u;min-height:0}#menu .dj>span{grid-row:1;grid-column:2;font-size:17u}#menu .dj-b{grid-column:1/-1}#menu .dj-b i{height:10u}#menu .dj-b em{font-size:19u}}\n/* the icon of the head would say « Inviter » a second time */\n#menu:has(.jl) .a-tete .des.ouv{display:none}\n"
+],
+[
+"liste.js",
+"function page(){const V=VOIES(),",
+"/** The squad, then the two ways to bring friends. */\nfunction haut(){const J=(X.salle()?.joueurs??[]).filter(j=>!j.moi);return`<div class=\"jh\"><span class=\"jh-e\">Escouade <b>${J.length+1}/4</b>${J.length?`<i title=\"${X.esc(J.map(j=>j.nom).join(', '))}\">avec ${X.esc(J.map(j=>j.nom).join(', '))}</i>`:''}</span>${J.length<3?'<button data-invite=\"1\">Inviter un ami</button>':''}${J.length?'':'<button data-salon=\"1\">J’ai un code</button>'}</div>`}\n/** The three challenges of the day: name, how far, what they pay, ticked when done. */\nconst defisJour=()=>{const T=X.today();/* first: a new day empties the counts */return`<section class=\"defj\"><h4>Défis du jour<small>Nouveaux dans ${X.left()}</small></h4><div>${T.map(k=>{const[t,m]=X.DAILY[k],n=Math.min(m,me.fait[k]??0),ok=n>=m;return`<div class=\"dj${ok?' ok':''}\"><b>${t}</b><div class=\"dj-b\"><i><u style=\"width:${n/m*100}%\"></u></i><em>${n} / ${m}</em></div><span>${ok?'✓ Fait · +300 XP · +100 pièces':'+300 XP · +100 pièces'}</span></div>`}).join('')}</div></section>`};\nfunction page(){const V=VOIES(),"
+],
+[
+"liste.js",
+",v=V.find(q=>q[0]===k),q=me.classes?.[me.choix];",
+",v=V.find(q=>q[0]===k);"
+],
+[
+"liste.js",
+" +colonnes([[`Défis du jour, encore ${X.left()}`,J.defis()],J.leger(),['Classe en main',`<p><b>${X.esc(q?.nom??'Ma classe')}</b><i>${me.classe.join(', ')}</i></p><p>${lien('Changer de classe','data-tab=\"arsenal\"')}</p>`,'cla'],J.escouade()])\n +`</div>`+X.bas(ouvert?[['Entrée','Jouer'],['Échap','Fermer le choix']]:[['Entrée','Jouer'],['F','Filtre'],['I','Inviter'],['A','Onglet d’avant'],['E','Onglet d’après']],'<div class=\"petits\"><button data-go=\"sol\">Entraînement libre</button></div>')}",
+" +haut()+defisJour()\n +`</div>`+X.bas([],'<div class=\"petits\"><button data-go=\"sol\">Entraînement libre</button></div>')}"
+],
+[
+"liste.js",
+"import {lien,ligne,colonnes,ombre,fond,montre}",
+"import {lien,ligne,ombre,fond,montre}"
+],
+[
+"jeu.js",
+"import {veille as veilleImage} from './veille_image.js';",
+"import {veille as veilleImage} from './veille_image.js';import {taillePage} from './taille_page.js';"
+],
+[
+"jeu.js",
+"addEventListener('wheel',e=>{if(!on())return;if(BR.G.shop){",
+"taillePage({phone,enJeu:()=>on()||BR.G.on&&$('menu').style.display==='none'});\naddEventListener('wheel',e=>{if(!on())return;if(BR.G.shop){"
+],
+[
+"jeu.js",
+"import {flotte} from './economie.js';",
+"import {flotte} from './economie.js';import {ressenti,OUVRE} from './tir_main.js';"
+],
+[
+"jeu.js",
+"const blood=(p,d)=>{puff(p,v3(d.x*1.5,.6,d.z*1.5),.38,.8,0x5a0d08);puff(p,v3(d.x*.4,-.8,d.z*.4),.3,.5,0x400805)};",
+"const blood=(p,d)=>{puff(p,v3(d.x*1.5,.6,d.z*1.5),.38,.8,0x5a0d08);puff(p,v3(d.x*.4,-.8,d.z*.4),.3,.5,0x400805)};\n/** What the hand feels when one shoots, hits, turns and lands (tir_main.js). */\nconst TI=ressenti({$,opt,hands,flash,glow,puff,loops,get audio(){return audio},get sourd(){return!!RL?.sourd},get arm(){return arm},get yaw(){return yaw},get pitch(){return pitch},get speed(){return speed},get sol(){return ground},get bob(){return bob},get MV(){return MV},get toit(){return!!cz.roof},get ecart(){return gap}});"
+],
+[
+"jeu.js",
+"function puff(p,v,t=.5,size=1,color=0xb7a78c,fire=0){if(RL?.sourd)return;const d=dust[dustAt++%dust.length];",
+"function puff(p,v,t=.5,size=1,color=0xb7a78c,fire=0,voile=fire?.95:.62){if(RL?.sourd)return;const d=dust[dustAt++%dust.length];d.a=voile;"
+],
+[
+"jeu.js",
+"d.o.material.opacity=Math.max(0,1-k)*(d.f?.95:.62);",
+"d.o.material.opacity=Math.max(0,1-k)*d.a;"
+],
+[
+"jeu.js",
+"if(b>arm.wait-.62&&bolt<=arm.wait-.62)eject()}",
+"const o=arm.wait-OUVRE(arm);if(b>o&&bolt<=o)eject()}"
+],
+[
+"jeu.js",
+"flash.visible=true;EC.bouche(flash,glow,EC.balle(a,1));flash.rotation.z=Math.random()*6;flash.scale.setScalar(a.quiet?.22:a.shot||a.hand2?1.5:a.n==='Desert Eagle'||a.six?1.35:1);",
+"EC.bouche(flash,glow,EC.balle(a,1));"
+],
+[
+"jeu.js",
+"$('touche').style.color='#fff';hands.updateWorldMatrix(true,false);",
+"hands.updateWorldMatrix(true,false);TI.coup(a,side,aim,up,sway);/* how far the shot throws somebody who falls */AI.player.elan=a.hand2||a.loin?1.55:a.shot?1.5:a.six||a.big?1.25:1;"
+],
+[
+"jeu.js",
+"const mark=(c,o=1)=>{$('touche').style.opacity=o*opt.marque;$('touche').style.color=c};",
+"const mark=(c,o=1)=>TI.marque(c,o);"
+],
+[
+"jeu.js",
+"const mark=x=>{$('touche').style.opacity=opt.marque;$('touche').style.color=x};",
+"const mark=x=>TI.marque(x);"
+],
+[
+"jeu.js",
+"marque(k){$('touche').style.color=k;$('touche').style.opacity=opt.marque}",
+"marque(k){TI.marque(k)}"
+],
+[
+"jeu.js",
+"GAL.on?GAL.eclat(t1,ray.direction):blood(t1,ray.direction);const sniper=a.hand2,",
+"const plaques_=who.a.armor??0;GAL.on?GAL.eclat(t1,ray.direction):plaques_>0||blood(t1,ray.direction);const sniper=a.hand2,"
+],
+[
+"jeu.js",
+"if(i%3===0)who.head?(tone(2350,.2,.3),tone(3500,.1,.3)):ping();mark(!who.a.alive?'#ff3b2b':who.head?'#ffd34d':'#fff');return}",
+"GAL.on?TI.touche(!who.a.alive?who.head?'elimtete':'elim':who.head?'tete':'corps'):TI.balle(who,plaques_,t1.copy(ray.origin).addScaledVector(ray.direction,who.d),ray.direction,i%3===0);return}"
+],
+[
+"jeu.js",
+"tone(520+Math.random()*90,.09,.07);mark('#ffd34d')",
+"tone(520+Math.random()*90,.09,.07);mark('plaque')"
+],
+[
+"jeu.js",
+"s.w=a.trace?2.4:a.quiet?.45:1;",
+"s.w=a.trace?2.4:a.quiet?.45:a.hand2||a.loin?1.7:1;"
+],
+[
+"jeu.js",
+"+NAGE.roulis+MV.roulis+(BR.G.pin?",
+"+NAGE.roulis+MV.roulis+TI.roulis+(BR.G.pin?"
+],
+[
+"jeu.js",
+"aim+=(wantAim-aim)*Math.min(1,dt*(BR.G.survie?1:1.2)*(7+9*arm.mob)*(BR.wp('w_visee')?2:1)*(EN.dexterite&&!BR.G.survie&&(MV.on||!ground)?1.8:1));",
+"aim=TI.vise(dt,aim,RL?.vu==='film'||RL?.vu==='yeux'?wantAim:TI.veut(wantAim,arm,bolt),(BR.G.survie?1:1.2)*(7+9*arm.mob)*(BR.wp('w_visee')?2:1)*(EN.dexterite&&!BR.G.survie&&(MV.on||!ground)?1.8:1));"
+],
+[
+"jeu.js",
+"fov+=MV.fov*(1-aim);",
+"fov+=MV.fov*(1-aim);fov*=1+TI.champ;"
+],
+[
+"jeu.js",
+"flash.visible=kick>.6&&armed;glow.intensity=flash.visible&&!arm.quiet?34:0;",
+""
+],
+[
+"jeu.js",
+"a.hip[2]*free+a.eye*aim+kick*(a.hand2?.06:a.shot||a.six||a.n==='Desert Eagle'?.045:.024)+run*.05);",
+"a.hip[2]*free+a.eye*aim+run*.05);"
+],
+[
+"jeu.js",
+"hands.rotation.set(kick*(a.small?a.wait>.2?.16:.09:.018)*(free*.8+.2)-rr*.18",
+"hands.rotation.set(-rr*.18"
+],
+[
+"jeu.js",
+"MV.arme(hands,a,aim);",
+"MV.arme(hands,a,aim);TI.image(dt,aim,run,armed,mode,now);"
+],
+[
+"jeu.js",
+"const scoped=a.scope&&aim>.82&&armed;$('lunette').style.display=scoped?'block':'none';",
+"const scoped=TI.lunette($('lunette'),a,aim,armed);"
+],
+[
+"jeu.js",
+"$('touche').style.opacity=Math.max(0,$('touche').style.opacity-dt*4);",
+""
+],
+[
+"jeu.js",
+"NAGE,MV,QUAD,NET,",
+"NAGE,MV,TI,QUAD,NET,"
+],
+[
+"jeu.js",
+"buzz(.35,.2,60);a.turn=",
+"a.hand2||a.loin||a.shot||a.six?buzz(.9,.55,130):buzz(.35,.2,60);a.turn="
+],
+[
+"recharges.js",
+"const rb=.62/a.wait,tl=",
+"const rb=OUVRE(a)/a.wait,tl="
+],
+[
+"recharges.js",
+"joue(a,tl,s.bolt,a.wait,K,l,r,f);sons(tl.S,a,avb,s.bolt);avb=s.bolt}else if(a.pump",
+"joue(a,tl,s.bolt,a.wait,K,l,r,f);/* the next round, pushed home by the bolt */chambre(a,0,s.n>0&&s.bolt>rb+.03);sons(tl.S,a,avb,s.bolt);avb=s.bolt}else if(a.pump"
+],
+[
+"recharges.js",
+"avb=s.bolt}else{avb=-1;pose(corps)}}}",
+"avb=s.bolt}else{if(a.cham?.visible)vis(a.cham,false);avb=-1;pose(corps)}}}"
+],
+[
+"recharges.js",
+"function chambre(a,t){",
+"function chambre(a,t,pousse){"
+],
+[
+"recharges.js",
+"on=!!(act?.vide&&M&&!a.two&&F.cart&&t>M.fin&&v>.006)",
+"on=pousse?v>.006:!!(act?.vide&&M&&!a.two&&F.cart&&t>M.fin&&v>.006)"
+],
+[
+"recharges.js",
+"import * as T from 'three';",
+"import * as T from 'three';\nimport {OUVRE} from './tir_main.js';"
+],
+[
+"ia.js",
+"k=Math.min(.2,.05+d*.0022)/Math.max(1,a.size);",
+"k=Math.min(.25,.06+d*.0026)/Math.max(1,a.size);/* hit from the front he starts back */if(by.player&&Math.sin(a.yaw)*X+Math.cos(a.yaw)*Z>0)a.recul=Math.max(a.recul??0,Math.min(1,.45+d*.006));"
+],
+[
+"ia.js",
+"k=(head?1.1:1.7)/Math.max(1,a.size);",
+"k=(head?1.1:1.7)*(by.elan??1)/Math.max(1,a.size);"
+],
+[
+"perso.js",
+"const k=Math.min(1,dt*9);a.cx=",
+"const k=Math.min(1,dt*(a.hurt>1.8?26:9));a.cx="
+],
+[
+"series.js",
+"import {EN} from './atouts.js';",
+"import {EN} from './atouts.js';import {TIR} from './tir_marque.js';"
+],
+[
+"series.js",
+"let pts=100;const L=[];",
+"const L=[];"
+],
+[
+"series.js",
+"if(head){pts+=50;L.push('EN PLEINE TÊTE')}if(m>1){pts+=50*(m-1);L.push(MULTI[Math.min(5,m)])}if(far>45){pts+=50;L.push('TIR LOINTAIN · '+Math.round(far)+' m')}if(S.killer===a.name){pts+=50;L.push('VENGEANCE');S.killer=null}if(G.hp<25&&!G.dead)L.push('SURVIVANT');medal('+'+pts,true);for(const t of L)medal(t);",
+"if(m>1)L.push(MULTI[Math.min(5,m)]);if(head)L.push('EN PLEINE TÊTE');if(S.killer===a.name){L.push('VENGEANCE');S.killer=null}if(far>45)L.push('À '+Math.round(far)+' M');if(G.hp<25&&!G.dead)L.push('SURVIVANT');TIR.elimine(a,head,L);"
+],
+[
+"modes.js",
+"c.tone(1240,.12,.25);SR.kill(a,head)",
+"SR.kill(a,head)"
+],
+[
+"regles.js",
+"pay(100);say('ÉLIMINÉ · '+a.name,2);SR.kill(a,head)",
+"pay(100);SR.kill(a,head)"
+],
+[
+"regles.js",
+"pay(100);say('ÉLIMINÉ · '+a.name,1.6);SR.kill(a,head);tone(1240,.12,.25)}",
+"pay(100);SR.kill(a,head)}"
+],
+[
+"compte.js",
+"sprint:0,sprintAuto:0,",
+"sprint:0,sprintAuto:0,verrou:0,"
+],
+[
+"menu.js",
+"+O.c('sprintAuto','Sprint automatique',YN)",
+"+O.c('sprintAuto','Sprint automatique',YN)+O.c('verrou','Fusil à verrou, après le tir',[[0,'Je vois la main'],[1,'Je reste dans la lunette']])"
+],
+[
+"menu.js",
+"'sprint','sprintAuto','ralenti',",
+"'sprint','sprintAuto','verrou','ralenti',"
+],
+[
+"menu.js",
+"const HELP={",
+"const HELP={verrou:['Fusil à verrou, après le tir','« Je vois la main » : après chaque tir la lunette descend, ta main ouvre la culasse, la douille saute, une nouvelle balle entre, et la lunette remonte toute seule si tu vises encore. « Je reste dans la lunette » : la vue ne bouge pas, tu entends la culasse. La cadence est la même.'],"
 ]
 ]
