@@ -477,3 +477,9 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Ensuite, pour lui, le jeu est presque fini : corrections de bugs et petites améliorations.
 - **Ne plus le faire répéter.** Il avait demandé la révolution graphique dès la V1, elle n'est venue qu'à la V2. Faire ce qu'il dit, en grand, du premier coup, sans attendre qu'il envoie des images.
 - Passer nous-mêmes tout le jeu en images (maps, armes, personnages, menus), trouver ce qui est moche et le réparer avant qu'il le signale.
+
+## 25 décembre 2026, vers 22 h : nouvelle map de Battle Royale (après la V2.6, les bugs et la passe de beauté)
+- Refaire une map de Battle Royale avec **plein de quartiers différents**, en se servant de tout ce qu'on sait faire maintenant : parcs de jeux, fermes, serres, tracteurs et labours, maisons, fonderies, coins industriels, entrepôts.
+- Un quartier d'immeubles. Repère donné : l'esprit du premier Fortnite (Tilted Towers, Pleasant Park, Salty Springs, Dusty Depot) : chaque coin a son nom, son style, et on le reconnaît tout de suite. L'idée seulement : plans, noms et bâtiments à nous.
+- « Carré » et « un peu RP » : des lieux crédibles, où on sent que des gens vivent et travaillent, agréables pour les joueurs.
+- Montambre reste en ligne tant que la nouvelle n'est pas prouvée et validée par lui. Lui montrer le plan avant de construire.
