@@ -25,8 +25,8 @@ const BAS=.95,FORCE=4;
 import {finsExe} from './executions.js';
 export function mouvement(c){
 const{W,body,speed,keys,pad,opt,phone}=c,p=body.start,M={on:false,x:0,z:-1,v:0,t:0,k:0,nb:0,roulis:0,dy:0,fov:0,sprint:0,BAS};
-let t=0,c0=0,g0=0,p0=0,r0=0,tampon=0,leve=0,fat=0,u=0,pente=0,bute=0,prevu=0,airT=0,sol0=0,suite=0,vol=0,rapide=0,lis=0,dip=0,dipV=0,tapT=-9,envie=0,force=FORCE,repos=0,sp=0,prT=0,mur=0,cote=-1,poudre=0,ph=0;
-const dur=()=>{const h=W.terrain(p.x,p.z);return p.y-R-h>.1||W.floor(p.x,p.z,p.y)-h>.02},courir=()=>!!(keys.ShiftLeft||keys.ShiftRight||pad.run);
+let t=0,c0=0,g0=0,p0=0,r0=0,tampon=0,leve=0,fat=0,u=0,pente=0,bute=0,prevu=0,airT=0,sol0=0,suite=0,vol=0,rapide=0,lis=0,dip=0,dipV=0,tapT=-9,envie=0,force=FORCE,repos=0,vite=false,sp=0,prT=0,mur=0,cote=-1,poudre=0,ph=0;
+const dur=()=>{const h=W.terrain(p.x,p.z);return p.y-R-h>.1||W.floor(p.x,p.z,p.y)-h>.02},courir=()=>!!(keys.ShiftLeft||keys.ShiftRight||keys.Sprint||pad.run);
 // ---------- What one hears ----------
 let F=null;/** The rub of the cloth on the ground: made here, it follows the speed. */
 function frotte(v){const a=c.audio;if(!a||!c.noise)return;if(!F&&v>0){const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),h=dur();s.buffer=c.noise;s.loop=true;s.playbackRate.value=h?.9:.62;f.type='bandpass';f.frequency.value=h?1450:820;f.Q.value=h?.9:.55;g.gain.value=0;s.connect(f).connect(g).connect(c.loops.sfx);s.start(0,Math.random());F={s,g,k:h?.15:.24}}
@@ -59,10 +59,10 @@ function apres(dt,dx,dz,dy,was,drop){const sol=c.sol,l=Math.hypot(dx,dz);if(sol)
 /** The jump: out of a slide it keeps all its speed, and one is up again when one lands. */
 function saute(){sol0=Math.min(sol0,p.y-R);if(!M.on)return;M.on=false;leve=1;lache();c.play('herbe0',.3,1.2)}
 // ---------- The sprint ----------
-/** The run key has been pressed: it cuts a slide; twice quickly, one sprints. */
-function course(deja){if(M.on){if(M.t>.1){coupe(1);if(opt.basCourt)keys.ShiftLeft=1;tapT=t}return}if(deja||t-tapT<.34){envie=1;tapT=-9;if(opt.basCourt)keys.ShiftLeft=1}else tapT=t}
+/** The run key has been pressed: it cuts a slide; one sprints at once, or at the second quick press for whoever prefers it (opt.sprint). */
+function course(deja){if(M.on){if(M.t>.1){coupe(1);if(opt.basCourt)keys.ShiftLeft=1;tapT=t}return}if(deja||!opt.sprint||t-tapT<.34){envie=1;tapT=-9;if(opt.basCourt)keys.ShiftLeft=1}else tapT=t}
 /** How much faster than the ordinary run: four seconds, then one gets one's breath back. */
-function elan(fast,dt){if(vus<2&&(court=fast?court+dt:Math.min(0,court))>2.2){court=-90;appris(vus+1);c.dit()}if(fast){rapide=.25;if(opt.sprintAuto&&force>=FORCE)envie=1}else if((rapide-=dt)<0)envie=0;const y=fast&&envie&&force>0&&!c.arme.spin&&(c.recharge<=0||EN.fonceur&&!W.here?.K.zom);if(y){force-=dt;repos=1.1;if(force<=0)envie=0}else if((repos-=dt)<0){const F=EN.sprinteur&&!W.here?.K.zom?2*FORCE:FORCE;force=Math.min(F,force+dt*F/5.5)};/* the weapon comes down at once for whoever shoots: the first bullet never waited, only the second one did */sp+=((y?1:0)-sp)*Math.min(1,dt*(y?10:c.feu?32:18));M.sprint=sp;return 1+.15*sp}
+function elan(fast,dt){if(vus<2&&(court=fast?court+dt:Math.min(0,court))>2.2){court=-90;appris(vus+1);c.dit()}/* the key was already held: it counts as soon as one really runs, and again after a shot */const neuf=fast&&!vite;vite=!!fast;if(neuf&&force>.4&&(!opt.sprint||keys.Sprint))envie=1;if(fast){rapide=.25;if(opt.sprintAuto&&force>=FORCE)envie=1}else if((rapide-=dt)<0)envie=0;const y=fast&&envie&&force>0&&!c.arme.spin&&(c.recharge<=0||EN.fonceur&&!W.here?.K.zom);if(y){force-=dt;repos=1.1;if(force<=0)envie=0}else if((repos-=dt)<0){const F=EN.sprinteur&&!W.here?.K.zom?2*FORCE:FORCE;force=Math.min(F,force+dt*F/5.5)};/* the weapon comes down at once for whoever shoots: the first bullet never waited, only the second one did */sp+=((y?1:0)-sp)*Math.min(1,dt*(y?10:c.feu?32:18));M.sprint=sp;return 1+.15*sp}
 // ---------- Walls ----------
 /** The edge in front, if the hands can take it: from the ground, and in the air too as long as it is no higher than from the ground. */
 function prise(sol){if(c.tenu())return null;if(!sol){if(airT<.05||--prT>0)return null;prT=3}const l=c.ledge();if(!l||!sol&&l.b.y-R>sol0+2.06)return null;l.T=clamp(.14+.085*(l.b.y-l.a.y),.18,.31);l.ve=clamp(Math.hypot(speed.x,speed.z)*.72,2.2,6.2);coupe();mur=1;c.geste();return l}

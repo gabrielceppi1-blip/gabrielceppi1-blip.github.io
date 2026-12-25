@@ -818,5 +818,80 @@
 "entree.js",
 "{const n=Math.min(60,47+Math.floor(L.air/(att-.8)*13));const b=esc(L.m!=='solo'?BUTS.duo.b:BUTS.solo.b);h=n<60?`<small>${b}</small><b>En attendant les autres joueurs<em>${n} / 60</em></b>`:`<small>Tout le monde est là · 60 / 60</small><b>${b}</b>`}",
 "{/* those who are in the plane, as they are: nobody is waited for here any more, the warm-up did it */const n=c.AI.actors.filter(a=>a.alive).length+1,b=esc(L.m!=='solo'?BUTS.duo.b:BUTS.solo.b);h=`<small>${n} combattants dans l’avion</small><b>${b}</b>`}"
+],
+[
+"jeu.js",
+"const fast=(keys.ShiftLeft||keys.ShiftRight||pad.run)&&f>.3",
+"const fast=(keys.ShiftLeft||keys.ShiftRight||keys.Sprint||pad.run)&&f>.3"
+],
+[
+"jeu.js",
+"if(/^Shift/.test(c))MV.course();",
+"if(/^(Shift|Sprint)/.test(c))MV.course(c==='Sprint');"
+],
+[
+"mouvement.js",
+"courir=()=>!!(keys.ShiftLeft||keys.ShiftRight||pad.run);",
+"courir=()=>!!(keys.ShiftLeft||keys.ShiftRight||keys.Sprint||pad.run);"
+],
+[
+"mouvement.js",
+"repos=0,sp=0,",
+"repos=0,vite=false,sp=0,"
+],
+[
+"mouvement.js",
+"/** The run key has been pressed: it cuts a slide; twice quickly, one sprints. */",
+"/** The run key has been pressed: it cuts a slide; one sprints at once, or at the second quick press for whoever prefers it (opt.sprint). */"
+],
+[
+"mouvement.js",
+"if(deja||t-tapT<.34){",
+"if(deja||!opt.sprint||t-tapT<.34){"
+],
+[
+"mouvement.js",
+"if(fast){rapide=.25;",
+"/* the key was already held: it counts as soon as one really runs, and again after a shot */const neuf=fast&&!vite;vite=!!fast;if(neuf&&force>.4&&(!opt.sprint||keys.Sprint))envie=1;if(fast){rapide=.25;"
+],
+[
+"compte.js",
+"sprintAuto:0,",
+"sprint:0,sprintAuto:0,"
+],
+[
+"menu.js",
+"['ShiftLeft','Courir'],",
+"['ShiftLeft','Courir'],['Sprint','Sprinter (une touche rien que pour ça)'],"
+],
+[
+"menu.js",
+"way[keyOf(a)]===a?keyName(keyOf(a)):'Aucune'}</button>",
+"way[keyOf(a)]===a&&keyOf(a)!=='Sprint'?keyName(keyOf(a)):'Aucune'}</button>"
+],
+[
+"menu.js",
+"+O.c('sprintAuto','Sprint automatique',YN)",
+"+O.c('sprint','Sprint',[[0,'Une pression'],[1,'Deux pressions']])+O.c('sprintAuto','Sprint automatique',YN)"
+],
+[
+"menu.js",
+"'glisse','sprintAuto','ralenti',",
+"'glisse','sprint','sprintAuto','ralenti',"
+],
+[
+"menu.js",
+"['Courir (deux fois : sprinter)','Clic stick gauche']",
+"['Courir, sprinter','Clic stick gauche']"
+],
+[
+"menu.js",
+"const HELP={",
+"const HELP={sprint:['Sprint','« Une pression » : tu gardes la touche Courir et tu sprintes tout de suite, tant que tu as du souffle (environ quatre secondes), puis tu cours normalement. « Deux pressions » : il faut appuyer deux fois vite. Tu peux aussi choisir une touche rien que pour sprinter dans Touches.'],"
+],
+[
+"page.html",
+"'Appuie deux fois vite sur la touche pour courir : quatre secondes à fond, puis tu reprends ton souffle.'",
+"'Garde la touche Courir : quatre secondes à fond, puis tu reprends ton souffle. Tu peux la changer dans Options.'"
 ]
 ]
