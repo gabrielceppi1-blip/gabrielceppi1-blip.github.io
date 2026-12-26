@@ -9,7 +9,7 @@ av=Image.open(D+'essai/av.jpg') if os.path.exists(D+'essai/av.jpg') else None
 if av:
     for k,t in enumerate(('AVANT : sejour','AVANT : cuisine','AVANT : parking')): L.append((t,av.crop((640*k,0,640*k+640,400))))
 ap=Image.open(D+'essai/ap.jpg')
-for k,t in enumerate(('sejour','cuisine','chambre','salle a manger','salon','cuisine (mitoyenne)','bureau (mairie)','bain','parking 1','parking 2')):
+for k,t in enumerate(('sejour','cuisine','chambre','salle a manger','chambre d enfant','cuisine 2','sejour 2','bain','parking 1','parking 2')):
     if k<ap.width//640*(ap.height//400): L.append(('APRES : '+t,ap.crop((640*(k%5),400*(k//5),640*(k%5)+640,400*(k//5)+400))))
 for n,t in(('a_sejour','EN JEU : sejour'),('b_chambre','EN JEU : chambre'),('c_cuisine','EN JEU : cuisine'),('d_parking','EN JEU : parking'),('e_vieille','EN JEU : vieille maison'),('f_sapin','EN JEU : epicea'),('g_neige','EN JEU : sapins en haut')):
     if os.path.exists(D+'jeu/vues/%s.jpg'%n): L.append((t,Image.open(D+'jeu/vues/%s.jpg'%n)))
