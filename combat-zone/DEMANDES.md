@@ -541,3 +541,10 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 ## 26 décembre 2026, 2 h 35 : nouvel ordre (remplace celui du 25 au soir)
 - **D'abord faire tout ce qu'il y a à faire** : lancement rapide, graphismes, modèles 3D, Montambre 2. **Les corrections de bugs à la fin.**
 - Murs invisibles : prochaine version. Mis de côté avec leurs notes : maisons qui changent d'un coup, gels, caisses contre les murs, jeu à trois.
+
+## Dit dans la conversation « la suite du jeu » (25 décembre au soir)
+- **Publicité** : lui ne sait pas filmer ni monter, c'est à nous de le faire. Son idée : un mode caché où les bots se battent pendant qu'une caméra invisible filme les meilleurs moments. Clips de 10 à 20 secondes avec les sons du jeu, du texte et une accroche ; il dit oui ou non, et il publie. Commencer par **un seul clip d'essai**, après la V2.6. Ne pas faire passer les bots pour de vrais joueurs.
+- **Nom du jeu** : il n'aime pas les noms français (Baroud, Dernier Carré : « ça pue la merde »). Il veut deux mots anglais qui claquent, façon Call of ou Combat Master. Son idée, « Master Combat », est trop proche de Combat Master. En attente de son choix : **COMBAT NATION** ou **STRIKE MASTERS** ; pour le Battle Royale, **LAST ZONE** ou DROPZONE. Rien n'est vérifié : regarder si le nom est libre avant de l'utiliser.
+
+## 26 décembre 2026, 2 h 40
+- Consommer moins : équipes neuves et légères, peu à la fois. Basculer dans une **conversation toute neuve** dès que la V2.6 est en ligne (pas « la suite du jeu », à fermer), avec tout ce carnet.
