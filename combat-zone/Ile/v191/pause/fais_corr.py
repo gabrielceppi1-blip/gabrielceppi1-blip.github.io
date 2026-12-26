@@ -1,0 +1,52 @@
+"""Builds corr.json and checks each old text against Base with the earlier changes applied."""
+import json, os
+D = '/tmp/claude-0/s/676820219990/scratchpad/v191/pause/'; B = '/tmp/claude-0/s/676820219990/scratchpad/v191/Base/'
+L = []; T = {}
+def c(f, o, n):
+    t = T.get(f) or open(B + f, encoding='utf8').read(); k = t.count(o)
+    assert k == 1, (f, k, o[:120])
+    T[f] = t.replace(o, n); L.append([f, o, n])
+# ---------- (a) the countdown of the small maps holds the player ----------
+c('modes.js', "if(!G.dead){const b=body.start;V.at??=[b.x,b.z];if(Math.hypot(b.x-V.at[0],b.z-V.at[1])>(X.sec?.5:2.5))body.translate(box.set(V.at[0]-b.x,0,V.at[1]-b.z).multiplyScalar(.2))}if(V.wait<=0){", "/* nobody moves: jeu.js holds the body (BR.tenu), nothing pulls it back any more */if(V.wait<=0){")
+c('modes.js', "V.phase='pret';V.wait=3.5;if(net()&&!guest()){", "V.phase='pret';V.wait=net()?5.5:3.5;/* with a friend the picture of the place does not stop the clock: the countdown is seen whole */if(net()&&!guest()){")
+c('modes.js', "// The modes of version 1.9 (modes_plus.js)", "/** Another class while the countdown runs: at once. */\nfunction habille(){if(V.phase!=='pret'||X.sec||G.dead)return false;c.change?.();const L=c.classe().map(c.gun);G.bag={556:0,762:0,9:0,12:0};G.slots=[null,null];for(const g of L)G.bag[c.ARMS[g.a].cal]+=g.n*5;c.put(1,{...L[1],lv:0});c.put(0,{...L[0],lv:0});G.armor=EN.blinde&&!DUR.on?50:0;G.nades=EN.pillard?4:2;if(EN.pillard)for(const k in G.bag)G.bag[k]*=2;return true}\n// The modes of version 1.9 (modes_plus.js)")
+c('modes.js', "return{X,V,releve,", "return{X,V,habille,releve,")
+c('modes.js', "function end(won,tie){V.won=!!won;", "function end(won,tie){c.montre?.();V.won=!!won;")
+c('regles.js', "function nade(){if(!G.on||", "/** The countdown of a small map: nobody walks, jumps nor shoots. */\nconst tenu=()=>G.on&&G.arene&&AM.V.phase==='pret';\nfunction nade(){if(tenu()||!G.on||")
+c('regles.js', "return{LA,GF,FV,nuke(){", "return{get tenu(){return tenu()},LA,GF,FV,nuke(){")
+c('jeu.js', "const held_=!!BR.G.pin,", "const held_=!!BR.G.pin||BR.tenu||!on(),")
+c('jeu.js', "go=mode==='sol'&&!BR.G.shop&&!BR.G.pin&&", "go=mode==='sol'&&!BR.G.shop&&!BR.G.pin&&!BR.tenu&&")
+# ---------- (c) the small maps never stop ----------
+c('jeu.js', "keys.vide=1;pad.fire=0;MENU.pause(started)", "keys.vide=1;Object.assign(pad,{f:0,s:0,fire:0,aim:0,jump:0,run:0});MENU.pause(started)")
+c('jeu.js', "&&(BR.G.survie||BR.G.arene))return;TEST.tick(dt);", "&&BR.G.survie)return;TEST.tick(dt);")
+c('jeu.js', "/** This match waits for nobody: with friends, and in the Battle Royale. */\nconst court=()=>NET.on||BR.G.on&&!BR.G.survie&&!BR.G.arene&&!SC.hold;", "/** This match waits for nobody: with friends, in the Battle Royale and on the small maps. Only the zombies alone are held by the menu. */\nconst court=()=>NET.on||BR.G.on&&!BR.G.survie&&!SC.hold&&(!BR.G.arene||paused||on());\n/** Behind the menu a small map goes on, picture and all, its sounds lower. */\nlet basse=0;const sourdine=v=>{if(v===basse||!audio||muet)return;basse=v;loops.sfx.gain.setTargetAtTime(opt.effets*(v?.35:1),audio.currentTime,.15)};")
+c('jeu.js', "if(++seen>4){calme();if(court())sauf('jeu',()=>tick(real));return}}else seen=0;", "if(++seen>4){if(paused&&BR.G.on&&BR.G.arene){sourdine(1);if(court())sauf('jeu',()=>tick(real));if(!gel&&started)sauf('image',()=>draw(real,now));return}calme();if(court())sauf('jeu',()=>tick(real));return}}else{seen=0;sourdine(0)}")
+c('jeu.js', "{let lt=0;new Worker(", "/* what the browser held back while the window was hidden is caught up by short steps; after a long sleep the clock of a small map jumps, nobody is played by surprise */{let lt=0,du=0;new Worker(")
+c('jeu.js', "if(document.hidden&&started&&court()&&!cz.manual){const d=Math.min(.05,(n-lt)/1000);tick(d)}lt=n}", "if(document.hidden&&started&&court()&&!cz.manual){du+=(n-lt)/1000;if(du>4){if(BR.G.arene)BR.AM.passe(du-1);du=1}for(let i=0;du>0&&i<24&&started;i++){const d=Math.min(.05,du);du-=d;sauf('jeu',()=>tick(d))}}else du=0;lt=n}")
+c('modes.js', "/** The nuclear bomb ends everything. */", "/** The page has slept s seconds: the clock has gone on without it. */\nfunction passe(s){if(!V.on||guest())return;if(V.phase==='pret')V.wait=Math.max(.05,V.wait-s);else if(V.phase==='jeu'&&!V.plant&&!X.sec)V.t=Math.max(.5,V.t-s)}\n/** The nuclear bomb ends everything. */")
+c('modes.js', "return{X,V,habille,releve,", "return{X,V,habille,passe,releve,")
+c('jeu.js', "death:(o,s)=>{if(!cz.manual)SC.death(o,s)},count:t=>{if(!cz.manual)SC.count(t)},", "/* nothing comes over the menu of a small map: it says it itself */death:(o,s)=>{if(!cz.manual&&!(BR.G.arene&&dehors()))SC.death(o,s)},count:t=>{if(!cz.manual&&!(BR.G.arene&&dehors()))SC.count(t)},\n  /** The match ends while the menu is open: one sees how. */montre(){if(!started||cz.manual||!dehors())return;if(phone){playing=true;show(true)}else resume()},")
+c('jeu.js', "let pausedAt=0;", "let pausedAt=0;const dehors=()=>$('menu').style.display!=='none';")
+c('jeu.js', "if(performance.now()-pausedAt>350&&started&&!phone)resume()},", "if(performance.now()-pausedAt>350&&started&&!phone){repris=performance.now();resume();catchMouse()}},")
+c('jeu.js', "arene:BR.G.arene&&BR.AM.V.mode,", "arene:BR.G.arene&&BR.AM.V.mode,am:BR.G.arene&&BR.AM.V,tenu:!!BR.tenu,lieu:BR.G.arene?W.here?.K.t??'':'',")
+c('jeu.js', "started:()=>started,state:()=>({", "started:()=>started,dire:t=>BR.shout(t,2.8),habille:()=>!!BR.tenu&&BR.AM.habille(),state:()=>({")
+c('jeu.js', "else if(on()&&!phone)look(e.movementX,e.movementY)});", "else if(on()&&!phone&&performance.now()-repris>160)look(e.movementX,e.movementY)});/* back from the menu: the first move the browser tells is its own */let repris=-1e9;")
+# ---------- (b) the list and the page of the classes ----------
+c('menu.js', "import {pages} from './pages.js';", "import {pages} from './pages.js';\nimport {halte} from './halte.js';")
+c('menu.js', "/** Only this screen, so that nothing can start another match by mistake. */", "const HA=halte({me,C,c,V,root:$('menu'),neuve:()=>neuve,change(k){const y=prend(me,k);if(y){C.save();neuve=k!==portee}return y},page(t){tab=t}});\n/** Only this screen, so that nothing can start another match by mistake. */")
+c('menu.js', "return AU.arret(tab,s,{", "return(tab==='mort'?AU.arret:HA.page)(tab,s,{")
+c('menu.js', "if(tab==='pause'||tab==='mort')tab=venu;", "if(/^(pause|mort|classes)$/.test(tab))tab=venu;")
+c('menu.js', "if(live&&(tab==='pause'||tab==='mort')){", "if(live&&/^(pause|mort|classes)$/.test(tab)){")
+c('menu.js', "let neuve=false;const classes=", "let neuve=false,portee=me.choix;const classes=")
+c('menu.js', "function change(){if(neuve){neuve=false;mine()}}", "function change(){portee=me.choix;if(neuve){neuve=false;mine()}}")
+c('menu.js', "if(d.ferme){if(d.ferme==='2')", "if(d.prends!==undefined){HA.prends(+d.prends);return}if(d.ferme){if(d.ferme==='2')")
+c('menu.js', "else{out=null;for(const a of ARMS)c.paint(a,C.gun(a.n).camo)}c.begin(d.go,", "else{out=null;if(!neuve)for(const a of ARMS)c.paint(a,C.gun(a.n).camo);/* the match has not stopped: back in it at once */if(!phone&&c.state().arene){c.resume();return}}c.begin(d.go,")
+c('menu.js', "const k=e.key?.toLowerCase(),libre=", "if(c.started()&&tab==='classes'&&HA.touche(e)){e.preventDefault();e.stopImmediatePropagation();return}\n const k=e.key?.toLowerCase(),libre=")
+c('menu.js', "else if(e.code==='Escape'&&c.started()&&tab==='options'){", "else if(e.code==='Escape'&&c.started()&&/^(options|classes)$/.test(tab)){")
+c('menu.js', "if(neuf(1)){if(c.started()){if(tab==='options'){tab='pause';draw()}}", "if(neuf(1)){if(c.started()){if(/^(options|classes)$/.test(tab)){tab='pause';draw()}else if(tab==='pause'&&c.state().arene)c.resume()}")
+c('menu.js', "function back(){if(root.style.display==='none')return false;if(c.started()){if(tab==='options'){", "function back(){if(root.style.display==='none')return false;if(c.started()){if(/^(options|classes)$/.test(tab)){")
+# ---------- Leaving the game: only from Escape on the first page ----------
+c('jouer.js', "<button class=\"des\" data-win=\"quitter\" title=\"Quitter\" aria-label=\"Quitter\">${DES.sortie}</button>", "")
+c('jouer.js', "return fen(grand('Tu pars ?',{l:1100})+suite(action('Retourner au menu','data-tab=\"jouer\" data-win0=\"1\"')+lien('Quitter le jeu','data-ferme=\"1\"'))+'<p class=\"dit2\">Ta progression est enregistrée.</p>',{sans:true});", "return fen('<div class=\"ha-quitte\"><p class=\"ha-q\">Quitter le jeu ?</p><p>Ta progression est enregistrée.</p><div>'+action('Rester','data-win=\"\"')+lien('Quitter','data-ferme=\"1\"')+'</div></div>',{sans:true});")
+c('menu.js', "&&!c.started()&&!C.isNew&&!win&&!bind){win='quitter';draw()}});", "&&!c.started()&&!C.isNew&&!win&&!bind)retour()});")
+json.dump(L, open(D + 'corr.json.n', 'w', encoding='utf8'), ensure_ascii=False, indent=0); os.replace(D + 'corr.json.n', D + 'corr.json'); print(len(L), 'corrections')

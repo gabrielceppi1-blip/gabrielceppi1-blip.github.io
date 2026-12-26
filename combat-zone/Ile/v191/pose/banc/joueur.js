@@ -1,0 +1,10 @@
+// The body of the player in the third person, on the plain ground of the bench: true weapons, true gloves, true reloads.
+import * as T from 'three';
+import {vue3} from '../Ile/vue3.js';
+import {arsenal,ARMS} from '../Ile/fusils.js';
+window.joueur_=async()=>{const{PP,S,cam,W}=window.cz_,F=window.FICHIERS,lire=async n=>F[n]??=new Uint8Array(await(await fetch('/f/'+n)).arrayBuffer());for(const n of['gants.json','gants.bin','heros_soldat.json','heros_soldat2.json','heros_raid.json'])await lire(n);
+const hands=new T.Group,lens=new T.Group;lens.add(hands);S.add(lens);const skin=new T.MeshStandardMaterial({color:0x333333}),GUNS=arsenal({single:n=>W.single(n),gants:{info:JSON.parse(new TextDecoder().decode(F['gants.json'])),raw:new Float32Array(F['gants.bin'].slice().buffer)},material:skin,group:hands});
+const div=document.createElement('div'),e={mode:'sol',x:0,y:0,z:0,yaw:0,pitch:0,tall:1.8,aim:1,run:0,ground:true,climb:null,wet:false,vx:0,vz:0,vy:0,armed:true,arm:ARMS[0],reload:0,swap:0,eyeFix:0,veilT:0,f:0,s:0,fire:false,aimIn:false,recul:0,eau:0},opt={vue3:1,epaule:1},body={start:new T.Vector3,end:new T.Vector3,radius:.28};document.body.append(div);div.id='ath';
+const V3=vue3({W,PP,scene:S,camera:cam,body,opt,C:{a:{tenue:'ombre'},save(){}},hands,lens,GUNS,ARMS,$:()=>div,phone:false,AI:{actors:[],hit:()=>null},BR:{G:{on:false},log(){}},mode:'sol',ride:()=>null,dur:()=>false,etat:()=>e});V3.on=true;V3.d=2.4;V3.vu=true;V3.cache();
+/** One picture of his life. o: what changes in his state; lt: how far the reload is. */
+return{V3,e,hands,GUNS,ARMS,pas(dt,o={}){Object.assign(e,o);const a=e.arm,r=e.reload;hands.rotation.set(-e.run*.22,e.run*.5,e.run*.22,'YXZ');hands.position.set(0,-a.sight,a.eye).lerp(new T.Vector3(...a.hip),1-e.aim);GUNS.show(a,{reload:r>0?r:-1,kick:0,bolt:0,pull:0,empty:false,swap:0,dt,n:a.ammo??20,aim:e.aim,T:a.load});GUNS.bouge(hands,cam,()=>{});hands.updateMatrixWorld(true);V3.on=true;V3.d=2.4;const p=cam.position.clone(),q=cam.quaternion.clone();V3.corps(dt,0);cam.position.copy(p);cam.quaternion.copy(q)}}};

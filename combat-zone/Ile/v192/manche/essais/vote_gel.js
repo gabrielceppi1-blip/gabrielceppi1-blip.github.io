@@ -1,0 +1,5 @@
+// How long the screen of the vote stands still while the place is being built behind it.
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,out=[];if(B.G.on)B.quit();await zz(300);cz.ENT.force=1;cz.ENT.cherche(A.m??'esc');let t0=performance.now(),last=t0,G=[],vote=0,ov=0,fin=0;
+const iv=setInterval(()=>{const n=performance.now();if(n-last>160)G.push([((last-t0)/1000).toFixed(1),(n-last|0)]);last=n},20);
+for(let i=0;i<3000;i++){await zz(20);const S=cz.VO.S;if(S&&!ov){ov=1;out.push('ouvert '+((performance.now()-t0)/1000).toFixed(1)+' bots '+JSON.stringify(S.q.B.map(b=>b.slice(1))))}if(S&&!vote&&performance.now()-S.t0>(A.t??1500)){vote=1;cz.VO.vote(A.v??1);out.push('vote '+((performance.now()-t0)/1000).toFixed(1))}if(S?.fin&&!fin){fin=1;out.push('choisi '+S.id+' '+((performance.now()-t0)/1000).toFixed(1))}if(B.G.on&&document.getElementById('charge').style.display==='none'){out.push('partie '+cz.W.here?.id+' '+((performance.now()-t0)/1000).toFixed(1));break}}
+clearInterval(iv);cz.ENT.force=0;return out.join('\n')+'\narrêts '+G.map(g=>g.join(' s : ')+' ms').join(', ');

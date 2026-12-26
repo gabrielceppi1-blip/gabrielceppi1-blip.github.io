@@ -1,0 +1,1 @@
+const o=[cz.W.doors.length,cz.PT.all.length,cz.W.here?.id??null,cz.mode];cz.begin('sol');cz.free=true;await new Promise(r=>setTimeout(r,1500));cz.PT.arrive();o.push(cz.W.doors.length,cz.PT.all.length,cz.W.here?.id??null,cz.mode,cz.PT.all.filter(d=>d.lock).length);return o

@@ -1,0 +1,3 @@
+// What the shapes of the furnished houses cost at the start: time and memory of the solids used by bullets and eyes.
+const W=cz.W,out=[],now=()=>performance.now();let tot=0,N=0;const m0=performance.memory?.usedJSHeapSize??0,keep=[];for(const n in W.A){const a=W.A[n];if(!a.battants)continue;const old=a.vue;a.vue=undefined;const t=now(),s=W.skinOf(n),d=now()-t;tot+=d;const k=(s?.f?.length??s?.p?.length??0)/9|0;N+=k;keep.push(s);out.push([n,Math.round(d),k]);a.vue=old}
+const m1=performance.memory?.usedJSHeapSize??0;out.sort((a,b)=>b[1]-a[1]);return `total ${tot|0} ms, ${out.length} sortes, tas ${(m1-m0)/1e6|0} Mo, tout ${m1/1e6|0} Mo\n`+out.slice(0,14).map(o=>o.join(' ')).join('\n')+'\nclés du solide '+Object.keys(keep.find(Boolean)??{})

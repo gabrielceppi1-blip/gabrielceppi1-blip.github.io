@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v25/corps; for n in $@; do nice -n 10 /tmp/claude-0/s/676820219990/scratchpad/blender/env/bin/python outils/monte2.py $n > log/skins/m_$n.log 2>&1; bash outils/chaine2.sh $n > log/skins/c_$n.log 2>&1; done; echo fini > log/skins/tout_fini

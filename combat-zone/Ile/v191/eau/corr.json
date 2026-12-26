@@ -1,0 +1,7 @@
+[
+ [
+  "monde.js",
+  "ring.forEach(([i,j])=>at(i*st,j*st,1.6))",
+  "ring.forEach(([i,j])=>at(i*st,j*st,to-from>8?9:1.6))"
+ ]
+]

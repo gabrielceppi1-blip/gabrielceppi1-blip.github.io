@@ -1,0 +1,2 @@
+D=/tmp/claude-0/s/676820219990/scratchpad/v25/decors; cd $D/outils; python3 pose.py > ../log/pose.log 2>&1; python3 allees.py > ../log/allees.log 2>&1; bash $D/essai/prepare.sh > ../log/prep.log 2>&1
+python3 lieu.py camp -19 -297 28 '{"r1":[9.6,-7.4,1.7,-1,1.6,1.3,66],"r2":[-12,6,1.7,-2,2,1.2,66]}'; python3 lieu.py controle -275 -201 30 '{"f1":[11.5,-2.6,1.7,-3,3.2,1.2,66]}'; echo REFAIT $(date -u +%H:%M)

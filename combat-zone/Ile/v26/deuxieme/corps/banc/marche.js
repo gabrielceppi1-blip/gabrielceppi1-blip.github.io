@@ -1,0 +1,1 @@
+const {PP}=cz_,P=[];for(const[t,k,clip,v,sens,arm]of A.p)for(let i=0;i<6;i++)P.push([t+' '+i,{k,clip,t:i/6,v,sens,arm,vise:A.vise??1},[[3.6,1.25,-1.4],[0,.92,0],31]]);return{[A.f]:await planche(P,6,250,330)}

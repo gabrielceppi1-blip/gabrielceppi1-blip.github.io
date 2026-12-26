@@ -1,0 +1,12 @@
+[
+[
+"reseau.js",
+"const NOMS={mme:'Match à mort par équipe',",
+"const NOMS={esc:'Escarmouche',tournoi:'Tournoi d’escarmouche',conf:'Kill confirmé',mme:'Match à mort par équipe',"
+],
+[
+"reseau.js",
+"${tile('duo',g.pic('carte.webp'),",
+"${tile('esc',g.map('depot9'),'Toi et ton ami contre 2, armes au hasard')}${tile('tournoi',g.map('usine'),'8 équipes de deux, une coupe')}${tile('conf',g.map('lilas'),'Ramassez les plaques')}${tile('duo',g.pic('carte.webp'),"
+]
+]

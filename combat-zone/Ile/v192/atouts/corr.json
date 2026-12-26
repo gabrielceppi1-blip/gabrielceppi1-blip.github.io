@@ -1,0 +1,582 @@
+[
+[
+"classes.js",
+"import {ATOUTS,signe} from './atouts.js';",
+"import {ATOUTS,signe,reprend} from './atouts.js';\nimport {nomArme} from './noms_armes.js';"
+],
+[
+"classes.js",
+"armes:['AK-47','Desert Eagle'],atouts:['mains','blinde','sang']",
+"armes:['AK-47','Desert Eagle'],atouts:['dexterite','pillard','tenace']"
+],
+[
+"classes.js",
+"atouts:['leger','tenace','discret']",
+"atouts:['leger','mains','sprinteur']"
+],
+[
+"classes.js",
+"atouts:['leger','demineur','discret']",
+"atouts:['spectre','vigilance','concentration']"
+],
+[
+"classes.js",
+"atouts:['leger','blinde','sang']",
+"atouts:['fonceur','instinct','colosse']"
+],
+[
+"classes.js",
+"atouts:['pillard','demineur','sang']",
+"atouts:['balistique','ingenieur','quartier']"
+],
+[
+"classes.js",
+"armes:['M4A1','M9'],atouts:['mains','blinde','sang']",
+"armes:['M4A1','M9'],atouts:['ninja','pillard','traqueur']"
+],
+[
+"classes.js",
+"/** One that came from a file",
+"/** With « Surarmement » the second weapon may be a main one, but never twice the same; without it, a small one comes back. */\nexport const lourde=(n,L)=>L?.[1]==='surarmement'&&bonne(n)&&!arme(n).small;\nexport function repare(c,L){const A=c.armes;if(!A)return c;if(!arme(A[1])?.small&&!(lourde(A[1],L)&&A[1]!==A[0]))A[1]=bonne(c.petite)&&arme(c.petite).small?c.petite:'M9';if(arme(A[1])?.small)c.petite=A[1];return c}\n/** One that came from a file"
+],
+[
+"classes.js",
+"ok(c?.armes?.[1],true)?c.armes[1]:m.armes[1]],",
+"ok(c?.armes?.[1],true)||lourde(c?.armes?.[1],c?.atouts)&&c.armes[1]!==c.armes[0]?c.armes[1]:m.armes[1]],petite:ok(c?.petite,true)?c.petite:'M9',"
+],
+[
+"classes.js",
+"atouts:[0,1,2].map(r=>ATOUTS[c?.atouts?.[r]]?.r===r?c.atouts[r]:m.atouts[r])};",
+"atouts:reprend(c?.atouts,m.atouts)};"
+],
+[
+"classes.js",
+" range(a);return a}",
+" a.atouts=reprend(a.atouts);if(Array.isArray(a.classe)){const q=repare({armes:a.classe,petite:a.classes[a.choix]?.petite},a.atouts);a.classe=q.armes}range(a);return a}"
+],
+[
+"classes.js",
+"<i>${w.n}</i></span>`).join('')}</button>",
+"<i>${nomArme(w.n)}</i></span>`).join('')}</button>"
+],
+[
+"compte.js",
+"atouts:['leger','blinde','sang']",
+"atouts:['leger','pillard','tenace']"
+],
+[
+"fusils.js",
+"if(EN.sang)a.wide*=.65",
+"if(EN.dexterite)a.wide*=.65"
+],
+[
+"jeu.js",
+"*(1-.35*aim)*(BR.wp('w_recul')?.4:1)",
+"*(1-.35*aim)*(BR.wp('w_recul')?.4:1)*(EN.concentration&&!BR.G.survie?1-.38*aim:1)"
+],
+[
+"jeu.js",
+"*.0016*(1-.6*aim),N=",
+"*.0016*(1-.6*aim)*(BR.G.survie?1:BR.EF.marche(MV.on||!ground,aim)),N="
+],
+[
+"jeu.js",
+"noise=EN.discret?.45:1.5",
+"noise=EN.ninja?.45:1.5"
+],
+[
+"jeu.js",
+"if(hit.wet){NAGE.impact(",
+"if(BR.EF.balle(p))return;if(hit.wet){NAGE.impact("
+],
+[
+"jeu.js",
+"&&aim<.3&&!keys.M0&&!pad.fire&&!wet;",
+"&&aim<.3&&(EN.fonceur&&!BR.G.survie||!keys.M0&&!pad.fire)&&!wet;"
+],
+[
+"jeu.js",
+"const v=(BR.CO.has('jambes')?1.17:1)*(EN.leger?1.08:1)",
+"const v=(BR.CO.has('jambes')?1.17:1)*(EN.leger?1.08:1)*(EN.fonceur&&reload>0&&!BR.G.survie?1.15:1)"
+],
+[
+"jeu.js",
+"*(BR.wp('w_visee')?2:1));{const k=",
+"*(BR.wp('w_visee')?2:1)*(EN.dexterite&&!BR.G.survie&&(MV.on||!ground)?1.8:1));{const k="
+],
+[
+"jeu.js",
+"swap=Math.max(0,swap-dt*(1.9+1.9*arm.mob));",
+"swap=Math.max(0,swap-dt*(1.9+1.9*arm.mob)*(EN.mains&&!BR.G.survie?1.8:1));"
+],
+[
+"jeu.js",
+"shake*=Math.exp(-dt*7);MV.image(dt);",
+"shake*=Math.exp(-dt*(EN.endurci&&!BR.G.survie?30:7));if(EN.endurci&&!BR.G.survie)shake=Math.min(shake,.07);MV.image(dt);"
+],
+[
+"jeu.js",
+"SANG.coup(a,d);if(BR.G.survie",
+"SANG.coup(a,d);BR.EF.touche(a);if(BR.G.survie"
+],
+[
+"jeu.js",
+"bruit(v){AI.player.noise=Math.max(AI.player.noise,v)},shake",
+"bruit(v){if(!EN.ninja)AI.player.noise=Math.max(AI.player.noise,v)},shake"
+],
+[
+"jeu.js",
+"import {EN,choisir} from './atouts.js';",
+"import {EN,choisir} from './atouts.js';import {nomArme} from './noms_armes.js';"
+],
+[
+"jeu.js",
+"$('nom').textContent=a.n+",
+"$('nom').textContent=nomArme(a.n)+"
+],
+[
+"mouvement.js",
+"import {v3} from './monde.js';",
+"import {v3} from './monde.js';\nimport {EN} from './atouts.js';"
+],
+[
+"mouvement.js",
+"let a=2.2+11.5*u+11*pente;",
+"let a=(2.2+11.5*u+11*pente)*(EN.leger&&!W.here?.K.zom?.72:1);"
+],
+[
+"mouvement.js",
+"force=Math.min(FORCE,force+dt*FORCE/5.5)",
+"{const F=EN.sprinteur&&!W.here?.K.zom?2*FORCE:FORCE;force=Math.min(F,force+dt*F/5.5)}"
+],
+[
+"mouvement.js",
+"!c.arme.spin&&c.recharge<=0;",
+"!c.arme.spin&&(c.recharge<=0||EN.fonceur&&!W.here?.K.zom);"
+],
+[
+"humains.js",
+"let r=((a.arm?.scope?135:78)",
+"let r=((a.arm?.scope&&!b.froid?135:78)"
+],
+[
+"humains.js",
+"return d>(v>3.4?8:v>1.6?4.5:1.8)*h.oreille",
+"return d>(b.ninja?1:v>3.4?8:v>1.6?4.5:1.8)*h.oreille"
+],
+[
+"reseau.js",
+"|(s.glisse?128:0)",
+"|(s.glisse?128:0)|g.BR.EF.bits()"
+],
+[
+"reseau.js",
+"a.glisse=fl>>7&1;",
+"a.glisse=fl>>7&1;g.BR.EF.ami(a,fl);"
+],
+[
+"reseau.js",
+"s.noise=1.6;s.recul=1;",
+"s.noise=s.ninja?.45:1.6;s.recul=1;"
+],
+[
+"renforts.js",
+"{t:o.d,lv:o.l},true)",
+"{t:o.d,lv:o.l,eux:o.e},true)"
+],
+[
+"regles.js",
+"import {EN,signe} from './atouts.js';",
+"import {EN,signe} from './atouts.js';import {effets} from './effets.js';import {nomArme} from './noms_armes.js';"
+],
+[
+"regles.js",
+"const tagO=(()=>{",
+"const EF=SR.EF=effets({...c,G,K,SR,say,log,pay,full:()=>full(),cap:k=>capB(k),AM:()=>AM,get camera(){return c.camera},get mode(){return c.mode},get yaw(){return c.yaw},get net(){return c.net}});\nconst tagO=(()=>{"
+],
+[
+"regles.js",
+"if(EN.demineur&&why==='Explosion')d*=.5;",
+"d=EF.mal(d,why);if(d<=0)return;"
+],
+[
+"regles.js",
+"if(EN.blinde)G.armor=50;if(EN.pillard){",
+"EF.stop();if(survie&&EN.pillard){"
+],
+[
+"regles.js",
+"AI.S.arene=null;SR.begin(!!arene);if(arene){",
+"AI.S.arene=null;SR.begin(!!arene);if(arene){EF.stop();"
+],
+[
+"regles.js",
+"function stop(){FV.stop();",
+"function stop(){EF.stop();FV.stop();"
+],
+[
+"regles.js",
+"else if(!G.arene)pas_(dt,Q);if(!G.on)return;",
+"else if(!G.arene)pas_(dt,Q);if(!G.on)return;pas_(dt,EF);"
+],
+[
+"regles.js",
+"function draw(dt){FV.draw(dt);",
+"function draw(dt){FV.draw(dt);EF.draw(dt);"
+],
+[
+"regles.js",
+"CH.fly&&Math.hypot(a.x-CH.fly.c.x",
+"CH.fly&&!EF.cache(a)&&Math.hypot(a.x-CH.fly.c.x"
+],
+[
+"regles.js",
+"||Q.shown(a)||",
+"||Q.shown(a)||EF.marque(a)||"
+],
+[
+"regles.js",
+"if(G.arene)AM.chart(mp,u,big);",
+"EF.chart(mp,u,big);if(G.arene)AM.chart(mp,u,big);"
+],
+[
+"regles.js",
+"nade,missile,pay,G,log,",
+"EF,nade,missile,pay,G,log,"
+],
+[
+"series.js",
+":!G.survie&&S.n===25?",
+":!G.survie&&S.n===25-S.less?"
+],
+[
+"modes.js",
+"if(EN.blinde&&!DUR.on)G.armor=50;if(EN.pillard){G.nades=4;for(const k in G.bag)G.bag[k]*=2}",
+""
+],
+[
+"modes.js",
+"G.armor=EN.blinde&&!DUR.on?50:0;G.nades=EN.pillard?4:2;if(EN.pillard)for(const k in G.bag)G.bag[k]*=2;",
+"G.armor=0;G.nades=2;"
+],
+[
+"modes.js",
+"import {EN} from './atouts.js';\n",
+""
+],
+[
+"modes.js",
+"by.rec.run=(by.rec.run??0)+1;",
+"by.rec.run=(by.rec.run??0)+1;SR.EF.serie(by);"
+],
+[
+"modes.js",
+"SR.strike(by,{x:AI.player.x+R(-6,6),z:AI.player.z+R(-6,6)})",
+"SR.strike(by,SR.EF.vise())"
+],
+[
+"arsenal.js",
+"import {ATOUTS,EN} from './atouts.js';",
+"import {ATOUTS,EN} from './atouts.js';\nimport {repare} from './classes.js';import {nomArme} from './noms_armes.js';"
+],
+[
+"arsenal.js",
+"if(EN.sang)o.wide*=.65;",
+"if(EN.dexterite)o.wide*=.65;"
+],
+[
+"arsenal.js",
+"function metArme(i,n){const m=petite(n)?1:0;",
+"/** « Surarmement »: a main weapon may also be the second one; the one that was in the other place changes places with it. */\nconst rangArme=n=>petite(n)||slot===1&&atouts(vu)[1]==='surarmement'?1:0;\nfunction metArme(i,n){const m=rangArme(n),A=armes(i);if(A[1-m]===n){if(petite(A[m])||m===0&&atouts(i)[1]!=='surarmement')return;if(!main(i))K(i).armes[1-m]=A[m];else me.classe[1-m]=A[m]}"
+],
+[
+"arsenal.js",
+"const mienne=n=>armes(vu)[petite(n)?1:0]",
+"const mienne=n=>armes(vu)[rangArme(n)]"
+],
+[
+"arsenal.js",
+"if(main(vu))me.atouts[r]=x;else K(vu).atouts[r]=x;",
+"if(main(vu)){me.atouts[r]=x;me.classe=repare({armes:[...me.classe],petite:K(vu).petite},me.atouts).armes}else{K(vu).atouts[r]=x;repare(K(vu),K(vu).atouts);for(const n of armes(vu)){K(vu).sets[n]??={...C.gun(n).set};K(vu).camos[n]??=C.gun(n).camo}}"
+],
+[
+"arsenal.js",
+"else if(k==='gun'){S.gun=x;",
+"else if(k==='gun'){S.gun=x;{const j=armes(vu).indexOf(x);if(j>=0)slot=j}"
+],
+[
+"arsenal.js",
+"--h:calc(104*var(--u))\">${L.map(k=>",
+"--h:calc(78*var(--u))\">${L.map(k=>"
+],
+[
+"arsenal.js",
+"#menu .ca.at .n{left:0;right:0;bottom:15u;font-size:25u}",
+"#menu .ars .ca.at .n{left:3u;right:3u;bottom:6u;height:56u;display:grid;place-items:center;white-space:normal;text-wrap:balance;font-size:22u;line-height:1.04}"
+],
+[
+"arsenal.js",
+".ar-ens b{font-size:24u;font-stretch:80%}",
+".ar-ens b{display:block;font-size:22u;line-height:1.08;font-stretch:78%;white-space:normal;text-wrap:balance;padding:0 6u}"
+],
+[
+"arsenal.js",
+"#menu .ca.at .ec{left:50%;top:16u;",
+"#menu .ca.at .ec{left:50%;top:12u;"
+],
+[
+"arsenal.js",
+"const PC='Marche dans tous les modes, dès le début.'",
+"const PC='En Battle Royale comme sur les petites cartes.'"
+],
+[
+"menu.js",
+"Un de chaque couleur. Ils marchent dans tous les modes, dès le début de la partie.",
+"Un de chaque couleur. Ils comptent en Battle Royale et sur les petites cartes."
+],
+[
+"arsenal.js",
+"k===ici?'choisi':''",
+"k===ici?ETOILE:''"
+],
+[
+"arsenal.js",
+"ficheArme=(i,n,x='')=>tetiere(TEXT[n][0],n)",
+"ficheArme=(i,n,x='')=>tetiere(TEXT[n][0],nomArme(n))"
+],
+[
+"arsenal.js",
+"aria-label=\"${n} : accessoires et peinture\"",
+"aria-label=\"${nomArme(n)} : accessoires et peinture\""
+],
+[
+"arsenal.js",
+"<b class=\"n\">${n}</b><div class=\"dr\">",
+"<b class=\"n\">${nomArme(n)}</b><div class=\"dr\">"
+],
+[
+"arsenal.js",
+"data-ars=\"gun:${n}\">${n}</button>",
+"data-ars=\"gun:${n}\">${nomArme(n)}</button>"
+],
+[
+"arsenal.js",
+"`Face à ton ${m}`",
+"`Face à ton ${nomArme(m)}`"
+],
+[
+"arsenal.js",
+"</span><b>${q}</b><em",
+"</span><b>${nomArme(q)}</b><em"
+],
+[
+"arsenal.js",
+"<span class=\"voix\">${n}</span>`)",
+"<span class=\"voix\">${nomArme(n)}</span>`)"
+],
+[
+"arsenal.js",
+"`Sur ton ${n}.`:`Clique pour la mettre sur ton ${n}.`",
+"`Sur ton ${nomArme(n)}.`:`Clique pour la mettre sur ton ${nomArme(n)}.`"
+],
+[
+"arsenal.js",
+"annonce('Dans ta classe',x)",
+"annonce('Dans ta classe',nomArme(x))"
+],
+[
+"specialites.js",
+"fantome:{t:'Fantôme'",
+"fantome:{t:'Infiltré'"
+],
+[
+"etabli.js",
+"atouts:['leger','blinde','discret']",
+"atouts:['leger','pillard','tenace']"
+],
+[
+"pages.js",
+"import {EXPLOITS} from './exploits.js';",
+"import {EXPLOITS} from './exploits.js';\nimport {nomArme} from './noms_armes.js';"
+],
+[
+"jouer.js",
+"import {grand,action,lien,mots,ligne,colonnes,suite,ombre,fond,p} from './affiche.js';",
+"import {grand,action,lien,mots,ligne,colonnes,suite,ombre,fond,p} from './affiche.js';\nimport {nomArme} from './noms_armes.js';"
+],
+[
+"jouer.js",
+"${me.classe.join(', ')}",
+"${me.classe.map(nomArme).join(', ')}"
+],
+[
+"accueil.js",
+"import {NEUVES} from './armes_neuves.js';",
+"import {NEUVES} from './armes_neuves.js';\nimport {nomArme} from './noms_armes.js';"
+],
+[
+"regles.js",
+"return b&&{t:'Prendre '+ARMS[b.a].n+",
+"return b&&{t:'Prendre '+nomArme(ARMS[b.a].n)+"
+],
+[
+"regles.js",
+"if(b)return{t:'Prendre '+ARMS[b.a].n+(",
+"if(b)return{t:'Prendre '+nomArme(ARMS[b.a].n)+("
+],
+[
+"regles.js",
+"'Prendre '+ARMS[b.a].n+rank(",
+"'Prendre '+nomArme(ARMS[b.a].n)+rank("
+],
+[
+"regles.js",
+"s.wp={...s.wp,[k]:1};log(ARMS[s.a].n+",
+"s.wp={...s.wp,[k]:1};log(nomArme(ARMS[s.a].n)+"
+],
+[
+"regles.js",
+"held().bal=k;log(ARMS[held().a].n+",
+"held().bal=k;log(nomArme(ARMS[held().a].n)+"
+],
+[
+"regles.js",
+"}log(a.n+(G.survie?",
+"}log(nomArme(a.n)+(G.survie?"
+],
+[
+"explosif.js",
+"import {signe} from './atouts.js';",
+"import {signe} from './atouts.js';\nimport {nomArme} from './noms_armes.js';"
+],
+[
+"explosif.js",
+"`Il te faut d’abord le ${a.n}.`",
+"`Il te faut d’abord le ${nomArme(a.n)}.`"
+],
+[
+"halte.js",
+"import {ATOUTS,signe} from './atouts.js';",
+"import {ATOUTS,signe} from './atouts.js';import {nomArme} from './noms_armes.js';"
+],
+[
+"halte.js",
+"</span><b>${w.n}$",
+"</span><b>${nomArme(w.n)}$"
+],
+[
+"stand.js",
+"import {ATOUTS,signe,choisir} from './atouts.js';",
+"import {ATOUTS,signe,choisir} from './atouts.js';import {nomArme} from './noms_armes.js';"
+],
+[
+"stand.js",
+"</span><b>${w.n}</b><em>${ligneAcc(w)}",
+"</span><b>${nomArme(w.n)}</b><em>${ligneAcc(w)}"
+],
+[
+"menu.js",
+"import {ATOUTS,COULEURS,signe,choisir} from './atouts.js';",
+"import {ATOUTS,COULEURS,signe,choisir} from './atouts.js';import {nomArme} from './noms_armes.js';"
+],
+[
+"menu.js",
+"`${x??c.arm().n} : niveau ${b}`",
+"`${nomArme(x??c.arm().n)} : niveau ${b}`"
+],
+[
+"menu.js",
+"alt=\"\"><b>${n}</b></button>`).join('')}</div>`,maSpe",
+"alt=\"\"><b>${nomArme(n)}</b></button>`).join('')}</div>`,maSpe"
+],
+[
+"menu.js",
+"\">${gun}</h2><p>",
+"\">${nomArme(gun)}</h2><p>"
+],
+[
+"menu.js",
+"<b>${n}</b>${AC.neuf(n)",
+"<b>${nomArme(n)}</b>${AC.neuf(n)"
+],
+[
+"menu.js",
+"favorite</small><b>${b.n}</b>",
+"favorite</small><b>${nomArme(b.n)}</b>"
+],
+[
+"menu.js",
+"<b>${a.n}</b><em>${w.n}</em>",
+"<b>${nomArme(a.n)}</b><em>${w.n}</em>"
+],
+[
+"largages.js",
+"import {choisir} from './atouts.js';",
+"import {choisir} from './atouts.js';import {nomArme} from './noms_armes.js';"
+],
+[
+"largages.js",
+"alt=\"\"><i>${w.n}</i><em>",
+"alt=\"\"><i>${nomArme(w.n)}</i><em>"
+],
+[
+"accueil.js",
+"alt=\"\"><b>${n}</b></button>`",
+"alt=\"\"><b>${nomArme(n)}</b></button>`"
+],
+[
+"pages.js",
+"guns().map(q=>[q,`data-vtarme",
+"guns().map(q=>[nomArme(q),`data-vtarme"
+],
+[
+"pages.js",
+"`Sur ton ${n}`,`Peindre ton ${n}`",
+"`Sur ton ${nomArme(n)}`,`Peindre ton ${nomArme(n)}`"
+],
+[
+"pages_vie.js",
+"import {ATOUTS} from './atouts.js';",
+"import {ATOUTS} from './atouts.js';import {nomArme} from './noms_armes.js';"
+],
+[
+"pages_vie.js",
+"<b>${b.n}</b><i>${fr(k)}",
+"<b>${nomArme(b.n)}</b><i>${fr(k)}"
+],
+[
+"pages_vie.js",
+"return[a.n,a.n,`<img",
+"return[a.n,nomArme(a.n),`<img"
+],
+[
+"modes_plus.js",
+"import {choisir} from './atouts.js';",
+"import {choisir} from './atouts.js';import {nomArme} from './noms_armes.js';"
+],
+[
+"modes_plus.js",
+"<b>${esc(ARMS[i].n)}</b>",
+"<b>${esc(nomArme(ARMS[i].n))}</b>"
+],
+[
+"regles.js",
+"log(ARMS[i.a].n+rank(i.lv))",
+"log(nomArme(ARMS[i.a].n)+rank(i.lv))"
+],
+[
+"regles.js",
+"t:ARMS[w].n,d:ARMS[w].dit",
+"t:nomArme(ARMS[w].n),d:ARMS[w].dit"
+],
+[
+"regles.js",
+"t:ARMS[a].n+(lv?",
+"t:nomArme(ARMS[a].n)+(lv?"
+],
+[
+"regles.js",
+"(s?ARMS[s.a].n+FO.etoiles(s):'vide')",
+"(s?nomArme(ARMS[s.a].n)+FO.etoiles(s):'vide')"
+]
+]

@@ -1,0 +1,4 @@
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,G=B.G,out=[];if(G.on)B.quit();await zz(250);calm(0);cz.free=true;cz.begin('mme');for(let i=0;i<260;i++){await zz(120);if(G.on&&document.getElementById('charge').style.display==='none')break}calm(1);
+const V=B.AM.V,b=cz.body.start,K=cz.keys;let p=null,q=null,t=0;const x0=b.x,y0=b.y,z0=b.z;out.push('début '+[b.x,b.y,b.z].map(v=>v.toFixed(3))+' attente '+V.wait);if(A.k)Object.assign(K,{KeyW:1,Space:1,ShiftLeft:1,M0:1});
+for(let i=0;i<150;i++){cz.tick(1/60);t+=1/60;cz.draw(1/60,N_+=16);const c=cz.camera.position,n=[c.x,c.y,c.z],m=[b.x,b.y,b.z];if(p){const d=n.map((v,i)=>(v-p[i])*100),e=m.map((v,i)=>(v-q[i])*100);if(d.some(v=>Math.abs(v)>.3)||e.some(v=>Math.abs(v)>.05))out.push(i+' image '+d.map(v=>v.toFixed(2))+' corps '+e.map(v=>v.toFixed(2))+' '+cz.state.ground)}p=n;q=m}
+for(const k in K)K[k]=0;out.push('fin '+[(b.x-x0)*100,(b.y-y0)*100,(b.z-z0)*100].map(v=>v.toFixed(2))+' cm');return out.slice(0,40).join('\n')

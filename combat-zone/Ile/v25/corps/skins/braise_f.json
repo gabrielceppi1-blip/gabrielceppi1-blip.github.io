@@ -1,0 +1,331 @@
+{
+ "nom": "Braise",
+ "base": "f",
+ "visage": 2,
+ "camo": {
+  "toile": [
+   [
+    0.24,
+    0.17,
+    0.16
+   ],
+   [
+    0.17,
+    0.12,
+    0.12
+   ],
+   [
+    0.3,
+    0.15,
+    0.12
+   ],
+   [
+    0.36,
+    0.22,
+    0.18
+   ]
+  ]
+ },
+ "echelle": 1.2,
+ "graine": 120,
+ "poussiere": [
+  0.24,
+  0.18,
+  0.16
+ ],
+ "couleurs": {
+  "plaque": [
+   0.42,
+   0.13,
+   0.1
+  ],
+  "bord": [
+   0.27,
+   0.2,
+   0.18
+  ],
+  "corne": [
+   0.33,
+   0.27,
+   0.22
+  ],
+  "pointe": [
+   0.6,
+   0.52,
+   0.42
+  ],
+  "cuir": [
+   0.28,
+   0.17,
+   0.14
+  ],
+  "sangle": [
+   0.36,
+   0.24,
+   0.18
+  ],
+  "metal": [
+   0.45,
+   0.33,
+   0.2
+  ],
+  "gomme": [
+   0.16,
+   0.13,
+   0.12
+  ],
+  "lueur": [
+   1.0,
+   0.5,
+   0.1
+  ],
+  "peau": [
+   0.5,
+   0.14,
+   0.11
+  ],
+  "cheveu": [
+   0.14,
+   0.07,
+   0.06
+  ]
+ },
+ "teintes": {
+  "0": "plaque",
+  "1": "sangle",
+  "2": "bord",
+  "3": "gomme",
+  "4": "metal",
+  "5": "bord",
+  "6": "lueur"
+ },
+ "peau": {
+  "image": "young_caucasian_female/young_lightskinned_female_diffuse.png",
+  "teinte": [
+   0.62,
+   0.2,
+   0.17
+  ],
+  "sature": 0.75,
+  "gain": 0.9,
+  "taches": 0.0,
+  "braises": {
+   "largeur": 0.016,
+   "maille": 19.0,
+   "force": 1.0
+  }
+ },
+ "tete": {
+  "place": [
+   0.5,
+   0,
+   1024
+  ],
+  "yeux": [
+   0.9375,
+   0.9375,
+   128
+  ],
+  "iris": "brownlight",
+  "sourcils": "eyebrow004",
+  "poils": {
+   "crane": 0,
+   "barbe": 0,
+   "couleur": [
+    0.1,
+    0.05,
+    0.045
+   ]
+  }
+ },
+ "pieces": [
+  {
+   "nom": "chemise",
+   "part": 0,
+   "place": [
+    0,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "pantalon",
+   "part": 0,
+   "place": [
+    0,
+    0.5,
+    1024
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "cuirasse",
+   "part": 1,
+   "place": [
+    0.25,
+    0,
+    1024
+   ],
+   "braises": {
+    "largeur": 0.013,
+    "maille": 11.0
+   }
+  },
+  {
+   "nom": "epaulieres",
+   "part": 1,
+   "place": [
+    0.25,
+    0.5,
+    768
+   ],
+   "teintes": {
+    "0": "plaque",
+    "1": "pointe",
+    "5": "bord"
+   },
+   "braises": {
+    "largeur": 0.012,
+    "maille": 12.0
+   }
+  },
+  {
+   "nom": "jambieres",
+   "part": 1,
+   "place": [
+    0.75,
+    0.5,
+    768
+   ],
+   "braises": {
+    "largeur": 0.012,
+    "maille": 12.0
+   }
+  },
+  {
+   "nom": "bottes",
+   "part": 3,
+   "place": [
+    0.75,
+    0,
+    768
+   ],
+   "teintes": {
+    "0": "cuir",
+    "1": "sangle",
+    "3": "gomme",
+    "4": "metal",
+    "5": "bord"
+   }
+  },
+  {
+   "nom": "cornes",
+   "part": 4,
+   "place": [
+    0.5,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "0": "corne",
+    "1": "bord"
+   },
+   "braises": {
+    "largeur": 0.007,
+    "maille": 20.0,
+    "force": 0.7
+   }
+  },
+  {
+   "nom": "queue",
+   "part": 1,
+   "place": [
+    0.625,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "0": "peau",
+    "1": "corne"
+   },
+   "braises": {
+    "largeur": 0.009,
+    "maille": 14.0,
+    "force": 0.8
+   }
+  },
+  {
+   "nom": "gants",
+   "part": 2,
+   "place": [
+    0.4375,
+    0.5,
+    256
+   ],
+   "teintes": {
+    "0": "cuir",
+    "1": "sangle",
+    "2": "plaque"
+   }
+  },
+  {
+   "nom": "ceinture",
+   "part": 1,
+   "place": [
+    0.5,
+    0.75,
+    512
+   ],
+   "teintes": {
+    "0": "bord",
+    "1": "sangle",
+    "2": "metal",
+    "4": "metal",
+    "5": "cuir"
+   }
+  },
+  {
+   "nom": "col",
+   "part": 0,
+   "place": [
+    0.4375,
+    0.75,
+    256
+   ],
+   "teintes": {
+    "0": "toile"
+   }
+  },
+  {
+   "nom": "chignon",
+   "part": 8,
+   "place": [
+    0.4375,
+    0.625,
+    256
+   ],
+   "teintes": {
+    "0": "cheveu",
+    "1": "sangle"
+   }
+  },
+  {
+   "nom": "manchettes",
+   "part": 0,
+   "place": [
+    0.9375,
+    0.125,
+    256
+   ],
+   "teintes": {
+    "0": "toile",
+    "1": "sangle"
+   }
+  }
+ ]
+}

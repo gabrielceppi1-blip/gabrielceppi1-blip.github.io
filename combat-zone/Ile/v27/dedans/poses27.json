@@ -1,0 +1,1068 @@
+{
+"poses": [
+{
+"n": "immeuble_arcades",
+"x": 19.0,
+"y": 29.0,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_arcades"
+},
+{
+"n": "immeuble_arcades_m0",
+"x": 19.0,
+"y": 29.0,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_arcades"
+},
+{
+"n": "immeuble_arcades_m2",
+"x": 19.0,
+"y": 29.0,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_arcades"
+},
+{
+"n": "immeuble_arcades_m4",
+"x": 19.0,
+"y": 29.0,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_arcades"
+},
+{
+"n": "immeuble_vollaire",
+"x": 50.61,
+"y": 34.01,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_vollaire"
+},
+{
+"n": "immeuble_vollaire_m0",
+"x": 50.61,
+"y": 34.01,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_vollaire"
+},
+{
+"n": "immeuble_vollaire_m2",
+"x": 50.61,
+"y": 34.01,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_vollaire"
+},
+{
+"n": "immeuble_vollaire_m5",
+"x": 50.61,
+"y": 34.01,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_vollaire"
+},
+{
+"n": "immeuble_vollaire_m8",
+"x": 50.61,
+"y": 34.01,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_vollaire"
+},
+{
+"n": "immeuble_belvedere",
+"x": 84.19,
+"y": 39.32,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_belvedere"
+},
+{
+"n": "immeuble_belvedere_m0",
+"x": 84.19,
+"y": 39.32,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_belvedere"
+},
+{
+"n": "immeuble_belvedere_m3",
+"x": 84.19,
+"y": 39.32,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_belvedere"
+},
+{
+"n": "immeuble_belvedere_m6",
+"x": 84.19,
+"y": 39.32,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_belvedere"
+},
+{
+"n": "immeuble_belvedere_m9",
+"x": 84.19,
+"y": 39.32,
+"z": 0,
+"tour": 9,
+"quartier": "VERTIGE",
+"remplace": "immeuble_belvedere"
+},
+{
+"n": "immeuble_zinc",
+"x": -18.33,
+"y": 40.03,
+"z": 10.89,
+"tour": 63.0,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m0",
+"x": -18.33,
+"y": 40.03,
+"z": 10.89,
+"tour": 63.0,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m2",
+"x": -18.33,
+"y": 40.03,
+"z": 10.89,
+"tour": 63.0,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m4",
+"x": -18.33,
+"y": 40.03,
+"z": 10.89,
+"tour": 63.0,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m5",
+"x": -18.33,
+"y": 40.03,
+"z": 10.89,
+"tour": 63.0,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc",
+"x": 48.12,
+"y": 78.08,
+"z": 10.87,
+"tour": 4.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m0",
+"x": 48.12,
+"y": 78.08,
+"z": 10.87,
+"tour": 4.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m2",
+"x": 48.12,
+"y": 78.08,
+"z": 10.87,
+"tour": 4.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m4",
+"x": 48.12,
+"y": 78.08,
+"z": 10.87,
+"tour": 4.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m5",
+"x": 48.12,
+"y": 78.08,
+"z": 10.87,
+"tour": 4.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_garage",
+"x": -196.46,
+"y": -71.64,
+"z": 17.34,
+"tour": 191.0,
+"quartier": "VERTIGE",
+"remplace": "immeuble_garage"
+},
+{
+"n": "immeuble_cinema",
+"x": -127.74,
+"y": -19.67,
+"z": 19.31,
+"tour": 215.6,
+"quartier": "VERTIGE",
+"remplace": "immeuble_cinema"
+},
+{
+"n": "immeuble_zinc",
+"x": -103.22,
+"y": -5.85,
+"z": 17.69,
+"tour": 193.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m0",
+"x": -103.22,
+"y": -5.85,
+"z": 17.69,
+"tour": 193.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m2",
+"x": -103.22,
+"y": -5.85,
+"z": 17.69,
+"tour": 193.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m4",
+"x": -103.22,
+"y": -5.85,
+"z": 17.69,
+"tour": 193.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m5",
+"x": -103.22,
+"y": -5.85,
+"z": 17.69,
+"tour": 193.4,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_coin",
+"x": -210.55,
+"y": -44.12,
+"z": 17.35,
+"tour": 1.3,
+"quartier": "VERTIGE",
+"remplace": "immeuble_coin"
+},
+{
+"n": "immeuble_coin_m0",
+"x": -210.55,
+"y": -44.12,
+"z": 17.35,
+"tour": 1.3,
+"quartier": "VERTIGE",
+"remplace": "immeuble_coin"
+},
+{
+"n": "immeuble_coin_m1",
+"x": -210.55,
+"y": -44.12,
+"z": 17.35,
+"tour": 1.3,
+"quartier": "VERTIGE",
+"remplace": "immeuble_coin"
+},
+{
+"n": "immeuble_coin_m3",
+"x": -210.55,
+"y": -44.12,
+"z": 17.35,
+"tour": 1.3,
+"quartier": "VERTIGE",
+"remplace": "immeuble_coin"
+},
+{
+"n": "immeuble_coin_m5",
+"x": -210.55,
+"y": -44.12,
+"z": 17.35,
+"tour": 1.3,
+"quartier": "VERTIGE",
+"remplace": "immeuble_coin"
+},
+{
+"n": "immeuble_zinc",
+"x": 90.04,
+"y": -66.18,
+"z": 9.25,
+"tour": 179.5,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m0",
+"x": 90.04,
+"y": -66.18,
+"z": 9.25,
+"tour": 179.5,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m2",
+"x": 90.04,
+"y": -66.18,
+"z": 9.25,
+"tour": 179.5,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m4",
+"x": 90.04,
+"y": -66.18,
+"z": 9.25,
+"tour": 179.5,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "immeuble_zinc_m5",
+"x": 90.04,
+"y": -66.18,
+"z": 9.25,
+"tour": 179.5,
+"quartier": "VERTIGE",
+"remplace": "immeuble_zinc"
+},
+{
+"n": "hotel_de_ville",
+"x": -261.88,
+"y": -1.57,
+"z": 18.39,
+"tour": 58.8,
+"quartier": "MIDI-PILE",
+"remplace": "hotel_de_ville"
+},
+{
+"n": "hotel_de_ville_m0",
+"x": -261.88,
+"y": -1.57,
+"z": 18.39,
+"tour": 58.8,
+"quartier": "MIDI-PILE",
+"remplace": "hotel_de_ville"
+},
+{
+"n": "hotel_de_ville_m1",
+"x": -261.88,
+"y": -1.57,
+"z": 18.39,
+"tour": 58.8,
+"quartier": "MIDI-PILE",
+"remplace": "hotel_de_ville"
+},
+{
+"n": "hotel_de_ville_m2",
+"x": -261.88,
+"y": -1.57,
+"z": 18.39,
+"tour": 58.8,
+"quartier": "MIDI-PILE",
+"remplace": "hotel_de_ville"
+},
+{
+"n": "mitoyenne_1",
+"x": 17.11,
+"y": 252.38,
+"z": 40.87,
+"tour": 90.6,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_1"
+},
+{
+"n": "mitoyenne_f1",
+"x": 11.72,
+"y": 240.66,
+"z": 44.71,
+"tour": 28.2,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f1"
+},
+{
+"n": "mitoyenne_3",
+"x": 3.53,
+"y": 237.49,
+"z": 46.3,
+"tour": 18.2,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_3"
+},
+{
+"n": "mitoyenne_f2",
+"x": -4.66,
+"y": 234.95,
+"z": 46.92,
+"tour": 17.3,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f2"
+},
+{
+"n": "mitoyenne_2",
+"x": -12.08,
+"y": 232.67,
+"z": 46.12,
+"tour": 15.0,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_2"
+},
+{
+"n": "porche_village",
+"x": -18.64,
+"y": 231.16,
+"z": 45.12,
+"tour": 11.9,
+"quartier": "COUDE-À-COUDE",
+"remplace": "porche_village"
+},
+{
+"n": "mitoyenne_f1b",
+"x": -25.12,
+"y": 229.87,
+"z": 44.38,
+"tour": 11.3,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f1"
+},
+{
+"n": "mitoyenne_1b",
+"x": -32.55,
+"y": 228.38,
+"z": 43.53,
+"tour": 12.4,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_1"
+},
+{
+"n": "mitoyenne_f2b",
+"x": -40.67,
+"y": 226.44,
+"z": 42.83,
+"tour": 16.0,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f2"
+},
+{
+"n": "mitoyenne_3b",
+"x": -49.22,
+"y": 223.63,
+"z": 42.21,
+"tour": 21.9,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_3"
+},
+{
+"n": "mitoyenne_f1c",
+"x": 8.43,
+"y": 286.71,
+"z": 35.1,
+"tour": 328.6,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f1"
+},
+{
+"n": "mitoyenne_1",
+"x": 14.97,
+"y": 282.64,
+"z": 36.07,
+"tour": 326.7,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_1"
+},
+{
+"n": "mitoyenne_f2c",
+"x": 21.9,
+"y": 277.63,
+"z": 37.35,
+"tour": 320.4,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f2"
+},
+{
+"n": "porche_village",
+"x": 27.56,
+"y": 272.25,
+"z": 38.31,
+"tour": 310.5,
+"quartier": "COUDE-À-COUDE",
+"remplace": "porche_village"
+},
+{
+"n": "mitoyenne_2b",
+"x": 31.83,
+"y": 265.72,
+"z": 39.27,
+"tour": 295.1,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_2"
+},
+{
+"n": "mitoyenne_3c",
+"x": -5.93,
+"y": 272.41,
+"z": 34.34,
+"tour": 213.3,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_3"
+},
+{
+"n": "mitoyenne_f1",
+"x": -12.66,
+"y": 267.95,
+"z": 35.35,
+"tour": 213.2,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f1"
+},
+{
+"n": "mitoyenne_2",
+"x": -18.62,
+"y": 264.08,
+"z": 35.35,
+"tour": 212.3,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_2"
+},
+{
+"n": "mitoyenne_f2",
+"x": -25.19,
+"y": 260.05,
+"z": 35.27,
+"tour": 210.1,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f2"
+},
+{
+"n": "porche_village",
+"x": -31.44,
+"y": 256.57,
+"z": 35.07,
+"tour": 208.3,
+"quartier": "COUDE-À-COUDE",
+"remplace": "porche_village"
+},
+{
+"n": "mitoyenne_1b",
+"x": -37.76,
+"y": 253.31,
+"z": 34.59,
+"tour": 206.7,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_1"
+},
+{
+"n": "mitoyenne_f1b",
+"x": -44.61,
+"y": 249.94,
+"z": 34.08,
+"tour": 205.6,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f1"
+},
+{
+"n": "mitoyenne_3",
+"x": -52.06,
+"y": 246.54,
+"z": 33.21,
+"tour": 203.5,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_3"
+},
+{
+"n": "mitoyenne_f2b",
+"x": -22.19,
+"y": 282.51,
+"z": 35.35,
+"tour": 33.2,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f2"
+},
+{
+"n": "mitoyenne_2b",
+"x": -28.51,
+"y": 278.41,
+"z": 35.35,
+"tour": 32.3,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_2"
+},
+{
+"n": "mitoyenne_f1c",
+"x": -34.69,
+"y": 274.65,
+"z": 35.27,
+"tour": 30.1,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f1"
+},
+{
+"n": "mitoyenne_1",
+"x": -41.47,
+"y": 270.96,
+"z": 34.97,
+"tour": 27.8,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_1"
+},
+{
+"n": "mitoyenne_f2c",
+"x": -48.74,
+"y": 267.27,
+"z": 34.43,
+"tour": 26.4,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f2"
+},
+{
+"n": "mitoyenne_3b",
+"x": -56.62,
+"y": 263.55,
+"z": 33.45,
+"tour": 24.1,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_3"
+},
+{
+"n": "mitoyenne_f1",
+"x": -64.23,
+"y": 260.35,
+"z": 32.43,
+"tour": 21.4,
+"quartier": "COUDE-À-COUDE",
+"remplace": "mitoyenne_f1"
+},
+{
+"n": "pavillon_1",
+"x": -137.46,
+"y": -271.18,
+"z": 21.02,
+"tour": 99.1,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_1"
+},
+{
+"n": "jardin_1",
+"x": -137.46,
+"y": -271.18,
+"z": 21.02,
+"tour": 99.1,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_1"
+},
+{
+"n": "pavillon_3",
+"x": -106.93,
+"y": -236.22,
+"z": 23.82,
+"tour": 11.7,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_3"
+},
+{
+"n": "jardin_3",
+"x": -106.93,
+"y": -236.22,
+"z": 23.82,
+"tour": 11.7,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_3"
+},
+{
+"n": "pavillon_2",
+"x": -81.83,
+"y": -237.93,
+"z": 25.42,
+"tour": 336.7,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_2"
+},
+{
+"n": "jardin_2",
+"x": -81.83,
+"y": -237.93,
+"z": 25.42,
+"tour": 336.7,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_2"
+},
+{
+"n": "pavillon_4",
+"x": -62.95,
+"y": -248.85,
+"z": 27.17,
+"tour": 328.9,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_4"
+},
+{
+"n": "jardin_4",
+"x": -62.95,
+"y": -248.85,
+"z": 27.17,
+"tour": 328.9,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_4"
+},
+{
+"n": "pavillon_1",
+"x": -40.47,
+"y": -255.81,
+"z": 27.06,
+"tour": 352.6,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_1"
+},
+{
+"n": "jardin_1",
+"x": -40.47,
+"y": -255.81,
+"z": 27.06,
+"tour": 352.6,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_1"
+},
+{
+"n": "pavillon_2",
+"x": -101.92,
+"y": -275.23,
+"z": 19.41,
+"tour": 301.6,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_2"
+},
+{
+"n": "jardin_2",
+"x": -101.92,
+"y": -275.23,
+"z": 19.41,
+"tour": 301.6,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_2"
+},
+{
+"n": "pavillon_4",
+"x": -76.95,
+"y": -276.62,
+"z": 27.17,
+"tour": 150.3,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_4"
+},
+{
+"n": "jardin_4",
+"x": -76.95,
+"y": -276.62,
+"z": 27.17,
+"tour": 150.3,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_4"
+},
+{
+"n": "pavillon_3",
+"x": -127.78,
+"y": -302.15,
+"z": 16.01,
+"tour": 142.4,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_3"
+},
+{
+"n": "jardin_3",
+"x": -127.78,
+"y": -302.15,
+"z": 16.01,
+"tour": 142.4,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_3"
+},
+{
+"n": "pavillon_1",
+"x": -90.06,
+"y": -322.43,
+"z": 19.61,
+"tour": 163.6,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_1"
+},
+{
+"n": "jardin_1",
+"x": -90.06,
+"y": -322.43,
+"z": 19.61,
+"tour": 163.6,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_1"
+},
+{
+"n": "pavillon_4",
+"x": -67.24,
+"y": -327.51,
+"z": 21.81,
+"tour": 171.9,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_4"
+},
+{
+"n": "jardin_4",
+"x": -67.24,
+"y": -327.51,
+"z": 21.81,
+"tour": 171.9,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_4"
+},
+{
+"n": "pavillon_2",
+"x": -25.17,
+"y": -327.14,
+"z": 22.01,
+"tour": 187.6,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_2"
+},
+{
+"n": "jardin_2",
+"x": -25.17,
+"y": -327.14,
+"z": 22.01,
+"tour": 187.6,
+"quartier": "CLAIR-ALLÉE",
+"remplace": "pavillon_2"
+},
+{
+"n": "grande_serre",
+"x": 30.0,
+"y": -446.0,
+"z": 13.75,
+"tour": 24,
+"quartier": "BOTTE-D'OR",
+"remplace": "grande_serre"
+},
+{
+"n": "grande_serre",
+"x": 41.0,
+"y": -441.1,
+"z": 14.17,
+"tour": 24,
+"quartier": "BOTTE-D'OR",
+"remplace": "grande_serre"
+},
+{
+"n": "grande_serre",
+"x": 52.0,
+"y": -436.2,
+"z": 15.04,
+"tour": 24,
+"quartier": "BOTTE-D'OR",
+"remplace": "grande_serre"
+},
+{
+"n": "grande_serre",
+"x": 63.0,
+"y": -431.3,
+"z": 16.78,
+"tour": 24,
+"quartier": "BOTTE-D'OR",
+"remplace": "grande_serre"
+},
+{
+"n": "silos_ferme",
+"x": 86.0,
+"y": -424.0,
+"z": 20.35,
+"tour": 20,
+"quartier": "BOTTE-D'OR",
+"remplace": "silos_ferme"
+},
+{
+"n": "chalet_ski",
+"x": 286.31,
+"y": 409.24,
+"z": 54.74,
+"tour": 71.3,
+"quartier": "CLAQUE-DENTS",
+"remplace": "chalet_ski"
+},
+{
+"n": "gare_hall",
+"x": -67.5,
+"y": 46.6,
+"z": 16.53,
+"tour": -8.3,
+"quartier": "GARE-MINUIT",
+"remplace": "gare_centrale",
+"a_decider": "moved to meet the rail: flatten the ground at this height, move the road gare_rue"
+},
+{
+"n": "gare_ouest",
+"x": -67.5,
+"y": 46.6,
+"z": 16.53,
+"tour": -8.3,
+"quartier": "GARE-MINUIT",
+"remplace": "gare_centrale",
+"a_decider": "moved to meet the rail: flatten the ground at this height, move the road gare_rue"
+},
+{
+"n": "gare_est",
+"x": -67.5,
+"y": 46.6,
+"z": 16.53,
+"tour": -8.3,
+"quartier": "GARE-MINUIT",
+"remplace": "gare_centrale",
+"a_decider": "moved to meet the rail: flatten the ground at this height, move the road gare_rue"
+},
+{
+"n": "gare_quais",
+"x": -67.5,
+"y": 46.6,
+"z": 16.53,
+"tour": -8.3,
+"quartier": "GARE-MINUIT",
+"remplace": "gare_centrale",
+"a_decider": "moved to meet the rail: flatten the ground at this height, move the road gare_rue"
+},
+{
+"n": "gare_verriere",
+"x": -67.5,
+"y": 46.6,
+"z": 16.53,
+"tour": -8.3,
+"quartier": "GARE-MINUIT",
+"remplace": "gare_centrale",
+"a_decider": "moved to meet the rail: flatten the ground at this height, move the road gare_rue"
+},
+{
+"n": "loge_ile",
+"x": -290.0,
+"y": -200.0,
+"z": 12.2,
+"tour": 20,
+"quartier": "EAU-QUI-DORT",
+"remplace": "loge_ile"
+},
+{
+"n": "guinguette",
+"x": -232.0,
+"y": -262.0,
+"z": 9.93,
+"tour": 264,
+"quartier": "EAU-QUI-DORT",
+"remplace": "guinguette"
+},
+{
+"n": "abri_peche",
+"x": -124.0,
+"y": -420.0,
+"z": 6.16,
+"tour": 300,
+"quartier": "LE PÊCHEUR",
+"remplace": "abri_peche"
+},
+{
+"n": "abri_peche",
+"x": 526.0,
+"y": -246.0,
+"z": 0.34,
+"tour": 30,
+"quartier": "LE PÊCHEUR",
+"remplace": "abri_peche"
+},
+{
+"n": "belvedere_bois",
+"x": 494.0,
+"y": 2.0,
+"z": 22.78,
+"tour": 10,
+"quartier": "TOURS",
+"remplace": "belvedere_bois"
+},
+{
+"n": "belvedere_bois",
+"x": 566.0,
+"y": -184.0,
+"z": 9.26,
+"tour": 40,
+"quartier": "TOURS",
+"remplace": "belvedere_bois"
+},
+{
+"n": "ponton_ile",
+"x": -283.8,
+"y": -216.9,
+"z": 9.4,
+"tour": 20,
+"quartier": "EAU-QUI-DORT",
+"remplace": null
+}
+],
+"creuser": {
+"repere": [
+-67.5,
+46.6,
+16.53,
+-8.3
+],
+"rectangles": [
+[
+16.0,
+0.2,
+22.0,
+17.8,
+-2.7
+],
+[
+9.0,
+17.8,
+22.0,
+31.4,
+-2.7
+]
+]
+}
+}

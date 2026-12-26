@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/juge/hors; : > ../log/$1.log; O=../log/$1.log; shift; for m in $@; do MS=${MS:-45000} nice -n 5 timeout 120 node partie_b.mjs $m ${N:-60} >> $O 2>&1; done; echo FINI $(date -u +%T) >> $O

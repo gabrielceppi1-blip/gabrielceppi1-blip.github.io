@@ -1,0 +1,14 @@
+"m":"survie","carte":"ligne","seed":41,"sec":900,"ms":70000,"vie":45
+"m":"survie","carte":"valbrune","seed":42,"sec":900,"ms":70000,"vie":45
+"m":"mme","carte":"base","seed":43,"sec":400,"ms":30000
+"m":"mme","carte":"gare","seed":44,"sec":400,"ms":30000
+"m":"mme","carte":"cite","seed":45,"sec":400,"ms":30000,"dur":1
+"m":"mme","carte":"chantier","seed":46,"sec":400,"ms":30000
+"m":"mme","carte":"marche","seed":47,"sec":400,"ms":30000
+"m":"mme","carte":"casse","seed":48,"sec":400,"ms":30000,"dur":1
+"m":"solo","seed":49,"sec":1500,"ms":80000,"vie":50
+"m":"duo","seed":50,"sec":1500,"ms":80000,"vie":50
+"m":"rd","carte":"depot9","seed":51,"sec":500,"ms":30000,"dur":1
+"m":"melee","carte":"bourg","seed":52,"sec":480,"ms":30000
+"m":"survie","carte":"ligne","seed":53,"sec":2600,"ms":140000,"vie":70
+"m":"survie","carte":"valbrune","seed":54,"sec":2600,"ms":140000,"vie":70

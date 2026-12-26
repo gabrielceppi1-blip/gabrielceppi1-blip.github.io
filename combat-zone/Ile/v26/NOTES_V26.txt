@@ -1,0 +1,22 @@
+COMBAT ZONE v2.6
+- LIGNE 13 refaite : 31 bâtiments où l'on entre au lieu de 16, le péage, le motel, la scierie, le sanatorium et la carrière avec leurs nouveaux décors, brume plus claire, lampes allumées. Le bus, les machines et les deux fins ne changent pas.
+- Les petites cartes rhabillées : nouvelles maisons, nouveaux conteneurs, garages et ateliers ; mêmes passages et mêmes abris. La Cale passe de la nuit au petit matin.
+- Montambre : le grand cargo du port, deux chantiers, des travaux sur la route, le mât radio et le barrage, où l'on entre partout.
+- On ne traverse plus certains murs et objets, et on ne reste plus accroché à d'autres ; l'arme se range devant un mur.
+- Valbrune, nouvelle ville pour les zombies.
+
+ENVOI DU 26 DÉCEMBRE
+- Deux nouvelles petites cartes : LA FONDERIE (5 contre 5, dans une halle d'usine : fours, tapis qui avancent, passerelle) et LE MOULIN (6 contre 6 : la rivière, la grande roue qui tourne, la scierie).
+- Les poignées, le bipied, la lampe et les viseurs sont posés sur l'arme au lieu de flotter à côté, dans tes mains comme dans celles des autres. La M249 retrouve son couvercle et le M1014 son porte-cartouches, en boutique, à l'atelier et au sol.
+- Battle Royale : plus de gilets ni de sacs, tout le monde porte le maximum dès le départ. Les coffres sont toujours aux mêmes places, contre les murs ; deux ou trois armes légendaires par ville.
+- Zombies : l'achat « Protection complète » devient « Plaques pleines » : tes 3 plaques et toutes tes plaques de rechange.
+- L'option « Netteté et vitesse » est sur « Équilibré » pour qui n'avait jamais choisi (sur ordinateur).
+- Quand on t'élimine, la carte avec le nom, le niveau et l'arme de celui qui t'a eu est en haut au milieu, sous le score, et s'efface 2,5 secondes après ton retour.
+- Deux joueurs ne jouent ensemble que s'ils ont tous les deux cette version : il faut recharger la page.
+
+ENVOI SUIVANT DU 26 DÉCEMBRE : LE LANCEMENT RAPIDE
+- Le menu s'ouvre presque tout de suite, même la première fois : le reste du jeu arrive derrière, pendant que tu choisis. Tu peux lancer une partie sans attendre.
+- Chaque map ne se télécharge que quand tu y vas. La fois suivante, elle est déjà sur ton appareil.
+- La barre de chargement avance sans s'arrêter ni revenir en arrière dans le menu, et pour une map elle dit combien de Mo sont arrivés.
+- Battle Royale : l'échauffement dure 1 min 20, ou 15 secondes dès que les 60 joueurs sont là ; on voit combien sont arrivés.
+- Il faut recharger la page pour jouer avec un ami qui a cette version.

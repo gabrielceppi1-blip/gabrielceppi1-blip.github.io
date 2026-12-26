@@ -1,0 +1,6 @@
+exe_chute.mp3 : « BODY FALL - V HVY - DIRT », leonelmail, CC0, https://freesound.org/people/leonelmail/sounds/504626/
+exe_coup.mp3 : « body_hit.wav », insanity54, CC0, https://freesound.org/people/insanity54/sounds/276600/
+exe_lame.mp3 : « Unsheath knife.wav », bassoonrckr, CC0, https://freesound.org/people/bassoonrckr/sounds/329365/
+exe_prise.mp3 : « Blocking Arm With Hand », mmasonghi, CC0, https://freesound.org/people/mmasonghi/sounds/321810/
+exe_souffle.mp3 : « exhale3.wav », foxboyprower, CC0, https://freesound.org/people/foxboyprower/sounds/512594/
+exe_tissu.mp3 : « Fabric_Foley_1 », Mediasaur, CC0, https://freesound.org/people/Mediasaur/sounds/789038/

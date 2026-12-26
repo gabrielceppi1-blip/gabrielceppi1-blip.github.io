@@ -1,0 +1,17 @@
+départ A True, départ B True, drapeau True
+A vers B : 39.8 m, soit 7.1 s en courant
+A vers le drapeau : 22.2 m ; B vers le drapeau : 21.8 m (écart voulu : moins de 1 m)
+surface où l’on marche : 610 m2, dont 93 en hauteur
+endroits où l’on tient debout sans pouvoir y aller : 174 m2
+trous d’où l’on ne sort pas : 0 sur 52 essayés
+lignes de vue de départ à départ : 0 sur 81 (voulu : 0)
+deux points au hasard se voient : 20 % (bon : 18 à 35) ; plus longue vue : 28.7 m ; vues de plus de 22 m : 0.1 %
+première rencontre possible à 3.6 s du départ
+triangles : 146970 (gros 60447, menu 64427, feuilles 21370) ; chocs : 29346 ; matières : 43
+poids : formes 5.79 Mo, lumière 0.58 Mo, images neuves 2.13 Mo (21), images du jeu 36 ; total 8.50 Mo (limite 6 environ, formes tassées 2.76 Mo)
+eau [0.01, -0.0, 0.86] lumière 152
+eau [0.0, -0.0, 1.5] lumière 150
+eau [0.0, -10.0, -0.75] lumière 166
+robots : A vers B 39.8 m, A vers le drapeau 22.2 m, 554 m2 joints, dont 62 en haut et 0 en bas
+grille des robots : B joint True, drapeau joint True, 1368 cases sur 1393
+poids après finition : formes 5.79 Mo, lumière 0.58 Mo

@@ -1,0 +1,467 @@
+[
+[
+"monde.js",
+"import {garnir,soupe} from './dedans.js';",
+"import {garnir,soupe} from './dedans.js';\nimport {la,toutLa,souffle} from './avant.js';"
+],
+[
+"monde.js",
+"if(!F[n])throw Error('fichier '+n);if(F[n].nodeType)",
+"if(!F[n]||F[n].attend)throw Error('fichier '+n+(F[n]?' : pas encore là':''));if(F[n].nodeType)"
+],
+[
+"monde.js",
+"phone,step,opt={}){",
+"phone,step,opt={},menu=null){"
+],
+[
+"monde.js",
+"(async()=>{await myTurn();",
+"(async()=>{await la(n);await myTurn();"
+],
+[
+"monde.js",
+"const [sol,ombre,terre,roche]=await Promise.all([",
+"let sol,ombre,terre,roche;const quatre=async()=>{[sol,ombre,terre,roche]=await Promise.all(["
+],
+[
+"monde.js",
+"tex('sol_roche.webp',1)]);",
+"tex('sol_roche.webp',1)]);uSol.value=sol;uOmbre.value=ombre};"
+],
+[
+"monde.js",
+"const uSol={value:sol},uOmbre={value:ombre}",
+"const uSol={value:null},uOmbre={value:null}"
+],
+[
+"monde.js",
+"small:sizes});await NAT.load();",
+"small:sizes});"
+],
+[
+"monde.js",
+"await step('Relief de la carte…',10);\n",
+""
+],
+[
+"monde.js",
+"function relief(from,to){for(let a=from;a<to;a++)for(let b=from;b<to;b++){let top=-9;",
+"async function relief(from,to){for(let a=from;a<to;a++)for(let b=from;b<to;b++){await souffle();let top=-9;"
+],
+[
+"monde.js",
+"\nrelief(0,14);\n",
+"\n"
+],
+[
+"monde.js",
+"await step('Murs et matières…',22);await usure({bytes,picture,F,phone,LEGER});if(F['murs_decals.webp'])tex('murs_decals.webp',true,{clamp:1}).catch(()=>0);\n",
+""
+],
+[
+"monde.js",
+".map(n=>({D:json(n+'.json'),bin:bytes(n+'.bin').buffer}))",
+".map(n=>{let b;return{n,D:json(n+'.json'),/* read when it is first needed */get bin(){return b??=bytes(n+'.bin').buffer}}})"
+],
+[
+"monde.js",
+"const LUM={};for(const n of new Set(['cabane'",
+"const LUM={},lampes=()=>{for(const n of new Set(['cabane'"
+],
+[
+"monde.js",
+"generateMipmaps=false;t.minFilter=T.LinearFilter;return t});\nconst RUES=",
+"generateMipmaps=false;t.minFilter=T.LinearFilter;return t});};\nconst RUES="
+],
+[
+"monde.js",
+"await Promise.all(names.map(async n=>{const d=all[n],m=new",
+"const faite=async n=>{const d=all[n],m=new"
+],
+[
+"monde.js",
+"await step('Murs et matières…',22+38*done/names.length)}));\nUS.c.value=base['Brique rouge']?.map??US.c.value;for(const n of['Brique','Brique brune'])for(const k of['map','normalMap'])base[n]?.[k]?.repeat.set(1.8,1.8);const WORN",
+"await step('Murs et matières…',22+38*done/names.length)};const WORN"
+],
+[
+"monde.js",
+"const lumT={};for(const n in LUM)lumT[n]=await LUM[n];\n",
+"const lumT={};\n"
+],
+[
+"monde.js",
+"await step('Bâtiments, port et base…',64);\n",
+""
+],
+[
+"monde.js",
+"A[n]={...f.D.assets[n],bin:f.bin,name:n};",
+"A[n]={...f.D.assets[n],get bin(){return f.bin},name:n};"
+],
+[
+"monde.js",
+"/** What stops a bullet: exactly what one sees, from both sides.",
+"// ---------- The menu first: the weapons and nothing else; it opens, and the world is built behind it ----------\nconst APRES=[];{const pack={};for(const f of files)for(const n in f.D.assets)pack[n]=f;const tard=n=>!!F[pack[n]?.n+'.bin']?.attend||Object.values(A[n]?.parts??{}).flat().some(p=>!base[p.m]);\n if(menu){const L=[...menu.noms,'lampe'].filter(n=>A[n]&&pack[n]);await la([...new Set(L.map(n=>pack[n].n+'.bin'))]);await Promise.all([...new Set(L.flatMap(n=>Object.values(A[n].parts).flat().map(p=>p.m)))].map(faite));await menu({A,tex,single,terrain,temps,base,material,tard,apres:f=>APRES.push(f)})}\n await step('Relief de la carte…',12);const Q=quatre(),bati=toutLa();bati.catch(()=>0);await relief(0,14);await Q;await NAT.load();await step('Murs et matières…',22);await la(['usure_a.webp','usure_b.webp']);await usure({bytes,picture,F,phone,LEGER});if(F['murs_decals.webp'])tex('murs_decals.webp',true,{clamp:1}).catch(()=>0);lampes();\n await Promise.all(names.filter(n=>!base[n]).map(faite));US.c.value=base['Brique rouge']?.map??US.c.value;for(const n of['Brique','Brique brune'])for(const k of['map','normalMap'])base[n]?.[k]?.repeat.set(1.8,1.8);for(const n in LUM)lumT[n]=await LUM[n];\n await step('Bâtiments, port et base…',64);await bati;for(const f of APRES.splice(0)){try{f()}catch(e){console.warn(e)}await souffle()}}\n/** What stops a bullet: exactly what one sees, from both sides."
+],
+[
+"monde.js",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await 0}}",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}}"
+],
+[
+"monde.js",
+"\n relief(3,11);{const r={}",
+"\n await relief(3,11);{const r={}"
+],
+[
+"monde.js",
+"function octree(a){const c=a.col;",
+"function octree(a){const g=formes(a);for(;;){const r=g.next();if(r.done)return r.value}}\nasync function octreeDoux(a){const g=formes(a);for(;;){const r=g.next();if(r.done)return r.value;await souffle()}}\nfunction*formes(a){const c=a.col;"
+],
+[
+"monde.js",
+"let o=exact?null:new Solid(g.slice(0,n));if(v)",
+"yield;let o=exact?null:new Solid(g.slice(0,n));yield;if(v)"
+],
+[
+"monde.js",
+"test(a.name))missing(o,v.f,more,a);",
+"test(a.name))yield*missing(o,v.f,more,a);yield;"
+],
+[
+"monde.js",
+"function missing(o,f,out,a){",
+"function*missing(o,f,out,a){"
+],
+[
+"monde.js",
+"for(let i=0;i<f.length;i+=9){A.fromArray(f,i);B",
+"for(let i=0;i<f.length;i+=9){if(i%2700===0)yield;A.fromArray(f,i);B"
+],
+[
+"monde.js",
+"const col=cols[n]??=octree(a),",
+"const col=cols[n]??=await octreeDoux(a),"
+],
+[
+"piste.js",
+"const emprunt=(n,layer,L,k={})=>{if(!W?.A?.[n])return null;",
+"const tardif=[];const emprunt=(n,layer,L,k={})=>{if(!W?.A?.[n])return null;if(W.tard?.(n)){W.apres(()=>{const g=emprunt(n,layer,L,k);if(!g)return;g.visible=false;/* seen once its shaders are ready, for the eye and for the puddles */const c=new T.WebGLRenderTarget(1,1),r=gl.getRenderTarget(),L=[0,1].map(i=>{const e=new T.PerspectiveCamera;e.layers.set(i);gl.setRenderTarget(phone?null:c);return gl.compileAsync({traverse:f=>g.traverse(f),traverseVisible(){}},e,S)});gl.setRenderTarget(r);Promise.race([Promise.all(L),new Promise(r=>setTimeout(r,20000))]).catch(()=>0).then(()=>{g.visible=true})});return null}"
+],
+[
+"piste.js",
+"const tardif=[];",
+""
+],
+[
+"vitrine.js",
+"if(pics[key])return pics[key];let m;P.add(stock);",
+"if(pics[key])return pics[key];if(o.n&&[].concat(o.n).some(n=>!more[n]&&(!W.A[n]||W.tard?.(n))))return VIDE;/* not there yet */let m;P.add(stock);"
+],
+[
+"vitrine.js",
+"const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),D=Math.PI/180;",
+"const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),D=Math.PI/180,VIDE='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';"
+],
+[
+"vitrine.js",
+"if(dt<.4){peine+=",
+"if(dt<.4&&window.cz?.ready!==undefined){/* not while the game is being built behind */peine+="
+],
+[
+"vitrine.js",
+"return{affiche,ratio:()=>turn.userData.r,",
+"return{affiche,get passes(){fit();return composer?.passes??[]},ratio:()=>turn.userData.r,"
+],
+[
+"monde.js",
+"const s=atob(F[n].textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);if(b.length>3e5",
+"const b=window.CZ_B(F[n].textContent,+F[n].dataset.n);if(b.length>3e5"
+],
+[
+"film.js",
+"const s=atob(e.textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}return e instanceof",
+"return window.CZ_B(e.textContent,+e.dataset.n)}return e instanceof"
+],
+[
+"page.html",
+"const s=atob(e.textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}return e instanceof",
+"return window.CZ_B(e.textContent,+e.dataset.n)}return e instanceof"
+],
+[
+"page.html",
+"t=e.textContent.trim();if(!t)continue}",
+"if(!e.textContent)continue;b=window.CZ_B(e.textContent,+e.dataset.n)}"
+],
+[
+"page.html",
+"else{b??=Uint8Array.from(atob(t),x=>x.charCodeAt(0));new FontFace",
+"else{new FontFace"
+],
+[
+"autour.js",
+"f=F[n];return f instanceof Uint8Array?im[k]",
+"f=F[n]?.nodeType?window.CZ_B(F[n].textContent,+F[n].dataset.n):F[n];return f instanceof Uint8Array?im[k]"
+],
+[
+"menu.js",
+"const urls={},url=n=>urls[n]??=(()=>{",
+"const urls={},url=n=>F[n]?.attend?'':urls[n]??=(()=>{"
+],
+[
+"air.js",
+"const load=n=>cache[n]??=(async()=>{const t=",
+"const load=n=>cache[n]??=(async()=>{await F_[n]?.attend;const t="
+],
+[
+"air.js",
+"import {bytes,picture} from './monde.js';",
+"import {bytes,picture} from './monde.js';\nconst F_=window.FICHIERS;"
+],
+[
+"jeu.js",
+"import {flotte} from './economie.js';",
+"import {flotte} from './economie.js';\nimport {avant,etape,souffle,tiede,la as venu,noms} from './avant.js';"
+],
+[
+"jeu.js",
+"const step=async(t,p)=>{$('texte')",
+"const step=async(t,p)=>{if(etape(t,p))return souffle();$('texte')"
+],
+[
+"jeu.js",
+"const scene=new T.Scene,camera=",
+"const shots2={},shotOf=id=>{const n='carte_'+id+'.webp';return F[n]&&!F[n].attend?shots2[id]??=URL.createObjectURL(new Blob([bytes(n)],{type:'image/webp'})):''};\nconst scene=new T.Scene,camera="
+],
+[
+"jeu.js",
+"const shots2={},shotOf=id=>{const n='carte_'+id+'.webp';return F[n]?shots2[id]??=URL.createObjectURL(new Blob([bytes(n)],{type:'image/webp'})):''};\n",
+""
+],
+[
+"jeu.js",
+"const W=await world(gl,scene,phone,step,opt);",
+"// The menu first: its airfield and its soldier, then the world is built behind it, in small slices.\nlet V,MENU,froid=false;const AV=avant({opt,phone,gl,nom:k=>{const q=CARTES.find(x=>x.id===k),br=k==='solo'||k==='duo';return q?[q.t,(q.zom?'ZOMBIES · ':'MULTIJOUEUR · ')+(q.s??'').toUpperCase()]:br?[ILES[ILE].t,'BATTLE ROYALE · 60 JOUEURS']:k==='survie'?['Zombies','PRÉPARE-TOI']:(m=>m&&[k==='rd'?'Destruction':m.t.replace(/ (par|d’).*/,''),'MULTIJOUEUR'])(MODES.find(m=>m.id===k))},lance(f){f();if(!phone&&started){if(on()){MENU.wait(false);show(true)}else resume()}}});\nconst W=await world(gl,scene,phone,step,opt,Object.assign(async w=>{V=await showcase({gl,W:w,scene,phone,opt});MENU=faisMenu();await AV.montre(V,MENU)},{noms:noms(ARMS,PARTS)}));"
+],
+[
+"jeu.js",
+"const V=await showcase({gl,W,scene,phone,opt});\n",
+""
+],
+[
+"jeu.js",
+"\nconst MENU=menus({ile(i)",
+"\nfunction faisMenu(){return menus(AV.mains({ile(i)"
+],
+[
+"jeu.js",
+"net:NET,version:'v1.9'});",
+"get net(){return AV.salle(()=>NET)},version:'v1.9'}))}"
+],
+[
+"jeu.js",
+"if(n.endsWith('.mp3'))audio.decodeAudioData(bytes(n).buffer).then(",
+"if(n.endsWith('.mp3'))venu(n).then(()=>audio.decodeAudioData(bytes(n).buffer)).then("
+],
+[
+"jeu.js",
+"\nconst FLOTTE=flotte(",
+"\nawait souffle();const FLOTTE=flotte("
+],
+[
+"jeu.js",
+"\nconst SC=screens(",
+"\nawait souffle();const SC=screens("
+],
+[
+"jeu.js",
+"\nconst AI=brains(",
+"\nawait souffle();const AI=brains("
+],
+[
+"jeu.js",
+"\nconst SANG=sang(",
+"\nawait souffle();const SANG=sang("
+],
+[
+"jeu.js",
+"\nconst TR=railway(",
+"\nawait souffle();const TR=railway("
+],
+[
+"jeu.js",
+"\nconst LIFE=life(",
+"\nawait souffle();const LIFE=life("
+],
+[
+"jeu.js",
+"\nconst DUSK=evening(",
+"\nawait souffle();const DUSK=evening("
+],
+[
+"jeu.js",
+"\nconst V3=vue3(",
+"\nawait souffle();const V3=vue3("
+],
+[
+"jeu.js",
+"\nconst NAGE=nage(",
+"\nawait souffle();const NAGE=nage("
+],
+[
+"jeu.js",
+"\nconst place=v3(),BR=rules(",
+"\nawait souffle();const place=v3(),BR=rules("
+],
+[
+"jeu.js",
+"\nconst HUD=ecranDeMatch(",
+"\nawait souffle();const HUD=ecranDeMatch("
+],
+[
+"jeu.js",
+"\nBR.X.photos(V.more)",
+"\nawait souffle();BR.X.photos(V.more)"
+],
+[
+"jeu.js",
+"\nconst TEST=triche(",
+"\nawait souffle();const TEST=triche("
+],
+[
+"jeu.js",
+"\nconst brass={};",
+"\nawait souffle();const brass={};"
+],
+[
+"jeu.js",
+"\nconst holeT=soft(",
+"\nawait souffle();const holeT=soft("
+],
+[
+"jeu.js",
+"\nconst steel=new T.",
+"\nawait souffle();const steel=new T."
+],
+[
+"jeu.js",
+"\nconst cars=[...W.PL",
+"\nawait souffle();const cars=[...W.PL"
+],
+[
+"jeu.js",
+"\nconst plane={o:new",
+"\nawait souffle();const plane={o:new"
+],
+[
+"jeu.js",
+"\nconst canopyG=(",
+"\nawait souffle();const canopyG=("
+],
+[
+"jeu.js",
+"let busyHands=false;const GE=",
+"await souffle();let busyHands=false;const GE="
+],
+[
+"jeu.js",
+"let map;{map=await picture(bytes('carte.webp'))}",
+"let map;{map=await picture(bytes('carte.webp'));await souffle()}"
+],
+[
+"jeu.js",
+"const cz=window.cz={PT,",
+"const cz=window.cz={menu:true,/** One promise for all: the files and the world of a map (its id, or null) are there. */pret:()=>PRET,PT,"
+],
+[
+"jeu.js",
+"\nasync function start(){\n",
+"\nlet dedans;const PRET=new Promise(r=>dedans=r);\nasync function start(){\n"
+],
+[
+"jeu.js",
+"import {ARMS,arsenal,gap}",
+"import {ARMS,PARTS,arsenal,gap}"
+],
+[
+"jeu.js",
+"MENU.apply();MENU.mine();if(MENU.set.q>=0)quality=MENU.set.q;setQuality(quality);if(!QUICK){W.everything();const r=new T.WebGLRenderTarget(8,8);gl.setRenderTarget(r);await Promise.race([gl.compileAsync(scene,camera).catch(()=>0),new Promise(q=>setTimeout(q,60000))]);gl.setRenderTarget(phone?null:r);/* the scene of the menus too, its puddles and its pictures, while the film plays: without this its first page freezes */try{const L=[gl.compileAsync(V.scene,V.cam)];if(!phone){const m=V.cam.clone();m.layers.set(1);L.push(gl.compileAsync(V.scene,m))}await Promise.race([Promise.all(L),new Promise(q=>setTimeout(q,25000))]);const P=new Set;V.scene.traverse(o=>{for(const m of[].concat(o.material??[]))for(const k in m)if(m[k]?.isTexture&&!m[k].isRenderTargetTexture&&m[k].image)P.add(m[k])});let i=0;for(const t of P){gl.initTexture(t);if(++i%3===0)await new Promise(q=>setTimeout(q))}}catch{}gl.setRenderTarget(phone?null:r);gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);camera.position.set(0,900,0);camera.rotation.set(1.5,0,0);camera.updateMatrixWorld();gl.render(scene,camera);gl.setRenderTarget(null);r.dispose()}",
+"AV.libre(NET);MENU.apply();MENU.mine();if(MENU.set.q>=0)quality=MENU.set.q;setQuality(quality);if(!QUICK&&!(froid=AV.petit))await chaud();\n/** All that the island needs in the graphics card: shaders and pictures one by one, then its shapes by handfuls (a layer of their own), then the great shadow in one picture. */\nasync function chaud(){const r=new T.WebGLRenderTarget(8,8);W.everything();await tiede(gl,scene,camera,r);await step('Ombres…',97);const c=new T.PerspectiveCamera(75,1,.05,camera.far);c.position.set(0,900,0);c.rotation.set(1.5,0,0);c.updateMatrixWorld();c.layers.set(31);const L=[];scene.traverse(o=>{if(o.isLight)o.layers.enable(31);else if((o.isMesh||o.isPoints||o.isLine)&&o.visible&&o.count!==0)L.push(o)});\n for(let i=0;i<L.length;i+=5){const l=L.slice(i,i+5);for(const o of l)o.layers.enable(31);sun.shadow.needsUpdate=true;const t=gl.getRenderTarget();gl.setRenderTarget(r);gl.render(scene,c);gl.setRenderTarget(t);for(const o of l)o.layers.disable(31);await souffle(4)}\n W.everything();c.layers.set(0);sun.shadow.needsUpdate=true;gl.setRenderTarget(r);gl.render(scene,c);gl.setRenderTarget(null);r.dispose()}"
+],
+[
+"jeu.js",
+"MENU.draw();$('menu').style.display='block';cz.ready=true;",
+"if(!$('menu').querySelector('input:focus'))MENU.draw();cz.ready=true;dedans();"
+],
+[
+"jeu.js",
+"const e=$('charge');if(/#(test|verif)/.test(location.hash)){e.style.display='none';return}$('barre').style.width='100%';$('texte').textContent='Prêt';/* the picture stays a moment, then melts into the menu */setTimeout(()=>{e.classList.add('fini');setTimeout(()=>{e.style.display='none';e.classList.remove('fini')},720)},Math.max(500,3500-performance.now()))}",
+"AV.fini()}"
+],
+[
+"jeu.js",
+"async function travel(id,doux){",
+"async function travel(id,doux){await PRET;"
+],
+[
+"jeu.js",
+"\n const s=sun.shadow.camera;Object.assign(s,m?.K.zom?",
+"\n if(!id&&froid){/* the big map was left cold for a small one that was wanted at once */froid=false;gel++;try{await chaud()}catch(e){console.warn(e)}finally{gel--}}\n const s=sun.shadow.camera;Object.assign(s,m?.K.zom?"
+],
+[
+"solide.js",
+"  constructor(f,two=false){this.two=two;const n=f.length/9,",
+"  constructor(f,two=false){if(f)for(const _ of this.faire(f,two));}\n  /** The same, by small steps: const s=yield*Solid.doux(f). */\n  static*doux(f,two=false){const s=new Solid;yield*s.faire(f,two);return s}\n  *faire(f,two){this.two=two;let q0=0;const n=f.length/9,"
+],
+[
+"solide.js",
+"const make=(from,to)=>{const me=",
+"const make=function*(from,to){if((q0+=to-from)>5000){q0=0;yield}const me="
+],
+[
+"solide.js",
+"make(from,mid);node[me*2]=make(mid,to);",
+"yield*make(from,mid);node[me*2]=yield*make(mid,to);"
+],
+[
+"solide.js",
+"make(0,n);this.box=",
+"yield*make(0,n);yield;this.box="
+],
+[
+"monde.js",
+"yield;let o=exact?null:new Solid(g.slice(0,n));yield;",
+"yield;let o=exact?null:yield*Solid.doux(g.slice(0,n));yield;"
+],
+[
+"monde.js",
+"m.set(old);m.set(more,old.length);o=new Solid(m)}}",
+"m.set(old);m.set(more,old.length);yield;o=yield*Solid.doux(m)}}"
+],
+[
+"monde.js",
+"sight,get blades(){return blades},",
+"sight,/** The shapes of these objects, made without hurry: octree() has them at once afterwards. */async formes(...L){for(const n of L)if(A[n])await octreeDoux(A[n])},get blades(){return blades},"
+],
+[
+"jeu.js",
+"import {fires} from './feu.js';",
+"import {fires,cloud} from './feu.js';"
+],
+[
+"jeu.js",
+"const FEU=fires({scene,phone,",
+"const NUEES=[];for(let i=1;i<8;i++){NUEES.push(cloud(i,i>4));await souffle()}const FEU=fires({nuees:NUEES,scene,phone,"
+],
+[
+"feu.js",
+"export function fires({scene,phone,floor}){\n  const smokeT=[1,2,3,4].map(s=>cloud(s,false)),fireT=[5,6,7].map(s=>cloud(s,true)),",
+"export function fires({scene,phone,floor,nuees}){\n  const smokeT=nuees?.slice(0,4)??[1,2,3,4].map(s=>cloud(s,false)),fireT=nuees?.slice(4)??[5,6,7].map(s=>cloud(s,true)),"
+],
+[
+"jeu.js",
+"\nconst oct={quad:W.octree(",
+"\nawait W.formes('quad','pickup','helico','train_loco','train_citerne','train_couvert','train_caisses','train_plat','train_auto','caisse_armee');\nconst oct={quad:W.octree("
+]
+]

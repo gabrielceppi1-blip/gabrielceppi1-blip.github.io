@@ -1,0 +1,1 @@
+cz_.gl.toneMappingExposure=1.15;const P=[];for(const[t,k,a]of A.p)P.push([t+' : face',{k,arm:a,clip:'marche',t:.05,v:1.4},[[.9,1.40,-4.3],[0,1.0,0],29]],[t+' : dos',{k,arm:a,clip:'vise'},[[1.6,1.5,3.7],[0,.98,0],31]],[t+' : de près',{k,arm:a,clip:'repos',vise:0},[[.50,1.74,-1.6],[0,1.56,-.02],29]]);return{[A.f]:await planche(P,3,520,620)}

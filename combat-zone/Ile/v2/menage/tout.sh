@@ -1,0 +1,2 @@
+# bash tout.sh <log> [scripts…] on the page that is open
+cd /tmp/claude-0/s/676820219990/scratchpad/v2/menage; . ./moi.sh; O=log/$1.log; shift; : > $O; for a in "$@"; do echo "== ${a%%=*} $(date -u +%H:%M:%S)" >> $O; timeout 290 bash $AT run essais/${a%%=*} s=285 "args=${a#*=}" 2>&1 | cut -c1-9000 >> $O; done; bash $AT run essais/vus.js s=60 'long=1' > etude/vus_$(basename $O .log).txt; echo "FINI $(date -u +%H:%M:%S)" >> $O

@@ -1,0 +1,884 @@
+{
+ "emprises": [],
+ "voies": [],
+ "rail_route": [],
+ "pentes": {
+  "creux": 10.0,
+  "port": 10.0,
+  "neige": 13.0,
+  "barrage": 12.0,
+  "cap": 10.0,
+  "col": 13.0,
+  "lac": 10.0,
+  "sud": 10.0,
+  "rive": 10.0,
+  "pont": 10.0,
+  "rue_haute": 16.0,
+  "rue_basse": 14.0,
+  "vertige_n": 2.5,
+  "vertige_s": 10.0,
+  "place": 10.0,
+  "allee": 10.0,
+  "fermes": 10.0,
+  "fort_rue": 10.0,
+  "hameau": 10.0,
+  "fonderie": 10.0,
+  "gare_rue": 10.0,
+  "falaise_o": 26.0,
+  "tour_lac": 21.0,
+  "crete": 26.0,
+  "crete_e": 26.0,
+  "plage_n": 26.0,
+  "sieste": 26.0,
+  "dunes": 26.0,
+  "sud_cote": 26.0,
+  "plage_s": 26.0,
+  "foret_no": 26.0,
+  "bouc": 26.0,
+  "massif": 26.0,
+  "versant": 26.0,
+  "diable": 26.0,
+  "large": 26.0,
+  "phare": 30.0,
+  "grand_large": 26.0,
+  "aval": 26.0,
+  "piton": 24.2,
+  "pied": 26.0,
+  "RAIL": 4.5
+ },
+ "rail_rayon_mini": [
+  44,
+  [
+   -137.0,
+   -368.0
+  ],
+  8
+ ],
+ "reseau_routes_en_morceaux": 1,
+ "quartiers": {
+  "VERTIGE": {
+   "route": 0,
+   "rail": 4,
+   "rail_centre": 85,
+   "voisins": [
+    [
+     16,
+     "GARE-MINUIT"
+    ],
+    [
+     43,
+     "MIDI-PILE"
+    ],
+    [
+     55,
+     "CLAIR-ALLÉE"
+    ]
+   ]
+  },
+  "PORT-ROUILLE": {
+   "route": 4,
+   "rail": 33,
+   "rail_centre": 120,
+   "voisins": [
+    [
+     44,
+     "BRAISE-NOIRE"
+    ],
+    [
+     46,
+     "TÔLE-FROIDE"
+    ],
+    [
+     55,
+     "COUP-FRANC"
+    ]
+   ]
+  },
+  "FORT-SILENCE": {
+   "route": 0,
+   "rail": 71,
+   "rail_centre": 151,
+   "voisins": [
+    [
+     69,
+     "EAU-QUI-DORT"
+    ],
+    [
+     90,
+     "CLAIR-ALLÉE"
+    ],
+    [
+     100,
+     "BOTTE-D'OR"
+    ]
+   ]
+  },
+  "MIDI-PILE": {
+   "route": 0,
+   "rail": 56,
+   "rail_centre": 163,
+   "voisins": [
+    [
+     38,
+     "GARE-MINUIT"
+    ],
+    [
+     40,
+     "EAU-QUI-DORT"
+    ],
+    [
+     43,
+     "VERTIGE"
+    ]
+   ]
+  },
+  "COUDE-À-COUDE": {
+   "route": 0,
+   "rail": 77,
+   "rail_centre": 134,
+   "voisins": [
+    [
+     44,
+     "GARE-MINUIT"
+    ],
+    [
+     57,
+     "VERTIGE"
+    ],
+    [
+     69,
+     "CLAQUE-DENTS"
+    ]
+   ]
+  },
+  "CLAIR-ALLÉE": {
+   "route": 0,
+   "rail": 11,
+   "rail_centre": 64,
+   "voisins": [
+    [
+     36,
+     "BOTTE-D'OR"
+    ],
+    [
+     47,
+     "EAU-QUI-DORT"
+    ],
+    [
+     55,
+     "VERTIGE"
+    ]
+   ]
+  },
+  "BOTTE-D'OR": {
+   "route": 0,
+   "rail": 5,
+   "rail_centre": 83,
+   "voisins": [
+    [
+     36,
+     "CLAIR-ALLÉE"
+    ],
+    [
+     62,
+     "COUP-FRANC"
+    ],
+    [
+     79,
+     "EAU-QUI-DORT"
+    ]
+   ]
+  },
+  "BRAISE-NOIRE": {
+   "route": 0,
+   "rail": 38,
+   "rail_centre": 91,
+   "voisins": [
+    [
+     27,
+     "TÔLE-FROIDE"
+    ],
+    [
+     44,
+     "PORT-ROUILLE"
+    ],
+    [
+     81,
+     "CLAQUE-DENTS"
+    ]
+   ]
+  },
+  "COUP-FRANC": {
+   "route": 5,
+   "rail": 61,
+   "rail_centre": 142,
+   "voisins": [
+    [
+     55,
+     "PORT-ROUILLE"
+    ],
+    [
+     62,
+     "BOTTE-D'OR"
+    ],
+    [
+     82,
+     "TÔLE-FROIDE"
+    ]
+   ]
+  },
+  "CLAQUE-DENTS": {
+   "route": 0,
+   "rail": 253,
+   "rail_centre": 303,
+   "voisins": [
+    [
+     69,
+     "COUDE-À-COUDE"
+    ],
+    [
+     81,
+     "BRAISE-NOIRE"
+    ],
+    [
+     89,
+     "TÔLE-FROIDE"
+    ]
+   ]
+  },
+  "GARE-MINUIT": {
+   "route": 0,
+   "rail": 0,
+   "rail_centre": 16,
+   "voisins": [
+    [
+     16,
+     "VERTIGE"
+    ],
+    [
+     38,
+     "MIDI-PILE"
+    ],
+    [
+     44,
+     "COUDE-À-COUDE"
+    ]
+   ]
+  },
+  "TÔLE-FROIDE": {
+   "route": 0,
+   "rail": 17,
+   "rail_centre": 68,
+   "voisins": [
+    [
+     27,
+     "BRAISE-NOIRE"
+    ],
+    [
+     46,
+     "PORT-ROUILLE"
+    ],
+    [
+     62,
+     "VERTIGE"
+    ]
+   ]
+  },
+  "MORTE-LUNE": {
+   "route": 0,
+   "rail": 0,
+   "rail_centre": 73,
+   "voisins": [
+    [
+     67,
+     "NOIR-CORBEAU"
+    ],
+    [
+     78,
+     "MIDI-PILE"
+    ],
+    [
+     82,
+     "COUDE-À-COUDE"
+    ]
+   ]
+  },
+  "NOIR-CORBEAU": {
+   "route": 0,
+   "rail": 58,
+   "rail_centre": 112,
+   "voisins": [
+    [
+     67,
+     "MORTE-LUNE"
+    ],
+    [
+     77,
+     "MIDI-PILE"
+    ],
+    [
+     83,
+     "EAU-QUI-DORT"
+    ]
+   ]
+  },
+  "EAU-QUI-DORT": {
+   "route": 7,
+   "rail": 84,
+   "rail_centre": 147,
+   "voisins": [
+    [
+     40,
+     "MIDI-PILE"
+    ],
+    [
+     47,
+     "CLAIR-ALLÉE"
+    ],
+    [
+     66,
+     "VERTIGE"
+    ]
+   ]
+  }
+ },
+ "pente_sup_40_pct": 7.26,
+ "raides_restants": [
+  [
+   1141,
+   127,
+   478
+  ],
+  [
+   1038,
+   368,
+   432
+  ],
+  [
+   998,
+   461,
+   231
+  ],
+  [
+   884,
+   -15,
+   347
+  ],
+  [
+   712,
+   485,
+   263
+  ],
+  [
+   423,
+   -113,
+   139
+  ],
+  [
+   415,
+   -356,
+   -515
+  ],
+  [
+   380,
+   -131,
+   137
+  ]
+ ],
+ "pente_sup_40_hors_falaises_pct": 2.57,
+ "a_pied": {
+  "VERTIGE": true,
+  "PORT-ROUILLE": true,
+  "FORT-SILENCE": true,
+  "MIDI-PILE": true,
+  "COUDE-À-COUDE": true,
+  "CLAIR-ALLÉE": true,
+  "BOTTE-D'OR": true,
+  "BRAISE-NOIRE": true,
+  "COUP-FRANC": true,
+  "CLAQUE-DENTS": true,
+  "GARE-MINUIT": true,
+  "TÔLE-FROIDE": true,
+  "MORTE-LUNE": true,
+  "NOIR-CORBEAU": true,
+  "EAU-QUI-DORT": false
+ },
+ "sommets": {
+  "La Chaîne": [
+   73.5,
+   true,
+   62
+  ],
+  "Mont-Sieste": [
+   45.3,
+   true,
+   46
+  ],
+  "Dos du Diable": [
+   35.8,
+   true,
+   39
+  ],
+  "Butte Rousse": [
+   50.1,
+   true,
+   36
+  ],
+  "Dune aux Goélands": [
+   20.9,
+   true,
+   36
+  ],
+  "Bosse du Port": [
+   24.3,
+   true,
+   28
+  ],
+  "Épaule du Large": [
+   19.7,
+   true,
+   40
+  ],
+  "Tête de Bouc": [
+   27.0,
+   true,
+   41
+  ],
+  "L'AIGUILLE": [
+   135.7,
+   false,
+   50
+  ],
+  "LE PITON": [
+   54.0,
+   false,
+   71
+  ]
+ },
+ "poches": [
+  5726,
+  4786,
+  2776,
+  1287
+ ],
+ "falaises": [
+  [
+   29260,
+   413,
+   505
+  ],
+  [
+   6712,
+   168,
+   242
+  ],
+  [
+   4003,
+   -613,
+   70
+  ],
+  [
+   2515,
+   -26,
+   -107
+  ],
+  [
+   2223,
+   -282,
+   505
+  ],
+  [
+   2139,
+   -557,
+   325
+  ],
+  [
+   1504,
+   -617,
+   -551
+  ],
+  [
+   1377,
+   -456,
+   188
+  ],
+  [
+   1188,
+   -464,
+   -592
+  ]
+ ],
+ "cote": {
+  "longueur": 7247,
+  "plus_long_bord_droit": 74,
+  "ou": [
+   [
+    19.0,
+    -541.0
+   ],
+   [
+    -38.0,
+    -589.0
+   ]
+  ],
+  "part_de_bords_droits_plus_60m": 5.5,
+  "rondeur": 0.265,
+  "part_du_rectangle": 0.62
+ },
+ "routes_droites": [
+  [
+   "barrage",
+   104,
+   [
+    225.0,
+    303.0
+   ]
+  ]
+ ],
+ "taille_quartiers": {
+  "FORT-SILENCE": 30427,
+  "PORT-ROUILLE": 24164,
+  "VERTIGE": 19274,
+  "COUP-FRANC": 15781,
+  "MIDI-PILE": 12921,
+  "CLAIR-ALLÉE": 12253,
+  "BOTTE-D'OR": 11692,
+  "BRAISE-NOIRE": 10942,
+  "NOIR-CORBEAU": 8770,
+  "COUDE-À-COUDE": 8536,
+  "GARE-MINUIT": 7351,
+  "CLAQUE-DENTS": 6550,
+  "MORTE-LUNE": 5429,
+  "TÔLE-FROIDE": 5285,
+  "EAU-QUI-DORT": 1792
+ },
+ "ecart_taille": 17.0,
+ "sens": {
+  "VERTIGE": 15,
+  "PORT-ROUILLE": 12,
+  "FORT-SILENCE": 1,
+  "MIDI-PILE": 61,
+  "COUDE-À-COUDE": 26,
+  "CLAIR-ALLÉE": 75,
+  "BOTTE-D'OR": 8,
+  "BRAISE-NOIRE": 23,
+  "COUP-FRANC": 46,
+  "CLAQUE-DENTS": 51,
+  "GARE-MINUIT": 78,
+  "TÔLE-FROIDE": 37,
+  "MORTE-LUNE": 68,
+  "NOIR-CORBEAU": 54,
+  "EAU-QUI-DORT": 87
+ },
+ "meme_sens_max": 3,
+ "vues": {
+  "points": 930,
+  "mediane_par_direction": 28.0,
+  "p90": 196.0,
+  "pct_directions_plus_300m": 5.6,
+  "pct_points_avec_une_vue_plus_400m": 54.6,
+  "part_des_longues_vues_par_dessus_la_mer": 55,
+  "pires_a_terre": [
+   [
+    896,
+    412,
+    468,
+    225
+   ],
+   [
+    896,
+    412,
+    468,
+    205
+   ],
+   [
+    896,
+    380,
+    500,
+    230
+   ],
+   [
+    896,
+    380,
+    500,
+    215
+   ],
+   [
+    896,
+    220,
+    244,
+    225
+   ],
+   [
+    896,
+    220,
+    212,
+    225
+   ]
+  ]
+ },
+ "vues_sniper": {
+  "La Chaîne": {
+   "voit": {
+    "VERTIGE": "24 % a 365 m"
+   }
+  },
+  "Mont-Sieste": {
+   "voit": {
+    "VERTIGE": "26 % a 214 m",
+    "CLAIR-ALLÉE": "33 % a 79 m",
+    "BOTTE-D'OR": "56 % a 207 m",
+    "COUP-FRANC": "53 % a 407 m",
+    "TÔLE-FROIDE": "24 % a 365 m"
+   }
+  },
+  "Dos du Diable": {
+   "voit": {
+    "VERTIGE": "26 % a 305 m",
+    "TÔLE-FROIDE": "17 % a 140 m"
+   }
+  },
+  "Butte Rousse": {
+   "voit": {
+    "COUDE-À-COUDE": "37 % a 355 m"
+   }
+  },
+  "Bosse du Port": {
+   "voit": {
+    "BRAISE-NOIRE": "34 % a 80 m"
+   }
+  },
+  "Épaule du Large": {
+   "voit": {
+    "PORT-ROUILLE": "44 % a 148 m",
+    "COUP-FRANC": "24 % a 350 m"
+   }
+  },
+  "Tête de Bouc": {
+   "voit": {
+    "FORT-SILENCE": "34 % a 283 m",
+    "EAU-QUI-DORT": "24 % a 164 m"
+   }
+  },
+  "L'AIGUILLE": {
+   "voit": {
+    "CLAQUE-DENTS": "47 % a 128 m"
+   }
+  },
+  "LE PITON": {
+   "voit": {
+    "VERTIGE": "54 % a 92 m",
+    "GARE-MINUIT": "24 % a 167 m",
+    "TÔLE-FROIDE": "31 % a 319 m",
+    "EAU-QUI-DORT": "59 % a 287 m"
+   }
+  },
+  "Crête du Creux": {
+   "voit": {
+    "VERTIGE": "31 % a 204 m",
+    "COUDE-À-COUDE": "16 % a 87 m",
+    "TÔLE-FROIDE": "33 % a 343 m"
+   }
+  },
+  "Crête Ouest": {
+   "voit": {
+    "MIDI-PILE": "19 % a 134 m",
+    "NOIR-CORBEAU": "67 % a 275 m",
+    "EAU-QUI-DORT": "36 % a 163 m"
+   }
+  },
+  "Donjon": {
+   "voit": {
+    "NOIR-CORBEAU": "31 % a 46 m"
+   }
+  },
+  "Toit du Belvédère": {
+   "voit": {
+    "VERTIGE": "60 % a 123 m",
+    "GARE-MINUIT": "23 % a 148 m"
+   }
+  }
+ },
+ "distance_a_un_abri": {
+  "mediane": 5.0,
+  "p95": 17.0,
+  "max": 49.5,
+  "ou": [
+   641,
+   -200
+  ]
+ },
+ "passages": [
+  {
+   "voie": "creux",
+   "x": -482.6,
+   "y": 83.6,
+   "z_rail": 20.71,
+   "z_voie": 32.87,
+   "genre": "tunnel, la voie passe au-dessus",
+   "ecart": 12.15
+  },
+  {
+   "voie": "port",
+   "x": 330.5,
+   "y": -85.7,
+   "z_rail": 7.93,
+   "z_voie": 7.93,
+   "genre": "passage a niveau",
+   "ecart": 0.0
+  },
+  {
+   "voie": "neige",
+   "x": 409.3,
+   "y": 133.0,
+   "z_rail": 22.33,
+   "z_voie": 22.33,
+   "genre": "passage a niveau",
+   "ecart": 0.0
+  },
+  {
+   "voie": "barrage",
+   "x": -320.2,
+   "y": 333.3,
+   "z_rail": 26.02,
+   "z_voie": 26.02,
+   "genre": "passage a niveau",
+   "ecart": 0.0
+  },
+  {
+   "voie": "barrage",
+   "x": -184.2,
+   "y": 316.2,
+   "z_rail": 24.84,
+   "z_voie": 24.84,
+   "genre": "passage a niveau",
+   "ecart": 0.0
+  },
+  {
+   "voie": "cap",
+   "x": -479.3,
+   "y": 86.9,
+   "z_rail": 20.89,
+   "z_voie": 33.2,
+   "genre": "tunnel, la voie passe au-dessus",
+   "ecart": 12.31
+  },
+  {
+   "voie": "lac",
+   "x": -410.6,
+   "y": -358.4,
+   "z_rail": 12.98,
+   "z_voie": 12.98,
+   "genre": "passage a niveau",
+   "ecart": 0.0
+  },
+  {
+   "voie": "sud",
+   "x": 82.7,
+   "y": -343.2,
+   "z_rail": 13.04,
+   "z_voie": 13.04,
+   "genre": "passage a niveau",
+   "ecart": 0.0
+  },
+  {
+   "voie": "falaise_o",
+   "x": -498.2,
+   "y": 63.7,
+   "z_rail": 19.54,
+   "z_voie": 25.15,
+   "genre": "tunnel, la voie passe au-dessus",
+   "ecart": 5.61
+  },
+  {
+   "voie": "crete_e",
+   "x": -135.1,
+   "y": 153.8,
+   "z_rail": 23.04,
+   "z_voie": 49.05,
+   "genre": "tunnel, la voie passe au-dessus",
+   "ecart": 26.01
+  },
+  {
+   "voie": "plage_s",
+   "x": -226.3,
+   "y": -358.3,
+   "z_rail": 8.17,
+   "z_voie": 8.17,
+   "genre": "passage a niveau",
+   "ecart": 0.0
+  },
+  {
+   "voie": "bouc",
+   "x": -428.6,
+   "y": 185.7,
+   "z_rail": 25.93,
+   "z_voie": 44.42,
+   "genre": "tunnel, la voie passe au-dessus",
+   "ecart": 18.49
+  },
+  {
+   "voie": "diable",
+   "x": 335.1,
+   "y": 83.7,
+   "z_rail": 20.18,
+   "z_voie": 20.18,
+   "genre": "passage a niveau",
+   "ecart": 0.0
+  },
+  {
+   "voie": "diable",
+   "x": 202.1,
+   "y": 80.8,
+   "z_rail": 16.02,
+   "z_voie": 16.02,
+   "genre": "passage a niveau",
+   "ecart": 0.0
+  },
+  {
+   "voie": "large",
+   "x": 519.9,
+   "y": -58.0,
+   "z_rail": 12.38,
+   "z_voie": 12.36,
+   "genre": "passage a niveau",
+   "ecart": 0.02
+  },
+  {
+   "voie": "grand_large",
+   "x": 568.9,
+   "y": 85.2,
+   "z_rail": 15.24,
+   "z_voie": 11.51,
+   "genre": "la voie passe sous le viaduc",
+   "ecart": 3.73
+  }
+ ],
+ "robots": 59,
+ "zone": [
+  [
+   520,
+   127
+  ],
+  [
+   360,
+   132
+  ],
+  [
+   230,
+   147
+  ],
+  [
+   130,
+   173
+  ],
+  [
+   60,
+   225
+  ],
+  [
+   25,
+   265
+  ]
+ ]
+}

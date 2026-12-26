@@ -1,0 +1,1822 @@
+[
+[
+"monde.js",
+"import {fusion,carreaux,portee} from './economie.js';",
+"import {fusion,carreaux,portee} from './economie.js';import {fond} from './fond.js';"
+],
+[
+"monde.js",
+"async function build(inst){",
+"/** The far away houses of the valley, one mesh for each skin (fond.js). */\nconst FOND=fond(scene);\nasync function build(inst){"
+],
+[
+"monde.js",
+"for(const l in a.parts){const im=new T.InstancedBufferAttribute(",
+"/* the far shapes of a house go in the common meshes; what one sees through stays by itself */const loins={},avec=n=>material(n,HALLS[k.n]?'hall':'air',k.n);seul=p=>p.k!==undefined||p.geo||avec(skin?.[p.m]??p.m).transparent;if(!petite&&k.house&&a.parts.near&&a.parts.far){for(const[l,c]of[['far',1],['loin',2]])if(a.parts[l])loins[c]=a.parts[l].filter(p=>!seul(p)).map(p=>[boxed(geometry(p,a.bin),p,a.name),avec(skin?.[p.m]??p.m),ILE===2?portee(p,a.bin):undefined]);k.fond=FOND.prend(loins,k.mats,k.tint,k.count);k.reste=!!loins[2]}\n  /* what is heavy in a room (over 30 000 triangles in one skin) is a layer of its own, shown from close by */let C=a.parts;if(a.pied&&C.meuble){const gros=p=>(p.i??p.geo?.index?.count??0)>9e4,G=C.meuble.filter(gros);if(G.length){C={...C,meuble:C.meuble.filter(p=>!gros(p)),lourd:G};k.serre=Math.min(a.pied[2]-a.pied[0],a.pied[3]-a.pied[1])/2+14}}\n  for(const l in C){const garde=k.fond!==undefined&&/^(far|loin)$/.test(l)?C[l].filter(seul):C[l];if(!garde.length)continue;const im=new T.InstancedBufferAttribute("
+],
+[
+"monde.js",
+"m.visible=v&&m.count>0;fixed.visible=v};",
+"m.visible=v&&m.count>0;if(!v)FOND.cache();fixed.visible=v};"
+],
+[
+"monde.js",
+"d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d-r>cull",
+"d=Math.sqrt(dx*dx+dy*dy+dz*dz),milieu=Y&&d-r<120*zoom*Math.min(1,D.cull);if(k.fond!==undefined)FOND.etat(k.fond+i,d-r>cull||d-r>loin||d-r<near||milieu?0:k.reste&&d-r>far2?2:1);if(d-r>cull"
+],
+[
+"monde.js",
+"if(d-(k.house?r:0)<near||!F){",
+"if(d-(k.house?r:0)<near||!F&&k.fond===undefined){"
+],
+[
+"monde.js",
+"else{add(Y&&d-r<120*zoom?Y:G&&d-r>far2?G:F,k,i);if(d-r<dm)dm=d-r}",
+"else{if(k.fond!==undefined)FOND.vue(k.fond+i,(d-r)/zoom);const Z=milieu?Y:G&&d-r>far2?G:k.reste&&d-r>far2?null:F;if(Z)add(Z,k,i);if(d-r<dm)dm=d-r}"
+],
+[
+"monde.js",
+"    flush(k,dm/zoom)}}",
+"    flush(k,dm/zoom)}if(!here)FOND.envoie()}"
+],
+[
+"monde.js",
+"const near=(k.house?A[k.n].pied?46:D.big:",
+"const near=(k.house?k.proche?k.proche*Math.min(1,D.big/95):D.big:"
+],
+[
+"monde.js",
+"k.house=HOUSE.test(n);",
+"k.house=HOUSE.test(n);/* a house with a middle shape is shown whole up to 46 m, a heavy one (over 22 000 triangles) a little less far */if(a.pied)k.proche=a.parts.moyen?46*Math.min(1,Math.max(.6,Math.sqrt(22e3/(a.parts.near.reduce((s,p)=>s+(p.i??0),0)/3)))):46;"
+],
+[
+"monde.js",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}}",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}FOND.pret()}"
+],
+[
+"monde.js",
+"const ms=a.parts[l].map(p=>{const o=new T.InstancedMesh(shape",
+"const ms=garde.map(p=>{const o=new T.InstancedMesh(shape"
+],
+[
+"monde.js",
+"if(B&&d-r<D.inner*.7)add(B,k,i)",
+"if(B&&d-r<D.inner*.7)add(B,k,i);if(k.serre&&d<k.serre*k.s[i])add(k.has.lourd,k,i)"
+],
+[
+"monde.js",
+"function flush(k,dm=0){for(const L of k.layers){for(const m of L.ms)",
+"function flush(k,dm=0){for(const L of k.layers){/* nothing last time, nothing now: nothing to say */if(!L.n&&!L.etait)continue;L.etait=L.n;for(const m of L.ms)"
+],
+[
+"monde.js",
+"const kind=l==='in'?'in':l==='meuble'?'meuble'",
+"const kind=l==='in'?'in':l==='meuble'||l==='lourd'?'meuble'"
+],
+[
+"monde.js",
+"o.receiveShadow=l!=='in'&&l!=='meuble'&&",
+"o.receiveShadow=l!=='in'&&l!=='meuble'&&l!=='lourd'&&"
+],
+[
+"monde.js",
+"o.castShadow=l===(k.tree&&a.parts.far?'far':'near')&&",
+"/* the shadow of the whole valley, drawn once, only needs the middle shape of a house: the near one waits for somebody to come */o.castShadow=l===(k.tree&&a.parts.far?'far':k.house&&a.parts.moyen?'moyen':'near')&&"
+],
+[
+"monde.js",
+"if(L.l===(k.tree&&k.has.far?'far':'near'))",
+"if(L.l===(k.tree&&k.has.far?'far':k.house&&k.has.moyen?'moyen':'near'))"
+],
+[
+"recharges.js",
+"const L=[],p=V();o.updateMatrixWorld(true);const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;",
+"const L=[],p=V();/* measured by itself, whatever the eye that carries it is doing */const pere=o.parent;o.parent=null;o.updateMatrixWorld(true);o.parent=pere;const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;"
+],
+[
+"munitions.js",
+"const L=[],p=new T.Vector3;o.updateMatrixWorld(true);const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;",
+"const L=[],p=new T.Vector3;/* measured by itself, whatever the eye that carries it is doing */const pere=o.parent;o.parent=null;o.updateMatrixWorld(true);o.parent=pere;const I=o.matrixWorld.clone().invert(),M=new T.Matrix4;"
+],
+[
+"jeu.js",
+"version:'v2.1'}))}",
+"version:'v2.5'}))}"
+],
+[
+"jeu.js",
+".join('.')+'-11';oublie();",
+".join('.')+'-12';oublie();"
+],
+[
+"page.html",
+"<title>Combat Zone v2.1</title>",
+"<title>Combat Zone v2.5</title>"
+],
+[
+"page.html",
+"#menu::after{content:\"v2.1\";",
+"#menu::after{content:\"v2.5\";"
+],
+[
+"page.html",
+"MULTIJOUEUR · v2.1</div>",
+"MULTIJOUEUR · v2.5</div>"
+],
+[
+"arrivee.js",
+" voici,rate,/** A packed file",
+" voici,rate,/** A file that is fetched only when somebody waits for it (the link, lien25.js): it does not count in the bar. */\n tard(n){const p=P[n]={n,z:0};p.attend=new Promise((ok,no)=>{p.ok=ok;p.no=no});p.attend.catch(()=>{});F[n]=p},/** A packed file"
+],
+[
+"avant.js",
+"!/\\.(mp3|glb)$|^(plus_)?esc/.test(n))",
+"!F[n]?.tard&&!/\\.(mp3|glb)$|^(plus_)?esc/.test(n))"
+],
+[
+"jeu.js",
+"function draw(dt,now){return RL?",
+"/** now: the clock of the picture. A trial that calls draw() without it made the hands sway by sin(undefined): no number, and the lamp of the shot kept it. */\nfunction draw(dt,now=performance.now()){return RL?"
+],
+[
+"jeu.js",
+"  hands.position.set(a.hip[0]*free+",
+"  if(!Number.isFinite(aim+kick+run+bob+swap+recoil)){aim=kick=run=swap=recoil=0;bob=0}\n  hands.position.set(a.hip[0]*free+"
+],
+[
+"jeu.js",
+"GUNS.bouge(hands,camera,play);{const b=BR.G.on&&BR.G.busy;",
+"GUNS.bouge(hands,camera,play);/* a bad number never stays */if(!Number.isFinite(hands.position.x+hands.position.y+hands.position.z+hands.quaternion.x+hands.quaternion.w)){hands.position.set(a.hip[0],a.hip[1],a.hip[2]);hands.rotation.set(0,0,0)}{const b=BR.G.on&&BR.G.busy;"
+],
+[
+"jeu.js",
+"if(flash.visible)glow.position.copy(flash.getWorldPosition(t1))}",
+"if(flash.visible){flash.getWorldPosition(t1);glow.position.copy(Number.isFinite(t1.x+t1.y+t1.z)?t1:e)}}"
+],
+[
+"monde.js",
+"await Q;await NAT.load();",
+"await Q;/* on a slow line the skins of the ground are still on their way */await la(Object.keys(F).filter(n=>/^(nat_|usure_)/.test(n)));await NAT.load();"
+],
+[
+"heros.js",
+"import {REMPLACE} from './corps25.js';",
+"import {REMPLACE} from './corps25.js';\nimport {la} from './avant.js';"
+],
+[
+"heros.js",
+"async function image(n,color){const fort=",
+"async function image(n,color){await la(n);const fort="
+],
+[
+"heros.js",
+"?REMPLACE[n0]:n0;const g=shape(n)",
+"?REMPLACE[n0]:n0;/* a body nobody has chosen yet may still be on its way */await la(`heros_${n}.json`);await la(`perso_heros_${J(`heros_${n}.json`).de??n}.bin`);const g=shape(n)"
+],
+[
+"avant.js",
+"let t0=0,court=true;const file=[]",
+"/* where a picture takes long (a weak card), the slices grow with it: the world must not get 8 ms between two pictures of half a second */let lent=16;{let p=0;const f=t=>{if(p)lent+=(Math.min(1000,t-p)-lent)*.3;p=t;if(window.cz?.ready)lent=16;else requestAnimationFrame(f)};requestAnimationFrame(f)}\nlet t0=0,court=true;const file=[]"
+],
+[
+"avant.js",
+"export const souffle=(n=court&&!document.hidden?8:45)=>",
+"export const souffle=(n=court&&!document.hidden?Math.min(150,Math.max(8,lent*.5)):Math.max(45,Math.min(250,lent*.6)))=>"
+],
+[
+"credits.js",
+"<b>Modèles 3D sous licence Creative Commons Attribution (Sketchfab), adaptés pour ce jeu</b><br>",
+"<b>Armes de la V2.5</b><br>Modèles 3D (Sketchfab, licence Creative Commons Attribution 4.0, creativecommons.org/licenses/by/4.0), modifiés et allégés pour ce jeu : « Assault rifle M4A1 » : bobeer · « AK-47 - Game Ready Assault Rifle Weapon » : Billy Jackman · « FN SPR A3G » : 8sianDude · « 357 Python Revolver (Rigged/Game Ready) » : Erai · « Remington 870 with Magpul furniture » : rwroclav · « M249 Machine Gun [Game-ready Download] » : Wenedi (^-^)/ · « MP5 Submachine Gun » : Rotuma · « Sniper rifle » : Revver · « Steyr AUG A3 » : Dmitriev Evgeny · « Shotgun BENELLI M4 Super 90 14\" » : drcrazzie<br><br><b>Voitures et camions de la V2.5</b><br>Modèles 3D (Sketchfab, licence Creative Commons Attribution 4.0), modifiés, allégés et sans leurs marques : « Milano '95 - Low poly model » : Daniel Zhabotinsky · « Illinois '90 - Low poly model » : Daniel Zhabotinsky · « Sialia SW '68 - Low poly model » : Daniel Zhabotinsky · « Shvan '92 - Low poly model » : Daniel Zhabotinsky · « LCT 3000 '95 - Low poly model » : Daniel Zhabotinsky · « Lightbody Lifted '85 - Low poly model » : Daniel Zhabotinsky · « Bokaroo '67 - Low poly model » : Daniel Zhabotinsky · « Generic Town Bus » : own.guest · « Shvan '92 Ambulance - Low Poly model » : Daniel Zhabotinsky · « Shvan 92 Traveller - Low poly model » : Daniel Zhabotinsky · « Illinois '90 Police cruiser - Low poly model » : Daniel Zhabotinsky · « Weathered Tractor » : Dmitriy Korotkov · « Quad Bike - UVmapped » : Griffynn<br><br><b>Corps, lieux et objets de la V2.5</b><br>Corps : Human Base Meshes, Blender Studio et la communauté Blender (CC0) · MakeHuman (CC0) · mouvements de tenue : Microsoft Rocketbox, © 2020 Microsoft (licence MIT)<br>Matières et petits objets : Poly Haven et ambientCG (CC0)<br>Sons des exécutions (freesound.org, CC0) : leonelmail, insanity54, bassoonrckr, mmasonghi, foxboyprower, Mediasaur<br>Lettres des enseignes et des étiquettes (SIL Open Font License 1.1) : Lobster, Alfa Slab One, Bebas Neue, Pacifico, Abril Fatface, Bowlby One, Righteous, Rye, Limelight, Yellowtail, Titan One, Luckiest Guy, Passion One, Patua One, Oleo Script, Carlito · Satisfy (Apache 2.0) · DejaVu<br><br><b>Modèles 3D sous licence Creative Commons Attribution (Sketchfab), adaptés pour ce jeu</b><br>"
+],
+[
+"avant.js",
+"let last=performance.now(),apres=0;const l=now=>{if(plein)return;requestAnimationFrame(l);",
+"let last=performance.now(),apres=0,c1=0;const l=now=>{if(plein)return;requestAnimationFrame(l);/* what the card itself takes is only seen at the next turn: under eleven pictures a second the building goes first */if(c1){const q=performance.now()-c1;c1=0;if(q>90)apres=Math.max(apres,performance.now()+Math.min(2500,q*3))}"
+],
+[
+"avant.js",
+"if(!MENU.plein)V.draw(dt,now);if(MENU.where)MENU.wires();apres=now+",
+"if(!MENU.plein){V.draw(dt,now);c1=c0}if(MENU.where)MENU.wires();apres=now+"
+],
+[
+"monde.js",
+"import {fond} from './fond.js';",
+"import {fond} from './fond.js';import {brut,prepare,rend as rendBrut,RESERVE} from './reserve.js';"
+],
+[
+"monde.js",
+".map(n=>{let b;return{n,D:json(n+'.json'),/* read when it is first needed */get bin(){return b??=bytes(n+'.bin').buffer}}})",
+".map(n=>({n,D:json(n+'.json'),/* read when it is first needed, given back when nobody reads it any more (reserve.js) */get bin(){return brut(n,bytes)}}))"
+],
+[
+"monde.js",
+"new T.BufferAttribute(new Float32Array(bin,p.u,p.n*2),2));if(p.c!==undefined&&!g.attributes.color)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4),4,true));if(baked)g.setAttribute('lumiere',new T.BufferAttribute(new Float32Array(bin,p.l,p.n*2),2));if(p.k!==undefined)g.setAttribute('eclat',new T.BufferAttribute(new Uint8Array(bin,p.k,p.n*4),4,true));",
+"new T.BufferAttribute(new Float32Array(bin,p.u,p.n*2).slice(),2));/* copies: a view would keep the whole file open */if(p.c!==undefined&&!g.attributes.color)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4).slice(),4,true));if(baked)g.setAttribute('lumiere',new T.BufferAttribute(new Float32Array(bin,p.l,p.n*2).slice(),2));if(p.k!==undefined)g.setAttribute('eclat',new T.BufferAttribute(new Uint8Array(bin,p.k,p.n*4).slice(),4,true));"
+],
+[
+"monde.js",
+"g.setIndex(new T.BufferAttribute(p.w?new Uint32Array(bin,p.x,p.i):new Uint16Array(bin,p.x,p.i),1));g.computeBoundingSphere();return g}",
+"g.setIndex(new T.BufferAttribute((p.w?new Uint32Array(bin,p.x,p.i):new Uint16Array(bin,p.x,p.i)).slice(),1));g.computeBoundingSphere();return g}"
+],
+[
+"monde.js",
+"const A=PEAUX.A={};for(const f of files)for(const n in f.D.assets)A[n]={...f.D.assets[n],get bin(){return f.bin},name:n};",
+"const A=PEAUX.A={},DE={};for(const f of files)for(const n in f.D.assets){A[n]={...f.D.assets[n],get bin(){return f.bin},name:n};DE[n]=f.n}\n/** The files of these objects, open before one builds with them. */const ouvre=L=>prepare(L.map(n=>DE[n]).filter(Boolean));"
+],
+[
+"monde.js",
+"cranes.length=0;PL.inst=m.inst;PL.shops=m.shops;",
+"cranes.length=0;PL.inst=m.inst;PL.shops=m.shops;await ouvre(Object.keys(m.inst));"
+],
+[
+"monde.js",
+"let ic=1;setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200);",
+"let ic=1;setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200);setInterval(()=>{if(window.cz?.ready)rendBrut()},5000);"
+],
+[
+"monde.js",
+"return{serre:press,nat:NAT,",
+"return{RESERVE,serre:press,nat:NAT,"
+],
+[
+"nuit.js",
+"/** v: night or not. L: where the lamps hang. */\n set(v,L=[]){if(v)lamps(L);",
+"/** The lamps of a night to come wait in the scene, dark, and nothing of the night is seen: a lamp that comes later makes every matter be built again. */\n attend(L){lamps(L);pose=JSON.stringify(L);for(const s of spots){s.intensity=0;s.userData.k.visible=false}rain.visible=false;g.visible=true},\n /** v: night or not. L: where the lamps hang. */\n set(v,L=[]){if(v){if(pose!==JSON.stringify(L))lamps(L);else for(const s of spots){if(s.visible)s.intensity=phone?230:260;s.userData.k.visible=true;if(s.castShadow)s.shadow.needsUpdate=true}rain.visible=true}else if(pose){lamps([]);g.visible=false;rain.visible=true}pose='';if(v);"
+],
+[
+"nuit.js",
+"let on=false,spots=[];",
+"let on=false,spots=[],pose='';"
+],
+[
+"jeu.js",
+"BR.BU.lumiere();await chauffe();",
+"BR.BU.lumiere();const LN=m?.K.nuit&&(m.inst.lampadaire??[]).slice(0,4).map(([x,y,z,d])=>{const a=d*Math.PI/180;return[x+Math.cos(a)*1.32,z+6.08,-(y+Math.sin(a)*1.32),x*.35,-y*.35]});if(LN)NIGHT.attend(LN);await chauffe();"
+],
+[
+"jeu.js",
+"NIGHT.set(true,(m.inst.lampadaire??[]).slice(0,4).map(([x,y,z,d])=>{const a=d*Math.PI/180;return[x+Math.cos(a)*1.32,z+6.08,-(y+Math.sin(a)*1.32),x*.35,-y*.35]})),await chauffe(),bake();",
+"NIGHT.set(true,LN),await chauffe(),bake();"
+],
+[
+"avant.js",
+"const k=m.uuid+!!o.isInstancedMesh+!!o.instanceColor+!!o.isSkinnedMesh+!!o.receiveShadow;",
+"const G=o.geometry,a_=G?.attributes??{},k=m.uuid+!!o.isInstancedMesh+!!o.instanceColor+!!o.isSkinnedMesh+!!o.receiveShadow+(a_.color?.itemSize??0)+!!a_.tangent+!!a_.uv1+(G?.morphAttributes?.position?.length??0);"
+],
+[
+"jeu.js",
+"V3.matieres(L);gl.setRenderTarget(phone?null:r);const p=gl.compileAsync({traverse:f=>L.forEach(f),traverseVisible(){}},camera,scene);gl.setRenderTarget(null);await Promise.race([p,new Promise(q=>setTimeout(q,45000))])}",
+"V3.matieres(L);/* in slices, with the pictures: the page never stops for long, however many there are */await tiede(gl,scene,camera,phone?null:r,{traverse:f=>{for(const o of L)f(o)}})}"
+],
+[
+"jeu.js",
+"async function travel(id,doux){await PRET;if((W.here?.id??null)===(id??null))return;NIGHT.set(false);",
+"/* nothing is drawn between two places: a picture of the new one without its lamps built eighty programs that served that picture only */async function travel(id,doux){await PRET;if((W.here?.id??null)===(id??null))return;gel++;try{await trajet(id,doux)}finally{gel--}}\nasync function trajet(id,doux){NIGHT.set(false);"
+],
+[
+"monde.js",
+"try{const b=bytes(n);if(!o.libre&&",
+"try{let b=bytes(n);/* first visit: a small picture has come first, the whole one is fetched once the game is there (lien25.js, presse.js) */const plein=o.libre?null:window.CZ_PLEIN?.get(n);if(!o.libre&&"
+],
+[
+"monde.js",
+"scale:!fin&&sizes<1&&b.length>9e3?sizes:1,",
+"plein,scale:!fin&&sizes<1&&(plein?.z??b.length)>9e3?sizes:1,"
+],
+[
+"monde.js",
+"/_loin/.test(n)?89:0});if(t)return wrap(t)}",
+"/_loin/.test(n)?89:0});if(t){if(window.CZ_TRACE)(window.CZ_PRESSES??=[]).push(n);return wrap(t)}}if(plein)b=await plein.lit().catch(()=>b);"
+],
+[
+"presse.js",
+"cote=0,brut=false,lit=null}={}){",
+"cote=0,brut=false,lit=null,plein=null}={}){"
+],
+[
+"presse.js",
+"moins:f&&!brut&&!cote&&!window.cz?.menu});",
+"moins:f&&!brut&&!cote&&!plein&&!window.cz?.menu});"
+],
+[
+"presse.js",
+"garde||=setInterval(finir,250)}return t};",
+"garde||=setInterval(finir,250)}if(plein){grand.push({t,q,plein,essais:0});if(!guet)guet=setInterval(grandit,1000)}return t};"
+],
+[
+"presse.js",
+"  /** Whoever has the least to do takes the next one. */",
+"  /** First visit: the pictures came small (plein: {lit(): a promise of the whole one}). Once the game is there the whole ones take their place, colours first, two at a time, never two in the same picture of the game. A texture made after this one keeps the small one if it was copied from it. */\n  const grand=[],forme=(k,f,r)=>f?/^n/.test(k)?T.RED_GREEN_RGTC2_Format:T.RGBA_BPTC_Format:etc?r.alpha?T.RGBA_ETC2_EAC_Format:T.RGB_ETC2_Format:k==='n'?T.RED_GREEN_RGTC2_Format:r.alpha?T.RGBA_S3TC_DXT5_Format:T.RGB_S3TC_DXT1_Format,attends=ms=>new Promise(r=>setTimeout(r,ms));let guet=0,tour=Promise.resolve();const suivi={faits:0,rates:0,get reste(){return grand.length}},grandit=()=>{if(!window.cz?.ready)return;clearInterval(guet);guet=0;/* the grounds first, then the colours, then the reliefs */{const rang=e=>/^(sol_|route|murs_|autos2)/.test(e.t.name)?0:e.q.kind==='c'?1:2;grand.sort((a,b)=>rang(a)-rang(b))}const suite=async()=>{for(let e;e=grand.shift();)try{const b=await e.plein.lit(),r=await demande({...e.q,b});if(r.bad)throw Error(r.bad);await(tour=tour.then(async()=>{await attends(document.hidden?0:40);const t=e.t,g=t.userData.rug,change=(t,L,f)=>{t.dispose();t.source=new T.Source(null);t.format=f;charge(t,L);gl.initTexture(t)};change(t,r.levels,forme(e.q.kind,e.q.fin,r));if(g&&r.rug)change(g,r.rug,BC4);suivi.faits++}).catch(x=>{suivi.rates++;console.warn('image entière',x)}))}catch(x){if(e.essais++<5){await attends(4000);grand.push(e)}else suivi.rates++}};suite();suite()};\n  /** Whoever has the least to do takes the next one. */"
+],
+[
+"presse.js",
+"return{etc,hands:pool.length,",
+"return{suivi,etc,hands:pool.length,"
+],
+[
+"monde.js",
+"const ISLE={H,chunks,grid,",
+"/* the ground, the streets and the far mountains of the island: once on the card, nobody in the page reads them again (one walks on H, on the roads and on the solids) */if(ILE===2){const rends=o=>{const g=o.geometry;if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!g)return;if(!g.boundingSphere)g.computeBoundingSphere();for(const b of[...Object.values(g.attributes),g.index])if(b&&!b.isInstancedBufferAttribute&&!b.isInterleavedBufferAttribute&&b.usage===T.StaticDrawUsage)b.onUpload(rend)};for(const c of chunks)c.levels.forEach(l=>rends(l.object));for(const o of fixed.children)if(/^(rues |Lointain)/.test(o.name)||/^(rues |Lointain)/.test(o.material?.name??''))o.traverse(rends)}\nconst ISLE={H,chunks,grid,"
+],
+[
+"avant.js",
+"while(court&&W.size>3&&performance.now()<fin)await Promise.race([...W,tot(2000)]);",
+"while(W.size>(court?3:24)&&performance.now()<fin)await Promise.race([...W,tot(2000)]);"
+],
+[
+"avant.js",
+".catch(()=>0).then(()=>W.delete(p));W.add(p)}catch{}gl.setRenderTarget(r);await souffle()}",
+".catch(()=>0).then(()=>W.delete(p));W.add(p);/* a browser that cannot build them beside the page: one is waited for at a time, or the first picture would wait for all of them at once */if(!seuls)for(const m of[].concat(o.material)){const q=gl.properties.get(m).currentProgram?.program;if(q&&!faits.has(q)){faits.add(q);x.getProgramParameter(q,x.LINK_STATUS)}}}catch{}gl.setRenderTarget(r);await souffle()}"
+],
+[
+"avant.js",
+"export async function tiede(gl,S,cam,cible,objets){const ",
+"const faits=new WeakSet;export async function tiede(gl,S,cam,cible,objets){const x=gl.getContext(),seuls=!!x.getExtension('KHR_parallel_shader_compile'),"
+],
+[
+"monde.js",
+"if(!a?.plein||a.vue!==undefined)continue;await rien();",
+"if(!a?.plein||a.vue!==undefined)continue;await rien();await ouvre([n]);"
+],
+[
+"monde.js",
+"const ouvre=L=>prepare(L.map(n=>DE[n]).filter(Boolean));",
+"const ouvre=L=>prepare(L.map(n=>n==='?meubles'?'plus_dedans_meubles':DE[n]).filter(Boolean));"
+],
+[
+"monde.js",
+"PL.inst=m.inst;PL.shops=m.shops;await ouvre(Object.keys(m.inst));",
+"PL.inst=m.inst;PL.shops=m.shops;"
+],
+[
+"monde.js",
+"inst=autosLieux(NAT.especes(inst,A),A);",
+"inst=autosLieux(NAT.especes(inst,A),A);/* opened beside the page, not in the middle of the building */await ouvre([...Object.keys(inst),'?meubles']);"
+],
+[
+"monde.js",
+"if(!m.K.nu)await relief(3,11);{const r={};for(const n in m.inst)if(A[n]?.col?.n)r[n]=octree(A[n]).r;",
+"if(!m.K.nu)await relief(3,11);/* what one bumps into, piece by piece: made in one go it froze the page for seconds */{const L=Object.keys(m.inst).filter(n=>A[n]?.col?.n);await ouvre(L);for(const n of L){await octreeDoux(A[n]);await souffle()}}{const r={};for(const n in m.inst)if(A[n]?.col?.n)r[n]=octree(A[n]).r;"
+],
+[
+"jeu.js",
+"prestige:()=>C.a.prestige,audio:",
+"prestige:()=>C.a.prestige,/* what he wears, and the body of what a friend wears */tenue:()=>C.a.tenue,habit:t=>{const h=TENUES[t];return h&&t!=='ombre'&&PP.kinds.includes(h.g)?h:null},audio:"
+],
+[
+"reseau.js",
+"pz:rangP(g.prestige?.()),pret:false,la:false}),roomy=",
+"pz:rangP(g.prestige?.()),te:mot(g.tenue?.()),pret:false,la:false}),mot=t=>typeof t==='string'&&/^\\w{1,24}$/.test(t)?t:'',roomy="
+],
+[
+"reseau.js",
+"pz:rangP(g.prestige?.()),c:q.carte||undefined}",
+"pz:rangP(g.prestige?.()),te:g.tenue?.(),c:q.carte||undefined}"
+],
+[
+"reseau.js",
+"pz:rangP(o.pz),pret:false,la:false,link}",
+"pz:rangP(o.pz),te:mot(o.te),pret:false,la:false,link}"
+],
+[
+"reseau.js",
+"j.la?1:0,j.pz??0])}},L)",
+"j.la?1:0,j.pz??0,j.te||''])}},L)"
+],
+[
+"reseau.js",
+"map(([pid,nom,niveau,pret,la,pz])=>({pid,nom:clean(nom),",
+"map(([pid,nom,niveau,pret,la,pz,te])=>({pid,te:mot(te),nom:clean(nom),"
+],
+[
+"reseau.js",
+"pz:j.pz??0,pret:!!j.pret,hote:",
+"pz:j.pz??0,tenue:j.te||'',pret:!!j.pret,hote:"
+],
+[
+"reseau.js",
+"j.pret=!!o.b;count()",
+"j.pret=!!o.b;if(o.te)j.te=mot(o.te);count()"
+],
+[
+"reseau.js",
+"if(j)j.pret=!!b;",
+"if(j){j.pret=!!b;j.te=mot(g.tenue?.())}"
+],
+[
+"reseau.js",
+"k:'oui',b:b?1:0}",
+"k:'oui',b:b?1:0,te:g.tenue?.()}"
+],
+[
+"reseau.js",
+"crew=R.J.map(j=>({pid:j.pid,nom:j.nom}))",
+"crew=R.J.map(j=>({pid:j.pid,nom:j.nom,te:j.te||''}))"
+],
+[
+"reseau.js",
+"N.crew.map(c=>[c.pid,c.nom])",
+"N.crew.map(c=>[c.pid,c.nom,c.te||''])"
+],
+[
+"reseau.js",
+"crew=o.L.map(([pid,nom])=>({pid,nom:clean(nom)}))",
+"crew=o.L.map(([pid,nom,te])=>({pid,nom:clean(nom),te:mot(te)}))"
+],
+[
+"reseau.js",
+"a=g.AI.add(q.pid%2?'soldat2':'soldat',{remote:true,",
+"H=g.habit?.(q.te),a=g.AI.add(H?.g??(q.pid%2?'soldat2':'soldat'),{remote:true,"
+],
+[
+"reseau.js",
+"tint:TINT[q.pid],hidden:true",
+"tint:H?.c??TINT[q.pid],hidden:true"
+],
+[
+"menu.js",
+".map(j=>({nom:j.nom}))).catch",
+".map(j=>({nom:j.nom,tenue:j.tenue}))).catch"
+],
+[
+"quad.js",
+"if(!(q.busy&&(q.other>0||AI.actors",
+"if(!(q.busy&&(/* nobody counts the time of the others any more once the driver has closed the game */c.net?.on&&q.other>0||AI.actors"
+],
+[
+"image.js",
+"step(.0031308,c));c=(c-.5)*con+.5;",
+"step(.0031308,c));/* what stands in the shade stays readable: the darkest tones are lifted, black stays black */c*=1.+exp(-8.*dot(max(c,vec3(0.)),vec3(.3,.59,.11)));c=(c-.5)*con+.5;"
+],
+[
+"monde.js",
+"export const PRUDENT=window.CZ_PRUDENT|0;",
+"export let PRUDENT=window.CZ_PRUDENT|0;\n/** The card has said what it is (carte3d.js): before the world is made. */\nexport const prudence=n=>{PRUDENT=window.CZ_PRUDENT=Math.max(PRUDENT,n)};"
+],
+[
+"jeu.js",
+"import {world,bytes,PRUDENT,picture",
+"import {ouvre as carte3d,veille as veilleCarte,modeste,PERTE,ecran as ecran3d} from './carte3d.js';\nimport {world,bytes,PRUDENT,prudence,picture"
+],
+[
+"jeu.js",
+"const gl=new T.WebGLRenderer({canvas:$('vue'),antialias:phone,powerPreference:'high-performance'});",
+"/* the canvas that holds the picture: a fresh one when the browser has refused the first (carte3d.js) */const gl=new T.WebGLRenderer({canvas:await carte3d(phone),antialias:phone,powerPreference:'high-performance'});veilleCarte(gl.domElement);{let l='';try{l=localStorage.cz_prudent}catch{}if(!phone&&!/#(verif|test)/.test(location.hash))prudence(l==='0'?0:Math.max(+l||0,modeste(gl.getContext())))}"
+],
+[
+"jeu.js",
+"$('vue').addEventListener('webglcontextlost',e=>{e.preventDefault();cz.free=true;if(on())document.exitPointerLock();garder({C,NET,BR,quit:()=>quit(),carte:()=>W.here?.K.zom&&W.here.id});cz.manual=true;$('charge').style.display='flex';$('charge').style.zIndex=99;let n=9;try{n=+sessionStorage.relance||0;sessionStorage.relance=n+1}catch{}if(n<2){$('texte').textContent='Ta carte graphique a redémarré. On relance le jeu, ta progression est gardée…';setTimeout(()=>location.reload(),2500)}else $('texte').textContent='Ta carte graphique a encore lâché. Ferme les autres programmes, puis rouvre le jeu.'});",
+"/* what follows (the screen, the reload or F5) is in carte3d.js */PERTE.avant.push(()=>{cz.free=true;cz.manual=true;if(on())document.exitPointerLock()},()=>garder({C,NET,BR,quit:()=>quit(),carte:()=>W.here?.K.zom&&W.here.id}));"
+],
+[
+"jeu.js",
+"start().catch(e=>{$('texte').textContent='Erreur : '+e.message;console.error(e)});",
+"start().catch(e=>{console.error(e);/* the card has let go meanwhile: its own screen is there */if(PERTE.on)return;ecran3d('Le jeu n’a pas pu démarrer.',phone?'Recharge la page.':'Appuie sur F5.','Si ça revient, envoie-nous une photo de cet écran : '+String(e?.message??e).slice(0,160))});"
+],
+[
+"jeu.js",
+"if(k==='textures')try{localStorage.cz_prudent=0}catch{}",
+"if(k==='textures')try{localStorage.cz_prudent=0;delete sessionStorage.relance}catch{}"
+],
+[
+"jeu.js",
+"phone?4096:[2048,4096,8192][opt.ombres],gl.capabilities.maxTextureSize);Object.assign(c",
+"phone?4096:[2048,4096,8192][Math.min(opt.ombres,2-PRUDENT)],gl.capabilities.maxTextureSize);Object.assign(c"
+],
+[
+"avant.js",
+"gl.domElement.addEventListener('webglcontextlost',e=>{if(plein)return;e.preventDefault();e.stopImmediatePropagation();plein=true;let n=9;try{n=+sessionStorage.relance||0;sessionStorage.relance=n+1}catch{}const c=$('charge');c.classList.remove('fini');c.style.display='flex';c.style.zIndex=99;if(n<2){$('texte').textContent='Ta carte graphique a redémarré. On relance le jeu, ta progression est gardée…';setTimeout(()=>location.reload(),2500)}else $('texte').textContent='Ta carte graphique a encore lâché. Ferme les autres programmes, puis rouvre le jeu.'});",
+"PERTE.avant.push(()=>{plein=true});"
+],
+[
+"secours.js",
+"sur(()=>c.C.save());sur(()=>{if(+sessionStorage.relance>0)localStorage.cz_prudent=Math.min(2,(+localStorage.cz_prudent||0)+1)});return m}",
+"sur(()=>c.C.save());/* the next opening is lighter: carte3d.js */return m}"
+],
+[
+"page.html",
+"else if(!l.cz_prudent&&navigator.deviceMemory<=4)n=1;",
+"else if(!l.cz_prudent&&(navigator.deviceMemory<=4||+sessionStorage.relance>0))n=1;"
+],
+[
+"avant.js",
+"import {film} from './film.js';",
+"import {film} from './film.js'; import {PERTE} from './carte3d.js';"
+],
+[
+"jeu.js",
+"import {chaine,NETS,finesse,palier} from './nettete.js';",
+"import {chaine,NETS,finesse,palier} from './nettete.js';\nimport {veille as veilleImage} from './veille_image.js';"
+],
+[
+"jeu.js",
+"let NET_=phone?0:opt.nets??2;let ULTRA=false;function setQuality(q){quality=q;",
+"/* « Netteté et vitesse » stays black on a real card: off for everybody until it is repaired, one may still choose it */if(!phone&&!opt.netsV){opt.nets=0;opt.netsV=1}const IMG=phone?null:veilleImage({gl,sans:()=>!NET_,passes:()=>composer?.passes,refais:()=>{NET_=IMG.niveau?0:opt.nets??2;setQuality(quality)}});let NET_=phone||IMG.niveau?0:opt.nets??2;let ULTRA=false;function setQuality(q){quality=q;"
+],
+[
+"jeu.js",
+"composer?.jette();composer=null;if(!phone)composer=chaine(",
+"composer?.jette();composer=null;if(!phone&&IMG.niveau<3)composer=chaine("
+],
+[
+"jeu.js",
+"levels:()=>PRUDENT<2&&opt.rendu?levels():",
+"levels:()=>PRUDENT<2&&opt.rendu&&IMG.niveau<2?levels():"
+],
+[
+"jeu.js",
+"if(!phone&&(all||k==='nets'))NET_=opt.nets;",
+"if(!phone&&(all||k==='nets')){if(k==='nets')IMG.remet();NET_=IMG.niveau?0:opt.nets}"
+],
+[
+"jeu.js",
+"composer?composer.render():gl.render(scene,camera);NAGE.apres();NAGE.montre(dt);",
+"composer?composer.render():gl.render(scene,camera);NAGE.apres();NAGE.montre(dt);IMG?.regarde(now,BR.G.on&&!CINE.on&&!GAL.on&&!cz.manual&&$('menu').style.display==='none');"
+],
+[
+"menu.js",
+"[[3,'Qualité'],[2,'Équilibré'],[1,'Vitesse'],[0,'Sans']]))+",
+"[[3,'Qualité'],[2,'Équilibré'],[1,'Vitesse'],[0,'Sans']]))+(window.CZ_IMAGE?.mot?`<div class=\"rg\"><span style=\"font-size:.72em;opacity:.75;white-space:normal\">${window.CZ_IMAGE.mot.replace(/</g,'&lt;')}</span></div>`:'')+"
+],
+[
+"jeu.js",
+"modeste,PERTE,ecran as ecran3d}",
+"modeste,PERTE,ecran as ecran3d,digere,lots,tranche}"
+],
+[
+"jeu.js",
+" for(let i=0;i<L.length;i+=5){const l=L.slice(i,i+5);for(const o of l)o.layers.enable(31);sun.shadow.needsUpdate=true;const t=gl.getRenderTarget();gl.setRenderTarget(r);gl.render(scene,c);gl.setRenderTarget(t);for(const o of l)o.layers.disable(31);await souffle(4)}\n W.everything();c.layers.set(0);sun.shadow.needsUpdate=true;gl.setRenderTarget(r);gl.render(scene,c);gl.setRenderTarget(null);r.dispose()}",
+" /* each handful is weighed, and the card is waited for: 370 MB and 45 million triangles used to reach it in one go. */let b=0,n=0,k=0;for(const q of lots(L)){const t=gl.getRenderTarget();gl.setRenderTarget(r);tranche(gl,scene,c,[sun],q.l,!k++);gl.setRenderTarget(t);b+=q.b;n+=q.n;if(b>16e6||n>6e6){b=n=0;await digere(gl)}else await souffle(4)}\n /* the card has everything: the whole shadow in one picture, as in 2.1 */W.everything();c.layers.set(0);sun.shadow.needsUpdate=true;gl.setRenderTarget(r);gl.render(scene,c);gl.setRenderTarget(null);r.dispose();await digere(gl)}"
+],
+[
+"jeu.js",
+"profondeur:PRUDENT<2,lisse",
+"profondeur:PRUDENT<2||NET_>0/* the enlarging needs it, and it is small */,lisse"
+],
+[
+"avant.js",
+"import {PERTE} from './carte3d.js';",
+"import {PERTE,digere,poidsImage} from './carte3d.js';"
+],
+[
+"avant.js",
+" for(const t of P){gl.initTexture(t);await souffle(3)}",
+" {let b=0;for(const t of P){if(gl.properties.get(t).__version!==t.version)b+=poidsImage(t);gl.initTexture(t);if(b>24e6){b=0;await digere(gl)}else await souffle(3)}}"
+],
+[
+"monde.js",
+"press.make(b,{fin,lit:",
+"press.make(b,{fin,/* the weapons, the bodies and the skins of the world too are lighter on a card that has let go, or a modest one */...(fin&&PRUDENT?{max:[0,2048,1024][PRUDENT]}:{}),lit:"
+],
+[
+"monde.js",
+"if(!petite&&k.house&&a.parts.near&&a.parts.far){for(",
+"if(!petite&&k.house&&a.parts.near&&a.parts.far&&PRUDENT<1/* the common meshes carry a place for each point, some hundreds of MB: a careful opening does without, each model is drawn at its places as in 2.1 */){for("
+],
+[
+"jeu.js",
+"digere,lots,tranche}",
+"digere,lots,tranche,verse}"
+],
+[
+"jeu.js",
+"finally{r.dispose()}}draw(0,performance.now())}catch(e){/* the match begins",
+"finally{r.dispose()}}/* a turn for nothing says what the first picture will show; its shapes (440 MB in one picture before) go to the card a few at a time, then it is drawn */if(!stale){const f=gl.render;gl.render=()=>{};try{draw(0,performance.now())}finally{gl.render=f}const L=[];for(const s of[scene,lens?.parent===scene?null:lens])s?.traverseVisible(o=>{if(o.geometry&&o.count!==0)L.push(o)});C3D.verse=Math.round(await verse(gl,L)/1e6)}draw(0,performance.now())}catch(e){/* the match begins"
+],
+[
+"jeu.js",
+"ecran as ecran3d,digere",
+"ecran as ecran3d,C3D,digere"
+],
+[
+"jeu.js",
+"flat.left=flat.bottom=-flat.right}bake();if(DUSK.on)",
+"flat.left=flat.bottom=-flat.right}if(!QUICK&&!phone){W.everything();const L=[];scene.traverseVisible(o=>{if(o.geometry&&o.count!==0)L.push(o)});await verse(gl,L)}bake();if(DUSK.on)"
+],
+[
+"monde.js",
+"o.count=0;scene.add(o);return o});\n    k.layers.push(",
+"o.count=0;/* until it is needed: a layer nobody has come near yet was sent whole to the card at the first picture (450 MB) */o.visible=false;scene.add(o);return o});\n    k.layers.push("
+],
+[
+"jeu.js",
+"lance(f){f();if(!phone&&started){if(on()){MENU.wait(false);show(true)}else resume()}}",
+"lance(f){depuisClic=true;f();depuisClic=false;if(!phone&&(started||BR.G.on)){if(on()){MENU.wait(false);show(true)}else resume()}}"
+],
+[
+"jeu.js",
+"if(phone){playing=true;show(true);try{document.documentElement.requestFullscreen?.()?.then?.(()=>screen.orientation?.lock?.('landscape')?.catch?.(()=>{}),()=>{})}catch{}}else grabMouse();if(m){watched=null;",
+"if(phone){playing=true;show(true);try{document.documentElement.requestFullscreen?.()?.then?.(()=>screen.orientation?.lock?.('landscape')?.catch?.(()=>{}),()=>{})}catch{}}else{grabMouse();if(m&&m!=='sol')montreLa()}if(m){watched=null;"
+],
+[
+"jeu.js",
+"let started=false;\n",
+"let ECH=null,depuisClic=false;let started=false;\n/** A match that begins is seen at once: with the mouse if the browser gives it, without it (the next click takes it) if it does not. */\nfunction montreLa(){const n=partie;setTimeout(()=>{if(n!==partie||paused||!dehors()||!started&&!BR.G.on&&!ECH?.on)return;if(on()){MENU.wait(false);show(true)}else resume()},320)}\nlet partie=0;\n"
+],
+[
+"jeu.js",
+"function begin(m,g=MENU.classe[0],carte,then){GUNS.RC.neuf();",
+"function begin(m,g=MENU.classe[0],carte,then){if(m){partie++;ECH?.stop()}GUNS.RC.neuf();"
+],
+[
+"jeu.js",
+"function quit(){if(BR.G.on)BR.quit();",
+"function quit(){partie++;ECH?.stop();if(BR.G.on)BR.quit();"
+],
+[
+"jeu.js",
+"MENU.wait(true);const ask=()=>{if(id!==asking||on())return;",
+"MENU.wait(true);const ask=()=>{if(id!==asking)return;if(on()){MENU.wait(false);return}"
+],
+[
+"jeu.js",
+"catch(e){gl.setRenderTarget(null);console.warn(e)}finally{gel--;r.dispose()}}",
+"catch(e){gl.setRenderTarget(null);console.warn(e)}finally{gel=Math.max(0,gel-1);r.dispose()}}"
+],
+[
+"jeu.js",
+"gel++;try{await trajet(id,doux)}finally{gel--}}",
+"gel++;let T;try{await Promise.race([trajet(id,doux),new Promise((_,r)=>{T=setTimeout(()=>r(Error('trop long')),window.CZ_VOYAGE??15e4)})])}finally{clearTimeout(T);gel=Math.max(0,gel-1)}}\n/** A map that does not come: the match begins all the same if one stands on it already, else the menu says it. */\nfunction rate(id,e){console.warn('voyage',id??'ile',e?.message??e);$('charge').style.display='none';if((W.here?.id??null)===(id??null))return;partie++;started=paused=playing=false;mode='menu';if(document.pointerLockElement)document.exitPointerLock();show(false);MENU.wait(false);MENU.dit?.('La map n’a pas pu se charger. Relance la partie.')}"
+],
+[
+"jeu.js",
+"froid=false;gel++;try{await chaud()}catch(e){console.warn(e)}finally{gel--}}",
+"froid=false;gel++;try{await chaud()}catch(e){console.warn(e)}finally{gel=Math.max(0,gel-1)}}"
+],
+[
+"jeu.js",
+"catch(e){/* the match begins all the same */console.error('prêt',e)}finally{gel--;e.style.display='none'}}",
+"catch(q){/* the match begins all the same */console.error('prêt',q)}finally{gel=Math.max(0,gel-1);e.style.display='none'}}"
+],
+[
+"jeu.js",
+".then(()=>travel(id,doux)).finally(()=>ENT.arrive());",
+".then(()=>travel(id,doux)).catch(e=>{if(doux)throw e;rate(id,e)}).finally(()=>ENT.arrive());"
+],
+[
+"jeu.js",
+"load:id=>{started=true;return travelTo(id||null)}",
+"load:id=>{started=true;return travelTo(id||null).then(()=>{if((W.here?.id??null)!==(id||null))throw Error('la map n’est pas venue')})}"
+],
+[
+"jeu.js",
+"let last=performance.now(),seen=0,shown=0;const loop=now=>{",
+"/** The picture of a match. When the drawing stops half way (an error), the plain one takes its place after a second, and the whole one is tried again every two seconds. */\nlet vuI=performance.now(),secoursI=0,ditI=0;const image=(dt,now)=>{const n=performance.now(),f=gl.info.render.frame;if(secoursI>n)return sauf('secours',simple);let bon=false;sauf('image',()=>{draw(dt,now);bon=true});if(bon||gl.info.render.frame>f){vuI=n;secoursI=0;return}if(n-vuI>1000){if(!ditI++)console.warn('image : dessin de secours');gl.setRenderTarget(null);secoursI=n+2000;sauf('secours',simple)}};\nfunction simple(){const e=camera.position,p=body.start,a=mode==='avion';soigne();if(a)e.copy(plane.p).addScaledVector(plane.d,-32).setY(plane.p.y+9);else if(mode!=='spec')e.set(p.x,p.y-R+tall-.12,p.z);camera.rotation.set(a?-.25:pitch,a?plane.o.rotation.y:yaw,0);camera.fov=60;camera.updateProjectionMatrix();if(plane.o.visible)plane.o.position.copy(plane.p);scene.userData.dome?.position.copy(e);W.eye.value.copy(e);camera.updateMatrixWorld();try{W.choose(camera)}catch{}gl.render(scene,camera);try{BR.hud()}catch{}}\n/** A bad number in what stays from one picture to the next would leave the screen black for good. */\nfunction soigne(){const b=v=>!Number.isFinite(v);if(!b(yaw+pitch+shake+light+back.x+back.y+bob+tall+eyeFix+fallen_+pitch_))return;if(!ditI++)console.warn('image : un nombre perdu',yaw,pitch,shake,light);if(b(yaw))yaw=mode==='avion'?plane.o.rotation.y||0:0;if(b(pitch))pitch=0;if(b(shake))shake=0;if(b(light))light=0;if(b(back.x+back.y))back.x=back.y=0;if(b(bob))bob=0;if(b(tall))tall=TALL;if(b(eyeFix))eyeFix=0;if(b(fallen_))fallen_=0;if(b(pitch_))pitch_=0}\n/** Twice a second: nothing stays over a match that runs, and the loop is never held for good. */\n{const la=i=>{const e=$(i);return!!e&&e.style.display!=='none'&&getComputedStyle(e).display!=='none'},D={};const dure=(k,oui,ms,f)=>{const n=performance.now();if(!oui){D[k]=0;return}D[k]||=n;if(n-D[k]>ms){D[k]=0;console.warn('match :',k);f()}};\nsetInterval(()=>{const G=BR.G,n=performance.now(),vif=started&&(G.on||ECH?.on)&&!cz.manual&&!cz.free&&!document.hidden&&!PERTE.on&&!dehors();if(!vif){vuI=n;for(const k in D)D[k]=0;return}const vo=ENT.voyage>0,br=G.on&&!G.arene&&!G.survie;\ndure('boucle retenue',gel>0&&!vo&&!la('charge')&&!la('entree'),3000,()=>{gel=0});dure('chargement trop long',gel>0,16e4,()=>{gel=0;$('charge').style.display='none'});\ndure('écran de chargement resté',!gel&&!vo&&la('charge'),2500,()=>{$('charge').style.display='none'});dure('image du lieu restée',br&&!gel&&!vo&&la('entree')&&!ENT.image?.pret,4000,()=>{$('entree').style.display='none'});\ndure('match retenu',SC.hold&&!NET.on&&!ENT.image&&!la('ecran'),2500,()=>SC.garde(false));dure('voile noir resté',!CINE.on&&+$('noir').style.opacity>.9,2500,()=>{$('noir').style.opacity=0})},500)}\nlet last=performance.now(),seen=0,shown=0;const loop=now=>{"
+],
+[
+"jeu.js",
+"if(!gel&&started)sauf('image',()=>draw(real,now));return}",
+"if(!gel&&started)image(real,now);return}"
+],
+[
+"jeu.js",
+"sauf('jeu',()=>tick(NET.on?real:real*SC.pace));sauf('image',()=>draw(real,now))};",
+"sauf('jeu',()=>tick(NET.on?real:real*SC.pace));soigne();image(real,now)};"
+],
+[
+"avant.js",
+"if(veut)$('barre').style.width=n+'%'};",
+"if(veut){$('barre').style.width=n+'%';$('texte').textContent=attente_(n)}};const attente_=n=>`Le jeu se prépare… ${n} %`+(phone?'':' · Échap pour annuler');"
+],
+[
+"avant.js",
+"e.preventDefault();e.stopImmediatePropagation();veut=null;court=true;rend()},true);",
+"e.preventDefault();e.stopImmediatePropagation();veut=null;court=true;rend()},true);\n /* a held mouse: the browser keeps Escape for itself and lets the mouse go. Another window in front is no refusal. */{let tenue=false;document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement){tenue=true;if(!veut&&!plein)document.exitPointerLock();return}if(tenue&&veut&&document.hasFocus()){veut=null;court=true;rend()}tenue=false})}"
+],
+[
+"jeu.js",
+"import {avant,etape,souffle,tiede,la as venu,noms} from './avant.js';",
+"import {avant,etape,souffle,tiede,la as venu,noms,demande} from './avant.js';import {echauffement} from './echauffe.js';import {film as filmE} from './film.js';"
+],
+[
+"jeu.js",
+"d*=c.kind==='quad'?1.8:.5}BR.hurt(d,'Éliminé par '+a.name,false,a)}",
+"d*=c.kind==='quad'?1.8:.5}if(ECH?.on){ECH.mal(d,a);return}BR.hurt(d,'Éliminé par '+a.name,false,a)}"
+],
+[
+"jeu.js",
+"b.player?EC.peau(arm):b.peau);BR.fallen(a,b,h)}",
+"b.player?EC.peau(arm):b.peau);if(ECH?.on){ECH.tombe(a,b);return}BR.fallen(a,b,h)}"
+],
+[
+"jeu.js",
+"zone:()=>BR.G,get mode(){return BR.G.survie||BR.G.arene?'survie':'br'}",
+"zone:()=>ECH?.on?ECH.Z:BR.G,get mode(){return BR.G.survie||BR.G.arene?'survie':'br'}"
+],
+[
+"jeu.js",
+"alive:BR.G.on&&!BR.G.dead&&/^(sol|pickup",
+"alive:(BR.G.on&&!BR.G.dead||!!ECH?.on&&ECH.vif)&&/^(sol|pickup"
+],
+[
+"jeu.js",
+"if(c==='KeyT')board();",
+"if(c==='KeyT'&&!ECH?.on)board();"
+],
+[
+"jeu.js",
+"const ENT=entree({vote(v){VO=v},",
+"const ENT=entree({echauffe:(m,g)=>{const t=demande;ECH.va(m,g,performance.now()-t<9e5&&depuisClic?t:undefined);depuisClic=false},vote(v){VO=v},"
+],
+[
+"jeu.js",
+"cz.ready=true;dedans();",
+"ECH=cz.ECH=echauffement({$,W,AI,BR,NET,ENT,C,SOL,fusils:ARMS.map((a,i)=>i).filter(i=>{const a=ARMS[i];return a.auto&&!a.none&&!a.two&&!a.spin&&!a.obus&&a.size>12&&a.size<70}),phone,lieu:ILES[ILE],travelTo,begin,quit:()=>quit(),son:()=>sound(),qualite:()=>quality,dehors:()=>dehors(),dit:t=>MENU.dit?.(t),film(e){try{filmE({phone}).marche(e,5.02)}catch{}},prends(){SC.clear();$('menu').blur();if(phone)playing=true;else grabMouse()},moi:()=>({x:body.start.x,y:body.start.y-R,z:body.start.z}),neuf(m){joue=m;watched=null;paused=false;BR.stop();PT.neuf();fleet(true);toutes();GAL.sort?.();MENU.mine();document.body.classList.remove('fini')},pose:(x,z,a)=>{leave();land(x,z,a)},leve(){leave();climb=zip=null;for(const k in keys)keys[k]=0},arme(g){const a=ARMS[g??MENU.classe[0]]??ARMS[0];for(const q of ARMS)if(!q.none&&q.size)q.ammo=q.size;arm=a;reload=0;bolt=0;swap=1},montre(){started=true;partie++;if(phone||on())show(true);else resume()}});cz.ready=true;dedans();"
+],
+[
+"entree.js",
+"test(m))return seul();c.son();",
+"test(m))return seul();if(!petit&&c.echauffe){c.echauffe(m,g);return}c.son();"
+],
+[
+"avant.js",
+"cherche:(f,a,o)=>a[0]&&attend(()=>o.begin(...a),a[2]??a[0],1,a[0])",
+"cherche:(f,a,o)=>a[0]&&attend(()=>/^(solo|duo|trio)$/.test(a[0])?f(...a):o.begin(...a),a[2]??a[0],1,a[0])"
+],
+[
+"avant.js",
+"function attend(f,k,souris,mode=''){if(veut)return;veut=f;",
+"function attend(f,k,souris,mode=''){if(veut)return;veut=f;demande=performance.now();"
+],
+[
+"avant.js",
+"let A=null;\n",
+"let A=null;\n/** When the player asked for a match, before the game was there: the time of the loading counts. */\nexport let demande=0;\n"
+],
+[
+"jeu.js",
+"await PRET;if((W.here?.id??null)===(id??null))return;",
+"await PRET;if((W.here?.id??null)===(id??null)&&(id||!away))return;"
+],
+[
+"jeu.js",
+"if(quality===cz.q1)setQuality(cz.q0);cz.q0=undefined}",
+"if(quality===cz.q1)plusTard=cz.q0;cz.q0=undefined}"
+],
+[
+"jeu.js",
+"if(n!==null){NET_=n;setQuality(quality)}}",
+"if(n!==null){NET_=n;plusTard=quality}}"
+],
+[
+"jeu.js",
+"if(CINE.on)cz.q0??=quality;setQuality(quality-1);cz.q1=quality}",
+"if(CINE.on)cz.q0??=quality;plusTard=cz.q1=quality-1}"
+],
+[
+"jeu.js",
+"refais:()=>{NET_=IMG.niveau?0:opt.nets??2;setQuality(quality)}",
+"refais:()=>{/* the option says what is really shown */if(IMG.niveau)opt.nets=0,C.save?.();NET_=IMG.niveau?0:opt.nets??2;plusTard=quality}"
+],
+[
+"jeu.js",
+"function dessine(dt,now){const e=camera.position",
+"/** The quality asked for by the picture before: the canvas is wiped and drawn again in one go. */\nlet plusTard=null;function dessine(dt,now){if(plusTard!==null){const q=plusTard;plusTard=null;setQuality(q)}const e=camera.position"
+],
+[
+"jeu.js",
+"pose:(x,z,a)=>{leave();land(x,z,a)},",
+"ciel(x,y,z,a){leave();land(x,z,a);setBody(x,y,z);speed.set(0,-6,0);mode='chute';yaw=a;pitch=-.45;veilT=9},vole:()=>/^(chute|voile)$/.test(mode),/* nothing of the warm-up stays on the ground or in his hands */vide(){leave();climb=zip=null;for(const g of nades.splice(0))scene.remove(g.o);NAGE.arrete();for(const d of dust){d.t=0;d.o.visible=false}for(const s of shots)s.t=0;hits=0;shake=kick=recoil=reload=bolt=swap=wait=0;aim=0;back.x=back.y=0;held=held2=false;for(const a of ARMS){a.ammo=a.size;a.lv=0;a.turn=0}for(const k in keys)keys[k]=0;PT.neuf();toutes();SANG.clear();if(big){big=false;$('carte').className=''}},"
+],
+[
+"avant.js",
+"import {film} from './film.js'; import {PERTE",
+"import {film} from './film.js';import {LIGNE} from './ligne.js'; import {PERTE"
+],
+[
+"avant.js",
+"attente_=n=>`Le jeu se prépare… ${n} %`+(phone",
+"attente_=n=>(/^(solo|duo|trio)$/.test(quoi)?LIGNE.mot(`la map se charge… ${n} %`):`Le jeu se prépare… ${n} %`)+(phone"
+],
+[
+"avant.js",
+"$('texte').textContent='Le jeu se prépare…';vu=-1;",
+"$('texte').textContent=attente_(0);if(/^(solo|duo|trio)$/.test(mode))LIGNE.mesure();vu=-1;"
+],
+[
+"avant.js",
+"court=true;MENU.draw();$('menu').style.display='block';",
+"court=true;LIGNE.mesure(2);MENU.draw();$('menu').style.display='block';"
+],
+[
+"regles.js",
+"plates:survie||arene?0:1",
+"plates:0"
+],
+[
+"entree.js",
+"if(!petit&&c.echauffe){",
+"if(!petit&&c.echauffe){LIGNE.mesure();"
+],
+[
+"entree.js",
+"import {vote} from './vote.js';",
+"import {vote} from './vote.js';import {LIGNE} from './ligne.js';"
+],
+[
+"entree.js",
+"{const n=Math.min(60,47+Math.floor(L.air/(att-.8)*13));const b=esc(L.m!=='solo'?BUTS.duo.b:BUTS.solo.b);h=n<60?`<small>${b}</small><b>En attendant les autres joueurs<em>${n} / 60</em></b>`:`<small>Tout le monde est là · 60 / 60</small><b>${b}</b>`}",
+"{/* those who are in the plane, as they are: nobody is waited for here any more, the warm-up did it */const n=c.AI.actors.filter(a=>a.alive).length+1,b=esc(L.m!=='solo'?BUTS.duo.b:BUTS.solo.b);h=`<small>${n} combattants dans l’avion</small><b>${b}</b>`}"
+],
+[
+"jeu.js",
+"const fast=(keys.ShiftLeft||keys.ShiftRight||pad.run)&&f>.3",
+"const fast=(keys.ShiftLeft||keys.ShiftRight||keys.Sprint||pad.run)&&f>.3"
+],
+[
+"jeu.js",
+"if(/^Shift/.test(c))MV.course();",
+"if(/^(Shift|Sprint)/.test(c))MV.course(c==='Sprint');"
+],
+[
+"mouvement.js",
+"courir=()=>!!(keys.ShiftLeft||keys.ShiftRight||pad.run);",
+"courir=()=>!!(keys.ShiftLeft||keys.ShiftRight||keys.Sprint||pad.run);"
+],
+[
+"mouvement.js",
+"repos=0,sp=0,",
+"repos=0,vite=false,sp=0,"
+],
+[
+"mouvement.js",
+"/** The run key has been pressed: it cuts a slide; twice quickly, one sprints. */",
+"/** The run key has been pressed: it cuts a slide; one sprints at once, or at the second quick press for whoever prefers it (opt.sprint). */"
+],
+[
+"mouvement.js",
+"if(deja||t-tapT<.34){",
+"if(deja||!opt.sprint||t-tapT<.34){"
+],
+[
+"mouvement.js",
+"if(fast){rapide=.25;",
+"/* the key was already held: it counts as soon as one really runs, and again after a shot */const neuf=fast&&!vite;vite=!!fast;if(neuf&&force>.4&&(!opt.sprint||keys.Sprint))envie=1;if(fast){rapide=.25;"
+],
+[
+"compte.js",
+"sprintAuto:0,",
+"sprint:0,sprintAuto:0,"
+],
+[
+"menu.js",
+"['ShiftLeft','Courir'],",
+"['ShiftLeft','Courir'],['Sprint','Sprinter (une touche rien que pour ça)'],"
+],
+[
+"menu.js",
+"way[keyOf(a)]===a?keyName(keyOf(a)):'Aucune'}</button>",
+"way[keyOf(a)]===a&&keyOf(a)!=='Sprint'?keyName(keyOf(a)):'Aucune'}</button>"
+],
+[
+"menu.js",
+"+O.c('sprintAuto','Sprint automatique',YN)",
+"+O.c('sprint','Sprint',[[0,'Une pression'],[1,'Deux pressions']])+O.c('sprintAuto','Sprint automatique',YN)"
+],
+[
+"menu.js",
+"'glisse','sprintAuto','ralenti',",
+"'glisse','sprint','sprintAuto','ralenti',"
+],
+[
+"menu.js",
+"['Courir (deux fois : sprinter)','Clic stick gauche']",
+"['Courir, sprinter','Clic stick gauche']"
+],
+[
+"menu.js",
+"const HELP={",
+"const HELP={sprint:['Sprint','« Une pression » : tu gardes la touche Courir et tu sprintes tout de suite, tant que tu as du souffle (environ quatre secondes), puis tu cours normalement. « Deux pressions » : il faut appuyer deux fois vite. Tu peux aussi choisir une touche rien que pour sprinter dans Touches.'],"
+],
+[
+"page.html",
+"'Appuie deux fois vite sur la touche pour courir : quatre secondes à fond, puis tu reprends ton souffle.'",
+"'Garde la touche Courir : quatre secondes à fond, puis tu reprends ton souffle. Tu peux la changer dans Options.'"
+],
+[
+"liste.js",
+"#menu .jl-r:nth-child(n+4) .jl-p{top:auto;bottom:0}}\n",
+"#menu .jl-r:nth-child(n+4) .jl-p{top:auto;bottom:0}}\n/* home: the squad and the friends at the top, beside the number of players; the challenges of the day as three clear cards */\n#menu .jh{position:absolute;z-index:9;right:316u;top:8u;height:38u;display:flex;align-items:center;gap:14u;white-space:nowrap}#menu .jh-e{display:flex;align-items:baseline;gap:8u;margin-right:8u;font-size:24u;font-weight:600;color:#fff8ee;text-shadow:0 0 10u rgba(16,8,20,.95),0 0 3u rgba(16,8,20,.8)}#menu .jh-e b{font-weight:800}#menu .jh-e i{font-style:normal;font-weight:500;font-size:21u;color:#ffd9c6;max-width:330u;overflow:hidden;text-overflow:ellipsis}\n#menu .jh button{height:36u;padding:0 18u;border-radius:19u;font-size:22u;font-weight:700;line-height:1;background:#f3e9e2;color:#3a1f3a;border:2u solid #f3e9e2}#menu .jh button[data-invite]{background:#d9532a;border-color:#ff9a72;color:#fff}#menu .jh button:hover{filter:brightness(1.12)}#menu.clavier .jh button:focus{box-shadow:0 0 0 4u #ffd35c}\n#menu .defj{position:absolute;z-index:3;left:96u;bottom:52u;width:1260u;max-width:calc(100% - 192u);transition:opacity .18s}#menu .jl.ouvert~.defj{opacity:0;pointer-events:none}\n#menu .defj h4{display:flex;align-items:baseline;gap:20u;margin:0 0 10u;font:700 30u/1.2 Affiche;letter-spacing:0;color:#fff8ee;text-shadow:0 0 12u rgba(16,8,20,.95)}#menu .defj h4 small{font:500 22u/1.2 Affiche;color:#ffd9c6}#menu .defj>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16u}\n#menu .dj{display:flex;flex-direction:column;justify-content:space-between;gap:10u;padding:14u 18u;border-radius:14u;background:rgba(246,237,230,.95);color:#3a1f3a;border-bottom:6u solid #d9532a;box-shadow:0 8u 22u rgba(30,10,30,.28);text-shadow:none}#menu .dj b{display:block;font-weight:700;font-size:25u;line-height:1.15;min-height:2.3em}\n#menu .dj-b{display:flex;align-items:center;gap:12u}#menu .dj-b i{flex:1;height:14u;border-radius:7u;background:rgba(90,50,80,.2);overflow:hidden}#menu .dj-b u{display:block;height:100%;background:linear-gradient(90deg,#d9532a,#f08a3c)}#menu .dj-b em{font-style:normal;font-weight:800;font-size:24u;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}\n#menu .dj>span{font-weight:700;font-size:21u;line-height:1.2;color:#a63d17;white-space:nowrap}\n#menu .dj.ok{background:rgba(222,240,205,.96);border-bottom-color:#3f8a3a}#menu .dj.ok u{background:#3f8a3a}#menu .dj.ok>span{color:#2c6a28}\n@media(max-height:480px){#menu .jh{right:44u;top:80u}#menu .defj{left:auto;right:44u;bottom:14u;width:540u}#menu .defj>div{grid-template-columns:1fr;gap:8u}#menu .defj h4{font-size:24u;margin-bottom:6u}#menu .defj h4 small{font-size:19u}#menu .dj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4u 12u;padding:7u 12u;border-bottom-width:4u}#menu .dj b{font-size:20u;min-height:0}#menu .dj>span{grid-row:1;grid-column:2;font-size:17u}#menu .dj-b{grid-column:1/-1}#menu .dj-b i{height:10u}#menu .dj-b em{font-size:19u}}\n/* the icon of the head would say « Inviter » a second time */\n#menu:has(.jl) .a-tete .des.ouv{display:none}\n"
+],
+[
+"liste.js",
+"function page(){const V=VOIES(),",
+"/** The squad, then the two ways to bring friends. */\nfunction haut(){const J=(X.salle()?.joueurs??[]).filter(j=>!j.moi);return`<div class=\"jh\"><span class=\"jh-e\">Escouade <b>${J.length+1}/4</b>${J.length?`<i title=\"${X.esc(J.map(j=>j.nom).join(', '))}\">avec ${X.esc(J.map(j=>j.nom).join(', '))}</i>`:''}</span>${J.length<3?'<button data-invite=\"1\">Inviter un ami</button>':''}${J.length?'':'<button data-salon=\"1\">J’ai un code</button>'}</div>`}\n/** The three challenges of the day: name, how far, what they pay, ticked when done. */\nconst defisJour=()=>{const T=X.today();/* first: a new day empties the counts */return`<section class=\"defj\"><h4>Défis du jour<small>Nouveaux dans ${X.left()}</small></h4><div>${T.map(k=>{const[t,m]=X.DAILY[k],n=Math.min(m,me.fait[k]??0),ok=n>=m;return`<div class=\"dj${ok?' ok':''}\"><b>${t}</b><div class=\"dj-b\"><i><u style=\"width:${n/m*100}%\"></u></i><em>${n} / ${m}</em></div><span>${ok?'✓ Fait · +300 XP · +100 pièces':'+300 XP · +100 pièces'}</span></div>`}).join('')}</div></section>`};\nfunction page(){const V=VOIES(),"
+],
+[
+"liste.js",
+",v=V.find(q=>q[0]===k),q=me.classes?.[me.choix];",
+",v=V.find(q=>q[0]===k);"
+],
+[
+"liste.js",
+" +colonnes([[`Défis du jour, encore ${X.left()}`,J.defis()],J.leger(),['Classe en main',`<p><b>${X.esc(q?.nom??'Ma classe')}</b><i>${me.classe.join(', ')}</i></p><p>${lien('Changer de classe','data-tab=\"arsenal\"')}</p>`,'cla'],J.escouade()])\n +`</div>`+X.bas(ouvert?[['Entrée','Jouer'],['Échap','Fermer le choix']]:[['Entrée','Jouer'],['F','Filtre'],['I','Inviter'],['A','Onglet d’avant'],['E','Onglet d’après']],'<div class=\"petits\"><button data-go=\"sol\">Entraînement libre</button></div>')}",
+" +haut()+defisJour()\n +`</div>`+X.bas([],'<div class=\"petits\"><button data-go=\"sol\">Entraînement libre</button></div>')}"
+],
+[
+"liste.js",
+"import {lien,ligne,colonnes,ombre,fond,montre}",
+"import {lien,ligne,ombre,fond,montre}"
+],
+[
+"jeu.js",
+"import {veille as veilleImage} from './veille_image.js';",
+"import {veille as veilleImage} from './veille_image.js';import {taillePage} from './taille_page.js';"
+],
+[
+"jeu.js",
+"addEventListener('wheel',e=>{if(!on())return;if(BR.G.shop){",
+"taillePage({phone,enJeu:()=>on()||BR.G.on&&$('menu').style.display==='none'});\naddEventListener('wheel',e=>{if(!on())return;if(BR.G.shop){"
+],
+[
+"jeu.js",
+"import {flotte} from './economie.js';",
+"import {flotte} from './economie.js';import {ressenti,OUVRE} from './tir_main.js';"
+],
+[
+"jeu.js",
+"const blood=(p,d)=>{puff(p,v3(d.x*1.5,.6,d.z*1.5),.38,.8,0x5a0d08);puff(p,v3(d.x*.4,-.8,d.z*.4),.3,.5,0x400805)};",
+"const blood=(p,d)=>{puff(p,v3(d.x*1.5,.6,d.z*1.5),.38,.8,0x5a0d08);puff(p,v3(d.x*.4,-.8,d.z*.4),.3,.5,0x400805)};\n/** What the hand feels when one shoots, hits, turns and lands (tir_main.js). */\nconst TI=ressenti({$,opt,hands,flash,glow,puff,loops,get audio(){return audio},get sourd(){return!!RL?.sourd},get arm(){return arm},get yaw(){return yaw},get pitch(){return pitch},get speed(){return speed},get sol(){return ground},get bob(){return bob},get MV(){return MV},get toit(){return!!cz.roof},get ecart(){return gap}});"
+],
+[
+"jeu.js",
+"function puff(p,v,t=.5,size=1,color=0xb7a78c,fire=0){if(RL?.sourd)return;const d=dust[dustAt++%dust.length];",
+"function puff(p,v,t=.5,size=1,color=0xb7a78c,fire=0,voile=fire?.95:.62){if(RL?.sourd)return;const d=dust[dustAt++%dust.length];d.a=voile;"
+],
+[
+"jeu.js",
+"d.o.material.opacity=Math.max(0,1-k)*(d.f?.95:.62);",
+"d.o.material.opacity=Math.max(0,1-k)*d.a;"
+],
+[
+"jeu.js",
+"if(b>arm.wait-.62&&bolt<=arm.wait-.62)eject()}",
+"const o=arm.wait-OUVRE(arm);if(b>o&&bolt<=o)eject()}"
+],
+[
+"jeu.js",
+"flash.visible=true;EC.bouche(flash,glow,EC.balle(a,1));flash.rotation.z=Math.random()*6;flash.scale.setScalar(a.quiet?.22:a.shot||a.hand2?1.5:a.n==='Desert Eagle'||a.six?1.35:1);",
+"EC.bouche(flash,glow,EC.balle(a,1));"
+],
+[
+"jeu.js",
+"$('touche').style.color='#fff';hands.updateWorldMatrix(true,false);",
+"hands.updateWorldMatrix(true,false);TI.coup(a,side,aim,up,sway);/* how far the shot throws somebody who falls */AI.player.elan=a.hand2||a.loin?1.55:a.shot?1.5:a.six||a.big?1.25:1;"
+],
+[
+"jeu.js",
+"const mark=(c,o=1)=>{$('touche').style.opacity=o*opt.marque;$('touche').style.color=c};",
+"const mark=(c,o=1)=>TI.marque(c,o);"
+],
+[
+"jeu.js",
+"const mark=x=>{$('touche').style.opacity=opt.marque;$('touche').style.color=x};",
+"const mark=x=>TI.marque(x);"
+],
+[
+"jeu.js",
+"marque(k){$('touche').style.color=k;$('touche').style.opacity=opt.marque}",
+"marque(k){TI.marque(k)}"
+],
+[
+"jeu.js",
+"GAL.on?GAL.eclat(t1,ray.direction):blood(t1,ray.direction);const sniper=a.hand2,",
+"const plaques_=who.a.armor??0;GAL.on?GAL.eclat(t1,ray.direction):plaques_>0||blood(t1,ray.direction);const sniper=a.hand2,"
+],
+[
+"jeu.js",
+"if(i%3===0)who.head?(tone(2350,.2,.3),tone(3500,.1,.3)):ping();mark(!who.a.alive?'#ff3b2b':who.head?'#ffd34d':'#fff');return}",
+"GAL.on?TI.touche(!who.a.alive?who.head?'elimtete':'elim':who.head?'tete':'corps'):TI.balle(who,plaques_,t1.copy(ray.origin).addScaledVector(ray.direction,who.d),ray.direction,i%3===0);return}"
+],
+[
+"jeu.js",
+"tone(520+Math.random()*90,.09,.07);mark('#ffd34d')",
+"tone(520+Math.random()*90,.09,.07);mark('plaque')"
+],
+[
+"jeu.js",
+"s.w=a.trace?2.4:a.quiet?.45:1;",
+"s.w=a.trace?2.4:a.quiet?.45:a.hand2||a.loin?1.7:1;"
+],
+[
+"jeu.js",
+"+NAGE.roulis+MV.roulis+(BR.G.pin?",
+"+NAGE.roulis+MV.roulis+TI.roulis+(BR.G.pin?"
+],
+[
+"jeu.js",
+"aim+=(wantAim-aim)*Math.min(1,dt*(BR.G.survie?1:1.2)*(7+9*arm.mob)*(BR.wp('w_visee')?2:1)*(EN.dexterite&&!BR.G.survie&&(MV.on||!ground)?1.8:1));",
+"aim=TI.vise(dt,aim,RL?.vu==='film'||RL?.vu==='yeux'?wantAim:TI.veut(wantAim,arm,bolt),(BR.G.survie?1:1.2)*(7+9*arm.mob)*(BR.wp('w_visee')?2:1)*(EN.dexterite&&!BR.G.survie&&(MV.on||!ground)?1.8:1));"
+],
+[
+"jeu.js",
+"fov+=MV.fov*(1-aim);",
+"fov+=MV.fov*(1-aim);fov*=1+TI.champ;"
+],
+[
+"jeu.js",
+"flash.visible=kick>.6&&armed;glow.intensity=flash.visible&&!arm.quiet?34:0;",
+""
+],
+[
+"jeu.js",
+"a.hip[2]*free+a.eye*aim+kick*(a.hand2?.06:a.shot||a.six||a.n==='Desert Eagle'?.045:.024)+run*.05);",
+"a.hip[2]*free+a.eye*aim+run*.05);"
+],
+[
+"jeu.js",
+"hands.rotation.set(kick*(a.small?a.wait>.2?.16:.09:.018)*(free*.8+.2)-rr*.18",
+"hands.rotation.set(-rr*.18"
+],
+[
+"jeu.js",
+"MV.arme(hands,a,aim);",
+"MV.arme(hands,a,aim);TI.image(dt,aim,run,armed,mode,now);"
+],
+[
+"jeu.js",
+"const scoped=a.scope&&aim>.82&&armed;$('lunette').style.display=scoped?'block':'none';",
+"const scoped=TI.lunette($('lunette'),a,aim,armed);"
+],
+[
+"jeu.js",
+"$('touche').style.opacity=Math.max(0,$('touche').style.opacity-dt*4);",
+""
+],
+[
+"jeu.js",
+"NAGE,MV,QUAD,NET,",
+"NAGE,MV,TI,QUAD,NET,"
+],
+[
+"jeu.js",
+"buzz(.35,.2,60);a.turn=",
+"a.hand2||a.loin||a.shot||a.six?buzz(.9,.55,130):buzz(.35,.2,60);a.turn="
+],
+[
+"recharges.js",
+"const rb=.62/a.wait,tl=",
+"const rb=OUVRE(a)/a.wait,tl="
+],
+[
+"recharges.js",
+"joue(a,tl,s.bolt,a.wait,K,l,r,f);sons(tl.S,a,avb,s.bolt);avb=s.bolt}else if(a.pump",
+"joue(a,tl,s.bolt,a.wait,K,l,r,f);/* the next round, pushed home by the bolt */chambre(a,0,s.n>0&&s.bolt>rb+.03);sons(tl.S,a,avb,s.bolt);avb=s.bolt}else if(a.pump"
+],
+[
+"recharges.js",
+"avb=s.bolt}else{avb=-1;pose(corps)}}}",
+"avb=s.bolt}else{if(a.cham?.visible)vis(a.cham,false);avb=-1;pose(corps)}}}"
+],
+[
+"recharges.js",
+"function chambre(a,t){",
+"function chambre(a,t,pousse){"
+],
+[
+"recharges.js",
+"on=!!(act?.vide&&M&&!a.two&&F.cart&&t>M.fin&&v>.006)",
+"on=pousse?v>.006:!!(act?.vide&&M&&!a.two&&F.cart&&t>M.fin&&v>.006)"
+],
+[
+"recharges.js",
+"import * as T from 'three';",
+"import * as T from 'three';\nimport {OUVRE} from './tir_main.js';"
+],
+[
+"ia.js",
+"k=Math.min(.2,.05+d*.0022)/Math.max(1,a.size);",
+"k=Math.min(.25,.06+d*.0026)/Math.max(1,a.size);/* hit from the front he starts back */if(by.player&&Math.sin(a.yaw)*X+Math.cos(a.yaw)*Z>0)a.recul=Math.max(a.recul??0,Math.min(1,.45+d*.006));"
+],
+[
+"ia.js",
+"k=(head?1.1:1.7)/Math.max(1,a.size);",
+"k=(head?1.1:1.7)*(by.elan??1)/Math.max(1,a.size);"
+],
+[
+"perso.js",
+"const k=Math.min(1,dt*9);a.cx=",
+"const k=Math.min(1,dt*(a.hurt>1.8?26:9));a.cx="
+],
+[
+"series.js",
+"import {EN} from './atouts.js';",
+"import {EN} from './atouts.js';import {TIR} from './tir_marque.js';"
+],
+[
+"series.js",
+"let pts=100;const L=[];",
+"const L=[];"
+],
+[
+"series.js",
+"if(head){pts+=50;L.push('EN PLEINE TÊTE')}if(m>1){pts+=50*(m-1);L.push(MULTI[Math.min(5,m)])}if(far>45){pts+=50;L.push('TIR LOINTAIN · '+Math.round(far)+' m')}if(S.killer===a.name){pts+=50;L.push('VENGEANCE');S.killer=null}if(G.hp<25&&!G.dead)L.push('SURVIVANT');medal('+'+pts,true);for(const t of L)medal(t);",
+"if(m>1)L.push(MULTI[Math.min(5,m)]);if(head)L.push('EN PLEINE TÊTE');if(S.killer===a.name){L.push('VENGEANCE');S.killer=null}if(far>45)L.push('À '+Math.round(far)+' M');if(G.hp<25&&!G.dead)L.push('SURVIVANT');TIR.elimine(a,head,L);"
+],
+[
+"modes.js",
+"c.tone(1240,.12,.25);SR.kill(a,head)",
+"SR.kill(a,head)"
+],
+[
+"regles.js",
+"pay(100);say('ÉLIMINÉ · '+a.name,2);SR.kill(a,head)",
+"pay(100);SR.kill(a,head)"
+],
+[
+"regles.js",
+"pay(100);say('ÉLIMINÉ · '+a.name,1.6);SR.kill(a,head);tone(1240,.12,.25)}",
+"pay(100);SR.kill(a,head)}"
+],
+[
+"compte.js",
+"sprint:0,sprintAuto:0,",
+"sprint:0,sprintAuto:0,verrou:0,"
+],
+[
+"menu.js",
+"+O.c('sprintAuto','Sprint automatique',YN)",
+"+O.c('sprintAuto','Sprint automatique',YN)+O.c('verrou','Fusil à verrou, après le tir',[[0,'Je vois la main'],[1,'Je reste dans la lunette']])"
+],
+[
+"menu.js",
+"'sprint','sprintAuto','ralenti',",
+"'sprint','sprintAuto','verrou','ralenti',"
+],
+[
+"menu.js",
+"const HELP={",
+"const HELP={verrou:['Fusil à verrou, après le tir','« Je vois la main » : après chaque tir la lunette descend, ta main ouvre la culasse, la douille saute, une nouvelle balle entre, et la lunette remonte toute seule si tu vises encore. « Je reste dans la lunette » : la vue ne bouge pas, tu entends la culasse. La cadence est la même.'],"
+],
+[
+"reseau.js",
+"import {hub,WHY} from './lien.js';",
+"import {hub,WHY} from './lien.js';import {voitures} from './amis_voitures.js';"
+],
+[
+"reseau.js",
+"//   N.paid(money, text, whom)",
+"//   N.ech: 1 while everybody waits for the plane on the map (echauffe.js, nothing counts), 2 when they leave for it, else 0. What is said then does not count in the match, and the other way round (word _e).\n//   N.paid(money, text, whom)"
+],
+[
+"reseau.js",
+"'fini','parti','encore','vote','voix','elu']);",
+"'fini','parti','encore','vote','voix','elu','arrive','vol']);"
+],
+[
+"reseau.js",
+"!a.muet&&d>(a.venu?6000:25000)",
+"!a.muet&&d>(a.venu?6000:N.ech?9e9:25000)"
+],
+[
+"reseau.js",
+"for(const c of g.cars)if(c.pilot===a.pid)c.other=0;if(g.BR.G.on)g.BR.shout(a.name+' ne répond plus : '",
+"VT.libre(a.pid);crie(a.name+' ne répond plus : '"
+],
+[
+"reseau.js",
+"if(N.guest&&!a.pid&&d>(a.venu?16000:60000))",
+"if(N.guest&&!a.pid&&d>(a.venu?16000:N.ech?150000:60000))"
+],
+[
+"reseau.js",
+"/** From the host: to all, or to one.",
+"/** Said on the screen, in the match or before the plane. */\nconst crie=(t,s)=>{if(g.BR.G.on)g.BR.shout(t,s);else if(N.ech)g.ech?.mot(t,s)},vif=()=>g.BR.G.on||!!N.ech&&!!g.ech?.on;\n/** From the host: to all, or to one."
+],
+[
+"reseau.js",
+"function send(o,to){if(!R)return;",
+"function send(o,to){if(!R)return;if(N.ech)o={...o,_e:1};"
+],
+[
+"reseau.js",
+"const duelling=()=>{const G=g.BR.G;return ",
+"const duelling=()=>{const G=g.BR.G;if(N.ech)return 0;return "
+],
+[
+"reseau.js",
+"up=G.on&&!G.dead&&!G.duel&&!G.spec&&",
+"ech=N.ech&&g.ech,up=(ech?ech.vif:G.on&&!G.dead&&!G.duel&&!G.spec)&&"
+],
+[
+"reseau.js",
+"Math.ceil(G.hp),Math.ceil(G.armor),duelling()",
+"Math.ceil(ech?ech.hp:G.hp),Math.ceil(ech?0:G.armor),duelling()"
+],
+[
+"reseau.js",
+"if(a.muet){a.muet=false;if(g.BR.G.on)g.BR.shout(a.name+(a.venu?' est revenu':' est arrivé'),3)}a.venu=true;",
+"if(a.muet){a.muet=false;crie(a.name+(a.venu?' est revenu':' est arrivé'),3)}else if(N.ech&&!a.venu)crie(a.name+' est là',3);a.venu=true;"
+],
+[
+"reseau.js",
+"...g.BR.SV.sky.map(h=>h.on?[f2(h.p.x),f2(h.p.y),f2(h.p.z),f2(h.yaw),f2(h.pitch),f2(h.roll),h.down?1:0]:0)];else o.z=",
+"...g.BR.SV.sky.map(h=>h.on?[f2(h.p.x),f2(h.p.y),f2(h.p.z),f2(h.yaw),f2(h.pitch),f2(h.roll),h.down?1:0]:0)];else if(N.ech)o.e=g.ech.dis();else o.z="
+],
+[
+"reseau.js",
+" if(o.z){const[x,z,r,n,ph,left,cl,end]=o.z",
+" if(Array.isArray(o.e)&&N.ech)g.ech.lit(o.e);if(o.z){const[x,z,r,n,ph,left,cl,end]=o.z"
+],
+[
+"reseau.js",
+"function carsOut(dt){const o=[];for(const c of g.cars){c.other=Math.max(0,(c.other??0)-dt);const me=c===g.ride();if(c.other>0&&!me)continue;const move=Math.abs(c.v)>.05||c.vel.lengthSq()>.02||c.air||c.rpm>.02;if(me||move||c.dirty>0||N.host&&c.dead){if(!me&&!move)c.dirty=Math.max(0,(c.dirty??0)-1);else c.dirty=6;if(me||move||c.dirty%2===0||N.host&&(c.dead*4|0)%4===0)o.push([c.id,f2(c.p.x),f2(c.p.y),f2(c.p.z),f2(c.yaw),f2(c.pitch),f2(c.roll),f2(c.v),f2(c.rpm),Math.ceil(c.hp),c.dead?Math.ceil(c.dead):0,me||c.bot?1:0])}}return o}\n/** pilot: whose computer runs these cars now. */\nfunction carsIn(L,pilot,k,t){for(const[i,x,y,z,yaw,pitch,roll,v,rpm,hp,dead,busy]of L){const c=car(i);if(!c||c===g.ride())continue;c.other=.6;c.pilot=pilot;c.busy=!!busy;c.saut_=40;if(Number.isFinite(x+y+z+yaw+pitch+roll+t))note(c,k,t,[0,x,y,z,yaw,pitch,roll]);c.spd=v;c.rpm=rpm;if(dead&&!c.dead)g.char(c,dead);else if(!dead&&c.dead)g.mend(c);c.hp=hp}}\n/** Moves the cars driven by the other one. */\nfunction carsMove(dt){for(const c of g.cars){if(!(c.other>0)||c===g.ride())continue;const O=lis(c,dt);if(!O)continue;const E=c.err,k=Math.min(1,dt*20);c.p.set(O[0]+E[0],O[1]+E[1],O[2]+E[2]);c.yaw+=g.AI.ang(O[3]-c.yaw)*k;c.pitch+=(O[4]-c.pitch)*k;c.roll+=g.AI.ang(O[5]-c.roll)*k;c.v=0;c.vel.set(0,0,0);g.spin(c,c.spd??0,dt)}}\n",
+"/** Who holds each one, and where it stands: amis_voitures.js. */\nconst VT=voitures({g,N,f2,note,lis});\n"
+],
+[
+"reseau.js",
+"sauf('voitures',()=>carsIn(o.c,from,c,o.t));",
+"sauf('voitures',()=>VT.entend(o.c,from,c,o.t));"
+],
+[
+"reseau.js",
+"if(o.c)carsIn(o.c,0,c,o.t);for(const[p,L,t]of o.cg??[])if(p!==N.pid)carsIn(L,p,c,t??o.t)});",
+"if(o.c)VT.entend(o.c,0,c,o.t);for(const[p,L,t]of o.cg??[])if(p!==N.pid)VT.entend(L,p,c,t??o.t);if(o.vl)VT.lit(o.vl)});"
+],
+[
+"reseau.js",
+"const world=()=>{const G=g.BR.G;return{k:'monde',",
+"const world=()=>{const G=g.BR.G;if(N.ech)return{k:'monde',pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),vl:VT.tout()};return{k:'monde',vl:VT.tout(),"
+],
+[
+"reseau.js",
+"for(const i of o.pt??[])g.portes?.from(i,1);if(!N.guest||!G.on)break;",
+"for(const i of o.pt??[])g.portes?.from(i,1);if(N.guest&&o.vl)VT.lit(o.vl);if(!N.guest||!G.on)break;"
+],
+[
+"reseau.js",
+"carsMove(dt);t0-=dt;",
+"VT.suit(dt);t0-=dt;"
+],
+[
+"reseau.js",
+":{k:'s',m:mine()},c=carsOut(rate);if(c.length)o.c=c;if(N.host){",
+":{k:'s',m:mine()},c=VT.dit();if(c.length)o.c=c;if(N.ech)o._e=1;if(N.host){const vl=VT.rappel(rate);if(vl)o.vl=vl;"
+],
+[
+"reseau.js",
+"if(c===g.ride())return false;if(c.other>0||N.guest){send({k:'auto',i:c.id,d:f2(d)},N.host?c.pilot:undefined);return true}c.dirty=6;return false}",
+"if(VT.tient(c)){c.dirty=6;return false}send({k:'auto',i:c.id,d:f2(d)},N.host?c.pilot:undefined);return true},tient:VT.tient"
+],
+[
+"reseau.js",
+"const EARS_=()=>{for(const c of g.cars){c.other=0;c.pilot=0}};",
+"const EARS_=()=>VT.neuf();"
+],
+[
+"reseau.js",
+"for(const q of N.crew)if(q.pid!==N.pid)friend(q);coming=false;if(N.host)setTimeout",
+"VT.neuf();for(const q of N.crew)if(q.pid!==N.pid)friend(q);coming=false;if(N.host)setTimeout"
+],
+[
+"reseau.js",
+"if(ROOM.has(o.k)){room(o,from);return}if(!N.on)return;",
+"if(ROOM.has(o.k)){room(o,from);return}if(!N.on||!!o._e!==!!N.ech)return;"
+],
+[
+"reseau.js",
+"case's':{a.dit=performance.now();if(!G.on||!Number.isFinite(o.t))break;",
+"case's':{a.dit=performance.now();if(!vif()||!Number.isFinite(o.t))break;"
+],
+[
+"reseau.js",
+"case'tir':{const s=person(o.i);if(!G.on||",
+"case'tir':{const s=person(o.i);if(!vif()||"
+],
+[
+"reseau.js",
+"case'mal':{if(!G.on)break;const s=person(o.i);",
+"case'mal':{const s=person(o.i);if(N.ech){if(vif())g.ech.mal(+o.d||0,s);break}if(!G.on)break;"
+],
+[
+"reseau.js",
+"if(!d||!G.on||d===g.AI.player)break;",
+"if(!d||!vif()||d===g.AI.player)break;"
+],
+[
+"reseau.js",
+"case'boum':if(G.on)",
+"case'boum':if(vif())"
+],
+[
+"reseau.js",
+"case'grenade':if(G.on)",
+"case'grenade':if(vif())"
+],
+[
+"reseau.js",
+"for(const c of g.cars)if(c.pilot===pid)c.other=0;if(!G.on)return;",
+"VT.libre(pid);if(N.ech)crie(a.name+(why||' a quitté la partie'),4);if(!G.on)return;"
+],
+[
+"reseau.js",
+"was=N.on;hostLink=0;R=null;hubb.reset();",
+"was=N.on,ech=N.ech;N.ech=0;hostLink=0;R=null;hubb.reset();"
+],
+[
+"reseau.js",
+"if(was){N.on=false;N.others=[];late=t;if(g.BR.G.on&&",
+"if(was){N.on=false;N.others=[];late=t;VT.libre();if(ech)g.ech?.fini(t);else if(g.BR.G.on&&"
+],
+[
+"reseau.js",
+"function quitterSalon(why='',quiet){const was=R;if(N.on&&g.BR.G.on)g.BR.quit();",
+"function quitterSalon(why='',quiet){const was=R;if(N.ech)g.ech?.fini('');if(N.on&&g.BR.G.on)g.BR.quit();"
+],
+[
+"reseau.js",
+"if(!g.BR.G.on){/* my map is still opening */N.on=false;N.others=[];late=o.w||'La partie est finie.';break}",
+"if(!g.BR.G.on){/* my map is still opening */const e=N.ech;N.ech=0;N.on=false;N.others=[];late=o.w||'La partie est finie.';if(e)g.ech?.fini(late);break}"
+],
+[
+"reseau.js",
+"'L’hôte'))){N.on=false;N.others=[];R.out=true;publish();break}",
+"'L’hôte'))){N.on=false;N.others=[];VT.libre();R.out=true;publish();break}"
+],
+[
+"reseau.js",
+"&&!(R.host&&R.etat==='partie'))return;coming=false;",
+"&&!(R.host&&R.etat==='partie'))return;coming=false;N.ech=0;"
+],
+[
+"reseau.js",
+"  case'pret':if(o.x!==N.match)break;j.la=true;",
+"  case'arrive':if(o.x!==N.match||!N.ech)break;j.la=j.ici=true;hubb.patience(20);told.clear();if(N.ech===2){hubb.send({k:'vol',x:N.match},j.link);break}if(g.ech.on)send(world(),from);need?.delete(from);ripe();break;\n  case'pret':if(o.x!==N.match)break;j.la=true;"
+],
+[
+"reseau.js",
+"  case'parti':if(N.on)retire(o.i,",
+"  case'vol':if(N.on&&N.ech&&o.x===N.match){const n=N.match;g.ech.nuit(()=>{if(N.on&&N.ech&&N.match===n)enter()})}break;\n  case'parti':if(N.on)retire(o.i,"
+],
+[
+"reseau.js",
+"R.bots=o.b|0;enter();break;",
+"R.bots=o.b|0;if(o.e&&g.ech)avant();else enter();break;"
+],
+[
+"reseau.js",
+"hubb.send({k:'go',m,d:N.dur?1:0,",
+"const tot=!!g.ech&&need.size>0&&/^(duo|trio)$/.test(m);hubb.send({k:'go',m,e:tot?1:0,d:N.dur?1:0,"
+],
+[
+"reseau.js",
+"if(!need.size){need=null;enter();return}const r=R;",
+"if(!need.size){need=null;enter();return}if(tot){avant();return}const r=R;"
+],
+[
+"reseau.js",
+"function ripe(){if(!need||!R?.loaded)return;if(need.size){R.message='On attend '+R.J.filter(j=>need.has(j.pid)).map(j=>j.nom).join(', ')+'…';publish();return}need=null;",
+"function ripe(){if(!need||!R?.loaded)return;if(need.size){const L=R.J.filter(j=>need.has(j.pid)).map(j=>j.nom).join(', ');R.message='On attend '+L+'…';if(N.ech===1)g.ech.attend(L);publish();return}need=null;if(N.ech===1){R.message='';g.ech.compte();publish();return}"
+],
+[
+"reseau.js",
+"/** Opens the match, on each computer.",
+"/** The minute before the plane, all together (echauffe.js): each one comes down as soon as his map is there. The host runs the bots and the clock; it starts when they are all there, or 45 s after him. Nothing counts. */\nfunction avant(){g.vote?.ferme();const n=N.match,r=R;N.on=R.solo=false;N.ech=0;if(g.BR.G.on)g.BR.FV.S.on?g.BR.FV.fini():g.BR.stop();g.finir?.();ids.clear();told.clear();EARS_();N.others=[];hubb.patience();CLK.clear();N.guet=0;N.seul=false;coming=true;N.on=true;N.ech=1;R.out=false;late='';N.roster=false;N.last=performance.now();t0=0;for(const j of R.J)j.ici=false;UI.hide();\n g.ech.va(N.mode,undefined,undefined,{hote:N.host,nom:N.crew.find(c=>!c.pid)?.nom??'l’hôte',tombe:by=>N.died(by),vol,la(){if(R!==r||N.match!==n||!N.on||N.ech!==1)return false;VT.neuf();for(const q of N.crew)if(q.pid!==N.pid)friend(q);coming=false;if(!N.host){hubb.send({k:'arrive',x:n},hostLink);return true}\n  R.loaded=true;setTimeout(()=>{if(N.on&&N.ech===1&&N.match===n)send(world())},60);setTimeout(()=>{if(R===r&&N.ech===1&&N.match===n&&need){need.clear();ripe()}},45000);need??=new Set;ripe();return true}})}\n/** Host: the clock is at zero. All go to the plane; who is still opening his map comes when he can, as always. */\nfunction vol(){if(!R?.host||!N.on||N.ech!==1)return;const n=N.match,r=R;N.ech=2;need=new Set(R.J.filter(j=>j.link&&j.la&&j.ici).map(j=>j.pid));hubb.send({k:'vol',x:n},crewLinks());R.loaded=true;setTimeout(()=>{if(R===r&&N.ech===2&&N.match===n&&need){need.clear();ripe()}},9000);ripe()}\n/** Opens the match, on each computer."
+],
+[
+"reseau.js",
+"alone=N.crew.length<2;N.on=R.solo=false;",
+"alone=N.crew.length<2;N.on=R.solo=false;N.ech=0;g.ech?.stop();"
+],
+[
+"reseau.js",
+"const on=N.on&&g.BR.G.on&&!g.BR.G.duel;for(let i=0;i<3;i++)",
+"const on=N.on&&(N.ech?g.ech.on:g.BR.G.on&&!g.BR.G.duel);for(let i=0;i<3;i++)"
+],
+[
+"echauffe.js",
+"// The match itself is off",
+"// With friends (reseau.js, avant): the same minute, all together. The host runs the bots and the clock, the others only their own body; nobody waits under a menu.\n// The match itself is off"
+],
+[
+"echauffe.js",
+"#echauffe .t small:empty{display:none}",
+"#echauffe .t small:empty,#echauffe .t em:empty{display:none}#echauffe .t em{display:block;font-style:normal;color:#ffd9a8}"
+],
+[
+"echauffe.js",
+"<span class=\"n\"></span><small></small>",
+"<span class=\"n\"></span><em></em><small></small>"
+],
+[
+"echauffe.js",
+"t4=ui.querySelector('small'),",
+"t4=ui.querySelector('small'),t5=ui.querySelector('em'),"
+],
+[
+"echauffe.js",
+"fin:0,morts:0,chutes:0,get Z(){return Z}};",
+"fin:0,morts:0,chutes:0,/* with friends: what the network lends, and whom we wait for */A:null,att:'',get Z(){return Z}},mene=()=>!E.A||E.A.hote;let mot='',motT=0;"
+],
+[
+"echauffe.js",
+"$('texte').textContent=LIGNE.mot(t)+",
+"$('texte').textContent=(E.A?t[0].toUpperCase()+t.slice(1):LIGNE.mot(t))+"
+],
+[
+"echauffe.js",
+"&&!c.dehors()&&now()-E.debut>8000)",
+"&&!c.dehors()&&now()-E.debut>8000&&mene()&&!E.att)"
+],
+[
+"echauffe.js",
+"t4.onclick=()=>{if(E.on)",
+"t4.onclick=()=>{if(E.on&&mene()&&!E.att)"
+],
+[
+"echauffe.js",
+"E.va=async(m,g,clic=now())=>{if(E.on){/* asked again from the menu: back to it */c.montre();return}if(E.film)return;const n=++jeton,",
+"E.va=async(m,g,clic=now(),A=null)=>{if(A)stop();if(E.on){/* asked again from the menu: back to it */c.montre();return}if(E.film)return;E.A=A;E.att='';mot='';const n=++jeton,"
+],
+[
+"echauffe.js",
+"E.fin=Math.max(clic+D,E.debut+21000);",
+"E.fin=A?now()+1e7:Math.max(clic+D,E.debut+21000);if(A){E.clic=clic;E.D=D;E.att=A.nom;if(!A.la()){stop();return}}"
+],
+[
+"echauffe.js",
+"if(n===jeton){stop();c.begin(m,g)}}};",
+"if(n===jeton){stop();if(A)c.quit();else c.begin(m,g)}}};"
+],
+[
+"echauffe.js",
+"q(t2,`La partie commence dans ${s/60|0}:${String(s%60).padStart(2,'0')}`);",
+"q(t2,E.att?`On attend ${E.att}…`:`La partie commence dans ${s/60|0}:${String(s%60).padStart(2,'0')}`);q(t5,now()<motT?mot:'');"
+],
+[
+"echauffe.js",
+"q(t4,now()-E.debut>8000&&s>3?",
+"q(t4,now()-E.debut>8000&&s>3&&mene()&&!E.att?"
+],
+[
+"echauffe.js",
+"function stop(){jeton++;const la=E.on||E.film;",
+"function stop(){jeton++;if(noir.style.opacity==='1')setTimeout(()=>{noir.style.opacity=0},450);const la=E.on||E.film;E.A=null;E.att='';"
+],
+[
+"echauffe.js",
+"E.stop=stop;/** Who has really arrived",
+"E.stop=stop;\n/** With friends. attend: these ones still open their map; compte: they are all there, the clock starts; dis and lit: what the host tells with each word, [ms left or -1, whom we wait for]; mot: a line for a moment; nuit: black, then f; fini: the room has closed. */\nE.attend=t=>{E.att=t};E.compte=()=>{if(!E.on)return;E.att='';E.fin=Math.max(E.clic+E.D,now()+20000)};E.dis=()=>E.att?[-1,E.att]:[E.fin===Infinity?0:Math.max(0,Math.round(E.fin-now())),''];\nE.lit=([s,a])=>{if(!E.on||!E.A||E.A.hote||!Number.isFinite(s))return;E.att=s<0?String(a??'').slice(0,60)||E.A.nom:'';const f=now()+(s<0?1e7:s);if(Math.abs(f-E.fin)>250)E.fin=f};\nE.mot=(t,s=3)=>{mot=t;motT=now()+s*1000};E.nuit=f=>{if(!E.on){f();return}E.fin=Infinity;noir.style.opacity=1;setTimeout(f,380)};E.fini=t=>{stop();c.quit();if(t)c.dit(t)};\n/** Who has really arrived"
+],
+[
+"echauffe.js",
+"for(const a of AI.actors)if(a.alive&&a.state!=='saut')n++;return n};",
+"for(const a of AI.actors)if(a.alive&&a.state!=='saut'&&!(a.remote&&(a.hidden||a.st?.fly)))n++;return n};"
+],
+[
+"echauffe.js",
+"E.vif=false;E.chutes++;noir.style.opacity=1;",
+"E.vif=false;E.chutes++;E.A?.tombe(a);noir.style.opacity=1;"
+],
+[
+"echauffe.js",
+"function depart(){const{m,g}=E,n=jeton,L=N;noir.style.opacity=1;",
+"function depart(){const{m,g}=E,n=jeton,L=N;if(E.A){const A=E.A;E.nuit(()=>{if(n===jeton)A.vol()});return}noir.style.opacity=1;"
+],
+[
+"echauffe.js",
+"if(c.dehors()||document.hidden){E.fin=",
+"if(!E.A&&(c.dehors()||document.hidden)){E.fin="
+],
+[
+"echauffe.js",
+"if(t>=E.fin){montre();depart();return}",
+"const H=mene();if(H&&t>=E.fin){montre();depart();return}"
+],
+[
+"echauffe.js",
+"if(essor<E.tot&&t>prochain&&entre(",
+"if(H&&essor<E.tot&&t>prochain&&entre("
+],
+[
+"echauffe.js",
+"for(const a of AI.actors)if(!a.alive&&a.dead<20&&",
+"for(const a of AI.actors)if(!a.alive&&!a.remote&&a.dead<20&&"
+],
+[
+"echauffe.js",
+"if(Math.random()<.3){const L=",
+"if(H&&Math.random()<.3){const L="
+],
+[
+"jeu.js",
+"const NET=network({$,portes:PT,",
+"const NET=network({$,get ech(){return ECH},descends:()=>leave(),debarque:a=>QUAD.descend(a),portes:PT,"
+],
+[
+"jeu.js",
+"&&c!==ride&&!(c.other>0)&&(c.vNoye+=dt)>25",
+"&&c!==ride&&(!NET.on||NET.tient(c))&&(c.vNoye+=dt)>25"
+],
+[
+"jeu.js",
+"function avance(d){for(const c of cars){if(c.kind==='quad')",
+"function avance(d){for(const c of cars){if(NET.on&&!NET.tient(c))continue;if(c.kind==='quad')"
+],
+[
+"jeu.js",
+"burn(c,dt);for(const w of TR.cars)if(w.on&&",
+"burn(c,dt);if(!NET.on||NET.tient(c))for(const w of TR.cars)if(w.on&&"
+],
+[
+"quad.js",
+"!q.dead&&!(q.other>0)&&(q.vNoye=",
+"!q.dead&&!(q.other>0)&&(!c.net?.on||c.net.tient(q))&&(q.vNoye="
+],
+[
+"quad.js",
+"if(q.other>0&&q.to&&!(q===mine&&!q.passager))",
+"if(q.other>0&&!(q===mine&&!q.passager))"
+],
+[
+"monde.js",
+"import {la,toutLa,souffle} from './avant.js';",
+"import {la,toutLa,souffle} from './avant.js';import {POSES} from './charge_liste.js';"
+],
+[
+"monde.js",
+"[n+(color?1:0)]??=(async()=>{await la(n);",
+"[n+(color?1:0)]??=(async()=>{try{await la(n)}catch(e){delete cache[n+(color?1:0)];throw e}"
+],
+[
+"monde.js",
+"if(F[`lum_${n}.webp`])LUM[n]=tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});};",
+"if(F[`lum_${n}.webp`])LUM[n]=()=>tex(`lum_${n}.webp`,0,{clamp:1,full:1}).then(t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t});};"
+],
+[
+"monde.js",
+"const ouvre=L=>prepare(L.map(n=>n==='?meubles'?'plus_dedans_meubles':DE[n]).filter(Boolean));",
+"const ouvre=async L=>{const N=[...new Set(L.map(n=>n==='?meubles'?'plus_dedans_meubles':DE[n]).filter(Boolean))];await la(N.map(n=>n+'.bin'));return prepare(N)};\n/** What one waits for, said to whoever shows it: suivi(kind, done, all); bouge: the last time something came. */let suivi=null,bouge=0,part=null;const avance=(...a)=>{bouge=performance.now();try{suivi?.(...a)}catch{}};\n/** These things and the leaves of their doors. */\nconst avec=inst=>{const S=new Set;for(const n in inst)if(A[n]){S.add(n);for(const q of A[n].battants??[])if(A[q.m])S.add(q.m)}return S};\n/** The files that these objects need and that are not there yet. */\nfunction besoin(inst){const L=new Set;for(const n of avec(inst)){L.add(DE[n]+'.bin').add(`lum_${n}.webp`);for(const P of Object.values(A[n].parts))for(const p of P)if(!p.geo&&TARD.has(p.m)&&!base[p.m])for(const k of['couleur','relief','rugosite_metal'])if(all[p.m][k])L.add(all[p.m][k])}return[...L].filter(n=>F[n]?.attend)}\n/** Fetches them; the weights come from the link (lien25.js). */\nasync function arrive(L){const P=window.CZ_POIDS,R=[...new Set(L)].filter(n=>F[n]?.attend);if(!R.length)return;const z=n=>P?.get(n)??1e5;let a=0,t=0;for(const n of R)t+=z(n);avance('tel',0,t);await Promise.race([new Promise((_,no)=>{lache=no}),Promise.all(R.map(n=>F[n].attend.then(()=>{a+=z(n);avance('tel',a,t)})))]).finally(()=>{lache=null})}let lache=null;"
+],
+[
+"monde.js",
+"const Q=quatre(),bati=toutLa();bati.catch(()=>0);await relief(0,14);await Q;",
+"const Q=quatre(),bati=toutLa();bati.catch(()=>0);await Q;"
+],
+[
+"monde.js",
+"for(const m of names)if(q[m]&&!COMMUN.test(m)&&q[m].every(n=>!PL.inst[n]&&VIEUX.test(n)))TARD.add(m)}",
+"for(const m of names)if(q[m]&&!COMMUN.test(m)&&q[m].every(n=>POSES.has(n)||!PL.inst[n]&&VIEUX.test(n)))TARD.add(m)}"
+],
+[
+"monde.js",
+"for(const n in LUM)lumT[n]=await LUM[n];",
+""
+],
+[
+"monde.js",
+"async function build(inst){inst=autosLieux(NAT.especes(inst,A),A);",
+"async function build(inst){inst=autosLieux(NAT.especes(inst,A),A);await arrive(besoin(inst));await Promise.all(Object.keys(inst).filter(n=>LUM[n]&&!lumT[n]).map(async n=>{lumT[n]=await LUM[n]()}));"
+],
+[
+"monde.js",
+"await ouvre([...Object.keys(inst),'?meubles']);{const L=new Set;for(const n in inst)for(const P of Object.values(A[n]?.parts??{}))",
+"await ouvre([...avec(inst),'?meubles']);{const L=new Set;for(const n of avec(inst))for(const P of Object.values(A[n]?.parts??{}))"
+],
+[
+"monde.js",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);await souffle()}FOND.pret()}",
+"k.has=Object.fromEntries(k.layers.map(l=>[l.l,l]));kinds.push(k);part?.(++fait/groups.length);await souffle()}FOND.pret()}"
+],
+[
+"monde.js",
+"for(const[n,L,skin]of groups){const a=A[n];if(a.garni&&!a.garnie)",
+"let fait=0;for(const[n,L,skin]of groups){const a=A[n];if(a.garni&&!a.garnie)"
+],
+[
+"monde.js",
+"if(ILE===2&&!phone)accroche({inst:PL.inst},A,terrain,1e9);await build(PL.inst);NAT.masque(H,PL.inst,A,PL.routes,HOUSE,null);",
+""
+],
+[
+"monde.js",
+"{if(!LU&&!petite&&!phone&&!LEGER){",
+"{if(!LU&&batie&&!petite&&!phone&&!LEGER){"
+],
+[
+"monde.js",
+"await tarmac(PL.routes,PL.ponts,fixed);if(SM)await poseVilles(SM,{tex,phone:phone||LEGER,to:fixed,ombre:uOmbre});\n",
+""
+],
+[
+"monde.js",
+"for(const[i,d]of(PL.dalles??[]).entries()){if(SM?.paves.has(i))continue;await slab(d,fixed,i);fixed.children.at(-1).renderOrder=.5}\nif(ILE===2){await villages(",
+"/** The big map itself, made the first time somebody wants to go there (jeu.js, trajet): its files, its ground, its houses, its roads. Until then the place is empty: heights and nothing else. */\nlet batie=false,encours=null,ratee=false,vue=true,amorcee=false;const grands=()=>[...besoin(PL.inst),...Object.keys(F).filter(n=>F[n]?.tard===2),'horizon_2.bin'].filter(n=>F[n]?.attend);\n/* the page really breathes here, whatever the slice */const coupe=()=>new Promise(r=>setTimeout(r,0));\n/** Its files only, quietly: somebody will want it soon. */const amorce=()=>{if(batie||encours||amorcee||here)return;amorcee=true;Promise.all(grands().map(n=>la(n))).catch(()=>{}).finally(()=>{amorcee=false})};\nasync function vallee(){if(batie)return;return encours??=(async()=>{if(here||petite)throw Error('la grande map : pas d’ici');if(ratee)throw Error('la grande map : page à recharger');\nconst p=(a,b)=>x=>avance('bati',a+(b-a)*Math.min(1,x),1);await arrive(grands());ratee=true;avance('bati',0,1);\nif(ILE===2&&!phone){await ouvre(Object.keys(PL.inst).filter(n=>A[n]?.pied));await souffle();accroche({inst:PL.inst},A,terrain,1e9);await coupe()}await relief(0,14);part=p(.06,.62);await build(PL.inst);part=null;avance('bati',.62,1);await coupe();NAT.masque(H,PL.inst,A,PL.routes,HOUSE,null);await coupe();\nawait tarmac(PL.routes,PL.ponts,fixed);avance('bati',.66,1);await coupe();if(SM)await poseVilles(SM,{tex,phone:phone||LEGER,to:fixed,ombre:uOmbre});avance('bati',.70,1);await coupe();\nfor(const[i,d]of(PL.dalles??[]).entries()){if(SM?.paves.has(i))continue;await slab(d,fixed,i);fixed.children.at(-1).renderOrder=.5}avance('bati',.72,1);await coupe();\nif(ILE===2){part=()=>avance('bati',.8,1);await villages("
+],
+[
+"monde.js",
+"fusion(fixed);C4=carreaux(chunks,fixed)}if(ILE===2)fixed.add(",
+"part=null;await coupe();fusion(fixed);await coupe();C4=carreaux(chunks,fixed);await coupe()}if(ILE===2)fixed.add("
+],
+[
+"monde.js",
+"for(const o of fixed.children)if(/^(rues |Lointain)/.test(o.name)||/^(rues |Lointain)/.test(o.material?.name??''))o.traverse(rends)}\n",
+"for(const o of fixed.children)if(/^(rues |Lointain)/.test(o.name)||/^(rues |Lointain)/.test(o.material?.name??''))o.traverse(rends)}\nbatie=true;ratee=false;avance('bati',1,1);setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200)})().finally(()=>{encours=null;part=null})}\n"
+],
+[
+"monde.js",
+"if(!v)FOND.cache();fixed.visible=v};",
+"if(!v)FOND.cache();fixed.visible=v;vue=v};"
+],
+[
+"monde.js",
+"async function enter(id,maison){if((here?.id??null)===(id??null))return here;",
+"async function enter(id,maison){if((here?.id??null)===(id??null)&&(id||vue))return here;"
+],
+[
+"monde.js",
+"objetsDeRue(A,base);const m=plan(id,A,json('portes.json'));H=m.H;",
+"objetsDeRue(A,base);const m=plan(id,A,json('portes.json'));await arrive(besoin(m.inst));H=m.H;"
+],
+[
+"monde.js",
+"let ic=1;setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200);setInterval(()=>{if(window.cz?.ready)rendBrut()},5000);",
+"let ic=1;setInterval(()=>{/* not while the big map is being made: what it has opened ahead would be shut again */if(window.cz?.ready&&!encours)rendBrut()},5000);"
+],
+[
+"monde.js",
+"async formes(...L){for(const n of L)",
+"async formes(...L){await ouvre(L);for(const n of L)"
+],
+[
+"monde.js",
+"skinOf,enter,get here(){return here},",
+"skinOf,enter,/** The big map: made or not, how it goes, and « never mind » while it is still being fetched. */vallee,amorce,get bati(){return batie},set suivi(f){suivi=f},get bouge(){return bouge},renonce(){lache?.(Error('annulé'))},get here(){return here},"
+],
+[
+"avant.js",
+"toutLa=()=>la(Object.keys(F).filter(n=>!F[n]?.tard&&",
+"toutLa=()=>la(Object.keys(F).filter(n=>!F[n]?.tard&&!F[n]?.fond&&"
+],
+[
+"jeu.js",
+"if((W.here?.id??null)===(id??null)&&(id||!away))return;gel++;let T;",
+"if((W.here?.id??null)===(id??null)&&(id||!away&&W.bati))return;gel++;let T;const t0=performance.now();"
+],
+[
+"jeu.js",
+"new Promise((_,r)=>{T=setTimeout(()=>r(Error('trop long')),window.CZ_VOYAGE??15e4)})",
+"/* as long as something still comes, one waits */new Promise((_,r)=>{T=setInterval(()=>{if(performance.now()-Math.max(t0,W.bouge)>(window.CZ_VOYAGE??15e4))r(Error('trop long'))},1000)})"
+],
+[
+"jeu.js",
+"function travelTo(id,doux){const p=",
+"function travelTo(id,doux){/* the big map was still being fetched: another place is wanted now */if(id)W.renonce();const p="
+],
+[
+"jeu.js",
+" const m=await W.enter(id),lieu=m?.K.esc?m.K:null;",
+" const m=await W.enter(id);if(!id&&!W.bati)await grande();const lieu=m?.K.esc?m.K:null;"
+],
+[
+"jeu.js",
+"async function trajet(id,doux){",
+"/** The big map is made the first time one goes there. What was put down on its empty ground when the game opened finds its true place. */\nasync function grande(){await W.vallee();/* nothing that moves stands there, then only the vehicles, as at the opening of the game */const M=W.movers.splice(0),C=away?away.cars:cars,L=parc(W);W.movers.push(...C.map(c=>c.e));let k=0;for(const c of[...C,...parked])if(c.kind==='quad'){const q=L[k++];if(q){c.home=[q[1],-q[2],q[3]*Math.PI/180];c.id=q[1]+'_'+q[2]}}await souffle();for(let i=0;i<2;i++)for(const c of C){neuve(c);settle(c);await souffle()}await AI.ile();W.movers.splice(0);W.movers.push(...M);await souffle();NAGE.ile()}\n/** What the loading says while something is on its way: true numbers. */\nW.suivi=(k,a,t)=>{if(k==='tel'&&t<4e5)return;const q=k==='tel'?`la map se télécharge… ${Math.round(a/1e6)} / ${Math.max(1,Math.round(t/1e6))} Mo`:`la map se construit… ${Math.round(100*a/t)} %`,p=k==='tel'?4+38*a/t:42+34*a/t;if(ECH?.film){ECH.dit(q,p);return}$('texte').textContent=q[0].toUpperCase()+q.slice(1);$('barre').style.width=p+'%'};\nasync function trajet(id,doux){"
+],
+[
+"jeu.js",
+"&&(away||ENT.voyage)&&m!=='survie'",
+"&&(away||!W.bati||ENT.voyage)&&m!=='survie'"
+],
+[
+"jeu.js",
+"if(!QUICK&&!(froid=AV.petit))await chaud();",
+"if(!QUICK&&!AV.petit)await chaud();froid=!W.bati||AV.petit;"
+],
+[
+"jeu.js",
+"$('charge').style.display='none';if((W.here?.id??null)===(id??null))return;partie++;",
+"$('charge').style.display='none';if((W.here?.id??null)===(id??null)&&(id||W.bati))return;partie++;"
+],
+[
+"jeu.js",
+"MENU.dit?.('La map n’a pas pu se charger. Relance la partie.')}",
+"MENU.dit?.(coupee(e))}\n/** Why a map has not come. */\nconst coupee=e=>/coupé/.test(e?.message??'')||navigator.onLine===false?'Connexion coupée pendant le téléchargement de la map. Vérifie ta connexion, puis relance la partie.':/recharger/.test(e?.message??'')?'La map n’a pas pu se construire. Recharge la page (F5), puis relance la partie.':'La map n’a pas pu se charger. Relance la partie.';"
+],
+[
+"echauffe.js",
+"if(n!==jeton)return;await c.travelTo(null,true).catch(e=>console.warn('échauffement',e));if(n!==jeton)return;if(W.here){/* the island did not come */stop();c.quit();c.dit('La map n’a pas pu se charger. Relance la partie.');return}",
+"if(n!==jeton)return;let faute=null;await c.travelTo(null,true).catch(e=>{faute=e;console.warn('échauffement',e?.message??e)});if(n!==jeton)return;if(W.here||!W.bati){/* the island did not come */stop();c.quit();c.dit(c.coupee(faute));return}"
+],
+[
+"echauffe.js",
+"const annule=()=>{if(!E.film)return;stop();c.quit()};",
+"const annule=()=>{if(!E.film)return;stop();W.renonce();c.quit()};"
+],
+[
+"jeu.js",
+"lieu:ILES[ILE],travelTo,begin,quit:()=>quit(),son:()=>sound(),",
+"lieu:ILES[ILE],travelTo,coupee,chauffe:async()=>{hands.visible=true;await chauffe()},begin,quit:()=>quit(),son:()=>sound(),"
+],
+[
+"ia.js",
+"for(let i=0;i<N*N;i++){const x=X(i),z=Z(i);if(W.terrain(x,z)<-.7&&W.floor(x,z,200)<.5)",
+"let barIle=null;/** Where one walks on the big map: looked at once it is made (jeu.js, grande), in slices. */async function ile(){ETG=null;N=448;CS=2;O=448;isle=null;for(const a of[wall,eau,bar,pain])a.fill(0);\nfor(let i=0;i<N*N;i++){if(i%N===0)await souffle();const x=X(i),z=Z(i);if(W.terrain(x,z)<-.7&&W.floor(x,z,200)<.5)"
+],
+[
+"ia.js",
+"const qD=body.clone();qD.radius=.32;for(const e of W.solids){if(e.leaf||",
+"const qD=body.clone();qD.radius=.32;let ks=0;for(const e of W.solids){if(!(++ks&63))await souffle();if(e.leaf||"
+],
+[
+"ia.js",
+"const barIle=(()=>{const L=new Uint8Array(N*N),",
+"barIle=await(async()=>{const L=new Uint8Array(N*N),"
+],
+[
+"ia.js",
+"for(let i=0;i<N*N-N;i++){if(wall[i])continue;const x=X(i),z=Z(i);for(const[o,b]of[[1,1],[N,2]])",
+"for(let i=0;i<N*N-N;i++){if(i%64===0)await souffle();if(wall[i])continue;const x=X(i),z=Z(i);for(const[o,b]of[[1,1],[N,2]])"
+],
+[
+"ia.js",
+"eau[j]=2;M.push(j)}}L=M}}}\n",
+"eau[j]=2;M.push(j)}}L=M}}}}\n"
+],
+[
+"ia.js",
+"shoot,survey,",
+"shoot,survey,ile,"
+],
+[
+"nage.js",
+"const ECH=[];{const place=[];",
+"const ECH=[];let echelles=null;/** The ladders of the quays: once the big map stands. */function ile(){if(echelles){scene.remove(echelles);echelles=null}ECH.length=0;const place=[];"
+],
+[
+"nage.js",
+"o.castShadow=o.receiveShadow=true;o.frustumCulled=false;scene.add(o)}}\n/** Somebody who pushes",
+"o.castShadow=o.receiveShadow=true;o.frustumCulled=false;scene.add(echelles=o)}}\nif(W.bati)ile();\n/** Somebody who pushes"
+],
+[
+"portes.js",
+"for(const n in W.A)for(const q of W.A[n].battants??[])if(W.A[q.m])mesh(q.m);\n",
+""
+],
+[
+"portes.js",
+"function arrive(){if(map===W.doors)return;map=W.doors;",
+"function arrive(){if(map===W.doors&&map.length===combien)return;map=W.doors;combien=map.length;for(const d of map)if(W.A[d.q.m])mesh(d.q.m);"
+],
+[
+"portes.js",
+"let map=null,cells=new Map,",
+"let map=null,combien=0,cells=new Map,"
+],
+[
+"portes.js",
+"matieres:()=>Object.values(meshes).flat()",
+"matieres:()=>{arrive();return Object.values(meshes).flat()}"
+],
+[
+"reseau.js",
+"setTimeout(()=>{if(R===r&&need){need.clear();ripe()}},45000)",
+"setTimeout(()=>{if(R===r&&need){need.clear();ripe()}},/* the big map may have to be fetched first */N.carte?45000:150000)"
+],
+[
+"ia.js",
+"import {cible} from './touche.js';",
+"import {cible} from './touche.js';import {souffle} from './avant.js';"
+],
+[
+"jeu.js",
+"function rate(id,e){",
+"function rate(id,e){/* he has chosen another place meanwhile */if(e?.message==='annulé')return;"
+],
+[
+"jeu.js",
+"AV.libre(NET);MENU.apply();",
+"/* a room of the Battle Royale: the files of its map come while one waits for the friends */NET.onRoom?.(r=>{if(/^(duo|trio)$/.test(r?.mode))W.amorce()});AV.libre(NET);MENU.apply();"
+],
+[
+"presse.js",
+"grandit=()=>{if(!window.cz?.ready)return;",
+"grandit=()=>{/* never while a map is on its way */if(!window.cz?.ready||window.cz.ENT?.voyage>0)return;"
+],
+[
+"echauffe.js",
+"dit('la map est prête',100);await dors(",
+"/* what the first pictures show is built behind the screen of the search, not after it */dit('la map est prête',96);await c.chauffe();if(n!==jeton)return;dit('la map est prête',100);await dors("
+],
+[
+"echauffe.js",
+"E.stop=stop;",
+"E.dit=dit;E.stop=stop;"
+],
+[
+"reseau.js",
+"if(R===r&&N.ech===1&&N.match===n&&need){need.clear();ripe()}},45000)",
+"if(R===r&&N.ech===1&&N.match===n&&need){need.clear();ripe()}},/* a friend may be fetching the big map for the first time */90000)"
+],
+[
+"nage.js",
+"matieres:()=>[drap,plafond,poudre,bul.o,rings.o]})}",
+"ile,matieres:()=>[drap,plafond,poudre,bul.o,rings.o]})}"
+],
+[
+"sols_monts.js",
+"const mats=[];for(const v of M.L){const{V}=v,R=await rue(",
+"const mats=[];for(const v of M.L){/* one town at a time, the page breathes between two */await new Promise(r=>setTimeout(r,0));const{V}=v,R=await rue("
+]
+]

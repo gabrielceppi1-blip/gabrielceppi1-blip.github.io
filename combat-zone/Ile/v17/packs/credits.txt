@@ -1,0 +1,2 @@
+Rien de pris ailleurs pour les packs : les 12 camouflages, les tissus, les 6 modèles de montres, les 12 emblèmes sont dessinés par le code du jeu (neuf/packs.js, neuf/montres.js).
+Les grandes images des packs et les cartes de joueur sont composées avec nos propres captures du jeu (v1.6 et carte 2) et nos soldats et armes déjà crédités.

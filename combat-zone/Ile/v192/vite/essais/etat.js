@@ -1,0 +1,1 @@
+const r={};for(const n of['a','b'])r[n]=globalThis.VV?.[n]?await Promise.race([globalThis.VV[n].evaluate(()=>[document.getElementById('texte')?.textContent,document.getElementById('barre')?.style.width,!!window.cz?.ready,Math.round(performance.now()/1000)]).catch(e=>e.message.slice(0,60)),new Promise(k=>setTimeout(()=>k('occupée'),6000))]):'pas de page';return r

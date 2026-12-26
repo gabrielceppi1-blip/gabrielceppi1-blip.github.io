@@ -1,0 +1,14 @@
+Matières de l'aciérie, du port, des hangars et des bases (équipe U). Photos retravaillées par nous (couleur, relief, usure), toutes CC0 :
+- Poly Haven, licence CC0 (https://polyhaven.com/license)
+  factory_wall                https://polyhaven.com/a/factory_wall                (ind_tole)
+  concrete_wall_006           https://polyhaven.com/a/concrete_wall_006           (ind_beton, relief et taches)
+  dirty_concrete              https://polyhaven.com/a/dirty_concrete              (ind_beton_use)
+  garage_floor                https://polyhaven.com/a/garage_floor                (ind_dalle)
+  metal_plate                 https://polyhaven.com/a/metal_plate                 (ind_larmee)
+- ambientCG, licence CC0 (https://docs.ambientcg.com/license/)
+  PaintedMetal012             https://ambientcg.com/view?id=PaintedMetal012       (ind_peint)
+  MetalPlates013              https://ambientcg.com/view?id=MetalPlates013        (ind_plaques, ind_ondulee)
+  Concrete031                 https://ambientcg.com/view?id=Concrete031           (ind_beton)
+  Fabric030                   https://ambientcg.com/view?id=Fabric030             (ind_toile)
+Matières partagées avec les maisons (kit_brique, kit_brique_claire, kit_crepi, kit_planches, kit_poutre, kit_bois_peint, kit_fer, kit_zinc) : voir credits_matieres.txt de l'équipe T.
+Tout le reste est fait par nous, sans modèle pris ailleurs : bâtiments, machines, grues, meubles, caillebotis, filet, enseignes, affiches, panneaux et marques (ind_signes). Noms inventés : Aciérie Corvanne, Port-Méral, Entrepôts du Val, Fret Cendré, Coopérative de Montambre, Transit du Lac, Scierie de Bois-Doré, Camp Valtour, 3e bataillon de montagne, Péage du col, Lignes de Montambre.

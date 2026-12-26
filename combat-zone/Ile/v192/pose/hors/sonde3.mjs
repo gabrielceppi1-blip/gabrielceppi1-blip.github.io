@@ -1,0 +1,3 @@
+import {charge} from './nav.mjs';const[,,id,x0,x1,y0_,y1,z0,z1]=process.argv;const{S,y0}=await charge(id);const f=S.f,a=[x0,x1,y0_,y1,z0,z1].map(Number),out=new Map;
+for(let i=0;i<f.length;i+=9){const X=[f[i],f[i+3],f[i+6]],Y=[-f[i+2],-f[i+5],-f[i+8]],Z=[f[i+1]-y0,f[i+4]-y0,f[i+7]-y0];if(Math.max(...X)<a[0]||Math.min(...X)>a[1]||Math.max(...Y)<a[2]||Math.min(...Y)>a[3]||Math.max(...Z)<a[4]||Math.min(...Z)>a[5])continue;const k=[Math.min(...X),Math.max(...X),Math.min(...Y),Math.max(...Y),Math.min(...Z),Math.max(...Z)].map(v=>v.toFixed(2)).join(' ');out.set(k,(out.get(k)??0)+1)}
+console.log(out.size);for(const k of[...out.keys()].slice(0,40))console.log(k)

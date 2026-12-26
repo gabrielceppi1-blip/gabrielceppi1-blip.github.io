@@ -1,0 +1,6 @@
+"m":"solo","seed":911,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"quatuor","seed":912,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"survie","carte":"ligne","seed":913,"sec":3600,"ms":50000,"vie":85,"balles":1
+"m":"mme","carte":"quai7","seed":914,"sec":420,"ms":26000
+"m":"rd","carte":"cite","seed":915,"sec":420,"ms":26000
+"m":"melee","carte":"hameau","seed":916,"sec":420,"ms":26000

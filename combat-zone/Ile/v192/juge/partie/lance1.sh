@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/juge/partie; bash ouvre.sh 3500 > log/ouvre.log 2>&1; : > log/marche.log; for k in rotonde chai serre cloitre palace theatre toits train; do bash suite.sh marche "marche2.js={\"k\":\"$k\",\"n\":600,\"ms\":30000}"; done
+: > log/p2.log; for k in cloitre serre toits palace theatre; do bash suite.sh p2 "manche.js={\"m\":\"esc\",\"k\":\"$k\",\"sec\":900,\"ms\":60000,\"lignes\":2,\"nul\":1}"; done; bash suite.sh p2 'vote.js={"m":"esc","v":1,"encore":1}'

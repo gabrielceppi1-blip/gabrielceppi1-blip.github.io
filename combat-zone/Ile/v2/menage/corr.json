@@ -1,0 +1,1067 @@
+[
+[
+"regles.js",
+"SOL=[0,0,0,1,1,1,3,3,",
+"ARMES_SOL=[0,0,0,1,1,1,3,3,"
+],
+[
+"regles.js",
+"pick(SNIPE):pick(SOL)",
+"pick(SNIPE):pick(ARMES_SOL)"
+],
+[
+"lieux_esc.js",
+"const tex=(n,c,q={})=>{const k=n+(c?1:0);",
+"const tex=(n,c,q={})=>{if(n==='tree_small_02_loin.webp')n='esct_arbre_loin.webp';const k=n+(c?1:0);"
+],
+[
+"loot.js",
+"if(p)O.multiply(new T.Matrix4().makeTranslation(p));else if(!w&&i.k!=='plaque'&&i.k!=='sac')O.multiply(new T.Matrix4().makeTranslation(0,-.09,0))",
+"if(p)O.multiply(p.ici??=new T.Matrix4().makeTranslation(p));else if(!w&&i.k!=='plaque'&&i.k!=='sac')O.multiply(BAS_)"
+],
+[
+"loot.js",
+"const HOVER={arme:.78,",
+"const BAS_=new T.Matrix4().makeTranslation(0,-.09,0),HOVER={arme:.78,"
+],
+[
+"loot.js",
+"for(const o of[beam,ring,aura])o.material.vertexShader=o.material.vertexShader;\n",
+""
+],
+[
+"jeu.js",
+"if(!arm.ammo)wait=Math.max(wait,.25);if(!arm.ammo)wait=Math.max(wait,.25);",
+"if(!arm.ammo)wait=Math.max(wait,.25);"
+],
+[
+"jeu.js",
+"BR.chart(mp,u,big);if(small&&!big){}",
+"BR.chart(mp,u,big)"
+],
+[
+"jeu.js",
+"import {gear} from './equipement.js';\n",
+""
+],
+[
+"jeu.js",
+"(mode==='sol'||mode==='spec'&&false)&&!ride",
+"mode==='sol'&&!ride"
+],
+[
+"jeu.js",
+"import {EN,choisir} from './atouts.js'",
+"import {EN} from './atouts.js'"
+],
+[
+"jeu.js",
+"for(const n in F)if(n.endsWith('.mp3'))venu(n).then(()=>audio.decodeAudioData(bytes(n).buffer)).then(b=>S[n.slice(0,-4)]=b,()=>{});",
+"for(const n in F)if(n.endsWith('.mp3')&&!SONS_Z.test(n))ouvreSon(n);"
+],
+[
+"jeu.js",
+"function sound(){if(audio){",
+"/** Heard among the dead only: opened with the first match of zombies. */\nconst SONS_Z=/^(voix_(?!sb_)|fin_|musique_(boss|depart|finale))/,ouvreSon=n=>venu(n).then(()=>audio.decodeAudioData(bytes(n).buffer)).then(b=>S[n.slice(0,-4)]=b,()=>{});let sonsZ_=0;const sonsZ=()=>{if(sonsZ_||!audio)return;sonsZ_=1;for(const n in F)if(n.endsWith('.mp3')&&SONS_Z.test(n))ouvreSon(n)};\nfunction sound(){if(audio){"
+],
+[
+"jeu.js",
+"if(m&&m!=='sol'){GAL.sort?.();MENU.mine()}sound();",
+"if(m&&m!=='sol'){GAL.sort?.();MENU.mine()}sound();if(m==='survie')sonsZ();"
+],
+[
+"menu.js",
+"const l=C.level(),fresh={passe:ready()>0,arsenal:!me.vu.arsenal||AC.neuves(),boutique:me.vu.boutique!==me.jour,defis:prets()>0,caserne:PZ.pret()},ici=famille(tab);return`<div class=\"haut\"><div class=\"logo\">${LOGO}<b>COMBAT ZONE</b></div><nav>${TABS.map(([k,t])=>`<button data-tab=\"${k}\" class=\"${ici===k?'ici':''}\">${t}${fresh[k]?'<i class=\"point\"></i>':''}</button>`).join('')}</nav><button class=\"orr\" data-tab=\"boutique\" title=\"Tes pièces\">${COIN}${fr(me.argent)}</button><button class=\"moi\" data-tab=\"caserne\" data-col=\"carte\" style=\"background:linear-gradient(90deg,rgba(9,12,13,.90),rgba(9,12,13,.42)),url(${BQ.fond(me.fond)}) center/cover\"><b>${nomBeau(me)}</b><small>${PZ.petit(true)}NIVEAU ${l.n}</small><u><i style=\"width:${l.x/l.m*100}%\"></i></u></button>${places()}<button class=\"ico\" data-tab=\"options\" title=\"Options\" aria-label=\"Options\">${ROUE}</button><button class=\"ico sort\" data-win=\"quitter\" title=\"Quitter\" aria-label=\"Quitter\">${SORTIE}</button></div>`}\n",
+"}\n"
+],
+[
+"menu.js",
+"const L=exp().sort((a,b)=>b.pret-a.pret||a.fini-b.fini),n=L.filter(e=>e.pret).length,OU={contrats:'Battle Royale, au téléphone',caisses:'En Battle Royale',kills:'Battle Royale ou multijoueur',tetes:'Dans tous les modes',zombies:'En zombies',duel:'Battle Royale, quand tu tombes',top10:'En Battle Royale',achats:'À un shop, dans la partie',vagues:'En zombies',plaques:'Dans la partie',vehicule:'En Battle Royale'};return'<div class=\"sombre\"></div>'+title('Défis')+`<section class=\"jour\"><h4>Du jour<em>Nouveaux dans ${left()}</em></h4>${today().map(k=>{const[t,m]=DAILY[k],x=me.fait[k]??0;return`<div class=\"qj${x>=m?' ok':''}\"><b>${t}</b><small>${OU[k]} · 300 XP et 100 pièces</small><div class=\"jge\"><i><u style=\"width:${x/m*100}%\"></u></i>${x>=m?'FAIT':x+' / '+m}</div></div>`}).join('')}</section><section class=\"long\"><h4>De carrière<em>${n?n+(n>1?' récompenses t’attendent':' récompense t’attend'):'Comptés sur tes vraies parties'}</em></h4><div class=\"liste3\">${L.map(({q,pris,v,m,r,fini,pret,n})=>`<div class=\"ql${fini?' fini':''}\"><div><b>${q.t}${/manche|niveau$/.test(q.t)?' '+m:''}</b><small>ÉTAPE ${Math.min(pris+1,n)} SUR ${n}</small><div class=\"jge\"><i><u style=\"width:${Math.min(100,v/m*100)}%\"></u></i>${fr(Math.min(v,m))} / ${fr(m)}</div></div>${fini?'<span>Terminé</span>':pret?`<button data-prime=\"${q.id}\">RÉCUPÉRER<span>${typeof r==='number'?`${fr(r)} pièces`:things[r[0]].t(r[1])}</span></button>`:`<span>${cadeau(r)}</span>`}</div>`).join('')}</div></section>`+bas(NAV)}\n",
+"}\n"
+],
+[
+"menu.js",
+"const s=me.stats,l=C.level(),g=grade(l.n,l.x/l.m),P=me.parMode??{};let h='<div class=\"sombre\"></div>'+title('Collection')+pills(COLS.map(q=>q[0]==='prestige'&&PZ.pret()?[q[0],q[1]+'<i class=\"nvp\"></i>']:q),colp,'col')+'<section class=\"cas\">';\n if(colp==='carte'){const b=GUNS().slice().sort((x,y)=>C.gun(y.n).kills-C.gun(x.n).kills)[0],box=(v,t,x='')=>`<div class=\"${x}\"><b>${v}</b><span>${t}</span></div>`,m=Math.max(s.vague,...Object.values(me.records??{}).map(r=>r.manche??0));\n  h+=`<div class=\"prof\"><div class=\"profil\"><div class=\"fondc\" style=\"background-image:url(${BQ.fond(me.fond)})\"></div><div class=\"qui\"><button class=\"emb\" data-col=\"emblemes\" title=\"Changer d’emblème\">${emb(me.embleme)}</button><div><h2>${nomBeau(me)}</h2><div class=\"gd\">${insigne(g.i)}${g.t}</div></div>${PZ.grand()}</div><div class=\"niv\"><div><span>Niveau ${l.n}</span><span>${fr(l.x)} / ${fr(l.m)} XP</span></div><u><i style=\"width:${l.x/l.m*100}%\"></i></u></div><div class=\"ident\"><span>Identifiant</span><span class=\"id\">${me.id}</span></div>${champClan(me)}<div class=\"mieux\"><img src=\"${gpic(b.n)}\" alt=\"\"><span><small>Arme favorite</small><b>${nomArme(b.n)}</b><small>${fr(C.gun(b.n).kills)+plur(C.gun(b.n).kills)}</small></span></div>${maSpe().replace(\" panneau\",\"\")}${mesAtouts()}<div class=\"pb\"><button class=\"bt\" data-win=\"amis\">Amis</button><button class=\"bt\" data-win=\"palmares\">Palmarès</button><button class=\"bt\" data-copie=\"id\">Copier l’identifiant</button><button class=\"bt\" data-tab=\"options\" data-page=\"compte\">Mon compte</button></div></div><div class=\"chif\">${box(fr(s.kills),'Éliminations','x')+box((s.kills/Math.max(1,s.morts)).toFixed(2).replace('.',','),'Par mort')+box(fr(s.victoires),'Victoires')+box((s.parties?Math.round(s.victoires/s.parties*100):0)+'<small>%</small>','De victoires')+box(fr(s.tetes),'Tirs à la tête')+box((s.tirs?Math.round(s.touches/s.tirs*100):0)+'<small>%</small>','Précision')+box(m,'Meilleure manche')+box(hm(s.temps).replace(/ (min|h)/,'<small>$1</small>'),'Temps de jeu')+box(fr(s.parties),'Parties jouées')+box(fr(s.top10),'Fois dans les 10')+box(fr(s.duels),'Duels gagnés')+box(fr(s.nukes??0),'Nukes lâchées')}</div></div>`}\n else if(colp==='prestige')h+=PZ.page();else if(colp==='armes')h+=`<div class=\"garmes\">${GUNS().map(a=>{const w=C.wlevel(a.n),k=C.gun(a.n);return`<button class=\"ga\" data-tab=\"arsenal\" data-arme=\"${a.n}\"><b>${nomArme(a.n)}</b><em>${w.n}</em><img src=\"${gpic(a.n)}\" alt=\"\"><small><span>${fr(k.kills)+plur(k.kills)}</span><span>${w.n<20?fr(w.x)+' / '+fr(w.m)+' XP':'MAX'}</span></small><u><i style=\"width:${w.x/w.m*100}%\"></i></u></button>`}).join('')}</div>`;\n else if(colp==='records'){const L=Object.entries(P).sort((a,b)=>b[1].p-a[1].p);h+=`<div class=\"recs\"><div class=\"bloc\"><h4>Par mode</h4>${L.length?`<table class=\"tab\"><tr><th>Mode</th><th>Parties</th><th>Victoires</th><th>Éliminés</th><th>Meilleure</th></tr>${L.map(([t,q])=>`<tr><td>${t}</td><td>${fr(q.p)}</td><td>${fr(q.v)}</td><td>${fr(q.k)}</td><td class=\"g\">${q.m?fr(q.m)+plur(q.m):'—'}</td></tr>`).join('')}</table>`:'<p>Joue une partie : tes records par mode arriveront ici.</p>'}<h4 style=\"margin-top:calc(26*var(--u))\">Mes meilleures parties</h4>${me.histoire.length?`<table class=\"tab hist\"><tr><th>Date</th><th>Mode</th><th>Éliminés</th><th>Résultat</th></tr>${[...me.histoire].sort((a,b)=>b.w-a.w||b.k-a.k).slice(0,5).map(p=>`<tr><td>${new Date(p.d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</td><td>${p.t}</td><td>${fr(p.k)}</td><td class=\"${p.w?'g':''}\">${p.w?'Victoire':p.p}</td></tr>`).join('')}</table>`:'<p>Rien encore.</p>'}</div><div>${(c.zmaps??[]).map(m=>{const r=me.records?.[m.id];return`<button class=\"zrec\" data-zombies=\"1\" ${bg(c.mapPic(m.id))}><div><b>${m.t}</b>${r?`<strong>Manche ${r.manche}</strong><small>${fr(r.tues)} éliminés · le ${new Date(r.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</small>`:'<strong>Pas encore de record</strong><small>Va y tenir quelques manches.</small>'}</div></button>`}).join('')}</div></div>`}\n else if(colp==='camos')h+=`<div class=\"grille\">${Object.keys(CAMOS).map(k=>`<button class=\"cs\" data-achat=\"c:${k}\" style=\"--r:${RARE[CAMOS[k].r]};background-image:${tile(k)}\">${me.camos.includes(k)?'':`<span class=\"vr\">${LOCK}</span>`}<b>${CAMOS[k].t}</b></button>`).join('')}</div>`;\n else if(colp==='emblemes')h+=`<div class=\"grille gemb\">${Object.keys(EMB).map(k=>{const own=me.emblemes.includes(k);return`<button class=\"cs${me.embleme===k?' ici':''}\" ${own?`data-emb=\"${k}\"`:`data-achat=\"e:${k}\"`} style=\"--r:${RARE[things.e.r(k)]}\">${emb(k)}${own?'':`<span class=\"vr\">${LOCK}</span>`}<b>${EMB[k][0]}</b></button>`}).join('')}</div>`;\n else if(BQ.col[colp])h+=BQ.col[colp]();else if(colp==='tenues')h+=`<div class=\"grille gten\">${Object.keys(TENUES).map(k=>`<button class=\"tn${me.tenue===k?' ici':''}\" data-achat=\"t:${k}\" style=\"--r:${RARE[TENUES[k].r]}\"><img src=\"${V.bust(k)}\" alt=\"\"><b>${TENUES[k].t}</b>${me.tenues.includes(k)?'':`<span class=\"vr\">${LOCK}</span>`}</button>`).join('')}</div>`;\n else h+=me.histoire.length?`<div class=\"bloc\"><h4>Tes 30 dernières parties</h4><table class=\"tab hist\"><tr><th>Date</th><th>Mode</th><th>Éliminés</th><th>Durée</th><th>Résultat</th></tr>${me.histoire.map(p=>`<tr><td>${new Date(p.d).toLocaleDateString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${p.t}</td><td>${p.k}</td><td>${hm(p.s)}</td><td class=\"${p.w?'g':''}\">${p.w?'Victoire':p.p}</td></tr>`).join('')}</table></div>`:'<div class=\"bloc\"><p>Aucune partie pour l’instant. Ton historique arrivera ici.</p></div>';return h+'</section>'+bas(NAV)}\n",
+"}\n"
+],
+[
+"menu.js",
+"const n=passN(),x=me.passe.xp-n*STEP;return title('Passe de combat')+`<section class=\"passe panneau\"><small>Saison 1 · gratuit pour tout le monde</small><h2>Palier ${n}</h2><p>Joue pour avancer : chaque palier donne une récompense, sans jamais payer.</p><div class=\"br2\"><div><i style=\"width:${n>=PASS.length?100:x/STEP*100}%\"></i></div><em>${n>=PASS.length?'Terminé':fr(x)+' / '+STEP}</em></div>${ready()?`<button class=\"bt bleu\" data-tout=\"1\">Tout récupérer (${ready()})</button>`:''}</section><div class=\"pal\">${PASS.map(([k,v],i)=>{const got=me.passe.pris.includes(i),ok=i<n;return`<button class=\"pl${got?' fait':ok?' pret':''}\" data-palier=\"${i}\" style=\"--r:${k==='a'?'#d9a441':RARE[things[k].r(v)]}\"><span class=\"n\">${i+1}</span>${k==='a'?`<span class=\"gp\">${COIN}${v}</span>`:art(k,v)}<b>${k==='a'?'Pièces':things[k].t(v)}</b><u>${got?'Récupéré':ok?'Récupérer':'Verrouillé'}</u></button>`}).join('')}</div>`+bas(NAV)}\n",
+"}\n"
+],
+[
+"menu.js",
+"if(tab==='mort')return`<div style=\"position:absolute;inset:0;background:linear-gradient(rgba(8,11,12,.35),rgba(8,11,12,.7)),url(${out.im}) center/cover\"></div><section class=\"arret\"><div><small>${out.place}e sur 60 · ${out.kills} éliminé${out.kills>1?'s':''}</small><h1>Éliminé</h1><p>${out.why||''}</p><button class=\"grand vert\" data-go=\"\">Regarder la partie</button><button class=\"bt\" data-quit=\"1\">Retour au menu</button><p>${s.alive} joueurs encore en vie. La partie continue jusqu’au dernier.</p></div><button class=\"relance\" data-encore=\"1\">Relancer<small>Battle Royale · ${s.duo===3?'trio':s.duo?'à deux':'solo'}</small></button></section>`;\n return`<section class=\"arret\"><div><small>${s.titre??(s.arene?(MODES().find(m=>m.id===s.arene)?.t??'Multijoueur')+(DUR.on?' · Hardcore':''):s.br?s.survie?'Zombies':'Battle royale':'Entraînement')}</small><h1>${s.br&&!s.survie&&!s.arene?'Menu':'Pause'}</h1><p>${s.br&&!s.survie&&!s.arene?'La partie continue sans toi : reviens vite, on peut te tuer pendant ce temps.':'Ta partie est gardée. '+(c.net?.on&&c.net.others.length?'Tes amis continuent de jouer.':'Rien ne bouge tant que tu es ici.')}</p><button class=\"grand vert\" data-go=\"\">Reprendre</button><button class=\"bt\" data-tab=\"options\">Options</button><button class=\"bt ${sure===true?'r':''}\" data-quit=\"${sure===true||s.spec?1:0}\">${sure===true?'Sûr ? Clique encore pour arrêter':'Retour au menu'}</button><button class=\"bt ${sure===2?'r':''}\" data-ferme=\"${sure===2?1:2}\">${sure===2?'Sûr ? Clique encore pour fermer':'Quitter le jeu'}</button></div>${s.arene?`<div class=\"chx\"><h4>Tes classes</h4><p>${neuve?`<b>${esc(me.classes[me.choix].nom)}</b> : tu la prends à ${s.arene==='rd'?'la prochaine manche':'ton prochain retour au combat'}.`:`Choisis-en une : tu la prends à ${s.arene==='rd'?'la prochaine manche':'ton prochain retour au combat'}.`}</p>${classes('rgp')}</div>`:''}</section>`}\n",
+"}\n"
+],
+[
+"menu.js",
+"/** The lobby of the Battle Royale: the soldier, what he carries, and one big button. */\nfunction royale(){const deux=choix(url,!!groupe());const r=groupe(),n=r?.joueurs.length??1,im=url('carte.webp');return`<div class=\"carre\">${rang()}${maSpe()}${mesArmes()}${deux?'':'<p class=\"inf\">La zone finit à <b>120 endroits</b> différents.<br><b>25 éliminations</b> sans mourir : la <b>nuke</b>.</p>'}</div><div class=\"droit\">${bilan()}${jours()}</div>${deux}<div class=\"mcs\"><button data-mode=\"solo\" class=\"${mode==='solo'?'ici':''}\" ${bg(im)}><span><b>Solo</b><small>${r?'Chacun pour soi, entre vous':(hasard()?'Map au hasard':ILES[ILE].t)+' · 60 joueurs'}</small></span></button><button data-mode=\"duo\" class=\"${mode==='duo'?'ici':''}\" ${bg(im)}><span><b>Équipe</b><small>${r?`Vous ${n===2?'deux':n===3?'trois':'quatre'} contre tous`:'Avec un bot, ou jusqu’à 3 amis'}</small></span></button></div><button class=\"go\" data-lance=\"1\"><small>BATTLE ROYALE · ${mode==='trio'?'TRIO':mode==='duo'?r?'ÉQUIPE DE '+n:'DUO':'SOLO'}</small>JOUER</button>`+bas([['↵','Choisir'],['J','Jouer'],['I','Inviter un ami'],['Échap','Retour']])}\n",
+""
+],
+[
+"menu.js",
+"const REGLES={mme:'Deux équipes de 6. La première à 100 éliminations gagne. Tu reviens au combat en 3 secondes.',h24:'Deux équipes de 5 sur une toute petite carte. La première à 100 gagne. Tu reviens en une seconde et demie : ça ne s’arrête jamais.',melee:'Dix joueurs, aucun ami. Le premier à 30 éliminations gagne.',rd:'Une équipe pose la bombe, l’autre l’en empêche. Une seule vie par manche, quatre manches pour gagner.'};\nfunction ligne(){const L=MODES(),dur=!!me.dur,r=groupe(),m=mmode==='rapide'?RAPIDE:mmode==='prive'?PRIVE:L.find(x=>x.id===mmode)??RAPIDE;mmode=m.id;if(!mini().some(k=>k.id===carte))carte='';if(r&&!L.find(x=>x.id===pmode)?.net)pmode='mme';\n const nb=n=>n+' carte'+(n>1?'s':''),row=(k,t,d,n,i,x='')=>`<button data-mm=\"${k}\" class=\"${m.id===k?'ici':''}${x}\"><i ${bg(i)}></i><span><b>${t}</b><small>${d}</small></span><em>${n}</em></button>`,q=x=>r&&!x.net?' hors':'';\n const liste=row('rapide','Partie rapide','Un mode au hasard parmi ceux que tu coches',coches().length+' mode'+(coches().length>1?'s':''),c.mapPic('usine'))+L.map(x=>row(x.id,x.t,r&&!x.net?'Pas encore possible avec des amis':x.d,nb(x.id==='h24'?mini().length:lieux2(x.id).length),x.img?.(),q(x))).join('')+row('prive','Partie privée','Tu choisis le mode et la carte, avec tes amis','',c.mapPic('depot9'));\n let h=`<div><h3>${m.t}${dur?'<u>HARDCORE</u>':''}</h3><p>${m===RAPIDE?'Un mode tiré au hasard parmi ceux que tu coches, et une carte avec. Les places libres sont prises par des bots.':m===PRIVE?'Ta partie, tes règles. Invite jusqu’à 3 amis avec le « + » en haut ; les autres places sont pour les bots.':REGLES[m.id]}</p></div>`;\n if(m===RAPIDE)h+=`<div><h4>Modes tirés au hasard</h4><div class=\"coches\">${L.map(x=>`<button data-coche=\"${x.id}\" class=\"${coches().includes(x.id)?'ici':''}\"><i></i>${x.t.replace(' par équipe','').replace('Recherche et destruction','Recherche, destruction')}</button>`).join('')}</div></div>`;\n const h24=(m===PRIVE?pmode:m.id)==='h24',cs=(id,k,cl='')=>`<button data-${id}=\"${k.id}\" class=\"${(id==='pcarte'?pcarte:carte)===k.id?'ici':''}${cl}\" title=\"${k.t}\" ${bg(c.mapPic(k.id))}>${h24?`<b>${k.t}</b>`:''}</button>`;\n if(m===PRIVE)h+=`<div><h4>Mode</h4><div class=\"coches\">${L.map(x=>`<button data-pmode=\"${x.id}\" class=\"${pmode===x.id?'ici':''}\"${r&&!x.net?' disabled style=\"opacity:.4\"':''}><i></i>${x.t.replace(' par équipe','').replace('Recherche et destruction','Recherche, destruction')}</button>`).join('')}</div></div>`;\n {const P=m===PRIVE,cur=P?pcarte:carte,nom=(c.maps??[]).find(k=>k.id===cur)?.t;if(h24)h+=`<div class=\"car\"><h4>Carte</h4><div class=\"minis gros\"><button data-${P?'pcarte':'carte'}=\"toutes\" class=\"deux${cur?'':' ici'}\" style=\"background-image:url(${c.mapPic(mini()[0].id)}),url(${c.mapPic(mini()[1].id)});background-size:50% 100%;background-position:0 0,100% 0;background-repeat:no-repeat\"><b>Les deux</b></button>${mini().map(k=>cs(P?'pcarte':'carte',k)).join('')}</div></div>`;\n else h+=`<div class=\"car\"><h4>Cartes<em>${P?nom??'Au hasard : clique pour choisir':'Au hasard, jamais deux fois de suite'}</em></h4><div class=\"minis${P||m===RAPIDE?'':' cinq'}\">${lieux2(P?pmode:m.id).map(k=>P?cs('pcarte',k):`<i title=\"${k.t}\" ${bg(c.mapPic(k.id))}>${m===RAPIDE?'':`<b>${k.t}</b>`}</i>`).join('')}</div></div>`}\n h+=`<div class=\"ser\"><h4>Séries d’éliminations<em>sans mourir</em></h4><div class=\"series\">${STREAKS.map(s=>`<span class=\"${s.id}\" title=\"${s.d}\"><i><em>${s.n-(me.atouts.includes('presse')?1:0)}</em>${icon(s.id,40)}</i>${s.id==='nuke'?'NUKE':s.t.replace(' guidé','').replace(' aérienne','').replace(' d’attaque','')}</span>`).join('')}</div></div><div class=\"eqp\"><h4>Mon équipement</h4><div class=\"equip\">${mesAtouts()}${mesArmes()}</div></div>`;\n return title('Multijoueur','jouer')+`<div class=\"choix2\"><button data-dur=\"0\" class=\"${dur?'':'ici'}\">STANDARD</button><button data-dur=\"1\" class=\"${dur?'ici':''}\">HARDCORE</button><p>${dur?'30 points de vie, pas de viseur. Tes balles blessent tes alliés.':'100 points de vie, viseur, carte et plaques.'}</p></div><section class=\"lmodes\">${liste}</section>${last&&!phone?`<div class=\"milieu\">${bilan()}</div>`:''}<aside class=\"fiche\">${h}</aside>${classes('rg1')}<button class=\"go large\" data-lance=\"1\"><small>${m.t.toUpperCase()} · ${dur?'HARDCORE':'STANDARD'}${r?' · GROUPE DE '+r.joueurs.length:''}</small>JOUER</button>`+bas([['↵','Choisir'],['J','Jouer'],['H','Hardcore'],['F','Cocher les modes'],['I','Inviter'],['Échap','Retour']])}\n",
+""
+],
+[
+"menu.js",
+"tab==='br'?royale():tab==='ligne'?ligne():",
+""
+],
+[
+"menu.js",
+"if(tab==='ligne')h=`<div class=\"fondim\" ${bg(c.mapPic(mmode==='h24'?carte||'cale':mmode==='prive'?pcarte||'depot9':{rapide:'usine',mme:'base',melee:'quai7',rd:'bourg'}[mmode]))}></div><div class=\"ombre\"></div>`;",
+""
+],
+[
+"menu.js",
+"else if(libre&&k==='j'&&(tab==='br'||tab==='ligne')){c.tic();lance()}else if(libre&&k==='h'&&tab==='ligne'){c.tic();me.dur=me.dur?0:1;DUR.veut=me.dur;C.save();draw()}else if(libre&&k==='f'&&tab==='ligne'){c.tic();mmode='rapide';draw();root.classList.add('clavier');root.querySelector('.coches button')?.focus()}",
+""
+],
+[
+"menu.js",
+"const mesAtouts=()=>`<div class=\"mesat\">${me.atouts.map(k=>`<button data-tab=\"arsenal\" data-sous=\"atouts\">${signe(k,30)}${ATOUTS[k].t}</button>`).join('')}</div>`,mesArmes=()=>`<div class=\"mien\">${me.classe.map(n=>`<button data-tab=\"arsenal\" data-arme=\"${n}\"><img src=\"${gpic(n)}\" alt=\"\"><b>${nomArme(n)}</b></button>`).join('')}</div>`,maSpe=()=>`<button class=\"maspe panneau\" data-tab=\"arsenal\" data-sous=\"spe\">${dessin(me.spe,40)}<span><small>MA SPÉCIALITÉ</small><b>${SPE[me.spe].t}</b></span></button>`;\n",
+""
+],
+[
+"menu.js",
+"const bilan=()=>last?`<div class=\"bloc bilan\"><h4>Dernière partie${last.dur?'<em class=\"dur\">HARDCORE</em>':''}${PZ.niveau()}</h4><h2>${last.title}</h2><p>${last.why??''}</p><div class=\"gr\"><span>${last.wave?'Manche':last.score&&!/e/.test(last.score)?'Score':'Place'}<b>${last.wave||last.score||(last.won?'1er':last.place+'e')}</b></span><span>Éliminés<b>${last.kills??0}</b></span><span>Temps<b>${last.time/60|0}:${String(last.time%60|0).padStart(2,'0')}</b></span><span>XP<b>+${fr(last.xp)}</b></span><span>Pièces<b>+${fr(last.or)}</b></span></div>${PZ.ligne()}</div>`:'';\n",
+""
+],
+[
+"menu.js",
+"const rang=()=>{const l=C.level(),g=grade(l.n,l.x/l.m);return`<button class=\"grade panneau\" data-tab=\"caserne\" data-col=\"carte\"><b>${g.t}</b>${insigne(g.i)}<u><i style=\"width:${g.d*100}%\"></i></u><small>${g.suite?'Prochain grade : '+g.suite:'Grade le plus haut'}</small></button>`};\n",
+""
+],
+[
+"salon.js",
+"return tete('Zombies','Survie','Choisis où tu veux tenir.','MENU')+`<div class=\"deux\">${c.maps.map(m=>{const r=recs()[m.id],s=c.SA().get(m.id);return`<button data-carte=\"${m.id}\"><i style=\"background-image:url(${c.pic(m.id)})\"></i><div><h2>${esc(m.t)}</h2><p>${LIEUX[m.id]?.[1]??m.s??''}</p>${r?`<u>RECORD · MANCHE ${r.manche}</u>`:''}${s?`<u class=\"k\">PARTIE GARDÉE · MANCHE ${s.manche}</u>`:''}</div></button>`}).join('')}</div>`}\n",
+"}\n"
+],
+[
+"salon.js",
+"return tete(esc(nom(S.carte)),'Survie',S.fin?`Dernière partie : manche ${S.fin.manche}, ${fr(S.fin.tues)} éliminés.`:LIEUX[S.carte]?.[1])+`<div class=\"col\">${s?go('reprend',`Reprendre · manche ${s.manche+1}`,`Ta partie gardée du ${date(s.date)}, avec ${fr(s.cash)} $.`,'fort'):''}${go('seul','Jouer seul',s?'Une nouvelle partie. À la manche 5, elle remplace celle qui est gardée.':'Ta partie se garde toute seule, toutes les 5 manches.',s?'':'fort')}${go('ligne','Partie en ligne','On cherche de vrais joueurs, jusqu’à 4.')}${go('prive','Partie privée','Avec tes potes, et jusqu’à 3 bots.')}${S.code?`<form data-f=\"code\"><input maxlength=\"5\" placeholder=\"Code à 5 lettres\" autocomplete=\"off\" spellcheck=\"false\"><button type=\"submit\">OK</button></form>`:go('code','J’ai un code','','fin')}${go('rec','Classements','','fin')}</div>`+(S.dit?bas(S.dit,'Tu peux réessayer, ou jouer seul.'):'')+(S.rec?classement():'')}\n",
+"}\n"
+],
+[
+"salon.js",
+"return tete(esc(nom(r.carte||S.carte)),r.prive?'Privée':'En ligne','','QUITTER LE SALON')+`<div class=\"col\">${r.etat==='recherche'?'':go('pret',moi?.pret?'Prêt':'Je suis prêt',moi?.pret?'Clique encore pour annuler.':n<2&&!r.prive?'La partie part dès qu’un joueur arrive et qu’il est prêt aussi.':'',moi?.pret?'oui':'fort')}${r.hote&&(r.prive||n<2)&&r.etat==='salon'?go('lance',n<2?r.prive&&bots?'Lancer avec mes bots':'Lancer maintenant':'Lancer sans attendre',n<2&&!r.prive?'Commencer seul, sans attendre les autres.':'','fin'):''}${r.prive&&r.hote?`<div class=\"bots\"><b>BOTS</b><span><button data-z=\"moins\">−</button>${r.bots}<button data-z=\"plus\">+</button></span></div>`:''}${r.prive&&r.code?go('lien',S.copie?'Lien copié':'Copier le lien d’invitation','Ou donne ce code : '+r.code,'fin'):''}${r.hote&&r.etat==='salon'?go('carte','Carte · '+esc(nom(r.carte)),'','fin'):''}${go('rec','Classements','','fin')}</div>`+(S.rec?classement():`<section class=\"gens\"><h3>${n} joueur${n>1?'s':''} (4 max)</h3>${L.join('')}</section>`)+bas(T,r.message&&r.message.replace(/…$/,'')!==T.replace(/…$/,'')?r.message:cherche&&n<2?'Personne pour l’instant : tu peux attendre, ou lancer maintenant.':'',r.etat==='compte'?r.compte:0)}\n",
+"}\n"
+],
+[
+"menu.js",
+"let h=win==='filtre'?AC.filtre():'';if(win==='quitter')h=`<h3>Que veux-tu faire ?</h3><p>Ta progression est enregistrée.</p><button class=\"bt bleu\" data-tab=\"jouer\" data-win0=\"1\">RETOURNER AU MENU</button><button class=\"bt r\" data-ferme=\"1\">QUITTER LE JEU</button>`;if(win==='amis')h=`<h3>Amis</h3><p>Ton identifiant : <span class=\"id\">${me.id}</span></p>${me.amis.map((a,i)=>`<div class=\"am\"><span class=\"emb\">${emb('chevron')}</span><span>${esc(a.nom)}<small>${a.id} · hors ligne</small></span><button class=\"bt\" data-oublie=\"${i}\">Retirer</button></div>`).join('')||'<p>Aucun ami pour l’instant. Demande-lui son identifiant et ajoute-le ici.</p>'}<div class=\"deuxi\"><input type=\"text\" id=\"a_id\" placeholder=\"CZ-XXXX-XXXX\" maxlength=\"12\"><input type=\"text\" id=\"a_nom\" placeholder=\"Son pseudo\" maxlength=\"16\"></div><p class=\"err\">${err}</p><button class=\"bt bleu\" data-ajoute=\"1\">AJOUTER</button><button class=\"bt\" data-invite=\"1\">INVITER UN AMI MAINTENANT</button>`;\n if(win==='palmares'){const L=[...me.histoire].sort((a,b)=>b.w-a.w||b.k-a.k).slice(0,10);h=`<h3>Palmarès</h3><p>Tes meilleures parties. Le classement mondial arrivera avec le jeu en ligne.</p>${L.length?`<table class=\"tab\">${L.map((p,i)=>`<tr><td>${i+1}</td><td>${p.t}</td><td>${p.w?'Victoire':p.p}</td><td>${p.k+plur(p.k)}</td></tr>`).join('')}</table>`:'<p>Joue une partie pour commencer ton palmarès.</p>'}`}\n if(win==='retrouver')h=`<h3>Retrouver mon compte</h3><p>Choisis le fichier de sauvegarde, ou colle son contenu. Le compte actuel sera remplacé.</p><input type=\"file\" id=\"r_f\" accept=\".czs,.txt\"><textarea id=\"r_t\" rows=\"3\" style=\"margin-top:calc(12*var(--u))\" placeholder=\"CZ1.…\"></textarea><p class=\"err\">${err}</p><button class=\"bt bleu\" data-charge=\"1\">CHARGER</button>`;\n if(win.startsWith('prestige'))",
+"let h='';if(win.startsWith('prestige'))"
+],
+[
+"menu.js",
+"if(win.startsWith('achat:')){const[,k,v]=win.split(':'),t=things[k],p=t.p(v),no=me.argent<p;h=`<h3>${t.t(v)}</h3><div class=\"lot\">${art(k,v)}</div><p>${t.s} · ${RARES[t.r(v)]}</p>${no?`<p class=\"err\">Il te manque ${fr(p-me.argent)} pièces. Elles se gagnent en jouant.</p>`:''}<button class=\"bt bleu\" data-paye=\"${k}:${v}\" ${no?'disabled':''}>${COIN} ${fr(p)} · ACHETER</button>`}\n",
+"\n"
+],
+[
+"menu.js",
+"<h4>Se connecter avec</h4><div class=\"rg\"><span>Google, Steam, Apple, Microsoft ou Discord</span><em style=\"width:auto\">Bientôt</em></div>",
+""
+],
+[
+"jouer.js",
+"Tes meilleures parties. Le classement mondial arrivera avec le jeu en ligne.",
+"Tes meilleures parties."
+],
+[
+"menu.js",
+"const plur=n=>' éliminé'+(n>1?'s':''),emb=k=>",
+"const emb=k=>"
+],
+[
+"menu.js",
+"import {ILE,ILES,choix,hasard} from './iles.js';\n",
+""
+],
+[
+"menu.js",
+"import {STREAKS,icon} from './series.js';\n",
+""
+],
+[
+"menu.js",
+"import {EXPLOITS,etat,grade,insigne} from",
+"import {EXPLOITS,etat} from"
+],
+[
+"menu.js",
+",LOGO='<svg viewBox=\"0 0 48 40\" fill=\"currentColor\"><path d=\"M24 0 46 13v9L24 9 2 22v-9z\"/><path d=\"M24 15 46 28v9L24 24 2 37v-9z\"/></svg>',\nROUE='<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><rect x=\"13\" y=\"4.500\" width=\"4\" height=\"5\"/><rect x=\"7\" y=\"14.500\" width=\"4\" height=\"5\"/></svg>',SORTIE='<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M13 4H5v16h8M10 12h10M16 8l4 4-4 4\"/></svg>';\n",
+";\n"
+],
+[
+"menu.js",
+"/** The four places of the group: me, the friends of the room, and « + » for those who are missing. */\nfunction places(){const r=salle(),J=r?.joueurs??[],moi=nu(me.nom||'J')[0],L=[`<button class=\"toi\" data-tab=\"caserne\" data-col=\"carte\" title=\"${esc(me.nom)}\">${esc(moi)}</button>`];for(const j of J)if(!j.moi)L.push(`<button class=\"ami\" data-invite=\"1\" style=\"--h:${HUE[j.pid]??HUE[1]}\" title=\"${esc(j.nom)}\">${esc(nu(j.nom)[0]??'?')}</button>`);while(L.length<4)L.push('<button data-invite=\"1\" title=\"Inviter un ami\" aria-label=\"Inviter un ami\">+</button>');return`<div class=\"places\">${L.join('')}</div>`}\n",
+""
+],
+[
+"menu.js",
+"const RAPIDE={id:'rapide',t:'Partie rapide'},PRIVE={id:'prive',t:'Partie privée'},coches",
+"const coches"
+],
+[
+"menu.js",
+",mini=()=>(c.maps??[]).filter(k=>k.mini),big=()=>(c.maps??[]).filter(k=>!k.mini&&!k.esc),lieux2=k=>/^(esc|tournoi)$/.test(k)?(c.maps??[]).filter(q=>q.esc):big();\n",
+";\n"
+],
+[
+"menu.js",
+"const cadeau=r=>typeof r==='number'?`${COIN}${fr(r)}`:`${things[r[0]].t(r[1])}<small>${things[r[0]].s}</small>`;\n",
+""
+],
+[
+"salon.js",
+"const tete=(t,s,p,b='RETOUR')=>`<div class=\"tete\"><button class=\"retour\" data-z=\"retour\">‹ ${b}</button><h1>${t}${s?` <em>/</em> ${s}`:''}</h1>${p?`<p>${p}</p>`:''}</div>`;\n",
+""
+],
+[
+"salon.js",
+"const bas=(t,p,n)=>`<div class=\"bas\"><i style=\"background-image:url(${c.pic(R().carte||S.carte)})\"></i><section><b>${esc(t)}</b>${p?`<p>${esc(p)}</p>`:''}</section>${n?`<div class=\"n\">${n}</div>`:''}</div>`;\n",
+""
+],
+[
+"salon.js",
+"const go=(k,t,d,x='')=>`<button data-z=\"${k}\" class=\"${x}\"><b>${t}</b>${d?`<small>${d}</small>`:''}</button>`,date=",
+"const date="
+],
+[
+"menu.js",
+"const HUE=['#ffb52e','#6fc0ff','#8fd377','#d08ae0'],pickOf=a=>a[Math.random()*a.length|0];\n",
+""
+],
+[
+"menu.js",
+"import {mien,nu,eviter} from",
+"import {eviter} from"
+],
+[
+"accueil.js",
+"#menu .w_filtre h3{font-size:46u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cote{display:flex;margin:14u 0 0}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cote button{flex:1;height:54u;margin-right:-1px;background:rgba(255,255,255,.07);border:1px solid var(--li);font-weight:700;font-size:25u;letter-spacing:.04em;text-align:center;text-transform:uppercase}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cote button:hover{background:rgba(255,255,255,.2)}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cote .ici{background:var(--ac);border-color:var(--ac);color:var(--acn)}",
+""
+],
+[
+"accueil.js",
+"\n#menu .w_filtre h4{display:flex;justify-content:space-between;align-items:center;margin:18u 0 8u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre h4 button{color:var(--ac);font-weight:600;letter-spacing:.03em}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre h4 button:hover{color:#fff}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .fl{display:grid;grid-template-columns:1fr 330u;gap:0 26u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .coches{grid-template-columns:1fr 1fr}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .coches.une{grid-template-columns:1fr}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .coches button{height:46u;font-size:23u}",
+""
+],
+[
+"accueil.js",
+"\n#menu .w_filtre .cts{display:grid;grid-template-columns:repeat(9,1fr);gap:7u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cts button{position:relative;height:88u;overflow:hidden;background:#20282c center/cover;border:1px solid var(--li)}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cts button:hover{border-color:#fff}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cts button:not(.ici){filter:brightness(.5) saturate(.5)}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cts button:not(.ici):hover{filter:brightness(.85)}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cts .ici{box-shadow:inset 0 0 0 3u var(--ac)}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cts b{position:absolute;left:0;right:0;bottom:0;padding:3u 7u;background:rgba(8,11,12,.82);font-weight:600;font-size:17u;line-height:1.1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cts .mi:after{content:\"PETITE\";position:absolute;right:0;top:0;padding:1u 6u;background:rgba(8,11,12,.82);font-size:13.5u;font-weight:700;letter-spacing:.04em;color:var(--ac)}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .fin2{display:grid;grid-template-columns:1fr 330u;gap:9u;margin-top:18u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .fin2 .bt{margin:0;min-height:66u;font-size:28u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .fin2 .bt:last-child{font-size:23u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .dit{margin:10u 0 0!important;font:500 18.5u/1.35 var(--texte);color:#cbd2d2;min-height:1.35em}",
+""
+],
+[
+"accueil.js",
+"\n#menu .fen.w_filtre{width:1240u;max-width:96vw;padding:12u 20u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre h3{display:none}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cote{margin:0}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre h4{margin:8u 0 4u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .cts button{height:62u}",
+""
+],
+[
+"accueil.js",
+"#menu .w_filtre .fin2{margin-top:8u}",
+""
+],
+[
+"feuilles.js",
+"body.affiche #menu .fen.w_prestige{max-width:none}",
+""
+],
+[
+"feuilles.js",
+"body.affiche #menu .fen.w_prestige .liste4::-webkit-scrollbar{display:none}",
+""
+],
+[
+"jouer.js",
+"body.affiche #menu .chx h4{font-weight:700;font-stretch:78%;color:var(--os)}",
+""
+],
+[
+"pages_vie.js",
+"\nbody.affiche #menu .w_prestigedeux .pzb{display:grid;grid-template-columns:1fr 1fr;gap:60u}",
+""
+],
+[
+"pages_vie.js",
+"body.affiche #menu .w_prestigedeux .pzb>section{padding:0;background:none;border:0}",
+""
+],
+[
+"pages_vie.js",
+"body.affiche #menu .w_prestigedeux .pzb h3{font:700 46u/1.18 Affiche;font-stretch:78%;margin:0}",
+""
+],
+[
+"pages_vie.js",
+"body.affiche #menu .w_prestigedeux .pzs li{padding:0;margin-top:10u;border:0;font:500 22u/1.32 Affiche;color:var(--mauve)}",
+""
+],
+[
+"pages_vie.js",
+"body.affiche #menu .w_prestigedeux .pzs li::before{display:none}",
+""
+],
+[
+"pages_vie.js",
+"body.affiche #menu .w_prestigedeux .pzs b{color:var(--os)}",
+""
+],
+[
+"style.js",
+"\n#menu .fondim{position:absolute;inset:-14u;background:#0c1012 center/cover;filter:blur(3px) brightness(.62) saturate(.8)}",
+""
+],
+[
+"style.js",
+"\n#menu .logo{display:flex;align-items:center;gap:13u;margin-right:30u;font-weight:700;font-size:29u;letter-spacing:.03em;white-space:nowrap}",
+""
+],
+[
+"style.js",
+"#menu .logo svg{height:36u;color:var(--ac)}",
+""
+],
+[
+"style.js",
+"#menu .orr{display:flex;align-items:center;font-weight:600;font-size:25u;padding:0 14u;white-space:nowrap}",
+""
+],
+[
+"style.js",
+"\n#menu .ico{align-self:center;display:grid;place-items:center;width:44u;height:44u;margin-left:6u;color:#d5dbdb;border:1px solid transparent!important}",
+""
+],
+[
+"style.js",
+"#menu .ico svg{width:26u;height:26u}",
+""
+],
+[
+"style.js",
+"#menu .ico:hover{background:rgba(255,255,255,.12);color:#fff}",
+""
+],
+[
+"style.js",
+"#menu .ico.sort:hover{background:#a3341f}",
+""
+],
+[
+"style.js",
+"#menu .choix2{position:absolute;left:var(--m);top:calc(var(--hh) + 112u);display:flex}",
+""
+],
+[
+"style.js",
+"#menu .choix2 p{margin:0 0 0 22u;width:270u;align-self:center;font:500 17.5u/1.3 var(--texte);color:#cbd2d2}",
+""
+],
+[
+"style.js",
+"#menu .choix2 button{height:56u;padding:0 36u;font-weight:700;font-size:25u;letter-spacing:.05em}",
+""
+],
+[
+"style.js",
+"\n#menu .maspe{display:flex;align-items:center;gap:14u;padding:12u 16u!important;width:100%}",
+""
+],
+[
+"style.js",
+"#menu .maspe svg{width:44u;height:44u;color:var(--ac);flex:none}",
+""
+],
+[
+"style.js",
+"#menu .maspe small{display:block;font-size:18u;letter-spacing:.06em;color:var(--gr)}",
+""
+],
+[
+"style.js",
+"#menu .maspe b{font-size:26u;font-weight:700;text-transform:uppercase;line-height:1.05}",
+""
+],
+[
+"style.js",
+"\n#menu .mcs{position:absolute;left:var(--m);bottom:84u;display:flex;gap:10u}",
+""
+],
+[
+"style.js",
+"#menu .mcs button{position:relative;width:300u;height:150u;border:1px solid var(--li);background:center/cover}",
+""
+],
+[
+"style.js",
+"#menu .mcs button:after{content:\"\";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,9,.94),rgba(6,8,9,.05))}",
+""
+],
+[
+"style.js",
+"#menu .mcs button:hover{border-color:#fff}",
+""
+],
+[
+"style.js",
+"#menu .mcs .ici{box-shadow:0 6u var(--ac)}",
+""
+],
+[
+"style.js",
+"#menu .mcs span{position:absolute;z-index:1;left:16u;right:12u;bottom:11u}",
+""
+],
+[
+"style.js",
+"#menu .mcs b{display:block;font-weight:700;font-size:33u;line-height:1;text-transform:uppercase}",
+""
+],
+[
+"style.js",
+"#menu .mcs small{display:block;margin-top:4u;font:500 17u/1.25 var(--texte);color:#c5cccd}",
+""
+],
+[
+"style.js",
+"#menu .lmodes button{position:relative;display:flex;align-items:center;width:100%;height:92u;background:var(--fd);border:1px solid var(--li)}",
+""
+],
+[
+"style.js",
+"#menu .lmodes button>i{align-self:stretch;flex:none;width:156u;margin-right:22u;background:#20282c center/cover}",
+""
+],
+[
+"style.js",
+"#menu .lmodes span{flex:1;min-width:0}",
+""
+],
+[
+"style.js",
+"#menu .lmodes b{display:block;font-weight:700;font-size:32u;line-height:1;text-transform:uppercase}",
+""
+],
+[
+"style.js",
+"#menu .lmodes small{display:block;margin-top:7u;font:500 18u/1.2 var(--texte);color:var(--gr)}",
+""
+],
+[
+"style.js",
+"#menu .lmodes em{padding:0 20u;font-style:normal;font-weight:600;font-size:22u;color:var(--gr);white-space:nowrap}",
+""
+],
+[
+"style.js",
+"#menu .lmodes button:hover,#menu .lmodes .ici{background:rgba(255,255,255,.94);color:#101415;border-color:#fff}",
+""
+],
+[
+"style.js",
+"#menu .lmodes button:hover small,#menu .lmodes .ici small,#menu .lmodes button:hover em,#menu .lmodes .ici em{color:#4c5659}",
+""
+],
+[
+"style.js",
+"#menu .lmodes .ici:before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:9u;background:var(--ac);z-index:1}",
+""
+],
+[
+"style.js",
+"#menu .lmodes .hors{opacity:.45}",
+""
+],
+[
+"style.js",
+"\n#menu .fiche .minis{display:grid;grid-template-columns:repeat(8,1fr);gap:5u}",
+""
+],
+[
+"style.js",
+"#menu .minis button,#menu .minis i{position:relative;display:block;aspect-ratio:16/10;background:#20282c center/cover;border:1px solid transparent}",
+""
+],
+[
+"style.js",
+"#menu .minis button:hover{border-color:#fff}",
+""
+],
+[
+"style.js",
+"#menu .minis .ici{box-shadow:0 0 0 3u var(--ac)}",
+""
+],
+[
+"style.js",
+"#menu .fiche .minis.cinq{grid-template-columns:repeat(5,1fr)}",
+""
+],
+[
+"style.js",
+"#menu .minis.cinq b{position:absolute;left:0;right:0;bottom:0;padding:2u 6u;background:rgba(8,11,12,.78);font-style:normal;font-weight:600;font-size:16.5u;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+""
+],
+[
+"style.js",
+"#menu .minis.gros{grid-template-columns:repeat(3,1fr)}",
+""
+],
+[
+"style.js",
+"#menu .minis.gros button{aspect-ratio:auto;height:84u}",
+""
+],
+[
+"style.js",
+"#menu .minis.gros b{position:absolute;left:0;right:0;bottom:0;padding:3u 9u;background:rgba(8,11,12,.8);font-weight:600;font-size:20u}",
+""
+],
+[
+"style.js",
+"#menu .minis .deux:after{content:\"\";position:absolute;inset:0;background:linear-gradient(100deg,transparent 49.4%,#fff 49.8%,#fff 50.2%,transparent 50.6%)}",
+""
+],
+[
+"style.js",
+"#menu .mesat{display:grid;gap:5u}",
+""
+],
+[
+"style.js",
+"#menu .mesat button{display:flex;align-items:center;gap:11u;height:32u;padding:0 10u!important;background:rgba(255,255,255,.07);border:1px solid var(--li);font-size:20u;font-weight:600;white-space:nowrap}",
+""
+],
+[
+"style.js",
+"#menu .mesat svg{flex:none;width:24u;height:24u;color:var(--ac)}",
+""
+],
+[
+"style.js",
+"#menu .qj{flex:1;min-height:0;padding:16u 22u;background:var(--fd2);border:1px solid var(--li);display:flex;flex-direction:column;justify-content:center}",
+""
+],
+[
+"style.js",
+"#menu .qj b{display:block;font-weight:700;font-size:31u;line-height:1.05;text-transform:uppercase}",
+""
+],
+[
+"style.js",
+"#menu .qj small{display:block;margin-top:6u;font:500 19u/1.3 var(--texte);color:var(--gr)}",
+""
+],
+[
+"style.js",
+"#menu .jge{display:flex;align-items:center;gap:16u;margin-top:14u;font-weight:700;font-size:24u}",
+""
+],
+[
+"style.js",
+"#menu .jge i{flex:1;height:7u;background:rgba(255,255,255,.16)}",
+""
+],
+[
+"style.js",
+"#menu .jge i u{display:block;height:100%;background:var(--ac)}",
+""
+],
+[
+"style.js",
+"#menu .ok .jge{color:var(--ok)}",
+""
+],
+[
+"style.js",
+"#menu .ok .jge u{background:var(--ok)}",
+""
+],
+[
+"style.js",
+"#menu .ql .jge{margin-top:12u;font-size:20u;gap:12u}",
+""
+],
+[
+"style.js",
+"#menu .ql .jge i{height:5u}",
+""
+],
+[
+"style.js",
+"#menu .profil{padding:26u 28u;display:flex;flex-direction:column;background:var(--fd2);border:1px solid var(--li);border-top:5u solid var(--ac);min-height:0}",
+""
+],
+[
+"style.js",
+"#menu .profil .qui{display:flex;align-items:center;gap:22u}",
+""
+],
+[
+"style.js",
+"#menu .profil .emb{flex:none;width:124u;height:124u;padding:12u;background:rgba(255,255,255,.07);border:1px solid var(--li)}",
+""
+],
+[
+"style.js",
+"#menu .profil .emb:hover{border-color:#fff}",
+""
+],
+[
+"style.js",
+"#menu .profil h2{font-weight:700;font-size:50u;line-height:1;overflow-wrap:anywhere}",
+""
+],
+[
+"style.js",
+"#menu .profil .gd{display:flex;align-items:center;gap:12u;margin-top:8u;font-size:24u;font-weight:600;color:var(--ac);text-transform:uppercase}",
+""
+],
+[
+"style.js",
+"#menu .profil .gd svg{height:34u}",
+""
+],
+[
+"style.js",
+"#menu .profil .niv{margin-top:22u}",
+""
+],
+[
+"style.js",
+"#menu .profil .niv div{display:flex;justify-content:space-between;font-size:22u;color:#cbd2d2}",
+""
+],
+[
+"style.js",
+"#menu .profil .niv u{display:block;height:9u;margin-top:7u;background:rgba(255,255,255,.16)}",
+""
+],
+[
+"style.js",
+"#menu .profil .niv u i{display:block;height:100%;background:var(--ac)}",
+""
+],
+[
+"style.js",
+"#menu .profil .pb{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 9u}",
+""
+],
+[
+"style.js",
+"#menu .profil .maspe{margin-top:14u;border:0;border-top:1px solid var(--li);padding:14u 0!important}",
+""
+],
+[
+"style.js",
+"#menu .profil .maspe:hover b{color:var(--ac)}",
+""
+],
+[
+"style.js",
+"#menu .profil .mesat{grid-template-columns:1fr 1fr 1fr}",
+""
+],
+[
+"style.js",
+"#menu .profil .mesat button{height:40u;font-size:18u;gap:6u;padding:0 7u!important}",
+""
+],
+[
+"style.js",
+"\n#menu .chif{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:9u;min-height:0}",
+""
+],
+[
+"style.js",
+"#menu .chif div{display:flex;flex-direction:column;justify-content:center;padding:8u 24u;background:var(--fd);border:1px solid var(--li)}",
+""
+],
+[
+"style.js",
+"#menu .chif b{font-weight:700;font-size:66u;line-height:1;white-space:nowrap}",
+""
+],
+[
+"style.js",
+"#menu .chif b small{font-size:.5em;margin-left:.15em}",
+""
+],
+[
+"style.js",
+"#menu .chif span{margin-top:5u;font-size:21u;letter-spacing:.04em;color:var(--gr);text-transform:uppercase;line-height:1.1}",
+""
+],
+[
+"style.js",
+"#menu .chif .x{background:var(--ac);color:var(--acn);border-color:var(--ac)}",
+""
+],
+[
+"style.js",
+"#menu .chif .x span{color:rgba(20,17,10,.75)}",
+""
+],
+[
+"style.js",
+"\n#menu .garmes{display:grid;grid-template-columns:repeat(5,1fr);gap:9u;grid-auto-rows:minmax(212u,1fr);min-height:100%}",
+""
+],
+[
+"style.js",
+"#menu .hist td:nth-child(2),#menu .hist th:nth-child(2){text-align:left}",
+""
+],
+[
+"style.js",
+"#menu .zrec{position:relative;display:block;width:100%;height:268u;overflow:hidden;border:1px solid var(--li);background:#12181b center/cover;margin-bottom:9u}",
+""
+],
+[
+"style.js",
+"#menu .zrec:after{content:\"\";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,11,12,.88),rgba(8,11,12,.10))}",
+""
+],
+[
+"style.js",
+"#menu .zrec div{position:absolute;z-index:1;left:24u;bottom:18u}",
+""
+],
+[
+"style.js",
+"#menu .zrec b{display:block;font-weight:700;font-size:40u;line-height:1;text-transform:uppercase}",
+""
+],
+[
+"style.js",
+"#menu .zrec strong{display:block;font-size:27u;color:var(--ac);margin-top:6u}",
+""
+],
+[
+"style.js",
+"#menu .zrec small{display:block;font-size:20u;color:#cbd2d2;margin-top:2u}",
+""
+],
+[
+"style.js",
+"#menu .cas .gten{grid-template-columns:repeat(5,1fr)}",
+""
+],
+[
+"style.js",
+"#menu .logo{margin-right:8u}",
+""
+],
+[
+"style.js",
+"#menu .logo b{display:none}",
+""
+],
+[
+"style.js",
+"#menu .orr{padding:0 8u;font-size:23u}",
+""
+],
+[
+"style.js",
+"#menu .ico{margin-left:2u}",
+""
+],
+[
+"style.js",
+"#menu .choix2{top:calc(var(--hh) + 10u);left:312u}",
+""
+],
+[
+"style.js",
+"#menu .choix2 p{display:none}",
+""
+],
+[
+"style.js",
+"#menu .choix2 button{height:48u;padding:0 22u;font-size:22u}",
+""
+],
+[
+"style.js",
+"\n#menu .carre{top:calc(var(--hh) + 10u);width:300u;gap:6u}",
+""
+],
+[
+"style.js",
+"#menu .maspe{padding:7u 12u!important}",
+""
+],
+[
+"style.js",
+"#menu .mcs{bottom:16u;gap:8u}",
+""
+],
+[
+"style.js",
+"#menu .mcs button{width:252u;height:112u}",
+""
+],
+[
+"style.js",
+"#menu .mcs b{font-size:29u}",
+""
+],
+[
+"style.js",
+"\n#menu .lmodes{top:calc(var(--hh) + 68u);width:600u;gap:6u}",
+""
+],
+[
+"style.js",
+"#menu .lmodes button{height:74u}",
+""
+],
+[
+"style.js",
+"#menu .lmodes button>i{width:112u;margin-right:16u}",
+""
+],
+[
+"style.js",
+"#menu .lmodes b{font-size:27u}",
+""
+],
+[
+"style.js",
+"#menu .lmodes small{margin-top:3u;font-size:17u}",
+""
+],
+[
+"style.js",
+"#menu .lmodes em{padding:0 12u;font-size:19u}",
+""
+],
+[
+"style.js",
+"#menu .fiche .ser{order:1}",
+""
+],
+[
+"style.js",
+"#menu .fiche .eqp{order:4}",
+""
+],
+[
+"style.js",
+"#menu .qj{padding:8u 16u}",
+""
+],
+[
+"style.js",
+"#menu .qj b{font-size:25u}",
+""
+],
+[
+"style.js",
+"#menu .qj small{margin-top:2u;font-size:17u}",
+""
+],
+[
+"style.js",
+"#menu .jge{margin-top:7u;font-size:21u}",
+""
+],
+[
+"style.js",
+"#menu .profil{padding:14u 18u}",
+""
+],
+[
+"style.js",
+"#menu .profil .emb{width:80u;height:80u;padding:6u}",
+""
+],
+[
+"style.js",
+"#menu .profil h2{font-size:38u}",
+""
+],
+[
+"style.js",
+"#menu .profil .niv{margin-top:10u}",
+""
+],
+[
+"style.js",
+"#menu .profil .maspe{margin-top:6u;padding:6u 0!important}",
+""
+],
+[
+"style.js",
+"#menu .profil .pb{margin-top:8u}",
+""
+],
+[
+"style.js",
+"#menu .chif b{font-size:46u}",
+""
+],
+[
+"style.js",
+"#menu .chif span{font-size:18u}",
+""
+],
+[
+"style.js",
+"#menu .chif div{padding:6u 14u}",
+""
+],
+[
+"style.js",
+"#menu .garmes{grid-template-columns:repeat(4,1fr);grid-auto-rows:176u}",
+""
+],
+[
+"style.js",
+"#menu .cas .gten{height:auto;grid-auto-rows:260u}",
+""
+],
+[
+"style.js",
+"#menu .zrec{height:166u}",
+""
+],
+[
+"fabriquer.py",
+"# One element for each file:",
+"H_=os.path.dirname(os.path.abspath(__file__))\nif os.path.exists(H_+'/otes.txt'):      # the great clean-up of the V2: what nobody asks for any more\n    for n in open(H_+'/otes.txt',encoding='utf8').read().split('\\n'): files.pop(n.strip(),None)\nif os.path.exists(P+'/film_tel.webm'): files.pop('film_tel.webm',None)      # leger.py takes it from there\n# One element for each file:"
+],
+[
+"leger.py",
+"# The relief stays on the weapons only.",
+"FT=os.environ.get('PLUS','')+'/film_tel.webm'      # the film of the phones is not in the big page\nif 'film_tel.webm' not in F and os.path.exists(FT): F['film_tel.webm']=open(FT,'rb').read()\n# The relief stays on the weapons only."
+]
+]

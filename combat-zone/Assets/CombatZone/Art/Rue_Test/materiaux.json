@@ -1,0 +1,625 @@
+{
+ "electric_stove_glass": {
+  "couleur": "electric_stove_diff_1k.jpg",
+  "relief": "electric_stove_nor_gl_1k.jpg",
+  "rugosite_metal": "electric_stove_arm_1k.jpg",
+  "transparence": "electric_stove_diff_1k.jpg",
+  "rugosite": 0.5,
+  "verre": true
+ },
+ "Enduit creme": {
+  "couleur": "plastered_wall_04_d.jpg",
+  "relief": "plastered_wall_04_n.jpg",
+  "teinte": [
+   0.72,
+   0.66,
+   0.56
+  ],
+  "rugosite": 0.92,
+  "verre": false
+ },
+ "Plancher": {
+  "couleur": "worn_planks_d.jpg",
+  "relief": "worn_planks_n.jpg",
+  "teinte": [
+   0.85,
+   0.8,
+   0.74
+  ],
+  "rugosite": 0.8,
+  "verre": false
+ },
+ "modular_factory_facade_trim_01": {
+  "couleur": "modular_factory_facade_trim_01_diff_1k.jpg",
+  "relief": "modular_factory_facade_trim_01_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_factory_facade_trim_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_fire_escape_02": {
+  "couleur": "modular_fire_escape_02_diff_1k.jpg",
+  "relief": "modular_fire_escape_02_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_fire_escape_02_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "covered_car.001": {
+  "couleur": "covered_car_diff_1k.jpg",
+  "relief": "covered_car_nor_gl_1k.jpg",
+  "rugosite_metal": "covered_car_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "shrub_02": {
+  "couleur": "shrub_02_diff_1k.jpg",
+  "relief": "shrub_02_nor_gl_1k.jpg",
+  "rugosite_metal": "shrub_02_arm_1k.jpg",
+  "transparence": "shrub_02_diff_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_factory_facade_windows": {
+  "couleur": "modular_factory_facade_windows_diff_1k.jpg",
+  "relief": "modular_factory_facade_windows_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_factory_facade_windows_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Mur creme": {
+  "couleur": "plastered_wall_04_d.jpg",
+  "relief": "plastered_wall_04_n.jpg",
+  "teinte": [
+   0.95,
+   0.9,
+   0.8
+  ],
+  "rugosite": 0.9,
+  "verre": false
+ },
+ "vintage_cabinet_01_glass": {
+  "relief": "vintage_cabinet_01_a_nor_gl_1k.jpg",
+  "rugosite_metal": "vintage_cabinet_01_a_rough_1k.jpg",
+  "teinte": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rugosite": 0.5,
+  "verre": true
+ },
+ "modular_fire_escape_01.001": {
+  "couleur": "modular_fire_escape_01_diff_1k.jpg",
+  "relief": "modular_fire_escape_01_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_fire_escape_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "vintage_cabinet_01_b": {
+  "couleur": "vintage_cabinet_01_b_diff_1k.jpg",
+  "relief": "vintage_cabinet_01_b_nor_gl_1k.jpg",
+  "rugosite_metal": "vintage_cabinet_01_b_rough_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Enduit ocre": {
+  "couleur": "modular_urban_apartments_facade_plaster_diff_1k.jpg",
+  "relief": "modular_urban_apartments_facade_plaster_nor_gl_1k.jpg",
+  "teinte": [
+   0.62,
+   0.6,
+   0.58
+  ],
+  "rugosite": 0.92,
+  "verre": false
+ },
+ "wooden_crate_01": {
+  "couleur": "wooden_crate_01_diff_1k.jpg",
+  "relief": "wooden_crate_01_nor_gl_1k.jpg",
+  "rugosite_metal": "wooden_crate_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_urban_apartments_facade_glass": {
+  "couleur": "modular_urban_apartments_facade_objects_diff_1k.jpg",
+  "relief": "modular_urban_apartments_facade_objects_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_urban_apartments_facade_objects_arm_1k.jpg",
+  "transparence": "modular_urban_apartments_facade_objects_diff_1k.jpg",
+  "rugosite": 0.5,
+  "verre": true
+ },
+ "Route": {
+  "couleur": "Route.jpg",
+  "relief": "Route_relief.jpg",
+  "rugosite_metal": "Route_rugosite.jpg",
+  "rugosite": 0.85,
+  "verre": false
+ },
+ "utility_box_01": {
+  "couleur": "utility_box_01_diff_1k.jpg",
+  "relief": "utility_box_01_nor_gl_1k.jpg",
+  "rugosite_metal": "utility_box_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "painted_wooden_cabinet": {
+  "couleur": "painted_wooden_cabinet_diff_1k.jpg",
+  "relief": "painted_wooden_cabinet_nor_gl_1k.jpg",
+  "rugosite_metal": "painted_wooden_cabinet_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "drawer_cabinet": {
+  "couleur": "drawer_cabinet_diff_1k.jpg",
+  "relief": "drawer_cabinet_nor_gl_1k.jpg",
+  "rugosite_metal": "drawer_cabinet_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Sofa_01": {
+  "couleur": "Sofa_01_diff_1k.jpg",
+  "relief": "Sofa_01_nor_gl_1k.jpg",
+  "rugosite_metal": "Sofa_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "street_lamp_01_bulb": {
+  "couleur": "street_lamp_01_diff_1k.jpg",
+  "relief": "street_lamp_01_nor_gl_1k.jpg",
+  "rugosite_metal": "street_lamp_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "street_lamp_01_glass": {
+  "couleur": "street_lamp_01_diff_1k.jpg",
+  "relief": "street_lamp_01_nor_gl_1k.jpg",
+  "rugosite_metal": "street_lamp_01_arm_1k.jpg",
+  "transparence": "street_lamp_01_diff_1k.jpg",
+  "rugosite": 0.5,
+  "verre": true
+ },
+ "Mur couloir": {
+  "couleur": "painted_plaster_wall_d.jpg",
+  "relief": "painted_plaster_wall_n.jpg",
+  "teinte": [
+   0.78,
+   0.79,
+   0.7
+  ],
+  "rugosite": 0.85,
+  "verre": false
+ },
+ "Carrelage": {
+  "couleur": "floor_tiles_06_d.jpg",
+  "relief": "floor_tiles_06_n.jpg",
+  "teinte": [
+   0.72,
+   0.7,
+   0.66
+  ],
+  "rugosite": 0.6,
+  "verre": false
+ },
+ "rollershutter_door": {
+  "couleur": "rollershutter_door_diff_1k.jpg",
+  "relief": "rollershutter_door_nor_gl_1k.jpg",
+  "rugosite_metal": "rollershutter_door_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "concrete_road_barrier_02": {
+  "couleur": "concrete_road_barrier_02_diff_1k.jpg",
+  "relief": "concrete_road_barrier_02_nor_gl_1k.jpg",
+  "rugosite_metal": "concrete_road_barrier_02_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_factory_facade_garage": {
+  "couleur": "modular_factory_facade_garage_diff_1k.jpg",
+  "relief": "modular_factory_facade_garage_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_factory_facade_garage_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "utility_box_02": {
+  "couleur": "utility_box_02_diff_1k.jpg",
+  "relief": "utility_box_02_nor_gl_1k.jpg",
+  "rugosite_metal": "utility_box_02_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "cardboard_box_01": {
+  "couleur": "cardboard_box_01_diff_1k.jpg",
+  "relief": "cardboard_box_01_nor_gl_1k.jpg",
+  "rugosite_metal": "cardboard_box_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "exterior_aircon_unit_rusted_01": {
+  "couleur": "exterior_aircon_unit_rusted_01_diff_1k.jpg",
+  "relief": "exterior_aircon_unit_rusted_01_nor_gl_1k.jpg",
+  "rugosite_metal": "exterior_aircon_unit_rusted_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_factory_facade_brick": {
+  "couleur": "modular_factory_facade_brick_diff_1k.jpg",
+  "relief": "modular_factory_facade_brick_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_factory_facade_brick_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "namaqualand_stones_01": {
+  "couleur": "namaqualand_stones_01_diff_1k.jpg",
+  "relief": "namaqualand_stones_01_nor_gl_1k.jpg",
+  "rugosite_metal": "namaqualand_stones_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Brique sombre": {
+  "couleur": "red_brick_03_d.jpg",
+  "relief": "red_brick_03_n.jpg",
+  "teinte": [
+   0.62,
+   0.52,
+   0.48
+  ],
+  "rugosite": 0.9,
+  "verre": false
+ },
+ "Cable": {
+  "teinte": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "rugosite": 0.6,
+  "verre": false
+ },
+ "modular_urban_apartments_facade_trim_02": {
+  "couleur": "modular_urban_apartments_facade_trim_02_diff_1k.jpg",
+  "relief": "modular_urban_apartments_facade_trim_02_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_urban_apartments_facade_trim_02_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "vintage_cabinet_01_a": {
+  "couleur": "vintage_cabinet_01_a_diff_1k.jpg",
+  "relief": "vintage_cabinet_01_a_nor_gl_1k.jpg",
+  "rugosite_metal": "vintage_cabinet_01_a_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "WoodenTable_01": {
+  "couleur": "WoodenTable_01_diff_1k.jpg",
+  "relief": "WoodenTable_01_nor_gl_1k.jpg",
+  "rugosite_metal": "WoodenTable_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "old_tyre": {
+  "couleur": "old_tyre_diff_1k.jpg",
+  "relief": "old_tyre_nor_gl_1k.jpg",
+  "rugosite_metal": "old_tyre_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "caged_hanging_light": {
+  "couleur": "caged_hanging_light_diff_1k.jpg",
+  "relief": "caged_hanging_light_nor_gl_1k.jpg",
+  "rugosite_metal": "caged_hanging_light_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "painted_wooden_chair_01": {
+  "couleur": "painted_wooden_chair_01_diff_1k.jpg",
+  "relief": "painted_wooden_chair_01_nor_gl_1k.jpg",
+  "rugosite_metal": "painted_wooden_chair_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_electricity_poles_pieces": {
+  "couleur": "modular_electricity_poles_pieces_diff_1k.jpg",
+  "relief": "modular_electricity_poles_pieces_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_electricity_poles_pieces_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_urban_apartments_facade_trim_01": {
+  "couleur": "modular_urban_apartments_facade_trim_01_diff_1k.jpg",
+  "relief": "modular_urban_apartments_facade_trim_01_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_urban_apartments_facade_trim_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "exterior_aircon_unit_rusted_02": {
+  "couleur": "exterior_aircon_unit_rusted_02_opacity_1k.jpg",
+  "relief": "exterior_aircon_unit_rusted_02_nor_gl_1k.jpg",
+  "rugosite_metal": "exterior_aircon_unit_rusted_02_arm_1k.jpg",
+  "transparence": "exterior_aircon_unit_rusted_02_opacity_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "fire_hydrant_aged": {
+  "couleur": "fire_hydrant_aged_diff_1k.jpg",
+  "relief": "fire_hydrant_aged_nor_gl_1k.jpg",
+  "rugosite_metal": "fire_hydrant_aged_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Toit": {
+  "couleur": "roof_09_d.jpg",
+  "teinte": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rugosite": 0.95,
+  "verre": false
+ },
+ "modular_fire_escape_01": {
+  "couleur": "modular_fire_escape_01_diff_1k.jpg",
+  "relief": "modular_fire_escape_01_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_fire_escape_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "steel_frame_shelves_01": {
+  "couleur": "steel_frame_shelves_01_diff_1k.jpg",
+  "relief": "steel_frame_shelves_01_nor_gl_1k.jpg",
+  "rugosite_metal": "steel_frame_shelves_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_electricity_poles": {
+  "couleur": "modular_electricity_poles_diff_1k.jpg",
+  "relief": "modular_electricity_poles_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_electricity_poles_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "metal_trash_can_rust": {
+  "couleur": "metal_trash_can_rust_diff_1k.jpg",
+  "relief": "metal_trash_can_rust_nor_gl_1k.jpg",
+  "rugosite_metal": "metal_trash_can_rust_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Enduit gris": {
+  "couleur": "grey_plaster_02_d.jpg",
+  "relief": "grey_plaster_02_n.jpg",
+  "teinte": [
+   0.72,
+   0.7,
+   0.66
+  ],
+  "rugosite": 0.92,
+  "verre": false
+ },
+ "Escalier": {
+  "couleur": "concrete_floor_02_d.jpg",
+  "relief": "concrete_floor_02_n.jpg",
+  "teinte": [
+   0.72,
+   0.7,
+   0.66
+  ],
+  "rugosite": 0.85,
+  "verre": false
+ },
+ "Boiserie": {
+  "teinte": [
+   0.1,
+   0.065,
+   0.04
+  ],
+  "rugosite": 0.6,
+  "verre": false
+ },
+ "modular_factory_facade_brick_doors": {
+  "couleur": "modular_factory_facade_doors_diff_1k.jpg",
+  "relief": "modular_factory_facade_doors_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_factory_facade_doors_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Soubassement": {
+  "couleur": "painted_plaster_wall_d.jpg",
+  "relief": "painted_plaster_wall_n.jpg",
+  "teinte": [
+   0.2,
+   0.3,
+   0.25
+  ],
+  "rugosite": 0.6,
+  "verre": false
+ },
+ "rollershutter_door_graffiti": {
+  "couleur": "rollershutter_door_graffiti_diff_1k.jpg",
+  "relief": "rollershutter_door_nor_gl_1k.jpg",
+  "rugosite_metal": "rollershutter_door_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "street_lamp_01": {
+  "couleur": "street_lamp_01_diff_1k.jpg",
+  "relief": "street_lamp_01_nor_gl_1k.jpg",
+  "rugosite_metal": "street_lamp_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "covered_car": {
+  "couleur": "covered_car_diff_1k.jpg",
+  "relief": "covered_car_nor_gl_1k.jpg",
+  "rugosite_metal": "covered_car_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "electric_stove": {
+  "couleur": "electric_stove_diff_1k.jpg",
+  "relief": "electric_stove_nor_gl_1k.jpg",
+  "rugosite_metal": "electric_stove_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Brique": {
+  "couleur": "red_brick_03_d.jpg",
+  "relief": "red_brick_03_n.jpg",
+  "teinte": [
+   0.8,
+   0.72,
+   0.68
+  ],
+  "rugosite": 0.9,
+  "verre": false
+ },
+ "concrete_road_barrier": {
+  "couleur": "concrete_road_barrier_diff_1k.jpg",
+  "relief": "concrete_road_barrier_nor_gl_1k.jpg",
+  "rugosite_metal": "concrete_road_barrier_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "trashbag": {
+  "couleur": "trashbag_diff_1k.jpg",
+  "relief": "trashbag_nor_gl_1k.jpg",
+  "rugosite_metal": "trashbag_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "water_manhole_cover": {
+  "couleur": "water_manhole_cover_diff_1k.jpg",
+  "relief": "water_manhole_cover_nor_gl_1k.jpg",
+  "rugosite_metal": "water_manhole_cover_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_urban_apartments_facade_objects": {
+  "couleur": "modular_urban_apartments_facade_objects_diff_1k.jpg",
+  "relief": "modular_urban_apartments_facade_objects_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_urban_apartments_facade_objects_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Armchair_01": {
+  "couleur": "Armchair_01_diff_1k.jpg",
+  "relief": "Armchair_01_nor_gl_1k.jpg",
+  "rugosite_metal": "Armchair_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "modular_factory_facade_windows_glass": {
+  "couleur": "modular_factory_facade_windows_diff_1k.jpg",
+  "relief": "modular_factory_facade_windows_nor_gl_1k.jpg",
+  "rugosite_metal": "modular_factory_facade_windows_arm_1k.jpg",
+  "transparence": "modular_factory_facade_windows_diff_1k.jpg",
+  "rugosite": 0.5,
+  "verre": true
+ },
+ "exterior_aircon_unit_01": {
+  "couleur": "exterior_aircon_unit_01_diff_1k.jpg",
+  "relief": "exterior_aircon_unit_01_nor_gl_1k.jpg",
+  "rugosite_metal": "exterior_aircon_unit_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Porte interieure": {
+  "couleur": "painted_plaster_wall_d.jpg",
+  "relief": "painted_plaster_wall_n.jpg",
+  "teinte": [
+   0.45,
+   0.38,
+   0.28
+  ],
+  "rugosite": 0.6,
+  "verre": false
+ },
+ "old_bed_frame": {
+  "couleur": "old_bed_frame_diff_1k.jpg",
+  "relief": "old_bed_frame_nor_gl_1k.jpg",
+  "rugosite_metal": "old_bed_frame_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "wooden_bookshelf_worn": {
+  "couleur": "wooden_bookshelf_worn_diff_1k.jpg",
+  "relief": "wooden_bookshelf_worn_nor_gl_1k.jpg",
+  "rugosite_metal": "wooden_bookshelf_worn_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "CoffeeTable_01": {
+  "couleur": "CoffeeTable_01_diff_1k.jpg",
+  "relief": "CoffeeTable_01_nor_gl_1k.jpg",
+  "rugosite_metal": "CoffeeTable_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Interieur": {
+  "teinte": [
+   0.012,
+   0.012,
+   0.014
+  ],
+  "rugosite": 1.0,
+  "verre": false
+ },
+ "Mur bleu": {
+  "couleur": "painted_plaster_wall_d.jpg",
+  "relief": "painted_plaster_wall_n.jpg",
+  "teinte": [
+   0.56,
+   0.68,
+   0.72
+  ],
+  "rugosite": 0.9,
+  "verre": false
+ },
+ "Trottoir": {
+  "couleur": "concrete_pavement_d.jpg",
+  "relief": "concrete_pavement_n.jpg",
+  "teinte": [
+   0.62,
+   0.6,
+   0.57
+  ],
+  "rugosite": 0.85,
+  "verre": false
+ },
+ "Television_01": {
+  "couleur": "Television_01_diff_1k.jpg",
+  "relief": "Television_01_nor_gl_1k.jpg",
+  "rugosite_metal": "Television_01_arm_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "exterior_aircon_unit_02": {
+  "couleur": "exterior_aircon_unit_01_opacity_1k.jpg",
+  "relief": "exterior_aircon_unit_02_nor_gl_1k.jpg",
+  "rugosite_metal": "exterior_aircon_unit_02_arm_1k.jpg",
+  "transparence": "exterior_aircon_unit_01_opacity_1k.jpg",
+  "rugosite": 0.5,
+  "verre": false
+ },
+ "Bordure": {
+  "couleur": "concrete_floor_02_d.jpg",
+  "relief": "concrete_floor_02_n.jpg",
+  "teinte": [
+   0.6,
+   0.58,
+   0.55
+  ],
+  "rugosite": 0.85,
+  "verre": false
+ },
+ "Plafond": {
+  "couleur": "painted_plaster_wall_d.jpg",
+  "relief": "painted_plaster_wall_n.jpg",
+  "teinte": [
+   0.8,
+   0.78,
+   0.73
+  ],
+  "rugosite": 0.95,
+  "verre": false
+ }
+}

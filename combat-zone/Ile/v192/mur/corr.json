@@ -1,0 +1,37 @@
+[
+ [
+  "regles.js",
+  "wall.frustumCulled=false;wall.renderOrder=3;",
+  "const FR=front({scene,W,phone,$,tone,yaw:()=>c.yaw,roule:c.roule});wall.material.dispose();wall.material=FR.mat;wall.frustumCulled=false;wall.renderOrder=3;"
+ ],
+ [
+  "regles.js",
+  "wall.material.uniforms.r.value=530;",
+  "if(wall.visible)FR.tick(dt,G,c.where(),!G.dead&&AI.alive()>0&&c.mode!=='avion',SOL.mur);else FR.stop();"
+ ],
+ [
+  "regles.js",
+  "wall.visible=false;shop(null);",
+  "wall.visible=false;FR.stop();shop(null);"
+ ],
+ [
+  "regles.js",
+  "mp.lineWidth=big?4:3;mp.strokeStyle='#e08a3a';",
+  "mp.lineWidth=big?5:4;mp.strokeStyle='#ff6a24';"
+ ],
+ [
+  "regles.js",
+  "mp.fillStyle='rgba(150,84,30,.36)';",
+  "mp.fillStyle='rgba(196,62,20,.46)';"
+ ],
+ [
+  "regles.js",
+  "import {vie} from './manches.js';",
+  "import {vie} from './manches.js';\nimport {front} from './front.js';"
+ ],
+ [
+  "jeu.js",
+  "BR=rules({",
+  "BR=rules({roule:(n,v,r)=>bed(n,v,r),"
+ ]
+]

@@ -1,0 +1,1 @@
+const L=[];for(const n of A.n){const a=cz.W.A[n];L.push(n+" plein "+a.plein+" ferme "+a.ferme+" garni "+!!a.garni+" parts "+Object.entries(a.parts).map(([k,P])=>k+":"+P.length+"/"+P.map(p=>p.m).join(",").slice(0,300)).join(" ; ")+" col "+a.col.n)}return L.join("\n")

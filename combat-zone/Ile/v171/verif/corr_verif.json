@@ -1,0 +1,7 @@
+[
+[
+"jeu.js",
+"c.p.z-body.start.z)<40){c.dead=6;return}",
+"c.p.z-body.start.z)<40||prise(c)){c.dead=6;return}"
+]
+]

@@ -1,0 +1,31 @@
+// A monkey with the whole keyboard and mouse in the middle of a match: every key, held or not, menus opened and closed, deaths, vehicles, jumps to the big rounds. args: {m:'survie',carte:'ligne',seed:3,sec:200,ms:50000,tours:[21,50,100]}
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),W=cz.W,AI=cz.AI,B=cz.BR,G=B.G,P=AI.player,vus=new Map;let sd=A.seed??3;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=L=>L[rnd()*L.length|0],$=i=>document.getElementById(i);
+const der=[],note=(k,o)=>{const q=vus.get(k);if(q)q.n++;else vus.set(k,{n:1,t:Math.round(G.t??0),mode:cz.mode,avant:der.slice(-9).join(' '),...(o!==undefined?{o}:{})})};
+const E=[],er=e=>{const m=(e.message??e.reason?.message??'?')+' '+((e.error??e.reason)?.stack??'').split('\n').slice(1,4).join(' < ').slice(0,240);if(E.length<12&&!E.some(x=>x.startsWith(m.slice(0,60))))E.push(m+'  || AVANT '+der.slice(-9).join(' ')+' mode '+cz.mode+' t '+Math.round(G.t??0))};addEventListener('error',er);addEventListener('unhandledrejection',er);
+const lance=async(m,carte)=>{if(G.on)B.quit();await zz(600);if(cz.SALON.on)cz.SALON.close();for(const k in cz.keys)cz.keys[k]=0;calm(0);if(cz.DUR)cz.DUR.veut=A.dur?1:0;cz.begin(m,undefined,carte);for(let i=0;i<150&&!G.on;i++)await zz(300);if(!G.on)return false;for(let i=0;i<40&&$('charge').style.display!=='none';i++)await zz(300);await zz(700);calm(1);cz.free=true;cz.show(true);return true};
+if(!await lance(A.m,A.carte))return JSON.stringify({m:A.m,ECHEC:'la partie ne part pas'});
+const T=['KeyW','KeyA','KeyS','KeyD','KeyW','KeyW','KeyD','Space','Space','ShiftLeft','ShiftLeft','ControlLeft','KeyC','KeyC','KeyR','KeyE','KeyE','KeyE','KeyF','KeyG','KeyV','KeyX','KeyM','KeyT','KeyT','KeyP','KeyB','KeyN','KeyH','KeyI','KeyJ','KeyK','KeyL','KeyU','KeyY','KeyQ','KeyZ','Digit0','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Numpad1','Numpad2','Tab','Enter','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','F2','CapsLock','AltLeft'].filter(k=>!(A.sans??['KeyP']).includes(k)),held=new Map;
+const ke=(t,c,rep)=>(document.activeElement&&document.activeElement!==document.body?document.activeElement:document.body).dispatchEvent(new KeyboardEvent(t,{code:c,key:c.replace(/^Key|^Digit/,'').toLowerCase(),repeat:!!rep,bubbles:true,cancelable:true})),ms=(t,b)=>document.body.dispatchEvent(new MouseEvent(t,{button:b,bubbles:true}));
+const sain=()=>{const q=cz.body.start,c=cz.camera?.position??cz.scene.children.find(o=>o.isCamera)?.position;for(const[n,v]of[['x',q.x],['y',q.y],['z',q.z],['vie',G.hp],['argent',G.cash],['armure',G.armor],['cam',c?c.x+c.y+c.z:0]])if(!Number.isFinite(v??0))note('PAS UN NOMBRE '+n,String(v));if(G.on&&!G.dead&&(q.y<-40||q.y>900))note('hors du monde',+q.y.toFixed(0));if(G.cash<0)note('argent négatif',G.cash);if(G.hp>(G.maxhp??400))note('trop de vie',G.hp);
+ const s=document.body.innerText;if(/undefined|NaN|\[object/.test(s))note('texte cassé',s.match(/.{0,30}(undefined|NaN|\[object).{0,20}/)?.[0])};
+const T0=performance.now(),deb=G.t;let t=0,quits=0,tour=0,morts=0;const n0=cz.scene.children.length,TV=A.tours??[];
+while(t<(A.sec??200)&&performance.now()-T0<(A.ms??50000)){
+ const r=rnd();if(r<.62){const c=pick(T);der.push(c);ke('keydown',c);if(rnd()<.5)ke('keyup',c);else held.set(c,t+rnd()*2.2);if(rnd()<.05)ke('keydown',c,true)}
+ else if(r<.80){const b=pick([0,0,0,2,2,1]);der.push('M'+b);ms('mousedown',b);if(rnd()<.35)ms('mouseup',b);else held.set('M'+b,t+rnd()*1.6)}
+ else if(r<.84){der.push('molette');document.body.dispatchEvent(new WheelEvent('wheel',{deltaY:rnd()<.5?100:-100,bubbles:true}))}
+ else if(r<.93)cz.look(rnd()*6.28,(rnd()-.5)*1.6);
+ else if(r<.945&&cz.mode==='sol'&&!cz.state.ride){const v=pick(cz.cars.filter(k=>!k.dead));if(v&&rnd()<.6){der.push('→voiture');cz.go(v.p.x+2.2,v.p.y+.6,v.p.z)}else{const L=W.here?.K?[...(W.here.K.machines??[]),W.here.K.gen,W.here.K.forge,W.here.K.grenade,W.here.K.avion].filter(Boolean):[];const q=L.length?pick(L):null;if(q){der.push('→machine');cz.go(q[0]+.9,W.floor(q[0],-q[1],50)+.3,-q[1]+.9)}}}
+ else if(r<.952){der.push('dégâts');B.hurt(10+rnd()*60,'Test',false)}
+ else if(r<.954&&!G.dead){der.push('MORT');morts++;B.hurt(9999,'Test',true)}
+ else if(r<.957&&G.survie){der.push('argent');G.cash+=5000}
+ else if(r<.962){der.push('pause');cz.show(false);for(let k=0;k<6;k++){const L=[...document.querySelectorAll('#menu button')].filter(b=>b.offsetParent&&!b.disabled&&!/quitter|retour au menu|sûr|recommencer|supprimer|effacer|remettre|plein écran|copier|charger|enregistrer/i.test(b.innerText));if(L.length){const b=pick(L);der.push('«'+b.innerText.trim().slice(0,14)+'»');b.click()}if(k&1){go(.1,10);await zz(1)}}cz.free=true;cz.show(true)}
+ if(TV.length&&G.survie&&t>tour*22+10&&tour<TV.length){der.push('manche '+TV[tour]);cz.TEST.aller(TV[tour]);tour++}
+ for(const[k,q]of held)if(q<t){held.delete(k);k[0]==='M'&&k.length===2?ms('mouseup',+k[1]):ke('keyup',k)}
+ const dt=.1+rnd()*.25;go(dt,30);t+=dt;if(der.length>40)der.splice(0,20);
+ if(!cz.free){cz.free=true;if(rnd()<.5)cz.show(true)}
+ if((t*10|0)%7===0)sain();if((t*4|0)%9===0)await zz(4);
+ if(!G.on){quits++;const w=G.result?.t??cz.mode;note('fin de partie : '+w);for(const k of held.keys())k[0]==='M'&&k.length===2?ms('mouseup',+k[1]):ke('keyup',k);held.clear();for(let i=0;i<8;i++){go(.4,20);await zz(30)}if(quits>4||performance.now()-T0>(A.ms??50000)-9000)break;if(!await lance(A.m,A.carte)){note('NE REPART PAS');break}}}
+for(const k of held.keys())k[0]==='M'&&k.length===2?ms('mouseup',+k[1]):ke('keyup',k);sain();const n1=cz.scene.children.length;
+// Leaving: nothing of the match may stay.
+if(G.on)B.quit();for(let i=0;i<12;i++){go(.2,20);await zz(120)}const cl=document.body.className.trim(),restes=[...document.body.children].filter(e=>e.id&&!/^(menu|charge|c|jeu|salon)$/.test(e.id)&&e.offsetParent!==null&&getComputedStyle(e).display!=='none'&&+getComputedStyle(e).opacity>.05&&e.innerText?.trim()).map(e=>e.id+':'+e.innerText.trim().slice(0,24));if(cz.mode!=='menu')note('PAS REVENU AU MENU',cz.mode);
+removeEventListener('error',er);removeEventListener('unhandledrejection',er);return JSON.stringify({m:A.m,carte:A.carte??'île',seed:A.seed,jeu:t.toFixed(0)+' s',vrai:((performance.now()-T0)/1000).toFixed(0)+' s',parties:quits+1,morts,scene:[n0,n1],classes:cl,restes,erreurs:E,notes:Object.fromEntries(vus)})

@@ -1,0 +1,5 @@
+"m":"solo","seed":811,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"duo","seed":812,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"trio","seed":813,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"survie","carte":"ligne","seed":814,"sec":3600,"ms":60000,"vie":85,"balles":1
+"m":"survie","carte":"valbrune","seed":815,"sec":3600,"ms":60000,"vie":85,"balles":1

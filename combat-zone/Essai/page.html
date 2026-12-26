@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Combat Zone</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0b0c;color:#e8eaeb;font-family:"Roboto Condensed","Arial Narrow",system-ui,Roboto,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#ui,#loading,#shop{position:absolute;inset:0;font-size:2.7vh}
+#ui{display:none;background:linear-gradient(90deg,#08090ad9 0,#08090a66 34%,#08090a00 52%,#08090a55 80%,#08090acc 100%)}
+#ui.solid{background:#08090ad0}
+#top{position:absolute;left:0;right:0;top:0;height:10vh;display:flex;align-items:center;gap:1vh;padding:0 4vh;background:linear-gradient(#000b,#0000)}
+#top h1{font-size:4.4vh;letter-spacing:.12em;margin:0 4vh 0 0;font-weight:800}#top h1 b{color:#d8a531}
+#top button{all:unset;cursor:pointer;padding:0 2.4vh;height:10vh;line-height:10vh;letter-spacing:.14em;font-size:2.6vh;color:#9aa0a4;border-bottom:.4vh solid #0000}
+#top button.on{color:#fff;border-color:#d8a531}
+.page{display:none;position:absolute;left:4vh;right:4vh;top:13vh;bottom:4vh}.page.on{display:block}
+.card{display:block;width:52vh;text-align:left;cursor:pointer;margin:0 0 1.6vh;padding:2vh 2.4vh;border:.2vh solid #ffffff1c;border-left:.6vh solid #ffffff30;background:#14171ae0;color:inherit;font:inherit}
+.card b{display:block;font-size:3.6vh;letter-spacing:.08em}.card span{color:#a3a9ad;font-size:2.2vh}
+.card.on{border-left-color:#d8a531;background:#23262aee}
+.go{position:absolute;right:0;bottom:0;border:0;cursor:pointer;background:#5b9a3a;color:#fff;font-family:inherit;font-weight:800;font-size:5vh;letter-spacing:.14em;padding:2.4vh 7vh;clip-path:polygon(0 0,100% 0,100% 72%,95% 100%,0 100%)}
+.go:active{background:#75ba50}
+#note{position:absolute;right:0;top:0;width:44vh;color:#a3a9ad;font-size:2.2vh;line-height:1.45;text-align:right}
+#gunlist{width:36vh}#gunlist .card{width:100%;padding:1.2vh 2vh;margin-bottom:1vh}#gunlist .card b{font-size:2.8vh}
+#gunstats{position:absolute;right:0;bottom:0;width:58vh;background:#14171ae0;padding:2.4vh}
+#gunstats h2{margin:0 0 1.4vh;font-size:4.4vh;letter-spacing:.08em}
+.stat{display:grid;grid-template-columns:18vh 1fr 9vh;gap:1.4vh;align-items:center;margin:.9vh 0;color:#b9bec1;font-size:2.2vh}
+.stat i{height:.9vh;background:#ffffff18;display:block}.stat i u{display:block;height:100%;background:#e8eaeb}.stat em{font-style:normal;text-align:right;color:#fff}
+.row{display:flex;align-items:center;gap:2vh;margin:0 0 1.4vh;padding:1.6vh 2.4vh;width:92vh;max-width:100%;background:#14171ae0}.row label{width:34vh;letter-spacing:.06em}
+.row button{font:inherit;color:#fff;background:#2b2f33;border:0;padding:1.2vh 2.4vh;cursor:pointer}.row button.on{background:#d8a531;color:#111}.row input{flex:1;accent-color:#d8a531;height:4vh}
+#help{color:#b9bec1;line-height:1.6;width:100%}
+#pause{display:none;position:absolute;inset:0;background:#08090ae0;flex-direction:column;align-items:center;justify-content:center;gap:2vh;font-size:3vh}
+#pause h2{letter-spacing:.2em;margin:0 0 2vh;font-size:6vh}#pause button,#end button{font-family:inherit;font-weight:700;font-size:3.4vh;letter-spacing:.1em;color:#fff;background:#23262a;border:0;border-left:.6vh solid #d8a531;padding:2vh 5vh;min-width:56vh;cursor:pointer}
+#shop{display:none;align-items:center;justify-content:center;background:#08090a99}#shop>div{background:#121517f2;border-top:.6vh solid #d8a531;padding:3vh;width:104vh;max-width:96vw}
+#shop h2{margin:0 0 2vh;display:flex;justify-content:space-between;font-size:4vh;letter-spacing:.1em}#shop h2 b{color:#7ed957}
+#items{display:grid;grid-template-columns:1fr 1fr;gap:1.4vh}#items button{font:inherit;text-align:left;background:#23262a;color:#fff;border:0;padding:1.8vh 2.2vh;cursor:pointer;display:flex;justify-content:space-between;gap:2vh}#items button span{color:#a3a9ad;font-size:2vh;display:block}#items button em{font-style:normal;color:#7ed957;white-space:nowrap}#items button:disabled{opacity:.35}
+#close{margin-top:2vh;width:100%;font:inherit;padding:1.6vh;border:0;background:#33383c;color:#fff;cursor:pointer}
+#end{display:none;position:absolute;left:0;right:0;bottom:6vh;justify-content:center;gap:2vh}#end button{min-width:40vh}
+#loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:radial-gradient(circle at 50% 40%,#23272a,#08090a 70%)}
+#loading h1{font-size:12vh;letter-spacing:.12em;margin:0;font-weight:900}#loading h1 b{color:#d8a531}#loading div{width:70vh;height:.7vh;background:#fff2}#bar{display:block;height:100%;width:0;background:#d8a531}
+#turn{display:none;position:absolute;inset:0;background:#08090a;align-items:center;justify-content:center;font-size:6vw;text-align:center}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+</style></head><body>
+<canvas id="view"></canvas><canvas id="hud"></canvas>
+<div id="ui"><div id="top"><h1>COMBAT <b>ZONE</b></h1><button data-p="play">JOUER</button><button data-p="guns">ARSENAL</button><button data-p="options">RÉGLAGES</button></div>
+<div class="page" id="play"><button class="card" data-size="1"><b>SOLO</b><span>60 joueurs. Mort une fois : duel pour revenir.</span></button><button class="card" data-size="2"><b>DUO</b><span>30 équipes de 2. Ton pote te ramène au shop.</span></button><button class="card" disabled style="opacity:.45"><b>MULTIJOUEUR</b><span>Petites maps, parties courtes. Bientôt.</span></button><p id="note">Version d'essai : tu joues contre des bots, marqués [BOT].<br>Les parties en ligne arrivent ensuite.</p><button class="go" id="start">LANCER</button></div>
+<div class="page" id="guns"><div id="gunlist"></div><div id="gunstats"></div></div>
+<div class="page" id="options"><div class="row"><label>GRAPHISMES</label><span id="q"></span></div><div class="row"><label>VOLUME</label><input id="volume" type="range" min="0" max="1" step=".05"></div><div class="row"><label>SENSIBILITÉ</label><input id="look" type="range" min=".3" max="2.5" step=".05"></div><div class="row"><label>INVERSER HAUT / BAS</label><button id="invert"></button></div><p id="help"></p></div></div>
+<div id="shop"><div><h2><span>SHOP</span><b id="cash"></b></h2><div id="items"></div><button id="close">FERMER</button></div></div>
+<div id="end"><button id="again">REJOUER</button><button id="home">MENU</button></div>
+<div id="pause"><h2>PAUSE</h2><button id="resume">REPRENDRE</button><button id="p_q"></button><button id="quit">QUITTER LA PARTIE</button></div>
+<div id="loading"><h1>COMBAT <b>ZONE</b></h1><div><i id="bar"></i></div><span id="load">Chargement…</span></div>
+<div id="turn">Tourne ton téléphone</div>
+<!--JEU-->
+</body></html>

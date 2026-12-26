@@ -1,0 +1,6 @@
+Modèles 3D (Sketchfab, CC Attribution 4.0), allégés, repeints aux couleurs de notre armée, marques et inscriptions effacées
+« Oshkosh M-ATV Reinvented » : valerij1987 (valerij1987) — https://sketchfab.com/3d-models/oshkosh-m-atv-reinvented-cd325a4d591841b1b66d86e94d55f40e — CC BY 4.0 (insurge, insurge_tourelle, insurge_arme, pneus de insurge_roue)
+« Ural 4320 » : Brout (davidbroutian) — https://sketchfab.com/3d-models/ural-4320-f953c51a5dbc4a15949f4dcc0905c4e8 — CC BY 4.0 (camion, camion_bache, camion_roue)
+« Type87 ARV » : Mikhail_Zelenov (Mikhail_Zelenov) — https://sketchfab.com/3d-models/type87-arv-c99364afb13d4e3d8f4fb83c66dd8c12 — CC BY 4.0 (blinde, blinde_tourelle, blinde_canon, blinde_roue)
+Textures Poly Haven (CC0) : metal_plate, worn_planks, green_metal_rust
+Faits par nous : benne, marchepieds et barres de insurge, moyeux des roues, camion_barres, bancs, chevrons, toutes les versions de loin

@@ -1,0 +1,456 @@
+{
+ "echelle": 1.1,
+ "camo": {},
+ "nom": "Mère-Sorbe",
+ "base": "f",
+ "visage": 3,
+ "graine": 30,
+ "poussiere": [
+  0.36,
+  0.32,
+  0.25
+ ],
+ "couleurs": {
+  "bure": [
+   0.215,
+   0.225,
+   0.205
+  ],
+  "bure2": [
+   0.165,
+   0.155,
+   0.145
+  ],
+  "p1": [
+   0.4,
+   0.36,
+   0.27
+  ],
+  "p2": [
+   0.2,
+   0.17,
+   0.145
+  ],
+  "p3": [
+   0.3,
+   0.235,
+   0.12
+  ],
+  "p4": [
+   0.29,
+   0.15,
+   0.125
+  ],
+  "fil": [
+   0.62,
+   0.55,
+   0.4
+  ],
+  "corde": [
+   0.46,
+   0.37,
+   0.225
+  ],
+  "barbe": [
+   0.6,
+   0.575,
+   0.53
+  ],
+  "cuir": [
+   0.215,
+   0.145,
+   0.09
+  ],
+  "sangle": [
+   0.255,
+   0.185,
+   0.115
+  ],
+  "bois": [
+   0.235,
+   0.165,
+   0.105
+  ],
+  "pierre": [
+   0.55,
+   0.72,
+   0.68
+  ],
+  "metal": [
+   0.33,
+   0.27,
+   0.17
+  ],
+  "gomme": [
+   0.1,
+   0.08,
+   0.065
+  ],
+  "lueur": [
+   1.0,
+   0.66,
+   0.22
+  ],
+  "herbe": [
+   0.225,
+   0.265,
+   0.125
+  ],
+  "fleur": [
+   0.4,
+   0.29,
+   0.46
+  ],
+  "roul": [
+   0.36,
+   0.33,
+   0.26
+  ],
+  "gourde": [
+   0.42,
+   0.265,
+   0.11
+  ],
+  "chale": [
+   0.36,
+   0.225,
+   0.13
+  ],
+  "tresse": [
+   0.5,
+   0.485,
+   0.46
+  ]
+ },
+ "teintes": {
+  "0": "bure"
+ },
+ "peau": {
+  "image": "old_caucasian_female/old_lightskinned_female_diffuse.png",
+  "teinte": [
+   0.93,
+   0.8,
+   0.7
+  ],
+  "sature": 0.85,
+  "gain": 0.84,
+  "taches": 0.8,
+  "motif": {
+   "t": "ride",
+   "force": 0.38
+  }
+ },
+ "tete": {
+  "place": [
+   0.5,
+   0,
+   1024
+  ],
+  "yeux": [
+   0.9375,
+   0.9375,
+   128
+  ],
+  "iris": "bluegreen",
+  "sourcils": "eyebrow009",
+  "poils": {
+   "crane": 1,
+   "barbe": 0,
+   "couleur": [
+    0.5,
+    0.48,
+    0.45
+   ]
+  },
+  "cicatrices": []
+ },
+ "pieces": [
+  {
+   "nom": "chemise",
+   "part": 0,
+   "place": [
+    0,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "bure2"
+   },
+   "motif": {
+    "t": "laine",
+    "f": 5.2,
+    "part": 0.22,
+    "pieces": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ],
+    "fil": "fil"
+   }
+  },
+  {
+   "nom": "pantalon",
+   "part": 0,
+   "place": [
+    0,
+    0.5,
+    1024
+   ],
+   "teintes": {
+    "0": "bure2"
+   },
+   "motif": {
+    "t": "laine",
+    "f": 5.2,
+    "part": 0.15,
+    "pieces": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ],
+    "fil": "fil"
+   }
+  },
+  {
+   "nom": "robe",
+   "part": 1,
+   "place": [
+    0.25,
+    0,
+    1024
+   ],
+   "teintes": {
+    "0": "bure",
+    "1": "bure2"
+   },
+   "motif": {
+    "t": "laine",
+    "f": 4.6,
+    "part": 0.34,
+    "pieces": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ],
+    "fil": "fil"
+   }
+  },
+  {
+   "nom": "manches",
+   "part": 0,
+   "place": [
+    0.25,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "0": "bure"
+   },
+   "motif": {
+    "t": "laine",
+    "f": 5.2,
+    "part": 0.28,
+    "pieces": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ],
+    "fil": "fil"
+   }
+  },
+  {
+   "nom": "bottes",
+   "part": 3,
+   "place": [
+    0.75,
+    0,
+    768
+   ],
+   "teintes": {
+    "0": "cuir",
+    "1": "corde",
+    "3": "gomme",
+    "4": "metal",
+    "5": "sangle"
+   }
+  },
+  {
+   "nom": "gants",
+   "part": 2,
+   "place": [
+    0.9375,
+    0.125,
+    256
+   ],
+   "teintes": {
+    "0": "sangle",
+    "1": "cuir",
+    "2": "cuir"
+   }
+  },
+  {
+   "nom": "corde",
+   "part": 1,
+   "place": [
+    0.375,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "0": "corde"
+   },
+   "motif": {
+    "t": "poil",
+    "sens": [
+     1,
+     1,
+     1
+    ],
+    "f": 500.0
+   }
+  },
+  {
+   "nom": "baton",
+   "part": 1,
+   "place": [
+    0.25,
+    0.75,
+    512
+   ],
+   "teintes": {
+    "0": "bois",
+    "1": "corde",
+    "2": "p3",
+    "4": "metal",
+    "6": "lueur"
+   },
+   "motif": {
+    "t": "bois",
+    "zones": [
+     0
+    ]
+   }
+  },
+  {
+   "nom": "capuche_haute",
+   "part": 1,
+   "place": [
+    0.5,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "0": "bure"
+   },
+   "motif": {
+    "t": "laine",
+    "f": 5.2,
+    "part": 0.25,
+    "pieces": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ],
+    "fil": "fil"
+   }
+  },
+  {
+   "nom": "chale",
+   "part": 1,
+   "place": [
+    0.625,
+    0.5,
+    512
+   ],
+   "teintes": {
+    "0": "chale",
+    "1": "fil"
+   },
+   "motif": {
+    "t": "laine",
+    "f": 8.0,
+    "part": 0.16,
+    "pieces": [
+     "p2",
+     "p4"
+    ],
+    "zones": [
+     0
+    ]
+   }
+  },
+  {
+   "nom": "tresse_ermite",
+   "part": 8,
+   "place": [
+    0.5,
+    0.75,
+    512
+   ],
+   "teintes": {
+    "0": "tresse",
+    "1": "cuir"
+   },
+   "motif": {
+    "t": "poil",
+    "sens": [
+     1,
+     0.12,
+     1
+    ],
+    "clair": [
+     0.74,
+     0.72,
+     0.68
+    ],
+    "zones": [
+     0
+    ]
+   }
+  },
+  {
+   "nom": "besaces",
+   "part": 1,
+   "place": [
+    0.625,
+    0.75,
+    512
+   ],
+   "teintes": {
+    "0": "roul",
+    "1": "roul",
+    "2": "corde",
+    "3": "cuir",
+    "4": "herbe",
+    "5": "fleur"
+   }
+  }
+ ],
+ "budget": {
+  "peau": [
+   6500,
+   1300
+  ],
+  "gilet": [
+   14500,
+   3900
+  ],
+  "gants": [
+   3000,
+   800
+  ],
+  "bottes": [
+   2800,
+   800
+  ]
+ },
+ "eclat": [
+  0.55,
+  0.42
+ ]
+}

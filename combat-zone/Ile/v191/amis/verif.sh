@@ -1,0 +1,2 @@
+# bash verif.sh : builds corr.json and checks the syntax of the changed files (copies in log/chk)
+cd /tmp/claude-0/s/676820219990/scratchpad/v191/amis; python3 fais_corr.py || exit 1; mkdir -p log/chk; for f in $(python3 -c "import json;print(' '.join(sorted({c[0] for c in json.load(open('corr.json'))})))"); do cp ../Base/$f log/chk/; done; python3 crochets.py log/chk/ || exit 1; for f in log/chk/*.js neuf/*.js; do [ -f $f ] && node --input-type=module --check < $f 2>&1 | head -5; done; echo syntaxe vue

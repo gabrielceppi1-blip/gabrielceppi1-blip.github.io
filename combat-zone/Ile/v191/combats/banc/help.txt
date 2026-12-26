@@ -1,0 +1,11 @@
+let nav=null;const P={},E={};
+const HELP=()=>{cz.manual=true;cz.free=true;if(!cz.C.a.nom){cz.C.a.nom='Testeur';cz.C.save();cz.MENU.draw()}cz.setQuality(0);window.R_=cz.composer.render;window.Q_=cz.gl.render;window.N_=9000;
+ /** calm(1): nothing is really drawn (fast). */
+ window.calm=q=>{cz.composer.render=q?()=>{}:R_;cz.gl.render=q?()=>{}:Q_};calm(1);
+ /** Advances the match by s seconds. dessin: the drawing part runs too (needed by what depends on the camera). */
+ window.go=(s,f=30,dessin=true)=>{for(let i=0;i<s*f;i++){cz.tick(1/f);if(dessin&&i%6===0)cz.draw(1/60,N_+=33)}};
+ window.R=(a,b)=>a+Math.random()*(b-a);
+ window.sol=(x,z,y=40)=>cz.W.under(x,y,z,y+20);
+ /** Nobody left, the round stopped. */
+ window.vide=()=>{const A=cz.AI,V=cz.BR.SV.V;for(let i=A.actors.length;i--;)if(!A.actors[i].remote)A.actors.splice(i,1);Object.assign(V,{wait:9e9,left:0,boss:0,heli:0,dogs0:0})}};
+async function ouvre(n,{beau,w=1280,h=720,ile=2,extra}={}){nav??=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--mute-audio','--disable-features=WebRtcHideLocalIpsWithMdns']});

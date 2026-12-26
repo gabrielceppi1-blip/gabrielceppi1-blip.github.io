@@ -1,0 +1,3 @@
+Dernier Acte : images et modèles, tous CC0 (domaine public), Poly Haven, https://polyhaven.com
+marble_01 (veines du sol de marbre), modèle marble_bust_01
+Décor peint, affiches, damas des murs, marbre en losanges, faisceaux des projecteurs : dessinés par nous (toiles.py, images.py). Objets : ceux que le jeu a déjà.

@@ -1,0 +1,4 @@
+globalThis.window=globalThis;globalThis.document={createElement:()=>({style:{},getContext:()=>new Proxy({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})},{get:(o,k)=>o[k]??(()=>({addColorStop(){}})),set:()=>true}),append(){}}),head:{append(){}},body:{append(){}},getElementById:()=>null};globalThis.FICHIERS={};
+import fs from 'fs';const{plan}=await import('../Ile/cartes.js');
+const F=process.argv[2],id=process.argv[3],A={};for(const n of fs.readdirSync(F))if(/\.json$/.test(n)&&/^(batiments|objets|lieux|village|rues\d|train|armes|plus_(?!esc_)\w+)\.json$/.test(n)){const j=JSON.parse(fs.readFileSync(F+n));if(j.assets)Object.assign(A,j.assets)}
+const m=plan(id,A,JSON.parse(fs.readFileSync(F+'portes.json')));console.log(JSON.stringify(Object.keys(m.inst)));

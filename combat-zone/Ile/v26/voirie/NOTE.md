@@ -1,0 +1,6 @@
+# Voirie : générateur de routes, chemins et voies ferrées pour Montambre 2 (mis de côté le 25 déc. au soir, priorité à la beauté)
+Fait : `neuf/voirie.js` (terrain, hauteurs, croisements, chaussées, bordures, talus, murs), `neuf/ouvrages.js` (rails, pont d'acier riveté, pont en arches, tunnels, passages à niveau, sol sous les pieds, trajet du train, contrôle), `neuf/voirie_scene.js` (peaux du jeu), `neuf/essai_terrain.js` (essai de 150 m).
+Usage : `G = ouvrages(voirie({H,N,pas,x0,z0,eau}, [{genre:'route'|'paves'|'chemin'|'rail', pts:[[x, y au nord],…]}]))`, puis `monte(G,{tex})`, `G.debout(x,z,y)`, `G.solides`, `G.PL` (routes, ponts, rail, objets comme dans les placements), `controle(G)`.
+Contrôle : `node outils/essai.mjs`. Sur l'essai : 1 028 bords, 0 à plus de 10 cm du sol (pire 1,2 cm) ; 0 m² de chaussée sur plus de 30 degrés ; 6 croisements, écart 0 cm ; 616 points de rail, 0 coupé, 0 enterré, 0 en l'air ; marcheur 8 280 pas, 0 marche trop haute, 0 trou. 0,6 s de calcul, 79 000 triangles dont 40 000 vus de près seulement.
+Images : `outils/scene/petit.cjs apres <vues>` ; PAS ENCORE REGARDÉES.
+Reste : regarder les images, régler les matières, évaser les carrefours, vitesse sur une grande carte (à faire à la fabrication, pas dans la page).

@@ -1,0 +1,2 @@
+# bash ouvre2.sh <ile> : rebuilds, opens the blind workshop, the relay and two pages (kept open)
+cd /tmp/claude-0/s/676820219990/scratchpad/v191/amis; . ./moi.sh; bash ../../v15/outils/refaire.sh $DOSSIER | tail -2; bash $AT fermer > /dev/null; GENRE=aveugle bash $AT ouvrir; bash $AT relais; for p in a b; do bash $AT neuf page=$p mode=rien ile=${1:-2} 2>&1 | cut -c1-600; done; echo OUVERT $(date -u +%H:%M:%S)

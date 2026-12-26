@@ -1,0 +1,5 @@
+// Which weapons cannot be drawn in the hands on this page (blind or not), with and without accessories: in an ordinary match.
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,G=B.G,out=[];if(G.on)B.quit();await zz(400);calm(0);cz.begin('mme',undefined,'usine');for(let i=0;i<200&&!G.on;i++)await zz(200);for(let i=0;i<60&&document.getElementById('charge').style.display!=='none';i++)await zz(200);calm(1);cz.show(true);for(let i=0;i<150;i++)cz.tick(1/30);
+const pts=o=>{let n=0;o?.traverse?.(m=>{if(m.isMesh)n+=m.geometry.attributes.position?.count??0});return n};
+for(let a=0;a<cz.arms.length;a++)for(const set of[{},{chargeur:'rapide'},{chargeur:'grand'},{museau:'compensateur'}]){G.dead=0;G.hp=100;G.safe=9;G.slots=[null,null];try{G.slots[0]={a,lv:0,n:5,set:{optique:cz.arms[a].opt,...set}};B.equip(0);cz.arm.ammo=2;for(let i=0;i<20;i++)cz.tick(1/30);cz.press('KeyR');for(let i=0;i<40;i++){cz.tick(1/30);cz.draw(1/30)}}catch(e){out.push(cz.arms[a].n+' '+JSON.stringify(set)+' '+e.message.slice(0,60)+' mo '+pts(cz.arms[a].mo)+' visible '+!!cz.arms[a].mo?.children?.length)}}
+return out.length+' ennuis\n'+out.join('\n')

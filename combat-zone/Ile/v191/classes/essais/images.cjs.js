@@ -1,0 +1,7 @@
+// node side: the true little pictures of the game (weapons, accessories), put aside for the light bench
+const fs=globalThis.process.mainModule.require('fs'),D='/tmp/claude-0/s/676820219990/scratchpad/v191/classes/banc/img/';fs.mkdirSync(D,{recursive:true});const p=P.a;await p.evaluate(()=>calm(0));
+const L=await p.evaluate(()=>cz.arms.filter(a=>!a.spin&&!a.obus).map(a=>a.n));let k=0;
+for(const n of L){const u=await p.evaluate(n=>[cz.V.pic({gun:n,set:{},camo:'usine'},520,210),cz.V.ratio?.()],n);fs.writeFileSync(D+'arme_'+n.replace(/[^\w-]/g,'_')+'.webp',Buffer.from(u[0].split(',')[1],'base64'));k++}
+for(const n of ['silencieux','compensateur','canon_long','canon_court','canon_lourd','opt_point','opt_holo','opt_x4','opt_x6','ksr_lunette','bl_lunette','laser','lampe','poignee','poignee_angle','bipied','grand','sans_crosse','crosse_legere','rapide','balle_556','balle_762','balle_9','douille_12','svd_lunette','ballista_lunette','vks_lunette','perforantes','m4_chargeur','m4_crosse']){const u=await p.evaluate(n=>cz.V.has(n)?cz.V.pic({n},260,150):'',n);if(u){fs.writeFileSync(D+'piece_'+n+'.webp',Buffer.from(u.split(',')[1],'base64'));k++}}
+for(const[n,s,c]of[['M4A1',{museau:'silencieux',optique:'opt_x4',dessous:'poignee',laser:'laser'},'or'],['M4A1',{museau:'compensateur',canon:'canon_long',optique:'opt_holo',dessous:'poignee',chargeur:'grand'},'usine']]){const u=await p.evaluate(([n,s,c])=>cz.V.pic({gun:n,set:s,camo:c},1160,470),[n,s,c]);fs.writeFileSync(D+'grand_'+n+'_'+c+'.webp',Buffer.from(u.split(',')[1],'base64'));k++}
+return k+' images'

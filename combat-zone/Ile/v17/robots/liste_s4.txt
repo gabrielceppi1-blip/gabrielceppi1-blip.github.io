@@ -1,0 +1,6 @@
+{"m":"solo","seed":41,"sec":260,"ms":45000}
+{"m":"trio","seed":42,"sec":260,"ms":45000}
+{"m":"survie","carte":"ligne","seed":43,"sec":260,"ms":45000,"tours":[21]}
+{"m":"survie","carte":"valbrune","seed":44,"sec":260,"ms":45000,"tours":[49,50]}
+{"m":"solo","seed":45,"sec":260,"ms":45000}
+{"m":"h24","seed":46,"sec":200,"ms":30000,"dur":1}

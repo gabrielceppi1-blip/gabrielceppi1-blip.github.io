@@ -1,0 +1,17 @@
+"m":"mme","carte":"quai7","seed":711,"sec":420,"ms":26000
+"m":"rd","carte":"depot9","seed":712,"sec":420,"ms":26000
+"m":"mme","carte":"usine","seed":713,"sec":420,"ms":26000,"dur":1
+"m":"melee","carte":"base","seed":714,"sec":420,"ms":26000
+"m":"mme","carte":"gare","seed":715,"sec":420,"ms":26000
+"m":"rd","carte":"ruines","seed":716,"sec":420,"ms":26000
+"m":"melee","carte":"port","seed":717,"sec":420,"ms":26000
+"m":"h24","carte":"cale","seed":718,"sec":420,"ms":26000
+"m":"mme","carte":"scierie","seed":719,"sec":420,"ms":26000
+"m":"rd","carte":"hameau","seed":720,"sec":420,"ms":26000,"dur":1
+"m":"mme","carte":"chantier","seed":721,"sec":420,"ms":26000
+"m":"melee","carte":"casse","seed":722,"sec":420,"ms":26000
+"m":"mme","carte":"marche","seed":723,"sec":420,"ms":26000
+"m":"rd","carte":"cite","seed":724,"sec":420,"ms":26000
+"m":"mme","carte":"ferme","seed":725,"sec":420,"ms":26000
+"m":"melee","carte":"bourg","seed":726,"sec":420,"ms":26000
+"m":"h24","carte":"lilas","seed":727,"sec":420,"ms":26000

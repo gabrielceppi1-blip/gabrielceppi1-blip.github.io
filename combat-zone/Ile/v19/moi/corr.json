@@ -1,0 +1,22 @@
+[
+[
+"regles.js",
+"{t:'Shop',pages:[['Équipement',()=>row(EQ)],['Armes',()=>row(mineFirst())],['Soutien',()=>row(SO)]]}",
+"{t:'Shop',pages:[['Équipement',()=>row(EQ)],['Soutien',()=>row(SO)]]/* one's own weapons come from the parcels only */}"
+],
+[
+"menu.js",
+"VI.clic(d)||BQ.clic(d,{tab,sous}))return;",
+"VI.clic(d)||BQ.clic(d,{tab,sous})||AR.clic(d))return;"
+],
+[
+"credits.js",
+"BenjaminNelan, wjtaylor, pagancow, NeoSpica<br><br><b>Nature, ciels",
+"BenjaminNelan, wjtaylor, pagancow, NeoSpica<br>Armes de la 1.9 (Sketchfab, CC BY 4.0, modifiées) : « FAMAS-F1 » : Yevhenii Levchenko, « HK 416 A7 » : r4m, « G36C- Stealth » : Alpha One, « FN FAL StG.58 » : G.Salmon, « M16 A4 » : Gintoki1234, « Ak-12 » : ICEDICE, « MP9 » : Firewarden3D, « CZ Scorpion EVO 3 S1 » : Artem Goyko, « SVD_FULL » : binh6675, « FN Ballista Sniper Rifle » : Yevhen Avramenko, « VKS Vykhlop Sniper Rifle » : Vasily, « PKM Machine Gun » : Li Zheng, « M60 | Free game-ready » : Matej Ondra, « Rpk74M » : petresco, « G19 Gen 5 » : Berkcan, « M1911 pistol » : e.belous, « Cz 75 classic and modern editions » : e.belous<br><br><b>Nature, ciels"
+],
+[
+"credits.js",
+"Barlow, The Barlow Project Authors (SIL Open Font License 1.1)",
+"Barlow, The Barlow Project Authors (SIL Open Font License 1.1) · Bricolage Grotesque, The Bricolage Grotesque Project Authors (SIL Open Font License 1.1)"
+]
+]

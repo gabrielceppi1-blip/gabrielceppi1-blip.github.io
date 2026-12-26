@@ -1,0 +1,13 @@
+import {CSS} from '../Ile/style.js';
+import {installe} from '../Ile/affiche.js';
+import {halte} from '../Ile/halte.js';
+import {complete,prend} from '../Ile/classes.js';
+import {ARMS} from '../Ile/fusils.js';
+const A={choix:0,classe:['M4A1','M9'],atouts:['mains','blinde','sang'],armes:{}};for(const a of ARMS)A.armes[a.n]={xp:90000,set:{},camo:'usine',kills:0};
+{const s=document.createElement('style');s.textContent=CSS;document.head.append(s)}installe();complete(A);const BASE=JSON.stringify(A.classes);
+const root=document.getElementById('menu'),st={arene:'mme',br:true,survie:false,tenu:false,lieu:'Quai 7',am:{P:[{k:7,d:3}]}};let tab='pause',neuve=false;
+const arme=n=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170"><path fill="#6d6a68" d="M20 70h250l10-14h60l6 14h60v14H346l-20 12h-60l-18 54h-34l10-54h-40l-14 36h-30l6-36H90L40 120H20z"/></svg>');
+const vraie=o=>window.PHOTOS?.[o.gun]||arme(o.gun);
+const c={state:()=>st,started:()=>true,phone:false,resume(){},begin(){},dire:t=>window.DIT=t,habille:()=>false};
+const H=halte({me:A,C:{save(){}},c,V:{pic:vraie},root,neuve:()=>neuve,change(k){prend(A,k);neuve=true},page(t){tab=t}});
+window.montre=(t,o={})=>{if(o.n){A.classes=JSON.parse(BASE);const L=A.classes.slice(0,5);while(L.length<o.n){const k=JSON.parse(JSON.stringify(L[L.length%5]));k.nom=['Fumigène','Dernier rempart','Longue portée','Quatorze let. W','Secours'][L.length-5]??'Classe '+(L.length+1);k.armes=[['M249','Desert Eagle'],['Vector','M9'],['SCAR-L','Magnum 357'],['M1014','M9'],['UMP45','Desert Eagle']][L.length-5]??k.armes;for(const n of k.armes)k.sets[n]??={};L.push(k)}A.classes=L.slice(0,o.n);if(A.choix>=o.n)A.choix=0}Object.assign(st,o.s??{});if(o.prend!==undefined){prend(A,o.prend);neuve=!!o.neuve}if(o.plein)for(const k of A.classes){k.sets[k.armes[0]]={museau:'compensateur',canon:'canon_long',optique:'holo',laser:'laser',dessous:'poignee',chargeur:'rapide',balles:'haute_vitesse',crosse:'crosse_legere',detente:'adhesif'}}tab=t;root.innerHTML=H.page(t,st,{sure:o.sure??false,mode:o.mode??'Match à mort par équipe',me:A});root.style.display='block'};window.pret=1;

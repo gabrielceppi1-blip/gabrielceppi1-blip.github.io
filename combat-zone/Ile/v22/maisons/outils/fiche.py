@@ -1,0 +1,6 @@
+import json; S="/tmp/claude-0/s/676820219990/scratchpad/v22/"; import sys
+D={"01":"maison de village en pierre, volets bleus, deux lucarnes, auvent de tuiles","02":"maison de village, crépi écaillé, pignon sur rue, ardoise. **OUVERTE** : salle + chambre","03":"immeuble de brique, trois étages, balcon double, trois lucarnes","04":"boulangerie, devanture verte, store rayé. **OUVERTE** : boutique + fournil","05":"maison bleue à toit cassé, linteaux de bois, une lucarne","06":"ferme longue, grande porte de grange, appentis et bois","07":"chalet, long balcon de planches, toit très large","08":"atelier de brique, verrières, porte coulissante, lanterneau","09":"immeuble étroit de brique claire, quincaillerie au rez-de-chaussée, petit balcon","10":"horlogerie en pierre, devanture ocre, enseigne ronde"}
+print("| maison | ce que c'est | emprise x × y | boîte avec le toit (x0 y0 → x1 y1) | haut | près / loin (triangles) |\n|---|---|---|---|---|---|")
+for k,v in D.items():
+    a=json.load(open(S+f"pret/maison_kit_{k}.json"))["assets"][f"maison_kit_{k}"]; p,t=a["pied"],a["taille"]; n=[sum(q["i"]//3 for q in a["parts"][l]) for l in("near","far")]
+    print(f"| maison_kit_{k} | {v} | {p[2]-p[0]:.1f} × {p[3]-p[1]:.1f} | {t[0]:.1f} {t[1]:.1f} → {t[3]:.1f} {t[4]:.1f} | {t[5]:.1f} | {n[0]} / {n[1]} |")

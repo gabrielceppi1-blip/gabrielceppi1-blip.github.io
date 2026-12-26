@@ -1,0 +1,8 @@
+// A rich account: matches, records, friends, clan, coins. Everything through the true account.
+const a=cz.C.a;a.nom='Kenzo';a.clan='CZFR';a.argent=12500;a.xp=61000;a.stats={...a.stats,parties:142,victoires:31,morts:320,kills:1184,tetes:214,top10:48,duels:22,temps:93600,tirs:18200,touches:4550,vague:27,nukes:2,zombies:4210,contrats:18,caisses:96};
+a.histoire=Array.from({length:30},(_,i)=>({d:Date.now()-i*7.3e6,t:['Battle royale','Match à mort par équipe','Zombies','Kill confirmé','Escarmouche','Infecté','Recherche et destruction','Match à mort par équipe, Hardcore'][i%8],p:['4e','50 à 43','Manche 27','75 à 61','6 à 4','2e','3 à 4','41 à 50'][i%8],k:[7,21,412,18,9,14,6,17][i%8],s:[1260,610,3900,540,480,420,700,660][i%8],w:i%3===1?1:0}));
+a.parMode={'Battle royale':{p:48,v:3,k:210,m:14},'Match à mort par équipe':{p:40,v:19,k:640,m:34},'Zombies':{p:22,v:1,k:4210,m:512},'Kill confirmé':{p:12,v:6,k:160,m:24},'Escarmouche':{p:11,v:2,k:74,m:12},'Recherche et destruction':{p:9,v:0,k:46,m:9}};
+a.records={valbrune:{manche:27,tues:812,date:Date.now()-9e8}};a.amis=[{id:'CZ-AB12-CD34',nom:'Lucas'},{id:'CZ-EF56-GH78',nom:'Yanis'},{id:'CZ-JK90-LM12',nom:'Mehdi'}];
+a.passe.xp=900*11+430;a.passe.pris=[0,1,2,3,4,5,6];for(const[n,x,k]of[['M4A1',14000,312],['AK-47',9000,201],['Vector',5200,140],['M9',2100,44],['M2010',3300,61]]){const g=cz.C.gun(n);g.xp=x;g.kills=k}cz.C.save();
+window.EURO1='neige';window.LOT1=window.LOT1??'';
+return JSON.stringify({id:a.id,niv:cz.C.level(),passe:a.passe,classes:a.classes?.map(c=>[c.nom,c.armes]),cles:Object.keys(a),tenues:a.tenues,camos:a.camos,prestige:a.prestige}).slice(0,2500)

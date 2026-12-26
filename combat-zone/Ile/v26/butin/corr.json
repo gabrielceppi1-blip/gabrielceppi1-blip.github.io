@@ -1,0 +1,227 @@
+[
+[
+"regles.js",
+"dead:0,sac:1,mines:0,tourelles:0,tag:null,duel:null",
+"dead:0,mines:0,tourelles:0,tag:null,duel:null"
+],
+[
+"regles.js",
+"capP=()=>free()?5:[0,3,5,8][G.sac],capK=()=>free()?3:[0,2,3,5][G.sac],capB=k=>free()?Math.round(CAP[k]*(1+.3*lvl('z_poches'))):Math.round(CAP[k]*[0,.6,1,1.5][G.sac]);",
+"capP=()=>free()?5:8,capK=()=>free()?3:5,capB=k=>free()?Math.round(CAP[k]*(1+.3*lvl('z_poches'))):Math.round(CAP[k]*1.5);"
+],
+[
+"regles.js",
+"const contient=()=>{const k=ARMS[held()?.a??0].cal;return`${capP()} plaques, ${capK()} soins, ${capB(k)} ${k==='12'?'cartouches':'balles'}`};\n",
+""
+],
+[
+"regles.js",
+"speciality({...c,sac:()=>contient(),G,",
+"speciality({...c,G,"
+],
+[
+"regles.js",
+"const wear=(k,b=.28)=>({k,lv:Math.random()<b?3:2,n:1}),plus=()=>{",
+"const plus=()=>{"
+],
+[
+"regles.js",
+"if(r<.74)return plus();if(r<.77)return wear('sac');",
+"if(r<.74)return plus();if(r<.77)return{k:'plaque',n:1};"
+],
+[
+"regles.js",
+"else if(i.k==='sac'){const o=G.sac;if(i.lv<=o)continue;G.sac=i.lv;say('SAC NIVEAU '+i.lv+' : place pour '+contient(),3.2);if(o>1)drop({k:i.k,lv:o,n:1},i.x,i.y,i.z)}else if(i.k==='plaque')",
+"else if(i.k==='plaque')"
+],
+[
+"regles.js",
+"...free()?[{k:'plaque',n:1}]:[{k:'sac',lv:3,n:1},{k:'plaque',n:1},{k:'plaque',n:1}],",
+"{k:'plaque',n:1},{k:'plaque',n:1},{k:'plaque',n:1},"
+],
+[
+"regles.js",
+"gilet:['Protection complète','Tes 3 plaques mises d’un coup, et ton sac rempli de plaques de rechange.'",
+"pleines:['Plaques pleines','Tes 3 plaques mises d’un coup, et toutes tes plaques de rechange.'"
+],
+[
+"regles.js",
+"if(k==='gilet'&&G.armor>=150&&G.plates>=capP())return'Ta protection est déjà complète.';",
+"if(k==='pleines'&&G.armor>=150&&G.plates>=capP())return'Tes plaques sont déjà pleines.';"
+],
+[
+"regles.js",
+"const EQ=['munitions','plaque','gilet',",
+"const EQ=['munitions','plaque','pleines',"
+],
+[
+"regles.js",
+"else if(k==='gilet'){G.armor=150;",
+"else if(k==='pleines'){G.armor=150;"
+],
+[
+"regles.js",
+"G.dead=0;G.hp=100;G.sac=1;G.armor=50;",
+"G.dead=0;G.hp=100;G.armor=50;"
+],
+[
+"regles.js",
+"{on:true,pied:0,degats:0,fin:null,sac:1,mines:0,",
+"{on:true,pied:0,degats:0,fin:null,mines:0,"
+],
+[
+"defis.js",
+"largage:3,gilet:3,relever:3,",
+"largage:3,pleines:3,relever:3,"
+],
+[
+"specialites.js",
+"\n const v=[c.sac(),G.sac,on].join();if(v!==lvl){lvl=v;const C=['','#8d989e','#3f86d8','#e2a53a'];$('niveaux').className=on?'on':'';$('niveaux').innerHTML=`<span style=\"--r:${C[G.sac]}\">SAC ${G.sac}${phone?'':' : place pour '+c.sac()}</span>`}}",
+"}"
+],
+[
+"boutique.js",
+"Brodé sur le gilet de ton soldat, et affiché",
+"Brodé sur la tenue de ton soldat, et affiché"
+],
+[
+"pages.js",
+"p('Brodé sur ton gilet, et à côté de ton nom')",
+"p('Brodé sur ta tenue, et à côté de ton nom')"
+],
+[
+"loot.js",
+"import {gear} from './equipement.js';\n",
+""
+],
+[
+"loot.js",
+"{const q=gear();for(const k in q){FAR[k]=q[k].map(({g,m})=>{const o=new T.InstancedMesh(g,m,MAX);o.count=0;o.frustumCulled=false;scene.add(o);return{o}})}}\n",
+""
+],
+[
+"loot.js",
+"soin:.42,argent:.42,sac:.62},",
+"soin:.42,argent:.42},"
+],
+[
+"loot.js",
+"soin:1.15,argent:1.9,sac:1.05},",
+"soin:1.15,argent:1.9},"
+],
+[
+"loot.js",
+"i.k==='arme'?TINT[i.lv]:i.k==='sac'?[0xd8d4c6,0xd8d4c6,0x4f8fd6,0xe2a53a][i.lv]:HUE[i.k]",
+"i.k==='arme'?TINT[i.lv]:HUE[i.k]"
+],
+[
+"loot.js",
+"else if(!w&&i.k!=='plaque'&&i.k!=='sac')",
+"else if(!w&&i.k!=='plaque')"
+],
+[
+"coffres.js",
+"import {v3} from './monde.js';",
+"import {v3} from './monde.js';import {emplacements,absent} from './coffres_places.js';"
+],
+[
+"coffres.js",
+"MAX=20,SIZE=.78;",
+"MAX=20,SIZE=.70;/* a tenth smaller than before: it fits between two pieces of furniture */"
+],
+[
+"coffres.js",
+"const probe={start:v3(),end:v3(),radius:.40};const fitsHere=(cap,x,y,z)=>{cap.radius=.40;cap.start.set(x,y+.47,z);cap.end.set(x,y+.95,z);return!W.touch(cap)};\n/** New places for each match. L: [x, y, z, better]. */\nfunction fill(S,n,cap){all.length=0;for(const L of S){const o=L.slice();while(all.length<n&&o.length){const[x,y,z,b]=o.splice(Math.random()*o.length|0,1)[0],g=W.under(x,y+.6,z,1.6);if(g<y-.5||g<-.5||all.some(c=>(c.x-x)**2+(c.z-z)**2<64&&Math.abs(c.y-g)<5)||!fitsHere(cap,x,g+.02,z))continue;all.push({x,y:g,z,b,r:Math.round(Math.random()*4)*Math.PI/2+(Math.random()-.5)*.5,o:0,open:false})}}}\nconst near=(p,y)=>{let b=null,d=1.75;for(const c of all)if(!c.open&&Math.abs(c.y-y)<(c.y<-1.2?2.2:1.2)){const e=Math.hypot(c.x-p.x,c.z-p.z);if(e<d){d=e;b=c}}",
+"const fitsHere=(cap,x,y,z)=>{cap.radius=.26;cap.start.set(x,y+.30,z);cap.end.set(x,y+.62,z);return!W.touch(cap)};\n/** The same places at each match, their back against a wall (coffres_places.js); in some houses one of them is missing this time. */\nlet lieux=null,pour=null;function fill(cap){if(pour!==W.PL.inst){pour=W.PL.inst;lieux=[];for(const g of emplacements(W.PL.inst,W.A)){const P=[];for(const[x,y,z,r,b]of g.L){if(P.length>=g.n)break;if(P.some(c=>Math.hypot(c.x-x,c.z-z)<3&&Math.abs(c.y-y)<2))continue;const h=W.under(x,y+.6,z,1.6);if(h<y-.25||h>y+.3||h<-.5||!fitsHere(cap,x,h,z))continue;P.push({x,y:Math.round(h*100)/100,z,b,r})}if(P.length)lieux.push(P)}}\n all.length=0;for(const P of lieux){const k=absent(P.length);P.forEach((c,i)=>{if(i!==k)all.push({...c,o:0,open:false})})}}\n/** Only from the side of the room: never through the wall it leans on. */\nconst A0=v3(),A1=v3(),devant=(c,p,y)=>{if(c.y<-1.2)return true;const u=Math.sin(c.r),w=Math.cos(c.r);if((p.x-c.x)*u+(p.z-c.z)*w<-.15)return false;return W.sight(A0.set(c.x+u*.2,c.y+.9,c.z+w*.2),A1.set(p.x,y+1.2,p.z))};\nconst near=(p,y)=>{let b=null,d=1.75;for(const c of all)if(!c.open&&Math.abs(c.y-y)<(c.y<-1.2?2.2:1.2)){const e=Math.hypot(c.x-p.x,c.z-p.z);if(e<d&&devant(c,p,y)){d=e;b=c}}"
+],
+[
+"coffres.js",
+"floor=Math.abs(c.y-e.y+1.5)>2.1,or=golden?.(c);",
+"floor=Math.abs(c.y-e.y+1.5)>2.1,or=false;"
+],
+[
+"coffres.js",
+"function draw(dt,golden=()=>false){",
+"function draw(dt){"
+],
+[
+"coffres.js",
+"makeScale(fade*(golden(c)?1.35:1),golden(c)?1.7:1,fade*(golden(c)?1.35:1))",
+"makeScale(fade,1,fade)"
+],
+[
+"coffres.js",
+"X.makeRotationX(-1.92*t).setPosition(0,.665,-.44);",
+"X.makeRotationX(-1.5*t).setPosition(0,.665,-.44+.225*Math.sin(1.5*t));"
+],
+[
+"regles.js",
+"import {presents} from './butinz.js';",
+"import {presents} from './butinz.js';import {dores} from './coffres_places.js';"
+],
+[
+"regles.js",
+"function scatter(){G.items.length=0;const BEST=[],HIGH=[];for(const kk in W.PL.inst){const k=W.A[kk]?.vieux??kk;if(HOW[k]===undefined)continue;W.PL.inst[kk].forEach((m,j)=>{if(k==='cargo'&&j===2)return;let L=(SPOTS[kk]??SPOTS[k]??[]).slice();const top=k==='grue_geante'?44:k==='grue_haute'?29:k==='grue_basse'?20:0;if(top)L=L.filter(q=>q[2]>top);const a=m[3]*Math.PI/180,co=Math.cos(a),s=Math.sin(a);",
+"function scatter(){G.items.length=0;for(const kk in W.PL.inst){const k=W.A[kk]?.vieux??kk;if(HOW[k]===undefined)continue;W.PL.inst[kk].forEach((m,j)=>{if(k==='cargo'&&j===2)return;let L=(SPOTS[kk]??SPOTS[k]??[]).slice();const top=k==='grue_geante'?44:k==='grue_haute'?29:k==='grue_basse'?20:0;if(top)L=L.filter(q=>q[2]>top);const a=m[3]*Math.PI/180,co=Math.cos(a),s=Math.sin(a);"
+],
+[
+"regles.js",
+"for(const q of L)if(!top&&!q[3])BEST.push([m[0]+q[0]*co-q[1]*s,m[2]+q[2],-(m[1]+q[0]*s+q[1]*co),k==='cargo'||k==='caserne'||k==='hangar'?1:0,kk+j]);if(!top&&/^(guet|mirador|controle|phare)$/.test(k)||top){const H=Math.max(...L.map(q=>q[2]));if(H>4)for(const q of L)if(q[2]>H-1.2)HIGH.push([m[0]+q[0]*co-q[1]*s,m[2]+q[2],-(m[1]+q[0]*s+q[1]*co),2,kk+j])}for(let n=0;n<HOW[k]&&L.length;n++)",
+"for(let n=0;n<HOW[k]&&L.length;n++)"
+],
+[
+"regles.js",
+"CH.start();const sky=v3(0,1,0),roof=q=>!!W.shot(new T.Ray(v3(q[0],q[1]+1.1,q[2]),sky),18,null,true);\n const mix=L=>L.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]),only=(L,share)=>{const n={};return L.filter(q=>{const o=n[q[4]]??=Math.random()<share?1:0;if(o)n[q[4]]=0;return o})};\n /* every house first gets one place for a chest, then the others */const HO=new Set,PR=[],RE=[];for(const q of mix(BEST))HO.has(q[4])?RE.push(q):(HO.add(q[4]),PR.push(q));const S=[...PR,...RE].slice(0,1700),IN=[],ROOF=[];for(const q of S)(roof(q)?IN:ROOF).push(q);for(const q of ROOF)q[3]=1;\n {const PI=PR.filter(q=>!q[3]),k=new Set(PI);CH.fill([[...only(mix(HIGH),1),...only(ROOF,.5)],PI,IN.filter(q=>!k.has(q))],phone?160:W.here?220:360,c.body.clone())}if(!W.here)coffresDuFond(CH,W);\n // One golden weapon lies in some of the towns, as high as possible.\n for(const s of W.PL.shops)if(Math.random()<.6){let b=null;for(const i of G.items)if(i.k==='arme'&&Math.hypot(i.x-s[0],i.z+s[1])<TOWN&&(!b||i.y>b.y))b=i;if(b)Object.assign(b,gun(2,.35,4))}}\nconst TOWN=95,dice=q=>{const v=Math.sin(q.x*12.9898+q.z*78.233)*43758.5453;return v-Math.floor(v)};\n/** Two chests of each town hold a golden weapon. Both computers find the same ones. */\nfunction gilt(q){if(q.or!==undefined)return q.or;let s=null,d=TOWN;for(const m of W.PL.shops){const e=Math.hypot(m[0]-q.x,m[1]+q.z);if(e<d){d=e;s=m}}if(!s)return q.or=false;const L=CH.all.filter(o=>Math.hypot(s[0]-o.x,s[1]+o.z)<TOWN).sort((a,b)=>dice(a)-dice(b));return q.or=L.slice(0,Math.min(2,Math.ceil(L.length/5))).includes(q)}\n",
+"CH.start();CH.fill(c.body.clone());if(!W.here)coffresDuFond(CH,W)}\n/** Two or three chests of each town or great place hold a golden weapon, others at each match, nothing tells which (coffres_places.js: every computer finds the same). */\nfunction gilt(q){if(q.or===undefined){const S=dores(CH.all,W.PL.noms??W.PL.shops.map(s=>['',s[0],s[1]]));for(const o of CH.all)o.or=S.has(o)}return q.or}\n"
+],
+[
+"regles.js",
+"const pay=(n,t)=>{",
+"/** A golden weapon is far better than the others: it hits half as hard again and fires faster (Battle Royale only). */\nconst vite=a=>G.on&&!G.survie&&!G.arene&&(a.lv??0)>=4?1.18:1;\nconst pay=(n,t)=>{"
+],
+[
+"regles.js",
+"[1,1.08,1.16,1.26,1.38][Math.min(4,lv??0)]",
+"[1,1.08,1.16,1.26,1.5][Math.min(4,lv??0)]"
+],
+[
+"regles.js",
+"releve,power2,mine,",
+"releve,power2,vite,mine,"
+],
+[
+"jeu.js",
+"*(BR.wp('w_cadence')?1.15:1);wait-=dt*qk;",
+"*(BR.wp('w_cadence')?1.15:1)*BR.vite(arm);wait-=dt*qk;"
+],
+[
+"regles.js",
+"const g=gilt(q)?gun(2,.3,4):gun(q.b>1?2:1,q.b>1?.75:q.b?.3:.14);const n=50+50*(Math.random()*3|0),L=[{k:'argent',n},{k:'munitions',cal:ARMS[g.a].cal},g,{k:'plaque',n:1},{k:'argent',n:n+50}];if(Math.random()<.45)L.splice(1,0,{k:'soin',n:1});if(!G.arene){const r=Math.random();if(r<.24)L.push(plus());else if(r<.48)L.push(wear('sac'))}if(Math.random()<.25)L.push(gun(0));",
+"const g=arme(q),m=()=>({k:'argent',n:50+50*(Math.random()*4|0)}),L=[m(),{k:'munitions',cal:ARMS[g.a].cal},g];if(Math.random()<.45)L.splice(1,0,{k:'soin',n:1});for(const s of[.75,.35])if(Math.random()<s)L.push({k:'plaque',n:1});if(Math.random()<.6)L.push(m());if(Math.random()<.24)L.push(plus());if(Math.random()<.25)L.push(gun(0));"
+],
+[
+"regles.js",
+"function inChest(q,p){q.open=true;q.h=Math.round((Math.atan2(p.x-q.x,p.z-q.z)-q.r)/(Math.PI/2))*Math.PI/2;",
+"const LEG=.015,arme=q=>gun(q.b>1?2:1,q.b>1?.75:q.b?.3:.14,gilt(q)||Math.random()<LEG?4:undefined);\nfunction inChest(q){q.open=true;q.h=0;"
+],
+[
+"regles.js",
+"/** The lid turns towards the one who opens; one weapon with its attachments, its bullets, plates and three packs of notes. */",
+"/** What one finds inside. */"
+],
+[
+"regles.js",
+"/** Far from the player nobody sees it: the chest is simply emptied. */\n far(h,a){const q=h&&CH.all.find(q=>!q.open&&h.in?.(q.x,q.z));if(!q)return false;q.open=true;q.o=1;q.g=9;c.net?.chest(q,true);const g=gun(1);",
+"/** Far from the player nobody sees it: the chest is simply emptied. */\n far(h,a){const q=h&&CH.all.find(q=>!q.open&&h.in?.(q.x,q.z));if(!q||(a.fouilles=(a.fouilles??0)+1)>3)return false;/* three each at the most: some are left for the player */q.open=true;q.o=1;q.g=9;c.net?.chest(q,true);const g=arme(q);"
+],
+[
+"regles.js",
+"X=x+dx/l*q-dz/l*s,Z=z+dz/l*q+dx/l*s;drop(o,X,",
+"X0=x+dx/l*q-dz/l*s,Z0=z+dz/l*q+dx/l*s;let k=1;while(k>.3&&!W.sight(from,v3(x+(X0-x)*k,y+.5,z+(Z0-z)*k)))k-=.2;const X=x+(X0-x)*k,Z=z+(Z0-z)*k;drop(o,X,"
+],
+[
+"ia.js",
+"for(const[u,v]of[[0,1],[1,0],[0,-1],[-1,0],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]]){const i=ST.near(A,best.x+u*1.05,best.y,best.z+v*1.05,.55);",
+"for(const g of[0,.6,-.6,1.2,-1.2]){const i=ST.near(A,best.x+Math.sin(best.r+g)*1.0,best.y,best.z+Math.cos(best.r+g)*1.0,.5);"
+]
+]

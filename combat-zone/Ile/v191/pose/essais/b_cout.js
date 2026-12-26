@@ -1,0 +1,5 @@
+// What twelve near bodies cost, and does PP.os say the same as what is drawn?
+const {PP,T,acteur,cam}=cz_,S=PP.SQ,F_=new T.Frustum;F_.intersectsSphere=()=>true;cam.position.set(0,1.6,-6);const L=[];for(let i=0;i<16;i++){const a=acteur({arm:cz_.ARMS[i%6].n,id:i});a.x=(i-8)*.6;a.v=i%3?2.8:0;a.vx=i%3?2:0;a.vz=i%3?-2:0;if(i%5===0)a.reload=3;L.push(a)}
+const t=[];S.max=12;for(let k=0;k<400;k++){for(const a of L)PP.step(a,1/60);S.choisit(L,cam,F_,1);t.push(S.der)}t.sort((a,b)=>a-b);const out={mediane:+t[200].toFixed(3),dixieme:+t[40].toFixed(3),neuvieme:+t[360].toFixed(3),poses:S.poses,rate:String(S.rate?.stack??'non')};
+// os(): against the shader, worked out here for a few points
+const M=new T.Matrix4,a=L[1],W=[];S.os(a,17,M);const p=S.H[17].clone().applyMatrix4(M),q=S.X[17];S.os(a,5,M);const h=S.H[5].clone().applyMatrix4(M);out.main=p.toArray().map(v=>+v.toFixed(3));out.tete=h.toArray().map(v=>+v.toFixed(3));out.corps=[a.x,a.y,a.z];a.sqS=-1;S.os(a,5,M);out.teteLoin=S.H[5].clone().applyMatrix4(M).toArray().map(v=>+v.toFixed(3));return out

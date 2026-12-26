@@ -1,0 +1,37 @@
+[
+ [
+  "page.html",
+  "<title>Combat Zone v2</title>",
+  "<title>Combat Zone v2.1</title>"
+ ],
+ [
+  "page.html",
+  "content:\"v2\"",
+  "content:\"v2.1\""
+ ],
+ [
+  "page.html",
+  "MULTIJOUEUR · v2</div>",
+  "MULTIJOUEUR · v2.1</div>"
+ ],
+ [
+  "jeu.js",
+  "version:'v2'",
+  "version:'v2.1'"
+ ],
+ [
+  "jeu.js",
+  ".join('.')+'-10';oublie();",
+  ".join('.')+'-11';oublie();"
+ ],
+ [
+  "credits.js",
+  "<br><br><b>Lettres</b><br>",
+  "<br><br><b>La grande fin n° 2</b><br>Modèles 3D (Sketchfab, CC Attribution 4.0, adaptés) : « Leopard 2 A6 » : buh · « Oshkosh M-ATV Reinvented » : valerij1987 · « Ural 4320 » : Brout · « Type87 ARV » : Mikhail_Zelenov<br>Musique et sons (freesound.org, CC Attribution, coupés et mélangés) : « Epic Orchestral Battle/Film Score » : Leonard.B.Blaesi · « metal crash 4 heavy » : Halleck · « WAR-LEOPARD, TANK- PASSING BY CLOSE » : JoniHeinonen · « massive metal hit » : tim.kahn · « jackdaws_fleeing_after_fireworks » : uair01 · « Climbing Rope With Caribiner » : Benboncan<br>Voix : Qwen3-TTS (Apache 2.0)<br><br><b>Lettres</b><br>"
+ ],
+ [
+  "image.js",
+  "vec3 S(vec2 p){vec3 c=textureLod(t,p,0.).rgb;return c/",
+  "vec3 S(vec2 p){vec3 c=max(textureLod(t,p,0.).rgb,vec3(0.));if(!(c.r+c.g+c.b<=1e6))c=vec3(0.);return c/"
+ ]
+]

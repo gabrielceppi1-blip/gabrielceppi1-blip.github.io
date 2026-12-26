@@ -1,0 +1,87 @@
+[
+[
+"cartes.js",
+"import {ESC} from './liste_esc.js';",
+"import {ESC} from './liste_esc.js';\nimport {DEUX_CARTES} from './deux_cartes.js';"
+],
+[
+"cartes.js",
+"BUS,VILLE,...ESC];",
+"BUS,VILLE,...DEUX_CARTES,...ESC];"
+],
+[
+"cartes.js",
+"!A.valise||K.esc?[]:",
+"!A.valise||K.esc||K.deux?[]:"
+],
+[
+"monde.js",
+"import {fiche,pose} from './lieux_esc.js';",
+"import {fiche,pose} from './lieux_esc.js';import {poseDeux,outilsDeux} from './deux_pose.js';"
+],
+[
+"monde.js",
+"closes=!m.K.zom&&!m.K.esc&&m.edge;await build(I);",
+"closes=!m.K.zom&&!m.K.esc&&m.edge;await build(I);if(m.K.deux)m.deux=await poseDeux({m,extra,base,faite,nail,A,souffle});"
+],
+[
+"ia.js",
+"if(m?.K.esc){isle??=wall.slice();",
+"if(m?.K.esc||m?.K.etages){isle??=wall.slice();"
+],
+[
+"ia.js",
+"if(!a.ally&&a.team!=='z')v*=a.i_rythme??1;",
+"if(!a.ally&&a.team!=='z')v*=a.i_rythme??1;v*=W.here?.K.gue?.(a.x,a.z,a.y)??1;"
+],
+[
+"jeu.js",
+"sauf('ia',()=>AI.tick(dt));",
+"sauf('deux',()=>W.here?.deux?.(dt));sauf('ia',()=>AI.tick(dt));"
+],
+[
+"jeu.js",
+"*BR.AM.X.vite*(wet?3.2:",
+"*BR.AM.X.vite*(W.here?.K.gue?.(p.x,p.z,y0)??1)*(wet?3.2:"
+],
+[
+"jeu.js",
+"fast?.3:.17)}}}",
+"fast?.3:.17);if((W.here?.K.gue?.(p.x,p.z,p.y-R)??1)<1)play('pas'+(Math.random()*4|0),.5)}}}"
+],
+[
+"modes_plus.js",
+"(q==='toutes'||!!k.mini===(q==='mini'))",
+"(q==='toutes'||!!k.partout||!!k.mini===(q==='mini'))"
+],
+[
+"modes.js",
+"V.t-=dt;if(guest())return;",
+"V.t-=dt;globalThis.czT=V.t;if(guest())return;"
+],
+[
+"modes.js",
+"}}else{V.t-=dt;if(V.t<=0){",
+"}}else{V.t-=dt;globalThis.czT=V.t;if(V.t<=0){"
+],
+[
+"air.js",
+"const AIRS={\n",
+"const AIRS={\n moulin:{image:'jour',cap:[.62,.44,.52],soleil:[1,.80,.54],force:5.6,lum:2.45,teinte:[1.16,1.08,.98],brume:[.50,.58,.70],chaud:[.80,.58,.36],dens:.0034,base:5,fonte:.09,rase:.6,haut:[-.02,.20,.92],sous:[.17,.145,.10],rais:.6,plancher:[.15,.145,.14],film:{expo:1.3,ct:.16,sat:1.11,chaud:[1.04,1,.94],froid:[-.004,.001,.010]}},\n fonderie:{image:'jour',cap:[-.55,.58,.42],soleil:[1,.86,.64],force:6.4,lum:2.35,teinte:[1.18,1.10,1.0],brume:[.50,.57,.66],chaud:[.80,.60,.38],dens:.0036,base:5,fonte:.07,rase:.6,haut:[-.02,.20,.92],sous:[.18,.15,.105],rais:.7,plancher:[.15,.14,.125],film:{expo:1.34,ct:.15,sat:1.09,chaud:[1.04,1,.94],froid:[-.004,.001,.009]}},\n"
+],
+[
+"monde.js",
+"floor:(x,z,y)=>here?.K?.esc?etage(x,z,y):floor(x,z,y)",
+"floor:(x,z,y)=>here?.K?.esc||here?.K?.deux?etage(x,z,y):floor(x,z,y),deux:outilsDeux({single,tex,arrive,besoin,NAT,faite,A,temps,phone})"
+],
+[
+"monde.js",
+"if(here?.K?.esc&&r<y-1.3)",
+"if((here?.K?.esc||here?.K?.deux)&&r<y-1.3)"
+],
+[
+"nature.js",
+"for(const[,x,y,w,h,d=0]of K?.dalles??[])",
+"for(const[,x,y,w,h,d=0]of[...K?.dalles??[],...K?.nues??[]])"
+]
+]

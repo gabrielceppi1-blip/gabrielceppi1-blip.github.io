@@ -1,0 +1,3 @@
+m:'quatuor',sec:900,ms:110000,seed:71,vie:50,balles:1
+m:'survie',carte:'ligne',sec:420,ms:110000,seed:72,vie:85,balles:1
+m:'versus',sec:900,ms:100000,seed:73,vie:50,balles:1

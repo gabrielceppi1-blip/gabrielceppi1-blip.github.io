@@ -1,0 +1,312 @@
+[
+[
+"fusils.js",
+"grip:[-.083,-.093,.42],hand:['garde',.225,-.002,.033],well:[.088,-.14],muzzle:[.472,0],port:[.08,.004],rail:[.02,.0355],side:[.30,.0,.030],under:[.27,-.031]",
+"autour:['m4_levier'],grip:[-.066,-.096,.42],hand:['garde',.245,-.002,.026],well:[.078,-.14],muzzle:[.5097,0],port:[.055,.004],rail:[.040,.030],side:[.32,.0,.029],under:[.27,-.026]"
+],
+[
+"fusils.js",
+"grip:[-.002,.002,.22],hand:['garde',.30,.094,.033],well:[.15,.0],muzzle:[.652,.0875],port:[.15,.1],rail:[.10,.1235],side:[.34,.094,.026],under:[.30,.062],opt:'',iron:[.1345,-.08]",
+"grip:[-.053,-.090,.18],hand:['garde',.285,-.004,.036],well:[.125,-.14],muzzle:[.615,0],port:[.115,.022],rail:[.07,.0455],side:[.30,.0,.022],under:[.30,-.040],opt:'',iron:[.0605,-.10]"
+],
+[
+"fusils.js",
+"grip:[-.085,-.098,.42],hand:['garde',.30,0,.031],well:[.105,-.095],muzzle:[.774,0],port:[.085,.006],rail:[.04,.034],side:[.42,0,.028],under:[.40,-.03]",
+"grip:[-.075,-.080,.34],hand:['garde',.27,-.028,.022],well:[.107,-.080],muzzle:[.746,0],port:[.10,.006],rail:[.10,.0232],side:[.36,-.014,.022],under:[.33,-.050]"
+],
+[
+"fusils.js",
+"axis:.0128,grip:[-.072,-.062,.30],hand:['appui',-.055,-.070,.032],well:[.03,-.02],muzzle:[.234,.0],port:[.0,.02],rail:[.08,.0415],side:[.12,-.030,0],under:null,opt:'',iron:[.0465,-.34]",
+"axis:.0128,autour:['revolver_potence'],grip:[-.060,-.044,.30],hand:['appui',-.043,-.052,.032],well:[.03,-.02],muzzle:[.1863,.0262],port:[.0,.02],rail:[.075,.0405],side:[.12,-.008,0],under:null,opt:'',iron:[.0475,-.34]"
+],
+[
+"fusils.js",
+"grip:[-.088,-.072,.34],hand:['garde',.335,-.024,.024],well:[.06,-.05],muzzle:[.641,.0],port:[.08,.006],rail:[.075,.0279],side:[.46,-.024,.024]",
+"grip:[-.105,-.060,.22],hand:['garde',.375,-.030,.030],well:[.12,-.05],muzzle:[.6346,.0],port:[.12,.004],rail:[.09,.0160],side:[.53,-.028,.020]"
+],
+[
+"fusils.js",
+"grip:[-.105,-.095,.42],hand:['garde',.235,.0,.040],well:[.068,-.09],muzzle:[.619,.043],port:[.07,.03],rail:[.0,.0845],side:[.42,.02,.030],under:[.27,-.034]",
+"autour:['mg_couvercle','mg_levier'],grip:[-.072,-.135,.36],hand:['garde',.265,-.040,.036],well:[.10,-.12],muzzle:[.656,0],port:[.08,-.010],rail:[.025,.0580],side:[.40,-.010,.030],under:[.30,-.078]"
+],
+[
+"fusils.js",
+"grip:[-.058,-.092,.36],hand:['poing',.232,-.072,.018],well:[.134,-.139],muzzle:[.278,0],port:[.05,.008],rail:[.055,.0525],side:[.16,.0,.024]",
+"autour:['kp_levier'],grip:[-.048,-.096,.40],hand:['garde',.180,-.004,.036],well:[.10,-.13],muzzle:[.319,0],port:[.045,.016],rail:[.042,.0395],side:[.16,.0,.027]"
+],
+[
+"fusils.js",
+"grip:[-.062,-.085,.40],hand:['garde',.30,-.012,.034],well:[.093,-.100],muzzle:[.861,0],port:[.085,.006],rail:[.09,.0215],side:[.36,-.010,.024],under:[.36,-.046]",
+"grip:[-.066,-.082,.36],hand:['garde',.27,-.018,.030],well:[.090,-.090],muzzle:[.8056,0],port:[.085,.006],rail:[.09,.0150],side:[.34,-.020,.022],under:[.32,-.050]"
+],
+[
+"fusils.js",
+"grip:[-.070,-.080,.30],hand:['poing',.162,-.090,.018],well:[-.19,-.150],muzzle:[.3579,0],port:[-.20,.010],rail:[.03,.047],side:[.20,.006,.030]",
+"autour:['ax_levier'],grip:[-.066,-.080,.24],hand:['poing',.182,-.098,.016],well:[-.185,-.150],muzzle:[.3376,0],port:[-.17,.012],rail:[.03,.0495],side:[.215,-.016,.016]"
+],
+[
+"fusils.js",
+"grip:[-.075,-.095,.36],hand:['garde',.275,-.030,.028],well:[.05,-.06],muzzle:[.625,0],port:[.06,.004],rail:[.12,.0195],side:[.40,-.028,.026]",
+"autour:['sa_levier'],grip:[-.058,-.092,.34],hand:['garde',.270,-.024,.024],well:[.10,-.05],muzzle:[.6155,0],port:[.10,.004],rail:[.105,.0222],side:[.44,-.030,.020]"
+],
+[
+"fusils.js",
+"export const pieces=a=>[[a.m],...[",
+"export const pieces=a=>[[a.m],...(a.autour??[]).map(k=>[k]),...["
+],
+[
+"fusils.js",
+"ksr_lunette:{z:.040,at:-.137,eye:.06},bl_lunette:{z:.0168,at:-.093,eye:.06}",
+"ksr_lunette:{z:.0090,at:-.0826,eye:.06},bl_lunette:{z:.0170,at:-.1205,eye:.06}"
+],
+[
+"recharges.js",
+"import {PAR,TOUT} from './armes_neuves.js';",
+"import {PAR,TOUT} from './armes_neuves.js';\nimport {cartouche as ronde,levres,compte,fenetre,coupe as coupe_,calibre,CALIBRES,FENETRES,flanc,COTE} from './munitions.js';"
+],
+[
+"recharges.js",
+"'M4A1':{bas:-.102,axe:[0,-1,.02],fam:'l',arm:'loquet',pt:[-.021,-.022,-.036],cart:'556',pieces:[['levier',-10,6,2,3.6,-4.1,3]],long:.085}",
+"'M4A1':{bas:-.080,axe:[0,-1,.02],fam:'l',arm:'loquet',tirage:[-.024,.022,.066],pt:[-.019,-.018,-.032],cart:'556',objets:{levier:'m4_levier'},long:.085}"
+],
+[
+"recharges.js",
+"'AK-47':{bas:.045,axe:[0,-1,-.10],fam:'k',arm:'droite',bascule:1,pt:[.040,.108,-.136],cart:'762',long:.095}",
+"'AK-47':{bas:-.036,axe:[0,-1,-.10],fam:'k',arm:'droite',bascule:1,pivot:[0,-.030,-.150],pt:[.041,.022,-.160],cart:'762',long:.095}"
+],
+[
+"recharges.js",
+"'AUG A3':{bas:-.080,axe:[.02,-1,-.10],fam:'l',arm:'gauche',pt:[-.042,.012,-.112],cart:'556',pieces:[['levier',9.6,13,-1,3.4,-5.3,-1.5]],long:.075",
+"'AUG A3':{bas:-.068,axe:[.02,-1,-.10],fam:'l',arm:'gauche',pt:[-.042,.014,-.112],cart:'556',objets:{levier:'ax_levier'},long:.075"
+],
+[
+"recharges.js",
+"'MP5':{bas:-.062,axe:[0,-1,-.14],fam:'s',arm:'claque',pt:[-.034,.031,-.190],cart:'9',long:.072}",
+"'MP5':{bas:-.064,axe:[0,-1,-.14],fam:'s',arm:'claque',pt:[-.034,.026,-.200],cart:'9',objets:{levier:'kp_levier'},long:.066}"
+],
+[
+"recharges.js",
+"'M2010':{bas:-.080,axe:[0,-1,.10],fam:'h',arm:'verrou',cart:'308',knob:[.050,-.018,-.022]}",
+"'M2010':{bas:-.058,axe:[0,-1,.10],fam:'h',arm:'verrou',cart:'308',knob:[.044,-.046,-.010]}"
+],
+[
+"recharges.js",
+"'L96A1':{bas:-.070,axe:[0,-1,.10],fam:'h',arm:'verrou',cart:'308',knob:[.042,-.040,-.004]}",
+"'L96A1':{bas:-.062,axe:[0,-1,.10],fam:'h',arm:'verrou',cart:'308',knob:[.047,.001,-.006]}"
+],
+[
+"recharges.js",
+"'Magnum 357':{fam:'p',arm:'',cart:'357'}",
+"'Magnum 357':{fam:'p',arm:'',cart:'357',objets:{potence:'revolver_potence'}}"
+],
+[
+"recharges.js",
+"'M870':{fam:'c',arm:'pompe',port:[0,-.030,-.095]}",
+"'M870':{fam:'c',arm:'pompe',port:[0,-.046,-.125]}"
+],
+[
+"recharges.js",
+"port:[-.005,-.040,-.100],pt:[.030,-.010,-.142],pieces:[['levier',13.7,14.7,-1.5,-.5,.25,2.7]],long:.075}",
+"port:[0,-.042,-.112],pt:[.034,-.004,-.138],objets:{levier:'sa_levier'},long:.075}"
+],
+[
+"recharges.js",
+"'M249':{bas:-.018,axe:[-.12,-1,.05],pivot:[0,.070,-.122],T1:[-.075,.055,-.17,.06,.16,-.30],fam:'m',arm:'gauche',pt:[-.048,.036,.012],cart:'556',pieces:[['couvercle',-20,13,5.45,12,-3.95,3.95],['levier',-10.3,1.3,2.3,5.5,-5.8,-1.3],['perdu',14.5,27.5,10,17.5,-5.8,-2.4]],long:.11}",
+"'M249':{bas:-.058,axe:[-.12,-1,.05],pivot:[0,.028,-.150],T1:[-.075,.085,-.17,.06,.16,-.30],fam:'m',arm:'gauche',pt:[-.044,-.010,-.058],cart:'556',objets:{couvercle:'mg_couvercle',levier:'mg_levier'},long:.10}"
+],
+[
+"recharges.js",
+"if(a.n==='MP5')levierKP(a);if(F?.objet)",
+"if(COTE[a.n])a.o.add(flanc(COTE[a.n]));if(F?.objets){a.pc={};for(const k in F.objets){const o=a.pc[k]=single(F.objets[k]);a.o.add(o)}}if(F?.objet)"
+],
+[
+"recharges.js",
+"/** The cocking handle that this model lacks: a knob on the left of its tube. */\n const levierKP=a=>{const o=new T.Group,c=(r,h,x)=>{const m=new T.Mesh(new T.CylinderGeometry(r,r*.94,h,14).rotateZ(Math.PI/2),steel);m.position.set(x,.031,-.190);o.add(m)};c(.0042,.020,-.018);c(.0072,.014,-.033);c(.0150,.004,-.012);a.pc={levier:o};a.o.add(o)};",
+""
+],
+[
+"recharges.js",
+"function balle(k,vide){const[r,l,b]=CART[k],s=k==='9'||k==='50'||k==='357'?1:.72;const g=CG[k]??=[new T.LatheGeometry([[0,0],[r*.94,0],[r,.0006],[r,.0014],[r*.84,.0020],[r*.84,.0028],[r*.98,.0036],[r*.96,l*(s<1?.76:.99)],[r*s*.97,l*(s<1?.86:1)],[r*s*.97,l],[0,l]].map(p=>new T.Vector2(...p)),12).rotateX(-Math.PI/2),new T.LatheGeometry([[r*s*.93,l-.001],[r*s*.93,l+b*.30],[r*s*.72,l+b*.62],[r*s*.36,l+b*.88],[0,l+b]].map(p=>new T.Vector2(...p)),12).rotateX(-Math.PI/2)];const o=new T.Group;o.add(new T.Mesh(g[0],brass));if(!vide)o.add(new T.Mesh(g[1],copper));return o}\n ",
+"function balle(k,vide){return ronde(k,vide)}\n "
+],
+[
+"recharges.js",
+"function garnis(a,F){if(a.garni||!F.cart||a.n==='M249')return;const f=mesure(a),g=a.garni=new T.Group,[r,l,b]=CART[F.cart],c=f.at(f.y1-.012),own_=a.n==='UMP45'||a.n==='L96A1'||a.n==='M9';if(a.n==='M2010')for(const s of[-1,1]){const o=balle(F.cart);o.position.set(s*.0056,-.0085-(s>0?.0022:0),-.064);o.rotation.x=.126;g.add(o)}else if(!own_)for(let i=0;i<(F.fam==='s'?2:3);i++){const o=balle(F.cart),s=i%2?-1:1,z=c.z+(l+b)/2;o.position.set(c.x+s*(F.pist?.0010:r*.42),-i*r*1.55-(F.pist?r*.2:r*.55),z);o.rotation.x=a.n==='AK-47'?.10:a.pist?-.06:0;g.add(o)}g.position.y=f.y1;a.mo.add(g);frais(g);g.visible=false}",
+"function garnis(a,F){if(a.garni||!F.cart||a.n==='M249'||a.n==='M9')return;const f=mesure(a),k=calibre(a),c=f.at(f.y1-.012),[r,l,b]=CALIBRES[k],d=!F.pist&&k!=='127',g=a.garni=levres(k,d,F.fam==='k'?.10:F.pist?-.06:0);g.scale.setScalar(Math.min(1,c.hz*1.96/(l+b),(c.hx*1.9)/(r*(d?3:2))));g.position.set(c.x,f.y1-r*.30,c.z);a.mo.add(g);frais(g);g.visible=false}\n /** The window of the magazine, once, on its true shape. */\n function vitre(a){const F=FICHE[a.n],W=FENETRES[a.n];if(a.fen!==undefined||!a.mo||a.obus)return;a.fen=null;if(!W||F?.bas===undefined)return;const f=mesure(a),C=coupe_(a.mo),k=calibre(a),haut=F.pist?f.y1-.028:Math.min(F.bas-.010,f.y1-.026),bas=f.y0+(F.pist?.016:.020);if(haut-bas<.03)return;const w=a.fen=fenetre({at:y=>C(y,W[0]/2,W[1])??f.at(y,.006),haut,bas,sommet:f.y1,r:CALIBRES[k][0],double:!F.pist||a.size>12,sorte:CALIBRES[k][4],balle:CALIBRES[k][5]||'cuivre',large:W[0],dec:W[1],trous:W[2]??0});a.mo.add(w.o);frais(w.o)}"
+],
+[
+"recharges.js",
+"if(o.r){const L=K.F.pivot?V(...K.F.pivot):V(0,.085,-.165);",
+"if(o.r){const L=V(...K.F.pivot??[0,-.010,-.165]);"
+],
+[
+"recharges.js",
+"K.mag=grab(-1,V(-.052,-.085,-.065),V(.25,.18,-.95),V(.97,.2,.1),.020,'mag');K.claque=K.mag;K.couv=grab(-1,V(-.030,.076,-.012),V(.72,.10,-.68),V(.55,-.83,0),.024,'sangle');K.tape=grab(-1,V(.0,.088,.045),V(.62,-.05,-.78),V(.10,-1,0),.020,'plat');K.bande=grab(-1,V(-.066,.046,-.045),",
+"K.mag=grab(-1,V(-.044,-.130,-.095),V(.25,.18,-.95),V(.97,.2,.1),.020,'mag');K.claque=K.mag;K.couv=grab(-1,V(-.034,.036,.060),V(.72,.10,-.68),V(.55,-.83,0),.024,'sangle');K.tape=grab(-1,V(.0,.064,.060),V(.62,-.05,-.78),V(.10,-1,0),.020,'plat');K.bande=grab(-1,V(-.062,.010,-.080),"
+],
+[
+"recharges.js",
+"const L=V(0,.070,-.122),turn=",
+"const L=V(...FICHE[a.n].pivot),turn="
+],
+[
+"recharges.js",
+"for(let i=0;i<9;i++){const u=i/8,x=balle('556');x.position.set(2*u*(1-u)*-.020+u*u*.030,2*u*(1-u)*.040+u*u*.068,.022);g.add(x)}g.position.set(-.052,-.016,-.064)",
+"for(let i=0;i<9;i++){const u=i/8,x=balle('556');/* its link of black steel */for(const z of[-.010,-.028]){const y=new T.Mesh(new T.TorusGeometry(.0053,.0009,6,14),MAILLON);y.position.z=z;y.scale.z=3.2;x.add(y)}x.position.set(2*u*(1-u)*-.016+u*u*.040,2*u*(1-u)*.034+u*u*.052,.022);x.rotation.z=.6*(1-u);g.add(x)}g.position.set(-.040,-.052,-.098)"
+],
+[
+"recharges.js",
+"import {cartouche as ronde,levres,",
+"import {MATIERES,cartouche as ronde,levres,"
+],
+[
+"recharges.js",
+" const BELT={};",
+" const BELT={},MAILLON=MATIERES.maillon;"
+],
+[
+"recharges.js",
+"function poigne(a){a.rk=null;allonge(a);",
+"function poigne(a){a.rk=null;vitre(a);allonge(a);"
+],
+[
+"recharges.js",
+"new T.Mesh(a.dr.children[0].geometry,a.dr.children[0].material),d,n);return frais(g)})()",
+"...[0,1,2,3,4,5].map(i=>{const k=i*Math.PI/3+Math.PI/6,o=balle('357');o.position.set(Math.cos(k)*.0128,Math.sin(k)*.0128,.0046);return o}),...(q=>q.children.length?[q]:[d,n])(((q)=>{q.position.z=.0175;return q})(single('revolver_charge'))));return frais(g)})()"
+],
+[
+"recharges.js",
+"s.children[0].visible=t<M.plein;",
+"for(let i=0;i<6;i++)s.children[i].visible=t<M.plein;"
+],
+[
+"recharges.js",
+"function culots(a,plein){if(!a.culots){const g=a.culots=new T.Group;for(let i=0;i<6;i++){const k=i*Math.PI/3+Math.PI/6,h=new T.Mesh(tete,brass),e=new T.Mesh(amorce,copper);h.position.set(Math.cos(k)*.0137,Math.sin(k)*.0137,.0040);e.position.copy(h.position);g.add(h,e)}a.dr.add(g);frais(g)}a.culots.children.forEach((o,i)=>{if(i%2)o.visible=plein;else o.material=plein?brass:noir})}",
+"function culots(a,plein){if(!a.culots){const g=a.culots=new T.Group;for(let i=0;i<6;i++){const k=i*Math.PI/3+Math.PI/6,h=balle('357');h.position.set(Math.cos(k)*.0128,Math.sin(k)*.0128,.0046);g.add(h)}a.dr.add(g);frais(g)}const tires=act?0:Math.max(0,6-(a.ammo??6));a.culots.children.forEach((o,i)=>{o.visible=plein;/* one that has been fired: no bullet, a struck primer */const q=(i*5+7)%6<tires,C=o.children;if(C.length>2)C[1].visible=!q;C[C.length-1].material=q?MATIERES.frappee:MATIERES.amorce})}"
+],
+[
+"recharges.js",
+"a.dr.position.copy(c);a.dr.rotation.z=(a.tourne??0)+o;return c}",
+"a.dr.position.copy(c);a.dr.rotation.z=(a.tourne??0)+o;const w=a.pc?.potence;if(w){w.rotation.z=o;w.position.set(-BR,a.axis-HA,0).sub(p.set(-BR,a.axis-HA,0).applyAxisAngle(p2.set(0,0,1),o))}return c}"
+],
+[
+"recharges.js",
+"const at=V(Math.cos(g)*.0135,Math.sin(g)*.0135,.001)",
+"const at=V(Math.cos(g)*.0128,Math.sin(g)*.0128,.0046)"
+],
+[
+"recharges.js",
+"const g=single('douille_12'),d=new T.Mesh(new T.CircleGeometry(.0098,14).rotateY(Math.PI),red);d.position.z=-.0286;d.scale.setScalar(1);g.add(d);return frais(g)",
+"const g=new T.Group,d=ronde('12');d.position.z=.029;g.add(d);return frais(g)"
+],
+[
+"recharges.js",
+"const copie=c=>{const o=new T.Group;for(const m of c.children)if(m.isMesh){const n=new T.Mesh(m.geometry,m.material);",
+"const copie=(c,a)=>{const o=new T.Group;for(const m of c.children)if(m.isMesh){const n=new T.Mesh(m.geometry,m.userData.fen?a.fen.vieux:m.material);"
+],
+[
+"recharges.js",
+"const o=a[k]=copie(c);o.visible=false;group.add(o)}}",
+"const o=a[k]=copie(c,a);o.visible=false;group.add(o);if(a.garni){const g=a[k+'g']??=frais(levres(calibre(a),a.garni.userData.deux,a.garni.userData.penche));g.position.copy(a.garni.position);g.scale.copy(a.garni.scale);g.visible=true;compte(g,act?.n??0);o.add(g)}}a.fen?.niveau((act?.n??0)/a.size,a.fen.vieux)}"
+],
+[
+"recharges.js",
+"o.visible=true;vis(a.garni,false);vis(o2,false);vis(a.belt,!act.vide);",
+"o.visible=true;vis(a.garni,false);vis(o2,false);vis(a.belt,!act.vide);a.fen?.niveau(t>=M.neuf?1:act.n/a.size);if(a.garni)compte(a.garni,t>=M.neuf?a.size:act.n);"
+],
+[
+"recharges.js",
+"else if(M.main!==undefined&&t>=M.main)tenu(o,K.mag,l);else zero()}",
+"else if(M.main!==undefined&&t>=M.main){tenu(o,K.mag,l);vis(a.garni,true)}else zero()}\n /** The round that goes home when the weapon was empty: seen for a moment in the open port. */\n function chambre(a,t){const F=FICHE[a.n],M=act?.tl?.mag,v=Math.max(etats.bolt??0,etats.levier??0,etats.slide??0),on=!!(act?.vide&&M&&!a.two&&F.cart&&t>M.fin&&v>.006);if(!on){vis(a.cham,false);return}const k=calibre(a),[r,l]=CALIBRES[k],o=a.cham??=(()=>{const o=balle(k);let x=0;const p=V(),I=a.core.matrixWorld.clone().invert();a.core.traverse(m=>{if(!m.isMesh)return;const q=m.geometry.attributes.position;for(let i=0;i<q.count;i++){p.fromBufferAttribute(q,i);if(Math.abs(p.z+a.port[0])<.018&&Math.abs(p.y-a.port[1])<.010)x=Math.max(x,p.x)}});o.userData.x=a.hand2||a.small?0:Math.max(0,x-r*1.15);a.o.add(o);return frais(o)})();o.visible=true;const h=F.long??(a.slide?.030:.075),u=1-Math.min(1,v/h);o.position.set(o.userData.x,(a.small||a.hand2?Math.max(a.port[1]-.004,.002):a.port[1])-.004*(1-u),-a.port[0]+l*.5-u*.022);o.rotation.x=.10*(1-u)}"
+],
+[
+"recharges.js",
+"joue(a,tl,t,T_,K,l,r);magasin(a,tl,t,T_,K,l);",
+"joue(a,tl,t,T_,K,l,r);magasin(a,tl,t,T_,K,l);chambre(a,t);"
+],
+[
+"recharges.js",
+"act={vide:!!s.empty,s:0,",
+"act={n:s.n??0,vide:!!s.empty,s:0,"
+],
+[
+"recharges.js",
+"function repos(a){a.o.rotation.set(0,0,0);",
+"function repos(a){vis(a.cham,false);if(!act)a.fen?.niveau((a.ammo??a.size)/(a.size||1));a.o.rotation.set(0,0,0);"
+],
+[
+"recharges.js",
+"if(a.belt){a.belt.rotation.z=0;a.belt.visible=a.ammo>0}",
+"if(a.belt){a.belt.rotation.z=0;a.belt.visible=a.ammo>0;a.belt.children.forEach((o,i)=>{o.visible=8-i<a.ammo})}"
+],
+[
+"jeu.js",
+"const GUNS=arsenal({single:n=>W.single(n),",
+"const GUNS=arsenal({single:n=>phone?W.single(n):beau(W.single(n),n,CORPS[n]),"
+],
+[
+"jeu.js",
+"hands.userData.fresh=ready;",
+"const CORPS=Object.fromEntries(ARMS.map(a=>[a.m,{nom:a.n,cal:a.cal}]));hands.userData.fresh=ready;"
+],
+[
+"jeu.js",
+"for(const c of['556','762','9','12'])for(const k of c==='12'?['douille_']:['douille_','balle_']){const g=W.single(k+c).children[0],n=k==='balle_'?8:36",
+"for(const c of['556','762','545','308','762R','9','45','50','127','12'])for(const k of/^(556|762|9)$/.test(c)?['douille_','balle_']:['douille_']){const g=k==='balle_'?W.single(k+c).children[0]:douille(c),n=k==='balle_'?8:/^(50|127|12)$/.test(c)?14:36"
+],
+[
+"jeu.js",
+"b=brass['douille_'+a.cal],e=",
+"b=brass['douille_'+calibre(a)],J=jet(a),e="
+],
+[
+"jeu.js",
+"e.v.set(1.9+r(.8),1.5+r(.7),.35+r(.5)).applyQuaternion(camera.quaternion).add(speed);e.q.copy(camera.quaternion);e.w.set(r(30),r(50),r(30))",
+"e.v.set(J[0]*(1+r(.34)),J[1]*(1+r(.40)),J[2]+r(.35)).applyQuaternion(camera.quaternion).add(speed);e.q.copy(camera.quaternion);/* it turns end over end, as the ejector struck it on one side */e.w.set(r(9),-J[3]*(1+r(.5)),r(14)).applyQuaternion(camera.quaternion)"
+],
+[
+"jeu.js",
+"tinkle(e.p.distanceTo(camera.position))",
+"tinkle(e.p.distanceTo(camera.position),k.slice(8))"
+],
+[
+"jeu.js",
+"tinkle=d=>{if(d<7){const f=4300+Math.random()*1500;tone(f,.022,.12);tone(f*1.52,.012,.09)}}",
+"tinkle=(d,k)=>{if(d<7){const[h,l,v]=NOTE[k]??NOTE['556'],f=h*(.90+Math.random()*.28);tone(f,l,v);tone(f*(k==='12'?.52:1.52),l*.55,v*.75)}}"
+],
+[
+"jeu.js",
+"import {ARMS,PARTS,arsenal,gap} from './fusils.js';",
+"import {ARMS,PARTS,arsenal,gap} from './fusils.js';\nimport {beau} from './matiere_armes.js';\nimport {douille,calibre,jet,NOTE} from './munitions.js';"
+],
+[
+"camos.js",
+"/optique|holo|verre|glass|point|balles",
+"/optique|lunette|holo|verre|glass|point|balles"
+],
+[
+"vitrine.js",
+"near=arsenal({single:n=>W.single(n),",
+"CORPS=Object.fromEntries(show.map(a=>[a.m,{nom:a.n,cal:a.cal}])),beaux=n=>phone?W.single(n):beau(W.single(n),n,CORPS[n]),near=arsenal({single:beaux,"
+],
+[
+"vitrine.js",
+"shot=arsenal({single:n=>W.single(n),",
+"shot=arsenal({single:beaux,"
+],
+[
+"vitrine.js",
+"import {arsenal,spare,pieces} from './fusils.js';",
+"import {arsenal,spare,pieces} from './fusils.js';\nimport {beau} from './matiere_armes.js';"
+],
+[
+"monde.js",
+"names=Object.keys(all).filter(n=>",
+"names=Object.keys(all).filter(n=>!/* replaced in V2.5: nobody wears them any more */(all['Arme M4 corps']&&/^Arme (CR4 [abc]|CR4 balles|VK7|LR50|SG12|MG5|KP9|RX6|RX6 balles|barillet|BL30|AX3|XM1014_FINAL_Material__47)$/.test(n))).filter(n=>"
+],
+[
+"regles.js",
+"reserve:a=>G.on?G.bag[a.cal]:Infinity,spend:(a,n)=>{if(G.on)G.bag[a.cal]-=n}",
+"reserve:a=>G.on?G.bag[a.cal]??0:Infinity,spend:(a,n)=>{if(G.on&&n>0)G.bag[a.cal]=(G.bag[a.cal]??0)-n}"
+]
+]

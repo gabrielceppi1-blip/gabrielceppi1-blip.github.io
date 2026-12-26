@@ -1,0 +1,2 @@
+# bash film.sh <Base|IleB> <name> : the little film of the bench
+cd /tmp/claude-0/s/676820219990/scratchpad/v191/pose; rm -rf log/$2.film; for d in 0 75 150; do SRC=$1 NODE_PATH=/opt/node22/lib/node_modules timeout 115 node banc/corps.cjs essais/b_film.js "$(python3 -c "import json;d=json.load(open('log/legs.json'));d.update(f='$2',de=$d,n=75);print(json.dumps(d))")" 2>&1 | grep -v "GPU stall\|ombres" | cut -c1-300; done

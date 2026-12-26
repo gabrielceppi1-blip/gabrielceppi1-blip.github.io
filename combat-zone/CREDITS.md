@@ -1,0 +1,472 @@
+# Crédits
+
+Ressources gratuites. Celles de la partie « À citer » doivent toujours être créditées dans le jeu.
+
+## À citer (Creative Commons Attribution, via Sketchfab, modifiées pour ce jeu)
+
+- « S.W.A.T. Operator », « FSB Operator » et « Russian Transport Heli » par SpatialNeglect (équipement par ErhanMatur, Bzovius, SrGeneroso, shedmon, Albin et Mayess)
+- « Hind Attack Helicopter » par Ashley Aslett
+- « cargo aircraft » par RizalHardi
+- « Zombie Walk Test » par OSCAR CREATIVO
+- « Zombie » par DJMaesen
+- « zombie » par Gowo.Stoyanov
+- « Mutant » par Deko (mastodonte)
+- Mouvements des personnages : Microsoft Rocketbox (licence MIT, © 2020 Microsoft)
+
+### Décor, véhicules, train et armes (Sketchfab, CC Attribution, modifiés)
+
+- « Drone » par alexandre.ltrgn
+- « Doberman » par InaweofGod (chiens zombies)
+- « K6-3 Helmet » par Naudaff3D et « Heavy body armor » par firebase1 (groupe lourd)
+- « Old Caffee Vending Machine » par gorzi (machines à atouts)
+- « Generator Trailer » par Batuhan13
+- « Radio Receiver AN/GRR-5 » par sp1cy.offc
+- « Dirty car » par 3D Error 404
+- « A pile of sand » par 3dhdscan
+- « A pile of clay » par 3dhdscan
+- « Watch tower » par _SeF_
+- « military obstacle » par _SeF_
+- « Shopping Cart » par AdrianXY
+- « Trash Can | PROP | FREE | Agustin Honnun » par Agustín Hönnun
+- « Low Poly | Dumpsters » par Anna Denisova
+- « Military Truck 1/2 Ton » par Arion Digital
+- « Old Car - VAZ 2107 » par Arkady Gribachev
+- « Fishing boat » par Aurélien Duval
+- « Fisher boat » par Batuhan13
+- « Trash can » par bazz4r
+- « Street Lamp » par bez_glaza
+- « Bus Stop » par bloooob
+- « Gloves for fps game » par bobeer
+- « Farm House » par BoredPain666
+- « Cash Register » par bretzel44
+- « Ural 4320 » par Brout
+- « destroyed house » par chanmagomed
+- « Rusty Old Newspaper Vending Machine » par chrisg4919
+- « High Caliber Revolver » par Comrade1280
+- « AK74M Assault Rifle » par creationwasteland
+- « House of Kruglov » par D.U.H
+- « Med-Kit » par d880
+- « Military Tent » par dark-minaz
+- « Vintage Wind Turbine - GameAsset - Free Download » par David Falke
+- « Mutant » par Deko
+- « Zombie » par DJMaesen
+- « Garbage bags » par DJMaesen
+- « Wooden Fence » par DmitriyGDS
+- « Barn with mini-shop (old age) » par Dorin.Stoica
+- « Desert Eagle .50AE » par drcrazzie
+- « Modern Bench 1 » par Elasta Kristya
+- « SAMW: Packaged Super Store Products » par Erikherca
+- « Sandbags » par Evan
+- « American fire hydrant » par Fayruso
+- « Western Town House 1 » par Fearless Astro Star
+- « M67 Fragmentation Grenade » par FJH
+- « White Silver Green Residence » par Francesco Coldesina
+- « Hay Bales » par FrodoUndead
+- « Old Caffee Vending Machine » par gorzi
+- « zombie » par Gowo.Stoyanov
+- « Stone Bridge » par Gravity Jack
+- « Chiesa San Carlo » par Gulio Leone
+- « Scaffolding » par Gunnar Correa
+- « KRSV VECTOR » par h1ggs
+- « Wooden house (House in the woods project) » par Helindu
+- « Street phone » par Henry VIII
+- « Old Industrial Building » par Hrvoje Wächter
+- « Beretta M9A1 » par Hung Do
+- « Bench » par Jamie McFarlane
+- « Remington 870 Tactical Shotgun » par Johan Pindeville
+- « Floating Parasol Sunshade Patio Umbrella » par k3v1nc0
+- « [CC0] Garbage Bin - Ready to Unity HDRP » par karlwirbelwind
+- « Trash Can 02 » par katykate
+- « Barrels » par katykate
+- « M249 Machine Gun » par Kendrick Russell
+- « Street Light » par KloWorks
+- « Warehouse Storage Racking FBX Low Poly FREE » par Lady Lion Studios
+- « Tractor » par le0tard
+- « Generic Water Tower [Free Asset Pack] » par Lex713
+- « Abandoned house » par Linker_34
+- « lighthouse » par Lora
+- « Bordeaux Flat 2 corner [France] » par Lost Gecko
+- « Bordeaux Flat 1 corner [France] » par Lost Gecko
+- « Nivelles House 9 [Belgium] » par Lost Gecko
+- « Forklift Truck » par louis-muir
+- « St. Guevroc Chapel » par Loïc Norgeot
+- « Trash Can » par Lyskilde
+- « Bicycle » par Lyskilde
+- « Farm House » par MaX3Dd
+- « Military Weapons Container » par MeshSlinger
+- « FPS Red Dot Sight (Game Model) » par Michael Makivic
+- « Holographic Sight (Game Model) » par Michael Makivic
+- « Bus Stop USSR » par Milionna
+- « Gas Station USSR » par Milionna
+- « Phone Booth » par Mouch
+- « Construction site Collection » par Mr. Max
+- « Modular industrial building » par Niko_Forest1889
+- « Old vilage house_LOD_0 » par Nikolay Fedorov
+- « Traffic Cones » par NotAnotherApocalypticCo.
+- « destroyed Bus 01 » par o0ozexo0o
+- « Small price car » par Oliv1e
+- « Zombie Walk Test » par OSCAR CREATIVO
+- « Coffee Cart » par Outlier Spa
+- « Fishing boat » par Pabooklas
+- « Sniper rifle GameReady Free » par pashtetuser
+- « woodfence » par pasquill
+- « Silencers Pack 1 » par Pedro Belthori
+- « Store Shelves » par Peter_D
+- « Broadcast tower (Game ready) » par PT34
+- « FREE Tactical grip » par r4m
+- « Warehouse Building » par rajibkc
+- « Rusty Kiosk 01 » par randombug
+- « Military Truck » par Raphael Escamilla
+- « Park Bench » par RBG_illustrations
+- « M725 Military Ambulance » par Renafox
+- « Reliant K Car » par Renafox
+- « Graffiti Van Template » par Renafox
+- « Pirozhok Scan Retopo (Free Scan) » par Renafox
+- « Free Burned Police Cars » par Renafox
+- « Church - Abandoned » par reramil
+- « Garbage Bin » par Rob Ortiz
+- « Bulldozer » par RobbyHollister
+- « Greenhouse Victorian » par Ryoce
+- « Building Soviet Post-Soviet | Здание Хрущевка » par SeffUwU
+- « Tractor » par selfie 3D scan
+- « Abandoned Carousel » par sergeilihandristov
+- « Abandoned children's slide » par sergeilihandristov
+- « Abandoned Playground » par sergeilihandristov
+- « Rusty Soviet Slide » par shtran
+- « Simple WC Hayes Grade Crossing Signal » par Signalrenders
+- « Industrial train Dr14 » par Simon Pasi
+- « 8x Scope » par Skabl
+- « VAZ-2104 FREE » par sMoKi
+- « S.W.A.T. Operator » par SpatialNeglect
+- « FSB Operator » par SpatialNeglect
+- « AR-15 style rifle » par SpatialNeglect
+- « House » par SpatialNeglect
+- « Gas station » par suvorovtim
+- « Railway Bridge 76m » par Szakal
+- « Dumpster (Old and weathered) » par thethieme
+- « Game Ready Loot Crate - Free Asset » par Tom F
+- « Old Paper & Cardboard Boxes » par TooManyDemons
+- « Barrels! » par TooManyDemons
+- « Dumpster » par txnomod
+- « Guard Rail » par tylerlherring
+- « Bunker » par Uragan27
+- « Vintage Bicycle » par VladNeko
+- « Building | Container | Metal » par YadroGames
+- « Post-Apocalyptic | House | Dirty | Old | Wooden » par YadroGames
+- « Low | Farm | Assembly | Dirty | House | Poor » par YadroGames
+- « Abandoned | Building | Shop | Old | House » par YadroGames
+- « Old | Street | Fences | Pack » par YadroGames
+- « Shanty | Mansion | Wooden » par YadroGames
+- « Old | House | Wooden | Enterable | Rusty » par YadroGames
+- « Shanty | House | Building | Enterable » par YadroGames
+- « Low | House | Building | Apocalypse | Dirty » par YadroGames
+- « Old house » par yanix
+- « Graffiti Railway Tank » par Yaroslav Dubovikov
+- « dumpster » par YJ_
+- « Old Russian house » par Yury Misiyuk
+- « Old house » par Yury Misiyuk
+- « SWAT Police Van » par Zack_Hawley
+- « Trash can » par zevs
+- « Freight train car » par Вячеслав
+
+## Libres (CC0)
+
+- Textures, ciel, arbres, rochers et une partie du mobilier : Poly Haven (polyhaven.com)
+- Sons d'armes : The Free Firearm Sound Library
+- Autres sons (OpenGameArt) : bart, springyspringo, zer0sol, nenadsimic, qubodup, ggbotnet, mehozavr
+
+Faits pour ce jeu dans Blender : soldat, armes, mains, véhicules, avion, parachute, boutique, façades, balcons, toits.
+
+Bibliothèque d'affichage de la version d'essai : three.js (licence MIT).
+
+Rue_Test : immeubles, escaliers de secours, voitures bâchées, poteaux, mobilier et ciel de Poly Haven (CC0).
+
+Île, autres modèles (CC0) :
+- OpenGameArt : M4A1 (m4a1-assault-rifle), AKM (akm), fusil de précision (sniper-rifle-ksr-29), pick-up (soviet-military-off-road-vehicle), conteneur (container-0), gabions (hesco-box, par Nobiax / yughues)
+- Poly Haven : pistolet, arbres, buissons, rochers, meubles, textures de sol et de murs
+- Faits pour ce jeu : l'île, les maisons, le hangar, l'entrepôt, le cargo, les grues, les héliports, les roues, les douilles et les balles
+
+## Armes ajoutées (CC BY, Sketchfab)
+- « HK MP5 (9mm submachine gun) » : quick_loop
+- « SMG_H&K UMP » : NanouJune
+- « Sniper » : DJMaesen
+- « SCAR L » : Daniel Abeleira
+- « Aug A3 M1with Aimpoint micro T2 » : Al
+- « Shotgun- Benelli M90 (XM1014) » : Nayo 3D
+
+## Version 1.7
+- « US Army UH-60M Black Hawk low poly model » : WTigerTw (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/854bf0feee5b42dc92ac5329976f7942 ; peinture refaite, inscriptions effacées)
+- « Quad Bike 3d » : Deepu.Dra (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/aa9d465112c8419a832f204e0d97fa52 ; repeint et allégé)
+- Sons (Freesound, CC0) : ATV_Engine_Idle_2 et ATV_Engine_Medium_Rev (mickyman5000), Underwater ambience (Merrick079), water splash (audiosmedia), Foley_Natural_Water_Jump_Mono (Nox_Sound), POOL SWIMMING R-L (tbsounddesigns), Gasp Inhale (u3190), Bubbles 001 (ristooooo1)
+- Musique du film de victoire : « Suspense Orchestral Soundtrack - Hurricane » (MusicByMisterbates, Freesound, CC0)
+- Voix du pilote : synthèse libre faite sur place
+
+## Version 1.8
+- « Bedroom Furniture Set - Game Ready » : Melon Polygons (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/c30a07d2f8bc4f0a843f1629c5ef78c4 ; allégé, textures réunies avec celles des autres meubles)
+- « SM Bed » : Yenikholic (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/a8f00773d9c84741bddfb390f43a69fb ; allégé, textures réunies avec celles des autres meubles)
+- « Messy Bed » : lucaboechat (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/aebc9bae5a4d459494d1e5de76658d5a ; allégé, textures réunies avec celles des autres meubles)
+- « Modular kitchen cabinets » : sauti (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/4b765920f7c34676acda91c0bfd87abd ; allégé, textures réunies avec celles des autres meubles)
+- « Small Kitchen with Oven » : AleixoAlonso (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/e783d6d64f8c453ab534bdde715b210d ; allégé, textures réunies avec celles des autres meubles)
+- « Not-too-modern fridge » : anDDDres (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/fe9bd6617f924ac096cb37e2157c4d2a ; allégé, textures réunies avec celles des autres meubles)
+- « Old Fridge » : sergeilihandristov (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/6b2862c241754f5d81690e8664e41091 ; allégé, textures réunies avec celles des autres meubles)
+- « Antique Wardrobe » : matejbiskup97 (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/9e194868da754d55afc876127dc8f74b ; allégé, textures réunies avec celles des autres meubles)
+- « Bathtub » : 3ddominator (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/3350f81025974c53808a2efd2b31d4fd ; allégé, textures réunies avec celles des autres meubles)
+- « Toilet » : HippoStance (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/132a8ee2af3a40d39d270fbed3d3666c ; allégé, textures réunies avec celles des autres meubles)
+- « Game-Ready: Washing Machine » : Melon Polygons (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/6043c99592764c54b42f0af4a5d89f0c ; allégé, textures réunies avec celles des autres meubles)
+- « Bathroom Furniture Set - Game Ready » : Melon Polygons (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/0aabe78df5be407ea48e7ed70afd16a0 ; allégé, textures réunies avec celles des autres meubles)
+- « Shower Room - Assets » : Evan Petrov (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/8e13a866ee184bed95bb5b59ddee62cd ; allégé, textures réunies avec celles des autres meubles)
+- « Furniture from the 90s » : Kira (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/92b360994a7f432091e3ad95b865c54c ; allégé, textures réunies avec celles des autres meubles)
+- « Antique Wooden Wardrobe » : Kuutti Siitonen (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/a3c221e5504d40a8ba019f8f1bf5ab0e ; allégé, textures réunies avec celles des autres meubles)
+- « Church Pew Bench » : tori.cane (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/9b8ceb6bc94745b69b822cdeccb3a6d2 ; allégé, textures réunies avec celles des autres meubles)
+- « Old Church Altar » : Sam Constance (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/d488e4e4966340219fbd62d7ad022e5a ; allégé, textures réunies avec celles des autres meubles)
+- « Medieval Fireplace (Free) » : wolfgar74 (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/36b73510064943d2b7a08918339dfb99 ; allégé, textures réunies avec celles des autres meubles)
+- « Fireplace Low-poly » : MaX3Dd (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/d1473f5f384a411f979b99214de9f2a9 ; allégé, textures réunies avec celles des autres meubles)
+- « Old Work Bench » : Oliver Triplett (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/9fbc30ba31a546fe9370e6de2dcc0707 ; allégé, textures réunies avec celles des autres meubles)
+- « Low-Poly PSX Style Vintage Rugs Pack » : Icevanilla (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/90e8651994e54ea2ab6afa442962595e ; allégé, textures réunies avec celles des autres meubles)
+- « Old coat rack » : Ehnri (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/f7125e65dd004381aa3e9882ef74e963 ; allégé, textures réunies avec celles des autres meubles)
+- « Antique Book Set » : FrodoUndead (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/a7e1164cca004a65ab53ce0e8553586c ; allégé, textures réunies avec celles des autres meubles)
+- « Curtains » : CommunicationNode (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/e5b01c717dbd4244b861168eddd67375 ; allégé, textures réunies avec celles des autres meubles)
+- « Victorian Fire Place (Free) » : wolfgar74 (Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/7154a82dc7844075996c65aeb508bfd5 ; allégé, textures réunies avec celles des autres meubles)
+- Meubles, objets, sols et murs : Poly Haven (CC0)
+- Papiers peints, affiches, plans des pièces, portes et lumières : faits pour ce jeu
+- Sons de portes (Freesound, CC0) : 321086 (BenjaminNelan), 266682 (wjtaylor), 15419 (pagancow), 425089 (NeoSpica)
+
+## Version 1.9
+- FAMAS-F1 — Yevhenii Levchenko — https://sketchfab.com/3d-models/604fb1cbdced48028c736b3eac6e0c4f — CC Attribution 4.0 — modifié (poignée avant retirée, couleurs)
+- HK 416 A7 (free download) — r4m — https://sketchfab.com/3d-models/a16768f0ffa24737a4fe324a411cfbd9 — CC Attribution 4.0 — modifié (chargeur et cartouches en trop retirés, écritures effacées, allégé)
+- G36C- Stealth | Game Ready Asset — Alpha One — https://sketchfab.com/3d-models/0221fa4f36914ed5abe9d980e4162144 — CC Attribution 4.0 — modifié (lunette, silencieux, lampe et poignée retirés, bout de canon refait, couleurs)
+- FN FAL StG.58 — G.Salmon — https://sketchfab.com/3d-models/c067fa4b31784ab08e1a99d0b293af9b — CC Attribution 4.0 — modifié (bois foncé)
+- M16 A4 — Gintoki1234 — https://sketchfab.com/3d-models/e6e96d6214c24134999691d22933c5c7 — CC Attribution 4.0 — modifié (cartouches retirées, allégé)
+- Ak-12 (Low-Poly) - (Game Ready) 4k HD, PBR — ICEDICE — https://sketchfab.com/3d-models/2773c2d8528241488e8e384cd151c41e — CC Attribution 4.0 — modifié (allégé, couleurs)
+- MP9 : MP9 — Firewarden3D — https://sketchfab.com/3d-models/653b54b4278a4855bcb841702f25544b — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- Scorpion EVO : CZ Scorpion EVO 3 S1 — Artem Goyko — https://sketchfab.com/3d-models/fc8f5444abd54c37ae672c12b08a0560 — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- SVD : SVD_FULL — binh6675 — https://sketchfab.com/3d-models/306d7c8a716f411cb73e28dfaaa16581 — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- Ballista : FN Ballista Sniper Rifle — Yevhen Avramenko — https://sketchfab.com/3d-models/49aa8bfa6efb4f0798708540cd4c9f4a — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- VKS : VKS Vykhlop Sniper Rifle — Vasily — https://sketchfab.com/3d-models/8ce54d069240477583af1214c763700d — CC Attribution 4.0 — modifié (allégé, découpé, textures regroupées et teintées)
+- PKM Machine Gun — Li Zheng — https://sketchfab.com/3d-models/79bc67a78b434e65950f0257fe5f09a5 — CC Attribution 4.0 — modifié
+- M60 | Free game-ready — Matej Ondra — https://sketchfab.com/3d-models/3bd29c932abf42078d0f757d9553cadf — CC Attribution 4.0 — modifié
+- Rpk74M — petresco — https://sketchfab.com/3d-models/e2a9707c19954e9882ed6448e28553d9 — CC Attribution 4.0 — modifié
+- G19 Gen 5 — Berkcan — https://sketchfab.com/3d-models/a1de8f1e71934f08bc2e3f4258a8e45e — CC Attribution 4.0 — modifié
+- M1911 pistol — e.belous — https://sketchfab.com/3d-models/80a0b8a6c4314da4a7b3a7cfe6cec1d4 — CC Attribution 4.0 — modifié
+- Cz 75 classic and modern editions — e.belous — https://sketchfab.com/3d-models/60e9d1a73be84cdbb20a4f606aea3a67 — CC Attribution 4.0 — modifié
+- Lettres : Bricolage Grotesque (SIL Open Font License 1.1)
+- Images des menus, insignes de prestige, peintures animées, tableau du tournoi, plaques : faits pour ce jeu
+
+## Version 1.9.1
+### Les soldats
+- LES SOLDATS DE LA 1.9.1 (un seul homme de base pour toutes les tenues ; licence vérifiée dans le fichier license.txt du modèle : CC BY 4.0, http://creativecommons.org/licenses/by/4.0/ ; modifié : arme, mots et marques retirés, tissus et couleurs repeints avec nos propres motifs, jumelles relevées, squelette et poids refaits, versions allégées)
+- « S.W.A.T. Operator- 4k Followers Special Remaster » par Mateusz Woliński (SpatialNeglect, https://sketchfab.com/jeandiz), CC BY 4.0, https://sketchfab.com/3d-models/swat-operator-4k-followers-special-remaster-f6923917c8014578b1c1cb2b4c249268 (corps « soldat », « soldat2 » et « raid »)
+- Pièces d'autres auteurs, citées par lui, toutes CC BY : gants par bobeer (https://skfb.ly/6TICP), casque par Simon Coenen (https://skfb.ly/JEny), uniforme par Bzovius (https://skfb.ly/6VM8q), cagoule par Shedmon (https://skfb.ly/6R8CW), bottes par Albin (https://blendswap.com/blend/18191), jumelles par VassKacsoHunor (https://skfb.ly/6XssB).
+- Le visage découvert (tenues « raid », « brique », « ocre ») : tête de « Devgru_1 (CC0) » par britdawgmasterfunk (https://sketchfab.com/britdawgmasterfunk), https://sketchfab.com/3d-models/devgru-1-cc0-921b6c4f65af4cd79d5105d67b4219a6 ; son titre dit CC0, son fichier de licence dit CC BY 4.0 : on le cite. Modifié : mise à l'échelle, sourcils, barbe et peau repeints.
+- MOUVEMENTS : Microsoft Rocketbox, licence MIT, https://github.com/microsoft/Microsoft-Rocketbox (inchangés).
+- Restent cités avec la 1.9 : « S.W.A.T. Operator » (9e82fabf…) et « FSB Operator » (43a561e9…) du même auteur : les soldats ne s'en servent plus, d'autres corps du jeu peuvent encore en venir (non vérifié).
+### La femme
+- La femme (Louve, Banquise, Éclipse) : ce qui vient d'ailleurs, tout permet un usage commercial, auteurs cités dans le jeu.
+- Visage, yeux, cils : « Angelica » par DarkNik (NikZava284), CC BY 4.0, https://sketchfab.com/3d-models/angelica-27f75fa94c384000bb6a79a3000f8e80
+- Uniforme, gants, bottes (remodelés à sa taille, repeints) : « S.W.A.T. Operator, 4k Followers Special Remaster » par SpatialNeglect (Mateusz Woliński, jeandiz), CC BY 4.0, https://sketchfab.com/3d-models/swat-operator-4k-followers-special-remaster-f6923917c8014578b1c1cb2b4c249268 (pièces d'origine : gants bobeer, uniforme Bzovius, bottes Albin sur blendswap)
+- Casque et micro, porte-plaques, ceinture, poches, radio (repeints) : « Military_Character_Kit_Textured (CC0) » par britdawgmasterfunk, https://sketchfab.com/3d-models/military-character-kit-textured-cc0-7103a15d0c0141d6b3372e781e2f4e92 (la page dit CC BY 4.0, le titre CC0 : l'auteur est cité)
+- Mèches de cheveux et leur image : « Ponytail Hair for Character » par Marc Sawyer (whitewashstudio), CC BY 4.0, https://sketchfab.com/3d-models/ponytail-hair-for-character-8ddc5c1c6cda49bc80c9f3a675b0a6c4
+- Camouflages, couleurs, chignon, proportions : faits ici.
+### L’établi des classes
+- « Military Tactical Backpack », Liam3D, https://sketchfab.com/3d-models/9fa2da2c42234b58896e8d23393cac24, CC BY 4.0 : sac à dos de montagne (atout 1). Allégé, mis à sa taille, images réduites.
+- « PB34 Satchel Low », SCANIMAT, https://sketchfab.com/3d-models/022662a5e24e4f99bde618ddefe1c7f1, CC BY 4.0 : vieille besace verte (atout 2). Allégé, mis à sa taille, images réduites.
+- « Leather Bag », andree, https://sketchfab.com/3d-models/c1969377971847a5aa98aab13613d424, CC BY 4.0 : cartable de cuir (atout 3). Allégé, mis à sa taille, images réduites.
+- « Metal Tool Box Photoscan PBR », Kless, https://sketchfab.com/3d-models/9eaaee2e4aaa46849346407d26d7a2ba, CC BY 4.0 : coffret de métal (spécialité). Allégé, mis à sa taille, images réduites.
+- « Fighting Ka-Bar knifes », vitvitskyi, https://sketchfab.com/3d-models/b3c3a8c7c28349268f6631567cf01d8a, CC BY 4.0 : couteau de terrain. Allégé, mis à sa taille, images réduites.
+- « Grenade RGD-5 », _Alexandr, https://sketchfab.com/3d-models/886637c9482b4cc4960d0112684baac6, CC BY 4.0 : grenades. Allégé, mis à sa taille, images réduites.
+- « Dogtags - US Vietnam War », Kingy, https://sketchfab.com/3d-models/161efcfc36e84cb28af7d160f7906e88, CC BY 4.0 : plaques d’identité. Allégé, mis à sa taille, images réduites.
+- « Ammunition Box & Ammunition », creationwasteland, https://sketchfab.com/3d-models/74337818454d497a94df96b59125427d, CC BY 4.0 : boîte de munitions. Allégé, mis à sa taille, images réduites.
+- « Dark Wooden Planks », « Rough Linen », « Brown Leather », Poly Haven, https://polyhaven.com, CC0 : le bois, la toile et le cuir de l’établi.
+### Le stand de tir
+- Stand de tir (S/v191/stand) : aucun fichier venu d'internet.
+- Murs, sol, bois, métal, caisses, sacs, meubles : les images et les objets que le jeu a déjà (leurs auteurs sont dans les crédits du jeu).
+- Affiches, chiffres, cibles en papier, panneaux : dessinés par notre code (neuf/stand_salle.js, fonctions atlas et cible).
+- Lumière (f/stand_lum.bin) : calculée par nous (banc/cuire_page.js). Écho de la galerie : fabriqué par le code.
+
+## Version 1.9.2
+### Le Cloître
+- Le Cloître : images et modèles libres (CC0)
+- Poly Haven (https://polyhaven.com, CC0) : mossy_stone_wall, large_sandstone_blocks_01, monastery_stone_floor, brown_mud_02, leaves_forest_ground, aerial_grass_rock, worn_mossy_plasterwall (images)
+- Fontaine, arcades, voûtes, tombeau, chapiteaux, hêtre couché, charrette, bûches, grille : faits par nous (code).
+- Les autres images et objets sont ceux que le jeu avait déjà (voir ses crédits).
+### La Rotonde
+- La Rotonde : images de matières, toutes CC0 (domaine public), Poly Haven, https://polyhaven.com
+- factory_brick, painted_worn_brick, castle_brick_07, concrete_floor_worn_001
+- Affiches, plaques, cadrans, inscriptions : dessinés par nous (plan.py). La locomotive, le pont tournant, la halle, le wagon, la chaudière : construits par nous. Fûts, caisses, établis, arbres, cheminée au loin : objets que le jeu a déjà.
+### La Grande Serre
+- La Grande Serre (serre)
+- Images et modèles : Poly Haven (polyhaven.com), licence CC0
+- brown_mud_02, cobblestone_pavement, old_stone_wall_02, rock_pitted_mossy, rusty_metal_02 (images)
+- fern_02, garden_hose_wall_mounted_01 (modèles)
+- Images déjà dans le jeu : briques, enduit, carrelage, planches, tôle, métal, écorce, herbes, arbres au loin
+- Faites par nous (code) : feuilles et palmes, vitres sales, lierre, fleurs, nénuphars, rocaille, structure de fer
+### Toits Blancs
+- Toits Blancs : images et modèles, tous CC0 (domaine public), Poly Haven, https://polyhaven.com
+- castle_wall_slates, old_stone_wall_02, yellow_plaster_02, worn_plaster_wall, red_brick_03, grey_roof_tiles_02, metal_plate_02, cobblestone_pavement, snow_02, snow_floor, weathered_planks (images : neige et bois retravaillés par nous)
+- Tableaux du peintre, fumée des cheminées : dessinés par nous (toiles.py). Objets : ceux que le jeu a déjà.
+### Le Chai
+- Le Chai : images et modèles libres (CC0)
+- Poly Haven (https://polyhaven.com, CC0) : rustic_stone_wall_02, sandstone_blocks_05, roof_09, monastery_stone_floor, brown_mud_02, aerial_grass_rock (images) ; wicker_basket_02, wooden_bucket_01 (modèles)
+- Tonneaux, foudres, pressoir, charrette, remorque, bûches, bouteilles, raisins, vignes, murs et voûtes : faits par nous (code).
+- Les autres images et objets sont ceux que le jeu avait déjà (voir ses crédits).
+### Le Rapide de 22 h 10
+- Le Rapide de 22 h 10 : images de matières, toutes CC0 (domaine public), Poly Haven, https://polyhaven.com
+- blue_metal_plate, rosewood_veneer1, dark_paneled_wood, metal_plate_02, weathered_planks, castle_brick_07, old_stone_wall_02, rock_pitted_mossy, snow_02 (la neige est retravaillée par nous)
+- Plaques émaillées, carte de la ligne, petits tableaux, chaîne de montagnes : dessinés par nous (plan.py). Le train, les lits, les tables, les bagages : construits par nous. Sapins, rochers, chaises : objets que le jeu a déjà.
+### Lendemain de Bal
+- Lendemain de Bal (palace)
+- Images et modèles : Poly Haven (polyhaven.com), licence CC0
+- marble_01, snow_02 (images)
+- Chandelier_01 (modèle)
+- Images déjà dans le jeu : parquet, planches, papier damas, papier rayé, lin, crépi, carrelage, plâtre peint, écorce
+- Faites par nous (code) : quatre marines peintes, givre des vitres, palmes, lierre des guirlandes, fontaine et héron, piano, violoncelle, contrebasse, manteaux, draps
+### Dernier Acte
+- Dernier Acte : images et modèles, tous CC0 (domaine public), Poly Haven, https://polyhaven.com
+- marble_01 (veines du sol de marbre), modèle marble_bust_01
+- Décor peint, affiches, damas des murs, marbre en losanges, faisceaux des projecteurs : dessinés par nous (toiles.py, images.py). Objets : ceux que le jeu a déjà.
+
+## Version 2.1, la grande fin n° 2
+
+LA GRANDE FIN N° 2 (à ajouter aux crédits)
+
+MODÈLE 3D
+- « Leopard 2 A6 » : buh (buh-late) — https://sketchfab.com/3d-models/leopard-2-a6-7cb23d5322df4b409a880de635826067 — CC BY 4.0 (char : allégé, repeint, tourelle, canon, roues et chenilles séparés, marques effacées, nos deux chevrons)
+
+MUSIQUE ET BRUITAGES (freesound.org), nouveaux
+- « Epic Orchestral Battle/Film Score » : Leonard.B.Blaesi — https://freesound.org/people/Leonard.B.Blaesi/sounds/527314/ — CC BY 4.0 (coupé, étiré)
+- « metal crash 4 heavy.wav » : Halleck — https://freesound.org/people/Halleck/sounds/121658/ — CC BY 4.0
+- « Tank fire Mixed.wav » : GaryQ — https://freesound.org/people/GaryQ/sounds/127845/ — CC0 1.0
+- « Industrial Air Horn » : mcpable — https://freesound.org/people/mcpable/sounds/131930/ — CC0 1.0
+- « Distant Boom.wav » : Henrythetrain — https://freesound.org/people/Henrythetrain/sounds/142598/ — CC0 1.0
+- « Big Far Explosion » : unfa — https://freesound.org/people/unfa/sounds/156500/ — CC0 1.0
+- « WAR-LEOPARD, TANK- PASSING BY CLOSE-Leopard tank passing by, changes gears-0002.wav » : JoniHeinonen — https://freesound.org/people/JoniHeinonen/sounds/161885/ — CC BY 3.0
+- « Heavy Machine Gun » : ShawnyBoy — https://freesound.org/people/ShawnyBoy/sounds/165394/ — CC0 1.0
+- « Jet Plane Flyby.flac » : qubodup — https://freesound.org/people/qubodup/sounds/189446/ — CC0 1.0
+- « Glass Break » : unfa — https://freesound.org/people/unfa/sounds/221528/ — CC0 1.0
+- « Car Crash » : squareal — https://freesound.org/people/squareal/sounds/237375/ — CC0 1.0
+- « Tank Shots » : qubodup — https://freesound.org/people/qubodup/sounds/239135/ — CC0 1.0
+- « Zombies_ses1.wav » : freesound — https://freesound.org/people/freesound/sounds/25280/ — CC0 1.0
+- « Huge Explosion » : unfa — https://freesound.org/people/unfa/sounds/259300/ — CC0 1.0
+- « Crows.wav » : PhilllChabbb — https://freesound.org/people/PhilllChabbb/sounds/264449/ — CC0 1.0
+- « Dino Hiss Dragon Roar » : 999999990 — https://freesound.org/people/999999990/sounds/320345/ — CC0 1.0
+- « t26_moving_01.wav » : greatmganga — https://freesound.org/people/greatmganga/sounds/329800/ — CC0 1.0
+- « massive metal hit.wav » : tim.kahn — https://freesound.org/people/tim.kahn/sounds/338969/ — CC BY 4.0
+- « Slow Motion Glass Shatter » : bevibeldesign — https://freesound.org/people/bevibeldesign/sounds/349905/ — CC0 1.0
+- « Monster Roar 2.wav » : quadraslayer — https://freesound.org/people/quadraslayer/sounds/398908/ — CC0 1.0
+- « Button_Heavy_On_Off.wav » : LamaMakesMusic — https://freesound.org/people/LamaMakesMusic/sounds/403559/ — CC0 1.0
+- « Police 357 Pistol Unholster » : nioczkus — https://freesound.org/people/nioczkus/sounds/415304/ — CC0 1.0
+- « Scary Monster Roar #2 » : NicknameLarry — https://freesound.org/people/NicknameLarry/sounds/489901/ — CC0 1.0
+- « Big Tree Fall in Forest » : Kinoton — https://freesound.org/people/Kinoton/sounds/494071/ — CC0 1.0
+- « birds taking off to fly.mp3 » : Hope-Sounds — https://freesound.org/people/Hope-Sounds/sounds/499570/ — CC0 1.0
+- « timber tree falling 2 » : matt_beer — https://freesound.org/people/matt_beer/sounds/515312/ — CC0 1.0
+- « timber tree falling 1 » : matt_beer — https://freesound.org/people/matt_beer/sounds/515313/ — CC0 1.0
+- « Rocket Launch » : Jarusca — https://freesound.org/people/Jarusca/sounds/521377/ — CC0 1.0
+- « giant footsteps.mp3 » : Beefmaster69 — https://freesound.org/people/Beefmaster69/sounds/531725/ — CC0 1.0
+- « powerfull horn » : trezz77 — https://freesound.org/people/trezz77/sounds/546528/ — CC0 1.0
+- « swish/whoosh » : JSilverSound — https://freesound.org/people/JSilverSound/sounds/568834/ — CC0 1.0
+- « Emotional Spiritual Soundtrack - Respect » : MusicByMisterbates — https://freesound.org/people/MusicByMisterbates/sounds/603711/ — CC0 1.0
+- « Rowdy Group Hype Yell 2 - WITH reverb.wav » : WelvynZPorterSamples — https://freesound.org/people/WelvynZPorterSamples/sounds/621372/ — CC0 1.0
+- « Rowdy Group Hype Yell 1 - WITH reverb.wav » : WelvynZPorterSamples — https://freesound.org/people/WelvynZPorterSamples/sounds/621374/ — CC0 1.0
+- « jackdaws_fleeing_after_fireworks.wav » : uair01 — https://freesound.org/people/uair01/sounds/65290/ — CC BY 3.0
+- « Horde of Dragonkin or Zombies » : SnowFightStudios — https://freesound.org/people/SnowFightStudios/sounds/669845/ — CC0 1.0
+- « 9mm Handgun Being Dry Fired » : serøutōnin--deprivəd — https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/674568/ — CC0 1.0
+- « Climbing Rope With Caribiner.wav » : Benboncan — https://freesound.org/people/Benboncan/sounds/68161/ — CC BY 4.0
+- « GUNArtl_69thFieldArtilleryGun01_InMotionAudio_FREESampleSunday.wav » : InMotionAudio — https://freesound.org/people/InMotionAudio/sounds/702245/ — CC0 1.0
+- « A rifle being dry fired once » : serøutōnin--deprivəd — https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/725402/ — CC0 1.0
+- « Hubcap1.wav » : snardin42 — https://freesound.org/people/snardin42/sounds/73198/ — CC0 1.0
+- « cinematic_drum_loop_battle_172 » : harrisonlace — https://freesound.org/people/harrisonlace/sounds/868964/ — CC0 1.0
+
+Tous coupés, mélangés et mis à niveau : fin2_musique.mp3 et fin2_<plan>.mp3. Tambours, cuivres graves, notes tenues, coups de feu, alarmes et souffles de la grande bombe : synthèse faite par nous.
+
+DÉJÀ CRÉDITÉS POUR LA FIN N° 1 ET REPRIS ICI
+- « Distant explosion.wav » : juskiddink — https://freesound.org/people/juskiddink/sounds/108640/ — CC BY 4.0
+- « JM_TOOLS_Hammer 01 - Nail in Wood - In a Room.wav » : Julien_Matthey — https://freesound.org/people/Julien_Matthey/sounds/118341/ — CC0 1.0
+- « ExplosionBombBlastDistantMuffled_LikeCinematicBoom_4_48k32bit.wav » : zimbot — https://freesound.org/people/zimbot/sounds/121371/ — CC BY 4.0
+- « tarp flapping.wav » : Huggy13ear — https://freesound.org/people/Huggy13ear/sounds/138981/ — CC BY 4.0
+- « Distant Bomb Raids.aif » : Henrythetrain — https://freesound.org/people/Henrythetrain/sounds/146778/ — CC BY 3.0
+- « Military Aircraft Ambient Noise » : qubodup — https://freesound.org/people/qubodup/sounds/162243/ — CC0 1.0
+- « Morning birds 2.WAV » : Sandermotions — https://freesound.org/people/Sandermotions/sounds/275988/ — CC0 1.0
+- « hammering.wav » : aerror — https://freesound.org/people/aerror/sounds/328762/ — CC0 1.0
+- « Canadian CF-18 Overhead » : lonemonk — https://freesound.org/people/lonemonk/sounds/349714/ — CC BY 4.0
+- « Firefight » : TheBuilder15 — https://freesound.org/people/TheBuilder15/sounds/404334/ — CC0 1.0
+- « truck large diesel real pass medium speed honk horn doppler echo Gaza 2016.wav » : kyles — https://freesound.org/people/kyles/sounds/406884/ — CC0 1.0
+- « truck or throaty car auto real big slow rev pass by from offmic Gaza 2016.wav » : kyles — https://freesound.org/people/kyles/sounds/406889/ — CC0 1.0
+- « flag.wav » : GeorgeHopkins — https://freesound.org/people/GeorgeHopkins/sounds/448975/ — CC0 1.0
+- « R04-57-Men Cheering.wav » : craigsmith — https://freesound.org/people/craigsmith/sounds/480778/ — CC0 1.0
+- « M61A2 Minigun » : Seidhepriest — https://freesound.org/people/Seidhepriest/sounds/611449/ — CC0 1.0
+- « Eurofighter Typhoon Flyby 005 – Close Proximity » : TimoSchmied — https://freesound.org/people/TimoSchmied/sounds/640505/ — CC BY 4.0
+- « Fabric Flapping » : IENBA — https://freesound.org/people/IENBA/sounds/701647/ — CC0 1.0
+- « Epic Heroic Soundtrack - Above The Sky » : MusicByMisterbates — https://freesound.org/people/MusicByMisterbates/sounds/716385/ — CC0 1.0
+- « Chinook rotor slap in high wind.aif » : surrey_film — https://freesound.org/people/surrey_film/sounds/84472/ — CC0 1.0
+- « Industrial Hydraulic Elevator Door Open / Close » : DanJFilms — https://freesound.org/people/DanJFilms/sounds/845142/ — CC0 1.0
+
+VOIX (fin2_g2_*.mp3) : synthèse Qwen3-TTS Base 0.6B (Alibaba, Apache 2.0), avec les voix inventées de la v1.5 ; textes écrits pour le jeu.
+
+MOUVEMENTS (anim_fin2.*) : faits par nous, sur le squelette du jeu ; le genou à terre du géant vient de sa propre chute.
+
+FAITS PAR NOUS : barres et poteau du pick-up, corde, petit drapeau, insigne, mallette. L'épave et la mitrailleuse sont déjà dans le jeu.
+
+Modèles 3D (Sketchfab, CC Attribution 4.0), allégés, repeints aux couleurs de notre armée, marques et inscriptions effacées
+- « Oshkosh M-ATV Reinvented » : valerij1987 (valerij1987) — https://sketchfab.com/3d-models/oshkosh-m-atv-reinvented-cd325a4d591841b1b66d86e94d55f40e — CC BY 4.0 (insurge, insurge_tourelle, insurge_arme, pneus de insurge_roue)
+- « Ural 4320 » : Brout (davidbroutian) — https://sketchfab.com/3d-models/ural-4320-f953c51a5dbc4a15949f4dcc0905c4e8 — CC BY 4.0 (camion, camion_bache, camion_roue)
+- « Type87 ARV » : Mikhail_Zelenov (Mikhail_Zelenov) — https://sketchfab.com/3d-models/type87-arv-c99364afb13d4e3d8f4fb83c66dd8c12 — CC BY 4.0 (blinde, blinde_tourelle, blinde_canon, blinde_roue)
+
+Textures Poly Haven (CC0) : metal_plate, worn_planks, green_metal_rust
+
+Faits par nous : benne, marchepieds et barres de insurge, moyeux des roues, camion_barres, bancs, chevrons, toutes les versions de loin
+
+## Programmes libres
+- three.js (MIT)
+- PeerJS (MIT)
+
+## V2.5
+
+### Mouvements (citation obligatoire)
+- « 100STYLE », Ian Mason, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ , https://ianxmason.github.io/100style/ , https://zenodo.org/records/8127870 : modifiés (portés sur notre squelette, pas allongés, pieds posés)
+- Microsoft Rocketbox, © 2020 Microsoft, licence MIT, https://github.com/microsoft/Microsoft-Rocketbox
+
+### Armes (Sketchfab, CC BY 4.0, toutes modifiées et allégées)
+- M4A1 : « Assault rifle M4A1 », bobeer, https://sketchfab.com/3d-models/assault-rifle-m4a1-1b858701dd7142d9b82bbe3fd121a97b
+- AK-47 : « AK-47 - Game Ready Assault Rifle Weapon », Billy Jackman, https://sketchfab.com/3d-models/ak-47-game-ready-assault-rifle-weapon-dc58144409534abbb60970638d171f9f
+- M2010 : « FN SPR A3G », 8sianDude, https://sketchfab.com/3d-models/fn-spr-a3g-9931c4b26dab4a878cdff7989731d25b
+- Magnum 357 : « 357 Python Revolver (Rigged/Game Ready) », Erai, https://sketchfab.com/3d-models/357-python-revolver-riggedgame-ready-3b81c991e9c84236a5c03895f9ca0aa3
+- M870 : « Remington 870 with Magpul furniture », rwroclav, https://sketchfab.com/3d-models/remington-870-with-magpul-furniture-7e9700e7ae63461f9cfcdd741dfe1bb4
+- M249 : « M249 Machine Gun [Game-ready Download] », Wenedi (^-^)/, https://sketchfab.com/3d-models/m249-machine-gun-game-ready-download-631d0a61696a4703914d6b598b47505a
+- MP5 : « MP5 Submachine Gun », Rotuma, https://sketchfab.com/3d-models/mp5-submachine-gun-a73b61932a0e4eecb5db5c63c158aa24
+- L96A1 : « Sniper rifle », Revver, https://sketchfab.com/3d-models/sniper-rifle-f73982bdb0dc4241b8bf67fa74c105c3
+- AUG A3 : « Steyr AUG A3 », Dmitriev Evgeny, https://sketchfab.com/3d-models/steyr-aug-a3-62ca412c88a64c0287774496b7f351fc
+- M1014 : « Shotgun BENELLI M4 Super 90 14" », drcrazzie, https://sketchfab.com/3d-models/shotgun-benelli-m4-super-90-14-a4cb85ebf36c40f9af47dd3e38d340a2
+
+### Dix armes de la V2.6 (Sketchfab, CC BY 4.0 sauf mention CC0, toutes modifiées et allégées, sans leurs marques)
+- KOMRAD 12 SAIGA 12 — Danya — https://sketchfab.com/3d-models/komrad-12-saiga-12-2bd3f94f5ba34188a7dfb02fe45445c1 — CC Attribution 4.0
+- USP 9mm [reworked] — dries.puype — https://sketchfab.com/3d-models/usp-9mm-reworked-2ef34291ddf04f248610bbc778c72c0a — CC Attribution 4.0
+- Kel-Tec KS7 — Vasily — https://sketchfab.com/3d-models/kel-tec-ks7-3c5981de236446f09c40e717236d9b87 — CC Attribution 4.0
+- Special Sniper Rifle VSS Vintorez — Arms Museum — https://sketchfab.com/3d-models/special-sniper-rifle-vss-vintorez-4d5d8c1b7b79429abfa4816f18330089 — CC0 Public Domain 4.0
+- Franchi SPAS-12 Shotgun — Faheem Yusuf — https://sketchfab.com/3d-models/franchi-spas-12-shotgun-4e5281a2f4394251a8858749f31854a9 — CC Attribution 4.0
+- FN Five-Seven — SkyBearer245 — https://sketchfab.com/3d-models/fn-five-seven-5bf3b69005444bb18d9e9df7111aa3d3 — CC Attribution 4.0
+- Thompson submachine gun — Kirhl — https://sketchfab.com/3d-models/thompson-submachine-gun-914b7507bfc0400192f68a0b32183e02 — CC Attribution 4.0
+- M14 RIFLE — Ecler — https://sketchfab.com/3d-models/m14-rifle-94920332fc7a4d63939b88a8a54baead — CC Attribution 4.0
+- Krinkov - AKS-74u — N-GONE — https://sketchfab.com/3d-models/krinkov-aks-74u-9f88c016b5524e36850e1961a249dbf1 — CC Attribution 4.0
+- MASCHINENGEWEHR (MG 42) — drcrazzie — https://sketchfab.com/3d-models/maschinengewehr-mg-42-a7c6b122b8654160a72e19a783fb6b9d — CC Attribution 4.0
+
+### Voitures et camions (Sketchfab, CC BY 4.0, tous modifiés, allégés, sans leurs marques)
+- petite voiture (ARVANE) : « Milano '95 - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/milano-95-low-poly-model-122a22d210234596ad23623588d0d166
+- berline et voiture de police municipale : « Illinois '90 - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/illinois-90-low-poly-model-d604871eee5b4181bb298163b0b675b7
+- break : « Sialia SW '68 - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/sialia-sw-68-low-poly-model-eea2291a90f04a4b860c9e74be14f2d6
+- fourgon : « Shvan '92 - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/shvan-92-low-poly-model-09d718c9cf72401b8534d265a06a803f
+- cabine du camion de livraison, de la benne, de la citerne et des pompiers : « LCT 3000 '95 - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/lct-3000-95-low-poly-model-663a0953c038434a918cb85725c88ffa
+- pick-up que l’on conduit : « Lightbody Lifted '85 - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/lightbody-lifted-85-low-poly-model-67beae18c3d24be68f9c8f0ec382d8e3
+- tout-terrain : « Bokaroo '67 - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/bokaroo-67-low-poly-model-22015d1863d6455aa31cfd738b972c50
+- car : « Generic Town Bus », own.guest, https://sketchfab.com/3d-models/generic-town-bus-14fe03d792914d51b6c6250b393c44fd
+- ambulance : « Shvan '92 Ambulance - Low Poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/shvan-92-ambulance-low-poly-model-2856dd3c61f940909dced9a5c0379484
+- minibus : « Shvan 92 Traveller - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/shvan-92-traveller-low-poly-model-c5134fcf8d2944b4b8800ec46fa02e17
+- détails de la voiture de police : « Illinois '90 Police cruiser - Low poly model », Daniel Zhabotinsky, https://sketchfab.com/3d-models/illinois-90-police-cruiser-low-poly-model-dc81625478a744649b210c7f248b0b6a
+- tracteur : « Weathered Tractor », Dmitriy Korotkov, https://sketchfab.com/3d-models/weathered-tractor-d891c103cddd44b69d1357c832d9ad56
+- quad : « Quad Bike - UVmapped », Griffynn, https://sketchfab.com/3d-models/53423c34e787417d92b3fd9f858cfca3
+
+### Sans citation obligatoire
+- Corps : Human Base Meshes v1.4.1 (Blender Studio et la communauté Blender, CC0) ; MakeHuman / MPFB et ses « system assets » (CC0)
+- Matières et petits objets : Poly Haven (CC0), ambientCG (CC0) ; listes entières dans industrie, decors et objets (credits.txt)
+- Sons des exécutions, freesound.org, CC0 : 504626 leonelmail, 276600 insanity54, 329365 bassoonrckr, 321810 mmasonghi, 512594 foxboyprower, 789038 Mediasaur
+- Lettres dessinées dans les images, SIL OFL 1.1 : Lobster, Alfa Slab One, Bebas Neue, Pacifico, Abril Fatface, Bowlby One, Righteous, Rye, Limelight, Yellowtail, Titan One, Luckiest Guy, Passion One, Patua One, Oleo Script, Carlito ; Satisfy (Apache 2.0) ; DejaVu
+- Marques, noms, enseignes, affiches, bâtiments, machines, meubles, skins : dessinés par nous

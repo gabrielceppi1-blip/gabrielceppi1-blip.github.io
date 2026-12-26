@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/676820219990/scratchpad; python3 v171/moi/faire_multi.py && rm -rf v171/moi/Src && cp -r v171/Base v171/moi/Src && python3 v171/moi/appliquer.py v171/moi/Src v171/moi/corr_moi.json v171/moi/corr_multi.json && node v171/moi/plans.mjs v171/moi/Src v171/moi/plans/new.json 2>&1 | tail -4 | cut -c1-500

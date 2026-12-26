@@ -1,0 +1,40 @@
+import json,os
+D=os.path.dirname(os.path.abspath(__file__));B=D+'/../Base/';T={};L=[]
+def r(f,o,n):
+    t=T.setdefault(f,open(B+f,encoding='utf8').read());k=t.count(o);assert k==1,(f,k,o[:100]);T[f]=t.replace(o,n);L.append([f,o,n])
+m='menu.js'
+r(m,"import {NEUVES,FAMILLES,PAR} from './armes_neuves.js';","import {NEUVES,FAMILLES,PAR} from './armes_neuves.js';\nimport {accueil as jouer} from './accueil.js';")
+r(m,"let tab='jouer',mode='solo',","let tab='jouer',mode=me.br==='duo'?'duo':'solo',")
+r(m,"pmode='mme',pcarte='',sort","pmode=me.prive?.[0]??'mme',pcarte=me.prive?.[1]??'',privee=false,sort")
+r(m,"venu=tab=r.wave?'jouer':r.mode?'ligne':r.place?'br':venu;","venu=tab=r.wave||r.mode||r.place?'jouer':venu;")
+r(m,"const TABS=[['jouer','Jouer'],['arsenal','Armes'],['operateurs','Opérateurs'],['defis','Défis'],['caserne','Caserne'],['passe','Passe de combat'],['boutique','Boutique']]","const TABS=[['jouer','Jouer'],['passe','Passe de combat'],['arsenal','Arsenal'],['operateurs','Opérateurs'],['boutique','Boutique'],['caserne','Collection'],['defis','Défis']]")
+r(m,"arsenal:!me.vu.arsenal,","arsenal:!me.vu.arsenal||AC.neuves(),")
+# the page JOUER is in accueil.js: the three doors go away
+t=open(B+m,encoding='utf8').read();a=t.index("/** Home: three doors. */");b=t.index("const rang=()=>{")
+r(m,"const jours=()=>`","/** The page JOUER, its filter and the marks of the arsenal (accueil.js). */\nconst AC=jouer({me,C,c,V,F,bg,url,fr,esc,title,gpic,groupe,salle,bas:(...a)=>bas(...a),jours:()=>jours(),affiche:()=>BQ.affiche(),last:()=>last,draw:()=>draw(),dur(v){me.dur=v;DUR.veut=v;C.save()},S:{get mode(){return mode},get mmode(){return mmode},get pmode(){return pmode},set pmode(v){pmode=v},get pcarte(){return pcarte},set pcarte(v){pcarte=v}}});\nconst jours=()=>`")
+r(m,t[a:b],"")
+r(m,"coches=()=>{const L=(me.rapide??[]).filter(k=>MODES().some(m=>m.id===k));return L.length?L:MODES().map(m=>m.id)}","coches=()=>AC.coches()")
+r(m,"function lance(){const r=groupe();let m=mode,k='';if(tab==='ligne'){DUR.veut=me.dur?1:0;m=mmode;if(m==='rapide'){let L=coches();if(r)L=L.filter(i=>MODES().find(x=>x.id===i).net);if(!L.length){say('Coche au moins un mode qui se joue avec des amis');return}m=pickOf(L)}","/** q: the band of the page JOUER ('br', 'rapide', 'prive' or a mode). */\nfunction lance(q=''){const r=groupe(),ou=q==='br'?'br':q?'ligne':tab;let m=mode,k='';privee=q==='prive';if(ou==='ligne'){DUR.veut=me.dur&&/^(|rapide|prive)$/.test(q)?1:0;m=q||mmode;if(m==='rapide'){const t=AC.tire(!!r);if(!t){say('Coche au moins un mode qui se joue avec des amis');return}[m,k]=t}")
+r(m,"if(!(m==='h24'?mini():big()).some(x=>x.id===k))k=''","if(!AC.pour(m).includes(k))k=''")
+r(m,"else if(m==='h24')k=carte;if(r&&!","else if(m==='h24'&&!q)k=carte;if(r&&!")
+r(m,"last=null;venu=tab;mine();if(tab==='br'&&c.tirage(m))return;","win='';last=null;venu=tab;mine();if(ou==='br'&&c.tirage(m))return;")
+# arsenal
+r(m,"if(!sous){return title('Armes')+pills(SORTS.map(s=>[s[0],s[1]]),sort,'sort')","if(!sous){AC.vu(gun);return title('Arsenal')+pills(SORTS.map(s=>[s[0],s[1]+AC.point(s[2])]),sort,'sort')")
+r(m,"niveau ${l.n}</small><h2>${gun}</h2><p>${TEXT","niveau ${l.n}</small><h2 class=\"${AC.long(gun)}\">${gun}</h2><p>${TEXT")
+r(m,"<button class=\"ar${n===gun?' ici':''}\" data-arme=\"${n}\"><b>${n}</b><em>niv. ${w.n}</em>","<button class=\"ar${n===gun?' ici':''}${AC.long(n)}\" data-arme=\"${n}\"><b>${n}</b>${AC.neuf(n)?'<i class=\"nv\">Nouveau</i>':`<em>niv. ${w.n}</em>`}")
+r(m,"<u><i style=\"width:${w.x/w.m*100}%\"></i></u></button>`}).join('')}</div>`+bas(NAV)}\n","<u><i style=\"width:${w.x/w.m*100}%\"></i></u></button>`}).join('')}</div>`+AC.fleches()+bas(NAV)}\n")
+r(m,"title('Caserne')","title('Collection')")
+# windows, clicks, keys
+r(m,"let h='';if(win==='quitter')","let h=win==='filtre'?AC.filtre():'';if(win==='quitter')")
+r(m,"<section class=\"fen\">${h}","<section class=\"fen${/^[a-z]+$/.test(win)?' w_'+win:''}\">${h}")
+r(m,"(tab==='jouer'?accueil():","(tab==='jouer'?AC.page():")
+r(m,"wires();refocus(was)}","wires();AC.apres();refocus(was)}")
+r(m,"if(BQ.clic(d,{tab,sous}))return;","if(AC.clic(d)||BQ.clic(d,{tab,sous}))return;")
+r(m,"if(d.lance){lance();return}","if(d.lance){lance(d.lance==='1'?'':d.lance);return}")
+r(m,"/^(br|ligne|caserne)$/.test(tab)","/^(jouer|br|ligne|caserne)$/.test(tab)")
+r(m,"if(d.mode)mode=d.mode;","if(d.mode){me.br=mode=d.mode;C.save()}")
+r(m,"else if(libre&&k==='j'&&(","else if(libre&&tab==='jouer'&&/^[jfh]$/.test(k??'')){c.tic();if(k==='j')lance('rapide');else{if(k==='f')win='filtre';else{me.dur=me.dur?0:1;DUR.veut=me.dur;C.save()}draw()}}else if(libre&&k==='j'&&(")
+r(m,"return{change,BQ,","return{change,BQ,/** The match that was just asked for is a private one: nobody is looked for. */get prive(){return privee},")
+r('page.html',"choisis dans ARMES.","choisis dans l’ARSENAL.")
+r('page.html',"que tu as choisi au salon.","que tu as choisi dans l’ARSENAL.")
+json.dump(L,open(D+'/corr.json','w',encoding='utf8'),ensure_ascii=False,indent=0);print(len(L))

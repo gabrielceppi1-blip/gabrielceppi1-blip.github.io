@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/juge/partie; . ./moi.sh; bash $AT fermer > /dev/null; Q=/tmp/claude-0/s/676820219990/scratchpad/v191/outils/qui.sh; for i in $(seq 1 60); do m=$(bash $Q | tail -2 | head -1); [ "$m" -ge 4300 ] && break; sleep 3; done; echo "libre $m"
+PRIO=1 GENRE=aveugle bash $AT ouvrir; bash $AT relais; for p in a b; do PRIO=1 bash $AT neuf page=$p mode=rien ile=2 2>&1 | tail -1 | cut -c1-300; done; timeout 290 bash $AT script essais/deux_manche.js s=280 2>&1 | cut -c1-14000; echo "FINI $(date -u +%T)"

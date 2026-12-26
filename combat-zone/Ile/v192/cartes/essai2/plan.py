@@ -1,0 +1,3 @@
+def plan(C):
+    C.sol(rect(-18, -12, 18, 12), 0, 'dalles'); r = C.repere(); C.mur((-13, -9), (-13, 9), 3.2, .6, 'pierre', ouv=[arc(2.4, 2, 2.9), arc(14.6, 2, 2.9), trou(9, 2.2, .4, 2)], casse=.3, claveaux=(.3, .03, 'pierre_taille')); C.escalier(-10.9, 3.9, 0, 3.3, 90, 1.8); C.sol(rect(-12, 9.6, -2, 11.8), 3.3, 'dalles', .3); C.mur((-6, -5), (-6, 3), 2.2, .5, 'brique'); C.lampe(-9, 0, 2.5); C.miroir(r); C.mur((-3, 0), (3, 0), 3, .5, 'brique', ouv=[porte(3, 1.7, 2.2)]); C.sol(rect(-2.2, 9.6, 2.2, 11.8), 3.3, 'dalles', .3)
+    C.limites([(-18, -12), (18, -12), (18, 12), (-18, 12)]); C.departs([-16, 0, 0, 0], [16, 0, 0, 180], [0, -3, 0]); C.air(image='jour'); C.soleil((.1, -.8, .5)); C.camera('a', (-16, -10, 1.6), (0, 0, 1))

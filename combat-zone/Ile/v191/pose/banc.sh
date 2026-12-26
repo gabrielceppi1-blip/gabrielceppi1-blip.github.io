@@ -1,0 +1,2 @@
+# bash banc.sh <script.js> ['json'] [page] : the true menu alone in a small browser (no world, no 3D), a few seconds. The script gets P.a = the Playwright page (screenshots), or runs inside the page when the third word is « page ». See ../menu/essais for examples
+cd /tmp/claude-0/s/676820219990/scratchpad/v191/pose; . ./moi.sh; [ -f fais_corr.py ] && python3 fais_corr.py > /dev/null; bash ../../v15/outils/refaire.sh $DOSSIER | head -1; NODE_PATH=/opt/node22/lib/node_modules timeout 100 node banc/banc.cjs essais/$1 "${2:-null}" $3 2>&1 | cut -c1-4000

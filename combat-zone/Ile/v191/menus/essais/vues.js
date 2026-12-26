@@ -1,0 +1,7 @@
+// node side: args through essais/.vues.json {tailles:[[w,h,dpr]], seuls:[names], dossier, photo:1}
+const req=globalThis.process.mainModule.require.bind(globalThis.process.mainModule),fs=req('fs'),D='/tmp/claude-0/s/676820219990/scratchpad/v191/menus/';const o=JSON.parse(fs.readFileSync(D+'essais/.vues.json','utf8'));
+new Function(fs.readFileSync(D+'essais/etats.cjs','utf8'))();const E=globalThis.ETATS.filter(e=>!o.seuls||o.seuls.some(s=>e[0].startsWith(s)));const p=P.a,out=[];
+await p.evaluate(()=>{cz.composer.render=()=>{};cz.gl.render=()=>{}});
+const run=f=>p.evaluate(t=>new(Object.getPrototypeOf(async()=>{}).constructor)('A',t)(null),fs.readFileSync(D+'essais/'+f,'utf8'));await run('audit.js');if(o.compte!==0)await run('compte.js');await p.evaluate(()=>{window.LOT1='crete'});if(o.avant)await p.evaluate(o.avant);
+for(const[w,h]of o.tailles){await p.setViewportSize({width:w,height:h});await p.waitForTimeout(150);for(const[n,f]of E){try{await p.evaluate(f);await p.waitForTimeout(o.ms??420);const R=await p.evaluate(()=>AUDIT());if(R.length)out.push(`## ${n} ${w}x${h}\n  `+R.slice(0,o.max??14).join('\n  '));if(o.photo)await p.screenshot({path:`${D}vues/${o.dossier}/${n}_${w}.jpg`,type:'jpeg',quality:80,timeout:60000})}catch(e){out.push(`## ${n} ${w} RATE ${e.message.slice(0,200)}`)}}}
+fs.writeFileSync(D+'log/audit_'+o.dossier+'.txt',out.join('\n'));return out.length+' pages avec remarques'

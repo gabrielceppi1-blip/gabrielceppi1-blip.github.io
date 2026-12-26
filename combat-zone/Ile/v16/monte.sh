@@ -1,0 +1,4 @@
+#!/bin/bash
+# The pictures of film/ and film_son.wav become one video: bash monte.sh [output.mp4] [crf, 21 by default]
+F=/tmp/claude-0/s/676820219990/scratchpad/v16/fin100; cd $F; OUT=${1:-$F/CombatZone_grande_fin.mp4}; N=$(ls film/*.jpg | wc -l); D=$(python3 -c "print(round($N/24,2))"); echo "$N images, $D s"
+ffmpeg -hide_banner -loglevel error -y -framerate 24 -i film/%05d.jpg -i film_son.wav -filter_complex "[0:v]fade=t=in:st=0:d=0.6,fade=t=out:st=$(python3 -c "print($D-1.3)"):d=1.3,format=yuv420p[v];[1:a]afade=t=out:st=$(python3 -c "print($D-1.3)"):d=1.3[a]" -map "[v]" -map "[a]" -c:v libx264 -crf ${2:-21} -preset medium -c:a aac -b:a 160k -t $D -movflags +faststart "$OUT"; ls -la "$OUT" | awk '{print $5}'; ffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv=p=0 "$OUT"

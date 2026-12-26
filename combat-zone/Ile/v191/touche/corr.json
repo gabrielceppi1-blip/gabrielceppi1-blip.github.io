@@ -1,0 +1,32 @@
+[
+[
+"perso.js",
+"import {bytes,json,v3,LEGER} from './monde.js';",
+"import {bytes,json,v3,LEGER} from './monde.js';\nimport {charpente} from './touche.js';"
+],
+[
+"perso.js",
+"return{/** The copies of one body, for a skeleton of its own. */corps:",
+"const CP=charpente({raw,NB,kinds});\nreturn{/** Where a bone is drawn: osLoin(a, bone, matrix), from the baked movement; the shapes one hits, by kind of body (touche.js). */osLoin:CP.os,formes:CP.mesure,/** The copies of one body, for a skeleton of its own. */corps:"
+],
+[
+"ia.js",
+"import {humains} from './humains.js';",
+"import {humains} from './humains.js';\nimport {cible} from './touche.js';"
+],
+[
+"ia.js",
+"/** What a bullet of the player meets first: {a, d, head}. */\n/** A dog is three balls: head, chest, hips. The giants too have the head where one sees it, and wide shoulders: [forward, height, radius, head]. */\n/** A swimmer lies down: his balls follow the movement he makes. */\nconst BOULES={nage:[[.51,.47,.18,1],[.24,.36,.25,0],[-.10,.22,.23,0],[-.52,.13,.20,0],[-.90,.10,.15,0]],nage_place:[[.05,.56,.18,1],[0,.24,.27,0],[0,-.12,.25,0]],brasse:[[.54,.63,.18,1],[.25,.53,.25,0],[-.07,.40,.23,0],[-.50,.35,.20,0],[-.88,.34,.15,0]],brasse_bas:[[.53,.18,.18,1],[.25,.32,.25,0],[-.06,.46,.23,0],[-.38,.74,.20,0],[-.66,1,.15,0]],brasse_haut:[[.30,.92,.18,1],[.15,.64,.25,0],[-.05,.36,.23,0],[-.36,.07,.20,0],[-.64,-.18,.15,0]],chien:[[.46,.80,.15,1],[.20,.56,.23,0],[-.18,.54,.22,0]],behemoth:[[.32,1.45,.18,1],[.05,1.24,.42,0],[0,.92,.36,0],[0,.45,.30,0]],colosse:[[.17,1.48,.17,1],[0,1.27,.36,0],[0,.90,.28,0],[0,.45,.28,0]],gonfle:[[.26,1.52,.24,1],[.04,1.08,.47,0],[0,.50,.32,0]]};\nconst boules=a=>BOULES[a.clip]??BOULES[a.kind];function hound(a,o,d,far){let b=null;const s=a.size,fx=-Math.sin(a.yaw)*s,fz=-Math.cos(a.yaw)*s,p=phone?.06:0;for(const[k,h,r,H]of boules(a)){oc.set(a.x+fx*k-o.x,a.y+h*s-o.y,a.z+fz*k-o.z);const t=oc.dot(d);if(t<0||t>far+1)continue;if(oc.lengthSq()-t*t<(r*s+p)**2&&(!b||t<b.d))b={a,d:Math.max(0,t-.15),head:!!H}}return b&&b.d<far?b:null}\nconst oc=v3();function hit(ray,far=900,skip){let best=null;const o=ray.origin,d=ray.direction;for(const a of actors){if(!a.alive||a===skip||a.hidden||a.ally&&!S.dur||a.state==='avion')continue;if(boules(a)){const h=hound(a,o,d,far);if(h&&(!best||h.d<best.d))best=h;continue}const s=a.size,low=a.low?.66:1,rad=.30*s+(phone?.06:0);oc.set(a.x-o.x,0,a.z-o.z);const t0=oc.x*d.x+oc.z*d.z,dl=d.x*d.x+d.z*d.z;const t=dl>1e-4?t0/dl:(a.y+1-o.y)/d.y;if(t<0||t>far+1)continue;const y=o.y+d.y*t-a.y,h=Math.hypot(o.x+d.x*t-a.x,o.z+d.z*t-a.z);const hy=1.68*s*low,H=y>hy-.17*s&&y<hy+.19*s&&h<.17*s+(phone?.03:0),B=y>.02&&y<hy-.1*s&&h<rad;if((H||B)&&(!best||t<best.d))best={a,d:Math.max(0,t-.25),head:H}}return best&&best.d<far?best:null}\n",
+"/** What a bullet of the player meets first: {a, d, head, part…}, on the shapes of the bones (touche.js). */\nconst{hit}=cible({PP,actors,S,phone});\n"
+],
+[
+"jeu.js",
+"high=who.a.touche=(t1.y-who.a.y)/(1.8*who.a.size),chest=high>.56&&aim>.75,",
+"high=who.a.touche=who.haut,chest=high>.56&&aim>.75,"
+],
+[
+"jeu.js",
+"(who.head?a.shot?1.3:2:1)",
+"(who.head?a.shot?1.3:2:who.poids)"
+]
+]

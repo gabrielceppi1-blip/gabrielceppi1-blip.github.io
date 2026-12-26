@@ -1,0 +1,29 @@
+# ---------- 2. « Infecté » between several computers: the host runs the infected and the survivors, each one keeps his own side as « us » ----------
+M='modes_plus.js'
+c(M,"for(const p of V.P)if(!p.me)naitre(p,true);o.me(true);c.say('INFECTÉ","S.gm=null;if(guest()){S.gm={g1:V.P[0].g1,g2:V.P[0].g2,inf:0};V.P.length=1}else for(const[i,q]of(net()?.crew??[]).filter(q=>q.pid).entries())Object.assign(V.P[1+i],{ami:q.pid,name:q.nom});for(const p of V.P)if(!p.me&&!p.ami)naitre(p,true);o.me(true);c.say('INFECTÉ")
+c(M,"a.ally=p.team===0}for(const a of AI.actors)if(a.alive)a.alarm=null}","""a.ally=p.team===0;if(a.remote)habit(a,p.inf)}for(const a of AI.actors)if(a.alive)a.alarm=null}
+/** A friend who has changed sides looks like the others of his side, on every screen. */
+function habit(a,inf){if(!!a.mordu===!!inf)return;a.mordu=inf?1:0;a.sain??=a.kind;a.kind=inf?MORTS[a.pid%MORTS.length]:a.sain;a.clip='';PP.play(a,inf?'z_repos':'repos')}
+X.marche=(a,dt)=>{if((a.coupT=(a.coupT??0)-dt)>0)return;const q=a.v>3.8?'z_sprint':a.v>1.7?'z_court':a.v>.3?'z_marche':'z_repos';PP.play(a,q,clamp(a.v/({z_sprint:5,z_court:2.6,z_marche:.95}[q]??1),.6,1.6))};c.net?.listen?.('griffe',(m,a)=>{if(a?.mordu){a.coupT=.6;PP.play(a,'z_frappe',1.25,true)}});""")
+c(M,"if(p.me){camps();mue()}else{const a=p.a","if(p.me){camps();mue()}else if(p.ami)camps();else{const a=p.a")
+c(M,"S.coup=.72;S.porte=.17;","S.coup=.72;S.porte=.17;net()?.send({k:'griffe'});")
+c(M,"else SR.S.n=Math.min(SR.S.n,8);if(V.phase!=='jeu')return;\n","else SR.S.n=Math.min(SR.S.n,8);if(V.phase!=='jeu')return;if(guest()){if(S.av<=0)V.t=Math.max(0,V.t-dt);return}\n")
+c(M,"(r.back-=dt)<=0&&!r.me){r.a=null;naitre(r,false)}","(r.back-=dt)<=0&&!r.me&&!r.ami){r.a=null;naitre(r,false)}")
+c(M,"const m=moi();G.dead=3;if(!m.inf){m.inf=1;","const m=moi();G.dead=3;if(!m.inf){m.inf=1;if(S.gm)S.gm.inf=1;")
+c(M,"V.phase==='arbre'?S.T.E.map(e=>[e.n,e.moi?1:0]):0]:0]:0;","V.phase==='arbre'?S.T.E.map(e=>[e.n,e.moi?1:0]):0]:0]:S.on==='inf'?[f2(S.av),S.dern?S.dern.me?0:S.dern.ami||-1:-1,V.why||'']:0;")
+c(M,"dit(ev)}return false}\n","""dit(ev)}return false}
+ if(S.on==='inf'){const m=moi(),av=S.av,L=new Map;S.av=x[0];for(const a of AI.actors)if(a.alive)L.set(a.name,a);for(const q of V.P){q.inf=q.pl?1:0;if(!q.me)q.a=L.get(q.name)??q.a}const pris=m.pl&&!S.gm.inf&&V.phase==='jeu';if(pris)S.gm.inf=1;Object.assign(m,S.gm);camps();if(pris)mue();else if(av>0&&S.av<=0){const q=V.P.find(q=>q.inf);if(q)c.say(q.name+' EST INFECTÉ',3);c.tone(110,.3,1.2);c.tone(147,.2,1.4)}
+  const R_=vivants(),d=R_.length===1&&S.av<=0?R_[0]:null;if(d&&!S.dernier&&V.phase==='jeu')c.say(d.me?'TU ES LE DERNIER SURVIVANT : tiens jusqu’au bout':'DERNIER SURVIVANT : '+d.name,3.6);S.dernier=d;if(p==='bilan'){V.why=x[2];o.end(R_.length?!m.inf:!!m.inf&&x[1]!==net()?.pid);return true}return false}
+""")
+c(M,"X.col=p=>duel()?X.vie(p):p.pl||0;","X.col=p=>duel()?X.vie(p):S.on==='inf'?p.inf?1:0:p.pl||0;")
+c('reseau.js',"else{a.veil=false;g.AI.legs(a)}","else{a.veil=false;if(a.mordu)g.BR.AM.X.marche(a,dt);else g.AI.legs(a)}")
+# ---------- 3. The host leaves in the middle of one of them: the one who is left goes on, with bots ----------
+c(M,"X.stop=()=>{ouvre();","""/** The host has gone. True: the match goes on here; false: it cannot; undefined: like the ordinary modes. */
+X.releve=nom=>{if(!S.on)return;if(V.phase==='bilan'||!V.P.length)return false;if(S.on==='conf'){S.nev+=1000;for(const q of S.pl)q.name??='un joueur';return}const L=new Map,N=melange(c.names()),teint=t=>{const s=R(.9,1.1);return t?[s,s*.95,s*.9]:[s,s,s]};for(let i=AI.actors.length;i--;){const a=AI.actors[i];if(!a.puppet&&!a.remote)continue;if(a.alive&&!a.remote)L.set(a.name,a);AI.actors.splice(i,1)}V.guest=false;V.raid=25;V.hold=0;S.noms=N;
+ for(const r of V.P)if(!r.me){if(r.name===nom)r.name=N.pop()??r.name;Object.assign(r,{ami:0,back:0,a:null,gun:0,tint:teint(r.team),kind:r.team?'raid':pick(['soldat','soldat2'])})}
+ if(S.on==='inf'){const F=()=>pick(armesDe(Math.random()<.5?'pompe':'pm'));S.fuite=[null,null,null];S.fT=0;S.dernier=null;V.P.forEach((r,i)=>{if(r.me)return;const p=L.get(r.name);Object.assign(r,{g1:F(),g2:pick(armesDe('poing')),groupe:i%3,premier:0,kind:pick(['soldat','soldat2','raid'])});if(!p){r.back=R(1,2.5);return}const a=naitre(r,false,p);a.hp=Math.min(a.hp,Math.max(1,p.hp));a.yaw=a.look=p.yaw});camps();if(V.phase==='pret')V.wait=Math.max(V.wait,1);return true}
+ if(S.T){for(const e of S.T.E)e.f??=e.moi?1:R(.8,1.25);S.tm=S.T.M[S.T.tour].map(()=>R(16,40))}if(V.phase==='arbre')return true;const f=V.us>=V.goal||V.them>=V.goal;S.rang=0;sol(S.nsol??S.ordre[0]);if(f){V.phase='fin';V.wait=1.5;return true}if(V.phase!=='fin')V.round=Math.max(0,V.round-1);manche();return true};
+X.stop=()=>{ouvre();""")
+c('modes.js',"function releve(){if(!tdm()||","function releve(nom){const xr=X.releve(nom);if(xr!==undefined)return xr;if(!tdm()&&V.mode!=='conf'||")
+c('regles.js',"{if(!G.on||G.dead>1e6||G.spec||G.duel||c.film?.on","{if(!G.on||G.dead>1e6&&!G.arene||G.spec||G.duel||c.film?.on")
+c('regles.js',"G.arene&&!AM.releve()","G.arene&&!AM.releve(nom)")

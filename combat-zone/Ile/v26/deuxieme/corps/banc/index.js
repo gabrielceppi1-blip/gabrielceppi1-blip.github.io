@@ -1,0 +1,8 @@
+const {PP,T,cam,acteur,ARMS,D}=cz_,L=[],J=n=>JSON.parse(new TextDecoder().decode(window.FICHIERS[n])),G=J('prises25.json').armes,E=J('perso_corps25.json').gens;cam.position.set(1,1.5,-1.5);cam.lookAt(0,1.3,0);cam.updateMatrixWorld();const v=p=>new T.Vector3(...p);
+const M=(a,b)=>{const d=PP.SQ.data,o=(a.sqS*PP.SQ.LARG+b*3)*4,m=new T.Matrix4;m.set(d[o],d[o+1],d[o+2],d[o+3],d[o+4],d[o+5],d[o+6],d[o+7],d[o+8],d[o+9],d[o+10],d[o+11],0,0,0,1);return m};
+for(const[k,n]of[['soldat2','garde_vert'],['femme','sentinelle']]){let ok=0,tot=0;const loin=[],large=[];for(const g of ARMS){const W=G[g.n],a=acteur({k,arm:g.n,clip:'vise'});a.recul=.1;for(let i=0;i<60;i++){a.recul=.1;PP.step(a,1/30);PP.draw([a],cam)}const P=PP.SQ.prise(g.n),q=E[n].doigts.map(v),arme=p=>v(p).sub(P.decale).applyMatrix4(M(a,22)),bout=f=>{const i=15+f*3,e=q[i+2].clone().sub(q[i+1]).multiplyScalar(.98).add(q[i+2]);return e.applyMatrix4(M(a,33+i+2))},r=W.droite;
+  if(r.index.mesure!==0){tot++;const d=Math.round(bout(1).distanceTo(arme(r.index.detente))*1000);d<=19?ok++:loin.push(g.n+' '+d)}
+  // middle, ring, little finger: how far their middle bone is from the axis of the grip
+  const c=arme(r.paume),x=arme([0,1,2].map(i=>r.paume[i]+r.axe[i])).sub(c).normalize(),h=[2,3,4].map(f=>{const i=15+f*3,p=q[i+1].clone().add(q[i+2]).multiplyScalar(.5).applyMatrix4(M(a,33+i+1)).sub(c);return p.addScaledVector(x,-p.dot(x)).length()*1000|0});if(Math.max(...h)>62)large.push(g.n+' '+h.join('/'))}
+ L.push(`${n} : index sur la détente ${ok}/${tot}${loin.length?' ; loin (mm) : '+loin.join(', '):''}${large.length?' ; doigts loin de la poignée : '+large.join(', '):''}`)}
+return L.join('\n')+(PP.SQ.rate?'\nRATE '+PP.SQ.rate.stack.slice(0,500):'\naucune faute')

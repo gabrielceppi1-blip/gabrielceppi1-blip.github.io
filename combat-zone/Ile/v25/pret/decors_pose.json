@@ -1,0 +1,3784 @@
+{
+"map": "Montambre (placements_2.json)",
+"unites": "x est, y nord, z altitude du sol en mètres, turn en degrés comme `inst`",
+"poser": [
+{
+"thing": "aire_a_sol",
+"x": 43.6,
+"y": -288.6,
+"z": 2.63,
+"turn": 180.0,
+"place": "Port-Méral, square des Mésanges"
+},
+{
+"thing": "aire_a_jeux",
+"x": 43.6,
+"y": -288.6,
+"z": 2.63,
+"turn": 180.0,
+"place": "Port-Méral, square des Mésanges"
+},
+{
+"thing": "aire_a_objets",
+"x": 43.6,
+"y": -288.6,
+"z": 2.63,
+"turn": 180.0,
+"place": "Port-Méral, square des Mésanges"
+},
+{
+"thing": "balancoire_siege",
+"x": 40.55,
+"y": -291.0,
+"z": 4.9,
+"turn": 180.0,
+"place": "Port-Méral, square des Mésanges",
+"mobile": "balancoire"
+},
+{
+"thing": "balancoire_siege",
+"x": 39.05,
+"y": -291.0,
+"z": 4.9,
+"turn": 180.0,
+"place": "Port-Méral, square des Mésanges",
+"mobile": "balancoire"
+},
+{
+"thing": "tricycle",
+"x": 44.0,
+"y": -284.0,
+"z": 2.68,
+"turn": 220.0,
+"place": "Port-Méral, square des Mésanges"
+},
+{
+"thing": "tricycle",
+"x": 41.0,
+"y": -293.3,
+"z": 2.68,
+"turn": 110.0,
+"place": "Port-Méral, square des Mésanges"
+},
+{
+"thing": "lampadaire_square",
+"x": 52.4,
+"y": -285.6,
+"z": 2.484,
+"turn": 180.0,
+"place": "Port-Méral, square des Mésanges"
+},
+{
+"thing": "lampadaire_square",
+"x": 35.0,
+"y": -292.0,
+"z": 2.567,
+"turn": 180.0,
+"place": "Port-Méral, square des Mésanges"
+},
+{
+"thing": "allee_aire_a",
+"x": 41.4,
+"y": -282.6,
+"z": 2.607,
+"turn": 0.0,
+"place": "Port-Méral, square des Mésanges"
+},
+{
+"thing": "aire_b_sol",
+"x": -158.0,
+"y": -21.0,
+"z": 13.3,
+"turn": 0.0,
+"place": "Les Trois-Granges, aire bombardée"
+},
+{
+"thing": "aire_b_jeux",
+"x": -158.0,
+"y": -21.0,
+"z": 13.3,
+"turn": 0.0,
+"place": "Les Trois-Granges, aire bombardée"
+},
+{
+"thing": "aire_b_objets",
+"x": -158.0,
+"y": -21.0,
+"z": 13.3,
+"turn": 0.0,
+"place": "Les Trois-Granges, aire bombardée"
+},
+{
+"thing": "balancoire_siege",
+"x": -154.95,
+"y": -18.6,
+"z": 15.57,
+"turn": 0.0,
+"place": "Les Trois-Granges, aire bombardée",
+"mobile": "balancoire"
+},
+{
+"thing": "balancoire_siege_b",
+"x": -153.45,
+"y": -18.6,
+"z": 15.57,
+"turn": 0.0,
+"place": "Les Trois-Granges, aire bombardée",
+"mobile": "balancoire"
+},
+{
+"thing": "lampadaire_square",
+"x": -166.8,
+"y": -24.0,
+"z": 13.334,
+"turn": 0.0,
+"place": "Les Trois-Granges, aire bombardée"
+},
+{
+"thing": "lampadaire_square",
+"x": -149.4,
+"y": -17.6,
+"z": 13.042,
+"turn": 0.0,
+"place": "Les Trois-Granges, aire bombardée"
+},
+{
+"thing": "allee_aire_b",
+"x": -155.8,
+"y": -27.0,
+"z": 13.122,
+"turn": 0.0,
+"place": "Les Trois-Granges, aire bombardée"
+},
+{
+"thing": "halte_valcendre",
+"x": 160.086,
+"y": -93.854,
+"z": 16.307,
+"turn": 0.0,
+"place": "Halte de Val-Cendré"
+},
+{
+"thing": "voie_garage",
+"x": 99.193,
+"y": -92.048,
+"z": 17.732,
+"turn": 0.0,
+"place": "Voie de garage, km 0,5"
+},
+{
+"thing": "wagon_voyageurs",
+"x": 79.797,
+"y": -98.249,
+"z": 18.211,
+"turn": 276.8,
+"place": "Voie de garage, km 0,5"
+},
+{
+"thing": "train_couvert",
+"x": 92.582,
+"y": -96.928,
+"z": 17.9,
+"turn": 274.8,
+"place": "Voie de garage, km 0,5"
+},
+{
+"thing": "wagon_planches",
+"x": 104.364,
+"y": -96.208,
+"z": 17.611,
+"turn": 272.3,
+"place": "Voie de garage, km 0,5"
+},
+{
+"thing": "quai_bois",
+"x": 92.854,
+"y": -100.167,
+"z": 18.06,
+"turn": 274.8,
+"place": "Voie de garage, km 0,5"
+},
+{
+"thing": "signal_voie",
+"x": 63.753,
+"y": -98.761,
+"z": 18.532,
+"turn": 276.9,
+"place": "Signal de la ligne"
+},
+{
+"thing": "signal_voie",
+"x": 208.996,
+"y": -94.526,
+"z": 15.25,
+"turn": 88.8,
+"place": "Signal de la ligne"
+},
+{
+"thing": "signal_voie",
+"x": -175.289,
+"y": -138.414,
+"z": 20.614,
+"turn": 260.4,
+"place": "Signal de la ligne"
+},
+{
+"thing": "signal_voie",
+"x": 257.048,
+"y": -86.555,
+"z": 14.052,
+"turn": 108.3,
+"place": "Signal de la ligne"
+},
+{
+"thing": "citerne_couchee",
+"x": 295.4,
+"y": -63.911,
+"z": 12.956,
+"turn": 281.1,
+"place": "Wagon renversé au bord de la voie",
+"why": "arraché du train par la bombe : couvert de 2,4 m"
+},
+{
+"thing": "pile_traverses",
+"x": -184.567,
+"y": -130.429,
+"z": 20.164,
+"turn": 350.8,
+"place": "Bord de la voie"
+},
+{
+"thing": "station_corvanne",
+"x": 62.0,
+"y": -13.0,
+"z": 11.0,
+"turn": 190.0,
+"place": "Station Corvanne"
+},
+{
+"thing": "auto_blanche",
+"x": 58.649,
+"y": -8.971,
+"z": 11.14,
+"turn": 282.0,
+"place": "Station Corvanne",
+"wish": "berline laissée portière ouverte, pistolet encore au réservoir",
+"why": "le conducteur est parti en courant pendant le plein"
+},
+{
+"thing": "camionnette",
+"x": 54.978,
+"y": -21.549,
+"z": 11.13,
+"turn": 192.0,
+"place": "Station Corvanne",
+"wish": "fourgonnette de dépannage Corvanne",
+"why": "garée sur sa place"
+},
+{
+"thing": "break_bleu",
+"x": 71.494,
+"y": -15.591,
+"z": 11.13,
+"turn": 6.0,
+"place": "Station Corvanne",
+"wish": "break familial, coffre chargé de valises",
+"why": "devant la boutique, prêt à partir"
+},
+{
+"thing": "vieille_station_granval",
+"x": -226.0,
+"y": 31.0,
+"z": 14.0,
+"turn": 108.0,
+"place": "Ancienne station Huiles Granval"
+},
+{
+"thing": "auto_calee",
+"x": -220.989,
+"y": 24.637,
+"z": 14.11,
+"turn": 132.0,
+"place": "Ancienne station Huiles Granval",
+"wish": "vieille berline sur cales, sans roues, rouillée",
+"why": "abandonnée là depuis des années"
+},
+{
+"thing": "garage_trevanne",
+"x": 204.0,
+"y": -160.0,
+"z": 14.08,
+"turn": 71.4,
+"place": "Garage Trévanne, route de l'aciérie"
+},
+{
+"thing": "auto_rouge",
+"x": 203.715,
+"y": -160.221,
+"z": 15.97,
+"turn": 71.4,
+"place": "Garage Trévanne, route de l'aciérie",
+"wish": "petite voiture sans ses deux roues avant",
+"why": "sur le pont élévateur (posée sur les bras, à 1,75 m)"
+},
+{
+"thing": "break_bleu",
+"x": 210.904,
+"y": -167.388,
+"z": 14.074,
+"turn": 74.4,
+"place": "Garage Trévanne, route de l'aciérie",
+"wish": "break à réparer, capot ouvert",
+"why": "attend devant la porte ouverte"
+},
+{
+"thing": "pan_stationnement",
+"x": 212.851,
+"y": -159.012,
+"z": 14.08,
+"turn": 71.4,
+"place": "Garage Trévanne, route de l'aciérie"
+},
+{
+"thing": "garage_trevanne",
+"x": 246.0,
+"y": 124.0,
+"z": 26.063,
+"turn": 19.2,
+"place": "Garage Trévanne, Rochegrise"
+},
+{
+"thing": "auto_rouge",
+"x": 245.651,
+"y": 124.09,
+"z": 27.953,
+"turn": 19.2,
+"place": "Garage Trévanne, Rochegrise",
+"wish": "petite voiture sans ses deux roues avant",
+"why": "sur le pont élévateur (posée sur les bras, à 1,75 m)"
+},
+{
+"thing": "break_bleu",
+"x": 244.394,
+"y": 114.016,
+"z": 26.064,
+"turn": 22.2,
+"place": "Garage Trévanne, Rochegrise",
+"wish": "break à réparer, capot ouvert",
+"why": "attend devant la porte ouverte"
+},
+{
+"thing": "pan_stationnement",
+"x": 251.899,
+"y": 118.007,
+"z": 26.064,
+"turn": 19.2,
+"place": "Garage Trévanne, Rochegrise"
+},
+{
+"thing": "dir_1",
+"x": 118.88,
+"y": -230.88,
+"z": 5.782,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_2",
+"x": -216.11,
+"y": -27.51,
+"z": 16.765,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_3",
+"x": 192.32,
+"y": 49.97,
+"z": 16.39,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_4",
+"x": 32.82,
+"y": -30.94,
+"z": 7.959,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_5",
+"x": 51.48,
+"y": -250.99,
+"z": 3.902,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_6",
+"x": -149.12,
+"y": -52.88,
+"z": 12.501,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_7",
+"x": -140.55,
+"y": -242.53,
+"z": 17.009,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_8",
+"x": 103.42,
+"y": 136.83,
+"z": 16.347,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_9",
+"x": 3.35,
+"y": 312.24,
+"z": 49.645,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_10",
+"x": -94.52,
+"y": 171.01,
+"z": 21.655,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_11",
+"x": -183.97,
+"y": 84.72,
+"z": 13.438,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_12",
+"x": 160.22,
+"y": 68.48,
+"z": 17.122,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_13",
+"x": 219.34,
+"y": -52.3,
+"z": 14.119,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_14",
+"x": 282.94,
+"y": 126.2,
+"z": 30.472,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_15",
+"x": 244.45,
+"y": -247.27,
+"z": 9.051,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_16",
+"x": 200.94,
+"y": -185.8,
+"z": 12.223,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_17",
+"x": 216.97,
+"y": -147.33,
+"z": 12.925,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_18",
+"x": 232.97,
+"y": -217.33,
+"z": 10.164,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_20",
+"x": -47.18,
+"y": -244.94,
+"z": 8.405,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_21",
+"x": -173.21,
+"y": -205.98,
+"z": 16.384,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_22",
+"x": -219.9,
+"y": -78.97,
+"z": 16.041,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_23",
+"x": -187.96,
+"y": 57.63,
+"z": 10.124,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_24",
+"x": -177.15,
+"y": 118.73,
+"z": 12.409,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_25",
+"x": 202.23,
+"y": 99.17,
+"z": 15.027,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_26",
+"x": 127.35,
+"y": -13.76,
+"z": 10.442,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_27",
+"x": 112.46,
+"y": 70.54,
+"z": 13.72,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_28",
+"x": 138.86,
+"y": 104.42,
+"z": 13.944,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "dir_29",
+"x": 68.54,
+"y": 184.52,
+"z": 21.933,
+"turn": 0.0,
+"place": "Carrefour"
+},
+{
+"thing": "entree_portmeral",
+"x": 99.87,
+"y": -265.07,
+"z": 2.921,
+"turn": 225.8,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_portmeral",
+"x": 198.46,
+"y": -261.6,
+"z": 2.921,
+"turn": 94.0,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_acieriecorvanne",
+"x": 332.73,
+"y": -126.44,
+"z": 9.492,
+"turn": 49.4,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_acieriecorvanne",
+"x": 241.72,
+"y": -132.46,
+"z": 9.701,
+"turn": 308.5,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_lansegrise",
+"x": -116.75,
+"y": -291.75,
+"z": 9.46,
+"turn": 186.3,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_lansegrise",
+"x": -62.0,
+"y": -303.73,
+"z": 3.889,
+"turn": 166.4,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_campvaltour",
+"x": -266.78,
+"y": -193.64,
+"z": 14.578,
+"turn": 105.9,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_scieriedeboisdore",
+"x": -240.42,
+"y": -25.64,
+"z": 18.082,
+"turn": 93.1,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_scieriedeboisdore",
+"x": -296.85,
+"y": -85.34,
+"z": 16.671,
+"turn": 12.0,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_lestroisgranges",
+"x": -182.35,
+"y": -54.67,
+"z": 13.811,
+"turn": 248.9,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_lestroisgranges",
+"x": -151.4,
+"y": -119.38,
+"z": 19.262,
+"turn": 15.3,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_chapellesaintelme",
+"x": 21.12,
+"y": 159.62,
+"z": 11.406,
+"turn": 86.3,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_chapellesaintelme",
+"x": -75.06,
+"y": 166.48,
+"z": 19.406,
+"turn": 252.9,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_riveverte",
+"x": -171.03,
+"y": 127.21,
+"z": 12.737,
+"turn": 140.3,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_riveverte",
+"x": -196.97,
+"y": 34.19,
+"z": 12.212,
+"turn": 344.4,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_vieuxmalrive",
+"x": -271.07,
+"y": 198.05,
+"z": 30.771,
+"turn": 315.6,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_vieuxmalrive",
+"x": -193.69,
+"y": 269.62,
+"z": 31.099,
+"turn": 103.9,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_blanchecombe",
+"x": -55.37,
+"y": 356.56,
+"z": 55.9,
+"turn": 298.3,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_blanchecombe",
+"x": 17.82,
+"y": 324.9,
+"z": 50.902,
+"turn": 321.4,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_radardugrandduc",
+"x": 322.4,
+"y": 192.55,
+"z": 39.085,
+"turn": 349.9,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_manoirdeshautbois",
+"x": 53.73,
+"y": 180.28,
+"z": 20.535,
+"turn": 238.1,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_clervallon",
+"x": 185.92,
+"y": 29.71,
+"z": 14.506,
+"turn": 324.7,
+"place": "Entrée de village"
+},
+{
+"thing": "entree_clervallon",
+"x": 140.273,
+"y": 103.263,
+"z": 13.829,
+"turn": 282.7,
+"place": "Entrée de village"
+},
+{
+"thing": "pan_train",
+"x": 230.098,
+"y": -129.493,
+"z": 11.047,
+"turn": 356.0,
+"place": "Passage à niveau",
+"why": "annonce le passage à niveau"
+},
+{
+"thing": "pan_train",
+"x": 220.404,
+"y": -65.293,
+"z": 14.31,
+"turn": 182.3,
+"place": "Passage à niveau"
+},
+{
+"thing": "pan_train",
+"x": -228.492,
+"y": -97.749,
+"z": 16.8,
+"turn": 185.9,
+"place": "Passage à niveau",
+"why": "annonce le passage à niveau"
+},
+{
+"thing": "pan_train_tordu",
+"x": -206.636,
+"y": -158.35,
+"z": 17.142,
+"turn": 19.1,
+"place": "Passage à niveau"
+},
+{
+"thing": "pan_train",
+"x": -163.944,
+"y": -107.917,
+"z": 18.31,
+"turn": 189.1,
+"place": "Passage à niveau",
+"why": "annonce le passage à niveau"
+},
+{
+"thing": "pan_train_tordu",
+"x": -143.326,
+"y": -169.514,
+"z": 21.488,
+"turn": 6.6,
+"place": "Passage à niveau"
+},
+{
+"thing": "pan_essence",
+"x": 23.395,
+"y": -41.306,
+"z": 6.971,
+"turn": 271.5,
+"place": "Route de la station",
+"why": "station Corvanne à 40 m"
+},
+{
+"thing": "pan_essence",
+"x": 102.931,
+"y": -14.925,
+"z": 10.661,
+"turn": 114.3,
+"place": "Route de la station",
+"why": "station Corvanne à 40 m"
+},
+{
+"thing": "pan_essence",
+"x": 41.718,
+"y": -39.979,
+"z": 8.483,
+"turn": 276.0,
+"place": "Route de la station"
+},
+{
+"thing": "pan_ecole",
+"x": 141.284,
+"y": -6.632,
+"z": 10.517,
+"turn": 296.9,
+"place": "École"
+},
+{
+"thing": "pan_ecole",
+"x": 180.33,
+"y": 38.459,
+"z": 15.521,
+"turn": 145.3,
+"place": "École"
+},
+{
+"thing": "pan_pieton",
+"x": 157.42,
+"y": 2.178,
+"z": 11.972,
+"turn": 301.6,
+"place": "École"
+},
+{
+"thing": "pan_pieton",
+"x": 169.799,
+"y": 24.496,
+"z": 13.723,
+"turn": 139.1,
+"place": "École"
+},
+{
+"thing": "pan_vit30",
+"x": 105.176,
+"y": -267.918,
+"z": 2.931,
+"turn": 248.5,
+"place": "Port-Méral",
+"why": "début de zone 30"
+},
+{
+"thing": "pan_vit30",
+"x": 194.437,
+"y": -262.453,
+"z": 3.163,
+"turn": 92.8,
+"place": "Port-Méral"
+},
+{
+"thing": "pan_parking",
+"x": 160.455,
+"y": -271.193,
+"z": 2.933,
+"turn": 267.1,
+"place": "Port-Méral"
+},
+{
+"thing": "pan_pieton",
+"x": 142.637,
+"y": -271.04,
+"z": 2.921,
+"turn": 269.3,
+"place": "Port-Méral"
+},
+{
+"thing": "pan_militaire",
+"x": 305.621,
+"y": -321.572,
+"z": 19.802,
+"turn": 206.2,
+"place": "Batterie Du Cap"
+},
+{
+"thing": "pan_interdit",
+"x": 310.833,
+"y": -330.836,
+"z": 20.692,
+"turn": 214.0,
+"place": "Batterie Du Cap"
+},
+{
+"thing": "pan_vit30",
+"x": -115.996,
+"y": -295.944,
+"z": 9.237,
+"turn": 189.2,
+"place": "L’Anse-Grise",
+"why": "début de zone 30"
+},
+{
+"thing": "pan_vit30",
+"x": -62.742,
+"y": -307.731,
+"z": 3.429,
+"turn": 167.0,
+"place": "L’Anse-Grise"
+},
+{
+"thing": "pan_vit30",
+"x": -152.72,
+"y": -115.299,
+"z": 18.688,
+"turn": 14.7,
+"place": "Les Trois-Granges"
+},
+{
+"thing": "pan_vit30",
+"x": -173.514,
+"y": 123.824,
+"z": 12.606,
+"turn": 142.2,
+"place": "Riveverte",
+"why": "début de zone 30"
+},
+{
+"thing": "pan_vit30",
+"x": -196.068,
+"y": 38.115,
+"z": 11.564,
+"turn": 344.2,
+"place": "Riveverte"
+},
+{
+"thing": "pan_poids",
+"x": -181.201,
+"y": 267.544,
+"z": 30.976,
+"turn": 68.8,
+"place": "Barrage De Malrive",
+"why": "la route passe sur le barrage"
+},
+{
+"thing": "pan_poids",
+"x": -274.948,
+"y": 194.113,
+"z": 30.028,
+"turn": 319.9,
+"place": "Barrage De Malrive"
+},
+{
+"thing": "pan_vit30",
+"x": 199.344,
+"y": 39.626,
+"z": 14.972,
+"turn": 37.8,
+"place": "Clervallon",
+"why": "début de zone 30"
+},
+{
+"thing": "pan_vit30",
+"x": 141.968,
+"y": 102.128,
+"z": 14.013,
+"turn": 213.4,
+"place": "Clervallon"
+},
+{
+"thing": "pan_parking",
+"x": 164.853,
+"y": 80.177,
+"z": 16.593,
+"turn": 32.0,
+"place": "Clervallon"
+},
+{
+"thing": "pan_pieton",
+"x": 174.752,
+"y": 66.645,
+"z": 16.909,
+"turn": 45.1,
+"place": "Clervallon"
+},
+{
+"thing": "pan_danger",
+"x": 297.802,
+"y": 109.816,
+"z": 29.876,
+"turn": 244.0,
+"place": "Carrière De Rochegrise"
+},
+{
+"thing": "pan_ecole",
+"x": 18.742,
+"y": -255.506,
+"z": 1.901,
+"turn": 277.3,
+"place": "Port-Méral, square des Mésanges",
+"why": "des enfants sortent de l'aire de jeux"
+},
+{
+"thing": "pan_ecole",
+"x": 60.312,
+"y": -240.25,
+"z": 4.442,
+"turn": 95.2,
+"place": "Port-Méral, square des Mésanges",
+"why": "des enfants sortent de l'aire de jeux"
+},
+{
+"thing": "pan_ecole",
+"x": -193.619,
+"y": -49.869,
+"z": 14.054,
+"turn": 245.7,
+"place": "Les Trois-Granges, aire bombardée",
+"why": "des enfants sortent de l'aire de jeux"
+},
+{
+"thing": "pan_ecole",
+"x": -142.031,
+"y": -53.213,
+"z": 12.015,
+"turn": 93.8,
+"place": "Les Trois-Granges, aire bombardée",
+"why": "des enfants sortent de l'aire de jeux"
+},
+{
+"thing": "pan_pente",
+"x": -226.488,
+"y": -113.118,
+"z": 18.478,
+"turn": 189.0,
+"place": "Route"
+},
+{
+"thing": "pan_pierres",
+"x": 34.533,
+"y": -93.74,
+"z": 12.392,
+"turn": 166.2,
+"place": "Route"
+},
+{
+"thing": "pan_pente",
+"x": -160.24,
+"y": -123.431,
+"z": 18.813,
+"turn": 195.4,
+"place": "Route"
+},
+{
+"thing": "pan_pente",
+"x": 94.731,
+"y": 158.126,
+"z": 18.465,
+"turn": 44.5,
+"place": "Route"
+},
+{
+"thing": "pan_pente",
+"x": -98.773,
+"y": 194.549,
+"z": 23.783,
+"turn": 25.0,
+"place": "Route"
+},
+{
+"thing": "pan_pierres",
+"x": -290.844,
+"y": 156.615,
+"z": 27.422,
+"turn": 196.3,
+"place": "Route"
+},
+{
+"thing": "pan_pente",
+"x": -207.836,
+"y": 96.18,
+"z": 14.49,
+"turn": 234.1,
+"place": "Route"
+},
+{
+"thing": "pan_pente",
+"x": 288.11,
+"y": 102.002,
+"z": 27.804,
+"turn": 353.4,
+"place": "Route"
+},
+{
+"thing": "pan_virage",
+"x": 105.047,
+"y": -245.027,
+"z": 4.133,
+"turn": 143.1,
+"place": "Route"
+},
+{
+"thing": "pan_virage",
+"x": -93.194,
+"y": -332.043,
+"z": 6.444,
+"turn": 246.2,
+"place": "Route"
+},
+{
+"thing": "pan_virage",
+"x": 200.007,
+"y": 43.084,
+"z": 16.458,
+"turn": 291.3,
+"place": "Route"
+},
+{
+"thing": "pan_virage",
+"x": 121.361,
+"y": 73.631,
+"z": 13.996,
+"turn": 29.3,
+"place": "Route"
+},
+{
+"thing": "pan_arret",
+"x": 42.492,
+"y": -251.682,
+"z": 3.367,
+"turn": 277.7,
+"place": "Carrefour",
+"why": "on doit céder le passage"
+},
+{
+"thing": "pan_arret",
+"x": 16.84,
+"y": 313.016,
+"z": 48.419,
+"turn": 49.5,
+"place": "Carrefour",
+"why": "on doit céder le passage"
+},
+{
+"thing": "pan_arret",
+"x": 229.531,
+"y": -59.794,
+"z": 14.029,
+"turn": 3.5,
+"place": "Carrefour",
+"why": "on doit céder le passage"
+},
+{
+"thing": "pan_arret",
+"x": 223.693,
+"y": -158.848,
+"z": 13.712,
+"turn": 344.7,
+"place": "Carrefour",
+"why": "on doit céder le passage"
+},
+{
+"thing": "pan_arret",
+"x": -183.411,
+"y": -210.806,
+"z": 15.99,
+"turn": 225.5,
+"place": "Carrefour",
+"why": "on doit céder le passage"
+},
+{
+"thing": "pan_arret",
+"x": 197.953,
+"y": 84.236,
+"z": 16.31,
+"turn": 293.9,
+"place": "Carrefour",
+"why": "on doit céder le passage"
+},
+{
+"thing": "lampadaire_route",
+"x": 96.0,
+"y": -280.6,
+"z": 2.89,
+"turn": 270.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 118.0,
+"y": -280.6,
+"z": 2.89,
+"turn": 270.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 140.0,
+"y": -280.6,
+"z": 2.89,
+"turn": 270.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 162.0,
+"y": -280.6,
+"z": 2.89,
+"turn": 270.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 184.0,
+"y": -280.6,
+"z": 2.89,
+"turn": 270.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 200.0,
+"y": -280.6,
+"z": 2.89,
+"turn": 270.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -365.31,
+"y": -286.11,
+"z": 14.306,
+"turn": 291.5,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -325.3,
+"y": -269.35,
+"z": 14.47,
+"turn": 291.5,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -268.55,
+"y": -246.99,
+"z": 14.47,
+"turn": 291.5,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -229.47,
+"y": -231.6,
+"z": 14.456,
+"turn": 291.5,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -268.0,
+"y": 213.49,
+"z": 31.55,
+"turn": 308.5,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -233.54,
+"y": 240.85,
+"z": 31.55,
+"turn": 308.5,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -216.31,
+"y": 254.54,
+"z": 31.55,
+"turn": 308.5,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -203.78,
+"y": 264.48,
+"z": 31.55,
+"turn": 308.5,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 241.58,
+"y": 46.13,
+"z": 17.57,
+"turn": 108.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 272.02,
+"y": 56.02,
+"z": 17.57,
+"turn": 108.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -219.6,
+"y": -245.6,
+"z": 14.47,
+"turn": 225.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 212.4,
+"y": 268.4,
+"z": 77.959,
+"turn": 225.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 102.4,
+"y": -159.6,
+"z": 18.603,
+"turn": 225.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": -311.6,
+"y": 134.4,
+"z": 45.757,
+"turn": 225.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_route",
+"x": 306.4,
+"y": -255.6,
+"z": 15.655,
+"turn": 225.0,
+"place": "Route, quai, base"
+},
+{
+"thing": "lampadaire_square",
+"x": -12.0,
+"y": 346.0,
+"z": 53.97,
+"turn": 0.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_square",
+"x": -28.0,
+"y": 334.0,
+"z": 53.905,
+"turn": 0.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_square",
+"x": -28.0,
+"y": 346.0,
+"z": 53.97,
+"turn": 0.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_square",
+"x": -12.0,
+"y": 334.0,
+"z": 53.97,
+"turn": 0.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_square",
+"x": -33.0,
+"y": 377.0,
+"z": 58.57,
+"turn": 0.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_square",
+"x": -3.0,
+"y": 377.0,
+"z": 58.57,
+"turn": 0.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_square",
+"x": 144.59,
+"y": 98.97,
+"z": 14.657,
+"turn": 29.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_square",
+"x": 160.15,
+"y": 107.62,
+"z": 13.777,
+"turn": 29.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_square",
+"x": 168.32,
+"y": 101.61,
+"z": 14.776,
+"turn": 29.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 132.0,
+"y": -84.0,
+"z": 18.57,
+"turn": 180.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 168.0,
+"y": -84.0,
+"z": 18.57,
+"turn": 180.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 115.14,
+"y": -247.82,
+"z": 3.915,
+"turn": 141.5,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 106.18,
+"y": -268.57,
+"z": 2.887,
+"turn": 72.2,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 133.62,
+"y": -270.79,
+"z": 2.883,
+"turn": 89.8,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 155.96,
+"y": -261.26,
+"z": 2.884,
+"turn": 267.2,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 179.69,
+"y": -272.26,
+"z": 2.88,
+"turn": 89.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 203.08,
+"y": -261.38,
+"z": 3.194,
+"turn": 278.5,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 229.09,
+"y": -263.9,
+"z": 6.942,
+"turn": 117.4,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 236.38,
+"y": -240.42,
+"z": 9.187,
+"turn": 348.5,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 234.41,
+"y": -220.03,
+"z": 10.056,
+"turn": 25.9,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 218.92,
+"y": -205.51,
+"z": 11.581,
+"turn": 55.7,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -104.24,
+"y": -256.33,
+"z": 12.005,
+"turn": 325.7,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -106.46,
+"y": -281.62,
+"z": 10.457,
+"turn": 164.5,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -104.52,
+"y": -302.53,
+"z": 8.442,
+"turn": 196.4,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -94.39,
+"y": -320.23,
+"z": 7.192,
+"turn": 234.2,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -74.64,
+"y": -336.32,
+"z": 4.628,
+"turn": 91.5,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -64.63,
+"y": -314.33,
+"z": 3.141,
+"turn": 345.4,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -49.23,
+"y": -293.35,
+"z": 4.445,
+"turn": 167.3,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -44.51,
+"y": -269.61,
+"z": 7.183,
+"turn": 169.6,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -188.09,
+"y": 46.89,
+"z": 9.773,
+"turn": 65.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -163.3,
+"y": 48.99,
+"z": 6.233,
+"turn": 270.3,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -139.28,
+"y": 52.99,
+"z": 6.296,
+"turn": 143.7,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -145.44,
+"y": 77.6,
+"z": 6.923,
+"turn": 15.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -148.41,
+"y": 103.17,
+"z": 10.4,
+"turn": 223.3,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -8.02,
+"y": 320.04,
+"z": 51.757,
+"turn": 284.9,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -31.24,
+"y": 307.15,
+"z": 50.86,
+"turn": 82.5,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -51.07,
+"y": 323.97,
+"z": 52.506,
+"turn": 241.2,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -62.72,
+"y": 339.15,
+"z": 53.397,
+"turn": 192.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -63.03,
+"y": 363.44,
+"z": 55.705,
+"turn": 303.6,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -38.49,
+"y": 372.53,
+"z": 57.445,
+"turn": 278.7,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": -15.16,
+"y": 360.4,
+"z": 54.688,
+"turn": 74.6,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 11.22,
+"y": 358.8,
+"z": 53.083,
+"turn": 228.7,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 12.77,
+"y": 335.37,
+"z": 51.689,
+"turn": 343.6,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 202.28,
+"y": 43.65,
+"z": 15.912,
+"turn": 111.6,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 216.93,
+"y": 63.16,
+"z": 19.251,
+"turn": 330.7,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 217.59,
+"y": 85.77,
+"z": 20.16,
+"turn": 214.5,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 150.6,
+"y": 77.89,
+"z": 13.782,
+"turn": 274.7,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 128.63,
+"y": 64.52,
+"z": 14.507,
+"turn": 106.5,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 107.52,
+"y": 53.13,
+"z": 12.573,
+"turn": 348.6,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 118.02,
+"y": 29.45,
+"z": 11.439,
+"turn": 194.2,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 117.28,
+"y": 3.68,
+"z": 10.19,
+"turn": 24.4,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 119.09,
+"y": 78.32,
+"z": 13.233,
+"turn": 208.7,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 104.52,
+"y": 101.63,
+"z": 11.584,
+"turn": 324.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 132.06,
+"y": 102.64,
+"z": 13.667,
+"turn": 102.0,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 152.89,
+"y": 115.67,
+"z": 15.273,
+"turn": 142.1,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 164.56,
+"y": 140.0,
+"z": 18.494,
+"turn": 292.2,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 188.78,
+"y": 129.48,
+"z": 15.762,
+"turn": 71.9,
+"place": "Rue"
+},
+{
+"thing": "lampadaire_rue",
+"x": 214.59,
+"y": 124.71,
+"z": 21.812,
+"turn": 218.7,
+"place": "Rue"
+},
+{
+"thing": "abribus_valcendre",
+"x": -164.6,
+"y": -48.9,
+"z": 13.176,
+"turn": 334.7,
+"place": "Arrêt de bus, ligne 4"
+},
+{
+"thing": "abribus_valcendre",
+"x": -31.82,
+"y": -42.46,
+"z": 5.23,
+"turn": 186.5,
+"place": "Arrêt de bus, ligne 4"
+},
+{
+"thing": "pan_bus",
+"x": -46.423,
+"y": -39.316,
+"z": 5.88,
+"turn": 274.2,
+"place": "Arrêt de bus"
+},
+{
+"thing": "abribus_valcendre",
+"x": 110.35,
+"y": -23.74,
+"z": 10.657,
+"turn": 195.9,
+"place": "Arrêt de bus, ligne 4"
+},
+{
+"thing": "abribus_valcendre",
+"x": 53.71,
+"y": -233.71,
+"z": 4.549,
+"turn": 292.4,
+"place": "Arrêt de bus, ligne 4"
+},
+{
+"thing": "pan_bus",
+"x": 40.037,
+"y": -223.456,
+"z": 5.658,
+"turn": 191.5,
+"place": "Arrêt de bus"
+},
+{
+"thing": "abribus_valcendre",
+"x": -244.47,
+"y": 129.09,
+"z": 21.386,
+"turn": 327.0,
+"place": "Arrêt de bus, ligne 4"
+},
+{
+"thing": "abribus_valcendre",
+"x": -236.55,
+"y": -199.58,
+"z": 14.93,
+"turn": 191.5,
+"place": "Arrêt de bus, ligne 4"
+},
+{
+"thing": "pan_bus",
+"x": -223.351,
+"y": -188.992,
+"z": 15.199,
+"turn": 83.8,
+"place": "Arrêt de bus"
+},
+{
+"thing": "abribus_valcendre",
+"x": -284.45,
+"y": -36.85,
+"z": 17.326,
+"turn": 37.5,
+"place": "Arrêt de bus, ligne 4"
+},
+{
+"thing": "cabine_valcendre",
+"x": 45.56,
+"y": -134.27,
+"z": 10.792,
+"turn": 290.7,
+"place": "Cabine"
+},
+{
+"thing": "cabine_valcendre",
+"x": 256.36,
+"y": -114.55,
+"z": 9.495,
+"turn": 8.8,
+"place": "Cabine"
+},
+{
+"thing": "feu_panne",
+"x": 202.388,
+"y": 42.831,
+"z": 15.158,
+"turn": 291.4,
+"place": "Clervallon",
+"why": "carrefour, courant coupé"
+},
+{
+"thing": "feu_casse",
+"x": 164.504,
+"y": 63.709,
+"z": 17.22,
+"turn": 222.9,
+"place": "Clervallon",
+"why": "carrefour, courant coupé"
+},
+{
+"thing": "feu_panne",
+"x": 214.834,
+"y": 92.446,
+"z": 21.234,
+"turn": 291.1,
+"place": "Clervallon",
+"why": "carrefour, courant coupé"
+},
+{
+"thing": "feu_panne",
+"x": 130.214,
+"y": 112.163,
+"z": 13.537,
+"turn": 101.8,
+"place": "Clervallon",
+"why": "carrefour, courant coupé"
+},
+{
+"thing": "etal_fruits",
+"x": 142.2,
+"y": 98.02,
+"z": 13.82,
+"turn": 119.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "etal_fromages",
+"x": 145.39,
+"y": 88.89,
+"z": 13.82,
+"turn": 119.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "etal_miel",
+"x": 148.88,
+"y": 82.59,
+"z": 13.82,
+"turn": 119.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "etal_tombe",
+"x": 145.361,
+"y": 92.832,
+"z": 13.8,
+"turn": 109.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "etal_renverse",
+"x": 157.383,
+"y": 96.754,
+"z": 13.8,
+"turn": 89.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "etal_fruits",
+"x": 161.455,
+"y": 104.226,
+"z": 13.801,
+"turn": 254.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "etal_miel",
+"x": 164.826,
+"y": 100.422,
+"z": 13.808,
+"turn": 109.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "fontaine_valcendre",
+"x": 162.711,
+"y": 95.102,
+"z": 13.8,
+"turn": 69.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "guirlande",
+"x": 156.727,
+"y": 101.245,
+"z": 13.8,
+"turn": 74.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "tableau_avis",
+"x": 149.852,
+"y": 84.119,
+"z": 13.8,
+"turn": 119.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "banc_ville",
+"x": 162.13,
+"y": 91.927,
+"z": 13.8,
+"turn": 194.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "banc_ville",
+"x": 159.495,
+"y": 89.852,
+"z": 13.8,
+"turn": 249.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "bac_ville",
+"x": 166.635,
+"y": 93.107,
+"z": 13.8,
+"turn": 69.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "bac_ville",
+"x": 160.19,
+"y": 91.506,
+"z": 13.8,
+"turn": 14.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "borne_incendie",
+"x": 172.984,
+"y": 92.461,
+"z": 14.063,
+"turn": 44.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "poubelle_ville",
+"x": 163.095,
+"y": 90.964,
+"z": 13.8,
+"turn": 29.0,
+"place": "Marché de Clervallon, arrêté net"
+},
+{
+"thing": "stade_lignes",
+"x": -250.0,
+"y": 327.0,
+"z": 16.566,
+"turn": 0.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "but_filet",
+"x": -257.495,
+"y": 319.505,
+"z": 16.459,
+"turn": 135.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "but_filet_troue",
+"x": -242.505,
+"y": 334.495,
+"z": 16.114,
+"turn": 315.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "gradin",
+"x": -243.212,
+"y": 320.212,
+"z": 15.884,
+"turn": 225.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "tableau_score",
+"x": -250.778,
+"y": 338.384,
+"z": 16.555,
+"turn": 45.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "banc_ville",
+"x": -259.122,
+"y": 329.758,
+"z": 16.27,
+"turn": 45.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "banc_ville_casse",
+"x": -254.525,
+"y": 334.354,
+"z": 16.594,
+"turn": 45.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "lampadaire_route",
+"x": -264.849,
+"y": 324.03,
+"z": 16.268,
+"turn": 0.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "lampadaire_route",
+"x": -236.281,
+"y": 330.472,
+"z": 16.48,
+"turn": 180.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "sacs_bas",
+"x": -248.939,
+"y": 332.303,
+"z": 16.287,
+"turn": 115.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "piquet_corner",
+"x": -252.828,
+"y": 314.838,
+"z": 16.252,
+"turn": 75.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "piquet_corner",
+"x": -262.162,
+"y": 324.172,
+"z": 16.27,
+"turn": 75.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "piquet_corner",
+"x": -237.838,
+"y": 329.828,
+"z": 16.359,
+"turn": 75.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "piquet_corner",
+"x": -247.172,
+"y": 339.162,
+"z": 16.418,
+"turn": 75.0,
+"place": "Stade des Tilleuls, Vieux-Malrive"
+},
+{
+"thing": "tente_accueil",
+"x": -19.866,
+"y": -296.5,
+"z": 2.598,
+"turn": 60.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "cuisine_camp",
+"x": -13.768,
+"y": -291.938,
+"z": 2.594,
+"turn": 170.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "point_eau",
+"x": -18.286,
+"y": -304.629,
+"z": 2.506,
+"turn": 150.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "tente_olive",
+"x": -25.598,
+"y": -302.428,
+"z": 2.571,
+"turn": 125.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "tente_bleue",
+"x": -20.696,
+"y": -287.938,
+"z": 2.625,
+"turn": 85.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "tente_ocre",
+"x": -28.259,
+"y": -295.732,
+"z": 2.71,
+"turn": 200.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "linge_camp",
+"x": -26.16,
+"y": -289.402,
+"z": 3.49,
+"turn": 70.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "panneau_refuge",
+"x": -12.505,
+"y": -300.75,
+"z": 2.518,
+"turn": 60.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "caisse",
+"x": -11.304,
+"y": -295.67,
+"z": 2.543,
+"turn": 70.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "lampadaire_square",
+"x": -15.271,
+"y": -303.541,
+"z": 2.506,
+"turn": 60.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "sacs_bas",
+"x": -7.572,
+"y": -293.206,
+"z": 2.343,
+"turn": 90.0,
+"place": "Camp de réfugiés, L'Anse-Grise"
+},
+{
+"thing": "rang_choux",
+"x": -189.707,
+"y": -39.233,
+"z": 14.115,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "rang_poireaux",
+"x": -188.434,
+"y": -37.96,
+"z": 14.098,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "rang_tomates",
+"x": -187.091,
+"y": -36.616,
+"z": 14.11,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "rang_haricots",
+"x": -185.535,
+"y": -35.061,
+"z": 14.156,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "serre_jardin",
+"x": -192.253,
+"y": -32.162,
+"z": 14.395,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "composteur",
+"x": -181.929,
+"y": -34.566,
+"z": 14.056,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "tonneau_eau",
+"x": -193.101,
+"y": -36.404,
+"z": 14.282,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "outils_jardin",
+"x": -186.313,
+"y": -31.03,
+"z": 14.302,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "epouvantail",
+"x": -189.919,
+"y": -35.061,
+"z": 14.222,
+"turn": 145.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -180.868,
+"y": -33.505,
+"z": 14.053,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -189.495,
+"y": -42.132,
+"z": 13.989,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -182.325,
+"y": -32.048,
+"z": 14.175,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -190.952,
+"y": -40.675,
+"z": 14.216,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -192.408,
+"y": -39.218,
+"z": 14.231,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -185.238,
+"y": -29.135,
+"z": 14.281,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -193.865,
+"y": -37.762,
+"z": 14.31,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -186.695,
+"y": -27.678,
+"z": 14.315,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -188.151,
+"y": -26.222,
+"z": 14.34,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -196.778,
+"y": -34.849,
+"z": 14.518,
+"turn": 135.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -180.798,
+"y": -34.99,
+"z": 13.984,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -190.202,
+"y": -25.585,
+"z": 14.425,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -182.24,
+"y": -36.432,
+"z": 13.987,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -191.645,
+"y": -27.028,
+"z": 14.51,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -183.683,
+"y": -37.875,
+"z": 13.952,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -193.087,
+"y": -28.47,
+"z": 14.554,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -185.125,
+"y": -39.317,
+"z": 13.921,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -186.568,
+"y": -40.76,
+"z": 13.975,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -195.972,
+"y": -31.355,
+"z": 14.589,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -188.01,
+"y": -42.202,
+"z": 13.994,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "cloture_potager",
+"x": -197.415,
+"y": -32.798,
+"z": 14.607,
+"turn": 225.0,
+"place": "Potager des Trois-Granges"
+},
+{
+"thing": "guerite",
+"x": -277.32,
+"y": -195.707,
+"z": 14.58,
+"turn": 197.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "barriere_levante",
+"x": -274.864,
+"y": -196.207,
+"z": 14.568,
+"turn": 287.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "sacs_angle",
+"x": -272.938,
+"y": -193.625,
+"z": 14.738,
+"turn": 107.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "sacs_haut",
+"x": -274.353,
+"y": -207.036,
+"z": 14.502,
+"turn": 202.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "sacs_bas",
+"x": -269.634,
+"y": -205.373,
+"z": 14.508,
+"turn": 197.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "bloc_beton",
+"x": -278.699,
+"y": -204.817,
+"z": 14.529,
+"turn": 127.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "bloc_beton",
+"x": -268.644,
+"y": -196.697,
+"z": 14.58,
+"turn": 95.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "bloc_beton",
+"x": -263.856,
+"y": -200.35,
+"z": 14.599,
+"turn": 113.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "herse",
+"x": -283.237,
+"y": -198.576,
+"z": 14.522,
+"turn": 187.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "barriere_chantier",
+"x": -285.547,
+"y": -198.732,
+"z": 14.47,
+"turn": 287.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+},
+{
+"thing": "auto_brulee",
+"x": -278.436,
+"y": -200.237,
+"z": 14.541,
+"turn": 131.1,
+"place": "Poste de contrôle détruit, route du camp Valtour",
+"wish": "berline brûlée, portières ouvertes",
+"why": "a forcé le barrage ; laisse 3 m de passage à gauche"
+},
+{
+"thing": "pan_arret",
+"x": -262.66,
+"y": -192.343,
+"z": 14.594,
+"turn": 107.1,
+"place": "Poste de contrôle détruit, route du camp Valtour"
+}
+],
+"oter": [
+{
+"thing": "arbre_b",
+"index": 698,
+"x": -152.14,
+"y": -22.76,
+"why": "sous l'aire de jeux"
+},
+{
+"thing": "buisson_2",
+"index": 188,
+"x": -164.07,
+"y": -23.05,
+"why": "sous l'aire de jeux"
+},
+{
+"thing": "toboggan",
+"index": 0,
+"x": 63.93,
+"y": -296.15,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan",
+"index": 1,
+"x": -130.93,
+"y": -89.63,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan",
+"index": 2,
+"x": -177.32,
+"y": 74.32,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan",
+"index": 3,
+"x": -258.47,
+"y": 100.22,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan",
+"index": 4,
+"x": 194.21,
+"y": 15.78,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan",
+"index": 5,
+"x": 90.54,
+"y": 26.16,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan",
+"index": 6,
+"x": -89.82,
+"y": 143.34,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan",
+"index": 7,
+"x": 98.85,
+"y": -48.4,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan",
+"index": 8,
+"x": -188.86,
+"y": -103.36,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan",
+"index": 9,
+"x": 196.46,
+"y": -22.46,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "toboggan_tubes",
+"index": 0,
+"x": 193.54,
+"y": -11.54,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "tourniquet",
+"index": 0,
+"x": 53.18,
+"y": -298.29,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "tourniquet",
+"index": 1,
+"x": -131.86,
+"y": -94.55,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "tourniquet",
+"index": 2,
+"x": -263.07,
+"y": 102.19,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "tourniquet",
+"index": 3,
+"x": 89.99,
+"y": 31.76,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "tourniquet",
+"index": 4,
+"x": -97.37,
+"y": 143.36,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "tourniquet",
+"index": 5,
+"x": 95.51,
+"y": -50.69,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "tourniquet",
+"index": 6,
+"x": -187.99,
+"y": -105.56,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "tourniquet",
+"index": 7,
+"x": 199.1,
+"y": -15.9,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "portique",
+"index": 0,
+"x": -121.38,
+"y": -32.95,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "portique",
+"index": 1,
+"x": -154.08,
+"y": -272.8,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "portique",
+"index": 2,
+"x": 190.4,
+"y": -18.96,
+"why": "jeu posé seul, sans aire de jeux : remplacé par les deux vraies aires"
+},
+{
+"thing": "arbre_a",
+"index": 199,
+"x": 79.82,
+"y": -100.84,
+"why": "sur la voie de garage"
+},
+{
+"thing": "arbre_b",
+"index": 418,
+"x": 103.47,
+"y": -98.84,
+"why": "sur la voie de garage"
+},
+{
+"thing": "arbre_a",
+"index": 461,
+"x": 293.32,
+"y": -61.87,
+"why": "sous le wagon renversé"
+},
+{
+"thing": "buisson_1",
+"index": 275,
+"x": 291.66,
+"y": -60.28,
+"why": "sous le wagon renversé"
+},
+{
+"thing": "station",
+"index": 0,
+"x": 62.0,
+"y": -13.0,
+"why": "remplacée par la station Corvanne"
+},
+{
+"thing": "caisse_b",
+"index": 9,
+"x": 51.33,
+"y": -19.3,
+"why": "sous la station neuve"
+},
+{
+"thing": "caisse_b",
+"index": 10,
+"x": 54.0,
+"y": -3.57,
+"why": "sous la station neuve"
+},
+{
+"thing": "fut",
+"index": 12,
+"x": 50.23,
+"y": -13.04,
+"why": "sous la station neuve"
+},
+{
+"thing": "cartons",
+"index": 2,
+"x": 50.58,
+"y": -21.17,
+"why": "sous la station neuve"
+},
+{
+"thing": "armoire",
+"index": 2,
+"x": 54.49,
+"y": -24.48,
+"why": "sous la station neuve"
+},
+{
+"thing": "auto_rouge",
+"index": 2,
+"x": 64.79,
+"y": -1.74,
+"why": "sous la station neuve"
+},
+{
+"thing": "poubelle",
+"index": 1,
+"x": 71.7,
+"y": -12.71,
+"why": "sous la station neuve"
+},
+{
+"thing": "sacs_noirs",
+"index": 1,
+"x": 56.28,
+"y": -24.57,
+"why": "sous la station neuve"
+},
+{
+"thing": "vieille_station",
+"index": 0,
+"x": -226.0,
+"y": 31.0,
+"why": "remplacée par les Huiles Granval"
+},
+{
+"thing": "groupe",
+"index": 51,
+"x": -220.04,
+"y": 33.8,
+"why": "sous la vieille station"
+},
+{
+"thing": "armoire",
+"index": 4,
+"x": -225.75,
+"y": 19.25,
+"why": "sous la vieille station"
+},
+{
+"thing": "auto_calee",
+"index": 0,
+"x": -217.18,
+"y": 26.51,
+"why": "sous la vieille station"
+},
+{
+"thing": "carton",
+"index": 3,
+"x": -229.65,
+"y": 27.18,
+"why": "sous la vieille station"
+},
+{
+"thing": "poubelle_metal",
+"index": 3,
+"x": -219.52,
+"y": 26.74,
+"why": "sous la vieille station"
+},
+{
+"thing": "shop",
+"index": 7,
+"x": -218.0,
+"y": 38.0,
+"why": "sous la vieille station"
+},
+{
+"thing": "garage",
+"index": 1,
+"x": 204.0,
+"y": -160.0,
+"why": "remplacé par le garage Trévanne"
+},
+{
+"thing": "garage",
+"index": 3,
+"x": 246.0,
+"y": 124.0,
+"why": "remplacé par le garage Trévanne"
+},
+{
+"thing": "lampadaire",
+"index": 0,
+"x": 96.0,
+"y": -280.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 1,
+"x": 118.0,
+"y": -280.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 2,
+"x": 140.0,
+"y": -280.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 3,
+"x": 162.0,
+"y": -280.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 4,
+"x": 184.0,
+"y": -280.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 5,
+"x": 200.0,
+"y": -280.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 6,
+"x": -365.31,
+"y": -286.11,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 7,
+"x": -325.3,
+"y": -269.35,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 8,
+"x": -268.55,
+"y": -246.99,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 9,
+"x": -229.47,
+"y": -231.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 10,
+"x": -268.0,
+"y": 213.49,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 11,
+"x": -233.54,
+"y": 240.85,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 12,
+"x": -216.31,
+"y": 254.54,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 13,
+"x": -203.78,
+"y": 264.48,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 14,
+"x": 241.58,
+"y": 46.13,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 15,
+"x": 272.02,
+"y": 56.02,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 16,
+"x": -219.6,
+"y": -245.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 17,
+"x": 212.4,
+"y": 268.4,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 18,
+"x": 102.4,
+"y": -159.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 19,
+"x": -311.6,
+"y": 134.4,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "lampadaire",
+"index": 20,
+"x": 306.4,
+"y": -255.6,
+"why": "vieux lampadaire sans détail"
+},
+{
+"thing": "reverbere",
+"index": 0,
+"x": -12.0,
+"y": 346.0,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 1,
+"x": -28.0,
+"y": 334.0,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 2,
+"x": -28.0,
+"y": 346.0,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 3,
+"x": -12.0,
+"y": 334.0,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 4,
+"x": -33.0,
+"y": 377.0,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 5,
+"x": -3.0,
+"y": 377.0,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 6,
+"x": 144.59,
+"y": 98.97,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 7,
+"x": 160.15,
+"y": 107.62,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 8,
+"x": 168.32,
+"y": 101.61,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 9,
+"x": 132.0,
+"y": -84.0,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 10,
+"x": 168.0,
+"y": -84.0,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 11,
+"x": 115.14,
+"y": -247.82,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 12,
+"x": 106.18,
+"y": -268.57,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 13,
+"x": 133.62,
+"y": -270.79,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 14,
+"x": 155.96,
+"y": -261.26,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 15,
+"x": 179.69,
+"y": -272.26,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 16,
+"x": 203.08,
+"y": -261.38,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 17,
+"x": 229.09,
+"y": -263.9,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 18,
+"x": 236.38,
+"y": -240.42,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 19,
+"x": 234.41,
+"y": -220.03,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 20,
+"x": 218.92,
+"y": -205.51,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 21,
+"x": -104.24,
+"y": -256.33,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 22,
+"x": -106.46,
+"y": -281.62,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 23,
+"x": -104.52,
+"y": -302.53,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 24,
+"x": -94.39,
+"y": -320.23,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 25,
+"x": -74.64,
+"y": -336.32,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 26,
+"x": -64.63,
+"y": -314.33,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 27,
+"x": -49.23,
+"y": -293.35,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 28,
+"x": -44.51,
+"y": -269.61,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 29,
+"x": -188.09,
+"y": 46.89,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 30,
+"x": -163.3,
+"y": 48.99,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 31,
+"x": -139.28,
+"y": 52.99,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 32,
+"x": -145.44,
+"y": 77.6,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 33,
+"x": -148.41,
+"y": 103.17,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 34,
+"x": -8.02,
+"y": 320.04,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 35,
+"x": -31.24,
+"y": 307.15,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 36,
+"x": -51.07,
+"y": 323.97,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 37,
+"x": -62.72,
+"y": 339.15,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 38,
+"x": -63.03,
+"y": 363.44,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 39,
+"x": -38.49,
+"y": 372.53,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 40,
+"x": -15.16,
+"y": 360.4,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 41,
+"x": 11.22,
+"y": 358.8,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 42,
+"x": 12.77,
+"y": 335.37,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 43,
+"x": 202.28,
+"y": 43.65,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 44,
+"x": 216.93,
+"y": 63.16,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 45,
+"x": 217.59,
+"y": 85.77,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 46,
+"x": 150.6,
+"y": 77.89,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 47,
+"x": 128.63,
+"y": 64.52,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 48,
+"x": 107.52,
+"y": 53.13,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 49,
+"x": 118.02,
+"y": 29.45,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 50,
+"x": 117.28,
+"y": 3.68,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 51,
+"x": 119.09,
+"y": 78.32,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 52,
+"x": 104.52,
+"y": 101.63,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 53,
+"x": 132.06,
+"y": 102.64,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 54,
+"x": 152.89,
+"y": 115.67,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 55,
+"x": 164.56,
+"y": 140.0,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 56,
+"x": 188.78,
+"y": 129.48,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "reverbere",
+"index": 57,
+"x": 214.59,
+"y": 124.71,
+"why": "s'allume enfin au crépuscule"
+},
+{
+"thing": "abribus_bleu",
+"index": 0,
+"x": -164.6,
+"y": -48.9,
+"why": "remplacé par l'abribus de la ville, tourné vers la route"
+},
+{
+"thing": "abribus_bleu",
+"index": 1,
+"x": -31.82,
+"y": -42.46,
+"why": "remplacé par l'abribus de la ville, tourné vers la route"
+},
+{
+"thing": "abribus_bleu",
+"index": 2,
+"x": 110.35,
+"y": -23.74,
+"why": "remplacé par l'abribus de la ville, tourné vers la route"
+},
+{
+"thing": "abribus_bleu",
+"index": 3,
+"x": 53.71,
+"y": -233.71,
+"why": "remplacé par l'abribus de la ville, tourné vers la route"
+},
+{
+"thing": "abribus_bleu",
+"index": 4,
+"x": -244.47,
+"y": 129.09,
+"why": "remplacé par l'abribus de la ville, tourné vers la route"
+},
+{
+"thing": "abribus_bleu",
+"index": 5,
+"x": -236.55,
+"y": -199.58,
+"why": "remplacé par l'abribus de la ville, tourné vers la route"
+},
+{
+"thing": "abribus_bleu",
+"index": 6,
+"x": -284.45,
+"y": -36.85,
+"why": "remplacé par l'abribus de la ville, tourné vers la route"
+},
+{
+"thing": "cabine_tel",
+"index": 0,
+"x": 45.56,
+"y": -134.27,
+"why": "remplacée"
+},
+{
+"thing": "cabine_tel",
+"index": 1,
+"x": 256.36,
+"y": -114.55,
+"why": "remplacée"
+},
+{
+"thing": "etal_a",
+"index": 0,
+"x": 142.2,
+"y": 98.02,
+"why": "étal remplacé"
+},
+{
+"thing": "etal_b",
+"index": 0,
+"x": 145.39,
+"y": 88.89,
+"why": "étal remplacé"
+},
+{
+"thing": "etal_c",
+"index": 0,
+"x": 148.88,
+"y": 82.59,
+"why": "étal remplacé"
+},
+{
+"thing": "maison_ruine",
+"index": 2,
+"x": -268.0,
+"y": 330.0,
+"why": "sur le terrain de sport"
+}
+],
+"remplacer": [
+{
+"old": "train_loco",
+"new": "train_loco",
+"how": "même nom dans plus_train2 : prend la place tout seul, avec train.js"
+},
+{
+"old": "train_citerne",
+"new": "train_citerne",
+"how": "même nom dans plus_train2 : prend la place tout seul, avec train.js"
+},
+{
+"old": "train_couvert",
+"new": "train_couvert",
+"how": "même nom dans plus_train2 : prend la place tout seul, avec train.js"
+},
+{
+"old": "train_plat",
+"new": "train_plat",
+"how": "même nom dans plus_train2 : prend la place tout seul, avec train.js"
+},
+{
+"old": "train_caisses",
+"new": "train_caisses",
+"how": "même nom dans plus_train2 : prend la place tout seul, avec train.js"
+},
+{
+"old": "train_auto",
+"new": "train_auto",
+"how": "même nom dans plus_train2 : prend la place tout seul, avec train.js"
+},
+{
+"old": "voie2_1 … voie2_16",
+"new": "mêmes noms dans plus_ligne",
+"how": "prennent la place tout seuls (mêmes endroits, mêmes hauteurs)"
+},
+{
+"old": "lampadaire",
+"index": 0,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 1,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 2,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 3,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 4,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 5,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 6,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 7,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 8,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 9,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 10,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 11,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 12,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 13,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 14,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 15,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 16,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 17,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 18,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 19,
+"new": "lampadaire_route"
+},
+{
+"old": "lampadaire",
+"index": 20,
+"new": "lampadaire_route"
+}
+],
+"notes": [
+"Port-Méral, square des Mésanges: pente 0.18 m, muret de 0.28 m au plus bas",
+"allée de 37 m, Port-Méral, square des Mésanges",
+"Les Trois-Granges, aire bombardée: pente 0.41 m, muret de 0.51 m au plus bas",
+"allée de 29 m, Les Trois-Granges, aire bombardée",
+"wagon renversé en 295, -64, pente 0.89",
+"pas de place pour pile_traverses (Bord de la voie)",
+"pas de place pour pile_traverses (Bord de la voie)",
+"pas de place pour pile_traverses (Bord de la voie)",
+"pas de place pour dir_19 (Carrefour)",
+"pas de place pour entree_campvaltour (Entrée de village)",
+"poste de contrôle en -275, -201, pente 0.76, objets 0"
+]
+}

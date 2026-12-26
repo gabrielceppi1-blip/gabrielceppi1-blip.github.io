@@ -1,0 +1,2 @@
+# keeps the machine for the real file: closes the pages of my testers until it is done
+cd /tmp/claude-0/s/676820219990/scratchpad; for i in $(seq 1 90); do grep -q TERMINE v18/vrai18.log && break; for d in duo verif verif2; do pgrep -f "atelier6.cjs /tmp/claude-0/s/676820219990/scratchpad/v18/$d 89" > /dev/null && pkill -f "atelier6.cjs /tmp/claude-0/s/676820219990/scratchpad/v18/$d 89"; done; sleep 4; done

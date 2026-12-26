@@ -1,0 +1,17 @@
+[
+[
+"monde.js",
+"for(const n in f.D.assets)A[n]={...f.D.assets[n],bin:f.bin,name:n};",
+"{/* the Scorpion EVO and the CZ 75 had the same name: the first one was shown with the shape of the second */const evo=!!f.D.assets.cz_levier;for(const n in f.D.assets){const k=evo?n.replace(/^cz/,'evo'):n;A[k]={...f.D.assets[n],bin:f.bin,name:k}}}"
+],
+[
+"neuves_b.js",
+"m:'cz',mag:'cz_chargeur',stock:'cz_crosse',bolt:'cz_culasse',",
+"m:'evo',mag:'evo_chargeur',stock:'evo_crosse',bolt:'evo_culasse',"
+],
+[
+"neuves_b.js",
+"'cz_levier'",
+"'evo_levier'"
+]
+]

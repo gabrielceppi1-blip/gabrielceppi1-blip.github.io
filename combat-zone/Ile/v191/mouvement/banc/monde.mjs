@@ -1,0 +1,6 @@
+import * as T from 'three';import {Octree} from 'three/examples/jsm/math/Octree.js';
+export function monde(objets,relief=()=>0){const L=objets.map(([x,y,z,w,h,d,ry=0,rx=0,n='caisse'])=>{const g=new T.Group,m=new T.Mesh(new T.BoxGeometry(w,h,d));m.position.set(x,y,z);m.rotation.set(rx,ry,0,'YXZ');g.add(m);g.updateMatrixWorld(true);const o=new Octree;o.calcBox=function(){Octree.prototype.calcBox.call(this);this.box.max.addScalar(.013);return this};o.fromGraphNode(g);return{n,o,x,z,r:Math.hypot(w,h,d)/2+1.2}});
+ const terrain=relief,floor=(x,z)=>relief(x,z);
+ const W={here:null,terrain,floor,touch(c,hit){let any=false;const x=(c.start.x+c.end.x)/2,z=(c.start.z+c.end.z)/2;for(const e of L){if(Math.hypot(x-e.x,z-e.z)>e.r)continue;const q=e.o.capsuleIntersect(c);if(q){any=true;if(!hit)return true;hit(q.normal,q.depth,e)}}return any},
+  shot(ray,max=900){let b=null;for(const e of L){const q=e.o.rayIntersect(ray);if(q&&q.distance<=max&&(!b||q.distance<b.distance))b={distance:q.distance,normal:q.triangle.getNormal(new T.Vector3),e}}return b},
+  under(x,y,z,max=3){const g=terrain(x,z),h=W.shot(new T.Ray(new T.Vector3(x,y,z),new T.Vector3(0,-1,0)),max);return h&&h.normal.y>.2?Math.max(g,y-h.distance):g},sight:()=>true};return W}

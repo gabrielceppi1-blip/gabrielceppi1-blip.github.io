@@ -1,0 +1,2 @@
+# bash tout.sh [houses…] : builds them, three at a time
+cd /tmp/claude-0/s/676820219990/scratchpad; printf "%s\n" ${@:-01 02 03 04 05 06 07 08 09 10} | xargs -P 3 -I{} sh -c 'timeout 200 blender/env/bin/python v22/maisons/outils/faire.py maison_kit_{} -v > v22/maisons/log/f{}.txt 2>&1'; for n in ${@:-01 02 03 04 05 06 07 08 09 10}; do grep -h "maison_kit\|Error\|line" v22/maisons/log/f$n.txt | cut -c1-${L:-160}; done

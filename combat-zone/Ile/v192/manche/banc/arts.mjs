@@ -1,0 +1,3 @@
+import {blason,medaille,homme} from './blasons.mjs';
+import fs from 'fs';
+fs.writeFileSync(process.argv[2],`<body style="margin:0;background:#241019;font-family:sans-serif"><div style="display:flex;gap:20px;padding:20px">${blason(0).replace('<svg','<svg width=300')}${blason(1).replace('<svg','<svg width=300')}${blason(0).replace('<svg','<svg width=60')}${blason(1).replace('<svg','<svg width=60')}</div><div style="display:flex;gap:20px;padding:0 20px">${['sang','tete','debout','deux'].map(k=>medaille(k).replace('<svg','<svg width=210')).join('')}${homme(1).replace('<svg','<svg width=60 fill=white')}</div></body>`);

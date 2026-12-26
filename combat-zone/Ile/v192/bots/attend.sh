@@ -1,0 +1,2 @@
+# bash attend.sh <log> <avant|apres|ens> args… : waits for the memory, then page.sh; again if the page was killed
+S=/tmp/claude-0/s/676820219990/scratchpad; L=$1; shift; eval "$(sed -n '/^libre()/p' $S/v15/outils/at.sh)"; for e in 1 2 3 4 5 6; do for i in $(seq 1 150); do m=$(libre); [ "$m" -gt ${MO:-3700} ] && break; sleep 4; done; echo "départ $(date -u +%H:%M:%S) $m Mo" > $S/v192/bots/log/$L; bash $S/v192/bots/page.sh "$@" >> $S/v192/bots/log/$L 2>&1; grep -q "crashed\|pas de page" $S/v192/bots/log/$L || break; done

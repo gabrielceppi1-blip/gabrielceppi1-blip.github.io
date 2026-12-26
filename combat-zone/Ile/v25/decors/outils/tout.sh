@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v25/decors/outils; L=${@:-rail aire station garage lieux rue ligne}; f1(){ nice -n 3 python3 $1.py > ../log/$1.log 2>&1 || { echo "RATE $1"; tail -5 ../log/$1.log; }; }; set -- $L; while [ $# -gt 0 ]; do f1 $1 & p=$!; [ $# -gt 1 ] && f1 $2; wait $p; shift; [ $# -gt 0 ] && shift; done; echo TOUT FAIT $(date -u +%H:%M)

@@ -1,0 +1,14 @@
+rotonde niveaux [np.float64(-2.2), np.float64(-2.1), np.float64(-2.0), np.float64(-1.7), np.float64(-1.6), np.float64(-1.4), np.float64(-1.3), np.float64(-1.2), np.float64(-1.1), np.float64(-0.8), np.float64(-0.7), np.float64(-0.4)] A [-17.4, -3, 0, 20] cases 1612
+v01 sous .05 21 % sous .012 7 % moy 0.40
+v02 sous .05 23 % sous .012 5 % moy 0.46
+v03 sous .05 23 % sous .012 6 % moy 0.41
+v04 sous .05 29 % sous .012 9 % moy 0.40
+v05 sous .05 92 % sous .012 75 % moy 0.13
+v06 sous .05 36 % sous .012 25 % moy 0.40
+v07 sous .05 21 % sous .012 7 % moy 0.44
+v08 sous .05 20 % sous .012 5 % moy 0.41
+v09 sous .05 22 % sous .012 4 % moy 0.45
+v10 sous .05 61 % sous .012 45 % moy 0.27
+v11 sous .05 27 % sous .012 11 % moy 0.49
+v12 sous .05 21 % sous .012 5 % moy 0.39
+Thu Dec 24 05:44:22 UTC 2026

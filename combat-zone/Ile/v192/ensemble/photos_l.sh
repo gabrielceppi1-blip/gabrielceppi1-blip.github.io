@@ -1,0 +1,3 @@
+S=/tmp/claude-0/s/676820219990/scratchpad; cd $S/v192/ensemble; . ./moi.sh; O=log/photos_l.log; : > $O; bash $AT fermer >/dev/null; GENRE=leger bash $AT ouvrir >> $O; bash $AT neuf mode=rien ile=2 w=1280 h=720 2>&1 | tail -2 | cut -c1-400 >> $O; echo "OUVERT $(date -u +%H:%M:%S)" >> $O
+for k in theatre train rotonde serre palace toits chai cloitre; do timeout 120 bash $AT run essais/va_esc.js s=110 "args={\"k\":\"$k\"}" 2>&1 | head -1 | cut -c1-300 >> $O; timeout 60 bash $AT ecran vues/j_$k.jpg >> $O; done
+timeout 200 bash $AT run essais/zone_vue.js s=190 'args={"d":38}' 2>&1 | head -1 | cut -c1-500 >> $O; timeout 60 bash $AT ecran vues/j_zone.jpg >> $O; bash $AT fermer >> $O; echo "FAIT $(date -u +%H:%M:%S)" >> $O

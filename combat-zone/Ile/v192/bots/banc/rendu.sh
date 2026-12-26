@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/bots/banc; O=../log/rendu_$2.txt; : > $O; r(){ timeout 250 node $1.mjs "$2" 2>/dev/null >> $O; }
+r $1 '{"k":"face","n":100,"arene":1,"D":[8,20,40]}'; r $1 '{"k":"face","n":100}'; for s in 11 5 9; do r $1 "{\"k\":\"mme\",\"n\":8,\"seed\":$s}"; done; r $1 '{"k":"mme","n":8,"vif":0.2,"p":0.37}'; r $1 '{"k":"face","n":100,"arene":1,"D":[8,20,40],"vif":0.2,"p":0.37,"niv":["mix"]}'; echo FINR >> $O

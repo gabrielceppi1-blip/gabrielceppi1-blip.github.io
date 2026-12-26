@@ -1,0 +1,172 @@
+[
+[
+"monde.js",
+"import {squeezer} from './serre.js'",
+"import {squeezer} from './presse.js'"
+],
+[
+"monde.js",
+"press=squeezer(gl);",
+"press=squeezer(gl,{fin:!phone&&opt.serre!==0});"
+],
+[
+"monde.js",
+"const wrap=t=>{t.wrapS=t.wrapT=o.clamp",
+"const wrap=t=>{t.name=n;if(t.userData.rug)wrap(t.userData.rug);t.wrapS=t.wrapT=o.clamp"
+],
+[
+"monde.js",
+"if(color)t.colorSpace=T.SRGBColorSpace;gl.initTexture(t);return t};if(press&&(!o.full||press.etc&&color)){const t=await press.make(b,{scale:sizes<1&&",
+"if(color)t.colorSpace=T.SRGBColorSpace;gl.initTexture(t);return t};/* weapons, bodies, gloves, lights of the houses: the fine press, at their full size (« Images compressées ») */const fin=!!o.full&&!!press?.fin&&!o.libre&&!/^(sol|ombre)\\.webp$|^nat_monts|esc_/.test(n);if(press&&(!o.full||fin||press.etc&&color)){const t=await press.make(b,{fin,lit:press.fin&&!o.libre&&DU_MENU.test(n)?()=>bytes(n):null,scale:!fin&&sizes<1&&"
+],
+[
+"monde.js",
+"kind:o.relief?'n':color?'c':'d',cover:",
+"kind:fin&&/^p_.*_n\\.webp$/.test(n)?'nr':o.relief||fin&&/_n\\.webp$/.test(n)?'n':color?'c':'d',cover:"
+],
+[
+"monde.js",
+"await menu({A,tex,single,",
+"await menu({A,tex,serre:press,single,"
+],
+[
+"monde.js",
+"if(!o.libre&&!/^(carte|menu)/.test(n))forget(n);",
+"if(!o.libre&&!/^(carte|menu)/.test(n)&&!(press?.fin&&DU_MENU.test(n)))forget(n);"
+],
+[
+"monde.js",
+"const cache={},press=",
+"/** What only the menu shows: see veille in presse.js. */const DU_MENU=/^(etabli|piste)_/;\nconst cache={},press="
+],
+[
+"vitrine.js",
+"function draw(dt,now){arret=false;",
+"function draw(dt,now){arret=false;W.serre?.veille(false);"
+],
+[
+"vitrine.js",
+"rest(){arret=true;",
+"rest(){arret=true;W.serre?.veille(true);"
+],
+[
+"vitrine.js",
+"!k[p].isCompressedTexture&&k[p].image&&k[p].dispose()",
+"!k[p].isCompressedTexture&&k[p].image?.width&&k[p].dispose()"
+],
+[
+"heros.js",
+"for(const t of b.t){t.dispose();",
+"for(const t of b.t){t.userData.oublie?.();t.dispose();"
+],
+[
+"monde.js",
+"return{nat:NAT,get doors()",
+"return{serre:press,nat:NAT,get doors()"
+],
+[
+"perso.js",
+"function skin(m){m.onBeforeCompile=s=>{s.uniforms.anim={value:anim};",
+"function skin(m){const rug=m.rug={value:null};m.onBeforeCompile=s=>{s.uniforms.rug=rug;s.uniforms.anim={value:anim};"
+],
+[
+"perso.js",
+"'#include <common>\\nvarying vec3 vI;varying float vO,vM,vF;')\n",
+"'#include <common>\\nvarying vec3 vI;varying float vO,vM,vF;\\n#ifdef RUG\\nuniform sampler2D rug;\\n#endif')\n"
+],
+[
+"perso.js",
+"vec3 texN=texture2D(normalMap,vNormalMapUv).xyz;",
+"vec3 texN=texture2D(normalMap,vNormalMapUv).xyz;\\n#ifdef RUG\\ntexN.z=texture2D(rug,vNormalMapUv).r;\\n#endif\\n"
+],
+[
+"perso.js",
+"mat.map=c;mat.normalMap=r;mat.color.set(0xffffff);mat.needsUpdate=true};",
+"mat.map=c;relie(mat,r);mat.color.set(0xffffff);mat.needsUpdate=true};"
+],
+[
+"perso.js",
+"mat.map=m.map;mat.normalMap=m.normalMap;mat.color",
+"mat.map=m.map;relie(mat,m.normalMap);mat.color"
+],
+[
+"perso.js",
+"async function kind(n,later){",
+"const relie=(m,r)=>{m.normalMap=r;const q=m.rug.value=r?.userData.rug??null;if(q)(m.defines??={}).RUG=\"\";else if(m.defines)delete m.defines.RUG};\nasync function kind(n,later){"
+],
+[
+"heros.js",
+"async function image(n,color){const b=await createImageBitmap(",
+"async function image(n,color){const fort=!phone&&!(window.CZ_PRUDENT>0)&&W.serre?.fin&&await W.serre.make(bytes(n),{fin:true,lit:()=>bytes(n),kind:color?'c':/_n\\.webp$/.test(n)?'n':'d',max:!color||(navigator.deviceMemory??8)<8||gl.capabilities.maxTextureSize<8192?2048:4096});if(fort){fort.anisotropy=8;if(color)fort.colorSpace=T.SRGBColorSpace;return fort}const b=await createImageBitmap("
+],
+[
+"monde.js",
+"bytes,picture,tex,small:sizes}",
+"bytes,picture,tex,serre:press,small:sizes}"
+],
+[
+"nature.js",
+"bytes,picture,tex,small}){",
+"bytes,picture,tex,serre,small}){"
+],
+[
+"nature.js",
+"async function pile(name,size,color){",
+"async function pile(name,size,color){if(color&&serre?.fin){const L=await Promise.all(Array.from({length:LAYERS},(_,i)=>serre.make(bytes(name+i+'.webp'),{fin:true,kind:'c',cote:size,brut:true})));if(L.every(Boolean)){const t=new T.CompressedArrayTexture(L[0].map((m,k)=>{const n=m.data.length,data=new Uint8Array(n*LAYERS);L.forEach((l,i)=>data.set(l[k].data,i*n));return{data,width:m.width,height:m.height}}),size,size,LAYERS,T.RGBA_BPTC_Format);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=6;t.needsUpdate=true;gl.initTexture(t);t.mipmaps.length=0;return t}}"
+],
+[
+"jeu.js",
+"import {world,bytes,",
+"import {ombresLegeres,grandeOmbre,partage} from './econome.js';\nimport {world,bytes,"
+],
+[
+"jeu.js",
+"const sun=new T.DirectionalLight(0xffe0ba,4.7);",
+"if(!phone)ombresLegeres();const sun=new T.DirectionalLight(0xffe0ba,4.7);"
+],
+[
+"jeu.js",
+"sun.shadow.normalBias=phone?.22:SOL.biais}",
+"sun.shadow.normalBias=phone?.22:SOL.biais;if(!phone)grandeOmbre(gl,sun)}"
+],
+[
+"jeu.js",
+"composer.setPixelRatio(p);composer.setSize(w,h);",
+"composer.setPixelRatio(p);composer.setSize(w,h);partage(gl,composer);"
+],
+[
+"vitrine.js",
+"composer.setPixelRatio(p);composer.setSize(w,h);",
+"composer.setPixelRatio(p);composer.setSize(w,h);partage(gl,composer);"
+],
+[
+"vitrine.js",
+"import {etabli} from './etabli.js';",
+"import {etabli} from './etabli.js';\nimport {partage} from './econome.js';"
+],
+[
+"jeu.js",
+"  end(t){const last=",
+"  end(t){W.serre?.veille(false);const last="
+],
+[
+"compte.js",
+"textures:2,",
+"textures:2,serre:1,"
+],
+[
+"menu.js",
+"textures:['Textures',",
+"serre:['Images compressées','Range les images des armes, des soldats et des maisons dans le format de ta carte graphique : quatre fois moins de mémoire, sans différence à l’œil. Mets « Non » seulement si une arme ou un soldat s’affiche mal. Change au prochain lancement du jeu.'],textures:['Textures',"
+],
+[
+"menu.js",
+"[[0,'Légères'],[1,'Normales'],[2,'Fines']])+O.c('rendu'",
+"[[0,'Légères'],[1,'Normales'],[2,'Fines']])+(phone?'':O.c('serre','Images compressées',YN))+O.c('rendu'"
+],
+[
+"menu.js",
+"'ipsMax','textures',",
+"'ipsMax','textures','serre',"
+]
+]

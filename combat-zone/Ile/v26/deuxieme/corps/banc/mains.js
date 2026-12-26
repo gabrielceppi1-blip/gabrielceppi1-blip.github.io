@@ -1,0 +1,2 @@
+cz_.gl.toneMappingExposure=1.2;const P=[];for(const[t,k,arm]of A.p){const o={k,arm,clip:'vise',n:12,dt:.05};P.push([t+' : main droite',o,[[.62,1.52,-.62],[.10,1.38,-.28],17]],[t+' : main gauche',o,[[-.62,1.30,-.98],[-.02,1.40,-.56],17]],[t+' : dessous',o,[[.05,.98,-1.05],[.06,1.38,-.42],22]],[t+' : recharge .3',{k,arm,clip:'recharge',n:14,dt:.05,reload:2,t:.3},[[-.75,1.45,-1.05],[0,1.28,-.38],24]],[t+' : recharge .6',{k,arm,clip:'recharge',n:28,dt:.05,reload:2,t:.6},[[-.75,1.45,-1.05],[0,1.28,-.38],24]])}
+return{[A.f]:await planche(P,5,360,330)}

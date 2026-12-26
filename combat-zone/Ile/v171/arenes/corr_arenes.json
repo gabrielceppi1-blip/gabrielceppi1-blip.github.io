@@ -1,0 +1,67 @@
+[
+[
+"jeu.js",
+"fallen(y){mode='mort'",
+"fallen(y){leave();mode='mort'"
+],
+[
+"jeu.js",
+"last();return}mode='mort';",
+"last();return}if(mode==='missile')leave();mode='mort';"
+],
+[
+"jeu.js",
+"NAGE.arrete();arm=ARMS[0];",
+"NAGE.arrete();for(const g of nades.splice(0))scene.remove(g.o);arm=ARMS[0];"
+],
+[
+"jeu.js",
+"{follow(dt);const f=",
+"{follow(dt);nadeMove(dt);const f="
+],
+[
+"series.js",
+"const q=W.here?.K.mini?room():c.clearing(AI.player.x,AI.player.z,4,16);",
+"let q;for(let i=0;i<9&&!(q&&AI.free(AI.ix(...q)));i++)q=W.here?.K.mini?room():c.clearing(AI.player.x,AI.player.z,4,16);"
+],
+[
+"modes.js",
+"if(first||V.mode==='rd'){const s=",
+"if(first&&team()||V.mode==='rd'){const s="
+],
+[
+"modes.js",
+"continue;return{x:X,z:Z}",
+"continue;if(i<200&&AI.actors.some(a=>a.alive&&a.team!==t&&AI.sight(a,{x:X,y:under({x:X,z:Z}),z:Z})))continue;return{x:X,z:Z}"
+],
+[
+"modes.js",
+" if(tdm()){if(V.us>=V.goal||V.them>=V.goal",
+" if(SR.busy)V.hold=1;if((V.hold-=dt)>0)return;if(tdm()){if(V.us>=V.goal||V.them>=V.goal"
+],
+[
+"modes.js",
+"if(V.phase!=='jeu'&&V.phase!=='fin')return;V.why=why;end(true)",
+"if(!V.on||V.phase==='bilan')return;V.why=why;end(true)"
+],
+[
+"modes.js",
+"c.stand(p.x,under(p),p.z,Math.atan2(p.x,p.z))",
+"c.stand(p.x,under(p),p.z,face(p))"
+],
+[
+"modes.js",
+"const under=p=>",
+"const face=p=>{const o=v3(p.x,under(p)+1.6,p.z),g=Math.atan2(p.x,p.z);for(const k of[0,.5,-.5,1,-1,1.6,-1.6,2.3,-2.3,3.1])if(!W.shot({origin:o,direction:v3(-Math.sin(g+k),0,-Math.cos(g+k))},4))return g+k;return g};\nconst under=p=>"
+],
+[
+"modes.js",
+"-G.busy.z)>.7||!p.alive))",
+"-G.busy.z)>.7||!p.alive||V.phase!=='jeu'))"
+],
+[
+"modes.js",
+"if(V.bomb?.by===a)V.bomb={x:a.x,",
+"if(V.bomb?.by===a||V.plant&&Math.hypot(a.x-V.plant.x,a.z-V.plant.z)<2)V.work=0;if(V.bomb?.by===a)V.bomb={x:a.x,"
+]
+]

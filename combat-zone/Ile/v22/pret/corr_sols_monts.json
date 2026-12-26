@@ -1,0 +1,182 @@
+[
+[
+"monde.js",
+"import {nature} from './nature.js';",
+"import {nature} from './nature.js';\nimport {creuse,poseVilles,campagne,dalle,DALLES,peauQuai} from './sols_monts.js';"
+],
+[
+"monde.js",
+" await step('Relief de la carte…',12);const Q=quatre(),",
+" await step('Relief de la carte…',12);if(ILE===2&&F['sol_paves_col.webp']){SM=creuse(PL,H,N,A);for(let i=0;i<half.length;i++)half[i]=T.DataUtils.toHalfFloat(H[i]);hauteur.needsUpdate=true;NAT.masque.dans=SM.masque}const Q=quatre(),"
+],
+[
+"monde.js",
+"/** One kind of material per use: open air, baked rooms, furniture, halls, leaves. */",
+"/** The streets of the valley (sols_monts.js): what a foot meets there. */let SM=null,QUAI=null;const PEAU=!!F['sol_paves_col.webp'];\n/** One kind of material per use: open air, baked rooms, furniture, halls, leaves. */"
+],
+[
+"monde.js",
+"r=road(x,z);return r&&y>r.h-.9&&",
+"r=road(x,z);if(SM&&!petite){const q=SM.hauteur(x,z);if(q!==null&&y>q-.9&&!(r?.b&&y>r.h-.9))return Math.max(q,h)}return r&&y>r.h-.9&&"
+],
+[
+"monde.js",
+"tarmac=(routes,ponts,to)=>routes.forEach((r,ri)=>{",
+"tarmac=async(routes,ponts,to)=>{if(PEAU&&routes.length){const o=await campagne(routes,ponts,petite?null:SM,{tex,terrain,ombre:uOmbre,phone:phone||LEGER});if(o)to.add(o)}routes.forEach((r,ri)=>{"
+],
+[
+"monde.js",
+"o.receiveShadow=true;o.renderOrder=1;to.add(o);\n  // The slab of the bridges.",
+"o.receiveShadow=true;o.renderOrder=1;if(!PEAU)to.add(o);\n  // The slab of the bridges."
+],
+[
+"monde.js",
+"o.castShadow=o.receiveShadow=true;o.userData.pont=1;to.add(o)}})}",
+"o.castShadow=o.receiveShadow=true;o.userData.pont=1;to.add(o)}})}}"
+],
+[
+"monde.js",
+"\ntarmac(PL.routes,PL.ponts,fixed);",
+"\nawait tarmac(PL.routes,PL.ponts,fixed);if(SM)await poseVilles(SM,{tex,phone:phone||LEGER,to:fixed,ombre:uOmbre});"
+],
+[
+"monde.js",
+"tarmac(m.routes,m.routes.map(()=>[]),extra);",
+"await tarmac(m.routes,m.routes.map(()=>[]),extra);"
+],
+[
+"monde.js",
+"async function slab([kind,x,y,w,h,d=0],to,i){",
+"async function slab([kind,x,y,w,h,d=0],to,i){if(PEAU&&DALLES[kind]){to.add(await dalle([kind,x,y,w,h,d],{tex,terrain,ombre:uOmbre},i));return}"
+],
+[
+"monde.js",
+"for(const[i,d]of(PL.dalles??[]).entries()){await slab(",
+"for(const[i,d]of(PL.dalles??[]).entries()){if(SM?.paves.has(i))continue;await slab("
+],
+[
+"monde.js",
+"return{serre:press,nat:NAT,",
+"return{serre:press,nat:NAT,get sols(){return SM},"
+],
+[
+"monde.js",
+"epaves(PL,terrain,PL.ile??1);await build(PL.inst);",
+"epaves(PL,terrain,PL.ile??1);if(PEAU&&ILE===2)QUAI=await peauQuai({tex,ombre:uOmbre});await build(PL.inst);"
+],
+[
+"monde.js",
+"function material(n,kind,a){",
+"function material(n,kind,a){if(QUAI&&n==='Dalle'&&kind==='air'&&/^(quai|heliport)$/.test(a))return QUAI;"
+],
+[
+"nature.js",
+" const t=new T.DataTexture(M,N,N);t.minFilter=",
+" if(!K)masque.dans?.(M,N);const t=new T.DataTexture(M,N,N);t.minFilter="
+],
+[
+"nature.js",
+"const LAYERS=8,TILE=.40;",
+"const LAYERS=window.FICHIERS['nat_sol9.webp']?10:8,NEUF=LAYERS>8,TILE=.40;"
+],
+[
+"nature.js",
+"async function pile(name,size,color){if(color&&serre?.fin){",
+"async function pile(name,size,color){if((color||NEUF)&&serre?.fin){"
+],
+[
+"nature.js",
+"{fin:true,kind:'c',cote:size,brut:true}",
+"{fin:true,kind:color?'c':'d',cote:size,brut:true}"
+],
+[
+"nature.js",
+"T.RGBA_BPTC_Format);t.colorSpace=T.SRGBColorSpace;",
+"T.RGBA_BPTC_Format);if(color)t.colorSpace=T.SRGBColorSpace;"
+],
+[
+"nature.js",
+"async function load(){const s=light||phone||small<.5?512:1024;[uC.value,uR.value,sheet]=await Promise.all([pile('nat_sol',s,true),pile('nat_rel',Math.min(512,s),false)",
+"async function load(){const s=light||phone||small<.5?512:1024,g=NEUF&&s>512&&small>=1&&serre?.fin?2:1;[uC.value,uR.value,sheet]=await Promise.all([pile('nat_sol',s*g,true),pile('nat_rel',Math.min(512,s)*g,false)"
+],
+[
+"nature.js",
+"float W[8];W[0]=(1.-dirt)*(1.-.92*wood);",
+"float W[9];vec3 up0=inverseTransformDirection(normalize(vNormal),viewMatrix);vec3 ge=cross(dFdx(vW),dFdy(vW));float gl2=dot(ge,ge);ge=gl2>1e-20?ge/sqrt(gl2):up0;ge*=ge.y<0.?-1.:1.;/* the true face of the ground: on a bank the smoothed one says it is gentle */float raide=1.-min(up0.y,mix(up0.y,ge.y,.8));W[8]=0.;W[0]=(1.-dirt)*(1.-.92*wood);"
+],
+[
+"nature.js",
+"W[7]=smoothstep(.3,.6,k.g+(n3-.5)*.2)*1.8;",
+"W[7]=smoothstep(.3,.6,k.g+(n3-.5)*.2)*1.8;${NEUF?'W[8]=monts*(smoothstep(.10,.34,k.b+(n3-.5)*.30+(n-.5)*.16)*1.7+smoothstep(.09,.17,raide+(n3-.5)*.08)*dirt*1.1)*(1.-.8*road)*(1.-smoothstep(.20,.30,raide));W[4]+=.35*dirt*smoothstep(.10,.22,raide);':''}"
+],
+[
+"nature.js",
+"for(int i=0;i<8;i++){float v=W[i];",
+"for(int i=0;i<9;i++){float v=W[i];"
+],
+[
+"nature.js",
+"vec3 ra=texture(mr,vec3(uv,float(a))).xyz,",
+"${NEUF?'/* the same picture turned and moved, by patches: no pattern is seen */float qa=smoothstep(.40,.60,n3*.6+n*.4+.10*sin(w.x*.31+2.*sin(w.y*.23)));vec2 uw=vec2(w.x*.799-w.y*.602,w.x*.602+w.y*.799)*.337+.37;if(D<14.){vec3 V=normalize(cameraPosition-vW);float hq=texture(mr,vec3(uv,float(a))).z-.5;uv+=V.xz/max(V.y,.35)*hq*.024*smoothstep(14.,6.,D);}':''}vec3 ra=texture(mr,vec3(uv,float(a))).xyz,"
+],
+[
+"nature.js",
+"vec3 ca=texture(mc,vec3(uv,float(a)),3.5*fz).rgb;ca=mix(ca,texture(mc,vec3(w.yx*.093+.2+wv,float(a))).rgb,.30+.45*far);",
+"vec3 ca=texture(mc,vec3(uv,float(a)),3.5*fz).rgb;${NEUF?'{vec3 cw=texture(mc,vec3(uw,float(a)),3.*fz).rgb,rw=texture(mr,vec3(uw,float(a))).xyz;float g=smoothstep(.35,.65,qa+(rw.z-ra.z)*.5*qa*(1.-qa)*4.);ca=mix(ca,cw,g);vec2 rn=rw.xy*2.-1.;rn=vec2(rn.x*.799-rn.y*.602,rn.x*.602+rn.y*.799);ra=mix(ra,vec3(rn*.5+.5,rw.z),g);}':''}ca=mix(ca,texture(mc,vec3(w.yx*.093+.2+wv,float(a))).rgb,${NEUF?'.12+.55*far':'.30+.45*far'});"
+],
+[
+"nature.js",
+"r1*=.55+.9*mix(r2.z,.12+.42*n+.42*n3,.85*fz);",
+"r1*=.55+.9*mix(r2.z,.12+.42*n+.42*n3,.85*fz);${NEUF&&ILE===2?'{float li=vW.y*.62+2.6*n+1.3*n3+.05*w.x+.03*w.y,b1=.5+.5*sin(li*2.1),b2=.5+.5*sin(li*5.7+1.3*n3);r1*=mix(1.,(.80+.34*b1)*(.90+.18*b2),smoothstep(.10,.45,raide));r1=mix(r1,r1*vec3(1.10,1.,.86),smoothstep(.4,.8,n2)*.8);if(D<9.){vec3 r3=texture(mr,vec3(g1*4.7,6.)).xyz*tn.x+texture(mr,vec3(g2*4.7,6.)).xyz*tn.z+texture(mr,vec3(g3*4.7,6.)).xyz*tn.y;float k9=smoothstep(9.,3.,D);r1*=1.+(r3.z-.5)*.7*k9;r2.xy+=(r3.xy-.5)*.7*k9;}}':''}"
+],
+[
+"nature.js",
+"col*=(.70+.62*n2)*(.86+.28*n)*(1.-.20*rut);",
+"${NEUF?'if(D<5.5){float k9=smoothstep(5.5,1.6,D)*(1.-.7*gs);vec3 r9=texture(mr,vec3(uv*3.7+.3,a==0?5.:float(a))).xyz;gN+=(r9.xy*2.-1.)*.45*k9*(1.-ro);col*=1.+(r9.z-.5)*.55*k9*(1.-ro);}':''}col*=(.70+.62*n2)*(.86+.28*n)*(1.-.20*rut);${NEUF?'/* from the hills: meadows drier on the ridges, darker in the folds, scattered by the wind */{float m4=texture(mr,vec3(w*.0023+.61,1.)).z,m5=texture(mr,vec3(w.yx*.0101+.17,5.)).z;col*=mix(vec3(1.),mix(vec3(.80,.90,.86),vec3(1.20,1.08,.84),smoothstep(.30,.70,m4*.6+m5*.4)),.30+.55*far);}':''}"
+],
+[
+"nature.js",
+"vec3 l=texture(mc,vec3(uv,2.),3.5*fz).rgb*vec3(1.75,1.10,.55);",
+"vec3 l=texture(mc,vec3(uv,2.),3.5*fz).rgb*${NEUF?'vec3(1.45,1.02,.62)':'vec3(1.75,1.10,.55)'};"
+],
+[
+"nature.js",
+"gN=mix(gN,(texture(mr,vec3(wa*.105,7.)).xy-.5)*1.5+(texture(mr,vec3(w.yx*.021,7.)).xy-.5)*.9,ng);",
+"gN=mix(gN,(texture(mr,vec3(wa*.105,7.)).xy-.5)*1.5+(texture(mr,vec3(w.yx*.021,7.)).xy-.5)*.9${NEUF?'+(D<24.?(texture(mr,vec3(w*.31,9.)).xy-.5)*1.3*smoothstep(24.,8.,D):vec2(0.))':''},ng);"
+],
+[
+"nature.js",
+"m.customProgramCacheKey=()=>'sol16';return m}",
+"m.customProgramCacheKey=()=>'sol17';return m}"
+],
+[
+"nature.js",
+"W[3]=dirt*(.12+.95*smoothstep(.40,.85,wet))+rut*.7;",
+"W[3]=dirt*(${NEUF?'.04+.80*smoothstep(.58,.98,wet)':'.12+.95*smoothstep(.40,.85,wet)'})+rut*.7;"
+],
+[
+"nature.js",
+"float dw=wet*(dirt*.75+.25);",
+"${NEUF?'col=mix(col,col*vec3(1.55,1.42,1.22),mu*(1.-ro)*.75);':''}float dw=wet*(dirt*.75+.25);"
+],
+[
+"nature.js",
+"ro=smoothstep(.35,.62,k.b+(hh-.5)*.3);",
+"ro=smoothstep(.35,.62,k.b+(hh-.5)*.3)${NEUF?';ro=max(ro,monts*smoothstep(.17,.29,raide+(n3-.5)*.10+(hh-.5)*.05))':''};"
+],
+[
+"nature.js",
+"vec3 tn=pow(abs(inverseTransformDirection(normalize(vNormal),viewMatrix)),vec3(5.));",
+"vec3 tn=pow(abs(normalize(up0*.35+ge)),vec3('+(NEUF?'9.':'5.')+'));"
+],
+[
+"nature.js",
+"g3*.23,6.)).rgb*tn.y),.45+.4*far);",
+"g3*.23,6.)).rgb*tn.y),'+(NEUF?'.10+.62*smoothstep(4.,40.,D)':'.45+.4*far')+');"
+],
+[
+"nature.js",
+"col=mix(col,r1,ro);gN=mix(gN,r2.xy*2.-1.,ro);}",
+"col=mix(col,r1,ro);gN=mix(gN,r2.xy*2.-1.,ro);${NEUF?'hh=mix(hh,r2.z,ro);':''}}"
+]
+]

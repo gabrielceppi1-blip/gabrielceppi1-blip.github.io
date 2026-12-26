@@ -1,0 +1,368 @@
+{
+ "voirie": {
+  "raides": [
+   "route 213.9 296.2 32 0 1",
+   "route 209 295.2 32 0 1",
+   "route 204.1 294.2 33 0 1",
+   "route -193.3 145.8 36 0 1",
+   "route -137.6 -280.1 33 0 1",
+   "route -129.2 -279.7 32 0 1",
+   "route -120 -283.2 33 0 1",
+   "rue -66.2 25.7 31 7 8",
+   "rue -66.2 26.7 31 7 8",
+   "rue -66.2 26.7 31 7 8",
+   "rue -66.3 27.7 32 7 8",
+   "paves -13.3 290.3 41 3 4",
+   "paves -13.8 289.2 36 4 5",
+   "paves -105.6 -290.4 36 7 8",
+   "paves -106.1 -289.6 37 7 8",
+   "paves -117.4 -284.8 32 0 1",
+   "chemin -483.5 79.1 41 7 8",
+   "chemin -484.2 78.4 41 7 8",
+   "chemin -343.8 34.2 32 0 1",
+   "chemin -344.6 33.6 33 0 1",
+   "chemin 103.5 276.7 31 5 6",
+   "chemin 104.3 276.9 34 6 7",
+   "chemin 104.3 276.9 32 6 7",
+   "chemin 104.6 277 34 7 8",
+   "chemin 104.6 277 34 7 8",
+   "chemin -131.3 323 38 4 5",
+   "chemin -130.9 322.3 37 5 6",
+   "chemin 318.4 455.1 35 7 8",
+   "chemin 317.9 454.3 34 7 8",
+   "chemin 309.6 440.6 35 7 8",
+   "chemin 309.1 439.7 32 7 8",
+   "chemin 475.4 221.4 31 1 2",
+   "chemin 475.4 221.4 33 1 2",
+   "chemin 475.6 221.2 30 2 3",
+   "chemin 326.9 86.6 32 7 8",
+   "chemin 326.9 86.6 38 7 8",
+   "chemin 327.7 86 34 7 8"
+  ],
+  "bords": 22964,
+  "bords à plus de 10 cm du sol": 221,
+  "pire bord cm": 2621.9,
+  "points de chaussée sous la terre": 165,
+  "chaussée m2": 82023,
+  "m2 sur plus de 30 degrés": 10.78,
+  "pente la plus raide de la chaussée": 41.2,
+  "croisements": 85,
+  "pire écart à un croisement cm": 7.5,
+  "points de rail": 12944,
+  "raccords de rail ouverts": 0,
+  "points de rail enterrés": 0,
+  "points de rail en l air (hors ponts)": 57,
+  "pente du train %": 4.5,
+  "sauts du train": 0,
+  "pas du marcheur": 195153,
+  "marches trop hautes": 47,
+  "trous sous les pieds": 87,
+  "ou": "+,RAIL,-136,186 -,RAIL,-136,186 +,barrage,194,297 +,barrage,193,297 +,barrage,193,296 -,barrage,192,296 -,barrage,189,296 -,barrage,189,296",
+  "triangles": 1653555,
+  "dont vus de près seulement": 716688,
+  "sommets": 2156642,
+  "formes": 349,
+  "formes avec un nombre faux": 0,
+  "ponts": "acier 100 m, acier 128 m, acier 127 m, acier 54 m, acier 44 m, acier 53 m, acier 210 m, acier 222 m, acier 36 m, acier 41 m, arches 33 m, arches 83 m, arches 86 m, arches 5 m, arches 202 m, arches 144 m, arches 166 m, arches 26 m, arches 13 m, arches 180 m, arches 48 m, arches 38 m, arches 53 m, arches 74 m, arches 65 m, arches 30 m, arches 12 m, arches 40 m, arches 80 m, arches 78 m, arches 153 m",
+  "tunnels": "73 m, 265 m, 64 m, 32 m",
+  "passages": 11,
+  "objets": 1555,
+  "murs": 4682
+ },
+ "pose": {
+  "arbres refuses": 391,
+  "buissons": 2516
+ },
+ "vie": {
+  "lampadaires": 131,
+  "voitures": 211,
+  "murs": 535,
+  "coffres": 39,
+  "panneaux": 49,
+  "abris_ajoutes": 79,
+  "plus_loin_d_un_abri": 26.9,
+  "vues_longues": {
+   "directions": 68352,
+   "avant": [
+    6388,
+    898
+   ],
+   "apres": [
+    4477,
+    898
+   ],
+   "haies": 705,
+   "plants": 6132
+  },
+  "pose": {
+   "objets_reposes": 6342,
+   "otes_sur_une_pente": 55,
+   "otes_seuls": 23
+  },
+  "objets": {
+   "lampadaire_route": 85,
+   "auto2_berline": 58,
+   "auto2_citadine": 32,
+   "camionnette": 36,
+   "break_bleu": 20,
+   "auto2_citadine_epave": 21,
+   "camion_armee": 17,
+   "fourgon": 8,
+   "break_armee": 6,
+   "tracteur_rouge": 13,
+   "lampadaire_rue": 32,
+   "lampadaire_square": 14,
+   "poubelle_ville": 38,
+   "poubelle_metal": 28,
+   "palettes": 80,
+   "caisse": 75,
+   "velo": 36,
+   "banc_ville": 30,
+   "banc_bois": 29,
+   "poubelle_zinc": 6,
+   "tonneaux": 22,
+   "botte": 12,
+   "stere": 51,
+   "caisse_b": 54,
+   "bidons": 30,
+   "futs_peints": 16,
+   "caisse_armee": 29,
+   "sacs_bas": 7,
+   "sacs_sable": 5,
+   "barriere_foule": 2,
+   "linge": 2,
+   "clotures": 15,
+   "etal_fruits": 5,
+   "etal_fromages": 1,
+   "etal_miel": 2,
+   "kiosque": 1,
+   "parasol": 4,
+   "abribus_bleu": 2,
+   "table_pique": 4,
+   "barque": 1,
+   "botte_ronde": 3,
+   "mur de ruine": 250,
+   "charrettes": 3,
+   "chateau stand2": 3,
+   "chateau bosquet": 31,
+   "chateau foin2": 7,
+   "chateau camp": 5,
+   "chateau haie": 43,
+   "chateau bosquet2": 12,
+   "chateau ruinette": 6,
+   "chateau bois": 0,
+   "chateau pique": 3,
+   "stade": 243,
+   "groupes VERTIGE": 60,
+   "groupes PORT-ROUILLE": 43,
+   "groupes FORT-SILENCE": 53,
+   "groupes MIDI-PILE": 27,
+   "groupes COUDE-À-COUDE": 15,
+   "groupes CLAIR-ALLÉE": 16,
+   "groupes BOTTE-D'OR": 28,
+   "groupes BRAISE-NOIRE": 21,
+   "groupes COUP-FRANC": 33,
+   "groupes CLAQUE-DENTS": 27,
+   "groupes GARE-MINUIT": 10,
+   "groupes TÔLE-FROIDE": 10,
+   "groupes MORTE-LUNE": 9,
+   "groupes NOIR-CORBEAU": 7,
+   "groupes EAU-QUI-DORT": 53,
+   "muret_ruine_b": 21
+  }
+ },
+ "jeu": {
+  "reseau_bots": {
+   "points": 3304,
+   "liens": 7871,
+   "hors_du_reseau": 314,
+   "quartiers_sans": []
+  },
+  "portes": {
+   "vues": 291,
+   "bloquees": [
+    [
+     "chateau_est",
+     "NOIR-CORBEAU",
+     -4.5,
+     -644,
+     66
+    ],
+    [
+     "chateau_ouest",
+     "NOIR-CORBEAU",
+     -4.5,
+     -644,
+     66
+    ]
+   ],
+   "nb_bloquees": 2
+  },
+  "tyroliennes": [
+   [
+    "Montée de l'Aiguille",
+    "monte",
+    99.7,
+    "libre 0.8",
+    "deplace 10/10 releve 0/0",
+    "pieds 3.6 / 3.2"
+   ],
+   [
+    "Montée du Piton",
+    "monte",
+    62.1,
+    "libre 5.5",
+    "deplace 0/0 releve 0/0",
+    "pieds 5.6 / 3.8"
+   ],
+   [
+    "Saut du Piton",
+    "descend",
+    86.6,
+    "libre 2.7",
+    "deplace 0/0 releve 0/0",
+    "pieds 3.7 / 2.6"
+   ],
+   [
+    "Belvédère > Vollaire",
+    "descend",
+    34.7,
+    "libre 33.7",
+    "deplace 9/9 releve 0/0",
+    "pieds 44.2 / 34.2"
+   ],
+   [
+    "Vollaire > Arcades",
+    "descend",
+    32.6,
+    "libre 23.8",
+    "deplace 9/7 releve 0/0",
+    "pieds 34.2 / 24.5"
+   ],
+   [
+    "Saut du Cap",
+    "descend",
+    150.3,
+    "libre 1",
+    "deplace 0/65 releve 0/0",
+    "pieds 3.9 / 3.2"
+   ],
+   [
+    "Plongeon du Barrage",
+    "descend",
+    79.9,
+    "libre 2.1",
+    "deplace 0/94 releve 0/0",
+    "pieds 16.5 / 3.3"
+   ],
+   [
+    "Descente Rousse",
+    "descend",
+    107.9,
+    "libre 1.3",
+    "deplace 5/0 releve 0/0",
+    "pieds 3.6 / 3.2"
+   ]
+  ],
+  "batiments": {
+   "poses": 314,
+   "sol_sous_les_murs": "34 (fermés par un soubassement)",
+   "exemples": [
+    [
+     "immeuble_zinc",
+     "VERTIGE",
+     1
+    ],
+    [
+     "mitoyenne_1",
+     "COUDE-À-COUDE",
+     0.3
+    ],
+    [
+     "mitoyenne_f1",
+     "COUDE-À-COUDE",
+     1.2
+    ],
+    [
+     "mitoyenne_3",
+     "COUDE-À-COUDE",
+     1.1
+    ],
+    [
+     "mitoyenne_f2",
+     "COUDE-À-COUDE",
+     0.7
+    ],
+    [
+     "mitoyenne_2",
+     "COUDE-À-COUDE",
+     0.2
+    ]
+   ],
+   "terre_contre_les_murs": 14,
+   "ou": [
+    [
+     "station_corvanne",
+     "GARE-MINUIT",
+     2.7
+    ],
+    [
+     "mitoyenne_f1",
+     "COUDE-À-COUDE",
+     1.5
+    ],
+    [
+     "mitoyenne_1",
+     "COUDE-À-COUDE",
+     1.1
+    ],
+    [
+     "immeuble_zinc",
+     "VERTIGE",
+     1
+    ],
+    [
+     "mitoyenne_3c",
+     "COUDE-À-COUDE",
+     1
+    ],
+    [
+     "mitoyenne_f1c",
+     "COUDE-À-COUDE",
+     0.9
+    ],
+    [
+     "mitoyenne_3b",
+     "COUDE-À-COUDE",
+     0.9
+    ],
+    [
+     "mitoyenne_f1",
+     "COUDE-À-COUDE",
+     0.9
+    ],
+    [
+     "mitoyenne_2",
+     "COUDE-À-COUDE",
+     0.8
+    ],
+    [
+     "mitoyenne_1b",
+     "COUDE-À-COUDE",
+     0.8
+    ]
+   ]
+  },
+  "arbres": {
+   "nombre": 9685,
+   "dans_un_mur": 8,
+   "sur_une_route": 0,
+   "sur_les_rails": 0
+  },
+  "objets": 20956,
+  "batiments_au_meme_endroit": 21,
+  "vehicules": 26,
+  "boutiques": 10,
+  "helis": 2
+ }
+}

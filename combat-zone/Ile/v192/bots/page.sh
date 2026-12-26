@@ -1,0 +1,5 @@
+# bash page.sh <avant|apres> script args… : one blind page without a graphics card (1.2 GB), rebuilt, closed at the end
+S=/tmp/claude-0/s/676820219990/scratchpad; D=$S/v192/bots; cd $D; w=$1; shift; AT=$S/v17/outils/m2/at_libre.sh; export BASE=$S/v191/Tout
+if [ $w = avant ]; then mkdir -p av/log; for l in f essais Plan Essai outils; do ln -sfn ../$l av/$l; done; export DOSSIER=$D/av PORT=9641; elif [ $w = ens ]; then python3 verifie.py; export DOSSIER=$D/tout4 PORT=9642 BASE=$D/ens; mkdir -p tout4/log; for l in f essais Plan Essai outils; do ln -sfn ../$l tout4/$l; done; else export DOSSIER=$D PORT=9640; fi
+cd $DOSSIER; bash $S/v15/outils/refaire.sh $DOSSIER 2>&1 | tail -2; bash $AT fermer > /dev/null; echo aveugle > .genre; (AVEUGLE=1 exec setsid nohup node $D/outils/atelier6.cjs $DOSSIER $PORT > atelier.log 2>&1 </dev/null) & for i in $(seq 1 40); do curl -s -m 1 http://127.0.0.1:$PORT/liste.json > /dev/null && break; sleep .25; done
+PRIO=1 bash $AT neuf mode=rien ile=2 2>&1 | tail -1 | cut -c1-300; for a in "$@"; do timeout 175 bash $AT run essais/${a%%=*} s=165 "args=${a#*=}" 2>&1 | cut -c1-6500; echo; done; bash $AT fermer; echo FINI $(date -u +%H:%M:%S)

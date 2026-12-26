@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/bots/banc; M=$1; O=../log/final_$2.txt; : > $O; r(){ timeout 280 node $M "$1" >> $O 2>&1; }
+r '{"k":"face","n":100,"arene":1,"D":[8,20,40]}'; r '{"k":"face","n":100}'; for s in 11 5 9 21; do r "{\"k\":\"mme\",\"n\":8,\"seed\":$s}"; r "{\"k\":\"mme\",\"n\":8,\"seed\":$s,\"vif\":0.2,\"p\":0.37}"; done; r '{"k":"face","n":100,"arene":1,"D":[8,20,40],"vif":0.2,"p":0.37,"niv":["mix"]}'; r '{"k":"face","n":100,"vif":0.2,"p":0.37,"niv":["mix"]}'; r '{"k":"dos","n":60,"D":[12,30]}'; echo FINF >> $O

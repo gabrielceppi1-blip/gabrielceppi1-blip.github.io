@@ -1,0 +1,3 @@
+import{P,H0}from'../outils/sol.mjs';import{lit}from'../neuf/commun27.js';import fs from'fs';
+const W=JSON.parse(fs.readFileSync(new URL('../pret/m2_reseau.json',import.meta.url))).W;
+for(const r of [...P.routes,{nom:'RAIL',pts:P.rail.pts}]){const e=r.pts.map(p=>p[2]-lit(H0,p[0],-p[1])),w=W.find(w=>w.nom===r.nom);let m=0;/* plan height against mine */const D=r.pts.map(p=>{let b=1e9,k=0;w.P.forEach((q,i)=>{const d=Math.hypot(q[0]-p[0],q[1]+p[1]);if(d<b){b=d;k=i}});return w.h[k]-p[2]});console.log(r.nom,'plan-sol',Math.min(...e).toFixed(1),Math.max(...e).toFixed(1),'moi-plan',Math.min(...D).toFixed(1),Math.max(...D).toFixed(1),r.pts.length,w.P.length,JSON.stringify(e.map((v,i)=>[i,+v.toFixed(1)]).filter(v=>Math.abs(v[1])>3).slice(0,4)))}

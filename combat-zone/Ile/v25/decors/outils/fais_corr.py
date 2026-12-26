@@ -1,0 +1,14 @@
+"""The few hooks in the files of the game (S/v21/Final), short and precise."""
+import json, sys
+S = "/tmp/claude-0/s/676820219990/scratchpad"; F = S + "/v21/Final/"; C = []; T = {}
+def r(f, a, b):
+    t = T.setdefault(f, open(F + f).read()); assert t.count(a) == 1, (f, t.count(a), a); T[f] = t.replace(a, b); C.append([f, a, b])
+r("monde.js", "import {garnir,soupe} from './dedans.js';", "import {garnir,soupe} from './dedans.js';\nimport {peauDecor,balancoires,lampes,lueurs,VIE} from './decors2.js';\nimport {mur2 as murDecor} from './murs2.js';\n/* the swings and the light round the lamps of the island (made once the island stands) */let BAL=null,LU=null;")
+r("monde.js", "function material(n,kind,a){const key=n+'|'+kind+(kind==='in'||kind==='hall'?a:'');", "function material(n,kind,a){const key=n+'|'+kind+(kind==='in'||kind==='hall'?a:'');/* the places of 2.5: their own skins, whatever the layer */if(!M[key]&&(/^dec_/.test(n)||A[a]?.decor&&/^kit_/.test(n))){const m=Object.assign(base[n].clone(),{name:key});return M[key]=/^dec_/.test(n)?peauDecor(m,n):murDecor(m,n,{fond:/crepi/.test(n)?base.kit_moellon??null:null,fondNom:'kit_moellon',chute:.5})}")
+r("monde.js", "if(p.k!==undefined)g.setAttribute('eclat',", "if(p.c!==undefined)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4),4,true));if(p.k!==undefined)g.setAttribute('eclat',")
+r("monde.js", "const CLEAR=/^(Vitrage|Feuilles|Loin)|shrub|searsia|wire/;", "const CLEAR=/^(Vitrage|Feuilles|Loin|dec_feuilles)|shrub|searsia|wire/;")
+r("monde.js", "function choose(cam){leaves.length=0;NAT.suit(cam);", "function choose(cam){leaves.length=0;NAT.suit(cam);{if(!LU&&!here&&!phone&&!LEGER){if(PL.balancoires?.length)BAL=balancoires({scene,single,L:PL.balancoires});LU=lueurs({scene,L:lampes({PL,A,floor})})}const p=cam.position,t=temps.value,d=t-VIE.temps.value;VIE.temps.value=t;if(BAL){if(here)BAL.montre(false);else if(d>0&&d<1)BAL.tick(d,t,p,[{x:p.x,y:p.y-1.65,z:p.z}])}if(LU){if(here)LU.H.visible=LU.S.visible=false;else LU.tick(p)}}")
+r("ia.js", "for(const e of W.solids){if(e.leaf||/^(digue|viaduc", "const qD=body.clone();qD.radius=.32;for(const e of W.solids){if(e.leaf||/^(digue|viaduc")
+r("ia.js", "if(lx<b.min.x-m||lx>b.max.x+m||lz<b.min.z-m||lz>b.max.z+m)continue;", "if(lx<b.min.x-m||lx>b.max.x+m||lz<b.min.z-m||lz>b.max.z+m)continue;/* a place, not a block (playground, platform, petrol station): only what one truly bumps into */if(W.A[e.n]?.decor&&e.r>2.2){const g=W.floor(x,z,e.y+2);qD.start.set(x,g+.6,z);qD.end.set(x,g+1.35,z);if(W.touch(qD)){wall[ix(x,z)]=1;eau[ix(x,z)]=0}continue}")
+r("regles.js", "station:4,eglise:4};", "station:4,eglise:4,/* 2.5 */station_corvanne:6,vieille_station_granval:4,garage_trevanne:6,wagon_voyageurs:3,train_couvert:1,tente_accueil:2,serre_jardin:1};")
+json.dump(C, open(S + "/v25/decors/corr.json", "w"), ensure_ascii=False, indent=1); print(len(C), "accroches")

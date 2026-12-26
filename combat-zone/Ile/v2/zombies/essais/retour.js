@@ -1,0 +1,6 @@
+// A friend whose computer freezes for ARG.gel seconds in the middle of a round: is he still in the match when he comes back?
+if(!await partie('survie',ARG.carte??'ligne'))return out.join('\n');
+await ev('a',()=>{cz.TEST.aller(7);SVV.wait=2});const jouer_=async s=>{const t=Date.now();while(Date.now()-t<s*1000){await tous(o=>ROB(o.k,o),{k:6,im:1,vie:100,balles:1,aide:6});await sleep(20)}},dit=()=>tous(()=>[cz.NET.on,cz.BR.G.on,'manche '+SVV.wave,'morts '+cz.AI.actors.filter(a=>a.alive&&a.team==='z').length,cz.NET.others.map(a=>a.name+(a.muet?' muet':'')+(a.up?' debout':' couché')).join(),cz.NET.room.message,document.getElementById('annonce').textContent]);
+await jouer_(12);log('avant',await dit());
+const gel=ev('b',s=>{const t=Date.now();while(Date.now()-t<s*1000);return Math.round((Date.now()-t)/1000)},ARG.gel).catch(e=>'gel '+e.message);const t=Date.now();while(Date.now()-t<ARG.gel*1000+500){await ev('a',o=>ROB(o.k,o),{k:6,im:1,vie:100,balles:1,aide:9});await sleep(40)}
+log('gelé',await gel,'s ; pendant ce temps chez l’hôte',(await ev('a',()=>[cz.NET.on,cz.NET.others.map(a=>a.name+(a.muet?' muet':'')).join(),document.getElementById('annonce').textContent])));await jouer_(10);log('après',await dit());await fautes();return out.slice(-2).join('\n')

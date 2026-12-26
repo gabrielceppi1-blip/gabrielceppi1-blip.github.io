@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/juge/hors; : > ../log/marches.log; for m in ${@:-cloitre rotonde serre toits chai train palace theatre}; do nice -n 5 timeout 200 node marche_b.mjs $m ${N:-600} 2>&1 | tail -3 >> ../log/marches.log; done; echo FINI $(date -u +%T) >> ../log/marches.log

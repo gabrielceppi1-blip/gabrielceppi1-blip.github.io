@@ -1,0 +1,6 @@
+// Against the dead nothing has changed: what one starts with, the price and the effect of the full protection, the plates.
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,G=B.G,out=[],$=i=>document.getElementById(i),txt=e=>(e?.innerText||e?.textContent||'').replace(/\s+/g,' ').trim();
+if(G.on)B.quit();await zz(400);calm(0);cz.begin(A.m??'survie',undefined,A.carte);for(let i=0;i<150&&!G.on;i++)await zz(300);for(let i=0;i<60&&$('charge').style.display!=='none';i++)await zz(300);await zz(500);calm(1);go(1);
+out.push('départ zombies : survie '+G.survie+' armure '+G.armor+' plaques '+G.plates+' soins '+G.kits+' argent '+G.cash+' vite '+B.AM.X.vite+' objets '+txt($('objets'))+' niveaux « '+txt($('niveaux'))+' » '+$('niveaux').className);
+const s=cz.W.PL.inst.caisse_armee?.[0]??cz.W.PL.shops?.[0];if(s){B.shop([s[0],s[1]]);for(let k=0;k<3;k++){const e=$('shop'),c=[...e.querySelectorAll('.case')].find(b=>/Protection|Gilet/.test(b.innerText));if(c){out.push('case : '+txt(c));break}B.MK.turn(1)}G.cash=2000;const a=[G.armor,G.plates];B.buy('gilet');out.push('achat : '+a+' -> '+[G.armor,G.plates,G.cash]);B.shop(null)}
+G.armor=0;G.plates=2;cz.press('Digit3');go(.5);const v=B.AM.X.vite;go(1);out.push('une plaque : armure '+G.armor+' reste '+G.plates+' vite pendant '+v);B.quit();return out.join('\n')

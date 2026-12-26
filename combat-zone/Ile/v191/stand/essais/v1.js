@@ -1,0 +1,3 @@
+// True pictures: A.p = where one looks
+const N=A?.arme??'M4A1',SD=cz.SD;if(!SD.on){cz.C.a.options.vue3=0;cz.begin('sol',cz.arms.findIndex(a=>a.n===N));cz.show(true)}
+const pas=(s,f)=>{for(let i=0;i<s*60;i++){f?.(i);cz.tick(1/60);if(i%6===0)cz.draw(1/60,N_+=100)}};if(A.fait)new Function('cz','pas','SD',A.fait)(cz,pas,SD);if(A.ici)cz.go(A.ici[0],5.02,A.ici[1]);cz.look(A.l?.[0]??0,A.l?.[1]??-.03);cz.keys.M2=A.vise?1:0;pas(A.s??1.2,()=>{if(A.tir)cz.keys.M0=1;cz.look(A.l?.[0]??0,A.l?.[1]??-.03)});cz.keys.M0=0;return JSON.stringify([cz.state.calls,cz.state.tri,cz.state.fps,cz.gl.toneMappingExposure.toFixed(2),cz.scene.environmentIntensity,cz.sun?.intensity])

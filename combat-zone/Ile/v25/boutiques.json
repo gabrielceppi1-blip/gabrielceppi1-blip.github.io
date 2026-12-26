@@ -1,0 +1,37 @@
+{
+ "pourquoi": "une boutique meublée de O prend la place d'un commerce hors de Clervallon ; le reste est à M",
+ "places": [
+  {
+   "vieux": "epicerie",
+   "i": 0,
+   "neuf": "boutique_epicerie",
+   "lieu": "PORT-MÉRAL",
+   "x": 41.19,
+   "y": -271.41
+  },
+  {
+   "vieux": "commerce",
+   "i": 0,
+   "neuf": "boutique_quincaillerie",
+   "lieu": "PORT-MÉRAL",
+   "x": 61.04,
+   "y": -271.37
+  },
+  {
+   "vieux": "epicerie",
+   "i": 2,
+   "neuf": "boutique_boulangerie",
+   "lieu": "RIVEVERTE",
+   "x": -203.22,
+   "y": 116.56
+  },
+  {
+   "vieux": "epicerie",
+   "i": 3,
+   "neuf": "boutique_cafe",
+   "lieu": "BLANCHECOMBE",
+   "x": -11.03,
+   "y": 276.63
+  }
+ ]
+}

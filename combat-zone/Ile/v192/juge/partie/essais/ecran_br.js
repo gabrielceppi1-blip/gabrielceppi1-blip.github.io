@@ -1,0 +1,5 @@
+// Leaves the page on the island in the middle of putting a plate on (A.shop: the shop open), for a true picture of the screen.
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,G=B.G,AI=cz.AI,W=cz.W,$=i=>document.getElementById(i);
+if(!G.on||G.survie||G.arene){if(G.on)B.quit();await zz(400);calm(0);cz.begin('solo');for(let i=0;i<150&&!G.on;i++)await zz(300);for(let i=0;i<60&&$('charge').style.display!=='none';i++)await zz(300);await zz(500);calm(1);const s=W.PL.shops[0],j=AI.nearFree(s[0]+3,-s[1]+3);cz.go(AI.X(j),W.floor(AI.X(j),AI.Z(j),60),AI.Z(j))}
+cz.show(true);for(let i=AI.actors.length;i--;)if(i>8)AI.actors.splice(i,1);G.safe=1e6;go(1);if(G.shop)B.shop(null);G.sac=A.sac??2;G.armor=70;G.plates=2;G.kits=1;G.cash=1250;G.busy=null;if(!G.slots[0])B.drop({k:'arme',a:0,lv:2,set:{},n:30},0,-90,0);
+if(A.shop){B.shop(W.PL.shops[0]);if(A.voir)B.MK.key(A.voir)}else{B.use('plaque');go(.7,30);cz.draw(1/60,performance.now())}B.hud();document.getElementById('menu').style.display='none';return'prêt '+$('niveaux').textContent+' '+G.busy?.t+' '+$('p1').className

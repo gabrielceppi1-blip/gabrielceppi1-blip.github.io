@@ -1,0 +1,1 @@
+const G=cz.BR.G;if(G.on)cz.BR.quit();await new Promise(r=>setTimeout(r,300));if(cz.SALON.on)cz.SALON.close();calm(1);cz.begin(A.m,undefined,A.carte);for(let i=0;i<200&&!(G.on&&cz.W.here?.id===A.carte);i++)await new Promise(r=>setTimeout(r,200));G.safe=1e9;await new Promise(r=>setTimeout(r,300));return cz.W.here?.id+' '+G.on

@@ -1,0 +1,3 @@
+// one map, a few views: A.k the map, A.V [[name,x,y,z,tx,ty,tz,fov]] (three's axes), A.d folder
+const zz=ms=>new Promise(r=>setTimeout(r,ms));cz.begin('h24',undefined,A.k);for(let i=0;i<800;i++){await zz(150);if(cz.BR.G.on&&document.getElementById('charge').style.display==='none')break}
+cz.manual=true;cz.BR.G.safe=9999;for(let i=0;i<(A.n??30);i++)cz.tick(1/30);let tr=0,ms=0;cz.scene.traverse(o=>{if(o.isMesh&&/^deux/.test(o.name)){tr+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;ms++}});return 'prêt '+(tr/1000).toFixed(1)+' k triangles, '+ms+' maillages '+cz.W.here?.id+' 404: '+performance.getEntriesByType('resource').filter(e=>e.responseStatus===404).map(e=>e.name).join(' ')

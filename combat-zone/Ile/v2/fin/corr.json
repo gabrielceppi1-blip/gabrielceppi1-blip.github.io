@@ -1,0 +1,27 @@
+[
+ [
+  "page.html",
+  "<title>Combat Zone v1.9.2</title>",
+  "<title>Combat Zone v2</title>"
+ ],
+ [
+  "page.html",
+  "content:\"v1.9.2\"",
+  "content:\"v2\""
+ ],
+ [
+  "page.html",
+  "MULTIJOUEUR · v1.9.2</div>",
+  "MULTIJOUEUR · v2</div>"
+ ],
+ [
+  "jeu.js",
+  "version:'v1.9.2'",
+  "version:'v2'"
+ ],
+ [
+  "jeu.js",
+  ".join('.')+'-9';oublie();",
+  ".join('.')+'-10';oublie();"
+ ]
+]

@@ -1,0 +1,8 @@
+COMBAT ZONE V2.5, lieux vrais (aires de jeux, chemin de fer, stations-service, garage, rues, petits lieux).
+Formes, enseignes, panneaux, marques, noms : dessinés par nous (Voies de Montambre, Corvanne, Huiles Granval, Garage Trévanne, Val-Cendré : tout est inventé).
+Bases libres, toutes CC0 (domaine public, aucune mention obligatoire), de Poly Haven, https://polyhaven.com/a/<nom> :
+ images : rusty_metal_05 (dec_rouille), rough_linen (dec_toile), rubberized_track (dec_souple), playground_sand (dec_sable)
+ feuilles découpées (dec_feuilles) : nettle_plant, weed_plant_02, dandelion_01 ; la touffe d'herbe est dessinée par nous
+ petits objets (dec_objets, allégés) : old_tyre, fire_hydrant, tool_cart, portable_welding_cart, metal_tool_chest, drill_press_01, vintage_suitcase, Barrel_01, bench_vice_01, watering_can_metal_01, wicker_basket_01, wooden_crate_01, rubber_duck_toy, rusted_wheel_rim_01, garden_gnome, hand_truck, metal_toolbox, plastic_monobloc_chair_01, wooden_bucket_01, rusted_spade_01, trashbag, food_pears_asian_01, yellow_onion, sweet_potato, planter_box_01, barrel_stove, vintage_day_bed, CashRegister_01, adjustable_wrench, worn_metal_rack, wooden_picnic_table
+Matières déjà créditées par l'équipe T (kit_*, sol_*) ; paquets des étagères : équipe O.
+Caractères (dessinés dans l'image, SIL OFL) : Carlito, Patua One, Oleo Script, Alfa Slab One, Righteous, Yellowtail, DejaVu.

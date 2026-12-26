@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Dessine ta map</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;background:#23262a;color:#eee;font:15px/1.3 "Segoe UI",Roboto,Arial,sans-serif;user-select:none}
+#o{width:210px;flex:none;padding:14px;overflow:auto;display:flex;flex-direction:column;gap:6px}h1{font-size:19px;margin:0 0 4px}
+button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;border:2px solid transparent;border-radius:6px;background:#33383e;color:#eee;font:inherit;padding:5px 10px;cursor:pointer;text-align:left}button:hover{background:#40464d}button.on{border-color:#fff}
+button i{width:18px;height:18px;border-radius:4px;flex:none}hr{width:100%;border:0;border-top:1px solid #444;margin:4px 0}#ok{background:#4f8f33;font-weight:700;justify-content:center;min-height:46px}label{font-size:13px;color:#bbb}input{width:100%}
+#z{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:12px}canvas{background:#e9e4d6;touch-action:none;cursor:crosshair;max-width:100%;max-height:100%}
+@media(max-width:700px){body{flex-direction:column-reverse}#o{width:100%;max-height:44%;display:grid;grid-template-columns:1fr 1fr}h1,hr{display:none}}
+</style></head><body><div id="o"><h1>Dessine ta map</h1></div><div id="z"><canvas id="c" width="1500" height="1500"></canvas></div><script>
+const c=document.getElementById('c'),p=c.getContext('2d'),o=document.getElementById('o');
+const T=[['Route','#4a4a4a',34],['Chemin','#a9824f',16],['Bâtiment','#b5452f',0,1],['Grand bâtiment','#6d2a6b',0,1],['Arbres','#3f7a35',46],['Eau','#3b7fc4',60],['Colline / rocher','#8d867a',60],['Mur / clôture','#111111',7],['Crayon libre','#d02090',6],['Écrire un mot','#000000',0],['Gomme','#e9e4d6',50]];
+let tool=0,size=1,acts=[],cur=null;try{acts=JSON.parse(localStorage.map||'[]')}catch{}
+const bs=T.map((t,i)=>{const b=document.createElement('button');b.innerHTML='<i style="background:'+t[1]+'"></i>'+t[0];b.onclick=()=>{tool=i;show()};o.append(b);return b});
+o.insertAdjacentHTML('beforeend','<label>Épaisseur du trait<input id="e" type="range" min=".4" max="2.5" step=".1" value="1"></label><hr>');
+const add=(t,f,id)=>{const b=document.createElement('button');b.textContent=t;if(id)b.id=id;b.onclick=f;o.append(b)};
+add('Annuler le dernier',()=>{acts.pop();save()});add('Tout effacer',()=>{if(confirm('Effacer tout le dessin ?')){acts=[];save()}});add('Enregistrer l\'image',()=>{const a=document.createElement('a');a.download='ma_map.png';a.href=c.toDataURL('image/png');a.click()},'ok');
+document.getElementById('e').oninput=e=>size=+e.target.value;
+function show(){bs.forEach((b,i)=>b.classList.toggle('on',i===tool))}
+function save(){try{localStorage.map=JSON.stringify(acts)}catch{}draw()}
+function draw(){p.fillStyle='#e9e4d6';p.fillRect(0,0,1500,1500);
+ for(const a of cur?[...acts,cur]:acts){const t=T[a.t];p.strokeStyle=p.fillStyle=t[1];p.lineCap=p.lineJoin='round';
+  if(a.w){p.font='700 38px Arial';p.textAlign='center';p.lineWidth=8;p.strokeStyle='#fff';p.strokeText(a.w,...a.p[0]);p.fillText(a.w,...a.p[0])}
+  else if(t[3]){const[x,y]=a.p[0],[X,Y]=a.p[a.p.length-1];p.fillRect(x,y,X-x,Y-y);p.strokeStyle='#0006';p.lineWidth=4;p.strokeRect(x,y,X-x,Y-y)}
+  else{p.lineWidth=t[2]*a.s;p.beginPath();p.moveTo(...a.p[0]);for(const q of a.p)p.lineTo(...q);p.stroke()}}
+ p.lineWidth=1;p.strokeStyle='#0002';p.beginPath();for(let i=0;i<=1500;i+=250){p.moveTo(i,0);p.lineTo(i,1500);p.moveTo(0,i);p.lineTo(1500,i)}p.stroke();
+ p.textAlign='left';p.font='24px Arial';p.fillStyle='#0008';p.fillText('1 case = 50 mètres',14,1486)}
+const at=e=>{const r=c.getBoundingClientRect();return[Math.round((e.clientX-r.left)*1500/r.width),Math.round((e.clientY-r.top)*1500/r.height)]};
+c.onpointerdown=e=>{if(e.button)return;if(T[tool][0]==='Écrire un mot'){const q=at(e),w=prompt('Écris le nom du lieu :');if(w){acts.push({t:tool,p:[q],w:w.slice(0,30)});save()}return}c.setPointerCapture(e.pointerId);cur={t:tool,s:size,p:[at(e)]};draw()};
+c.onpointermove=e=>{if(cur){if(T[cur.t][3])cur.p[1]=at(e);else cur.p.push(at(e));draw()}};
+c.onpointerup=c.onpointercancel=()=>{if(cur){if(!T[cur.t][3]||cur.p.length>1)acts.push(cur);cur=null;save()}};
+addEventListener('keydown',e=>{if(e.ctrlKey&&e.code==='KeyZ'||e.ctrlKey&&e.key==='z'){e.preventDefault();acts.pop();save()}});show();draw();
+</script></body></html>

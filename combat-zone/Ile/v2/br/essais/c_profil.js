@@ -1,0 +1,4 @@
+// Facades: from outside, at each height, where one bumps and where one sees it. A {n:[names], y:[..]}
+const W=cz.W,As=W.A,T=cz.T,out=[],R=new T.Ray(new T.Vector3,new T.Vector3);const base=cz.W.octree(As.maison).o.constructor;
+for(const n of A.n){const c=W.octree(As[n]),v=W.skinOf(n)??c.o,b=c.box;for(const[nom,ax,s]of[['z+',2,1],['z-',2,-1],['x+',0,1],['x-',0,-1]]){for(const y of A.y??[.6,1.3]){const L=[],lo=ax?b.min.x:b.min.z,hi=ax?b.max.x:b.max.z,far=(ax?(s>0?b.max.z:-b.min.z):(s>0?b.max.x:-b.min.x))+1;for(let t=lo+.25;t<hi;t+=A.p??.5){if(ax){R.origin.set(t,y,s*far);R.direction.set(0,0,-s)}else{R.origin.set(s*far,y,t);R.direction.set(-s,0,0)}const h=c.o.rayIntersect(R,60),q=v.rayIntersect(R,60);L.push((h?(far-h.distance).toFixed(1):'--')+'/'+(q?(far-q.distance).toFixed(1):'--'))}out.push(n+' '+nom+' y'+y+' de '+lo.toFixed(1)+' : '+L.join(' '))}}}
+return out.join('\n')

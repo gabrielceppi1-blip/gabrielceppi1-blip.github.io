@@ -1,0 +1,4 @@
+// The watch on a black picture: a normal start touches nothing; then the last pass is broken by hand and the picture must come back by itself.
+module.exports=async({p,say,photo,pause,attend})=>{const E=()=>p.evaluate(()=>JSON.stringify({niveau:CZ_IMAGE.niveau,vu:CZ_IMAGE.vu,garde:localStorage.cz_image??'',mot:CZ_IMAGE.mot,fautes:CZ_IMAGE.fautes,mode:cz.mode,G:cz.BR.G.on,passes:cz.composer?.passes.length??0}));say('avant',await E());
+ const part=async()=>{await p.evaluate(()=>cz.begin('solo'));await attend(()=>cz.BR.G.on,60000);await pause(12000)};await part();say('départ normal',await E());await photo('veille'+(process.env.IMG||'0'));if(process.env.IMG)return;
+ await p.evaluate(()=>cz.quit());await pause(3000);await p.evaluate(()=>{const P=cz.composer.passes.at(-1);P.render=gl=>{gl.setRenderTarget(null);gl.clear()}});await part();await pause(6000);say('après la casse',await E());await photo('veille_casse')};

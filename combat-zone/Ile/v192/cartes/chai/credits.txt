@@ -1,0 +1,4 @@
+Le Chai : images et modèles libres (CC0)
+Poly Haven (https://polyhaven.com, CC0) : rustic_stone_wall_02, sandstone_blocks_05, roof_09, monastery_stone_floor, brown_mud_02, aerial_grass_rock (images) ; wicker_basket_02, wooden_bucket_01 (modèles)
+Tonneaux, foudres, pressoir, charrette, remorque, bûches, bouteilles, raisins, vignes, murs et voûtes : faits par nous (code).
+Les autres images et objets sont ceux que le jeu avait déjà (voir ses crédits).

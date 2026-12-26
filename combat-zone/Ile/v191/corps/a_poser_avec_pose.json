@@ -1,0 +1,22 @@
+[
+ [
+  "vue3.js",
+  "squelette=new T.Skeleton(os,H.map(p=>new T.Matrix4().makeTranslation(-p.x,-p.y,-p.z)));",
+  "reel=b=>b>22?SUITE[b-23]:b,/* the bones that share the turn of the hands and of the arms */tors=[0,...SUITE].map(j=>{const b=new T.Bone;b.position.copy(H[j]);M.add(b);return b}),RT=SUITE.map(Q),squelette=new T.Skeleton([...os,...tors],[...H,...[0,...SUITE].map(j=>H[j])].map(p=>new T.Matrix4().makeTranslation(-p.x,-p.y,-p.z)));"
+ ],
+ [
+  "vue3.js",
+  "const b=A.os.array[i*2],e=L[A.os.array[i*2+1]],",
+  "const b=reel(A.os.array[i*2]),e=L[reel(A.os.array[i*2+1])],"
+ ],
+ [
+  "vue3.js",
+  "q2.premultiply(q1.identity().slerp(q4,.5))}",
+  "}/* the turn of the hand runs along the forearm: torsions() */"
+ ],
+ [
+  "vue3.js",
+  "os[i].quaternion.copy(R[i]);Rb[i].copy(R[i])}",
+  "os[i].quaternion.copy(R[i]);Rb[i].copy(R[i])}torsions(R,RT).forEach((q,i)=>{tors[i+1].position.copy(X[SUITE[i]]);tors[i+1].quaternion.copy(q)});"
+ ]
+]

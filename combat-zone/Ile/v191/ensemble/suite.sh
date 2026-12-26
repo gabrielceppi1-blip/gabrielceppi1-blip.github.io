@@ -1,0 +1,3 @@
+# bash suite.sh <log> <essai=args>… : opens the page again with the last assembly, then the tries, one after the other; opens again when the page has died
+S=/tmp/claude-0/s/676820219990/scratchpad; cd $S/v191/ensemble; . ./moi.sh; L=$1; shift; : > $L; bash ouvre.sh 2 > log/ouvre.log 2>&1; tail -2 log/ouvre.log | cut -c1-300 >> $L
+for a in "$@"; do for k in 1 2; do echo "=== $a" >> $L; r=$(timeout 175 bash $AT run essais/${a%%=*} s=165 "args=${a#*=}" 2>&1 | cut -c1-6000); echo "$r" >> $L; echo "$r" | grep -q "crashed\|commence par" || break; echo "(page morte, je rouvre $(date -u +%H:%M:%S))" >> $L; bash ouvre.sh 2 > log/ouvre.log 2>&1; done; done; echo "FINI $(date -u +%H:%M:%S)" >> $L

@@ -1,0 +1,4 @@
+import * as T from 'three';import{D,raw,NB,kinds,charge,acteur}from'./commun.mjs';import{charpente}from'../neuf/touche.js';
+const C=charpente({raw,NB,kinds}),M=new T.Matrix4,v=new T.Vector3,F={behemoth:/^b_/,colosse:/^m_/,chien:/^c_/};let out=[];
+for(const k of['soldat','raid','zombie1','zombie6','gonfle','colosse','behemoth','chien']){charge(k);const L=C.mesure(k).L;let mx=0,ou='';for(const c in D.clips){const g=/^[bmc]_/.test(c);if(F[k]?!F[k].test(c):g)continue;if(/mort|^nage|^brasse/.test(c))continue;for(const t of[0,.15,.3,.45,.6,.75,.9])for(const p of[-.9,0,.9]){const a=acteur(k,c,t,{pitch:p,penX:.2,penZ:-.2,jambes:1});for(const f of L){C.os(a,f.b,M,f.h);v.set(...f.c).applyMatrix4(M);const r=Math.hypot(v.x,v.y-.95,v.z)+f.r*(D.gens[k].ech??1);if(r>mx){mx=r;ou=c+' '+f.part+' pitch '+p}}}}out.push(k+' '+mx.toFixed(2)+' ('+ou+')')}
+console.log(out.join('\n'));

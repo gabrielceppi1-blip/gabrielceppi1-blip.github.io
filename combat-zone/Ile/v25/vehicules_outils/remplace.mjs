@@ -1,0 +1,4 @@
+// remplace.json: what autos_lieux.js puts on Montambre, for the other teams: [old kind, index, new kind, dx, dz, turn, scale, colour, state, x, y]
+import fs from 'fs';import {change,decode} from '../log/a.mjs';
+const S='/tmp/claude-0/s/676820219990/scratchpad/',I=JSON.parse(fs.readFileSync(S+'plus21/placements_2.json')).inst,L=[],N={};for(const n in I)I[n].forEach((m,i)=>{const c=change(n,m);if(!c)return;const[co,et]=decode(c[1][5]);L.push([n,i,c[0],0,0,0,c[1][4],co,['propre','sale','épave','brûlé'][et],m[0],m[1]]);N[c[0]]=(N[c[0]]??0)+1});
+fs.writeFileSync(S+'v25/vehicules/remplace.json',JSON.stringify({note:"Fait tout seul par autosLieux() (neuf/autos_lieux.js) quand le monde se construit, à Montambre et sur les petites cartes : rien à changer dans les placements. Colonnes : ancien objet, son numéro, nouvel objet, dx, dz, tour, échelle, couleur, état, x, y.",remplace:L},null,0).replace(/\],\[/g,'],\n['));console.log(L.length,N);

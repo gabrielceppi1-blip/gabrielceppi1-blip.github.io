@@ -1,0 +1,187 @@
+[
+[
+"monde.js",
+"import {epaves} from './nage.js';",
+"import {epaves} from './nage.js';import {peauAuto,imagesAutos,teinte} from './autos2.js';import {autosLieux,decode} from './autos_lieux.js';"
+],
+[
+"monde.js",
+"if(/ n_/.test(n))return M[key]=NAT.arbre(base[n],n,key);",
+"if(/ n_/.test(n))return M[key]=NAT.arbre(base[n],n,key);if(/^Auto2/.test(n)){const q=M[key]=base[n].clone();q.name=key;return peauAuto(q,{VW,FR})}"
+],
+[
+"monde.js",
+"if(baked)g.setAttribute('lumiere'",
+"if(p.c!==undefined&&!g.attributes.color)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4),4,true));if(baked)g.setAttribute('lumiere'"
+],
+[
+"monde.js",
+"inst=NAT.especes(inst,A);",
+"inst=autosLieux(NAT.especes(inst,A),A);"
+],
+[
+"monde.js",
+"m4.compose(v3(x,z,-y),q4.setFromAxisAngle(UP,ang),v3(s,s,s)).toArray(k.mats,i*16);if(n==='parapet')k.mats[i*16+1]+=s*leans(x,y,ang);const c=(uMonts",
+"m4.compose(v3(x,z,-y),q4.setFromAxisAngle(UP,ang),v3(s,s,s)).toArray(k.mats,i*16);if(n==='parapet')k.mats[i*16+1]+=s*leans(x,y,ang);const c=a.auto?teinte(...decode(t)):(uMonts"
+],
+[
+"monde.js",
+"k.house=HOUSE.test(n);",
+"k.house=HOUSE.test(n);k.auto=a.auto;"
+],
+[
+"monde.js",
+":k.n==='bois_arbre'?14:k.r>2.4?D.near",
+":k.n==='bois_arbre'?14:k.auto?D.near*.40:k.r>2.4?D.near"
+],
+[
+"monde.js",
+"far2=near+(k.house?D.big*.55:",
+"far2=near+(k.auto?near*1.7:k.house?D.big*.55:"
+],
+[
+"monde.js",
+"o.castShadow=l===(k.tree&&a.parts.far?'far':'near')&&!/chainlink.*wire|glass/.test(p.m)",
+"o.castShadow=l===(k.tree&&a.parts.far?'far':'near')&&!/chainlink.*wire|glass|^Auto2 vitre/.test(p.m)"
+],
+[
+"monde.js",
+"epaves(PL,terrain,",
+"if(F['autos2_col.webp'])await imagesAutos(tex);epaves(PL,terrain,"
+],
+[
+"perso.js",
+"return bouts(fin2(r,D),D,",
+"return bouts(animAuto(fin2(r,D),D),D,"
+],
+[
+"perso.js",
+"import * as T from 'three';",
+"import * as T from 'three';\nimport {animAuto} from './anim_auto.js';"
+],
+[
+"jeu.js",
+"import {quads,parc,monteQuad,VIE_QUAD} from './quad.js';",
+"import {quads,parc,monteQuad,VIE_QUAD} from './quad.js';\nimport {construis,parcAuto,modele,peinsQuad} from './conduite2.js';"
+],
+[
+"jeu.js",
+"await W.formes('quad','pickup','helico',",
+"await W.formes('quad','pickup','insurge','camion','helico',"
+],
+[
+"jeu.js",
+"helico:W.octree(W.A.helico)};",
+"helico:W.octree(W.A.helico)};for(const n of['insurge','camion'])if(W.A[n+'_roue'])oct[n]=W.octree(W.A[n]);"
+],
+[
+"jeu.js",
+".map(([kind,x,y,a])=>{const o=new T.Group,yaw=a*Math.PI/180,far=W.single(kind,'far'),near=W.single(kind);",
+".map(([kind,x,y,a],i_)=>{const o=new T.Group,yaw=a*Math.PI/180,md=modele(kind,i_,W.A),Q_=md&&construis(W,md,i_,o),far=Q_?Q_.far:W.single(kind,'far'),near=Q_?Q_.near:W.single(kind);"
+],
+[
+"jeu.js",
+"if(kind==='quad')monteQuad(c,W);else if(kind==='pickup')for(",
+"if(Q_){const m=Q_.auto.M;c.auto=Q_.auto;c.wheels=Q_.wheels;c.emp=m.emp;c.voie=m.voie;c.ray=m.ray;c.gab=m.corps;c.dur=(m.vie??650)/650;c.oct=oct[md]}if(kind==='quad'){monteQuad(c,W);peinsQuad(c,i_,W)}else if(Q_);else if(kind==='pickup')for("
+],
+[
+"jeu.js",
+"c.e={o:oct[kind].o,x:0,y:0,z:0,c:1,s:0,k:1,r:oct[kind].r,lo:0,hi:0,R:oct[kind].r+1.5,n:kind};",
+"const O_=c.oct??=oct[kind];c.e={o:O_.o,x:0,y:0,z:0,c:1,s:0,k:1,r:O_.r,lo:0,hi:0,R:O_.r+1.5,n:kind};"
+],
+[
+"jeu.js",
+"e.hi=c.p.y+oct[c.kind].hi;",
+"e.hi=c.p.y+c.oct.hi;"
+],
+[
+"jeu.js",
+"if(c===ride&&BR.Q.is('mecano'))d*=.5;",
+"if(c===ride&&BR.Q.is('mecano'))d*=.5;d/=c.dur??1;"
+],
+[
+"jeu.js",
+"function char(c,t=70){c.hp=0;c.dead=t;c.v=0;c.o.traverse(",
+"function char(c,t=70){c.hp=0;c.dead=t;c.v=0;if((c.auto||c.quad2)&&PARC?.brule(c,true))return;c.o.traverse("
+],
+[
+"jeu.js",
+"function mend(c){c.dead=0;c.hp=FULL[c.kind];",
+"function mend(c){c.dead=0;c.hp=FULL[c.kind];if((c.auto||c.quad2)&&PARC?.brule(c,false))return;"
+],
+[
+"jeu.js",
+"else if(BR.G.on&&c.by?.player)MENU.event('vehicule');c.o.traverse(",
+"else if(BR.G.on&&c.by?.player)MENU.event('vehicule');if(!((c.auto||c.quad2)&&PARC?.brule(c,true)))c.o.traverse("
+],
+[
+"jeu.js",
+"const burnt=new T.MeshStandardMaterial({color:0x14110f,",
+"let PARC=null;const burnt=new T.MeshStandardMaterial({color:0x2a211b,"
+],
+[
+"jeu.js",
+"(h[2]+h[3])/2,2.74);c.tr=Math.atan2((h[1]+h[3])/2-(h[0]+h[2])/2,1.73)",
+"(h[2]+h[3])/2,c.emp??2.74);c.tr=Math.atan2((h[1]+h[3])/2-(h[0]+h[2])/2,c.voie??1.73)"
+],
+[
+"jeu.js",
+"Math.tan(c.steer)/2.74;",
+"Math.tan(c.steer)/(c.emp??2.74);"
+],
+[
+"jeu.js",
+"bump(c,1.1,1.15,.82);",
+"bump(c,...(c.gab??[1.1,1.15,.82]));"
+],
+[
+"jeu.js",
+"c.spin-=c.v*dt/.36;",
+"c.spin-=c.v*dt/(c.ray??.36);"
+],
+[
+"jeu.js",
+"else{c.spin-=v*dt/.36;",
+"else{c.spin-=v*dt/(c.ray??.36);"
+],
+[
+"jeu.js",
+"b.kind==='pickup'?'Conduire le pick-up'",
+"b.kind==='pickup'?'Conduire '+(b.auto?.M.t??'le pick-up')"
+],
+[
+"jeu.js",
+"ride.kind==='quad'?'QUAD':'PICK-UP')",
+"ride.kind==='quad'?'QUAD':ride.auto?.M.nom??'PICK-UP')"
+],
+[
+"jeu.js",
+"c.near.visible=d<(phone?45:110)||c===ride;",
+"c.near.visible=d<(phone?45:c.auto?60:110)||c===ride;"
+],
+[
+"jeu.js",
+"dist=clamp(dist+Math.sign(e.deltaY),4,14)",
+"dist=clamp(dist+Math.sign(e.deltaY),ride.auto?.M.oeil?3:4,14)"
+],
+[
+"jeu.js",
+"e.y=Math.max(e.y,Math.max(0,W.terrain(e.x,e.z))+.35);if(ride)fov=",
+"e.y=Math.max(e.y,Math.max(0,W.terrain(e.x,e.z))+.35);if(ride?.auto&&dist<4)PARC.oeil(ride,e);if(ride)fov="
+],
+[
+"jeu.js",
+"QUAD.image(dt);NAGE.avant(",
+"QUAD.image(dt);PARC.image(dt);NAGE.avant("
+],
+[
+"jeu.js",
+"const MV=mouvement({W,body",
+"PARC=parcAuto({W,cars,AI,PP,camera,puff,play:(...a)=>play(...a),at:(...a)=>at(...a),axis,habit:()=>SELF.tint,film:()=>CINE.on,dedans:()=>dist<4,get ride(){return ride}});\nconst MV=mouvement({W,body"
+],
+[
+"trio.js",
+"const[x,y,z]=BANC[b.slot];",
+"const[x,y,z]=(q.auto?.M.banc??BANC)[b.slot];"
+]
+]

@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/v192/pose/hors/ens_m; S=/tmp/claude-0/s/676820219990/scratchpad; NODE_PATH=$S/view/node_modules:$S/net/node_modules $S/web/npm/node_modules/.bin/esbuild partie.mjs --bundle --platform=node --format=esm --log-level=error --outfile=partie_b.mjs

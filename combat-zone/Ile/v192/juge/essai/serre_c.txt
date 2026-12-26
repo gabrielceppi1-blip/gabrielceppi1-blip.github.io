@@ -1,0 +1,3 @@
+ERREURS 4 [.WebGL-0x31ac00369800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+1 sous .05 40 % moy 0.29
+2 sous .05 9 % moy 0.36

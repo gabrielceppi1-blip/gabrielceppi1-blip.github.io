@@ -1,0 +1,1718 @@
+{
+"abri_peche": {
+"near": 2969,
+"meuble": 28,
+"garni": 3816,
+"moyen": 432,
+"far": 100,
+"collision": 514,
+"taille": [
+-4.9,
+-3.4,
+-4.5,
+5.47,
+3.53,
+4.82
+],
+"pied": [
+-4.9,
+-3.5,
+5.4,
+3.5
+],
+"butin": 3,
+"lampes": 2,
+"portes": 2,
+"Mo": 0.22
+},
+"belvedere_bois": {
+"near": 1912,
+"meuble": 28,
+"garni": 217,
+"moyen": 802,
+"far": 802,
+"collision": 252,
+"taille": [
+-3.1,
+-3.1,
+-4.5,
+3.1,
+3.1,
+15.2
+],
+"pied": [
+-2.7,
+-2.7,
+2.7,
+2.7
+],
+"butin": 2,
+"lampes": 1,
+"portes": 0,
+"Mo": 0.21
+},
+"chalet_ski": {
+"near": 9136,
+"meuble": 1208,
+"garni": 24123,
+"moyen": 768,
+"far": 152,
+"collision": 1142,
+"taille": [
+-9.88,
+-7.0,
+-0.7,
+9.73,
+7.0,
+10.42
+],
+"pied": [
+-9.8,
+-7.0,
+9.8,
+7.0
+],
+"butin": 10,
+"lampes": 11,
+"portes": 7,
+"Mo": 0.71
+},
+"champ_laboure": {
+"near": 4308,
+"meuble": 0,
+"garni": 0,
+"moyen": 204,
+"far": 204,
+"collision": 2,
+"taille": [
+-10.0,
+-8.01,
+-0.2,
+10.0,
+8.01,
+0.31
+],
+"pied": [
+-10.0,
+-8.0,
+10.0,
+8.0
+],
+"butin": 2,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.15
+},
+"gare_est": {
+"near": 7030,
+"meuble": 2793,
+"garni": 11752,
+"moyen": 854,
+"far": 276,
+"collision": 1682,
+"taille": [
+7.82,
+-6.76,
+-2.65,
+23.92,
+6.76,
+11.62
+],
+"pied": [
+8.0,
+-6.5,
+24.0,
+6.5
+],
+"butin": 10,
+"lampes": 15,
+"portes": 9,
+"Mo": 0.7
+},
+"gare_hall": {
+"near": 7676,
+"meuble": 395,
+"garni": 1055,
+"moyen": 1408,
+"far": 344,
+"collision": 1162,
+"taille": [
+-8.61,
+-9.06,
+-0.6,
+8.61,
+7.37,
+17.0
+],
+"pied": [
+-8.3,
+-9.2,
+8.3,
+7.4
+],
+"butin": 5,
+"lampes": 14,
+"portes": 10,
+"Mo": 0.51
+},
+"gare_ouest": {
+"near": 7168,
+"meuble": 1485,
+"garni": 16816,
+"moyen": 958,
+"far": 284,
+"collision": 1842,
+"taille": [
+-23.92,
+-7.6,
+-0.6,
+-7.98,
+6.76,
+11.62
+],
+"pied": [
+-24.0,
+-6.5,
+-8.0,
+6.5
+],
+"butin": 10,
+"lampes": 16,
+"portes": 10,
+"Mo": 0.67
+},
+"gare_quais": {
+"near": 5502,
+"meuble": 436,
+"garni": 3456,
+"moyen": 892,
+"far": 230,
+"collision": 1106,
+"taille": [
+-41.43,
+6.0,
+-2.65,
+29.02,
+34.96,
+5.7
+],
+"pied": [
+-38.0,
+6.3,
+29.2,
+36.0
+],
+"butin": 10,
+"lampes": 10,
+"portes": 2,
+"Mo": 0.39
+},
+"gare_verriere": {
+"near": 4826,
+"meuble": 0,
+"garni": 0,
+"moyen": 1042,
+"far": 216,
+"collision": 368,
+"taille": [
+-42.13,
+7.0,
+-0.11,
+29.23,
+34.43,
+10.15
+],
+"pied": [
+-41.0,
+7.2,
+29.2,
+34.0
+],
+"butin": 2,
+"lampes": 8,
+"portes": 0,
+"Mo": 0.32
+},
+"grande_serre": {
+"near": 8374,
+"meuble": 1222,
+"garni": 1178,
+"moyen": 1254,
+"far": 574,
+"collision": 380,
+"taille": [
+-4.99,
+-11.88,
+-0.4,
+4.99,
+11.88,
+5.06
+],
+"pied": [
+-5.0,
+-12.0,
+5.0,
+12.0
+],
+"butin": 4,
+"lampes": 3,
+"portes": 0,
+"Mo": 0.51
+},
+"guinguette": {
+"near": 7008,
+"meuble": 504,
+"garni": 10284,
+"moyen": 810,
+"far": 122,
+"collision": 1088,
+"taille": [
+-8.78,
+-13.4,
+-5.2,
+8.78,
+5.55,
+5.17
+],
+"pied": [
+-7.9,
+-13.4,
+7.9,
+5.6
+],
+"butin": 7,
+"lampes": 14,
+"portes": 4,
+"Mo": 0.48
+},
+"hotel_de_ville": {
+"near": 20057,
+"meuble": 0,
+"garni": 0,
+"moyen": 2252,
+"far": 752,
+"collision": 2562,
+"taille": [
+-13.78,
+-9.02,
+-0.6,
+12.97,
+9.2,
+27.12
+],
+"pied": [
+-13.0,
+-8.9,
+13.0,
+9.0
+],
+"butin": 26,
+"lampes": 47,
+"portes": 18,
+"Mo": 1.22
+},
+"hotel_de_ville_m0": {
+"near": 0,
+"meuble": 2843,
+"garni": 19663,
+"moyen": 0,
+"far": 1,
+"collision": 650,
+"taille": [
+-12.23,
+-7.25,
+0.45,
+12.23,
+8.37,
+2.65
+],
+"pied": [
+-13.0,
+-8.9,
+13.0,
+9.0
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.29
+},
+"hotel_de_ville_m1": {
+"near": 0,
+"meuble": 1331,
+"garni": 19392,
+"moyen": 0,
+"far": 1,
+"collision": 560,
+"taille": [
+-12.43,
+-7.36,
+5.2,
+12.43,
+8.37,
+7.45
+],
+"pied": [
+-13.0,
+-8.9,
+13.0,
+9.0
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.18
+},
+"hotel_de_ville_m2": {
+"near": 0,
+"meuble": 576,
+"garni": 3916,
+"moyen": 0,
+"far": 1,
+"collision": 120,
+"taille": [
+-8.46,
+-2.26,
+9.7,
+8.46,
+4.43,
+11.2
+],
+"pied": [
+-13.0,
+-8.9,
+13.0,
+9.0
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.06
+},
+"immeuble_arcades": {
+"near": 28280,
+"meuble": 0,
+"garni": 0,
+"moyen": 5005,
+"far": 1422,
+"collision": 4552,
+"taille": [
+-9.1,
+-7.15,
+-0.5,
+11.31,
+6.31,
+25.7
+],
+"pied": [
+-9.0,
+-7.2,
+11.4,
+6.0
+],
+"butin": 31,
+"lampes": 37,
+"portes": 45,
+"Mo": 1.86
+},
+"immeuble_arcades_m0": {
+"near": 0,
+"meuble": 1659,
+"garni": 8090,
+"moyen": 0,
+"far": 1,
+"collision": 340,
+"taille": [
+-8.67,
+-5.82,
+0.12,
+8.68,
+5.67,
+2.07
+],
+"pied": [
+-9.0,
+-7.2,
+11.4,
+6.0
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.15
+},
+"immeuble_arcades_m2": {
+"near": 0,
+"meuble": 633,
+"garni": 21920,
+"moyen": 0,
+"far": 1,
+"collision": 430,
+"taille": [
+-8.67,
+-5.67,
+7.5,
+8.67,
+5.68,
+9.67
+],
+"pied": [
+-9.0,
+-7.2,
+11.4,
+6.0
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.14
+},
+"immeuble_arcades_m4": {
+"near": 0,
+"meuble": 633,
+"garni": 18307,
+"moyen": 0,
+"far": 1,
+"collision": 400,
+"taille": [
+-8.66,
+-5.67,
+14.1,
+8.67,
+5.68,
+16.27
+],
+"pied": [
+-9.0,
+-7.2,
+11.4,
+6.0
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.13
+},
+"immeuble_belvedere": {
+"near": 40326,
+"meuble": 0,
+"garni": 0,
+"moyen": 9520,
+"far": 2864,
+"collision": 8280,
+"taille": [
+-11.12,
+-7.65,
+-0.5,
+13.31,
+6.81,
+47.5
+],
+"pied": [
+-11.0,
+-7.7,
+13.4,
+6.5
+],
+"butin": 44,
+"lampes": 58,
+"portes": 67,
+"Mo": 2.87
+},
+"immeuble_belvedere_m0": {
+"near": 0,
+"meuble": 2621,
+"garni": 10426,
+"moyen": 0,
+"far": 1,
+"collision": 430,
+"taille": [
+-10.88,
+-6.21,
+0.12,
+10.88,
+6.29,
+2.29
+],
+"pied": [
+-11.0,
+-7.7,
+13.4,
+6.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.22
+},
+"immeuble_belvedere_m3": {
+"near": 0,
+"meuble": 1236,
+"garni": 25030,
+"moyen": 0,
+"far": 1,
+"collision": 530,
+"taille": [
+-10.77,
+-6.32,
+10.8,
+10.88,
+6.32,
+12.9
+],
+"pied": [
+-11.0,
+-7.7,
+13.4,
+6.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.21
+},
+"immeuble_belvedere_m6": {
+"near": 0,
+"meuble": 1172,
+"garni": 24770,
+"moyen": 0,
+"far": 1,
+"collision": 520,
+"taille": [
+-10.68,
+-6.32,
+20.7,
+10.68,
+6.32,
+22.8
+],
+"pied": [
+-11.0,
+-7.7,
+13.4,
+6.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.21
+},
+"immeuble_belvedere_m9": {
+"near": 0,
+"meuble": 825,
+"garni": 25092,
+"moyen": 0,
+"far": 1,
+"collision": 440,
+"taille": [
+-10.68,
+-6.32,
+30.6,
+10.88,
+6.32,
+32.7
+],
+"pied": [
+-11.0,
+-7.7,
+13.4,
+6.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.18
+},
+"immeuble_cinema": {
+"near": 7356,
+"meuble": 4134,
+"garni": 5028,
+"moyen": 1116,
+"far": 558,
+"collision": 1802,
+"taille": [
+-13.98,
+-10.76,
+-0.6,
+12.8,
+8.86,
+15.4
+],
+"pied": [
+-13.0,
+-9.2,
+13.0,
+9.0
+],
+"butin": 12,
+"lampes": 39,
+"portes": 12,
+"Mo": 0.75
+},
+"immeuble_coin": {
+"near": 31912,
+"meuble": 0,
+"garni": 0,
+"moyen": 5627,
+"far": 1576,
+"collision": 4856,
+"taille": [
+-11.2,
+-8.85,
+-0.5,
+9.86,
+7.81,
+24.87
+],
+"pied": [
+-9.85,
+-8.7,
+9.95,
+7.5
+],
+"butin": 42,
+"lampes": 47,
+"portes": 58,
+"Mo": 2.06
+},
+"immeuble_coin_m0": {
+"near": 0,
+"meuble": 1910,
+"garni": 15024,
+"moyen": 0,
+"far": 1,
+"collision": 400,
+"taille": [
+-9.73,
+-7.32,
+0.12,
+7.22,
+7.18,
+2.17
+],
+"pied": [
+-9.85,
+-8.7,
+9.95,
+7.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.19
+},
+"immeuble_coin_m1": {
+"near": 0,
+"meuble": 633,
+"garni": 22790,
+"moyen": 0,
+"far": 1,
+"collision": 470,
+"taille": [
+-9.49,
+-7.17,
+4.2,
+7.22,
+7.32,
+6.37
+],
+"pied": [
+-9.85,
+-8.7,
+9.95,
+7.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.16
+},
+"immeuble_coin_m3": {
+"near": 0,
+"meuble": 1433,
+"garni": 17678,
+"moyen": 0,
+"far": 1,
+"collision": 630,
+"taille": [
+-9.73,
+-7.32,
+10.8,
+7.22,
+7.32,
+12.97
+],
+"pied": [
+-9.85,
+-8.7,
+9.95,
+7.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.19
+},
+"immeuble_coin_m5": {
+"near": 0,
+"meuble": 633,
+"garni": 22323,
+"moyen": 0,
+"far": 1,
+"collision": 440,
+"taille": [
+-9.52,
+-6.07,
+17.4,
+7.22,
+7.32,
+19.57
+],
+"pied": [
+-9.85,
+-8.7,
+9.95,
+7.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.16
+},
+"immeuble_garage": {
+"near": 3126,
+"meuble": 326,
+"garni": 2960,
+"moyen": 1014,
+"far": 536,
+"collision": 876,
+"taille": [
+-14.86,
+-9.05,
+-0.4,
+14.9,
+8.86,
+14.6
+],
+"pied": [
+-15.0,
+-9.0,
+15.0,
+9.0
+],
+"butin": 8,
+"lampes": 21,
+"portes": 5,
+"Mo": 0.29
+},
+"immeuble_vollaire": {
+"near": 33034,
+"meuble": 0,
+"garni": 0,
+"moyen": 6444,
+"far": 2014,
+"collision": 6596,
+"taille": [
+-10.12,
+-7.5,
+-0.5,
+12.31,
+6.81,
+36.6
+],
+"pied": [
+-10.0,
+-7.7,
+12.4,
+6.5
+],
+"butin": 43,
+"lampes": 47,
+"portes": 52,
+"Mo": 2.2
+},
+"immeuble_vollaire_m0": {
+"near": 0,
+"meuble": 2836,
+"garni": 9942,
+"moyen": 0,
+"far": 1,
+"collision": 370,
+"taille": [
+-9.88,
+-6.32,
+0.12,
+9.88,
+6.17,
+2.22
+],
+"pied": [
+-10.0,
+-7.7,
+12.4,
+6.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.23
+},
+"immeuble_vollaire_m2": {
+"near": 0,
+"meuble": 2522,
+"garni": 23132,
+"moyen": 0,
+"far": 1,
+"collision": 720,
+"taille": [
+-9.88,
+-6.32,
+7.5,
+9.67,
+6.17,
+9.6
+],
+"pied": [
+-10.0,
+-7.7,
+12.4,
+6.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.28
+},
+"immeuble_vollaire_m5": {
+"near": 0,
+"meuble": 2563,
+"garni": 22455,
+"moyen": 0,
+"far": 1,
+"collision": 730,
+"taille": [
+-9.67,
+-6.21,
+17.4,
+9.88,
+6.32,
+19.5
+],
+"pied": [
+-10.0,
+-7.7,
+12.4,
+6.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.28
+},
+"immeuble_vollaire_m8": {
+"near": 0,
+"meuble": 2721,
+"garni": 19507,
+"moyen": 0,
+"far": 1,
+"collision": 680,
+"taille": [
+-9.88,
+-6.21,
+27.3,
+9.88,
+6.32,
+29.4
+],
+"pied": [
+-10.0,
+-7.7,
+12.4,
+6.5
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.28
+},
+"immeuble_zinc": {
+"near": 26854,
+"meuble": 0,
+"garni": 0,
+"moyen": 4576,
+"far": 1236,
+"collision": 4476,
+"taille": [
+-9.95,
+-7.95,
+-0.5,
+9.86,
+7.11,
+21.57
+],
+"pied": [
+-9.85,
+-8.0,
+9.95,
+6.8
+],
+"butin": 32,
+"lampes": 41,
+"portes": 43,
+"Mo": 1.75
+},
+"immeuble_zinc_m0": {
+"near": 0,
+"meuble": 2386,
+"garni": 10363,
+"moyen": 0,
+"far": 1,
+"collision": 420,
+"taille": [
+-9.73,
+-6.62,
+0.12,
+7.43,
+6.47,
+2.22
+],
+"pied": [
+-9.85,
+-8.0,
+9.95,
+6.8
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.2
+},
+"immeuble_zinc_m2": {
+"near": 0,
+"meuble": 633,
+"garni": 22317,
+"moyen": 0,
+"far": 1,
+"collision": 470,
+"taille": [
+-9.49,
+-6.62,
+7.5,
+7.22,
+6.48,
+9.67
+],
+"pied": [
+-9.85,
+-8.0,
+9.95,
+6.8
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.15
+},
+"immeuble_zinc_m4": {
+"near": 0,
+"meuble": 633,
+"garni": 25822,
+"moyen": 0,
+"far": 1,
+"collision": 500,
+"taille": [
+-9.52,
+-6.62,
+14.1,
+7.22,
+6.62,
+16.27
+],
+"pied": [
+-9.85,
+-8.0,
+9.95,
+6.8
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.16
+},
+"immeuble_zinc_m5": {
+"near": 0,
+"meuble": 424,
+"garni": 8368,
+"moyen": 0,
+"far": 1,
+"collision": 200,
+"taille": [
+-9.43,
+-6.52,
+17.39,
+7.43,
+6.52,
+19.11
+],
+"pied": [
+-9.85,
+-8.0,
+9.95,
+6.8
+],
+"butin": 0,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.07
+},
+"jardin_1": {
+"near": 2084,
+"meuble": 0,
+"garni": 980,
+"moyen": 738,
+"far": 372,
+"collision": 268,
+"taille": [
+-11.68,
+-13.41,
+-0.4,
+11.68,
+12.88,
+2.7
+],
+"pied": [
+-11.7,
+-13.5,
+11.7,
+12.9
+],
+"butin": 4,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.17
+},
+"jardin_2": {
+"near": 2066,
+"meuble": 0,
+"garni": 980,
+"moyen": 618,
+"far": 382,
+"collision": 268,
+"taille": [
+-11.68,
+-13.41,
+-0.4,
+11.68,
+12.88,
+2.7
+],
+"pied": [
+-11.7,
+-13.5,
+11.7,
+12.9
+],
+"butin": 4,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.17
+},
+"jardin_3": {
+"near": 2004,
+"meuble": 0,
+"garni": 980,
+"moyen": 840,
+"far": 344,
+"collision": 258,
+"taille": [
+-11.68,
+-13.41,
+-0.4,
+11.68,
+12.88,
+2.7
+],
+"pied": [
+-11.7,
+-13.5,
+11.7,
+12.9
+],
+"butin": 4,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.17
+},
+"jardin_4": {
+"near": 2066,
+"meuble": 0,
+"garni": 980,
+"moyen": 618,
+"far": 382,
+"collision": 268,
+"taille": [
+-11.68,
+-13.41,
+-0.4,
+11.68,
+12.88,
+2.7
+],
+"pied": [
+-11.7,
+-13.5,
+11.7,
+12.9
+],
+"butin": 4,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.17
+},
+"loge_ile": {
+"near": 4244,
+"meuble": 44,
+"garni": 5179,
+"moyen": 414,
+"far": 124,
+"collision": 554,
+"taille": [
+-4.15,
+-4.25,
+-0.6,
+4.78,
+3.93,
+6.82
+],
+"pied": [
+-4.0,
+-4.3,
+4.0,
+4.0
+],
+"butin": 3,
+"lampes": 2,
+"portes": 2,
+"Mo": 0.28
+},
+"mitoyenne_1": {
+"near": 6435,
+"meuble": 381,
+"garni": 22846,
+"moyen": 716,
+"far": 238,
+"collision": 1470,
+"taille": [
+-4.02,
+-5.8,
+-0.6,
+4.02,
+5.46,
+11.47
+],
+"pied": [
+-4.0,
+-5.4,
+4.0,
+5.4
+],
+"butin": 7,
+"lampes": 11,
+"portes": 8,
+"Mo": 0.56
+},
+"mitoyenne_1b": {
+"near": 6481,
+"meuble": 324,
+"garni": 21699,
+"moyen": 716,
+"far": 238,
+"collision": 1420,
+"taille": [
+-4.02,
+-5.8,
+-0.6,
+4.02,
+5.46,
+11.47
+],
+"pied": [
+-4.0,
+-5.4,
+4.0,
+5.4
+],
+"butin": 7,
+"lampes": 11,
+"portes": 8,
+"Mo": 0.55
+},
+"mitoyenne_2": {
+"near": 4801,
+"meuble": 434,
+"garni": 15771,
+"moyen": 610,
+"far": 294,
+"collision": 1162,
+"taille": [
+-3.55,
+-5.32,
+-0.6,
+3.55,
+5.32,
+8.41
+],
+"pied": [
+-3.5,
+-5.4,
+3.5,
+5.4
+],
+"butin": 7,
+"lampes": 7,
+"portes": 5,
+"Mo": 0.42
+},
+"mitoyenne_2b": {
+"near": 4831,
+"meuble": 484,
+"garni": 16428,
+"moyen": 610,
+"far": 294,
+"collision": 1182,
+"taille": [
+-3.55,
+-5.32,
+-0.6,
+3.55,
+5.32,
+8.41
+],
+"pied": [
+-3.5,
+-5.4,
+3.5,
+5.4
+],
+"butin": 7,
+"lampes": 7,
+"portes": 5,
+"Mo": 0.43
+},
+"mitoyenne_3": {
+"near": 5717,
+"meuble": 930,
+"garni": 21905,
+"moyen": 682,
+"far": 228,
+"collision": 1384,
+"taille": [
+-4.52,
+-6.05,
+-0.6,
+4.52,
+5.46,
+12.07
+],
+"pied": [
+-4.5,
+-5.4,
+4.5,
+5.4
+],
+"butin": 8,
+"lampes": 12,
+"portes": 7,
+"Mo": 0.54
+},
+"mitoyenne_3b": {
+"near": 5995,
+"meuble": 764,
+"garni": 19618,
+"moyen": 682,
+"far": 228,
+"collision": 1384,
+"taille": [
+-4.52,
+-6.05,
+-0.6,
+4.52,
+5.46,
+12.07
+],
+"pied": [
+-4.5,
+-5.4,
+4.5,
+5.4
+],
+"butin": 7,
+"lampes": 12,
+"portes": 7,
+"Mo": 0.54
+},
+"mitoyenne_3c": {
+"near": 5717,
+"meuble": 630,
+"garni": 24046,
+"moyen": 682,
+"far": 228,
+"collision": 1364,
+"taille": [
+-4.52,
+-6.05,
+-0.6,
+4.52,
+5.46,
+12.07
+],
+"pied": [
+-4.5,
+-5.4,
+4.5,
+5.4
+],
+"butin": 8,
+"lampes": 12,
+"portes": 7,
+"Mo": 0.54
+},
+"mitoyenne_f1": {
+"near": 3225,
+"meuble": 0,
+"garni": 0,
+"moyen": 472,
+"far": 186,
+"collision": 630,
+"taille": [
+-3.52,
+-5.46,
+-0.6,
+3.52,
+5.46,
+10.92
+],
+"pied": [
+-3.5,
+-5.4,
+3.5,
+5.4
+],
+"butin": 0,
+"lampes": 6,
+"portes": 2,
+"Mo": 0.23
+},
+"mitoyenne_f1b": {
+"near": 3173,
+"meuble": 0,
+"garni": 0,
+"moyen": 468,
+"far": 182,
+"collision": 630,
+"taille": [
+-3.52,
+-5.46,
+-0.6,
+3.52,
+5.46,
+10.92
+],
+"pied": [
+-3.5,
+-5.4,
+3.5,
+5.4
+],
+"butin": 0,
+"lampes": 6,
+"portes": 2,
+"Mo": 0.22
+},
+"mitoyenne_f1c": {
+"near": 3243,
+"meuble": 0,
+"garni": 0,
+"moyen": 482,
+"far": 196,
+"collision": 630,
+"taille": [
+-3.52,
+-5.46,
+-0.6,
+3.52,
+5.46,
+10.92
+],
+"pied": [
+-3.5,
+-5.4,
+3.5,
+5.4
+],
+"butin": 0,
+"lampes": 6,
+"portes": 2,
+"Mo": 0.23
+},
+"mitoyenne_f2": {
+"near": 2570,
+"meuble": 0,
+"garni": 0,
+"moyen": 428,
+"far": 200,
+"collision": 546,
+"taille": [
+-4.02,
+-5.8,
+-0.6,
+4.02,
+5.46,
+9.47
+],
+"pied": [
+-4.0,
+-5.4,
+4.0,
+5.4
+],
+"butin": 0,
+"lampes": 3,
+"portes": 3,
+"Mo": 0.2
+},
+"mitoyenne_f2b": {
+"near": 2518,
+"meuble": 0,
+"garni": 0,
+"moyen": 424,
+"far": 196,
+"collision": 546,
+"taille": [
+-4.02,
+-5.8,
+-0.6,
+4.02,
+5.46,
+9.47
+],
+"pied": [
+-4.0,
+-5.4,
+4.0,
+5.4
+],
+"butin": 0,
+"lampes": 3,
+"portes": 3,
+"Mo": 0.19
+},
+"mitoyenne_f2c": {
+"near": 2518,
+"meuble": 0,
+"garni": 0,
+"moyen": 424,
+"far": 196,
+"collision": 546,
+"taille": [
+-4.02,
+-5.8,
+-0.6,
+4.02,
+5.46,
+9.47
+],
+"pied": [
+-4.0,
+-5.4,
+4.0,
+5.4
+],
+"butin": 0,
+"lampes": 3,
+"portes": 3,
+"Mo": 0.19
+},
+"pavillon_1": {
+"near": 8091,
+"meuble": 1018,
+"garni": 22700,
+"moyen": 1000,
+"far": 306,
+"collision": 2064,
+"taille": [
+-7.82,
+-6.27,
+-0.6,
+7.91,
+6.56,
+9.62
+],
+"pied": [
+-7.8,
+-6.2,
+7.6,
+6.4
+],
+"butin": 12,
+"lampes": 16,
+"portes": 16,
+"Mo": 0.71
+},
+"pavillon_2": {
+"near": 5318,
+"meuble": 400,
+"garni": 20073,
+"moyen": 648,
+"far": 250,
+"collision": 1312,
+"taille": [
+-7.51,
+-5.87,
+-0.6,
+7.32,
+5.87,
+9.12
+],
+"pied": [
+-7.3,
+-5.8,
+7.4,
+5.9
+],
+"butin": 8,
+"lampes": 11,
+"portes": 8,
+"Mo": 0.45
+},
+"pavillon_3": {
+"near": 4559,
+"meuble": 846,
+"garni": 17602,
+"moyen": 598,
+"far": 230,
+"collision": 1216,
+"taille": [
+-8.52,
+-8.0,
+-0.6,
+8.25,
+5.71,
+6.52
+],
+"pied": [
+-8.4,
+-5.4,
+8.3,
+5.4
+],
+"butin": 8,
+"lampes": 11,
+"portes": 15,
+"Mo": 0.44
+},
+"pavillon_4": {
+"near": 6020,
+"meuble": 800,
+"garni": 21562,
+"moyen": 850,
+"far": 314,
+"collision": 1626,
+"taille": [
+-6.82,
+-6.27,
+-0.6,
+6.91,
+5.38,
+10.02
+],
+"pied": [
+-6.8,
+-6.2,
+6.7,
+5.4
+],
+"butin": 10,
+"lampes": 13,
+"portes": 12,
+"Mo": 0.57
+},
+"ponton_ile": {
+"near": 194,
+"meuble": 28,
+"garni": 1097,
+"moyen": 126,
+"far": 126,
+"collision": 142,
+"taille": [
+-3.42,
+-13.23,
+-4.2,
+3.43,
+1.7,
+1.0
+],
+"pied": [
+-3.6,
+-13.3,
+3.6,
+1.8
+],
+"butin": 2,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.03
+},
+"porche_village": {
+"near": 3200,
+"meuble": 28,
+"garni": 880,
+"moyen": 462,
+"far": 152,
+"collision": 402,
+"taille": [
+-3.02,
+-5.46,
+-0.6,
+3.02,
+5.46,
+8.32
+],
+"pied": [
+-3.0,
+-5.4,
+3.0,
+5.4
+],
+"butin": 2,
+"lampes": 5,
+"portes": 2,
+"Mo": 0.21
+},
+"silos_ferme": {
+"near": 4960,
+"meuble": 0,
+"garni": 1180,
+"moyen": 582,
+"far": 432,
+"collision": 408,
+"taille": [
+-4.9,
+-4.9,
+-0.4,
+4.9,
+4.4,
+12.8
+],
+"pied": [
+-5.0,
+-5.0,
+5.0,
+5.0
+],
+"butin": 4,
+"lampes": 0,
+"portes": 0,
+"Mo": 0.23
+}
+}

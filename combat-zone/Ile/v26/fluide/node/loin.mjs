@@ -1,0 +1,3 @@
+// the helper gives the very same tree as the page
+import fs from 'fs';const src=fs.readFileSync('../src/solide.js','utf8');fs.writeFileSync('solide2.mjs',src);const{Solid}=await import('./solide2.mjs');const code=/const AIDE=`([\s\S]*?)`;/.exec(src)[1];let rep;const f=new Function('postMessage',code.replace('onmessage=','return '))(x=>{rep=x});
+const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);let bon=0;for(let k=0;k<60;k++){const n=1+Math.random()*4000|0,t=new Float32Array(n*9);for(let i=0;i<t.length;i++)t[i]=k%3?Math.random()*20-10:Math.round(Math.random()*4);const s=new Solid(t.slice(),true);f({data:[1,t.slice()]});if(eq(s.box,rep[1])&&eq(s.node,rep[2])&&eq(s.f,rep[3]))bon++}console.log(bon,'/ 60 pareils')

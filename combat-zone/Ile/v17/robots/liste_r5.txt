@@ -1,0 +1,8 @@
+"m":"solo","seed":501,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"duo","seed":502,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"trio","seed":503,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"quatuor","seed":504,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"survie","carte":"ligne","seed":505,"sec":3600,"ms":80000,"vie":85,"balles":1
+"m":"survie","carte":"valbrune","seed":506,"sec":3600,"ms":80000,"vie":85,"balles":1
+"m":"melee","carte":"chantier","seed":507,"sec":600,"ms":30000
+"m":"rd","carte":"cite","seed":508,"sec":600,"ms":30000,"dur":1

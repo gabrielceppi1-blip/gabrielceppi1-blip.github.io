@@ -1,0 +1,338 @@
+===== film_br
+-- fait
+   • Le film de victoire est écrit et tourne du début à la fin (neuf/sacre.js, 10 plans, 40 s). Ralenti sur le dernier éliminé avec « 1er sur 60 » en très grand, fumigènes orange, hélico qui arrive et se pose, course, montée à bord, décollage assis pieds dehors, survol, vue depuis la porte, la map entière avec les noms des lieux, puis le joueur à la porte. Le dernier plan affiche pseudo, grade, 1er sur 60, éliminations, dégâts et durée.
+   • Hélico nouveau, modèle libre à portes ouvertes (0,59 Mo) : inscriptions réelles effacées, peinture refaite, pilotes à bord. Le soldat détaillé du salon a reçu une pose assise et sert pour les plans proches, avec la tenue et l’arme du joueur.
+   • Le jeu cherche seul où se poser : terrain plat, ciel ouvert, loin des arbres, poteaux, fils, rails et véhicules garés. Si c’est trop en pente, l’hélico reste en vol juste au-dessus du sol. Premier essai : un terrain pour 120 fins de zone sur 120 sur l’île.
+   • Coucher de soleil : autre ciel, soleil bas du bon côté, ombres refaites pendant le noir. Tout est remis en place après le film.
+   • Musique d’orchestre CC0 (38 s), bruit de fumigène, 10 phrases du pilote en voix gratuites (5 pour un joueur seul, 5 pour une équipe).
+   • Essayé à deux, page contre page : en duo les deux voient le film à la même image, même si l’un est déjà éliminé. Chacun pour soi, seul le gagnant le voit et l’autre a l’écran de fin actuel, même quand l’hôte est éliminé avant.
+   • Appui long (E, doigt ou bouton A) pour passer après 4 s, puis la page de résultats actuelle. Passer, quitter, ou lancer une autre partie pendant le film : état remis à neuf à chaque fois. Si une pièce manque, la victoire est donnée quand même, sans film.
+   • Préparation par petits morceaux quand il reste trois adversaires : 28 ms au pire sur cette machine très chargée (196 ms avant correction). Une partie entière jouée par le robot est allée jusqu’au film.
+   • Marche aussi sur la deuxième map (copie d’essai commun + carte2 + moi) : images prises, noms des lieux de la map affichés, 0 erreur à trois endroits.
+   • Tournage prêt et essayé sur 20 images en 1280x720 (tourne.sh, qui reprend où il s’est arrêté), son et montage essayés aussi (son.py, monte.sh).
+   • Demandes de MESSAGE.txt faites : fumée légère, île éclairée, noms cachés derrière les hommes et l’hélico et absents du dernier plan, texte à côté du corps, personne en rouge, chute déjà commencée à la première image.
+-- pas_fait
+   • Le film dure 40 s au lieu d’environ 35 s (durées à changer dans PLANS, en tête de sacre.js).
+   • Pas de corde : quand rien n’est plat, l’hélico reste en vol bas et on saute dedans.
+   • La montée à bord est un simple saut, sans main tendue ni prise de poignée.
+   • Dans une équipe de 3 ou 4, seuls les deux premiers sont assis à la porte ; les autres sont accroupis dans la cabine.
+   • Je n’ai pas tourné la vidéo complète : tu l’as lancée depuis ta copie figée v17/tournage, donc sans mes dernières retouches.
+-- pas_verifie
+   • Je n’ai vu que des images fixes et des positions mesurées, jamais le film en mouvement : fluidité des pas, du saut et des pales à regarder dans la vidéo.
+   • Le son n’a pas été écouté : niveaux mesurés, paroles contrôlées par transcription automatique (« Monte » a été compris « Mente »).
+   • Mes retouches après 15 h 19 n’ont été vues qu’à l’aveugle, sans image : titre plus net, « er » en petit, chute commencée, œil qui descend avec le corps, lampes plus fortes, caméra de la course du côté dégagé, hélico centré sous ses pales.
+   • La règle finale pour se poser, plus stricte sur les arbres, n’a été contrôlée que sur 30 fins de l’île (29 sans défaut, 1 peuplier très près des pales au décollage). Les 120 sur 120, la deuxième map et l’essai à deux datent d’avant cette règle : la mémoire manquait pour tout refaire.
+   • Aucune vraie carte graphique : l’à-coup possible au changement de ciel et d’ombres, caché sous le noir, n’est pas mesuré.
+   • Nombre d’objets dessinés au-dessus des 900 visés : jusqu’à environ 1 350 pendant la vue de l’île entière et dans certains plans au sol, compté en qualité « Rapide » (1 030 au plus sur la deuxième map).
+   • Pas essayé : manette, téléphone, 3 ou 4 joueurs, écrans 2560x1440 et 3440x1440, pseudo très long.
+-- interface
+   Dossier à prendre : neuf/sacre.js, neuf/plus_film.py, crochets.py, credits.txt, et dans f/ : plus_film.* (5 fichiers), musique_sacre.mp3, fumi.mp3, voix_sb_*.mp3 (10). plus_film.py fabrique seulement le pack de l’hélico ; le jeu ne le charge pas.
+
+Dans le jeu : cz.BR.FV = le film. FV.S.on (en cours), FV.S.lent (ralenti, 1 sinon), FV.joue(), FV.fini() (termine en victoire), FV.stop(), FV.tick(dt) (vrai pendant le film : les règles attendent), FV.over() (vrai pendant le film : la fin annoncée par l’hôte est ignorée), FV.manette(boutons), FV.lieu(x,z) (où l’hélico se poserait), FV.DEBUT (début de chaque plan). Nouveau compteur BR.G.degats (dégâts du joueur, remis à 0 à chaque partie).
+
+Crochets : regles.js (12), jeu.js (5), heros.js (1 : mouvement « assis »). Le mot réseau est « sacre ». Les identifiants de page sont #sacre et #sacre_voile. rules() reçoit en plus gl, bake, vitrine, nuit, feu.
+
+Pendant le film, BR.EX.S.monte est vrai et AI.S.film remplace la liste des personnages : tout corps dessiné ailleurs (troisième personne, nage, quad) doit se cacher quand cz.BR.FV.S.on est vrai.
+
+Noms des lieux : W.PL.noms s’il existe (deuxième map), sinon la table LIEUX de sacre.js pour l’île ; les noms de l’île sont inventés par moi. Réglages en tête de sacre.js : PLANS, LENT, ORANGE, SOIR (lumière), OEIL (exposition par plan), DIT, MOTS.
+-- photos
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/vues/tourn.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/vues/planche_m2_.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/vues/v_1980_1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/vues/v_3680_1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/vues/v_2640_1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/vues/v_2880_1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/vues/m2_1980.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/vues/m2_3460.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/vues/planche_c_.jpg
+-- credits
+   • « US Army UH-60M Black Hawk low poly model » : WTigerTw, https://sketchfab.com/3d-models/854bf0feee5b42dc92ac5329976f7942, CC Attribution 4.0 (modifié : peinture refaite, inscriptions effacées, vitres, version de loin)
+   • « Suspense Orchestral Soundtrack - Hurricane » : MusicByMisterbates, https://freesound.org/people/MusicByMisterbates/sounds/608813/, CC0 1.0 (extrait de 38 s)
+   • Voix du pilote « Héron Un » : synthèse gratuite faite sur place (Qwen3-TTS), même voix que dans la v1.5
+   • Bruit du fumigène : fait par nous
+-- a_savoir
+   Vidéo : ta copie figée v17/tournage est plus ancienne que ma version finale. NE MÉLANGE PAS leurs images : dans la mienne, l’hélico se pose quelques mètres à côté. Si tu veux améliorer la vidéo déjà tournée, j’ai fait /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/essais/sacre_tournage.js : ta copie plus les retouches qui se voient, sans changer les positions. Mets-le à la place de tournage/neuf/sacre.js et de tournage/Ile/sacre.js, efface les morceaux voulus (les plus utiles : 0, 1 et 2, chute et titre grisé) et relance tourne.sh. Je n’ai contrôlé que la syntaxe de ce fichier. Le détail est dans REPRISE.md.
+
+Tournage neuf : bash /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/tourne.sh (968 images ; deuxième page avec PORT_FILM=8648), puis bash /tmp/claude-0/s/676820219990/scratchpad/v17/film_br/monte.sh sortie.mp4, qui fait aussi le son.
+
+Piège de l’atelier : le changement de ciel et d’ombres doit se faire avec calm(0), sinon la lumière du soir est fausse et le sol n’a pas d’ombres (essais/photos.js et essais/enreg.js le font).
+
+Mes crochets s’appliquent avec ceux des autres dans les deux ordres essayés (essais/union.sh, dont j’ai effacé le dossier de travail). J’ai vu passer deux conflits qui ne viennent pas de moi : « const cz=window.cz={SANG, » (jeu.js) chez vue3, et menu.js chez carte2.
+
+Mes pages d’essai sont fermées, rien ne tourne plus dans mon dossier.
+===== carte2
+-- fait
+   • La deuxième map, MONTAMBRE, tourne sur les sources de la V1.6 finie (v17/commun). Mes modifications s'appliquent sans conflit après celles de chasse et tir, et avec celles de film_br, packs, eau_quad et vue3 (essais/ensemble.sh).
+   • Air à elle : matin d'automne clair et doré, brume basse. Montagnes enneigées du fond refaites en vraie 3D (ombres cuites dans le fichier) ; 2300 arbres continuent hors du bord, on ne voit pas où la map s'arrête.
+   • Nouvelle nature branchée : bouleaux, érables, sapins, hautes herbes ; sapins blancs, traces de skis et de pas dans la neige ; roche sans étirement ; lac et rivière turquoise à petites vagues. Rien ne pousse sur la neige ni sur les falaises.
+   • Terrain corrigé : les cours des maisons sont au niveau des routes (65 gros écarts au départ, 7 à la fin). Carrière en gradins droits, avec 53 petits ensembles d'objets. Champs de neige garnis (211 ensembles). Barrage avec coulures.
+   • Vieux objets et murs usés : gouttières, coffrets, antennes, traces et fils posés dans 10 lieux. Murs et clôtures en l'air retirés.
+   • Un vrai bug trouvé : mon bâtiment « radar » était écrasé par l'objet « radar » de la grande fin. Il s'appelle maintenant poste_radar.
+   • Contrôles : 346 portes, 3 mauvaises (une villa avec un talus de 90 cm, le bateau du duel). 120 trajets à pied entre les lieux, tous possibles, hors chapelle du lac. Environ 800 m² de terre à plus de 45 m de tout, surtout dans les coins.
+   • Jeu : 120 fins de zone différentes (aucune à moins de 34 m du bord), 220 coffres, environ 1050 objets, 14 shops, 20 pick-up, 5 hélicos, 17 noms sur la grande carte. La chapelle du lac a maintenant son butin.
+   • Choix de la map dans la page Battle Royale : deux cartes avec image et un bouton « Au hasard » (tirage à chaque partie ; si c'est l'autre map, la page la charge et lance la partie toute seule). Vu en 1280, 1920 et 3440 de large.
+   • Entre amis (relais local, vu) : l'ami qui arrive avec l'autre map recharge et rejoint la salle. L'hôte change de map, les deux se retrouvent dans la même salle et jouent.
+   • Robots : sur la version finale, à quelques rochers et réglages d'image près, 12 parties entières sur 12 finies, 0 erreur (solo, duo, trio, quatuor), plus une sur les fichiers rendus. Sur deux parties suivies en début de séance, aucun bot n'est resté bloqué plus d'une minute. Zombies Ligne 13, puis mme, puis retour sur la map : 0 erreur.
+   • Dernier cercle de la zone : 1 à 6 bots y restaient vivants sans fin, sur l'île aussi. Il se ferme maintenant jusqu'à zéro en 30 s, et les parties finissent toutes seules.
+   • Moins de dessins : 765 à 1079 dans la pire direction de chaque lieu, contre 1224 à 1416 sur l'île de la V1.6 (même mesure, sans la petite ombre). Environ 1,3 million de triangles au plus. Les véhicules lointains réunis profitent aussi à l'île.
+   • Messages de 14:35 et 14:54 traités : gradins, neige vide, chemin de la carrière, rocher jaune dans la neige, rocher en cube.
+-- pas_fait
+   • Objectif de 900 dessins pas atteint partout : 11 lieux sur 17 dépassent encore dans leur pire direction. Le plus haut est le camp Valtour, avec 1079.
+   • Pas de vrai château en ruine : ce sont l'église et les maisons en ruine de Vieux-Malrive.
+   • La chapelle du lac ne se rejoint qu'en passant par l'eau ; les bots n'y vont pas.
+   • Pas de dernière série de photos après les toutes dernières corrections : de 15:20 à 15:48, aucune page à vraies images n'a pu s'ouvrir assez longtemps (places prises, mémoire pleine). Une seule photo date de cette fin de séance, le barrage.
+   • L'image de la carte « Montambre » dans le menu montre encore les anciennes montagnes, plus pointues : à refaire avec essais/seance4.sh, puis la fin de seance3.sh.
+-- pas_verifie
+   • Trois corrections pas vues en grand dans le jeu complet : rochers sans mousse jaune dans la neige, montagnes moins pointues, flaques cassées au bord des routes. Mes matières se construisent sans erreur. Une petite image partielle, sans textures du sol, montre le rocher gris-brun sous la neige et les nouvelles montagnes ; les flaques n'ont été vues nulle part.
+   • Vraie carte graphique Windows (Direct3D 11), temps de chargement et fluidité sur un vrai PC : pas essayés.
+   • Téléphone, manette sur les nouveaux boutons du menu, écran 2560x1440 : pas essayés.
+   • Jeu à deux entre deux vrais réseaux : essayé seulement avec le relais local.
+   • Les photos f, d et e datent de juste avant les dernières retouches. Dans vues/e/nord2.jpg, le rocher jaune est l'ancien état.
+-- interface
+   À prendre : neuf/, crochets.py, f/, credits.txt.
+Fichiers nouveaux dans f/ : les miens en *_2.* (butin, carte, hauteur, horizon, ombre, placements, portes, sol ; les voix_*_2.mp3 sont à la V1.6), plus_carte2.json et .bin, ile_1.webp, ile_2.webp. Environ 6,3 Mo, aucun fichier existant changé.
+
+Modules nouveaux :
+- iles.js : quelle map est en place. ILE (1 = l'île, 2 = Montambre), ILES, SOL (hauteurs, pente où l'on glisse, bord à 434 m, ciel, départ, ombres), AIR2 (l'air), uMonts, va(), autre(), hasard(), choix(), STYLE.
+- horizon.js : montagnes du fond.
+- economie.js : fusion(), carreaux(), portee(), flotte().
+- villages.js : appelle decor.js lieu par lieu.
+
+Pour ouvrir la map 2 : localStorage.cz_ile='2' AVANT le chargement. Atelier prêt : AT=v17/carte2/fab/outils/at.sh, mêmes commandes que at7.sh, toujours sur la map 2 ; « neuf ile=1 » pour l'île. bis/Ile est la copie de la version rendue. Détail dans REPRISE.md.
+Autres clés : localStorage.cz_hasard, sessionStorage.cz_retour {ou, hote, code, lance}. Fins de zone de la map 2 dans le compte : a.zones2.
+
+Pour les quads : W.PL.quads = 26 places [x, y nord, degrés] aux départs des chemins. Pour la nage : l'eau est partout à la hauteur 0 ; W.terrain(x,z) descend à environ -10 dans le lac, -5 dans la rivière et -14 en mer.
+
+Véhicules : au loin (plus de 110 m), flotte() réunit ceux d'un même genre et cache c.o. Un véhicule détruit, ou qui n'a pas les mêmes pièces que les autres, se dessine seul. Un genre nouveau avec c.near et c.far est pris en compte tout seul.
+
+Lignes partagées touchées : l'eau, choose() et flush() dans monde.js ; la boucle des véhicules dans jeu.js ; zone() dans regles.js ; le matériau du sol dans nature.js. Un matériau dont le dessin change avec son nom doit avoir sa propre clé (customProgramCacheKey) : c'était le piège du béton du barrage.
+
+neuf/*.py fabriquent la map mais faire7.sh ne les copie pas : à ranger avec les sources. fab/complet.sh refait tout en 6 minutes environ. Le reste de fab/ (166 Mo) ne se garde pas.
+-- photos
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/mont2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/radar.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/lac.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/h/digue.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/cap.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/clervallon.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/viaduc.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/riveverte.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/port.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/scierie.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/anse.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/avion.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/f/carriere.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/d/village.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/e/grandemap.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/g/menu_1280.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/carte2/vues/g/menu_hasard.jpg
+-- credits
+   • Aucun modèle, son ni image pris ailleurs en plus de ceux déjà crédités dans la V1.6.
+   • Terrain, montagnes, barrage, viaduc, portiques, halle, citernes, radar, téléphérique et voie ferrée : faits par nos scripts (credits.txt).
+-- a_savoir
+   Les robots restent parfois coincés sur un rebord de fenêtre ou un meuble, toujours dans des maisons aux mêmes modèles que l'île ; je n'ai trouvé aucun piège dehors.
+
+La fermeture complète du dernier cercle change aussi l'île : si tu ne la veux pas, c'est la ligne « if(G.end) » de regles.js dans crochets.py.
+
+À la fin, vue3 ne s'appliquait plus après l'ensemble (3 endroits de jeu.js). Mes fichiers ne sont pas en cause : vue3 s'applique bien quand il n'y a que les miens.
+
+La phrase « La zone finit à 120 endroits… 25 éliminations : la nuke » a quitté la page Battle Royale pour laisser la place aux deux cartes.
+
+Rien n'a été dépensé, et mes pages et ateliers sont fermés.
+===== eau_quad
+-- fait
+   • Nage à la surface : dès que l'eau arrive à la poitrine, le joueur nage, sans arme en main. Bras en vraie brasse, crawl avec Maj, sur place sans touche. Anneaux, gerbes, sons, souffle à la remontée. Vu dans le vrai jeu sur Montambre, et aux essais aveugles sur les deux maps.
+   • Plongée : Espace remonte, C ou Ctrl descend. Sous l'eau : vert trouble (turquoise sur Montambre), rayons, filet de lumière au fond, surface vue d'en bas, poussières, bulles, sons étouffés. Vu dans le vrai jeu.
+   • Souffle de 25 s avec une barre discrète, puis la vie descend jusqu'à « Tu t'es noyé ». La barre et « ESPACE : REMONTER · C : PLONGER » sont maintenant à droite du bouton rond de la touche X. Mesuré de 800x450 à 3440x1440, dont 1280x720 et 1920x1080 : aucun chevauchement.
+   • Balles dans l'eau : 754 de dégâts dans l'air, 414 à 0,6 m sous l'eau, 0 à 3 m. Même règle pour les tirs des robots.
+   • Sortir de l'eau tout seul : essayé dans 12 directions depuis 4 endroits de Montambre. Ça marche partout sauf vers le bord de la map et contre deux coques de bateau, où il faut se retourner. Quatre échelles ajoutées aux quais de Montambre, montées main après main.
+   • Pas de dégâts de chute en eau profonde (60 m essayés). Le parachute qui tombe dans la mer marche, à la bonne profondeur.
+   • Robots : ceux qui tombent dans l'eau flottent et nagent vers la rive la plus proche, sans tirer. Aucun ne marche plus au fond.
+   • Butin sous l'eau : 3 épaves de bateau avec un coffre par map (lac et mer, 2 à 7 m de fond), signalées par de petites bulles à la surface. Coffre de Montambre ouvert à l'essai.
+   • Quad militaire camouflé à deux places : 12 000 triangles de près, 960 de loin, 0,5 Mo. Roues qui tournent et suivent le sol, guidon qui tourne, mains du pilote sur les poignées, pilote qui penche avec la machine.
+   • Conduite du quad : environ 60 km/h en 3 s, glisse sur terre et herbe, dérapage avec Espace, sauts, poussière et mottes, chocs, 420 points de vie puis explosion. Dans l'eau profonde le moteur se noie et le pilote se retrouve à la nage.
+   • 12 quads par map, au bord des routes et dans les fermes, chacun posé sur un sol vérifié libre et plat. Point orange sur la carte.
+   • Les robots prennent parfois un quad pour les longs trajets (jusqu'à 194 m vus) et en descendent pour se battre. L'ami robot monte derrière le joueur et redescend avec lui.
+   • À deux joueurs, essayé avec deux pages : l'un voit l'autre nager, crawler et plonger ; ils montent à deux sur le quad ; le pilote descend, le passager prend le guidon. 0 erreur.
+   • Parties entières jouées par le robot joueur : solo, duo et quatuor sur l'île, un match en équipe, 300 s de zombies sur Ligne 13. Sur Montambre : 420 s de partie avec les robots du jeu seuls. 0 erreur partout.
+-- pas_fait
+   • Le passager du quad ne peut pas tirer, le pilote non plus (comme dans le pick-up).
+   • Le quad ne laisse pas de traces de roues au sol.
+-- pas_verifie
+   • Trois retouches faites après les photos du vrai jeu : bras visibles juste sous la surface, barre d'air déplacée, filet de lumière plus fin. Vues seulement sur mon petit banc, avec la vraie eau des deux maps, et à l'essai aveugle. Pas revues dans le vrai jeu : plus de place « plein ».
+   • Aucune vraie image prise sur l'île : le quad et la nage n'y sont vérifiés qu'à l'aveugle et sur le banc.
+   • Les sons n'ont été écoutés par personne : coupés et mesurés seulement. Volume du moteur, raccord des boucles et étouffement sous l'eau à écouter.
+   • La manette dans l'eau et sur le quad n'a pas été essayée. A remonte ; la touche accroupi est une bascule, donc un appui descend et un autre arrête.
+   • Pas essayé à 3 ou 4 joueurs, ni à deux joueurs sur Montambre.
+   • Mes crochets se posent avec ceux de vue3, mais je n'ai pas fait tourner les deux ensemble.
+   • Vitesse d'affichage non mesurée. Le quad proche coûte 7 dessins, plus autant pour son ombre.
+-- interface
+   À prendre dans /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad : neuf/ (nage.js, quad.js, plus_quad.py, gestes_eau.py), crochets.py, credits.txt, et dans f/ : plus_quad.*, plus_quad_Quad_*.webp, anim_eau.bin, anim_eau.json, quad_lent.mp3, quad_fort.mp3, eau_*.mp3, souffle_eau.mp3, bulles.mp3.
+
+ORDRE : mes crochets vont en premier ou en dernier avec tir, film_br, chasse, carte2, vue3 et packs. Attention, sans rapport avec moi : packs doit passer APRÈS vue3 et carte2. Posé avant, il fait échouer vue3 (window.cz) et il manque une ligne de menu.js à carte2. Pour revérifier : bash essais/tous.sh <dossiers dans l'ordre>.
+
+NOMS : cz.NAGE et cz.QUAD.
+- NAGE.on (nage), NAGE.sous (tête sous l'eau), NAGE.etat (0 hors de l'eau, 1 surface, 2 sous l'eau, 3 descend, 4 remonte), NAGE.k (brasse, crawl, place, echelle), NAGE.ph (0..1 dans le mouvement), NAGE.souffle (0..1).
+- QUAD.all, QUAD.roule, QUAD.tick, QUAD.descend(acteur).
+- Un quad est dans cz.cars avec kind 'quad', mais mode reste 'pickup' quand on conduit. q.passager = je suis derrière, q.bot = robot au guidon, q.ami = ami robot derrière.
+
+PERSONNAGES : acteur.nage (mêmes chiffres que NAGE.etat) ; AI.legs joue alors le bon mouvement (nage, nage_place, brasse, brasse_bas, brasse_haut, quad, quad2). AI.S.plus = corps en plus à dessiner : le pilote que je suis y est, donc la vue à la troisième personne ne doit pas dessiner un second corps sur le quad. Un pitch supérieur à 5 veut dire « assis sur une machine, penché en bloc avec elle » (perso.js).
+
+MAPS : la hauteur de l'eau est 0 partout. Montambre donne ses quads par PL.quads (12 gardés sur 24) et se reconnaît à PL.ile === 2. Les lieux des épaves sont dans FONDS (nage.js), ceux des quads de l'île dans LIEUX (quad.js).
+
+IMAGE SOUS L'EAU : NAGE.avant change brume, soleil et lumière juste avant l'image, NAGE.apres les rend juste après : rien ne reste.
+-- photos
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad/vues/p1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad/vues/p2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad/vues/p3.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad/vues/e13.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad/vues/e4.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad/vues/e8.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad/vues/e5.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad/vues/e10.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/eau_quad/vues/hud_1920.jpg
+-- credits
+   • Quad (corps, guidon, roues ; repeint et allégé par nous) : « Quad Bike 3d » de Deepu.Dra, Sketchfab, CC BY 4.0, https://sketchfab.com/3d-models/aa9d465112c8419a832f204e0d97fa52
+   • Moteur du quad : ATV_Engine_Idle_2 et ATV_Engine_Medium_Rev de mickyman5000, Freesound, CC0, https://freesound.org/people/mickyman5000/sounds/340669/ et https://freesound.org/people/mickyman5000/sounds/340668/
+   • Fond sonore sous l'eau : « Underwater ambience » de Merrick079, Freesound, CC0, https://freesound.org/people/Merrick079/sounds/567347/
+   • Plongeon : « water splash » de audiosmedia, Freesound, CC0, https://freesound.org/people/audiosmedia/sounds/243519/
+   • Sortie de l'eau : « Foley_Natural_Water_Jump_Mono » de Nox_Sound, Freesound, CC0, https://freesound.org/people/Nox_Sound/sounds/585744/
+   • Brasses : « POOL SWIMMING R-L » de tbsounddesigns, Freesound, CC0, https://freesound.org/people/tbsounddesigns/sounds/530158/
+   • Souffle à la surface : « Gasp Inhale » de u3190, Freesound, CC0, https://freesound.org/people/u3190/sounds/169931/
+   • Bulles : « Bubbles 001 » de ristooooo1, Freesound, CC0, https://freesound.org/people/ristooooo1/sounds/539823/
+-- a_savoir
+   Ta remarque de 16:04 est corrigée : la ligne et la barre d'air sont à droite du bouton rond, plus dessous.
+
+À faire en premier une fois tout réuni : une image à la nage et une sous l'eau. J'ai retouché l'eau après mes photos p1, p2 et p3 (bras visibles sous la surface, filet de lumière plus fin) et je ne l'ai pas revue dans le vrai jeu. Commande, qui reconstruit aussi Montambre avec mes fichiers : bash essais/assemble2.sh puis bash essais/photos.sh m2 nage_brasse nage_crawl fond.
+
+Deux outils utiles à tous :
+- outils_/vrai/at.sh : l'atelier avec le vrai Chrome. Mes pages « plein » plantaient par manque de mémoire à chaque essai (4 fois) ; avec lui, les 12 photos sont sorties en deux minutes. À fermer par son numéro de processus : « fermer » ne l'arrête pas.
+- node banc/b.cjs feuille.json image.jpg : un petit banc sans le jeu, 10 à 30 s par planche, pour régler l'eau, les mains, le quad et le pilote.
+
+Sur l'île, les quais ont si peu d'eau au pied qu'on en sort à pied. Les nouvelles données pèsent environ 0,9 Mo. Mes ateliers sont fermés.
+===== packs
+-- fait
+   • 12 packs avec nos noms : Crête blanche (neige), Veille de nuit, Haute futaie (forêt), Roux d’octobre (automne), Coup de mer (tempête), Dernière cordée (secours en montagne), Haut fourneau (acier), Gens du marais, Pluie battante, Pierre grise, Vieille garde, Bois brûlé. Dans chacun : 2 ou 3 armes déjà montées, un camouflage à lui, une tenue, une montre, un emblème et une carte de joueur.
+   • 12 camouflages nouveaux dessinés par le code. Un seul programme de dessin (shader) sert maintenant pour tous les camouflages, au lieu d’un par réglage.
+   • 12 tenues sur les trois corps du salon : vrais motifs sur le tissu, bandes pour les secours et les pompiers, et l’emblème du joueur brodé sur le gilet du soldat.
+   • 6 modèles de montres en 3D, soit 13 montres avec celle que tout le monde reçoit. Elle est au poignet gauche en première personne et donne le temps écoulé de la partie. La manche et les gants prennent les couleurs de la tenue. Vu dans un vrai match.
+   • Boutique refaite : grande bannière du pack du jour (−20 %), « le pack comprend » avec vignettes, grille des 12 packs, onglet « À l’unité » pour l’ancienne vitrine, fenêtre avant de payer, bouton « Tout équiper ».
+   • Page d’aperçu : armes, camouflage, tenue, montre, écusson et carte se voient en 3D et tournent à la souris. Bouton « Essayer au stand » pour tester une arme avant de l’acheter ; rien n’est gardé après.
+   • En plus : bannière du pack du jour sur l’accueil, pages Montres et Cartes dans la caserne, carte du joueur derrière son nom en haut des menus, et des pièces de boutique dans le menu test (touche O).
+   • Tout s’achète avec les pièces gagnées en jouant : ni argent réel, ni tirage au sort.
+   • Compte : packs, montres et cartes y sont gardés. Un compte de la v1.6 s’ouvre sans erreur, garde tout et peut acheter.
+   • Essais, 0 erreur : robot en match à mort, mêlée, Battle Royale solo et zombies (Ligne 13), les trois autres que la mêlée avec un pack équipé ; toute la boutique au clavier ; tous les objets de tous les packs ouverts un par un.
+   • Mes changements s’appliquent sans conflit avec ceux des autres dossiers et l’ensemble se construit (vérifié vers 16 h 01 UTC).
+-- pas_fait
+   • Pendant une partie, les autres joueurs voient seulement la teinte de la tenue, pas son motif. La vue à la troisième personne n’utilise elle aussi que la teinte.
+   • La montre n’est pas au poignet du soldat du salon : essayée, elle restait cachée derrière l’arme.
+   • La carte de joueur se voit dans les menus seulement, pas en partie ni chez les amis.
+   • Les objets en 3D tournent à la souris, pas encore à la manette.
+-- pas_verifie
+   • Rien n’a été vu sur une vraie carte graphique : ni la fluidité, ni le temps de chargement ajouté.
+   • Le fichier HTML final ouvert par double-clic : vérifier l’écusson du gilet et l’image de la carte en 3D.
+   • Les zombies sur Valbrune avec un pack : la page s’est arrêtée deux fois par manque de mémoire de la machine. Ligne 13 est bonne.
+   • « Essayer au stand » marche en page aveugle, mais je n’en ai pas de photo.
+   • Trois retouches de la fin n’ont pas été revues en image dans le jeu : tenue blanche assombrie, accessoires des SG-12, SA-12 et LR-50, lettres lisibles des deux côtés de l’arme (vues sur mon banc d’essai pour les deux dernières).
+   • La manette, le jeu à deux et le téléphone n’ont pas été essayés.
+   • Les prix (3 200 à 8 600 pièces) sont mon estimation, à ajuster en jouant.
+-- interface
+   À prendre : neuf/packs.js, neuf/montres.js, neuf/boutique.js, crochets.py, credits.txt et les 84 nouvelles images de f/ (pack_*, fond_*, montre_*, heros_buste_<pack> ; 1,5 Mo). Les autres fichiers de f/ sont la copie de départ.
+Fichiers touchés par crochets.py : camos, compte, heros, vitrine, jeu, triche, menu.
+Compte : packs[], montres[], montre ('service', un pack ou 'aucune'), fonds[], fond, packJour. Camouflage, tenue, montre, emblème et carte d’un pack portent tous le même nom : crete, veille, futaie, octobre, tempete, cordee, fonderie, marais, averse, granit, veteran, cendre.
+packs.js : LOTS, IDS, duJour(compte), prixDe(id, jour).
+camos.js : exporte field, rnd, cover(id) (l’image du motif) et TISSUS ; CAMOS[id].f dessine un motif.
+heros.js : TEINTES[id].m = motif du tissu ; soldat.ecusson(texture) coud un emblème sur le gilet.
+vitrine.js : V.chose(objet3D) pose n’importe quel objet sur le présentoir.
+montres.js : montre(id, vitre) → {o, tick(secondes ou null)} ; bracelet({G, ready}) → {met(id), tick(secondes, arme)} ; manche(matière) ; etoffe(motif, {e, v, gant}).
+jeu.js : cz.MO est la montre portée ; le menu appelle porte(montre, tenue) dans mine().
+Tests : cz.MENU.BQ (lots, pick, vue, prend(id), tout(id)). Par exemple : cz.MENU.BQ.pick='crete'; cz.MENU.go('boutique',{sous:'pack'}).
+Vue à la troisième personne : TENUES[id].g et .c existent pour les 12 tenues ; le motif se lit avec TEINTES[id].m et cover(motif).
+-- photos
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/boutique.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/les_12_packs.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/f1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/f2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/x6.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/x2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/m4.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/x1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/m1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/m8.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/n4.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/packs/vues/x5.jpg
+-- credits
+   • Rien de pris ailleurs : camouflages, tissus, montres et emblèmes sont dessinés par le code du jeu.
+   • Les images des packs et les cartes de joueur sont composées avec nos captures du jeu (v1.6 et deuxième map) et nos modèles déjà crédités.
+-- a_savoir
+   Pour essayer les packs sans gagner les pièces : en partie, seul, touche O, ligne « Pièces boutique » (+10 000 ou +100 000).
+La montre se lit bien quand la main tient l’arme par-dessous (CR-4 sans poignée, LR-50, SA-12, MG-5). Avec une poignée verticale on la voit de biais, et avec un pistolet elle est presque hors de l’écran.
+Une arme équipée depuis un pack a tous ses accessoires, même si son niveau ne les débloque pas encore. Si le joueur en retire un, il le retrouve en équipant de nouveau l’arme du pack.
+Le pack du jour reste le même jusqu’à minuit, même une fois acheté.
+La version affichée dans les menus est toujours « v1.6 » : à changer à l’assemblage (jeu.js).
+Vu en passant, sans rapport avec les packs : en mêlée sur la carte « port », le robot a noté une fois un ennemi sans chemin, vers x 30, z −61.
+Pour continuer sans ouvrir le jeu : essais/labo/banc.cjs montre le soldat, les armes et les mains en une dizaine de secondes ; essais/labo/page.cjs montre la mise en page.
+===== vue3
+-- fait
+   • Touche H (B était déjà prise par le C4) : on passe de la première à la troisième personne à tout moment. Le choix est gardé en mémoire et se règle aussi dans Options > Jeu : « Vue » et « Épaule ». Les deux touches sont dans Options > Clavier et souris.
+   • Touche J : change d’épaule. Manette : Select appuyé longtemps change la vue (appui court = carte), clic du stick gauche en visant change d’épaule.
+   • Caméra derrière l’épaule, plus proche quand on vise, qui passe toute seule dans la lunette des fusils de précision puis revient. Mesuré sur 7 200 images en tournant dans 24 endroits serrés : jamais un mur entre elle et le joueur, jamais sous terre, aucun saut en arrière.
+   • Le corps est la tenue choisie dans le menu, dans la version des matchs. Vu en image : debout, arme basse au repos, marche, course dans toutes les directions, sprint, accroupi, saut, chute, escalade, demi-tour avec les pieds qui suivent, visée en haut et en bas, chute libre, parachute, tyrolienne, nage, plongée, mort.
+   • Les bras suivent les vraies mains de la première personne : rechargement avec le chargeur dans la main, plaque, bandage, grenade, un pistolet dans chaque main, lance-roquettes, etc.
+   • La deuxième arme est dans le dos, ou sur la cuisse pour un pistolet, avec ses accessoires. Le corps et l’arme font leur ombre.
+   • Les tirs arrivent sous la croix : au même point à 1 mm près. Une petite croix rouge montre où la balle s’arrête quand quelque chose cache le canon (vue en image).
+   • Pieds : quand le pied est posé, il glisse de 0,05 à 0,46 m/s pour des vitesses de 1,5 à 8,4 m/s.
+   • Zombies : celui qui se met entre la caméra et le joueur n’est pas dessiné, pour toujours y voir.
+   • Vitesse, entre la première et la troisième personne : au plus 0,07 ms de calcul en plus par image sur l’île. Au même endroit : 514 dessins et 450 000 triangles contre 512 dessins et 477 000 triangles.
+   • Après un aller-retour, la première personne est exactement comme avant : place de l’œil, arme, ombres, réglages.
+   • Robots joueurs en troisième personne : 0 erreur en solo, match à mort, recherche et destruction, zombies (Valbrune et Ligne 13). Avec les morceaux de tous les autres : 0 erreur aussi en nage, plongée, quad, « viser et tirer » et zombies.
+   • Corrigé en passant : la poignée de la MG-5 qui flottait au-dessus du canon. Ajouté : un conseil sur l’écran de chargement.
+-- pas_fait
+   • Pick-up et hélicoptère : le conducteur n’est pas dessiné, car leurs vitres sont noires et pleines et on ne le verrait pas. Sur le quad, c’est la partie eau_quad qui dessine le pilote.
+   • Pas de glissade au sol : ce geste n’existe pas dans le jeu.
+   • Le corps très fin du salon (heros.js) n’est pas utilisé : quatre fois plus de triangles et de grosses images en plus. J’ai pris le corps des matchs (20 000 triangles), déjà en mémoire.
+   • Téléphone : pas de bouton à l’écran pour changer de vue, seulement le réglage dans les options.
+   • Dans un coin très serré, dos au mur de tous les côtés, la vue repasse en première personne le temps d’en sortir (6 à 10 % des images dans les endroits serrés que j’ai choisis exprès).
+-- pas_verifie
+   • Une vraie carte graphique et le nombre d’images par seconde : l’atelier dessine sans carte.
+   • Une vraie manette : seule la logique des boutons a été essayée.
+   • Une partie à deux ou plus en troisième personne : rien n’a changé dans ce qui est envoyé aux amis, mais je ne l’ai pas jouée.
+   • Dans le vrai jeu en image : la montée à la corde, les échelles des quais et le quad (essayé seulement sans image).
+   • Le petit point blanc qui aide à viser en Hardcore, le retour à la première personne quand un chien te plaque au sol, et les films de fin avec la troisième personne allumée : c’est écrit, je ne l’ai pas vu.
+   • Les photos du jeu sont prises avec les petites images de l’atelier : décor flou de près. Pas de belle photo en pleine qualité.
+-- interface
+   À prendre : neuf/vue3.js, crochets.py, credits.txt. Rien dans f/ (aucune donnée ajoutée). Les crochets touchent jeu.js, compte.js, perso.js, menu.js, recharges.js, monde.js, page.html. Ils s’appliquent après ceux de chasse, tir, carte2, film_br et eau_quad (vérifié à 16:22 avec outils/ensemble.sh).
+Objet V3 dans jeu.js, aussi cz.V3 :
+- V3.on : troisième personne demandée et possible. V3.vu : le corps est à l’écran. V3.k : 0 à 1 entre les deux vues.
+- V3.oeil(dt) place la caméra ; V3.corps(dt,now) dessine le corps. Les deux sont appelés dans draw().
+- V3.vise(1) … V3.vise(0) : entre les deux, camera est à l’épaule du joueur, tournée vers le point sous la croix. À mettre autour de tout ce qui part de camera.position (déjà fait pour shoot() et pour toutes les touches de BR.press).
+- V3.matieres(L) : préparé derrière l’écran de chargement par chauffe().
+- V3.change() change la vue, V3.cotes() change l’épaule.
+Réglages : opt.vue3 (0 ou 1), opt.epaule (1 droite, -1 gauche). Touches KeyH et KeyJ dans ACTS.
+Films : le corps s’efface si CINE.on, BR.GF.S.on ou BR.FV.S.on. Un nouveau film qui n’allume pas CINE.on doit être ajouté dans etat() (jeu.js), champ film.
+Eau : le module lit cz.NAGE (on, etat, k, ph) et les mouvements nage, nage_place, brasse, brasse_bas, brasse_haut de perso.js ; sans eux il a sa propre nage.
+perso.js : PP.corps(nom), PP.brut(), PP.images ; un personnage avec a.gene = true n’est pas dessiné.
+monde.js : W.shot(ray, max, skip, 2) = recherche courte autour du point, avec les murs fins.
+hands change de parent en troisième personne (de lens vers V3.epaule) : ne pas supposer que hands est toujours sous la caméra.
+-- photos
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/p3.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/p1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/p2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/z1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/z2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/hud.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/b3.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/b4.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/b2.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/b14.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/opt1.jpg
+   • /tmp/claude-0/s/676820219990/scratchpad/v17/vue3/vues/opt2.jpg
+-- credits
+   • Aucun modèle, aucune image, aucun son nouveau : le corps, les mouvements et les armes sont ceux du jeu, déjà crédités.
+-- a_savoir
+   - Au départ, le jeu reste en première personne.
+- p1, p2, hud, p3, z1 et z2 viennent du vrai jeu (p3, z1 et z2 avec les morceaux de tout le monde). Les images b… viennent d’un petit banc d’essai sans décor. p1, p2 et hud datent d’avant les derniers réglages (caméra en intérieur, visée un peu plus à droite).
+- Ce banc est réutilisable : « node banc/b.cjs banc/a3.json vues/x.jpg » donne une feuille de poses en 10 secondes et 500 Mo, sans prendre une place de l’atelier.
+- Les pages avec image tombaient souvent faute de mémoire. outils/atelier6.cjs lance le vrai Chrome à la place ; c’est avec lui que les photos sont enfin passées.
+- La poignée flottante de la MG-5 est enlevée sur l’arme du joueur ; la copie lointaine que portent les autres l’a encore.
+- Tous mes ateliers sont fermés. REPRISE.md explique comment tout relancer.

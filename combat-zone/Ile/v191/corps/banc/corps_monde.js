@@ -1,0 +1,2 @@
+import * as T from 'three';const F=window.FICHIERS;export const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),LEGER=false,PRUDENT=0,SUN=v3(-.696,.616,.37).normalize(),FOG=new T.Color(.50,.565,.64);
+export const bytes=n=>{if(!F[n])throw Error('fichier '+n);return F[n]},picture=()=>new Promise(()=>{});export const json=n=>{const d=JSON.parse(new TextDecoder().decode(bytes(n)));if(n==='perso.json')for(const k in d.gens)if(!window.KINDS.includes(k))delete d.gens[k];return d};export async function world(){}

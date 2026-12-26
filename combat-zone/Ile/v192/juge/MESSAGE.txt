@@ -1,0 +1,1 @@
+*** 06:06 UTC, FROM THE BOSS: the final file is built at 06:14 UTC. Close your pages, leave only what works (pose, manche, cartes), run pose/prends.sh a last time if a map has changed, and hand in at 06:12 UTC. ***

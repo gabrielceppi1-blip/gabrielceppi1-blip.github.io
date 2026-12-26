@@ -1,0 +1,6 @@
+const V=cz.V??cz.MENU?.V,R=[];const E=V?.etabli;if(!E)return'pas d’établi '+Object.keys(cz).join().slice(0,600);
+R.push('on '+E.on);const t0=performance.now();await Promise.race([E.pret(),new Promise(r=>setTimeout(r,60000))]);R.push('prêt '+Math.round(performance.now()-t0)+' ms, table '+E.pose_table);
+E.classe({armes:[{n:'M4A1',set:{optique:'opt_holo'},camo:'or'},{n:'M9',set:{},camo:'usine'}],atouts:['leger','blinde','discret'],spe:'medecin',montre:'service'});E.montre(true);R.push('on '+E.on);
+const L=['classe','principale','secondaire','atout0','atout1','atout2','spe','arme','peinture','libre',...['museau','canon','optique','crosse','chargeur','poignee','dessous','laser','balles'].map(k=>'piece:'+k)];
+const N=cz.ARMS??[];for(const q of L){E.regarde(q);for(let i=0;i<3;i++)V.draw(1/60,performance.now());E.pose();V.draw(1/60,performance.now());const a=E.ancre('optique');R.push(q+' '+E.dit()+' ancre '+(a?a.map(Math.round):a))}
+E.montre(false);R.push('off '+E.on);for(let i=0;i<3;i++)V.draw(1/60,performance.now());E.montre(true);V.draw(1/60,performance.now());V.rest();R.push('après une partie '+E.on);E.montre(true);E.regarde('classe');for(let i=0;i<3;i++)V.draw(1/60,performance.now());R.push('revenu '+E.on+' '+E.dit());E.montre(false);V.view='accueil';V.draw(1/60,performance.now());V.weapon('AK-47',{},'usine');R.push('vitrine ok');return R.join('\n')

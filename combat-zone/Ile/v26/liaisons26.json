@@ -1,0 +1,112 @@
+{
+  "laisse": [
+    [
+      "lieux",
+      "monde.js",
+      "C4=carreaux(chunks,fixed)}if(ILE===2)fixed.add(",
+      "même ligne que charge",
+      [
+        "charge"
+      ]
+    ],
+    [
+      "deux_maps",
+      "monde.js",
+      "closes=!m.K.zom&&!m.K.esc&&m.edge;await build(I);",
+      "même ligne que valbrune",
+      [
+        "valbrune"
+      ]
+    ]
+  ],
+  "corr": [
+    [
+      "monde.js",
+      "await coupe()}if(ILE===2)fixed.add(",
+      "await coupe()}if(ILE===2&&PL.lac)fixed.add(nappes({eau:water,ondes:waves,temps,ombre:!phone}));if(ILE===2)fixed.add(",
+      [
+        "lieux",
+        "charge"
+      ]
+    ],
+    [
+      "monde.js",
+      "if(m.K.sols)accroche(m,A,terrain,1e9);await build(I);",
+      "if(m.K.sols)accroche(m,A,terrain,1e9);await build(I);if(m.K.deux)m.deux=await poseDeux({m,extra,base,faite,nail,A,souffle});",
+      [
+        "valbrune",
+        "deux_maps"
+      ]
+    ],
+    [
+      "sols2.js",
+      "import {JOINTS} from './sols2_points.js';",
+      "import {JOINTS} from './sols2_points.js';import {uMonts} from './iles.js';",
+      []
+    ],
+    [
+      "sols2.js",
+      "uniform sampler2D tMo;float oM=1.;",
+      "uniform sampler2D tMo;uniform float uMt;float oM=1.;",
+      []
+    ],
+    [
+      "sols2.js",
+      "float ng=smoothstep(.34,.60,m.b+",
+      "float ng=uMt*smoothstep(.34,.60,m.b+",
+      []
+    ],
+    [
+      "sols2.js",
+      "if(o.monts)u.tMo=o.monts;",
+      "if(o.monts){u.tMo=o.monts;/* the snow of the heights: only on the big map; the picture of shade of a small map is white everywhere */u.uMt=uMonts}",
+      []
+    ],
+    [
+      "collision_arme.js",
+      " const z=Math.min(.2,k),g=Math.acos(Math.max(.25,1-(k-z)/L));hands.position.z+=z;hands.position.y-=.05*g;hands.position.x+=.06*g;hands.rotation.y+=g*.95;hands.rotation.x-=g*.3}",
+      " /* drawn back a little, then the barrel goes up in front of the face, like somebody who squeezes along a wall: turned aside it left the picture */const z=Math.min(.14,k*.6),g=Math.acos(Math.max(.2,1-(k-z)/L));hands.position.z+=z;hands.position.y-=.045*g*Math.min(1,L/.5);hands.position.x-=.02*g;hands.rotation.x+=g;hands.rotation.z+=g*.12;hands.rotation.y+=g*.1}",
+      [
+        "collisions"
+      ]
+    ],
+    [
+      "monde.js",
+      "const all=Object.assign({},...files.map(f=>f.D.mats)),names=",
+      "const all=Object.assign({},...files.map(f=>f.D.mats));/* the sides of the stairs were nearly black: same picture, lighter wood */if(all.Lambris)all.Lambris={...all.Lambris,teinte:[3.2,3.7,3.5]};const names=",
+      []
+    ],
+    [
+      "murs.js",
+      "const SKIP=/^(Arme|Gants|",
+      "const SKIP=/^(Arme|Accessoire|Gants|",
+      [
+        "poignees"
+      ]
+    ],
+    [
+      "vitrine.js",
+      "if(!guns)cur.p.z+=.35}",
+      "if(!guns&&!cur.droit)cur.p.z+=.35;cur.droit=0}",
+      [
+        "lancement"
+      ]
+    ],
+    [
+      "vitrine.js",
+      "drop(){drag=0},rest(){arret=true;",
+      "drop(){drag=0},/** The next picture starts with the camera already in its place (it takes over from the light picture of facade.js). */droit(){cur.neuf=undefined;cur.droit=1},rest(){arret=true;",
+      [
+        "lancement"
+      ]
+    ],
+    [
+      "avant.js",
+      "FA.donne(V);MENU.draw();let dessine=0;",
+      "FA.donne(V);MENU.draw();V.droit();let dessine=0;",
+      [
+        "lancement"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,92 @@
+[
+ [
+  "heros.js",
+  "(phone||window.CZ_PRUDENT>0?1024:(navigator.deviceMemory??8)<8||gl.capabilities.maxTextureSize<8192?2048:0)",
+  "(phone||window.CZ_PRUDENT>0?1024:/* the reliefs never need more than 2048: 64 MB less each on the card */!color||(navigator.deviceMemory??8)<8||gl.capabilities.maxTextureSize<8192?2048:0)"
+ ],
+ [
+  "page.html",
+  "<title>Combat Zone v1.9.1</title>",
+  "<title>Combat Zone v1.9.2</title>"
+ ],
+ [
+  "page.html",
+  "content:\"v1.9.1\"",
+  "content:\"v1.9.2\""
+ ],
+ [
+  "page.html",
+  "MULTIJOUEUR · v1.9.1</div>",
+  "MULTIJOUEUR · v1.9.2</div>"
+ ],
+ [
+  "jeu.js",
+  "version:'v1.9.1'",
+  "version:'v1.9.2'"
+ ],
+ [
+  "etabli.js",
+  "r=B.userData.r*B.parent.scale.x,az=Math.atan2(n.x,n.z)/D",
+  "r=B.userData.r*B.parent.scale.x*/* the whole bag is seen, not only the badge */(q==='spe'?2.5:3.1),az=Math.atan2(n.x,n.z)/D"
+ ],
+ [
+  "etabli.js",
+  "az:az+(q==='spe'?14:-11)",
+  "az:az+(q==='spe'?14:q==='atout2'?13:-11)"
+ ],
+ [
+  "etabli.js",
+  "pivot.position.copy(BP);if(vol){vol.k-=dt/.62;",
+  "pivot.position.copy(BP);/* a bag is looked at: the weapon and its stand leave the picture, they were in front of it */{const v=/^atout/.test(vue_)?1:0,e0=ecart;ecart+=(v-ecart)*(1-Math.exp(-dt*7));if(Math.abs(ecart-v)<.002)ecart=v;pied.position.y=ecart*1.15;pivot.position.y+=ecart*1.15;if(ecart!==e0)ombres()}if(vol){vol.k-=dt/.62;"
+ ],
+ [
+  "etabli.js",
+  "const lisse={y:0,p:0,oy:9,op:9}",
+  "let ecart=0;const lisse={y:0,p:0,oy:9,op:9}"
+ ],
+ [
+  "etabli.js",
+  "vise=vers(plan(vue_));cur={...vise};vit={};vol=null;",
+  "vise=vers(plan(vue_));cur={...vise};vit={};vol=null;ecart=/^atout/.test(vue_)?1:0;"
+ ],
+ [
+  "fusils.js",
+  "a.zoom+=a.set.optique===a.opt?0:zoom;",
+  "/* a sniper rifle's own zoom is the one of its own scope: with another sight one starts again from an ordinary rifle (the two added together went below zero: everything was upside down) */if(a.set.optique!==a.opt)a.zoom=(a.base.zoom>45?26:a.zoom)+zoom;a.zoom=Math.min(a.zoom,66);"
+ ],
+ [
+  "jeu.js",
+  "75-arm.zoom)-wide0)*aim;",
+  "Math.max(8,75-arm.zoom))-wide0)*aim;"
+ ],
+ [
+  "fusils.js",
+  "export const fits=(a,k)=>{const d=PARTS[k];",
+  "/** Submachine guns and shotguns only take the small sights. */\nconst COURTES=/^(Vector|MP5|UMP45|MP9|Scorpion EVO|M870|M1014)$/;\nexport const fits=(a,k)=>{const d=PARTS[k];if((d.scope||k==='opt_x2')&&COURTES.test(a.n))return false;"
+ ],
+ [
+  "ruses.js",
+  "const doux=()=>DOSE*",
+  "/** Two against two, one life a round: two of them on one person is already a lot (measured: as many falls as eliminations). */\nconst doux=()=>DOSE*(S.dose??1)*"
+ ],
+ [
+  "modes.js",
+  "AI.S.dur=DUR.on&&DUR.vie;",
+  "AI.S.dur=DUR.on&&DUR.vie;AI.S.dose=/^(esc|tournoi)$/.test(mode)?.65:1;"
+ ],
+ [
+  "regles.js",
+  "function begin(duo,survie=false,arene=''){",
+  "function begin(duo,survie=false,arene=''){AI.S.dose=1;"
+ ],
+ [
+  "piste.js",
+  "r=gl.getRenderTarget(),L=[0,1].map(i=>{const e=new T.PerspectiveCamera;",
+  "r=gl.getRenderTarget(),Q=[0,1].map(i=>{const e=new T.PerspectiveCamera;"
+ ],
+ [
+  "piste.js",
+  "Promise.race([Promise.all(L),new Promise(r=>setTimeout(r,20000))]).catch(()=>0).then(()=>{g.visible=true})",
+  "Promise.race([Promise.all(Q),new Promise(r=>setTimeout(r,20000))]).catch(()=>0).then(()=>{g.visible=true})"
+ ]
+]

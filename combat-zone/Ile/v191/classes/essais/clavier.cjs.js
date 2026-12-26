@@ -1,0 +1,9 @@
+// light bench: the keyboard and the gamepad alone, from the class list to a mounted part
+const p=P.a,out=[];const A=f=>p.evaluate(f),T=async k=>{await p.keyboard.press(k);await p.waitForTimeout(70)},ou=()=>A(()=>{const b=document.activeElement;return(document.querySelector('.ars')?.className.replace('ars ars-','')??'?')+' > '+(b?.dataset?.ars??b?.dataset?.retour??b?.dataset?.tab??b?.tagName)+' | '+(document.querySelector('.ar-dit h2')?.textContent??'')});
+await A(()=>{const a=cz.C.a;a.nom='Kenzo';for(const n of['M4A1','HK416'])cz.C.gun(n).xp=40000;cz.C.save();cz.MENU.go('arsenal',{sous:'',win:'',place:''})});
+for(const k of['ArrowDown','ArrowDown','ArrowRight','ArrowRight','Enter','3','ArrowDown','ArrowDown','Enter','Delete','Escape','ArrowRight','Enter','Escape','Escape','2','ArrowDown','r'])out.push(k+' : '+(await T(k),await ou()));
+// gamepad
+await A(()=>cz.MENU.go('arsenal',{sous:'',win:'',place:''}));const pad=i=>p.evaluate(i=>{const L=n=>Array.from({length:16},(_,k)=>({pressed:k===n}));cz.MENU.manette(L(i),L(-1).map(()=>false))},i);for(const i of[13,15,15,0,13,0,1,1])out.push('manette '+i+' : '+(await pad(i),await p.waitForTimeout(80),await ou()));
+// from the collection straight to a weapon; perks from elsewhere
+await A(()=>cz.MENU.go('caserne',{colp:'armes',win:''}));await p.waitForTimeout(100);await A(()=>{[...document.querySelectorAll('#menu button')].find(b=>/Vector/.test(b.textContent))?.click()});await p.waitForTimeout(120);await A(()=>document.querySelector('[data-tab="arsenal"][data-arme]')?.click());await p.waitForTimeout(150);out.push('Vector depuis la collection : '+await ou()+' '+await A(()=>document.querySelector('.ar-li .vue b')?.textContent+' '+document.querySelector('.ar-fam .ici')?.textContent));await T('Escape');out.push('Échap : '+await ou());await T('Escape');out.push('Échap : '+await A(()=>document.querySelector('.ici')?.textContent));
+return out.join('\n')

@@ -1,0 +1,1 @@
+vue3 : aucun modèle, aucune image, aucun son nouveau. Le corps, les mouvements et les armes sont ceux du jeu (perso.js, anim.bin, fusils.js), déjà crédités.

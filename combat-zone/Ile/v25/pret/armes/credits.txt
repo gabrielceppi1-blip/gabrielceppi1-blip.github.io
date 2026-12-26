@@ -1,0 +1,12 @@
+Armes de la V2.5, modèles libres (CC Attribution 4.0), tous modifiés et allégés :
+M4A1 : Assault rifle M4A1 — bobeer — https://sketchfab.com/3d-models/assault-rifle-m4a1-1b858701dd7142d9b82bbe3fd121a97b — CC Attribution 4.0 — modifié (lunette, boîtier laser, poignée avant et cartouches retirés, emblème et textes effacés)
+AK-47 : AK-47  - Game Ready Assault Rifle Weapon — Billy Jackman — https://sketchfab.com/3d-models/ak-47-game-ready-assault-rifle-weapon-dc58144409534abbb60970638d171f9f — CC Attribution 4.0 — modifié (pièces séparées, couleurs)
+M2010 : FN SPR A3G — 8sianDude — https://sketchfab.com/3d-models/fn-spr-a3g-9931c4b26dab4a878cdff7989731d25b — CC Attribution 4.0 — modifié (boîte et chargeur en trop retirés, textes effacés, couleurs)
+Magnum 357 : 357 Python Revolver (Rigged/Game Ready) — Erai — https://sketchfab.com/3d-models/357-python-revolver-riggedgame-ready-3b81c991e9c84236a5c03895f9ca0aa3 — CC Attribution 4.0 — modifié (cartouches refaites, emblème et texte effacés, bois éclairci)
+M870 : Remington 870 with Magpul furniture — rwroclav — https://sketchfab.com/3d-models/remington-870-with-magpul-furniture-7e9700e7ae63461f9cfcdd741dfe1bb4 — CC Attribution 4.0 — modifié (une des deux armes du fichier, couleurs)
+M249 : M249 Machine Gun [Game-ready Download] — Wenedi (^-^)/ — https://sketchfab.com/3d-models/m249-machine-gun-game-ready-download-631d0a61696a4703914d6b598b47505a — CC Attribution 4.0 — modifié (lunette, poignée de transport et bipied retirés, couleurs)
+MP5 : MP5 Submachine Gun — Rotuma — https://sketchfab.com/3d-models/mp5-submachine-gun-a73b61932a0e4eecb5db5c63c158aa24 — CC Attribution 4.0 — modifié (couleurs)
+L96A1 : Sniper rifle — Revver — https://sketchfab.com/3d-models/sniper-rifle-f73982bdb0dc4241b8bf67fa74c105c3 — CC Attribution 4.0 — modifié (bipied, béquille et caches retirés, dessin et textes effacés, plaques en vert olive)
+AUG A3 : Steyr AUG A3 — Dmitriev Evgeny — https://sketchfab.com/3d-models/steyr-aug-a3-62ca412c88a64c0287774496b7f351fc — CC Attribution 4.0 — modifié (lunette retirée, textes effacés)
+M1014 : Shotgun BENELLI M4 Super 90 14" — drcrazzie — https://sketchfab.com/3d-models/shotgun-benelli-m4-super-90-14-a4cb85ebf36c40f9af47dd3e38d340a2 — CC Attribution 4.0 — modifié (cartouches refaites, textes effacés)
+Munitions, fenêtres des chargeurs, usure, marques gravées : faites pour le jeu, par le code.

@@ -1,0 +1,1 @@
+const nap=t=>new Promise(r=>setTimeout(r,t));await nap(A.t??3000);const e=document.getElementById('enligne'),m=document.getElementById('menu');const r=e?.getBoundingClientRect();return JSON.stringify({en:cz.enLigne(),cl:e?.className,t:e?.textContent,r:r&&[r.x|0,r.y|0,r.width|0,r.height|0],menu:[m.style.display,m.style.visibility],relais:window.CZ_RELAIS,rapide:window.CZ_RAPIDE})

@@ -1,0 +1,7 @@
+(()=>{const g=cz.gl,P=g.info.programs,O={};for(const q of P)(O[q.name+'|'+q.cacheKey.slice(0,60)]??=[]).push(q.cacheKey);
+const lum={};for(const q of P){const k=q.cacheKey.split(',');lum[k.length]=(lum[k.length]??0)+1}
+// which numbers differ between two programs of the same matter
+const D={};for(const L of Object.values(O))for(let i=1;i<L.length;i++){const a=L[0].split(','),b=L[i].split(',');const d=[];for(let j=0;j<Math.max(a.length,b.length);j++)if(a[j]!==b[j])d.push(j-a.length+':'+String(a[j]).slice(0,14)+'>'+String(b[j]).slice(0,14));D[d.slice(0,4).join(' ')]=(D[d.slice(0,4).join(' ')]??0)+1}
+const f=g.renderBufferDirect,N={};let cam;g.renderBufferDirect=function(c,s,geo,m,o,gr){const k=(c===cz.camera?'vue':c.isOrthographicCamera?(c.right>50?'grande':'petite'):'autre')+' '+(o.name||m.name||m.type).split(' ')[0].slice(0,16);if(!(o.isInstancedMesh&&!o.count))N[k]=(N[k]??0)+1;return f.apply(this,arguments)};cz.draw(1/60,performance.now());cz.draw(1/60,performance.now());for(const k in N)delete N[k];cz.draw(1/60,performance.now());g.renderBufferDirect=f;
+const T={};for(const k in N){const p=k.split(' ')[0];T[p]=(T[p]??0)+N[k]}
+return{n:P.length,noms:Object.entries(P.reduce((o,q)=>(o[q.name]=(o[q.name]??0)+1,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,8),dif:Object.entries(D).sort((a,b)=>b[1]-a[1]).slice(0,7),passes:T,qui:Object.entries(N).sort((a,b)=>b[1]-a[1]).slice(0,26).map(e=>e.join(':')).join(' ')}})()

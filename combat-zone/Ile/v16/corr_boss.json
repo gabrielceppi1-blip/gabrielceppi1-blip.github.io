@@ -1,0 +1,102 @@
+[
+[
+"finale.js",
+"S.phase='bilan';S.t=0;",
+"S.phase='bilan';S.t=0;S.vite=performance.now()+700;"
+],
+[
+"jeu.js",
+"voice:speak,still(){for(const k in keys)keys[k]=0;",
+"voice:speak,still(){if(BR.G.shop)BR.shop(null);TEST.ferme();for(const k in keys)keys[k]=0;"
+],
+[
+"behemoth.js",
+"if(ph&&!guest())c.cadeau?.(a)}",
+"if(ph)c.cadeau?.(a)}"
+],
+[
+"perso.js",
+"function own(a,clip){if(a.puppet&&!a.remote)return clip;const g=GEANT[a.kind];if(g){",
+"function own(a,clip){const g=GEANT[a.kind];if(a.puppet&&!a.remote&&!(g&&clip.startsWith('z_')))return clip;if(g){"
+],
+[
+"behemoth.js",
+"const a=S.a;if(!a)return;if(!guest()){",
+"if(S.corps){const m=S.corps,g=W.under(m.x,m.y+.5,m.z,60);m.sol=g;if(m.y>g+.03){m.vy=Math.min(0,m.vy??0)-16*dt;m.y=Math.max(g,m.y+m.vy*dt)}if((S.tc-=dt)<0)S.corps=null}\n const a=S.a;if(!a)return;if(!guest()){"
+],
+[
+"behemoth.js",
+"if(S.a!==a)return;c.musique?.(null);S.a=null;",
+"if(S.a!==a)return;c.musique?.(null);a.vol=null;S.corps=a;S.tc=6.5;S.a=null;"
+],
+[
+"behemoth.js",
+"else if(o.a==='mort'){c.musique?.(null);S.a=null;",
+"else if(o.a==='mort'){c.musique?.(null);S.corps=S.a;S.tc=6.5;S.a=null;"
+],
+[
+"behemoth.js",
+"Object.assign(S,{a:null,vie:1,phase:0});e.style",
+"Object.assign(S,{a:null,corps:null,vie:1,phase:0});e.style"
+],
+[
+"behemoth.js",
+"const g=Math.atan2(AI.player.x-p.x,AI.player.z-p.z),at=",
+"const g0=Math.atan2(AI.player.x-p.x,AI.player.z-p.z),voit=(g,d,h)=>{const x=p.x+Math.sin(g)*d,z=p.z+Math.cos(g)*d,y=W.terrain(x,z);return Math.abs(W.floor(x,z,y+2.5)-y)<.4&&AI.sight({x,y,z,eye:h},{x:p.x,y:p.y+2.6,z:p.z,eye:1})},note=o=>[[8.5,.9,.35],[7,.9,.15],[5,5.4,-.5],[16,2.2,.7],[19,4.5,.5]].reduce((n,[d,h,k])=>n+(voit(g0+o+k,d,h)?1:0),0),g=g0+[0,.4,-.4,.8,-.8,1.2,-1.2,1.7,-1.7,2.3,-2.3,3.1].map(o=>[o,note(o)]).reduce((a,b)=>b[1]>a[1]?b:a)[0],at="
+],
+[
+"triche.js",
+"G.essai=true;vide();ciel();",
+"G.essai=true;if(n<102&&BR.GF.S.reste){BR.GF.stop();BR.EX.S.apres=0}vide();ciel();"
+],
+[
+"triche.js",
+"['Hélicos de la fin',()=>{aller(BR.EX.due()+1);",
+"['Hélicos de la fin',()=>{BR.EX.S.apres=0;BR.EX.S.plan=Math.max(2,BR.EX.S.plan);aller(BR.EX.due()+1);"
+],
+[
+"finale.js",
+"function suite(){quitte(false,true);const s=St,P=s.P;O.visible=true;",
+"function suite(){if(!St)return;quitte(false,true);const s=St,P=s.P;for(const v of s.troupe??[])if(v.w0)v.w=v.w0;enPlace();s.hisse=1;batit(99,0);O.visible=true;"
+],
+[
+"reseau.js",
+"VOUS AVEZ|EXFILTRATION)/",
+"VOUS AVEZ|EXFILTRATION|LA GUERRE)/"
+],
+[
+"finale.js",
+"s.radar.q.tourne.rotation.y+=dt*1.1;return}",
+"s.radar.q.tourne.rotation.y+=dt*1.1;if((s.vuT=(s.vuT??0)-dt)<0){s.vuT=.4;const p=oeil0();for(const b of s.base)b.q.loin?.(b.q.o.position.distanceTo(p)>42);for(const v of s.vehicules)v.q.loin(v.q.o.position.distanceTo(p)>32);s.murs.forEach((b,i)=>s.lm.met(i,mat(b.x,b.y,b.z,b.yaw)))}return}"
+],
+[
+"finale.js",
+"s.t0=c.film.S.t-(c.film.S.u??0);",
+"s.t0=c.film.S.t;"
+],
+[
+"jeu.js",
+"cz.roof=h&&!/arbre|sapin/",
+"cz.roof=!CINE.on&&h&&!/arbre|sapin/"
+],
+[
+"jeu.js",
+"HUD.tick(camera);frames++;",
+"HUD.tick(camera);if(!CINE.on&&cz.q0!==undefined){if(quality===cz.q1)setQuality(cz.q0);cz.q0=undefined}frames++;"
+],
+[
+"jeu.js",
+"if(++slow>5){slow=0;setQuality(quality-1)}}else slow=0}",
+"if(++slow>5){slow=0;if(CINE.on)cz.q0??=quality;setQuality(quality-1);cz.q1=quality}}else slow=0}"
+],
+[
+"behemoth.js",
+"function act(a,t,d,dt,near){const rage=1+S.phase*.28;",
+"function act(a,t,d,dt,near){if(c.film?.on){a.vx=a.vz=a.v=0;a.look=Math.atan2(-(t.x-a.x),-(t.z-a.z));a.yaw+=Math.atan2(Math.sin(a.look-a.yaw),Math.cos(a.look-a.yaw))*Math.min(1,dt*4);if(a.clip!=='b_cri'||a.t>.98)PP.play(a,'z_repos');return true}const rage=1+S.phase*.28;"
+],
+[
+"behemoth.js",
+"a.max=a.hp;Object.assign(S,{a,max:a.hp,",
+"a.max=a.hp;{const ciel=(x,z,y=W.terrain(x,z))=>[[0,0],[1.6,0],[-1.6,0],[0,1.6],[0,-1.6]].every(([i,j])=>W.under(x+i,y+26,z+j,30)<y+1.2);if(!ciel(a.x,a.z))for(let i=8;i<190;i++){const x=a.x+Math.sin(i*2.4)*i*.13,z=a.z+Math.cos(i*2.4)*i*.13;if(AI.free(AI.ix(x,z))&&Math.hypot(x-AI.player.x,z-AI.player.z)>16&&ciel(x,z)){a.x=x;a.z=z;a.y=a.sol=W.floor(x,z,W.terrain(x,z)+1);break}}}Object.assign(S,{a,max:a.hp,"
+]
+]

@@ -1,0 +1,102 @@
+[
+[
+"perso.js",
+"return bouts(mouvements25(fin2(r,D),D,json,bytes),D,",
+"return bouts(mouvements25(animAuto(fin2(r,D),D),D,json,bytes),D,"
+],
+[
+"monde.js",
+"HOUSE=/^(digue|",
+"HOUSE=/^(supermarche|boutique|digue|"
+],
+[
+"nuit.js",
+"import {VU} from './vitres.js';",
+"import {VU} from './vitres.js';\nimport {VIE} from './decors2.js';"
+],
+[
+"nuit.js",
+"Math.max(0,(1.9-f)/1.5))}}",
+"Math.max(0,(1.9-f)/1.5));VIE.lampes.value=VU.nuit.value}}"
+],
+[
+"monde.js",
+"QUAI=await peauQuai({tex,ombre:uOmbre});await build(PL.inst);",
+"QUAI=await peauQuai({tex,ombre:uOmbre});if(ILE===2&&!phone)accroche({inst:PL.inst},A,terrain,1e9);await build(PL.inst);"
+],
+[
+"monde.js",
+"if(/^ind_/.test(n))return M[key]=Object.assign(peauInd(Object.assign(base[n].clone(),{name:key}),n,ILE===2?{blanc:uOmbre,monts:uMonts}:null),{name:key});if(n==='kit_vitre')return M[key]=vitre();if(/^kit_(?!enseigne)/.test(n)&&kind==='air'){const f=/brique|05|06|07|08/.test(a)?'kit_brique':'kit_moellon';return M[key]=mur2(Object.assign(base[n].clone(),{name:key}),n,{fond:/crepi/.test(n)?base[f]??null:null,fondNom:f,chute:.5})}",
+"{const P=peau(n,kind,a,PEAUX);if(P)return M[key]=P}"
+],
+[
+"monde.js",
+"if(/^Auto2/.test(n)){const q=M[key]=base[n].clone();q.name=key;return peauAuto(q,{VW,FR})}if(/^mag_/.test(n))return matiereMag(base[n],n,kind,a,{lum:lumT[a],asset:A[a],temps});",
+""
+],
+[
+"monde.js",
+"if(p.c!==undefined)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4),4,true));if(p.c!==undefined)g.setAttribute('color',new T.BufferAttribute(new Uint8Array(bin,p.c,p.n*4),4,true));",
+""
+],
+[
+"monde.js",
+"const lumT={};",
+"const lumT={};\n/** What the skins of 2.5 need to know (peaux25.js). */\nconst PEAUX={base,A:null,VW,FR,lumT,temps,neige:ILE===2?{blanc:uOmbre,monts:uMonts}:null};"
+],
+[
+"monde.js",
+"const A={};for(const f of files)",
+"const A=PEAUX.A={};for(const f of files)"
+],
+[
+"monde.js",
+"import {peau as peauInd} from './industrie.js';",
+"import {peau,surBrique} from './peaux25.js';"
+],
+[
+"monde.js",
+"\nimport {mur2 as murDecor} from './murs2.js';",
+""
+],
+[
+"monde.js",
+"\nimport {mur2} from './murs2.js';\nimport {vitre} from './vitres.js';",
+""
+],
+[
+"monde.js",
+"import {peauDecor,balancoires,lampes,lueurs,",
+"import {balancoires,lampes as lampesLieux,lueurs,"
+],
+[
+"monde.js",
+"import {peauAuto,imagesAutos,",
+"import {imagesAutos,"
+],
+[
+"monde.js",
+"if(ILE<9)objetsDeRue(A,base);",
+"objetsDeRue(A,base);"
+],
+[
+"jeu.js",
+"for(const o of quick)o.castShadow=true;ultra()}",
+"for(const o of quick)o.castShadow=true;ultra();/* the street is still: its picture for the panes */W.here?.rue?.userData.miroir()}"
+],
+[
+"autos2.js",
+"'auto2'+(globalThis.AUTO_CLE??'')+",
+"'auto2'+"
+],
+[
+"monde.js",
+"const key=n+'|'+kind+(kind==='in'||kind==='hall'?a:'');",
+"const key=n+'|'+kind+(kind==='in'||kind==='hall'?a:surBrique(n,a)?'b':'');"
+],
+[
+"monde.js",
+"shape=(p,a,b)=>p.geo??(shapes[a.name+p.p]??=boxed(geometry(p,a.bin,b),p,a.name))",
+"/* once on the card, the copy in the page serves nobody: walls and bullets read the file itself */rend=function(){this.array=null},shape=(p,a,b)=>{if(p.geo)return p.geo;const k=a.name+p.p;if(!shapes[k]){const g=shapes[k]=boxed(geometry(p,a.bin,b),p,a.name);for(const n in g.attributes)if(!g.attributes[n].isInstancedBufferAttribute)g.attributes[n].onUpload(rend);g.index.onUpload(rend)}return shapes[k]}"
+]
+]

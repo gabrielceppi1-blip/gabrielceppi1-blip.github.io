@@ -1,0 +1,493 @@
+[
+ {
+  "i": "salon0",
+  "t": "Dès la première partie, l'image du jeu s'arrête : le salon jette les images de l'arme, et elles ne peuvent pas être renvoyées à la carte graphique",
+  "c": [],
+  "e": "Sur une page où les images compressées marchent : ouvrir BATTLE ROYALE (le soldat s'affiche), puis lancer une partie. Avant : l'erreur « reading 'width' » revient à chaque image. Après : l'image bouge ; quitter, rouvrir ARMES, relancer. Raccourci dans la console : cz.V.rest() puis cz.draw(.03,performance.now()) ne doit rien lancer."
+ },
+ {
+  "i": "salon1",
+  "t": "Les portraits des tenues sont refaits en 3D, même en pleine partie, alors que les images toutes prêtes sont dans le jeu et ne servent jamais",
+  "c": [],
+  "e": "Dans la page : cz.V.bust('acier') doit rendre tout de suite une image « data:image/webp;base64,UklGR… », la même au deuxième appel. Ouvrir OPÉRATEURS et l'armurerie en partie : les visages ne changent plus sous les yeux."
+ },
+ {
+  "i": "salon2",
+  "t": "Gel de l'écran quand on ouvre la première page avec le soldat (Battle Royale, Armes, Caserne…), et de nouveau après chaque partie",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);",
+    "nouveau": "gl.setRenderTarget(phone?null:r);/* the scene of the menus too, its puddles and its pictures, while the film plays: without this its first page freezes */try{const L=[gl.compileAsync(V.scene,V.cam)];if(!phone){const m=V.cam.clone();m.layers.set(1);L.push(gl.compileAsync(V.scene,m))}await Promise.race([Promise.all(L),new Promise(q=>setTimeout(q,25000))]);const P=new Set;V.scene.traverse(o=>{for(const m of[].concat(o.material??[]))for(const k in m)if(m[k]?.isTexture&&!m[k].isRenderTargetTexture&&m[k].image)P.add(m[k])});let i=0;for(const t of P){gl.initTexture(t);if(++i%3===0)await new Promise(q=>setTimeout(q))}}catch{}gl.setRenderTarget(phone?null:r);gl.shadowMap.needsUpdate=true;gl.setRenderTarget(r);"
+   }
+  ],
+  "e": "Page chargée sans CZ_RAPIDE (sinon QUICK saute cette étape). Noter cz.gl.info.programs.length avant et après le premier clic sur BATTLE ROYALE : la hausse doit être d'une dizaine, pas d'une soixantaine. Refaire après une partie : presque pas de hausse."
+ },
+ {
+  "i": "salon3",
+  "t": "Le salon ignore « Effets de lumière : Aucun » et le mode allégé après un plantage",
+  "c": [
+   {
+    "fichier": "heros.js",
+    "ancien": "...(phone?{resizeWidth",
+    "nouveau": "...(phone||window.CZ_PRUDENT>0?{resizeWidth"
+   }
+  ],
+  "e": "Réglages > Image > Effets de lumière : Aucun, puis page BATTLE ROYALE : plus de reflet du soldat dans les flaques ni de flou au loin ; remettre Complets, ils reviennent. Pour le mode allégé : localStorage.cz_prudent=1, recharger (sans #test), le salon doit s'afficher sans erreur."
+ },
+ {
+  "i": "salon4",
+  "t": "Les amis du groupe n'apparaissent jamais à côté du soldat : la fonction existe mais rien ne l'appelle",
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "V.wear(tab==='operateurs'?pick:me.tenue,n,C.gun(n).set,C.gun(n).camo)}}",
+    "nouveau": "V.wear(tab==='operateurs'?pick:me.tenue,n,C.gun(n).set,C.gun(n).camo);V.equipe((groupe()?.joueurs??[]).filter(j=>!j.moi).map(j=>({nom:j.nom}))).catch(()=>{})}}"
+   }
+  ],
+  "e": "Sans réseau, page BATTLE ROYALE : await cz.V.equipe([{nom:'A'},{nom:'B'},{nom:'C'}]) puis une photo : trois soldats armés, pieds au sol, derrière le joueur. Puis cz.V.equipe([]) : ils partent. Ensuite avec deux pages dans la même salle privée."
+ },
+ {
+  "i": "salon5",
+  "t": "Les ombres du salon sont calculées pour rien : deux fois une image sur deux, et aussi sur la page de l'arme seule",
+  "c": [],
+  "e": "Page BATTLE ROYALE : l'ombre du soldat et de l'avion doit être là et suivre ses gestes. Aller sur ARMES puis revenir, lancer une partie puis revenir : l'ombre est toujours là. Sur ARMES, cz.V.piste.sun.shadow.needsUpdate reste faux."
+ },
+ {
+  "i": "menus0",
+  "t": "Entrée et Espace ne font rien dans les menus alors que le bas de l’écran annonce « ↵ Choisir »",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(!/^F\\d|Escape/.test(e.code))e.preventDefault();if(!e.repeat)push(letter(e))});",
+    "nouveau": "if(!/^F\\d|Escape/.test(e.code)&&!(!e.repeat&&/^(Enter|NumpadEnter|Space)$/.test(e.code)&&e.target.closest?.('#menu button')&&$('salon')?.style.display!=='block'))e.preventDefault();if(!e.repeat)push(letter(e))});"
+   }
+  ],
+  "e": "Menu, flèches jusqu'à une carte de mode, Entrée : la page s'ouvre ; pareil avec Espace. En pause, garder Entrée enfoncée sur « Retour au menu » : seul « Sûr ? » apparaît."
+ },
+ {
+  "i": "menus1",
+  "t": "Hardcore : l’écran reste rouge sang et clignote pendant toute la partie, même avec toute sa vie",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "G.hp<35?.35+.15*Math.sin(G.t*5):0)",
+    "nouveau": "G.hp<(DUR.on?12:35)?.35+.15*Math.sin(G.t*5):0)"
+   }
+  ],
+  "e": "DUR.veut=1 (bouton Hardcore), mode mme : après quelques secondes sans être touché, document.getElementById('sang').style.opacity doit valoir 0 ; avec cz.BR.G.hp=8 il clignote."
+ },
+ {
+  "i": "menus2",
+  "t": "Mode test : « Invincible », « Ennemis gelés » et « Balles sans fin » restent actifs dans les parties suivantes, même en ligne",
+  "c": [
+   {
+    "fichier": "triche.js",
+    "ancien": "let was=false,n=0;",
+    "nouveau": "let was=false,n=0;const oublie=()=>{was=false;ferme();AI.S.fige=false;S.gel=S.dieu=S.balles=false};"
+   },
+   {
+    "fichier": "triche.js",
+    "ancien": "if(!G.on){if(was){was=false;ferme();AI.S.fige=false;S.gel=S.dieu=S.balles=false}return}was=true;",
+    "nouveau": "if(!G.on){if(was)oublie();return}if((S.on||S.gel||S.dieu||S.balles)&&c.enLigne())oublie();was=true;"
+   },
+   {
+    "fichier": "triche.js",
+    "ancien": "return{S,tick,",
+    "nouveau": "return{S,tick,oublie,"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "function finale(t){const zid=",
+    "nouveau": "function finale(t){TEST.oublie();const zid="
+   }
+  ],
+  "e": "Zombies, touche O, activer Invincible et Zombies gelés, quitter, relancer une partie : cz.TEST.S.dieu, cz.TEST.S.gel et cz.AI.S.fige doivent être faux et les zombies marchent."
+ },
+ {
+  "i": "menus3",
+  "t": "Le défi du jour « Détruire un véhicule » ne peut jamais être réussi",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(mine)BR.log('Véhicule détruit');",
+    "nouveau": "if(mine)BR.log('Véhicule détruit');else if(BR.G.on&&c.by?.player)MENU.event('vehicule');"
+   }
+  ],
+  "e": "Mode solo : cz.wreck(cz.cars[0],1e5,cz.AI.player) puis lire cz.C.a.stats.vehicule (1), et cz.C.a.fait.vehicule si le défi est tiré ce jour-là."
+ },
+ {
+  "i": "menus4",
+  "t": "Caserne : le grand chiffre « Par mort » est faux, les morts du multijoueur ne sont pas comptées",
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "if(r.won)s.victoires++;else s.morts++;",
+    "nouveau": "if(r.won)s.victoires++;s.morts+=r.deaths??(r.won?0:1);"
+   },
+   {
+    "fichier": "modes.js",
+    "ancien": "kills:p.k,why:`",
+    "nouveau": "kills:p.k,deaths:p.d,why:`"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "kills:p.k,place:99}",
+    "nouveau": "kills:p.k,deaths:p.d,place:99}"
+   }
+  ],
+  "e": "Match mme, mourir 3 fois, quitter : cz.C.a.stats.morts doit augmenter de 3."
+ },
+ {
+  "i": "menus5",
+  "t": "Pause à la manette (et au clavier) : confirmer « Retour au menu » relance la partie",
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "b.tagName+JSON.stringify(b.dataset):'';",
+    "nouveau": "b.tagName+JSON.stringify({...b.dataset,quit:b.dataset.quit&&1,ferme:b.dataset.ferme&&1}):'';"
+   }
+  ],
+  "e": "Pause, flèche bas jusqu'à « Retour au menu », Entrée (ou A) : le contour reste sur « Sûr ? », deuxième appui : retour au menu."
+ },
+ {
+  "i": "menus6",
+  "t": "La flèche « Retour » des Options se trompe de page pendant un match, et aussi après un essai au stand",
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "function retour(){if(win)win='';else if(place)",
+    "nouveau": "function retour(){if(win)win='';else if(c.started()){tab='pause';de=''}else if(place)"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "tab==='options'&&c.started()?'options':'pause'",
+    "nouveau": "tab==='options'&&de==='pause'?'options':'pause'"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "else if(tab==='pause'||tab==='mort')tab=venu;draw()}",
+    "nouveau": "else{if(tab==='pause'||tab==='mort')tab=venu;if(de==='pause')de=''}draw()}"
+   }
+  ],
+  "e": "Armes > Essayer au stand > Échap > Options > Échap > Retour au menu, puis Échap : on arrive à l'accueil. Autre : cz.MENU.go('options'), cz.begin('mme'), puis cz.show(false) : la page PAUSE s'affiche ; Options puis la flèche ramène à PAUSE."
+ },
+ {
+  "i": "menus7",
+  "t": "Hardcore : la touche M ouvre une grande carte invisible, et la touche Échap suivante ne met plus en pause",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(c==='KeyM'){big=!big;",
+    "nouveau": "if(c==='KeyM'&&(big||!DUR.on||BR.CH.fly)){big=!big;"
+   }
+  ],
+  "e": "Hardcore, cz.press('KeyM') : document.getElementById('carte').className reste vide ; Échap ouvre la pause du premier coup. En Standard, M ouvre toujours la grande carte."
+ },
+ {
+  "i": "menus8",
+  "t": "Hardcore : la touche 3 répond « Gilet plein : trouve un gilet de meilleur niveau »",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "if(G.armor>=capA()){log(capA()<150?",
+    "nouveau": "if(G.armor>=capA()){log(DUR.on?'Pas de gilet en Hardcore':capA()<150?"
+   }
+  ],
+  "e": "Hardcore, cz.press('Digit3') : le journal dit « Pas de gilet en Hardcore »."
+ },
+ {
+  "i": "menus9",
+  "t": "Hardcore avec un ami : sa barre de vie au-dessus de la tête est à 30 % alors qu’il a toute sa vie",
+  "c": [
+   {
+    "fichier": "reseau.js",
+    "ancien": "u.firstChild.style.width=clamp(a.hp??100,0,100)+'%'",
+    "nouveau": "u.firstChild.style.width=clamp((a.hp??100)*(DUR.on?100/DUR.vie:1),0,100)+'%'"
+   }
+  ],
+  "e": "Deux pages en salle, mme Hardcore : la barre de l'ami est pleine après une réapparition, à moitié avec 15 points de vie."
+ },
+ {
+  "i": "menus10",
+  "t": "Écran de fin de la Mêlée générale : « 3e » est affiché avec le mot SCORE",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "t.score?[t.score,'SCORE']",
+    "nouveau": "t.score?[t.score,/\\de/.test(t.score)?'PLACE':'SCORE']"
+   }
+  ],
+  "e": "Finir une mêlée générale : « 3e » avec PLACE dessous ; finir un mme : « 50 à 40 » avec SCORE."
+ },
+ {
+  "i": "menus11",
+  "t": "Les textes du Battle Royale annoncent « jusqu’à 4 amis » alors que c’est 4 joueurs en tout",
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "L’Île, seul ou en équipe jusqu’à 4 amis.",
+    "nouveau": "L’Île, seul ou en équipe jusqu’à 4 joueurs."
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": ":'Avec un bot, ou jusqu’à 4 amis'",
+    "nouveau": ":'Avec un bot, ou jusqu’à 3 amis'"
+   }
+  ],
+  "e": "Lire le panneau Battle Royale de l'accueil et la carte « Équipe »."
+ },
+ {
+  "i": "menus12",
+  "t": "Premier lancement : si le pseudo est refusé, tout ce qu’on a tapé est effacé",
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "C.save();c.ding()}draw()});",
+    "nouveau": "C.save();c.ding()}draw();if(err)$('c_nom').value=t});"
+   }
+  ],
+  "e": "Compte neuf, taper « Bo » puis valider : l'erreur s'affiche et « Bo » est toujours dans la case."
+ },
+ {
+  "i": "menus13",
+  "t": "Les tirs à la tête mortels ne comptent ni au Battle Royale ni contre les zombies",
+  "c": [
+   {
+    "fichier": "regles.js",
+    "ancien": "if(a.team==='z'){Z.kill(a,head",
+    "nouveau": "if(a.team==='z'){if(head)c.event('tetes');Z.kill(a,head"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "pay(100);say('ÉLIMINÉ · '+a.name,2);",
+    "nouveau": "if(head)c.event('tetes');pay(100);say('ÉLIMINÉ · '+a.name,2);"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "pay(100);say('ÉLIMINÉ · '+a.name,1.6);",
+    "nouveau": "if(head)c.event('tetes');pay(100);say('ÉLIMINÉ · '+a.name,1.6);"
+   }
+  ],
+  "e": "En zombies puis en solo : cz.AI.damage(un ennemi vivant,1e5,cz.AI.player,true), et cz.C.a.stats.tetes augmente de 1 à chaque fois ; sans le dernier true, il ne bouge pas."
+ },
+ {
+  "i": "finitions1",
+  "t": "Mode test : changer de manche pendant que l'armée est là fige tout le jeu",
+  "c": [
+   {
+    "fichier": "soldats.js",
+    "ancien": "function stop(){L.length=0;",
+    "nouveau": "/** They leave the world with their groups: a soldier without a group breaks the pictures. */\nfunction stop(){for(const a of L){const i=AI.actors.indexOf(a);if(i>=0)AI.actors.splice(i,1);a.alive=false}L.length=0;"
+   }
+  ],
+  "e": "Zombies alone: cz.TEST.aller(21), let the film end, set a.ammo=5 on some of cz.AI.actors.filter(a=>a.armee), then cz.TEST.aller(31) and go(5): no page error, and cz.AI.actors.filter(a=>a.armee).length is 0."
+ },
+ {
+  "i": "finitions2",
+  "t": "Reprendre une partie gardée puis quitter repaie toujours toute la partie (la correction 14 n'est faite qu'à moitié)",
+  "c": [
+   {
+    "fichier": "menu.js",
+    "ancien": "r.xp=Math.round(r.time/60*40)+r.crates*25+r.targets*20+r.duels*150+(r.kills??0)*(r.wave?6:60)+(r.wave??0)*60+",
+    "nouveau": "/* a kept game taken up again: what it has already paid does not count twice */const j=r.deja??{};r.xp=Math.round(Math.max(0,r.time-(j.t??0))/60*40)+r.crates*25+r.targets*20+r.duels*150+Math.max(0,(r.kills??0)-(j.k??0))*(r.wave?6:60)+Math.max(0,(r.wave??0)-(j.w??0))*60+"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "s.temps+=r.time;",
+    "nouveau": "s.temps+=Math.max(0,r.time-(j.t??0));"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "q.k+=r.kills??0;",
+    "nouveau": "q.k+=Math.max(0,(r.kills??0)-(j.k??0));"
+   }
+  ],
+  "e": "Reach a kept round (cz.TEST.aller(21) then go(3) is enough), cz.quit(), note cz.C.a.argent, take the game up again from the lobby and quit at once: the coins must not move by more than 1 or 2."
+ },
+ {
+  "i": "finitions3",
+  "t": "Mode test : « Échap : fermer » ouvre la pause par-dessous, et les boutons de la pause ne répondent plus",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(!phone&&(BR.G.shop||big)&&!BR.G.dead){if(BR.G.shop)",
+    "nouveau": "if(!phone&&(BR.G.shop||big||TEST.S.on)&&!BR.G.dead){TEST.ferme();if(BR.G.shop)"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "else if((BR.G.shop||big)&&BR.G.on&&!BR.G.dead&&document.hasFocus()){",
+    "nouveau": "else if((BR.G.shop||big||TEST.S.on)&&BR.G.on&&!BR.G.dead&&document.hasFocus()){TEST.ferme();"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(p){started=true;paused=false}else{SC.leave();",
+    "nouveau": "if(p){started=true;paused=false}else{TEST.ferme();SC.leave();"
+   }
+  ],
+  "e": "Mouse held in a zombie match: O, then Escape. The panel closes and the match goes on without the pause. In the workshop: cz.TEST.ouvre(); cz.show(false) → cz.TEST.S.on is false and #essai is hidden."
+ },
+ {
+  "i": "finitions4",
+  "t": "Le vent, le feu, le moteur du bus, l'avion ou la pluie continuent pendant la pause, et parfois sans fin dans le menu",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "function hum(dt){if(!audio)return;alentour(dt);",
+    "nouveau": "/** Behind the menu nothing is drawn any more: whatever turns without end is hushed there, and comes back with the first picture. */\nlet muet=0;function calme(){if(!audio||muet)return;muet=1;for(const g of[...['rail','diesel','mini','wind','pluie','blade'].map(n=>loops[n].g),loops.eg,loops.lg,loops.sfx])g.gain.setTargetAtTime(0,audio.currentTime,.12)}\nfunction hum(dt){if(!audio)return;if(muet){muet=0;loops.sfx.gain.setTargetAtTime(opt.effets,audio.currentTime,.12)}alentour(dt);"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "loops.sfx.gain.value=o.effets;",
+    "nouveau": "if(!muet)loops.sfx.gain.value=o.effets;"
+   },
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(!MENU.plein)V.draw(real,now);if(MENU.where)MENU.wires();return}if(++seen>4){",
+    "nouveau": "calme();if(!MENU.plein)V.draw(real,now);if(MENU.where)MENU.wires();return}if(++seen>4){calme();"
+   }
+  ],
+  "e": "Ligne 13 zombie match, Escape: the wind dies in less than half a second and comes back on « Reprendre ». Leave a Battle Royale while in the plane: silence in the menu, but the menu clicks are still heard. Then start another match: shots and steps are heard."
+ },
+ {
+  "i": "finitions5",
+  "t": "Mode test : aller à une manche efface la vraie partie gardée et fausse le record de la carte",
+  "c": [
+   {
+    "fichier": "triche.js",
+    "ancien": "function aller(n){const v=V(),w=n-1;vide();",
+    "nouveau": "function aller(n){const v=V(),w=n-1;G.essai=true;vide();"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "risen:0,deja:null,",
+    "nouveau": "risen:0,deja:null,essai:false,"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "won,deja:G.deja,",
+    "nouveau": "won,deja:G.deja,essai:G.essai,"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "gagne(){c.net?.on||SA.drop(W.here?.id);",
+    "nouveau": "gagne(){c.net?.on||G.essai&&!SA.get(W.here?.id)?.essai||SA.drop(W.here?.id);"
+   },
+   {
+    "fichier": "sauve.js",
+    "ancien": "'cur','t','deja'];",
+    "nouveau": "'cur','t','deja','essai'];"
+   },
+   {
+    "fichier": "sauve.js",
+    "ancien": "if((sure+=dt)<1.2)return;sure=0;done=V.wave;",
+    "nouveau": "if((sure+=dt)<1.2)return;sure=0;/* rounds jumped to with the test menu never replace a true game */{const r=get(c.carte());if(G.essai&&r&&!r.essai)return}done=V.wave;"
+   },
+   {
+    "fichier": "salon.js",
+    "ancien": "if(!r||t.wave>r.manche||t.wave===r.manche&&t.kills>r.tues)recs()",
+    "nouveau": "if(!t.essai&&(!r||t.wave>r.manche||t.wave===r.manche&&t.kills>r.tues))recs()"
+   },
+   {
+    "fichier": "menu.js",
+    "ancien": "s.vague=Math.max(s.vague,r.wave??0)",
+    "nouveau": "s.vague=Math.max(s.vague,r.essai?0:r.wave??0)"
+   },
+   {
+    "fichier": "survie.js",
+    "ancien": "if(w>V.best){",
+    "nouveau": "if(w>V.best&&!G.essai){"
+   },
+   {
+    "fichier": "survie.js",
+    "ancien": "if(V.wave>V.best){",
+    "nouveau": "if(V.wave>V.best&&!G.essai){"
+   }
+  ],
+  "e": "Put a true kept game (cz.C.a.parties.ligne with manche 40, no essai), start Ligne 13 alone, cz.TEST.aller(21), go(3): parties.ligne.manche is still 40. Then cz.quit(): cz.C.a.records.ligne and stats.vague have not moved. Without a kept game, the same steps keep round 20 with essai:true."
+ },
+ {
+  "i": "finitions6",
+  "t": "Mode test : « Aller à · Armurerie » n'y va jamais, et casse la partie si une tourelle ou une mine est posée",
+  "c": [
+   {
+    "fichier": "triche.js",
+    "ancien": "const s=W.shops?.[0]??BR.K?.L?.[0];return s?[s.x,-s.z]:K().depart?.[0]",
+    "nouveau": "const s=W.PL.inst.caisse_armee?.[0];return s?[s[0],s[1]]:K().depart?.[0]"
+   }
+  ],
+  "e": "Zombies alone, place a turret, press O then « Aller à · Armurerie »: cz.state.x and z are numbers close to cz.W.PL.inst.caisse_armee[0], and cz.BR.offer().t is « Armurerie » (within about 2 m)."
+ },
+ {
+  "i": "finitions7",
+  "t": "Battle Royale : on peut mourir du gaz juste après avoir tué tout le monde avec la bombe nucléaire",
+  "c": [
+   {
+    "fichier": "series.js",
+    "ancien": "G.safe=Math.max(G.safe??0,10)",
+    "nouveau": "G.safe=Math.max(G.safe??0,17)"
+   }
+  ],
+  "e": "Battle Royale alone, on the ground: cz.BR.G.phase=5, cz.BR.G.zone={x:900,z:900,r:2}, cz.BR.G.hp=60, cz.BR.SR.atom() (or give then use « nuke »), go(17): the result is « VICTOIRE », without a duel."
+ },
+ {
+  "i": "finitions8",
+  "t": "Deuxième départ en hélico : le commandant annonce « Manche 100 » alors qu'on est à la manche 110",
+  "c": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "...(V.wave>=FINALE?EXFIL.cent:[])",
+    "nouveau": "...(V.wave===FINALE?EXFIL.cent:[])"
+   }
+  ],
+  "e": "cz.BR.SV.V.wave=110, cz.BR.EX.set({plan:0,apres:110}), V.wait=24, go(2): the first radio words are not « Manche 100 ». With wave=100 and apres 0, they are."
+ },
+ {
+  "i": "recharges0",
+  "t": "Rechargement à vide : l'image se fige une demi-seconde (erreur « y0 » de null) quand une arme retrouve un chargeur déjà utilisé",
+  "c": [
+   {
+    "fichier": "recharges.js",
+    "ancien": "o.userData.k=k;a.forme=null;",
+    "nouveau": "o.userData.k=k;a.forme=a.rk=null;"
+   }
+  ],
+  "e": "In a page: take the CR-4, let it be drawn once, then call MENU's fit with {chargeur:'grand'} and again with {} (or hover « Grande capacité » in ARMES > Chargeur, then start a game). Empty the magazine and reload: before, « Cannot read properties of null (reading 'y0') » and a frozen picture; after, no error and the old magazine falls."
+ },
+ {
+  "i": "recharges1",
+  "t": "Akimbo : pendant le rechargement, les mains se décollent des deux pistolets",
+  "c": [],
+  "e": "P-9 with Akimbo, fire a few rounds, reload, and take a picture at 10 %, 40 % and 60 % of the reload: the gloves must stay closed on the two grips. Then change weapon in the middle of a reload and come back: both pistols in their usual place."
+ },
+ {
+  "i": "recharges2",
+  "t": "Akimbo au stand de tir : le pistolet gauche est invisible",
+  "c": [],
+  "e": "ARMES > P-9 > Akimbo, factory paint, then « Essayer au stand »: two pistols must be visible. In the page: arm.twin.traverse(m => m.isMesh && m.material.isMaterial) must be true for every piece after two calls of MENU.mine()."
+ },
+ {
+  "i": "recharges3",
+  "t": "Petit à-coup au début de chaque rechargement : tout le chargeur est transformé en texte",
+  "c": [],
+  "e": "In a page, time GUNS.show on the first picture of a reload with the CR-4 (or put a counter on T.BufferGeometry.prototype.toJSON): 0 call after the correction. Then look at an empty reload of the CR-4 and an akimbo P-9 reload: the old magazines must still fall, with their paint."
+ },
+ {
+  "i": "recharges4",
+  "t": "Les cartouches prennent la peinture de l'arme (dorées, neige, acier forgé…)",
+  "c": [],
+  "e": "MG-5 with the paint « Neige » or « Or gravé »: hold it once, finish the game, start a second one. The belt on the left must still be brass. Same thing after a passage at the forge."
+ },
+ {
+  "i": "recharges5",
+  "t": "Plus aucune munition et tir maintenu : un bip continu",
+  "c": [
+   {
+    "fichier": "jeu.js",
+    "ancien": "if(BR.reserve(arm)<=0){tone(900,.05,.05);",
+    "nouveau": "if(BR.reserve(arm)<=0){tone(900,.05,.05);if(!arm.ammo)wait=Math.max(wait,.25);"
+   }
+  ],
+  "e": "In a game: cz.BR.G.bag[the calibre of the CR-4]=0, ammo=0, cz.keys.M0=1, go(1). Count the oscillators created (wrap audio.createOscillator): about one per picture before, 4 per second after."
+ }
+]

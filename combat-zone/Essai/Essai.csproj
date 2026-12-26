@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>essai</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <CompressionEnabled>false</CompressionEnabled>
+    <PublishTrimmed>true</PublishTrimmed>
+    <RunAOTCompilation>true</RunAOTCompilation>
+    <WasmStripILAfterAOT>true</WasmStripILAfterAOT>
+    <NoWarn>CA1416</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <R>../Assets/CombatZone/Runtime</R>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="$(R)/Movement/*.cs" Exclude="$(R)/Movement/MovementConfig.cs;$(R)/Movement/UnityMotorWorld.cs" />
+    <Compile Include="$(R)/World/SegmentMath.cs;$(R)/World/GreyboxLayout.cs;$(R)/Weapons/WeaponStats.cs;$(R)/Weapons/WeaponLogic.cs" />
+    <Compile Include="$(R)/Bots/BotSettings.cs;$(R)/Bots/NavGraph.cs;$(R)/Bots/BotBrain.cs;$(R)/Touch/TouchControls.cs;$(R)/Royale/*.cs" />
+  </ItemGroup>
+</Project>

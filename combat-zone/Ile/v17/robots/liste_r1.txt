@@ -1,0 +1,5 @@
+"m":"solo","seed":101,"sec":900,"ms":60000,"vie":50,"balles":1
+"m":"duo","seed":102,"sec":900,"ms":60000,"vie":50,"balles":1
+"m":"trio","seed":103,"sec":900,"ms":60000,"vie":50,"balles":1
+"m":"quatuor","seed":104,"sec":900,"ms":60000,"vie":50,"balles":1
+"m":"solo","seed":105,"sec":1200,"ms":60000,"vie":50,"balles":1

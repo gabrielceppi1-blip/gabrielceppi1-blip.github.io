@@ -1,0 +1,1 @@
+import * as T from 'three';const F=window.FICHIERS;export const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),LEGER=0,PRUDENT=0,bytes=n=>{if(!F[n])throw Error('fichier '+n);return F[n]},picture=()=>new Promise(()=>{}),json=()=>({}),SUN=v3();export async function world(){}

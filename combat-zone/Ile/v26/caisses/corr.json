@@ -1,0 +1,32 @@
+[
+[
+"monde.js",
+"import {garnir,soupe} from './dedans.js';",
+"import {garnir,soupe} from './dedans.js';import {meubler,ranger} from './rangement.js';"
+],
+[
+"monde.js",
+"D:json(n+'.json'),/* read when it is first needed, given back when nobody reads it any more (reserve.js) */get bin(){return brut(n,bytes)}",
+"D:meubler(json(n+'.json')),/* read when it is first needed, given back when nobody reads it any more (reserve.js) */get bin(){return ranger(this.D,brut(n,bytes))}"
+],
+[
+"monde.js",
+"const m=plan(id,A,json('portes.json'));",
+"const m=rangees(plan(id,A,json('portes.json')));"
+],
+[
+"monde.js",
+"import {plan} from './cartes.js';",
+"import {plan} from './cartes.js';import {rangees} from './caisses_dehors.js';"
+],
+[
+"coffres.js",
+"from './coffres_places.js';",
+"from './coffres_places2.js';"
+],
+[
+"regles.js",
+"import {dores} from './coffres_places.js';",
+"import {dores} from './coffres_places2.js';"
+]
+]

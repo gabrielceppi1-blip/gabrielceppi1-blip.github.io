@@ -1,0 +1,2 @@
+# bash deux.sh <1|2> : two pages of the doors build that play together
+cd /tmp/claude-0/s/676820219990/scratchpad/v18/portes; . ./moi.sh; export PORT=8940; bash ../../v15/outils/refaire.sh $DOSSIER | tail -1; bash $AT fermer > /dev/null; GENRE=aveugle bash $AT ouvrir > /dev/null; bash $AT relais; for p in a b; do bash $AT neuf page=$p mode=rien ile=$1 2>&1 | head -1 | cut -c1-300; done; timeout 290 bash $AT script essais/deux.js s=280 2>&1 | cut -c1-1500; bash $AT fermer; echo FINI $(date -u +%H:%M:%S)

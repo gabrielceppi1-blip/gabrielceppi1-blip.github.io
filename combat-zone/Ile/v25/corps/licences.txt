@@ -1,0 +1,38 @@
+CORPS DE BASE V2.5 : LICENCES (lues le 24/12/2026)
+
+1. ATHLETIQUE, 2. LOURD : MakeHuman / MPFB2 2.0.18, CC0 (domaine public, aucun auteur a citer, jeu public permis)
+   - texte lu : http://static.makehumancommunity.org/about/license.html et https://raw.githubusercontent.com/makehumancommunity/mpfb2/master/LICENSE.md
+     (les donnees = maillage, formes, squelettes, poids : CC0 ; seul le programme est GPL, on ne le met pas dans le jeu)
+   - module : https://extensions.blender.org/add-ons/mpfb/ (dossier dl/mpfb)
+   - peaux, yeux, sourcils, cils, cheveux, habits, chaussures : « makehuman_system_assets », CC0, note piece par piece dans
+     dl/mhassets/packs/makehuman_system_assets.json ; http://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+     (le dessin et le nom MakeHuman du tee-shirt ne sont PAS utilises : tissus unis a nous)
+
+3. SCULPTE : « Human Base Meshes » v1.4.1, Blender Studio et la communaute Blender, CC0 (texte README dans le fichier .blend)
+   https://download.blender.org/demo/asset-bundles/human-base-meshes/ ; GEO-body_male_realistic, GEO-body_female_realistic
+   squelette, poids, peau, cheveux, habits : MakeHuman, CC0, comme 1.
+   Attention : le meme fichier contient un squelette d'une autre production (« Rain Rig », CC BY 4.0) : on ne s'en sert pas.
+
+4. ROCKETBOX : Microsoft Rocketbox, licence MIT, (c) 2020 Microsoft : garder ce texte dans les credits du jeu
+   https://github.com/microsoft/Microsoft-Rocketbox (LICENSE.md) ; Male_Adult_16 et Female_Adult_08
+
+5. SCULPTE COSTAUD : melange fait ici de 3 et des muscles de 1/2 : tout CC0.
+
+ECARTES : modeles Sketchfab tires de jeux ou de personnages connus ; sorties de Character Creator et de MetaHuman remises en « CC BY »
+(l'auteur n'a pas forcement le droit) ; personnes numerisees avec un prenom (Renderpeople) ; tout ce qui est NonCommercial.
+
+MOUVEMENTS
+- 100STYLE (Ian Mason), CC BY 4.0, a citer : https://zenodo.org/records/8127870 ; https://ianxmason.github.io/100style/
+- Universal Animation Library 1 et 2 (Quaternius), CC0 : https://quaternius.com/packs/universalanimationlibrary.html
+  (une partie gratuite ; le reste du lot est payant)
+- Microsoft Rocketbox, animations, MIT : meme adresse que 4.
+- ACCAD Open Motion Project, Ohio State University, CC BY 3.0, a citer : https://accad.osu.edu/research/motion-lab/mocap-system-and-data
+- CMU : https://mocap.cs.cmu.edu : page des conditions INJOIGNABLE aujourd'hui ; selon des copies, libre meme dans un produit vendu, sans revendre
+  les donnees. A RELIRE a la source avant usage. La version FBX de 4TU est NonCommercial : ne pas la prendre.
+- INTERDIT pour nous : LaFAN1 (Ubisoft, CC BY-NC-ND 4.0).
+
+RETENU POUR LE JEU (a mettre dans les credits)
+- Corps : Human Base Meshes, Blender Studio et la communaute Blender (CC0) ; MakeHuman / MPFB (CC0) : aucune citation obligatoire.
+- Peau de depart, yeux, sourcils : MakeHuman system assets (CC0). Habits, equipement, cornes, armures, motifs, visages : faits ici.
+- Mouvements des jambes et du bassin : « 100STYLE » par Ian Mason, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ , https://ianxmason.github.io/100style/ ; modifies (portes sur notre squelette, pas allonges, pieds poses). CITATION OBLIGATOIRE.
+- Tenue des armes : mouvements deja dans le jeu (Microsoft Rocketbox, MIT).

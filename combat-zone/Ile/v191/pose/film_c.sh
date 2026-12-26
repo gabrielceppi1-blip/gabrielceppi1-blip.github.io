@@ -1,0 +1,2 @@
+# bash film_c.sh : the film with the new bodies
+cd /tmp/claude-0/s/676820219990/scratchpad/v191/pose; rm -rf log/neufs.film; for d in 0 75 150; do DF=$(realpath ../corps/f) SRC=IleC NODE_PATH=/opt/node22/lib/node_modules timeout 115 node banc/corps.cjs essais/b_film.js "$(python3 -c "import json;d=json.load(open('log/legs.json'));d.update(f='neufs',de=$d,n=75);print(json.dumps(d))")" 2>&1 | grep -v "GPU stall\|ombres" | cut -c1-300; done; echo FINI

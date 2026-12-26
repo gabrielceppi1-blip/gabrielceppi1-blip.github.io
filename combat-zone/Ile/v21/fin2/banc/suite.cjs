@@ -1,0 +1,3 @@
+// node banc/suite.cjs x fin=2 w=448 h=252 de=0 a=74 pas=0.25 : the film lived in order, one small picture each « pas » seconds, to look at the movements → film/suite/<ms>.jpg
+const B=require('./banc.cjs'),fs=require('fs');(async()=>{if(!await B.ouvre())process.exit(1);const V=B.D+'/film/suite/',de=+B.val('de',0),a=+B.val('a',148),pas=+B.val('pas',.25);fs.mkdirSync(V,{recursive:true});const T0=Date.now();let n=0;
+for(let t=de+.02;t<a;t+=pas){const f=V+String(Math.round(t*1000)).padStart(6,'0')+'.jpg';const r=await B.vue(t,f,n===0&&de>0);if(++n%20===0)B.say(t.toFixed(1),'s du film,',((Date.now()-T0)/n/1000).toFixed(2),'s par image',r[3],'appels')}B.say('FINI',n);await B.ferme();process.exit(0)})()

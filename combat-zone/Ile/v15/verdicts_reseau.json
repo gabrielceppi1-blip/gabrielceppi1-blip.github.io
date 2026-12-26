@@ -1,0 +1,287 @@
+[
+ {
+  "titre": "Lire un dossier pendant l'appel du commandant bloque la partie : la manche suivante ne part plus jamais",
+  "vrai": true,
+  "gravite": "bloquant",
+  "pourquoi": "Confirmed by running the real cinema.js, telephone.js and exfil.js in node with a stub world. If talk() is called without an end during the call, S.after becomes undefined and fin() never runs. S.parle then stays true, V.wait is held at 5 on every picture, and no wave starts after 150 s. The bounty is not paid. All the other speakers check c.film.talking first; only the « dossiers » quest does not. A quest lives 3 rounds, so it can overlap a round that is a multiple of 15. Better correction than the one proposed: the dossier waits for the end of the call instead of cutting it, because the call tells the way out. If a second talk has its own end, the first end still runs. After the correction round 16 starts and 1500 $ is paid once. Two other checkers of this folder have almost the same edit on the same line: apply it only once.",
+  "corrections": [
+   {
+    "fichier": "cinema.js",
+    "ancien": "function talk(L,fin){said=L.slice();until=0;S.after=fin}",
+    "nouveau": "function talk(L,fin){const f=S.after;if(f&&!fin){said.push(...L);return}said=L.slice();until=0;S.after=fin;f?.()}"
+   }
+  ],
+  "essai": "cz.BR.SV.V.wave=15; wait=20; cz.BR.TE.ring(0); cz.BR.TE.pick(true); go(3); cz.CINE.talk([{qui:'Dossier',dit:'x',d:6}]); go(150). Before: TE.S.parle=true and wait=5 forever. After: parle=false, round 16 begins, +1500 $."
+ },
+ {
+  "titre": "Un invité paie sa deuxième recrue ou l'entraînement et ne reçoit rien (erreur chez l'hôte)",
+  "vrai": true,
+  "gravite": "grave",
+  "pourquoi": "Confirmed by running the real friends() expression. As soon as one living ally has owner===a, TROUPE['r_lourd'] or TROUPE['r_niveau'] is undefined and reading .nom throws. The host's message handler has no catch around it, so the order is lost while the guest has already paid. With no ally the reduce never reaches .nom, which is why the first recruit works. The level is also real: hire() stores 0 for another player. The correction makes friends() answer 0 for the r_ words. The guest's own shop already refuses duplicates with has(q). A new recruit takes the best level among those of the same player.",
+  "corrections": [
+   {
+    "fichier": "survie.js",
+    "ancien": "(!q||a.name.startsWith(TROUPE[q].nom))",
+    "nouveau": "(!q||TROUPE[q]&&a.name.startsWith(TROUPE[q].nom))"
+   },
+   {
+    "fichier": "recrues.js",
+    "ancien": "lv:at?0:S.lv",
+    "nouveau": "lv:at?Math.max(0,...L.filter(o=>o.at===at).map(o=>o.lv)):S.lv"
+   }
+  ],
+  "essai": "Two pages. The guest gets G.cash=1e5, then BR.buy('r_fusil'), wait for the landing, BR.buy('r_lourd') and BR.buy('r_niveau'). On the host BR.RC.L must hold two entries with at = the guest, both with lv 1. Before, the page error « reading 'nom' » appears on the host."
+ },
+ {
+  "titre": "Exfiltration réussie : les invités peuvent voir une défaite « SURVIE TERMINÉE »",
+  "vrai": true,
+  "gravite": "grave",
+  "pourquoi": "Confirmed. The host's title « EXFILTRATION RÉUSSIE » is not recognised by the expression in over(), so « fini » leaves with t:'' and the reason « est parti ». On the guest it is applied after 0 ms, and regles.js over() always calls finish(..., false) in survival. The guest's film starts one network delay after the host's and lasts the same time, so both ends arrive almost together: it is a real race. Nothing else protects the guest: the only test is N.on && G.on, still true until his own film ends. Other calls of over() in survival (host gone, map not ready) pass false, so !!won is safe.",
+  "corrections": [
+   {
+    "fichier": "reseau.js",
+    "ancien": "/^(VICTOIRE|ÉLIMINÉS|VOUS AVEZ)/.test(t)",
+    "nouveau": "/^(VICTOIRE|ÉLIMINÉS|VOUS AVEZ|EXFILTRATION)/.test(t)"
+   },
+   {
+    "fichier": "regles.js",
+    "ancien": "finish(t||'SURVIE TERMINÉE',false)}else{",
+    "nouveau": "finish(t||'SURVIE TERMINÉE',!!won)}else{"
+   }
+  ],
+  "essai": "Two pages. On the host only: BR.EX.S.lieu ready, then BR.SV.V.wave=100 and call finish through the end of the film while the guest is still in his film (slow the guest with fewer go()). The guest must show « Victoire » and « EXFILTRATION RÉUSSIE »."
+ },
+ {
+  "titre": "Le bus de la Ligne 13 n'est pas le même chez chaque joueur",
+  "vrai": true,
+  "gravite": "grave",
+  "pourquoi": "Confirmed. BU.state and BU.mirror are called nowhere, no case 'bus' exists, and the only words listened to are armee, tel and exfil. Each computer starts its bus in its own begin(), and the host begins only after the guests have finished loading. I ran the real driving functions of bus.js with a 12 s offset: the two buses stay up to 96 m apart. With the proposed edits the gap falls to 0.5 m at 50 ms of delay and 1.4 m at 150 ms. The proposed edits alone have a side effect: on the guest every arrival is announced twice and the departure horn is never heard. I therefore also corrected mirror(), which was never used before: the guest waits for the host at the stop and hears the departure. Result at 50 ms: the same 6 departures and 6 arrivals on both sides. At 150 ms with jitter, one repeated announcement in 5 minutes.",
+  "corrections": [
+   {
+    "fichier": "reseau.js",
+    "ancien": "else if(G.survie)o.w=[V.wave,",
+    "nouveau": "else if(G.survie)o.bu=g.BR.BU.state(),o.w=[V.wave,"
+   },
+   {
+    "fichier": "reseau.js",
+    "ancien": "if(o.w)g.BR.SV.mirror(o.w);",
+    "nouveau": "if(o.w){g.BR.SV.mirror(o.w);g.BR.BU.mirror(o.bu)}"
+   },
+   {
+    "fichier": "reseau.js",
+    "ancien": "case'passe':if(G.on&&N.host)g.BR.SV.skip();break;",
+    "nouveau": "case'passe':if(G.on&&N.host)g.BR.SV.skip();break;case'bus':if(G.on&&N.host&&G.survie)g.BR.BU.go();break;"
+   },
+   {
+    "fichier": "bus.js",
+    "ancien": "if(Math.abs(d)>6){B.s=s;B.v=v;car.on=false}else{B.s=(B.s+d*.12+L)%L;B.v+=(v-B.v)*.3}if(q>0&&B.wait<=0&&Math.abs(d)<1.5){B.s=s;B.wait=q}else if(q>0)B.wait+=(q-B.wait)*.5;else if(B.wait>0)B.wait=0;B.at=n}",
+    "nouveau": "if(Math.abs(d)>6){B.s=s;B.v=v;B.wait=q;car.on=false}else{B.s=(B.s+d*.12+L)%L;B.v+=(v-B.v)*.3;if(q>1&&B.wait<=0&&Math.abs(d)<1.5){B.s=s;B.at=n;stopHere()}if(q>0&&B.wait>0)B.wait+=(q-B.wait)*.5;else if(q<=0&&B.wait>0&&n!==B.at){B.wait=0;leave()}}if(q<=0||B.wait>0)B.at=n}"
+   }
+  ],
+  "essai": "Two pages, carte=ligne. Compare cz.BR.BU.state() on both: the first number (centimetres on the road) must stay within about 150. Then call the function f of BU.offer() on the guest inside the bus at a stop, with 250 $: the host's bus must leave too. The guest standing in the bus must be carried without falling out."
+ },
+ {
+  "titre": "Après une exfiltration ratée : les soldats restent figés, et au passage suivant l'armée ne vient plus",
+  "vrai": true,
+  "gravite": "moyen",
+  "pourquoi": "Confirmed by simulation. After fini() TR.tick is no longer called, the list of enemies is frozen, and none of the 20 living soldiers takes a new zombie as target (14 of 20 do after the correction). At the second passage CV.L still holds the 3 old pick-ups, so colonne() never runs. The proposed correction works, but it would make up to 20 living soldiers drop dead in front of the player at each new start. Rewritten: the soldiers keep fighting between two passages. If at least 6 are still alive they simply come back to hold the ground. Otherwise the last ones and the old vehicles are cleared and a new column comes. The host tells the guests which case it is. The next passage also needs the correction of the last verdict (« Une fois qu'un hélico s'est posé… »), otherwise it cannot be played at all. Another checker (verif_evenements) edits the same places: keep one version only.",
+  "corrections": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "!c.film.on&&!c.film.talking)start();return}",
+    "nouveau": "!c.film.on&&!c.film.talking)start();else{CV.L.length&&CV.tick(dt);if(!guest())TR.tick(dt)}return}"
+   },
+   {
+    "fichier": "exfil.js",
+    "ancien": "parti:0,lieu:{x,z,",
+    "nouveau": "parti:0,neuf:remote?!!remote.c:TR.alive()<6,lieu:{x,z,"
+   },
+   {
+    "fichier": "exfil.js",
+    "ancien": "if(!remote)send({a:'debut'});",
+    "nouveau": "if(S.neuf){for(const a of TR.L)if(a.alive)AI.damage(a,1e6,null);CV.stop();TR.stop()}if(!remote)send({a:'debut',c:S.neuf?1:0});"
+   },
+   {
+    "fichier": "exfil.js",
+    "ancien": "if(o.a==='debut')start(true);",
+    "nouveau": "if(o.a==='debut')start(o);"
+   }
+  ],
+  "essai": "V.wave=100, wait=24, EX.start(), stay away from the helicopter, go(200) with G.safe high. Add a zombie near EX.S.lieu: EX.TR.L[..].target must become this zombie. Then kill most of the soldiers, V.wave=110, wait=24, EX.start(), go(40): EX.CV.L.length must be 3 and EX.TR.alive() at least 15."
+ },
+ {
+  "titre": "La brume reste trop claire à la partie suivante quand le film de fin est coupé",
+  "vrai": true,
+  "gravite": "moyen",
+  "pourquoi": "Confirmed by running the film for 20 s and then cutting it: density stays at 0.0050 instead of 0.0180 and W.loin at 960 instead of 138. finale() calls CINE.stop(false), which does not run fin(). travelTo() returns at once for the same map, so NIGHT.mood() is not applied again, and the flight of the menu saves the wrong value. Restoring in EX.stop() is enough: once the final screen is up, SC.hold is true and NET.on is false, so the film no longer advances and cannot spoil the values again. When the film ends normally, the same values are put back a second time, which is harmless.",
+  "corrections": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "S.phase='film';S.monte=true;if(!guest())c.flot(false);",
+    "nouveau": "S.phase='film';S.monte=true;S.air=[scene.fog.density,W.loin];if(!guest())c.flot(false);"
+   },
+   {
+    "fichier": "exfil.js",
+    "ancien": "function stop(){CV.stop();TR.stop();",
+    "nouveau": "function stop(){if(S.air){scene.fog.density=S.air[0];W.loin=S.air[1];S.air=null}CV.stop();TR.stop();"
+   }
+  ],
+  "essai": "Note cz.scene.fog.density and cz.W.loin, start the exfiltration film (BR.EX.film() once the helicopters have landed), go(20), BR.quit(), start again on the same map: both values must be those of the beginning."
+ },
+ {
+  "titre": "Personne ne voit le C4, les roquettes, les grenades de 40 ni la forge de ses amis",
+  "vrai": true,
+  "gravite": "moyen",
+  "pourquoi": "Confirmed. {k:'explo'} is sent and passed on by the host, but nobody listens: regles.js registers only armee, tel and exfil, and play() has no such case. X.net and FO.net have no caller. X and FO are defined before this line, and both nets check what they need. A ghost projectile returns from burst() before any damage, so nothing explodes twice: the real blast still comes with « boum ». The numbers do collide between two guests ('g1' and 'g1'), so the second edit is needed; own_() does give c.net to this module.",
+  "corrections": [
+   {
+    "fichier": "regles.js",
+    "ancien": "['exfil',EX]]",
+    "nouveau": "['exfil',EX],['explo',{net(o){X.net(o);FO.net(o)}}]]"
+   },
+   {
+    "fichier": "explosif.js",
+    "ancien": "id:(c.net?.guest?'g':'h')+ ++S.n",
+    "nouveau": "id:'j'+(c.net?.pid??0)+'_'+ ++S.n"
+   }
+  ],
+  "essai": "Two or three pages. On one: G.c4=2; BR.X.stick(). On the others BR.X.S.C must hold one charge with ghost:true at the same place. BR.X.blow(): it disappears everywhere with a single explosion. Same with one shot of the LG-6 or RK-1 (BR.X.S.L on the other page)."
+ },
+ {
+  "titre": "Gagner une exfiltration avec des amis efface sa propre partie gardée en solo",
+  "vrai": true,
+  "gravite": "moyen",
+  "pourquoi": "Confirmed. gagne() calls SA.drop() without looking at the network, while keeper.tick() never saves when c.net.on. What is erased with friends is therefore always the solo game of that map. At this moment N.on is still true on the host and on the guests, because it only becomes false inside finish()→stop()→over(). The test is therefore right. A player who wins alone in a room has N.on=false and still drops his own game, as intended.",
+  "corrections": [
+   {
+    "fichier": "regles.js",
+    "ancien": "gagne(){SA.drop(W.here?.id);",
+    "nouveau": "gagne(){c.net?.on||SA.drop(W.here?.id);"
+   }
+  ],
+  "essai": "Alone: reach round 5 so that the game is kept (BR.SA.get('valbrune') not null). Then win an exfiltration with two pages on the same map: BR.SA.get('valbrune') must still be there. Win alone: it must be gone."
+ },
+ {
+  "titre": "Un ami encore en chargement attire les morts au milieu de la carte",
+  "vrai": true,
+  "gravite": "petit",
+  "pourquoi": "Confirmed by reading. AI.add gives alive:true, friend() puts the body at (0,-50,0), and brain() measures only x and z and never tests up. The field pals and folk() do test it, but not the choice of the prey. While the guest's match is not open, mine() sends up=0, and theirs() then leaves the body alive at the same place. It needs a guest about 75 s slower than the host, so it is rare. The correction cannot hide a real player: up is true as soon as he stands, and it is false only when he is dead, watching or not there yet.",
+  "corrections": [
+   {
+    "fichier": "survie.js",
+    "ancien": "if(!o.alive||o.team==='z'||o.state==='saut')continue;",
+    "nouveau": "if(!o.alive||o.team==='z'||o.state==='saut'||o.remote&&!o.up)continue;"
+   }
+  ],
+  "essai": "On the host, add cz.AI.add('soldat',{remote:true,ally:true,team:0,x:0,y:-50,z:0,brain(){}}), stand 60 m from the centre and start a round: no zombie may have this body as target."
+ },
+ {
+  "titre": "Exfiltration ratée : l'invité touche une deuxième fois la prime de manche, et rien ne lui dit que les hélicos sont repartis",
+  "vrai": true,
+  "gravite": "petit",
+  "pourquoi": "Confirmed by running the real mirror() with the messages of a failed exfiltration at round 50: the guest is paid 3250 twice, then 3310 for round 51. After the correction: 3250 once, then 3310. flot(false) sets wait from 0 back to 30 without a new round, and the guest reads this as the end of a round. The net() branch 'rate' says nothing on screen. I reset the mark in begin(), so that a match that starts again at the same round number still pays.",
+  "corrections": [
+   {
+    "fichier": "survie.js",
+    "ancien": "else if(wait>0&&ow<=0&&w>0){c.pay(",
+    "nouveau": "else if(wait>0&&ow<=0&&w>0&&V.paye!==w){V.paye=w;c.pay("
+   },
+   {
+    "fichier": "survie.js",
+    "ancien": "kind:'',flot:false});V.met.clear()",
+    "nouveau": "kind:'',flot:false,paye:0});V.met.clear()"
+   },
+   {
+    "fichier": "exfil.js",
+    "ancien": "else if(o.a==='rate'){S.apres=o.n;S.phase='rate';S.t=0;",
+    "nouveau": "else if(o.a==='rate'){S.apres=o.n;S.phase='rate';S.t=0;c.say('LES HÉLICOS SONT REPARTIS · prochain passage manche '+o.n,5);"
+   }
+  ],
+  "essai": "Guest page: SV.mirror([50,0,0,0,0,0,'']), then [50,0,0,30,…], then [50,0,0,0,…], then [50,0,0,30,…]: G.cash rises only once. In a failed exfiltration with two pages, the sentence « LES HÉLICOS SONT REPARTIS » must appear on both."
+ },
+ {
+  "titre": "Les pick-up de l'armée détruits restent neufs chez les invités",
+  "vrai": true,
+  "gravite": "petit",
+  "pourquoi": "Confirmed. hurt() is reached only through brain() on the host, and the last vehicles are blown up after the « if(guest())return ». saute() sends nothing but an explosion of radius .1. The hook c.perdu exists in convoi.js and armee.js does not give it. The number i is the position in CV.L on both sides. On the guest saute(…,true) makes no second explosion, and perdu() sends nothing back because guest() is true. CV.tick runs on the guest too, so the wreck smokes there. The start message has no m, so it still starts the army.",
+  "corrections": [
+   {
+    "fichier": "armee.js",
+    "ancien": "log:c.log,get camera(){return c.camera}})",
+    "nouveau": "log:c.log,perdu:q=>{if(c.net?.on&&!guest())c.net.send({k:'armee',m:q.i})},get camera(){return c.camera}})"
+   },
+   {
+    "fichier": "armee.js",
+    "ancien": "net(o){if(o.k==='armee')start(true)}",
+    "nouveau": "net(o){if(o.m>=0){if(CV.L[o.m])CV.saute(CV.L[o.m],true)}else start(true)}"
+   }
+  ],
+  "essai": "Two pages after the army has come. On the host: BR.AR.CV.hurt(BR.AR.CV.L[1],1e6). On the guest BR.AR.CV.L[1].mort must become positive and the vehicle must be black and smoking; the others stay intact."
+ },
+ {
+  "titre": "« Ta tourelle est détruite » ne s'affiche jamais, ni chez l'hôte ni chez l'invité",
+  "vrai": true,
+  "gravite": "petit",
+  "pourquoi": "Confirmed. The object given by jeu.js to rules() has no log, and kit() gets {...c, G, body, …} without it, so c.log?.() is silent. On a guest the host destroys the copy and sends renfortfin with x:1, and off() only removes it. log is defined before kit() in rules(). x:1 is sent only by hurt(), so mines and upgraded turrets say nothing. I also added the small smoke and the sound on the other computers, which the host already has.",
+  "corrections": [
+   {
+    "fichier": "regles.js",
+    "ancien": "weapon:n=>LOOT",
+    "nouveau": "log,weapon:n=>LOOT"
+   },
+   {
+    "fichier": "renforts.js",
+    "ancien": "if(q)gone(q)},stop()",
+    "nouveau": "if(!q)return;gone(q);if(!o.x)return;c.sound('pompe',q.p,1,.5);for(let i=0;i<9;i++)puff(v3(q.p.x,q.p.y+.7,q.p.z),v3(R(-2.5,2.5),R(1,3),R(-2.5,2.5)),.8,1.1,i%3?0x2c2b29:0xff9a40,i%3?0:1);if(!q.ghost)c.log?.('Ta tourelle est détruite')},stop()"
+   }
+  ],
+  "essai": "Alone: G.tourelles=1, BR.power2(), BR.K.hurt(BR.K.L[0],1e6): the text appears in #journal. Two pages: the guest puts a turret down, the host does BR.K.hurt on its ghost: smoke and text on the guest's page, no text on the host's."
+ },
+ {
+  "titre": "Chez un invité, le commandant n'annonce jamais les chiens ni les hélicoptères",
+  "vrai": true,
+  "gravite": "petit",
+  "pourquoi": "Confirmed. telephone.tick() runs on every computer and picks the words from V.boss, V.heli and V.dogs0. The host's message carries boss only, and mirror() never writes the two others, so they stay at 0 on the guest. The words are not sent over the network either. The first message after next() carries the full numbers, in the same apply() as the new wave number, so the choice made at the next tick is right. On the guest nothing else reads V.heli or V.dogs0, because survie.tick() returns early there.",
+  "corrections": [
+   {
+    "fichier": "reseau.js",
+    "ancien": "if(G.arene)o.v=g.BR.AM.state()",
+    "nouveau": "if(G.survie)o.hc=[V.heli,V.dogs0];if(G.arene)o.v=g.BR.AM.state()"
+   },
+   {
+    "fichier": "reseau.js",
+    "ancien": "if(o.v&&G.arene)g.BR.AM.mirror(o.v)",
+    "nouveau": "if(o.hc)[g.BR.SV.V.heli,g.BR.SV.V.dogs0]=o.hc;if(o.v&&G.arene)g.BR.AM.mirror(o.v)"
+   }
+  ],
+  "essai": "Two pages with BR.TE.S.faits=[0] on both. On the host V.wave=16, wait=.1 (round 17 has dogs), go(5): on the guest BR.TE.S.dits must contain 'chiens'. Same with V.wave=17 for 'helico' (round 18)."
+ },
+ {
+  "titre": "L'invité garde en mémoire tous les zombies morts et les reparcourt à chaque message",
+  "vrai": true,
+  "gravite": "petit",
+  "pourquoi": "True in the code: ids has a set and a clear but no delete, and the loop goes over all of them at each message. The harm is small (a few thousand light entries, not measured), but it only grows during the match. I ran the real line 2000 times: 2 entries kept before, 0 after. Deleting inside the loop over a Map is allowed. 900 messages is 45 to 60 s, well after the body has gone. If the host ever spoke again of a deleted number, the guest would ask « qui » as he already does.",
+  "corrections": [
+   {
+    "fichier": "reseau.js",
+    "ancien": "if(a.alive&&(a.miss=(a.miss??0)+1)>6){a.alive=false;a.hidden=true;a.dead=30}",
+    "nouveau": "if((a.miss=(a.miss??0)+1)>6&&a.alive){a.alive=false;a.hidden=true;a.dead=30}else if(a.miss>900)ids.delete(id)"
+   }
+  ],
+  "essai": "Two pages, kill a whole round on the host, go(70) on both. ids is not reachable from the page: add a temporary console.log(ids.size) in apply() and check that it falls back to the number of the living."
+ },
+ {
+  "titre": "Une fois qu'un hélico s'est posé, toute exfiltration suivante est impossible (passage suivant ou partie suivante)",
+  "vrai": true,
+  "gravite": "bloquant",
+  "pourquoi": "Extra bug found on the way, reproduced with the real exfil.js. h.sol becomes 1 when the helicopter lands and is only recomputed while it comes in; neither its departure, fini() nor stop() puts it back to 0. H is kept for the whole session. At the next exfiltration the phase « tenir » sees H[0].sol on its first picture and jumps to « pose ». « MONTE DANS L'HÉLICO » is shown, the helicopter is invisible and far away, the 75 seconds run out and they leave again. No column of vehicles comes, and nobody can ever board. In the simulation the second passage goes appel → tenir → pose in the same second with vis=false. It is the same in a new match after a first exfiltration, won or lost, until the page is reloaded. After the correction the second passage is complete: vehicles at 20 s, helicopters at 58 s, landing at 73 s, « Monter dans l'hélico » offered. Another checker (verif_evenements) found it too with exactly the same edit: apply it once.",
+  "corrections": [
+   {
+    "fichier": "exfil.js",
+    "ancien": "b=r[Math.max(0,n-2)];Object.assign(S,{on:true,",
+    "nouveau": "b=r[Math.max(0,n-2)];for(const h of H){h.sol=h.part=0;h.o.visible=false}Object.assign(S,{on:true,"
+   }
+  ],
+  "essai": "V.wave=100, wait=24, BR.EX.start(), G.safe high, go(100) until EX.S.phase==='pose', BR.quit(). New match, V.wave=100, wait=24, BR.EX.start(), go(25): EX.S.phase must be 'tenir' (before: 'pose' with EX.H[0].o.visible===false). go(70): the helicopters land and EX.offer() gives « Monter dans l’hélico » next to H[0]."
+ }
+]

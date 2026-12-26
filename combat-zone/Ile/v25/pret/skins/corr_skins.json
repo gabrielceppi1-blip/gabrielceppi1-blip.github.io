@@ -1,0 +1,32 @@
+[
+ [
+  "perso.js",
+  "import {corps25,mouvements25} from './corps25.js';",
+  "import {corps25,mouvements25} from './corps25.js';\nimport {skins25,GENS25} from './skins25.js';"
+ ],
+ [
+  "perso.js",
+  "Object.assign(D.gens,corps25(D,json,bytes));",
+  "Object.assign(D.gens,corps25(D,json,bytes));Object.assign(D.gens,skins25(json,bytes,D.gens));"
+ ],
+ [
+  "perso.js",
+  "...Object.fromEntries(FEMMES.map(n=>[n,[6,16.5,46]])),chien:",
+  "...Object.fromEntries([...FEMMES,...GENS25].map(n=>[n,[6,16.5,46]])),chien:"
+ ],
+ [
+  "menu.js",
+  "import './femmes.js';",
+  "import './femmes.js';\nimport './tenues25.js';"
+ ],
+ [
+  "camos.js",
+  "const made={};export const cover=",
+  "export const made={};export const cover="
+ ],
+ [
+  "jeu.js",
+  "const q=TEINTES[t]?.m;etoffe(",
+  "const q=TEINTES[t]?.m??TEINTES[t]?.bras;etoffe("
+ ]
+]

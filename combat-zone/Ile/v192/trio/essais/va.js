@@ -1,0 +1,3 @@
+// how one mode starts, second by second
+const zz=ms=>new Promise(r=>setTimeout(r,ms)),B=cz.BR,G=B.G,out=[];const T=performance.now(),dit=()=>[((performance.now()-T)/1000).toFixed(0)+'s',cz.mode,cz.W.here?.id??'Montambre','G.on '+!!G.on,'acteurs '+cz.AI.actors.length,document.getElementById('charge').style.display||'(vu)',document.getElementById('texte')?.textContent,'am '+(B.AM?.V?.phase??'')].join(' | ');
+if(G.on)B.quit();await zz(400);out.push('avant '+dit());calm(0);cz.begin(A.m,undefined,A.k||undefined);let was='';for(let i=0;i<(A.n??200);i++){await zz(250);const d=dit().replace(/^\d+s \| /,'');if(d!==was){out.push(dit());was=d}if((G.on||cz.mode==='sol')&&document.getElementById('charge').style.display==='none')break}calm(1);return out.join('\n')

@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/676820219990/scratchpad; for i in $(seq 1 600); do grep -q FINI $S/v22/rue/monts/log/clerv5.txt && break; sleep 5; done; cd $S/v22/rue/atelier25; . ./moi.sh; bash $S/v15/outils/refaire.sh $S/v22/rue/atelier25 > log/refaire.txt 2>&1; MINI=5000 bash lance.sh vallee1 'vallee.js={"sec":240}' > log/vallee1.out 2>&1

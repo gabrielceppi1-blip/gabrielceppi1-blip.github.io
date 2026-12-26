@@ -1,0 +1,7 @@
+"m":"solo","seed":931,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"duo","seed":932,"sec":1500,"ms":50000,"vie":50,"balles":1
+"m":"survie","carte":"ligne","seed":933,"sec":3600,"ms":50000,"vie":85,"balles":1
+"m":"survie","carte":"valbrune","seed":934,"sec":3600,"ms":50000,"vie":85,"balles":1
+"m":"rd","carte":"port","seed":935,"sec":420,"ms":26000
+"m":"mme","carte":"base","seed":936,"sec":420,"ms":26000
+"m":"h24","carte":"cale","seed":937,"sec":420,"ms":26000,"dur":1

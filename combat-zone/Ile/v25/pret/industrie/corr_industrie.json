@@ -1,0 +1,32 @@
+[
+[
+"monde.js",
+"import {la,toutLa,souffle} from './avant.js';",
+"import {la,toutLa,souffle} from './avant.js';\nimport {peau as peauInd} from './industrie.js';"
+],
+[
+"monde.js",
+"if(M[key])return M[key];",
+"if(M[key])return M[key];if(/^ind_/.test(n))return M[key]=Object.assign(peauInd(Object.assign(base[n].clone(),{name:key}),n,ILE===2?{blanc:uOmbre,monts:uMonts}:null),{name:key});"
+],
+[
+"regles.js",
+"for(const k in HOW)(W.PL.inst[k]??[]).forEach((m,j)=>{if(k==='cargo'&&j===2)return;let L=(SPOTS[k]??[]).slice();",
+"for(const kk in W.PL.inst){const k=W.A[kk]?.vieux??kk;if(HOW[k]===undefined)continue;W.PL.inst[kk].forEach((m,j)=>{if(k==='cargo'&&j===2)return;let L=(SPOTS[kk]??SPOTS[k]??[]).slice();"
+],
+[
+"regles.js",
+"k==='cargo'||k==='caserne'||k==='hangar'?1:0,k+j]);",
+"k==='cargo'||k==='caserne'||k==='hangar'?1:0,kk+j]);"
+],
+[
+"regles.js",
+",2,k+j])}for(let n=0;n<HOW[k]",
+",2,kk+j])}for(let n=0;n<HOW[k]"
+],
+[
+"regles.js",
+"&&q[2]>4?1:0),X,Y,Z)}});CH.start();",
+"&&q[2]>4?1:0),X,Y,Z)}})}CH.start();"
+]
+]

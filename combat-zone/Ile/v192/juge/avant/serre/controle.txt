@@ -1,0 +1,12 @@
+départ A True, départ B True, drapeau True
+A vers B : 35.2 m, soit 6.3 s en courant
+A vers le drapeau : 20.5 m ; B vers le drapeau : 20.2 m (écart voulu : moins de 1 m)
+surface où l’on marche : 650 m2, dont 65 en hauteur
+endroits où l’on tient debout sans pouvoir y aller : 231 m2
+trous d’où l’on ne sort pas : 0 sur 55 essayés
+lignes de vue de départ à départ : 0 sur 81 (voulu : 0)
+deux points au hasard se voient : 22 % (bon : 18 à 35) ; plus longue vue : 32.6 m ; vues de plus de 22 m : 0.9 %
+première rencontre possible à 3.2 s du départ
+triangles : 160276 (gros 35013, menu 101717, feuilles 21208) ; chocs : 26358 ; matières : 52
+poids : formes 6.91 Mo, lumière 0.83 Mo, images neuves 1.49 Mo (24), images du jeu 33 ; total 9.23 Mo (limite 9)
+poids dans la page (formes comprimées) : formes 3.17 Mo, lumière 0.78 Mo, images neuves 1.49 Mo ; total 5.44 Mo (limite 6)

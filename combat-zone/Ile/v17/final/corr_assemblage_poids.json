@@ -1,0 +1,42 @@
+[
+[
+"jeu.js",
+"camera=new T.PerspectiveCamera(75,1,.05,1600)",
+"camera=new T.PerspectiveCamera(75,1,.05,ILE===2?2600:1600)"
+],
+[
+"jeu.js",
+"for(const t of away.targets)scene.remove(t.o);TR.hide(true)}",
+"for(const t of away.targets)scene.remove(t.o);FLOTTE.debut();FLOTTE.fin();TR.hide(true)}"
+],
+[
+"monde.js",
+"NAT.ile();uMonts.value=ILE===2?1:0;",
+"uMonts.value=ILE===2?1:0;NAT.ile();"
+],
+[
+"credits.js",
+"<br>« Laz 695 » : Alt<br>",
+"<br>« Quad Bike 3d » : Deepu.Dra<br>« US Army UH-60M Black Hawk low poly model » : WTigerTw<br>« Laz 695 » : Alt<br>"
+],
+[
+"credits.js",
+"Sandermotions, DanJFilms (CC0)<br>",
+"Sandermotions, DanJFilms, mickyman5000, Merrick079, audiosmedia, Nox_Sound, tbsounddesigns, u3190, ristooooo1 (CC0)<br>"
+],
+[
+"credits.js",
+"Musique du chargement et du géant de la manche 50 :",
+"Musique du chargement, du géant de la manche 50 et du film de victoire :"
+],
+[
+"leger.py",
+"|sol\\.webp|ombre|lum_\")",
+"|sol(_2)?\\.webp|ombre|lum_|pack_|fond_|ile_\")"
+],
+[
+"heros.js",
+"const REF={soldat:[20,.50]",
+"export const REF={soldat:[20,.50]"
+]
+]

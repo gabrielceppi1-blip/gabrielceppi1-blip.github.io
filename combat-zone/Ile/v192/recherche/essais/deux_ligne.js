@@ -1,0 +1,12 @@
+// Two pages: each sees the count of the other; the true search of the zombies finds the other, the ms are measured; one leaves, the count goes down. (node side)
+const sleep=t=>new Promise(r=>setTimeout(r,t)),ev=(n,f,a)=>P[n].evaluate(f,a),out=[],T0=Date.now(),log=(...a)=>out.push(((Date.now()-T0)/1000).toFixed(1)+' '+a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '));
+for(const[n,k]of[['a','Karim'],['b','Lucas']])await ev(n,k=>{if(cz.BR.G.on)cz.quit();cz.NET.quitterSalon();cz.C.a.nom=k;cz.C.save()},k);
+const ligne=n=>ev(n,()=>({...cz.enLigne(),t:document.getElementById('enligne').textContent}));let ok=0;for(let i=0;i<90&&!ok;i++){const a=await ligne('a'),b=await ligne('b');if(a.n===2&&b.n===2){ok=1;log('chacun voit l’autre',a,b)}else await sleep(1000)}if(!ok)log('PAS VU',await ligne('a'),await ligne('b'));
+const etat=n=>ev(n,()=>{const e=document.getElementById('zs');return{etat:cz.NET.room.etat,dit:e.querySelector('.at-phrase b')?.textContent,sous:e.querySelector('.at-phrase span')?.textContent,temps:e.querySelector('.at-temps')?.textContent,gens:[...e.querySelectorAll('.at-gens p:not(.vide)')].map(p=>p.innerText.replace(/\s+/g,' '))}});
+await ev('a',()=>{cz.SALON.open('mode','ligne');cz.NET.chercher({carte:'ligne',mode:'survie'})});let d='';for(let i=0;i<70;i++){const e=await etat('a'),h=e.dit+' | '+e.sous;if(h!==d){d=h;log('A seul :',h,e.temps??'')}if(i===60)break;await sleep(300)}
+await P.a.screenshot({path:ARG.vues+'zs_seul.jpg',type:'jpeg',quality:86});
+await ev('b',()=>{cz.SALON.open('mode','ligne');cz.NET.chercher({carte:'ligne',mode:'survie'})});d='';for(let i=0;i<60;i++){const e=await etat('b'),h=e.dit+' | '+e.sous+' | '+e.gens.join(' ; ');if(h!==d){d=h;log('B :',h)}if(e.gens.some(g=>/ ms/.test(g))&&i>25)break;await sleep(300)}
+log('A :',await etat('a'));log('B :',await etat('b'),'mesures',await ev('a',()=>cz.NET.ms),await ev('b',()=>cz.NET.ms));for(const n of['a','b'])await P[n].screenshot({path:ARG.vues+'zs_'+n+'.jpg',type:'jpeg',quality:86});
+await ev('b',()=>cz.NET.quitterSalon());await sleep(1500);log('B parti du salon, A :',await etat('a'));await ev('a',()=>{cz.NET.quitterSalon();cz.SALON.close()});
+await P.b.context().close();delete P.b;const t1=Date.now();ok=0;for(let i=0;i<90&&!ok;i++){const a=await ligne('a');if(a.n===1){ok=1;log('B fermé, A voit 1 après',((Date.now()-t1)/1000).toFixed(0)+' s')}else await sleep(1000)}if(!ok)log('TOUJOURS',await ligne('a'));
+return out.join('\n');

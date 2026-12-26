@@ -1,0 +1,8 @@
+// A little film: he stands, turns to the left and to the right, aims up, walks one way and looks another, runs, reloads, crouches. A.f
+const {PP,T,D,cam,gl}=cz_,ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));let legs;eval(A.legs);
+const w=480,h=430,dt=1/20,I=[],a=cz_.acteur({arm:'M4A1',clip:'repos',vise:0}),lisse=(x,b,k)=>x+(b-x)*(1-Math.exp(-dt*k));a.jambes=a.pas=0;let yaw=0,pit=0,vx=0,vz=0;
+// [until, look °, pitch °, speed, way °, more]
+const S=[[1.0,0,0,0,0],[1.7,-70,0,0,0,'v'],[2.4,80,0,0,0,'v'],[2.9,80,35,0,0,'v'],[3.5,-60,0,0,0,'v'],[4.9,-60,0,2.6,30,'v'],[6.2,20,0,5.4,20],[7.0,20,0,3.0,-60,'v'],[9.2,20,0,0,0,'r'],[10.2,60,-10,0,0,'vc'],[11,60,0,0,0,'v'],[11.8,0,0,0,0]];
+let k=0,X=0,Z=0;const de=A.de??0,n=A.n??60;for(let i=0;i*dt<S[S.length-1][0];i++){const t=i*dt;while(t>=S[k][0])k++;const[,y,p,v,s,m='']=S[k];if(m.includes('r')&&!a.reload&&!a.r_){a.reload=2.1;a.r_=1}a.target=/v/.test(m)?{x:0,y:0,z:0}:null;a.state=/v/.test(m)?'combat':'libre';a.low=m.includes('c');yaw=lisse(yaw,y*D,9);pit=lisse(pit,p*D,8);vx=lisse(vx,-Math.sin(s*D)*v,7);vz=lisse(vz,-Math.cos(s*D)*v,7);a.yaw=yaw;a.pitch=pit;a.vx=vx;a.vz=vz;a.v=Math.hypot(vx,vz);a.x+=vx*dt;a.z+=vz*dt;if(a.reload>0)a.reload=Math.max(0,a.reload-dt);if(/v/.test(m)&&(t%1.3)<.35&&i%2===0&&!a.low)a.recul=1;legs(a);PP.step(a,dt);X=lisse(X,a.x,6);Z=lisse(Z,a.z,6);const c=[[X+1.7,1.65,Z-2.75],[X,.98,Z],34];
+ if(i<de){PP.draw([a],(cam.position.set(...c[0]),cam.lookAt(...c[1]),cam.updateMatrixWorld(),cam),1);continue}if(i>=de+n)break;tuile([a],c,w,h);I.push(gl.domElement.toDataURL('image/jpeg',.9))}
+return{[(A.f??'apres')+'.film']:{de,i:I},...(PP.SQ?.rate?{rate:PP.SQ.rate.stack}:{})}
