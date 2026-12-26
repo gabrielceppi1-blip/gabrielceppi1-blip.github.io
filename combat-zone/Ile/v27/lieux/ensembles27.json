@@ -1,0 +1,199 @@
+{
+"chateau": {
+"pieces": [
+[
+"chateau_cour",
+0,
+0,
+0,
+0
+],
+[
+"chateau_sud",
+0,
+0,
+0,
+0
+],
+[
+"chateau_est",
+0,
+0,
+0,
+0
+],
+[
+"chateau_logis",
+0,
+0,
+0,
+0
+],
+[
+"chateau_ouest",
+0,
+0,
+0,
+0
+]
+],
+"sol": -4.5,
+"marge": 3,
+"depart": [
+-30,
+-40
+]
+},
+"cimetiere": {
+"pieces": [
+[
+"cimetiere",
+0,
+0,
+0,
+0
+]
+],
+"sol": 0,
+"marge": 3,
+"depart": [
+0,
+-15
+]
+},
+"stade": {
+"pieces": [
+[
+"stade_terrain",
+0,
+0,
+0,
+0
+],
+[
+"stade_sud",
+0,
+0,
+0,
+0
+],
+[
+"stade_nord",
+0,
+0,
+0,
+0
+],
+[
+"stade_ouest",
+0,
+0,
+0,
+0
+],
+[
+"stade_est",
+0,
+0,
+0,
+0
+],
+[
+"stade_parking",
+0,
+0,
+0,
+0
+]
+],
+"sol": -0.1,
+"marge": 3,
+"depart": [
+-60,
+0
+]
+},
+"immeuble_arcades": {
+"pieces": [
+[
+"immeuble_arcades",
+0,
+0,
+0,
+0
+]
+],
+"sol": 0,
+"marge": 4,
+"depart": [
+0,
+-9.5
+]
+},
+"immeuble_vollaire": {
+"pieces": [
+[
+"immeuble_vollaire",
+0,
+0,
+0,
+0
+]
+],
+"sol": 0,
+"marge": 4,
+"depart": [
+0,
+-9.5
+]
+},
+"immeuble_belvedere": {
+"pieces": [
+[
+"immeuble_belvedere",
+0,
+0,
+0,
+0
+]
+],
+"sol": 0,
+"marge": 4,
+"depart": [
+0,
+-9.5
+]
+},
+"quartier": {
+"pieces": [
+[
+"immeuble_arcades",
+0,
+0,
+0,
+0
+],
+[
+"immeuble_vollaire",
+32,
+0,
+0,
+0
+],
+[
+"immeuble_belvedere",
+66,
+0,
+0,
+0
+]
+],
+"sol": 0,
+"marge": 4,
+"depart": [
+16,
+-9.5
+],
+"exemple": "one way to place the three so that the flying lines run from roof to roof"
+}
+}
