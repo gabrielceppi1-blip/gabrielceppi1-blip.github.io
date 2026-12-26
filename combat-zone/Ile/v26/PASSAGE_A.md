@@ -27,3 +27,7 @@
 - 33 places atteintes à pied (machines, générateur, stands, forge, téléphones, arrêts, armée, champ des hélicos), chacune propose sa chose (les téléphones seulement quand ils sonnent). Les morts entrent dans 32 bâtiments sur 32.
 - Immobiles plus de 12 s : les mêmes qu'en V2.5, aux mêmes endroits (armée de la manche 21, un mastodonte manche 50 près du motel).
 - Images regardées : 10 vues des cinq lieux, `atelier26/vues/l13/A.jpg` et `B.jpg` : rien de noir, de rose ou en l'air.
+## Depuis le lancement rapide (26 déc., 06:20)
+- `web/lien26/f` = ce qu'on envoie ; `web/lien26.f` = les fichiers un par un, jamais envoyés. `paquets.py` garde dans `f` ce que la page en ligne (`S/enligne/combat`) peut encore demander, tant que le tout reste sous 950 Mo. **Après chaque mise en ligne, refaire `S/enligne`** : au passage suivant les anciens s'en vont tout seuls.
+- Version du réseau : `+3` dans `assemble26.py` (-15). À remonter si les parties à deux changent encore.
+- Retour en arrière : `assemble26.avant_lancement.py`, `pret26.avant_lancement.json`, `lien26.avant_lancement.py`, `lien26.avant_lancement.js` (s'il existe), `liaisons26.avant_lancement.json`.

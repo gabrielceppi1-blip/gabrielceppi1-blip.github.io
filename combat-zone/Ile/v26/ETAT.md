@@ -1,4 +1,16 @@
 # État de la V2.6 (tenu par l'assembleur), 26 déc., 03:00 UTC
+**Prêt à envoyer (26 déc., 06:20) : `S/web/lien26` = jeu.js e2d5927d1cac96b708427af54d4bfc91, index.html daf92a05…, f/liste.json 9b77c1cd…, « v2.6 », réseau -15.** En ligne : 5f245d9f, -14 (les deux ne jouent pas ensemble : l'échauffement ne se dit plus pareil).
+Dedans en plus : **lancement** (menu tout de suite, barre lisse, paquets, maps à la demande, échauffement 1 min 20 puis 15 s à 60). Le programme et le dossier f vont ensemble.
+Dossier : 3340 fichiers, 903 Mo, le plus gros 22,1 Mo (avant : 5193, 793 Mo). 67 fichiers neufs, 332 Mo à envoyer ; 1920 anciens à enlever. 1131 anciens (109 Mo) restent exprès : la page en ligne peut encore les demander (maps, petites images du téléphone). Les garder tous ferait 1,1 Go (limite GitHub 1 Go).
+Journaux de cet envoi : `envoi28/journal` (a1-a4 Quai 7, c1 c3 l1 `#verif`, d1 petites maps, e1 bascule, f1 ligne coupée, g1 g2 images, h1 Battle Royale deux fois et F5, i4 vote, k1 joueur pressé, m1 ancien coffre, t1-t3 téléphone), `envoi28/duo/log/b4.log` (à deux). Étapes neuves dans `envoi28/etapes` ; `bash envoi28/run.sh <journal> <étapes> [lien26|ancien|combat]`.
+## Trouvé et réparé
+- Le menu sautait quand sa 3D remplaçait l'image : la caméra partait du fond. Elle commence à sa place (`droit()` dans vitrine.js, trois lignes de `liaisons26.json`, seulement avec lancement).
+- `lien26.py` écrivait dans des fichiers partagés (liens durs) avec `web/m2` et `web/lien26_armes` : il les détache avant.
+- Quai 7 après une bataille royale : 17 s d'un bloc, mais l'ancien lien fait pareil (16 s) pour la même suite d'actions ; 5,8 s sans bloc si l'on attend 40 s avant. C'est la carte logicielle d'ici qui finit son travail (attente dans `readRenderTargetPixels`, images des armes de `prepare`, stratégie). Pas touché.
+- Dans la version EN LIGNE, une première visite est restée bloquée avant « prête » 700 s (a4 ; a2, la même, est arrivée) avec l'erreur `plus_armes_loin26.bin : pas encore là`. Cause probable, pas prouvée : son .json est pour le menu et pas son .bin. La nouvelle les demande ensemble ; jamais revu sur elle.
+## Pas prouvé
+- Une vraie carte graphique, un vrai téléphone, GitHub lui-même ; quelqu'un dont l'ancienne page n'a pas fini de télécharger au moment de l'envoi (il devra recharger).
+# Avant : l'envoi de 03:00
 **Prêt à envoyer : `S/web/lien26`, jeu.js 5f245d9f9160de84169217565f3fca41, « v2.6 », réseau -14** (en ligne : 59aa045f, -13 : les deux ne jouent pas ensemble, voulu, les coffres et les cartes ont changé).
 Dedans en plus de ce qui est en ligne : deux_maps, fluide (netteté seule, `corr_nets.json`), poignees, butin, elimine (carte « éliminé par » en haut), formes des collisions refaites avec Valbrune, La Fonderie et Le Moulin. Pas dedans : caisses, fondu, routes, fermes, reseau, beaute, lancement, gels.
 Sur ce lien exact : `n17` (téléphone couché, carte « éliminé par »), `n18_tel`, `n19` (parties entières Fonderie et Moulin, Valbrune 1 à 5, `#verif` sans programme raté). Ne pas refaire le lien pendant qu'une page d'essai charge une carte : elle ne part pas (`n16`).

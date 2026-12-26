@@ -1,0 +1,2 @@
+import{P,H0}from'../outils/sol.mjs';import{lit}from'../neuf/commun27.js';
+for(const r of P.routes){const e=r.pts.map(p=>p[2]-lit(H0,p[0],-p[1]));let a=-1,o=[];e.push(0);e.forEach((v,i)=>{if(v>3){if(a<0)a=i}else if(a>=0){const m=Math.max(...e.slice(a,i)),k=e.indexOf(m),p=r.pts[k];o.push(`${a}-${i-1}:${m.toFixed(1)}@${p[0]|0},${p[1]|0},z${p[2]|0}`);a=-1}});if(o.length)console.log(r.nom,o.join(' '))}
