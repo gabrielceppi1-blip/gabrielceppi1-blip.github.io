@@ -4,6 +4,7 @@
 ## Le jeu
 FPS et Battle Royale à nous, dans la page web (three.js 0.170). En ligne : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). Sources : `combat-zone/Ile/v25`, `v26`, `v27`, sur la branche `claude/nice-goldberg-sjvjoy`.
 **V2.6 finie et en ligne** (26 décembre, 7 h 25) : Ligne 13 et Valbrune refaites, La Fonderie, Le Moulin, dix armes, butin sans gilets, poignées, carte « éliminé par », lancement du menu en 1 s.
+**Montambre 2, l'île entière, est en ligne à l'adresse cachée `…/combat/#m2`** (26 décembre, 12 h 00). L'équipe V2.7 (`Ile/v27/v27`) réunit île, multi, zombies et tir en un seul lien.
 
 ## Une seule conversation
 Le joueur parle ici, dans la conversation où sont les équipes et les fichiers. L'autre (« on parle du jeu ici ») ne sert plus. Tout ce qui est d'avant la V2.5 tient dans `MEMO.md`.
