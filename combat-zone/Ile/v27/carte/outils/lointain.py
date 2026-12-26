@@ -5,7 +5,9 @@ S='/tmp/claude-0/s/676820219990/scratchpad';C=S+'/v27/carte'
 J=json.load(open(C+'/pret/m2_carte.json'));F=json.load(open(C+'/data/fiches.json'))['fiches']
 DI=['v27/lieux2/images','v27/lieux2/modeles','plus26','plus25','v26/maisons/pret','v15/donnees/beau','v15/donnees/petit','v22/pret','v25/pret/industrie','plus21']
 import re
-PAL=np.array([[1,1,1]]+[[float(v) for v in x.split(',')] for x in re.findall(r'\[([\d.,]+)\]',[l for l in open(C+'/outils/code_a/industrie.js') if 'const PALETTE' in l][0])][1:]);moy={}
+_i=open(S+'/v26/Final26/industrie.js').read()
+for _a,_b in json.load(open(C+'/outils/corr27.json'))['industrie.js']: _i=_i.replace(_a,_b)
+PAL=np.array([[1,1,1]]+[[float(v) for v in x.split(',')] for x in re.findall(r'\[([\d.,]+)\]',[l for l in _i.split('\n') if 'const PALETTE' in l][0])][1:]);moy={}
 def lin(c): return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 def couleur(d):
     if not d: return np.array([.35,.33,.30])

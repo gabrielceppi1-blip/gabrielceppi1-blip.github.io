@@ -141,6 +141,11 @@
 ],
 [
 "jeu.js",
+"if(away)BR.BU.move(d);else TR.move(d);",
+"if(away)BR.BU.move(d);else{TR.move(d);if(M2&&mode==='sol'){const p=body.start,q=TR.chasse({x:p.x,y:p.y-R,z:p.z});if(q){stand=null;body.translate(t1.set(q[0],.05,q[1]));if(crushed<=0&&TR.vite()>2){crushed=1;speed.set(q[0]*4,4,q[1]*4);shake=.2;play('pas1',.9,.5);BR.hurt(65,'Renversé par le train')}}}}"
+],
+[
+"jeu.js",
 "u=p=>(p+448.5)*1024/897;",
 "kx=small?1024/897:PX,k0=small?448.5:DEMI+.5,u=p=>(p+k0)*kx;"
 ],
@@ -273,6 +278,11 @@
 "ia.js",
 "function legs(a){",
 "function legs(a){if(a.tyro){PP.play(a,'voile');return}"
+],
+[
+"ia.js",
+"return{get ETG(){return ETG},C,vol:",
+"return{G2,get ETG(){return ETG},C,vol:"
 ],
 [
 "ia.js",

@@ -26,4 +26,31 @@ Rien n'est branché dans le jeu. Repère du plan : x = est, y = nord, z = hauteu
 6. **Étages** (`etages` : {n, de: coque, etage, x, y, z, tour}) : un morceau `_mK` ne se dessine que près de l'œil et à sa hauteur (page27.js, `etage`) ; ses murs d'arrêt comptent dès que ceux de la coque comptent.
 7. **Gare** : 5 morceaux à (-67.5, 46.6, 16.53), tour -8.3 ; terrain creusé de 2,7 m sous le passage (pris dans `tranchees`, donc bouché vu de loin) ; ballast ôté sous les quais ; `gare_rue` est maintenant une rue droite de la route `creux` aux portes du hall.
 8. Ne plus charger immeuble_arcades, vollaire, belvedere de v27/lieux : ceux de lieux2.
-9. Ordre de chargement conseillé : sol, voies, loin, carte, jeu, arbres (28 Mo) → saut de l'avion ; puis les paquets des bâtiments du plus proche au plus loin du point visé.
+9. Chargement : `m2_charge.json` : `saut` (18,4 Mo : de quoi voir toute l'île et sauter), `objets`, puis `quartiers` (paquets de chaque quartier, à lire du plus proche au plus loin du point visé). `m2_objets` et `m2_nature` : les modèles tirés des gros paquets du jeu, seuls ; `m2_paquets.json` dit où est chaque modèle.
+10. Ombre : `corr27.json` éclaircit aussi la lumière d'ombre (clarte.js) et murs2.js passe à 33 teintes ; sans ces lignes, bitume noir et façades blanches.
+11. Murs repeints : `bat[].mur` = couleur à donner à la copie, sur les matières enduit / crepi / platre seulement (page27.js, `rang` et `lot`).
+
+# RELAIS (26 déc.) : où en est le travail
+`pret/` est complet et vient d'être refait par `outils/tout.sh`. Images de référence : `vues/PLANCHE.jpg` (les mêmes en grand dans `vues/planche/`). Elles datent de la construction juste avant : seuls quelques objets de « remplissage » ont bougé depuis. La mini-carte a été corrigée après (île du lac) et n'a pas été regardée de nouveau.
+## Fini
+1 terrain (864 raccords, 0 fente) · 2 routes, rails, ponts, 4 tunnels · 3 bâtiments (314 poses + 34 étages, gare comprise) · 4 forêts, rochers, clôtures, abris (jamais plus de 26 m à découvert) · 6 données de jeu écrites · 7 paquets et ordre écrits.
+## Reste à faire
+| étape | quoi | où reprendre |
+|---|---|---|
+| 4 | rochers qui flottent sur les parois raides (vue `barrage`) : les refuser au-dessus d'une pente de 0,9 ou les enfoncer de leur rayon | outils/pose.mjs, ligne « rock where the ground is steep » |
+| 4 | vues de plus de 300 m au-dessus des terres : 7 339 → 6 089 directions sur 68 528, pire 898 m ; il en reste donc beaucoup | outils/vie.mjs ligne 29 (« views too long ») |
+| 5 | Noir-Corbeau encore vide (4 groupes posés, cause pas trouvée), Coude-à-Coude 0, Morte-Lune 1 ; bas du port vide | outils/vie.mjs ligne 24 (« no empty corner »), table PLEIN |
+| 5 | caisses et bancs : 39 coffres dehors seulement, étals sans vérification à l'image | outils/vie.mjs ligne 12 |
+| 3 | 9 portes à plus de 55 cm du sol (3 maisons de Coude-à-Coude, cinéma, baraque du fort, ferme 22 : marches à faire ; mairie : porte de côté sous la route ; château : poternes, c'est voulu) | data/controle.json > jeu > portes ; outils/sol.mjs, « ramp of earth before each door » |
+| 2 | 30 m2 de chaussée à plus de 30 degrés et 178 bords à plus de 10 cm, aux jonctions (Relais du Barrage, village, tunnel de Noir-Corbeau) ; « marches » et « trous » du marcheur : surtout le barrage, qui porte la route lui-même (faux) | data/controle.json > voirie > raides |
+| 6 | rien n'a tourné dans le jeu : bots, tyroliennes, zone, avion, véhicules, butin (`vieux` + `butin` des modèles, règle scatter de regles.js) ; 26 véhicules, 9 boutiques | outils/jeu.mjs |
+| 7 | temps de chargement jamais mesuré ; formes 92,3 Mo compressées pour toute la map + 139,6 Mo d'images, presque toutes déjà dans le jeu (une neuve : kit_affiches27_col.webp) : à trancher si la limite de 120 Mo compte les images partagées | outils/charge.py |
+## Défauts encore vus
+Avion à midi un peu voilé · blé et légumes jamais vus de près · lac, plages, Fort-Silence, Botte-d'Or, Braise-Noire, Tôle-Froide, Morte-Lune, Eau-qui-Dort pas revus depuis les corrections de lumière · panneaux de quartier, quais et passage souterrain de la gare jamais regardés · la baraque du fort porte l'enseigne « PORT-MÉRAL » · une page d'essai ne tient que 4 ou 5 quartiers (mémoire) : faire de petites passes · verre de l'avion : étages et intérieurs non dessinés de loin, c'est voulu.
+## Remplaçants
+Église et chapelle : celles du jeu (`eglise`, `chapelle`), décision du coordinateur. Tout le reste est définitif.
+## Déplacés par rapport au plan
+gare (décision), `gare_rue` ; trois tyroliennes : arrivée du Saut du Cap (65 m), du Plongeon du Barrage (94 m), pied et sommet de l'Aiguille (10 m), car la ligne du plan traversait la colline.
+## Coût mesuré (1280 x 720, normal, carte simulée) : avion 688 dessins, 1,18 M triangles ; à pied 170 à 650 dessins, 0,56 à 1,3 M ; image rare où la grande ombre est refaite : jusqu'à 6,8 M depuis l'avion (à alléger : les arbres y projettent leur ombre).
+## Crédits
+Modèles et code : les nôtres. Aucune matière nouvelle téléchargée ; images déjà dans le jeu et kit_affiches27 (lieux2).

@@ -124,19 +124,19 @@
   "murs": 530,
   "coffres": 38,
   "panneaux": 49,
-  "abris_ajoutes": 69,
+  "abris_ajoutes": 71,
   "plus_loin_d_un_abri": 26.1,
   "vues_longues": {
    "directions": 68528,
    "avant": [
-    7335,
+    7339,
     898
    ],
    "apres": [
-    6069,
+    6089,
     898
    ],
-   "bosquets": 157
+   "bosquets": 155
   },
   "objets": {
    "lampadaire_route": 85,
@@ -162,7 +162,7 @@
    "poubelle_zinc": 6,
    "tonneaux": 22,
    "botte": 12,
-   "stere": 49,
+   "stere": 51,
    "caisse_b": 54,
    "bidons": 30,
    "futs_peints": 16,
@@ -182,31 +182,31 @@
    "barque": 1,
    "botte_ronde": 3,
    "plein VERTIGE": 11,
-   "plein PORT-ROUILLE": 36,
-   "plein FORT-SILENCE": 25,
+   "plein PORT-ROUILLE": 38,
+   "plein FORT-SILENCE": 27,
    "plein MIDI-PILE": 5,
    "plein COUDE-À-COUDE": 0,
    "plein CLAIR-ALLÉE": 3,
    "plein BOTTE-D'OR": 6,
    "plein BRAISE-NOIRE": 9,
-   "plein COUP-FRANC": 58,
+   "plein COUP-FRANC": 59,
    "plein CLAQUE-DENTS": 5,
    "plein GARE-MINUIT": 4,
    "plein TÔLE-FROIDE": 2,
-   "plein MORTE-LUNE": 0,
+   "plein MORTE-LUNE": 1,
    "plein NOIR-CORBEAU": 4,
    "plein EAU-QUI-DORT": 18,
-   "muret_ruine_b": 20,
-   "rocher_0": 12,
+   "muret_ruine_b": 21,
+   "rocher_0": 10,
    "rocher_2": 11,
-   "rocher_1": 8,
+   "rocher_1": 9,
    "rocher_3": 5
   }
  },
  "jeu": {
   "reseau_bots": {
    "points": 3360,
-   "liens": 8171,
+   "liens": 8168,
    "hors_du_reseau": 257,
    "quartiers_sans": []
   },
@@ -417,15 +417,15 @@
    ]
   },
   "arbres": {
-   "nombre": 7132,
+   "nombre": 7119,
    "dans_un_mur": 0,
    "sur_une_route": 0,
    "sur_les_rails": 0
   },
-  "objets": 14597,
+  "objets": 14603,
   "batiments_au_meme_endroit": 21,
-  "vehicules": 27,
+  "vehicules": 26,
   "boutiques": 9,
-  "helis": 3
+  "helis": 2
  }
 }

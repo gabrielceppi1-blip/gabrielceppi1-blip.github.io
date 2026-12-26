@@ -12,7 +12,10 @@ r=voie>.5;q=np.where(ton[...,None]>.8,[238,232,216],np.where(ton[...,None]>.5,[1
 J=json.load(open(C+'pret/m2_carte.json'));G=json.load(open(C+'pret/m2_reseau.json'));F=json.load(open(C+'data/fiches.json'))['fiches']
 eau=np.clip(-H/7,0,1)[...,None];sea=np.array([98,196,214])*(1-eau)+np.array([38,124,176])*eau;c=np.where((H<0)[...,None],sea,c)
 im=Image.fromarray(np.clip(c,0,255).astype('u1')).resize((2048,2048),Image.LANCZOS);d=ImageDraw.Draw(im);k=2048/1536;p=lambda x,y:((x+768)*k,(768-y)*k)
-for a in J['lacs']: d.polygon([p(*q) for q in a['contour']],fill=(214,236,246) if a['gele'] else (70,160,204))
+for a in J['lacs']:
+    s=Image.new('L',(2048,2048));ImageDraw.Draw(s).polygon([p(*q) for q in a['contour']],fill=255)
+    if not a['gele']: s=Image.fromarray(np.where(np.asarray(Image.fromarray(((H<a['niveau'])*255).astype('u1')).resize((2048,2048)))>127,np.asarray(s),0).astype('u1'))
+    im.paste((214,236,246) if a['gele'] else (70,160,204),mask=s)
 if J['ile'] if 'ile' in J else False: pass
 R=J['riviere']
 for a,b in zip(R,R[1:]): d.line([p(a[0],a[1]),p(b[0],b[1])],fill=(86,176,216),width=17)

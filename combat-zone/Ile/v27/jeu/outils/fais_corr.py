@@ -33,6 +33,7 @@ R=[
 ['jeu.js',"armed=mode==='sol'&&!arm.none&&!down_","armed=(mode==='sol'||!!zip?.m2)&&!arm.none&&!down_"],
 ['jeu.js',"if(!away)TR.draw(dt,e);","if(!away)TR.draw(dt,e);if(M2){TY.draw(dt,e);annonce(W.PL,mode==='avion'?plane.p:body.start,!away&&BR.G.on&&!BR.G.survie&&!BR.G.arene&&!BR.G.dead&&/sol|voile|chute|avion|tyro/.test(mode),mode==='avion'?plane:null,W)}"],
 ['jeu.js',"V,C,opt,TR,wreck","V,C,opt,TR,TY,wreck"],
+['jeu.js',"if(away)BR.BU.move(d);else TR.move(d);","if(away)BR.BU.move(d);else{TR.move(d);if(M2&&mode==='sol'){const p=body.start,q=TR.chasse({x:p.x,y:p.y-R,z:p.z});if(q){stand=null;body.translate(t1.set(q[0],.05,q[1]));if(crushed<=0&&TR.vite()>2){crushed=1;speed.set(q[0]*4,4,q[1]*4);shake=.2;play('pas1',.9,.5);BR.hurt(65,'Renversé par le train')}}}}"],
 # ---- drawn map
 ['jeu.js',"u=p=>(p+448.5)*1024/897;","kx=small?1024/897:PX,k0=small?448.5:DEMI+.5,u=p=>(p+k0)*kx;"],
 ['jeu.js',"const f=small?W.here?.K.zom?2.3:3.600:1;","const f=small?W.here?.K.zom?2.3:3.600:M2?1.7135:1;"],
@@ -63,6 +64,7 @@ R=[
 ['ia.js',"function place(a,dt,near){","function place(a,dt,near){if(a.tyro)return;"],
 ['ia.js',"function live(a,dt){","function live(a,dt){if(G2&&c.mode==='br'){if(G2.tient(a,dt,()=>{const z=c.zone();return z.next??z.zone}))return;if(a.m2prend){a.m2prend=0;if(!a.arm)arm(a,C.arme(a))}}"],
 ['ia.js',"function legs(a){","function legs(a){if(a.tyro){PP.play(a,'voile');return}"],
+['ia.js',"return{get ETG(){return ETG},C,vol:","return{G2,get ETG(){return ETG},C,vol:"],
 ['ia.js',"const DOORS=json('portes.json'),","const DOORS={...json('portes.json'),...(M2?PL.portes_m:null)},"],
 ['ia.js',"const C=cerveaux({S,","const G2=guide({W,PL,ix,X,Z,free,linked,line,way,nearFree,actors});\nconst C=cerveaux({S,"],
 ['cerveaux.js',"export function cerveaux(o){","import {M2} from './m2j_base.js';import {vol as vol2} from './m2j_zone.js';import {BOTS} from './m2j_chemins.js';\nexport function cerveaux(o){"],
