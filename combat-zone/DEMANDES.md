@@ -537,3 +537,7 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - **Zombies** : la map se charge seulement quand on lance la partie, pas quand on invite des potes.
 - **Multijoueur** : la map se charge quand elle est choisie.
 - Chargement d'une map : 10 à 15 secondes, **20 au grand maximum**.
+
+## 26 décembre 2026, 2 h 35 : nouvel ordre (remplace celui du 25 au soir)
+- **D'abord faire tout ce qu'il y a à faire** : lancement rapide, graphismes, modèles 3D, Montambre 2. **Les corrections de bugs à la fin.**
+- Murs invisibles : prochaine version. Mis de côté avec leurs notes : maisons qui changent d'un coup, gels, caisses contre les murs, jeu à trois.
