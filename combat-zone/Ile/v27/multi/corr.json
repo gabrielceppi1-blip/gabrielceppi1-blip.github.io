@@ -158,5 +158,60 @@
   "reseau.js",
   "import {hub,WHY} from './lien.js';import {voitures}",
   "import {G2} from './numero.js';import {hub,WHY} from './lien.js';import {voitures}"
+ ],
+ [
+  "monde.js",
+  "return{RESERVE,uSol,uOmbre,uHaut,get kinds()",
+  "return{RESERVE,/** a fresh copy of a shape, its numbers there */forme:(p,a,b)=>geometry(p,a.bin,b),uSol,uOmbre,uHaut,get kinds()"
+ ],
+ [
+  "monde.js",
+  "o.instanceMatrix=im;if(ILE===2&&k.tree?",
+  "o.userData.src=[p,a,l==='in'];o.instanceMatrix=im;if(ILE===2&&k.tree?"
+ ],
+ [
+  "monde.js",
+  "function add(L,k,i){const n=L.n++;for(",
+  "function add(L,k,i){const n=L.n++;if(L.q){/* drawn with others (lots.js) */L.q[n]=i;if(L.seul)return}for("
+ ],
+ [
+  "monde.js",
+  "m.visible=L.n>0&&!(m.userData.vu<dm)}if(L.n){",
+  "m.visible=L.n>0&&!(m.userData.vu<dm);if(m.userData.lot){m.userData.on=m.visible;m.visible=false}}if(L.n&&!L.seul){"
+ ],
+ [
+  "deux_pose.js",
+  "const MATS={sol_fonte:",
+  "export const MATS={sol_fonte:"
+ ],
+ [
+  "murs.js",
+  " float k=0.,coin=9.,ha=9.;if(vBo.x+vBo.z>.2)",
+  " float fl=0.;\n #ifdef USE_MAP\n /* a picture stretched over a whole house (few points for each metre) has nothing left to show from close by: its stains get edges, and the plaster its grain and its chips. Measured in points for each metre: a wall that has a fine picture is left alone */\n if(uF>.5&&loin<34.){vec2 tm=vec2(textureSize(map,0));fl=max(length(dFdx(vMapUv)*tm),length(dFdy(vMapUv)*tm))/max(max(length(wx),length(wy)),1e-5);fl=(1.-smoothstep(110.,300.,fl))*(1.-smoothstep(18.,34.,loin));\n  if(fl>.02){vec4 d3=textureGrad(usB,w*.47+.13,wx*.47,wy*.47),m4=textureGrad(usA,w*1.05+.6,wx*1.05,wy*1.05);float lc=dot(c,vec3(.333)),lb=dot(textureLod(map,vMapUv,4.5).rgb*diffuse*uT,vec3(.333)),e=clamp((lc-lb)/max(lb,.02),-.6,.6),s=smoothstep(-.11,.11,e*1.5+(m4.r-.5)*.62+(d3.b-.5)*.85)-.5,ec=smoothstep(.60,.66,m4.b*.62+d3.b*.38);\n   c*=1.+fl*(s*.30+(m4.r-.5)*.26+(d3.b-.5)*.42);c=mix(c,c*vec3(1.30,1.24,1.14)+.02,fl*ec*.55);c*=1.-fl*.30*smoothstep(.55,.60,m4.b*.62+d3.b*.38)*(1.-ec);}}\n #endif\n float k=0.,coin=9.,ha=9.;if(vBo.x+vBo.z>.2)"
+ ],
+ [
+  "murs.js",
+  "(qB.z*.85+.5*ru+.6*mo));",
+  "(qB.z*(.85+.95*fl)+.5*ru+.6*mo));"
+ ],
+ [
+  "deux_data.js",
+  "la dernière coulée, un après-midi d’automne",
+  "la dernière coulée, un jour d’automne"
+ ],
+ [
+  "deux_data.js",
+  "un matin clair d’automne, sur le bief",
+  "un jour d’automne, sur le bief"
+ ],
+ [
+  "cartes.js",
+  "s:'La nuit, la pluie, un carré de conteneurs'",
+  "s:'Un carré de conteneurs au bord du port'"
+ ],
+ [
+  "petites26.js",
+  "\"s\":\"Au petit jour après la pluie, un carré de conteneurs\"",
+  "\"s\":\"Un carré de conteneurs au bord du port\""
  ]
 ]

@@ -12,5 +12,5 @@ for(const v of (E['VUES_'+id]??E.VUES??'').split(';').map(s=>s.trim()).filter(Bo
 if(E.COMPTE)say('compte '+id,JSON.stringify(await p.evaluate(()=>{const I=cz.gl.info,un=()=>{I.autoReset=false;I.reset();cz.draw(1/60,performance.now());const r=[I.render.calls,Math.round(I.render.triangles/1e3)];I.autoReset=true;return r},R=window.G2_?.RN.ici&&G2_.R,K=cz.W.here.K,O=[];
  for(const[A,B]of[[K.A??K.depart?.[0],[0,0]],[K.B??K.depart?.[1]??[0,0],[0,0]],[[0,0],[9,9]],[[0,0],[-9,-9]]]){const x=A[0],z=-A[1];cz.go(x,cz.W.under(x,cz.W.terrain(x,z)+1.9,z,3),z);cz.look(Math.atan2(-(B[0]-x),-(-B[1]-z)),0);cz.tick(1/60);un();if(R)R.E.grand=0;const a=un(),b=un();O.push([...a,...b])}
  const r={vues:O};if(R){R.image(5,cz.camera);R.regle(R.moment(R.t));r.grande=un();r.lourds=G2_.poids(cz.scene,16)}return r})).slice(0,1700));
-if(E.APRES)say('après',JSON.stringify(await p.evaluate(E.APRES[0]==='@'?require('fs').readFileSync(__dirname+'/'+E.APRES.slice(1),'utf8'):E.APRES)).slice(0,2600))}
+if(E.APRES)say('après',JSON.stringify(await p.evaluate(E.APRES[0]==='@'?require('fs').readFileSync(__dirname+'/'+E.APRES.slice(1),'utf8'):E.APRES)).slice(0,+(E.LAPRES??6000)))}
 say('programmes',await p.evaluate(()=>cz.gl.info.programs.length+' ratés '+cz.gl.info.programs.filter(q=>q.diagnostics&&!q.diagnostics.runnable).length+' textures '+cz.gl.info.memory.textures))};

@@ -64,3 +64,17 @@ Rien n'est branché dans le jeu. Repère du plan : x = est, y = nord, z = hauteu
 gare (décision), `gare_rue` ; trois tyroliennes : arrivée du Saut du Cap (65 m), du Plongeon du Barrage (94 m), pied et sommet de l'Aiguille (10 m) ; mairie de Midi-Pile (5,5 m, sa porte de côté était sous la route) ; trois maisons de Coude-à-Coude et la ferme 22 descendues de 26 à 45 cm ; chemin `falaise_o` relevé de 3 m au-dessus du tunnel ; nouveau chemin `sentier_chateau`.
 ## Crédits
 Modèles et code : les nôtres. Aucune matière nouvelle téléchargée ; images déjà dans le jeu et kit_affiches27 (lieux2).
+
+# 3e PASSAGE (26 déc.) : c'est l'état de `pret/`. L'ancien est dans `pret_avant/` (à jeter une fois l'assemblage fait).
+## Fait
+- **Bande sombre : trouvée et corrigée**, vue à l'image au fort. `neuf/ile27.js`, `voies` : `computeVertexNormals` additionnait dans des petits entiers (Int8) et débordait, des normales pointaient vers le bas. Remède : `G.deleteAttribute('normal')` avant. Même ligne pour le ballast.
+- **Château** : le sentier finissait sous le tertre du modèle `chateau_cour` (herbe du modèle à 38, terrain à 34, bord à pic de 4 m) et les objets y étaient enterrés. Terrain remonté au bord (`sol.mjs`), avenue pavée `sentier_chateau` de 75 m jusqu'à la rampe, avec un pont de pierre fait par la voirie, objets remis sur le tertre, drapeaux, fleurs et feux (`tertre.py`), rochers et buissons au pied.
+- **Enseignes** : `sol.mjs` ENS et `extrait.py` VAR (modèles `controle_ind_p`, `halle_peage_ind_p`, `entrepot_ind_3_f` dans m2_objets). `signes27(image)` dans ile27.js repeint les vrais noms (ind_signes_col) : jamais vu tourner, facultatif.
+- Route trop raide : 10,8 -> 0,8 m2 (`batir.mjs`). Feux et barrières reculés hors des rails (`patche.py`, donc ouvrages27.js). 29 lampadaires de plus au port (`vie.mjs`).
+- `assise.mjs` repose sur le sol dessiné ; contrôles `node outils/verif.mjs [liste]` : 0 sur les rails, 0 au milieu d'une route, 0 caisse seule, 0 porte bouchée. `node outils/raide.mjs` : route raide.
+- Recherche d'un défaut dans la page : `<vue>@<heure>@cherche` (une chose enlevée à la fois, couleurs lues).
+## Reste
+- Jamais vus : neige, blé, piste du fort, cimetière, port la nuit, passage souterrain, et le château après les derniers réglages. Passe prête : `bash outils/passe.sh c4 neige2@13 ble@13 pistefort@13 cimet2@13 portnuit@22 "q=w=960&h=540&niv=normal&rayon=90"`.
+- `verif.mjs` annonce 91 « flotte » (36 voitures sur la dalle du stade et les objets du tertre : fausses alertes) et 171 « enfonce » (surtout 15 à 25 cm, une dizaine de 30 à 45 cm sur des pentes).
+- Coin est du château : la roche reste raide et striée sur 7 m de haut. 7 panneaux de quartier sur 48 sont juste à la limite de deux quartiers.
+- **File des pages bloquée** (10 h 39) : `v25/tour.sh` fait passer tout27 d'abord, mais tout27 attend la demande plus ancienne de `autre`, qui attend tout27. Pas touché : ce n'est pas à nous.

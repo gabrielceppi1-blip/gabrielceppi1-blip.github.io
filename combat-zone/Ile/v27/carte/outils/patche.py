@@ -47,6 +47,8 @@ fait('ouvrages.js','ouvrages27.js',[
  ("V.suit(S,R,[.12,.25,.10,0],2,false);","V.suit(S.slice().reverse(),R,[.12,.25,.10,0],2,false);"),
  ("o.push(C.pt(p[0],sol0(p[0],p[2])+.03,p[2],","o.push(C.pt(p[0],dessus(p[0],p[2])+.03,p[2],"),
  ("if(f===2&&m.d<w.l/2+4.1)C.push(sol0(x,z)+.03);","if(f===2&&m.d<w.l/2+4.1)C.push(dessus(x,z)+.03);"),
+ # an oblique crossing: lights and barriers go back along the road until they are clear of the rails and of a second road
+ ("const r=cadre(p.v,p.kv+s*4.6/p.v.ds),c=a_(r,-s*(p.v.l/2+.75));if(p.kv+s*4.6/p.v.ds<1||p.kv+s*4.6/p.v.ds>p.v.n-2)continue;","let e=4.6,r,c,ok=0;for(const dur of[1,0]){for(e=4.6;e<24;e+=.4){const k=p.kv+s*e/p.v.ds;if(k<1||k>p.v.n-2)break;r=cadre(p.v,k);c=a_(r,-s*(p.v.l/2+.75));const L=[...G.pres(c[0],c[2]),...G.pres(c[0]-r.d[0]*s*.9,c[2]-r.d[2]*s*.9)];if(!L.some(m=>m.w.rail?m.d<3.3:dur&&m.w!==p.v&&m.d<m.w.l/2+.5)){ok=1;break}}if(ok)break}if(!ok)continue;"),
  ("return Object.assign(G,{...etat,debout,","return Object.assign(G,{...etat,debout,dessus,"),
  ("const C=tas('couvercle','talus')","const C=tas('couvercle','terre')"),
  ("if((m.k<=0||m.k>=w.n-1)&&m.d>w.l/2+.5)continue;const la","if((m.k<=0||m.k>=w.n-1)&&m.d>w.l/2+.5||f===3)continue;const la"),

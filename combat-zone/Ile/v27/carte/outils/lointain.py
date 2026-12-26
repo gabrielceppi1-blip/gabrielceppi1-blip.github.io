@@ -26,7 +26,7 @@ def met(a):
     b=a.tobytes();b+=b'\0'*(-len(b)%4);bu.append(b);r=o;o+=len(b);return r
 tri=0
 for n in sorted(set(b['n'] for b in J['bat'])):
-    f=F[n]['f'];j=json.load(open(f'{S}/{f}.json'));a=j['assets'][n];b=open(f'{S}/{f}.bin','rb').read();P=a['parts'].get('far') or a['parts'].get('moyen') or a['parts']['near'];pos=[];nor=[];col=[];drap=[];idx=[];v0=0
+    f=F[n]['f'];j=json.load(open(f'{S}/{f}.json'));a=j['assets'][F[n].get('de',n)];b=open(f'{S}/{f}.bin','rb').read();P=a['parts'].get('far') or a['parts'].get('moyen') or a['parts']['near'];pos=[];nor=[];col=[];drap=[];idx=[];v0=0
     for p in P:
         q=np.frombuffer(b,'<u2',p['n']*4,p['p']).reshape(-1,4)[:,:3]/65535*np.array(p['sz'])+np.array(p['mn']);r=np.frombuffer(b,'i1',p['n']*4,p['r']).reshape(-1,4)
         x=np.frombuffer(b,'<u4' if p['w'] else '<u2',p['i'],p['x']).astype(np.int64)

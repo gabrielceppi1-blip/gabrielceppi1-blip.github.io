@@ -1,0 +1,4 @@
+(async()=>{const O=[];const d=cz.PT.all[5];const S=Math.sin(d.yaw),C=Math.cos(d.yaw);O.push(JSON.stringify({cx:d.cx,cz:d.cz,y:d.y,x:d.x,z:d.z,lock:d.lock,open:d.open,auto:d.q.auto,yaw:d.yaw,here:cz.W.here,n:cz.PT.all.length,ile:ILE2.portes.length,leaf:[d.e.x,d.e.z,d.e.up]}));
+for(const s of[1,-1]){const x=d.cx+S*s*1.15,z=d.cz+C*s*1.15;cz.go(x,cz.W.under(x,d.y+1,z,2.4)+.02,z);const w=Math.atan2(S*s,C*s);cz.look(w,0);O.push(JSON.stringify([s,cz.mode,RB.y(),cz.state.offer,cz.PT.offer(w,undefined,0)?.t,cz.BR.offer()?.t,[...cz.PT.near(x,z)].length]));cz.tick(1/30);O.push(JSON.stringify([cz.mode,cz.body.start.x-x,cz.body.start.z-z,cz.state.offer,cz.PT.offer(w,undefined,0)?.t]));for(let i=0;i<3;i++)RB.tic({},w);O.push(JSON.stringify([cz.state.offer,cz.PT.offer(w,undefined,0)?.t]))}
+// steps of the visit of a house: a stair that refuses
+return O.join('\n')})()

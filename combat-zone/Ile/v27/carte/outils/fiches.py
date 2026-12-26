@@ -41,5 +41,6 @@ for n in set(v for v in R.values() if v)|set(x for x in props if x in A):
         v=j.get(k); 
         return v.get(n,[]) if isinstance(v,dict) else []
     F[n]={'f':f,'pied':a.get('pied') or [t[0],t[1],t[3],t[4]],'taille':[round(x,2) for x in t],'tri':{k:sum(q['i'] for q in v)//3 for k,v in P.items()},'portes':de('portes'),'butin':de('butin'),'lampes':len(a.get('lamps') or []),'vieux':a.get('vieux'),'etages':a.get('etages'),'tyrolienne':a.get('tyrolienne'),'battants':[[b.get('x'),b.get('y')] for b in a.get('battants') or [] if isinstance(b,dict)],'passages':a.get('passages') or [],'a_poser':a.get('a_poser') or [],'col':(a.get('col') or {}).get('n',0)}
+for v,s in(('controle_ind_p','controle_ind'),('halle_peage_ind_p','halle_peage_ind'),('entrepot_ind_3_f','entrepot_ind_3')): F[v]={**F[s],'de':s} # the same with another sign (extrait.py)
 json.dump({'pour':R,'fiches':F},open('data/fiches.json','w'))
 print(len(F),'provisoires',{k:v for k,v in R.items() if k!=v})
