@@ -5,6 +5,14 @@
 3. Sapins : pour `sapin_n1`, `n2`, `n3`, prendre la forme dans `modeles/sapins27.json/.bin` à la place de `plus_nature_a` (une ligne dans `extrait`, voir essai_jeu.sh). Images aux noms neufs `sapin27_*` : la première carte garde les siens.
 4. Images : ajouter aux fichiers du lien tout ce que contient `images/` (11 `dd_*`, 6 `sapin27_*`, 3 Mo).
 5. À REFAIRE après : les mesures `murs` et `mesure` (portes, coffres) et une partie de bots, car les arrêts des meubles ont changé. Murs, portes, butin : inchangés, mot pour mot ; places du butin et des coffres mesurés gardées libres.
+## VAGUE 2 (en cours, 26 déc. après 10 h 15)
+- `outils/plus_d.py` : moteur `Lieu` (lit la vraie matière de la pièce, pose par calcul, garde portes, escaliers, butin et 1 m de passage) + halls, couloirs, greniers, îlots, parking. `outils/lieux_d.py` : château, stade, chapelle. Branchés dans `batir27.py` (fabrique aussi `chateau_*`, `stade_*`, `cimetiere`).
+- Tout reconstruire : `outils/tout_p.sh <dossier> <journal> [vite]` puis `bilan_p.py <journal>.bat`. Butin remis d'origine par `butin_d.py`.
+- FAUTE TROUVÉE : dans immeuble_zinc et immeuble_coin, tout ce qui était ajouté se posait 1,15 m à côté (décalage de `tours.py`) : corrigé, d'où le butin bouché. `blocages.json` vidé (ancien dans essai/blocages_avant.json).
+- FAUTE TROUVÉE : dans le jeu, les meubles `garni` des étages des tours (`_m0`, `_m2`…) arrêtaient les gens sans être dessinés : corrigé dans `corr.json` (ile_m2.js, `garnis`).
+- La porte arrière d'immeuble_coin n'est PAS bouchée : passage libre de 1,20 m sur 2,25 m (vérifié sur la matière) ; le contrôle la rate car sa grille tombe à 0,416 m pour une limite de 0,40.
+- Légèreté : `neuf/meubles27.js` (listes légères, fait par `essai/leger.mjs`) + `neuf/garnir27.js` ; à copier dans code/ avec `dedans27.js`.
+
 ## Fait
 - SAPINS : épicéa (8 842 triangles de près, 620, 2), grand sapin (9 646, 678, 2), jeune sapin (6 018, 462, 2). Neige : retouche dans `ile_m2.js`, au-dessus de 40 à 49 m. `sapin_pin` pas refait.
 - MATIÈRES : `ind_d_*` (plâtre, 4 papiers, parquet, chevron, plancher, 2 carreaux, faïence, laque) posées par `outils/base_d.py > matieres` sur les pièces de lieux2 ; vieilles maisons : table `N` de `dedans27.js` (25 matières remplacées d'un coup).

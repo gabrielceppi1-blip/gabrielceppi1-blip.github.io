@@ -1,0 +1,40 @@
+// MONTAMBRE 2, the bots: long ways by the roads and the bridges, the posts of the snipers, the two summits by the line that goes up. ia.js and cerveaux.js ask; nothing here moves anybody by itself but the flying lines.
+import {M2} from './m2j_base.js';
+import {TYRO} from './m2j_tyro.js';
+const hyp=Math.hypot,R=(a,b)=>a+Math.random()*(b-a);
+/** PL.bots: {points:[[x,y,z,l]…], liens:[[a,b]…]} (y to the north), or the lines of the roads when it is not there. */
+export function filet(PL){let P=[],E=[];if(PL.bots?.points){P=PL.bots.points.map(p=>({x:p[0],z:-p[1],y:p[2],v:[]}));E=PL.bots.liens}else{const vu=new Map,pt=(x,y,z)=>{const k=Math.round(x/3)+'/'+Math.round(y/3);let i=vu.get(k);if(i===undefined){i=P.length;vu.set(k,i);P.push({x,z:-y,y:z,v:[]})}return i};for(const r of PL.routes??[]){let a=-1;r.forEach((p,i)=>{if(i%6&&i<r.length-1)return;const b=pt(...p);if(a>=0&&a!==b)E.push([a,b]);a=b})}}
+ for(const[a,b]of E){const d=hyp(P[a].x-P[b].x,P[a].z-P[b].z);P[a].v.push([b,d]);P[b].v.push([a,d])}
+ const C=new Map,K=48,cle=(x,z)=>Math.floor(x/K)*4096+Math.floor(z/K);P.forEach((p,i)=>{const k=cle(p.x,p.z);C.get(k)?.push(i)??C.set(k,[i])});
+ const N={P,E,ok:new Uint8Array(P.length).fill(1),/** Once the squares of the bots are known: points on a wall or cut off are left out, and the links that go through something. */
+ vise(o){let k=0;const j=P.map((p,i)=>{const q=o.ix(p.x,p.z);N.ok[i]=o.free(q)&&o.linked(q)?1:0;return q});for(const p of P)p.v=p.v.filter(([b])=>N.ok[b]);P.forEach((p,i)=>{if(!N.ok[i]){p.v=[];k++;return}p.v=p.v.filter(([b])=>o.passe(j[i],j[b]))});N.perdus=k;return N},
+ pres(x,z,r=110){let b=-1,d=r;const n=Math.ceil(r/K);for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const q of C.get(cle(x+i*K,z+j*K))??[]){if(!N.ok[q]||!P[q].v.length)continue;const e=hyp(P[q].x-x,P[q].z-z);if(e<d){d=e;b=q}}return b},
+ route(a,b){const n=P.length,g=N.g??=new Float32Array(n),f=N.f??=new Int32Array(n),t=N.t??=new Uint32Array(n);N.n=(N.n??0)+1;const m=N.n,H=[],push=(k,v)=>{let i=H.length;H.push([k,v]);while(i){const p=(i-1)>>1;if(H[p][0]<=k)break;H[i]=H[p];i=p}H[i]=[k,v]},pop=()=>{const r=H[0],l=H.pop();if(H.length){let i=0;for(;;){let c=2*i+1;if(c>=H.length)break;if(c+1<H.length&&H[c+1][0]<H[c][0])c++;if(H[c][0]>=l[0])break;H[i]=H[c];i=c}H[i]=l}return r},h=i=>hyp(P[i].x-P[b].x,P[i].z-P[b].z);g[a]=0;f[a]=-1;t[a]=m;push(h(a),a);while(H.length){const[k,i]=pop();if(i===b)break;if(k>g[i]+h(i)+.01)continue;for(const[j,d]of P[i].v){const q=g[i]+d;if(t[j]===m&&q>=g[j])continue;t[j]=m;g[j]=q;f[j]=i;push(q+h(j),j)}}if(t[b]!==m)return null;const O=[];for(let i=b;i>=0;i=f[i])O.push(i);return O.reverse()}};return N}
+/** The mind of the map for the bots. o: what ia.js lends {W, PL, ix, X, Z, free, linked, line, way, nearFree, actors}. */
+export let BOTS=null;
+export function guide(o){if(!M2)return null;const{W,PL}=o,F=filet(PL),S=(PL.snipers??[]).map(([x,y,z,n])=>({n,x,z:-y,y:z,haut:null,a:null})).filter(q=>!/^\d/.test(q.n??''));let pret=false;
+ /** The squares are known: the net is checked against them. */const ile=()=>{F.vise({...o,passe:(a,b)=>{if(o.line(a,b))return true;const w=o.way(o.X(a),o.Z(a),o.X(b),o.Z(b),900);if(!w?.length)return false;const e=w.at(-1);return hyp(e[0]-o.X(b),e[1]-o.Z(b))<4&&w.length<9}});for(const s of S){const j=o.nearFree(s.x,s.z),pres=j>=0&&hyp(o.X(j)-s.x,o.Z(j)-s.z)<14&&Math.abs(W.terrain(o.X(j),o.Z(j))-s.y)<9&&o.linked(j);s.sol=pres?[o.X(j),o.Z(j)]:null;s.tyro=null}pret=true};
+ const ligne=s=>s.tyro===null?(s.tyro=s.sol?false:TYRO?.vers(s.x,s.z,60)??false):s.tyro;
+ /** A long way: near by the squares, then by the roads, then by the squares again. null: too short, or no road serves it. */
+ const loin=(a,x,z)=>{const D=hyp(x-a.x,z-a.z);if(!pret||D<170)return null;const p=F.pres(a.x,a.z),q=F.pres(x,z);if(p<0||q<0||p===q)return null;const L=F.route(p,q);if(!L||L.length<3)return null;
+  /* one leaves the road where one sees one's way, not at its end */let i0=0,i1=L.length-1;while(i0<i1-1&&hyp(F.P[L[i0+1]].x-a.x,F.P[L[i0+1]].z-a.z)<hyp(F.P[L[i0]].x-a.x,F.P[L[i0]].z-a.z)+4)i0++;while(i1>i0+1&&hyp(F.P[L[i1-1]].x-x,F.P[L[i1-1]].z-z)<hyp(F.P[L[i1]].x-x,F.P[L[i1]].z-z)+4)i1--;
+  let m=hyp(F.P[L[i0]].x-a.x,F.P[L[i0]].z-a.z)+hyp(F.P[L[i1]].x-x,F.P[L[i1]].z-z);for(let i=i0;i<i1;i++)m+=hyp(F.P[L[i]].x-F.P[L[i+1]].x,F.P[L[i]].z-F.P[L[i+1]].z);if(m>D*2.1+120)return null;
+  const s=F.P[L[i0]],e=F.P[L[i1]],A=o.way(a.x,a.z,s.x,s.z,9000,a);if(!A?.length||hyp(A.at(-1)[0]-s.x,A.at(-1)[1]-s.z)>5)return null;const B=o.way(e.x,e.z,x,z,9000)??[[x,z]],M=[],w=(a.id%5-2)*.55;for(let i=i0+1;i<i1;i++){const c=F.P[L[i]],n=F.P[L[i+1]],l=hyp(n.x-c.x,n.z-c.z)||1,X=c.x-(n.z-c.z)/l*w,Z=c.z+(n.x-c.x)/l*w,j=o.ix(X,Z);M.push(o.free(j)&&o.linked(j)?[X,Z]:[c.x,c.z])}M.push([e.x,e.z]);const O=[...A,...M,...B];if(A.gue||B.gue)O.gue=1;O.route=1;BOTS.routes=(BOTS.routes|0)+1;return O};
+ /** From the plane: some long rifles come down straight on a post, the summits included. */
+ const saute=(U,k)=>{const L=S.filter(s=>k.loin(s)<k.por(s)*.92&&!k.relief(s)).sort(()=>Math.random()-.5),n=Math.min(L.length,3+(Math.random()*3|0)),V=U.filter(u=>u.length===1&&/tireur|campeur|prudent/.test(u[0].c?.k)&&!u[0].c_vois).sort((a,b)=>/tireur/.test(b[0].c.k)-/tireur/.test(a[0].c.k));for(let i=0;i<n&&i<V.length;i++){const a=V[i][0],s=L[i];s.a=a;a.m2post=s;a.c_ou=s.sol??[s.x+R(-1,1),s.z+R(-1,1)];a.jump=k.saut(s);a.m2saut=1}return V};
+ const occupe=s=>s.a?.alive&&(s.a.m2post===s)?s.a:null;
+ /** On the ground: a post near enough, in the circle, free. */
+ const poste=(a,t,r=240)=>{let b=null,d=r;for(const s of S){if(occupe(s)||hyp(s.x-t.x,s.z-t.z)>t.r-10||!s.sol&&!ligne(s))continue;const e=hyp(s.x-a.x,s.z-a.z)*(s.sol?1:1.3)+R(0,40);if(e<d){d=e;b=s}}return b};
+ const but=(a,s,va)=>{if(a.m2post&&a.m2post.a===a)a.m2post.a=null;s.a=a;a.m2post=s;const l=!s.sol&&ligne(s),p=l?TYRO.pied(l,false):null,q=l?[p.x,p.z]:s.sol;return va(a,...q,{m2:s,tient:l?2:R(35,80),bas:1,r:l?3.2:2.6})};
+ /** On a summit nobody walks away from: which line leaves from here? */
+ const cime=a=>{const l=TYRO?.L.find(l=>l.monte&&hyp(l.B.x-a.x,l.B.z-a.z)<34&&a.y>l.B.y-13);return l??null};
+ /** Before anything else of his day (ia.js, live). true: he is busy with a line. */
+ const tient=(a,dt,cercle)=>{if(a.tyro)return TYRO.porte(a,dt);if(a.brain||a.ally||a.remote||a.puppet)return false;a.m2T=(a.m2T??R(0,.5))-dt;if(a.m2arr){a.m2arr=0;const s=a.m2post;if(s&&!s.sol&&hyp(s.x-a.x,s.z-a.z)<40){a.m2haut=s;a.m2reste=R(45,100)}else a.m2haut=null}
+  /* landed on his post */if(a.m2saut&&a.landed){a.m2saut=0;const s=a.m2post;if(s&&hyp(a.x-s.x,a.z-s.z)<16){a.m2haut=s;a.m2reste=R(50,110);a.m2arme=R(3,7)}}
+  if(a.m2arme>0&&(a.m2arme-=dt)<=0&&!a.arm)a.m2prend=1;
+  const s=a.m2haut;if(s){a.m2reste-=dt;const h=a.target||a.hurt>0,t=cercle(),dehors=hyp(a.x-t.x,a.z-t.z)>t.r-4;if(a.m2reste<0||dehors||s.a!==a){if(!s.sol){const l=cime(a);if(l){const P=l.B,f=TYRO.pied(l,true),d=hyp(f.x-a.x,f.z-a.z);if(d<2.2||(a.m2sort=(a.m2sort??0)+dt)>9){a.m2haut=null;a.m2post=null;a.m2sort=0;TYRO.prend(a,l,-1);return true}a.wx=(f.x-a.x)/d*3.4;a.wz=(f.z-a.z)/d*3.4;a.look=Math.atan2(-a.wx,-a.wz);a.path=null;return !a.target}}if(s.a===a)s.a=null;a.m2haut=a.m2post=null;return false}
+   if(!h){a.wx=a.wz=0;a.path=null;if((a.m2vue=(a.m2vue??0)-dt)<0){a.m2vue=R(2,6);const g=Math.atan2(a.x-t.x,a.z-t.z);a.m2cap=g+R(-1.1,1.1)}a.look=a.m2cap;a.low=true;return !a.m2prend}return false}
+  /* on a summit without having wanted it (a fight, a landing): he goes down by the line */if(a.m2T<0){a.m2T=R(.8,1.4);if(!a.tyro&&a.state!=='saut'&&a.state!=='avion'){const l=cime(a);if(l&&!o.linked(o.ix(a.x,a.z))){TYRO.prend(a,l,-1);return true}}}
+  /* at the foot of the line he wanted */const b=a.c_but,m=b?.m2;if(m&&!m.sol&&ligne(m)){const p=TYRO.pied(ligne(m),false);if(hyp(p.x-a.x,p.z-a.z)<3.6&&Math.abs(p.y-a.y)<3){a.c_but=null;a.path=null;TYRO.prend(a,ligne(m),1);return true}}else if(m&&b.la){a.c_but=null;a.m2haut=m;a.m2reste=b.tient??40}
+  return false};
+ return BOTS={F,S,ile,loin,saute,poste,but,tient,occupe,cime,get pret(){return pret},routes:0}}

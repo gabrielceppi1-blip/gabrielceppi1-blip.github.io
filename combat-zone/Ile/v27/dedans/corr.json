@@ -33,5 +33,30 @@
   "ile_m2.js",
   "t&&NAT.teinte?NAT.teinte(n,x,y)??[1,1,1]:null;",
   "t&&/^sapin_n/.test(n)&&z>40+((x*7.13+y*3.77)%9)?[2.12,2.12,2.12]:t&&NAT.teinte?NAT.teinte(n,x,y)??[1,1,1]:null;"
+ ],
+ [
+  "ile_m2.js",
+  "import {garnir} from './dedans.js';",
+  "import {garnir27 as garnir,seuils27} from './garnir27.js';"
+ ],
+ [
+  "ile_m2.js",
+  "D=a.parts.in?await lot(n,'in'):[],J=[],ta=K.taille(n)",
+  "D=a.parts.in?await lot(n,'in'):[],J=[],J2=[],ta=K.taille(n)"
+ ],
+ [
+  "ile_m2.js",
+  "J.push(p.geo?{geo:p.geo,garde:1,mat:await K.skin(p.m,'meuble',n),ombre:true}:{geo:K.geometry(p,a.bin),mat:await K.skin(p.m,p.k!==undefined?'meuble':'air',n),ombre:true});",
+  "{const q=p.geo?{geo:p.geo,garde:1,mat:await K.skin(p.m,'meuble',n),ombre:true}:{geo:K.geometry(p,a.bin),mat:await K.skin(p.m,p.k!==undefined?'meuble':'air',n),ombre:true};J.push(q);if(!p.geo)J2.push(q);else if(p.loin)J2.push({...q,geo:p.loin})}"
+ ],
+ [
+  "ile_m2.js",
+  "niv:[J],seuils:V.meubles,ombres:[J],pres:V.meubles[0]*.7,",
+  "niv:[J,J2.length?J2:J],seuils:seuils27(V.meubles[0]),ombres:[J2.length?J2:J],pres:V.meubles[0]*.7,"
+ ],
+ [
+  "ile_m2.js",
+  " const etage=async n=>{await ouvr(n);const a=A[n],J=[...await lot(n,'near'),...await lot(n,'meuble')],l=a.parts.near?.length?'near':'meuble';return[R.FOULE.ajoute({nom:n,niv:[J],seuils:[NIV_().dedans[0]*.62],ombres:[J],pres:9,",
+  " /* les meubles du jeu dans les etages des tours : ils arretaient les gens sans etre dessines */const garnis=async(a,n)=>{if(!a.garni?.l?.length)return[[],[]];const P=[...new Set(a.garni.l.map(i=>i[0]))].filter(k=>A[k]);await la([...new Set(P.map(k=>DE[k]+'.bin'))]);await ouvre(P);const U=[],W=[];for(const p of garnir(a,k=>A[k])){const q={geo:p.geo,garde:1,mat:await K.skin(p.m,'meuble',n),ombre:true};U.push(q);if(p.loin)W.push({...q,geo:p.loin})}return[U,W]};\n const etage=async n=>{await ouvr(n);const a=A[n],B0=[...await lot(n,'near'),...await lot(n,'meuble')],[G0,G1]=await garnis(a,n),J=[...B0,...G0],J2=[...B0,...G1],l=a.parts.near?.length?'near':'meuble',sd=NIV_().dedans[0];return[R.FOULE.ajoute({nom:n,niv:[J,J2],seuils:[sd*.34,sd*.62],ombres:[J2],pres:9,"
  ]
 ]

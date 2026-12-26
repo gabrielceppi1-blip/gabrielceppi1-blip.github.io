@@ -1,0 +1,26 @@
+// bash outils/verif.sh : the sums of the match, without a page: zones, planes, train, flying lines, on the true heights of the map.
+import fs from 'fs';
+import {terre,pose,fins2,TERRE} from '../neuf/m2j_zone.js';
+import {horaire} from '../neuf/m2j_horaire.js';
+import {lignes,avance} from '../neuf/m2j_tyro.js';
+import {filet} from '../neuf/m2j_chemins.js';
+import {PHASES2,DEPART,M2} from '../neuf/m2j_base.js';
+import {tire} from '../../../v26/Final26/fins.js';
+const D='/tmp/claude-0/s/676820219990/scratchpad/v27/jeu/data/',PL=JSON.parse(fs.readFileSync(D+'m2_placements.json')),H=new Uint16Array(fs.readFileSync(D+'m2_hauteur.bin').buffer.slice(0)),N=1537;
+const y=(i,j)=>H[i*N+j]/65535*166-16,terrain=(x,z)=>{const c=Math.min(Math.max(x+768,0),1535.99),r=Math.min(Math.max(z+768,0),1535.99),i=r|0,j=c|0,a=r-i,b=c-j;return(y(i,j)*(1-b)+y(i,j+1)*b)*(1-a)+(y(i+1,j)*(1-b)+y(i+1,j+1)*b)*a};
+const lac={x:-298,z:200,r:78,h:9},W={terrain,niveau:(x,z)=>Math.hypot(x-lac.x,z-lac.z)<lac.r+30?lac.h:0};console.log('M2',M2);pose(PL,W);
+// ground where one walks: dry, not steep, in one piece (2 m squares)
+const n=768,X=i=>(i%n+.5)*2-768,Z=i=>((i/n|0)+.5)*2-768,libre=new Uint8Array(n*n);for(let i=0;i<n*n;i++){const a=X(i),b=Z(i);libre[i]=terrain(a,b)>W.niveau(a,b)-.5&&Math.hypot(terrain(a+1,b)-terrain(a-1,b),terrain(a,b+1)-terrain(a,b-1))<2.5?1:0}
+const m=new Int32Array(n*n).fill(-1);let best=-1,most=0;for(let i=0;i<n*n;i++)if(libre[i]&&m[i]<0){const L=[i];m[i]=i;for(let k=0;k<L.length;k++)for(const o of[1,-1,n,-n]){const j=L[k]+o;if(j>=0&&j<n*n&&libre[j]&&m[j]<0){m[j]=i;L.push(j)}}if(L.length>most){most=L.length;best=i}}
+const AI={nearFree:(x,z)=>{const i=Math.floor((z+768)/2)*n+Math.floor((x+768)/2);return libre[i]?i:-1},linked:i=>m[i]===best,X,Z};let t0=Date.now();const F=fins2(W,AI);console.log('places de fin',F.length,(Date.now()-t0)+' ms','carrés à pied',most);
+const Q=F.map(([x,z])=>PL.quartiers.map(q=>[Math.hypot(q.centre[0]-x,-q.centre[1]-z),q.nom]).sort((a,b)=>a[0]-b[0])[0][1]),par={};for(const q of Q)par[q]=(par[q]??0)+1;console.log('par quartier',JSON.stringify(par));
+let mer=0,falaise=0,hors=0,vmax=0,sac={},terreMin=[1,1,1,1,1,1],hist=[];for(let k=0;k<1000;k++){let z={...DEPART};const f=tire(F,sac);for(let p=0;p<6;p++){const q=TERRE.cercle(z,PHASES2[p][2],f,p>3);const v=(Math.hypot(q.x-z.x,q.z-z.z)+z.r-q.r)/PHASES2[p][1];vmax=Math.max(vmax,v);if(Math.hypot(q.x-z.x,q.z-z.z)>z.r-q.r+.02)hors++;if(!TERRE.sec(q.x,q.z))mer++;terreMin[p]=Math.min(terreMin[p],TERRE.part(q.x,q.z,Math.max(6,q.r)));z=q}let a=-1e9,b=1e9,s=1;for(let r=0;r<=18;r+=6)for(let i=0;i<12;i++){const X=z.x+Math.cos(i*.5236)*r,Y=z.z+Math.sin(i*.5236)*r;if(!TERRE.sec(X,Y))s=0;a=Math.max(a,terrain(X,Y));b=Math.min(b,terrain(X,Y))}if(!s)mer++;if(a-b>17)falaise++;hist.push(a-b)}
+console.log('1000 zones : dans la mer',mer,'; falaise',falaise,'; hors du cercle d’avant',hors,'; mur le plus rapide',vmax.toFixed(1),'m/s ; terre mini par étape',terreMin.map(v=>Math.round(v*100)).join(' '),'; dénivelé final max',Math.max(...hist).toFixed(1));
+let mm=1e9,dd=0;for(let i=0;i<500;i++){const a=TERRE.avion();mm=Math.min(mm,a.m);dd=Math.max(dd,(a.b-a.a)/60)}console.log('500 avions : île survolée au moins',mm,'m ; traversée au plus',dd.toFixed(0),'s');
+// train
+const V=PL.rail.voie,L=V.flatMap((p,i)=>{const q=V[i+1];if(!q)return[p];const k=Math.max(1,Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])));return Array.from({length:k},(_,j)=>p.map((v,c)=>v+(q[c]-v)*j/k))}),pas=L.slice(1).map((p,i)=>Math.hypot(p[0]-L[i][0],p[1]-L[i][1])),near=(x,y)=>{let b=0,d=1e9;L.forEach((p,i)=>{const e=(p[0]-x)**2+(p[1]-y)**2;if(e<d){d=e;b=i}});return b};
+const h=horaire(L,PL.rail.gares.map(g=>near(g.x,g.y)),20);let am=0,vm=0,recule=0,arr=new Set,p0=h.ou(0),v0=0;for(let t=.1;t<h.T*2;t+=.1){const p=h.ou(t),d=((p-p0)%h.N+h.N)%h.N;if(d>h.N/2)recule++;const v=d/.1;am=Math.max(am,Math.abs(v-v0)/.1);vm=Math.max(vm,v);if(h.arret(t)>0)arr.add(h.prochaine(t).i);p0=p;v0=v}
+console.log('train : tour de',h.N,'m en',h.T.toFixed(0),'s ; pas des points',Math.min(...pas).toFixed(2),'à',Math.max(...pas).toFixed(2),'; fermeture',Math.hypot(L[0][0]-L.at(-1)[0],L[0][1]-L.at(-1)[1]).toFixed(2),'; gares servies',arr.size,'; vitesse',vm.toFixed(1),'; accélération max',am.toFixed(2),'; recule',recule,'; écart gare-arrêt',h.G.map((g,i)=>g).length);
+// lines
+for(const l of lignes(PL.tyroliennes))for(const s of[1,-1]){if(!l.libre(s))continue;const z={l,sens:s,s:s>0?0:l.long,v:1};let t=0,mn=1e9,v=0;while(!avance(z,1/60)&&t<60){t+=1/60;v=Math.max(v,z.v);const p=l.point(z.s);mn=Math.min(mn,p.y-2.25-terrain(p.x,p.z))}console.log(' ',l.n,s>0?'aller':'retour',l.long.toFixed(0)+' m',(l.pente*s>0?'monte':'descend'),t.toFixed(1)+' s, vitesse',v.toFixed(1),', à l’arrivée',z.v.toFixed(1),', pieds au plus bas',mn.toFixed(1)+' m du sol')}
+const f=filet(PL);f.vise({ix:(x,z)=>Math.floor((z+768)/2)*n+Math.floor((x+768)/2),free:i=>!!libre[i],linked:i=>m[i]===best,passe:()=>true});let ok=0,tr=0;t0=Date.now();const R=()=>PL.quartiers[Math.random()*15|0].centre;for(let i=0;i<300;i++){const a=R(),b=R(),p=f.pres(a[0],-a[1],160),q=f.pres(b[0],-b[1],160);if(p<0||q<0)continue;tr++;if(f.route(p,q))ok++}console.log('filet des routes :',f.P.length,'points,',f.perdus,'hors du sol à pied ;',ok+'/'+tr,'trajets de quartier à quartier ;',((Date.now()-t0)/300).toFixed(2),'ms chacun');

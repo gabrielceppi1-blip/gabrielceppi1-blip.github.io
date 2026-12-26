@@ -1,0 +1,78 @@
+[
+ [
+  "on:/^#m2/.test(",
+  "on:/^#(m2|g2)/.test("
+ ],
+ [
+  "monts(){uMonts.value=1;",
+  "monts(){if(L?.garde)return;/* a small map keeps its own walls and ground */uMonts.value=1;"
+ ],
+ [
+  "for(const[x,y,z]of L.dedans??[])LAMPES",
+  "/* lamps whose post stands there already: only their light and their bulb */for(const[x,y,z]of L.points??[]){const g=new T.Mesh(new T.SphereGeometry(.11,10,6),new T.MeshStandardMaterial({color:0xfff0d8,emissive:0xffc890,emissiveIntensity:0,roughness:.3}));g.position.set(x,y,z);LAMPES.push({p:new T.Vector3(x,y-.12,z),g:g.material});G.add(g);SIENS.push(g)}\n   for(const[x,y,z]of L.dedans??[])LAMPES"
+ ],
+ [
+  "herbes();cielDe();R.cadre();",
+  "G.visible=true;herbes();if(CIEL){L.dome();heureDe()}else cielDe();R.cadre();"
+ ],
+ [
+  "HO=horloge({gl,scene,sun,CIEL,NU,eau:L?.eau??-1e3,pluie,humide:nat.humide,dit,vif:R.vif})};",
+  "heureDe()},heureDe=()=>{HO=horloge({gl,scene,sun,CIEL,NU,eau:L?.eau??-1e3,pluie,humide:nat.humide,dit,vif:R.vif})};"
+ ],
+ [
+  ",RANGS=[],LAMPES=[],FEUX=[];",
+  ",RANGS=[],LAMPES=[],FEUX=[],SIENS=[];"
+ ],
+ [
+  "LAMPES.push({p:new T.Vector3(x,y+3.7,z),g:g.material});G.add(p,g)}",
+  "LAMPES.push({p:new T.Vector3(x,y+3.7,z),g:g.material});G.add(p,g);SIENS.push(p,g)}"
+ ],
+ [
+  "  /** The frame of the great shadow:",
+  "  /** Leaves the place (small maps: one goes from one to the other). What was made for it is given back; the sky, the crowds' programs and the clouds stay for the next one. */\n  quitte(){if(!L)return;for(const o of SIENS){G.remove(o);o.geometry.dispose()}SIENS.length=LAMPES.length=RANGS.length=0;for(const o of[...herbe.children]){herbe.remove(o);o.geometry.dispose();o.material.dispose()}if(lac){G.remove(lac);lac.geometry.dispose();lac=null}AIRE?.jette();AIRE=null;for(const f of FEUX)f.intensity=0;for(const o of eteints)o.castShadow=true;eteints=[];G.visible=false;CLA.CL.haut.value.w=0;CLA.CL.neige.value=0;L=null},\n  /** The frame of the great shadow:"
+ ],
+ [
+  "autres=scene.children.filter(o=>o!==G&&!o.isLight&&o.visible);",
+  "autres=scene.children.filter(o=>o!==G&&!o.isLight&&o.visible&&!L.siens?.has(o));L.tout?.();/* siens: what belongs to the place outside G; tout(): all of it in the picture */"
+ ],
+ [
+  "const vu=o=>{if(o===G)return;",
+  "const vu=o=>{if(o===G||L.siens?.has(o))return;"
+ ],
+ [
+  "62*(.42+",
+  "50*(.42+"
+ ],
+ [
+  "new T.PointLight(0xffb066,0,27,1.55)",
+  "new T.PointLight(L_,0,27,1.55)"
+ ],
+ [
+  "const mix=(a,b,t)=>a+(b-a)*t;",
+  "const mix=(a,b,t)=>a+(b-a)*t;/** Colour of the street lamps: a warm white; the orange of before made the cobbles and the bricks glow like embers. */const L_=0xffcd98;"
+ ],
+ [
+  "avant(){if(!RN.on)return;CLA.clarte();",
+  "avant(){if(!RN.on)return;CLA.clarte();/* a lamp close by lights the walls, not the weapon that is held under it: what is nearer than an arm takes a third of it */{const C=T.ShaderChunk,a='getPointLightInfo( pointLight, geometryPosition, directLight );';if(C.lights_fragment_begin.includes(a))C.lights_fragment_begin=C.lights_fragment_begin.replace(a,a+'\\ndirectLight.color*=mix(.30,1.,smoothstep(.75,1.7,length(geometryPosition)));');else console.warn('lampe et arme')}"
+ ],
+ [
+  "arbres:o=>o.userData.arbre});grand=true}",
+  "arbres:o=>o.userData.arbre,force:L.force});grand=true}"
+ ],
+ [
+  "if(cam!==camera){FOULE.tout(1);return}",
+  "if(cam!==camera){FOULE.tout(1);L.grand?.(true);return}"
+ ],
+ [
+  "if(grand){grand=false;sun.shadow.needsUpdate=true;",
+  "if(grand){grand=false;L.grand?.(true);sun.shadow.needsUpdate=true;"
+ ],
+ [
+  "SU.l.shadow.autoUpdate=true},",
+  "SU.l.shadow.autoUpdate=true;L?.grand?.(false)},"
+ ],
+ [
+  "  /** The frame of the great shadow:",
+  "  /** A place whose light is cooked for one hour (two against two): it only takes the sky and its clouds that drift. e: its moment; null: over. */\n  seul(e){if(!e){for(const f of FEUX)f.visible=true;herbe.visible=true;if(AVE)AVE.o.visible=true;G.visible=false;return}if(!CIEL)cielDe();for(const f of FEUX)f.visible=false;herbe.visible=AVE.o.visible=false;G.visible=true;CIEL.va(e);NU.tout(e,t);return CIEL.dome},\n  derive(dt,e){t+=dt;NU.avance(e,t,1);if(CIEL.U?.temps)CIEL.U.temps.value=t%4000},\n  /** The frame of the great shadow:"
+ ]
+]

@@ -118,7 +118,13 @@ CC = dict(W=17.4, D=15., n=6, vis=(0, 1, 3, 5), style="logis", mur="ind_brique_c
 def decale(f, dx):
     """The whole building moved along x (its outside stair keeps inside the ground planned for it)."""
     def g(B):
-        n = (len(B.lampes), len(B.dedans), len(base27.MEUB), len(base27.PORTES)); f(B)
+        n = (len(B.lampes), len(B.dedans), len(base27.MEUB), len(base27.PORTES)); import base_d; base_d.DXV[0] = dx; nm = len(base_d.MARCHES); f(B); base_d.DXV[0] = 0.; base_d.MARCHES[:] = [(p[0] + dx, *p[1:]) for p in base_d.MARCHES]
+        for s in base_d.K.SALLES:                      # the rooms move with their walls (before, all that was added afterwards stood 1.15 m aside)
+            if s.B is not B: continue
+            s.x0 += dx; s.x1 += dx; s.pris = [(q[0] + dx, q[1], q[2] + dx, q[3]) for q in s.pris]; s.noeuds = [(x + dx, y) for x, y in s.__dict__.get('noeuds', [])]; s.tap = [(q[0] + dx, q[1], q[2] + dx, q[3]) for q in s.__dict__.get('tap', [])]; s.vb = [[p[0] + dx, *p[1:]] for p in s.__dict__.get('vb', [])]
+            for c in 'ns': s.cad[c] = [(a + dx, b_ + dx) for a, b_ in s.cad[c]]
+            s.port = [(q[0], q[1] + dx if q[0] in 'ns' else q[1], *q[2:]) for q in s.port]; s.fen = [(q[0], q[1] + dx if q[0] in 'ns' else q[1], *q[2:]) for q in s.fen]
+            s.poses = [(k, (m[0], m[1] + dx if m[0] in 'ns' else m[1], (m[2][0] + dx, m[2][1], m[2][2] + dx, m[2][3]), *m[3:]) if isinstance(m, tuple) and len(m) > 3 else m) for k, m in s.__dict__.get('poses', [])]
         for q in B.T.values(): [v.__setitem__((..., 0), v[..., 0] + dx) for v in q]
         mc = B.__dict__.get("mcol", []); B.col[:] = [[V3(p[0] + dx, p[1], p[2]) for p in t] for t in B.col]; mc[:] = [[V3(p[0] + dx, p[1], p[2]) for p in t] for t in mc]; B.lampes[:] = [(l[0] + dx, *l[1:]) for l in B.lampes]; B.dedans[:] = [(d[0] + dx, d[1], d[2] + dx, *d[3:]) for d in B.dedans]; [q.__setitem__(1, q[1] + dx) for q in B.garni]
         if B.pres: base27.MEUB[:] = [(m[0], m[1] + dx, *m[2:]) for m in base27.MEUB]; base27.PORTES[:] = [[p[0] + dx, *p[1:]] for p in base27.PORTES]; [q.__setitem__(0, round(q[0] + dx, 2)) for q in g.butin]

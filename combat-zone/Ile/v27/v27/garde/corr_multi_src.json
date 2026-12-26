@@ -1,0 +1,217 @@
+[
+ [
+  "jeu.js",
+  "import {ILE,ILES,SOL,fichier,oublie,retour,va,hasard,autre} from './iles.js';",
+  "import {RN} from './rendu.js';import {branche} from './m2.js';import {ILE,ILES,SOL,fichier,oublie,retour,va,hasard,autre} from './iles.js';"
+ ],
+ [
+  "jeu.js",
+  "await step('Ciel…',4);",
+  "await step('Ciel…',4);RN.avant();"
+ ],
+ [
+  "jeu.js",
+  "location.hash==='#verif'",
+  "/verif$/.test(location.hash)"
+ ],
+ [
+  "jeu.js",
+  "!/#(verif|test)/.test(location.hash)",
+  "!/verif|test/.test(location.hash)"
+ ],
+ [
+  "jeu.js",
+  "levels=()=>{const N=NIGHT.on,",
+  "levels=()=>{if(RN.ici)return RN.levels(quality);const N=NIGHT.on,"
+ ],
+ [
+  "jeu.js",
+  "function bake(){const p=",
+  "function bake(){if(RN.ici){/* its great shadow is drawn by the hour itself (rendu.js) */scene.traverse(habille);baked=[];return}const p="
+ ],
+ [
+  "jeu.js",
+  "scene.userData.dome.position.copy(e);W.sea.position.set(",
+  "RN.image(dt,camera);scene.userData.dome.position.copy(e);W.sea.position.set("
+ ],
+ [
+  "jeu.js",
+  "composer?composer.render():gl.render(scene,camera);NAGE.apres();",
+  "composer?composer.render():gl.render(scene,camera);RN.apres();NAGE.apres();"
+ ],
+ [
+  "jeu.js",
+  "W.nat.marche(AI.actors,e);",
+  "W.nat.marche(AI.actors,e);if(RN.ici)RN.pas?.(AI.actors,e);"
+ ],
+ [
+  "jeu.js",
+  "opt.auto&&NET_)",
+  "opt.auto&&!RN.on&&NET_)"
+ ],
+ [
+  "jeu.js",
+  "quality>0&&opt.auto)",
+  "quality>0&&opt.auto&&!RN.on)"
+ ],
+ [
+  "jeu.js",
+  "d.o.material.color.setHex(color);",
+  "d.o.material.color.setHex(color);if(RN.ici&&!fire)d.o.material.color.multiplyScalar(RN.clair);"
+ ],
+ [
+  "jeu.js",
+  "s(loops.pluie.g.gain,NIGHT.on?(cz.roof?.075:.05):0)",
+  "s(loops.pluie.g.gain,RN.ici?RN.pluie*(cz.roof?.10:.075):NIGHT.on?(cz.roof?.075:.05):0)"
+ ],
+ [
+  "jeu.js",
+  "if(!QUICK&&!AV.petit)await chaud();",
+  "if(!QUICK&&!AV.petit&&!RN.on)await chaud();"
+ ],
+ [
+  "jeu.js",
+  "sun.shadow.bias=lieu?-.00012:id?-.0002:-.0006;",
+  "sun.shadow.bias=lieu?-.00012:id?-.0002:-.0006;if(RN.ici)RN.R.cadre();"
+ ],
+ [
+  "jeu.js",
+  "setTimeout(rejoin,4200);AV.fini()}",
+  "setTimeout(rejoin,4200);AV.fini();if(RN.on)branche({cz,W,CIEL,NEAR,NIGHT,sun,scene,camera,gl,begin,resume,CARTES,sound,travelTo}).catch(e=>console.error('m2',e))}"
+ ],
+ [
+  "monde.js",
+  "PL.inst={};PL.shops=[];uSol.value=p();uOmbre.value=p();uHaut.value=p();",
+  "PL.inst={};PL.shops=[];uSol.value=maison.sol??p();uOmbre.value=maison.ombre??p();uHaut.value=maison.haut??p();"
+ ],
+ [
+  "monde.js",
+  "return{RESERVE,serre:press,",
+  "return{RESERVE,toutes:all,serre:press,"
+ ],
+ [
+  "ia.js",
+  "if(m.K.zom){N=448;O=156.8}",
+  "if(m.K.zom||m.K.grand){N=448;O=156.8}"
+ ],
+ [
+  "ia.js",
+  "const sight=(a,b)=>{q0.set(",
+  "const sight=(a,b)=>{if(RN.portee<1&&Math.hypot(a.x-b.x,a.z-b.z)>150*RN.portee)return false;q0.set("
+ ],
+ [
+  "modes.js",
+  "for(let i=0;i<2600&&cells.length<420;i++){const x=R(-46,46),z=R(-42,42);",
+  "const g=K().K.grand?K().half-4:0;for(let i=0;i<2600&&cells.length<420;i++){const x=g?R(-g,g):R(-46,46),z=g?R(-g,g):R(-42,42);"
+ ],
+ [
+  "ia.js",
+  "import {glisseur} from './mouvement.js';import * as T from 'three';",
+  "import {RN} from './rendu.js';import {glisseur} from './mouvement.js';import * as T from 'three';"
+ ],
+ [
+  "monde.js",
+  "const L=dd.length();if(L<.3)return true;",
+  "const L=dd.length();if(!(L<3000)){/* a place that is no number would turn here for ever */if(!sight.dit){sight.dit=1;console.warn('sight',JSON.stringify([a,b]))}return false}if(L<.3)return true;"
+ ],
+ [
+  "jeu.js",
+  "import {RN} from './rendu.js';import {branche} from './m2.js';",
+  "import {RN} from './rendu.js';import {branche} from './m2.js';import {G2,brancheMulti} from './g2.js';"
+ ],
+ [
+  "jeu.js",
+  "if(RN.on)branche({cz,",
+  "if(RN.on)(G2.on?brancheMulti:branche)({cz,"
+ ],
+ [
+  "m2.js",
+  "if(RN.on)pose();",
+  "if(RN.on&&!/^#g2/.test(location.hash))pose();"
+ ],
+ [
+  "m2.js",
+  "window.M2={",
+  "window.M2={faux:0,"
+ ],
+ [
+  "monde.js",
+  "return{RESERVE,toutes:all,serre:press,",
+  "return{RESERVE,uSol,uOmbre,uHaut,get kinds(){return kinds},get chunks(){return chunks},get extra(){return extra},toutes:all,serre:press,"
+ ],
+ [
+  "jeu.js",
+  "const cz=window.cz={menu:true,",
+  "const cz=window.cz={menu:true,get ultra(){return ULTRA},"
+ ],
+ [
+  "reseau.js",
+  "x:N.match,b:R.bots,L:N.crew.map",
+  "x:N.match,h:G2.envoie(),b:R.bots,L:N.crew.map"
+ ],
+ [
+  "reseau.js",
+  "N.carte=o.c;N.match=o.x;",
+  "N.carte=o.c;N.match=o.x;G2.recoit(o.h);"
+ ],
+ [
+  "reseau.js",
+  "import {hub,WHY} from './lien.js';import {voitures}",
+  "import {G2} from './numero.js';import {hub,WHY} from './lien.js';import {voitures}"
+ ],
+ [
+  "monde.js",
+  "return{RESERVE,uSol,uOmbre,uHaut,get kinds()",
+  "return{RESERVE,/** a fresh copy of a shape, its numbers there */forme:(p,a,b)=>geometry(p,a.bin,b),uSol,uOmbre,uHaut,get kinds()"
+ ],
+ [
+  "monde.js",
+  "o.instanceMatrix=im;if(ILE===2&&k.tree?",
+  "o.userData.src=[p,a,l==='in'];o.instanceMatrix=im;if(ILE===2&&k.tree?"
+ ],
+ [
+  "monde.js",
+  "function add(L,k,i){const n=L.n++;for(",
+  "function add(L,k,i){const n=L.n++;if(L.q){/* drawn with others (lots.js) */L.q[n]=i;if(L.seul)return}for("
+ ],
+ [
+  "monde.js",
+  "m.visible=L.n>0&&!(m.userData.vu<dm)}if(L.n){",
+  "m.visible=L.n>0&&!(m.userData.vu<dm);if(m.userData.lot){m.userData.on=m.visible;m.visible=false}}if(L.n&&!L.seul){"
+ ],
+ [
+  "deux_pose.js",
+  "const MATS={sol_fonte:",
+  "export const MATS={sol_fonte:"
+ ],
+ [
+  "murs.js",
+  " float k=0.,coin=9.,ha=9.;if(vBo.x+vBo.z>.2)",
+  " float fl=0.;\n #ifdef USE_MAP\n /* a picture stretched over a whole house (few points for each metre) has nothing left to show from close by: its stains get edges, and the plaster its grain and its chips. Measured in points for each metre: a wall that has a fine picture is left alone */\n if(uF>.5&&loin<34.){vec2 tm=vec2(textureSize(map,0));fl=max(length(dFdx(vMapUv)*tm),length(dFdy(vMapUv)*tm))/max(max(length(wx),length(wy)),1e-5);fl=(1.-smoothstep(110.,300.,fl))*(1.-smoothstep(18.,34.,loin));\n  if(fl>.02){vec4 d3=textureGrad(usB,w*.47+.13,wx*.47,wy*.47),m4=textureGrad(usA,w*1.05+.6,wx*1.05,wy*1.05);float lc=dot(c,vec3(.333)),lb=dot(textureLod(map,vMapUv,4.5).rgb*diffuse*uT,vec3(.333)),e=clamp((lc-lb)/max(lb,.02),-.6,.6),s=smoothstep(-.11,.11,e*1.5+(m4.r-.5)*.62+(d3.b-.5)*.85)-.5,ec=smoothstep(.60,.66,m4.b*.62+d3.b*.38);\n   c*=1.+fl*(s*.30+(m4.r-.5)*.26+(d3.b-.5)*.42);c=mix(c,c*vec3(1.30,1.24,1.14)+.02,fl*ec*.55);c*=1.-fl*.30*smoothstep(.55,.60,m4.b*.62+d3.b*.38)*(1.-ec);}}\n #endif\n float k=0.,coin=9.,ha=9.;if(vBo.x+vBo.z>.2)"
+ ],
+ [
+  "murs.js",
+  "(qB.z*.85+.5*ru+.6*mo));",
+  "(qB.z*(.85+.95*fl)+.5*ru+.6*mo));"
+ ],
+ [
+  "deux_data.js",
+  "la dernière coulée, un après-midi d’automne",
+  "la dernière coulée, un jour d’automne"
+ ],
+ [
+  "deux_data.js",
+  "un matin clair d’automne, sur le bief",
+  "un jour d’automne, sur le bief"
+ ],
+ [
+  "cartes.js",
+  "s:'La nuit, la pluie, un carré de conteneurs'",
+  "s:'Un carré de conteneurs au bord du port'"
+ ],
+ [
+  "petites26.js",
+  "\"s\":\"Au petit jour après la pluie, un carré de conteneurs\"",
+  "\"s\":\"Un carré de conteneurs au bord du port\""
+ ]
+]

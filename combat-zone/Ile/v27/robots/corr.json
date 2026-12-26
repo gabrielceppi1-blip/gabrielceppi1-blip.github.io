@@ -1,0 +1,22 @@
+[
+[
+"portes.js",
+"for(const d of map)if(W.A[d.q.m])mesh(d.q.m);cells=new Map;",
+"/* the shapes of a door may not be there yet (the houses of the great map come with the eye): made when one sees it (draw). One that failed here left every door of the map out of the squares: none opened */for(const d of map)if(W.A[d.q.m])try{mesh(d.q.m)}catch{}cells=new Map;"
+],
+[
+"portes.js",
+"for(const d of W.leaves){const L=meshes[d.q.m];if(!L)continue;",
+"for(const d of W.leaves){const L=meshes[d.q.m]??tard(d.q.m);if(!L)continue;"
+],
+[
+"portes.js",
+"const ease=k=>k*k*(3-2*k);",
+"const ease=k=>k*k*(3-2*k),attente={},tard=n=>{const t=performance.now();if(!W.A[n]||t<(attente[n]??0))return null;attente[n]=t+700;try{return mesh(n)}catch{return null}};"
+],
+[
+"jeu.js",
+"const r=BR.offer(),dr=!r||r.o?PT.offer(yaw,r?.o,pitch):null;if(dr||r)return dr??r;",
+"const r=BR.offer(),bout=r&&/^Ouvrir le shop/.test(r.t);/* a shut door in front of him comes before the shop: behind some counters the way in could not be opened */let dr=!r||r.o||bout?PT.offer(yaw,r?.o,pitch):null;if(dr&&bout&&!/^Ouvrir/.test(dr.t))dr=null;if(dr||r)return dr??r;"
+]
+]

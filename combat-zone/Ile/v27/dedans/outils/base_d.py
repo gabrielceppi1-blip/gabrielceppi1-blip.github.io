@@ -10,7 +10,11 @@ SIEGES = ("d_chaise_a", "d_chaise_b", "d_chaise_c", "d_chaise_d", "d_tabouret_a"
 BILAN = []; NOM = ""; MARCHES = []; _VX = {}
 import json, os, re
 D27 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DXV = [0.]
 def vieux():
+    """In the axes in which the room is being drawn: a building still to be moved (tours.py, decale) sees them moved back."""
+    v = vieux0(); return v if not DXV[0] else tuple([[p[0] - DXV[0], *p[1:]] for p in q] for q in v)
+def vieux0():
     """What the piece already in the game says: doors walked through, loot, chests. Nothing may stand there."""
     n = re.sub(r"_m\d$", "", NOM)
     if n not in _VX:
@@ -248,7 +252,7 @@ def genre(s):
     g = s.__dict__.get("genre", ""); return next((v for k, v in ALIAS if g.startswith(k)), g)
 def finit(B):
     if not B.pres or "garage" in NOM: return
-    for s in [s for s in K.SALLES if s.B is B]:
+    for s in [s for s in K.SALLES if s.B is B and ici(B, s)]:
         A = (s.x1 - s.x0) * (s.y1 - s.y0); g = s.genre = genre(s); s.__dict__.setdefault("poses", []); n0 = nu(s); o = B.couche
         if not (A < 2.6 or s.h < 1.4 or not s.murs or s.x0 < -1e3 or min(s.x1 - s.x0, s.y1 - s.y0) < 1.25):
             s.fin = 1
@@ -277,7 +281,10 @@ def nomme(f, g):
     h.__name__ = f.__name__; h.__qualname__ = f.__qualname__; return h
 for _g in ("sejour", "cuisine", "chambre", "enfant", "bain", "wc", "bureau", "grenier", "palier", "reserve"): setattr(K, "m_" + _g, nomme(getattr(K, "m_" + _g), _g))
 _gd = K.garde_
-def garde_(f, que=None): return _gd(lambda B: (f(B), finit(B)), que)
+def garde_(f, que=None): return _gd(lambda B: (f(B), setattr(B, 'que0', que), finit(B)), que)
+def ici(B, s):
+    """The rooms this piece will really show: none for the shell of a tower, one storey for its _m pieces."""
+    q = B.__dict__.get('que0'); return q is None or q != 'coque' and q[0] <= s.z < q[1]
 K.garde_ = garde_
 _et = K.etage
 def etage(B, L, z, h, C, S_, *a, **k):   # rooms told by their own function take its name

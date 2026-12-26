@@ -9,6 +9,7 @@
 ## Fichiers de neuf/
 `ile_m2.js` L'ÎLE dans le jeu (sol, eaux, murs, portes, foules, modèles qui vont et viennent : `ILE.approche`, `prepare`) ; `m2.js` heure, météo, passage vers les petites maps, touche F8 = compteur ; `rendu.js` (suis : ombre et ciel ouvert qui suivent l'œil, vue d'avion) ; `kit.js`, `foule.js`, `horloge.js` retouchés ; `m2j_*` jeu ; `tir_recul.js` tir.
 ## Prouvé
+- Dernier programme, celui du lien d essai (réduit, voies et tunnels de la carte de 10:30) : partie entière de 59 bots 0 erreur (log/d2) et avion, pont, train dessinés, 385 programmes, 0 raté (log/d1).
 - Trois parties entières à 59 bots, de l'avion au dernier bot mort, page aveugle : 0 erreur, 0 bot bloqué, 3 ms par pas, 319 coffres dont 36 dorés (log/z1, s1 : île finie ; j1 : île d'avant). Le joueur d'essai est protégé (vie remise à 100, ramené dans le cercle) : il ne gagne pas en se battant, et l'écran de victoire n'a pas été regardé. z1 date d'avant la dernière retouche (plantes en pot, kit.js). En dessiné : avion, chute, voile, train, tyrolienne, pont, étage, nuit, pluie (log/q6, fin ; vues/PLANCHE.jpg), 389 programmes, 0 raté.
 - Tour de train complet debout sur un wagon plat ; 10 tyroliennes sur 10 ; 10 bâtiments sur 13 montés à pied (pas le logis du château, ni maison_kit_05, ni le phare) ; coffre ouvert ; pick-up sur 2 ponts (log/j1, t1, p1).
 - Avec m2.js : ancienne Montambre et Quai 7, 1 min chacun, 0 erreur (log/z2) ; Quai 7 depuis la map 2 (log/z1) ; clic Montambre 2 > Montambre > Montambre 2 (log/x2).
