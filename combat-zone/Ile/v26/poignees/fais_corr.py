@@ -3,10 +3,11 @@ import json
 S='/tmp/claude-0/s/676820219990/scratchpad/';B=[S+'v26/Final26/',S+'v25/Final25/'];C=[]
 def c(f,o,n):C.append([f,o,n])
 F='fusils.js'
-c(F,"import {plus} from './forge.js';","import {plus} from './forge.js';\nimport {tient,allonge,recolle,BOUT} from './montures.js';")
-c(F,"...a.opt?[/_lunette$/.test(a.opt)?[a.opt]:[a.opt,0,a.rail[1],-a.rail[0]]]:[]];","...a.opt?/_lunette$/.test(a.opt)?[[a.opt]]:(q=>q?[[a.opt,0,q.y,-q.x],...q.m?[[q.m]]:[]]:[[a.opt,0,a.rail[1],-a.rail[0]]])(tient(a,'o',PARTS[a.opt]?.vu||a.opt)):[]];")
+c(F,"import {plus} from './forge.js';","import {plus} from './forge.js';\nimport {tient,allonge,recolle,BOUT,loin} from './montures.js';")
+c(F,"...a.opt?[/_lunette$/.test(a.opt)?[a.opt]:[a.opt,0,a.rail[1],-a.rail[0]]]:[]];","...a.opt?/_lunette$/.test(a.opt)?[[a.opt]]:(q=>q?[[a.opt,0,q.y,-q.x],...q.m?[[q.m]]:[]]:[[a.opt,0,a.rail[1],-a.rail[0]]])(tient(a,'o',PARTS[a.opt]?.vu||a.opt)):[]]);")
 c(F,"poignee_angle:{t:'Poignée inclinée',p:'dessous',lv:4,","poignee_angle:{t:'Poignée inclinée',p:'dessous',lv:4,vu:'mt_angle',")
 c(F,"bipied:{t:'Bipied',p:'dessous',lv:8,","bipied:{t:'Bipied',p:'dessous',lv:8,vu:'mt_bipied',")
+c(F,"export const pieces=a=>[[a.m],...(a.autour??[]).map(k=>[k]),","export const pieces=a=>loin([[a.m],...(a.autour??[]).map(k=>[k]),")
 # the pieces are put on what holds them
 c(F,"(a.so&&PARTS[k]?.p==='optique'?a.so:a.o).add(o)","(a.so&&(PARTS[k]?.p==='optique'||/^mt_.*_o$/.test(k))?a.so:a.o).add(o)")
 c(F,"o.visible=true;at(o,p).scale.setScalar(s);return o};\n","o.visible=true;at(o,p).scale.setScalar(s);return o},cale=(c,k,s)=>{const q=tient(a,c,k,s);if(q?.m)show(q.m,[0,0]);return q};\n")
@@ -17,6 +18,8 @@ c(F,"a.mo.userData.y=g?(a.well[1]+.10)*-.34*(a.small?.1:1)*.0:0}","a.mo.userData
 c(F,"['poing',a.under[0],a.under[1]-.055,.018]","['poing',U[0],U[1]-.055,.018]")
 c(F,"['poing',a.under[0],a.under[1]-.038,.018]","['poing',U[0],U[1]-.038,.018]")
 c(F,"['garde',a.under[0]-.01,a.under[1]-.008,.026]","['garde',U[0]-.006,U[1]-.030,.012]")
+# the fingers of the left hand leave the lamp alone
+c(F,"[how,lx,ly,lr]=L;","[how,lx0,ly,lr]=L,lp=how==='garde'&&L===a.hand&&a.side[2]&&a.set.laser?a.fit.laser.position:null,lx=lp&&Math.abs(-lp.z-lx0)<.074?lx0+(-lp.z>lx0?Math.max(-.034,-lp.z-.074-lx0):Math.min(.034,-lp.z+.074-lx0)):lx0;")
 c(F,"beam.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);","{const l=a.fit.laser.position;beam.position.set(a.side[2]?l.x+.014:0,l.y+(a.side[2]?0:-.014),l.z-.03)}")
 c('recharges.js',"if(!own)return{jumeau,coupe(){}","if(!own)return{jumeau,FICHE,coupe(){}")
 c('etabli.js',"rayon.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);","{const l=a.fit.laser.position;rayon.position.set(a.side[2]?l.x+.014:0,l.y+(a.side[2]?0:-.014),l.z-.03)}")

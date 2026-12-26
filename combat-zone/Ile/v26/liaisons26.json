@@ -69,6 +69,12 @@
 [
 "collisions"
 ]
+],
+[
+"monde.js",
+"const all=Object.assign({},...files.map(f=>f.D.mats)),names=",
+"const all=Object.assign({},...files.map(f=>f.D.mats));/* the sides of the stairs were nearly black: same picture, lighter wood */if(all.Lambris)all.Lambris={...all.Lambris,teinte:[3.2,3.7,3.5]};const names=",
+[]
 ]
 ]
 }

@@ -1,7 +1,7 @@
 // The beauty of 2.6, for every place at once: an eye that opens in the shade, edges that are worn and hollows that keep the dirt, shade at two scales. Only pieces of shader and one small pass: no new variant of any program, no object touched.
 import * as T from 'three';
 /** How much of each. eye: stops given back to the shade; bord: worn edges; rebond: the colour that what is lit gives to what stands beside it; voile: air between the planes. A place may say its own in AIRS (oeil, voile). Everything is 0 on « Rapide ». */
-export const BEAU={eye:.54,bord:1,rebond:1};
+export const BEAU={eye:.54,bord:.6,rebond:1};
 /** The mean light of what is around each point, in stops: 96 x 54 points for the whole picture, then made very soft. */
 export const VOISINS=`varying vec2 u;uniform sampler2D t;uniform vec2 px;uniform float expo;void main(){float s=0.;for(int i=0;i<16;i++){vec3 c=min(max(textureLod(t,u+px*(vec2(float(i&3),float(i>>2))-1.5)*.25,0.).rgb,vec3(0.)),vec3(8.));float l=dot(c,vec3(.25,.60,.15))*expo;if(!(l>=0.&&l<1e3))l=.18;s+=log2(clamp(l,.004,1.4));}gl_FragColor=vec4(s/16.,0.,0.,1.);}`;
 export const FLOU=`varying vec2 u;uniform sampler2D t;uniform vec2 d;void main(){float s=0.,w=0.;for(int i=-4;i<5;i++){float k=exp(-float(i*i)*.11);s+=textureLod(t,u+d*float(i),0.).r*k;w+=k;}gl_FragColor=vec4(s/w,0.,0.,1.);}`;

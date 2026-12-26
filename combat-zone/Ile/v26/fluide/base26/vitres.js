@@ -43,7 +43,7 @@ const CORPS=`
  vec3 c=vec3(dim*.5,0.),w=c-p;float r2=dot(w,w)+.35;vec3 wn=w/sqrt(r2);float jour=dim.x*dim.y*max(dot(n,wn),0.)*max(-wn.z*-1.,wn.z<0.?-wn.z:0.)/r2;vec3 lum=ciel*(jour*.95+.045)*1.35;
  if(Ls.z>.02){float k=p.z/Ls.z;vec2 h=p.xy+Ls.xy*k;vec2 g=min(h,dim-h);float bar=dim.x>.72?smoothstep(.02,.045,abs(h.x-dim.x*.5)):1.;bar*=smoothstep(.010,.024,abs(fract(h.y/dim.y*3.)-.5)*dim.y/3.<.0?1.:(.5-abs(fract(h.y/dim.y*3.)-.5))*dim.y/3.);lum+=sol*max(dot(n,vec3(Ls.xy,-Ls.z)),0.)*smoothstep(.0,.05,min(g.x,g.y))*bar*.36;lum+=sol*Ls.z*.016;}
  /* the lamp on its wire */
- vec3 lp=vec3((mn.x+mx.x)*.5+(a2-.5)*.5,mx.y-.62,mx.z*.46),lc=vec3(1.,.60,.27)*mix(.95,1.15,nuit);if(lampe>.5){vec3 e=lp-p;float q=dot(e,e)+.08;lum+=lc*(max(dot(n,e/sqrt(q)),0.)*.85+.13)/(q+.35);}
+ vec3 lp=vec3((mn.x+mx.x)*.5+(a2-.5)*.5,mx.y-.62,mx.z*.46),lc=vec3(1.,.60,.27)*mix(.95,1.15,nuit)*(1.+1.6*max(0.,nuit-1.));if(lampe>.5){vec3 e=lp-p;float q=dot(e,e)+.08;lum+=lc*(max(dot(n,e/sqrt(q)),0.)*.85+.13)/(q+.35);}
  vec3 piece=al*lum;if(lampe>.5){float k=dot(lp-o,d);vec3 e=o+d*k-lp;float r=length(e);if(k<t+.2){piece+=lc*(.045/(r*r*9.+.05)*.10);vec2 q=vec2(length(e.xz),e.y);if(q.y<.10&&q.y>-.05&&q.x<.06+(.10-q.y)*.85)piece=lc*(q.y<-.03?3.6:1.0)*vec3(1.,.86,.62);if(q.x<.006&&q.y>.1)piece*=.3;}}
  /* --- curtains, a hand behind the glass --- */
  {vec2 h=m+d.xy/d.z*.07;float g=a5*8.,k=0.;vec3 tis=vec3(.62,.59,.52);float ouv=1.,pli=.5+.5*sin(h.x*(38.+20.*a1)+2.*sin(h.y*2.2+id));

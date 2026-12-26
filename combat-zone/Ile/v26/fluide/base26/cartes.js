@@ -1,7 +1,7 @@
 // The small maps of the three modes: each one is a drawing (buildings, roads, slabs, cover), the rest grows around it.
 // x to the east, y to the north, degrees turn to the left; a building looks towards -y. "name x y degrees height".
 import BUS from './carte_bus.js';
-import VILLE from './carte_ville.js';
+import VILLE from './carte_ville.js';import {refait,decorRefait} from './ville25.js';
 import {PLUS,PEU,MULTI} from './decor_liste.js';
 import {ESC} from './liste_esc.js';
 import {creux} from './sol_rue.js';
@@ -87,7 +87,7 @@ const MADE={conteneur:0,pile_auto:(x,y,d,z,r)=>[0,1,2].slice(0,r()<.35?2:3).map(
  puits:(x,y,d,z)=>[['fut',x,y,d,z],['poubelle_zinc',x+.9,y+.2,0,z],['auvent',x,y,d,z]],abreuvoir:(x,y,d,z)=>[['barque',x,y,d,z]],helico_pose:(x,y,d,z)=>{const a=d*Math.PI/180,p=v=>[x-v*Math.sin(a),y+v*Math.cos(a)];return[['helico_geant',x,y,d,z],['helico_geant_avant',...p(7.228),d+24,z+5.493],['helico_geant_arriere',...p(-7.167),d-31,z+6.691],['helico_geant_rampe',...p(-6.192),d,z+1.32]]},blinde:(x,y,d,z)=>{const a=d*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[['quatre4',x,y,d,z],...[[-.995,1.929],[.995,1.929],[-.995,-1.756],[.995,-1.756]].map(([u,v])=>['quatre4_roue',x+u*c-v*s,y+u*s+v*c,d+(u<0?180:0),z+.559])]},helico_epave:()=>[]};
 const RING={port:[['conteneur_ind_a',26],['conteneur_ind_b',26],['caisse_b',10]],village:[['maison_mai_11',5],['maison_val_06',3],['maison_bou_11',3],['maison_eta_11',3],['arbre_a',60],['arbre_b',46],['sapin',20]],ville:[['maison_pet_11',3],['maison_pet_01',2],['maison_pet_09',2],['maison_pet_19',3],['immeuble_ocre',4],['maison_eta_11',4],['arbre_a',40],['arbre_b',24]],industrie:[['entrepot_ind_1',3],['depot_ind_1',2],['silo_ind_1',6],['maison_pet_06',1],['arbre_a',44],['arbre_b',34],['cheminee_ind',2],['sapin',30]],foret:[['sapin',330],['arbre_b',50],['rocher_2',16],['rocher_3',14]],montagne:[['sapin',250],['rocher_2',44],['rocher_3',44],['maison_cha_11',2],['maison_cha_12',2]],champs:[['arbre_a',70],['arbre_b',50],['maison_fer_11',2],['silo_ind_1',3],['eolienne',3],['botte_ronde',26],['sapin',30]]};
 /** Everything a small map is made of. A: the objects and their sizes. */
-export function plan(id,A,DOORS={}){const K=CARTES.find(k=>k.id===id);DOORS={...DOORS,...K.portes};for(const k in A)if(A[k].portes)DOORS[k]??=A[k].portes;let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0;const r=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+export function plan(id,A,DOORS={}){const K=refait(CARTES.find(k=>k.id===id));DOORS={...DOORS,...K.portes};for(const k in A)if(A[k].portes)DOORS[k]??=A[k].portes;let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0;const r=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const N=897,L=K.lim,n=L.length,inst={},BASE=5,Z=!!K.zom,BX=Math.max(...L.map(p=>Math.abs(p[0]))),BY=Math.max(...L.map(p=>Math.abs(p[1])));
 const size=k=>{const P=A[k]?.parts;if(!P)return null;if(A[k].pied){const[a,b,c,d]=A[k].pied;return{x0:a,y0:b,x1:c,y1:d}}const Q=P.near??P.far,m=[1e9,1e9],M=[-1e9,-1e9];for(const p of Q)for(const i of[0,1]){m[i]=Math.min(m[i],p.mn[i]);M[i]=Math.max(M[i],p.mn[i]+p.sz[i])}return{x0:m[0],y0:m[1],x1:M[0],y1:M[1]}},SZ={},of=k=>SZ[k]??=size(k);
 /** Distance to the edge: negative inside. */
@@ -100,7 +100,7 @@ const raw=(x,y)=>{const d=edge(x,y),k=(K.plat?.10:.35)*1+(K.relief??0);let h=BAS
   const s=seaAt(x);if(s>0)h=Math.max(-7,BASE-s*(s<1.2?2.8:.9)-(s>=1.2?2.3:0));else if(K.mer)h=BASE+(h-BASE)*Math.min(1,Math.max(0,(-s-20)/50+(d<0?1:0)));return K.sol?K.sol(x,y,h,d,noise):h};
 // ---------- Objects ----------
 const things=[],solid=[];const push=(k,x,y,d=0,z=0,s=1,far)=>{const f=MADE[k];if(f){for(const q of f(x,y,d,z,r))push(q[0],q[1],q[2],q[3],q[4],q[5]??1,far);return}if(!A[k]){console.warn('carte',id,'absent',k);return}things.push([k,x,y,d,z,s]);const b=of(k),a=d*Math.PI/180;if(!z)solid.push({k,x,y,c:Math.cos(a),s:Math.sin(a),b,q:s,house:b.x1-b.x0>4.500&&b.y1-b.y0>4.500&&!/sable|terre|herisson|arbre|sapin|rocher|halle|heliport/.test(k),r:Math.hypot(Math.max(-b.x0,b.x1),Math.max(-b.y0,b.y1))*s})};
-const read=t=>t.split(';').filter(Boolean).forEach(l=>{const[k,...v]=l.trim().split(/\s+/);push(k,...v.map(Number))});read(K.o);if(A.valise&&PLUS[id])read(PLUS[id].o.replace(/\n/g,''));const MU=A.valise&&A.grue_quai&&A.helico_geant?MULTI[id]:null;if(MU?.o)read(MU.o);
+const read=t=>t.split(';').filter(Boolean).forEach(l=>{const[k,...v]=l.trim().split(/\s+/);push(k,...v.map(Number))});read(K.o);if(A.valise&&PLUS[id])read(decorRefait(id,PLUS[id].o.replace(/\n/g,'')));const MU=A.valise&&A.grue_quai&&A.helico_geant?MULTI[id]:null;if(MU?.o)read(MU.o);
 // ---------- Nothing in the way: no container in a house, nothing in front of a door ----------
 const OUT={s:[0,-1],n:[0,1],e:[1,0],w:[-1,0]},big=e=>e.house||e.k==='halle'||e.k==='halle_pet',box=(e,g=0)=>{const w=(e.b.x1-e.b.x0)/2*e.q+g,h=(e.b.y1-e.b.y0)/2*e.q+g,u=(e.b.x0+e.b.x1)/2*e.q,v=(e.b.y0+e.b.y1)/2*e.q;return{x:e.x+u*e.c-v*e.s,y:e.y+u*e.s+v*e.c,w,h,c:e.c,s:e.s}};
 /** The shortest way out of b for a, or null. */

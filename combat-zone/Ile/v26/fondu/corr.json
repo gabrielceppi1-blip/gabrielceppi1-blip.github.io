@@ -188,5 +188,10 @@
 "fond.js",
 "ti=p.tint.subarray(p.i*3,p.i*3+3);",
 "ti=p.tint.slice(p.i*3,p.i*3+3);if(p.t)for(let c=0;c<3;c++)ti[c]*=p.t[c];"
+],
+[
+"monde.js",
+"b[i*3]=r[i*4];b[i*3+1]=r[i*4+2];b[i*3+2]=-r[i*4+1]}",
+"b[i*3]=r[i*4];b[i*3+1]=r[i*4+2];b[i*3+2]=-r[i*4+1];if(!b[i*3]&&!b[i*3+1]&&!b[i*3+2])b[i*3+1]=127}"
 ]
 ]

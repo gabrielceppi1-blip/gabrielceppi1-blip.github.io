@@ -20,7 +20,7 @@ function spread(n){if(!N)return;const M=N.m;if(KW!==W.solids||KC.size>2e5){KW=W.
   if(N.at>=N.q.length||M.size>=4200){F=N;N=null}}
 /** Nothing thin between somebody and a square of the way: the other side of a wall is not his side. */
 const VOIS=[[1,0],[-1,0],[0,1],[0,-1]],voisin=(a,e)=>{if(Math.abs(e.x-a.x)+Math.abs(e.z-a.z)<.12)return true;pose(.12,(e.x+a.x)/2,(e.y+a.y)/2,(e.z+a.z)/2,.75);return!W.touch(cap)};
-const inField=a=>{if(!F)return null;const i=Math.round(a.x/CE),j=Math.round(a.z/CE);for(const h of[0,.8,-.8]){const e=F.m.get(key(i,j,a.y+h));if(e&&Math.abs(e.y-a.y)<.75&&(!e.w||voisin(a,e)))return e}for(const[p,q]of VOIS)for(const h of[0,.5,-.5]){const e=F.m.get(key(i+p,j+q,a.y+h));if(e&&Math.abs(e.y-a.y)<.75&&voisin(a,e))return e}return null};
+const inField=a=>{if(!F)return null;const i=Math.round(a.x/CE),j=Math.round(a.z/CE);for(const h of[0,.8,-.8]){const e=F.m.get(key(i,j,a.y+h));if(e&&e.y-a.y<.5&&a.y-e.y<.75&&(!e.w||voisin(a,e)))return e}/* a step more than half a metre above its feet is the side of a staircase, not its way */for(const[p,q]of VOIS)for(const h of[0,.5,-.5]){const e=F.m.get(key(i+p,j+q,a.y+h));if(e&&e.y-a.y<.5&&a.y-e.y<.75&&voisin(a,e))return e}return null};
 // ---------- The dead ----------
 const RUN={c_galop:6.6,c_marche:1.35,z_marche:.95,z_boite:.9,z_court:2.6,z_sprint:5};
 /** Nothing between here and there for the feet: tried on the squares of the field, both shoulders. */
@@ -50,7 +50,7 @@ function brain(a,dt,near){if(!(Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z)<1e5)){c
   // Somebody out of reach, right above: they climb the wall, all the way.
   if(a.up>2.2)a.mur=true;
   if(a.mur){if(d>9||t.y<a.y-.6){a.mur=false;a.up=0}else{const q=Math.min(1,dt*1.4/Math.max(d,.5));a.y+=dt*2.6;a.sol=undefined;a.vy=a.vx=a.vz=a.v=0;if(d>.8){a.x+=dx*q;a.z+=dz*q}a.look=Math.atan2(-dx,-dz);a.yaw+=ang(a.look-a.yaw)*Math.min(1,dt*8);PP.play(a,a.type==='chien'?'c_galop':'z_court',1.2);if(a.y>t.y+.1){const s=Math.min(.7,1.6/Math.max(d,.1));a.x+=dx*s;a.z+=dz*s;a.up=0;a.mur=false}return}}
-  a.up=t.y>a.y+1.25&&(cell?d<5&&a.jam>0:d<3.4||d<9&&(a.v<.3||a.jam>0))?(a.up??0)+dt*(cell?.45:1):Math.max(0,(a.up??0)-dt*.6);
+  /* Valbrune, houses with a floor above: eight seconds under the feet of its prey without finding the stairs, it climbs too */a.dessous=W.here?.K?.etats&&t.y>a.y+1.8&&d<12?(a.dessous??0)+dt:Math.max(0,(a.dessous??0)-dt);a.up=t.y>a.y+1.25&&(a.dessous>8?d<9:cell?d<5&&a.jam>0:d<3.4||d<9&&(a.v<.3||a.jam>0))?(a.up??0)+dt*(cell?.45:1):Math.max(0,(a.up??0)-dt*.6);
   const to=c.bus?.way(a,t,dt)??aim(a,t,d,cell&&(cell.d>1.2||cell.n)?cell:null,rims,dt);
   if(to){const q=Math.hypot(to[0]-a.x,to[1]-a.z);if(q>.05){wx=(to[0]-a.x)/q;wz=(to[1]-a.z)/q}else if(d>.1){wx=dx/d;wz=dz/d}}
   else if(d<4&&Math.abs(t.y-a.y)<1){wx=dx/d;wz=dz/d}

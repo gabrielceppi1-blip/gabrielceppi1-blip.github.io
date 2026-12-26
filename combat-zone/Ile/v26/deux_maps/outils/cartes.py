@@ -40,8 +40,9 @@ class Carte:
             else: s.box(m,x0,x1,a,b,top-.12,top,f=2)
         s.wedge(m,x0,x1,y0,y1,z0,z1,up,f=1)
         for q in ((y0,y0+.07),(y1-.07,y1)) if up in('e','w') else ((x0,x0+.07),(x1-.07,x1)):
-            if up in('e','w'): s.wedge('fer',x0,x1,q[0],q[1],z0-.02,z1-.14,up,f=2)
-            else: s.wedge('fer',q[0],q[1],y0,y1,z0-.02,z1-.14,up,f=2)
+            cote='fer' if m=='larme' else 'planches_mouillees'
+            if up in('e','w'): s.wedge(cote,x0,x1,q[0],q[1],z0-.02,z1-.14,up,f=2)
+            else: s.wedge(cote,q[0],q[1],y0,y1,z0-.02,z1-.14,up,f=2)
     def rail(s,x0,y0,x1,y1,z,m='fer'):
         L=math.hypot(x1-x0,y1-y0);a=math.degrees(math.atan2(y1-y0,x1-x0));n=max(1,int(L/1.4))
         s.bx(m,(x0+x1)/2,(y0+y1)/2,z+.95,L,.07,.08,a);s.bx(m,(x0+x1)/2,(y0+y1)/2,z+.52,L,.05,.05,a)
@@ -81,6 +82,21 @@ class Carte:
         for q,e in ((.33,.678),(.62,.548),(.68,.538),(1.03,.442),(1.09,.434)): s.cyl('bronze_vif',x,y,q,e+.012,.028,28,f=2)
         for u in (-.09,.09): s.bx('bronze',x+u*math.cos(a),y+u*math.sin(a),1.34,.06,.08,.18,yaw)
         s.bx('bronze',x,y,1.48,.26,.09,.07,yaw)
+    def palette(s,x,y,z,w,h,yaw=0,ton=0):
+        """one pallet, 14.5 cm high: boards, three runners, three soles"""
+        a=math.radians(yaw);ca,sa=math.cos(a),math.sin(a);P_=lambda u,v:(x+u*ca-v*sa,y+u*sa+v*ca);m='planches_grises' if ton%3 else 'planches'
+        for i in range(6): q=P_((i-2.5)*(w-.12)/5,0);s.face(m if (i+ton)%4 else 'planches_claires',q[0],q[1],z+.120,.12 if i%2 else .145,h,.022,yaw,31)
+        for v in (-1,0,1): q=P_(0,v*(h/2-.05));s.face('bois_sombre',q[0],q[1],z+.022,w-.02,.09,.098,yaw,15);s.face(m,q[0],q[1],z,w,.10,.022,yaw,15)
+    def drums(s,x,y,w,h):
+        """four painted drums on a pallet, twice"""
+        L=('bleu','rouge','bleu','vert_machine','ocre','bleu','rouille','rouge')
+        for k in range(2):
+            z=k*1.11;s.palette(x,y,z,w,h,90*k,k)
+            for i in range(4):
+                u,v=((-.37,-.35),(.37,-.35),(.37,.35),(-.37,.35))[i];u+=.02*((i*3+k)%3-1);v+=.02*((i+k*2)%3-1);m=L[(i+k*4+int(abs(x)))%8]
+                s.cyl(m,x+u,y+v,z+.145,.285,.895,18,f=2)
+                for q in (.29,.60,.878): s.cyl(m,x+u,y+v,z+.145+q-.015,.297,.03,18,f=2)
+                if k: s.cyl('fer',x+u,y+v,z+1.04,.262,.004,16,f=2);s.cyl('fer_clair',x+u+.15,y+v+.08,z+1.04,.035,.02,8,f=2)
     def flask(s,x,y,n,w,h,col,feu=0):
         """moulding boxes: painted steel frames with flanges, ribs, trunnions and pins, full of sand"""
         for i in range(n):
@@ -196,7 +212,7 @@ def fonderie():
                 sx_,sy_,sz_=.55,.42,-.58
                 for k,(za,o) in enumerate(((4.75,.10),(4.0,.085),(3.2,.07))):
                     ux,uy=(1,0) if abs(y)==H else (0,1);tt=(za-.02)/-sz_;A_=[(wx+e*ux*.95,wy+e*uy*.95,za) for e in (-1,1)]
-                    c.rais.append([[*[[R(v) for v in q] for q in A_],*[[R(q[0]+sx_*tt),R(q[1]+sy_*tt),.02] for q in A_[::-1]]],[o,o,0,0]])
+                    c.rais.append([[*[[R(v) for v in q] for q in A_],*[[R(q[0]+sx_*tt),R(q[1]+sy_*tt),.02] for q in A_[::-1]]],[o*1.25,o*1.25,0,0]])
     # the roof: iron trusses, sheets along the walls, glass above, a long opening at the ridge for the smoke
     pente=lambda x:5.98+.275*(16.3-abs(x))
     for y in (-11,-5.5,0,5.5,11):
@@ -222,8 +238,8 @@ def fonderie():
         c.box('brique',fx-2,fx+2,fy-2,fy+2,0,2.3)
         c.cyl('brique_noire',fx,fy,2.3,1.75,2.6,24,r2=1.25);c.cyl('brique',fx,fy,4.9,1.25,3.4,24,r2=.9);c.cyl('fer',fx,fy,8.3,1.0,.5,24,f=2)
         for k in range(9): c.cyl('fer',fx,fy,2.4+k*.62,1.82-k*.105 if k<4 else 1.34-(k-4)*.075,.09,32,f=2)
-        for k in range(40):
-            a=k*math.pi*2/40
+        for k in range(24):
+            a=k*math.pi*2/24
             for z in (2.46,4.94): c.bx('fer_rouille',fx+1.8*math.cos(a) if z<3 else fx+1.33*math.cos(a),fy+1.8*math.sin(a) if z<3 else fy+1.33*math.sin(a),z,.09,.09,.09,math.degrees(a),f=2)
         ex=fx+2*sx
         c.box('fonte_vive',min(ex,ex+.04*sx),max(ex,ex+.04*sx),fy-.75,fy+.75,.45,1.35,f=2)
@@ -252,9 +268,9 @@ def fonderie():
                 with c.seul(): mould(c_[0],c_[1],n,0,w,h_)
                 X_,Y_=c_
                 if (x,y)==(9.6,-9.4):      # pallets, two piles
-                    for k in range(2): c.modele('palettes',X_,Y_,k*1.11,w,h_,1.10,k*180)
+                    for k in range(15): c.palette(X_+.012*((k*7)%5-2),Y_+.012*((k*3)%5-2),k*.147,w-.06,h_-.04,((k*5)%7-3)*.7+(180 if k%2 else 0),k)
                 elif (x,y)==(-6.2,-12.6):  # painted drums on pallets
-                    for k in range(2): c.modele('palette_seule',X_,Y_,k*1.11,w,h_,.17,90*k);c.modele('futs_peints',X_,Y_,.165+k*1.11,w-.06,h_-.1,.94,180*k)
+                    c.drums(X_,Y_,w,h_)
                 elif (x,y)==(8.2,-13.6):   # cable reels
                     for k in range(2): c.modele('touret',X_,Y_,k*.735,w,h_,.735,40*k)
                 else: c.flask(X_,Y_,n,w,h_,{(-13,-9.8):('bleu','rouille','bleu'),(-6.4,-6.6):('vert_machine','vert_machine','rouille'),(-4.6,-7.2):('ocre','rouille')}[(x,y)],feu=(x,y)!=(-13,-9.8))
@@ -266,7 +282,12 @@ def fonderie():
         # an ingot pile and two low benches
         x,y=P(11.6,0.2)
         for i in range(3):
-            for k in range(4-i): c.bx('fer_clair',x,y-.9+k*.6+i*.3,i*.34,1.3,.5,.32)
+            for k in range(4-i):
+                with c.seul(): c.bx('fer_clair',x,y-.9+k*.6+i*.3,i*.34,1.3,.5,.32)
+                # pigs of iron, eight in the place of each block
+                for u in (-.33,.33):
+                    for v in (-.125,.125):
+                        for e in (0,1): c.face('fonte' if (i+k+e)%3 else 'fer_clair',x+u+.012*((k+e*2)%3-1),y-.9+k*.6+i*.3+v,i*.34+e*.165,.625,.235,.155,((k*3+e*5+i)%5-2)*.8,31)
         x,y=P(-7.6,8.8);c.bx('bois_sombre',x,y,.82,2.6,1.0,.14);c.bx('fer',x-1.1,y,0,.16,.9,.82);c.bx('fer',x+1.1,y,0,.16,.9,.82);c.bx('fer_rouille',x-.5,y,.96,.5,.4,.3);c.bx('sable',x+.5,y,.96,.7,.6,.22)
     # the gantry: a deck at 3 m over the middle, one climbs at both ends
     c.box('larme',-1.05,1.05,-5.2,5.2,2.86,3.0)
@@ -311,7 +332,7 @@ def fonderie():
             c.poutre('fer_clair',(*S_(-1.95+d,-15.7),.0),(*S_(-1.95+d,-10.2),.0),.055,.026);c.poutre('fer_clair',(*S_(-15.7,6+d),.0),(*S_(-12.1,6+d),.0),.055,.026)
             for e in (-.055,.055): c.poutre('suie',(*S_(-1.95+d+e,-15.7),.0),(*S_(-1.95+d+e,-10.2),.0),.05,.014);c.poutre('suie',(*S_(-15.7,6+d+e),.0),(*S_(-12.1,6+d+e),.0),.05,.014)
         # the light of the metal: before the mouth, over the runner and its basin
-        x,y=S_(-7.55,4.5);c.halos+=[[x,y,.95,3.4,2.9,90,.55],[x+.7*sx,y,.03,4.6,3.4,0,.50,1],[*S_(-2.5,4.5),.06,2.6,2.6,0,.55,1],[*S_(-2.4,-9.4),1.72,2.6,2.6,0,.5,1],[*S_(-5.2,4.5),.05,5.6,1.3,0,.30,1]]
+        x,y=S_(-7.55,4.5);c.halos+=[[x,y,.95,3.4,2.9,90,.55],[x+.7*sx,y,.03,4.6,3.4,0,.50,1],[*S_(-2.5,4.5),.06,2.6,2.6,0,.30,1],[*S_(-2.4,-9.4),1.72,2.6,2.6,0,.5,1],[*S_(-5.2,4.5),.05,5.6,1.3,0,.20,1]]
         # a ladle that hangs over the rollers, its beam, its chains
         x,y=S_(-5.0,-2.6);c.box('fer',x-.12,x+.12,min(y-3.0*sx,y+2.7*sx),max(y-3.0*sx,y+2.7*sx),5.86,6.12,f=2);c.bx('fer_rouille',x,y,5.55,.5,.7,.34,f=2)
         for u in (-.44,.44): c.chain(x+u*.6,y,4.72,5.6)
@@ -537,8 +558,9 @@ def moulin():
     for x,y,w,h,o in ((-17.6,.3,1.4,3.6,.8),(-18.6,-12,2.4,1.6,.7),(-3.6,-8.6,1.0,2.4,.7),(3.8,-7.6,1.1,2.2,.7),(20.7,0,1.2,4.4,.8),(4.2,7.6,1.6,1.2,.6),(-4.3,.8,1.2,2.6,.6),(13,9,3.6,1.4,.6),(4.3,-14.6,1.4,1.5,.6)): c.stain('sable_sol',x,y,w,h,x*7%25,o)
     c.points=[['gouttes',0,2.35,2.2,46,.3],['gouttes',0,-2.35,1.6,30,.3]]
     # ---- the great wheel, in its stone pit in the middle of the canal
-    c.box('pierre_taille',-.95,-.72,-2.75,2.75,-.55,1.05);c.box('pierre_taille',.72,.95,-2.75,2.75,-.55,1.05)
-    c.box('pierre_taille',-.72,.72,-2.75,-2.55,-.55,1.05);c.box('pierre_taille',-.72,.72,2.55,2.75,-.55,1.05)
+    c.box('pierre',-.95,-.72,-2.75,2.75,-.55,1.05);c.box('pierre',.72,.95,-2.75,2.75,-.55,1.05)
+    c.box('pierre',-.72,.72,-2.75,-2.55,-.55,1.05);c.box('pierre',-.72,.72,2.55,2.75,-.55,1.05)
+    for a in ((-1.0,-.67,-2.8,2.8),(.67,1.0,-2.8,2.8),(-.67,.67,-2.8,-2.5),(-.67,.67,2.5,2.8)): c.box('pierre_taille',*a,1.05,1.10,f=2)   # the coping
     c.cyl('fer',-3.6,0,2.0,.17,7.2,16,axis='x',f=3)
     for x in (-.95,.83): c.box('pierre',x,x+.12,-.35,.35,1.05,2.2)
     c.group(type='spin',c=[0,0,2.0],axis='x',w=1.047,name='roue',fold=3,steps=12)
@@ -570,7 +592,7 @@ def libre(c):
 def verdure(c):
     """grass, nettles, ivy and dead leaves: at the foot of the walls, along the water, never inside nor in a doorway"""
     A=random.Random(1784);ok=libre(c);U=A.uniform;dedans=lambda x,y:(-16.3<x<-5.7 and -6.8<y<8.8) or (6.9<x<19.1 and -11.1<y<4.1) or abs(x)<2.45 or 9.2<y<12.8 and abs(x)<6
-    def pose(x,y,h,cel,k=1.): c.plantes.append([cel,R(x),R(y),-.03,R(h),R(U(0,180)),R(U(.75,1.1)),R(h*k)])
+    def pose(x,y,h,cel,k=1.): c.plantes.append([cel,R(x),R(y),-.03,R(h),R(U(0,180)),R(U(1.0,1.35)*(1.7 if cel in (7,8) else 1)),R(h*k)])
     def pied(x0,y0,x1,y1,nx,ny,d,haut=1.):
         L=math.hypot(x1-x0,y1-y0);n=int(L*d)
         for i in range(n):

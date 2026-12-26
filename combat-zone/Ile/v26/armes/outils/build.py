@@ -152,7 +152,7 @@ for k,c in C.items():
     if k=='ak':
         plus_=[i for i in body if mi[i][2]<-.12 and mi[i][1]>.08];groups['mag']+=plus_;body-=set(plus_);print('chargeur',plus_)
     if k=='mg':  # the hanging part of the belt touches the round before it
-        for i in range(3,14):P,N,Uv,m=L[i];L[i]=(P+(np.array([.0040,0,.0040])/sc)@M,N,Uv,m)
+        for i in range(3,14):P,N,Uv,m=L[i];L[i]=(P+(np.array([.0080,0,.0072])/sc)@M,N,Uv,m)
     if k=='mg' and 0:print('bande',[(i,len(L[i][0])//3,(bx[i][0]*1000).round().tolist(),(bx[i][1]*1000).round().tolist()) for i in groups['mag']])
     L,T,_=atlas(k,T,L,keep)
     used={}
@@ -163,7 +163,7 @@ for k,c in C.items():
     ob={'body':pl(sorted(body))};ob.update({g:pl(v) for g,v in groups.items()})
     for g,parts in ob.items():
         n=sum(len(p[0])//3 for p in parts)
-        objet(a+SUF.get(g,''),parts,names,max(60,int(n*ratio)),1300 if g=='body' else 200)
+        objet(a+SUF.get(g,''),parts,names,max(60,int(n*ratio)),1300 if g=='body' else 900 if k=='mg' and g=='mag' else 200)
     if k=='mg':  # the round box of the belt, under the feed
         Q=dense(ob['mag']);zz=Q[:,2].min();xx=np.median(Q[Q[:,2]<zz+.03][:,0]);yy=(Q[:,1].min()+Q[:,1].max())/2
         col=Image.new('RGB',(64,64),(78,82,62));col.save(f'{S}/data/plus_armes_v26_mg42tambour_col.webp');MATS['Arme mg42 tambour']=dict(couleur='plus_armes_v26_mg42tambour_col.webp',rugosite=.55,metal=.6,verre=False)

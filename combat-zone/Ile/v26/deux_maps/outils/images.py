@@ -16,8 +16,27 @@ for o in ob:
     for L in(As.get(o,{}).get('parts') or {}).values():
         for p in L:M.add(p['m'])
 want={v for m in M for c in('couleur','relief','rugosite_metal') if(v:=al.get(m,{}).get(c))}|{f for f in os.listdir(B) if f.startswith(('ciel_kloof','ciel_belfast'))}
-shutil.rmtree(F[:-1],ignore_errors=True);os.makedirs(F)
-for f in os.listdir(S+'plus25'):os.link(S+'plus25/'+f,F+f)
+# the pictures of what the two maps never show (weapons of the menu, houses of the big maps…) are given small: the page must fit in the memory that is left; what is seen is whole
+from PIL import Image
+R=D+'atelier/reduit/';os.makedirs(R,exist_ok=True)
+for o in(os.environ.get('CAT') or '').split(','):
+    for L in(As.get(o,{}).get('parts') or {}).values():
+        for q in L:
+            for c in('couleur','relief','rugosite_metal'):
+                v=al.get(q['m'],{}).get(c)
+                if v:want.add(v)
+garde=re.compile(r'^(ciel_|nat_|n_|esct_lierre|horizon|carte_|lum_)');shutil.rmtree(F[:-1],ignore_errors=True);os.makedirs(F);petits=0
+for f in os.listdir(S+'plus25'):
+    a=S+'plus25/'+f
+    if f.endswith('.webp') and f not in want and not garde.match(f) and os.path.getsize(a)>24000:
+        M_=512 if f.startswith('p_') else 256
+        if not os.path.exists(R+f):
+            i=Image.open(a)
+            if max(i.size)>M_:i=i.convert('RGBA' if 'A' in i.getbands() else 'RGB');i.thumbnail((M_,M_));i.save(R+f,quality=80,method=2)
+            else:shutil.copy(a,R+f)
+        os.link(R+f,F+f);petits+=1
+    else:os.link(a,F+f)
+print('images rendues petites (jamais vues sur ces maps) :',petits)
 n=0;t=0
 for f in want:
     if not os.path.exists(F+f) and os.path.exists(B+f):os.link(B+f,F+f);n+=1;t+=os.path.getsize(B+f)

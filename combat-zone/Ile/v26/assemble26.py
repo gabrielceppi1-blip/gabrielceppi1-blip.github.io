@@ -22,7 +22,7 @@ PARTS={
  'routes':P('routes',**OUT('routes')),'caisses':P('caisses',**OUT('caisses')),'fermes':P('fermes',**OUT('fermes')),
  'maisons':{'textes':[['peaux25.js',"n!=='kit_enseigne'&&","!n.startsWith('kit_enseigne')&&"]],'data':[V+'maisons/pret']},
  'ligne13':P('ligne13'),'valbrune':P('valbrune'),'petites_maps':P('petites_maps',data=[V+'petites_maps/pret',V+'images/petites']),'deux_maps':P('deux_maps'),
- 'armes':P('armes'),'poignees':P('poignees',**OUT('poignees')),'fondu':P('fondu',**OUT('fondu')),'fluide':P('fluide',corr=[V+'fluide/corr_gels.json',V+'fluide/corr_nets.json']),'reseau':P('reseau'),'skins':P('skins'),'beaute':P('beaute'),'collisions':P('collisions'),
+ 'armes':P('armes'),'poignees':P('poignees',**OUT('poignees')),'fondu':P('fondu',**OUT('fondu')),'fluide':P('fluide',corr=[V+'fluide/corr_nets.json']),'reseau':P('reseau'),'skins':P('skins'),'beaute':P('beaute'),'collisions':P('collisions'),'butin':P('butin'),
 }
 PRET=J(V+'pret26.json') if os.path.exists(V+'pret26.json') else {};sans=set(filter(None,A.get('sans','').split(',')));avec=set(filter(None,A.get('avec','').split(',')))
 for x in sans|avec:
@@ -157,7 +157,7 @@ if 'charge_liste.js' in T:
     if 'ligne13' in LA:veut|=set(J(V+'ligne13/data/paquets.json')['pas_dans_charge_liste'])
     veut-=M;non={k for k in veut if k in lit};T['charge_liste.js']=re.sub(r"new Set\('[^']*'",lambda m:"new Set('"+' '.join(sorted(M|veut-non))+"'",c);dit(f'charge_liste : {len(M)} + {len(veut-non)} noms'+(f' (nommés dans le programme, lus au début : {" ".join(sorted(non))})' if non else ''))
 # files of the new places: asked for when one goes there, never before the first match (lien26.py)
-PL={DE[k] for k in pose if k in DE};json.dump({'demande':sorted(n for n in neufs if n.endswith('.bin') and n[:-4] in sorte and n[:-4] not in PL and sorte[n[:-4]][0] not in('industrie','armes','skins') or n.startswith('lum_') and n[4:-5] not in pose or n.startswith('kit_enseigne26')),'vallee':sorted(n for n in neufs if n.endswith('.bin') and n[:-4] in PL and sorte[n[:-4]][0]!='industrie' or n.startswith('lum_') and n[4:-5] in pose)},open(os.devnull if A.get('essai') else V+'lots26.json','w'),indent=0)
+PL={DE[k] for k in pose if k in DE};json.dump({'demande':sorted(n for n in neufs if n.endswith('.bin') and n[:-4] in sorte and n[:-4] not in PL and sorte[n[:-4]][0] not in('industrie','armes','poignees','skins') or n.startswith('lum_') and n[4:-5] not in pose or n.startswith('kit_enseigne26')),'vallee':sorted(n for n in neufs if n.endswith('.bin') and n[:-4] in PL and sorte[n[:-4]][0]!='industrie' or n.startswith('lum_') and n[4:-5] in pose)},open(os.devnull if A.get('essai') else V+'lots26.json','w'),indent=0)
 # ---------- code goes to its place ----------
 Q=O[:-1]+'.n/';shutil.rmtree(Q,ignore_errors=True);shutil.copytree(V25,Q)
 for f,t in T.items():

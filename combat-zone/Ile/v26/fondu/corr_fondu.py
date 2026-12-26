@@ -57,5 +57,7 @@ c('monde.js',"k.layers.push({l,im,ic,ms,n:0})}","k.layers.push({l,im,ic,ms,n:0,t
 c('monde.js',"L.ic.clearUpdateRanges();L.ic.addUpdateRange(0,L.n*3);L.ic.needsUpdate=true}}}","L.ic.clearUpdateRanges();L.ic.addUpdateRange(0,L.n*3);L.ic.needsUpdate=true;if(L.teints)for(const[q]of L.teints){q.clearUpdateRanges();q.addUpdateRange(0,L.n*3);q.needsUpdate=true}}}}")
 c('fond.js',"P[c]=couches[c].map(([g,m,vu])=>{","P[c]=couches[c].map(([g,m,vu,teinte])=>{")
 c('fond.js',"ti=p.tint.subarray(p.i*3,p.i*3+3);","ti=p.tint.slice(p.i*3,p.i*3+3);if(p.t)for(let c=0;c<3;c++)ti[c]*=p.t[c];")
+# points without a direction gave « not a number » in the light: up
+c('monde.js',"b[i*3]=r[i*4];b[i*3+1]=r[i*4+2];b[i*3+2]=-r[i*4+1]}","b[i*3]=r[i*4];b[i*3+1]=r[i*4+2];b[i*3+2]=-r[i*4+1];if(!b[i*3]&&!b[i*3+1]&&!b[i*3+2])b[i*3+1]=127}")
 C=[x for x in C if x]
 json.dump(C,open(B+'corr.json','w'),ensure_ascii=False,indent=0);print(len(C))

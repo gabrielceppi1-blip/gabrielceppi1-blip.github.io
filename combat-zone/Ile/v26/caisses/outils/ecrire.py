@@ -1,6 +1,7 @@
-"""Writes neuf/coffres_places.js from tmp/places.json: for each model how many chests, then its places in centimetres [x, y, z, quarter turns]."""
-import json,re
-S='/tmp/claude-0/s/676820219990/scratchpad/';R=json.load(open(S+'v26/caisses/tmp/places.json'))
+"""python3 ecrire.py [places.json] [module] : writes the module of the places (neuf/coffres_places2.js): for each model how many chests, then its places in centimetres [x, y, z, quarter turns]."""
+import json,re,sys
+ENTREE,SORTIE=(sys.argv[1:]+['tmp/places.json','neuf/coffres_places2.js'][len(sys.argv)-1:])[:2]
+S='/tmp/claude-0/s/676820219990/scratchpad/';R=json.load(open(S+'v26/caisses/'+ENTREE))
 n=lambda a:1 if a<30 else 2 if a<150 else 3 if a<300 else 4 if a<600 else 5
 O=[];tot=0
 for k in sorted(R):
@@ -29,4 +30,4 @@ export const absent=(n,rnd=Math.random)=>rnd()<Math.min(1,n*.2)?rnd()*n|0:-1;
 export function dores(L,V,R=95){const S=new Set,T=[];for(const v of V)if(!T.some(t=>Math.hypot(t[1]-v[1],t[2]-v[2])<75))T.push(v);const C=L.filter(q=>q.y>-1),G=T.map(()=>[]);let g=0;for(const q of C){g=(g*31+Math.round(q.x*100)*7+Math.round(q.z*100)*13)%1000003;let b=-1,d=R;T.forEach((t,i)=>{const e=Math.hypot(t[1]-q.x,t[2]+q.z);if(e<d){d=e;b=i}});if(b>=0)G[b].push(q)}
  g=Math.abs(g)%9973;G.forEach((P,i)=>{if(P.length<4)return;const n=2+(h(g,i,5)<.5?1:0);P.map(q=>[h(q.x+g*.37,q.z-g*.71,i),q]).sort((a,b)=>a[0]-b[0]).slice(0,n).forEach(q=>S.add(q[1]))});return S}
 '''
-open(S+'v26/caisses/neuf/coffres_places.js','w',encoding='utf8').write(t);print(len(O),'modèles',tot,'places',len(t)//1024,'Ko')
+open(S+'v26/caisses/'+SORTIE,'w',encoding='utf8').write(t);print(len(O),'modèles',tot,'places',len(t)//1024,'Ko')

@@ -11,8 +11,11 @@ export function tient(a,c,k,s=1){const m=MONTE[a.n]?.[c];if(!m)return null;const
 export function allonge(o,b,sx,sy){const k=sx+'_'+sy;for(const m of o.children){if(!m.isMesh)continue;const g=m.userData.g0??=m.geometry;if(k==='1_1'){m.geometry=g;continue}const L=m.userData.L0??={};m.geometry=L[k]??=(()=>{const h=g.clone(),P=h.attributes.position=h.attributes.position.clone();let a=9,z=-9;for(let i=0;i<P.count;i++)if(Math.abs(P.getY(i)-b+.06)<.02){a=Math.min(a,P.getX(i));z=Math.max(z,P.getX(i))}const C=z>=a?(a+z)/2:0;for(let i=0;i<P.count;i++){const v=P.getY(i),t=Math.min(1,Math.max(0,(b-.004-v)/.030)),u=t*t*(3-2*t);if(v<b)P.setY(i,b+(v-b)*sy*(sy>1?1.12:1));P.setX(i,C+(P.getX(i)-C)*(1+(sx-1)*u))}h.computeBoundingSphere();h.computeBoundingBox();return h})()}o.scale.set(1,1,1)}
 /** Where the barrel truly ends, when it is not the point of the flame: [ahead, height, aside]. */
 export const BOUT={'MP5':[.2781,0,0],'L96A1':[.8600,-.0010,0],'AUG A3':[.3575,.0005,.0021],'SCAR-L':[.5865,0,-.0014],'Vector':[.2460,.0050,-.0016],'M9':[.1250,.0141,0]};
-/** Loose bits of some models, brought back against the weapon: [box, way], in metres. */
+/** Loose bits of some models, brought back against the weapon: [box, way], in metres; 1 at the end: folded away inside. */
 const COLLE={
 /*COLLE*/
 };
-export function recolle(a){const R=COLLE[a.n];if(!R)return;a.o.updateMatrixWorld(true);a.o.traverse(m=>{const g=m.isMesh&&m.geometry;if(!g||g.userData.colle||m.userData.acc)return;g.userData.colle=1;const P=g.attributes.position;let v=0;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);for(const r of R)if(x>r[0]&&x<r[3]&&y>r[1]&&y<r[4]&&z>r[2]&&z<r[5]){P.setXYZ(i,x+r[6],y+r[7],z+r[8]);v=1;break}}if(v)P.needsUpdate=true})}
+export function recolle(a){const R=COLLE[a.n];if(!R)return;a.o.updateMatrixWorld(true);a.o.traverse(m=>{const g=m.isMesh&&m.geometry;if(!g||g.userData.colle||m.userData.acc)return;g.userData.colle=1;const P=g.attributes.position;let v=0;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);for(const r of R)if(x>r[0]&&x<r[3]&&y>r[1]&&y<r[4]&&z>r[2]&&z<r[5]){r[9]?P.setXYZ(i,0,(r[1]+r[4])/2,(r[2]+r[5])/2):P.setXYZ(i,x+r[6],y+r[7],z+r[8]);v=1;break}}if(v)P.needsUpdate=true})}
+/** In the hands of the others: the light shapes that had lost a barrel or a stock are replaced (plus_armes_loin26). */
+const LOIN=new Set(['m4','m4_crosse','sa','lance6','m60','ballista','vss','vss_lunette','vss_crosse','ksr','mg42','pkm','ksr_lunette','bl_lunette','svd_lunette','ballista_lunette','vks_lunette']);
+export const loin=L=>{for(const p of L)if(LOIN.has(p[0]))p[0]='lo_'+p[0];return L};
