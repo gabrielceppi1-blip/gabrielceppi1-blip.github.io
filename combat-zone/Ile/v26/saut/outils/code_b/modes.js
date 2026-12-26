@@ -84,9 +84,9 @@ function tick(dt){X.MA.tick(dt);const p=AI.player;V.safe=Math.max(0,(V.safe??0)-
  if(G.dead&&V.mode==='rd'&&V.look>0&&(V.look-=dt)<=0)c.watch();
  if(G.dead&&V.mode!=='rd'){G.dead-=dt;/* his film first: one key passes it */if(G.dead<=0&&!X.MA.occupe())me(false)}
  if(V.mode==='rd'){if(V.phase==='fin'){if(V.last){V.last=null}V.wait-=dt;if(V.wait<=0){V.plant=null;if(V.us>=V.goal||V.them>=V.goal)end(V.us>V.them);else{c.wake();turn()}}return}
-  if(V.plant){V.plant.t-=dt;V.plant.beep-=dt;if(V.plant.beep<0){V.plant.beep=Math.max(.12,V.plant.t/32);c.beep(V.plant);V.flash=.09}if(V.plant.t<=0){c.boom(box.set(V.plant.x,V.plant.y+.5,V.plant.z).clone(),13,400,null);const q=V.plant;V.plant=null;done(V.att,'Bombe explosée')}}else{V.t-=dt;if(V.t<=0){done(V.att^1,'Temps écoulé');return}}
+  if(V.plant){V.plant.t-=dt;V.plant.beep-=dt;if(V.plant.beep<0){V.plant.beep=Math.max(.12,V.plant.t/32);c.beep(V.plant);V.flash=.09}if(V.plant.t<=0){c.boom(box.set(V.plant.x,V.plant.y+.5,V.plant.z).clone(),13,400,null);const q=V.plant;V.plant=null;done(V.att,'Bombe explosée')}}else{V.t-=dt;globalThis.czT=V.t;if(V.t<=0){done(V.att^1,'Temps écoulé');return}}
   if(!V.bomb?.by&&V.bomb&&!V.bomb.y)V.bomb.y=W.under(V.bomb.x,8,V.bomb.z,9);if(V.phase!=='jeu')return;const A=(G.dead?0:1)+mates().length,B=foes().length;if(!B&&!(V.plant&&V.att===1))done(0,'Ennemis éliminés');else if(!A&&!(V.plant&&V.att===0))done(1,'Ton équipe est tombée');return}
- V.t-=dt;if(guest())return;V.raid=Math.max(0,V.raid-dt);if(!(SR.S.after>0))for(const r of V.P)if(r.back>0&&(r.back-=dt)<=0){r.a=null;bot(r,false)}
+ V.t-=dt;globalThis.czT=V.t;if(guest())return;V.raid=Math.max(0,V.raid-dt);if(!(SR.S.after>0))for(const r of V.P)if(r.back>0&&(r.back-=dt)<=0){r.a=null;bot(r,false)}
  if(SR.busy)V.hold=1;if((V.hold-=dt)>0)return;if(team()){if(V.us>=V.goal||V.them>=V.goal||V.t<=0)end(V.us>V.them,V.us===V.them)}else{const b=ranks()[0];if(b.k>=V.goal||V.t<=0)end(b.me)}}
 const ranks=()=>V.P.slice().sort((a,b)=>b.k-a.k||a.d-b.d||(a.me?-1:1));
 function end(won,tie){c.montre?.();V.won=!!won;V.tie=tie;V.phase='bilan';V.wait=4;G.busy=null;for(const a of AI.actors){a.path=null;a.target=null;a.wx=a.wz=0}c.say(tie?'ÉGALITÉ':won?'VICTOIRE':'DÉFAITE',6);c.tone(won?660:220,.2,.5);if(won)setTimeout(()=>c.tone(880,.2,.7),220)}

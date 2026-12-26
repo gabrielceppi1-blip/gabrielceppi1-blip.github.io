@@ -1,37 +1,26 @@
-# Grand saut graphique : passage de relais (26 déc., 01:40 UTC). S = /tmp/claude-0/s/676820219990/scratchpad
-Lieu témoin : un vrai morceau de Montambre 2 (150 m) : allée pavée, 6 maisons neuves, route, deux chemins, colline, bois, lac.
-## Vu en image (passage t1, 640 x 360, planche `vues/_t1.jpg`)
-- Midi (rue, maison, sommet, lac), coucher et nuit (rue). Saut net : herbe en brins, arbres colorés, nuages vrais, étoiles, lampadaires.
-- Défauts vus alors : coucher rose-violet, midi trop sombre, joints de pavés trop noirs, fenêtres éteintes la nuit, sommet mal placé (caméra dans une tranchée), tapis de feuilles en points répétés sur les pentes, flaques trop grandes sur le chemin de terre.
-## Corrigé après t1, PAS ENCORE VU
-Tout ce qui précède (heure.js, ciel.js, lieu26.js, morceau.js, voirie_scene.js, et `bord:.6` au lieu de 1 dans `v26/beaute/neuf/beaute_image.js`). Le passage t2 a été arrêté : ce qu'il a pu écrire dans `vues/t2/` n'a pas été regardé.
-Jamais vus du tout : pluie, neige, eau de près, reflets du lac, matin, brume, intérieurs, pont, tunnels et passage à niveau de v26/voirie.
-## Arbres noirs : réglé
-Les arbres du jeu lisent un attribut `nat` (2 nombres : 4e valeur des normales / 127, 4e valeur des positions / 65535) et une couleur par arbre `NAT.teinte(n,x,y)`. Le lieu témoin ne les donnait pas. C'est fait dans `geometry()` et `pose()` de morceau.js ; vu correct dans t1. Ce n'était pas un défaut du jeu. `vues/a1` (ancien rendu) a encore les arbres noirs : à refaire pour un avant / après juste.
-## Faire une image (droit réservé sur lourd.lock, 10 min au plus, un passage à la fois)
-`cd $S/v26/saut && setsid nohup bash outils/passe.sh NOM rue@13 sommet@19 maison@22.5 'rue@15@{"nuages":0.95,"pluie":0.85,"mouille":1,"flaques":0.9}' >/dev/null 2>&1 </dev/null &`
-Images dans `vues/NOM/`, journal `outils/log/NOM.log` (fin : FINI). Environ 20 s de préparation, 30 s la première vue, 10 s les suivantes, 3 Go.
-Options : `"q=w=640&h=360"` taille ; `"q=ancien=1"` avec des vues sans heure (`rue@`) et `CODE=b` devant : l'ancien rendu ; `n=5` temps par image.
-Vues : rue rue2 maison place colline sommet lac rive foret pied.
-## Fichiers de v26/saut
-- `neuf/heure.js` : `etat(h, météo)` donne tout (soleil, lune, ciel, brume, étalonnage, lampes) ; `tirage(graine)` : départ et météo d'une partie, pareils pour tous ; `portee(E)` : vue des bots. Écrit, tirage et portee jamais essayés.
-- `neuf/ciel.js` : le dôme (dégradé calculé, nuages photographiés rééclairés, lune, étoiles) et la lumière d'ambiance.
-- `neuf/clarte.js` : lumière indirecte. `clarte()` avant les matières, `relie(scene)` avant la compilation, `mesure({...})` une fois : le lieu vu d'en haut donne la part de ciel et la couleur renvoyée. Ajoute 3 images par matière : `sol2` arrive à 16, le maximum de Direct3D, donc à vérifier sur une vraie carte.
-- `neuf/prairie.js` herbe en brins ; `neuf/eau.js` lac ; `neuf/averse.js` pluie et neige.
-- `neuf/lieu26.js` : terrain, voies, maisons, arbres, lampes, vues.
-- `outils/morceau.js` la scène, `morceau.cjs` la page, `passe.sh` le lancement, `ciels.py` et `nuages.py` les nuages.
-- `data/nuees26_*.webp` : nuages (1,3 Mo ; `_p` pour téléphone ; `gros` pas utilisé). `data/ciel26_c_*` : sources de nuages.py, à ne pas livrer. Crédits : Poly Haven, CC0 : kloofendal_48d_partly_cloudy_puresky, evening_road_01_puresky, wasteland_clouds_puresky, kloofendal_overcast_puresky.
-## Fichiers de v26/voirie (détail dans sa NOTE.md)
-`neuf/voirie.js` terrain et chaussées, `ouvrages.js` rails, ponts, tunnels, contrôle, `voirie_scene.js` matières, `essai_terrain.js` essai ; `node outils/essai.mjs` : contrôle à zéro défaut au dernier essai. Dans le lieu témoin : 0 bord décollé, 0 chaussée sur pente raide.
-## Coût : pas mesuré, et trop lourd aujourd'hui
-6,8 millions de triangles et 640 dessins par image au premier dessin (ombres comprises) : pas de version lointaine pour les maisons ni les arbres proches dans cette scène. Aucun temps comparé avec l'ancien rendu. Le +15 % demandé n'est donc pas prouvé. Pas de version téléphone.
-## Suite prévue
-1. Relancer t2, regarder, corriger, puis planche midi / coucher / nuit / pluie, avec l'ancien rendu à côté (a1 refait).
-2. Heure : avancer par petits pas (ombres et ambiance refaites toutes les quelques secondes), vérifier qu'aucun saut ne se voit entre deux moments, fenêtres et lampes le soir.
-3. Météo : pluie (ronds, toits mouillés, son étouffé dedans), neige, brume ; brancher `tirage` sur celui qui crée la partie.
-4. Lumière : régler la force du retour de couleur ; pièces des maisons (couches `in` et `meuble` posées, jamais regardées).
-5. Herbe et arbres : versions lointaines, moins de brins sur PC normal, rien de plus sur téléphone.
-6. Eau : regarder de près, écume, reflets. 7. Matières 2K / 4K et modèles plus riches (Poly Haven répond), dans un dossier à part.
-8. Brancher dans le jeu (rien ne l'est), puis multijoueur, puis zombies.
-## Beauté V2.6 (v26/beaute, 46 textes)
-Le ciel n'a pas été revu en image dans le jeu depuis sa dernière règle : condition posée pour l'envoi, à faire avant.
+# Grand saut graphique : passage de relais (26 déc., 03:10 UTC). S = /tmp/claude-0/s/676820219990/scratchpad
+Lieu témoin : un vrai morceau de Montambre 2 (150 m) : allée pavée, 6 maisons, route, deux chemins, colline, bois, lac. Rien n'est branché dans le jeu.
+**À regarder : `vues/PLANCHE.jpg` (8 vues), les mêmes en 1280 x 720 dans `vues/planche/`.**
+## Faire une image
+`cd $S/v26/saut && setsid nohup bash outils/passe.sh NOM rue@13 bois2@8@brume rue@15@pluie "q=w=960&h=540&niv=normal" >/dev/null 2>&1 </dev/null &` puis `bash outils/attends.sh NOM 300` (une seule attente). Images dans `vues/NOM/`, journal `outils/log/NOM.log` (dernière ligne : FIN). Passe par tour.sh, 4 Go. 30 s de préparation, 20 à 30 s par vue.
+- Vue@heure@temps. Temps : clair nuages brume pluie neige, ou `{"nuages":0.95,"pluie":0.85,"mouille":1,"flaques":0.9}`. `lac@15@-talus` : sans les objets de ce nom, pour trouver un coupable. `rue@18@suite` : l'heure avance, écart entre images. `n=5` : temps par image. `niv=` telephone, normal, ultra.
+- Vues : rue rue2 maison place colline sommet lac rive foret bois bois2 piece pied (lieu26.js). rue2 et rive regardent le couchant, rue et bois2 le levant.
+- Ciel seul, 6 s : `cd outils && node labo.cjs labo_ciel.js sortie.jpg '[[13,{},120,18]]' 'w=2048&h=640&p=72&c=128'`.
+- Version d'avant, pour comparer : `CODE=b PAGE=avant/morceau.cjs bash outils/passe.sh avant rue@13 n=5`.
+## La commande de l'heure et du temps : `neuf/temps.js`
+- Celui qui crée la partie : `const numero = tire()`, envoyé à tous avec la map (un entier). Chacun : `const c = ciel(numero, {duree: 900})`, puis `c.a(t)` = tout pour la seconde t de la partie (même pour qui arrive au milieu). `c.dit(t)` : « 17 h 19, clair ». `c.impose(19, 'pluie')` : partie privée, essais.
+- `moment(19, 'pluie')` : une heure et un temps, sans partie. `portee(E)` (heure.js) : vue des bots.
+- `neuf/horloge.js` applique : `regle(E)` d'un coup au début, puis `suit(c.a(t), t)` à chaque image. Ombres refaites quand le soleil a bougé (3,5 s au moins), lumière du ciel toutes les 7 s, nuages morceau par morceau.
+- Essai `node outils/essai/essai.mjs` : 1 200 moments sans valeur fausse, même ciel pour le même numéro. Départs sur 4 000 parties : nuit 18 %, matin 13 %, journée 53 %, coucher 15 %. La neige ne sort jamais au tirage : elle s'impose.
+## Fichiers de `neuf/`
+- `temps.js` la commande ; `heure.js` couleurs et forces par heure (table M) et par temps ; `horloge.js` l'applique ; `niveaux.js` téléphone / normal / Ultra.
+- `nuages.js` nuages en volume, calculés par la carte (rien à télécharger) ; `ciel.js` dôme, lune, étoiles, voile de brume ; `clarte.js` lumière indirecte, bas des murs salis, sol mouillé, neige posée ; `pieces.js` lumière des pièces selon l'heure, lampes, vitres.
+- `foule.js` : `foule()` versions près / moyen / loin / image et ombres à part, `allege()` fabrique la version moyenne, `rangs()` ne dessine que l'herbe devant l'œil, `poids()` dit ce qui pèse. `prairie.js` herbe en trois cercles, marguerites. `eau.js`, `averse.js` (pluie, neige), `lieu26.js` le lieu.
+- `outils/morceau.js` montre comment tout se branche.
+- `data/nuees26_*` et `data/ciel26_*` : anciens nuages photographiés, seulement pour la version d'avant. NE PAS LIVRER.
+- Corrigé aussi : `v26/voirie/neuf/voirie_scene.js` (talus : grain sur les pentes, trop de terre nue, roche trop noire).
+## Pièges trouvés
+- Dans une ombre : `count` est mis à 0 au dessin et rendu à la lampe (foule.js). Ne pas mettre `frustumCulled`.
+- `sun.shadow.autoUpdate = false` obligatoire, sinon la grande ombre se refait à chaque image. Ne jamais refaire la grande et la petite dans la même image.
+- Matières : 13 images au plus (au lieu de 16), compté dans le journal (LECTURES). `voirie_scene` prend une 14e image si on lui donne `ombre` : ne pas la donner, ou la réunir à une autre.
+- `bou` / `gra` : la boue des routes est lue dans l'image du gravier (clarte.js, `relie`).

@@ -1,4 +1,14 @@
-# État de la V2.6, partie par partie (tenu par l'assembleur) — 25 déc., 21:40 UTC
+# État de la V2.6 (tenu par l'assembleur), 26 déc., 03:00 UTC
+**Prêt à envoyer : `S/web/lien26`, jeu.js 5f245d9f9160de84169217565f3fca41, « v2.6 », réseau -14** (en ligne : 59aa045f, -13 : les deux ne jouent pas ensemble, voulu, les coffres et les cartes ont changé).
+Dedans en plus de ce qui est en ligne : deux_maps, fluide (netteté seule, `corr_nets.json`), poignees, butin, elimine (carte « éliminé par » en haut), formes des collisions refaites avec Valbrune, La Fonderie et Le Moulin. Pas dedans : caisses, fondu, routes, fermes, reseau, beaute, lancement, gels.
+Sur ce lien exact : `n17` (téléphone couché, carte « éliminé par »), `n18_tel`, `n19` (parties entières Fonderie et Moulin, Valbrune 1 à 5, `#verif` sans programme raté). Ne pas refaire le lien pendant qu'une page d'essai charge une carte : elle ne part pas (`n16`).
+Journaux : `journal_n1` à `n19` ; essais neufs `envoi27/genres.js`, étapes `poignees`, `pics`, `elimine`, `finales`, `finales2`, `diag`, `verif`.
+## Trouvé et réparé pendant cet envoi
+- Poignées : les brides, la poignée inclinée et le bipied n'étaient dessinés NULLE PART dans le vrai jeu (leur programme ne se compilait pas : l'usure des murs, murs.js, allait aussi sur « Accessoire »). Une ligne dans `liaisons26.json`. Les programmes ratés ne se disent qu'avec l'adresse finie par `#verif` : à faire à chaque envoi (`page26.sh <nom> <étapes> '#verif'`).
+- refait.sh ne tenait plus compte des petites cartes (iles.js veut une fenêtre) ni de Valbrune (murettes faites par le jeu) : `fenetre_node.mjs` et `plans.mjs`.
+- LIGNE 13 et Valbrune : la manche 5, c'est deux hélicoptères, aucun mort à pied. Pas un défaut.
+- `manches` avec deux cartes dans la même page : la 2e n'est jamais trouvée dans le menu (déjà avant) ; une page par carte.
+## Avant (25 déc.)
 Déjà envoyé : lien de 18:20 (jeu.js 61b13bfa…). À envoyer : `S/web/lien26` de 20:47:16 (jeu.js 98cadbd9…, 764 Mo, plus gros fichier 22 Mo, « v2.6 », réseau -13). Commandes et règles : `PASSAGE_A.md`. Nouveautés : `NOTES_V26.txt` (sans les armes : à compléter).
 | partie | état | prouvé | pas prouvé | Mo |
 |---|---|---|---|---|

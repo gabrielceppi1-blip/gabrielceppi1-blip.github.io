@@ -4,6 +4,7 @@ import BUS from './carte_bus.js';
 import VILLE from './carte_ville.js';import {refait,decorRefait} from './ville25.js';
 import {PLUS,PEU,MULTI} from './decor_liste.js';
 import {ESC} from './liste_esc.js';
+import {DEUX_CARTES} from './deux_cartes.js';
 import {creux} from './sol_rue.js';
 import {visage} from './petites26.js';
 /** lim: the edge. bord: what closes it. autour: what one sees beyond. A, B: where the teams start. */
@@ -77,7 +78,7 @@ export const CARTES=[
  dalles:[['bitume',0,0,11,60],['beton',-8,8.6,7,6],['beton',8,-8.6,7,6]],A:[-26.5,-3],B:[26.5,3],sites:[[-24,9],[24,-9]],
  o:`etage -15.6 2.4 90;etage 15.6 -2.4 -90;cabane -23.5 -12 90;cabane 23.5 12 -90;camion 1.2 4.6 14;fourgon -1.6 -6.4 160;auto_rouge -8.4 11.4 96;auto_bleue 8.4 -11.4 84;break_bleu 3.2 -13.6 10;auto_blanche -3 14 170;cloture_bois -15.5 -7 0;cloture_bois 15.5 7 0;table_pique -26 5 20;table_pique 26 -5 20;parasol -26 5.4 0;parasol 26 -5.4 0;banc_bois -20 -16 0;banc_bois 20 16 180;bac_vert -9 -5.2 0;bac_brun 9 5.2 0;reverbere -6.4 -10 0;reverbere 6.4 10 180;caisse -7.6 -12.6 10;caisse 7.6 12.6 10;caisse_b -7 -13.6 40;caisse_b 7 13.6 40;barrage -2 -17 0;barrage 2 17 0;arbre_a -28 -8 0;arbre_a 28 8 40;arbre_b -27 13 0;arbre_b 27 -13 0;velo -9.4 -3 80;velo 9.4 3 90`,
  semis:[['buisson_0',8],['buisson_1',8],['sacs_noirs',2]]},
-BUS,VILLE,...ESC];
+BUS,VILLE,...DEUX_CARTES,...ESC];
 /* the new look of the small maps: one table */visage(CARTES,MULTI);
 // What is made of several things.
 const PILE=['auto_brulee','auto_blanche','auto_rouge','auto_blanche','auto_bleue','break_bleu','auto_blanche'];
@@ -115,7 +116,7 @@ const inside=(e,h)=>{const a=box(e),b=box(h);if(Math.max(a.w,a.h)>1.25||!DOORS[h
 /** Is a circle free of everything? */
 const free=(x,y,q)=>steps.every(d=>Math.hypot(d.x-x,d.y-y)>1.1+q)&&solid.every(e=>{const u=x-e.x,v=y-e.y;if(u*u+v*v>(e.r+q)**2)return true;const a=(u*e.c+v*e.s)/e.q,b=(-u*e.s+v*e.c)/e.q,m=/arbre|sapin/.test(e.k)?-2:0;return a<e.b.x0-m-q||a>e.b.x1+m+q||b<e.b.y0-m-q||b>e.b.y1+m+q});
 const near=(x,y,q)=>!free(x,y,q),onRoad=(x,y,w)=>(K.routes??[]).some(R=>R.some((p,i)=>{if(!i)return false;const a=R[i-1],dx=p[0]-a[0],dy=p[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)<w}));
-const starts=[K.A,K.B,...K.sites??[],...K.depart??[],...K.libre??[]].filter(Boolean);for(const[k,m]of[...K.semis,...!A.valise||K.esc?[]:PLUS[id]?.semis??MU?.semis??PEU]){const b=of(k);if(!b)continue;const q=Math.max(.35,Math.min(b.x1-b.x0,b.y1-b.y0)/2),tree=/arbre|sapin/.test(k);for(let i=0,t=0;i<m&&t<400;t++){const x=(r()-.5)*(Z?2*BX:96),y=(r()-.5)*(Z?2*BY:84);if(edge(x,y)>-1.4-q||starts.some(s=>Math.hypot(s[0]-x,s[1]-y)<3)||!free(x,y,q+(tree?1.6:.12)))continue;if(!/arbre|sapin|buisson|rocher|bois|botte/.test(k)&&t<300&&!near(x,y,q+.9))continue;if(onRoad(x,y,tree?Z?4.6:5:Z?4.2:2.200))continue;push(k,x,y,r()*360,0,/buisson|rocher/.test(k)?.8+r()*.6:1);i++}}
+const starts=[K.A,K.B,...K.sites??[],...K.depart??[],...K.libre??[]].filter(Boolean);for(const[k,m]of[...K.semis,...!A.valise||K.esc||K.deux?[]:PLUS[id]?.semis??MU?.semis??PEU]){const b=of(k);if(!b)continue;const q=Math.max(.35,Math.min(b.x1-b.x0,b.y1-b.y0)/2),tree=/arbre|sapin/.test(k);for(let i=0,t=0;i<m&&t<400;t++){const x=(r()-.5)*(Z?2*BX:96),y=(r()-.5)*(Z?2*BY:84);if(edge(x,y)>-1.4-q||starts.some(s=>Math.hypot(s[0]-x,s[1]-y)<3)||!free(x,y,q+(tree?1.6:.12)))continue;if(!/arbre|sapin|buisson|rocher|bois|botte/.test(k)&&t<300&&!near(x,y,q+.9))continue;if(onRoad(x,y,tree?Z?4.6:5:Z?4.2:2.200))continue;push(k,x,y,r()*360,0,/buisson|rocher/.test(k)?.8+r()*.6:1);i++}}
 if(K.graine!==undefined)seed=K.graine;
 // The fence.
 if(K.bord!=='rien'){const f={conteneur:'conteneur_b',mur2:'muret'}[K.bord]??K.bord,w=f==='muret'?3:f==='cloture_bois'?5.2:of(f).x1-of(f).x0-.04;let q=0;L.forEach((p,i)=>{const e=L[(i+1)%n],l=Math.hypot(e[0]-p[0],e[1]-p[1]),m=Math.ceil(l/w),d=Math.atan2(e[1]-p[1],e[0]-p[0])*180/Math.PI;for(let j=0;j<m;j++){const t=(j+.5)*l/m/l,x=p[0]+(e[0]-p[0])*t,y=p[1]+(e[1]-p[1])*t;if(Z&&onRoad(x,y,4.6))continue;{const a=d*Math.PI/180;if(solid.some(h=>big(h)&&!/^grue/.test(h.k)&&apart({x,y,w:l/m/2-.3,h:.2,c:Math.cos(a),s:Math.sin(a)},box(h,K.marge??-.35))))continue}if(K.bord==='conteneur'){const a=(d+90)*Math.PI/180,e=(j%2)*.014+i*.004,X=x-Math.cos(a)*(1.3+e),Y=y-Math.sin(a)*(1.3+e);/* a hair apart: two paints in the same plane flicker */for(const h of r()<.72?[0,2.6]:[0])things.push(['conteneur_mur_'+'abc'[q++%3],X,Y,d,h+e*.5,1])}else things.push([f,x,y,d,0,f==='cloture_bois'?l/m/of(f).x1/2:1])}

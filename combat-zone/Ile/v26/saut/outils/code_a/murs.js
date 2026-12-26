@@ -9,7 +9,7 @@ async function four(im,k,aniso){const n=Math.max(64,im.width/2*k|0),c=document.c
  const t=new T.DataTexture(o,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=aniso;t.needsUpdate=true;return t}
 export async function usure({bytes,picture,F,phone,LEGER}){if(!F['usure_a.webp'])return;const k=phone||LEGER?.25:1;US.a.value=await four(await picture(bytes('usure_a.webp')),k,phone?1:4);if(!phone&&!LEGER&&F['usure_b.webp'])US.b.value=await four(await picture(bytes('usure_b.webp')),1,4);ready=true}
 // ---------- What wears how: [dirt, streaks, fallen plaster, moss], [rust, dust, relief, cracks] ----------
-const SKIP=/^(Arme|Gants|Feuilles|Loin|Herbe|Lumiere|Neon|Vitrail|Eau|Phare|Lampe|Dore|Velours|Heli|Avion|Produit|Laiton|Cuivre|Orange|Etiquette (?!toile)|Television|Noir du tunnel|Ballast|Traverses|Bois (arbre|sapin))|shrub|searsia|rock|grass|tree|leaves|twigs|wire|drapeau|Lampe tunnel|heros|sign|SWAT/i;
+const SKIP=/^(Arme|Accessoire|Gants|Feuilles|Loin|Herbe|Lumiere|Neon|Vitrail|Eau|Phare|Lampe|Dore|Velours|Heli|Avion|Produit|Laiton|Cuivre|Orange|Etiquette (?!toile)|Television|Noir du tunnel|Ballast|Traverses|Bois (arbre|sapin))|shrub|searsia|rock|grass|tree|leaves|twigs|wire|drapeau|Lampe tunnel|heros|sign|SWAT/i;
 const LIST=[
  [/^Crepi ruine/,[1,.8,.30,.6],[0,.2,1,.8]],[/^(Crepi|Enduit)/,[1,1,.62,.55],[0,.2,1,.9]],[/^Mur /,[.8,.55,.42,.1],[0,.1,.8,1]],
  [/^Beton|barrier|^Dalle|^Pierre de taille|^Pierre eglise/,[1,.95,0,.75],[.0,.3,1,.9]],[/^(Brique|Pierre|Paves)/,[1,.7,0,.85],[0,.2,.7,.25]],

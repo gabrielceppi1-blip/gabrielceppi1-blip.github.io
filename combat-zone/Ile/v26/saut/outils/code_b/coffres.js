@@ -1,6 +1,6 @@
 // Chests that glow and hum, parcels that fall from the sky, the armour plate one slides into the vest, the drone.
 import * as T from 'three';
-import {v3} from './monde.js';
+import {v3} from './monde.js';import {emplacements,absent} from './coffres_places.js';
 /** An armour plate: cut corners, curved like a chest, sewn cover with its label. */
 export function plate(){const e=document.createElement('canvas');e.width=e.height=512;const p=e.getContext('2d');p.fillStyle='#3a3d34';p.fillRect(0,0,512,512);
  for(let y=0;y<512;y+=3)for(let x=0;x<512;x+=3){const k=((x/3+y/3)%2?6:-6)+(Math.random()-.5)*16;p.fillStyle=k>0?`rgba(255,255,240,${k/160})`:`rgba(0,0,0,${-k/90})`;p.fillRect(x,y,3,3)}
@@ -12,7 +12,7 @@ export function plate(){const e=document.createElement('canvas');e.width=e.heigh
  const n=(N+1)*(M+1);for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+1,c=a+N+1,d=c+1;I.push(a,b,d,a,d,c,n+a,n+d,n+b,n+a,n+c,n+d)}
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return{g,m:new T.MeshStandardMaterial({map,roughness:.92})}}
 export function chests({W,scene,camera,phone,puff,play,tone,at,sun}){
-const all=[],drops=[],M4=new T.Matrix4,X=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,S1=v3(1,1,1),P=v3(),MAX=20,SIZE=.78;
+const all=[],drops=[],M4=new T.Matrix4,X=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,S1=v3(1,1,1),P=v3(),MAX=20,SIZE=.70;/* a tenth smaller than before: it fits between two pieces of furniture */
 const mesh=n=>W.single(n).children.map(m=>{const o=new T.InstancedMesh(m.geometry,m.material,MAX);o.count=0;o.frustumCulled=false;o.castShadow=false;o.receiveShadow=true;scene.add(o);return o});
 const box=mesh('coffre'),lid=mesh('coffre_couvercle');
 // The light that comes out: a thin line under the lid, a soft column, a warm heart once open.
@@ -21,10 +21,13 @@ const strip=(()=>{const L=.846,t=.016,a=[[L,t,0,L/2],[L,t,0,-L/2],[t,L,L/2,0],[t
 const beamM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{t:{value:0}},vertexShader:'varying vec2 u;varying float d;void main(){u=uv;vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.);d=-p.z;gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec2 u;varying float d;uniform float t;void main(){float s=1.-abs(u.x*2.-1.),y=u.y;float a=s*s*(1.-y)*(1.-y)*(.75+.25*sin(t*2.2+y*7.));a*=.9+.35*sin(u.x*31.+t*1.1)*sin(u.x*17.-t*.7);gl_FragColor=vec4(vec3(1.5,.82,.22)*a*.34*smoothstep(.5,2.4,d),1.);}'});
 const beam=(()=>{const g=new T.PlaneGeometry(.94,2.1).translate(0,1.70,0),h=g.clone().rotateY(Math.PI/2),n=new T.BufferGeometry;for(const k of['position','uv','normal'])n.setAttribute(k,new T.Float32BufferAttribute([...g.attributes[k].array,...h.attributes[k].array],g.attributes[k].itemSize));n.setIndex([...g.index.array,...[...h.index.array].map(i=>i+4)]);return inst(n,beamM,2)})();
 const heart=inst(new T.PlaneGeometry(.80,.80).rotateX(-Math.PI/2).translate(0,.36,0),new T.MeshBasicMaterial({color:new T.Color(1.0,.46,.08),transparent:true,opacity:.3,blending:T.AdditiveBlending,depthWrite:false}),1);
-const probe={start:v3(),end:v3(),radius:.40};const fitsHere=(cap,x,y,z)=>{cap.radius=.40;cap.start.set(x,y+.47,z);cap.end.set(x,y+.95,z);return!W.touch(cap)};
-/** New places for each match. L: [x, y, z, better]. */
-function fill(S,n,cap){all.length=0;for(const L of S){const o=L.slice();while(all.length<n&&o.length){const[x,y,z,b]=o.splice(Math.random()*o.length|0,1)[0],g=W.under(x,y+.6,z,1.6);if(g<y-.5||g<-.5||all.some(c=>(c.x-x)**2+(c.z-z)**2<64&&Math.abs(c.y-g)<5)||!fitsHere(cap,x,g+.02,z))continue;all.push({x,y:g,z,b,r:Math.round(Math.random()*4)*Math.PI/2+(Math.random()-.5)*.5,o:0,open:false})}}}
-const near=(p,y)=>{let b=null,d=1.75;for(const c of all)if(!c.open&&Math.abs(c.y-y)<(c.y<-1.2?2.2:1.2)){const e=Math.hypot(c.x-p.x,c.z-p.z);if(e<d){d=e;b=c}}for(const c of drops)if(c.land&&!c.open&&!c.theirs){const e=Math.hypot(c.p.x-p.x,c.p.z-p.z);if(e<2.4&&Math.abs(c.p.y-y)<1.6)b=c}return b};
+const fitsHere=(cap,x,y,z)=>{cap.radius=.26;cap.start.set(x,y+.30,z);cap.end.set(x,y+.62,z);return!W.touch(cap)};
+/** The same places at each match, their back against a wall (coffres_places.js); in some houses one of them is missing this time. */
+let lieux=null,pour=null;function fill(cap){if(pour!==W.PL.inst){pour=W.PL.inst;lieux=[];for(const g of emplacements(W.PL.inst,W.A)){const P=[];for(const[x,y,z,r,b]of g.L){if(P.length>=g.n)break;if(P.some(c=>Math.hypot(c.x-x,c.z-z)<3&&Math.abs(c.y-y)<2))continue;const h=W.under(x,y+.6,z,1.6);if(h<y-.25||h>y+.3||h<-.5||!fitsHere(cap,x,h,z))continue;P.push({x,y:Math.round(h*100)/100,z,b,r})}if(P.length)lieux.push(P)}}
+ all.length=0;for(const P of lieux){const k=absent(P.length);P.forEach((c,i)=>{if(i!==k)all.push({...c,o:0,open:false})})}}
+/** Only from the side of the room: never through the wall it leans on. */
+const A0=v3(),A1=v3(),devant=(c,p,y)=>{if(c.y<-1.2)return true;const u=Math.sin(c.r),w=Math.cos(c.r);if((p.x-c.x)*u+(p.z-c.z)*w<-.15)return false;return W.sight(A0.set(c.x+u*.2,c.y+.9,c.z+w*.2),A1.set(p.x,y+1.2,p.z))};
+const near=(p,y)=>{let b=null,d=1.75;for(const c of all)if(!c.open&&Math.abs(c.y-y)<(c.y<-1.2?2.2:1.2)){const e=Math.hypot(c.x-p.x,c.z-p.z);if(e<d&&devant(c,p,y)){d=e;b=c}}for(const c of drops)if(c.land&&!c.open&&!c.theirs){const e=Math.hypot(c.p.x-p.x,c.p.z-p.z);if(e<2.4&&Math.abs(c.p.y-y)<1.6)b=c}return b};
 function put(L,n,m,c){for(const o of L)o.setMatrixAt(n,m)}
 /** The song of the three closest chests, each at its place in space: left, right, behind, above. A closed floor makes it dull, a golden one sings higher. */
 const VOICES=3,REACH=34;let hum=null;
@@ -34,7 +37,7 @@ function sing(audio,out,golden){if(!audio)return;if(!hum){if(!on)return;hum=[0,1
  const e=camera.position,t=audio.currentTime,L=[];if(on)for(const c of all)if(!c.open){const q=Math.hypot(c.x-e.x,(c.y-e.y+1)*1.5,c.z-e.z);if(q<REACH)L.push([q,c])}L.sort((a,b)=>a[0]-b[0]);L.length=Math.min(VOICES,L.length);
  // A chest keeps its voice as long as it is heard.
  const want=L.map(l=>l[1]);for(const v of hum)if(v.q&&!want.includes(v.q))v.q=null;for(const c of want)if(!hum.some(v=>v.q===c)){const v=hum.find(v=>!v.q);if(v)v.q=c}
- Q.copy(camera.quaternion).invert();for(const v of hum){const c=v.q;if(!c){v.g.gain.setTargetAtTime(0,t,.12);continue}const d=L.find(l=>l[1]===c)[0],k=1-d/REACH,floor=Math.abs(c.y-e.y+1.5)>2.1,or=golden?.(c);P.set(c.x-e.x,c.y+.5-e.y,c.z-e.z).applyQuaternion(Q);const m=Math.max(1,P.length());P.multiplyScalar(1/m);
+ Q.copy(camera.quaternion).invert();for(const v of hum){const c=v.q;if(!c){v.g.gain.setTargetAtTime(0,t,.12);continue}const d=L.find(l=>l[1]===c)[0],k=1-d/REACH,floor=Math.abs(c.y-e.y+1.5)>2.1,or=false;P.set(c.x-e.x,c.y+.5-e.y,c.z-e.z).applyQuaternion(Q);const m=Math.max(1,P.length());P.multiplyScalar(1/m);
   for(const[a,n]of[['x',P.x],['y',P.y],['z',P.z]]){const q=v.p['position'+a.toUpperCase()];if(q)q.setTargetAtTime(n,t,.05)}if(!v.p.positionX)v.p.setPosition(P.x,P.y,P.z);
   v.g.gain.setTargetAtTime((L[0][1]===c?.30:.17)*k*k,t,.12);v.f.frequency.setTargetAtTime((520+5600*k*k)*(floor?.42:1),t,.15);v.mix.forEach((o,i)=>o.frequency.setTargetAtTime([392,587.3,784,1174.7][i]*(or?1.335:1),t,.08));
   // Little bells, closer together as one comes near: easy to place by ear.
@@ -56,7 +59,7 @@ function hover(dt){drone.visible=!!fly;if(!fly)return;fly.t-=dt;fly.a+=dt*.5;con
 const cap0=new T.Vector3;let now=0;
 /** One picture. */
 function tick(dt){hover(dt);fall(dt)}
-function draw(dt,golden=()=>false){now+=dt;beamM.uniforms.t.value=now;const e=camera.position,far=phone?30:55,L=[];for(const c of all){if(c.open&&c.o<1)c.o=Math.min(1,c.o+dt*2.6);const d=(c.x-e.x)**2+(c.y-e.y)**2+(c.z-e.z)**2;if(on&&d<far*far){c.d=d;L.push(c)}}L.sort((a,b)=>a.d-b.d);L.length=Math.min(L.length,MAX);let h=0,k=0;
- L.forEach((c,i)=>{const s=SIZE;Q.setFromEuler(E.set(0,c.r,0));M4.compose(P.set(c.x,c.y,c.z),Q,cap0.set(s,s,s));put(box,i,M4);const t=1-(1-c.o)**3;X.makeRotationX(-1.92*t).setPosition(0,.665,-.44);X.multiply(new T.Matrix4().makeTranslation(0,-.665,.44));if(c.h)X.premultiply(new T.Matrix4().makeRotationY(c.h)).multiply(new T.Matrix4().makeRotationY(-c.h));X.premultiply(M4);put(lid,i,X);if(!c.open||c.o<1){strip.setMatrixAt(h,M4);h++}const fade=c.open?Math.max(0,1-(c.g=(c.g??0)+dt)/5):1;if(fade>0){X.copy(M4).multiply(new T.Matrix4().makeScale(fade*(golden(c)?1.35:1),golden(c)?1.7:1,fade*(golden(c)?1.35:1)));beam.setMatrixAt(k,X);heart.setMatrixAt(k,X);k++}});
+function draw(dt){now+=dt;beamM.uniforms.t.value=now;const e=camera.position,far=phone?30:55,L=[];for(const c of all){if(c.open&&c.o<1)c.o=Math.min(1,c.o+dt*2.6);const d=(c.x-e.x)**2+(c.y-e.y)**2+(c.z-e.z)**2;if(on&&d<far*far){c.d=d;L.push(c)}}L.sort((a,b)=>a.d-b.d);L.length=Math.min(L.length,MAX);let h=0,k=0;
+ L.forEach((c,i)=>{const s=SIZE;Q.setFromEuler(E.set(0,c.r,0));M4.compose(P.set(c.x,c.y,c.z),Q,cap0.set(s,s,s));put(box,i,M4);const t=1-(1-c.o)**3;X.makeRotationX(-1.5*t).setPosition(0,.665,-.44+.225*Math.sin(1.5*t));X.multiply(new T.Matrix4().makeTranslation(0,-.665,.44));if(c.h)X.premultiply(new T.Matrix4().makeRotationY(c.h)).multiply(new T.Matrix4().makeRotationY(-c.h));X.premultiply(M4);put(lid,i,X);if(!c.open||c.o<1){strip.setMatrixAt(h,M4);h++}const fade=c.open?Math.max(0,1-(c.g=(c.g??0)+dt)/5):1;if(fade>0){X.copy(M4).multiply(new T.Matrix4().makeScale(fade,1,fade));beam.setMatrixAt(k,X);heart.setMatrixAt(k,X);k++}});
  for(const o of[...box,...lid]){o.count=L.length;o.visible=o.count>0;o.instanceMatrix.needsUpdate=true}strip.count=h;beam.count=heart.count=k;for(const o of[strip,beam,heart]){o.visible=o.count>0;o.instanceMatrix.needsUpdate=true}}
 return{cloth,lineM,all,drops,tick,fill,near,draw,sing,parcel,launch,get fly(){return fly},start(){on=true},stop(){on=false;all.length=0;fly=null;for(const c of drops)scene.remove(c.o);drops.length=0}}}

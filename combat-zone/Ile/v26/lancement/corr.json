@@ -1,0 +1,217 @@
+[
+[
+"jeu.js",
+"const scene=new T.Scene,camera=new T.PerspectiveCamera(75,1,.05,ILE===2?2600:1600);",
+"/* The menu at once, over a light picture: its 3D, then what the matches share, come behind it (facade.js). */\nlet V,MENU,froid=false;const FA=fantome(),AV=avant({opt,phone,gl,FA,nom:k=>{const q=CARTES.find(x=>x.id===k),br=/^(solo|duo|trio)$/.test(k);return q?[q.t,(q.zom?'ZOMBIES · ':'MULTIJOUEUR · ')+(q.s??'').toUpperCase()]:br?[ILES[ILE].t,'BATTLE ROYALE · 60 JOUEURS']:k==='survie'?['Zombies','PRÉPARE-TOI']:(m=>m&&[k==='rd'?'Destruction':m.t.replace(/ (par|d’).*/,''),'MULTIJOUEUR'])(MODES.find(m=>m.id===k))},lance(f){depuisClic=true;f();depuisClic=false;if(!phone&&(started||BR.G.on)){if(on()){MENU.wait(false);show(true)}else resume()}}});window.CZ_MARQUE?.('facade');MENU=faisMenu();await FA.pose(()=>MENU.onglet==='jouer');await AV.ouvre(MENU);window.CZ_MARQUE?.('menu');await window.CZ_SUITE;window.CZ_MARQUE?.('suite');\nconst scene=new T.Scene,camera=new T.PerspectiveCamera(75,1,.05,ILE===2?2600:1600);"
+],
+[
+"jeu.js",
+"let V,MENU,froid=false;const AV=avant({opt,phone,gl,nom:k=>{const q=CARTES.find(x=>x.id===k),br=/^(solo|duo|trio)$/.test(k);return q?[q.t,(q.zom?'ZOMBIES · ':'MULTIJOUEUR · ')+(q.s??'').toUpperCase()]:br?[ILES[ILE].t,'BATTLE ROYALE · 60 JOUEURS']:k==='survie'?['Zombies','PRÉPARE-TOI']:(m=>m&&[k==='rd'?'Destruction':m.t.replace(/ (par|d’).*/,''),'MULTIJOUEUR'])(MODES.find(m=>m.id===k))},lance(f){depuisClic=true;f();depuisClic=false;if(!phone&&(started||BR.G.on)){if(on()){MENU.wait(false);show(true)}else resume()}}});",
+""
+],
+[
+"jeu.js",
+"{V=await showcase({gl,W:w,scene,phone,opt});MENU=faisMenu();await AV.montre(V,MENU)}",
+"{window.CZ_MARQUE?.('vitrine');V=await AV.vraie(()=>showcase({gl,W:w,scene,phone,opt}));await AV.montre(V)}"
+],
+[
+"jeu.js",
+",C,V,credits:CREDITS",
+",C,V:FA.V,credits:CREDITS"
+],
+[
+"jeu.js",
+"import {avant,etape,",
+"import {fantome} from './facade.js';import {avant,etape,"
+],
+[
+"avant.js",
+"export function avant({opt,phone,gl,lance,nom}){",
+"export function avant({opt,phone,gl,lance,nom,FA}){"
+],
+[
+"avant.js",
+" /** The menu is there: it is shown, and drawn until the game takes over. */\n async montre(v,m){V=v;MENU=m;const r=gl.getRenderTarget(),p=phone?Math.min(devicePixelRatio,2.6)*[.42,.56,.72][Math.min(2,DOUX.quality())]:Math.min(devicePixelRatio,1.5)*[.65,.85,1][Math.min(2,DOUX.quality())]*opt.echelle;let w=0,h=0;const taille=()=>{if(w===innerWidth&&h===innerHeight)return;w=innerWidth;h=innerHeight;gl.setPixelRatio(p);gl.setSize(w,h,false)};taille();\n  if(!window.CZ_RAPIDE){const b=new WebGLRenderTarget(8,8);court=false;await tiede(gl,V.scene,V.cam,phone?null:b);if(!phone){const m=V.cam.clone();m.layers.set(1);await tiede(gl,V.scene,m,b);/* the passes of the picture too, then a first picture behind the loading one: the menu never freezes when it comes */await passes(b)}b.dispose();gl.setRenderTarget(r);taille();try{V.draw(.016,performance.now())}catch(e){console.warn(e)}await souffle(0)}\n  court=true;LIGNE.mesure(2);MENU.draw();$('menu').style.display='block';window.cz={menu:true};let last=performance.now(),apres=0,c1=0;const l=now=>{if(plein)return;requestAnimationFrame(l);/* what the card itself takes is only seen at the next turn: under eleven pictures a second the building goes first */if(c1){const q=performance.now()-c1;c1=0;if(q>90)apres=Math.max(apres,performance.now()+Math.min(2500,q*3))}/* a slow machine: two thirds of the time go to the building */if(now<apres)return;const c0=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;if(veut||window.cz?.manual)return;taille();if(!MENU.plein){V.draw(dt,now);c1=c0}if(MENU.where)MENU.wires();apres=now+Math.min(120,(performance.now()-c0)*3-4)};requestAnimationFrame(l);\n  ligne=document.createElement('div');ligne.style.cssText='position:fixed;left:50%;bottom:calc(4*var(--u,1px));transform:translateX(-50%);white-space:nowrap;z-index:6;color:#c6b3c1;font:500 clamp(10px,calc(18*var(--u,1px)),24px)/1.2 Affiche,\"Segoe UI\",Roboto,Arial,sans-serif;text-shadow:0 0 8px rgba(18,8,20,.9),0 1px 3px rgba(18,8,20,.6);pointer-events:none;transition:opacity .8s';ligne.append(document.createElement('span'));document.body.append(ligne);vu=-1;x0=x();montre();\n  /* what the game listens to while it is being built speaks of things that are not all there: it hears nothing before the end */for(const o of[window,document])o.addEventListener=function(k,f,q){return EventTarget.prototype.addEventListener.call(o,k,function(e){if(plein)return f.call(this,e)},q)};\n  /* the graphics card can let go here too */PERTE.avant.push(()=>{plein=true});\n  const e=$('charge');if(/#(test|verif)/.test(location.hash)){e.style.display='none';return}$('barre').style.width='100%';$('texte').textContent='Prêt';/* the picture stays a moment, then melts into the menu */setTimeout(()=>{if(veut)return;e.classList.add('fini');setTimeout(()=>{e.classList.remove('fini');if(!veut&&!window.cz?.occupe)e.style.display='none'},720)},Math.max(200,1800-performance.now()))},\n",
+" /** The menu is there: it is shown at once, over the light picture. */\n async ouvre(m){MENU=m;LIGNE.mesure(2);MENU.draw();$('menu').style.display='block';window.cz={menu:true};\n  ligne=document.createElement('div');ligne.style.cssText='position:fixed;left:50%;bottom:calc(4*var(--u,1px));transform:translateX(-50%);white-space:nowrap;z-index:6;color:#c6b3c1;font:500 clamp(10px,calc(18*var(--u,1px)),24px)/1.2 Affiche,\"Segoe UI\",Roboto,Arial,sans-serif;text-shadow:0 0 8px rgba(18,8,20,.9),0 1px 3px rgba(18,8,20,.6);pointer-events:none;transition:opacity .8s';ligne.append(document.createElement('span'));document.body.append(ligne);vu=-1;x0=x();montre();\n  /* what the game listens to while it is being built speaks of things that are not all there: it hears nothing before the end */for(const o of[window,document])o.addEventListener=function(k,f,q){return natif?EventTarget.prototype.addEventListener.call(o,k,f,q):EventTarget.prototype.addEventListener.call(o,k,function(e){if(plein)return f.call(this,e)},q)};\n  /* the graphics card can let go here too */PERTE.avant.push(()=>{plein=true});\n  const e=$('charge');if(/#(test|verif)/.test(location.hash)){e.style.display='none';return}window.CZ_LISSE?window.CZ_LISSE.fini():$('barre').style.width='100%';$('texte').textContent='Prêt';/* the picture stays a moment, then melts into the menu */setTimeout(()=>{if(veut)return;e.classList.add('fini');setTimeout(()=>{e.classList.remove('fini');if(!veut&&!window.cz?.occupe)e.style.display='none'},720)},Math.max(420,900-performance.now()))},\n /** What the shop window listens to is heard at once. */\n async vraie(f){natif=1;try{return await f()}finally{natif=0}},\n /** Its 3D is there: it takes the place of the light picture, and is drawn until the game takes over. */\n async montre(v){V=v;const r=gl.getRenderTarget(),p=phone?Math.min(devicePixelRatio,2.6)*[.42,.56,.72][Math.min(2,DOUX.quality())]:Math.min(devicePixelRatio,1.5)*[.65,.85,1][Math.min(2,DOUX.quality())]*opt.echelle;let w=0,h=0;const taille=()=>{if(w===innerWidth&&h===innerHeight)return;w=innerWidth;h=innerHeight;gl.setPixelRatio(p);gl.setSize(w,h,false)};taille();\n  if(!window.CZ_RAPIDE){const b=new WebGLRenderTarget(8,8);await tiede(gl,V.scene,V.cam,phone?null:b);if(!phone){const m=V.cam.clone();m.layers.set(1);await tiede(gl,V.scene,m,b);/* the passes of the picture too, then a first picture behind the loading one: the menu never freezes when it comes */await passes(b)}b.dispose();gl.setRenderTarget(r);taille();try{V.draw(.016,performance.now())}catch(e){console.warn(e)}await souffle(0)}\n  court=true;FA.donne(V);MENU.draw();let dessine=0;let last=performance.now(),apres=0,c1=0;const l=now=>{if(plein)return;requestAnimationFrame(l);/* what the card itself takes is only seen at the next turn: under eleven pictures a second the building goes first */if(c1){const q=performance.now()-c1;c1=0;if(q>90)apres=Math.max(apres,performance.now()+Math.min(2500,q*3))}/* a slow machine: two thirds of the time go to the building */if(now<apres)return;const c0=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;if(veut||window.cz?.manual)return;taille();if(!MENU.plein){V.draw(dt,now);c1=c0;if(++dessine===2)FA.fond();FA.apres(gl.domElement,now)}if(MENU.where)MENU.wires();apres=now+Math.min(120,(performance.now()-c0)*3-4)};requestAnimationFrame(l);},\n"
+],
+[
+"avant.js",
+"let pret=false,plein=false,veut=null,",
+"let natif=0,pret=false,plein=false,veut=null,"
+],
+[
+"page.html",
+"<div id=\"fond\"><div id=\"barre\"></div></div>",
+"<div id=\"fond\"><div id=\"barre\"></div><div id=\"lisse\"><i></i></div></div>"
+],
+[
+"page.html",
+"h1{margin:0;font-size:clamp(34px,6vw,60px)",
+"#barre,#barre::before{visibility:hidden}#lisse{position:absolute;inset:0;overflow:hidden}#lisse i{position:absolute;inset:0;transform:translateX(-100%);will-change:transform;background:var(--p-long,linear-gradient(#d2491f,#d2491f) 0 50%/100% 40% no-repeat) 0 0/100% 100%}\nh1{margin:0;font-size:clamp(34px,6vw,60px)"
+],
+[
+"page.html",
+"new MutationObserver(()=>{q('c_pc').textContent=Math.round(parseFloat(q('barre').style.width)||0)+' %'}).observe(q('barre'),{attributes:true,attributeFilter:['style']});",
+"/* The bar. Whoever loads says how far the work is (the width of #barre, or CZ_LISSE.vers); what one sees goes there without a jump, never back, never still, and says 100 only when it is ready. Its pace: the true work, and how long the same loading took the last time. The compositor moves it, so it goes on while the page works. */\n{const B=q('barre'),I=q('lisse').firstChild,P=q('c_pc');let T=0,vu=0,t0=0,der=0,mode='menu',fin=0,on=false,cache=false,dit=-1;const D0={menu:2600,br:16000,br2:2500,survie:9000,carte:7000,reste:15000},lis=()=>{try{return JSON.parse(localStorage.cz_durees||'{}')}catch{return{}}},mem=lis();\nconst pose=(x,ms)=>{I.style.transition=ms?'transform '+ms+'ms linear':'none';I.style.transform='translateX('+(x-100).toFixed(3)+'%)'},mot=()=>{const n=Math.min(99,Math.floor(vu));if(n!==dit)P.textContent=(dit=n)+' %'};\nconst debut=m=>{mode=m;T=vu=0;fin=0;dit=-1;t0=der=performance.now();on=true;pose(0);mot()};\nconst pas=()=>{if(!on||fin)return;const now=performance.now(),dt=Math.min(4000,now-der),el=now-t0;der=now;T=Math.max(T,Math.min(99,parseFloat(B.style.width)||0));const dm=mem[mode]??D0[mode]??9000,w=T/100,tot=T>6?dm*(1-w)+el/w*w:dm,reste=Math.max(tot-el,1300,tot*(1-w)*.5);let v=(99.3-vu)/reste;if(T>vu)v=Math.max(v,(T-vu)/700);else v*=Math.max(.1,1-(vu-T)/60);vu=Math.min(99.3,vu+v*dt);/* four seconds ahead: a long piece of work does not stop it */pose(Math.min(99.6,vu+(99.6-vu)*(1-Math.exp(-v*4000/Math.max(1,99.6-vu)))),4000);mot()};\nsetInterval(pas,80);\nwindow.CZ_LISSE={debut,vers(p){T=Math.max(T,Math.min(99,p))},/** It is ready: the bar ends, the time it took is kept for the next one. */fini(){if(!on||fin)return;fin=performance.now();const d=Math.round(fin-t0);if(d>300){mem[mode]=mem[mode]?Math.round(mem[mode]*.4+d*.6):d;try{localStorage.cz_durees=JSON.stringify(mem)}catch{}}/* the last stretch is seen too: a third of a second */const v0=vu,m0=mode;pose(100,320);const f=()=>{if(!fin||mode!==m0)return;const x=Math.min(1,(performance.now()-fin)/320);vu=v0+(100-v0)*x;const n=x<1?Math.min(99,Math.floor(vu)):100;if(n!==dit)P.textContent=(dit=n)+' %';if(x<1)setTimeout(f,24)};f()},get vu(){return vu},get on(){return on&&!fin},pas};\n/* another loading: the screen comes back after it was gone */let clos=false,h=0;new MutationObserver(()=>{const la=F.style.display!=='none';if(la===!cache)return;cache=!la;if(la){clearTimeout(h);if(clos){clos=false;B.style.width='0%';debut(window.CZ_CHARGE??'reste')}}else/* gone for good, or for the next step of the same loading: only a turn of the page says which */h=setTimeout(()=>{clos=true;CZ_LISSE.fini();on=false},340)}).observe(F,{attributes:true,attributeFilter:['style']});debut('menu')}"
+],
+[
+"arrivee.js",
+"note(L,k){",
+"note(L,k,k2=k){"
+],
+[
+"arrivee.js",
+"window.CZ_PLI.catch(()=>{})},",
+"window.CZ_PLI.catch(()=>{});/* what the 3D of the menu needs, waited for behind it (jeu.js) */window.CZ_SUITE=Promise.all(L.slice(k,k2).map(q=>P[q[0]].attend));window.CZ_SUITE.catch(()=>{})},"
+],
+[
+"jeu.js",
+"NET.onRoom?.(r=>{if(/^(duo|trio)$/.test(r?.mode))W.amorce()});",
+""
+],
+[
+"jeu.js",
+"/* a room of the Battle Royale: the files of its map come while one waits for the friends */",
+""
+],
+[
+"jeu.js",
+"if(!id||started)return;V.rest();await travelTo(id,true);",
+"/* the room of the zombies is a menu: its map is only built when the match is launched. The flight is for the map one is on already */if(!id||started||W.here?.id!==id)return;V.rest();"
+],
+[
+"jeu.js",
+"y+1,Z+Math.cos(a+2.5)*h*.16],f:50}}}});",
+"y+1,Z+Math.cos(a+2.5)*h*.16],f:50}};return true}});"
+],
+[
+"salon.js",
+"await c.vue(id);if(n===S.vol&&S.on)e.classList.add('vif')",
+"if(await c.vue(id)&&n===S.vol&&S.on)e.classList.add('vif')"
+],
+[
+"jeu.js",
+"$('barre').style.width='35%';const im=id&&shotOf(id);",
+"if(!doux)window.CZ_CHARGE=!id?W.bati?'br2':'br':CARTES.find(k=>k.id===id)?.zom?'survie':'carte';$('barre').style.width='2%';const im=id&&shotOf(id);"
+],
+[
+"jeu.js",
+"flat.near=lieu?200-(lieu.y0??5)-2.9:FLAT0;$('barre').style.width='70%';",
+"flat.near=lieu?200-(lieu.y0??5)-2.9:FLAT0;$('barre').style.width='80%';"
+],
+[
+"jeu.js",
+"catch(q){/* the match begins all the same */console.error('prêt',q)}finally{gel=Math.max(0,gel-1);e.style.display='none'}}",
+"catch(q){/* the match begins all the same */console.error('prêt',q)}finally{if(window.CZ_LISSE){CZ_LISSE.fini();await new Promise(r=>setTimeout(r,340))}gel=Math.max(0,gel-1);e.style.display='none'}}"
+],
+[
+"monde.js",
+"await arrive(grands());ratee=true;avance('bati',0,1);",
+"/* the ground needs none of the files: it is made while they come (once, whatever the line does) */const tel=arrive(grands());tel.catch(()=>{});const sol0=vallee.sol??=relief(0,14);try{await tel}catch(e){await sol0;throw e}ratee=true;avance('bati',0,1);await sol0;window.CZ_MARQUE?.('br fichiers');"
+],
+[
+"monde.js",
+"accroche({inst:PL.inst},A,terrain,1e9);await coupe()}await relief(0,14);part=p(.06,.62);await build(PL.inst);part=null;",
+"accroche({inst:PL.inst},A,terrain,1e9);await coupe()}part=p(.06,.62);window.CZ_MARQUE?.('br façades');await build(PL.inst);window.CZ_MARQUE?.('br maisons');part=null;"
+],
+[
+"monde.js",
+"for(const[i,d]of(PL.dalles??[]).entries()){",
+"window.CZ_MARQUE?.('br routes');for(const[i,d]of(PL.dalles??[]).entries()){"
+],
+[
+"monde.js",
+"filter(n=>F[n]?.tard===2),'horizon_2.bin']",
+"filter(n=>F[n]?.tard===2||F[n]?.tard===4&&!/^(esc_|plus_maison_kit)/.test(n)),'horizon_2.bin']"
+],
+[
+"jeu.js",
+"travel(id,doux){await PRET;",
+"travel(id,doux){await PRET;/* what the other maps are built of: quietly, once the match is there */if(!travel.apres){travel.apres=1;setTimeout(async()=>{while(window.CZ_LISSE?.on)await new Promise(r=>setTimeout(r,1500));venu(Object.keys(F).filter(n=>F[n]?.tard===4)).catch(()=>{})},9000)}"
+],
+[
+"jeu.js",
+"if(!started){if(CINE.vol&&W.here){draw(real,now);return}calme();if(!MENU.plein)V.draw(real,now)",
+"if(!started){if(CINE.vol&&W.here){draw(real,now);return}calme();/* a loading screen is in front: the window of the menu is not drawn behind it */if(ECH?.film||gel>0&&$('charge').style.display!=='none')return;if(!MENU.plein){V.draw(real,now);FA.apres(gl.domElement,now)}"
+],
+[
+"echauffe.js",
+"charge(true);dit('la map se charge…',85);",
+"window.CZ_MARQUE?.('br construite');charge(true);dit('la map se charge…',85);"
+],
+[
+"echauffe.js",
+"$('barre').style.width=p+'%'};",
+"$('barre').style.width=p+'%';if(p>=100)window.CZ_LISSE?.fini()};"
+],
+[
+"echauffe.js",
+"charge=v=>{const e=$('charge');if(v){",
+"charge=v=>{const e=$('charge');if(v){window.CZ_CHARGE=W.bati?'br2':'br';"
+],
+[
+"echauffe.js",
+"const n=++jeton,D=plan(m,60).D*1000;",
+"const n=++jeton,PL=plan(m,60),D=PL.D*1000;"
+],
+[
+"echauffe.js",
+"charge(true);dit('la map se charge…',40);",
+"charge(true);dit('la map se charge…',2);"
+],
+[
+"echauffe.js",
+"E.fin=A?now()+1e7:Math.max(clic+D,E.debut+21000);if(A){E.clic=clic;E.D=D;E.att=A.nom;",
+"/* the clock is the same for all: 1 min 20 from the first one on the ground (the host). The 60 are there somewhere between: then only 15 s are left (horloge) */E.H=E.fin=E.debut+80000;E.plein=0;E.nb=1;{const t=Math.min(E.debut+64000,Math.max(clic+D,E.debut+9000)),k=(t-E.debut+2500)/D;E.L=PL.E.filter(e=>e.k==='entre'||e.k==='part').map(e=>[Math.max(E.debut-1e4,t-(D-e.t*1000)*k),e.k==='part'?-1:1])}if(A){E.clic=clic;E.D=D;E.att=A.nom;"
+],
+[
+"echauffe.js",
+"E.fin=Math.min(E.fin,now()+600)}},true);",
+"E.H=E.fin=Math.min(E.fin,now()+600)}},true);"
+],
+[
+"echauffe.js",
+"E.fin=Math.min(E.fin,now()+600)};",
+"E.H=E.fin=Math.min(E.fin,now()+600)};"
+],
+[
+"echauffe.js",
+"q(t2,E.att?`On attend ${E.att}…`:`La partie commence dans",
+"q(t2,`La partie commence dans"
+],
+[
+"echauffe.js",
+"q(t3,`${v} combattant${v>1?'s':''} sur place`);",
+"q(t3,`${Math.max(E.nb|0,v)} combattants sur 60`+(E.att?` · on attend ${E.att}…`:''));"
+],
+[
+"echauffe.js",
+"E.compte=()=>{if(!E.on)return;E.att='';E.fin=Math.max(E.clic+E.D,now()+20000)};E.dis=()=>E.att?[-1,E.att]:[E.fin===Infinity?0:Math.max(0,Math.round(E.fin-now())),''];",
+"E.compte=()=>{if(E.on)E.att=''};E.dis=()=>[E.fin===Infinity?0:Math.max(0,Math.round((E.H||E.fin)-now())),E.att,E.nb];"
+],
+[
+"echauffe.js",
+"E.lit=([s,a])=>{if(!E.on||!E.A||E.A.hote||!Number.isFinite(s))return;",
+"/** Who leads: how many of the 60 are in, and the clock that nobody stops: a friend who is slow is waited for until its end, no longer. The menu and another window hold it only for somebody alone (just below). */\nconst horloge=t=>{let n=1;for(const[q,k]of E.L??[])if(q<=t)n+=k;E.nb=Math.max(1,Math.min(E.att?59:60,n));if(E.H){if(E.fin<E.H-1)E.H=E.fin;else if(E.fin>E.H+1){if(E.fin-E.H<5000)E.H=E.fin;else E.fin=E.H}if(!E.plein&&E.nb>=60){E.plein=1;E.H=E.fin=Math.min(E.H,t+15000)}}};\nE.lit=([s,a,nb])=>{if(!E.on||!E.A||E.A.hote||!Number.isFinite(s))return;if(Number.isFinite(nb))E.nb=Math.max(1,Math.min(60,nb|0));"
+],
+[
+"echauffe.js",
+"const t=now();if(E.fin===Infinity)return;T=t;",
+"const t=now();if(E.fin===Infinity)return;T=t;if(mene())horloge(t);"
+],
+[
+"avant.js",
+" window.CZ_CASSE=()=>{if(ligne&&!pret)",
+" window.CZ_COUPE=()=>{if(ligne&&!pret){vu=-1;ligne.lastChild.textContent='Connexion coupée : le jeu réessaie tout seul…'}};window.CZ_CASSE=()=>{if(ligne&&!pret)"
+],
+[
+"avant.js",
+"canal.port1.onmessage=()=>{t0=performance.now();",
+"canal.port1.onmessage=()=>{t0=performance.now();if(t0-lisse>70){lisse=t0;window.CZ_LISSE?.pas()}"
+],
+[
+"avant.js",
+"let t0=0,court=true;",
+"let t0=0,lisse=0,court=true;"
+]
+]

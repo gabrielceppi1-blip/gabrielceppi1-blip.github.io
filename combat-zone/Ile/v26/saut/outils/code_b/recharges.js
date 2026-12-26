@@ -41,7 +41,7 @@ const sec=k=>(k.sec=1,k);
 /** A copy of a piece with its notes kept as they are: the plain copy of three.js turns them into text, and the paint is lost. */
 const jumeau=o=>{const U=[];o.traverse(m=>{U.push(m.userData);m.userData={}});const c=o.clone(true);let i=0,j=0;o.traverse(m=>{m.userData=U[i++]});c.traverse(m=>{m.userData={...U[j++]}});return c};
 export function recharges({group,single,grab,own}){
- if(!own)return{jumeau,coupe(){},poigne(){},tick(){},bouge(){},coude(){}};
+ if(!own)return{jumeau,FICHE,coupe(a){for(const k of a.autour??[])a.o.add(single(k))},poigne(){},tick(){},bouge(){},coude(){}};
  // ---------- Loose parts ----------
  /** Cuts the moving parts out of the model: same vertices, two lists of triangles. */
  function coupe(a){const F=FICHE[a.n];if(COTE[a.n])a.o.add(flanc(COTE[a.n]));if(F?.objets){a.pc={};for(const k in F.objets){const o=a.pc[k]=single(F.objets[k]);a.o.add(o)}}if(F?.objet){const o=single(F.objet);a.pc={levier:o};a.o.add(o)}if(!F?.pieces)return;a.pc={};for(const m of a.core.children.slice()){const g=m.geometry,P=g.attributes.position,I=g.index.array,out={},rest=[];let n=0;

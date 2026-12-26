@@ -1,0 +1,52 @@
+[
+ [
+  "manche.js",
+  "#mq .qui .pv i{display:block;height:100%;background:var(--nous)}",
+  "#mq .qui .pv i{display:block;height:100%;background:var(--nous)}\n/* who killed me: a small card in the middle, under the score, in every mode */\n#mq .tue{position:absolute;left:0;right:0;top:112u;pointer-events:none;text-align:center;transition:opacity .3s;animation:mq_app .25s both}#mq .tue.s{opacity:0;animation:none}#mq .tue .k{position:relative;display:inline-flex;align-items:center;gap:16u;padding:10u 44u 12u 26u;text-align:left;isolation:isolate}#mq .tue .k::before{content:\"\";position:absolute;z-index:-1;inset:0;background:rgba(36,18,42,.80);-webkit-mask:var(--p-long) 0 0/100% 100%;mask:var(--p-long) 0 0/100% 100%}#mq .tue .em{width:58u;height:58u;flex:none}#mq .tue .em svg{width:100%;height:100%}#mq .tue small{display:block;font-size:20u;line-height:1.2;color:#f0e0dc;white-space:nowrap}#mq .tue b{display:block;max-width:520u;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:34u;color:#fff8ee}\nbody.elimine #mq :is(.nc,.me,.po){visibility:hidden}body.elimine #annonce{top:29%}body.elimine #consigne{top:300u}"
+ ],
+ [
+  "manche.js",
+  "'ra','qui','cible'])Q[k]=mk(r,k)",
+  "'ra','qui','tue','cible'])Q[k]=mk(r,k)"
+ ],
+ [
+  "manche.js",
+  "// ---------- One key passes what is shown ----------",
+  "/** The small card at the top: m the killer (or nothing: then why is said), his level, his weapon. */\nfunction tue(m,mot,arme,why){let em='',nom=why,bas='';if(m){const h=chiffre(nom=m.me?c.nom():m.nom),A=c.compte?.a,ks=Object.keys(EMB),j=net()?.room?.joueurs?.find(q=>q.pid===m.pid);em=(EMB[m.me?A?.embleme:ks[(h>>>5)%Math.min(ks.length,18)]]??EMB.chevron)[1];bas='niveau '+(m.me?c.compte?.level?.().n:j?.niveau??niveauDe(nom))+(ARMS[arme]?.n?', '+ARMS[arme].n:'')}\n ecris('tue',`<div class=\"k\">${em?`<div class=\"em\"><svg viewBox=\"0 0 48 48\">${em}</svg></div>`:''}<div><small>${esc(mot)}</small><b>${esc(nom)}</b>${bas?`<small>${esc(bas)}</small>`:''}</div></div>`);Q.tue.style.top='';Q.tue.classList.remove('s');montre('tue',1);E.tue={t:0,va:0,p:0};sousScore();corps('elimine',1)}\n/** Always under the score, whatever its height in this mode (« Retour dans 3 s » adds a line to it); it only goes down, never up. */\nfunction sousScore(){const b=$('match')?.getBoundingClientRect();if(!b?.height)return;const r=Q.r.getBoundingClientRect(),k=r.width/(Q.r.offsetWidth||r.width||1),y=Math.min((b.bottom-r.top)/k+4,r.height/k*.3);if(y>Q.tue.offsetTop+1)Q.tue.style.top=y+'px'}\nfunction cacheTue(){if(!E.tue)return;E.tue=null;montre('tue',0);corps('elimine',0)}\n/** It stays while I am down, then 2.5 s once I stand again (or once I watch somebody). */\nfunction tickTue(dt){const q=E.tue;if(V.phase==='bilan'||V.phase==='fin'){cacheTue();return}if((q.p-=dt)<=0){q.p=.2;sousScore()}if(G.dead&&!q.va||E.mort)return;q.t+=dt;if(q.t>2.5)cacheTue();else if(q.t>2.2)Q.tue.classList.add('s')}\n// ---------- One key passes what is shown ----------"
+ ],
+ [
+  "manche.js",
+  " if(d.qui)ecris('qui',carte(d.qui,inf?'tu changes de camp, infecté par':d.boum?'tu as sauté sur l’explosif de':'éliminé par',d.arme));else ecris('qui',`<div class=\"c\"><svg viewBox=\"0 0 240 70\" preserveAspectRatio=\"none\"><path d=\"M0 0H240V70H0z\" fill=\"#2a1622\"/></svg><div><small>${inf?'tu changes de camp':duel()?'plus de vie pour cette manche':'éliminé'}</small><b>${esc(String(why||'Éliminé').replace(/^Éliminé par /,''))}</b></div></div>`);montre('qui',1);return true}",
+  " montre('qui',0);tue(d.qui,d.qui?inf?'tu changes de camp, infecté par':d.boum?'tu as sauté sur l’explosif de':'éliminé par':inf?'tu changes de camp':duel()?'plus de vie pour cette manche':'éliminé',d.arme,String(why||'Éliminé').replace(/^Éliminé par /,''));return true}"
+ ],
+ [
+  "manche.js",
+  "montre('ra',1);ecris('qui',carte(d.qui,mot,d.arme));montre('qui',1);aide()}",
+  "montre('ra',1);if(!E.tue){ecris('qui',carte(d.qui,mot,d.arme));montre('qui',1)}aide()}"
+ ],
+ [
+  "manche.js",
+  "if(m.suite&&G.dead){nuit(110);m.suite()}",
+  "if(m.suite&&G.dead){nuit(110);if(E.tue)E.tue.va=1;m.suite()}"
+ ],
+ [
+  "manche.js",
+  "function annonce(){videFin();",
+  "function annonce(){videFin();cacheTue();"
+ ],
+ [
+  "manche.js",
+  "function arret(){if(!E.on)return;E.on=false;finIntro();",
+  "function arret(){if(!E.on)return;E.on=false;finIntro();cacheTue();"
+ ],
+ [
+  "manche.js",
+  "if(E.mort)tickMort(dt);",
+  "if(E.mort)tickMort(dt);if(E.tue)tickTue(dt);"
+ ],
+ [
+  "manche.js",
+  "f.gagne=t;if(E.mort)finMort();",
+  "f.gagne=t;if(E.mort)finMort();cacheTue();"
+ ]
+]

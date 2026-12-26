@@ -59,7 +59,7 @@ const F=`#include <normal_fragment_maps>
  {float e=m1.b*.42+m2.b*.22+.45*K.r+.30*K.g*m1.g+g*.12,ru=smoothstep(.60,.72,e)*uChute*1.6;ru=min(ru,1.);c=mix(c,c*vec3(.78,.60,.46),smoothstep(.50,.62,e)*uChute*(1.-ru));c=mix(c,mix(vec3(.10,.040,.020),vec3(.30,.125,.048),m1.r*.7+m1.g*.3)*(1.+g),ru);r=mix(r,.93,ru);metalnessFactor*=1.-ru;}
  #endif
  {/* damp: darker, a little shining; then moss, first in the joints */float x=K.r*(.55+.75*m1.r),hu=clamp(x,0.,1.);c*=mix(vec3(1.),vec3(.46,.44,.385),hu*.86);r=mix(r,min(r,.62),hu*.7);
-  float mo=K.r*.62+.30*m1.r+.17*(1.-H)+.22*haut*step(.02,K.r)+g*.30;mo=smoothstep(.70,.95,mo);vec3 v=mix(vec3(.052,.070,.022),vec3(.150,.165,.058),clamp(m1.b*.8+g*.8,0.,1.));c=mix(c,v,mo*.86);r=mix(r,.97,mo);q*=1.+1.4*mo;}
+  float mo=K.r*.62+.30*m1.r+.17*(1.-H)+.22*haut*step(.02,K.r)+g*.30;if(uF>.5)mo-=.62*smoothstep(.93,.99,n0.y)*(1.-smoothstep(.40,.60,m2.b*.45+m1.b*.55+g*.12));mo=smoothstep(.70,.95,mo);vec3 v=mix(vec3(.052,.070,.022),vec3(.150,.165,.058),clamp(m1.b*.8+g*.8,0.,1.));c=mix(c,v,mo*.86);r=mix(r,.97,mo);q*=1.+1.4*mo;}
  if(feux[0].w>0.){float su=0.;for(int i=0;i<8;i++){vec3 d=vW-feux[i].xyz;d.y*=d.y>0.?.42:1.;su+=exp(-dot(d,d)/(feux[i].w*feux[i].w+.001))*step(.01,feux[i].w);}su=clamp(su*(.55+.75*m1.r),0.,.94);c=mix(c,vec3(.018,.016,.015),su);r=mix(r,.98,su);}
 
  #ifdef CREPI
@@ -70,6 +70,7 @@ const F=`#include <normal_fragment_maps>
  #ifdef PEINT
  q*=.45;
  #endif
+if(uF>.5){float a=fract(vH*17.31+.13),b=fract(vH*41.7+.57);c*=mix(vec3(1.05,1.,.93),vec3(.955,1.,1.05),a)*(.93+.14*b)*(.95+.10*m2.g);}
  normal=normalize(normal+mat3(viewMatrix)*(t0*q.x+b0*q.y)*.42);diffuseColor.rgb=max(c,vec3(0.));roughnessFactor=r;}`;
 /** The light of the sky does not reach the hollows of the relief nor the corners painted in blue. */
 const AO=`{float o=mix(1.,gA,.85)*(1.-.72*gO);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=o*(1.-.4*gO);reflectedLight.directDiffuse*=1.-.30*gO;}`;

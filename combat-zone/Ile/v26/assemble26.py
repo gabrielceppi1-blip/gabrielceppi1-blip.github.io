@@ -22,7 +22,7 @@ PARTS={
  'routes':P('routes',**OUT('routes')),'caisses':P('caisses',**OUT('caisses')),'fermes':P('fermes',**OUT('fermes')),
  'maisons':{'textes':[['peaux25.js',"n!=='kit_enseigne'&&","!n.startsWith('kit_enseigne')&&"]],'data':[V+'maisons/pret']},
  'ligne13':P('ligne13'),'valbrune':P('valbrune'),'petites_maps':P('petites_maps',data=[V+'petites_maps/pret',V+'images/petites']),'deux_maps':P('deux_maps'),
- 'armes':P('armes'),'poignees':P('poignees',**OUT('poignees')),'fondu':P('fondu',**OUT('fondu')),'fluide':P('fluide',corr=[V+'fluide/corr_nets.json']),'reseau':P('reseau'),'skins':P('skins'),'beaute':P('beaute'),'collisions':P('collisions'),'butin':P('butin'),
+ 'armes':P('armes'),'poignees':P('poignees',**OUT('poignees')),'fondu':P('fondu',**OUT('fondu')),'fluide':P('fluide',corr=[V+'fluide/corr_nets.json']),'reseau':P('reseau'),'skins':P('skins'),'beaute':P('beaute'),'collisions':P('collisions'),'butin':P('butin'),'elimine':P('elimine'),
 }
 PRET=J(V+'pret26.json') if os.path.exists(V+'pret26.json') else {};sans=set(filter(None,A.get('sans','').split(',')));avec=set(filter(None,A.get('avec','').split(',')))
 for x in sans|avec:
@@ -70,7 +70,7 @@ for f in T:
     if f=='page.html' or f.endswith('.js'):T[f]=re.sub(r'\bv2\.5\b','v2.6',T[f])
 m=re.findall(r"\.join\('\.'\)\+'-(\d+)'",T['jeu.js']);
 if len(m)!=1:mal.append('VERSION du réseau introuvable dans jeu.js')
-else:T['jeu.js']=T['jeu.js'].replace(f".join('.')+'-{m[0]}'",f".join('.')+'-{int(m[0])+1}'");dit(f'version v2.6, réseau -{m[0]} → -{int(m[0])+1}')
+else:T['jeu.js']=T['jeu.js'].replace(f".join('.')+'-{m[0]}'",f".join('.')+'-{int(m[0])+2}'");dit(f'version v2.6, réseau -{m[0]} → -{int(m[0])+2}')  # +2: what is online already carries +1 (Valbrune), and the chests are no longer drawn the same way
 # ---------- data ----------
 N=D[:-1]+'.n/';shutil.rmtree(N,ignore_errors=True);os.makedirs(N)
 for f in os.listdir(D25):os.link(D25+f,N+f)

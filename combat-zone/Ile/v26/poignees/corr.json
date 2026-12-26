@@ -82,7 +82,7 @@
  [
   "recharges.js",
   "if(!own)return{jumeau,coupe(){}",
-  "if(!own)return{jumeau,FICHE,coupe(){}"
+  "if(!own)return{jumeau,FICHE,coupe(a){for(const k of a.autour??[])a.o.add(single(k))}"
  ],
  [
   "etabli.js",

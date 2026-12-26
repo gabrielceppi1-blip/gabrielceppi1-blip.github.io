@@ -21,7 +21,7 @@ c(F,"['garde',a.under[0]-.01,a.under[1]-.008,.026]","['garde',U[0]-.006,U[1]-.03
 # the fingers of the left hand leave the lamp alone
 c(F,"[how,lx,ly,lr]=L;","[how,lx0,ly,lr]=L,lp=how==='garde'&&L===a.hand&&a.side[2]&&a.set.laser?a.fit.laser.position:null,lx=lp&&Math.abs(-lp.z-lx0)<.074?lx0+(-lp.z>lx0?Math.max(-.034,-lp.z-.074-lx0):Math.min(.034,-lp.z+.074-lx0)):lx0;")
 c(F,"beam.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);","{const l=a.fit.laser.position;beam.position.set(a.side[2]?l.x+.014:0,l.y+(a.side[2]?0:-.014),l.z-.03)}")
-c('recharges.js',"if(!own)return{jumeau,coupe(){}","if(!own)return{jumeau,FICHE,coupe(){}")
+c('recharges.js',"if(!own)return{jumeau,coupe(){}","if(!own)return{jumeau,FICHE,coupe(a){for(const k of a.autour??[])a.o.add(single(k))}")
 c('etabli.js',"rayon.position.set(a.side[2]?a.side[2]+.022:0,a.side[1]+(a.side[2]?0:-.014),-a.side[0]-.03);","{const l=a.fit.laser.position;rayon.position.set(a.side[2]?l.x+.014:0,l.y+(a.side[2]?0:-.014),l.z-.03)}")
 c(F,"a.opts={};a.kind='';bore(a);","a.opts={};a.kind='';recolle(a);bore(a);")
 c(F,"y=MZ[0]-(k?.012:.03);show(mu,[y,MZ[1]],s);","B_=BOUT[a.n],y=(B_?B_[0]+(a.kind?a.longer:0):MZ[0])-(k?.012:.03);show(mu,[y,B_?B_[1]:MZ[1]],s).position.x=B_?B_[2]:0;")
