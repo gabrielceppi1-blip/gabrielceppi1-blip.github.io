@@ -12,7 +12,7 @@ export const M2V=globalThis.window?window.M2={RN,ILE,CIEL2,moment,get R(){return
 /** o: what the game lends (jeu.js, end of start). */
 export function branche(o){const{cz,W,CIEL,NEAR,sun,scene,camera,gl}=o;let R=null,t0=0;
  const h0=()=>7.5+(CIEL2.graine>>>4)%1000/1000*8.5,S=()=>(R?.t??0)-t0,heure=()=>M2V.fixe?.h??(h0()+S()*24/JOUR)%24,temps=()=>{const t=Math.max(0,S());return M2V.fixe?.w??tirage(CIEL2.graine+Math.floor(t/900),{duree:900}).a(t%900).w};CIEL2.s=S;CIEL2.cale=v=>{if(Math.abs(S()-v)>1.6)t0=(R?.t??0)-v};M2V.heure=heure;
- RN.fabrique=()=>{R=RN.R=rendu({gl,scene,camera,sun,suit:NEAR,nat:W.nat,temps:W.temps,oeil:W.eye,niv:(cz.opt?.q??cz.state.quality)>=3?'ultra':'normal'});R.vif=true;R.moment=()=>moment(heure(),temps());return R};
+ RN.camera=camera;RN.cible=()=>cz.composer?.renderTarget1;RN.fabrique=()=>{R=RN.R=rendu({gl,scene,camera,sun,suit:NEAR,nat:W.nat,temps:W.temps,oeil:W.eye,niv:(cz.opt?.q??cz.state.quality)>=3?'ultra':'normal'});R.vif=true;R.moment=()=>moment(heure(),temps());return R};
  /** For the pictures of the tests: M2.va(hour, weather) stops the clock there; M2.va() lets it go. */
  M2V.va=(h,w)=>{M2V.fixe=h===undefined?null:{h,w:w||"clair"};R.regle(R.moment())};
  const entre=W.enter,ciel=CIEL.va,choisit=W.choose,touffes=W.grass,ici=v=>{RN.ici=v;R.G.visible=v;CIEL.dome.visible=!v;if(v){R.monts();W.sea.visible=false}else{RN.portee=1;CL.boite.value.w=0;sun.target.position.set(0,0,0);sun.target.updateMatrixWorld()}};

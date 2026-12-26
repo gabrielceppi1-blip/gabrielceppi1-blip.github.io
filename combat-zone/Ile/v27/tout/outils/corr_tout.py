@@ -17,7 +17,7 @@ TOUT=[
 ['monde.js',".sort().map(n=>n.slice(0,-5))].map(n=>({n,D:json(n+'.json'),",".sort().map(n=>n.slice(0,-5)),...ILE2.modeles(json)].map(q=>q.D?q:{n:q,D:json(q+'.json')}).map(({n,D})=>({n,D,"],
 ['monde.js',"if(q[m]&&!COMMUN.test(m)&&q[m].every(n=>","if(q[m]&&!COMMUN.test(m)&&q[m].every(n=>M2||"],
 ['monde.js',"function floor(x,z,y){","function floor(x,z,y){if(M2&&!petite)return ILE2.plancher(x,z,y);"],
-['monde.js',"wet=terrain(X,Z)<niveau(X,Z)&&!road(X,Z);","wet=terrain(X,Z)<niveau(X,Z)&&!road(X,Z)&&!(M2&&!petite&&floor(X,Z,Y)>niveau(X,Z)+.02);"],
+['monde.js',"wet=terrain(X,Z)<niveau(X,Z)&&!road(X,Z);","wet=terrain(X,Z)<niveau(X,Z)&&!road(X,Z)&&!(M2&&!petite&&floor(X,Z,o.y+d.y*p)>niveau(X,Z)+.02);"],
 ['monde.js',"const grands=()=>[","const grands=()=>M2?ILE2.avant().filter(n=>F[n]?.attend):["],
 ['monde.js',"async function vallee(){if(batie)return;return encours??=(async()=>{if(here||petite)throw Error('la grande map : pas d’ici');if(ratee)throw Error('la grande map : page à recharger');","async function vallee(){if(batie)return;return encours??=(async()=>{if(here||petite)throw Error('la grande map : pas d’ici');if(ratee)throw Error('la grande map : page à recharger');if(M2){await arrive(grands());ratee=true;avance('bati',.06,1);await ILE2.batis({scene,gl,W:{A,toutes:all,nat:NAT,temps,tex:(n,s,o)=>tex(n,s,o)},A,DE,NAT,tex,la,bytes,uSol,uOmbre,uHaut,temps,eye,nail,leaf,PL,octree:octreeDoux,ouvre,avance:k=>avance('bati',k,1),PEAUX,BOITES});batie=true;ratee=false;avance('bati',1,1);return}"],
 ['monde.js',"const m=plan(id,A,json('portes.json'));","const m=ILE2.elargit(plan(id,A,json('portes.json')));"],
@@ -29,4 +29,6 @@ TOUT=[
 ['monde.js',"PEAUX,BOITES});batie=true;","PEAUX,BOITES,peaux});batie=true;"],
 ['murs.js',"SKIP=/^(Arme|","SKIP=/^(Arme|LG6|"],
 ['monde.js',"console.warn('sight',JSON.stringify([a,b]))","console.warn('sight',JSON.stringify([a,b]),(Error().stack??'').split('\\n').slice(2,8).join('<'))"],
+['jeu.js',"function tick(dt){","function tick(dt){/* the first picture can be older than the clock: a step of time below zero gave places that are no numbers, and sight() turned for ever */if(!(dt>0))dt=0;"],
+['reseau27.js',"C.push(dessus(x,z)+.03);","{const q=dessus(x,z)+.03;/* the hill over the tunnel is no step for whoever rides on a roof below */if(q<=y+.35)C.push(q)}"],
 ]

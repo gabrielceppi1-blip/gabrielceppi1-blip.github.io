@@ -22,6 +22,7 @@ def passe(nom,L):
 passe("beaute",json.load(open(S+"v26/beaute/corr.json",encoding="utf8")))
 passe("avant",AVANT)
 passe("base",json.load(open(M+"corr_base.json",encoding="utf8")))
+passe("tir",json.load(open(M+"corr_tir.json",encoding="utf8")))
 passe("carte",[[f,a,b] for f,L in json.load(open(CARTE+"/corr27.json",encoding="utf8")).items() for a,b in L])
 passe("tout",TOUT)
 if rate: sys.exit("%d retouches ratees"%rate)

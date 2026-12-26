@@ -14,7 +14,7 @@ def voie(x,y,r):  # P : [x, z du moteur]
     return any(abs(a[0]-x)<r and abs(a[1]+y)<r and ((a[0]-x)**2+(a[1]+y)**2)**.5<r for a in rail)
 otes=0
 for n in C['inst']:
-    if n.startswith(('rocher','arbre','sapin','buisson','souche','auto2','caisse','tonneaux','palettes')):
+    if n.startswith(('rocher','arbre','sapin','buisson','souche','auto2','caisse','tonneaux','palettes','feu_passage','barriere_levante')):
         r=3.4 if n.startswith('rocher') else 2.6;L=[m for m in C['inst'][n] if not voie(m[0],m[1],r+(m[4] if n.startswith('rocher') else 0))];otes+=len(C['inst'][n])-len(L);C['inst'][n]=L
 def pres(s): return any(((a[0]-(s[0]+s[2])/2)**2+(a[1]-(s[1]+s[3])/2)**2)**.5<1.5 for a in rail)
 s0=RS['solides'];RS['solides']=[s for s in s0 if not pres(s)];print('otes de la voie :',otes,'objets,',len(s0)-len(RS['solides']),'murs',[s for s in s0 if pres(s)][:4])

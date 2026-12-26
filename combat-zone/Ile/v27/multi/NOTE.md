@@ -1,13 +1,27 @@
 # Multijoueur aux nouveaux graphismes, adresse cachée …/#g2 (S/v27/multi)
 ## L'idée
-Second programme (m2.js) servi pour #m2 et #g2 ; jeu.js inchangé. #g2 = le jeu normal, menus compris ; chaque petite map garde murs, sols, objets, décor ; lumière, ciel, heure, pluie, herbe, ombres viennent de rendu.js.
-- `neuf/g2.js` la recette (monte, quitte, ombres figées, numéro du ciel) ; `neuf/lieux_g2.js` ce qu'une map demande à part, et où sont ses lampes.
-- Fabriquer : `DEV=1 python3 outils/lien.py` → S/web/g2. Pour un vrai lien : `python3 outils/lien.py <dossier> <sources>`.
-- Retouches de rendu.js à reporter, mot pour mot [avant, après] : `rendu_retouches.json`. Retouches du jeu en plus de moteur/corr.json : les dernières de corr.json (à partir de « import … g2.js »).
-- Essai : `VUES="nom|heure|temps|x,y|vers x,y,dz" MAPS=moulin,quai7 bash outils/lance.sh <nom> carte.cjs 5` ; avec le programme d'aujourd'hui : `PRE=av_ HASH='#verif'`. Attendre : outils/attends.sh.
-## État
-- Le Moulin marche (log/a1.log) : 0 erreur, 281 programmes 0 raté, 1,09 à 1,21 M de triangles, 368 à 547 dessins. Planche vues/P1.jpg.
-- Les 20 maps (18 multi + Valbrune, Ligne 13) marchent et s'enchaînent dans la même page : log/s1.log, planche vues/P2.jpg ; 0 erreur, 0 programme raté.
-- Escarmouche (8 lieux) : leur lumière est cuite pour une heure ; ils ne prennent que le ciel et ses nuages (ESCMOUCHE dans lieux_g2.js), planche vues/P4.jpg.
-- Ombre au couchant et nuit éclaircies (clairs, g2.js). Maps lourdes : `detail` dans lieux_g2.js.
-- Numéro du ciel : neuf/numero.js, envoyé avec la map (reseau.js, message « go »). Jamais essayé à deux ordinateurs.
+Un second programme (m2.js) est servi pour #m2 et #g2 ; jeu.js reste pareil à l'octet. #g2 = le jeu normal, menus compris ; sur chaque petite map, murs, sols, objets et décor restent, tandis que lumière, ciel, heure, pluie, herbe, lampes et ombres viennent de rendu.js.
+- `neuf/g2.js` la recette : monte / quitte une map, ombres figées (copies qui ne servent qu'à la grande ombre), `clairs` (ombre au couchant et nuit plus lisibles), Escarmouche.
+- `neuf/lieux_g2.js` ce qu'une map demande à part : `ciel` (Valbrune, Ligne 13 : longue nuit), `detail` (maps lourdes), `force`, `lampes`, et ESCMOUCHE.
+- `neuf/numero.js` le numéro du ciel, envoyé avec la map (reseau.js, message « go »).
+- Fabriquer : `DEV=1 python3 outils/lien.py` → S/web/g2. Pour un vrai lien : `python3 outils/lien.py <dossier du lien> <sources>` (même usage que moteur/outils/lien.py, qu'il remplace : il sert aussi #m2).
+## À reporter
+- rendu.js : `rendu_retouches.json`, 19 paires [avant, après] mot pour mot. Vérifié : 19 sur 19 sur v27/moteur, 18 sur 19 sur v27/tout du 26 déc. (la 19e, `on:`, à la main : y ajouter #g2). Dedans : lampes blanc chaud (0xffcd98 au lieu d'orange), arme et bras à un tiers de la lumière d'une lampe proche, `quitte`, `seul` / `derive` (ciel seul), `siens`, `tout`, `grand`, `points`, `garde`, `force`.
+- Le jeu : corr.json, à partir de la ligne « import … g2.js » (les lignes d'avant sont celles de moteur).
+## Essais
+`VUES="nom|heure|temps|x,y ou A ou B|vers x,y,dz" MAPS=moulin,quai7 bash outils/lance.sh <nom> carte.cjs 5` ; programme d'aujourd'hui : `PRE=av_ HASH='#verif'` ; heure vide = celle du numéro. COMPTE=1 : triangles et dessins. Parties entières : partie.cjs avec VIDE=1. Attendre : outils/attends.sh <nom> 580. Même ciel pour un même numéro : node outils/ciel_pareil.mjs. Planche : vues/PLANCHE.jpg.
+## Fini
+- 18 maps de multi + Valbrune + Ligne 13 : tout le rendu, l'une après l'autre dans la même page, 0 erreur, 0 programme raté (log/s1, h1, p1, p2, z1, z9).
+- Escarmouche (8 lieux) : leur lumière est cuite pour une heure ; ils ne prennent que le ciel et ses nuages qui bougent (log/e2, vues/P4.jpg).
+- Parties contre bots jusqu'au bout : Moulin 3 fois, Cité 2 fois, Quai 7, Hameau, Fonderie ; 0 erreur (log/f1, f2). Valbrune : seulement la première manche.
+- Retour à l'île depuis #g2 : même image qu'avant (vues/P6.jpg). #m2 marche encore (log/m2).
+- Piège trouvé : derrière l'écran de chargement le jeu dessine une fois avec un pinceau vide (`pret`, jeu.js) ; un ciel réglé à ce moment donne des ombres noires. Corrigé dans g2.js (VRAI).
+- Ultra puis Normal en pleine partie sur Le Moulin : marche, 1,3 à 1,6 M de triangles en Ultra (log/u1).
+## Mesures (carte simulée : aucune vitesse réelle connue)
+- Triangles et dessins par image en Normal, au pire des 4 vues : Moulin 0,90 M / 365 ; Quai 7 0,98 M / 439 ; Fonderie 0,94 M / 505 ; Gare 1,25 M / 526 ; Casse 1,23 M / 562 (1,48 M aujourd'hui) ; Cité 1,32 M / 732 ; Ruines 1,27 M / 720 ; Marché 1,38 M / 673 ; Hameau 1,24 M / 559 ; Bourg 1,50 M / 630 (1,48 M aujourd'hui) ; Valbrune environ 1,7 M / 1100 (1,77 M aujourd'hui).
+- Une image sur 3,5 s redessine la grande ombre : 0,1 à 1,6 M de triangles en plus.
+- Chargement, nos propres étapes : 0,1 à 1,8 s par map (processeur seul). Chronos entiers bruyants : log/t2 et t2_av.
+## Reste
+1. Un vrai PC : images par seconde, temps de chargement. 2. Deux ordinateurs : même ciel (le message est posé, jamais envoyé pour de vrai). 3. Passer sous 500 dessins (Marché, Cité, Ruines, Bourg, Valbrune) : ce sont les matières des maisons, déjà là aujourd'hui.
+## Encore laid
+Grands murs flous de près (Cité, Ruines) : à revoir en matières entières ; sol de La Fonderie uni ; sapins de Ligne 13 et de La Scierie à grosses palmes (déjà là, pas changés) ; monument de Valbrune presque noir ; phrases des maps qui disent une heure (La Cale « au petit jour », Valbrune « la nuit tombe ») alors que l'heure est tirée.
