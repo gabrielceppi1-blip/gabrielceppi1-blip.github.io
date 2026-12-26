@@ -1,35 +1,40 @@
 """Ce qui se calcule : hauteur des tours, arbres, rochers, abris, tyroliennes, tireurs, butin, robots."""
 from plan import *
-for b in BAT:
-    if b['lieu'] in('TOURS','EAU-QUI-DORT',"L'ANTENNE") and not b['mer']: b['z']=round(float(np.median(lire(z,np.array(b['poly'].exterior.coords)))),2)
-    if b['n']=='loge_ile': b['z']=round(float(lire(z,[(b['x'],b['y'])])[0]),2)
 r27=np.random.default_rng(2)
 tout=unary_union([b['poly'] for b in BAT]).buffer(2.5);voie=unary_union([LineString(v['P']).buffer(v['l']/2+1.8) for v in VOIES]+[LineString(RP[i:i+2]).buffer(4.5) for i in range(len(RP)-1) if not TUN[i]]+[LineString(riv).buffer(8)]+LAC)
-plats=unary_union([p.buffer(1) for p,h,t in PLATS if h is not None]);bloque=masque(tout)|masque(voie)|~masque(cote.buffer(-9))
+bloque=masque(tout)|masque(voie)|~masque(cote.buffer(-7))
 pg=np.gradient(z);pen=np.degrees(np.arctan(np.hypot(pg[0],pg[1])))
-CLAIR=[(c[1],c[2]) for c in COLLINES if c[0] not in('Butte Barbue','Motte-Verte')]
+CLAIR=[(c[1],c[2]) for c in COLLINES]+[(14,184),(-368,-52)]
 def libre(x,y,p=52):
-    if any((x-a)**2+(y-b)**2<24**2 for a,b in CLAIR): return False
-    j,i=int(round(y))-Y0,int(round(x))-X0;return not bloque[j,i] and pen[j,i]<p
-neige=lambda x,y:1/(1+np.exp(-(np.minimum((x-186)*.8,y-232)+9*np.sin(x/23)+8*np.sin(y/17))/11))
-ARBRES=[]
-for (n,pts,k) in BOIS:
-    P=Polygon(spline(pts,True,4));a,b,c,d_=P.bounds;pas=6.6/math.sqrt(k)
-    for x in np.arange(a,c,pas):
-        for y in np.arange(b,d_,pas):
-            u,v=x+r27.uniform(-.42,.42)*pas,y+r27.uniform(-.42,.42)*pas
-            if P.contains(Point(u,v)) and libre(u,v): ARBRES.append((round(u,1),round(v,1),'sapin' if neige(u,v)>.4 or r27.random()<(.55 if v>300 else .2) else 'feuillu',round(r27.uniform(.8,1.25),2)))
-for _ in range(1500):
-    u,v=r27.uniform(-590,590),r27.uniform(-520,560)
-    if cote.contains(Point(u,v)) and libre(u,v,35) and not plats.contains(Point(u,v)): ARBRES.append((round(u,1),round(v,1),'sapin' if neige(u,v)>.4 else 'feuillu',round(r27.uniform(.7,1.2),2)))
-# arbres dans les quartiers, entre les maisons
+    e=min((x-a)**2+(y-b)**2 for a,b in CLAIR)
+    if e<20**2 or e<46**2 and (int(x*7)*31+int(y*7)*17)%10<7: return False
+    j,i=int(round(y))-Y0,int(round(x))-X0;return 0<=j<H_ and 0<=i<W and not bloque[j,i] and pen[j,i]<p
+zlisse=gf(z,6);nb=bru(18)
+NEI=1/(1+np.exp(-(np.minimum((zlisse-45+nb*3.2)/2.2,(gx*.75+gy-300+nb*14)/14))))
+def neige(x,y):
+    if np.ndim(x)==0: return float(NEI[min(max(int(round(y))-Y0,0),H_-1),min(max(int(round(x))-X0,0),W-1)])
+    return map_coordinates(NEI,[np.clip(np.asarray(y)-Y0,0,H_-1),np.clip(np.asarray(x)-X0,0,W-1)],order=1)
+nf=bru(22)*.75+bru(9)*.45;DENS=np.zeros(z.shape)
+for (x,y,a,b,t,k) in BOIS:
+    c,s_=math.cos(math.radians(t)),math.sin(math.radians(t));u,v=gx-x,gy-y;r=np.sqrt(((u*c+v*s_)/a)**2+((-u*s_+v*c)/b)**2);DENS=np.maximum(DENS,k*np.clip((1.12-r+.30*nf)*3.2,0,1))
+ARBRES=[];pas=6.2
+def essence(u,v): return 'sapin' if neige(u,v)>.4 or r27.random()<.12+.6*np.clip((z[int(round(v))-Y0,int(round(u))-X0]-22)/22,0,1) else 'feuillu'
+for x in np.arange(X0+20,X1-20,pas):
+    for y in np.arange(Y0+20,Y1-20,pas):
+        u,v=x+r27.uniform(-.45,.45)*pas,y+r27.uniform(-.45,.45)*pas;j,i=int(round(v))-Y0,int(round(u))-X0
+        if terre[j,i] and r27.random()<DENS[j,i]*.95+.012*(nf[j,i]>-.2) and libre(u,v): ARBRES.append((round(u,1),round(v,1),essence(u,v),round(r27.uniform(.78,1.25),2)))
 for q in Q:
-    k={'residentiel':46,'ville':22,'village':10,'manoir':30,'lac':16,'chateau':16,'buildings':18,'gare':10,'neige':24,'stade':26}.get(q['g'],8);c=0
-    for _ in range(900):
+    k={'residentiel':60,'ville':26,'village':16,'manoir':30,'lac':22,'chateau':10,'buildings':26,'gare':10,'neige':22,'stade':24}.get(q['g'],8);c=0;B=[b['poly'].centroid for b in BAT if b['lieu']==q['id']]
+    for _ in range(1500):
         if c>=k: break
-        u,v=q['c'][0]+r27.uniform(-1,1)*q['r'][0],q['c'][1]+r27.uniform(-1,1)*q['r'][1]
-        if libre(u,v): ARBRES.append((round(u,1),round(v,1),'sapin' if q['g']=='neige' else 'feuillu',.7));c+=1
-# haies et alignements le long des routes de campagne : abris tous les 30 a 40 m quand rien d'autre n'est pres
+        p=B[int(r27.integers(0,len(B)))];u,v=p.x+r27.normal(0,20),p.y+r27.normal(0,20)
+        if libre(u,v): ARBRES.append((round(u,1),round(v,1),'sapin' if neige(u,v)>.4 else 'feuillu',.7));c+=1
+# bosquets poses la ou une vue rasante filait trop loin (bosquets.json, calcule par controle.py)
+import os
+for (x,y) in (json.load(open(D+'outils/bosquets.json')) if os.path.exists(D+'outils/bosquets.json') else []):
+    for _ in range(26):
+        a_=r27.uniform(0,6.28);d_=abs(r27.normal(0,7.5));u,v=x+d_*math.cos(a_),y+d_*math.sin(a_)
+        if libre(u,v): ARBRES.append((round(u,1),round(v,1),essence(u,v),round(r27.uniform(.8,1.2),2)))
 TA=np.array([(a[0],a[1]) for a in ARBRES]);ABRIS=[];batu=unary_union([b['poly'] for b in BAT if b['n'] not in SOLS])
 genres=['rocher','muret','voiture','bottes','rondins','conteneur']
 for v in VOIES:
@@ -43,9 +48,9 @@ for v in VOIES:
             u=p+nrm*s_*(v['l']/2+r27.uniform(4.5,8))
             if libre(*u,40): ABRIS.append((round(float(u[0]),1),round(float(u[1]),1),genres[int(r27.integers(0,4))] if v['g']!='chemin' else genres[int(r27.choice([0,1,3,4]))],round(math.degrees(math.atan2(t[1],t[0])))));break
 # les trous restants, au milieu des champs : rocher ou muret a moins de 26 m
-xs=np.arange(-580,580,26)
+xs=np.arange(-740,750,26)
 for x in xs:
-    for y in np.arange(-510,550,26):
+    for y in np.arange(-620,630,26):
         if not cote.buffer(-14).contains(Point(x,y)): continue
         u,v=x+r27.uniform(-6,6),y+r27.uniform(-6,6)
         if not libre(u,v,38): continue
@@ -54,14 +59,15 @@ for x in xs:
 def h(x,y): return round(float(lire(z,[(x,y)])[0]),1)
 def toit(n,l): b=[b for b in BAT if b['n']==n and b['lieu']==l][0];return b['x'],b['y'],round(b['z']+b['h'],1)
 A1,V1,B1=[toit(k,'VERTIGE') for k in('immeuble_arcades','immeuble_vollaire','immeuble_belvedere')]
-TYRO=[dict(n="Montée de l'Aiguille",de=[452,408,h(452,408)+7],a=[478,456,h(478,456)+4],sens='monte'),
-dict(n='Montée du Piton',de=[176,-304,h(176,-304)+7],a=[206,-256,h(206,-256)+4],sens='monte'),
-dict(n='Saut du Piton',de=[204,-246,h(204,-246)+4],a=[100,-206,h(100,-206)+3],sens='descend'),
+CO={c[0]:(c[1],c[2]) for c in COLLINES}
+def ty(n,p,q,sens,hp=4,hq=3): return dict(n=n,de=[round(p[0]),round(p[1]),round(h(*p)+hp,1)],a=[round(q[0]),round(q[1]),round(h(*q)+hq,1)],sens=sens)
+ch,pi,ai,br=CO['La Chaîne'],CO['LE PITON'],CO["L'AIGUILLE"],CO['Butte Rousse']
+TYRO=[ty("Montée de l'Aiguille",(330,452),(ai[0]-8,ai[1]-6),'monte',7,4),ty('Montée du Piton',(-66,-68),(pi[0]-5,pi[1]+3),'monte',7,4),ty('Saut du Piton',(pi[0]+4,pi[1]+5),(30,-46),'descend'),
 dict(n='Belvédère > Vollaire',de=list(B1),a=list(V1),sens='descend'),dict(n='Vollaire > Arcades',de=list(V1),a=list(A1),sens='descend'),
-dict(n='Descente du Guet',de=[-338,30,h(-338,30)+4],a=[-374,-50,h(-374,-50)+3],sens='descend'),
-dict(n='Descente des Buses',de=[-306,256,h(-306,256)+4],a=[-196,284,h(-196,284)+3],sens='descend'),
-dict(n='Plongeon du Barrage',de=[262,284,h(262,284)+4],a=[292,200,h(292,200)+3],sens='descend')]
+ty('Descente de la Plage',(-10,190),(-58,196),'descend') if 0 else ty('Saut du Cap',(-600,40),(-548,-34),'descend'),
+ty('Plongeon du Barrage',(214,298),(196,196),'descend'),ty('Descente Rousse',(br[0]-4,br[1]+4),(-404,330),'descend')]
 for t in TYRO: t['long']=round(math.dist(t['de'],t['a']));t['pente_deg']=round(math.degrees(math.atan2(t['a'][2]-t['de'][2],math.dist(t['de'][:2],t['a'][:2]))))
-SNIPE=[dict(n=c[0],x=c[1],y=c[2],z=h(c[1],c[2])) for c in COLLINES if c[0] not in('Butte Barbue','Motte-Verte')]
+SNIPE=[dict(n=c[0],x=round(c[1]),y=round(c[2]),z=h(c[1],c[2])) for c in COLLINES if c[0] not in('Dune aux Goélands',)]
+SNIPE.append(dict(n='Crête du Creux',x=14,y=184,z=h(14,184)));SNIPE.append(dict(n='Crête Ouest',x=-368,y=-52,z=h(-368,-52)))
 d_=[b for b in BAT if b['n']=='chateau_ouest'][0];cx,cy=d_['poly'].centroid.coords[0];SNIPE+=[dict(n='Donjon',x=round(cx),y=round(cy),z=round(d_['z']+20)),dict(n='Toit du Belvédère',x=B1[0],y=B1[1],z=B1[2])]
-p_=[b for b in BAT if b['n']=='phare_pet'][0];SNIPE.append(dict(n='Le Phare',x=p_['x'],y=p_['y'],z=p_['z']+19))
+p_=[b for b in BAT if b['n']=='phare_pet'][0];PHARE=dict(n='Le Phare',x=p_['x'],y=p_['y'],z=p_['z']+19)

@@ -548,3 +548,8 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 
 ## 26 décembre 2026, 2 h 40
 - Consommer moins : équipes neuves et légères, peu à la fois. Basculer dans une **conversation toute neuve** dès que la V2.6 est en ligne (pas « la suite du jeu », à fermer), avec tout ce carnet.
+
+## 26 décembre 2026, 5 h : plan de Montambre 2
+- Premier plan : « ça me paraît encore un peu trop rectangulaire. Inspire-toi de Fortnite saison 1 ». Refait : île découpée, routes sinueuses, quartiers de tailles et de sens différents (combat-zone/Ile/v27/plan). En attente de son accord avant de construire.
+- « Éliminé par » en haut au milieu sous le classement, qui s'efface après la réapparition : fait.
+- Personnages 3D : à la fin.

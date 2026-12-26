@@ -1,13 +1,13 @@
 from elements import *
 from PIL import Image
 import base64,io,subprocess,os,pickle
-S_=2000/1280;YH,YB=694,-872;PW,PH=2000,round((YH-YB)*S_)
-def X(x): return (x+640)*S_
+XG=-752;S_=2000/1520;YH,YB=688,-1002;PW,PH=2000,round((YH-YB)*S_)
+def X(x): return (x-XG)*S_
 def Y(y): return (YH-y)*S_
 # ------ fond
-px,py=np.meshgrid((np.arange(PW)+.5)/S_-640,YH-(np.arange(PH)+.5)/S_)
+px,py=np.meshgrid((np.arange(PW)+.5)/S_+XG,YH-(np.arange(PH)+.5)/S_)
 def ech(a,o=1): return map_coordinates(a,[np.clip(py-Y0,0,H_-1),np.clip(px-X0,0,W-1)],order=o,mode='nearest')
-zz=ech(gf(z,.8),3);dist=ech(edt(~terre));dehors=np.maximum(np.abs(px)-640,np.maximum(py-600,-600-py)).clip(0);dist=dist+dehors
+zz=ech(gf(z,.8),3);dist=ech(edt(~terre));dehors=np.maximum(np.abs(px)-768,np.abs(py)-688).clip(0);dist=dist+dehors
 T=ech(terre.astype(float));dedans=ech(edt(terre));zs=ech(gf(np.where(terre,z,0),1.6),3)
 gyy,gxx=np.gradient(zs*S_);gyy=-gyy;nx,ny=-gxx*1.7,-gyy*1.7;nl=np.sqrt(nx*nx+ny*ny+1);L=np.array([-.52,.55,.66]);L/=np.linalg.norm(L);om=(nx*L[0]+ny*L[1]+L[2])/nl/L[2]
 large=ech(gf(np.where(terre,z,0),9),1);gy2,gx2=np.gradient(large*S_);om2=1+(gx2*.62+gy2*.62)*1.1*-1*-1
@@ -34,32 +34,35 @@ NU=bool(os.environ.get('NU'))
 if not NU: sol*=np.clip(.30+.70*om,.55,1.26)[...,None]
 ea=mel(np.ones((PH,PW,3))*C('#7fdbe0'),C('#3fb0d0'),dist/38);ea=mel(ea,C('#2c8fc0'),(dist-30)/110);ea=mel(ea,C('#2379ad'),(dist-120)/200);ea=mel(ea,C('#ffffff'),(1-np.abs(dist-3.2)/1.7)*.75);ea=mel(ea,C('#ffffff'),(1-np.abs(dist-9.5)/1.0)*.32);ea=mel(ea,C('#5cc3dc'),(n2-.55)*.8)
 if NU:
-    ea=mel(ea,C('#2f93c4'),np.clip(np.maximum(1-(np.minimum(640-np.abs(px),600-np.abs(py))-4)/55,(dist-45)/60),0,1))
+    ea=mel(ea,C('#2f93c4'),np.clip(np.maximum(1-(np.minimum(766-np.abs(px),686-np.abs(py))-4)/55,(dist-45)/60),0,1))
 img=mel(ea,sol,np.clip((T-.35)/.3,0,1))
 Image.fromarray(img.clip(0,255).astype('u1')).save('fond.png',compress_level=3)
 # ------ vecteurs
 o=[];a=o.append
 def ch(P,f=False): return 'M'+'L'.join(f"{X(p[0]):.1f} {Y(p[1]):.1f}" for p in P)+('Z' if f else '')
-def pol(p,**k): return f'<path d="{ch(p.exterior.coords,True)}" '+' '.join(f'{i.replace("_","-")}="{v}"' for i,v in k.items())+'/>'
+def pol(p,**k):
+    if hasattr(p,'geoms'): return ''.join(pol(g,**k) for g in p.geoms)
+    return f'<path d="{ch(p.exterior.coords,True)}" '+' '.join(f'{i.replace("_","-")}="{v}"' for i,v in k.items())+'/>'
 def lig(P,**k): return f'<path d="{ch(P)}" fill="none" stroke-linecap="round" stroke-linejoin="round" '+' '.join(f'{i.replace("_","-")}="{v}"' for i,v in k.items())+'/>'
 # eau interieure
 for i,(l,P) in enumerate(zip(LACS,LAC)):
     a(pol(P,fill='#e9f6fd' if l.get('gel') else '#4bb9d6',stroke='#f3e3b0' if not l.get('gel') else '#ffffff',stroke_width=7));
     if l.get('gel'):
-        for w in ([(222,340),(262,372),(300,352)],[(262,372),(268,410)],[(262,372),(286,330)]): a(lig(w,stroke='#a9d2ea',stroke_width=3))
+        for w in ([(140,352),(168,372),(212,360)],[(168,372),(160,412)],[(168,372),(190,330)]): a(lig(w,stroke='#a9d2ea',stroke_width=2.5))
     else: a(pol(P.buffer(-14),fill='#2f9fc6'));a(pol(P.buffer(-34),fill='#2790ba'))
-RV=[p for p in riv if cote.buffer(5).contains(Point(*p))];a(lig(RV,stroke='#f3e3b0',stroke_width=26));a(lig(RV,stroke='#4bb9d6',stroke_width=19));a(lig(RV,stroke='#9fe3ee',stroke_width=3,stroke_dasharray='14 26'))
+RV=[p for p in riv if cote.buffer(1).contains(Point(*p))];a(lig(RV,stroke='#e8d9a6',stroke_width=17));a(lig(RV,stroke='#4bb9d6',stroke_width=12));a(lig(RV,stroke='#c9f1f6',stroke_width=2.5,stroke_dasharray='9 15'))
 a(pol(ILE,fill='#a9cf63',stroke='#f1dda2',stroke_width=8))
-CH=[([(-150,432),(-84,450),(-86,486),(-150,476)],'ble'),([(-78,452),(-20,446),(-14,488),(-78,488)],'labour'),([(-10,444),(34,432),(60,480),(-8,494)],'vert'),([(-128,336),(-108,338),(-112,412),(-140,410)],'vert'),([(44,350),(62,352),(66,400),(46,396)],'labour'),([(-24,262),(2,256),(10,286),(-20,300)],'ble'),([(-60,-476),(20,-486),(30,-452),(-22,-444)],'vert')]
+CH=[([(-64,-438),(-40,-430),(-46,-392),(-72,-396)],'ble'),([(-30,-500),(-4,-516),(18,-498),(-8,-470)],'labour'),([(104,-476),(140,-462),(130,-432),(106,-440)],'vert'),([(66,-520),(96,-512),(92,-474),(66,-496)],'ble'),([(-100,-470),(-62,-462),(-70,-446),(-104,-448)],'vert'),([(120,-424),(142,-414),(134,-402),(114,-404)],'labour'),([(-86,-540),(-52,-556),(-36,-536),(-70,-522)],'vert')]
+json.dump([dict(genre=g,contour=P) for P,g in CH],open('champs.json','w'))
 for P,g in CH: a(f'<path d="{ch(P,True)}" fill="url(#{g})" stroke="#7d8f3c" stroke-width="3"/>')
 # chemins, routes
 for v in VOIES:
-    if v['g']=='chemin': a(lig(v['P'],stroke='#8d6f47',stroke_width=9,opacity=.55));a(lig(v['P'],stroke='#ecd2a0',stroke_width=6))
+    if v['g']=='chemin': a(lig(v['P'],stroke='#8d6f47',stroke_width=8,opacity=.5));a(lig(v['P'],stroke='#ecd2a0',stroke_width=5))
 R_=[v for v in VOIES if v['g']!='chemin']
-for v in R_: a(lig(v['P'],stroke='#5b5348',stroke_width=17 if v['l']>5 else 12))
-for v in R_: a(lig(v['P'],stroke='#e9b99a' if v['g']=='paves' else '#fbf4e2',stroke_width=12 if v['l']>5 else 8))
+for v in R_: a(lig(v['P'],stroke='#5b5348',stroke_width=15 if v['l']>5 else 11))
+for v in R_: a(lig(v['P'],stroke='#e9b99a' if v['g']=='paves' else '#fbf4e2',stroke_width=10.5 if v['l']>5 else 7))
 for v in R_:
-    if v['g']=='route' and v['l']>6: a(lig(v['P'],stroke='#cdbf9f',stroke_width=2,stroke_dasharray='14 14'))
+    if v['g']=='route' and v['l']>6: a(lig(v['P'],stroke='#cdbf9f',stroke_width=1.8,stroke_dasharray='12 14'))
 def ponts(P,m,l):
     for i,j in troncons(m,P):
         i,j=max(i-3,0),min(j+3,len(P)-1);s=P[i:j+1];t=np.gradient(s,axis=0);t/=np.hypot(*t.T)[:,None];n=np.c_[-t[:,1],t[:,0]]
@@ -131,8 +134,10 @@ for i,b in enumerate(mai):
     if b['h']>4.5 and not b['mer'] and not n.startswith(('grue','cheminee','citerne','silos','fontaine','heliport','barrage','tuyaux','concasseur','cimetiere','chateau','stade','grande_serre','serre','mat_','tente','hangar')):
         k=min(b['h'],50)*.36;q_=b['poly'].buffer(-.7);a(pol(q_.union(affinity.translate(q_,0,k)).convex_hull,fill=fonce(toitc(b,i),.62),stroke='#3d3330',stroke_width=2.2))
         if b['h']>18:
-            c_=b['poly'].bounds
-            for e in range(1,int(k/2.1)): a(f'<path d="M{X(c_[0]+1.6):.1f} {Y(c_[1]+e*2.1):.1f}H{X(c_[2]-1.6):.1f}" stroke="#ffe9a8" stroke-width="1.5" stroke-dasharray="4 3" opacity=".85"/>')
+            pt=list(q_.exterior.coords);sg=1 if q_.exterior.is_ccw else -1
+            for (ax,ay),(bx_,by_) in zip(pt,pt[1:]):
+                if -(bx_-ax)*sg<-1.5:
+                    for e in range(1,int(k/2.2)): a(f'<path d="M{X(ax+(bx_-ax)*.08):.1f} {Y(ay+(by_-ay)*.08+e*2.2):.1f}L{X(bx_-(bx_-ax)*.08):.1f} {Y(by_-(by_-ay)*.08+e*2.2):.1f}" stroke="#ffe9a8" stroke-width="1.4" stroke-dasharray="3.4 2.6" opacity=".9"/>')
         b=dict(b,y=b['y']+k)
     if n in('cargo_ind','navire_quai') or 'chalutier' in n: a(bateau(b,'#b5482a' if n=='cargo_ind' else '#2d5f86' if n=='navire_quai' else '#e0574a',0));continue
     if n.startswith('grue_') or n=='grue_quai_ind':
@@ -175,7 +180,7 @@ b=[b for b in BAT if b['n']=='chateau_cour'][0]
 for (dx,dy,r_) in((-21,-18,5),(21,-18,5),(21,17,5),(-19,14,7.5),(-5,-20,3.6),(5,-20,3.6)):
     u,v=tourne(dx,dy,b['tour']);a(f'<circle cx="{X(b["x"]+u):.0f}" cy="{Y(b["y"]+v):.0f}" r="{r_*S_:.0f}" fill="#7a8090" stroke="#33363f" stroke-width="3"/><circle cx="{X(b["x"]+u):.0f}" cy="{Y(b["y"]+v):.0f}" r="{r_*S_*.45:.0f}" fill="#a3a9b6"/>')
 # petit train
-for dep in (18,int(len(RP)*.62)):
+for dep in (int(len(RP)*.44),int(len(RP)*.67)):
     for k in range(4):
         i=(dep+k*9)%len(RP);p=RP[(i+4)%len(RP)];t=RP[(i+7)%len(RP)]-RP[(i+1)%len(RP)];g=math.degrees(math.atan2(t[1],t[0]))
         a(f'<g transform="translate({X(p[0]):.1f} {Y(p[1]):.1f}) rotate({-g:.1f})"><rect x="-13" y="-8" width="26" height="16" rx="{7 if k in(0,3) else 3}" fill="{"#e23b2e" if k in(0,3) else "#ffd23f"}" stroke="#2b1c1a" stroke-width="3"/><rect x="-7" y="-3" width="14" height="6" fill="#fff"/></g>')
@@ -187,32 +192,31 @@ for t in TYRO:
     p,q_=t['de'],t['a']
     if t['n'].startswith(('Belv','Voll')): p,q_=[p[0],p[1]+15],[q_[0],q_[1]+12]
     a(f'<path d="M{X(p[0]):.0f} {Y(p[1]):.0f}L{X(q_[0]):.0f} {Y(q_[1]):.0f}" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M{X(p[0]):.0f} {Y(p[1]):.0f}L{X(q_[0]):.0f} {Y(q_[1]):.0f}" stroke="#e0218a" stroke-width="5" stroke-linecap="round" {"" if t["sens"]=="monte" else "stroke-dasharray=\'10 9\'"}/>')
-POS={"Montée de l'Aiguille":(440,424),'Montée du Piton':(176,-296),'Saut du Piton':(150,-226),'Belvédère > Vollaire':(44,112),'Descente du Guet':(-362,-6),'Descente des Buses':(-248,265),'Plongeon du Barrage':(284,232)}
-for n,(x,y) in POS.items(): a(ico(X(x),Y(y),'tyro',.92))
-SP=dict(DX={}) 
-DEC={"L'AIGUILLE":(8,20),'LE PITON':(12,8),'Toit du Belvédère':(-6,-20),'Le Barrage':(-4,14),'Donjon':(-12,14)}
-for s in SNIPE: dx,dy=DEC.get(s['n'],(0,8));a(ico(X(s['x']+dx),Y(s['y']+dy),'snip',.92))
+POS={'Belvédère > Vollaire':None,'Vollaire > Arcades':None}
+DECT={}
+exec(open('noms.py').read())
+for t in TYRO:
+    if t['n'] in POS and POS[t['n']] is None: continue
+    x,y=POS.get(t['n'],((t['de'][0]+t['a'][0])/2,(t['de'][1]+t['a'][1])/2));a(ico(X(x),Y(y),'tyro',.82))
+for s in SNIPE: dx,dy=DEC.get(s['n'],(0,8));a(ico(X(s['x']+dx),Y(s['y']+dy),'snip',.86))
 for b in BAT:
-    if b['n'] in('grue_haute_ind','grue_basse_ind') : a(ico(X(b['x']-4),Y(b['y']-2),'grue',.92))
-a(ico(X(467),Y(-428),'grue',.92))
-for n,x,y in GARES: a(ico(X(x),Y(y)-4,'gare',1.0 if n.startswith('GARE') else .78))
+    if b['n'] in('grue_haute_ind','grue_basse_ind') : a(ico(X(b['x']-4),Y(b['y']-2),'grue',.82))
+gq=[b for b in BAT if b['n']=='grue_quai_ind'];a(ico(X(gq[2]['x']),Y(gq[2]['y']+18),'grue',.86))
+for n,x,y in GARES: a(ico(X(x),Y(y)-4,'gare',.95 if n.startswith('GARE') else .72))
 for b in BAT:
     if b['n'] in('guet_ind','belvedere_bois','mirador_ind'):
-        s=min((math.hypot(b['x']-k['x'],b['y']-k['y']) for k in SNIPE));
-        if s>40: a(ico(X(b['x']),Y(b['y']),'tour',.8))
-NOMS=[('CLAIR-ALLÉE',-52,-458,62,1),('VERTIGE',152,42,66,1),('GARE-MINUIT',-12,-136,58,1),('MIDI-PILE',-222,8,62,1),('COUDE-À-COUDE',-246,176,54,1),("BOTTE-D'OR",-54,416,62,1),('BRAISE-NOIRE',474,27,58,1),('TÔLE-FROIDE',242,-464,60,1),('PORT-ROUILLE',470,-549,60,1),('COUP-FRANC',412,-214,60,1),('FORT-SILENCE',-372,-508,62,1),('MORTE-|LUNE',-334,454,56,1),('NOIR-|CORBEAU',-522,262,56,1),('EAU-QUI-DORT',-414,-232,54,1),('CLAQUE-|DENTS',446,304,56,1)]
+        if min(math.hypot(b['x']-k['x'],b['y']-k['y']) for k in SNIPE)>40: a(ico(X(b['x']),Y(b['y']),'tour',.72))
 def nomme(t,x,y,s,c='#fff',b_='#17283b'):
     L_=t.split('|');return ''.join(f'<text x="{X(x):.0f}" y="{Y(y)+k*s*1.02:.0f}" font-size="{s}" class="nom" fill="{c}" stroke="{b_}" stroke-width="{s*.2:.0f}">{l}</text>' for k,l in enumerate(L_))
-PET=[('Le Barrage',168,268),('Relais 13',58,-190),('La Scierie',-214,418),('Le Chantier',318,196),("L'Aiguille",486,520),('Le Piton',236,-222),('Le Phare',578,-428),('Lac gelé',268,360)]
-for t,x,y in PET: a(f'<text x="{X(x):.0f}" y="{Y(y):.0f}" font-size="38" class="pet" stroke-width="8">{t}</text>')
+for t,x,y in PET: a(f'<text x="{X(x):.0f}" y="{Y(y):.0f}" font-size="36" class="pet" stroke-width="8">{t}</text>')
 for n in NOMS: a(nomme(*n[:4]))
 haut='\n'.join(o);o.clear()
 # ------ cartouche du bas
 by=PH-470
 a(f'<rect x="36" y="{by}" width="1928" height="434" rx="30" fill="#fdf6e3" stroke="#17283b" stroke-width="7"/>')
-sc=350/1200;ox,oy=250,by+232
+sc=372/1450;ox,oy=242,by+222
 mi=lambda P:'M'+'L'.join(f"{ox+x*sc:.1f} {oy-(y-20)*sc:.1f}" for x,y in P)+'Z'
-a(f'<path d="{mi(cote.exterior.coords)}" fill="#8cc152" stroke="#17283b" stroke-width="5"/>')
+for g_ in cote.geoms: a(f'<path d="{mi(g_.exterior.coords)}" fill="#8cc152" stroke="#17283b" stroke-width="5"/>')
 c_=434;a(f'<path d="{mi([(-c_,-c_+20),(c_,-c_+20),(c_,c_+20),(-c_,c_+20)])}" fill="#e23b2e" fill-opacity=".12" stroke="#e23b2e" stroke-width="7" stroke-dasharray="17 12"/>')
 a(f'<text x="{ox}" y="{oy-2}" class="leg" text-anchor="middle" font-size="42" font-weight="700" style="fill:#b3201a">Montambre</text><text x="{ox}" y="{oy+42}" class="leg" text-anchor="middle" font-size="42" font-weight="700" style="fill:#b3201a">actuelle</text>')
 pc=round((cote.area/868**2-1)*100)
