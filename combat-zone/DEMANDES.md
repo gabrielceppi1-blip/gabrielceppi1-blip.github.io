@@ -553,3 +553,5 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Premier plan : « ça me paraît encore un peu trop rectangulaire. Inspire-toi de Fortnite saison 1 ». Refait : île découpée, routes sinueuses, quartiers de tailles et de sens différents (combat-zone/Ile/v27/plan). En attente de son accord avant de construire.
 - « Éliminé par » en haut au milieu sous le classement, qui s'efface après la réapparition : fait.
 - Personnages 3D : à la fin.
+
+- 26 déc., 7 h 45 : 3 équipes, tant pis si la limite de la semaine est atteinte avant dimanche. Chaque équipe reçoit une mission écrite comme un vrai prompt, claire et courte (`Ile/v27/CONSIGNES.md`), pour produire beaucoup en consommant peu.
