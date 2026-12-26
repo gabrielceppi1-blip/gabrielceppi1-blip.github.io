@@ -1,0 +1,2 @@
+#!/bin/bash
+S=/tmp/claude-0/s/676820219990/scratchpad; cd $S/v27/jeu/outils; NODE_PATH=$S/view/node_modules $S/web/npm/node_modules/.bin/esbuild verif.js --bundle --platform=node --format=cjs --outfile=$S/v27/jeu/essai/verif.cjs --log-level=error --banner:js="globalThis.window=globalThis;globalThis.FICHIERS={'m2_placements.json':1,'hauteur_2.bin':1};globalThis.location={hash:'#m2'};globalThis.localStorage={cz_ile:'3'};globalThis.sessionStorage={cz_m2:'1'};globalThis.document={getElementById:()=>null};" && node $S/v27/jeu/essai/verif.cjs

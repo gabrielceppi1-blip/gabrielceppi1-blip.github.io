@@ -12,7 +12,7 @@ fait('voirie.js','voirie27.js',[
  ("const q=w.pts.map(p=>w.P.reduce((b,z,i)=>{const d=hyp(z[0]-p[0],z[1]+p[1]);return d<b[0]?[d,i]:b},[1e9,0])[1]);","let ici=0;const q=w.pts.map((p,j)=>{let b=1e9,k=ici;const v=Math.round(w.n/w.pts.length*4)+14;for(let i=ici;i<min(w.n,ici+v);i++){const d=hyp(w.P[i][0]-p[0],w.P[i][1]+p[1]);if(d<b){b=d;k=i}}if(j===w.pts.length-1)k=w.n-1;return ici=j?max(k,ici):0});"),
  # each crossing for itself: level when the two are near in height, else one goes above
  ("const besoin=c.v.rail||w.rail?6.2:5.0;c.niveau=!(w.passe==='dessus'||w.passe==='dessous');if(!c.niveau){c.cible=z+(w.passe==='dessus'?besoin:-besoin)}else c.cible=null;return true});","c.niveau=abs(e)<2.4;c.cible=null;c.e=e;return c.niveau});"),
- ("for(const[a,b]of w.ponts)w.f.fill(1,a,b+1);for(const[a,b]of w.tunnels)w.f.fill(2,a,b+1)}","if(v_(w).tunnels){/* the plan says where */const pr=p=>w.P.reduce((b,z,i)=>{const d=hyp(z[0]-p[0],z[1]+p[1]);return d<b[0]?[d,i]:b},[1e9,0])[1];w.tunnels=v_(w).tunnels.map(([p,q])=>[pr(p),pr(q)].sort((a,b)=>a-b)).map(([a,b])=>{const c=(o.couvert??3.4)+(w.rail?2.2:1.6);while(a<b&&y(a)-w.h[a]<c)a++;while(b>a&&y(b)-w.h[b]<c)b--;while(a>1&&y(a-1)-w.h[a-1]>=c)a--;while(b<w.n-2&&y(b+1)-w.h[b+1]>=c)b++;return[a,b]}).filter(([a,b])=>b-a>4)}\n  /* on a building that carries the way (the dam): nothing is drawn nor shaped */if(o.porte){const porte=i=>o.porte(...w.P[i]);w.ponts=w.ponts.flatMap(([a,b])=>{const R=[];let s=-1;for(let i=a;i<=b+1;i++){if(i<=b&&!porte(i)){if(s<0)s=i}else if(s>=0){if(i-s>5)R.push([s,i-1]);s=-1}}return R});w.f3=w.P.map((_,i)=>porte(i))}for(const[a,b]of w.ponts)w.f.fill(1,a,b+1);for(const[a,b]of w.tunnels)w.f.fill(2,a,b+1);w.f3?.forEach((q,i)=>{if(q)w.f[i]=3})}"),
+ ("for(const[a,b]of w.ponts)w.f.fill(1,a,b+1);for(const[a,b]of w.tunnels)w.f.fill(2,a,b+1)}","if(v_(w).tunnels){/* the plan says where */const pr=p=>w.P.reduce((b,z,i)=>{const d=hyp(z[0]-p[0],z[1]+p[1]);return d<b[0]?[d,i]:b},[1e9,0])[1];w.tunnels=v_(w).tunnels.map(([p,q])=>[pr(p),pr(q)].sort((a,b)=>a-b)).map(([a,b])=>{const c=(o.couvert??3.4)+(w.rail?4.7:1.6);while(a<b&&y(a)-w.h[a]<c)a++;while(b>a&&y(b)-w.h[b]<c)b--;while(a>1&&y(a-1)-w.h[a-1]>=c)a--;while(b<w.n-2&&y(b+1)-w.h[b+1]>=c)b++;return[a,b]}).filter(([a,b])=>b-a>4)}\n  /* on a building that carries the way (the dam): nothing is drawn nor shaped */if(o.porte){const porte=i=>o.porte(...w.P[i]);w.ponts=w.ponts.flatMap(([a,b])=>{const R=[];let s=-1;for(let i=a;i<=b+1;i++){if(i<=b&&!porte(i)){if(s<0)s=i}else if(s>=0){if(i-s>5)R.push([s,i-1]);s=-1}}return R});w.f3=w.P.map((_,i)=>porte(i))}for(const[a,b]of w.ponts)w.f.fill(1,a,b+1);for(const[a,b]of w.tunnels)w.f.fill(2,a,b+1);w.f3?.forEach((q,i)=>{if(q)w.f[i]=3})}"),
  ("w.tunnels=w.tunnel===false?[]:","w.tunnels=w.tunnel===false||v_(w).tunnels?[]:"),
  (" // ---------- bridges and tunnels ----------"," const v_=w=>V[w.i];\n // ---------- bridges and tunnels ----------"),
  ("    if(f===1&&w.f[max(0,","    if(f===3)continue;\n    if(f===1&&w.f[max(0,"),
@@ -22,7 +22,7 @@ fait('voirie.js','voirie27.js',[
  ("let bas=-1e9,top=1e9,pl=null,pd=1e9,tr=0,ro=0;","let bas=-1e9,top=1e9,pl=null,pd=1e9,tr=0,ro=0,tv=0;"),
  ("if(bas<-1e8&&top>1e8&&pl===null)continue;","if(tr){COUV.set(q,pl??(bas>top?top:borne(h,bas,top)));pl=tv}if(bas<-1e8&&top>1e8&&pl===null)continue;"),
  ("masque=new Uint8Array(n*4)","COUV=new Map,masque=new Uint8Array(n*4)"),
- ("if(bout&&!pont&&!tun)y=sol(x,z)+.012;","if(bout&&!pont&&!tun){const g=sol(x,z);y=abs(g-y)<.5?g+.012:y-.03}"),
+ ("if(bout&&!pont&&!tun)y=sol(x,z)+.012;","if(bout&&!pont&&!tun){const g=sol(x,z);y=g>y?min(g+.012,y+.30):max(g+.012,y-.27)}"),
  ("solides,planchers,objets,masque,","solides,planchers,objets,masque,COUV,"),
 ])
 t=open(S+'/v27/carte/neuf/voirie27.js').read()
@@ -41,6 +41,8 @@ fait('ouvrages.js','ouvrages27.js',[
  # the lid of a tunnel is a piece of the ground, and it bends under a way that passes there
  ("const tunnel=(w,[a,b])=>{","const dessus=(x,z)=>{const q=(Math.round(z)-G.z0)*G.N+Math.round(x)-G.x0;let y=sol0(x,z),i=Math.floor(z)-G.z0,j=Math.floor(x)-G.x0,s=0,n=0;const fz=z-Math.floor(z),fx=x-Math.floor(x);for(const[a,b,k]of[[0,0,(1-fz)*(1-fx)],[0,1,(1-fz)*fx],[1,0,fz*(1-fx)],[1,1,fz*fx]]){const c=(i+a)*G.N+j+b;s+=(G.COUV.get(c)??G.H[c])*k;n+=k}return s/n};\n const tunnel=(w,[a,b])=>{"),
  ("gx=(sol0(p[0]-e,p[2])-sol0(p[0]+e,p[2]))/(2*e),gz=(sol0(p[0],p[2]-e)-sol0(p[0],p[2]+e))/(2*e)","gx=(dessus(p[0]-e,p[2])-dessus(p[0]+e,p[2]))/(2*e),gz=(dessus(p[0],p[2]-e)-dessus(p[0],p[2]+e))/(2*e)"),
+ # one stands on the roof of the train: 7.4 m under the vault
+ ("mu=w.rail?2.7:2.5,ha=w.rail?2.75:2.35","mu=w.rail?4.35:2.5,ha=w.rail?3.05:2.35"),
  # the vault is looked at from inside
  ("V.suit(S,R,[.12,.25,.10,0],2,false);","V.suit(S.slice().reverse(),R,[.12,.25,.10,0],2,false);"),
  ("o.push(C.pt(p[0],sol0(p[0],p[2])+.03,p[2],","o.push(C.pt(p[0],dessus(p[0],p[2])+.03,p[2],"),

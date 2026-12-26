@@ -1,7 +1,7 @@
 # extrait.py: the few models the island takes from the large common packs of the game, alone in one pack: pret/m2_objets.bin/.json (same format). m2_paquets.json is changed to match.
 import json,os,collections
 S='/tmp/claude-0/s/676820219990/scratchpad';C=S+'/v27/carte'
-F=json.load(open(C+'/data/fiches.json'))['fiches'];J=json.load(open(C+'/pret/m2_carte.json'));PQ=json.load(open(C+'/pret/m2_paquets.json'));used=set(J['inst'])|set(b['n'] for b in J['etages'])
+F=json.load(open(C+'/data/fiches.json'))['fiches'];J=json.load(open(C+'/'+__import__('os').environ.get('PRET','pret')+'/m2_carte.json'));PQ=json.load(open(C+'/'+__import__('os').environ.get('PRET','pret')+'/m2_paquets.json'));used=set(J['inst'])|set(b['n'] for b in J['etages'])
 G=collections.defaultdict(list)
 for n in used:
     if n in F: G[F[n]['f']].append(n)
@@ -40,7 +40,7 @@ def fait(nom):
             for k,D in(('butin',BU),('portes',PO)):
                 v=j.get(k)
                 if isinstance(v,dict) and n in v: D[n]=v[n]
-    json.dump({'assets':A,'mats':M,'butin':BU,'portes':PO},open(C+'/pret/'+nom+'.json','w'),ensure_ascii=False,separators=(',',':'));open(C+'/pret/'+nom+'.bin','wb').write(OUT)
+    json.dump({'assets':A,'mats':M,'butin':BU,'portes':PO},open(C+'/'+__import__('os').environ.get('PRET','pret')+'/'+nom+'.json','w'),ensure_ascii=False,separators=(',',':'));open(C+'/'+__import__('os').environ.get('PRET','pret')+'/'+nom+'.bin','wb').write(OUT)
     print(len(A),'modeles pris dans de grands paquets :',round(av/1e6,1),'Mo ->',round(len(OUT)/1e6,1),'Mo, matieres',len(M))
 fait('m2_nature');fait('m2_objets')
-json.dump(PQ,open(C+'/pret/m2_paquets.json','w'))
+json.dump(PQ,open(C+'/'+__import__('os').environ.get('PRET','pret')+'/m2_paquets.json','w'))

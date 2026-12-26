@@ -2,7 +2,7 @@
 import json,os,gzip,numpy as np
 from PIL import Image
 S='/tmp/claude-0/s/676820219990/scratchpad';C=S+'/v27/carte'
-J=json.load(open(C+'/pret/m2_carte.json'));F=json.load(open(C+'/data/fiches.json'))['fiches']
+J=json.load(open(C+'/'+__import__('os').environ.get('PRET','pret')+'/m2_carte.json'));F=json.load(open(C+'/data/fiches.json'))['fiches']
 DI=['v27/lieux2/images','v27/lieux2/modeles','plus26','plus25','v26/maisons/pret','v15/donnees/beau','v15/donnees/petit','v22/pret','v25/pret/industrie','plus21']
 import re
 _i=open(S+'/v26/Final26/industrie.js').read()
@@ -45,7 +45,7 @@ for n in sorted(set(b['n'] for b in J['bat'])):
     if v0>65535: print('gros',n,v0);continue
     c=np.concatenate(col);g=np.clip(c*1.0,0,1);cc=np.zeros((v0,4),'u1');cc[:,:3]=np.round(g*255);cc[:,3]=np.concatenate(drap)
     out[n]=dict(nv=v0,ni=len(x),mn=[round(float(v),3) for v in mn],sz=[round(float(v),4) for v in sz],p=met(np.round((q-mn)/sz*65535).astype('<u2')),q=met(np.concatenate(nor).astype('i1')),c=met(cc),x=met(x.astype('<u2')));tri+=len(x)//3
-json.dump(out,open(C+'/pret/m2_loin.json','w'));z=gzip.compress(b''.join(bu),9);open(C+'/pret/m2_loin.bin.gz','wb').write(z)
+json.dump(out,open(C+'/'+__import__('os').environ.get('PRET','pret')+'/m2_loin.json','w'));z=gzip.compress(b''.join(bu),9);open(C+'/'+__import__('os').environ.get('PRET','pret')+'/m2_loin.bin.gz','wb').write(z)
 # white walls: every house whose render is pale and without colour gets one of the colours of its quarter
 GAI=[[.96,.62,.40],[.98,.74,.42],[.88,.50,.42],[.62,.74,.86],[.70,.80,.62],[.97,.84,.58],[.90,.66,.60],[.72,.64,.80],[.94,.55,.34]];SAGE=[[.86,.74,.58],[.80,.66,.52],[.72,.76,.72],[.88,.70,.55],[.70,.74,.82]]
 nb=0;blancs=set()
@@ -55,7 +55,7 @@ for b in J['bat']:
     t=sum(x[0] for x in w);l=sum(x[0]*x[1] for x in w)/t;s=sum(x[0]*x[2] for x in w)/t
     if l>.30 and s<.34:
         P=SAGE if b['lieu'] in('FORT-SILENCE','PORT-ROUILLE','BRAISE-NOIRE','TÔLE-FROIDE','NOIR-CORBEAU') else GAI;b['mur']=P[int(abs(b['x']*3+b['y']*7))%len(P)];nb+=1;blancs.add(b['n'])
-json.dump(J,open(C+'/pret/m2_carte.json','w'),ensure_ascii=False,separators=(',',':'));print('murs pales repeints',nb,'poses,',len(blancs),'modeles :',' '.join(sorted(blancs))[:700])
+json.dump(J,open(C+'/'+__import__('os').environ.get('PRET','pret')+'/m2_carte.json','w'),ensure_ascii=False,separators=(',',':'));print('murs pales repeints',nb,'poses,',len(blancs),'modeles :',' '.join(sorted(blancs))[:700])
 # which pack holds what
-json.dump({n:[f['f'].split('/')[-1]] for n,f in F.items()},open(C+'/pret/m2_paquets.json','w'))
+json.dump({n:[f['f'].split('/')[-1]] for n,f in F.items()},open(C+'/'+__import__('os').environ.get('PRET','pret')+'/m2_paquets.json','w'))
 N=sum(out[b['n']]['ni']//3 for b in J['bat'] if b['n'] in out);print(len(out),'modeles',tri,'triangles,',N,'sur la carte, Mo',round(len(z)/1e6,2))
