@@ -529,3 +529,11 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
   - Précisé : pas besoin d'aller jusqu'aux téléphones à 100 €. **Limite basse : Samsung Galaxy S9**, qui doit bien jouer. Il cite aussi le J7 et le « J9 » : bien plus faibles qu'un S9, donc version réduite si possible, sans abîmer le reste.
   - **Corrigé par lui, version définitive : minimum Samsung Galaxy S10 et iPhone X** (il a dit « 8S ou iPhone 10 »). J7, J9 et S9 oubliés. L'iPhone X est le plus juste des deux (3 Go de mémoire, Safari).
   - Téléphone : tout à la fin, quand il le dira. D'abord améliorer le jeu.
+
+## 26 décembre 2026, 2 h 30 : chargements (en cours, v26/lancement)
+- **Le jeu se lance en quelques secondes.** Au lancement, seulement : menu, joueur, sauvegardes, réglages, skins, achats, points.
+- **Barre de progression lisse** : 4, 8, 22, 47, 56, 80, 100, au lieu de passer de 4 % à 100 %.
+- **Battle Royale** : chargé seulement au clic sur lancer une partie, pendant « recherche en cours » avec les ms. La partie part seulement quand c'est prêt. Échauffement avec compte à rebours de **1 min 20** ; dès que les 60 joueurs sont là, plus que **15 secondes**.
+- **Zombies** : la map se charge seulement quand on lance la partie, pas quand on invite des potes.
+- **Multijoueur** : la map se charge quand elle est choisie.
+- Chargement d'une map : 10 à 15 secondes, **20 au grand maximum**.
