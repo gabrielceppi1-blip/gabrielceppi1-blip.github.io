@@ -5,9 +5,8 @@
 FPS et Battle Royale à nous, dans la page web (three.js 0.170). En ligne : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). Sources : `combat-zone/Ile/v25`, `v26`, `v27`, sur la branche `claude/nice-goldberg-sjvjoy`.
 **V2.6 finie et en ligne** (26 décembre, 7 h 25) : Ligne 13 et Valbrune refaites, La Fonderie, Le Moulin, dix armes, butin sans gilets, poignées, carte « éliminé par », lancement du menu en 1 s.
 
-## Deux conversations
-- **L'ancienne, « Jeux combat zone »** : les équipes et tous les fichiers de travail sont sur sa machine. Elle construit Montambre 2, assemble, teste et met en ligne. Elle seule pousse sur `main`.
-- **La nouvelle** : c'est là que le joueur parle. Elle répond, note ses demandes, et transmet les vrais ordres de travail à l'ancienne par `send_message` (session_01EBc86qQGF9on7F62rrVUPi), regroupés, en français court. Elle ne lance pas d'équipe pour ce que l'ancienne fait déjà.
+## Une seule conversation
+Le joueur parle ici, dans la conversation où sont les équipes et les fichiers. L'autre (« on parle du jeu ici ») ne sert plus. Tout ce qui est d'avant la V2.5 tient dans `MEMO.md`.
 
 ## Parler au joueur
 - Français, tutoiement, très court, pas de jargon. Messages dictés : « note avant », « mon timbre » = Montambre ; « les bots, les modes » = souvent les équipes.
