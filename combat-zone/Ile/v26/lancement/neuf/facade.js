@@ -8,7 +8,7 @@ const avant_=vite((async()=>{const c=await coffre();if(!c)return{};const[a,b]=aw
 export function fantome(){let n0=0,t0=0,suite=0,vrai=null,mem={},fond=null,neufs={},timer=0;const E={view:'operateurs',side:undefined,more:{}},cle=a=>JSON.stringify(a);
  const garde=()=>{clearTimeout(timer);timer=setTimeout(async()=>{try{const c=await coffre(),L=Object.entries(neufs).slice(-60);if(c&&L.length)await c.put(U('vignettes'),new Response(JSON.stringify(Object.fromEntries(L))))}catch{}},4000)};
  const image=(k,a)=>{const q=k+cle(a);if(vrai){const u=vrai[k](...a);if(typeof u==='string'&&u.length<9e4&&!u.startsWith('data:image/gif')&&u.startsWith('data:')&&chez()){delete neufs[q];neufs[q]=u;garde()}return u}return mem[q]??VIDE};
- let chez=()=>true;const flou=()=>{if(fond)fond.style.filter=E.view==='operateurs'||E.view==='options'?'':'blur(calc(26*var(--u,1px))) brightness(.86)'};
+ let chez=()=>true;const flou=()=>{if(fond)fond.style.filter=!/^(arme|musee|options|multi|ligne)$/.test(E.view)?'':'blur(calc(26*var(--u,1px))) brightness(.86)'};
  const S={pic:(...a)=>image('pic',a),bust:(...a)=>image('bust',a),pins:()=>({}),noms:()=>[],has:()=>true,wear:async()=>{},weapon:async()=>{},equipe:async()=>{},drag(){},drop(){},rest(){},draw(){},fantome:true};
  const V=new Proxy(E,{get(o,k){if(k==='pic'||k==='bust')return S[k];if(vrai)return vrai[k];return k in o?o[k]:S[k]},set(o,k,v){if(vrai)vrai[k]=v;else{o[k]=v;if(k==='view')flou()}return true},has:(o,k)=>vrai?k in vrai:k in o||k in S});
  return{V,/** The picture of the last time under the menu, and its small ones. */
@@ -19,6 +19,6 @@ export function fantome(){let n0=0,t0=0,suite=0,vrai=null,mem={},fond=null,neufs
  fond(){if(!fond)return;const f=fond;fond=null;f.style.opacity=0;setTimeout(()=>{const b=f.style.backgroundImage;f.remove();URL.revokeObjectURL(b.slice(5,-2))},800)},
  get la(){return!!vrai},
  /** Called right after each picture of the window: the one of the home page is kept for the next visit, once the camera has come to rest. */
- apres(c,now){n0++;t0||=now;if(now<suite||document.hidden||!chez()||vrai?.view!=='operateurs'||n0<60&&(n0<8||now-t0<40000)||now-t0<3500)return;suite=now+60000;this.souvenir(c)},
+ apres(c,now){n0++;t0||=now;if(now<suite||document.hidden||!chez()||!/^(jouer|operateurs)$/.test(vrai?.view)||n0<60&&(n0<8||now-t0<40000)||now-t0<3500)return;suite=now+60000;this.souvenir(c)},
  async souvenir(c){try{const L=Math.min(1280,c.width),k=document.createElement('canvas');k.width=L;k.height=Math.round(c.height*L/c.width);k.getContext('2d').drawImage(c,0,0,k.width,k.height);const b=await new Promise(r=>k.toBlob(r,'image/webp',.8)),t=await coffre();if(b?.size>2000&&t)await t.put(U('vue'),new Response(b))}catch{}}}}
 const $=i=>document.getElementById(i);

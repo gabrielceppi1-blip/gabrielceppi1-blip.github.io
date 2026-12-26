@@ -26,6 +26,9 @@ t=t.replace('open(OUT + ".f/liste.json", "wb").write(l)','open(OUT + "/f/liste.j
 met('tail.replace("</script>", "", 1))','tail.replace("</script>", "", 1)); PQ.entete(OUT, L, P, l, js)')
 met('S + "v25/'+js25+'"','"'+os.path.dirname(os.path.abspath(__file__))+'/lien26.js"')
 os.makedirs(OUT+'/f',exist_ok=True);os.makedirs(OUT+'.f',exist_ok=True)
+# the first time: the files one by one were in OUT/f, nothing is packed again
+if not os.listdir(OUT+'.f'):
+    for h in os.listdir(OUT+'/f'):h=='liste.json' or os.link(f'{OUT}/f/{h}',f'{OUT}.f/{h}')
 if os.environ.get('LANCE'):LANCE_DATA=V+'lancement/data/';met('F = fichiers();','F = fichiers(); F.update({n: "'+LANCE_DATA+'" + n for n in os.listdir("'+LANCE_DATA+'")});')
 def lie(h):
     for d in(VIEUX+'.f',VIEUX+'/f'):

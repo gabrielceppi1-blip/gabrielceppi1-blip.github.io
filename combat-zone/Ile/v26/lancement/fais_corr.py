@@ -53,6 +53,11 @@ c('monde.js',"for(const[i,d]of(PL.dalles??[]).entries()){","window.CZ_MARQUE?.('
 c('monde.js',"filter(n=>F[n]?.tard===2),'horizon_2.bin']","filter(n=>F[n]?.tard===2||F[n]?.tard===4&&!/^(esc_|plus_maison_kit)/.test(n)),'horizon_2.bin']")
 c('jeu.js',"travel(id,doux){await PRET;","travel(id,doux){await PRET;/* what the other maps are built of: quietly, once the match is there */if(!travel.apres){travel.apres=1;setTimeout(async()=>{while(window.CZ_LISSE?.on)await new Promise(r=>setTimeout(r,1500));venu(Object.keys(F).filter(n=>F[n]?.tard===4)).catch(()=>{})},9000)}")
 c('jeu.js',"if(!started){if(CINE.vol&&W.here){draw(real,now);return}calme();if(!MENU.plein)V.draw(real,now)","if(!started){if(CINE.vol&&W.here){draw(real,now);return}calme();/* a loading screen is in front: the window of the menu is not drawn behind it */if(ECH?.film||gel>0&&$('charge').style.display!=='none')return;if(!MENU.plein){V.draw(real,now);FA.apres(gl.domElement,now)}")
+c('jeu.js',"W.suivi=(k,a,t)=>{if(k==='tel'&&t<4e5)return;","/* the houses stand: their programs are already being made by the card while the page lays the streets */let tot_=0;W.suivi=(k,a,t)=>{if(k==='bati'&&a/t>=.62&&!tot_){tot_=1;chauffe()?.catch?.(()=>{})}if(k==='tel'&&t<4e5)return;")
+c('entree.js',"setTimeout(()=>avance(.42),30);","setTimeout(()=>{if(I!==i||i.pret)return;const e=en.querySelector('.eba i');if(window.CZ_LISSE&&e)CZ_LISSE.sur(e,m==='survie'?'survie':'carte');else avance(.42)},30);")
+c('entree.js',"if(I&&!I.pret&&E.voyage){const w","if(I&&!I.pret&&E.voyage&&!window.CZ_LISSE){const w")
+c('entree.js',"avance(1,1.6);return true};","if(window.CZ_LISSE)CZ_LISSE.fini();else avance(1,1.6);return true};")
+c('entree.js',"function oublie(){if(!I)return;const i=I;I=null;","function oublie(){if(!I)return;const i=I;I=null;if(!i.pret)window.CZ_LISSE?.lache();")
 # ---- the warm-up: 1 min 20, then 15 s once the 60 fighters are there
 c('echauffe.js',"charge(true);dit('la map se charge…',85);","window.CZ_MARQUE?.('br construite');charge(true);dit('la map se charge…',85);")
 c('echauffe.js',"$('barre').style.width=p+'%'};","$('barre').style.width=p+'%';if(p>=100)window.CZ_LISSE?.fini()};")

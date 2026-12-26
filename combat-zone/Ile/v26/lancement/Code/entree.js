@@ -66,19 +66,19 @@ function prepare(u){if(!u)return Promise.resolve();let p=pretes.get(u);if(!p){co
 function eq3(){const J=c.NET.room&&c.NET.room.etat!=='rien'?c.NET.room.joueurs??[]:[],H=c.NET.HUE,L=J.length>1?J.map(j=>[j.nom,(j.moi?'toi, ':'')+'niveau '+j.niveau,H[j.pid]]):[[moi(),'toi, niveau '+(C.level?.().n??1),H[0]]];for(let i=0;L.length<3;i++){const n=J.length>1?nomFixe(c.NET.match*7+i*3):c.BR.T3.S.B[i]?.nom??noms?.[i];if(!n)break;L.push([n,'niveau '+niveauDe(n),H[[0,1,2,3].find(h=>!L.some(q=>q[2]===H[h]))]])}return L}
 function lieu(m,id){const im=image(m,id),cle=m+'|'+(id??'');if(I?.cle===cle)return I.peinte;clearTimeout(I?.fin);const K=carteDe(id),D=m==='sol'||!m?{up:m?'ENTRAÎNEMENT LIBRE':'EN ROUTE',b:'',p:K?.s??''}:dire(m);
  en.innerHTML=endroit?endroit({im,t:K?.t??(m==='survie'?'La nuit des morts':c.lieu.t),s:K?.s??(m==='survie'?'':c.lieu.s),up:D.up,b:D.b,p:D.p,eq:m==='trio'?eq3():null}):`<div class="evu" style="background-image:url(${im})"></div><div class="eom"></div><div class="eem">${LOGO}COMBAT ZONE</div><div class="eou">${esc(K?.s??(m==='survie'?'':c.lieu.s))}</div><div class="ete"><small>${esc(D.up)}</small><h1>${esc(K?.t??(m==='survie'?'La nuit des morts':c.lieu.t))}</h1><div class="ebu">${D.b?`<b>${esc(D.b)}</b>`:''}<p>${esc(D.p)}</p></div></div><div class="eba"><i></i></div>`;en.style.display='block';en.style.opacity=1;
- const i=I={cle,m,t0:0,ne:now(),pret:0,ouvert:0,k:0};setTimeout(()=>avance(.42),30);
+ const i=I={cle,m,t0:0,ne:now(),pret:0,ouvert:0,k:0};setTimeout(()=>{if(I!==i||i.pret)return;const e=en.querySelector('.eba i');if(window.CZ_LISSE&&e)CZ_LISSE.sur(e,m==='survie'?'survie':'carte');else avance(.42)},30);
  return i.peinte=prepare(im).then(()=>{if(I===i){en.querySelector('.evu').classList.add('la');i.t0=now()}return new Promise(r=>setTimeout(r,90))})}
 /** How far: the bar goes on by itself between two steps, even while the page is busy. */
 function avance(k,s=6){if(!I||k<=I.k)return;I.k=k;const e=en.querySelector('.eba i');if(e){e.style.transitionDuration=s+'s';e.style.transform=`scaleX(${k})`}}
-new MutationObserver(()=>{if(I&&!I.pret&&E.voyage){const w=parseFloat($('barre').style.width)||0;avance(w>=70?.86:.58)}}).observe($('barre'),{attributes:true,attributeFilter:['style']});
-function oublie(){if(!I)return;const i=I;I=null;en.style.opacity=0;i.fin=setTimeout(()=>{if(!I){en.style.display='none';en.innerHTML=''}},500)}
+new MutationObserver(()=>{if(I&&!I.pret&&E.voyage&&!window.CZ_LISSE){const w=parseFloat($('barre').style.width)||0;avance(w>=70?.86:.58)}}).observe($('barre'),{attributes:true,attributeFilter:['style']});
+function oublie(){if(!I)return;const i=I;I=null;if(!i.pret)window.CZ_LISSE?.lache();en.style.opacity=0;i.fin=setTimeout(()=>{if(!I){en.style.display='none';en.innerHTML=''}},500)}
 /** A journey begins (jeu.js, travelTo): the picture is on the screen before the page gets busy. */
 E.part=(id,doux)=>{E.voyage++;const m=M||(c.NET.room&&c.NET.room.etat!=='rien'?c.NET.room.mode==='versus'?'solo':c.NET.room.mode:'');M='';return()=>doux||vite()?0:Promise.race([lieu(m,id),new Promise(r=>setTimeout(r,700))])};
 E.arrive=()=>{E.voyage--;if(I){I.ouvert=now();if(I.m==='sol')I.pret=now()}};
 /** Which match begin() is about to start. */
 E.va=m=>{M=m==='sol'||m==='survie'||modeDe(m)||/^(solo|duo|trio)$/.test(m)?m:''};
 /** Everything is in its place: the picture stays long enough to be read, then the match goes. */
-E.debut=m=>{M='';if(noms){c.AI.names=vrais;vrais=null;if(m==='trio'){c.BR.T3.noms(noms.slice(0,2));noms=noms.slice(2)}if(/^(solo|duo|trio)$/.test(m))c.AI.actors.forEach((a,i)=>{if(!a.remote&&noms[i])a.name=noms[i]});noms=null}lecons(m);if(vite())return false;SC.clear();lieu(m,c.ici());I.pret=now();I.net=c.NET.on;SC.garde(!c.NET.on);avance(1,1.6);return true};
+E.debut=m=>{M='';if(noms){c.AI.names=vrais;vrais=null;if(m==='trio'){c.BR.T3.noms(noms.slice(0,2));noms=noms.slice(2)}if(/^(solo|duo|trio)$/.test(m))c.AI.actors.forEach((a,i)=>{if(!a.remote&&noms[i])a.name=noms[i]});noms=null}lecons(m);if(vite())return false;SC.clear();lieu(m,c.ici());I.pret=now();I.net=c.NET.on;SC.garde(!c.NET.on);if(window.CZ_LISSE)CZ_LISSE.fini();else avance(1,1.6);return true};
 function voir(){const t=now();if(!I)return;if(I.pret){if(!I.net&&I.m!=='sol'&&!SC.hold){oublie();en.style.display='none';return}const lu=t-(I.t0||t),min=/^(esc|tournoi)$/.test(I.m)?700:I.net?2000:I.m==='sol'?1500:3000;if(I.t0&&lu>min&&t-I.pret>900||t-I.pret>6000){SC.garde(false);oublie()}}else if(!E.voyage&&(!c.started()&&t-I.ne>1500||I.ouvert&&t-I.ouvert>60000))oublie()}
 // ---------- 3. The right word at the right time ----------
 let L=null,dit='';const touche=a=>`<kbd>${esc(c.touche(a))}</kbd>`,mot=(h)=>{const y=h?1:0;if(h&&h!==dit){co.innerHTML=h;dit=h}co.classList.toggle('la',!!y)};
