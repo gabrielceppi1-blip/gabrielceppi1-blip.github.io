@@ -26,6 +26,7 @@
 - Vidéo : rechargement (environ 2,8 s à 0,2 s près), changement d'arme, course vers tir, saut, marques d'impact, sons au toucher : pas mesurés finement, rien changé. Pas de glissade vue dans la vidéo : la nôtre ne bouge pas.
 - Le retour de 1,2° et le roulis de la vidéo contiennent la main du joueur.
 ## À décider par la coordination
-- **Cadence** : l'attente entre deux balles est arrondie à l'image. À 60 i/s : MP5 84 ms au lieu de 68 (-19 %), Vector 67 au lieu de 55, MG42 67 au lieu de 50, M4 84 au lieu de 78 ; un écran plus rapide tire donc plus vite. Pas touché : le corriger change la force réelle des armes. Pour le faire : dans shoot(), garder le reste d'attente (au plus une image) au lieu de repartir de a.wait.
+- **Cadence** : l'attente entre deux balles est arrondie à l'image. À 60 i/s : MP5 84 ms au lieu de 68 (-19 %), Vector 67 au lieu de 55, MG42 67 au lieu de 50, M4 84 au lieu de 78 ; un écran plus rapide tire donc plus vite.
 ## Refaire
 `python3 outils/fais_corr.py && python3 essai/monte.py`, puis `bash outils/page.sh <nom> sens,parties apres` ; `python3 outils/compare.py <nom>` ; dessiné : `VIDE= HASH='#verif' REDUIT=4 LARGE=960 HAUT=540 PHOTO=<dossier> bash outils/page.sh <nom> dessin apres 6`. Vidéo : `outils/flux.py`, `evts.py`, `coups.py`, `pas.py` sur S/video26/brut (original effacé).
+- **Cadence corrigée ensuite** (26 déc., 20e texte de corr.json, shoot()) : le reste d’attente compte pour la balle suivante. Par calcul, même cadence de 30 à 240 images par seconde ; à revoir une fois dans la vraie page à l’assemblage.

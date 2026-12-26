@@ -1,4 +1,5 @@
 [
+["jeu.js", "if(side<0)wait2=a.wait;else wait=a.wait;", "/* the part of the picture already gone counts for the next round: the same rate on every screen */if(side<0)wait2=a.wait;else wait=a.wait+(a.auto&&held?Math.max(-.034,Math.min(0,wait)):0);"],
 ["jeu.js", "import {ressenti,OUVRE} from './tir_main.js';", "import {ressenti,OUVRE,famille} from './tir_main.js';import {recul,reticule} from './tir_recul.js';"],
 ["jeu.js", "back={x:0,y:0}", "back={x:0,y:0};let gach=0"],
 ["jeu.js", "function shoot(side=1){", "const RE=recul(back),CX=reticule($('viseur')),ecart=()=>(1-aim)*arm.wide+Math.hypot(speed.x,speed.z)*.0016*(1-.6*aim)*(BR.G.survie?1:BR.EF.marche(MV.on||!ground,aim))+(arm.shot?(arm.spread??0)*(1-.35*aim):0);function shoot(side=1){"],
