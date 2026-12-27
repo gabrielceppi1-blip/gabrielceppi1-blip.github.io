@@ -35,6 +35,7 @@ Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de c
 ## Où on en est
 - **En ligne** : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). Tout le monde a la **V2.6** (`jeu.js`). Deux adresses cachées ont la **V2.7** (`m2.js`) : `#m2` = Montambre 2 en Battle Royale, `#g2` = menu normal, multi avec les nouveaux graphismes.
 - `jeu/*/code/` = exactement cette V2.7 en ligne (vérifié à l'octet). Le code de la V2.6 seule n'est plus à toucher : la V2.7 la remplacera.
+- **28 déc., 0 h 50 : quatre équipes travaillent dans l'ancienne conversation « Jeux combat zone »** (assemblage de l'île, maps du multi, objets mal posés de l'île, chargement et saccades). Tant que cette ligne est là, ne rien modifier depuis une autre conversation.
 - Il doit essayer les deux adresses sur son PC. **Aucun vrai PC ne les a encore essayées** : vitesse et temps de chargement inconnus.
 
 ## L'ordre du travail (décidé par lui)
