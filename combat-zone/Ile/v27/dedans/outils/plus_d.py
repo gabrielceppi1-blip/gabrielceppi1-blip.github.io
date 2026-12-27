@@ -18,6 +18,18 @@ def vieux2():
         return [p[:3] for p in a.get("passages", [])], [p[:3] for p in j["butin"].get(n, [])], [[q[i] / 100, q[i + 1] / 100, q[i + 2] / 100] for i in range(0, len(q) - 3, 4)] if len(q) % 4 == 0 else []
     except FileNotFoundError: return [], [], []
 class _S: pass
+HAUT0 = {"d_biblio_a": (.30, .66, 1.02, 1.38), "d_etagere_a": (.42, .82, 1.22, 1.62), "d_etagere_b": (.36, .72, 1.08), "d_rayon_a": (.45, .9, 1.35), "d_rack": (.55, 1.05)}
+def _LX(): return re.match('chateau|stade|cimetiere', D.NOM)      # there lieux_d fills every shelf at the end
+def livres_sur(s, n):
+    """What stands on the shelves of a true bookcase: books, boxes."""
+    d = base27.dim(n); w, p, q, B = (d[3] - d[0]) / 2 - .10, (d[4] - d[1]) / 2 - .05, s.q, s.B
+    def sur(r, h_):
+        for h in HAUT0[n]:
+            v = -w
+            while v < w - .06:
+                if q.random() < .2: v += q.uniform(.08, .22); continue
+                e = q.uniform(.06, .17); B.boite(r, v, min(v + e, w), -p, p * q.uniform(.5, .9), h, h + q.uniform(.17, .25), PE, "xXyYZ", q.choice((TOMATE, MARINE, AMANDE, CREME, PAILLE, AZUR, TERRE, PECHE, FRAIS, BLANC, JAUNE))); v += e + .006
+    return sur
 class Lieu:
     """box: x0, y0, x1, y1 ; z floor ; h free height ; murs: [(p, q)] seen from inside, the inside on the left of p>q is NOT assumed: the normal looks to the centre."""
     def __init__(s, B, box, z, h, murs=None, g=0):
@@ -171,6 +183,7 @@ class Lieu:
         return k
     def meuble(s, n, k=1., devant=.4, nb=1, sur=None, tri="coin", libre=False):
         """A true piece of the game with its back to the wall (or free), its own stop."""
+        if n in HAUT0 and not sur and not _LX(): sur = livres_sur(s, n)
         d = base27.dim(n); w, p, h = (d[3] - d[0]) * k, (d[4] - d[1]) * k, (d[5] - max(0, min(d[2], 0))) * k
         def f(r): x, y, z = r.p((-(d[0] + d[3]) / 2) * k, (-(d[1] + d[4]) / 2) * k, 0); a = math.degrees(math.atan2(r.x[1], r.x[0])); s.B.garni.append([n, float(x), float(y), s.z, a, k, k, k]); sur and sur(r, h)
         return s.centre(w, p, h, f, n, nb) if libre else s.mur(w + .02, p + .02, h, f, n, nb, devant, tri)
@@ -474,6 +487,7 @@ def finit(B):
     purge(B)
 D.finit = finit
 # ================================================================ parking: life on the floor and the walls
+def P_CAISSE(B): return lambda r: [(B.boite(r, x, x + .62, -.34, .34, h, h + .56, PL, "xXyYZ", 0, "x"), B.boite(r, x + .2, x + .42, -.352, -.34, h + .16, h + .40, PE, "y", t)) for x, h, t in ((-.64, 0, TOMATE), (.02, 0, AZUR), (-.34, .57, JAUNE))]
 def parking(B):
     for d in list(B.dedans):
         x0, y0, x1, y1, z, h = d; z = z + .05
@@ -481,9 +495,23 @@ def parking(B):
         try: s = Lieu(B, (x0, y0, x1, y1), z, h - z, g=3)
         except Exception as e: K.ERR.append(f"parking {e}"); continue
         q = s.q; t = (TOMATE, AZUR, FRAIS, JAUNE)[int(abs(z) / 2.6) % 4]
-        def trace(r, L=5.): [[B.face(r, [(x + e0, v - .09, .004), (x + e1, v - .09, .004), (x + e1, v + .09, .004), (x + e0, v + .09, .004)], PE, GRIS) for x, e0, e1 in ((-L / 2 + i * L / 5, 0, L / 5) for i in range(5))] for v in (-.75, .75)]
+        def trace(r, L=5.): [[B.face(r, [(x + e0, v - .09, .004), (x + e1, v - .09, .004), (x + e1, v + .09, .004), (x + e0, v + .09, .004)], PE, SOMBRE) for x, e0, e1 in ((-L / 2 + i * L / 5, 0, L / 5) for i in range(5))] for v in (-.75, .75)]
         def fleche(r): B.face(r, [(-1.1, -.10, .004), (.2, -.10, .004), (.2, .10, .004), (-1.1, .10, .004)], PE, BLANC); B.face(r, [(.2, -.34, .004), (1.0, 0, .004), (.2, .34, .004)], PE, BLANC)
         def tache(r): B.face(r, [(math.cos(g) * q.uniform(.22, .42), math.sin(g) * q.uniform(.22, .42), .003) for g in np.linspace(0, 5.6, 9)], PE, GRIS)
+        SEG = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg"}; BO7 = dict(a=(-.16, .16, .30, .38), g=(-.16, .16, -.04, .04), d=(-.16, .16, -.38, -.30), f=(-.20, -.12, 0, .38), b=(.12, .20, 0, .38), e=(-.20, -.12, -.38, 0), c=(.12, .20, -.38, 0)); lv = int(round(max(0, z) / 3.)); k_ = 0
+        for yb, xs, s_ in ((-4.95, np.arange(-9.4 if lv == 0 else -14.2, 9.4, 2.6), 1), (1.55, np.arange(-7.8, 8., 2.6), -1)):
+            for x in xs:
+                k_ += 1; X = x + 1.3
+                if not s.sol(X, yb, 0, .9, .8): continue
+                r = K.sols(X, yb, z, 0 if s_ > 0 else 180); o = B.couche; B.couche = "meuble"
+                for i, c in enumerate(f"{(lv + 1) * 100 + k_}"):
+                    for g_ in SEG[c]: a_ = BO7[g_]; u = (i - 1) * .52; B.face(r, [(u + a_[0], a_[2], .012), (u + a_[1], a_[2], .012), (u + a_[1], a_[3], .012), (u + a_[0], a_[3], .012)], PE, BLANC)
+                B.couche = o; yc = -6.55 if s_ > 0 else 3.1
+                if (k_ * 7 + lv * 3) % 5 == 1: s.pose(X, yc, q.choice((0, 180)), 1.82, 4.2, 1.4, lambda r: B.garni.append(["voiture", float(r.p(0, 0, 0)[0]), float(r.p(0, 0, 0)[1]), z, math.degrees(math.atan2(r.x[1], r.x[0])), .94, .94, .94]), nom="voiture")
+                elif (k_ + lv) % 6 == 2: s.pose(X, yb - s_ * .1, 0, .54, .54, .78, lambda r: B.garni.append(["cone", float(r.p(0, 0, 0)[0]), float(r.p(0, 0, 0)[1]), z, 0., 1., 1., 1.]), nom="cone")
+                elif (k_ + lv) % 4 == 0 and s.sol(X, yc, 0, 2.3, 3.4): B.couche = "meuble"; [B.face(K.sols(X, yc, z, 0), [(u - .09 - v * .42, v - .0, .010), (u + .09 - v * .42, v - .0, .010), (u + .09 - (v + 2.6) * .42, v + 2.6, .010), (u - .09 - (v + 2.6) * .42, v + 2.6, .010)], PE, JAUNE) for u, v in ((-.55, -1.3), (0, -1.3), (.55, -1.3))]; B.couche = o
+        for _ in range(3): s.mur(1.32, .76, 1.18, P_CAISSE(B), "caisses", n=1, devant=.2)
+        s.meuble("d_bidon", nb=2, devant=.1); s.meuble("d_servante", devant=.2)
         w, dd = x1 - x0, y1 - y0
         for f, l, e, n in ((fleche, 2.2, .7, 4), (lambda r: trace(r), 5., 1.7, 3), (tache, .85, .85, 6)):
             for _ in range(n * 6):

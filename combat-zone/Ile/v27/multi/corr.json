@@ -213,5 +213,20 @@
   "petites26.js",
   "\"s\":\"Au petit jour après la pluie, un carré de conteneurs\"",
   "\"s\":\"Un carré de conteneurs au bord du port\""
+ ],
+ [
+  "murs.js",
+  " diffuseColor.rgb=c;roughnessFactor=r;}`;\n/** Puts the wear",
+  " /* never a black house: under a floor of light the stains keep their grain and turn to the brown of old plaster; soot, moss and rust stay what they are */if(uC>0.){float lu=dot(c,vec3(.2126,.7152,.0722)),pl=uC*(1.-su)*(1.-ru)*(1.-.75*mo)*(.70+.62*m1.r)*(.84+.32*m2.r)*(1.+.55*gr)*(1.-.45*fi)*mix(1.,.72,bas*mur),l2=.5*(lu+pl+sqrt((lu-pl)*(lu-pl)+.0016));vec3 q=c*min(2.4,l2/max(lu,.004));c=q+max(0.,l2-dot(q,vec3(.2126,.7152,.0722)))*vec3(1.10,.99,.80);}\n /*SOL*/diffuseColor.rgb=c;roughnessFactor=r;}`;\n/** What must never be black, and how light it is at least: the walls of the houses, not their doors nor their iron. */\nconst CLAIR=n=>/volet|door|porte|window|fenetr|vitr|glass|fer\\b|metal|balcon|roof|toit|tuile|ardoise|bois|wood|poutre|planch|gutter|pipe|cable|bache|cheminee/i.test(n)?0:/^Brique brune/.test(n)?.060:/^Brique/.test(n)?.080:/^(Crepi|Enduit|Mur |Pierre|Beton)/.test(n)?.115:/^(maison|immeuble|residence|mairie|manoir|villa|chalet|longere|ferme|chapelle|eglise|bunker|grange|halle|minoterie|manufacture|vieille|usine|depot|commerce|garage|entrepot|caserne|hangar|batiment)/.test(n)?.105:0;\n/** Puts the wear"
+ ],
+ [
+  "murs.js",
+  "uniform float uF,uR,uL,uAge;uniform vec4 feux[8];uniform mat3",
+  "uniform float uF,uR,uL,uAge,uC;uniform vec4 feux[8];uniform mat3"
+ ],
+ [
+  "murs.js",
+  "{const[A,B]=kindOf(n);Object.assign(s.uniforms,{usA:US.a,",
+  "{const[A,B]=kindOf(n);Object.assign(s.uniforms,{uC:{value:CLAIR(n)},usA:US.a,"
  ]
 ]

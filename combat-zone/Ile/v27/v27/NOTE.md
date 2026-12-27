@@ -1,3 +1,7 @@
+LIVRABLE 1 : S/web/v27_livrable1, +1.7 Mo sur le site (982 Mo -> 983 Mo : l'ile deja en ligne, 27,8 Mo, est remplacee), preuves : partie entiere a 59 bots 0 erreur (log/b3), 21 portes sur 22 (log/d1), Moulin et Quai 7 jusqu'au bout 0 erreur (log/d2), passages multi / Escarmouche / zombies / ile avec le vrai fichier m2.js, 980 programmes 0 rate (log/e1).
+Poser : `python3 S/v27/v27/outils/pose.py S/web/v27_livrable1 S/enligne/combat` (essaye a blanc le 27 sur une copie du site : pareil a l'octet). Actif seulement aux adresses #m2 et #g2 ; tout le monde garde le jeu d'aujourd'hui (jeu.js pareil a l'octet).
+Zombies : ancienne lumiere rendue (ordre du 27 dec. ; ligne lieux_g2.js dans UN, corr_tout.py).
+
 # V2.7 ASSEMBLÉE : l'île Montambre 2, le multi, les zombies et le tir dans UN programme (26 déc.). S = /tmp/claude-0/s/676820219990/scratchpad ; V = S/v27/v27 ; on n'écrit que dans V
 ## Le lien d'essai
 http://127.0.0.1:8761/v27/#m2 (sur l'île) ou #g2 (jeu normal, petites maps en nouveau). Dernier état prouvé mis de côté : S/web/v27_garde (outils/garde.sh).
@@ -11,3 +15,4 @@ http://127.0.0.1:8761/v27/#m2 (sur l'île) ou #g2 (jeu normal, petites maps en n
 2. `DEV=1 python3 outils/monte.py && python3 outils/lien.py`
 ## Étapes
 - 11 h 05 : île neuve posée (158 fichiers, murs et mesure refaits), enseignes repeintes (outils/signes.py), programme commun construit ; 9 vues de l'île regardées, 0 erreur (log/a1, vues/P1.jpg).
+- 27 dec. 9 h 27 : portes, multi, passages entre cartes prouves ; LIVRABLE 1 mis de cote.

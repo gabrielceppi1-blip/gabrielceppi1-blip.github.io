@@ -29,6 +29,8 @@ MU=json.load(open(M+"corr_multi_src.json",encoding="utf8"));k=[i for i,c in enum
 passe("rendu",[["rendu.js",a,b] for a,b in json.load(open(M+"rendu_retouches.json",encoding="utf8")) if not a.startswith("on:/^#")])
 passe("multi",[c for c in MU[k:] if c[0]!="m2.js"])
 passe("un",UN)
+for e in("robots","fluide"):
+    if os.path.exists(M+"corr_%s.json"%e): passe(e,json.load(open(M+"corr_%s.json"%e,encoding="utf8")))
 if rate: sys.exit("%d retouches ratees"%rate)
 # nature.js : les nombres de la premiere carte hors des programmes graphiques (dedans : ile_m2.js, cadre)
 n=lit("nature.js");n,k=re.subn(r"\+448\.5\|0","+MI+.5|0",n);n,k2=re.subn(r"\)-448\b",")-MI",n);n,k3=re.subn(r"\bj-448\b","j-MI",n);n,k4=re.subn(r"\b448-i\b","MI-i",n);T["nature.js"]="import {DEMI as MI} from './m2j_base.js';\n"+n;print("nature",k,k2,k3,k4)

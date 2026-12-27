@@ -49,4 +49,14 @@ UN=[
 ['g2.js',"W.grass=(...a)=>{if(!RN.ici)return","W.grass=(...a)=>{if(!L)return"],
 ['g2.js',"if(!RN.ici)return;if(debut)","if(!L){image.call(RN,dt,cam);return}if(debut)"],
 ['g2.js',"get R(){return RN.R}","get R(){return RN.R}"],
+# --- les zombies gardent l'ancienne lumiere (ordre du joueur, 27 dec.) : la nouvelle n'est prouvee que sur une manche. Pour la rendre : enlever cette ligne.
+['lieux_g2.js',"export const recette=K=>K.esc?null:","export const recette=K=>K.esc||/^(valbrune|ligne)$/.test(K.id)?null:"],
+# --- legerete
+['terrain27.js',"const LO=new T.Mesh(FG,mat);LO.name='terre loin';LO.receiveShadow=true;LO.userData.terre=1;groupe.add(LO);let cleF='';","""/* by blocks of 6 squares a side: what is behind the eye is not drawn */const TB=6,NB=Math.ceil(M/TB),BL=[];for(let i=0;i<NB*NB;i++){const L=B.filter(c=>!c.vide&&(c.a/TB|0)*NB+(c.b/TB|0)===i);if(!L.length){BL.push(null);continue}const g=new T.BufferGeometry;g.setAttribute('position',FG.attributes.position);g.setAttribute('normal',FG.attributes.normal);const ix=new T.BufferAttribute(new Uint32Array(6*256*L.length),1);ix.setUsage(T.DynamicDrawUsage);g.setIndex(ix);const b=new T.Box3;for(const c of L){b.expandByPoint(new T.Vector3(c.x-C/2,c.lo-2,c.z-C/2));b.expandByPoint(new T.Vector3(c.x+C/2,c.hi+2,c.z+C/2))}g.boundingSphere=b.getBoundingSphere(new T.Sphere);const m=new T.Mesh(g,mat);m.name='terre loin';m.receiveShadow=true;m.userData.terre=1;groupe.add(m);BL.push({m,g,ix,cle:'',k:'',F:[]})}"""],
+['terrain27.js',"const FI=new T.BufferAttribute(new Uint32Array(6*256*M*M),1);FI.setUsage(T.DynamicDrawUsage);FG.setIndex(FI);",""],
+['terrain27.js',"let fo=0,kf='';const Fa=[];","for(const b of BL)if(b){b.F.length=0;b.k=''}"],
+['terrain27.js',"Fa.push(c,X);kf+=c.a*24+c.b+'/'+(l*16+m)+' ';","{const b=BL[(c.a/TB|0)*NB+(c.b/TB|0)];b.F.push(c,X);b.k+=c.a*24+c.b+'/'+(l*16+m)+' '}"],
+['terrain27.js',"if(kf!==cleF){cleF=kf;const A=FI.array;for(let i=0;i<Fa.length;i+=2){const c=Fa[i],X=Fa[i+1],b=c.f[c.l];for(let q=0;q<X.length;q++)A[fo++]=X[q]+b}FI.clearUpdateRanges();FI.addUpdateRange(0,fo);FI.needsUpdate=true;FG.setDrawRange(0,fo)}","for(const o of BL){if(!o||o.k===o.cle)continue;o.cle=o.k;const A=o.ix.array,Fa=o.F;let fo=0;for(let i=0;i<Fa.length;i+=2){const c=Fa[i],X=Fa[i+1],b=c.f[c.l];for(let q=0;q<X.length;q++)A[fo++]=X[q]+b}o.ix.clearUpdateRanges();o.ix.addUpdateRange(0,fo);o.ix.needsUpdate=true;o.g.setDrawRange(0,fo);o.m.visible=fo>0}"],
+['terrain27.js',"c.o.castShadow=l===0;","c.o.castShadow=l===0&&c.hi-c.lo>7;/* a flat square throws no shadow one could see */"],
+['jeu.js',"console.warn('voyage',id??'ile',e?.message??e);","console.warn('voyage',id??'ile',e?.message??e,(e?.stack??'').split('\\n').slice(1,6).join(' < '));"],
 ]

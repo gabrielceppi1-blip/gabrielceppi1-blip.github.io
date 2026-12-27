@@ -216,7 +216,7 @@ def immeuble(B, c):
                     if i and abs(L[i - 1][1] - a) < .01: v = l[0] if l else None; cloison(B, "x", a + .05, y0, y1, z, hh, [v] if v is not None else [], .10, EN, ti, tf, 2.15)
                     p = Piece(B, a + (.05 if i else 0), b_ - (.05 if i < len(L) - 1 else 0), c0 - .12 if L is Ls else c1 + .12, -yi if L is Ls else yi, z, h); f and FILE.append((f, p))
             NIV = (c, z, h, xi, yi, c0, c1); [f_(p_) for f_, p_ in FILE]; FILE.clear(); COULOIR and COULOIR[0](B, *NIV)
-            [lampe(B, x, yc, hh, 1.0, 6.5) for x in (-xi * .62, 0, xi * .62)]; B.dedans.append((-xi, c0, xi, c1, z - .05, hh)); f = R((0, c1, 0), (1, 0, 0), (0, 0, 1)); B.boite(f, -2.75, -1.75, z, z + 2.1, 0, .03, FE, "xXYZ"); B.boite(f, -2.26, -2.24, z, z + 2.1, .03, .035, PE, "Z", NOIR); B.boite(f, -1.66, -1.58, z + 1.05, z + 1.2, 0, .03, PE, "xXyYZ", JAUNE); k and plante(B, -xi + .5, c1 - .24, z, 0)
+            [lampe(B, x, yc, hh, 1.0, 6.5) for x in (-xi * .62, 0, xi * .62)]; B.dedans.append((-xi, c0, xi, c1, z - .05, hh)); f = R((0, c1, 0), (1, 0, 0), (0, 0, 1)); B.boite(f, -2.75, -1.75, z, z + 2.1, 0, .03, PE, "xXYZ", TURQ); B.boite(f, -2.26, -2.24, z, z + 2.1, .03, .035, PE, "Z", NOIR); B.boite(f, -1.66, -1.58, z + 1.05, z + 1.2, 0, .03, PE, "xXyYZ", JAUNE); k and plante(B, -xi + .5, c1 - .24, z, 0)
     # ---- roof: things to fight behind
     B.pres and c["butin"].extend([[x, y, round(ZT + dz, 2)] for x, y, dz in c["haut"]]); c["toit"](B, X, Y, ZT, c0, c1); c.get("cable") and mat_cable(B, *c["cable"], ZT, "")
     # ---- signs of the shops
