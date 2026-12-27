@@ -1,6 +1,6 @@
 #!/bin/bash
 # essai_jeu.sh : le vrai jeu avec les pieces d'ici, sans toucher a tout/ : copie code et donnees de v27/tout dans dedans/jeu, applique corr.json + neuf/dedans27.js, refait m2.min.js, les donnees et un lien S/web/m2d
-S=/tmp/claude-0/s/676820219990/scratchpad; T=$S/v27/tout; D=$S/v27/dedans; J=$D/jeu; set -e; mkdir -p $J/outils $J/data $J/code $J/log $J/pret; cp $T/code/* $J/code/; cp $D/neuf/dedans27.js $J/code/; cp $T/pret/* $J/pret/; cp $T/data/*.json $T/data/*.bin $T/data/*.webp $J/data/; cp -r $T/outils/etapes $T/outils/page.cjs $J/outils/
+S=/tmp/claude-0/s/676820219990/scratchpad; T=$S/v27/tout; D=$S/v27/dedans; J=$D/jeu; set -e; mkdir -p $J/outils $J/data $J/code $J/log $J/pret; cp $T/code/* $J/code/; cp $D/neuf/*.js $J/code/; cp $T/pret/* $J/pret/; cp $T/data/*.json $T/data/*.bin $T/data/*.webp $J/data/; cp -r $T/outils/etapes $T/outils/page.cjs $J/outils/
 python3 - <<'P'
 import json,re,subprocess,os,sys
 S='/tmp/claude-0/s/676820219990/scratchpad/';D=S+'v27/dedans/';J=D+'jeu/';T=S+'v27/tout/'

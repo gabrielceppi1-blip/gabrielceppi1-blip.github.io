@@ -324,7 +324,7 @@ def matieres(B, KK, O, nom):
                 if m in (PL, DA, EN, BE) and not garage: Z.append(("carreau1" if g in ("cuisine", "bain", "wc") and hs % 3 else "carreau2" if g in ("cuisine", "bain", "wc") or g in BOUT else "plancher" if g in ("grenier", "reserve") or "chalet" in nom else ("parquet", "chevron")[(hm + int(z0)) % 2], i & (n[:, 2] > .8) & ((abs(c[:, 2] - z0) < .09) if s else (m == PL)), 0))
                 if m == TI and s: Z += [("faience", i & (abs(n[:, 2]) < .3) & (d < .05) & (c[:, 2] < z0 + 1.32), None), ("platre", i & (abs(n[:, 2]) < .3) & (d < .05), None)] if hum else [(pap, i & (abs(n[:, 2]) < .3) & (d < .05), None)]
                 if m == EN or (garage and m == BE): Z.append(("platre", i & (abs(n[:, 2]) < .3) & ((d < .16) if s and not garage else True), None))
-                if garage and m == BE: Z.append(("platre", i & (n[:, 2] > .8), (AZUR, AMANDE, PAILLE, PECHE)[int(max(0, z0) / 2.6) % 4]))
+                if garage and m == BE: Z.append(("laque", i & (n[:, 2] > .8), (AZUR, AMANDE, SABLE, PECHE)[int(max(0, z0 + .3) / 2.9) % 4]))
             for k, j, tt in Z:
                 j = j & lib
                 if not j.any(): continue

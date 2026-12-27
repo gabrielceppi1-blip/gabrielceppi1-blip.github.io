@@ -26,6 +26,13 @@ def piece(nom, X, Y, Zz, deg, lv):
             if "k" in p: K_[:, :3] += (B[p["k"]:p["k"] + p["n"] * 4].reshape(-1, 4)[I][:, :3] / 255.) ** 2 * 4 / 3.14
             lk.data.foreach_set("color", K_.ravel()); N = B[p["r"]:p["r"] + p["n"] * 4].view(np.int8).reshape(-1, 4)[:, :3] / 127.; M_ = np.stack([N[:, 0] * c - N[:, 1] * s, N[:, 0] * s + N[:, 1] * c, N[:, 2]], 1); m.normals_split_custom_set(M_[I].tolist()) if len(m.loops) == len(I) else None
             m.materials.append(matiere(p["m"], j["mats"].get(p["m"], {"couleur": ""}))); sc.collection.objects.link(bpy.data.objects.new(p["m"], m))
+def leger(n, k, I):
+    """The light lists of neuf/meubles27.js, as the game draws them from near (LEGER=0 or 1 in the environment)."""
+    if "LEGER" not in os.environ: return I
+    global _F, _D
+    if "_F" not in globals():
+        import re, base64; t_ = open(ICI + "/neuf/meubles27.js").read(); _F = json.loads(re.search(r"export const F=(\{.*?\});", t_)[1]); _D = np.frombuffer(base64.b64decode(re.search(r'atob\("([^"]+)"\)', t_)[1]), np.uint16)
+    e = _F.get(n); w = int(os.environ["LEGER"]); return I if not e or not e[k][w * 2 + 1] else _D[e[k][w * 2]:e[k][w * 2] + e[k][w * 2 + 1]].astype(int)
 def meubles(j, A, B, X, Y, Zz, deg):
     if "garni" not in A: return
     k0 = A["garni"]["k"]; c0, s0 = math.cos(math.radians(deg)), math.sin(math.radians(deg))
@@ -33,7 +40,7 @@ def meubles(j, A, B, X, Y, Zz, deg):
         v, f = ACT[it[0]]; d = json.load(open(ICI + "/../../plus21/" + f)); bb = np.fromfile(ICI + "/../../plus21/" + f[:-5] + ".bin", np.uint8); mm = d.get("mats", d.get("materials", {})); g = math.radians(it[4]); c, s = math.cos(g), math.sin(g)
         for p in v["parts"]["near"]:
             Q = (bb[p["p"]:p["p"] + p["n"] * 8].view(np.uint16).reshape(-1, 4)[:, :3] / 65535. * np.array(p["sz"]) + np.array(p["mn"])) * it[5:8]; Q = np.stack([it[1] + Q[:, 0] * c - Q[:, 1] * s, it[2] + Q[:, 0] * s + Q[:, 1] * c, it[3] + Q[:, 2]], 1); W = np.stack([X + Q[:, 0] * c0 - Q[:, 1] * s0, Y + Q[:, 0] * s0 + Q[:, 1] * c0, Zz + Q[:, 2]], 1)
-            I = bb[p["x"]:p["x"] + p["i"] * (4 if p["w"] else 2)].view(np.uint32 if p["w"] else np.uint16).astype(int); U = bb[p["u"]:p["u"] + p["n"] * 8].view(np.float32).reshape(-1, 2); m = bpy.data.meshes.new(it[0]); m.from_pydata(W.tolist(), [], I.reshape(-1, 3).tolist()); uv = m.uv_layers.new(); V = U[I].copy(); V[:, 1] = 1 - V[:, 1]; uv.data.foreach_set("uv", V.astype(np.float32).ravel())
+            I = bb[p["x"]:p["x"] + p["i"] * (4 if p["w"] else 2)].view(np.uint32 if p["w"] else np.uint16).astype(int); I = leger(it[0], v["parts"]["near"].index(p), I); U = bb[p["u"]:p["u"] + p["n"] * 8].view(np.float32).reshape(-1, 2); m = bpy.data.meshes.new(it[0]); m.from_pydata(W.tolist(), [], I.reshape(-1, 3).tolist()); uv = m.uv_layers.new(); V = U[I].copy(); V[:, 1] = 1 - V[:, 1]; uv.data.foreach_set("uv", V.astype(np.float32).ravel())
             n = p["m"]
             if n not in MATS:
                 q = MATS[n] = bpy.data.materials.new(n); q.use_nodes = True; h = q.node_tree; bs = h.nodes["Principled BSDF"]; bs.inputs["Roughness"].default_value = .7; F_ = (mm.get(n) or {}).get("couleur"); pth = next((w + F_ for w in IMG if F_ and os.path.exists(w + F_)), None)
