@@ -26,7 +26,7 @@ Le joueur parle ici, dans la conversation où sont les équipes et les fichiers.
 ## L'ordre décidé
 1. **V2.7, en cours** : grand saut graphique, heure qui défile, nuit, pluie ; tir et sensations d'après sa vidéo de MW3 (24 min, lien Drive donné dans l'ancienne conversation).
 2. **V2.8, en cours en même temps : MONTAMBRE 2.** Plan validé (« Nickel ») : `Ile/v27/plan/PLAN.jpg`. L'île est bâtie, bâtiments posés ; restent les objets, les systèmes (train, tyroliennes, zone, bots, butin) et l'entrée dans le jeu. Première version jouable visée le 26 au soir, version propre lundi. Au choix à côté de l'ancienne Montambre.
-3. Les nouveaux graphismes dans le multi, puis dans les zombies.
+3. Les nouveaux graphismes dans le multi. **Maps zombies : mises de côté (27 décembre), seulement le Battle Royale et le multi.**
 4. **V2.9 : tous les bugs, à la fin** : murs invisibles, maisons qui changent d'un coup, gels, caisses contre les murs, jeu à trois, personnages 3D refaits (images à valider avant).
 5. **V3, quand il le dit** : téléphone (minimum Galaxy S10 et iPhone X), packs payants, comptes, serveur, Play Store, Steam. But : que quelqu'un rachète le jeu.
 

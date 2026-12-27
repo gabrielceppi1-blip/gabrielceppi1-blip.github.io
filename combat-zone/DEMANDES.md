@@ -555,3 +555,5 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - Personnages 3D : à la fin.
 
 - 26 déc., 7 h 45 : 3 équipes, tant pis si la limite de la semaine est atteinte avant dimanche. Chaque équipe reçoit une mission écrite comme un vrai prompt, claire et courte (`Ile/v27/CONSIGNES.md`), pour produire beaucoup en consommant peu.
+
+- 27 déc., 10 h 20 : reprendre les équipes sans les 50 robots (assemblage, multi, intérieurs, fluidité). **On oublie les maps zombies pour l’instant : seulement le multi et le Battle Royale.**
