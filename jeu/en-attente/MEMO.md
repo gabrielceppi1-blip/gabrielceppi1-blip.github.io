@@ -2,7 +2,7 @@
 Deux lots séparés. `construire.sh --attente` pose le lot 1 par-dessus sans toucher aux dossiers ; `--attente --interieurs` pose les deux.
 | Lot | Contenu | État |
 |---|---|---|
-| **1. `code/`** (20 fichiers) | Fluidité de l'île (saccades, chargement, réglage qui s'adapte seul, compteur F8 et F9) ; multi (murs jamais noirs, dalles de La Fonderie, grande ombre par morceaux) | fluidité essayée seule, 0 erreur ; ensemble : en cours d’essai |
+| **1. `code/`** (20 fichiers) | Fluidité de l'île (saccades, chargement, réglage qui s'adapte seul, compteur F8 et F9) ; multi (murs jamais noirs, dalles de La Fonderie, grande ombre par morceaux) | fluidité essayée seule, 0 erreur ; ensemble : Le Moulin et La Fonderie joués jusqu’au bout par des bots, 0 erreur (28 déc.) ; île et images pas encore essayées |
 | **2. `interieurs/`** | 55 bâtiments meublés, château, stade, sapins | essayé seul, 0 erreur. **Ne marche qu'avec ses photos et modèles** (`fichiers/atelier/S/v27/v27/dedans/`) : sans eux, « Error: fichier dd_plancher.webp » |
 `horloge.js` réunit deux versions à la main (multi et île) : à regarder en premier si une ombre est fausse.
 ## Première tâche conseillée (une seule équipe)
