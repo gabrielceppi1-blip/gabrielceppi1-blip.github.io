@@ -6,7 +6,7 @@ from corr_tout import TOUT,AVANT,UN
 shutil.rmtree(D,ignore_errors=True);os.makedirs(D)
 for f in os.listdir(SRC):
     if f.endswith((".js",".json")): shutil.copyfile(SRC+"/"+f,D+f)
-for d in(S+"v26/beaute/neuf",S+"v26/voirie/neuf",S+"v26/saut/neuf",CARTE,M+"neuf",M+"multi_neuf"):
+for d in(S+"v26/beaute/neuf",S+"v26/voirie/neuf",S+"v26/saut/neuf",CARTE,M+"neuf",M+"multi_neuf",*([M+"dedans_neuf"] if os.path.isdir(M+"dedans_neuf") else [])):
     for f in os.listdir(d):
         if os.path.isfile(d+"/"+f): shutil.copyfile(d+"/"+f,D+f)
 T={};rate=0
@@ -29,7 +29,7 @@ MU=json.load(open(M+"corr_multi_src.json",encoding="utf8"));k=[i for i,c in enum
 passe("rendu",[["rendu.js",a,b] for a,b in json.load(open(M+"rendu_retouches.json",encoding="utf8")) if not a.startswith("on:/^#")])
 passe("multi",[c for c in MU[k:] if c[0]!="m2.js"])
 passe("un",UN)
-for e in("robots","fluide"):
+for e in("robots","fluide","dedans"):
     if os.path.exists(M+"corr_%s.json"%e): passe(e,json.load(open(M+"corr_%s.json"%e,encoding="utf8")))
 if rate: sys.exit("%d retouches ratees"%rate)
 # nature.js : les nombres de la premiere carte hors des programmes graphiques (dedans : ile_m2.js, cadre)

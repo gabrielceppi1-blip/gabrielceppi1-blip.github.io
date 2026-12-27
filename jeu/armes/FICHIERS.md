@@ -1,0 +1,27 @@
+# Fichiers de « armes »
+Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
+- `armes_neuves.js` (1 Ko) The weapons of version 1.9, one list for each workshop
+- `arsenal.js` (67 Ko) The page ARSENAL of version 1.9.1
+- `arsenal_scene.js` (4 Ko) Behind the weapon of the ARSENAL: the picture of the poster and its immense word, drawn in the scene itself, s
+- `atouts.js` (16 Ko) Perks
+- `camos.js` (7 Ko) Weapon finishes
+- `collision_arme.js` (1 Ko) The weapon in hand near a wall (V2.6)
+- `eclats.js` (23 Ko) The living paints
+- `effets.js` (19 Ko) What the perks do during a match (Battle Royale and small maps, never against the dead)
+- `etabli.js` (67 Ko) The workbench of the ARSENAL: a heavy table in a dark workshop at night, the weapon of the class on its stand,
+- `fusils.js` (35 Ko) Weapons seen by the player
+- `matiere_armes.js` (19 Ko) The skin of the weapons seen from near (V2.5)
+- `montures.js` (9 Ko) Where the sights, the grips, the bipods and the lamps are fixed on each weapon, measured on the metal (V2.6)
+- `munitions.js` (13 Ko) Cartridges of V2.5
+- `neuves_a.js` (4 Ko) The six assault rifles of the first workshop
+- `neuves_b.js` (5 Ko) New weapons of version 1.9, workshop B (see armes_neuves.js)
+- `neuves_c.js` (4 Ko) New weapons of version 1.9, workshop C (see armes_neuves.js)
+- `neuves_d.js` (7 Ko) New weapons of version 2.6 (see armes_neuves.js)
+- `noms_armes.js` (1 Ko) The name of a weapon as one reads it
+- `prises26.js` (8 Ko) Where two real hands close on the ten weapons of version 2.6 (measured on the models, same axes as prises25.js
+- `recharges.js` (47 Ko) The reloads seen by the player, weapon by weapon
+- `stand.js` (27 Ko) The shooting range
+- `stand_salle.js` (49 Ko) The shooting range, its house
+- `tir_main.js` (14 Ko) What the hand feels
+- `tir_marque.js` (5 Ko) The mark in the middle of the screen when a bullet hits, and the short note of an elimination
+- `tir_recul.js` (3 Ko) The climb of the eye when a weapon goes off, and the cross in the middle of the screen

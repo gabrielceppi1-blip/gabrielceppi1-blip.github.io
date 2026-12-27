@@ -8,6 +8,8 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 V3 = base27.V3; R = base27.R; D27 = D.D27; BIL = []
 ZONES = json.load(open(D27 + '/dedans/outils/zones.json')) if os.path.exists(D27 + '/dedans/outils/zones.json') else {}
+TRI_ = {}
+def tri_(B): return sum(len(t) for q, L in B.T.items() if q[0] == 'meuble' for t in L)
 def banni(x, y, z, e=.32): return any(abs(x - q[0]) < e and abs(y - q[1]) < e and abs(z - q[2]) < .5 for q in ZONES.get(re.sub(r'_m\d$', '', D.NOM), []))      # what repare2.py found in the way
 def vieux2():
     v = vieux()
@@ -33,7 +35,7 @@ def livres_sur(s, n):
 class Lieu:
     """box: x0, y0, x1, y1 ; z floor ; h free height ; murs: [(p, q)] seen from inside, the inside on the left of p>q is NOT assumed: the normal looks to the centre."""
     def __init__(s, B, box, z, h, murs=None, g=0):
-        s.B, s.z, s.h = B, z, h; s.x0, s.y0, s.x1, s.y1 = box; s.c = ((s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2); s.q = random.Random(int((s.x0 * 13 + s.y0 * 71 + z * 131) * 10) + 7 + g); s.n = 0; s.poses = []; s.acc = []; s.tapis_ = []; s.refus = 0
+        s.B, s.z, s.h = B, z, h; s.x0, s.y0, s.x1, s.y1 = box; s.c = ((s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2); s.q = random.Random(int((s.x0 * 13 + s.y0 * 71 + z * 131) * 10) + 7 + g); s.n = 0; s.poses = []; s.acc = []; s.tapis_ = [(g[1], g[2], g[4], (base27.dim(g[0])[3] - base27.dim(g[0])[0]) * g[5], (base27.dim(g[0])[4] - base27.dim(g[0])[1]) * g[6]) for g in B.garni if g and g[0].startswith('d_tapis') and abs(g[3] - z) < .3 and box[0] < g[1] < box[2] and box[1] < g[2] < box[3]]; s.refus = 0
         s.segs = murs or [((s.x0, s.y1), (s.x1, s.y1)), ((s.x1, s.y0), (s.x0, s.y0)), ((s.x1, s.y1), (s.x1, s.y0)), ((s.x0, s.y0), (s.x0, s.y1))]
         T = [np.concatenate(v)[..., :3] for k, v in B.T.items() if v]; col = B.col + [c for c in B.__dict__.get("mcol", []) if c is not None]; T = np.concatenate(T + ([np.array(col, float)] if col else [])); lo, hi = T.min(1), T.max(1)
         T = T[(hi[:, 0] > s.x0 - .8) & (lo[:, 0] < s.x1 + .8) & (hi[:, 1] > s.y0 - .8) & (lo[:, 1] < s.y1 + .8) & (hi[:, 2] > z - .5) & (lo[:, 2] < z + h + .5)]
@@ -126,7 +128,7 @@ class Lieu:
             q = s.passe(x, y, a, w, d)
             if q is None: s.refus += 1; return False
             s.F, s.n0 = q
-        B = s.B; o, oc = B.couche, B.col; B.couche = "meuble"; B.col = B.__dict__.setdefault("mcol", []); r = K.sols(x, y, s.z, a); f(r)
+        B = s.B; o, oc = B.couche, B.col; B.couche = "meuble"; B.col = B.__dict__.setdefault("mcol", []); r = K.sols(x, y, s.z, a); t0_ = tri_(B); f(r); TRI_[nom] = TRI_.get(nom, 0) + tri_(B) - t0_
         if bute and marche: B.bloc(r, -w / 2 + .02, w / 2 - .02, -d / 2 + .02, d / 2 - .02, 0, h, "xXyYZ"); base27.note(B, nom, x, y, s.z, a, w / 2, d / 2, False)
         B.couche, B.col = o, oc; c = s.coins(x, y, a, w, d); z = s.z
         for i in range(4): p, q_ = c[i], c[(i + 1) % 4]; s.T += [((*p, z + z0), (*q_, z + z0), (*q_, z + z0 + h)), ((*p, z + z0), (*q_, z + z0 + h), (*p, z + z0 + h))]
@@ -210,6 +212,23 @@ def runner(B, w, d, t=AZUR, t2=CREME, t3=TOMATE, m=TI):
         for i in range(n): u = -w / 2 + w * (i + .5) / n; e = min(.17, d * .22); B.face(r, [(u - e, 0, .018), (u, -e, .018), (u + e, 0, .018), (u, e, .018)], m, t3 if i % 2 else t2)
         for v in (-1, 1): B.boite(r, -w / 2 + .10, w / 2 - .10, *sorted((v * (d / 2 - .13), v * (d / 2 - .10))), .015, .017, m, "Z", t3)
     return f
+_runner0 = runner
+def coupe_(T, e=1.1):
+    """Long triangles cut in halves until no side is longer than e: the light is kept at the corners, a long carpet took the shade of its two ends."""
+    T = np.asarray(T, float); fin = []
+    while len(T):
+        P_ = T[..., :3]; l = np.stack([np.linalg.norm(P_[:, i] - P_[:, (i + 1) % 3], axis=1) for i in range(3)], 1); g = l.max(1) > e; fin.append(T[~g]); T, k = T[g], l[g].argmax(1)
+        if not len(T): break
+        n = np.arange(len(T)); a_, b_, c_ = T[n, k], T[n, (k + 1) % 3], T[n, (k + 2) % 3]; m = (a_ + b_) / 2; T = np.concatenate([np.stack([a_, m, c_], 1), np.stack([m, b_, c_], 1)])
+    return np.concatenate(fin)
+def runner(B, *a, **k):
+    f0 = _runner0(B, *a, **k)
+    def f(r):
+        n = {q: len(v) for q, v in B.T.items()}; f0(r)
+        for q, v in B.T.items():
+            for i in range(n.get(q, 0), len(v)):
+                if len(v[i]): v[i] = coupe_(v[i])
+    return f
 def paillasson(B, t=OCRE): return lambda r: (B.boite(r, -.36, .36, -.22, .22, .002, .018, TI, "xXyYZ", t), B.boite(r, -.31, .31, -.17, .17, .018, .020, TI, "Z", CREME))
 def boites_lettres(B, n=5, m=3, t=AZUR):
     def f(r):
@@ -219,14 +238,14 @@ def boites_lettres(B, n=5, m=3, t=AZUR):
         B.boite(r, -.32, .32, .93 + h, 1.05 + h, 0, .02, PE, "xXyYZ", t); [B.boite(r, -.25 + i * .1, -.18 + i * .1, .97 + h, 1.01 + h, .02, .022, PE, "Z", BLANC) for i in range(5)]
     return f
 def extincteur(B):
-    def f(r): B.tour(r.p(0, .62, .11), [(.0, 0), (.075, .0), (.08, .05), (.08, .40), (.05, .47), (.022, .49), (.022, .53), (0, .53)], PE, 9, TOMATE); B.boite(r, -.05, .05, 1.14, 1.17, .06, .19, PE, "xXyYZ", SOMBRE); B.tube([r.p(.03, 1.14, .14), r.p(.11, 1.0, .15), r.p(.10, .78, .14)], .012, PE, 4, SOMBRE); B.boite(r, -.10, .10, 1.32, 1.52, 0, .012, PE, "xXyYZ", TOMATE); B.boite(r, -.05, .05, 1.36, 1.48, .012, .014, PE, "Z", BLANC)
+    def f(r): B.tour(r.p(0, .62, .11), [(.0, 0), (.075, .0), (.08, .05), (.08, .40), (.05, .47), (.022, .49), (.022, .53), (0, .53)], PE, 7, TOMATE); B.boite(r, -.05, .05, 1.14, 1.17, .06, .19, PE, "xXyYZ", SOMBRE); B.tube([r.p(.03, 1.14, .14), r.p(.11, 1.0, .15), r.p(.10, .78, .14)], .012, PE, 4, SOMBRE); B.boite(r, -.10, .10, 1.32, 1.52, 0, .012, PE, "xXyYZ", TOMATE); B.boite(r, -.05, .05, 1.36, 1.48, .012, .014, PE, "Z", BLANC)
     return f
-def appl(B, t=PAILLE): return lambda r: (B.boite(r, -.04, .04, 1.72, 1.92, 0, .02, PE, "xXyYZ", LAITON), B.tube([r.p(0, 1.78, .02), r.p(0, 1.78, .11)], .012, PE, 4, LAITON), B.tour(r.p(0, 1.78, .12), [(.095, 0), (.06, .19)], PE, 8, t), B.tour(r.p(0, 1.80, .12), [(.03, 0), (.035, .06), (0, .12)], LA_, 6))
+def appl(B, t=PAILLE): return lambda r: (B.boite(r, -.04, .04, 1.72, 1.92, 0, .02, PE, "xXyYZ", LAITON), B.tube([r.p(0, 1.78, .02), r.p(0, 1.78, .11)], .012, PE, 4, LAITON), B.tour(r.p(0, 1.78, .12), [(.095, 0), (.06, .19)], PE, 6, t), B.tour(r.p(0, 1.80, .12), [(.03, 0), (.035, .06), (0, .12)], LA_, 5))
 def porte_f(B, t=AZUR, num=0):
     def f(r):
         for a, c in ((-.50, -.41), (.41, .50)): B.boite(r, a, c, 0, 2.12, 0, .05, PE, "xXyYZ", BLANC)
         B.boite(r, -.50, .50, 2.03, 2.12, 0, .05, PE, "xXyYZ", BLANC); B.boite(r, -.41, .41, .01, 2.03, 0, .03, PE, "Z", t); [B.boite(r, *q, .03, .042, PE, "xXyYZ", t) for q in ((-.31, -.05, .18, .86), (.05, .31, .18, .86), (-.31, -.05, 1.0, 1.82), (.05, .31, 1.0, 1.82))]
-        B.tour(r.p(.34, .98, .035), [(.02, 0), (.03, .01), (.028, .05), (0, .055)], PE, 6, LAITON); B.boite(r, -.06, .06, 1.86, 1.95, .03, .038, PE, "xXyYZ", LAITON); B.boite(r, -.30, .30, .02, .13, .03, .036, PE, "Z", LAITON)
+        B.tour(r.p(.34, .98, .035), [(.02, 0), (.03, .01), (.028, .05), (0, .055)], PE, 5, LAITON); B.boite(r, -.06, .06, 1.86, 1.95, .03, .038, PE, "xXyYZ", LAITON); B.boite(r, -.30, .30, .02, .13, .03, .036, PE, "Z", LAITON)
     return f
 def ascenseur(B, k=0):
     def f(r):
@@ -244,7 +263,7 @@ def patere(B, q, n=5):
         for i in range(n):
             x = -w / 2 + .11 + i * .22; B.tube([r.p(x, 1.66, .02), r.p(x, 1.64, .09), r.p(x, 1.68, .11)], .010, PE, 4, LAITON)
             if q.random() < .72: t = q.choice(VIFS + (MARINE, BLANC)); l = q.uniform(.55, .85); P = [(x - .055, 1.64, .09), (x + .055, 1.64, .09), (x + .10, 1.64 - l * .5, .12), (x + .115, 1.64 - l, .11), (x - .115, 1.64 - l, .11), (x - .10, 1.64 - l * .5, .12)]; B.face(r, P, TI, t); B.boite(r, x - .10, x + .10, 1.64 - l, 1.58, .02, .085, TI, "xXyY", t)
-        for x in np.arange(-w / 2 + .12, w / 2 - .1, .27): t = q.choice(VIFS); q.random() < .8 and B.tour(r.p(x, 1.885, .11), [(.10, 0), (.10, .012), (.065, .02), (.055, .10), (0, .115)], TI, 8, t)
+        for x in np.arange(-w / 2 + .12, w / 2 - .1, .27): t = q.choice(VIFS); q.random() < .8 and B.tour(r.p(x, 1.885, .11), [(.10, 0), (.10, .012), (.065, .02), (.055, .10), (0, .115)], TI, 6, t)
     return f
 def etagere_m(B, q, z=1.5, w=.9):
     def f(r):
@@ -253,8 +272,8 @@ def etagere_m(B, q, z=1.5, w=.9):
             k = q.random()
             if k < .55:
                 for _ in range(q.randint(2, 4)): e, h = q.uniform(.025, .045), q.uniform(.16, .23); B.boite(r, v, v + e, z + .025, z + .025 + h, .02, .15, PE, "xXYZ", q.choice(VIFS + (MARINE, CREME))); v += e + .003
-            elif k < .8: B.tour(r.p(v + .07, z + .025, .10), [(.045, 0), (.065, .09), (.055, .09), (0, .08)], TU, 7); [B.face(r, [(v + .07 + math.cos(g) * .02, z + .11, .10), (v + .07 + math.cos(g + .5) * .10, z + .2, .10 + math.sin(g + .5) * .09), (v + .07 + math.cos(g) * .15, z + .27, .10 + math.sin(g) * .09), (v + .07 + math.cos(g - .5) * .10, z + .2, .10 + math.sin(g - .5) * .09)], TI, FRAIS) for g in (.3, 1.6, 2.8, 4.2, 5.4)]; v += .2
-            else: B.tour(r.p(v + .06, z + .025, .10), [(.03, 0), (.06, .06), (.03, .14), (.04, .18), (0, .18)], PE, 8, q.choice(CLAIRS)); v += .17
+            elif k < .8: B.tour(r.p(v + .07, z + .025, .10), [(.045, 0), (.065, .09), (.055, .09), (0, .08)], TU, 5); [B.face(r, [(v + .07 + math.cos(g) * .02, z + .11, .10), (v + .07 + math.cos(g + .5) * .10, z + .2, .10 + math.sin(g + .5) * .09), (v + .07 + math.cos(g) * .15, z + .27, .10 + math.sin(g) * .09), (v + .07 + math.cos(g - .5) * .10, z + .2, .10 + math.sin(g - .5) * .09)], TI, FRAIS) for g in (.3, 1.6, 2.8, 4.2, 5.4)]; v += .2
+            else: B.tour(r.p(v + .06, z + .025, .10), [(.03, 0), (.06, .06), (.03, .14), (.04, .18), (0, .18)], PE, 6, q.choice(CLAIRS)); v += .17
             v += .04
     return f
 def cadres3(B, q, m=3):
@@ -276,11 +295,11 @@ def velo(B, t=TOMATE):
     def f(r):
         for x in (-.52, .52): A = [math.pi * i / 7 for i in range(15)]; B.tube([r.p(x + math.cos(g) * .32, 0, .34 + math.sin(g) * .32) for g in A], .022, PE, 4, SOMBRE); [B.tube([r.p(x + math.cos(g) * .31, 0, .34 + math.sin(g) * .31), r.p(x - math.cos(g) * .31, 0, .34 - math.sin(g) * .31)], .004, PE, 3, BLANC) for g in (0, .79, 1.57, 2.36)]
         p = {"a": (-.52, .34), "b": (-.08, .32), "s": (-.20, .82), "g": (.36, .84), "d": (.52, .34), "h": (.33, .98), "k": (-.23, .95)}; [B.tube([r.p(p[u][0], 0, p[u][1]), r.p(p[v][0], 0, p[v][1])], .017, PE, 5, t) for u, v in ("ab", "as", "bs", "sg", "bg", "gd", "gh", "sk")]
-        B.tube([r.p(.33, -.24, 1.0), r.p(.33, 0, .98), r.p(.33, .24, 1.0)], .014, PE, 5, LAITON); B.boite(r, -.35, -.12, -.07, .07, .94, .99, PE, "xXyYZ", BRUN); B.tour(r.p(-.08, -.03, .32), [(.0, 0), (.07, 0), (.07, .02), (0, .02)], PE, 8, LAITON); B.boite(r, .40, .64, -.13, .13, .72, .92, TI, "xXyYz", PAILLE)
+        B.tube([r.p(.33, -.24, 1.0), r.p(.33, 0, .98), r.p(.33, .24, 1.0)], .014, PE, 5, LAITON); B.boite(r, -.35, -.12, -.07, .07, .94, .99, PE, "xXyYZ", BRUN); B.tour(r.p(-.08, -.03, .32), [(.0, 0), (.07, 0), (.07, .02), (0, .02)], PE, 6, LAITON); B.boite(r, .40, .64, -.13, .13, .72, .92, TI, "xXyYz", PAILLE)
     return f
 def plante_p(B, q, h=1.15, pot=None):
     def f(r):
-        t = q.choice((TU, TU, None)); p = pot or q.choice(CLAIRS); B.tour(r.p(0, 0, 0), [(.13, 0), (.19, .34), (.165, .34), (0, .30)], PE, 9, p); k = q.randrange(3)
+        t = q.choice((TU, TU, None)); p = pot or q.choice(CLAIRS); B.tour(r.p(0, 0, 0), [(.13, 0), (.19, .34), (.165, .34), (0, .30)], PE, 7, p); k = q.randrange(3)
         for i in range(11 if k else 8):
             g = i * 2.4 + q.random() * .4; e = q.uniform(.75, 1.); u, v = math.cos(g), math.sin(g); l = (.20 + .024 * i) * (1 if k else .8); z0, z1 = .30, .30 + (h - .30) * (.55 + .045 * i) * e; w = .055 if k else .035; m = V3(u * l * .55, v * l * .55, (z0 + z1) / 2 + .12); a, b_ = V3(u * .02, v * .02, z0), V3(u * l, v * l, z1); s_ = V3(-v, u, 0) * w; c = q.choice((FRAIS, VERT, FRAIS, AMANDE)); [B.face(r, P, TI, c) for P in ([tuple(a), tuple(m - s_), tuple(b_), tuple(m + s_)], [tuple(a), tuple(m + s_), tuple(b_), tuple(m - s_)])]
     return f
@@ -290,8 +309,8 @@ def comptoir_c(B, w=2., t=AZUR):
     def f(r):
         B.boite(r, -w / 2, w / 2, -.28, .28, 0, 1.0, PE, "xXyY", t); B.boite(r, -w / 2 - .02, w / 2 + .02, -.32, .30, 1.0, 1.05, PL, "xXyYzZ", 0, "x"); n = int(w / .5)
         for i in range(n): u = -w / 2 + w * (i + .5) / n; B.boite(r, u - .19, u + .19, -.295, -.28, .14, .86, PE, "xXyYZ", BLANC)
-        B.tour(r.p(-w * .32, 0, 1.05), [(.05, 0), (.08, .10), (.045, .22), (0, .22)], PE, 8, PECHE); [B.tube([r.p(-w * .32, 0, 1.25), r.p(-w * .32 + a, .04, 1.48)], .006, PE, 3, FRAIS) for a in (-.09, 0, .09)]; [B.tour(r.p(-w * .32 + a, .04, 1.46), [(.0, 0), (.045, .03), (.03, .07), (0, .07)], PE, 6, c) for a, c in ((-.09, TOMATE), (0, JAUNE), (.09, ROSE))]
-        B.boite(r, w * .14, w * .14 + .34, -.04, .0, 1.09, 1.33, PE, "xXyYZ", MARINE); B.boite(r, w * .14 + .13, w * .14 + .21, -.05, .08, 1.05, 1.09, PE, "xXyYZ", MARINE); B.boite(r, -.16, .06, -.22, -.05, 1.05, 1.075, PE, "xXyYZ", CREME); B.tour(r.p(w * .42, -.15, 1.05), [(.045, 0), (.04, .03), (0, .05)], PE, 7, LAITON)
+        B.tour(r.p(-w * .32, 0, 1.05), [(.05, 0), (.08, .10), (.045, .22), (0, .22)], PE, 6, PECHE); [B.tube([r.p(-w * .32, 0, 1.25), r.p(-w * .32 + a, .04, 1.48)], .006, PE, 3, FRAIS) for a in (-.09, 0, .09)]; [B.tour(r.p(-w * .32 + a, .04, 1.46), [(.0, 0), (.045, .03), (.03, .07), (0, .07)], PE, 5, c) for a, c in ((-.09, TOMATE), (0, JAUNE), (.09, ROSE))]
+        B.boite(r, w * .14, w * .14 + .34, -.04, .0, 1.09, 1.33, PE, "xXyYZ", MARINE); B.boite(r, w * .14 + .13, w * .14 + .21, -.05, .08, 1.05, 1.09, PE, "xXyYZ", MARINE); B.boite(r, -.16, .06, -.22, -.05, 1.05, 1.075, PE, "xXyYZ", CREME); B.tour(r.p(w * .42, -.15, 1.05), [(.045, 0), (.04, .03), (0, .05)], PE, 5, LAITON)
     return f
 # ---- attic
 def cartons(B, q, n=5):
@@ -314,7 +333,7 @@ def drap(B, q):
             A, C = np.array(top[a]), np.array(top[c]); o = np.array([(A[0] + C[0]) / 2, (A[1] + C[1]) / 2 - .0, 0]); m = o / (np.linalg.norm(o) or 1); k = 4
             for i in range(k): u0, u1 = A + (C - A) * i / k, A + (C - A) * (i + 1) / k; p0, p1 = u0 + m * (.09 + .05 * (i % 2)), u1 + m * (.09 + .05 * ((i + 1) % 2)); p0[2] = p1[2] = .02; B.face(r, [tuple(p0), tuple(p1), tuple(u1), tuple(u0)], TI, t)
     return f
-def mannequin(B, t=ROSE): return lambda r: (B.tour(r.p(0, 0, 0), [(.20, 0), (.18, .03), (.02, .05), (.02, .72), (.0, .72)], BO, 9, BOISC), B.tour(r.p(0, 0, .72), [(.13, 0), (.17, .10), (.12, .30), (.17, .48), (.15, .60), (.05, .68), (.045, .76), (0, .77)], TI, 10, t), B.boite(r, -.02, .02, -.19, -.17, 1.0, 1.22, PE, "xXyYZ", JAUNE))
+def mannequin(B, t=ROSE): return lambda r: (B.tour(r.p(0, 0, 0), [(.20, 0), (.18, .03), (.02, .05), (.02, .72), (.0, .72)], BO, 7, BOISC), B.tour(r.p(0, 0, .72), [(.13, 0), (.17, .10), (.12, .30), (.17, .48), (.15, .60), (.05, .68), (.045, .76), (0, .77)], TI, 8, t), B.boite(r, -.02, .02, -.19, -.17, 1.0, 1.22, PE, "xXyYZ", JAUNE))
 def skis(B, q): return lambda r: [B.boite(K.R(r.p(x, .10, .02), V3(*r.x), (V3(*r.y) * .13 + V3(0, 0, .99))), -.04, .04, 0, h, 0, .015, PE, "xXyYzZ", t) for x, h, t in ((-.28, 1.62, TOMATE), (-.18, 1.62, TOMATE), (.06, 1.45, AZUR), (.16, 1.45, AZUR))] + [B.tube([r.p(x, -.02, .02), r.p(x, .17, 1.15)], .009, PE, 4, LAITON) for x in (-.05, .26)]
 def linge(B, q, L):
     """A line under the beams with clothes; hangs above the heads (bottom at 1.95 at least)."""
@@ -322,8 +341,8 @@ def linge(B, q, L):
         B.tube([r.p(-L / 2, 0, z), r.p(0, 0, z - .06), r.p(L / 2, 0, z)], .006, PE, 3, BLANC); x = -L / 2 + .25
         while x < L / 2 - .3: w, h = q.uniform(.26, .46), q.uniform(.30, .42); t = q.choice(VIFS + (BLANC, CREME)); P = [(x, -.005, z - .04), (x + w, -.005, z - .04), (x + w, .01, z - h), (x, .01, z - h)]; B.face(r, P, TI, t); B.face(r, P[::-1], TI, t); x += w + .10
     return f
-def jouets(B, q): return lambda r: [(B.boite(r, -.34, .10, -.14, .14, .16, .30, PE, "xXyYzZ", TOMATE), B.boite(r, -.34, -.12, -.13, .13, .30, .52, PE, "xXyYZ", AZUR), B.tour(r.p(.0, 0, .30), [(.07, 0), (.07, .12), (.04, .14), (.05, .22), (0, .22)], PE, 8, JAUNE)), [B.tour(r.p(x, y, .02), [(0, 0), (.09, .0), (.09, .16), (0, .16)], PE, 9, MARINE) for x, y in ((-.24, -.16), (-.24, .16), (0, -.16), (0, .16))], [B.boite(r, x, x + .13, y, y + .13, z, z + .13, PE, "xXyYZ", t) for x, y, z, t in ((.20, -.12, 0, JAUNE), (.34, -.10, 0, AZUR), (.26, -.10, .13, TOMATE), (.24, .06, 0, FRAIS))]]
-def tapis_roules(B, q): return lambda r: [(B.tube([r.p(-.62, y, z), r.p(.62, y, z)], .085, TI, 8, t, True), [B.tube([r.p(x - .02, y, z), r.p(x + .02, y, z)], .089, TI, 8, CREME) for x in (-.35, .35)]) for y, z, t in ((-.09, .09, TOMATE), (.09, .09, AZUR), (0, .24, OCRE))]
+def jouets(B, q): return lambda r: [(B.boite(r, -.34, .10, -.14, .14, .16, .30, PE, "xXyYzZ", TOMATE), B.boite(r, -.34, -.12, -.13, .13, .30, .52, PE, "xXyYZ", AZUR), B.tour(r.p(.0, 0, .30), [(.07, 0), (.07, .12), (.04, .14), (.05, .22), (0, .22)], PE, 6, JAUNE)), [B.tour(r.p(x, y, .02), [(0, 0), (.09, .0), (.09, .16), (0, .16)], PE, 7, MARINE) for x, y in ((-.24, -.16), (-.24, .16), (0, -.16), (0, .16))], [B.boite(r, x, x + .13, y, y + .13, z, z + .13, PE, "xXyYZ", t) for x, y, z, t in ((.20, -.12, 0, JAUNE), (.34, -.10, 0, AZUR), (.26, -.10, .13, TOMATE), (.24, .06, 0, FRAIS))]]
+def tapis_roules(B, q): return lambda r: [(B.tube([r.p(-.62, y, z), r.p(.62, y, z)], .085, TI, 6, t, True), [B.tube([r.p(x - .02, y, z), r.p(x + .02, y, z)], .089, TI, 6, CREME) for x in (-.35, .35)]) for y, z, t in ((-.09, .09, TOMATE), (.09, .09, AZUR), (0, .24, OCRE))]
 def poteau(B, h): return lambda r: (B.boite(r, -.08, .08, -.08, .08, 0, h, PO, "xXyY", 0, "z"), B.boite(r, -.11, .11, -.11, .11, 0, .10, PI, "xXyYZ"))
 # ================================================================ sets
 def h2(s, n=0): return int(abs(s.x0 * 37 + s.y0 * 91 + s.z * 53 + s.x1 * 17) * 10 + n * 7919) & 0xffff
@@ -356,7 +375,7 @@ def chaises_autour(B, q, t, L=1.5):
     def f(r):
         B.boite(r, -L / 2, L / 2, -.40, .40, .72, .77, PL, "xXyYzZ", 0, "x"); [B.boite(r, x - .035, x + .035, y - .035, y + .035, 0, .72, BO, "xXyY", BOISC) for x in (-L / 2 + .08, L / 2 - .08) for y in (-.32, .32)]; B.boite(r, -L * .3, L * .3, -.14, .14, .77, .774, TI, "Z", t)
         for i, (x, s_) in enumerate(((-L / 4, -1), (L / 4, -1), (-L / 4, 1), (L / 4, 1))): c = (t, CREME)[i % 2]; y = s_ * .66; B.boite(r, x - .20, x + .20, y - .20, y + .20, .42, .46, PE, "xXyYzZ", c); [B.boite(r, x + a - .016, x + a + .016, y + b_ - .016, y + b_ + .016, 0, .42, PE, "xXyY", c) for a in (-.17, .17) for b_ in (-.17, .17)]; B.boite(r, x - .20, x + .20, *sorted((y + s_ * .20, y + s_ * .165)), .46, .88, PE, "xXyYZ", c)
-        B.tour(r.p(0, 0, .774), [(.05, 0), (.07, .10), (.04, .20), (0, .20)], PE, 8, q.choice(CLAIRS)); [B.tour(r.p(x, 0, .774), [(.05, 0), (.10, .05), (0, .03)], PE, 8, c) for x, c in ((-L * .3, JAUNE), (L * .3, AZUR))]
+        B.tour(r.p(0, 0, .774), [(.05, 0), (.07, .10), (.04, .20), (0, .20)], PE, 6, q.choice(CLAIRS)); [B.tour(r.p(x, 0, .774), [(.05, 0), (.10, .05), (0, .03)], PE, 6, c) for x, c in ((-L * .3, JAUNE), (L * .3, AZUR))]
     return f
 def ilots(s, A):
     B, q = s.B, s.q; g = s.__dict__.get("genre", "")
@@ -469,7 +488,9 @@ def finit(B):
             for p in D.MARCHES:
                 if s.dans(p, .5): s.noeuds.append((min(max(p[0], s.x0), s.x1), min(max(p[1], s.y0), s.y1)))
             r = desserre(s); r and SERRE.append((r, round(s.x0, 1), round(s.y0, 1), round(s.z, 1)))
-    _finit(B)
+    o_ = B.col; B.col = B.__dict__.setdefault('mcol', [])      # what base_d adds stops people with the furniture, not with the walls: what is taken away takes its stop with it
+    try: _finit(B)
+    finally: B.col = o_
     if not B.pres: return
     if "garage" in D.NOM: return parking(B)
     for s in [s for s in K.SALLES if s.B is B and D.ici(B, s)]:
@@ -489,6 +510,7 @@ D.finit = finit
 # ================================================================ parking: life on the floor and the walls
 def P_CAISSE(B): return lambda r: [(B.boite(r, x, x + .62, -.34, .34, h, h + .56, PL, "xXyYZ", 0, "x"), B.boite(r, x + .2, x + .42, -.352, -.34, h + .16, h + .40, PE, "y", t)) for x, h, t in ((-.64, 0, TOMATE), (.02, 0, AZUR), (-.34, .57, JAUNE))]
 def parking(B):
+    B.lampes[:] = [(l[0], l[1], l[2], tuple(v * .62 for v in l[3]), *l[4:]) for l in B.lampes]      # the paint of the floors was drowned in light
     for d in list(B.dedans):
         x0, y0, x1, y1, z, h = d; z = z + .05
         if x1 - x0 < 8 or h - z < 1.9: continue
@@ -507,13 +529,19 @@ def parking(B):
                 for i, c in enumerate(f"{(lv + 1) * 100 + k_}"):
                     for g_ in SEG[c]: a_ = BO7[g_]; u = (i - 1) * .52; B.face(r, [(u + a_[0], a_[2], .012), (u + a_[1], a_[2], .012), (u + a_[1], a_[3], .012), (u + a_[0], a_[3], .012)], PE, BLANC)
                 B.couche = o; yc = -6.55 if s_ > 0 else 3.1
-                if (k_ * 7 + lv * 3) % 5 == 1: s.pose(X, yc, q.choice((0, 180)), 1.82, 4.2, 1.4, lambda r: B.garni.append(["voiture", float(r.p(0, 0, 0)[0]), float(r.p(0, 0, 0)[1]), z, math.degrees(math.atan2(r.x[1], r.x[0])), .94, .94, .94]), nom="voiture")
-                elif (k_ + lv) % 6 == 2: s.pose(X, yb - s_ * .1, 0, .54, .54, .78, lambda r: B.garni.append(["cone", float(r.p(0, 0, 0)[0]), float(r.p(0, 0, 0)[1]), z, 0., 1., 1., 1.]), nom="cone")
+                if (k_ + lv) % 6 == 2: s.pose(X, yb - s_ * .1, 0, .54, .54, .78, lambda r: B.garni.append(["cone", float(r.p(0, 0, 0)[0]), float(r.p(0, 0, 0)[1]), z, 0., 1., 1., 1.]), nom="cone")
                 elif (k_ + lv) % 4 == 0 and s.sol(X, yc, 0, 2.3, 3.4): B.couche = "meuble"; [B.face(K.sols(X, yc, z, 0), [(u - .09 - v * .42, v - .0, .010), (u + .09 - v * .42, v - .0, .010), (u + .09 - (v + 2.6) * .42, v + 2.6, .010), (u - .09 - (v + 2.6) * .42, v + 2.6, .010)], PE, JAUNE) for u, v in ((-.55, -1.3), (0, -1.3), (.55, -1.3))]; B.couche = o
-        for _ in range(3): s.mur(1.32, .76, 1.18, P_CAISSE(B), "caisses", n=1, devant=.2)
+        def auto(v_, e_): return lambda r: B.garni.append([v_, float(r.p(0, 0, 0)[0]), float(r.p(0, 0, 0)[1]), z, math.degrees(math.atan2(r.x[1], r.x[0])), e_, e_, e_])
+        G_ = [(x, y, a) for x in np.arange(x0 + 1.4, x1 - 1.3, .35) for y, a in ((-6.4, 0), (-6.2, 0), (2.9, 0), (2.6, 0), (-1.2, 90), (6.6, 90))]; q.shuffle(G_); mis = []
+        for v_, e_, w_, l_, h_ in [("break_bleu", .97, 1.78, 4.12, 1.44), ("voiture", .94, 1.72, 4.2, 1.32), ("camionnette", .95, 1.76, 4.2, 1.74), ("voiture", .94, 1.72, 4.2, 1.32), ("fourgon", .82, 1.96, 4.55, 1.82), ("camionnette", .95, 1.76, 4.2, 1.74)][int(abs(z)) % 2:]:
+            for x, y, a in G_:
+                if len(mis) > 4 or any(abs(x - m[0]) < 2.6 and abs(y - m[1]) < 4.6 for m in mis): continue
+                if s.pose(x, y, a + q.choice((0, 180)), w_, l_, h_, auto(v_, e_), nom=v_): mis.append((x, y)); break
+        for _ in range(5): s.mur(1.32, .76, 1.18, P_CAISSE(B), "caisses", n=1, devant=.2)
         s.meuble("d_bidon", nb=2, devant=.1); s.meuble("d_servante", devant=.2)
         w, dd = x1 - x0, y1 - y0
-        for f, l, e, n in ((fleche, 2.2, .7, 4), (lambda r: trace(r), 5., 1.7, 3), (tache, .85, .85, 6)):
+        def zebre(r): [B.face(r, [(x, -.55, .005), (x + .34, -.55, .005), (x + .34, .55, .005), (x, .55, .005)], PE, (BLANC, t)[i % 2]) for i, x in enumerate(np.arange(-1.7, 1.5, .34))]
+        for f, l, e, n in ((zebre, 3.4, 1.1, 2), (fleche, 2.2, .7, 4), (lambda r: trace(r), 5., 1.7, 3), (tache, .85, .85, 6)):
             for _ in range(n * 6):
                 if n <= 0: break
                 n -= bool(s.sol_tapis(l, e, f, q.choice((0, 180)) if w > dd else q.choice((90, 270)), q.uniform(x0 + 3, x1 - 3), q.uniform(y0 + 2, y1 - 2)))

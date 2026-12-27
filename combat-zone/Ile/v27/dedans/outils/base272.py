@@ -239,12 +239,16 @@ def garde_(f, que=None):
     def g(B):
         f(B); mc = B.__dict__.get("mcol", []); B.que = que
         if que is None: B.col += mc
-        elif que == "coque": B.garni = []; B.T = {k: v for k, v in B.T.items() if k[0] != "meuble"}
+        elif que == "coque":                             # what stands above the last storey (roof terrace, loft) belongs to no storey: it stays drawn with the shell
+            B.garni = []; top = B.__dict__.get("top_", 1e9)
+            for k in [k for k in B.T if k[0] == "meuble"]:
+                L = [t[(np.asarray(t)[..., 2].mean(-1) if np.asarray(t).ndim == 3 else np.asarray(t)[:, 2]) >= top] for t in map(np.asarray, B.T.pop(k)) if len(t)]; L = [t for t in L if len(t)]
+                if L and B.pres: B.T.setdefault(("near", k[1]), []).extend(L); print("TOIT", k[1], sum(map(len, L)))
         else: B.garni = [q for q in B.garni if que[0] <= q[3] < que[1]]; B.col = [t for t in mc if que[0] <= (t[0][2] + t[1][2] + t[2][2]) / 3 < que[1] + .4]
     return g
 def morceaux(nom, f, d, niveaux, seul=False):
     """One building as a shell and one piece of furniture per storey, all with the same origin."""
-    P = {nom: dict(d, f=garde_(f, "coque"))}; mini = lambda B: B.T.setdefault(("near", PE), []).append(np.array([[[0, 0, z, 0, 0, 1, 0, 0, 0] for z in (0.,)] * 3], float) + np.array([[[0] * 9, [.02] + [0] * 8, [0, .02] + [0] * 7]], float))
+    top = max(z1 for z0, z1 in niveaux.values()) - .3; P = {nom: dict(d, f=garde_(lambda B: (setattr(B, "top_", top), f(B)), "coque"))}; mini = lambda B: B.T.setdefault(("near", PE), []).append(np.array([[[0, 0, z, 0, 0, 1, 0, 0, 0] for z in (0.,)] * 3], float) + np.array([[[0] * 9, [.02] + [0] * 8, [0, .02] + [0] * 7]], float))
     for k, (z0, z1) in niveaux.items(): P[f"{nom}_m{k}"] = dict(vieux=d["vieux"], f=garde_(f, (z0 - .3, z1 - .3)), loin=mini, sans_moyen=True, pied=d["pied"], meubles_seuls=True, plus=dict(marge=3.))
     return P
 # ---------- what rooms hold (true furniture; the plain boxes of immeubles.py only where the game has nothing) ----------

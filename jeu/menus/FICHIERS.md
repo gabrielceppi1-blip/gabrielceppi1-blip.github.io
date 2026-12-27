@@ -1,0 +1,29 @@
+# Fichiers de « menus »
+Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
+- `accueil.js` (17 Ko) The page JOUER of version 1.9
+- `affiche.js` (15 Ko) AFFICHE: the look of the menus from 1.9 on
+- `arrivee.js` (3 Ko) What has arrived of the files of the game, and what is still on its way
+- `attente.js` (16 Ko) The search before a match
+- `autour.js` (32 Ko) Everything around a match, on the same poster as the menus (affiche.js)
+- `avant.js` (12 Ko) The menu first
+- `cinema.js` (6 Ko) Small films played inside the match
+- `classes.js` (12 Ko) Up to ten classes (five at the beginning)
+- `credits.js` (18 Ko) Models that must be credited
+- `ecrans.js` (7 Ko) The big screens of a match
+- `ecussons.js` (3 Ko) The embroidered badges of the perks and of the specialities
+- `entree.js` (26 Ko) Entering a match, in three moments
+- `facade.js` (4 Ko) The menu before its 3D: what the player sees first is a light picture, his own soldier as he was the last time
+- `feuilles.js` (8 Ko) Nothing of the menus goes down any more on a PC: a page that is too long is cut into sheets, each with its nam
+- `film.js` (3 Ko) The film of the loading
+- `halte.js` (13 Ko) The menu one gets with Escape in a match
+- `hud.js` (7 Ko) The screen of a match, in the style of the menus
+- `insignes.js` (13 Ko) The ten badges of the prestige, drawn for this game
+- `jouer.js` (30 Ko) The poster of the page JOUER, the head of the screen, the filter and the small windows (the look
+- `liste.js` (14 Ko) The page JOUER since 1.9.1
+- `menu.js` (66 Ko) The menus
+- `pages.js` (17 Ko) The shop and the soldiers, in the look « affiche » (affiche.js)
+- `pages_vie.js` (34 Ko) Passe de combat, Collection and Défis on the poster (the look
+- `piste.js` (37 Ko) The airfield at sunset behind the menus and in the loading film
+- `style.js` (44 Ko) The look of every menu
+- `taille_page.js` (2 Ko) The size of the page
+- `vitrine.js` (26 Ko) Behind the menus

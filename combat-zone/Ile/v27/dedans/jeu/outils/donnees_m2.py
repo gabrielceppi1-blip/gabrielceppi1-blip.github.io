@@ -40,9 +40,12 @@ for e in LJ:
     if e[0].endswith('.json') and os.path.exists(S+'plus26/'+e[0]):
         try: ME.update(json.load(open(S+'plus26/'+e[0])).get('assets') or {})
         except Exception: pass
-par={};FI=json.load(open(S+'v27/carte/data/fiches.json'))['fiches'];ORIG={}
+par={};FI=json.load(open(S+'v27/carte/data/fiches.json'))['fiches'];ORIG={};VU_={}
+def dedans(f,n):  # les modeles faits par la carte (enseignes changees) ne sont que dans m2_objets
+    if f not in VU_: VU_[f]=set(json.load(open(S+f+'.json'))['assets'])
+    return n in VU_[f]
 for n in sorted(utiles):
-    if n in PQ and PQ[n][0] in('m2_objets','m2_nature') and n in FI and os.path.exists(S+FI[n]['f']+'.json'): ORIG[FI[n]['f']]=1;par.setdefault(FI[n]['f'],[]).append(n)
+    if n in PQ and PQ[n][0] in('m2_objets','m2_nature') and n in FI and os.path.exists(S+FI[n]['f']+'.json') and dedans(FI[n]['f'],n): ORIG[FI[n]['f']]=1;par.setdefault(FI[n]['f'],[]).append(n)
     elif n in PQ: par.setdefault(PQ[n][0],[]).append(n)
     else: manque.append(n)
 F=[];paq={};SORTIE={}
@@ -94,11 +97,24 @@ json.dump(RS,open(D+'m2_reseau.json','w'),separators=(',',':'));F.append(['m2_re
 for n in('m2_sol.bin.gz','m2_voies.json','m2_voies.bin.gz','m2_loin.json','m2_loin.bin.gz'): F.append([n,P+n])
 c2=dict(C);c2.pop('inst');json.dump(c2,open(D+'m2_carte.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));F.append(['m2_carte.json',D+'m2_carte.json']);F.append(['m2_modeles.json',D+'m2_modeles.json'])
 # placements : jeu/outils/donnees.py, avec les etages
-t=open(S+'v27/jeu/outils/donnees.py',encoding='utf8').read().replace("J=S+'v27/jeu/'","J=S+'v27/tout/'").replace("P=S+'v27/carte/pret/'","P=S+'v27/tout/pret/'").replace("h.tofile(J+'data/m2_hauteur.bin')","").replace("inst=C['inst']","inst=ETG(C)").replace("C=json.load(open(P+'m2_carte.json'))","C=CARTE_")
+t=open(S+'v27/jeu/outils/donnees.py',encoding='utf8').read().replace("J=S+'v27/jeu/'","J=S+'v27/dedans/jeu/'").replace("P=S+'v27/carte/pret/'","P=S+'v27/dedans/jeu/pret/'").replace("h.tofile(J+'data/m2_hauteur.bin')","").replace("inst=C['inst']","inst=ETG(C)").replace("C=json.load(open(P+'m2_carte.json'))","C=CARTE_")
 exec(compile("def ETG(C):\n    I=dict(C['inst'])\n    for e in C['etages']: I.setdefault(e['n'],[]).append([e['x'],e['y'],e['z'],e['tour'],1,0])\n    return I\n"+t,'donnees','exec'),{'__file__':M+'outils/x.py','CARTE_':C})
 F+=[['m2_placements.json',D+'m2_placements.json'],['m2_plan.webp',D+'m2_plan.webp']]
+if os.path.exists(D+'m2_signes_col.webp'): F.append(['m2_signes_col.webp',D+'m2_signes_col.webp'])
 if not os.path.exists(D+'m2_plan.webp'): shutil.copyfile(S+'v27/jeu/data/m2_plan.webp',D+'m2_plan.webp')
 if os.path.exists(D+'m2_murs.bin'): F+=[['m2_murs.bin',D+'m2_murs.bin'],['m2_murs.json',D+'m2_murs.json']]
 json.dump([[n,p,os.path.getsize(p)] for n,p in F],open(D+'fichiers.json','w'),indent=0)
 print(len(SORTIE),'paquets neufs',round(sum(len(O) for O,a in SORTIE.values())/1e6,1),'Mo bruts ;',len(set(paq.values())-set(SORTIE)),'deja dans le lien ;',len(F),'fichiers',round(sum(os.path.getsize(p) for n,p in F)/1e6,1),'Mo')
 print('manque',len(manque),manque[:30]);print('matieres differentes',differ[:12]);print([(k,round(len(v[0])/1e6,1)) for k,v in sorted(SORTIE.items(),key=lambda e:-len(e[1][0]))[:14]])
+# les poses corrigees par l'equipe des robots (bord du jeu : phare et ilot dedans)
+if os.path.exists(M+'poses.json'):
+    J=json.load(open(D+'m2_placements.json',encoding='utf8'))
+    for k,v in json.load(open(M+'poses.json',encoding='utf8')).get('remplace',{}).items():
+        o=J;*pre,der=k.split('/')
+        for q in pre: o=o[q]
+        assert der in o,k;print('pose',k,len(o[der]),'->',len(v));o[der]=v
+    json.dump(J,open(D+'m2_placements.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+    L=json.load(open(D+'fichiers.json'))
+    for e in L:
+        if e[0]=='m2_placements.json': e[2]=os.path.getsize(e[1])
+    json.dump(L,open(D+'fichiers.json','w'),indent=0)

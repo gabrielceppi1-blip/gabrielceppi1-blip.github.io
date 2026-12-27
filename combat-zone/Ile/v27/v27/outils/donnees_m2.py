@@ -5,7 +5,7 @@ S='/tmp/claude-0/s/676820219990/scratchpad/';M=S+'v27/v27/';P=M+'pret/';D=M+'dat
 os.makedirs(D+'p',exist_ok=True)
 for f in os.listdir(D+'p'): os.unlink(D+'p/'+f)
 C=json.load(open(P+'m2_carte.json'));PQ=json.load(open(P+'m2_paquets.json'));LJ=json.load(open(S+'web/lien26/f/liste.json'))['f'];LIEN={e[0] for e in LJ}
-DIRS=[P,S+'v27/lieux2/modeles/',S+'v27/lieux/modeles/',S+'v26/maisons/pret/',S+'v26/lieux/modeles/',S+'v26/saut/data/',S+'plus26/',S+'plus25/',S+'v27/lieux2/images/',S+'v15/donnees/beau/',S+'v15/donnees/petit/']
+DE=M+'dedans/';DIRS=[P,DE+'modeles/',DE+'images/',S+'v27/lieux2/modeles/',S+'v27/lieux/modeles/',S+'v26/maisons/pret/',S+'v26/lieux/modeles/',S+'v26/saut/data/',S+'plus26/',S+'plus25/',S+'v27/lieux2/images/',S+'v15/donnees/beau/',S+'v15/donnees/petit/']
 def ou(n):
     for d in DIRS:
         if os.path.exists(d+n): return d+n
@@ -64,7 +64,8 @@ for pk,L in sorted(par.items()):
         nom=('m2p_'+n) if n in maisons or n in {e['n'] for e in C['etages']} else 'm2p_nature' if n.startswith(('sapin','arbre','buisson','souche','rocher')) else 'm2p_objets'
         O=SORTIE.setdefault(nom,[bytearray(),{}])
         if n in O[1]: continue
-        O[1][n]=extrait(b,j['assets'][n],O[0]);paq[n]=nom
+        sj=json.load(open(DE+'modeles/sapins27.json'))['assets'] if n.startswith('sapin_n') and os.path.exists(DE+'modeles/sapins27.json') else {}
+        O[1][n]=extrait(open(DE+'modeles/sapins27.bin','rb').read(),sj[n],O[0]) if n in sj else extrait(b,j['assets'][n],O[0]);paq[n]=nom
         for Q in O[1][n]['parts'].values():
             for p in Q:
                 m=j['mats'].get(p['m'])
@@ -86,6 +87,7 @@ json.dump({'paquets':{nom:{'assets':a,'mats':{}} for nom,(O,a) in SORTIE.items()
 # images et lumieres qui ne sont pas dans le lien
 im={v for m in MATS.values() for v in m.values() if isinstance(v,str) and v.endswith('.webp')}|{'lum_%s.webp'%n for O in SORTIE.values() for n,a in O[1].items() if a['parts'].get('in')}
 im|={'sol_%s_%s.webp'%(n,s) for n in('boue','gravier') for s in('col','nor','arm')}
+im|={f for f in os.listdir(DE+'images') if f.startswith(('dd_','sapin27_'))}
 for n in sorted(im):
     if n in LIEN: continue
     f=ou(n) or ou('plus_'+n)

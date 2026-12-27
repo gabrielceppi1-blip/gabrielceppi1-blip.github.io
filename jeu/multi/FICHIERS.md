@@ -1,0 +1,28 @@
+# Fichiers de « multi »
+Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
+- `blasons.js` (8 Ko) Our own drawings around a round
+- `cartes.js` (40 Ko) The small maps of the three modes
+- `cartes_esc.js` (9 Ko) The small maps made for two against two
+- `decor.js` (16 Ko) What people left
+- `decor_liste.js` (11 Ko) The small things added to the maps, in the axes of the maps (see cartes.js)
+- `deux_cartes.js` (1 Ko) Our two small maps of V2.6
+- `deux_data.js` (520 Ko) Made by outils/cartes.py
+- `deux_pose.js` (33 Ko) Builds Le Moulin and La Fonderie once in the world
+- `dur.js` (1 Ko) Hardcore
+- `g2.js` (11 Ko) The new picture (rendu.js) on the small maps, as they are
+- `lieux_esc.js` (10 Ko) The places made for two against two, once in the world
+- `lieux_g2.js` (3 Ko) What each small map asks for of its own in the new picture
+- `liste_esc.js` (3 Ko) The eight places of two against two
+- `manche.js` (40 Ko) Everything around a round of two against two, on the poster of the menus (affiche.js)
+- `matieres_g2.js` (7 Ko) Small maps seen from close by
+- `modes.js` (29 Ko) The three modes of the small maps
+- `modes_plus.js` (53 Ko) The four modes of version 1.9
+- `nav_esc.js` (8 Ko) The ways of the places that have several floors (two against two)
+- `nuit.js` (5 Ko) A night of rain on a small map
+- `numero.js` (1 Ko) The number of the sky of a match
+- `petites26.js` (69 Ko) The new look of the small maps (V2.6), made by v26/petites_maps/outils/table.py
+- `ralenti.js` (19 Ko) The replay (« ralenti »)
+- `series.js` (18 Ko) Rewards for eliminations in a row
+- `serre_esc.js` (1 Ko) The shapes of the places of two against two travel three times lighter
+- `tournoi.js` (5 Ko) The tree of the tournament, drawn by us in one picture of 1880 x 1080
+- `vote.js` (15 Ko) The vote before a match of two against two

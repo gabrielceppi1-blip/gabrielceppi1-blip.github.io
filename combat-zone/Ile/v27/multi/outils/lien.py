@@ -24,6 +24,7 @@ E=S+"web/npm/node_modules/.bin/esbuild";env={**os.environ,"NODE_PATH":S+"view/no
 r=subprocess.run([E,D+"jeu.js","--bundle","--minify","--format=iife","--outfile="+M+"g2.min.js","--log-level=warning"],env=env)
 if r.returncode: sys.exit(1)
 if os.environ.get("DEV"): subprocess.run([E,D+"jeu.js","--bundle","--format=iife","--outfile="+M+"g2.dev.js","--log-level=error"],env=env)
+if os.environ.get('SEUL'): sys.exit('programme seul')  # the page of the trial keeps its folder (another page may be reading it)
 if essai:
     L=S+"web/lien26";shutil.rmtree(OUT,ignore_errors=True);os.makedirs(OUT+"/f")
     for f in os.listdir(L+"/f"): os.link(L+"/f/"+f,OUT+"/f/"+f)

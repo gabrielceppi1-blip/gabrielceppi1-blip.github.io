@@ -30,10 +30,11 @@ def dim(n):
     return _dim[n]
 MEUB = []                                                # every piece of furniture: name, middle, half sizes, angle, against a wall or not
 def note(B, nom, x, y, z, a, w, d, mur=True): B.pres and MEUB.append((nom, round(x, 2), round(y, 2), round(z, 2), a, round(w, 2), round(d, 2), mur))
+CLAIRS = {f'd_tapis_{a}': f'd_tapis_{b}' for a, b in ((0, 9), (3, 6), (15, 12), (4, 14), (1, 2), (16, 5), (17, 8), (11, 13))}      # the dark red and black rugs turn violet in the light of the sky: the light ones of the same size instead
 def garni(B, n, x, y, z=0., a=0, s=1., bute=True, sol=True, mur=True):
     """A piece of furniture of the game; its back is at +y when a = 0."""
     if not B.pres: return
-    k = s if isinstance(s, tuple) else (s, s, s); d = dim(n); B.garni.append([n, x, y, z, a, *k])
+    n = CLAIRS.get(n, n); k = s if isinstance(s, tuple) else (s, s, s); d = dim(n); B.garni.append([n, x, y, z, a, *k])
     if bute: h = max(.3, d[5] * k[2]); r = sols(x, y, z, a); B.bloc(r, d[0] * k[0] + .03, d[3] * k[0] - .03, d[1] * k[1] + .03, d[4] * k[1] - .03, max(0, d[2] * k[2]), h, "xXyYZ"); note(B, n, x, y, z, a, (d[3] - d[0]) * k[0] / 2, (d[4] - d[1]) * k[1] / 2, mur)
 # ---------- walls ----------
 def arc(B, r, a0, a1, zs, z1, ep, mat, t=0, n=6, front=True, dos=True, mv=PI, l=.26, tv=0, jamb=None, rel=.05):

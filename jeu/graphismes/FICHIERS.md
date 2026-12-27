@@ -1,0 +1,31 @@
+# Fichiers de « graphismes »
+Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
+- `air.js` (21 Ko) The air of a place
+- `averse.js` (3 Ko) Rain and snow around the eye
+- `beaute_air.js` (2 Ko) The air between the planes, for every map
+- `beaute_image.js` (4 Ko) The beauty of 2.6, for every place at once
+- `ciel.js` (6 Ko) The sky of an hour and of a weather (heure.js)
+- `clarte.js` (12 Ko) The light that comes back
+- `eau.js` (4 Ko) A lake or the sea
+- `feu.js` (6 Ko) Explosions
+- `foule.js` (11 Ko) Many of the same thing, at the right weight
+- `heure.js` (7 Ko) The time of day and the weather
+- `horloge.js` (2 Ko) The hour that goes by
+- `image.js` (16 Ko) The finish of the picture
+- `kit.js` (7 Ko) Things of the game made ready for the new picture
+- `lots.js` (10 Ko) Fewer draws, the same picture
+- `murs.js` (19 Ko) The wear of everything that is built
+- `murs2.js` (10 Ko) The skin of the new houses
+- `nature.js` (40 Ko) Nature
+- `nettete.js` (13 Ko) « Netteté et vitesse »: the world is drawn smaller than the screen, and the full picture is built again from i
+- `niveaux.js` (2 Ko) The three weights of the picture
+- `nuages.js` (8 Ko) True clouds
+- `pieces.js` (3 Ko) The rooms, at every hour
+- `prairie.js` (6 Ko) Grass made of true blades near the eye, where the pictures of tufts of nature.js showed that they were flat
+- `rendu.js` (13 Ko) The new picture, for any place
+- `sols2.js` (35 Ko) The ground of the streets
+- `sols2_points.js` (6 Ko) Lowest points of the joints of the pavings, in parts of the picture (made by outils/details.py).
+- `temps.js` (2 Ko) The one command for the hour and the weather
+- `traces2.js` (3 Ko) The marks of the new houses, all our own
+- `veille_image.js` (4 Ko) The picture of the match is looked at while it begins
+- `vitres.js` (14 Ko) The panes of the rooms where nobody goes (kit_vitre)

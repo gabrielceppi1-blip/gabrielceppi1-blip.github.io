@@ -16,3 +16,5 @@ http://127.0.0.1:8761/v27/#m2 (sur l'île) ou #g2 (jeu normal, petites maps en n
 ## Étapes
 - 11 h 05 : île neuve posée (158 fichiers, murs et mesure refaits), enseignes repeintes (outils/signes.py), programme commun construit ; 9 vues de l'île regardées, 0 erreur (log/a1, vues/P1.jpg).
 - 27 dec. 9 h 27 : portes, multi, passages entre cartes prouves ; LIVRABLE 1 mis de cote.
+- 27 dec. 23 h 10, VICTOIRE vue (log/p5, vues/vic_planche.jpg) : un robot non protege gagne sur l'ile (0 mort, 15 elimines, 10 min 52). A partir de 25 vivants, les bots avaient 1 point de vie, DANS L'ESSAI SEULEMENT (gagne.cjs) ; sans cette aide, il finit au mieux 7e. L'ecran de victoire s'affiche (Dernier en vie, 1er, elimines, temps, Relancer), dure 8 s, puis le menu revient, et une nouvelle partie part a 60.
+- PORTES : 152 portes sur l'ile (161 comptait autre chose), toutes s'ouvrent, calcul des deux cotes (log/p4 porte161, p5 porte70). Celle qui « ne s'ouvrait pas » (maison_gra_21) est le 2e battant d'une porte double : l'essai l'avait deja ouverte avec le premier. Rien a corriger.

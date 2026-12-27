@@ -187,7 +187,7 @@
  [
   "murs.js",
   " float k=0.,coin=9.,ha=9.;if(vBo.x+vBo.z>.2)",
-  " float fl=0.;\n #ifdef USE_MAP\n /* a picture stretched over a whole house (few points for each metre) has nothing left to show from close by: its stains get edges, and the plaster its grain and its chips. Measured in points for each metre: a wall that has a fine picture is left alone */\n if(uF>.5&&loin<34.){vec2 tm=vec2(textureSize(map,0));fl=max(length(dFdx(vMapUv)*tm),length(dFdy(vMapUv)*tm))/max(max(length(wx),length(wy)),1e-5);fl=(1.-smoothstep(110.,300.,fl))*(1.-smoothstep(18.,34.,loin));\n  if(fl>.02){vec4 d3=textureGrad(usB,w*.47+.13,wx*.47,wy*.47),m4=textureGrad(usA,w*1.05+.6,wx*1.05,wy*1.05);float lc=dot(c,vec3(.333)),lb=dot(textureLod(map,vMapUv,4.5).rgb*diffuse*uT,vec3(.333)),e=clamp((lc-lb)/max(lb,.02),-.6,.6),s=smoothstep(-.11,.11,e*1.5+(m4.r-.5)*.62+(d3.b-.5)*.85)-.5,ec=smoothstep(.60,.66,m4.b*.62+d3.b*.38);\n   c*=1.+fl*(s*.30+(m4.r-.5)*.26+(d3.b-.5)*.42);c=mix(c,c*vec3(1.30,1.24,1.14)+.02,fl*ec*.55);c*=1.-fl*.30*smoothstep(.55,.60,m4.b*.62+d3.b*.38)*(1.-ec);/* and never a black wall: plaster shows where the picture is only a dark smear */c=mix(c,max(c,vec3(.285,.245,.200)*(.70+.60*m4.r)*(.82+.36*m2.r)*(1.+.5*(d3.b-.5))),fl*.88*smoothstep(.13,.045,lb));}}\n #endif\n float k=0.,coin=9.,ha=9.;if(vBo.x+vBo.z>.2)"
+  " float fl=0.;\n #ifdef USE_MAP\n /* a picture stretched over a whole house (few points for each metre) has nothing left to show from close by: its stains get edges, and the plaster its grain and its chips. Measured in points for each metre: a wall that has a fine picture is left alone */\n if(uF>.5){vec2 tm=vec2(textureSize(map,0));fl=max(length(dFdx(vMapUv)*tm),length(dFdy(vMapUv)*tm))/max(max(length(wx),length(wy)),1e-5);fl=(1.-smoothstep(110.,300.,fl))*(1.-smoothstep(18.,34.,loin));\n  if(fl>.02){vec4 d3=textureGrad(usB,w*.47+.13,wx*.47,wy*.47),m4=textureGrad(usA,w*1.05+.6,wx*1.05,wy*1.05);float lc=dot(c,vec3(.333)),lb=dot(textureLod(map,vMapUv,4.5).rgb*diffuse*uT,vec3(.333)),e=clamp((lc-lb)/max(lb,.02),-.6,.6),s=smoothstep(-.11,.11,e*1.5+(m4.r-.5)*.62+(d3.b-.5)*.85)-.5,ec=smoothstep(.60,.66,m4.b*.62+d3.b*.38);\n   c*=1.+fl*(s*.30+(m4.r-.5)*.26+(d3.b-.5)*.42);c=mix(c,c*vec3(1.30,1.24,1.14)+.02,fl*ec*.55);c*=1.-fl*.30*smoothstep(.55,.60,m4.b*.62+d3.b*.38)*(1.-ec);/* and never a black wall: plaster shows where the picture is only a dark smear */c=mix(c,max(c,vec3(.285,.245,.200)*(.70+.60*m4.r)*(.82+.36*m2.r)*(1.+.5*(d3.b-.5))),fl*.88*smoothstep(.13,.045,lb));}}\n #endif\n float k=0.,coin=9.,ha=9.;if(vBo.x+vBo.z>.2)"
  ],
  [
   "murs.js",
@@ -228,5 +228,25 @@
   "murs.js",
   "{const[A,B]=kindOf(n);Object.assign(s.uniforms,{usA:US.a,",
   "{const[A,B]=kindOf(n);Object.assign(s.uniforms,{uC:{value:CLAIR(n)},usA:US.a,"
+ ],
+ [
+  "murs.js",
+  "fl=(1.-smoothstep(110.,300.,fl))*(1.-smoothstep(18.,34.,loin));",
+  "fl=1.-smoothstep(110.,300.,fl);if(uC>0.){/* a plain plastered wall loses its plaster by places and cracks; a wall of bricks does not */vec3 lo=textureLod(map,vMapUv,4.5).rgb;float hi=max(lo.r,max(lo.g,lo.b)),pla=fl*(1.-smoothstep(.44,.60,(hi-min(lo.r,min(lo.g,lo.b)))/max(hi,.02)));qA.z=max(qA.z,.58*pla);qB.w=max(qB.w,.80*pla);}fl*=1.-smoothstep(18.,34.,loin);"
+ ],
+ [
+  "murs.js",
+  " /* never a black house: under",
+  " /* old pictures of walls lean to violet in the shade: plaster never does */if(uC>0.){float vi=max(0.,min(c.r,c.b)-c.g);c.g+=vi*.85;c.b-=vi*.55;c.b=min(c.b,max(c.r,c.g)*1.02+.004);}\n /* never a black house: under"
+ ],
+ [
+  "murs.js",
+  "/^Brique brune/.test(n)?.060:/^Brique/.test(n)?.080:/^(Crepi|Enduit|Mur |Pierre|Beton)/.test(n)?.115:",
+  "/^Brique brune/.test(n)?.075:/^Brique/.test(n)?.090:/^(Crepi|Enduit|Mur |Pierre|Beton)/.test(n)?.150:"
+ ],
+ [
+  "murs.js",
+  "|hangar|batiment)/.test(n)?.105:0;",
+  "|hangar|batiment)/.test(n)?.155:0;"
  ]
 ]

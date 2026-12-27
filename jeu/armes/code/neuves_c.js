@@ -1,0 +1,20 @@
+// New weapons of version 1.9, workshop C (see armes_neuves.js): three machine guns, three pistols.
+export const L=[
+ {fam:'lourde',arme:{n:'PKM',m:'pkm',mag:'pkm_chargeur',bolt:'pkm_levier',grip:[-.072,-.098,.32],hand:['garde',.285,-.020,.026],well:[.138,-.10],muzzle:[.796,0],port:[.10,.012],rail:[.085,.049],side:[.40,.0,.022],under:[.30,-.044],opt:'',iron:[.0655,-.10],cal:'762',size:100,wait:.092,auto:1,snd:'tir2',rate:.88,up:.0084,wob:.0068,wide:.030,zoom:20,load:4.4,mob:.26,hipz:-.05,hipy:-.015},degats:36,
+  texte:['Mitrailleuse','Cent balles de gros calibre et un recul à la hauteur. Vise les murs : elle passe à travers les plaques.'],
+  recharge:{bas:-.062,axe:[.05,-1,0],fam:'m',arm:'droite',pt:[.046,-.024,-.077],long:.085,T1:[-.075,.115,-.10,.14,.16,-.40]},main:[.004,.002],butin:1,bots:1},
+ {fam:'lourde',arme:{n:'M60',m:'m60',mag:'m60_chargeur',iron3:'m60_mire',grip:[-.045,-.105,.30],hand:['garde',.27,-.032,.034],well:[.02,-.10],muzzle:[.731,0],port:[.04,.004],rail:[.02,.041],side:[.30,.0,.034],under:[.30,-.064],opt:'opt_holo',iron:[.0612,-.12],cal:'762',size:100,wait:.110,auto:1,snd:'tir2',rate:.80,up:.0062,wob:.0050,wide:.024,zoom:24,load:5.0,mob:.18,hipz:-.06,hipy:-.02},degats:41,
+  texte:['Mitrailleuse','Lente et posée : chaque balle fait mal et l’arme bouge peu. Très lourde à lever.'],
+  recharge:{bas:-.045,axe:[-.25,-1,0],fam:'m',arm:'droite',pt:[.052,-.028,-.083],pieces:[['levier',7.6,9.0,-3.5,-2.2,1.6,5.6]],long:.085,T1:[-.060,.105,-.13,.10,.18,-.34]},main:[.006,.002],butin:1,bots:1},
+ {fam:'lourde',arme:{n:'RPK-74M',m:'rpk',mag:'rpk_chargeur',bolt:'rpk_culasse',grip:[-.058,-.088,.30],hand:['garde',.255,-.014,.030],well:[.12,-.14],muzzle:[.750,0],port:[.10,.012],rail:[.02,.0385],side:[.27,.0,.028],under:[.24,-.040],opt:'',iron:[.058,-.10],cal:'556',size:45,wait:.098,auto:1,snd:'tir2',rate:1.04,up:.0060,wob:.0046,wide:.018,zoom:25,load:2.7,mob:.46},degats:30,
+  texte:['Fusil-mitrailleur','Quarante-cinq balles et un long canon, sans le poids des grosses mitrailleuses. Tu cours et tu recharges vite.'],
+  recharge:{bas:-.050,axe:[0,-1,-.10],fam:'k',arm:'droite',bascule:1,pt:[.032,.006,-.142],cart:'556',long:.085},main:[.004,.002],butin:1,bots:2},
+ {fam:'poing',arme:{n:'Glock 19',m:'glock',slide:'glock_culasse',mag:'glock_chargeur',grip:[-.052,-.055,.28],hand:['appui',-.036,-.064,.03],well:[-.05,-.12],muzzle:[.094,.0],port:[.02,.008],rail:[-.036,.0098],side:[.060,-.026,0],under:null,opt:'',iron:[.0148,-.36],cal:'9',size:17,wait:.115,snd:'tir0',rate:1.1,up:.0070,wob:.0036,wide:.012,zoom:14,load:1.4,mob:1.02,small:1},degats:22,
+  texte:['Pistolet','Petit, léger, dix-sept balles. Le plus rapide à sortir et à recharger.'],
+  recharge:{T1:[-.075,.125,-.030,.34,.20,-.42],bas:-.100,axe:[0,-1,.30],fam:'p',arm:'glisse',cart:'9',pist:1},main:[.004,.002],butin:1,bots:1},
+ {fam:'poing',arme:{n:'M1911',m:'colt',slide:'colt_culasse',mag:'colt_chargeur',grip:[-.052,-.058,.26],hand:['appui',-.036,-.066,.03],well:[-.045,-.12],muzzle:[.123,.0],port:[.02,.008],rail:[-.030,.0130],side:[.070,-.014,0],under:null,opt:'',iron:[.0203,-.36],cal:'9',size:8,wait:.165,snd:'tir0',rate:.78,up:.0150,wob:.0060,wide:.013,zoom:15,load:1.55,mob:.92,small:1},degats:42,
+  texte:['Pistolet','Le vieux calibre 45. Huit balles seulement, mais elles arrêtent un homme net.'],
+  recharge:{T1:[-.078,.130,-.032,.34,.20,-.42],bas:-.112,axe:[0,-1,.28],fam:'p',arm:'glisse',cart:'9',pist:1},main:[.004,.002],butin:1,bots:1},
+ {fam:'poing',arme:{n:'CZ 75 Auto',m:'cz',slide:'cz_culasse',mag:'cz_chargeur',grip:[-.055,-.055,.26],hand:['appui',-.040,-.064,.03],well:[-.045,-.12],muzzle:[.104,.0],port:[.02,.008],rail:[-.034,.0102],side:[.065,-.019,0],under:null,opt:'',iron:[.0195,-.36],cal:'9',size:16,wait:.062,auto:1,snd:'tir0',rate:1.18,up:.0118,wob:.0070,wide:.022,zoom:12,load:1.7,mob:.94,small:1},degats:19,
+  texte:['Pistolet automatique','Il vide son chargeur en une seconde. Terrible à bout portant, difficile à tenir au-delà.'],
+  recharge:{T1:[-.075,.125,-.030,.34,.20,-.42],bas:-.110,axe:[0,-1,.28],fam:'p',arm:'glisse',cart:'9',pist:1},main:[.004,.002],butin:1,bots:1}];
