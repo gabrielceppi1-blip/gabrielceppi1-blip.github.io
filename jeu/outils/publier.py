@@ -41,11 +41,11 @@ if NORMAL:
 if t.encode()!=montre('index.html'): pose('index.html',t.encode())
 sert={e[3] for e in j['f']}|{e[8] for e in j['f'] if len(e)>8}|{p[0] for p in j['p']}|{'liste.json'}
 la=[x.split('\t')[1] for x in git('ls-tree','-r',BASE,'combat/f/').decode().splitlines()];vieux=[p for p in la if p.split('/')[-1] not in sert] if 'f/liste.json' in neufs else []
-po={p[0]:sum(p[1][1::2]) for p in j['p']};dans={x for p in j['p'] for x in p[1][0::2]}
+seuls=set(la);po={p[0]:sum(p[1][1::2]) for p in j['p']};dans={x for p in j['p'] for x in p[1][0::2]}
 for e in j['f']:
-    if e[3] not in dans: po[e[3]]=e[1]
-    if len(e)>8: po[e[8]]=e[7]
-print('à changer :',{p:len(b) for p,b in neufs.items()} or 'rien','; à enlever :',len(vieux),'; site environ',round(sum(po.values())/1e6),'Mo sur 1000')
+    if e[3] not in dans or 'combat/f/'+e[3] in seuls: po[e[3]]=e[1]
+    if len(e)>8 and (e[8] not in dans or 'combat/f/'+e[8] in seuls): po[e[8]]=e[7]
+print('à changer :',{p:len(b) for p,b in neufs.items()} or 'rien','; à enlever :',len(vieux),'; site environ',round((sum(po.values())+13e6)/1e6),'Mo sur 1000')
 if not VRAI: print('PRÉPARÉ SEULEMENT, rien en ligne. Essayer avec essai.sh, puis --en-ligne "message".');sys.exit()
 if not neufs: sys.exit()
 m=a[a.index('--en-ligne')+1];x=tempfile.mktemp();e={'GIT_INDEX_FILE':x};git('read-tree',BASE,e=e)

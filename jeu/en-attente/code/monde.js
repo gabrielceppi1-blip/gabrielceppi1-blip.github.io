@@ -19,7 +19,7 @@ import {balancoires,lampes as lampesLieux,lueurs,VIE} from './decors2.js';
 /* the swings and the light round the lamps of the island (made once the island stands) */let BAL=null,LU=null;
 import {matiereMag} from './magasin2.js';
 import {la,toutLa,souffle} from './avant.js';import {POSES} from './charge_liste.js';
-import {peau,surBrique} from './peaux25.js';import {clair as clair27} from './dedans27.js';
+import {peau,surBrique} from './peaux25.js';
 import {rue,accroche,objetsDeRue} from './rue.js';import {rue as rues} from './sols2.js';import {images as peaux2} from './murs2.js';import {planches,alleesV,lueursV,fenetres,murettes} from './ville25.js';
 import {solRue,pose as poseRue} from './sol_rue.js';
 export const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -96,7 +96,7 @@ const LUM={},lampes=()=>{for(const n of new Set(['cabane','maison','baraque','et
 const RUES=new Set(files.slice(4).flatMap(f=>Object.keys(f.D.mats)));
 /** Walls, roofs, wood, cardboard, trunks: their picture says « metal » everywhere, but they are not. The second list shines too much as well. */
 const PAS_METAL=/^(maison_bois (?!tilesglass)|epicerie |manufacture building$|chateau_eau|auvent |vieille_ferme|pont_pierre|villa |mairie |maison_ruine|bricole |chalet |maison_brulee|bois_arbre|Ajour (bois_arbre|tas_)|Rayonnage Cardboard|cartons|botte|banc_bois Wood|Soin |auto_bleue (chair|panel|interior|steering|handle|wheel_panel|lamp$|Material)|bac_roulant|sacs_noirs|chariot_cafe chair|fourgon_noir|break_bleu Body|bulldozer Flashing|bateau_peche MainColor|chalutier_rouge aerations|Finale 4x4 interieur)/,MAT=/^(epicerie|villa (?!Whitello)|mairie main|bricole|chalet Material_00[13]|maison_brulee Material__51)/;
-let done=0;const all=Object.assign({},...files.map(f=>f.D.mats));/* the sides of the stairs were nearly black: same picture, lighter wood */if(all.Lambris)all.Lambris={...all.Lambris,teinte:[3.2,3.7,3.5]};clair27(all);const names=Object.keys(all).filter(n=>!/* replaced in V2.5: nobody wears them any more */(all['Arme M4 corps']&&/^Arme (CR4 [abc]|CR4 balles|VK7|LR50|SG12|MG5|KP9|RX6|RX6 balles|barillet|BL30|AX3|XM1014_FINAL_Material__47)$/.test(n))).filter(n=>!all['Feuilles n_sapin_n1']||!/^(Bois|Feuilles) (sapin|arbre_[ab])|^Loin arbre/.test(n));
+let done=0;const all=Object.assign({},...files.map(f=>f.D.mats));/* the sides of the stairs were nearly black: same picture, lighter wood */if(all.Lambris)all.Lambris={...all.Lambris,teinte:[3.2,3.7,3.5]};const names=Object.keys(all).filter(n=>!/* replaced in V2.5: nobody wears them any more */(all['Arme M4 corps']&&/^Arme (CR4 [abc]|CR4 balles|VK7|LR50|SG12|MG5|KP9|RX6|RX6 balles|barillet|BL30|AX3|XM1014_FINAL_Material__47)$/.test(n))).filter(n=>!all['Feuilles n_sapin_n1']||!/^(Bois|Feuilles) (sapin|arbre_[ab])|^Loin arbre/.test(n));
 const faite=async n=>{const d=all[n],m=new T.MeshStandardMaterial({roughness:d.rugosite??.9,metalness:d.metal??0});m.name=n;
   const weapon=/^(Arme|Gants)/.test(n),glass=d.verre&&!/fence|shrub/.test(n);
   if(/^Vitrage/.test(n))Object.assign(m,{color:new T.Color(.10,.14,.15),roughness:.04,transparent:true,opacity:.34,depthWrite:false,envMapIntensity:2.2});else if(glass)Object.assign(m,{color:new T.Color(.016,.02,.023),roughness:.07,envMapIntensity:1.25});else if(/aircon.*02$/.test(n))m.color.setRGB(.03,.03,.03);

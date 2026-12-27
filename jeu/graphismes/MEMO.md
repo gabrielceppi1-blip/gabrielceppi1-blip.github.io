@@ -5,7 +5,7 @@ Photos et modèles : `fichiers/photos/…` et `fichiers/modeles-3d/…` (armes, 
 - « Le pas doit être **exceptionnel**. » Clair, coloré, vivant, net. Il déteste le noir, le violet, le vide, le flou, le répété.
 - Ordre : Battle Royale, multi, puis zombies. Rien sur l'ancienne Montambre.
 - Heure qui avance, pluie parfois, pareil pour tous. Nuit toujours lisible.
-- Poids libre sur PC, mais **le site est limité à environ 1 Go et il est à 983 Mo, sans fichier inutile** : pour ajouter, il faut remplacer, mieux compresser ou trouver un deuxième hébergement.
+- Poids libre sur PC, mais **le site est limité à environ 1 Go et il est à 986 Mo ; environ 75 Mo y sont en double (petits fichiers présents seuls ET dans les paquets `p…`), piste pour faire de la place, à prouver** : pour ajouter, il faut remplacer, mieux compresser ou trouver un deuxième hébergement.
 - Une maison ne change jamais d'un coup.
 ## Pièges connus
 - Ombres figées : redessiner avec `ombre=1` (`horloge.js`). Un ciel réglé derrière l'écran de chargement donne des ombres noires.

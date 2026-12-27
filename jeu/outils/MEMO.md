@@ -1,7 +1,7 @@
 # OUTILS (tout écrit dans `jeu/sortie/`, jamais envoyé sur GitHub)
 | Je veux… | Commande (depuis la racine) |
 |---|---|
-| fabriquer le jeu | `bash jeu/outils/construire.sh` (3 s) ; avec le travail en attente : `--attente` |
+| fabriquer le jeu | `bash jeu/outils/construire.sh` (3 s) ; avec le travail en attente : `--attente` (voir `en-attente/MEMO.md`) |
 | le jouer ici | `python3 jeu/outils/serveur.py &` puis http://127.0.0.1:8761/#m2 ou `/#g2` |
 | l'essayer avec un robot | `bash jeu/outils/essai.sh NOM ÉTAPES` en arrière-plan ; lire `tail -5 jeu/sortie/NOM.log` |
 | trouver une photo, un modèle, un son | `python3 jeu/outils/fichiers.py ou MOT` ; `prendre DOSSIER` ; `lire NOM` |
