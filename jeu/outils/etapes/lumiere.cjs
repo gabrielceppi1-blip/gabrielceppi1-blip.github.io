@@ -1,0 +1,2 @@
+// Which picture each map has: the new one (ici) or the old one, and whether every program is good.
+module.exports=async({p,say})=>say('LUMIERE',JSON.stringify(await p.evaluate(()=>{const g=cz.gl.getContext();let k=0;const R=[];for(const q of cz.gl.info.programs)if(!g.getProgramParameter(q.program,g.LINK_STATUS)){k++;R.push(q.name+' '+(g.getShaderInfoLog(q.fragmentShader)||'').slice(0,160))}return{map:cz.W.here?.id??'ile',ici:M2.RN.ici,ile:M2.RN.ile,domeAncien:cz.scene?.children?.some(o=>o===cz.scene.userData.dome),prog:cz.gl.info.programs.length,rates:k,R:R.slice(0,3)}})));

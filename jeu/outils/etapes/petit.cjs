@@ -1,0 +1,2 @@
+// A small map for ten seconds. PETIT=quai7
+module.exports=async({p,say,attend,E_})=>{const id=E_.PETIT??'quai7';await p.evaluate(id=>{cz.manual=false;cz.begin('mme',undefined,id)},id);const r=await attend(()=>cz.BR.G.on&&document.getElementById('charge').style.display==='none'&&cz.mode==='sol',400000);say('PETIT',id,r,JSON.stringify(await p.evaluate(()=>{cz.manual=true;for(let i=0;i<200;i++){cz.tick(1/20);if(i%10===0)cz.draw(1/20,performance.now())}const r=[M2.RN.ici,M2.RN.ile,cz.W.here?.id];cz.manual=false;return r})))};

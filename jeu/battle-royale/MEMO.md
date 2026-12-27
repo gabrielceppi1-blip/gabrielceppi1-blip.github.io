@@ -1,0 +1,14 @@
+# BATTLE ROYALE
+60 joueurs, solo, équipe, Trio (`trio.js`). Clic → recherche avec les ms pendant le chargement → échauffement 1 min 20 (15 s dès que tout le monde est là ; rien n'y compte) → avion. 2 min avant la première zone. Règles : `regles.js`. Zone : `front.js`, 120 fins sans répétition (`fins.js`). Mort : duel, regarder, bouton **RELANCER** (ce mot-là). Victoire : film `sacre.js`.
+## Décisions
+- Armes par terre et dans les coffres ; couleurs gris à or ici seulement. Coffres **toujours aux mêmes endroits** (2 par maison, collés au mur), contenu au hasard, légendaire 1 à 2 %, 2 ou 3 par ville. Aucun gilet. Ses propres armes : seulement dans les largages, avec ses classes du multi (`largages.js`).
+- La zone se voit de loin et prévient. « Qui a tué qui » à gauche. Pas de pause.
+- On entre dans la majorité des bâtiments (touche E).
+- L'ancienne Montambre (`monde.js`, `rue.js`, `villages.js`…) reste en ligne, **on n'y répare plus rien**.
+## MONTAMBRE 2 (adresse `#m2`), plan validé : `combat-zone/Ile/v27/plan/PLAN.jpg`
+- 15 quartiers, 152 portes, train de 3,2 km et 8 gares, 8 tyroliennes, dont deux qui montent, château, stade, port, neige, lac. L'heure avance, chaque partie commence à une heure différente, parfois la pluie, nuit toujours lisible.
+- `ile_m2.js` pose l'île dans le jeu, `ile27.js` la dessine, `m2j_*.js` : zone, train, tyroliennes, bots, carte ; `terrain27.js` sol ; `voirie27.js` routes et rails.
+- Prouvé : partie entière à 59 bots, victoire d'un robot (film, puis menu, puis nouvelle partie), 0 erreur ; toutes les portes s'ouvrent ; train ; 10 trajets de tyrolienne sur 10.
+- Refaire les données de l'île : voir `outils/MEMO.md`, « Atelier de l'île ».
+## Reste
+Poser les intérieurs et le château meublés (`en-attente/`) ; 171 objets enfoncés de 15 à 45 cm, 13 qui flottent ; côté est du château trop raide ; passages de moins de 90 cm dans immeuble_arcades_m2 et immeuble_coin_m3 ; gel de 3,6 s à l'atterrissage sur la machine d'essai.
