@@ -1,4 +1,5 @@
 # ÉTAT DU CHANTIER DE LA MAP (28 déc., 13 h 55). À lire en premier après un compact, à tenir à jour.
+**28 DÉC., 14 H, À LIRE AVANT TOUT : toute la map s'arrête, une seule rue d'essai en vrais modèles gratuits est en cours (`rue/MISSION.md`). Les équipes aérodrome, hôpital, manoir, fête et grande place sont arrêtées, travail gardé ; ne pas les relancer telles quelles. V2.8.9.4 en ligne, partie entière sans erreur.**
 S = /tmp/claude-0/s/676820219990/scratchpad (peut disparaître avec la machine : scripts sauvés dans `map3/lieux/`).
 **Règles du joueur** : 5 équipes au maximum ; une équipe = un lieu = un mémo (NOTE_FIN.md), puis une équipe NEUVE ; plus aucun essai en jeu par lieu (gros essais à la fin, map entière) ; envois groupés ; dire au joueur quand faire /compact.
 

@@ -10,8 +10,10 @@ C2=dict(vehicules=dict(bus=[1,2,3,4,5],car=[0,1,4],voiture=[0,5],camionnette=[3,
  rue=dict(bateau=[1,3,4,5],chalutier=[0,4],barque=[0,4,5],abribus=[0,3,4,5],banc=[3,4],poubelle=[0,3,4,5],kiosque=[0],lampadaire=[1,2,4,5],pompe=[0,1,2,4],distributeur=[0,1,2,3,4],foodtruck=[1,3,5]),
  dedans=dict(canape=[0,2,4],fauteuil=[1,3,4],tablechaises=[0,1,4,5],bureau=[4,5],chaisebureau=[0,1,2,4,5],biblio=[1,5],lithopital=[0,2],rayon=[1,2],frigo=[4],comptoir=[4],piano=[1],cuisine=[0,1,2,3]),
  dehors=dict(tablepique=[0,4,5],fontaine=[0,2,3],statue=[0,2,4],etal=[1,4,5],jardiniere=[3,4],buisson=[0,1,3,4,5],epave=[2],conteneur=[2,3],generateur=[1,2,3,4]))
+# 28 dec., 14 h : vrais immeubles, ruines et decors de guerre, en premier (ordre du joueur : nos immeubles font petit et pas guerre). ruine6 = vraie ecole bombardee en Ukraine : on ne la met pas dans un jeu.
+C3=dict(immeubles=dict(immeuble=[3,4],eu=[0,1,2,3,5],sov=[3,4,5],facade=[0,1,2,3],abime=[0,4,5],ruine=[0,1,2,3,4],ville=[4,5],usine=[0,1,4,5],maison=[1,2,4,5],modul=[1,3,5],guerre=[0,1],barrage=[0,1]))
 L=[]
-for p,d in list(CH.items())+list(C2.items()):
+for p,d in list(C3.items())+list(CH.items())+list(C2.items()):
     J=json.load(open(f'choix_{p}.json'))
     for k,I in d.items(): L+=[(k+str(i+1),J[k][i]) for i in I if i<len(J[k])]
 C=json.load(open('pris.json')) if os.path.exists('pris.json') else {}
@@ -22,7 +24,7 @@ def un(q):
         i=json.load(U.urlopen('https://api.sketchfab.com/v3/models/'+m['uid'],timeout=40));lic=i['license']['label']
         if not any(k in lic for k in('CC Attribution','CC0')) or any(k in lic for k in('NonCommercial','NoDeriv','ShareAlike')): return n,'LICENCE '+lic
         j=json.load(U.urlopen(f"https://api.sketchfab.com/v3/models/{m['uid']}/download",timeout=40))['gltf']
-        if j['size']>95e6: return n,'TROP GROS %d Mo'%(j['size']/1e6)
+        if j['size']>260e6: return n,'TROP GROS %d Mo'%(j['size']/1e6)
         z=zipfile.ZipFile(io.BytesIO(U.urlopen(j['url'],timeout=300).read()));r=os.path.realpath(f'sk/{n}')
         for e in z.infolist():
             o=os.path.realpath(os.path.join(r,e.filename))
