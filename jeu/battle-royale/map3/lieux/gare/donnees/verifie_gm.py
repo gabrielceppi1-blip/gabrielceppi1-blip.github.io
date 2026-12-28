@@ -68,8 +68,8 @@ def vues(V,gz,ok,P,ndir,E,lim):
             if pb:
                 for s in range(int(pb*.2),int(pb*.8),12): X=int(i0+s*ca)//16;Y=int(j0+s*sa)//16;pas[X,Y]+=1;sens[X,Y,0]+=np.cos(4*np.pi*d/ndir);sens[X,Y,1]+=np.sin(4*np.pi*d/ndir)
     return best,bd,pas,sens
-GRAN=[[('vt_rideau',0.)],[('vt_affiche4',0.)],[('vt_rideau2',0.)],[('vt_rideau',0.)],[('vt_chantier',-3.3),('vt_chantier2',3.4)],[('vt_rideau2',0.)]]
-MODU=[[('vt_haie2',0.)],[('vt_chantier',0.)],[('vt_mur2b',0.)],[('vt_haut',-2.),('vt_haut',2.)],[('vt_etals',0.)],[('vt_claustra',0.),('vt_totem',3.6)],[('vt_haie3',0.)],[('vt_abribus',-1.),('vt_colonne2',3.6)],[('vt_mur3b',0.)],[('vt_kiosque',-1.6),('vt_bac',1.4)],[('vt_claustra2',-.2),('vt_haut',4.4)],[('vt_camionnette2',0.)],[('vt_mur2',0.)],[('vt_chantier2',0.)],[('vt_colonne',-2.6),('vt_haie2',2.2)]]
+GRAN=[[('gm_ecran',-2.7),('gm_ecran',2.7)],[('vt_rideau',0.)],[('gm_ecran2',-2.7),('gm_ecran2',2.7)],[('vt_affiche4',0.)],[('gm_couvert',0.)],[('vt_rideau2',0.)]]
+MODU=[[('gm_ecran',0.)],[('gm_guerite',0.)],[('vt_haie2',0.)],[('gm_ecran2',0.)],[('vt_chantier',0.)],[('vt_mur2b',0.)],[('vt_haut',-2.),('vt_haut',2.)],[('vt_etals',0.)],[('vt_claustra',0.),('vt_totem',3.6)],[('vt_haie3',0.)],[('vt_abribus',-1.),('vt_colonne2',3.6)],[('vt_mur3b',0.)],[('vt_kiosque',-1.6),('vt_bac',1.4)],[('vt_claustra2',-.2),('vt_haut',4.4)],[('vt_camionnette2',0.)],[('vt_mur2',0.)],[('vt_chantier2',0.)],[('vt_colonne',-2.6),('vt_haie2',2.2)]]
 @njit(cache=True)
 def lignes(V,gz,ok,P,ndir,E,lim,g):
     """every line of fire longer than lim: start, direction, reach"""
@@ -128,7 +128,7 @@ if __name__=='__main__':
     H,S=ouvre_sol();ZL=LB.refait(H,S,G);co=LB.contour(G);fa=D+'donnees/ajouts_gm.json';dr_=lambda u,v:LB.droutes(G,*PB.W(np.array(u,float),np.array(v,float)));print('altitude du z local 0 : %.2f'%ZL)
     pb=lambda u,v,m:all(math.hypot(u-b[1],v-b[2])>b[5]+m if 'ronde' in b[0] else (lambda g:max(abs((u-b[1])*math.cos(g)+(v-b[2])*math.sin(g))-b[5],abs(-(u-b[1])*math.sin(g)+(v-b[2])*math.cos(g))-b[6])>m)(math.radians(b[4])) for b in PB.BAT)
     hand=[q for q in LB.I if q[3] is not None or bool(LB.dedans(co,np.array(q[1]),np.array(q[2]))) and dr_(q[1],q[2])>4.8];print('objets a la main',len(hand),'sur',len(LB.I));garde=hand;clo=[];inst=list(hand);aj=[] if POSE and 'plus' not in sys.argv or not os.path.exists(fa) else json.load(open(fa));inst=inst+aj
-    u,v,x,y,h,gz,V=etat(inst,H,G);D_=PB.coeur(G,u,v);PT=PB.portes();dpo=np.minimum.reduce([np.hypot(u-a,v-b) for a,b in PT]);ru=PB.drue(u,v);dr=np.minimum(LB.droutes(G,x,y),LB.drail(u,v)+1.4);qz=(abs(u)<57)&(np.minimum.reduce([np.maximum(a-v,v-b) for a,b in PB.QUAIS.values()])<.3);zz=np.arange(NZ)[None,None];terre=zz<gz[...,None];rng=np.random.default_rng(5);SOLi=np.arange(NU)[:,None],np.arange(NV)[None]
+    u,v,x,y,h,gz,V=etat(inst,H,G);D_=PB.coeur(G,u,v);PT=PB.portes();dpo=np.minimum.reduce([np.hypot(u-a,v-b) for a,b in PT]);ru=PB.drue(u,v);dro=LB.droutes(G,x,y);dr=np.minimum(dro,LB.drail(u,v)+1.4);qz=(abs(u)<57)&(np.minimum.reduce([np.maximum(a-v,v-b) for a,b in PB.QUAIS.values()])<.3);zz=np.arange(NZ)[None,None];terre=zz<gz[...,None];rng=np.random.default_rng(5);SOLi=np.arange(NU)[:,None],np.arange(NV)[None]
     couv=lambda V:(V[SOLi[0],SOLi[1],gz+3]|V[SOLi[0],SOLi[1],gz+4])
     BATm=~np.array(LB.nd.map_coordinates(LB.empreinte().astype(float),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)>.3)
     # une butte est un abri : la terre monte d'un metre en moins de 3 m
@@ -139,7 +139,7 @@ if __name__=='__main__':
     D_=D_&~(nd.map_coordinates(((H<ZL-1.5)[LB.I0:LB.I1,LB.J0:LB.J1]).astype(float),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)>.01);jouable=D_&~BATm&~qz;PLm=nd.map_coordinates(np.minimum(LB.sh.distance(LB.FO['place'],LB.sh.points(LB._x.astype(float),LB._y.astype(float))),50.),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)
     if POSE:
         for passe in range(13):       # les ecrans d'abord : on coupe les longues vues, la meilleure place d'abord
-            P=np.argwhere(jouable[::14,::14])*14;P=P[dr[P[:,0],P[:,1]]>4.];LI=lignes(V|terre,gz,D_,P,48,E,45.,passe);print('ecrans, passe',passe,'lignes',len(LI),'sur',len(P)*48,'(%.1f %%), places %.3f'%(100*len(LI)/len(P)/48,len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',len(aj),flush=True)
+            P=np.argwhere(jouable[::14,::14])*14;P=P[dro[P[:,0],P[:,1]]>4.];LI=lignes(V|terre,gz,D_,P,48,E,45.,passe);print('ecrans, passe',passe,'lignes',len(LI),'sur',len(P)*48,'(%.1f %%), places %.3f'%(100*len(LI)/len(P)/48,len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',len(aj),flush=True)
             if len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)<.035 or len(aj)>160: break
             grand=passe<6;MO=GRAN if grand else MODU;par=(16.5,16.2,15) if grand else (12.5,9.4,12)
             GX=np.argwhere(D_[::10,::10]&(dr[::10,::10]>5.2)&~BATm[::10,::10]&(dpo[::10,::10]>4.)&(np.hypot(u-PB.SHOP[0],v-PB.SHOP[1])[::10,::10]>7)&(ru[::10,::10]>1.5)&~qz[::10,::10])*10;viv=np.ones(len(LI),bool)
@@ -157,13 +157,13 @@ if __name__=='__main__':
                 for n,dx in bon: ajoute(n,uu+dx*ca,vv+dx*sa,an+rng.uniform(-2,2)+(180 if rng.random()<.5 else 0))
                 coupe(LI,viv,c[0],c[1],ca,sa,par[0],gz,E,par[1])
         for k in range(160):          # puis les abris
-            O=couv(V)|ta|BATm;d=nd.distance_transform_edt(~O[::2,::2])*E*2;d[~jouable[::2,::2]]=0;[d.__setitem__(np.hypot(u[::2,::2]-q[1],v[::2,::2]-q[2])<3.2,0) for q in inst if q[0] in('vt_velos','vt_travaux','vt_passage')];d[(dr<5.6)[::2,::2]|((ru<1.)&(np.arange(NU)[:,None]%2==0))[::2,::2]]=0;a,b=np.unravel_index(np.argmax(d),d.shape)
+            O=couv(V)|ta|BATm;d=nd.distance_transform_edt(~O[::2,::2])*E*2;d[~jouable[::2,::2]]=0;[d.__setitem__(np.hypot(u[::2,::2]-q[1],v[::2,::2]-q[2])<3.2,0) for q in inst if q[0] in('vt_velos','vt_travaux','vt_passage')];d[(dr<6.6)[::2,::2]|((ru<1.)&(np.arange(NU)[:,None]%2==0))[::2,::2]]=0;a,b=np.unravel_index(np.argmax(d),d.shape)
             if d[a,b]<6.: break
             uu,vv=u[a*2,b*2],v[a*2,b*2];pr=[q[0] for q in inst if q[3] is None and math.hypot(uu-q[1],vv-q[2])<20];n=next((n for n in PETIT[k%len(PETIT):]+PETIT if n not in pr),PETIT[k%len(PETIT)]);ajoute(n,uu,vv,rng.uniform(0,360))
         # fourres : trois arbustes hauts (2,5 m, sans choc) la ou une ligne fine passe encore ; comptes pour l'oeil, pas pour les pieds
         VF=np.zeros_like(V);nf=0
         for passe in range(30,36):
-            P=np.argwhere(jouable[::14,::14])*14;P=P[dr[P[:,0],P[:,1]]>4.];LI=lignes(V|terre|VF,gz,D_,P,48,E,45.,passe);print('fourres, passe',passe,'lignes',len(LI),'places %.3f'%(len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',nf,flush=True)
+            P=np.argwhere(jouable[::14,::14])*14;P=P[dro[P[:,0],P[:,1]]>4.];LI=lignes(V|terre|VF,gz,D_,P,48,E,45.,passe);print('fourres, passe',passe,'lignes',len(LI),'places %.3f'%(len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',nf,flush=True)
             if nf>=60 or len(LI)<25: break
             GX=np.argwhere(D_[::8,::8]&(dr[::8,::8]>4.6)&~BATm[::8,::8]&(dpo[::8,::8]>3.)&(np.hypot(u-PB.SHOP[0],v-PB.SHOP[1])[::8,::8]>6)&(ru[::8,::8]>2.6)&(PLm[::8,::8]>1.5)&~qz[::8,::8])*8;viv=np.ones(len(LI),bool)
             for tour in range(16):
@@ -185,7 +185,7 @@ if __name__=='__main__':
     def niveau(nom,cu,cv,r,z):
         i,j,k=cel(cu,cv,z);q=int(r/E);w=vu[max(0,i-q):i+q,max(0,j-q):j+q,k-1:k+2].any(2);return w.sum()*E*E
     def etages(t):
-        print('ETAGES',t);[print('  %-9s'%n,' '.join('%.0f'%niveau(n,b['u'],b['v'],max(max(map(abs,p)) for p in b['P'])*.92,LB.ZB[n]+z) for z in b['Z'])) for n,b in PB.BAT.items()]
+        print('ETAGES',t);[print('  %-9s'%n,' '.join('%.0f'%niveau(n,b['u'],b['v'],max(max(map(abs,p)) for p in b['P'])*.92,LB.ZB[n]+z) for z in b['Z'])) for n,b in PB.BAT.items()];i_=(PB.dpoly(u,v,PB.contour_b('rotonde'))<.6);z_=np.arange(NZ)*E+Z0-LB.ZB['rotonde'];print('  toit de la rotonde %.0f m2'%((vu&i_[...,None])[:,:,(z_>5.9)&(z_<7.9)].any(2).sum()*E*E))
     etages('tout ouvert (m2 atteints, du sol au toit)')
     def bouche(l):
         c2=cor.copy()

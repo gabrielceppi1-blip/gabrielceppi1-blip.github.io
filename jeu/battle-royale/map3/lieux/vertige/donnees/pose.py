@@ -64,10 +64,21 @@ G['coffres'],G['panneaux']=C['coffres'],C['panneaux'];G['shops']=[s if not dans(
 # bots : mes points a la place des anciens, cousus aux voisins
 bo=G['bots'];MESP=[PB.W(q[0],q[1]) for q in B['points']];dc=lambda x,y:bool(PB.coeur(G,*map(np.array,PB.L(x,y)))) or min(float(PB.dpoly(*map(np.array,PB.L(x,y)),PB.contour_b(b))) for b in PB.BAT)<3.;g=[i for i,q in enumerate(bo['points']) if abs(q[0]-PB.O[0])>170 or abs(q[1]-PB.O[1])>170 or not dc(q[0],q[1]) and not any(math.hypot(q[0]-x,q[1]-y)<3 for x,y in MESP)];re_={i:k for k,i in enumerate(g)};P2=[bo['points'][i] for i in g];LL=[[re_[a],re_[b]] for a,b in bo['liens'] if a in re_ and b in re_];n0=len(P2);pts=[f(q[0],q[1],q[2],0)[:3]+[q[3]] for q in B['points']];pr=[i for i,q in enumerate(P2) if abs(q[0]-PB.O[0])<165 and abs(q[1]-PB.O[1])<165];ra=0
 for i in pr: P2[i][2]=round(P2[i][2]+delta(P2[i][0],P2[i][1]),1)
+def barre(X,Y):
+    u,v=PB.L(X,Y)
+    if min(float(PB.dpoly(u,v,PB.contour_b(b)).min()) for b in PB.BAT if b!='halle')<.4: return True
+    for o in B['garde']+aj:
+        if o[0] in PB.HAUTS and math.hypot(o[1]-u[0],o[2]-v[0])<26:
+            a,b=PB.HAUTS[o[0]];t=math.radians(o[4]);x,y=(u-o[1])*math.cos(t)+(v-o[2])*math.sin(t),-(u-o[1])*math.sin(t)+(v-o[2])*math.cos(t)
+            if ((abs(x)<a+.45)&(abs(y)<b+.45)).any(): return True
+    return False
 for k,q in enumerate(pts):
-    o=sorted((math.hypot(P2[i][0]-q[0],P2[i][1]-q[1]),i) for i in pr if abs(P2[i][2]-q[2])<1.8)[:2]
-    for h_,i in o:
-        if h_<16: LL.append([i,n0+k]);ra+=1
+    o=sorted((math.hypot(P2[i][0]-q[0],P2[i][1]-q[1]),i) for i in pr if abs(P2[i][2]-q[2])<1.8);n_=0
+    for h_,i in o[:14]:
+        if h_>=16 or n_>=2: break
+        s=np.linspace(0,1,max(4,int(h_/.6)));X,Y=q[0]+(P2[i][0]-q[0])*s,q[1]+(P2[i][1]-q[1])*s;Zl=q[2]+(P2[i][2]-q[2])*s;gz=nd.map_coordinates(H,[LB.R_-Y,X+LB.R_],order=1)
+        if abs(gz-Zl).max()>.7 or barre(X,Y): continue        # ni creux ni bosse, rien en travers, pas depuis un etage
+        LL.append([i,n0+k]);ra+=1;n_+=1
 bo['points']=P2+pts;bo['liens']=LL+[[a+n0,b+n0] for a,b in B['liens']];G['departs']=[q for q in G['departs'] if not dans(q[0],q[1])];G['vehicules']=[q for q in G['vehicules'] if q[0]=='helico' or not dans(q[1],q[2]) or float(LB.droutes(G,np.array(q[1]),np.array(q[2])))<3.4]
 # modeles, images, formes de loin
 for d in(D+'pret/',D+'../beton/pret/',D+'../temoin/pret/'):
@@ -99,5 +110,7 @@ for m in mi:
     [d.line([p(*q) for q in P],fill=(150,148,142),width=max(1,round(2*w_*k))) for P,w_ in PB.RUES];d.polygon([p(*q) for q in PB.PLACE],fill=(226,212,184))
     for n,q in PB.BAT.items(): d.polygon([p(*z) for z in PB.contour_b(n)],fill={'halle':(120,170,150),'parking':(170,176,186)}.get(n,(236,206,160)),outline=(96,92,86))
     im.save(m,quality=88)
+if DA:       # coffres et armes : mes places, batiment par batiment (sinon le jeu prend celles de l'ancien entrepot)
+    ml=json.load(open(DA+'m2_lieux.json'));ml['coffres'].update(json.load(open(D+'donnees/coffres_vt.json')));json.dump(ml,open(DA+'m2_lieux.json','w'),separators=(',',':'))
 w('m2_carte.json',C);w('m2_jeu.json',G);w('m2_paquets.json',PQ);w('m2_loin.json',LJ);open(PR+'m2_loin.bin.gz','wb').write(gzip.compress(bytes(BL),9))
 print(NOM,'pose, z local 0 = %.2f : %d batiments, %d objets a la main, %d de cloture, %d ajoutes, %d coffres, %d points de bots, %d raccords ; ote %d objets'%(ZL,len(LB.BATS),len(B['garde']),len(B['cloture']),len(aj),len(B['coffres']),len(pts),ra,ote))

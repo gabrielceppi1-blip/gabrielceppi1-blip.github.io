@@ -24,7 +24,7 @@ for n in list(C['inst']):
         if abs(q[0]-PB.O[0])<150 and abs(q[1]-PB.O[1])<150:
             u,v=PB.L(q[0],q[1])
             if dans(q[0],q[1]):
-                g=n.startswith(GARDES);vieux=n in MIENS or not g and n.startswith(('tf_','auto2_','caisse','tonneau','palette','barriere','br_'))
+                g=n.startswith(GARDES);vieux=n in MIENS or not g and n.startswith(('tf_','bf_','auto2_','caisse','tonneau','palette','barriere','br_'))
                 if vieux or g and (min(float(LB.dbat(b,np.array(u),np.array(v))) for b in PB.BAT if b[4])<3.2 or min(PB.seg(u,v,a,b) for T in(PB.TA,PB.TB) for a,b in zip(T,T[1:]))<4.5 or min(math.hypot(u-a,v-b) for a,b in ob)<2.4): ote+=1;continue
             e=delta(q[0],q[1])
             if abs(e)>.02: q=list(q);q[2]=round(q[2]+e,2)
@@ -36,7 +36,7 @@ f=lambda u,v,z,a:[*(round(k,3) for k in PB.W(u,v)),round(z+ZL,3),round((PB.TOUR+
 def au_sol(u,v,n):
     """at the lowest of its corners, so that nothing floats"""
     x,y=PB.W(u,v);return round(min(sol(x+a,y+b) for a in(-.7,0,.7) for b in(-.7,0,.7)) if not n.startswith(('br_mur','br_soute','tf_cont','br_bac','br_tuyaux','br_portail','br_wagon','br_loco')) else sol(x,y)-.06,3)
-for n,u,v,z,a in LB.BATS: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q)
+for n,u,v,z,a in LB.BATS: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q+[1])      # l'echelle 1 est obligatoire : sans elle les portes n'ont pas de place (NaN) et ne s'ouvrent jamais
 for n,u,v,z,a in B['garde']+B['cloture']+aj:
     q=f(u,v,0 if z is None else z,a);
     if z is None: q[2]=au_sol(u,v,n)

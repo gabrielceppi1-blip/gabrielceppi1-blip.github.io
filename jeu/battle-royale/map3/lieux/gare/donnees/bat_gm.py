@@ -59,7 +59,15 @@ def hall(B):
         r=sols(7.3,y,0,-90);bx(B,r,-1.15,1.15,-.35,.35,0,1.02,W_,"xXyY",0,True);bx(B,r,-1.2,1.2,-.42,.42,1.02,1.08,BB,"xXyYzZ");feuille(B,[r.p(-1.1,.05,1.08),r.p(1.1,.05,1.08),r.p(1.1,.05,2.),r.p(-1.1,.05,2.)],-r.y,VE)
     plaque(B,R((xi-.08,1.6,3.62),(0,-1,0),(0,0,1)),'guichets',0,0,3.,VERT);r=R((0,-7.12,4.72),(-1,0,0),(0,0,1))
     r=R((0,-6.9,6.55),(-1,0,0),(0,0,1));B.boite(r,-2.7,2.7,-1.4,1.4,-.12,0,PE,"xXyYzZ",SOMBRE);sn(B,r,'departs',0,0,5.2,2.6,.012);[B.tube([r.p(u,1.4,-.06),r.p(u,4.,-.06)],.025,PE,5,SOMBRE) for u in(-2.2,2.2)];r2=R((-8.58,-1.,2.2),(0,1,0) if 0 else (0,-1,0),(0,0,1));sn(B,R((-8.57,6.8,5.9),(0,-1,0),(0,0,1)),'reseau',0,0,3.4,None,.02);[sn(B,R((-8.57,-6.6+j*1.45,1.75),(0,-1,0),(0,0,1)),'p%d'%j,0,0,1.15,None,.02) for j in(0,1)];sn(B,R((8.57,-6.6,1.75),(0,1,0),(0,0,1)),'p3',0,0,1.15,None,.02)
-    for a,y,g in((-2.6,1.2,90),(.4,1.8,90),(-2.6,5.,90),(.6,-3.2,0)): banc(B,a,y,0,g,2.2);banc(B,a+(.62 if g else 0),y+(0 if g else .62),0,g+180,2.2)
+    xi_,yi_=8.6,9.6
+    for s in(-1,1):       # the two fronts seen from inside, then the two sides
+        rn=R((0,s*yi_,0),(s,0,0),(0,0,1))
+        for c,d in((-8.6,-6.95),(-3.85,-1.55),(1.55,3.85),(6.95,8.6)): B.boite(rn,c,d,0,1.5,0,.05,FA,"xXZ");B.boite(rn,c,d,1.5,1.62,0,.09,PE,"xXyYZ",VERT)
+        for x in(-8.3,-2.7,2.7,8.3): B.boite(rn,x-.3,x+.3,1.62,H-.3,0,.12,BLC,"xXZ")
+        s>0 and B.boite(rn,-8.6,8.6,4.1,4.4,0,.2,BLC,"yYZ");B.boite(rn,-8.6,8.6,H-.35,H+.1,0,.28,BLC,"yYZ");[sn(B,rn,'p%d'%k,x,2.86,1.25,None,.14) for k,x in(((0,-2.7),(5,2.7)) if s>0 else ((2,-2.7),(4,2.7)))]
+        rs=R((s*xi_,0,0),(0,-s,0),(0,0,1));V_=[(-9.6,-4.67),(-3.23,4.98),(6.42,9.6)] if s>0 else [(-9.6,-4.67),(-3.23,9.6)]
+        for c,d in V_: c,d=(-d,-c) if s>0 else (c,d);B.boite(rs,c,d,0,1.38,0,.05,FA,"xXZ");B.boite(rs,c,d,1.38,1.5,0,.09,PE,"xXyYZ",VERT)
+        B.boite(rs,-9.6,9.6,H-.35,H+.1,0,.28,BLC,"yYZ");[B.boite(rs,y-.3,y+.3,zm+.02,H-.3,0,.12,BLC,"xXZ") for y in(-9.2,-6.4,-1.6,2.6,6.6,9.2)];[sn(B,rs,'p%d'%k,y,6.4,1.7,None,.03) for k,y in(((1,-4.),(3,.6),(0,4.6)) if s>0 else ((5,-4.),(2,.6)))]
     for a,y in((-4.4,8.4),(4.6,8.5),(-4.6,-8.6),(4.4,-5.)): pots(B,a,y,0,int(a*3),1.7,20,1.2)
     [B.lampes.append((a,y,h,(2.2,1.95,1.5),14.,False)) for a,y,h in((0,-4.,7.),(0,4.,7.),(-7.,-3.,3.6),(7.,-3.,3.6))]
     for y in(-3.4,3.4): B.tube([(0,y,H+4.1),(0,y,7.4)],.02,PE,4,SOMBRE);B.tour((0,y,6.9),[(0,0),(.7,.12),(.75,.3),(.2,.55),(0,.6)],PE,14,BL_)
@@ -155,11 +163,11 @@ def poste(B):
     for i,(p,q) in enumerate(zip(P,P[1:]+P[:1])):
         r,L=repere(p,q);O=[(1.,2.3,1.1,2.4),(L-2.22,L-.78,0,2.4)] if i==0 else [(.4,1.84,0,2.4) if 0 else (L-1.84,L-.4,0,2.4),(2.,3.4,1.1,2.4)] if i==2 else [(1.6,2.8,1.2,2.4)];r=mur6(B,p,q,0,z-.24,.28,BR,BLC,trous=sorted(O));[fen(B,r,o,VERT,i==2,.28,i,None,1) for o in O if o[2]>.5];B.boite(r,0,L,z-.3,z+.1,0,.12,BLC,"xXyYZ")
         n=3 if i%2==0 else 2;w=L/n;O=[(j*w+.12,(j+1)*w-.12,z+.95,zt-.25) for j in range(n)]
-        if i==2: O[0]=(1.3,2.6,z,z+2.3);O[1]=(3.15,5.85,z+.95,zt-.25)
+        if i==2: O[0]=(2.12,3.32,z,z+2.3);O[1]=(3.62,5.85,z+.95,zt-.25)
         r=mur6(B,p,q,z,zt,.16,PT['vert'],PT['creme'],trous=O);[fen(B,r,o,BL_,(j+i)%3==0,.16,j,None,2) for j,o in enumerate(O) if o[2]>z+.5]
-    dalle_poly(B,rc(-5.2,5.2,-3.1,3.1),Z[2],.3,(),TO_,BLC,2.6);[garde_c(B,p,q,Z[2],VERT,'fer') for p,q in(((-5.1,-3.),(5.1,-3.)),((5.1,-3.),(5.1,3.)),((5.1,3.),(-3.9,3.)),((-5.1,3.),(-5.1,-3.)))]
+    dalle_poly(B,rc(-5.2,5.2,-3.1,2.62),Z[2],.3,(),TO_,BLC,2.6);[garde_c(B,p,q,Z[2],VERT,'fer') for p,q in(((-5.1,-3.),(5.1,-3.)),((5.1,-3.),(5.1,2.54)),((5.1,2.54),(-3.9,2.54)),((-5.1,2.54),(-5.1,-3.)))]
     # outside stairs : ground to cabin, cabin to roof
-    B.escalier((8.3,3.35,0),(-1,0),5.7,z,1.2,VERT,SOMBRE,marche=.19);B.tablier(1.2,2.4,2.65,3.95,z,LM,.12,SOMBRE);garde(B,[(2.6,3.95,z),(1.2,3.95,z)],1.05,VERT,plinthe=False);B.escalier((1.2,3.35,z),(-1,0),5.1,Z[2]-z,1.2,VERT,SOMBRE,marche=.2);B.tablier(-5.1,2.9,-3.9,3.95,Z[2],LM,.12,SOMBRE);garde(B,[(-3.9,3.95,Z[2]),(-5.1,3.95,Z[2]),(-5.1,2.9,Z[2])],1.05,VERT,plinthe=False);[B.tube([(x,3.9,0),(x,3.9,h)],.05,PE,6,VERT) for x,h in((2.6,z),(1.25,z),(-3.95,Z[2]),(-5.05,Z[2]))]
+    B.escalier((8.3,3.35,0),(-1,0),5.7,z,1.2,VERT,SOMBRE,marche=.19);B.tablier(1.,2.4,2.65,3.95,z,LM,.12,SOMBRE);garde(B,[(2.6,3.95,z),(1.2,3.95,z)],1.05,VERT,plinthe=False);B.escalier((1.2,3.35,z),(-1,0),5.1,Z[2]-z,1.2,VERT,SOMBRE,marche=.2);B.tablier(-5.1,2.62,-3.9,3.95,Z[2],LM,.12,SOMBRE);garde(B,[(-3.9,3.95,Z[2]),(-5.1,3.95,Z[2]),(-5.1,2.62,Z[2])],1.05,VERT,plinthe=False);[B.tube([(x,3.9,0),(x,3.9,h)],.05,PE,6,VERT) for x,h in((2.6,z),(1.25,z),(-3.95,Z[2]),(-5.05,Z[2]))]
     r=repere(P[0],P[1])[0];plaque(B,r,'poste',4.5,z+.45,2.2,VERT,.02)
     if B.pres:
         for i in range(9): x=-3.2+i*.32;B.tube([(x,-1.3,z+.3),(x,-1.5+.14*(i%3),z+1.5)],.022,PE,6,(ROUGE,BLEU,JAUNE,VERT)[i%4]);
@@ -207,7 +215,7 @@ def depot(B):
         for y0,y1,v in((0,1.6,0),(1.6,3.1,1),(3.1,Y,0),(Y,ye,0)): feuille(B,[(-X-.4,s*y0,z(y0)),(X+.4,s*y0,z(y0)),(X+.4,s*y1,z(y1)),(-X-.4,s*y1,z(y1))],(0,s*.4,1),VE if v else MT,0,True,VE if v else W_)
     for x in np.arange(-15,15.1,6.): B.loin or [B.barre((x,s*5.1,H+.1),(x,0,H+2.3),(0,0,1),.14,.2,W_) for s in(-1,1)];B.loin or B.barre((x,-5.1,H),(x,5.1,H),(0,0,1),.16,.22,W_);B.loin or B.barre((x,Y,3.7),(x,Y+2.3,H-.25),(0,0,1),.12,.14,PE,VERT)
     # office upstairs at the east end
-    zo=3.0;dalle_poly(B,rc(11.6,X-.3,-Y+.3,Y-.3-1.3),zo,.2,(),PQ_,BLC,2.4);mur_m(B,(11.6,Y-1.6),(11.6,-Y+.3),0,zo-.2,BLC,[(3.6,5.2,0,2.3)],.14,3,lint=False);garde(B,[(11.65,-Y+.4,zo),(11.65,Y-1.7,zo),(16.2,Y-1.7,zo)],1.05,VERT,plinthe=False);B.escalier((12.2,Y-.95,0),(1,0),4.4,zo,1.1,VERT,SOMBRE,marche=.2) if 0 else B.escalier((6.4,-Y+1.05,0),(1,0),5.2,zo,1.2,VERT,SOMBRE,marche=.2)
+    zo=3.0;dalle_poly(B,rc(11.6,X-.3,-Y+.3,Y-.3-1.3),zo,.2,(),PQ_,BLC,2.4);mur_m(B,(11.6,Y-1.6),(11.6,-Y+.3),0,zo-.2,BLC,[(3.6,5.2,0,2.3)],.14,3,lint=False);garde(B,[(11.65,-Y+1.75,zo),(11.65,Y-1.7,zo),(16.2,Y-1.7,zo)],1.05,VERT,plinthe=False);B.escalier((12.2,Y-.95,0),(1,0),4.4,zo,1.1,VERT,SOMBRE,marche=.2) if 0 else B.escalier((6.4,-Y+1.05,0),(1,0),5.2,zo,1.2,VERT,SOMBRE,marche=.2)
     if B.pres:
         for x,y,a in((-14.,-2.6,90),(-10.6,-2.6,90),(-7.2,-2.6,90),(-3.2,-2.4,90)): meuble(B,x-.21,y,0,90,0,3.6,2.3,5,1,.42);meuble(B,x+.21,y,0,-90,0,3.6,2.3,5,1,.42)
         [cartons(B,x,y,0,a,0) for x,y,a in((-9.,3.,10),(-4.8,3.7,60),(4.8,2.8,30),(14.,1.,80),(14.5,-3.4,10))];comptoir(B,-.6 if 0 else 1.8,-1.4,0,90,VERT);bx(B,sols(6.,.4,0,0),-3.2,3.2,-.45,.45,.62,.74,PE,"xXyYzZ",SOMBRE,True);[bx(B,sols(6.+u,.4+w,.74,u*9),-.3,.3,-.22,.22,0,.36,WC,"xXyYZ",0,True) for u,w in((-2.4,0),(-.8,.05),(1.,-.05),(2.5,0))];bureau(B,15.4,-3.6,zo,0,BLEU);meuble(B,17.3,-.4,zo,-90,0,2.4,1.8,4);[B.lampes.append((x,0,H-.3,(2.,1.8,1.4),10.,False)) for x in(-12,-3,6,14)]

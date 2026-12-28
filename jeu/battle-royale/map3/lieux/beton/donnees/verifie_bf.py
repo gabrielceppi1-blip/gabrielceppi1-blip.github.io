@@ -229,8 +229,8 @@ if __name__=='__main__':
         ix={tuple(int(c) for c in p):a for a,p in enumerate(X)}
         for a in range(len(X)):       # ce qui reste coupe est relie en suivant l'escalier ou la porte
             if np.bincount([tr(i) for i in range(len(X))])[tr(a)]>len(X)*.5: continue
-            d=proche(vu,*(int(c) for c in X[a]),80);c=sorted((n,ix[p]) for p,n in d.items() if p in ix and ix[p]!=a)
-            for n,b in c[:6]:
+            d=proche(vu,*(int(c) for c in X[a]),260);c=sorted((n,ix[p]) for p,n in d.items() if p in ix and tr(ix[p])!=tr(a))
+            for n,b in c[:3]:
                 if tr(b)!=tr(a): li.append([min(a,b),max(a,b)]);pa[tr(a)]=tr(b)
         gr=np.bincount([tr(i) for i in range(len(X))]);ok=[gr[tr(i)]>=5 for i in range(len(X))];nv=np.cumsum(ok)-1;li=[[int(nv[a]),int(nv[b])] for a,b in li if ok[a] and ok[b]];X=X[ok]
         json.dump(dict(points=[[round(float(p[0]*E+U0+E/2),2),round(float(p[1]*E+V0+E/2),2),round(float(p[2]*E+Z0),2),2] for p in X],liens=li,coffres=CO,cloture=clo,garde=garde),open(D+'donnees/bots_bf.json','w'));pa=list(range(len(X)))

@@ -44,7 +44,7 @@ def salles(B,n,k,P,z,zt,T,portes_,g,S):
     cand=[x for x in np.arange(X0+4.6,X1-3.4,.4)];last=X0
     n_=[] if (u in('magasin','atelier') and n in('marche',)) else cand
     for x in n_:
-        if x-last<(5.2 if u!='atelier' else 8.)+q.random()*1.2 or T[0]-.25<x<T[1]+1.1 and True: continue
+        if x-last<(5.2 if u!='atelier' else 8.)+q.random()*1.2 or T[0]-1.65<x<T[1]+1.4: continue
         y0,y1=portee(P,x,EP-.02)
         if y1-y0<4: continue
         last=x;L=y1-y0;half=q.random()<.3 and u!='hotel';d=.9+q.random()*(L-3.2);O=[(d,d+1.5,z,z+2.25)]

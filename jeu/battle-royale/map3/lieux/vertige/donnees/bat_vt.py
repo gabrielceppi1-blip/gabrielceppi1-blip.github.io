@@ -2,7 +2,7 @@
 from lib_vt import *
 import plan_vt as PV_
 BAT,RDCF=PV_.BAT,PV_.RDCF;EP=.26;BATT={}
-def batt(n,x,y,z,a): BATT.setdefault(n,[]).append(dict(x=round(x,3),y=round(y,3),z=z,a=a,w=1.0,h=2.1,s=1,o=95,m='tf_porte',t='metal',d=[0,0],v='s'))
+def batt(n,x,y,z,a): BATT.setdefault(n,[]).append(dict(x=round(x,3),y=round(y,3),z=z,a=a,w=1.0,h=2.1,s=1,o=95,m='tf_porte',t='metal',d=[round(x+.5*math.cos(math.radians(a)),3),round(y+.5*math.sin(math.radians(a)),3)],v='s'))   # d : le milieu de la porte ; [0,0] la mettait au milieu du batiment
 dans=lambda P,x,y,m=0.:all((q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0])>m*math.dist(p,q) for p,q in zip(P,P[1:]+P[:1]))
 def portee(P,x,m=.0):
     """south and north limits of a convex outline at x"""
@@ -234,7 +234,7 @@ def rangee(B):
                 if k==0 and i==1: B.loin or B.boite(r,.3,L-.3,3.0,3.6,0,.13,PE,"xXyYZ",tv if tv!=BL_ else BLEU);en(B,r,'e%d'%ky,L/2,3.3,4.6,.56,.14);h!=1 and store(B,r,.4,L-.4,2.98,(ROUGE,0,VERT)[h],1.5,h)
             # side walls: common ones carry a passage, outer ones windows
             a_=x1;t=[(1.6,3.0,z,z+2.2)] if h<2 and (k%2==h%2) else [];top=max(Zs[nb],Zs[MA[h+1][2]]) if h<2 else 0
-            if h==0: r=mur6(B,(x0,Y),(x0,-Y),z,zt,EP,mc if k else MC,CR['blanc'],trous=[(2.,3.2,z+.95,z+2.3)]+([(8.,9.44,z,z+2.4)] if k==0 else [(8.4,9.6,z+.95,z+2.3)]));fen(B,r,(2.,3.2,z+.95,z+2.3),BL_,k%2==0,EP,k,VERT if k else None);k and fen(B,r,(8.4,9.6,z+.95,z+2.3),BL_,k%2==1,EP,k,VERT);B.boite(r,0,2*Y,zt,Z[k+1]+.02,0,.1,CR['blanc'],"yYZ");pd.append((x0+.5,-2.2));B.loin or en(B,r,'a3',5.6,z+1.75,1.2);k and clim(B,r.a(0,z),5.7,1.)
+            if h==0: r=mur6(B,(x0,Y),(x0,-Y),z,zt,EP,mc if k else MC,CR['blanc'],trous=[(2.,3.2,z+.95,z+2.3)]+([(8.,9.44,z,z+2.4)] if k==0 else [(8.4,9.6,z+.95,z+2.3)]));fen(B,r,(2.,3.2,z+.95,z+2.3),BL_,k%2==0,EP,k,VERT if k else None);k and fen(B,r,(8.4,9.6,z+.95,z+2.3),BL_,k%2==1,EP,k,VERT);B.boite(r,0,2*Y,zt,Z[k+1]+.02,0,.1,CR['blanc'],"yYZ");pd.append((x0+.5,-2.2));B.loin or en(B,r,('a3','fis0','coul0','fis2')[k%4],5.6 if k else 5.0,z+1.75,1.2);k and clim(B,r.a(0,z),(5.7,4.4,6.8)[k%3],(1.,2.2)[k%2])
             if h==2: r=mur6(B,(x1,-Y),(x1,Y),z,zt,EP,mc if k else MC,CR['blanc'],trous=[(6.,7.2,z+.95,z+2.3)]);fen(B,r,(6.,7.2,z+.95,z+2.3),BL_,True,EP,k,BLEU if k else None);B.boite(r,0,2*Y,zt,Z[k+1]+.02,0,.1,CR['blanc'],"yYZ");B.loin or (en(B,r,'a%d'%(k*5+7) if k==0 else 'coul1',2.6,z+(1.7 if k==0 else 2.1),1.2),descente(B,r.a(0,z),10.2,zt-z),clim(B,r.a(0,z),9.4,1.6) if k else coffret(B,r,9.4,1.45))
             if h<2: k<min(nb,MA[h+1][2]) and mur6(B,(x1-.0,-Y+EP),(x1-.0,Y-EP),z,zt,.2,CR['blanc'],CR['jaune'],trous=t);pd+=[(x1-.1,-Y+EP+2.3)] if t else []
             if h==1 and k==3:
@@ -251,5 +251,5 @@ if __name__=='__main__':
     vite='vite' in sys.argv;N=[a for a in sys.argv[1:] if a!='vite'] or list(F)
     for n in N:
         n=n if n in F else 'entrepot_vt_'+n
-        try: BATT.pop(n,None);P=Paquet();fab(P,n,F[n],5 if vite else 14);n in BATT and P.assets[n].update(battants=BATT[n][:1]);n in BATT and fab(P,'tf_porte',KIT['tf_porte'],8);ecrit(P,n)
+        try: BATT.pop(n,None);P=Paquet();fab(P,n,F[n],5 if vite else 14);n in BATT and P.assets[n].update(battants=BATT[n][:1]);n in BATT and fab(P,'tf_porte',KIT['tf_porte'],8);[q.pop('vieux',None) for q in P.assets.values()];ecrit(P,n)
         except Exception: import traceback;print('RATE',n,traceback.format_exc()[-1100:],flush=True)

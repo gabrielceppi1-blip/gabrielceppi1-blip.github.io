@@ -39,6 +39,14 @@ f=lambda u,v,z,a:[*(round(k,3) for k in PB.W(u,v)),round(z+ZL,3),round((PB.TOUR+
 def au_sol(u,v,n):
     """at the lowest of its corners, so that nothing floats"""
     x,y=PB.W(u,v);return round(min(sol(x+a,y+b) for a in(-.7,0,.7) for b in(-.7,0,.7)) if not n.startswith(('bf_buse','tf_cont')) else sol(x,y)-.06,3)
+# jamais deux objets pareils cote a cote : le voisin prend l'autre modele de la paire (memes cotes)
+_p2={'pr_filets':'pr_filets2','pr_casiers':'pr_casiers2','pr_caisses':'pr_caisses2','pr_bateau':'pr_bateau2','pr_tracteur':'pr_tracteur2','pr_remorque':'pr_remorque2','pr_mur':'pr_mur2','pr_mur12':'pr_mur12b','pr_etal':'pr_etal2'};_p2.update({b:a for a,b in list(_p2.items())});_vu=[];chg=0
+for L_ in(B['garde'],aj):
+    for q in L_:
+        if q[0] in _p2:
+            if any(n==q[0] and math.hypot(x-q[1],y-q[2])<13 for n,x,y in _vu) and not any(n==_p2[q[0]] and math.hypot(x-q[1],y-q[2])<9 for n,x,y in _vu): q[0]=_p2[q[0]];chg+=1
+            _vu.append((q[0],q[1],q[2]))
+print('modeles echanges pour ne pas se repeter',chg)
 for n,u,v,z,a in LB.BATS: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q)
 for n,u,v,z,a in B['garde']+B['cloture']+aj:
     q=f(u,v,0 if z is None else z,a);
@@ -49,6 +57,12 @@ for n,u,v,a in LB.ARB: x,y=PB.W(u,v);old=next((o for o in C['inst'].get(n,[]) if
 for u,v,z,a in B['coffres']: C['coffres'].append(f(u,v,z,a)+[NOM])
 G['coffres'],G['panneaux']=C['coffres'],C['panneaux'];G['shops']=[s if not dans(s[0],s[1]) else [s[0],s[1],round(sol(s[0],s[1]),3),*s[3:]] for s in G['shops']]
 # bots : mes points a la place des anciens, cousus aux voisins
+_g=list(range(len(B['points'])))       # les petits groupes de points que rien ne relie au reste s'en vont (toit de la criee, haut de la grue) : un bot y resterait
+def _f(i):
+    while _g[i]!=i: _g[i]=_g[_g[i]];i=_g[i]
+    return i
+for a,b in B['liens']: _g[_f(a)]=_f(b)
+_n={};[_n.__setitem__(_f(i),_n.get(_f(i),0)+1) for i in range(len(_g))];_k=[i for i in range(len(_g)) if _n[_f(i)]>=40];_r={i:k for k,i in enumerate(_k)};B['points']=[B['points'][i] for i in _k];B['liens']=[[_r[a],_r[b]] for a,b in B['liens'] if a in _r and b in _r]
 bo=G['bots'];MESP=[PB.W(q[0],q[1]) for q in B['points']];dc=lambda x,y:dans(x,y) or min(float(PB.dpoly(*map(np.array,PB.L(x,y)),PB.contour_b(b))) for b in PB.BAT)<3.;g=[i for i,q in enumerate(bo['points']) if abs(q[0]-PB.O[0])>195 or abs(q[1]-PB.O[1])>195 or not dc(q[0],q[1]) and not any(math.hypot(q[0]-x,q[1]-y)<3 for x,y in MESP)];re_={i:k for k,i in enumerate(g)};P2=[bo['points'][i] for i in g];LL=[[re_[a],re_[b]] for a,b in bo['liens'] if a in re_ and b in re_];n0=len(P2);pts=[f(q[0],q[1],q[2],0)[:3]+[q[3]] for q in B['points']];pr=[i for i,q in enumerate(P2) if abs(q[0]-PB.O[0])<190 and abs(q[1]-PB.O[1])<190];ra=0
 for i in pr: P2[i][2]=round(P2[i][2]+delta(P2[i][0],P2[i][1]),1)
 for k,q in enumerate(pts):

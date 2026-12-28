@@ -163,4 +163,4 @@ if __name__=='__main__':
     for n in KV:
         try: fab(P,n,KV[n],5 if v else 14)
         except Exception: import traceback;print('RATE',n,traceback.format_exc()[-600:],flush=True)
-    ecrit(P,'vt_kit');print('ECRIT',len(P.assets))
+    [q.pop('vieux',None) for q in P.assets.values()];ecrit(P,'vt_kit');print('ECRIT',len(P.assets))

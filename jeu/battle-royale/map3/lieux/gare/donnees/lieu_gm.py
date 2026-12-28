@@ -68,8 +68,10 @@ def objets(G):
     for u,v,a in((-13.,-1.2,8),(6.,-3.6,-12),(28.,-11.2,20),(-22.,-13.6,170),(9.5,-22.8,5),(-5.,-33.2,-8),(33.,-35.6,14)): I.append(['gm_bagages',u,v,Q,a])
     for n,u,v,z,a in PB.MAIN: I.append([('gm_pub2' if n=='gm_pub' and int(u)%2 else n),u,v,z,a])
     for n,u,v,a in json.load(open(D+'donnees/hauts.json')):
-        I.append([n,u,v,None,a]);n in('gm_couvert','gm_couvert2','gm_citerne','gm_voiture2','gm_tomb') and I.append(['gm_voie',u,v,None,a])
+        I.append([n,u,v,None,a]);n in('gm_couvert','gm_couvert2','gm_citerne','gm_voiture2','gm_tomb','gm_loco') and I.append(['gm_voie',u,v,None,a])
     m=math.radians(PB.A0+27*2.5);I.append(['gm_loco',PB.ROT[0]+19.6*math.cos(m),PB.ROT[1]+19.6*math.sin(m),-.09,math.degrees(m)]);I.append(['gm_plaque',*PB.ROT,0.,129.5])
+    for a,y,g in((-2.6,1.,90),(-1.55,1.,-90),(.6,2.6,90),(1.65,2.6,-90),(-2.6,5.4,90),(-1.55,5.4,-90),(.2,-3.6,0),(.2,-2.55,180)): I.append(['gm_banc',a,11.05+y,Q,g])
+    for u,v,a in((-4.7,9.2,75),(4.,17.6,-20),(-3.9,4.9,10)): I.append(['gm_bagages',u,v,Q,a])
     main=lambda:[o for o in I if o[3] is None]
     def lib(u,v,m,rue=.5,mur=.4): return float(PB.drue(*p1(u,v)))>rue and min(float(PB.dpoly(*p1(u,v),PB.contour_b(n))) for n in PB.BAT)>mur and all(math.hypot(u-o[1],v-o[2])>m+PB.HAUTS.get(o[0],(.8,.8))[0]*.85 for o in main()) and all(math.hypot(u-a,v-b)>1.9 for a,b in PO) and math.hypot(u-SHOP[0],v-SHOP[1])>4.2 and float(drail(*p1(u,v)))>4.8 and not(abs(u)<82 and -47<v<1.5) and math.hypot(u-PB.ROT[0],v-PB.ROT[1])>13.5
     PO=PB.portes()

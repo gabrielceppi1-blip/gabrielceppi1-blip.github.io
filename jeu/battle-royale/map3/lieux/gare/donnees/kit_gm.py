@@ -2,7 +2,7 @@
 from lib_gm import *
 # ---------- voies et quais ----------
 def voie(B,L=16.,fin=0):
-    bx(B,SOL,-L/2,L/2,-1.7,1.7,-.5,.07,BT,"yYZ");B.bloc(SOL,-L/2,L/2,-1.7,1.7,-.4,.07,"yYZ")
+    bx(B,SOL,-L/2,L/2,-1.55,1.55,-.5,.07,BT,"Z");[(quad(B,[(-L/2,s*1.55,.07),(L/2,s*1.55,.07),(L/2,s*2.75,-.75),(-L/2,s*2.75,-.75)],(0,s*.57,.82),BT,bute=False)) for s in(-1,1)];B.loin or [quad(B,[(e*L/2,-1.55,.07),(e*L/2,1.55,.07),(e*L/2,2.75,-.75),(e*L/2,-2.75,-.75)],(e,0,0),BT,bute=False) for e in(-1,1)];B.bloc(SOL,-L/2,L/2,-1.7,1.7,-.4,.07,"yYZ")
     if not B.loin:
         n=round(L/(.66 if B.pres else 1.32))
         for i in range(n): x=-L/2+(i+.5)*L/n;bx(B,SOL,x-.13,x+.13,-1.22,1.22,.06,.2,W_,"xXyYZ" if B.pres else "Z",0,False,'y')
@@ -179,8 +179,21 @@ def traverses(B):
     B.bloc(SOL,-1.3,1.3,-1.3,1.3,0,1.4)
 def banc_q(B):
     [bx(B,SOL,-1.2,1.2,s*.16+j*.12*s-.05,s*.16+j*.12*s+.05,.43,.47,W_,"xXyYZ",0,False,'x') for s in(-1,1) for j in(0,1,2)];[bx(B,SOL,-1.2,1.2,-.03,.03,.55+j*.17,.67+j*.17,W_,"xXyYzZ",0,False,'x') for j in(0,1)];[(bx(B,SOL,x-.03,x+.03,-.42,.42,.37,.43,PE,"xXyYz",VERT),bx(B,SOL,x-.03,x+.03,-.05,.05,0,.9,PE,"xXyYZ",VERT)) for x in(-1.,1.)];B.bloc(SOL,-1.2,1.2,-.44,.44,0,.47);B.bloc(SOL,-1.2,1.2,-.05,.05,.47,.9)
+def ecran(B,g=0,L=5.):
+    H=2.6 if g==0 else 2.9;M_=MQ if g==0 else BLC_;bx(B,SOL,-L/2,L/2,-.16,.16,-.6,H,M_,"xXyY",0,True);bx(B,SOL,-L/2-.08,L/2+.08,-.24,.24,H,H+.12,BB,"xXyYzZ",0,True)
+    for x in((-L/2+.2,0,L/2-.2) if not B.loin else ()): bx(B,SOL,x-.2,x+.2,-.27,.27,-.6,H,M_ if g==0 else MQ,"xXyY")
+    bx(B,SOL,-L/2,L/2,-.2,.2,-.6,.3,BB,"xXyYZ")
+    for s in(-1,1): r=R((0,s*.17,0),(-s,0,0),(0,0,1));[plaque(B,r,k,x,1.45,1.05,VERT if g==0 else BLEU,.0,.05) for k,x in((('p%d'%((1+s)//2+g*2),-L*.24),('p%d'%(3+(1+s)//2-g),L*.24)))]
+def guerite(B):
+    X,Y,H=1.25,1.7,2.5;P=[(-X,-Y),(X,-Y),(X,Y),(-X,Y)];dalle_poly(B,P,.12,.7,(),DL,BB,2.4)
+    for i,(p,q) in enumerate(zip(P,P[1:]+P[:1])):
+        L=math.dist(p,q);O=[(L/2-.6,L/2+.6,.12,2.25)] if i==1 else [(L/2-.5,L/2+.5,1.1,2.1)];r=mur6(B,p,q,.12,H,.18,MQ,CR['blanc'],trous=O);i!=1 and fen(B,r,O[0],VERT,i==3,.18,i,None,1);B.boite(r,0,L,-.6,.12,0,.05,BB,"yYZ");B.boite(r,-.05,L+.05,H-.18,H,0,.06,BLC_,"xXyYzZ")
+    for s in(-1,1): feuille(B,[(s*(X+.35),-Y-.3,H-.02),(s*(X+.35),Y+.3,H-.02),(0,Y+.3,H+.75),(0,-Y-.3,H+.75)],(s*.5,0,1),PE,VERT)
+    for s in(-1,1): quad(B,[(-X,s*Y,H),(X,s*Y,H),(0,s*Y,H+.72)],(0,s,0),W_,bute=True)
+    B.pres and (bureau(B,-.55,-.9,.12,90,VERT),plaque(B,R((X+.02,0,2.42),(0,1,0),(0,0,1)),'chef',0,0,1.3,VERT,0,.04));B.bloc(SOL,-X-.3,X+.3,-Y-.3,Y+.3,H,H+.2)
+BLC_=CR['blanc']
 T1_=(-5.8,.8,-1.1,1.1);T4_=(-5.8,.8,-2.05,.15)
-KG=dict(gm_voie=voie,gm_buttoir=buttoir,gm_quai=quai,gm_quai2=lambda B:quai(B,None,1),gm_quai_esc=lambda B:quai(B,T1_),gm_quai_esc4=lambda B:quai(B,T4_),gm_rampe=rampe_q,gm_auto=lambda B:voiture(B,'bleu',1,1),gm_voiture=lambda B:voiture(B,'vert',0,0),gm_voiture2=lambda B:voiture(B,'bleu',0,2),gm_couvert=lambda B:couvert(B,g=0),gm_couvert2=lambda B:couvert(B,g=1),gm_citerne=citerne,gm_plat=plat,gm_plat2=lambda B:plat(B,1),gm_tomb=tombereau,gm_loco=loco,gm_plaque=plaque_t,gm_kiosque=kiosque,gm_salle=salle_q,gm_pub=pub,gm_pub2=lambda B:pub(B,1),gm_bagages=bagages,gm_chateau=chateau,gm_taxi=taxi,gm_taxi2=lambda B:taxi(B,VTENDRE),gm_signal=signal,gm_lampe=lampe_q,gm_traverses=traverses,gm_banc=banc_q)
+KG=dict(gm_ecran=ecran,gm_ecran2=lambda B:ecran(B,1),gm_guerite=guerite,gm_voie=voie,gm_buttoir=buttoir,gm_quai=quai,gm_quai2=lambda B:quai(B,None,1),gm_quai_esc=lambda B:quai(B,T1_),gm_quai_esc4=lambda B:quai(B,T4_),gm_rampe=rampe_q,gm_auto=lambda B:voiture(B,'bleu',1,1),gm_voiture=lambda B:voiture(B,'vert',0,0),gm_voiture2=lambda B:voiture(B,'bleu',0,2),gm_couvert=lambda B:couvert(B,g=0),gm_couvert2=lambda B:couvert(B,g=1),gm_citerne=citerne,gm_plat=plat,gm_plat2=lambda B:plat(B,1),gm_tomb=tombereau,gm_loco=loco,gm_plaque=plaque_t,gm_kiosque=kiosque,gm_salle=salle_q,gm_pub=pub,gm_pub2=lambda B:pub(B,1),gm_bagages=bagages,gm_chateau=chateau,gm_taxi=taxi,gm_taxi2=lambda B:taxi(B,VTENDRE),gm_signal=signal,gm_lampe=lampe_q,gm_traverses=traverses,gm_banc=banc_q)
 if __name__=='__main__':
     P=Paquet();v='vite' in sys.argv;N=[a for a in sys.argv[1:] if a in KG] or list(KG)
     for n in N:

@@ -247,12 +247,12 @@ def fer(B,q,rx,ry,h,n):
         elif k==1: l=q.uniform(.9,1.9);[B.boite(r,-l,l,-.11,.11,z_,z_+.025,PE,"xXyYzZ",t if t!=CREME else BRUN) for z_ in(-.12,.1)];B.boite(r,-l,l,-.015,.015,-.1,.1,PE,"yY",BRUN)
         elif k==2: c=V3(x,y,z+.05);B.tube([c-d*q.uniform(.6,1.4),c+d*q.uniform(.6,1.4)],q.uniform(.07,.2),PE,10,t)
         elif k==3: B.tube([V3(x,y,z)-up*.1,V3(x,y,z)+up*.13],.36,PE,14,NOIR,True);B.tube([V3(x,y,z)-up*.11,V3(x,y,z)+up*.14],.19,PE,10,GRIS,True)
-        elif k==4: s_=q.uniform(.28,.5);B.boite(r,-s_,s_,-s_*.8,s_*.8,-s_*.5,s_*.7,PE,"xXyYzZ",t,ch=.03)
+        elif k==4: s_=q.uniform(.16,.32);B.boite(r,-s_,s_,-s_*.8,s_*.8,-s_*.5,s_*.7,PE,"xXyYzZ",t,ch=.03)
         else: B.tube([V3(x,y,z)-d*.42,V3(x,y,z)+d*.42],.29,PE,12,t,True)
 def ferraille(B,g=0,rx=4.3,ry=3.3,h=2.9):
     q=random.Random(40+g);butte(B,rx,ry,h,'ind_bf_terre' if 'ind_bf_terre' in MATB and 0 else CH,6+g)
     if B.loin: [B.boite(sols(rx*.5*math.cos(a),ry*.5*math.sin(a),h*.5,a*50),-1.,1.,-.7,.7,-.5,.5,m,"xXyYZ") for a,m in((.4,OT),(2.3,CI),(4.4,NT))];return
-    fer(B,q,rx,ry,h,95 if B.pres else 34)
+    fer(B,q,rx,ry,h,130 if B.pres else 44)
 def carcasses(B,g=0):
     """crushed cars, in stacks"""
     q=random.Random(70+g);M=(CI,RG,BW,YL,VT,OT,BT)

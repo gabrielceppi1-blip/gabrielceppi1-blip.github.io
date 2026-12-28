@@ -12,9 +12,17 @@ arm=lambda n,ao,ru:sav(n+'_arm',np.dstack([ao,ru,np.zeros_like(ru)]),78)
 t=512;y,x=np.mgrid[0:t,0:t];h,l=32,64;r=y//h;xx=(x+(r%2)*32)%l;yy=y%h;d=np.minimum(np.minimum(xx,l-1-xx),np.minimum(yy,h-1-yy));H=np.clip(d/6.,0,1);num=(r*37+((x+(r%2)*32)//l)*91)%17/17.;c=np.array([.93,.92,.87])*(.93+.08*num)[...,None];g=(r%16==5)|(r%16==6);c=np.where(g[...,None],np.array([.20,.50,.42])*(.9+.25*num)[...,None],c);j=(d<1.5)[...,None];c=np.where(j,.62,c)*(.93+.1*bruit(t,30,1))[...,None];sav('gm_faience_col',c,84);rel('gm_faience',H,1.6);arm('gm_faience',.75+.25*H,np.where(d<1.5,.8,.24+.12*bruit(t,5,2)))
 # ---- ballast : cailloux serres
 rg=np.random.default_rng(4);n=1500;P=rg.random((n,2))*t;Q=np.concatenate([P+[a,b] for a in(-t,0,t) for b in(-t,0,t)]);from scipy.spatial import cKDTree
-D,I=cKDTree(Q).query(np.stack([y.ravel(),x.ravel()],1),k=2);e=((D[:,1]-D[:,0])/7.).reshape(t,t).clip(0,1);I=(I[:,0]%n).reshape(t,t);te=rg.random((n,3));H=e**.6*(.6+.5*te[I,0]);c=np.array([.56,.53,.49])*(.62+.62*te[I,1])[...,None]+(te[I,2]>.82)[...,None]*np.array([.10,.03,-.03]);c=c*(.35+.65*e**.5)[...,None]*(.86+.24*bruit(t,40,6))[...,None];sav('gm_ballast_col',c,80);rel('gm_ballast',H,3.);arm('gm_ballast',.4+.6*e,.86+.1*e)
+D,I=cKDTree(Q).query(np.stack([y.ravel(),x.ravel()],1),k=2);e=((D[:,1]-D[:,0])/7.).reshape(t,t).clip(0,1);I=(I[:,0]%n).reshape(t,t);te=rg.random((n,3));H=e**.6*(.6+.5*te[I,0]);c=np.array([.80,.75,.68])*(.66+.5*te[I,1])[...,None]+(te[I,2]>.82)[...,None]*np.array([.10,.03,-.03]);c=c*(.52+.48*e**.5)[...,None]*(.86+.24*bruit(t,40,6))[...,None];sav('gm_ballast_col',c,80);rel('gm_ballast',H,3.);arm('gm_ballast',.4+.6*e,.86+.1*e)
 # ---- la feuille des signes, 1024 x 1024
-I=Image.new('RGBA',(1024,1024),(0,0,0,0));d=ImageDraw.Draw(I);k=lambda q:q+(255,)
+_F=F;F=lambda s,k='Sans-Bold':_F(s*4,k)
+class Grand:
+    def __init__(s,I): s.d=ImageDraw.Draw(I)
+    def textlength(s,t,font): return s.d.textlength(t,font=font)/4
+    def __getattr__(s,n):
+        q=lambda v:[q(e) for e in v] if isinstance(v,list) else tuple(q(e) for e in v) if isinstance(v,tuple) else v*4
+        def f(xy,*a,**k): 'width' in k and k.update(width=int(k['width']*4));'radius' in k and k.update(radius=k['radius']*4);return getattr(s.d,n)(q(xy if isinstance(xy,(list,tuple)) else list(xy)),*a,**k)
+        return f
+I=Image.new('RGBA',(4096,4096),(0,0,0,0));d=Grand(I);k=lambda q:q+(255,)
 VE,CR,BL,RO,OC=(34,84,72),(250,240,214),(38,84,128),(190,66,46),(232,176,64)
 def ens(x,y,w,h,tx,fo,en,f='Sans-Bold',cad=1):
     d.rectangle([x+1,y+1,x+w-2,y+h-2],fill=k(fo));cad and d.rectangle([x+5,y+5,x+w-6,y+h-6],outline=k(en),width=2);s=int(h*.66)
@@ -43,4 +51,4 @@ def a5(x,Y): [d.line([(x+10+j*24,Y+186),(x+84,Y+30)],fill=k(CR),width=3) for j i
 [aff(*q) for q in((0,(150,200,214),'LES HAUTS','EN 40 MINUTES',a0),(1,(120,176,200),'VERTIGE','LA VILLE EN GRAND',a1),(2,(246,206,130),"PORT-ROUILLE",'LE LARGE A 1 HEURE',a2),(3,(206,96,64),'LIGNE DE MINUIT','ELLE PART A L HEURE',a3),(4,(250,214,120),'COUP-FRANC','SOIR DE MATCH',a4),(5,(110,160,170),'LE PHARE','DERNIER TRAIN 23 H 58',a5))]
 d.rectangle([2,820,340,1020],fill=k(CR));L=[(30,980),(60,900),(120,870),(180,900),(230,850),(310,860)];d.line(L,fill=k(RO),width=7);d.line([(60,900),(90,980),(190,990),(300,950)],fill=k(BL),width=7);[d.ellipse([a-8,b-8,a+8,b+8],fill=k((255,255,255)),outline=k((40,40,40)),width=3) for a,b in L+[(90,980),(190,990),(300,950)]];d.text((171,838),'LE RÉSEAU',font=F(18),fill=k((40,50,60)),anchor='mm')
 [ens(344+i%3*226,820+i//3*50,222,48,s,a,b,cad=0) for i,(s,a,b) in enumerate((('GM 4207',(70,60,54),CR),('GM 118-3',(40,84,72),CR),('TARE 11 200',(70,60,54),CR),('KIL 24.0',(230,226,214),(40,40,40)),('GM 65001',(170,60,44),CR),('NE PAS TAMPONNER',OC,(50,40,30)),('VOIE 5',BL,(255,255,255)),('ATELIER',(120,60,44),CR),('CANTINE',VE,CR),('BUREAU DE POSTE',OC,(50,40,30)),('LAMPISTERIE',(70,60,54),CR),('CHEF DE GARE',VE,CR)))]
-A=np.asarray(I,'f4')/255;A=A.copy();A[...,:3]*=(.88+.2*bruit(1024,5,9))[...,None];u=np.clip((bruit(1024,7,12)-.72)*6,0,.45)[...,None];A[...,:3]=A[...,:3]*(1-u)+.7*u;sav('gm_signes_col',A,84);print('matieres faites')
+A=np.asarray(I.convert('RGBa').resize((2048,2048),Image.LANCZOS).convert('RGBA'),'f4')/255;A=A.copy();z2=lambda b:nd.zoom(b,2,order=1);A[...,:3]*=(.92+.14*z2(bruit(1024,5,9)))[...,None];u=np.clip((z2(bruit(1024,7,12))-.76)*6,0,.3)[...,None];A[...,:3]=A[...,:3]*(1-u)+.7*u;sav('gm_signes_col',A,84);print('matieres faites')

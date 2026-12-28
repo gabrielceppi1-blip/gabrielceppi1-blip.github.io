@@ -197,6 +197,27 @@ if __name__=='__main__':
     for a,b,c in LB.COF:
         q=np.hypot(WP[:,0]-a,WP[:,1]-b)+3*abs(WP[:,2]-c);o=np.argsort(q)[:400];ok=next((t for t in o if not cor[max(0,W_[t][0]-2):W_[t][0]+3,W_[t][1]-2:W_[t][1]+3,W_[t][2]+2:W_[t][2]+4].any()),o[0]);p=WP[ok];CO.append([round(float(p[0]),2),round(float(p[1]),2),round(float(p[2]),2),round(float(rng.uniform(0,360)))]);q[ok]>2.5 and print('  coffre loin de sa place',(a,b,c),p.round(1))
     print('COFFRES accessibles',len(CO))
+    # places de coffres et d'armes, batiment par batiment, dos a un mur : [combien, x, y, z en cm, quart de tour, ...] pour m2_lieux.json
+    CM={};NB=dict(proue=2,barre=2,gradins=2,angle=2,hotel=2);pt_=np.array(PT);import random as RD
+    for n,b in PB.BAT.items():
+        g=math.radians(b['a']);R2=RD.Random(len(n)*7);L_=[];par=[]
+        for z in b['Z']:
+            kz=int(round((LB.ZB[n]+z-Z0)/E));m=vu[:,:,max(0,kz-1):kz+2].any(2);w=np.argwhere(m);p=w*E+[U0+E/2,V0+E/2];x_=(p[:,0]-b['u'])*math.cos(g)+(p[:,1]-b['v'])*math.sin(g);y_=-(p[:,0]-b['u'])*math.sin(g)+(p[:,1]-b['v'])*math.cos(g);ok=PB.dpoly(p[:,0],p[:,1],PB.contour_b(n))<-.55;e_=ESC.get(n)
+            if e_: ok&=np.hypot(x_-e_[0],y_-e_[1])>3.2
+            i_=np.nonzero(ok)[0];i_=np.array([i for i in i_ if np.hypot(*(pt_-p[i]).T).min()>1.9],int);c_=[]
+            for i in i_:
+                a_,b__=w[i]
+                if cor[a_-1:a_+2,b__-1:b__+2,kz+2:kz+5].any(): continue
+                for r in range(4):
+                    h=g+r*math.pi/2;dx,dy=-math.sin(h),math.cos(h);t=lambda s:VT[int(a_-dx*s/E),int(b__-dy*s/E),kz+2:kz+4].any()
+                    if (t(.5) or t(.75)) and not any(VT[int(a_+dx*s/E),int(b__+dy*s/E),kz+2:kz+7].any() for s in(.5,.75,1.,1.25)): c_.append((float(x_[i]),float(y_[i]),float(z),r));break
+            R2.shuffle(c_);par.append(c_)
+        for tour in range(6):
+            for c_ in par:
+                q=next((q for q in c_ if all(math.dist(q[:2],o[:2])>3. or abs(q[2]-o[2])>2 for o in L_)),None)
+                if q and len(L_)<14: L_.append(q)
+        CM['entrepot_vt_'+n]=[NB.get(n,1)]+[t for q in L_ for t in(round(q[0]*100),round(q[1]*100),round(q[2]*100)+2,q[3])]
+    json.dump(CM,open(D+'donnees/coffres_vt.json','w'));print('PLACES de coffres',{k[12:]:len(v)//4 for k,v in CM.items()},'coffres',sum(v[0] for v in CM.values()))
     if POSE or 'bots' in sys.argv:
         w=sg&D_;M=W_[(W_[:,0]%3==0)&(W_[:,1]%3==0)&w[W_[:,0],W_[:,1]]];rng.shuffle(M);X=[];T={}
         for p in M:

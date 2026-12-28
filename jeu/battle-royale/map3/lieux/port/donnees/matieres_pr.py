@@ -13,9 +13,9 @@ RO=np.stack([118+34*br(768,7,3),70+20*br(768,7,3),44+12*br(768,5,4)],2)
 def peint(n,c,g,k,u,T=1024,fl=1):
     q=lambda x:np.asarray(Image.fromarray((np.clip(x,0,2)*127).astype('u1')).resize((T,T),Image.LANCZOS),'f4')/127
     Lq=q(np.roll(L[:,::fl],(g*91,g*37),(0,1)));rq=q(np.roll(r[:,::fl],(g*53,g*37),(0,1)))*u;zone=s01((br(T,70,g+7)+.25)/1.1);e=s01((br(T,8,g)+.5*br(T,1.8,g+1)+.9*zone-2.75/k)/.3);co=nd.gaussian_filter(e,(34,1.5),mode='wrap');co=np.roll(co,22,0);ro_=np.maximum(e,rq*zone)
-    v=np.array(c)*(np.clip(Lq,.80,1.14)*(1+.05*br(T,60,g+2))*(1+.022*br(T,(2,40),g+3)))[...,None];R_=np.stack([124+32*br(T,7,g+4),72+18*br(T,7,g+4),42+11*br(T,5,g+5)],2);k_=np.clip(co*2.4,0,.75)[...,None]
+    v=np.array(c)*(np.clip(Lq,.80,1.14)*(1+.05*br(T,60,g+2))*(1+.006*br(T,(2,40),g+3)))[...,None];R_=np.stack([124+32*br(T,7,g+4),72+18*br(T,7,g+4),42+11*br(T,5,g+5)],2);k_=np.clip(co*2.4,0,.75)[...,None]
     v=v*(1-.6*k_)+R_*.6*k_;v=v*(1-ro_[...,None])+R_*ro_[...,None];ecrit('pr_%s_col'%n,v,80)
-for q in(('rouge',(186,54,42),11,.95,.6),('turq',(38,142,150),12,1.0,.55),('turq2',(58,160,164),32,.8,.35,1024,-1),('blanc',(232,229,218),13,.95,.55),('blanc2',(222,222,214),33,1.15,.4,768,-1),('jaune',(240,178,44),14,.9,.5,768),('orange',(226,104,36),34,.95,.45,1024,-1),('marine',(44,92,146),16,.9,.5,768,-1)): peint(*q)
+for q in(('rouge',(186,54,42),11,.95,.6),('turq',(38,142,150),12,1.0,.55),('turq2',(58,160,164),32,.8,.35,1024,-1),('blanc',(232,229,218),13,.95,.55),('blanc2',(222,222,214),33,1.15,.4,768,-1),('jaune',(240,178,44),14,.9,.5,768),('orange',(226,104,36),34,.95,.45,1024,-1),('marine',(58,102,142),16,.9,.5,768,-1)): peint(*q)
 # ponts : tole larmee, cordons de soudure, peinture usee ou l'on marche, rouille en petites plaques nettes (rien d'etire)
 def pont(n,c,g,T=1024,m=26):
     y,x=np.mgrid[0:T,0:T];w=T/round(T/m);a,b=x/w,y/w;i,j=np.floor(a),np.floor(b);fx,fy=a-i-.5,b-j-.5;s=np.where((i+j)%2==0,1,-1);p,q=(fx+s*fy)*.707,(fx*-s+fy)*.707;la=s01((.36-np.abs(p))/.06)*s01((.10-np.abs(q))/.05)

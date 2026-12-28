@@ -25,6 +25,8 @@ def nuage(n):
         a,b=KITS[n];c=a['col'];T=np.frombuffer(b,'<f4',c['n']*9,c['p']).reshape(-1,3,3).astype(float) if c['n'] else np.zeros((0,3,3));O=[np.zeros((0,3))]
         for t in T:
             l=max(np.linalg.norm(t[1]-t[0]),np.linalg.norm(t[2]-t[0]),np.linalg.norm(t[2]-t[1]));m=int(l/.17)+2;i,j=np.meshgrid(np.arange(m+1),np.arange(m+1));w=(i+j)<=m;i,j=i[w]/m,j[w]/m;O.append(t[0]+i[:,None]*(t[1]-t[0])+j[:,None]*(t[2]-t[0]))
+        if 'tf_conteneur' in n and n.endswith(('_ouvert','_traversant')):      # la poche entre une porte ouverte et le flanc : un bot s'y coince, on la bouche pour le calcul
+            x_,y_,z_=[k.ravel() for k in np.meshgrid(np.arange(2.3,3.6,.15),np.arange(1.25,1.75,.12),np.arange(.2,2.3,.2),indexing='ij')];O+=[np.stack([sx*x_,sy*y_,z_],1) for sx in((1,-1) if n.endswith('_traversant') else (1,)) for sy in(1,-1)]
         Q=np.concatenate(O);_M[n]=np.unique(np.round(Q/.08).astype('i4'),axis=0)*.08
     return _M[n]
 def met(V,n,u,v,z,a):

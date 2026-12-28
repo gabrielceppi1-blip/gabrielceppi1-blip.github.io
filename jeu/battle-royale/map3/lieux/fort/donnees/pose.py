@@ -51,7 +51,7 @@ f=lambda u,v,z,a:[*(round(k,3) for k in PB.W(u,v)),round(z+ZL,3),round((PB.TOUR+
 def au_sol(u,v,n):
     """at the lowest of its corners, so that nothing floats"""
     x,y=PB.W(u,v);return round(min(sol(x+a,y+b) for a in(-.7,0,.7) for b in(-.7,0,.7)) if not n.startswith(('bf_buse','tf_cont')) else sol(x,y)-.06,3)
-for n,u,v,z,a in LB.BATS: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q)
+for n,u,v,z,a in LB.BATS: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q+[1])      # l'echelle 1 doit etre ecrite : sans elle les portes du batiment ont des places « pas un nombre » (invisibles, jamais ouvertes)
 for n,u,v,z,a in B['garde']+B['cloture']+aj+REMP:
     q=f(u,v,0 if z is None else z,a);
     if z is None: q[2]=au_sol(u,v,n)
@@ -71,6 +71,26 @@ bo['points']=P2+pts;bo['liens']=LL+[[a+n0,b+n0] for a,b in B['liens']];G['depart
 for d in(D+'pret/',D+'../temoin/pret/',D+'../beton/pret/'):
     for n in os.listdir(d):
         if n.endswith(('.json','.bin','.webp')) and (d==D+'pret/' and n.startswith(('fs_','entrepot_fs')) or n.startswith(('tf_','bf_')) and not os.path.exists(PR+n)): shutil.copyfile(d+n,PR+n)
+# « vieux » donnait a mes murs les coffres de l'ancien entrepot (dans les murs, sur les tentes) : ote
+for n in os.listdir(D+'pret/'):
+    if n.endswith('.json') and n.startswith(('fs_','entrepot_fs')):
+        j=json.load(open(D+'pret/'+n));[a.pop('vieux',None) for a in j['assets'].values()];w(n,j)
+# les coffres que le jeu lit VRAIMENT : data/m2_lieux.json, par batiment [combien, x, y, z en cm, quart de tour...] ; et ses portes pour les bots
+if DA:
+    import random as _r
+    J=json.load(open(DA+'m2_lieux.json')) if os.path.exists(DA+'m2_lieux.json') else dict(portes={},coffres={});k_=_r.Random(8);OR=LB.OR;PTS=[(q[0],q[1],q[2]) for q in B['points']];pris=[];nc=0
+    def spots(n,combien,places,ok,main=()):
+        global nc
+        o=OR[n];g=math.radians(o[3]);L=[];C_=[tuple(q[:3]) for q in main]+k_.sample([p for p in PTS if ok(*p)],len([p for p in PTS if ok(*p)]))
+        for p in C_:
+            if len(L)>=places*4: break
+            if any(math.dist(p,q)<3.6 for q in pris): continue
+            pris.append(p);dx,dy=p[0]-o[0],p[1]-o[1];L+=[round(100*(dx*math.cos(g)+dy*math.sin(g))),round(100*(-dx*math.sin(g)+dy*math.cos(g))),round(100*(p[2]-o[2])),k_.randrange(4)]
+        J['coffres'][n]=[min(combien,len(L)//4)]+L;nc+=min(combien,len(L)//4)
+    CF=[(q[0],q[1],q[2]) for q in B['coffres']];pr1=lambda c,r,z0,z1:lambda u,v,z:math.hypot(u-c[0],v-c[1])<r and z0<z<z1;mine=lambda f:[c for c in CF if f(*c)]
+    for n,co_,pl,f in(('entrepot_fs_ronde',6,12,pr1(PB.DON,17.6,-4.5,13.)),('entrepot_fs_caserne',2,5,pr1(PB.CASERNE,9.5,.1,4.5)),('entrepot_fs_chapelle',1,3,pr1(PB.CHAP,6.,.1,1.)),('entrepot_fs_porte',2,4,pr1(PB.PORTE,9.5,-.2,10.)),('entrepot_fs_bastion',1,3,pr1(PB.BASTION,6.5,4.8,5.6)),*(('entrepot_fs_tour_'+k,1,3,pr1(t['c'],t['ape']-1.,3.,14.)) for k,t in PB.TOURS.items()),('entrepot_fs_couloir_o',1,3,lambda u,v,z:z<-3. and u<-22),('entrepot_fs_couloir_n',1,3,lambda u,v,z:z<-3. and u>14),
+      ('entrepot_fs_refend_sud',3,7,lambda u,v,z:-.6<z<.7 and v<-16 and u>-4 and float(LB.dmur(np.array(u),np.array(v)))>4),('entrepot_fs_refend_ouest',1,4,lambda u,v,z:-.6<z<.7 and u<-16 and v<0 and float(LB.dmur(np.array(u),np.array(v)))>4),('entrepot_fs_refend_est',2,5,lambda u,v,z:-.6<z<.7 and u>24 and v>-16 and float(LB.dmur(np.array(u),np.array(v)))>4)): spots(n,co_,pl,f,mine(f))
+    J['portes'].update({'entrepot_fs_ronde':[[0,-19,'s',.3],[0,19,'n',.3],[-19,0,'w',.3]],'entrepot_fs_caserne':[[-7.6,-4.4,'s',.3],[6.6,-4.4,'s',.3],[1.6,4.4,'n',.3]],'entrepot_fs_chapelle':[[4.6,-4.3,'s',.3],[-7.2,0,'w',.3]]});json.dump(J,open(DA+'m2_lieux.json','w'),separators=(',',':'));print('coffres du jeu :',nc,'dans',len(pris),'places')
 for k,d in(('fs_kit','pret/'),('tf_kit','../temoin/pret/'),('bf_kit','../beton/pret/')): [PQ.setdefault(n,[k]) for n in json.load(open(D+d+k+'.json'))['assets']]
 PQ.update({q[0]:[q[0]] for q in LB.BATS})
 LJ=js('m2_loin.json');BL=bytearray(gzip.open(PR+'m2_loin.bin.gz').read());PAL=np.array(json.loads(re.sub(r'(?<![\d])\.','0.',re.search(r'PAL=(\[\[.*?\]\])',open(D+'../temoin/donnees/applique.py').read()).group(1))));lin=lambda c:np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
