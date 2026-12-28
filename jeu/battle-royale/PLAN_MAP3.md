@@ -33,3 +33,5 @@ Ici : `construire.sh`, `publier.py --normal --liste S/v27/v27/data/fichiers.json
 **V2.8 en ligne le 28 déc. à 8 h 04 : la map nue.** Équipes en cours : lieux chantier (`beton`), centre-ville (`vertige`), forteresse (`fort`), usine (`braise`), port (`port`), images allégées (`carte4`). Chaque lieu fini = V2.8.1, V2.8.2… après une partie entière par `S/equipes/final/partie_seule.sh`.
 
 **Page de suivi du joueur** (artifact eec5f485-c2b4-41e3-be6e-b3d34014240f) : elle ne doit presque rien coûter. Une seule mise à jour, en même temps que chaque mise en ligne du jeu, par `map3/suivi/maj.py` puis un envoi des fichiers affichés. Jamais entre-temps.
+
+**28 déc., 9 h 10, ordre du joueur : 5 équipes au maximum.** Dès qu'une finit (mémo écrit, puis arrêtée), une équipe NEUVE prend la suite, en commençant par la gare (`S/equipes/gare`, plan fait), puis la centrale (`S/equipes/centrale/PLAN.md`), le stade, TÔLE-FROIDE (portes et 3 coffres), et les autres lieux. Une équipe qui attend son essai avance sur le plan du lieu suivant. Mission commune : `map3/MISSION_LIEU.md` ; essai avec bots : `map3/ESSAI_LIEU.md`.
