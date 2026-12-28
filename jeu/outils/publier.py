@@ -42,9 +42,11 @@ if NORMAL:
     t=t.replace('v2.6','v2.7')
     t,n=re.subn(r'<script id=m2ici>.*?</script>','<script id=m2ici>window.M2_OUVERTE=window.M2_ICI=1</script>',t);assert n==1
     t=re.sub(r'<link rel="preload" as="script" href="(jeu|m2)\.js\?\w+">','<link rel="preload" as="script" href="m2.js?%s">'%h,t)
+    t=re.sub(r"\(window\.M2_ICI\?('m2\.js\?\w+'):'jeu\.js\?\w+'\)",r'\1',t);assert not re.search(r"'jeu\.js",t)
 if t.encode()!=montre('index.html'): pose('index.html',t.encode())
 sert={e[3] for e in j['f']}|{e[8] for e in j['f'] if len(e)>8}|{p[0] for p in j['p']}|{'liste.json'}
 la=[x.split('\t')[1] for x in git('ls-tree','-r',BASE,'combat/f/').decode().splitlines()];vieux=[p for p in la if p.split('/')[-1] not in sert] if 'f/liste.json' in neufs else []
+if NORMAL and b'combat/jeu.js' in git('ls-tree','--name-only',BASE,'combat/'): vieux.append('combat/jeu.js')
 seuls=set(la);po={p[0]:sum(p[1][1::2]) for p in j['p']};dans={x for p in j['p'] for x in p[1][0::2]}
 for e in j['f']:
     if e[3] not in dans or 'combat/f/'+e[3] in seuls: po[e[3]]=e[1]
@@ -56,5 +58,5 @@ m=a[a.index('--en-ligne')+1];x=tempfile.mktemp();e={'GIT_INDEX_FILE':x};git('rea
 for p in vieux: git('update-index','--force-remove',p,e=e)
 for p,b in neufs.items(): git('update-index','--add','--cacheinfo','100644,'+git('hash-object','-w','--stdin',entre=b).decode().strip()+',combat/'+p,e=e)
 T=git('write-tree','--missing-ok',e=e).decode().strip();c=git('commit-tree',T,'-p',BASE,'-m',m).decode().strip();os.unlink(x)
-d=git('diff-tree','-r','--name-only',BASE,c).decode().split();assert all(p.startswith('combat/') and (JEU or p!='combat/jeu.js') for p in d),d
+d=git('diff-tree','-r','--name-only',BASE,c).decode().split();assert all(p.startswith('combat/') and (JEU or NORMAL or p!='combat/jeu.js') for p in d),d
 git('push','origin',c+':refs/heads/main');print('ENVOYÉ',c[:9],len(d),'fichiers. En ligne dans 2 à 3 minutes : vérifier avec  curl -s https://gabrielceppi1-blip.github.io/combat/m2.js | md5sum  (attendu',hashlib.md5(js).hexdigest()+')')
