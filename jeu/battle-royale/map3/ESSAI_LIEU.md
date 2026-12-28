@@ -1,3 +1,5 @@
+**28 déc., 11 h 05, ordre du joueur : CE FICHIER SERT À LA FIN.** Plus d'essai en jeu par lieu. Pendant la construction, seulement la dernière partie (« rien ne flotte »), qui se calcule sans le jeu. Les gros essais avec bots se feront une fois toute la map posée.
+
 # AVANT DE RENDRE UN LIEU : l'essayer avec des bots, réparer, puis le mémo (ordre du joueur, 28 déc.)
 Une équipe ne rend plus un lieu « jamais essayé ». Dans l'ordre : construire → poser sur une copie → photos → **essai avec bots** → réparer tout de suite → 2e essai → mémo.
 **L'essai (environ 5 min, pas une partie entière)**, sur ta copie avec le programme de `S/equipes/final/jeu` et tes données préparées (`construire.sh --attente --interieurs`, puis `publier.py --normal --liste fichiers.json` SANS --en-ligne). Copier d'abord dans ton jeu `outils/essai.sh` et `outils/etapes/lieu_bots.cjs` de `S/equipes/final/jeu` :
