@@ -8,7 +8,7 @@ import fichiers as FI
 O=FI.O;R=FI.R;J=O+'../sortie/';L=J+'lien/';a=sys.argv[1:];NORMAL='--normal' in a;VRAI='--en-ligne' in a
 noms=[];k=a.index('--fichiers')+1 if '--fichiers' in a else len(a)
 while k<len(a) and not a[k].startswith('--'): noms.append(a[k]);k+=1
-def git(*c,e=None,entre=None): return subprocess.run(['git','-C',R,*c],check=True,capture_output=True,env={**os.environ,**(e or {})},input=entre).stdout
+def git(*c,e=None,entre=None): return subprocess.run(['git','-C',os.environ.get('CZ_DEPOT',R),*c],check=True,capture_output=True,env={**os.environ,**(e or {})},input=entre).stdout
 git('fetch','--depth=1','--filter=blob:none','origin','main');BASE=git('rev-parse','FETCH_HEAD').decode().strip()
 montre=lambda p: git('show',BASE+':combat/'+p)
 shutil.rmtree(os.path.normpath(L),ignore_errors=True);os.makedirs(L+'f');neufs={}
