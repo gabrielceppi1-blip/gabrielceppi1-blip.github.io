@@ -101,7 +101,7 @@ def objets(G):
         s_=6.;k=0
         for a,b in zip(P,P[1:]):
             l=math.dist(a,b)
-            while s_<l: e=((b[0]-a[0])/l,(b[1]-a[1])/l);g=1 if k%2 else -1;o=next(((x,y) for d in(0,2.5,-2.5,5) for x,y in[(a[0]+e[0]*(s_+d)-e[1]*3.7*g,a[1]+e[1]*(s_+d)+e[0]*3.7*g)] if lib(x,y,.8) and float(PB.drue(np.array(x),np.array(y)))>3.4),None);o and I.append(['ht_lampe',round(o[0],2),round(o[1],2),None,round(math.degrees(math.atan2(-e[0]*g,e[1]*g)),1)]);s_+=22.;k+=1
+            while s_<l: e=((b[0]-a[0])/l,(b[1]-a[1])/l);g=1 if k%2 else -1;o=next(((x,y) for d in(0,2.5,-2.5,5) for x,y in[(a[0]+e[0]*(s_+d)-e[1]*3.7*g,a[1]+e[1]*(s_+d)+e[0]*3.7*g)] if lib(x,y,.8) and float(PB.drue(np.array(x),np.array(y)))>3.4),None);o and math.dist(o,_w('turbines',-28.,0.))>13. and I.append(['ht_lampe',round(o[0],2),round(o[1],2),None,round(math.degrees(math.atan2(-e[0]*g,e[1]*g)),1)]);s_+=22.;k+=1
             s_-=l
     T=[]                          # quelques arbres de plus sur les pelouses
     for _ in range(5000):

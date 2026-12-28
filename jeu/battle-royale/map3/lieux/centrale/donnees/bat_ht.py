@@ -13,7 +13,7 @@ def tour_a(B):
     coque(B,f,n,Z,bande(8,10),TC,.32,S_)
     for z,e in((5.5,.35),(49.9,.4)): pal_c(B,f(z)-.1,f(z)+e,0,360,z+.1,TC,TC,.45,bute=False)
     for k in(0,90,180,270):       # les quatre arches
-        g=math.radians(k);r=R(po_(k,f(2)*math.cos(math.pi/n),0),(-math.sin(g),math.cos(g),0),(0,0,1));[B.boite(r,*sorted((s*2.0,s*2.5)),-.6,4.5,-.5,.45,TBR,"xXyYZ") for s in(-1,1)];B.boite(r,-2.5,2.5,4.4,5.0,-.5,.45,TBR,"xXyYzZ");[B.bloc(r,*sorted((s*2.05,s*2.5)),-.6,4.5,-.5,.45) for s in(-1,1)];eh(B,R(r.p(0,0,.46),r.x,r.y),'raies',0,4.7,4.6,.45);k in(180,90) and pan(B,R(r.p(0,0,.3),r.x,r.y),'nom',0,7.2,8.)
+        g=math.radians(k);r=R(po_(k,f(2)*math.cos(math.pi/n),0),(-math.sin(g),math.cos(g),0),(0,0,1));[B.boite(r,*sorted((s*2.0,s*2.5)),-.6,4.5,-.5,.45,TBR,"xXyYZ") for s in(-1,1)];B.boite(r,-2.5,2.5,4.4,5.0,-.5,.45,TBR,"xXyYzZ");[B.bloc(r,*sorted((s*2.05,s*2.5)),-.6,4.5,-.5,.45) for s in(-1,1)];eh(B,R(r.p(0,0,.46),r.x,r.y),'raies',0,4.7,4.6,.45)
     # dedans : allee en rond, bassin a sec, des caillebotis, les piliers de la ruissellement
     pal_c(B,12.6,17.9,0,360,0.,MS,BB,.7);pal_c(B,0,12.7,0,360,-1.15,'ind_vt_carreau',BB,.3);[B.tube([V3(*po_(a,12.6,-1.15+h_)) for a in np.arange(0,361,15)],.09,PE,5 if B.pres else 3,CIELP) for h_ in(1.2,)]
     for i in range(24): a,b_=i*15,i*15+15;m=math.radians(a+7.5);quad(B,[po_(a,12.6,-1.2),po_(b_,12.6,-1.2),po_(b_,12.6,0),po_(a,12.6,0)],(-math.cos(m),-math.sin(m),0),TU2,bute=True)
