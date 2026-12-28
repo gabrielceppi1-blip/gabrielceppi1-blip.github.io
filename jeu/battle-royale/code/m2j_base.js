@@ -1,14 +1,14 @@
 // MONTAMBRE 2: is this page on it, and the measures of the match that go with it. Imports nothing: iles.js reads it first.
 const F=window.FICHIERS??{},mem=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch{}},tab=(k,v)=>{try{if(v===undefined)return sessionStorage[k];sessionStorage[k]=v}catch{}};
-/** true on the day the second map is finished: everybody sees the choice. Until then only whoever comes by the address …/#m2 does, for as long as his tab is open. */
+/** true on the day MONTAMBRE 2 is finished: it takes the place of the first one for everybody, and there is no choice any more (order of 28 Dec). Until then only whoever comes by the address …/#m2 does, for as long as his tab is open. */
 export const OUVERTE=!!window.M2_OUVERTE;/* the page of the link says it (outils/lien.py, --normal) */
 if(/^#m2/.test(location.hash)&&!tab('cz_m2')){tab('cz_m2','1');/* he came for it: it is the one in place, until he chooses */mem('cz_ile','3')}
 /** The files of the map are in this link. */
 export const LA=!!F['m2_placements.json'];
 /** May the choice be shown? */
-export const CHOIX=LA&&(OUVERTE||tab('cz_m2')==='1');
+export const CHOIX=LA&&!OUVERTE&&tab('cz_m2')==='1';
 /** This page is on MONTAMBRE 2. */
-export const M2=CHOIX&&mem('cz_ile')==='3';
+export const M2=LA&&OUVERTE||CHOIX&&mem('cz_ile')==='3';
 /** 1: the island, 2: Montambre, 3: Montambre 2; what a room says to its guests. */
 export const ICI=M2?3:F['hauteur_2.bin']?2:1;
 /** The sky of the match, drawn by the host: {graine, t} (seed of the weather, second of the day it began with). The engine reads it (ciel()), the network carries it with the train. */
