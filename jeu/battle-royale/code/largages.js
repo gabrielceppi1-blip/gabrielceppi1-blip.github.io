@@ -88,8 +88,9 @@ function tombe(q,dt){const s=S.t-q.r,u=s/q.T,{o:b,v,l}=q.m;if(q.fini){defait(q,d
 let atts=null,actifs=null,attT=0;
 function atouts(dt){if((attT-=dt)>0)return;attT=.25;const on=G.slots.some(s=>s?.ars);if(on===actifs)return;actifs=on;choisir(on?atts??A().atouts:[]);if(on&&G.pied>2)o.log?.('Tes atouts sont actifs')}
 function tick(dt){if(!G.on||G.survie||G.arene)return;atouts(dt);
- if(!S&&!fait&&zone&&chef()&&(G.phase>=zone||G.phase===zone-1&&G.closing&&G.left<34)&&G.phase<5&&!G.end&&(attente+=dt)>.5)lance();/* the plane needs half a minute: it comes over as the third zone from the end begins */
- if(!S)return;S.t+=dt;if(!S.dit&&S.t>1.2){S.dit=true;const moi=S.L.some(q=>!q.eq);o.say(moi?'COLIS STRATÉGIQUES · le tien arrive avec tes armes. On entre dans les dernières zones':'COLIS STRATÉGIQUES · on entre dans les dernières zones',7);/* bip, bip, bip, then the chord */[0,240,480].forEach(t=>setTimeout(()=>G.on&&tone(1320,.15,.11),t));[392,523,784].forEach((f,i)=>setTimeout(()=>G.on&&tone(f,.15,.55),900+i*170))}
+ if(G.visite&&!S&&!fait&&G.pied>240&&c.mode==='sol'){const p=c.where();lance({x:p.x,z:p.z,r:70})}/* no zone brings it during a visit: it comes after four minutes on the ground, close by */
+ if(!G.visite&&!S&&!fait&&zone&&chef()&&(G.phase>=zone||G.phase===zone-1&&G.closing&&G.left<34)&&G.phase<5&&!G.end&&(attente+=dt)>.5)lance();/* the plane needs half a minute: it comes over as the third zone from the end begins */
+ if(!S)return;S.t+=dt;if(!S.dit&&S.t>1.2){S.dit=true;const moi=S.L.some(q=>!q.eq);o.say(G.visite?'COLIS STRATÉGIQUE · le tien arrive avec tes armes':moi?'COLIS STRATÉGIQUES · le tien arrive avec tes armes. On entre dans les dernières zones':'COLIS STRATÉGIQUES · on entre dans les dernières zones',7);/* bip, bip, bip, then the chord */[0,240,480].forEach(t=>setTimeout(()=>G.on&&tone(1320,.15,.11),t));[392,523,784].forEach((f,i)=>setTimeout(()=>G.on&&tone(f,.15,.55),900+i*170))}
  if(S.vol&&(!c.avion.o.visible||S.t>40)){S.vol=false}
  for(const q of S.L)tombe(q,dt);if(E.on){const p=body.start,q=E.q;if(q&&(G.dead||c.mode!=='sol'||Math.hypot(p.x-q.x,p.z-q.z)>3.8))o.shop(null)}
  if(net()&&chef()&&(redit-=dt)<0&&!S.L.every(q=>q.fini))dis()}

@@ -203,7 +203,7 @@ function quitte(){if(!S.on)return;W.sea?.scale.set(1,1,1);S.on=false;S.phase='';
 /** The graphics card gets its memory back; the materials belong to everybody, except ours. */
 function range(){O.visible=false;rend();const s=St;if(s?.N){s.N.o.geometry.dispose();s.N.o.material.dispose();s.N.U.t.value?.dispose()}if(s?.h){s.h.o.traverse(o=>o.geometry?.dispose());s.h.d.material.dispose()}O.clear();extra.length=0;St=null;TODO=null}
 /** True while the film plays: the match waits. Before that, the stage is built when three are left, a piece at each picture. */
-function tick(dt){if(S.on)return true;if(G.survie||G.arene||!G.on||G.t<5)return false;if(!TODO){if(AI.alive()<=3&&!G.duel&&(!G.dead||G.duo)&&!(c.net?.on&&(c.net.pending||c.net.guest&&!c.net.roster)))TODO=taches();return false}if(TODO.length&&(S.passe=!S.passe))try{TODO.shift()()}catch(x){console.warn('film de victoire',x)}return false}
+function tick(dt){if(S.on)return true;if(G.survie||G.arene||G.visite||!G.on||G.t<5)return false;if(!TODO){if(AI.alive()<=3&&!G.duel&&(!G.dead||G.duo)&&!(c.net?.on&&(c.net.pending||c.net.guest&&!c.net.roster)))TODO=taches();return false}if(TODO.length&&(S.passe=!S.passe))try{TODO.shift()()}catch(x){console.warn('film de victoire',x)}return false}
 /** Somebody else says that the match is over: he has already won, the film goes to its end. */
 const over=()=>S.on;
 function stop(){if(S.on)quitte();else if(St||TODO)range();if(S.soir)jour()}

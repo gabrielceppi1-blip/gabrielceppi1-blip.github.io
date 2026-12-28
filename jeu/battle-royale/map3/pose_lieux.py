@@ -7,7 +7,7 @@ shutil.rmtree(F+'etat',ignore_errors=True);os.makedirs(F+'etat')
 for a,b in(('pret3','pret'),('data3','data')):shutil.copytree(F+'avant_lieux/'+a,F+'etat/'+b)
 avant=lis(D+'m2_placements.json');sh=avant['shops'];et=avant['inst'].get('shop_etal')
 for e in sys.argv[1:]:
-    r=subprocess.run([PYB if e in('port','braise') else sys.executable,Q+e+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+e+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
+    r=subprocess.run([PYB if e in('port','braise','vertige') else sys.executable,Q+e+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+e+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
     if r.returncode:sys.exit('RATÉ '+e)
 r=subprocess.run([PYB,F+'flotte.py',P,'0,0','1275'],capture_output=True,text=True,env={**os.environ,'ASSEOIR':'1','MAX':'0'});print('== rien ne flotte',r.returncode,(r.stdout[-700:]+r.stderr[-500:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ flotte')
