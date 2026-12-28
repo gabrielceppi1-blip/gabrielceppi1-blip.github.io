@@ -3,14 +3,17 @@ Le joueur : « tu stoppes tout et tu te concentres sur ça. Recrée une nouvelle
 **Délai (4 h 35) : « maximum demain, une map qui ressemble à 100 % aux vidéos, à la limite 120 % mieux ; même si ça prend 3 jours, tant pis, mais il doit être magnifique. On ne fait plus rien à part le Battle Royale. Une map fraîche, vivante, un peu plus vivante que celle des vidéos. »** Vivante : drapeaux et linge au vent, fumées, oiseaux, eau qui bouge, enseignes, radios, machines qui tournent, lumières, feuilles, bots qui s'activent. Il a vu les 4 premières images du quartier témoin : « vraiment pas mal, nickel, j'aime beaucoup ». La recette est validée.
 ## L'ordre (28 déc., 4 h 50) : la carte jouable d'abord, sans les quartiers
 Le joueur : « pour avoir la carte jouable aujourd'hui, même sans les quartiers, déjà les terrains, le ciel, les graphismes, l'herbe : mets tous les agents sur la map ». Puis : « d'abord analyse les vidéos image par image, ensuite on crée la map ; pas de carré, je ne veux pas avoir l'impression de jouer à un jeu créé par toi, un jeu abouti ». **L'analyse est faite : `ANALYSE_VIDEOS.md`, à lire par toute équipe.**
-| Équipe (dossier `S/equipes/`) | Travail | Rend |
+| Équipe (dossier `S/equipes/`) | Travail | État (28 déc., 6 h 15) |
 |---|---|---|
-| `terrain3` | plan 24 lieux, relief 2049 x 2049, routes, arbres, données, `pose_paquet` | `PLAN3.jpg`, `data/` |
-| `partie3` | le programme à 2048 m, avion, zone, bots, mini-carte | code |
-| `herbe3` | sol naturel, herbe, fleurs, arbres | code et images |
-| `ciel3` | ciel, lumière, montagnes, brume, eau | code et images |
-| `temoin` | **fini** : Tôle-Froide et son kit de 31 modèles (`NOTE_FIN.md`) ; reste : couper les longues vues de la route, habiller la bande grise, ouvrir les portes | kit |
-En pause, à relancer après : `deroule` (hélicos, survol, saut) et `combat3` (affichage, repères, XP, zone, shop) : à peine commencées, dossiers propres.
+| `terrain3` puis `terrain4` (même dossier) | plan v3 validé, 2560 m, 3,4 km² à pied ; reste routes trop raides, rail, rivière, arbres, petits lieux | 2e équipe en cours |
+| `partie3`, `herbe3`, `ciel3` | taille libre, sol et herbe, ciel et montagnes | **finis, réunis dans `jeu/`** (notes dans `map3/`) |
+| `carte3` | alléger pour la carte graphique, limite d'images par seconde | en cours |
+| `arbres3` | 6 à 8 arbres et 3 buissons neufs | en cours |
+| `beton` | chantier BÉTON-FRAIS : matières et 45 objets faits, bâtiments à faire | 2e équipe en cours |
+| `temoin` | Tôle-Froide et son kit ; reste : longues vues de la route, bande grise, portes | fini, posé |
+Refaire l'essai réuni : `S/equipes/final` (`prend_terrain.py`, `construire.sh`, `publier.py --normal --liste final/fichiers.json` à blanc).
+**ALERTE, 28 déc., 6 h 06 : le PC du joueur a redémarré pendant un de mes essais (le jeu EN LIGNE, dans un navigateur caché).** Avant, la nouvelle map avait fait lâcher la carte deux fois au chargement ; le relief des montagnes (27 s de fabrication) est remplacé par `m2_monts.bin.gz` (`outils/cuit_monts.cjs`). **Plus aucun essai sur son PC sans son accord explicite**, et seulement par paliers (menu, chargement, 10 s à 30 images/s), après le travail de `carte3`. Cause du redémarrage inconnue : lire le journal Windows s'il accepte.
+En pause : `deroule` (hélicos, survol, saut) et `combat3` (affichage, repères, XP, zone, shop).
 **Suite** : réunir les quatre, essai et photos sur le PC, partie entière, mise en ligne de la map nue ; puis les lieux, 3 ou 4 équipes à la fois, centre-ville, zone industrielle, forteresse et chantier d'abord.
 En ligne depuis 4 h 34 : V2.7 md5 e7fe1fa7. Place à gagner sur le site : 180 Mo prêts à enlever (`S/equipes/place/NOTE_FIN.md`, à essayer avec tous les modes avant).
 ## La recette, prouvée par le quartier témoin (`S/equipes/temoin`, images `S/equipes/temoin_vu.jpg`, montrées au joueur)
