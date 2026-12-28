@@ -6,6 +6,7 @@ import {eau} from './eau.js';
 import {kit} from './kit.js';
 import {Solid} from './solide.js';
 import {corrige} from './corrige27.js';
+import * as PLA from './planchers29.js';
 import {habille} from './air.js';
 import {garnir} from './dedans.js';
 import {M2,DEMI,COTE} from './m2j_base.js';
@@ -22,7 +23,7 @@ export function cadre(gl){if(!M2)return;const c=gl.getContext(),f=c.shaderSource
 /** The files of models of this map: said as the others are (monde.js, files). */
 export function modeles(lit){if(!M2)return[];PAQ=lit('m2_modeles.json');const L=Object.entries(PAQ.paquets).map(([n,D])=>({n,D}));L[0].D.mats=PAQ.mats;return L}
 /** The ground, once: heights, pictures, ways. */
-export async function sol({la,bytes}){await la(['m2_sol.bin.gz','m2_carte.json','m2_reseau.json','m2_voies.json','m2_voies.bin.gz']);I=await IL.lis(async n=>bytes(n));IM=IL.images(I);eaux2();return{H:I.H,...IM}}
+export async function sol({la,bytes}){await la(['m2_sol.bin.gz','m2_carte.json','m2_reseau.json','m2_voies.json','m2_voies.bin.gz']);I=await IL.lis(async n=>bytes(n));IM=IL.images(I);PLA.pose(I);eaux2();return{H:I.H,...IM}}
 /** How high the water stands, a number every two metres: lakes, river. The frozen lake is a floor. */
 function eaux2(){const n=DEMI+1;NIV=new Float32Array(n*n);const met=(x,y,v)=>{const i=Math.round((DEMI-y)/2),j=Math.round((x+DEMI)/2);if(i>=0&&j>=0&&i<n&&j<n)NIV[i*n+j]=v};GEL.length=0;
  for(const l of I.carte.lacs){const c=l.contour,X=c.map(p=>p[0]),Y=c.map(p=>p[1]),b=[Math.min(...X)-4,Math.min(...Y)-4,Math.max(...X)+4,Math.max(...Y)+4];if(l.gele){GEL.push({b,c,z:l.niveau+.03});continue}for(let x=b[0]-b[0]%2;x<b[2];x+=2)for(let y=b[1]-b[1]%2;y<b[3];y+=2)if(dans(c,x,y)||c.some(p=>Math.hypot(p[0]-x,p[1]-y)<5))met(x,y,l.niveau)}
@@ -30,7 +31,7 @@ function eaux2(){const n=DEMI+1;NIV=new Float32Array(n*n);const met=(x,y,v)=>{co
  couche((x,z)=>{const i=Math.round((z+DEMI)/2),j=Math.round((x+DEMI)/2);return i<0||j<0||i>=n||j>=n?0:NIV[i*n+j]})}
 const GEL=[],dans=(c,x,y)=>{let k=false;for(let i=0,j=c.length-1;i<c.length;j=i++){const a=c[i],b=c[j];if(a[1]>y!==b[1]>y&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])k=!k}return k},lit=(x,z)=>I.H[Math.min(N-1,Math.max(0,z+DEMI+.5|0))*N+Math.min(N-1,Math.max(0,x+DEMI+.5|0))];
 /** Under somebody whose feet are at y. */
-export function plancher(x,z,y){let h=I.G.debout(x,z,y??1e9);for(const g of GEL)if(x>g.b[0]&&x<g.b[2]&&-z>g.b[1]&&-z<g.b[3]&&h<g.z&&(y===undefined||y>g.z-1.2)&&dans(g.c,x,-z))h=g.z;return h}
+export function plancher(x,z,y){let h=PLA.pied(x,z,I.G.debout(x,z,y??1e9));for(const g of GEL)if(x>g.b[0]&&x<g.b[2]&&-z>g.b[1]&&-z<g.b[3]&&h<g.z&&(y===undefined||y>g.z-1.2)&&dans(g.c,x,-z))h=g.z;return h}
 /** The masks of the small maps, made for 897 points, laid in the middle of ours. */
 export function elargit(m){if(!M2||m.H.length===N*N)return m;const n=Math.round(Math.sqrt(m.H.length)),d=(N-n)/2,H=new Float32Array(N*N);for(let i=0;i<N;i++){const a=Math.min(n-1,Math.max(0,i-d))*n;for(let j=0;j<N;j++)H[i*N+j]=m.H[a+Math.min(n-1,Math.max(0,j-d))]}m.H=H;for(const k of['sol','ombre']){const c=m[k];if(!c?.getContext)continue;const o=document.createElement('canvas'),w=o.width=o.height=Math.round(c.width*N/n),x=o.getContext('2d');x.drawImage(c,0,0,w,w);x.drawImage(c,Math.round((w-c.width)/2),Math.round((w-c.height)/2));m[k]=o}return m}
 /** What one waits for before the jump. */
@@ -46,7 +47,7 @@ export async function batis(o){const{scene,W,A,DE,NAT,tex,la,bytes,uSol,uOmbre,u
  const R=RN.fabrique(),G0=R.G,NIV_=()=>R.niv;await pause();
  // ---------- the ground, the ways, the waters
  const h=[];h.pret=I.masque;NAT.masque(h);{const f=NAT.teinte;if(!f.m2){const g=NAT.teinte=(n,x,y)=>IL.teinte27(n,x,y,f?.(n,x,y)??[1,1,1]);g.m2=1}}
- const ground=new T.MeshStandardMaterial({roughness:.96});NAT.sol(ground);const TER=IL.terrain({seuils:[85,205,440,900],H:I.H,mat:ground,tranchees:I.carte.tranchees});G0.add(TER.groupe);dit('relief');avance(.12);await pause();
+ const ground=new T.MeshStandardMaterial({roughness:.96});NAT.sol(ground);const TER=IL.terrain({seuils:[85,205,440,900],H:I.H,mat:ground,dessous:PLA.dessous(I),tranchees:I.carte.tranchees});G0.add(TER.groupe);dit('relief');avance(.12);await pause();
  const VOI=await IL.voies(I,{tex,terre:ground});G0.add(VOI.groupe);FO.GROUPE.v=gl.extensions.has('WEBGL_multi_draw');FO.soude([...VOI.groupe.children]);dit('voies');avance(.28);await pause();
  const EAUX=IL.eaux(I,{eau,haut:uHaut.value,temps,pluie:R.pluie});for(const o of EAUX)if(o.material.transparent)o.renderOrder=-.5;/* before the ways: a deck does not write its depth */G0.add(...EAUX,...IL.champs(I));await la(['m2_loin.json','m2_loin.bin.gz']);
  const gun=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),LJ=js(bytes('m2_loin.json')),LOINT=IL.lointain(I,LJ,await gun(bytes('m2_loin.bin.gz'))),PONTS=IL.pontsLoin(I);G0.add(LOINT.groupe,PONTS.o,IL.panneaux(I));dit('lointain');avance(.36);await pause();
