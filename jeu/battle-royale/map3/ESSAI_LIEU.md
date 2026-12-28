@@ -1,7 +1,7 @@
 # AVANT DE RENDRE UN LIEU : l'essayer avec des bots, réparer, puis le mémo (ordre du joueur, 28 déc.)
 Une équipe ne rend plus un lieu « jamais essayé ». Dans l'ordre : construire → poser sur une copie → photos → **essai avec bots** → réparer tout de suite → 2e essai → mémo.
 **L'essai (environ 5 min, pas une partie entière)**, sur ta copie avec le programme de `S/equipes/final/jeu` et tes données préparées (`construire.sh --attente --interieurs`, puis `publier.py --normal --liste fichiers.json` SANS --en-ligne). Copier d'abord dans ton jeu `outils/essai.sh` et `outils/etapes/lieu_bots.cjs` de `S/equipes/final/jeu` :
-`LIEU="VERTIGE" METIER=decor VIDE=1 HASH= PORT=<le tien> EQUIPE=v26/<toi> bash S/v25/tour.sh 5 bash jeu/outils/essai.sh b1 lieu_bots` puis `tail -40 jeu/sortie/b1.log`.
+`bash S/v25/tour.sh 5 env LIEU="VERTIGE" METIER=decor VIDE=1 HASH= PORT=<le tien> EQUIPE=v26/<toi> bash jeu/outils/essai.sh b1 lieu_bots` puis `tail -40 jeu/sortie/b1.log`.
 24 bots se battent 2 min dans le lieu ; puis un joueur essaie chaque porte, chaque coffre et 60 endroits. Le journal donne le bug et sa place (x, y de la map).
 **Les bugs habituels, à chercher et réparer soi-même** :
 1. Bots bloqués (escalier trop raide, marche de plus de 35 cm, passage de moins de 1 m, meuble devant une porte, points de bots coupés du reste).

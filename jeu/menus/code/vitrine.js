@@ -14,6 +14,8 @@ import {Finish} from './image.js';
 import {piste,VU} from './piste.js';
 import {etabli} from './etabli.js';
 import {partage} from './econome.js';
+import {peint} from './carte3d.js';
+const OMBRE_={k:-1};
 const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),D=Math.PI/180,VIDE='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 /** Outfits of the player: which body, which shade. */
 export const TENUES={ombre:{t:'Ombre',f:'Unité d’intervention',g:'soldat',c:[1,1,1],r:0,p:0},sable:{t:'Garrigue',f:'Troupes de montagne',g:'soldat2',c:[1,1,1],r:0,p:0},raid:{t:'Corbeau',f:'Contractuels',g:'raid',c:[1,1,1],r:0,p:0},foret:{t:'Sanglier',f:'Troupes de montagne',g:'foret',c:[1,1,1],r:1,p:1500},nuit:{t:'Minuit',f:'Unité d’intervention',g:'nuit',c:[1.4,1.4,1.45],r:1,p:1500},neige:{t:'Hermine',f:'Troupes de montagne',g:'neige',c:[1,1,1],r:2,p:2600},brique:{t:'Tison',f:'Contractuels',g:'brique',c:[1,1,1],r:2,p:2600},acier:{t:'Enclume',f:'Unité d’intervention',g:'acier',c:[1,1,1],r:3,p:4200},ocre:{t:'Vieux loup',f:'Contractuels',g:'ocre',c:[1,1,1],r:3,p:4200}};
@@ -95,8 +97,8 @@ function draw(dt,now){arret=false;W.serre?.veille(false);if(ET?.on&&ET.tick(dt,n
   AUTRES.forEach((a,i)=>{PP.hold(a,fm);for(const o of FUSILS)o.setMatrixAt(i,fm)});for(const o of FUSILS)o.instanceMatrix.needsUpdate=true;
   PI.pieds([man,...n?amis:[]].flatMap(h=>[[h.bones.LeftFoot,h.bones.LeftToeBase],[h.bones.RightFoot,h.bones.RightToeBase]]));
   if(!bas()&&(tour=!tour)){PI.miroir(cam,c=>PP.draw(gens,cam,1))}}
- PP.draw(guns?[]:gens,cam,2.2);PI.echelle(innerHeight*gl.getPixelRatio()*(phone?.6:1),cam);PI.sun.shadow.needsUpdate=!guns;if(amis.length)nommer();const x=gl.toneMappingExposure;
- if(composer){const U=tirage.q.material.uniforms;tirage.z=composer.readBuffer.depthTexture;U.foc.value.set(guns?1.55:cam.position.distanceTo(a3.set(0,1.2,0)),guns||bas()?0:.0032*innerHeight*gl.getPixelRatio(),.6);U.expo.value=guns?1.15:1.12;U.tps.value=now/1000;LEVELS.rayons=guns?0:.07;LEVELS.coins=guns?.5:.85;composer.render()}else{const m=gl.toneMapping;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=.70;gl.render(S,cam);gl.toneMapping=m;gl.toneMappingExposure=x}}
+ PP.draw(guns?[]:gens,cam,2.2);PI.echelle(innerHeight*gl.getPixelRatio()*(phone?.6:1),cam);/* the shadow of the menu: one picture in two, one in six while the card is making programs */{const F_=gl.file;PI.sun.shadow.needsUpdate=!guns&&(OMBRE_.k=(OMBRE_.k+1)%(F_&&(F_.vol||F_.Q.length)?6:2))===0}if(amis.length)nommer();const x=gl.toneMappingExposure;
+ if(composer){const U=tirage.q.material.uniforms;tirage.z=composer.readBuffer.depthTexture;U.foc.value.set(guns?1.55:cam.position.distanceTo(a3.set(0,1.2,0)),guns||bas()?0:.0032*innerHeight*gl.getPixelRatio(),.6);U.expo.value=guns?1.15:1.12;U.tps.value=now/1000;LEVELS.rayons=guns?0:.07;LEVELS.coins=guns?.5:.85;peint(()=>composer.render())}else{const m=gl.toneMapping;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=.70;gl.render(S,cam);gl.toneMapping=m;gl.toneMappingExposure=x}}
 // ---------- Small pictures ----------
 const P=new T.Scene,ortho=new T.OrthographicCamera(-1,1,1,-1,.01,20),pics={},lut=(()=>{const t=new Uint8Array(65536);for(let i=0;i<65536;i++){let v=T.DataUtils.fromHalfFloat(i);v=v>0?v:0;v=Math.min(1,v*1.9/(1+v*.45));t[i]=Math.round(255*(v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055))||0}return t})();
 P.environment=island.environment;P.environmentIntensity=.95;{const a=new T.DirectionalLight(0xffe6c8,3.6);a.position.set(-1,2,2);const b=new T.DirectionalLight(0xa9ccff,3.4);b.position.set(1.6,1,-1.4);const d=new T.DirectionalLight(0xffd2a8,1.5);d.position.set(-1.6,-.6,1.2);P.add(a,b,d)}
