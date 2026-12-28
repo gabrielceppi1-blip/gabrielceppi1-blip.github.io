@@ -32,15 +32,38 @@ uniform sampler2D tMo;uniform float uMt;float oM=1.;
 #ifdef CAMPAGNE
 uniform sampler2D grC;
 #endif
+#ifdef DALLES
+uniform vec4 uD;uniform vec2 uD2;vec4 dal,uSl;float cou=99.;
+/* the slabs follow each of the three quays (their angles: 27.5, 6.3 and -25.2 degrees); where two quays meet, a drain */
+void quais(vec2 w){vec2 e=step(uD.xy,w)*step(w,uD.zw);float s1=dot(w-vec2(379.,187.),vec2(.956,-.292)),s2=dot(w-vec2(440.,184.),vec2(.986,.165)),i=e.x*e.y,a=i<.5?.4:s1<0.?-.48:s2<0.?-.11:.44;cou=i<.5?99.:min(abs(s1),abs(s2));uSl=vec4(cos(a),sin(a),1./uD2.x,0.);}
+#define uS uSl
+#endif
 float humide=0.;vec2 uvP,dxP,dyP;float hP=1.,oP=1.,sP=1.,lP=0.;vec4 aP;
 float hz(vec2 u){return clamp((textureGrad(roughnessMap,u,dxP,dyP).a-.25)*1.3333,0.,1.);}`;
+/* the great slabs of a quay (o.dalles: x0, z0, x1, z1 of the place where the ground is painted): each one is another piece of the picture, with its own age; oil, wheels, rust, a few painted bays */
+const DALLES0=`{vec2 ce=floor(uvP*3.);dal=vec4(fract(sin(vec2(dot(ce,vec2(127.1,311.7)),dot(ce,vec2(269.5,183.3))))*43758.5),uvP*uD2.x);uvP+=floor(dal.xy*2.99)/3.;}`,
+DALLES1=`{float k=dal.x,neuf=step(.90,fract(k*7.31+dal.y*3.7)),vx=step(fract(k*5.7+dal.y*9.1),.10);vec2 p=dal.zw;
+ c*=1.13*mix(.82,1.15,k)*mix(vec3(1.05,1.,.93),vec3(.95,1.,1.05),dal.y);float l=dot(c,vec3(.33));c=mix(c,mix(vec3(l),c,.35)*1.24,neuf);c=mix(c,c*vec3(.70,.72,.76),vx);
+ /* where the lorries turn */vec2 v=p+vec2(3.1*sin(p.y*.11),2.6*sin(p.x*.085+1.));float a=abs(fract(v.y/19.)-.5)*19.,b=abs(fract(v.x/27.+.3)-.5)*27.,t=exp(-pow(abs(a-1.15)/.28,2.))+.8*exp(-pow(abs(b-1.15)/.28,2.));c*=1.-.34*min(t,1.)*smoothstep(.30,.62,m2.r*.6+m1.g*.4);
+ /* oil, rust */float o=smoothstep(.63,.74,m1.b*.55+m2.g*.45);c=mix(c,c*vec3(.40,.39,.40),o*.75);r=mix(r,.42,o*.6);float ru=smoothstep(.60,.80,m1.g*.5+m3*.5);c=mix(c,c*vec3(1.08,.76,.50),ru*.55);
+ vec2 e0=step(uD.xy,w)*step(w,uD.zw);if(e0.x*e0.y>0.){/* the bays: a thick line around, some of them hatched */vec2 q=p/vec2(29.333,21.333),n=floor(q);vec2 h=fract(sin(vec2(dot(n,vec2(41.3,289.1)),dot(n,vec2(113.5,71.7))))*24634.6);if(h.x<.62){vec2 g=(q-n-.5)*vec2(29.333,21.333),d2=abs(g)-vec2(6.,4.);float f=max(d2.x,d2.y),fw=max(length(vec2(dFdx(f),dFdy(f))),.004),li=smoothstep(.09+fw,.09-fw*.2,abs(f));if(h.y<.42&&f<0.){float z=abs(fract((g.x+g.y)/1.5)-.5)*1.5,fz=max(.02,fw*1.6);li=max(li,smoothstep(.20+fz,.20-fz,z)*step(3.,abs(g.x)));}
+  li*=smoothstep(.20,.52,m1.r*.55+m2.b*.30+(H-.5)*.35+.12)*(1.-.5*min(t,1.));c=mix(c,(h.y<.72?vec3(.60,.36,.035):vec3(.56,.55,.51))*(.78+.4*m1.r),li*.86);r=mix(r,.55,li*.6);}
+ if(cou<.6){float fc=max(fwidth(cou),.004);c=mix(c,vec3(.40,.39,.37)*(.8+.4*m1.r),smoothstep(.34+fc,.34-fc,cou));c=mix(c,vec3(.030,.030,.032),smoothstep(.16+fc,.16-fc,cou));}}}`;
 const COULEUR=`{vec2 w=vW.xz;lP=length(vViewPosition);
+ #ifdef DALLES
+ quais(w);
+ #endif
+
  #if defined(PIERRE)||defined(LIBRE)
  uvP=vMapUv;
  #else
  uvP=vec2(uS.x*w.x+uS.y*w.y,-uS.y*w.x+uS.x*w.y)*uS.z;
  #endif
- dxP=dFdx(uvP);dyP=dFdy(uvP);mat2 W2=mat2(uS.x,-uS.y,uS.y,uS.x)*uS.z;
+ dxP=dFdx(uvP);dyP=dFdy(uvP);
+ #ifdef DALLES
+ ${DALLES0}
+ #endif
+ mat2 W2=mat2(uS.x,-uS.y,uS.y,uS.x)*uS.z;
  #ifdef LIBRE
  {/* how the picture lies on the ground here */vec2 a=dFdx(w),b=dFdy(w);float e=a.x*b.y-a.y*b.x;if(abs(e)>1e-9)W2=mat2(dxP,dyP)*mat2(b.y,-a.y,-b.x,a.x)/e;}
  #endif
@@ -57,6 +80,10 @@ const COULEUR=`{vec2 w=vW.xz;lP=length(vViewPosition);
  diffuseColor*=textureGrad(map,uvP,dxP,dyP);aP=textureGrad(roughnessMap,uvP,dxP,dyP);hP=clamp((aP.a-.25)*1.3333,0.,1.);
 }`;
 const RELIEF=`{vec2 w=vW.xz,wx=dFdx(w),wy=dFdy(w);vec3 c=diffuseColor.rgb;float r=aP.g,d=vB.x,H=hP;oP=aP.r;vec4 m2=texture2D(usA,w*.041+vec2(.37,.11)),m1=texture2D(usA,w*.25);float m3=texture2D(usA,w*.0173+vec2(.52,.31)).b;
+ #ifdef DALLES
+ ${DALLES1}
+ #endif
+
  vec2 nq=textureGrad(normalMap,uvP,dxP,dyP).xy*2.-1.;float nz=sqrt(max(.05,1.-dot(nq,nq)));vec3 N;
  #if defined(PIERRE)||defined(LIBRE)
  N=normalize(tbn*vec3(nq.x,-nq.y,nz));
@@ -127,7 +154,7 @@ o*=mix(.40,1.,oM);reflectedLight.directDiffuse*=mix(.75,1.,oM);
 #endif
 reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=mix(o,1.,humide);reflectedLight.directDiffuse*=sP;reflectedLight.directSpecular*=sP;}`;
 /** Dresses a ground. genre: CHAUSSEE, TROTTOIR or PIERRE; o: {angle, eau, boue, mousse, mouille, prof, boueT} */
-export function sol2(m,nom,genre,o={}){const k=1/(COTE[nom]??2),a=o.angle??0,P=o.prof??0;m.normalScale.set(1,-1);m.roughness=1;m.metalness=0;m.metalnessMap=null;const u={usA:US.a,usB:US.b,uF:US.fin,boC:{value:o.boueT??m.map},uBoK:{value:1/3},uS:{value:new T.Vector4(Math.cos(a),Math.sin(a),k,0)},uP:{value:new T.Vector4(o.eau??.4,o.boue??.4,o.mousse??.6,o.mouille??0)},uProf:{value:P}},def=`#define ${genre}\n${P>0?'#define CREUX\n':''}${/asphalte/.test(nom)?'#define BITUME\n':''}${o.doux?'#define BORD_DOUX\n':''}${o.libre?'#define LIBRE\n':''}${o.monts?'#define MONTS\n':''}${o.gravier?'#define CAMPAGNE\n':''}${o.fixe?'#define FIXE\n':''}`;if(o.monts){u.tMo=o.monts;/* the snow of the heights: only on the big map; the picture of shade of a small map is white everywhere */u.uMt=uMonts}if(o.gravier)u.grC={value:o.gravier};m.userData.sol=u;
+export function sol2(m,nom,genre,o={}){const k=1/(COTE[nom]??2),a=o.angle??0,P=o.prof??0;m.normalScale.set(1,-1);m.roughness=1;m.metalness=0;m.metalnessMap=null;const u={usA:US.a,usB:US.b,uF:US.fin,boC:{value:o.boueT??m.map},uBoK:{value:1/3},uS:{value:new T.Vector4(Math.cos(a),Math.sin(a),k,0)},uP:{value:new T.Vector4(o.eau??.4,o.boue??.4,o.mousse??.6,o.mouille??0)},uProf:{value:P}},def=`#define ${genre}\n${P>0?'#define CREUX\n':''}${/asphalte/.test(nom)?'#define BITUME\n':''}${o.doux?'#define BORD_DOUX\n':''}${o.libre?'#define LIBRE\n':''}${o.monts?'#define MONTS\n':''}${o.gravier?'#define CAMPAGNE\n':''}${o.fixe?'#define FIXE\n':''}${o.dalles?'#define DALLES\n':''}`;if(o.monts){u.tMo=o.monts;/* the snow of the heights: only on the big map; the picture of shade of a small map is white everywhere */u.uMt=uMonts}if(o.gravier)u.grC={value:o.gravier};if(o.dalles){u.uD={value:new T.Vector4(...o.dalles)};u.uD2={value:new T.Vector2(1/k,0)}}m.userData.sol=u;
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=def+'varying vec3 vW,vLoc;varying vec4 vB;attribute vec4 '+(o.libre?'color':'bord')+';\n'+s.vertexShader.replace('#include <project_vertex>',VERT);
   s.fragmentShader=def+s.fragmentShader.replace('#include <lights_pars_begin>','#include <lights_pars_begin>\n/* float humide */').replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <clipping_planes_pars_fragment>','#include <clipping_planes_pars_fragment>\n'+TETE.replace('varying vec3 vW,vLoc;','varying vec3 vLoc;')).replace('#include <map_fragment>',COULEUR).replace('#include <roughnessmap_fragment>','float roughnessFactor=aP.g;').replace('#include <metalnessmap_fragment>','float metalnessFactor=0.;').replace('#include <normal_fragment_maps>',RELIEF).replace('#include <aomap_fragment>',OMBRE)};
  m.customProgramCacheKey=()=>'sol2'+def;m.needsUpdate=true;return m}

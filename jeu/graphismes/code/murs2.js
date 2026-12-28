@@ -8,13 +8,15 @@ const GENRE={kit_crepi:'CREPI',kit_crepi_use:'CREPI',kit_tuile:'TOIT',kit_tuile_
 export const ENDUITS=[[1,1,1],[.93,.85,.70],[.86,.71,.52],[.80,.60,.48],[.88,.72,.62],[.72,.76,.70],[.66,.74,.80],[.82,.80,.74],[.92,.88,.76],[.74,.62,.48],[.64,.44,.34],[.78,.80,.66],[.90,.80,.60],[.70,.68,.64],[.86,.84,.86],[.62,.56,.50]];
 export const PEINTURES=[[1,1,1],[.115,.20,.145],[.16,.25,.36],[.34,.075,.055],[.40,.47,.44],[.52,.40,.24],[.09,.12,.16],[.30,.36,.22],[.62,.60,.52],[.20,.115,.07],[.26,.40,.42],[.50,.16,.09],[.70,.62,.40],[.13,.15,.12],[.42,.44,.46],[.33,.24,.30]];
 const uE={value:ENDUITS.map(c=>new T.Vector3(...c))},uP={value:PEINTURES.map(c=>new T.Vector3(...c))};
+/** On the island the wine-red shutters turned purple under the blue of the sky: a warmer red there, the old one elsewhere. */
+let ici_=false;export function peintIle(v){if(v===ici_)return;ici_=v;uP.value[3].set(...(v?[.43,.105,.032]:PEINTURES[3]))}
 const HV=`varying vec3 vW,vLoc,vNm;varying vec4 vK;varying float vH;attribute vec4 color;\n`,V=`#include <project_vertex>
  {vec4 w=vec4(transformed,1.);vec3 q=objectNormal;vLoc=transformed;vK=color;vH=0.;
  #ifdef USE_INSTANCING
  w=instanceMatrix*w;q=mat3(instanceMatrix)*q;vH=fract(instanceMatrix[3].x*.137+instanceMatrix[3].z*.291);
  #endif
  vH+=fract(modelMatrix[3].x*.137+modelMatrix[3].z*.291);vW=(modelMatrix*w).xyz;vNm=mat3(modelMatrix)*q;}`;
-const HF=`varying vec3 vW,vLoc,vNm;varying vec4 vK;varying float vH;uniform sampler2D usA,usB;uniform vec3 teintes[33];uniform float uF,uChute;uniform vec4 feux[8];
+const HF=`varying vec3 vW,vLoc,vNm;varying vec4 vK;varying float vH;uniform sampler2D usA,usB;uniform vec3 teintes[33];uniform float uF,uChute;uniform vec4 feux[8];uniform vec3 rebond;
 #ifdef FOND
 uniform sampler2D fdC,fdN,fdA;uniform float fdK;uniform vec3 fdT;
 #endif
@@ -73,13 +75,14 @@ const F=`#include <normal_fragment_maps>
 if(uF>.5){float a=fract(vH*17.31+.13),b=fract(vH*41.7+.57);c*=mix(vec3(1.05,1.,.93),vec3(.955,1.,1.05),a)*(.93+.14*b)*(.95+.10*m2.g);}
  normal=normalize(normal+mat3(viewMatrix)*(t0*q.x+b0*q.y)*.42);diffuseColor.rgb=max(c,vec3(0.));roughnessFactor=r;}`;
 /** The light of the sky does not reach the hollows of the relief nor the corners painted in blue. */
-const AO=`{float o=mix(1.,gA,.85)*(1.-.72*gO);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=o*(1.-.4*gO);reflectedLight.directDiffuse*=1.-.30*gO;}`;
+const AO=`{float o=mix(1.,gA,.85)*(1.-.72*gO);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=o*(1.-.4*gO);reflectedLight.directDiffuse*=1.-.30*gO;
+ if(rebond.g>0.){/* sent back by the sunny street: most at the foot and under the balconies, little on what the sun already lights */float d=reflectedLight.directDiffuse.g/max(diffuseColor.g,.02);reflectedLight.indirectDiffuse+=diffuseColor.rgb*rebond*o*clamp(1.-normalize(vNm).y*faceDirection,0.,1.5)*mix(1.,.62,clamp(vLoc.y/11.,0.,1.))*(1.-.8*clamp(d/(rebond.g*5.),0.,1.));}}`;
 /**
  * Dresses a material of the kit. m: a MeshStandardMaterial that already has its three pictures (map, normalMap, roughnessMap = arm). nom: kit_….
  * o.fond: the material seen where the plaster has fallen (same three pictures) and o.fondNom its name; o.chute: 0 new, .5 lived in, 1 ruined; o.ao: code of the maker of the world to add after ours.
  */
 export function mur2(m,nom,o={}){const G=GENRE[nom]??'PIERRE',nu=!m.roughnessMap||!m.normalMap/* phones and the light version: the colour alone */,fond=G==='CREPI'&&!nu&&o.fond?.normalMap?o.fond:null,fdT=new T.Vector3(1,1,1);m.normalScale.set(1,-1);m.roughness=1;m.metalnessMap=null;m.metalness=/METAL/.test(G)?1:0;m.vertexColors=false;
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,{usA:US.a,usB:US.b,uF:US.fin,feux:US.feux,teintes:(u=>{while(u.value.length<33)u.value.push(u.value[0]);return u})(G==='PEINT'?uP:uE),uChute:{value:o.chute??.5}});if(fond)Object.assign(s.uniforms,{fdC:{value:fond.map},fdN:{value:fond.normalMap},fdA:{value:fond.roughnessMap},fdK:{value:(COTE[nom]??3)/(COTE[o.fondNom]??2)},fdT:{value:fdT}});
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{usA:US.a,usB:US.b,uF:US.fin,feux:US.feux,rebond:US.rebond,teintes:(u=>{while(u.value.length<33)u.value.push(u.value[0]);return u})(G==='PEINT'?uP:uE),uChute:{value:o.chute??.5}});if(fond)Object.assign(s.uniforms,{fdC:{value:fond.map},fdN:{value:fond.normalMap},fdA:{value:fond.roughnessMap},fdK:{value:(COTE[nom]??3)/(COTE[o.fondNom]??2)},fdT:{value:fdT}});
   s.vertexShader=HV+s.vertexShader.replace('#include <project_vertex>',V);
   s.fragmentShader=`#define ${G}\n${fond?'#define FOND\n':''}`+HF+(m.roughnessMap?s.fragmentShader:s.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=roughness*.86;vec4 texelRoughness=vec4(1.,.86,1.,.62);')).replace('#include <metalnessmap_fragment>',G==='METAL'?'float metalnessFactor=metalness*texelRoughness.b;':'float metalnessFactor=0.;').replace('#include <normal_fragment_maps>',F).replace('#include <aomap_fragment>',AO+(o.ao??''))};
  m.customProgramCacheKey=()=>'mur2'+G+(fond?'f':'')+(o.ao?.length??'');m.needsUpdate=true;return m}

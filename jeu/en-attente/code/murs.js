@@ -2,7 +2,7 @@
 import * as T from 'three';
 /** Shared by all the materials. fin: 0 quick, 1 normal, 2 fine. */
 const none=new T.DataTexture(new Uint8Array([128,40,40,255]),1,1);none.needsUpdate=true;
-export const US={eau:{value:.15},age:{value:.75},soir:{value:0},a:{value:none},b:{value:none},c:{value:none},fin:{value:1},feux:{value:Array.from({length:8},()=>new T.Vector4(0,-99,0,0))}};
+export const US={eau:{value:.15},age:{value:.75},soir:{value:0},a:{value:none},b:{value:none},c:{value:none},fin:{value:1},/** the light that sunny ground and walls send back into the shade of a street; black everywhere but on the island (rendu.js) */rebond:{value:new T.Vector3},feux:{value:Array.from({length:8},()=>new T.Vector4(0,-99,0,0))}};
 let ready=false;
 /** Four grey squares of a picture become the four numbers of a texture. */
 async function four(im,k,aniso){const n=Math.max(64,im.width/2*k|0),c=document.createElement('canvas');c.width=c.height=2*n;const p=c.getContext('2d',{willReadFrequently:true});p.drawImage(im,0,0,2*n,2*n);const d=p.getImageData(0,0,2*n,2*n).data,o=new Uint8Array(n*n*4);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const q=(i*n+j)*4,a=(i*2*n+j)*4,b=a+n*8*n;o[q]=d[a];o[q+1]=d[a+n*4];o[q+2]=d[b];o[q+3]=d[b+n*4]}
