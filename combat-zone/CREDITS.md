@@ -504,7 +504,9 @@ Modèles (Sketchfab, CC Attribution 4.0, simplifiés et ramenés à une seule im
 - fourgon brule : "French delivery van - Low poly model" par Daniel Zhabotinsky, CC Attribution, https://sketchfab.com/3d-models/french-delivery-van-low-poly-model-a350a422d200485ea57778dc42139edc
 - lampadaire : "Street Lamp" par bez_glaza, CC Attribution, https://sketchfab.com/3d-models/street-lamp-6881aa1e84b047d79860fa9297e05e22
 
-## Transport : voitures, bateaux, trains, conteneurs, station (28 décembre, CC Attribution 4.0, modifiés, repeints et allégés)
+## Transport : voitures, bateaux, trains, rails, conteneurs, mobilier de rue, station (28 décembre, CC Attribution 4.0, modifiés, repeints et allégés)
+- abribus3 : « Modern Bus Stop Shelter » par Ottto3d, https://sketchfab.com/3d-models/modern-bus-stop-shelter-2904d92a65b947e7bed44319bc320e84
+- banc6 : « Park Bech Low-poly » par MaX3Dd, https://sketchfab.com/3d-models/park-bech-low-poly-d9014318124c4013a3bd49cfd69e8b77
 - barque2 : « Old Boat » par donnichols, https://sketchfab.com/3d-models/old-boat-a9ce4ca0cac14f448c72bb94ad193437
 - barque4 : « Row Boat » par Sk1ttle, https://sketchfab.com/3d-models/row-boat-1152ce68ca0e4e78bbd93a10c47056e5
 - bateau3 : « Fisher boat » par Batuhan13, https://sketchfab.com/3d-models/fisher-boat-385b039e95754dca8d8c045ed0c515cf
@@ -518,14 +520,28 @@ Modèles (Sketchfab, CC Attribution 4.0, simplifiés et ramenés à une seule im
 - chalutier4 : « Trawler » par JasperTobias, https://sketchfab.com/3d-models/trawler-421f3239115c44539686fcb62835f115
 - chariot5 : « Warehouse Forklift Gameready » par Kamran Mughal, https://sketchfab.com/3d-models/warehouse-forklift-gameready-94e21059f00c4e989c6403ada034516e
 - conteneur1 : « Classic Shipping Container (Free/Gameready) » par Sebastian Webster, https://sketchfab.com/3d-models/classic-shipping-container-freegameready-772f4be391a245f699c54e6cf157c58d
+- conteneur6 : « Pallets and plastic barrels » par HGowl, https://sketchfab.com/3d-models/pallets-and-plastic-barrels-69a8bf23d8d841299045bf2f8001cf84
 - depanneuse1 : « Lightbody '90 MD Tow Truck - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/lightbody-90-md-tow-truck-low-poly-model-5cba208001c64e8ea164f89e4dde91e7
 - epave5 : « Train Wagon » par 3ddominator, https://sketchfab.com/3d-models/train-wagon-42875c098c33456b84bcfcdc4c7f1c58
+- etal4 : « Medieval Market Asset Pack » par vmatthew, https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2
+- fontaine2 : « Medieval Fountain Empty (Free) » par wolfgar74, https://sketchfab.com/3d-models/medieval-fountain-empty-free-952a9c257db641229902c36abb97e8bc
+- foodtruck3 : « Coffee Cart » par Outlier Spa, https://sketchfab.com/3d-models/coffee-cart-1a97f872c1ac4a83a0132cd749d0b2a8
 - foodtruck5 : « Ice Cream Truck » par Pooi Woon Hoh, https://sketchfab.com/3d-models/ice-cream-truck-57ba94f1def5409d8588a15d497e1368
+- loco_j : « Diesel train engine » par RegionChaos, https://sketchfab.com/3d-models/diesel-train-engine-1e1d6f173d1e48e593fa270fb1b5f5a8
+- loco_r : « Diesel locomotive TEP70 » par Chicken cutlet, https://sketchfab.com/3d-models/diesel-locomotive-tep70-9afa48de7f3a4539a5c9e9160b7d3d79
+- navire_c : « Container Ship » par LavaWave, https://sketchfab.com/3d-models/container-ship-4f7cf10593824061bfe2e36ffd823cde
+- palette1 : « Wooden Pallet Low-poly » par MaX3Dd, https://sketchfab.com/3d-models/wooden-pallet-low-poly-2f1abd705d4f4118b4c8d0b275441505
 - pickup5 : « Muteki Taiga Pickup Rusty [Low Poly] » par Scigh-on, https://sketchfab.com/3d-models/muteki-taiga-pickup-rusty-low-poly-4da5409804e54308b89dd980ac156f16
 - pompe2 : « Old Gas Station » par CGMeller, https://sketchfab.com/3d-models/old-gas-station-e1d067211c8a4226b2393de0db8dad36
+- poubelle2 : « Trash Can » par Lyskilde, https://sketchfab.com/3d-models/trash-can-f61aeec14ff441abb0f6add5485a2e90
+- rail_b : « Gleisabschnitt | WWII Railway » par Alexandr Kovbasa, https://sketchfab.com/3d-models/gleisabschnitt-wwii-railway-b8a23bf1330e4741be2e3732b9bd9372
 - semi3 : « MAN TGX 2010 V8 – High-Detail Semi-Truck » par DevPoly3D, https://sketchfab.com/3d-models/man-tgx-2010-v8-high-detail-semi-truck-34ce748d9a4b4de7b035cfe5cb97f5d1
 - semi5 : « Simple tank trailer » par AndersonCardoso, https://sketchfab.com/3d-models/simple-tank-trailer-738d0e2db6584fe39d4bf9b284c7b614
 - voiture2 : « Kiri '86 - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/kiri-86-low-poly-model-5c17c582ef9549798f694b660feea42a
 - voiture3 : « Kiri '10 - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/kiri-10-low-poly-model-7fd6e15785fa4aa9bfd6e31eb7c97ba6
 - voiture4 : « Urban '10 - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/urban-10-low-poly-model-2866efdfa943484391ef8313768e074d
 - voiture5 : « Kiri '94 - Low Poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/kiri-94-low-poly-model-b92072c8cd9d4ee6b3c0be45de48223c
+- wagon_b : « Freight train car » par Вячеслав, https://sketchfab.com/3d-models/freight-train-car-ca2084ce43a64a809be5ba0a0ec6cfa8
+- wagon_c : « Railway Boxcar Freight Wagon | Detailed 3D Model » par saadthedesigner314, https://sketchfab.com/3d-models/railway-boxcar-freight-wagon-detailed-3d-model-6cede42e50cc4042addfbedac1311551
+- wagon_k : « Railway tank » par Dmitriev Nikita, https://sketchfab.com/3d-models/railway-tank-c87b96181fd249ae8de1ac14575ec475
+- wagon_t : « Coal Hopper Railway Wagon | Detailed 3D Model » par saadthedesigner314, https://sketchfab.com/3d-models/coal-hopper-railway-wagon-detailed-3d-model-287266d5edf749318cb9869fe583e0ae

@@ -28,6 +28,14 @@ def cuve(garde):
         if not garde: return A[~t],K[~t]
         m=bpy.data.materials.new('peinture');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.75,.74,.70,1);b.inputs['Roughness'].default_value=.32;b.inputs['Metallic'].default_value=.55;mats.append(m);K=K.copy();K[t]=len(mats)-1;return A,K
     return f
+def pont(A,K,mats):
+    """navire_c without its lashing frames: true containers stand there instead"""
+    I=iles(A);P=A[...,:3];o=np.ones(len(A),bool);blanc=np.zeros(len(A),bool);nb=0
+    for i in range(I.max()+1):
+        w=I==i;Q=P[w].reshape(-1,3);a,b=Q.min(0),Q.max(0);d=b-a
+        if a[2]>-1.6 and d[1]<2.6 and d[2]<14 and -124<(a[1]+b[1])/2<104: o[w]=0;nb+=1
+        elif a[2]>-2.5 and d[2]>11 and d[0]>3: blanc|=w
+    import bpy;m=bpy.data.materials.new('blanc');m.use_nodes=True;m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.72,.72,.68,1);mats.append(m);K=K.copy();K[blanc]=len(mats)-1;print('  cadres otes',nb,(~o).sum(),'blanc',blanc.sum(),'sur',len(A),flush=True);return A[o],K[o]
 M={
  'berline':dict(src='voiture5',L=4.55,tour=0,n=V,cote=1024),
  'ancienne':dict(src='voiture2',L=4.4,tour=0,n=V,cote=1024),
@@ -56,6 +64,14 @@ M={
  'etal':dict(src='etal4',L=6.2,tour=0,n=(9000,2600,600),cote=1024),
  'palette':dict(src='palette1',L=1.2,tour=0,n=(400,150,40),cote=512,vu=0),
  'bidons':dict(src='conteneur6',L=1.5,tour=0,n=(3000,900,200),cote=512,boite=((-4.,.2,-1.),(-2.42,1.75,3.))),
+ 'navire':dict(src='navire_c',L=123.5,tour=90,n=(9000,3600,900),cote=1024,bas=1,avant=pont),
+ 'loco_jaune':dict(src='loco_j',L=15.0,tour=90,n=(11000,3200,700),cote=1024,nor=1),
+ 'loco_rouge':dict(src='loco_r',L=16.5,tour=90,n=(15000,4200,800),cote=2048,nor=1),
+ 'wagon_couvert':dict(src='wagon_c',L=12.7,tour=90,n=(4300,1500,300),cote=1024),
+ 'wagon_charbon':dict(src='wagon_t',L=10.2,tour=90,n=(4200,1500,300),cote=1024),
+ 'wagon_bois':dict(src='wagon_b',L=9.2,tour=90,n=(14000,3600,700),cote=1024,nor=1,vu=0),
+ 'wagon_citerne':dict(src='wagon_k',L=11.0,tour=90,n=(13000,3600,700),cote=2048,nor=1),
+ 'rail':dict(src='rail_b',L=8.0,tour=90,n=(900,260,60),cote=512,nor=1,vu=0,bas=1),
  'fenwick':dict(src='chariot5',L=3.5,tour=90,n=(6000,1800,350),cote=1024),
  'voiture_train':dict(src='epave5',L=17.5,tour=90,n=(14000,3600,500),cote=2048,nor=1),
  'chalutier':dict(src='chalutier2',L=9.6,tour=90,n=(13000,3600,700),cote=2048,nor=1,bas=1),
