@@ -557,3 +557,5 @@ Toutes les corrections de bugs prévues pour la V1.9 (jeu à deux, 800 bots avec
 - 26 déc., 7 h 45 : 3 équipes, tant pis si la limite de la semaine est atteinte avant dimanche. Chaque équipe reçoit une mission écrite comme un vrai prompt, claire et courte (`Ile/v27/CONSIGNES.md`), pour produire beaucoup en consommant peu.
 
 - 27 déc., 10 h 20 : reprendre les équipes sans les 50 robots (assemblage, multi, intérieurs, fluidité). **On oublie les maps zombies pour l’instant : seulement le multi et le Battle Royale.**
+
+- 28 déc., 10 h 35 : il a dicté l'ordre complet jusqu'à la fin (map, bugs et arrivée, finesse, skins, maps multi et zombies, menu, armes, serveur, monnaie et packs, passe à 1 500 points, contrats « traque » et « zone à sécuriser », quatuor grisé « à venir »). Tout est écrit dans `jeu/FEUILLE_DE_ROUTE.md`.
