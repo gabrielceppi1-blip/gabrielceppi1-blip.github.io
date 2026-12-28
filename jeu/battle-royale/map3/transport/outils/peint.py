@@ -23,6 +23,11 @@ def conteneur(rgb,nom=None):
         mx,mn=C.max(2),C.min(2);l=C.mean(2);m=(np.clip(1-(mx-mn-.04)*18,0,1)*np.clip((.42-l)*8,0,1))[...,None];b=np.median(l[m[...,0]>.9]);g=(l/b)[...,None];n=bruit(C.shape[0],7)[...,None];C[:]=np.clip(C*(1-m)*.75+np.array(rgb,'f4')*(.35+.65*g)*(.80+.34*n)*m+np.array([.30,.17,.10],'f4')*(1-m)*.18,0,1);A[...,1]=np.clip(A[...,1]*.4+.42,0,1);A[...,2]*=.25
     return f
 def echange(o): return lambda C,A,p:C.__setitem__(Ellipsis,C[...,o].copy())
+def vitres(C,A,p,motifs):
+    for n,(x,y,s) in p.items():
+        if any(m in n for m in motifs): T=C[y:y+s,x:x+s];w=T.min(2)>.9;T[w]=(.06,.085,.095);A[y:y+s,x:x+s,1][w]=.08
+def gris(C):
+    m=(C[...,2]>C[...,0]+.12)[...,None];l=(C@np.array([.3,.59,.11],'f4'))[...,None];C[:]=np.where(m,l*np.array([1.18,1.18,1.2],'f4'),C)
 bleu=lambda r,g,b:(b>r+.03)&(b>.12)
 CC=dict(bleu=(.10,.27,.46),creme=(.74,.66,.50),orange=(.72,.27,.07),vert=(.12,.34,.22))
 # objet de la map : (modele, retouche)
@@ -30,8 +35,8 @@ O={
  'gm_taxi':('berline',lambda C,A,p:tuile(C,p,'bodymat',(.86,.60,.08))),'gm_taxi2':('ancienne',lambda C,A,p:tuile(C,p,'Bodymat',(.86,.62,.12))),
  'break_bleu':('suv',lambda C,A,p:tuile(C,p,'bodymat',(.10,.26,.46))),'fourgon':('fourgon',lambda C,A,p:tuile(C,p,'bodymat',(.80,.79,.75))),
  'auto2_berline_epave':('ancienne',lambda C,A,p:(tuile(C,p,'Bodymat',(.52,.40,.24)),rouille(C,A))),'auto2_citadine_epave':('pickup',lambda C,A,p:None),
- 'vt_camionnette':('fourgon',lambda C,A,p:tuile(C,p,'bodymat',(.20,.40,.50))),'vt_camionnette2':('livraison',lambda C,A,p:None),'vt_camion_glace':('glaces',lambda C,A,p:None),
- 'vt_bus':('bus',lambda C,A,p:None),'vt_bus2':('vieuxbus',lambda C,A,p:None),
+ 'vt_camionnette':('fourgon',lambda C,A,p:tuile(C,p,'bodymat',(.20,.40,.50))),'vt_camionnette2':('livraison',lambda C,A,p:None),'vt_camion_glace':('glaces',lambda C,A,p:vitres(C,A,p,('Surface3SG','Surface6SG','Surface2SG'))),
+ 'vt_bus':('bus',lambda C,A,p:gris(C)),'vt_bus2':('vieuxbus',lambda C,A,p:None),
  'cf_car':('car',lambda C,A,p:None),'cf_car2':('car',echange([2,1,0])),'cf_car3':('car',echange([1,0,2])),
  'br_camion':('camion',lambda C,A,p:(teinte(C,p,'Body',(.95,.62,.22)),teinte(C,p,'Container',(.92,.92,.88)))),'br_camion_b':('camion',lambda C,A,p:(teinte(C,p,'Body',(.45,.62,.80)),teinte(C,p,'Container',(.62,.74,.84)))),'ht_camion':('camion',lambda C,A,p:(teinte(C,p,'Body',(.95,.93,.88)),teinte(C,p,'Container',(1.,.80,.36)))),
  'tracteur':('tracteur',lambda C,A,p:None),'tracteur_r':('tracteur',lambda C,A,p:tuile(C,p,'Grey',(.62,.08,.05))),

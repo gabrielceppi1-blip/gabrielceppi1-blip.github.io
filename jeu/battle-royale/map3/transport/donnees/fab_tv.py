@@ -87,4 +87,5 @@ if __name__=='__main__':
         P.assets[n]=a
     [q.pop('vieux',None) for q in P.assets.values()]
     import batir as b,kit_bf;P.ecrit(D+'pret/tv_kit',{**b.MATS,**kit31.MATS31,**kit_bf.MATB,**MATT})
-    j=json.load(open(D+'pret/tv_kit.json'));print(len(j['assets']),'objets',len(j['mats']),'matieres',{k:v for k,v in list(j['mats'].items())[:1]},round(os.path.getsize(D+'pret/tv_kit.bin')/1e6,2),'Mo ; images',round(sum(os.path.getsize(D+'pret/'+f) for f in os.listdir(D+'pret') if f.endswith('.webp'))/1e6,2),'Mo')
+    j=json.load(open(D+'pret/tv_kit.json'));j['mats'].update({m:MATT[m] for x in j['assets'].values() for L in x['parts'].values() for m in {p['m'] for p in L} if m in MATT});json.dump(j,open(D+'pret/tv_kit.json','w'),ensure_ascii=False,separators=(',',':'));manque={p['m'] for x in j['assets'].values() for L in x['parts'].values() for p in L}-set(j['mats']);assert not manque,manque
+    print(len(j['assets']),'objets',len(j['mats']),'matieres',{k:v for k,v in list(j['mats'].items())[:1]},round(os.path.getsize(D+'pret/tv_kit.bin')/1e6,2),'Mo ; images',round(sum(os.path.getsize(D+'pret/'+f) for f in os.listdir(D+'pret') if f.endswith('.webp'))/1e6,2),'Mo')

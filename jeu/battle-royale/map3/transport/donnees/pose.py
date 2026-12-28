@@ -9,7 +9,7 @@ PQ.update({n:['tv_kit'] for n in A})
 # ---- la station-service, a la sortie est du centre-ville : terrain mis a plat, dalle, deux voitures
 import math,re
 Q_=D+'../';_t=open(Q_+'beton/donnees/lieu_bf.py',encoding='utf8').read();N,R_=2561,1280;exec('def lis_sol'+_t.split('def lis_sol')[1].split('\ndef ')[0]);exec('def ecrit_sol'+_t.split('def ecrit_sol')[1].split('\n')[0]);H,S_=lis_sol(PR+'m2_sol.bin.gz',C)
-X0,Y0,T0,Z0=228.1,-63.1,45.0,12.98;c_,s_=math.cos(math.radians(T0)),math.sin(math.radians(T0));ii,kk=np.mgrid[0:N,0:N];x_,y_=kk-R_,R_-ii;u,v=(x_-X0)*c_+(y_-Y0)*s_,-(x_-X0)*s_+(y_-Y0)*c_;d=np.hypot(np.maximum(abs(u+0.)-11.,0),np.maximum(abs(v)-11.2,0));k=np.clip(1-d/9.,0,1);k=k*k*(3-2*k);k=np.where(u<-13.2,k*np.clip((u+17)/3.8,0,1),k);H=H*(1-k)+(Z0-.14)*k;ecrit_sol(PR+'m2_sol.bin.gz',C,H,S_)
+X0,Y0,T0,Z0=228.1,-63.1,45.0,12.92;c_,s_=math.cos(math.radians(T0)),math.sin(math.radians(T0));ii,kk=np.mgrid[0:N,0:N];x_,y_=kk-R_,R_-ii;u,v=(x_-X0)*c_+(y_-Y0)*s_,-(x_-X0)*s_+(y_-Y0)*c_;d=np.hypot(np.maximum(abs(u+0.)-12.4,0),np.maximum(abs(v)-12.2,0));k=np.clip(1-d/9.,0,1);k=k*k*(3-2*k);k=np.where(u<-13.,k*np.clip((u+16.5)/3.5,0,1),k);H=H*(1-k)+(Z0-.05)*k;ecrit_sol(PR+'m2_sol.bin.gz',C,H,S_)
 for n in list(C['inst']):          # arbres, buissons et rochers qui se trouvaient la
     if n.startswith(('arbre','sapin','buisson','rocher','souche')): C['inst'][n]=[q for q in C['inst'][n] if not(abs((q[0]-X0)*c_+(q[1]-Y0)*s_)<14 and abs(-(q[0]-X0)*s_+(q[1]-Y0)*c_)<14)]
 P_=lambda n,u,v,a,z=0.:C['inst'].setdefault(n,[]).append([round(X0+u*c_-v*s_,3),round(Y0+u*s_+v*c_,3),round(Z0+z,3),round((T0+180+a)%360,2),1,0])
