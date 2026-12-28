@@ -40,8 +40,8 @@ Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de c
 - **Bugs : à la fin (28 déc.).** On les note dans `jeu/BUGS.md`, on ne les répare pas avant, sauf ce qui empêche d'ouvrir la V2.7.
 
 ## L'ordre du travail (décidé par lui)
-1. **Montambre 2 et le multi** : graphismes « exceptionnels », fluidité, sensations de tir. D'abord poser `jeu/en-attente/`.
-2. V2.7 pour tout le monde, Montambre 2 au choix à côté de l'ancienne.
+1. **V2.7 = Montambre 2 finie** : graphismes « exceptionnels », fluidité, sensations de tir. D'abord poser `jeu/en-attente/`. « Maps multi plus belles » : **retiré de la V2.7** (28 déc.), ne pas y travailler ; ce qui est déjà fait dans le lot 1 reste.
+2. V2.7 pour tout le monde. **Montambre 2 remplace l'ancienne** (28 déc.) : plus de choix de la map dans le menu, l'ancienne n'est plus jouable. Puis, en V2.8 au plus tard, l'ancienne est **supprimée totalement** (code, images, données), une fois prouvé que ni le multi ni les zombies ni le menu ne s'en servent.
 3. Tous les bugs : murs invisibles, objets traversés, maisons qui changent d'un coup, gels, caisses contre les murs, jeu à trois.
 4. Personnages 3D refaits (images à lui montrer AVANT). Zombies en nouveaux graphismes quand il le dit.
 5. Quand il le dit : téléphone (minimum Galaxy S10 et iPhone X), packs payants, balles traçantes, comptes, serveur, Google Play d'abord, Steam après.
