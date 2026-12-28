@@ -13,7 +13,7 @@ P_=Paquet();fab(P_,'vt_solrendu',sol_,4);P_.ecrit(D+'essai/vt_solrendu',{**b.MAT
 j=json.load(open(D+'donnees/bots_vt.json'));aj=json.load(open(D+'donnees/ajouts_vt.json'));B_=PB.BAT;out=['vt_solrendu@0,0,0,0']
 for n,q in B_.items(): out.append('entrepot_vt_%s@%g,%g,0.17,%g'%(n,q['u'],q['v'],q['a']))
 u,v,z,a,_=bat_vt.PONT;out.append('entrepot_vt_pont@%g,%g,%g,%g'%(u,v,z+.17,a))
-ZB=json.load(open(D+'essai/zb.json'))
+ZB=json.load(open(D+'donnees/zb.json'))
 for n,u,v,z,a in j['garde']+aj:
     if n.startswith('auto2'): continue
     k=min(B_,key=lambda m:float(PB.dpoly(np.array(u),np.array(v),PB.contour_b(m))));out.append('%s@%g,%g,%g,%g'%(n,u,v,0 if z is None else z-ZB[k]+.17,a))

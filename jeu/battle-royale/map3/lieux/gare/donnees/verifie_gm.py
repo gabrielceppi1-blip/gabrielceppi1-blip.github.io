@@ -68,7 +68,7 @@ def vues(V,gz,ok,P,ndir,E,lim):
             if pb:
                 for s in range(int(pb*.2),int(pb*.8),12): X=int(i0+s*ca)//16;Y=int(j0+s*sa)//16;pas[X,Y]+=1;sens[X,Y,0]+=np.cos(4*np.pi*d/ndir);sens[X,Y,1]+=np.sin(4*np.pi*d/ndir)
     return best,bd,pas,sens
-GRAN=[[('gm_ecran',-2.7),('gm_ecran',2.7)],[('vt_rideau',0.)],[('gm_ecran2',-2.7),('gm_ecran2',2.7)],[('vt_affiche4',0.)],[('gm_couvert',0.)],[('gm_guerite',-3.),('gm_ecran2',1.6)]]
+GRAN=[[('gm_ecran',-2.7),('gm_ecran',2.7)],[('vt_rideau',0.)],[('gm_ecran2',-2.7),('gm_ecran2',2.7)],[('vt_affiche4',0.)],[('gm_ecran',-2.6),('gm_guerite',2.7)],[('gm_guerite',-3.),('gm_ecran2',1.6)]]
 MODU=[[('gm_ecran',0.)],[('gm_guerite',0.)],[('vt_haie2',0.)],[('gm_ecran2',0.)],[('vt_chantier',0.)],[('vt_mur2b',0.)],[('vt_haut',-2.),('vt_haut',2.)],[('vt_etals',0.)],[('vt_claustra',0.),('vt_totem',3.6)],[('vt_haie3',0.)],[('vt_abribus',-1.),('vt_colonne2',3.6)],[('vt_mur3b',0.)],[('vt_kiosque',-1.6),('vt_bac',1.4)],[('vt_claustra2',-.2),('vt_haut',4.4)],[('vt_camionnette2',0.)],[('vt_mur2',0.)],[('vt_chantier2',0.)],[('vt_colonne',-2.6),('vt_haie2',2.2)]]
 @njit(cache=True)
 def lignes(V,gz,ok,P,ndir,E,lim,g):
@@ -149,7 +149,7 @@ if __name__=='__main__':
                 c,o=GX[b//8],b%8;an=o*22.5+rng.uniform(-5,5);uu,vv=u[c[0],c[1]],v[c[0],c[1]];ca,sa=math.cos(math.radians(an)),math.sin(math.radians(an));pr=[q[0] for q in inst if q[3] is None and math.hypot(uu-q[1],vv-q[2])<16]
                 oq=couv(V)|BATm;bon=None
                 def tient(n,p,q,t):
-                    hx,hy=PB.HAUTS.get(n,(.9,.6));t=math.radians(t);X,Y=np.meshgrid(np.linspace(-hx-.2,hx+.2,max(5,int(hx*4))),(-hy,0,hy));I_=np.clip(((p+X*math.cos(t)-Y*math.sin(t)-U0)/E).astype(int),0,NU-1);J_=np.clip(((q+X*math.sin(t)+Y*math.cos(t)-V0)/E).astype(int),0,NV-1);return not oq[I_,J_].any() and ru[I_,J_].min()>.35 and dr[I_,J_].min()>4.4 and dpo[I_,J_].min()>1.7
+                    hx,hy=PB.HAUTS.get(n,(.9,.6));t=math.radians(t);X,Y=np.meshgrid(np.linspace(-hx-.2,hx+.2,max(5,int(hx*4))),(-hy,0,hy));I_=np.clip(((p+X*math.cos(t)-Y*math.sin(t)-U0)/E).astype(int),0,NU-1);J_=np.clip(((q+X*math.sin(t)+Y*math.cos(t)-V0)/E).astype(int),0,NV-1);return h[I_,J_].max()-h[I_,J_].min()<.32 and not oq[I_,J_].any() and ru[I_,J_].min()>.35 and dr[I_,J_].min()>4.4 and dpo[I_,J_].min()>1.7
                 for _ in range(len(MO)*2):
                     kt=(len(aj)*(1 if grand else 5)+_)%len(MO)
                     if (MO[kt][0][0] not in pr or _>=len(MO) or 'rideau' in MO[kt][0][0]) and all(tient(n,uu+dx*ca,vv+dx*sa,an) for n,dx in MO[kt]): bon=MO[kt];break

@@ -13,6 +13,8 @@ t=512;y,x=np.mgrid[0:t,0:t];h,l=32,64;r=y//h;xx=(x+(r%2)*32)%l;yy=y%h;d=np.minim
 # ---- ballast : cailloux serres
 rg=np.random.default_rng(4);n=1500;P=rg.random((n,2))*t;Q=np.concatenate([P+[a,b] for a in(-t,0,t) for b in(-t,0,t)]);from scipy.spatial import cKDTree
 D,I=cKDTree(Q).query(np.stack([y.ravel(),x.ravel()],1),k=2);e=((D[:,1]-D[:,0])/7.).reshape(t,t).clip(0,1);I=(I[:,0]%n).reshape(t,t);te=rg.random((n,3));H=e**.6*(.6+.5*te[I,0]);c=np.array([.80,.75,.68])*(.66+.5*te[I,1])[...,None]+(te[I,2]>.82)[...,None]*np.array([.10,.03,-.03]);c=c*(.52+.48*e**.5)[...,None]*(.86+.24*bruit(t,40,6))[...,None];sav('gm_ballast_col',c,80);rel('gm_ballast',H,3.);arm('gm_ballast',.4+.6*e,.86+.1*e)
+# ---- acier des roues et des rails : gris froid, brosse, sans rouille
+t=256;b1,b2=bruit(t,2.2,31),bruit(t,14,32);br=nd.gaussian_filter1d(np.random.default_rng(33).standard_normal((t,t)),9,axis=1,mode='wrap');br/=br.std();c=np.array([.37,.385,.41])*(.80+.22*b2+.14*b1+.05*br)[...,None];sav('gm_acier_col',c,82);rel('gm_acier',.25*br+b1,.35);arm('gm_acier',np.clip(.9+.1*b2,0,1),.40+.22*b2);t=512
 # ---- la feuille des signes, 1024 x 1024
 _F=F;F=lambda s,k='Sans-Bold':_F(s*4,k)
 class Grand:

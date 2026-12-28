@@ -21,6 +21,19 @@ SOLS=[n for n,b in PB.BAT.items() if b['sol']];PLEINS=[n for n,b in PB.BAT.items
 DB={n:PB.dpoly(U,V,PB.contour_b(n)) for n in PB.BAT};DBM=np.minimum.reduce([DB[n] for n in PLEINS])
 def empreinte(): return DBM
 BATS=[];ZB={};QU=dict(quai_a=-98.5,quai_b=-33.,quai_c=33.,quai_d=98.5)
+def aplanit(H,G,ZL):
+    """the ground made flat under each long thing that stands on it (lorry, hut, boat, long wall): the game cannot tilt a model, so on a slope one end hung in the air (seen by the player, 28 Dec)"""
+    B=json.load(open(D+'donnees/bots_pr.json'));aj=json.load(open(D+'donnees/ajouts_pr.json')) if os.path.exists(D+'donnees/ajouts_pr.json') else [];h=H[I0:I1,J0:J1];n0=0
+    piles=[q for q in B['garde']+aj if q[0].startswith('tf_conteneur') and q[3] is not None];garde=np.full(U.shape,99.)      # sous les piles rien ne bouge : leur hauteur est deja ecrite
+    for q in piles: garde=np.minimum(garde,np.hypot(U-q[1],V-q[2]))
+    fixe=s01((garde-3.3)/2.)*s01((DBM-1.2)/2.);w=np.zeros(U.shape);acc=np.zeros(U.shape);pose=np.zeros(U.shape)
+    for q in B['garde']+aj:
+        t=PB.HAUTS.get(q[0]) or PB.HAUTS.get(q[0].rstrip('23b')) or PB.HAUTS.get(q[0].rstrip('b'))
+        if q[3] is not None or not t or max(t)<2.: continue
+        g=math.radians(q[4]);c,s=math.cos(g),math.sin(g);x=(U-q[1])*c+(V-q[2])*s;y=-(U-q[1])*s+(V-q[2])*c;d=np.hypot(np.maximum(np.abs(x)-t[0]-.6,0),np.maximum(np.abs(y)-t[1]-.6,0));i=d<.3
+        if not i.any() or np.ptp(h[i])<.10: continue
+        e=1-s01(d/3.2);z=float(np.mean(h[i]));f=e**3/(d+.25)**2;w+=f;acc+=f*z;pose=np.maximum(pose,e);n0+=1
+    m=pose*fixe;H[I0:I1,J0:J1]=h*(1-m)+acc/np.maximum(w,1e-9)*m;print('terrain aplani sous',n0,'gros objets')
 def refait(H,S,G):
     """changes H and S in place, gives the height of the local z = 0 (the quay)"""
     h0=H[I0:I1,J0:J1].copy();dr=droutes(G,_x,_y);q=(V>-83)&(V<-64)&(np.abs(U)<110)&(np.abs(U-38)>14);ZL=round(float(np.median(h0[q])),2);h=h0-ZL;co=PB.coeur(G,U,V);bas_=(1-s01((h-.35)/.7))*co*(V>-70);h_=h;h=h*(1-bas_)+(.25*h-.04)*bas_;hs=nd.gaussian_filter(h,6.);ZB.clear()
@@ -35,6 +48,7 @@ def refait(H,S,G):
     for s,y0,y1 in((1,2.4,5.),(1,-14.6,-12.),(-1,-6.5,-3.9)): k=(y>y0-.6)&(y<y1+.6)&(s*x>0)&(s*x<11.);new=np.where(k,np.minimum(new,-3.2+np.clip((s*x-6.2)/4.1,0,1)*2.8),new)
     pl=(np.abs(x)<12.5)&(y>-27)&(y<28)&~((np.abs(x)<8.3)&(y<26.3));new=np.where(pl&(new>-.5),np.clip(new,-.10,.02),new)
     H[I0:I1,J0:J1]=np.where(np.abs(new-h)>1e-3,new+ZL,h0)
+    aplanit(H,G,ZL)
     BATS[:]=[['entrepot_pr_'+n,b['u'],b['v'],ZB[n],b['a']] for n,b in PB.BAT.items()]+[['entrepot_pr_'+n,u,0.,0.,0] for n,u in QU.items()]
     # ---- ce dont le sol est fait : dalles de beton usees, bandes d'asphalte, paves pres de la criee, gravier et terre en haut, herbes au pied des murs
     K=S[:,I0:I1,J0:J1];t=lambda l,g,a,b:s01((bruit(l,g)-a)/(b-a));z=(co|(DBM<4))&(dr>3.6)&(V>-90);mm=nd.gaussian_filter(z.astype(float),1.2)*(dr>3.6);haut=s01((h-1.1)/.9);pied=np.minimum.reduce([np.abs(DB[n]) for n in SOLS])
@@ -78,7 +92,7 @@ def objets(G):
         else: I.append([n,u,v,None,a])
     for n,u,v,a in PB.MIS+PB.ROUTE: I.append([n,u,v,None,a])
     # des marches pour monter sur les conteneurs seuls
-    def lib(u,v,m,sauf=None): return all(math.hypot(u-o[1],v-o[2])>m+(3.1 if o[0].startswith(('tf_cont','pr_tr','pr_mur','pr_wa','pr_ba','pr_rem')) else 1.2) for o in I if o is not sauf) and min(float(PB.dpoly(np.array(u),np.array(v),PB.contour_b(n))) for n in PB.BAT)>m
+    def lib(u,v,m,sauf=None): return all(math.hypot(u-o[1],v-o[2])>m+(3.1 if o[0].startswith(('tf_cont','pr_tr','pr_mur','pr_cab','pr_ba','pr_rem')) else 1.2) for o in I if o is not sauf) and min(float(PB.dpoly(np.array(u),np.array(v),PB.contour_b(n))) for n in PB.BAT)>m
     for u,v,a in ESCA:
         for s in(1,-1):
             t=math.radians(a+90*s);x,y=u+math.cos(t)*3.72,v+math.sin(t)*3.72
@@ -87,7 +101,7 @@ def objets(G):
     for n,u,v,a in(('pr_barque',99.6,-101.,91),('pr_barque2',108.6,-108.,-88),('pr_barque',109.2,-124.5,93),('pr_barque2',98.9,-128.,-94),('pr_barque2',62.,-92.6,178),('pr_barque',-101.,-92.8,3)): I.append([n,u,v,-3.88,a])
     # la cale du navire et son pont
     b=PB.BAT['cargo']
-    for n,x,y,z,a in(('tf_conteneur_vert',-3.6,-6.2,-2.4,2),('tf_conteneur_bleu_ouvert',.2,5.6,-2.4,-88),('tf_caisse_g',-12,3,-2.4,14),('tf_caisse_g',-20,-3,-2.4,60),('tf_caisse_p',-19,-1.6,-2.4,20),('tf_bidons_uses',-25,5,-2.4,0),('tf_planches',-11,-7.4,-2.4,2),('tf_bobine',-23,1,0,40),('tf_caisse_g',-10,-6,0,10),('tf_planches',-22,-4.4,0,88),('tf_conteneur_orange_traversant',17,1.4,-2.4,4),('tf_conteneur_creme',24.5,6.2,-2.4,-3),('tf_conteneur_vert',24.6,6.1,.2,2),('tf_caisse_g',13,-6.4,-2.4,30),('tf_caisse_g',34.6,4,-2.4,80),('tf_bidons_bleus',22.4,-3,-2.4,0),('tf_caisse_p',12,6,-2.4,15),('tf_conteneur_bleu',16.,-2.2,4.42,89),('tf_conteneur_orange_ouvert',12.2,2.6,4.42,91),('tf_conteneur_creme_traversant',20.2,.6,4.42,88),('tf_caisse_g',-1.5,-7.4,3.2,8),('tf_caisse_g',32,7.2,3.2,20),('tf_bobine',14,-7.3,3.2,70),('tf_caisse_p',5.6,4.6,3.2,30),('pr_cordages',44.8,0,5.6,0),('pr_cordages',-48.5,-3.4,3.2,40),('tf_caisse_g',26.,-7.3,3.2,85),('tf_bidons_bleus',-28.6,-3.2,3.2,20)): I.append([n,b['u']+x,b['v']+y,z,a])
+    for n,x,y,z,a in(('tf_conteneur_vert',-3.6,-6.2,-2.4,2),('tf_conteneur_bleu_ouvert',.2,5.6,-2.4,-88),('tf_caisse_g',-12,3,-2.4,14),('tf_caisse_g',-20,-3,-2.4,60),('tf_caisse_p',-19,-1.6,-2.4,20),('tf_bidons_uses',-25,5,-2.4,0),('tf_planches',-11,-7.4,-2.4,2),('tf_bobine',-23,1,0,40),('tf_caisse_g',-10,-6,0,10),('tf_planches',-22,-4.4,0,88),('tf_conteneur_orange_traversant',17,1.4,-2.4,4),('tf_conteneur_creme',24.5,6.2,-2.4,-3),('tf_conteneur_vert',24.6,6.1,.2,2),('tf_caisse_g',13,-6.4,-2.4,30),('tf_caisse_g',34.6,4,-2.4,80),('tf_bidons_bleus',22.4,-3,-2.4,0),('tf_caisse_p',12,6,-2.4,15),('tf_conteneur_bleu',16.,-2.2,4.31,89),('tf_conteneur_orange_ouvert',12.2,2.6,4.31,91),('tf_conteneur_creme_traversant',20.2,.6,4.31,88),('tf_caisse_g',-1.5,-7.4,3.2,8),('tf_caisse_g',32,7.2,3.2,20),('tf_bobine',14,-7.3,3.2,70),('tf_caisse_p',5.6,4.6,3.2,30),('pr_cordages',44.8,0,5.6,0),('pr_cordages',-48.5,-3.4,3.2,40),('tf_caisse_g',26.,-7.3,3.2,85),('tf_bidons_bleus',-28.6,-3.2,3.2,20)): I.append([n,b['u']+x,b['v']+y,z,a])
     # autour des batiments : etals dehors, chariots, tas, lampadaires
     for n,B_,x,y,a in(('pr_etal','criee',-9.,-9.9,4),('pr_etal2','criee',-1.,-10.3,-6),('pr_etal','criee',9.6,-9.8,2),('pr_glace','criee',-16.6,5.4,86),('pr_caisses2','criee',11.,9.6,4),('pr_fenwick','criee',-4.,10.4,-20),('pr_fenwick','hangar',4.,-13.6,120),('pr_bobines','hangar',-15.,-13.4,2),('pr_caisses','hangar',13.6,12.6,-3),('pr_ancre','capi',-4.6,-8.4,20),('pr_bouees','capi',5.,-8.6,0),('pr_cordages','filets',6.8,-7.6,0),('pr_casiers2','filets',-12.4,1.5,88),('pr_filets2','filets',12.8,3.6,80),('pr_bouees','filets',-6.4,-8.6,60),('bf_barriere','douane',-8.4,-2.,80),('bf_barriere','douane',8.6,1.,96),('tf_sacs','douane',4.8,-7.,10),('tf_sacs','capi',9.6,-6.,60),('pr_ancre','phare',-6.6,3.6,70)): x,y=_w(B_,x,y);I.append([n,round(x,2),round(y,2),None,a+PB.BAT[B_]['a']])
     for u,v,a in((-104,-66,0),(-72,-66,0),(-44,-60,0),(-10,-64,0),(26,-62,0),(54,-64,0),(82,-63,0),(108,-62,0),(-108,-28,90),(-60,-16,90),(-34,-24,90),(-4,-16,90),(28,-24,90),(56,-14,90),(92,-26,90),(-116,24,0),(-84,24,0),(-40,28,0),(-2,16,0),(24,34,0),(48,26,0),(76,28,0),(108,44,0),(-88,52,0),(-30,52,0)):

@@ -40,7 +40,16 @@ def refait(H,S,G):
     cible=cible*(1-poi)+gr['_']/np.maximum(som,1e-9)*poi;du=np.minimum.reduce([np.where(d<-.4,-1.,1.) for d in DB.values()]);cible=np.where(du<0,cible-.5,cible)
     m=s01((dr-4.4)/4.)*np.where(De,1.,0.);m0_=m;m=nd.gaussian_filter(np.maximum(s01((nd.distance_transform_edt(co))/7.),(DBM<5.)*1.)*m,1.)*(dr>4.4);HB=np.where(m>1e-3,h*(1-m)+cible*m+ZL,h0)
     # the streets lie 12 cm lower than the pavements; the step fades where they meet the road round the town
-    FO.clear();FO.update(formes(G));pt=sh.points(_x.astype(float),_y.astype(float));dR,dT,dP=[sh.distance(FO[k],pt) for k in('rue','trot','place')];fade=s01((dr-5.)/5.)*.12;NIV.clear();NIV.update(base=H.copy(),creux=np.zeros_like(H));NIV['base'][I0:I1,J0:J1]=HB;NIV['creux'][I0:I1,J0:J1]=fade;H[I0:I1,J0:J1]=HB-fade*(dR<.5)*(DBM>.8)
+    FO.clear();FO.update(formes(G));pt=sh.points(_x.astype(float),_y.astype(float));dR,dT,dP=[sh.distance(FO[k],pt) for k in('rue','trot','place')];fade=s01((dr-5.)/5.)*.12
+    # le jeu ne penche pas un objet : le sol est mis a plat sous chaque grand objet (sauf la chaussee), et se raccorde en 2 m
+    import sys as _sy;obj=[q for q in json.load(open(D+'donnees/hauts.json'))]+([[q[0],q[1],q[2],q[4]] for q in json.load(open(D+'donnees/ajouts_vt.json')) if q[3] is None] if 'pose' not in _sy.argv and os.path.exists(D+'donnees/ajouts_vt.json') else [])
+    libre=s01((dR-.2)/1.4)*s01((DBM-2.6)/1.2)*s01((dr-4.6)/1.5);som=np.zeros_like(HB);poi=np.zeros_like(HB);mx=np.zeros_like(HB)
+    for q in obj:
+        a,b=PB.HAUTS.get(q[0],(.9,.7));t=math.radians(q[3]);X,Y=abs((U-q[1])*math.cos(t)+(V-q[2])*math.sin(t)),abs(-(U-q[1])*math.sin(t)+(V-q[2])*math.cos(t));e=np.hypot(np.maximum(X-a-.35,0),np.maximum(Y-b-.35,0));w=1-s01(e/2.2)
+        if (e<=0).sum()<2: continue
+        z_=float(np.median(HB[e<=.5]));k_=w**2/(e+.15);som+=k_*z_;poi+=k_;mx=np.maximum(mx,w)
+    mx=mx*libre;HB=np.where(poi>0,HB*(1-mx)+som/np.maximum(poi,1e-9)*mx,HB)
+    NIV.clear();NIV.update(base=H.copy(),creux=np.zeros_like(H));NIV['base'][I0:I1,J0:J1]=HB;NIV['creux'][I0:I1,J0:J1]=fade;H[I0:I1,J0:J1]=HB-fade*(dR<.5)*(DBM>.8)
     BATS[:]=[['entrepot_vt_'+n,b['u'],b['v'],ZB[n],b['a']] for n,b in PB.BAT.items()]
     a,b=PB.tourne([(13,-5)],*[PB.BAT['proue'][q] for q in 'uva'])[0],PB.tourne([(-13,.85)],*[PB.BAT['gradins'][q] for q in 'uva'])[0];BATS.append(['entrepot_vt_pont',(a[0]+b[0])/2,(a[1]+b[1])/2,ZB['proue']+PB.BAT['proue']['Z'][3],math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))])
     # ---- what the ground is made of

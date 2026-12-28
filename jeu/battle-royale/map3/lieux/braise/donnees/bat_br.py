@@ -276,7 +276,7 @@ def rails_(B):
     if B.pres:
         for s in np.arange(.3,L_,.66): B.boite(R(z(s),tuple(g),(0,0,1)),-1.2,1.2,-.12,.09,-.12,.12,W_ if int(s*3)%7 else MB,"xXYzZ")
     for s in(-1,1): 
-        for a,b_ in zip(np.arange(0,L_-1,3.),np.append(np.arange(3.,L_-1,3.),L_)): p,q=z(a)+g*s*.72+V3(0,0,.14),z(b_)+g*s*.72+V3(0,0,.14);B.barre(p,q,(0,0,1),.07,.14,PE,BRUN)
+        for a,b_ in zip(np.arange(0,L_-1,3.),np.append(np.arange(3.,L_-1,3.),L_)): p,q=z(a)+g*s*.72+V3(0,0,.14),z(b_)+g*s*.72+V3(0,0,.14);B.barre(p,q,(0,0,1),.07,.14,PE,GRIS);B.bute([tuple(p+g*.08+V3(0,0,.06)),tuple(p-g*.08+V3(0,0,.06)),tuple(q-g*.08+V3(0,0,.06)),tuple(q+g*.08+V3(0,0,.06))]);B.bute([tuple(q+g*.08+V3(0,0,.06)),tuple(q-g*.08+V3(0,0,.06)),tuple(p-g*.08+V3(0,0,.06)),tuple(p+g*.08+V3(0,0,.06))])
     for s in(0,L_): r=R(z(s),tuple(g),(0,0,1));B.boite(r,-1.3,1.3,.7,1.25,-.25,.25,PE,"xXyYzZ",ROUGE);[B.boite(r,x-.12,x+.12,-.4,1.25,-.14,.14,PE,"xXyYzZ",SOMBRE) for x in(-.8,.8)];B.bloc(r,-1.3,1.3,0,1.25,-.25,.25);sg(B,R(z(s)+(d if s else -d)*0,tuple(g),(0,0,1)),'raies',0,.97,2.5,.4,.26);sg(B,R(z(s),tuple(-g),(0,0,1)),'raies',0,.97,2.5,.4,.26)
 F.update({'entrepot_br_dalle_'+k:dalle_(k) for k in'abcdef'},entrepot_br_rails=rails_) if 0 else None
 F={'entrepot_br_halle':halle,'entrepot_br_bureaux':bureaux,'entrepot_br_chaufferie':chaufferie,'entrepot_br_quai':quai,**{'entrepot_br_cuve_%d'%i:(lambda B,i=i:cuve(B,i)) for i in range(1,6)},'entrepot_br_tour':tour_,'entrepot_br_pompes':pompes,'entrepot_br_bassin':bassin,'cheminee_br_a':lambda B:cheminee(B,46.,2.2,4,0),'cheminee_br_b':lambda B:cheminee(B,37.,1.9,3,1),'cheminee_br_c':lambda B:cheminee(B,30.,1.7,3,2),'entrepot_br_tuyau_a':tuyau_a,'entrepot_br_tuyau_b':tuyau_b,'entrepot_br_pont':pont,'entrepot_br_rack':rack_}

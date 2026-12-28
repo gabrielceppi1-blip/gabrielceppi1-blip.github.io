@@ -20,19 +20,22 @@ h=2.59;C='tf_conteneur_'
 # conteneurs : couleur, u, v, z (niveau de pose + etages), tour, genre (f ferme, o ouvert d'un bout, t traversant)
 CONT=[('bleu',-3,-14.8,ZC,0,'f'),('orange',4.2,-14.8,ZC,0,'f'),('vert',31,-14.8,ZC,0,'f'),
  ('creme',7,-23.4,ZC,90,'f'),('bleu',9.6,-23.4,ZC,90,'f'),('orange',7,-23.4,ZC+h,90,'f'),
- ('vert',17.6,-21.6,ZC,0,'t'),('bleu',17.6,-21.6,ZC+h,0,'t'),('orange',17.4,-27.6,ZC,0,'f'),
+ ('vert',17.6,-21.6,ZC,0,'t'),('bleu',17.6,-21.6,ZC+h,0,'p'),('orange',17.4,-27.6,ZC,0,'f'),
  ('bleu',26.4,-23.6,ZC,90,'f'),('vert',29,-23.6,ZC,90,'f'),('vert',26.6,-29.4,ZC,0,'f'),('creme',26.6,-29.4,ZC+h,0,'f'),('orange',26.6,-29.4,ZC+2*h,0,'f'),('creme',31.6,-23.6,ZC,90,'f'),
  ('orange',-5.4,-24.2,ZC,90,'o'),('vert',-1.2,-29.4,ZC,0,'f'),
- ('bleu',1.2,-38.6,ZC,0,'t'),('orange',9.4,-35.4,ZC,90,'f'),('vert',16.4,-37.6,ZC,0,'f'),('creme',16.4,-37.6,ZC+h,0,'t'),('bleu',24.6,-34.4,ZC,0,'f'),('orange',33.4,-33.4,ZC,90,'f'),('vert',36,-33.4,ZC,90,'f'),('bleu',36,-33.4,ZC+h,90,'f'),('creme',41,-24,ZC,90,'t'),
+ ('bleu',1.2,-38.6,ZC,0,'t'),('orange',9.4,-35.4,ZC,90,'f'),('vert',16.4,-37.6,ZC,0,'f'),('creme',16.4,-37.6,ZC+h,0,'p'),('bleu',24.6,-34.4,ZC,0,'f'),('orange',33.4,-33.4,ZC,90,'f'),('vert',36,-33.4,ZC,90,'f'),('bleu',36,-33.4,ZC+h,90,'f'),('creme',41,-24,ZC,90,'t'),
  # cour nord et cour ouest
  ('vert',37.2,30.6,ZA,90,'f'),('orange',39.8,30.6,ZA,90,'t'),('bleu',37.2,30.6,ZA+h,90,'f'),('creme',34.4,38.6,ZA,0,'f'),('orange',-21.4,-32.2,ZD,0,'f'),('bleu',-47,-32.2,ZD,0,'o'),('vert',-6.6,34.6,ZA,90,'f'),('creme',-49.4,28.6,ZB,90,'f'),('bleu',-9.2,34.6,ZA,90,'f')]
 INST=[]
 def p(n,*Q):
     for q in Q: INST.append((n,*(tuple(q)+(0,))[:4]))
-for c,u,v,z,t,g in CONT: p(C+c+{'f':'','o':'_ouvert','t':'_traversant'}[g],(u,v,z,t))
+_vu={}
+for c,u,v,z,t,g in CONT:
+    if g=='f': _vu[c]=_vu.get(c,0)+1;g='fb'[_vu[c]%2]          # un sur deux porte l'autre nom et l'autre rouille
+    p(C+c+{'f':'','o':'_ouvert','t':'_traversant','p':'_plie','b':'_b'}[g],(u,v,z,t))
 S=ZC;A=ZA;B_=ZB;D_=ZD;Q_=ZQ
 p('tf_planches',(12.8,-31.4,S,20),(-9.6,-19.6,S,90),(21.8,-24.6,S,95),(35.2,-27.2,S,5),(3.2,-32.4,S,0),(29.6,-40.6,S,12),(-9.2,-36.6,S,85),(32.6,18.6,A,88),(3.4,12.4,A,3),(-22.6,10.4,B_,15),(-17.8,-13.2,D_,90),(-33.2,-33.6,D_,2),(24.4,40.2,A,0),(-3.8,20.2,A,92))
-p('tf_caisse_g',(2.2,-19.9,S,8),(3.7,-20.3,S,-14),(19.6,-31.4,S,30),(12.6,-40.6,S,4),(13.9,-18.4,S,5),(38.2,-38.6,S,12),(-8.6,-31.6,S,40),(35.6,12.6,A,10),(37.2,13.2,A,-18),(36.2,12.9,A+1.1,30),(-8.4,14.2,A,12),(-26.8,8.4,B_,8),(-43.6,8.2,B_,-5),(-21.2,-9.4,D_,20),(-48,-12.2,D_,3),(26.2,-6.4,Q_,6),(27.8,-6.8,Q_,-9),(27,-6.6,Q_+1.1,14),(41.2,20.4,A,15),(8.4,-3.2,ZT,8),(13.6,6.8,ZT,-12),(-14.6,-26,S,0))
+p('tf_caisse_g',(2.2,-19.9,S,8),(3.7,-20.3,S,-14),(19.6,-31.4,S,30),(12.6,-40.6,S,4),(13.9,-18.4,S,5),(38.2,-38.6,S,12),(-8.6,-31.6,S,40),(35.6,12.6,A,10),(37.2,13.2,A,-18),(35.62,12.62,A+1.1,16),(-8.4,14.2,A,12),(-26.8,8.4,B_,8),(-43.6,8.2,B_,-5),(-21.2,-9.4,D_,20),(-48,-12.2,D_,3),(26.2,-6.4,Q_,6),(27.8,-6.8,Q_,-9),(26.22,-6.42,Q_+1.1,12),(41.2,20.4,A,15),(8.4,-3.2,ZT,8),(13.6,6.8,ZT,-12),(-14.6,-26,S,0))
 p('tf_caisse_p',(3.1,-19.1,S,25),(18.6,-32.3,S,-8),(12.9,-39.2,S,16),(-7.6,-30.8,S,5),(36.4,14.4,A,40),(-8.1,15.6,A,-20),(-25.4,8.9,B_,33),(-20,-9.9,D_,-10),(28.9,-5.7,Q_,20),(9.8,-2.8,ZT,31),(13.4,8.1,ZT,5),(41.9,21.6,A,-9),(-42.2,8.6,B_,17),(-3.4,-6.2,Q_,12),(30.9,-18.4,S,8))
 p('tf_bidons_bleus',(20.4,-18.8,S,0),(6.2,-28.4,S,60),(32.2,-18.4,S,130),(-10.2,-27.2,S,20),(14.6,-9.2,Q_,10),(-12,24.4,A,0),(33.6,24.2,A,70),(-46.6,12.4,B_,40),(-18.4,-24.8,D_,15),(27.2,-41.4,S,45),(7,2.2,ZT,0),(31.6,12.2,A,30))
 p('tf_bidons_uses',(-6.4,-20.2,S,0),(13.4,-24.6,S,80),(40.8,-28.2,S,10),(20.8,-41.8,S,35),(-11,13.2,A,30),(43.4,14.2,A,100),(-28.2,27.6,B_,0),(-48.6,-20.4,D_,60),(37.6,-8.2,Q_,0),(29.8,36.4,A,20),(-24.2,-9.6,D_,45))
@@ -51,9 +54,22 @@ def ligne(u0,v0,u1,v1,z,sauf=(),n='tf_grillage'):
     d=math.hypot(u1-u0,v1-v0);k=max(1,round(d/4));a=math.degrees(math.atan2(v1-v0,u1-u0))
     for i in range(k):
         if i not in sauf: f=(i+.5)/k;p(n,(u0+(u1-u0)*f,v0+(v1-v0)*f,z(f) if callable(z) else z,a))
-ligne(-13.5,-45,43,-45,S,(3,4,10));ligne(43,-45,43,-14,S,(2,5));ligne(47,9,47,42,A,(3,));ligne(-51,-35.5,-17,-35.5,D_,(4,));ligne(-50.5,-35,-50.5,-8,D_,(3,));ligne(-52,8,-52,36,B_,(2,));ligne(-51,36.5,-17,36.5,B_,(5,))
-# chicanes : une moitie de la chaussee, l'autre reste libre (3,4 m)
-p('tf_planches',(-33.,1.0,8.4,88),(-18.6,-2.3,7.55,92),(-1.8,5.2,7.12,86),(21.6,.8,6.95,93),(36.6,2.3,6.55,87))
+# cloture pleine (tole, brique) : on ne voit plus la campagne a travers ; deux ou trois grillages la ou un mur est derriere
+def mele(u0,v0,u1,v1,z,noms,sauf=()):
+    d=math.hypot(u1-u0,v1-v0);k=max(1,round(d/4));a=math.degrees(math.atan2(v1-v0,u1-u0))
+    for i in range(k):
+        if i not in sauf: f=(i+.5)/k;INST.append((noms[i%len(noms)],round(u0+(u1-u0)*f,3),round(v0+(v1-v0)*f,3),z,round(a,2)))
+PT_,PB_,PC_,PV_=('tf_palissade_'+k for k in('tole','bleue','creme','verte'));M1,M2,M3,M4=('tf_mur_%d'%k for k in(1,2,3,4))
+mele(-14.6,-45,43,-45,S,(PT_,PT_,PC_,PT_,PV_,PT_,PT_),(4,10));mele(43.2,-44.6,43.2,-14,S,(PB_,PT_,PT_,PC_),(3,))
+mele(46.8,9.6,46.8,43.6,A,(M1,M4,M4,M3),(4,));mele(46.6,43.7,-13.,43.7,A,(M4,M4,M1,PT_,PT_,PB_,PT_,M4,M3,M4),(4,11))
+mele(-15.4,-35.8,-50.2,-35.8,D_,(PT_,PC_,PT_,PT_,PV_),(4,));mele(-50.3,-35.4,-50.3,-7.4,D_,(M2,M2,M4,M2),(3,));mele(-51.8,8,-51.8,36.6,B_,(M4,M1,M4,M3),(2,));mele(-51.6,36.8,-17.4,36.8,B_,(PT_,PT_,PV_,PT_),(5,))
+# chicanes : des remorques dételées en travers d'une moitie de la chaussee, l'autre reste libre (3,6 m ou plus)
+REM=[('tf_remorque_bleue',-34.6,3.4,95),('tf_remorque_orange',-19.4,-3.9,-86),('tf_remorque_verte',-4.6,6.4,84),('tf_remorque_creme',23.2,-1.5,-94),('tf_remorque_orange',38.4,4.6,88)]
+PLATS=[(u,v,6.6,2.5,t,None) for n,u,v,t in REM]
+def _zr(u,v):
+    """altitude locale de la chaussee en face (calculee une fois sur le terrain, voir lieu_tf)"""
+    return None
+for n,u,v,t in REM: INST.append((n,u,v,None,t))
 import json as _j,os as _o
 _f=_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'ajouts31.json')   # ce que vues31.py a ajoute pour couper les longues lignes de tir
 if _o.path.exists(_f):
@@ -63,7 +79,7 @@ _f=_f.replace('ajouts31','remplit31')
 if _o.path.exists(_f):
     for q in _j.load(open(_f)): (INST if q[0].startswith('tf_') else EXT).append(tuple(q))
 DIM=dict(camionnette=(5.2,2.1,2.2),fourgon=(5.6,2.2,2.4),auto2_citadine_epave=(4.2,1.8,1.5),auto2_berline_epave=(4.7,1.9,1.5),break_bleu=(4.6,1.9,1.5),camion_armee=(7.,2.6,3.),arbre=(.5,.5,6.),sapin=(.5,.5,6.),buisson=(.1,.1,.3),lampadaire=(.3,.3,5.))
-EMP=dict(tf_conteneur=(6.06,2.44,2.59),tf_planches=(3.3,1.25,1.7),tf_caisse_g=(1.4,1.1,1.1),tf_caisse_p=(.8,.7,.7),tf_bidons_bleus=(1.6,1.3,.95),tf_bidons_uses=(1.6,1.3,.9),tf_muret=(3.,.62,1.05),tf_bloc=(1.6,.8,.8),tf_benne=(3.6,1.8,1.45),tf_bobine=(1.7,1.,1.7),tf_chariot=(1.7,.8,1.),tf_citerne=(7.2,2.6,3.),tf_escalier=(5.,1.3,2.6),tf_rampe=(4.2,1.6,1.3),tf_passerelle=(4.4,1.3,.2),tf_grillage=(4.,.3,.6),tf_sacs=(2.7,1.25,1.7),tf_mat=(1.,1.,9.))
+EMP=dict(tf_remorque=(6.6,2.5,3.75),tf_palissade=(4.,.3,2.6),tf_mur_=(4.4,.44,3.2),tf_palette=(1.2,.8,.15),tf_porte=(1.,.05,2.1),tf_conteneur=(6.06,2.44,2.59),tf_planches=(3.3,1.25,1.7),tf_caisse_g=(1.4,1.1,1.1),tf_caisse_p=(.8,.7,.7),tf_bidons_bleus=(1.6,1.3,.95),tf_bidons_uses=(1.6,1.3,.9),tf_muret=(3.,.62,1.05),tf_bloc=(1.6,.8,.8),tf_benne=(3.6,1.8,1.45),tf_bobine=(1.7,1.,1.7),tf_chariot=(1.7,.8,1.),tf_citerne=(7.2,2.6,3.),tf_escalier=(5.,1.3,2.6),tf_rampe=(4.2,1.6,1.3),tf_passerelle=(4.4,1.3,.2),tf_grillage=(4.,.3,.6),tf_sacs=(2.7,1.25,1.7),tf_mat=(1.,1.,9.))
 def emprise(n): return next(EMP[k] for k in sorted(EMP,key=len,reverse=True) if n.startswith(k))
 if __name__=='__main__': print(len(INST),'objets',len(BAT),'batiments')
 # coffres : u, v, z, tour

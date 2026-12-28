@@ -187,7 +187,11 @@ def pompe(B):
     B.loin or(B.tuyau([(.8,0,1.2),(.8,0,2.1),(.8,1.5,2.1),(.8,1.5,0)],.13,PE,JAUNE),B.tuyau([(1.,0,.8),(1.7,0,.8),(1.7,0,0)],.13,PE,GRIS))
 # ---------- 2e serie : de vrais ensembles (train, tuyaux bas, bacs, ferraille) ----------
 def bogie(B,x):
-    for s in(-1,1): [B.tube([(x+a,s*.72-.07,.62),(x+a,s*.72+.07,.62)],.42,PE,16 if B.pres else 8,SOMBRE,True) for a in(-.85,.85)];B.boite(SOL,x-1.35,x+1.35,s*.95-.08,s*.95+.08,.5,.82,PE,"xXyYzZ",NOIR);B.loin or [B.boite(SOL,x+a-.16,x+a+.16,s*1.02-.07,s*1.02+.07,.46,.78,PE,"xXyYzZ",GRIS) for a in(-.85,.85)]
+    "steel wheels, flange inside, bright tread, on their axle; 1,44 m apart like the rails"
+    for a in(-.85,.85):
+        for s in(-1,1): B.tube([(x+a,s*.72-.07,.62),(x+a,s*.72+.07,.62)],.42,PE,18 if B.pres else 8,GRIS,True);B.loin or(B.tube([(x+a,s*.62-.02,.62),(x+a,s*.62+.02,.62)],.47,PE,18 if B.pres else 8,SOMBRE,True),B.tube([(x+a,s*.80-.012,.62),(x+a,s*.80+.012,.62)],.30,PE,14,SOMBRE,True),B.tube([(x+a,s*.82-.03,.62),(x+a,s*.82+.03,.62)],.12,PE,10,GRIS,True))
+        B.loin or B.tube([(x+a,-.7,.62),(x+a,.7,.62)],.085,PE,8,GRIS)
+    for s in(-1,1): B.boite(SOL,x-1.35,x+1.35,s*.98-.07,s*.98+.07,.62,.9,PE,"xXyYzZ",NOIR);B.loin or [B.boite(SOL,x+a-.14,x+a+.14,s*1.02-.08,s*1.02+.08,.5,.8,PE,"xXyYzZ",SOMBRE) for a in(-.85,.85)]
 def chassis(B,L,t=SOMBRE):
     h=L/2;B.boite(SOL,-h,h,-1.2,1.2,1.02,1.24,PE,"xXyYzZ",t);[B.boite(SOL,-h,h,s*1.22-.07,s*1.22+.07,.9,1.28,PE,"xXyYzZ",t) for s in(-1,1)];[bogie(B,x) for x in(-h+2.1,h-2.1)]
     if B.loin: return

@@ -3,6 +3,8 @@ a lancer avec le python de Blender (numba), sans verrou"""
 import sys,os,json,math,numpy as np
 from numba import njit
 D='/tmp/claude-0/s/676820219990/scratchpad/equipes/braise/';sys.path.insert(0,D+'donnees')
+
+if 'pose' in sys.argv: os.environ['SANS_APPUIS']='1'
 import lieu_br as LB,plan_br as PB
 from scipy import ndimage as nd
 ZL=0.;PRET=sys.argv[1].rstrip('/')+'/';POSE='pose' in sys.argv;C=json.load(open(PRET+'m2_carte.json'));G=json.load(open(PRET+'m2_jeu.json'));AV=D+'donnees/avant_br.npz'
@@ -131,7 +133,7 @@ if __name__=='__main__':
     garde=[q for q in hand if dans(q[1],q[2]) and dr_(q[1],q[2])>4.8 and pb(q[1],q[2],.9)];print('objets poses a la main',len(garde),'| ecartes',[(q[0],round(q[1]),round(q[2])) for q in hand if q not in garde])
     zc=lambda u,v:min(sol(u+a,v+b,H) for a in(-2,0,2) for b in(-1,0,1));garde+=[[n,u,v,round(sol(u,v,H)-.06+2.6,2),float(a)] for n,u,v,a in LB.ETAGE];garde+=LB.barrages(G)+LB.rideaux(G,dans);hand=garde
     clo=LB.murs(G,co,lambda u,v,q:dans(u,v) and pb(u,v,q) and float(dr_(u,v))>4.9 and all(math.hypot(u-o[1],v-o[2])>(4.4 if o[0][:9] in('br_camion','br_soute','tf_conten','br_wagon_') else 2.6) for o in hand if o[3] is None))
-    print('murs en un seul tenant',len(clo));aj=[];inst=garde+clo
+    print('murs en un seul tenant',len(clo));aj=[] if POSE else json.load(open(fa));inst=garde+clo+aj
     u,v,x,y,h,gz,V=etat(inst,H,G);D_=LB.dedans(co,u,v);dr=LB.droutes(G,x,y);zz=np.arange(NZ)[None,None];terre=zz<gz[...,None];rng=np.random.default_rng(5);SOLi=np.arange(NU)[:,None],np.arange(NV)[None]
     couv=lambda V:(V[SOLi[0],SOLi[1],gz+3]|V[SOLi[0],SOLi[1],gz+4])
     BATm=~np.array(LB.nd.map_coordinates(LB.empreinte().astype(float),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)>1.2)

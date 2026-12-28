@@ -33,16 +33,20 @@ for n in list(C['inst']):
     if not O: del C['inst'][n]
 C['coffres']=[q for q in C['coffres'] if q[4]!=NOM and not dans(q[0],q[1])];C['bat']=[b for b in C['bat'] if b['n'] not in MIENS];C['panneaux']=[q for q in C['panneaux'] if not dans(q[1],q[2])]
 f=lambda u,v,z,a:[*(round(k,3) for k in PB.W(u,v)),round(z+ZL,3),round((PB.TOUR+a)%360,2)]
-def au_sol(u,v,n):
-    """at the lowest of its corners, so that nothing floats"""
-    x,y=PB.W(u,v);return round(min(sol(x+a,y+b) for a in(-.7,0,.7) for b in(-.7,0,.7)) if not n.startswith(('br_mur','br_soute','tf_cont','br_bac','br_tuyaux','br_portail','br_wagon','br_loco')) else sol(x,y)-.06,3)
+def au_sol(u,v,n,a=0.):
+    """at the lowest of its corners, so that nothing floats; a wall: at the lowest of its two ends (its foot goes 70 cm down)"""
+    x,y=PB.W(u,v)
+    if n.startswith(('br_mur','br_bac')): c,s=math.cos(math.radians(PB.TOUR+a)),math.sin(math.radians(PB.TOUR+a));return round(max(min(sol(x+c*k,y+s*k) for k in(-2.9,-1.5,0,1.5,2.9)),sol(x,y)-.8)-.06,3)
+    return round(min(sol(x+a_,y+b) for a_ in(-.7,0,.7) for b in(-.7,0,.7)) if not n.startswith(('br_soute','tf_cont','br_tuyaux','br_portail','br_wagon','br_loco')) else sol(x,y)-.06*(not n.startswith(('br_wagon','br_loco'))),3)
 for n,u,v,z,a in LB.BATS: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q+[1])      # l'echelle 1 est obligatoire : sans elle les portes n'ont pas de place (NaN) et ne s'ouvrent jamais
+RETIRE=[(437.0,-349.0),(541.4,-405.6)]      # deux objets dont un coin restait en l'air au bord de la rue
 for n,u,v,z,a in B['garde']+B['cloture']+aj:
+    if any(math.hypot(PB.W(u,v)[0]-x_,PB.W(u,v)[1]-y_)<1. for x_,y_ in RETIRE): continue
     q=f(u,v,0 if z is None else z,a);
-    if z is None: q[2]=au_sol(u,v,n)
+    if z is None: q[2]=au_sol(u,v,n,a)
     if not n.startswith(('br_','tf_')): old=next((o for o in C['inst'].get(n,[]) if len(o)>4),None);q=q+list(old[4:]) if old else q
     C['inst'].setdefault(n,[]).append(q)
-for u,v,z,a in B['coffres']: C['coffres'].append(f(u,v,z,a)+[NOM])
+# coffres et butin : poses apres, par final/butin_lieux.py, a partir des points de bots
 G['coffres'],G['panneaux']=C['coffres'],C['panneaux'];G['shops']=[s if not dans(s[0],s[1]) else s for s in G['shops']]
 # bots : mes points a la place des anciens, cousus aux voisins
 bo=G['bots'];g=[i for i,q in enumerate(bo['points']) if not dans(q[0],q[1])];re_={i:k for k,i in enumerate(g)};P2=[bo['points'][i] for i in g];LL=[[re_[a],re_[b]] for a,b in bo['liens'] if a in re_ and b in re_];n0=len(P2);pts=[f(q[0],q[1],q[2],0)[:3]+[q[3]] for q in B['points']];pr=[i for i,q in enumerate(P2) if abs(q[0]-PB.O[0])<165 and abs(q[1]-PB.O[1])<165];ra=0

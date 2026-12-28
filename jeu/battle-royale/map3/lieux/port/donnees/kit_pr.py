@@ -69,16 +69,18 @@ def mur_p(B,k=0,L=6.1,H=2.6):
         for r in(repere((a,-.17),(b_,-.17))[0],repere((b_,.17),(a,.17))[0]): B.loin or(sale2(B,r,b_-a,0,h,k*5+i),es(B,r,('mouil','q2','q3','mouil','q1')[(k+i*2)%5],1.0 if T else 3.,1.75,.9 if T else 1.5))
         b3(B,a-.2,a+.2,-.27,.27,-.4,H+.18,BB,"xXyYZ",ch=.02)
     b3(B,L/2-.2,L/2+.2,-.27,.27,-.4,H+.18,BB,"xXyYZ",ch=.02)
-def wagon(B):
-    """a goods van standing on two bogies, its doors open on both sides: one walks through"""
-    X,Y,z,h=6.5,1.42,1.0,3.55;b3(B,-X,X,-Y,Y,.72,z,PE,"xXyYzZ",SOMBRE);plancher(B,-X+.05,X-.05,-Y+.05,Y-.05,z+.03,.05,W_)
-    for s,p,q in((-1,(-X,-Y),(X,-Y)),(1,(X,Y),(-X,Y))): r,L=repere(p,q);mur(B,p,q,z,h,.07,ROU,W_,trous=[(5.5,7.5,z,3.25)]);B.loin or [B.boite(r,u-.04,u+.04,z,h,0,.06,ROU,"xXYZ") for u in np.linspace(.04,L-.04,15 if B.pres else 5) if not 5.45<u<7.55];B.boite(r,7.5,9.5,z-.02,3.3,.07,.12,PE,"xXyYzZ",BORDEAUX);B.loin or(B.boite(r,3.4,9.6,3.3,3.38,.03,.15,PE,"xXyYzZ",SOMBRE),es(B,r,'port',2.7,2.5,3.6,.5,.07),es(B,r,'q3',11.,2.2,.9,dz=.07),sale2(B,r.a(0,0,.06),L,z,h,3))
-    for x0,x1 in((-X,-X+.07),(X-.07,X)): b3(B,x0,x1,-Y,Y,z,h,ROU,"xXyYzZ")
-    P=[(-Y-.1,h-.02),(Y+.1,h-.02),(Y*.6,h+.32),(0,h+.42),(-Y*.6,h+.32)];r=R((0,0,0),(0,1,0),(0,0,1));B.profil((-X-.1,0,0),(X+.1,0,0),(0,0,1),[(-a,b_) for a,b_ in P][::-1],MT) if 0 else prisme(B,[(a,b_) for a,b_ in P],-X-.1,X+.1,PE,GRIS,R((0,0,0),(0,1,0),(-1,0,0),(0,0,1)))
-    for x in(-4.6,4.6):
-        b3(B,x-1.2,x+1.2,-.9,.9,.5,.72,PE,"xXyYzZ",SOMBRE);[B.tube([V3(x+a,s*.72,.44),V3(x+a,s*.86,.44)],.44,PE,14 if B.pres else 7,BRUN,True) for a in(-.85,.85) for s in(-1,1)]
-    for s in(-1,1): [B.tube([V3(s*X,y,1.05),V3(s*(X+.45),y,1.05)],.09,PE,6,SOMBRE,True) for y in(-.8,.8)];b3(B,-.7,.7,s*(Y+.34)-.32,s*(Y+.34)+.32,-.1,.52,WC);
-    B.pres and(b3(B,-5.6,-4.3,-.9,.1,z+.03,z+.95,WC),b3(B,4.2,5.6,-.2,1.1,z+.03,z+1.05,WC))
+def cabane(B,g=0):
+    """a fishermen's hut on a concrete footing that goes down into the ground, its doors open on both sides: one walks through. The player refused the goods vans of before (brown wheels, no rails)"""
+    X,Y,z,h=6.5,1.42,.14,2.75;m,m2,tt=((ROU,W_,GRIS),(TUR,W_,BORDEAUX),(BLC,W_,BLEU))[g];b3(B,-X-.12,X+.12,-Y-.12,Y+.12,-.9,z-.03,BB,"xXyYzZ");plancher(B,-X+.05,X-.05,-Y+.05,Y-.05,z,.05,W_)
+    for s,p,q in((-1,(-X,-Y),(X,-Y)),(1,(X,Y),(-X,Y))):
+        r,L=repere(p,q);F=[(2.2,3.3,1.15,2.05),(10.2,11.3,1.15,2.05)];mur(B,p,q,z,h,.09,m,m2,trous=[F[0],(5.5,7.5,z,2.4),F[1]])
+        if not B.loin:
+            for o in F: [B.boite(r,*b_,-.02,.05,PE,"xXyYZz",BL_) for b_ in((o[0]-.08,o[0],o[2]-.08,o[3]+.08),(o[1],o[1]+.08,o[2]-.08,o[3]+.08),(o[0],o[1],o[3],o[3]+.08),(o[0]-.12,o[1]+.12,o[2]-.12,o[2]))];B.pres and B.boite(r,(o[0]+o[1])/2-.025,(o[0]+o[1])/2+.025,o[2],o[3],-.06,-.02,PE,"xXYZ",BL_)
+            [B.boite(r,u,u+.1,z,2.5,-.09,.05,PE,"xXyYZ",BL_) for u in(5.4,7.5)];B.boite(r,5.4,7.6,2.4,2.5,-.09,.05,PE,"xXyYZz",BL_);B.boite(r,7.7,9.6,z+.05,2.38,.05,.11,W_,"xXyYZz");B.boite(r,5.3,9.8,2.52,2.58,.03,.13,PE,"xXyYzZ",SOMBRE)
+            [B.boite(r,u-.07,u+.07,z,h,0,.05,PE,"xXYZ",BL_) for u in(.07,L-.07)];sale2(B,r,L,z,h,g*3+2);s<0 and es(B,r,('n1','n2','n3')[g],4.3,2.38,1.7,dz=.016)
+    for x0,x1 in((-X,-X+.09),(X-.09,X)): b3(B,x0,x1,-Y,Y,z,h,m,"xXyYzZ")
+    P=[(-Y-.32,h-.10),(0,h+.72),(Y+.32,h-.10)];prisme(B,P,-X-.25,X+.25,MT,0,R((0,0,0),(0,1,0),(-1,0,0),(0,0,1)))
+    if B.pres: b3(B,-5.9,-4.5,-1.25,-.55,z,z+.8,WC);b3(B,4.4,5.9,.45,1.25,z,z+.75,W_);[bouee_(B,-2.75+.42*i,-Y-.13,1.80-.25*(i%2),.11,(ORANGE,JAUNE,BL_)[(i+g)%3]) for i in range(4)];anneau_corde(B,5.,.85,z+.75,.3,3)
 def glace(B):
     r=murs4(B,-1.7,1.7,-1.2,1.2,.1,2.6,dict(s=[(-1.2,.3,1.05,2.1,'v'),(.65,1.5,.1,2.2)]),BLC,BLC,.1,tf=BLEU,g=3,hab=False);b3(B,-1.8,1.8,-1.3,1.3,-.2,.1,BB);b3(B,-1.9,1.9,-1.45,1.35,2.6,2.75,PE,"xXyYzZ",BLEU);enseigne(B,r['s'],'glace',1.7,3.05,1.9);b3(B,-1.3,.4,-1.45,-1.15,.98,1.05,W_);store(B,r['s'],.35,2.2,3.1,BLEU,1.) if B.pres else None;b3(B,-1.4,1.4,.5,1.0,.1,1.0,PE,"xXyYZ",CIELP)
 def bitte(B): B.tour((0,0,0),[(.30,0),(.30,.06),(.19,.10),(.17,.42),(.30,.50),(.31,.60),(.22,.68),(0,.70)],PE,14 if B.pres else 7,SOMBRE);b3(B,-.4,.4,-.4,.4,-.05,.03,PE,"xXyYZ",JAUNE,False);B.bloc(SOL,-.26,.26,-.26,.26,0,.68);B.pres and anneau_corde(B,0,0,.08,.27,3)
@@ -88,7 +90,7 @@ def bouees_(B):
     B.bloc(SOL,-.6,1.85,-.5,.85,0,1.05);tub(B,[(-.5,-.8,.08),(1.6,-.9,.08)],.07,BRUN)
 def ancre(B): b3(B,-.9,.9,-.5,.5,0,.4,BB);tub(B,[(0,0,.4),(0,.15,2.3)],.11,SOMBRE,col=True);tub(B,[(-.7,.15,2.1),(.7,.15,2.1)],.07,SOMBRE);tub(B,[(-.95,-.1,1.35),(-.6,-.1,.75),(0,0,.55),(.6,-.1,.75),(.95,-.1,1.35)],.13,SOMBRE,col=True);B.pres and tub(B,[(.2*math.cos(a)*1.,.15,2.5+.2*math.sin(a)) for a in np.linspace(0,6.28,10)],.04,SOMBRE)
 def etal(B,g=0):
-    r=sols(0,0,0,0);b3(B,-1.4,1.4,-.5,.5,.12,.82,PE,"xXyYz",(BLEU,TUR and VERT)[g%2]);s=R((0,0,.88),(1,0,0),N3(V3(0,1,.12)));B.boite(s,-1.45,1.45,-.58,.58,-.06,.04,PE,"xXyYzZ",BL_);[b3(B,x,x+.03,-.56,.56,.9,1.0,PE,"xXyYZ",GRIS,False) for x in(-1.45,-.48,.48,1.42)]
+    r=sols(0,0,0,0);b3(B,-1.4,1.4,-.5,.5,-.12,.82,PE,"xXyYz",(BLEU,TUR and VERT)[g%2]);s=R((0,0,.88),(1,0,0),N3(V3(0,1,.12)));B.boite(s,-1.45,1.45,-.58,.58,-.06,.04,PE,"xXyYzZ",BL_);[b3(B,x,x+.03,-.56,.56,.9,1.0,PE,"xXyYZ",GRIS,False) for x in(-1.45,-.48,.48,1.42)]
     for i in range(3): poissons(B,s,-1.4+i*.95,-.5+i*.95,-.5,.5,.045,g*7+i,13,(ROSE,ORANGE,CIELP)[(i+g)%3])
     B.pres and(B.boite(R((-1.0,.52,1.2),(1,0,0),(0,0,1)),-.32,.32,-.3,.3,-.02,.02,W_),es(B,R((-1.0,.49,1.2),(1,0,0),(0,0,1)),'prix',0,0,.58))
 def lampe_q(B):
@@ -99,7 +101,7 @@ def fenwick(B):
     b3(B,-.9,.75,-.55,.55,.28,.95,PE,"xXyYzZ",JAUNE,ch=.05);b3(B,-1.05,-.6,-.52,.52,.5,1.25,PE,"xXyYzZ",SOMBRE,ch=.05);b3(B,-.45,.05,-.26,.26,.95,1.1,PE,"xXyYZ",NOIR);[tub(B,[(-.75,s*.48,1.2),(-.6,s*.48,2.1),(.35,s*.48,2.1),(.6,s*.48,.95)],.035,SOMBRE) for s in(-1,1)];b3(B,-.65,.4,-.5,.5,2.1,2.15,PE,"xXyYzZ",JAUNE)
     [b3(B,.85,.95,s*.3-.05,s*.3+.05,.1,2.5,PE,"xXyYZ",SOMBRE) for s in(-1,1)];b3(B,.95,1.0,-.5,.5,.35,.75,PE,"xXyYzZ",SOMBRE);[b3(B,1.0,2.05,s*.28-.06,s*.28+.06,.3,.35,PE,"xXyYzZ",GRIS) for s in(-1,1)];[B.tube([V3(x,s*.36,.28),V3(x,s*.56,.28)],.28,PE,12 if B.pres else 6,NOIR,True) for x in(-.65,.5) for s in(-1,1)]
     B.bloc(SOL,-1.05,.95,-.56,.56,0,1.25)
-KPR=dict(pr_filets=filets,pr_filets2=lambda B:filets(B,1),pr_casiers=casiers_,pr_casiers2=lambda B:casiers_(B,4),pr_caisses=caisses_,pr_caisses2=lambda B:caisses_(B,3),pr_bateau=bateau,pr_bateau2=lambda B:bateau(B,1),pr_barque=lambda B:bateau(B,2,False),pr_barque2=lambda B:bateau(B,3,False),pr_tracteur=tracteur,pr_tracteur2=lambda B:tracteur(B,1),pr_bobines=bobines3,pr_mur=mur_p,pr_mur2=lambda B:mur_p(B,1),pr_mur12=lambda B:mur_p(B,0,12.2),pr_mur12b=lambda B:mur_p(B,1,12.2),pr_wagon=wagon,pr_glace=glace,pr_remorque=remorque,pr_remorque2=lambda B:remorque(B,1),pr_bitte=bitte,pr_cordages=cordages,pr_bouees=bouees_,pr_ancre=ancre,pr_etal=etal,pr_etal2=lambda B:etal(B,1),pr_lampe=lampe_q,pr_fenwick=fenwick)
+KPR=dict(pr_filets=filets,pr_filets2=lambda B:filets(B,1),pr_casiers=casiers_,pr_casiers2=lambda B:casiers_(B,4),pr_caisses=caisses_,pr_caisses2=lambda B:caisses_(B,3),pr_bateau=bateau,pr_bateau2=lambda B:bateau(B,1),pr_barque=lambda B:bateau(B,2,False),pr_barque2=lambda B:bateau(B,3,False),pr_tracteur=tracteur,pr_tracteur2=lambda B:tracteur(B,1),pr_bobines=bobines3,pr_mur=mur_p,pr_mur2=lambda B:mur_p(B,1),pr_mur12=lambda B:mur_p(B,0,12.2),pr_mur12b=lambda B:mur_p(B,1,12.2),pr_cabane=cabane,pr_cabane2=lambda B:cabane(B,1),pr_cabane3=lambda B:cabane(B,2),pr_glace=glace,pr_remorque=remorque,pr_remorque2=lambda B:remorque(B,1),pr_bitte=bitte,pr_cordages=cordages,pr_bouees=bouees_,pr_ancre=ancre,pr_etal=etal,pr_etal2=lambda B:etal(B,1),pr_lampe=lampe_q,pr_fenwick=fenwick)
 if __name__=='__main__':
     P=Paquet();A=sys.argv[1:]
     for n in KPR:

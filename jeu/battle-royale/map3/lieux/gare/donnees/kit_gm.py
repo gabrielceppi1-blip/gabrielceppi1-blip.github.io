@@ -6,7 +6,7 @@ def voie(B,L=16.,fin=0):
     if not B.loin:
         n=round(L/(.66 if B.pres else 1.32))
         for i in range(n): x=-L/2+(i+.5)*L/n;bx(B,SOL,x-.13,x+.13,-1.22,1.22,.06,.2,W_,"xXyYZ" if B.pres else "Z",0,False,'y')
-    for s in(-1,1): bx(B,SOL,-L/2,L/2,s*.755-.06,s*.755+.06,.2,.235,PE,"yYZ" if B.pres else "Z",BRUN);bx(B,SOL,-L/2,L/2,s*.755-.035,s*.755+.035,.235,.35,PE,"yYZ",GRIS);B.bloc(SOL,-L/2,L/2,s*.755-.05,s*.755+.05,.07,.35,"yYZ")
+    for s in(-1,1): bx(B,SOL,-L/2,L/2,s*.755-.06,s*.755+.06,.2,.235,ACI,"yYZ" if B.pres else "Z",0);bx(B,SOL,-L/2,L/2,s*.755-.035,s*.755+.035,.235,.35,ACI,"yYZ",0);B.bloc(SOL,-L/2,L/2,s*.755-.05,s*.755+.05,.07,.35,"yYZ")
 def buttoir(B):
     [B.tube([(-.9,s*.75,.1),(.35,s*.75,1.15)],.07,PE,6,ROUGE) for s in(-1,1)];[bx(B,SOL,.28,.5,s*.75-.12,s*.75+.12,0,1.45,PE,"xXyYZ",ROUGE,True) for s in(-1,1)];bx(B,SOL,.1,.36,-1.35,1.35,.85,1.3,W_,"xXyYzZ",0,True);[B.tube([(-.05,s*.86,1.07),(.1,s*.86,1.07)],.2,PE,10,SOMBRE,True) for s in(-1,1)];bx(B,SOL,.38,.62,-1.3,1.3,0,.7,BB,"xXyYZ",0,True)
 def quai(B,trou=None,g=0,L=16.,W=6.4):
@@ -29,8 +29,12 @@ def rampe_q(B,W=6.4,L=9.):
 # ---------- trains ----------
 def essieux(B,X,t=SOMBRE):
     for x in X:
-        for s in(-1,1): B.tube([(x,s*.70,.80),(x,s*.84,.80)],.45,PE,14 if B.pres else 8,NOIR,True);B.pres and B.tube([(x,s*.84,.80),(x,s*.90,.80)],.30,PE,10,GRIS,True)
-        B.loin or B.tube([(x,-.7,.8),(x,.7,.8)],.07,PE,6,SOMBRE)
+        for s in(-1,1):
+            n=20 if B.pres else 10;B.tube([(x,s*.72,.80),(x,s*.84,.80)],.45/math.cos(math.pi/n),ACI,n,0,True)
+            if B.loin: continue
+            B.tube([(x,s*.685,.80),(x,s*.72,.80)],.505,ACI,n,0,True);B.tube([(x,s*.84,.80),(x,s*.846,.80)],.36,PE,n,NOIR,True)
+            if B.pres: B.tube([(x,s*.846,.80),(x,s*.90,.80)],.12,ACI,10,0,True);[B.tube([(x+.27*math.cos(a),s*.848,.8+.27*math.sin(a)),(x+.27*math.cos(a),s*.856,.8+.27*math.sin(a))],.055,PE,8,SOMBRE,True) for a in np.arange(0,6.28,1.257)];bx(B,SOL,x-.11,x+.11,min(s*.9,s*1.03),max(s*.9,s*1.03),.68,.92,PE,"xXyYzZ",SOMBRE)
+        B.loin or B.tube([(x,-.7,.8),(x,.7,.8)],.075,ACI,8,0)
 def chassis(B,L,bog=True,t=SOMBRE):
     X=[s*(L/2-2.4)+u for s in(-1,1) for u in((-.95,.95) if bog else (0,))];essieux(B,X)
     if bog and not B.loin: [bx(B,SOL,s*(L/2-2.4)-1.4,s*(L/2-2.4)+1.4,e*.98-.08,e*.98+.08,.62,.95,PE,"xXyYzZ",SOMBRE) for s in(-1,1) for e in(-1,1)]

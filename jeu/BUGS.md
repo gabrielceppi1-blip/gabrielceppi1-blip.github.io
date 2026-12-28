@@ -25,7 +25,7 @@
 
 ## TÔLE-FROIDE, photos du joueur (28 déc., 10 h, V2.8.1) : à réparer en priorité
 1. Conteneurs ouverts : parois et toit invisibles vus de l'intérieur, on voit le ciel à travers.
-2. Butin (caisses de munitions, armes) qui flotte à 3 à 5 m du sol, au-dessus des allées.
+2. Butin (caisses de munitions, armes) qui flotte à 3 à 5 m du sol, au-dessus des allées. → **cause trouvée** : chaque grand objet neuf (mur, camion, bateau, quai) portait l'étiquette d'un vieil entrepôt et semait 9 butins et des coffres autour de lui. Réparé (`ile_m2.js`, `regles.js`, `butin_lieux.py`), essai en cours.
 3. Quai de béton et dalles : vide visible dessous (roche et herbe), bords coupés net dans l'herbe, poutre blanche posée au hasard.
 4. Lettres coupées et noms de conteneurs (NORDAL à changer), « TF 12 » abîmé, rouille en taches toutes pareilles.
 5. Panneaux noirs (dos des palissades) au loin ; bout des piles de planches en gros pixels.

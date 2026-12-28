@@ -17,3 +17,9 @@ Une équipe ne rend plus un lieu « jamais essayé ». Dans l'ordre : construire
 11. Plus de 600 dessins ou de 1,5 million de triangles, programme graphique fabriqué pendant le jeu.
 **Mémo (NOTE_FIN.md)** : ajouter une ligne « Essai bots : tant de bugs trouvés, tant réparés, reste … ». Un défaut de l'outil lui-même (il se trompe) se note, on ne maquille pas le résultat.
 Limite élargie : 10 étapes de plus que ta mission pour cet essai et ses réparations.
+
+## Avant les bots : rien ne flotte (28 déc., le joueur l'a vu sur le port)
+- `S/blender/env/bin/python S/equipes/final/flotte.py <pret> NOM-DU-LIEU` (12 s, sans verrou) : liste tout objet qui flotte, a un bout dans le vide ou s'enfonce. **Corriger chaque ligne FLOTTE et VIDE** (sauf ce qui pend exprès : crochet de grue, passerelle, bateau). Le jeu ne sait pas pencher un objet : dans une pente, aplanir le sol dessous avant de poser les nappes, ou poser l'objet ailleurs.
+- Un véhicule a des roues noires ou en métal, jamais marron ; un wagon a ses rails. Regarder chaque modèle neuf de près, sous et derrière.
+- **Coffres et butin : ne plus en poser.** `final/butin_lieux.py` les place tout seul dans chaque lieu fini (au sol, contre un mur, joignables), à partir des points de bots. Il faut donc de bons points de bots, aussi à l'intérieur et aux étages.
+- Un bâtiment qui a des portes se pose avec l'échelle : `[x, y, z, tour, 1]`, sinon ses portes sont invisibles.

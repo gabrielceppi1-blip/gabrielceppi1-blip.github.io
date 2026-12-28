@@ -18,7 +18,7 @@ def formes(G):
     ru=ru.difference(ro.buffer(1.2)).difference(im);pl=sh.Polygon(w(PB.PLACE)).buffer(-1.).buffer(2.5).buffer(-1.5).union(C.buffer(13.4,quad_segs=16).difference(C.buffer(8.5,quad_segs=16))).difference(sh.LineString(w([(-84,-7.05),(-60,-7.05)])).buffer(1.75,cap_style='flat')).difference(ru).difference(im).difference(ro.buffer(5.))
     tr=sh.union_all([ru.buffer(1.9),sh.union_all([b.buffer(3.4 if n not in('depot','rotonde') else 2.2) for n,b in ba.items()])]).buffer(1.4).buffer(-1.4).difference(ro.buffer(5.)).difference(ru).difference(pl).difference(im).difference(C.buffer(8.6)).difference(sh.Polygon(w([(-78,-46.),(78,-46.),(78,1.1),(-78,1.1)])));tr=sh.union_all([g for g in sh.get_parts(tr) if g.geom_type=='Polygon' and g.area>2.])
     return dict(rue=ru,trot=tr,place=pl,axes=AX,routes=ro,bati=im)
-FO={};NIV={};contour=PB.contour_l;dedans=PB.dedans
+WAG=('gm_couvert','gm_couvert2','gm_citerne','gm_voiture','gm_voiture2','gm_tomb','gm_loco');FO={};NIV={};contour=PB.contour_l;dedans=PB.dedans
 def droutes(G,x,y):
     u,v=L(np.asarray(x,float),np.asarray(y,float));d=np.full(np.shape(u),1e9)
     for P in PB.routes(G,175):
@@ -35,6 +35,12 @@ def refait(H,S,G):
     poi=np.zeros(U.shape);so=np.zeros(U.shape);cu=np.zeros(U.shape)
     for n,d in DB.items(): e=1-s01((d-2.4)/7.);w=e/(np.maximum(d,0)+.6);poi=np.maximum(poi,e);so+=w;cu+=w*(ZB[n]+PIED.get(n,-.17))
     cible=cible*(1-poi)+cu/np.maximum(so,1e-9)*poi
+    KM,NU_,DE_=np.zeros(U.shape),np.zeros(U.shape),np.zeros(U.shape)       # flat under every wagon and every long object: the game cannot tilt them
+    for n_,a_,b__,g_ in json.load(open(D+'donnees/hauts.json'))+[[q[0],q[1],q[2],q[4]] for q in PB.SOL_OBJ if q[0] in PB.HAUTS]:
+        hx,hy=(9.4,3.) if n_ in WAG else (PB.HAUTS[n_][0]+.5,PB.HAUTS[n_][1]+.6)
+        if hx<2.2: continue
+        t_=math.radians(g_);X_,Y_=(U-a_)*math.cos(t_)+(V-b__)*math.sin(t_),-(U-a_)*math.sin(t_)+(V-b__)*math.cos(t_);d_=np.hypot(np.maximum(abs(X_)-hx,0),np.maximum(abs(Y_)-hy,0));w_=(d_<=.7)&(DBM>.3);z_=float(np.mean(cible[w_])) if w_.any() else 0.;k_=1-s01(d_/(4.5 if n_ in WAG else 3.));KM=np.maximum(KM,k_);NU_+=k_**6*z_;DE_+=k_**6
+    cible=cible*(1-KM)+NU_/np.maximum(DE_,1e-9)*KM
     # the yard : flat, at the level of the true rail ; the turntable
     pl=1-s01(rectd(-79,79,-46.6,.0)/5.);cible=np.where((V>.4)&(abs(U)<38),cible,cible*(1-pl)-.05*pl);k=1-s01((np.hypot(U-PB.ROT[0],V-PB.ROT[1])-13.4)/5.);k=np.where(DB['rotonde']<2.5,1.,k);cible=cible*(1-k)-.06*k;cible=np.where((V<=.4)&(V>-46.6)&(abs(U)<66),np.minimum(cible,-.05),cible);cible=np.where(DBM<-.4,cible-.35,cible)
     m=np.where(De,1.,0.)*s01((dr-4.4)/4.);m=nd.gaussian_filter(np.maximum(s01(nd.distance_transform_edt(co)/7.),(DBM<5.)*1.)*m,1.)*(dr>4.4);m=np.where((abs(U)<80)&(V<2)&(V>-47)&(DRL>3.6),1.,m);m=m*s01((DRL-3.4)/1.);hb=h*(1-m)+cible*m

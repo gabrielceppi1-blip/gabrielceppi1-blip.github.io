@@ -116,7 +116,7 @@ def pignon(B):
 def tunnel(B):
     """origin: middle of the passage at the level of the ground; x along the tracks, y north"""
     U0=PG.BAT_T;y0,y1=U0['y0'],U0['y1'];zf,zc=-2.9,-.3;w=1.7;ES=U0['esc']
-    dalle_poly(B,rc(-w-.3,w+.3,y0-.3,y1+.3),zf,.2,(),CA,BB,2.2);dalle_poly(B,rc(-w-.3,w+.3,y0-.3,y1+.3),zc+.24,.24,(),BB,BLC,2.4)
+    dalle_poly(B,rc(-w-.3,w+.3,y0-.3,y1+.3),zf,.45,(),CA,BB,2.2);dalle_poly(B,rc(-w-.3,w+.3,y0-.3,y1+.3),zc+.24,.24,(),BB,BLC,2.4)
     TR=[(c-1.1,c+1.1) for c in ES];TW=[(y1-b_,y1-a,zf,zc-.02) for a,b_ in TR];TW=[(max(.0,a),b_,c,d) for a,b_,c,d in TW]
     for p,q,O in(((-w,y1),(-w,y0),TW),((w,y0),(w,y1),[]),((-w-.2,y0),(w+.2,y0),[]),((w+.2,y1),(-w-.2,y1),[])):       # inside faces look in: thick walls seen from both sides
         mur6(B,q,p,zf-.1,zc,.22,FA,BB,trous=[(math.dist(p,q)-o[1],math.dist(p,q)-o[0],o[2],o[3]) for o in O][::-1])

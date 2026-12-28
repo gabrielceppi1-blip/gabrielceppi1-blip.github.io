@@ -38,6 +38,14 @@ def empreinte():
     return d
 SOLS=np.load(os.path.dirname(os.path.abspath(__file__))+'/sols_br.npz') if os.path.exists(os.path.dirname(os.path.abspath(__file__))+'/sols_br.npz') else None
 BZ={}       # z local de chaque batiment, calcule par refait
+PLAT={'tf_conteneur':(3.1,1.3),'br_camion':(5.6,1.3),'br_tubes':(3.1,1.4),'br_carcasses':(2.1,3.),'br_cuve_couchee':(3.7,1.6),'br_echangeur':(3.8,1.4),'br_transfo':(2.3,1.5),'br_palettes':(1.4,.7),'br_soute':(4.3,3.3),'br_cuve_v':(1.5,1.5),'br_silo':(1.6,1.6),'tf_benne':(2.6,1.2),'br_pompe':(1.6,1.6),'br_tuyaux':(3.,.9),'br_portail':(5.4,1.),'br_ferraille':(3.8,3.),'br_tas_charbon':(4.6,3.6),'tf_caisse_g':(.8,.7),'tf_bobine':(.9,.9),'tf_planches':(1.6,.7),'tf_sacs':(1.4,.7),'tf_muret':(1.6,.5)}
+def appuis():
+    "the big things already placed (bots_br.json, ajouts_br.json); nothing while verifie_br chooses their places"
+    if os.environ.get('SANS_APPUIS'): return []
+    f=os.path.dirname(os.path.abspath(__file__));o=[]
+    for n in('bots_br.json','ajouts_br.json'):
+        if os.path.exists(f+'/'+n): j=json.load(open(f+'/'+n));o+=j if isinstance(j,list) else j['garde']+j['cloture']
+    return o
 def refait(H,S,G):
     """change H et S sur place ; rend ZL"""
     h0=H[I0:I1,J0:J1].copy();C=contour(G);De=dedans(C,U,V);dr=droutes(G,_x,_y);co=nd.distance_transform_edt(De);ZL=float(np.median(h0[De&(dr>6)]));h=h0-ZL;n1,n2,n3=bruit(5.5,1),bruit(2.4,2),bruit(12,3)
@@ -47,13 +55,22 @@ def refait(H,S,G):
         if not b[4]: continue
         d=dbat(b);z=round(float(np.median(li[d<1])),2) if not est(b[0]) else round(base+PB.EST[est(b[0])],2);BZ[b[0]]=z;k=1-s01((d-1.)/6.);cible=cible*(1-k)+(z-.03+.05*n2*(d>.6))*k
     if SOLS is not None:      # la voie ferree : un profil doux
-        a_,b_=PB.RAIL;d,s_=dligne(PB.RAIL);t_=np.linspace(0,1,120);pz=[float(np.median(li[(abs(s_-q)<.02)&(d<3)])) for q in t_];pz=nd.gaussian_filter1d(np.array(pz),24.,mode='nearest');k=1-s01((d-2.2)/3.);cible=cible*(1-k)+np.interp(s_,t_,pz)*k
+        a_,b_=PB.RAIL;d,s_=dligne(PB.RAIL);zr_=float(np.median(li[d<2.5]));k=1-s01((d-2.6)/5.);cible=cible*(1-k)+zr_*k
     for T,n in((PB.TA,'entrepot_br_tuyau_a'),(PB.TB,'entrepot_br_tuyau_b')):
         d,s=dligne(T);BZ[n]=round(base,2);q=np.r_[0,np.cumsum([math.dist(a[:2],b[:2]) for a,b in zip(T,T[1:])])];z=base+np.interp(s*q[-1],q,[p[2] for p in T]);k=1-s01((d-2.2)/5.);cible=cible*(1-k)+(z-.02)*k
     BZ['entrepot_br_rack']=round(base,2);BZ['entrepot_br_pont']=round(float(np.median(h[(abs(U+30)<2)&(abs(V+47)<3)])),2)
     for u,v,rx,ry,hh in BUTTES: f=np.hypot((U-u)/rx,(V-v)/ry)*(1+.10*n1)+.05*n2;cible+=hh*np.clip(1-np.clip(f,0,1)**1.6,0,1)*(1+.07*n2)
     u,v=[b for b in BAT if 'bassin' in b[0]][0][1:3];cible=np.where(np.hypot(U-u,V-v)<10.2,BZ['entrepot_br_bassin']-2.2,cible)
-    m=s01(co/9.)*s01((dr-4.4)/3.6);m=nd.gaussian_filter(m,.8)*(dr>4.4)*De;hn=h*(1-m)+cible*m;H[I0:I1,J0:J1]=np.where(m>1e-3,hn+ZL,h0)
+    m=s01(co/9.)*s01((dr-4.4)/3.6);m=nd.gaussian_filter(m,.8)*(dr>4.4)*De;hn=h*(1-m)+cible*m;
+    pres=np.full(U.shape,1e9);Zt=np.zeros(U.shape)      # chaque point suit l'objet le plus proche : un sol plat ne defait pas celui du voisin
+    for q in appuis():
+        e=next((v for k_,v in PLAT.items() if q[0].startswith(k_)),None)
+        if e is None or q[3] is not None: continue
+        d=dbat(('x',q[1],q[2],q[4],*e))
+        if d.min()>1: continue
+        z=float(np.median(hn[d<.6])) if (d<.6).any() else float(hn.flat[np.argmin(d)]);w=d<pres;pres[w]=d[w];Zt[w]=z
+    k=(1-s01((pres-.75)/1.9))*s01((dr-3.1)/.7)*(De|(pres<1.));hn=hn*(1-k)+Zt*k;m=np.maximum(m,(k>1e-3)*1.)
+    H[I0:I1,J0:J1]=np.where(m>1e-3,hn+ZL,h0)
     # ---------- matieres : beton use en grandes taches, terre, gravier, herbe au pied des murs et dans les bords
     K=S[:,I0:I1,J0:J1];pe=np.hypot(*np.gradient(H[I0:I1,J0:J1]));t=lambda l,g,a,b:s01((bruit(l,g)-a)/(b-a));ga=t(2.6,11,-.1,.8);te=t(3.6,12,-.6,.7);ha=t(3.,13,.3,1.2);bo=1-s01((dr-4.)/8.);lis=1-s01(co/14.);pied=np.exp(-((pb-1.3)/1.1)**2)
     dal=np.clip(np.exp(-(np.maximum(pb-1.,0)/5.5)**2)*t(3.4,15,-1.3,.0)+.95*t(6.5,16,-.35,.5)*(1-lis),0,1)*(pe<.38)*(pb>-.2);tro=t(1.9,17,1.0,1.7);dal=dal*(1-.8*tro);her=np.clip(.8*ha*lis+.7*bo*ha+.85*pied*t(1.6,14,-.1,.8)+.6*s01((pe-.25)/.5)*ha+.7*tro*ha,0,1);A=np.clip(.85*te+.3,0,1)*(1-.5*her);gr=np.clip(ga*.9*(1-her)+.35*bo,0,1)

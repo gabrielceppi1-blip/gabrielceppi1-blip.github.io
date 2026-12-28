@@ -4,7 +4,8 @@ from lib0_gm import _v
 from base27 import marches,banc
 SM,FA,BT='ind_signes_gm','ind_gm_faience','ind_gm_ballast'
 _v(SM,'x',1.);MATV[SM]['couleur']='gm_signes_col.webp';base.SANS=tuple(base.SANS)+(SM,)
-for m,n,k in((FA,'faience',1.6),(BT,'ballast',1.9)): MATV[m]=dict(couleur='gm_%s_col.webp'%n,relief='gm_%s_nor.webp'%n,rugosite_metal='gm_%s_arm.webp'%n,rugosite=.9,metal=0.,verre=False);COTE[m]=k
+ACI='ind_gm_acier'
+for m,n,k in((FA,'faience',1.6),(BT,'ballast',1.9),(ACI,'acier',.9)): MATV[m]=dict(couleur='gm_%s_col.webp'%n,relief='gm_%s_nor.webp'%n,rugosite_metal='gm_%s_arm.webp'%n,rugosite=.9,metal=0.,verre=False);COTE[m]=k
 CG={'gare':(0,0,1024,128),'horloge':(0,128,256,256),'departs':(258,130,506,252),'reseau':(2,820,338,200),**{'q%d'%(i+1):(768+i%2*128,130+i//2*126,125,122) for i in range(4)},**{s:(i%4*256,386+i//4*62,256,60) for i,s in enumerate(('guichets','sortie','consigne','passage','cafe','colis','poste','rotonde','attente','presse','taxi','buffet'))},**{'p%d'%i:(i*170+2,576,165,236) for i in range(6)},**{s:(344+i%3*226,820+i//3*50,222,48) for i,s in enumerate(('w1','w2','w3','w4','w5','w6','voie5','atelier','cantine','tri','lampes','chef'))}}
 def sn(B,r,k,x,y,w,h=None,dz=.012):
     a,b_,cw,ch=CG[k];h=h or w*ch/cw

@@ -40,12 +40,14 @@ def au_sol(u,v,n):
     """at the lowest of its corners, so that nothing floats"""
     x,y=PB.W(u,v);return round(min(sol(x+a,y+b) for a in(-.7,0,.7) for b in(-.7,0,.7)) if not n.startswith(('bf_buse','tf_cont')) else sol(x,y)-.06,3)
 # jamais deux objets pareils cote a cote : le voisin prend l'autre modele de la paire (memes cotes)
-_p2={'pr_filets':'pr_filets2','pr_casiers':'pr_casiers2','pr_caisses':'pr_caisses2','pr_bateau':'pr_bateau2','pr_tracteur':'pr_tracteur2','pr_remorque':'pr_remorque2','pr_mur':'pr_mur2','pr_mur12':'pr_mur12b','pr_etal':'pr_etal2'};_p2.update({b:a for a,b in list(_p2.items())});_vu=[];chg=0
+_p2={'pr_filets':'pr_filets2','pr_casiers':'pr_casiers2','pr_caisses':'pr_caisses2','pr_bateau':'pr_bateau2','pr_tracteur':'pr_tracteur2','pr_remorque':'pr_remorque2','pr_mur':'pr_mur2','pr_mur12':'pr_mur12b','pr_etal':'pr_etal2','pr_cabane':'pr_cabane2'};_p2.update({b:a for a,b in list(_p2.items())});_vu=[];chg=0
 for L_ in(B['garde'],aj):
     for q in L_:
         if q[0] in _p2:
             if any(n==q[0] and math.hypot(x-q[1],y-q[2])<13 for n,x,y in _vu) and not any(n==_p2[q[0]] and math.hypot(x-q[1],y-q[2])<9 for n,x,y in _vu): q[0]=_p2[q[0]];chg+=1
             _vu.append((q[0],q[1],q[2]))
+_c=[q for L_ in(B['garde'],aj) for q in L_ if q[0].startswith('pr_cabane')]
+for i,q in enumerate(sorted(_c,key=lambda q:q[1])): q[0]=('pr_cabane','pr_cabane2','pr_cabane3')[i%3]
 print('modeles echanges pour ne pas se repeter',chg)
 for n,u,v,z,a in LB.BATS: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q)
 for n,u,v,z,a in B['garde']+B['cloture']+aj:
@@ -76,7 +78,7 @@ _T={}
 for k_ in(D+'pret/pr_kit.json',D+'../temoin/pret/tf_kit.json',D+'../beton/pret/bf_kit.json'): _T.update({n:a['taille'] for n,a in json.load(open(k_))['assets'].items()})
 _R=[]
 for n,u,v,z,a in B['garde']+B['cloture']+aj:
-    if n not in _T or z is not None and not n.startswith('tf_conteneur') or n.endswith(('_ouvert','_traversant')) or n.startswith(('pr_wagon','tf_escalier','tf_palette')): continue
+    if n not in _T or z is not None and not n.startswith('tf_conteneur') or n.endswith(('_ouvert','_traversant')) or n.startswith(('pr_cabane','tf_escalier','tf_palette')): continue
     q=_T[n];zb=(LB._HL(u,v) if z is None else z)
     if q[5]<.45 or zb>LB._HL(u,v)+1.2: continue
     _R.append(sh.polygons([PB.W(*p) for p in PB.tourne([(q[0]-.3,q[1]-.3),(q[3]+.3,q[1]-.3),(q[3]+.3,q[4]+.3),(q[0]-.3,q[4]+.3)],u,v,a)]))

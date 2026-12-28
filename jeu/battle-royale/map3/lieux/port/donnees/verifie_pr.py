@@ -71,8 +71,8 @@ def vues(V,gz,ok,P,ndir,E,lim):
             if pb:
                 for s in range(int(pb*.2),int(pb*.8),12): X=int(i0+s*ca)//16;Y=int(j0+s*sa)//16;pas[X,Y]+=1;sens[X,Y,0]+=np.cos(4*np.pi*d/ndir);sens[X,Y,1]+=np.sin(4*np.pi*d/ndir)
     return best,bd,pas,sens
-MODU12=[[('pr_mur12',0.)],[('pr_remorque',0.)],[('pr_filets',-3.1),('pr_filets2',3.1)],[('pr_wagon',0.)],[('pr_mur12b',0.)],[('pr_bateau',-2.6),('pr_casiers',4.)],[('pr_remorque2',0.)],[('pr_tracteur2',0.)]]
-MODU=[[('pr_filets',0.)],[('pr_mur',0.)],[('pr_casiers',-1.4),('pr_caisses2',3.9)],[('pr_remorque',0.)],[('pr_mur2',0.)],[('pr_filets2',0.)],[('pr_tracteur2',0.)],[('pr_caisses',-1.2),('pr_casiers2',4.1)],[('pr_wagon',0.)],[('pr_bateau2',0.)]]
+MODU12=[[('pr_mur12',0.)],[('pr_remorque',0.)],[('pr_filets',-3.1),('pr_filets2',3.1)],[('pr_cabane',0.)],[('pr_mur12b',0.)],[('pr_bateau',-2.6),('pr_casiers',4.)],[('pr_remorque2',0.)],[('pr_tracteur2',0.)]]
+MODU=[[('pr_filets',0.)],[('pr_mur',0.)],[('pr_casiers',-1.4),('pr_caisses2',3.9)],[('pr_remorque',0.)],[('pr_mur2',0.)],[('pr_filets2',0.)],[('pr_tracteur2',0.)],[('pr_caisses',-1.2),('pr_casiers2',4.1)],[('pr_cabane',0.)],[('pr_bateau2',0.)]]
 @njit(cache=True)
 def lignes(V,gz,ok,P,ndir,E,lim,g):
     """every line of fire longer than lim: start, direction, reach"""
