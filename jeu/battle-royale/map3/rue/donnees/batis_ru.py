@@ -228,6 +228,11 @@ def pignon(f,X,cotes_,mur,larg=17.6):
         return M
     return g
 SRC['r3']=pignon(SRC['r3'],10.,(1,),'brique');SRC['r5']=pignon(SRC['r5'],10.,(1,),'brique');SRC['r2']=pignon(SRC['r2'],15.,(-1,1),'briquec')
+def jumeaux(T,m):
+    """the other half of every panel: a triangle that shares its longest side with a chosen one, of the same size, goes with it (no saw teeth)"""
+    a=nrm(T)[1];L=np.linalg.norm(T[...,:3]-np.roll(T[...,:3],-1,1),axis=2).argmax(1);cle=[tuple(sorted((tuple(np.round(t[i,:3],2)),tuple(np.round(t[(i+1)%3,:3],2))))) for t,i in zip(T,L)];S={}
+    for i in np.flatnonzero(m): S[cle[i]]=a[i]
+    return m|np.array([k in S and abs(S[k]-q)<.15*q+.01 for k,q in zip(cle,a)])
 def enseignes(B,n,M,K):
     """the blank white boards of the shops get an invented name"""
     if 'rdc' in n: return
@@ -238,7 +243,7 @@ def enseignes(B,n,M,K):
         for t in T[m]: q.append([t[:,0].min(),t[:,0].max(),t[:,2].min(),t[:,2].max(),t[:,1].min()])
     for k in('rdc','rdcb','rdc7'):
         if k in M:
-            T=M[k];im=np.asarray(Image.open(D+'pret/'+MR[nm(k)]['couleur']).convert('RGB'));h,w=im.shape[:2];u=T[...,6:8].mean(1)%1;c=im[(u[:,1]*(h-1)).astype(int),(u[:,0]*(w-1)).astype(int)].astype(int);m=(c.min(1)>150)&(nrm(T)[1]>.12)&((k!='rdc7')|(T[...,2].min(1)>2.6)&(np.ptp(T[...,2],axis=1)<1.7));p=im[::16,::16].astype(int);a_=np.argwhere((p.sum(2)>90)&(p.sum(2)<150))[len(p)];T=T.copy();T[m,:,6]=(a_[1]*16+.5)/w;T[m,:,7]=(a_[0]*16+.5)/h;M[k]=T
+            T=M[k];im=np.asarray(Image.open(D+'pret/'+MR[nm(k)]['couleur']).convert('RGB'));h,w=im.shape[:2];u=T[...,6:8].mean(1)%1;c=im[(u[:,1]*(h-1)).astype(int),(u[:,0]*(w-1)).astype(int)].astype(int);m=(c.min(1)>150)&(nrm(T)[1]>.12);m=jumeaux(T,m&(T[...,2].min(1)>2.6)&(np.ptp(T[...,2],axis=1)<1.7)) if k=='rdc7' else m;p=im[::16,::16].astype(int);a_=np.argwhere((p.sum(2)>90)&(p.sum(2)<150))[len(p)];T=T.copy();T[m,:,6]=(a_[1]*16+.5)/w;T[m,:,7]=(a_[0]*16+.5)/h;M[k]=T
     G=[]
     for b_ in q:
         for g_ in [g for g in G if b_[0]<g[1]+.05 and b_[1]>g[0]-.05 and b_[2]<g[3]+.05 and b_[3]>g[2]-.05]: G.remove(g_);b_=[min(b_[0],g_[0]),max(b_[1],g_[1]),min(b_[2],g_[2]),max(b_[3],g_[3]),min(b_[4],g_[4])]
@@ -279,8 +284,8 @@ def ferme(n,decas=(),K=None):
             for k,T in SRC[n]('n1').items(): B.col.extend(list(T[nrm(T)[1]>.004][...,:3]))
     return f
 F=dict(r1=maison_ouverte('r1',SRC['r1'],OUV['r1']),r3=maison_ouverte('r3',SRC['r3'],OUV['r3']),r5=ferme('r5',[('suie0',-3.4,14.8,2.2,3.4,-9.36),('imp0',5.6,5.2,2.4,2.4,-9.36),('obus0',1.4,8.6,2.,2.,-9.36)],5),
- r2=ferme('r2',[('suie0',-9.2,9.6,2.2,3.4,-9.36),('imp0',4.6,4.2,2.6,2.6,-9.36),('imp1',-6.6,6.4,2.4,2.4,-9.36),('obus1',9.5,8.8,2.2,2.2,-9.36),('suie1',7.2,13.6,2.2,3.2,-9.36)],2),
- r4=ferme('r4',[('suie1',-2.4,12.4,3.,4.2,-6.12),('imp0',1.6,5.4,2.6,2.6,-6.12),('imp1',-3.8,8.6,2.2,2.2,-6.12)]),r7=ferme('r7'))
+ r2=ferme('r2',[('suie0',-9.2,9.6,2.2,3.4,-9.36),('imp0',4.6,4.2,2.6,2.6,-9.36),('imp1',-6.6,6.4,2.4,2.4,-9.36),('obus1',9.5,8.8,2.2,2.2,-9.36),('suie1',7.2,13.6,2.2,3.2,-9.36)],1),
+ r4=ferme('r4',[('suie1',-2.1,12.4,3.,4.2,-6.12),('imp0',1.6,5.4,2.6,2.6,-6.12),('imp1',-2.4,8.6,2.2,2.2,-6.12)]),r7=ferme('r7'))
 def prop(n):
     z=np.load(D+'engins/%s.npz'%n)
     def f(B):
