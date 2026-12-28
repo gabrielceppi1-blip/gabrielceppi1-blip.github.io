@@ -11,3 +11,5 @@ Photos et modèles : `fichiers/photos/…` et `fichiers/modeles-3d/…` (armes, 
 - Ombres figées : redessiner avec `ombre=1` (`horloge.js`). Un ciel réglé derrière l'écran de chargement donne des ombres noires.
 - `foule.js` : garder `moyen` et `oa` (ombre moyenne des maisons après 12 m), une ancienne copie ne les a pas.
 - Machine d'essai sans carte graphique : ses vitesses ne disent rien d'un vrai PC ; compter triangles et dessins (repère : 1,5 M et 600 par image).
+## Lumière de l'île (28 déc.)
+`RN.haut` .42 et `RN.ombres` .62 (`rendu.js`, île seulement) : l'œil se ferme un peu au plein soleil. Neige presque blanche : 25 % → 12 %. Reste moche : façades sombres de la rue du village à 13 h, haies en gros blocs verts lisses, dalles ternes du port, dessous gris des nuages près de la gare. Pas vu : nuit, pluie, mur clair au soleil. Réglage plus clair possible : .50 / .80, jamais regardé.

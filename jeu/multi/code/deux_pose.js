@@ -1,4 +1,5 @@
 // Builds Le Moulin and La Fonderie once in the world: what is drawn, what stops bodies and bullets, what moves. Nothing to download: our table and the pictures of the game.
+import {deNom} from './impacts.js';
 import * as T from 'three';
 import {Solid} from './solide.js';
 import {DEUX} from './deux_data.js';
@@ -21,9 +22,9 @@ const V=new T.Vector3,Q=new T.Quaternion,M=new T.Matrix4,UP=new T.Vector3(0,1,0)
 const sort=(a,b,c)=>{let h=Math.imul((a*911|0)^0x9E37,0x85EBCA6B)^Math.imul((b*733|0)+77,0xC2B2AE35)^Math.imul((c*577|0)+13,0x27D4EB2F);h^=h>>>13;h=Math.imul(h,0x5BD1E995);return((h^h>>>15)>>>0)/4294967296};
 const suite=k0=>{let k=Math.abs(k0|0)%2147483646+1;return()=>(k=k*16807%2147483647)/2147483647};
 /** A soup of triangles for each matter (p: positions, n: normals, u: where on the picture, t: tone), and one for what stops. */
-const sac=()=>({m:{},col:[]});
+const sac=()=>({m:{},col:[],/* what the triangles of col are made of, for the bullets: [how many numbers, matter] */mt:[]}),matters=S=>{const M=new Uint8Array(S.col.length/9);let k=0;for(const[n,m]of S.mt){M.fill(deNom(MATS[m]?.[0]??m)+1,k,k+=n/9)}return M};
 /** g: a shape of three round its own middle, with its uv when the matter follows the piece; P: where and how it turns. */
-function pose(S,mat,g,P,f,ton=1){const G=g.index?g.toNonIndexed():g,l=G.userData.pose=g.userData?.pose||G.userData?.pose;G.applyMatrix4(P);const p=G.attributes.position.array,n=G.attributes.normal.array;if(f&1)for(let i=0;i<p.length;i++)S.col.push(p[i]);
+function pose(S,mat,g,P,f,ton=1){const G=g.index?g.toNonIndexed():g,l=G.userData.pose=g.userData?.pose||G.userData?.pose;G.applyMatrix4(P);const p=G.attributes.position.array,n=G.attributes.normal.array;if(f&1){S.mt.push([p.length,mat]);for(let i=0;i<p.length;i++)S.col.push(p[i])}
  if(f&2){const s=S.m[mat]??={p:[],n:[],u:[],t:[]},uv=G.attributes.uv?.array,k=MATS[mat]?.[2]??1;for(let i=0;i<p.length;i++){s.p.push(p[i]);s.n.push(n[i])}
   for(let i=0;i<p.length/3;i++){if(l)s.u.push(uv[i*2],uv[i*2+1]);else{const ax=Math.abs(n[i*3]),ay=Math.abs(n[i*3+1]),az=Math.abs(n[i*3+2]);s.u.push((ay>=ax&&ay>=az?p[i*3]:ax>az?p[i*3+2]:p[i*3])*k,(ay>=ax&&ay>=az?p[i*3+2]:p[i*3+1])*k)}s.t.push(ton)}}}
 const place=(x,y,z,q)=>M.compose(V.set(x,y,z),q??Q.identity(),new T.Vector3(1,1,1));
@@ -132,7 +133,7 @@ export async function poseDeux({m,extra,base,faite,nail,A,souffle}){const D=DEUX
  const H=new T.Group;H.name='deux_'+m.id;extra.add(H);const S=sac();
  // the floors: what one walks on; where nothing is named the ground of the game shows through
  for(const[x0,x1,y0,y1,z,mat]of D.sol){const nx=Math.ceil((x1-x0)/1.5),ny=Math.ceil((y1-y0)/1.5),P=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=x0+(x1-x0)*i/nx,b=x0+(x1-x0)*(i+1)/nx,c=y0+(y1-y0)*j/ny,d=y0+(y1-y0)*(j+1)/ny;P.push(a,Y0+z,-c,b,Y0+z,-c,b,Y0+z,-d,a,Y0+z,-c,b,Y0+z,-d,a,Y0+z,-d)}
-  for(const v of P)S.col.push(v);if(MATS[mat]){const s=S.m[mat]??={p:[],n:[],u:[],t:[]},k=MATS[mat][2];for(let i=0;i<P.length;i+=3){s.p.push(P[i],P[i+1],P[i+2]);s.n.push(0,1,0);s.u.push(P[i]*k,P[i+2]*k);s.t.push(1)}}}
+  S.mt.push([P.length,mat]);for(const v of P)S.col.push(v);if(MATS[mat]){const s=S.m[mat]??={p:[],n:[],u:[],t:[]},k=MATS[mat][2];for(let i=0;i<P.length;i+=3){s.p.push(P[i],P[i+1],P[i+2]);s.n.push(0,1,0);s.u.push(P[i]*k,P[i+2]*k);s.t.push(1)}}}
  /* laid on the ground, seen only */D.decals.forEach(([x0,x1,y0,y1,mat],i)=>forme(S,['b',mat,(x0+x1)/2,(y0+y1)/2,.006+i*.002-.02,x1-x0,y1-y0,.04,0,2],[0,0,-Y0],true));
  if(D.eau.length)for(const x of[-2.55,2.55])forme(S,['b','paves',x,0,-.022,1.1,34,.05,0,2],[0,0,-Y0],true);
  let nf=0;for(const a of D.P){forme(S,a,[0,0,-Y0],true);if(++nf%600===0)await souffle()}await souffle();
@@ -146,7 +147,7 @@ export async function poseDeux({m,extra,base,faite,nail,A,souffle}){const D=DEUX
  await modeles(D.modeles??[],H);await souffle();
  // ---------- what stops: one shape for the whole place ----------
  const entree=(nom,o,x,y,z,r,lo,hi,porte=0)=>{A[nom]={name:nom,vue:null,parts:{near:[]},col:{n:0}};const e={o,x,y,z,c:1,s:0,k:1,r:r+porte,lo,hi,n:nom,b:new T.Box3(new T.Vector3(-r,lo-y,-r),new T.Vector3(r,hi-y,r))};e.R=Math.hypot(e.r,(hi-lo)/2)+porte;nail(e,true);/* kept in every square it will cross, then given its own size back */e.r=r;e.R=Math.hypot(r,(hi-lo)/2)+porte;return e};
- const dur=new Solid(new Float32Array(S.col),true),half=Math.hypot(...m.K.lim[2])+1;entree('deux_dur',dur,0,0,0,half,Y0-1,Y0+10);
+ const dur=new Solid(new Float32Array(S.col),true,matters(S)),half=Math.hypot(...m.K.lim[2])+1;entree('deux_dur',dur,0,0,0,half,Y0-1,Y0+10);
  // ---------- what moves: driven by the clock of the match, the same for everybody ----------
  const bouge=[t=>{horloge.value=((t%600)+600)%600}];let tris=S.col.length/9;for(const a of D.points??[])bouge.push(points(a,H));
  for(const g of D.G){const G=new T.Group;H.add(G);await souffle();

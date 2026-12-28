@@ -1,0 +1,224 @@
+genre | modele | exemplaires | ecart max m | points | exemple x,y,z dans le modele | matieres | etat
+VIDE | immeuble_zinc | 4 | 0.6 | 1571 | [-8.85, 8, -1.05] |  | 
+VIDE | auto2_citadine_epave | 23 | 1.6 | 106 | [-0.61, 1.4, 1.55] |  | REPARE
+VIDE | auto2_berline | 65 | 0.6 | 64 | [-0.29, 0.5, -2.33] |  | REPARE
+TRAVERSE | parc_man_21 | 1 | 3 | 257 | [-7.83, 0.5, 16.15] | kit_bois_peint:167 kit_enseigne26:19 kit_pierre_taille:15 | REPARE
+VIDE | eglise | 1 | 1.6 | 680 | [4.77, 1.82, -7.83] |  | 
+VIDE | maison_san_01 | 1 | 1.6 | 768 | [7.24, 1.5, -2.38] |  | 
+TRAVERSE | cour_fer_22 | 1 | 3 | 171 | [-16.52, 1.4, -8.87] | kit_bois_peint:171 | REPARE
+TRAVERSE | immeuble_zinc_m0 | 4 | 3 | 180 | [4, 1.4, 6.42] | ind_toile:96 ind_d_laque:40 ind_d_platre:39 ind_bois:5 | 
+VIDE | auto2_citadine | 42 | 0.6 | 52 | [-0.21, 0.5, -1.86] |  | REPARE
+VIDE | immeuble_coin | 1 | 1 | 1443 | [5.7, 21.35, 6.54] |  | 
+VIDE | auto2_berline_epave | 11 | 1 | 99 | [0.67, 1.4, -1.6] |  | REPARE
+TRAVERSE | gare_est | 1 | 1.6 | 357 | [8.07, 2.3, 3.1] | ind_d_papier3:85 ind_d_papier2:45 ind_d_platre:22 ind_d_laqu | 
+TRAVERSE | cour_fer_23 | 1 | 3 | 117 | [14.01, 0.95, -9.65] | kit_bois_peint:109 kit_poutre:8 | REPARE
+TRAVERSE | jardin_1 | 3 | 3 | 67 | [3.19, 2.15, -7.61] | ind_toile:63 ind_peint:4 | 
+TRAVERSE | jardin_4 | 3 | 3 | 67 | [4.95, 2.15, -5.9] | ind_toile:63 ind_peint:4 | 
+VIDE | maison_man_21 | 1 | 1 | 613 | [1.57, 2.3, -3.87] |  | 
+TRAVERSE | jardin_2 | 3 | 3 | 65 | [-7.34, 2.15, -8.07] | ind_toile:61 ind_peint:4 | 
+TRAVERSE | cour_fer_21 | 1 | 3 | 89 | [13.29, 0.5, -11.16] | kit_bois_peint:81 kit_poutre:8 | REPARE
+TRAVERSE | stade_nord | 1 | 0.6 | 540 | [-9.98, 1.71, -30.34] | ind_planches:116 ind_peint:85 | 
+TRAVERSE | jardin_3 | 2 | 3 | 66 | [-8.01, 2.15, -6.6] | ind_toile:62 ind_peint:4 | 
+TRAVERSE | pavillon_4 | 3 | 1.6 | 149 | [-4.67, 1.55, -0.41] | ind_d_papier1:104 ind_d_laque:18 ind_peint:14 ind_toile:8 | 
+TRAVERSE | immeuble_arcades_m0 | 1 | 1.6 | 195 | [-5.28, 1.4, 5.62] | ind_toile:82 ind_d_platre:55 ind_d_laque:42 ind_bois:16 | 
+VIDE | immeuble_arcades | 1 | 0.6 | 715 | [-8.17, 8, -0.16] |  | 
+TRAVERSE | linge | 2 | 9 | 29 | [-1.15, 1.4, 1.05] | linge rack_003:16 Ruine fer:12 linge mat_3:1 | 
+TRAVERSE | etal_fruits | 7 | 1.6 | 36 | [-0.11, 2.14, -0.01] | dec_toile:36 | 
+TRAVERSE | immeuble_coin_m0 | 1 | 3 | 135 | [-6.77, 0.5, 7.12] | ind_toile:49 ind_d_platre:45 ind_d_laque:39 ind_bois:2 | 
+TRAVERSE | immeuble_belvedere_m0 | 1 | 3 | 149 | [4.91, 0.5, 6.11] | ind_toile:55 ind_d_laque:42 ind_d_platre:30 ind_bois:20 | 
+VIDE | maison_vil_02 | 1 | 1 | 229 | [3.32, 1.19, 2.48] |  | 
+VIDE | maison_ron_23 | 1 | 1 | 271 | [3.1, 2.48, -1.66] |  | 
+VIDE | pavillon_1 | 3 | 1 | 198 | [-4.32, 4.45, 1.73] |  | 
+VIDE | mitoyenne_1b | 2 | 1 | 212 | [0.69, 4.35, 1.36] |  | 
+TRAVERSE | rue_jardiniere | 4 | 9 | 14 | [-0.38, 0.5, 0.13] | Ajour rue_geranium:14 | REPARE
+VIDE | maison_fer_22 | 1 | 1 | 249 | [3.67, 1.85, -2.18] |  | 
+VIDE | maison_cha_21 | 1 | 1 | 255 | [3.27, 1.69, 2.6] |  | 
+VIDE | maison_bou_21 | 1 | 1 | 231 | [2.97, 1.54, 2.79] |  | 
+VIDE | maison_cha_26 | 1 | 1 | 270 | [-6.71, 1.25, -2.92] |  | 
+VIDE | maison_cha_22 | 1 | 1 | 209 | [4.07, 2.3, -0.72] |  | 
+VIDE | maison_cha_23 | 1 | 1 | 236 | [-2.37, 1.9, 0.07] |  | 
+TRAVERSE | navire_quai | 1 | 1.6 | 190 | [0.28, 11.2, -14.62] | ind_peint:101 ind_planches:38 ind_poutre:24 ind_toile:18 | 
+VIDE | maison_vil_01 | 1 | 1 | 214 | [-4.77, 1.52, -0.86] |  | 
+TRAVERSE | etal_miel | 4 | 1.6 | 36 | [-0.11, 2.14, -0.01] | dec_toile:36 | 
+VIDE | maison_val_09 | 1 | 1 | 231 | [3.12, 1.7, -1.11] |  | 
+TRAVERSE | immeuble_vollaire_m0 | 1 | 1.6 | 146 | [-3.99, 0.5, 6.12] | ind_toile:76 ind_d_platre:31 ind_d_laque:31 ind_bois:3 | 
+VIDE | mitoyenne_1 | 3 | 1 | 153 | [0.47, 4.35, 1.32] |  | 
+VIDE | maison_cha_25 | 1 | 1 | 193 | [-2.52, 1.95, 1.93] |  | 
+VIDE | maison_fer_21 | 1 | 1 | 207 | [4.87, 1.7, 0.91] |  | 
+VIDE | pavillon_4 | 3 | 1 | 132 | [-4.97, 4.4, 2.07] |  | 
+VIDE | pavillon_2 | 3 | 0.6 | 153 | [3.76, 1, -0.09] |  | 
+VIDE | maison_aba_23 | 1 | 1 | 214 | [-1.5, 1.8, 1.26] |  | 
+VIDE | maison_fer_23 | 1 | 1 | 201 | [2.64, 2.15, 0.83] |  | 
+VIDE | mitoyenne_3 | 2 | 1 | 177 | [0.19, 7.8, 1.36] |  | 
+VIDE | maison_cha_24 | 1 | 1 | 171 | [-3.87, 1.94, -0.81] |  | 
+VIDE | mitoyenne_3b | 2 | 0.6 | 184 | [-0.12, 1.1, -2.28] |  | 
+VIDE | chateau_sud | 1 | 1.6 | 126 | [-0.47, 1.4, 20.7] |  | 
+VIDE | chateau_logis | 1 | 1.6 | 163 | [-15.35, 0.5, -17.39] |  | 
+TRAVERSE | maison_man_21 | 1 | 1 | 156 | [-1.75, -0.4, 8.18] | d_lustre_c/Meubles b:42 kit_pierre_seuil:34 kit_bois_peint:2 | 
+VIDE | maison_aba_21 | 1 | 1 | 172 | [3.27, 1.7, -0.87] |  | 
+VIDE | maison_bou_22 | 1 | 1 | 194 | [-3.59, 4.3, 1.78] |  | 
+VIDE | maison_bou_25 | 1 | 1 | 182 | [3.07, 1.6, 1.01] |  | 
+VIDE | maison_boi_01 | 1 | 1 | 141 | [-3.57, 1.5, -1.84] |  | 
+VIDE | stade_terrain | 1 | 0.6 | 225 | [-42.64, 0.52, -25.54] |  | 
+VIDE | maison_bou_26 | 1 | 1 | 173 | [-3.87, 1.7, -2.54] |  | 
+VIDE | chalet_ski | 1 | 0.6 | 269 | [-7.71, 1.9, 1.43] |  | 
+TRAVERSE | bidons | 32 | 9 | 2 | [-0.3, 0.5, -0.1] | Bric b:2 | REPARE
+VIDE | maison_ron_22 | 1 | 1 | 154 | [-1.56, 3.94, -2.12] |  | 
+TRAVERSE | immeuble_arcades | 1 | 1 | 93 | [0.56, 21.65, 4.89] | ind_toile:48 ind_pierre:23 ind_peint:22 | 
+VIDE | maison_val_19 | 1 | 1 | 165 | [3.44, 1.7, -4.82] |  | 
+VIDE | mitoyenne_2 | 2 | 0.6 | 141 | [2.65, 1.1, -2.7] |  | 
+VIDE | chateau_cour | 1 | 0.6 | 252 | [-6.8, 1.4, -3.9] |  | 
+TRAVERSE | maison_san_01 | 1 | 1.6 | 59 | [15.51, 2.13, -4.52] | d_lampe_indus/Meubles b:35 d_plafonnier/Meubles b:9 d_lustre | 
+VIDE | maison_bou_23 | 1 | 1 | 127 | [-4.67, 1.24, 1.32] |  | 
+TRAVERSE | caserne_ind_1 | 1 | 1.6 | 145 | [3.24, 10.55, -3.2] | ind_peint:109 ind_planches:36 | 
+VIDE | chapelle | 2 | 1 | 111 | [5.42, 0.99, 1.01] |  | 
+TRAVERSE | gare_ouest | 1 | 1.6 | 80 | [-8.01, 1.4, 2.82] | ind_d_papier4:74 ind_d_laque:6 | 
+TRAVERSE | belvedere_bois | 2 | 3 | 18 | [-0.67, 1.4, -2.6] | ind_poutre:18 | 
+VIDE | maison_bou_24 | 1 | 1 | 123 | [2.17, 1.58, -0.35] |  | 
+VIDE | gare_est | 1 | 0.6 | 190 | [8.51, 1.1, 4.42] |  | 
+VIDE | immeuble_belvedere_m0 | 1 | 1 | 180 | [8.44, 0.95, -5.06] |  | 
+TRAVERSE | hotel_de_ville | 1 | 1.6 | 84 | [-2.41, 1.85, 6.36] | ind_d_laque:38 ind_peint:33 ind_seuil:13 | 
+TRAVERSE | gare_hall | 1 | 1.6 | 69 | [3.34, 1.55, -5.67] | ind_d_laque:63 ind_seuil:4 d_vase_a/Meubles b:2 | 
+VIDE | hotel_de_ville_m0 | 1 | 0.6 | 213 | [-10.52, 0.5, -8.22] |  | 
+TRAVERSE | chantier_2 | 1 | 1 | 86 | [-2.42, 6.98, -1.69] | ind_peint:57 ind_fer:29 | 
+TRAVERSE | immeuble_zinc | 4 | 1.6 | 36 | [1.21, 18.8, 3.5] | ind_pierre:24 ind_d_laque:12 | 
+VIDE | stade_parking | 1 | 0.6 | 93 | [-95.47, 0.5, 15.6] |  | 
+TRAVERSE | mat_radio | 1 | 1.6 | 61 | [-4.32, 4.4, 0.95] | ind_peint:58 ind_fer:3 | 
+TRAVERSE | mitoyenne_1 | 3 | 1 | 50 | [0.74, 3.9, 3.69] | ind_d_papier4:25 ind_peint:12 ind_d_laque:12 d_lampe_bureau/ | 
+VIDE | phare_pet | 1 | 1 | 87 | [-2.45, 1.4, 2.6] |  | 
+VIDE | pavillon_3 | 2 | 1 | 76 | [-5.8, 1.55, -2.04] |  | 
+TRAVERSE | chantier_1 | 1 | 1 | 76 | [0.89, 6.4, 2.36] | ind_planches:57 ind_peint:15 ind_fer:4 | 
+TRAVERSE | immeuble_garage | 1 | 0.6 | 116 | [0.5, 1.42, 8.88] | ind_d_laque:65 ind_d_platre:27 ind_peint:24 | 
+VIDE | mitoyenne_3c | 1 | 1 | 126 | [0.13, 7.8, 2.03] |  | 
+VIDE | chantier_1 | 1 | 1 | 89 | [6.44, 0.5, 5.05] |  | 
+TRAVERSE | immeuble_cinema | 1 | 1 | 134 | [-5.45, 1.1, 7.51] | ind_toile:120 ind_d_laque:14 | 
+VIDE | grue_basse_ind | 1 | 1 | 115 | [1.27, 1.11, 2.14] |  | 
+VIDE | navire_quai | 1 | 0.6 | 154 | [3.35, 10.3, -27.31] |  | 
+TRAVERSE | mitoyenne_1b | 2 | 1.6 | 47 | [0.74, 7.15, 3.69] | ind_d_papier4:25 ind_peint:12 ind_d_laque:10 | 
+VIDE | supermarche | 1 | 0.6 | 106 | [-11.34, 0.57, 17.1] |  | 
+VIDE | hangar_ind_1 | 1 | 0.6 | 111 | [-8.08, 1.05, 15.5] |  | 
+VIDE | usine_ind | 1 | 0.6 | 139 | [11.65, 1.5, 6.03] |  | 
+VIDE | immeuble_coin_m0 | 1 | 0.6 | 140 | [-9.5, 0.5, 1.87] |  | 
+VIDE | chateau_ouest | 1 | 1.6 | 58 | [-19.91, 0.5, 13.75] |  | 
+TRAVERSE | mitoyenne_3b | 2 | 1.6 | 52 | [-2.88, 1.55, 3.69] | ind_toile:27 ind_d_papier2:17 ind_d_laque:8 | 
+VIDE | halle_scierie_ind | 1 | 0.6 | 103 | [-12, 0.5, 3.42] |  | 
+TRAVERSE | mitoyenne_3 | 2 | 1.6 | 39 | [-2.88, 2.35, 3.67] | ind_d_papier2:17 ind_toile:10 ind_d_laque:9 d_vase_a/Meubles | 
+VIDE | mitoyenne_2b | 2 | 0.6 | 65 | [1.28, 3.95, 0.84] |  | 
+TRAVERSE | cimetiere | 1 | 1 | 60 | [8.16, 0.95, 4.85] | ind_seuil:51 ind_pierre:7 ind_fer:2 | 
+VIDE | hall_acier_ind | 1 | 0.6 | 123 | [-13.23, 1.42, -0.33] |  | 
+VIDE | maison_rou_23 | 1 | 1 | 60 | [7.94, 1.7, -1.29] |  | 
+TRAVERSE | mirador_ind | 2 | 0.6 | 73 | [-0.26, 6.23, -0.72] | ind_toile:53 ind_bois:10 ind_peint:8 ind_planches:2 | 
+VIDE | chateau_est | 1 | 1 | 42 | [19.46, 0.5, 13.75] |  | 
+TRAVERSE | halle_peage_ind_p | 1 | 1 | 34 | [3.44, 0.95, 8.9] | ind_peint:34 | 
+TRAVERSE | mitoyenne_2 | 2 | 0.6 | 50 | [0.87, 1.4, -5.05] | ind_d_papier1:21 ind_peint:11 ind_d_laque:6 ind_bois:5 | 
+TRAVERSE | boutique_cafe | 1 | 1 | 32 | [0.19, 2.29, 2.6] | mag_fiche:32 | 
+VIDE | immeuble_garage | 1 | 0.6 | 95 | [-14.09, 0.97, 8.07] |  | 
+TRAVERSE | mitoyenne_2b | 2 | 0.6 | 46 | [0.87, 1.4, -5.05] | ind_d_papier1:22 ind_peint:11 ind_bois:6 d_tele_b/Meubles b: | 
+VIDE | depot_ind_2 | 2 | 0.6 | 61 | [-2.4, 1.5, 5.85] |  | 
+VIDE | gare_ouest | 1 | 0.6 | 88 | [-8.99, 1.1, 5.37] |  | 
+TRAVERSE | usine_ind | 1 | 0.6 | 76 | [-11.31, 0.6, -5.81] | ind_peint:73 ind_fer:3 | 
+TRAVERSE | barrage_malrive | 1 | 1 | 31 | [14.02, 4.7, -5.97] | ind_peint:28 ind_planches:3 | 
+VIDE | gare_quais | 1 | 0.6 | 78 | [-14.61, 3.18, -30.67] |  | 
+TRAVERSE | entrepot_ind_2 | 1 | 1 | 56 | [-1.14, 3.81, -6.62] | ind_toile:31 ind_planches:15 ind_peint:10 | 
+TRAVERSE | stade_terrain | 1 | 1.6 | 16 | [39.83, 1.42, 25] | ind_enduit:10 ind_toile:6 | 
+TRAVERSE | pavillon_1 | 3 | 0.6 | 34 | [-3.74, 0.95, -4.7] | ind_peint:16 ind_d_laque:8 ind_brique:5 d_vase_a/Meubles b:2 | 
+TRAVERSE | mitoyenne_3c | 1 | 1.6 | 44 | [-2.88, 1.55, 3.69] | ind_d_papier4:17 ind_toile:15 ind_d_laque:10 d_vase_a/Meuble | 
+VIDE | maison_ron_21 | 1 | 0.6 | 56 | [0.51, 1.2, 2.17] |  | 
+TRAVERSE | maison_vil_02 | 1 | 1 | 37 | [1.73, 2.26, 1.12] | d_armoire_c/Meubles a:15 d_plafonnier/Meubles b:9 d_lustre_c | 
+TRAVERSE | pavillon_2 | 3 | 0.6 | 29 | [-6.04, 2.16, -0.39] | ind_d_papier1:19 ind_toile:10 | 
+TRAVERSE | maison_cha_26 | 1 | 1 | 46 | [0.13, -0.39, 9.54] | kit_pierre_seuil:23 kit_bois_peint:16 d_lustre_c/Meubles b:3 | 
+TRAVERSE | hotel_de_ville_m0 | 1 | 1 | 43 | [8.22, 0.95, -8.12] | ind_toile:22 ind_d_laque:15 ind_d_platre:6 | 
+VIDE | entrepot_ind_2 | 1 | 0.6 | 58 | [1.02, 1.05, 5.42] |  | 
+TRAVERSE | tente_bleue | 3 | 1 | 13 | [0.86, 0.5, -1.77] | dec_objets:10 dec_toile:3 | 
+TRAVERSE | depot_ind_2 | 2 | 0.6 | 30 | [-11.55, 4.25, -5.46] | ind_toile:30 | 
+TRAVERSE | tente_ocre | 3 | 1 | 12 | [0.86, 0.5, -1.77] | dec_objets:10 dec_toile:2 | 
+VIDE | maison_cab_05 | 1 | 0.6 | 36 | [0.25, 1.1, -1.22] |  | 
+TRAVERSE | tente_ind_1 | 2 | 0.6 | 42 | [2.23, 1.43, -0.02] | ind_peint:42 | 
+VIDE | entrepot_ind_1 | 1 | 0.6 | 52 | [1.02, 1.05, 5.42] |  | 
+TRAVERSE | entrepot_ind_3_f | 1 | 1 | 33 | [-1.15, 3.81, -6.57] | ind_toile:20 ind_peint:9 ind_planches:4 | 
+VIDE | maison_aba_22 | 1 | 0.6 | 42 | [1.27, 0.5, 4.01] |  | 
+TRAVERSE | maison_ron_22 | 1 | 0.6 | 58 | [-0.39, -0.31, 8.27] | kit_bois_peint:41 d_tele_a/Meubles b:7 kit_pierre_seuil:6 ki | 
+TRAVERSE | chapelle | 2 | 3 | 20 | [-5.1, 2.25, -0.17] | Pierre de taille:9 Pierre de mur:4 d_buste/Meubles b:4 d_lus | 
+VIDE | maison_aba_24 | 1 | 0.6 | 46 | [-6.61, 0.5, -1.43] |  | 
+TRAVERSE | entrepot_ind_1 | 1 | 1 | 31 | [-1.15, 3.81, -6.57] | ind_toile:20 ind_peint:7 ind_planches:4 | 
+TRAVERSE | pavillon_3 | 2 | 1.6 | 16 | [-3.87, 1.55, 3.68] | ind_d_laque:8 ind_peint:7 ind_toile:1 | 
+VIDE | depot_ind_1 | 1 | 0.6 | 61 | [-2.4, 1.5, 5.85] |  | 
+TRAVERSE | maison_val_09 | 1 | 1 | 17 | [-2, 2.48, -3.59] | d_lustre_c/Meubles b:8 d_plafonnier/Meubles b:5 kit_pierre_s | 
+VIDE | entrepot_ind_3_f | 1 | 0.6 | 48 | [1.02, 1.05, 5.42] |  | 
+VIDE | gare_hall | 1 | 0.6 | 59 | [6, 1.1, 5.49] |  | 
+TRAVERSE | maison_fer_21 | 1 | 0.6 | 38 | [-7.84, 1.4, 2.34] | kit_bois_peint:27 d_plafonnier/Meubles b:6 d_vase_a/Meubles  | 
+TRAVERSE | abri_peche | 2 | 1 | 19 | [2.8, 1.85, 2.89] | ind_peint:19 | 
+TRAVERSE | citerne_ind_1 | 1 | 1 | 21 | [-1.56, 9.67, 1.81] | ind_peint:21 | 
+TRAVERSE | citerne_ind_2 | 1 | 1 | 21 | [-1.56, 9.67, 1.81] | ind_peint:21 | 
+TRAVERSE | maison_val_19 | 1 | 1.6 | 25 | [-6.24, 2.58, -3.05] | d_buste/Meubles b:11 d_lampe_bureau/Meubles b:10 d_lampe_ind | 
+VIDE | concasseur_ind | 1 | 0.6 | 51 | [-14.05, 0.5, -0.75] |  | 
+VIDE | maison_rou_21 | 1 | 0.6 | 33 | [5.03, 0.8, 2.75] |  | 
+TRAVERSE | grande_serre | 4 | 1 | 4 | [-0.03, 0.95, -11.74] | ind_peint:4 | 
+TRAVERSE | stade_ouest | 1 | 1 | 19 | [-55.1, 0.95, 35.26] | ind_brique_claire:12 ind_fer:4 ind_d_laque:2 ind_planches:1 | 
+TRAVERSE | hall_acier_ind | 1 | 1 | 20 | [9.21, 5.01, -8.18] | ind_peint:16 ind_planches:4 | 
+TRAVERSE | maison_bou_23 | 1 | 1.6 | 7 | [1.35, 2.13, 1.9] | d_lampe_indus/Meubles b:7 | 
+VIDE | maison_ron_24 | 1 | 0.6 | 43 | [-2.9, 1.5, -0.92] |  | 
+TRAVERSE | depot_ind_1 | 1 | 0.6 | 30 | [-11.55, 4.25, -5.46] | ind_toile:30 | 
+VIDE | chantier_2 | 1 | 1 | 25 | [-1.04, 0.5, 4.35] |  | 
+VIDE | cimetiere | 1 | 0.6 | 34 | [-0.48, 1.52, -10.96] |  | 
+VIDE | jardin_1 | 3 | 0.6 | 10 | [5.9, 1.4, -7.28] |  | 
+VIDE | maison_cab_02 | 1 | 0.6 | 28 | [-1.18, 1.1, 0.88] |  | 
+TRAVERSE | maison_bou_24 | 1 | 1.6 | 12 | [-1.56, 2.21, -2.04] | d_lampe_indus/Meubles b:5 d_plafonnier/Meubles b:4 d_vase_b/ | 
+TRAVERSE | maison_bou_22 | 1 | 1.6 | 12 | [1.91, 2.19, -2.13] | d_lampe_indus/Meubles b:3 d_lustre_c/Meubles b:3 d_horloge_m | 
+TRAVERSE | maison_ron_21 | 1 | 0.6 | 37 | [-3.01, -0.4, 6.94] | kit_bois_peint:30 kit_planches:6 kit_pierre_seuil:1 | 
+TRAVERSE | hangar_ind_1 | 1 | 1 | 16 | [-13, 4.61, -13.88] | ind_peint:10 ind_planches:6 | 
+VIDE | jardin_3 | 2 | 0.6 | 11 | [-9.85, 1.4, -3.9] |  | 
+VIDE | jardin_4 | 3 | 0.6 | 9 | [9.45, 1.4, -4] |  | 
+TRAVERSE | maison_bou_21 | 1 | 1 | 10 | [1.78, 2.42, -2.64] | d_plafonnier/Meubles b:7 d_radio/Meubles b:2 d_lampe_indus/M | 
+TRAVERSE | maison_vil_01 | 1 | 1 | 13 | [1.58, 2.23, -3.1] | d_lustre_c/Meubles b:6 d_plafonnier/Meubles b:3 d_lampe_bure | 
+TRAVERSE | muret_ruine_a | 56 | 0.6 | 1 | [-1.02, 1.4, 0.02] | Ruine boiserie:1 | 
+TRAVERSE | maison_aba_23 | 1 | 1 | 18 | [5.72, 1.4, 1.36] | kit_poutre:7 kit_pierre_seuil:4 kit_moellon:2 d_vase_a/Meubl | 
+TRAVERSE | maison_cha_25 | 1 | 0.6 | 26 | [-0.56, 1.54, -5.24] | kit_bois_peint:21 kit_pierre_seuil:2 d_vase_b/Meubles b:1 d_ | 
+TRAVERSE | stade_est | 1 | 1.6 | 9 | [55.04, 1.4, -25.18] | ind_beton:9 | 
+TRAVERSE | chalet_ski | 1 | 1 | 12 | [0.64, 4.6, 4.55] | ind_d_laque:10 d_lampe_bureau/Meubles b:2 | 
+VIDE | jardin_2 | 3 | 0.6 | 9 | [-4.41, 1.4, -10.95] |  | 
+TRAVERSE | prefa_double_ind_2 | 3 | 0.6 | 10 | [-2.31, 3.4, -0.89] | ind_peint:4 ind_toile:3 ind_planches:3 | 
+TRAVERSE | chateau_sud | 1 | 1 | 19 | [-2.5, 7.18, 17.72] | ind_moellon:12 ind_d_laque:4 ind_fer:3 | 
+VIDE | maison_cab_01 | 1 | 0.6 | 21 | [-0.06, 1.1, 0.87] |  | 
+VIDE | mat_radio | 1 | 0.6 | 31 | [7.11, 4.15, 5.8] |  | 
+TRAVERSE | maison_aba_22 | 1 | 0.6 | 17 | [3.23, 1.4, 3.42] | kit_poutre:10 d_lampe_indus/Meubles b:2 kit_brique_claire:2  | 
+TRAVERSE | maison_cha_22 | 1 | 1 | 21 | [2.69, -0.25, 6.46] | kit_pierre_seuil:13 kit_bois_peint:7 d_plafonnier/Meubles b: | 
+TRAVERSE | maison_cha_24 | 1 | 0.6 | 24 | [-4.55, 1.4, 3.88] | kit_bois_peint:8 kit_poutre:8 kit_pierre_seuil:5 d_plafonnie | 
+TRAVERSE | maison_bou_26 | 1 | 1 | 8 | [-2.27, 2.73, -1.22] | d_plafonnier/Meubles b:3 d_vase_a/Meubles b:2 d_lampe_indus/ | 
+VIDE | maison_kit_02 | 1 | 0.6 | 19 | [0.2, 1.13, 1.81] |  | 
+TRAVERSE | maison_fer_23 | 1 | 1 | 15 | [-2.01, -0.34, 7.87] | kit_planches:6 kit_pierre_seuil:5 d_plafonnier/Meubles b:3 d | 
+VIDE | guinguette | 1 | 0.6 | 27 | [2.49, 1.2, -4.07] |  | 
+TRAVERSE | prefa_double_ind_3 | 2 | 0.6 | 10 | [-2.31, 3.4, -0.89] | ind_peint:4 ind_toile:3 ind_planches:3 | 
+TRAVERSE | maison_ron_23 | 1 | 1 | 19 | [-4.49, -0.34, -6.88] | kit_pierre_seuil:16 kit_bois_peint:1 d_vase_a/Meubles b:1 d_ | 
+TRAVERSE | prefa_double_ind_1 | 1 | 1 | 8 | [-1.14, 3.67, -0.63] | ind_peint:5 ind_planches:3 | 
+TRAVERSE | maison_aba_21 | 1 | 0.6 | 18 | [2.26, 2.5, -1.7] | kit_moellon:10 d_plafonnier/Meubles b:3 kit_planches:2 kit_b | 
+TRAVERSE | supermarche | 1 | 0.6 | 13 | [-2.31, 1.55, 10.6] | mag_fiche:7 Vitrage glass:6 | 
+VIDE | loge_ile | 1 | 0.6 | 17 | [-0.66, 1.3, -2.56] |  | 
+TRAVERSE | maison_cha_21 | 1 | 0.6 | 19 | [-2.12, 2.71, 1.97] | kit_pierre_seuil:6 kit_bois_peint:3 d_radio/Meubles b:3 d_pl | 
+TRAVERSE | maison_rou_21 | 1 | 1 | 6 | [3.16, 2.5, 1.4] | d_plafonnier/Meubles b:4 kit_pierre_seuil:2 | 
+VIDE | boutique_cafe | 1 | 0.6 | 10 | [2.39, 0.65, -0.4] |  | 
+VIDE | bunker_ind_1 | 1 | 0.6 | 20 | [6.46, 0.5, 5.58] |  | 
+TRAVERSE | maison_cha_23 | 1 | 0.6 | 18 | [5.95, -0.36, -1.37] | d_armoire_c/Meubles a:14 kit_pierre_seuil:3 d_plafonnier/Meu | 
+TRAVERSE | maison_fer_22 | 1 | 0.6 | 10 | [-4.33, 1.85, 1.02] | d_tele_a/Meubles b:5 d_lustre_c/Meubles b:2 kit_pierre_seuil | 
+TRAVERSE | maison_rem_21 | 1 | 0.6 | 11 | [-1.62, 1.4, 2.4] | kit_bois_peint:10 d_lampe_indus/Meubles b:1 | 
+TRAVERSE | maison_ron_24 | 1 | 0.6 | 14 | [4.22, -0.34, 7.14] | kit_pierre_seuil:8 kit_planches:3 kit_bois_peint:3 | 
+TRAVERSE | maison_bou_25 | 1 | 1 | 6 | [-1.92, 2.66, 1.87] | d_cadre_b/Meubles b:4 d_lustre_c/Meubles b:2 | 
+VIDE | maison_epi_02 | 1 | 0.6 | 16 | [4.98, 1.05, 4.99] |  | 
+VIDE | maison_gra_04 | 1 | 0.6 | 16 | [-0.09, 1.55, -2.3] |  | 
+TRAVERSE | station_corvanne | 1 | 0.6 | 9 | [0.56, 1.62, -8.16] | dec_lisse:9 | 
+TRAVERSE | aire_a_sol | 1 | 0.6 | 6 | [1.66, 0.5, 5.26] | dec_peint:6 | 
+TRAVERSE | maison_gra_21 | 1 | 1 | 8 | [3.36, 2.43, -1.98] | kit_bois_peint:7 d_lampe_indus/Meubles b:1 | 
+VIDE | station_corvanne | 1 | 0.6 | 10 | [2.13, 1.07, 7.52] |  | 
+VIDE | maison_rou_22 | 1 | 0.6 | 8 | [-0.57, 1.13, 2.18] |  | 
+TRAVERSE | controle_ind | 1 | 0.6 | 6 | [0, 14.51, -3.36] | ind_peint:6 | 
+TRAVERSE | controle_ind_p | 1 | 0.6 | 6 | [0, 14.51, -3.36] | ind_peint:6 | 
+VIDE | maison_cab_03 | 1 | 0.6 | 9 | [-0.54, 1.55, -0.6] |  | 
+TRAVERSE | baraque_ind_1 | 1 | 0.6 | 8 | [1.6, 1.55, -2.13] | ind_peint:8 | 
+TRAVERSE | baraque_ind_2 | 1 | 0.6 | 8 | [1.6, 1.55, -2.13] | ind_peint:8 | 
+TRAVERSE | maison_rou_23 | 1 | 0.6 | 8 | [-4.95, 1.4, 3.32] | kit_pierre_seuil:3 kit_poutre:2 kit_bois_peint:2 d_vase_a/Me | 
+TRAVERSE | tente_olive | 1 | 0.6 | 6 | [0.67, 0.5, -1.46] | dec_objets:4 dec_toile:1 dec_lisse:1 | 
+VIDE | immeuble_cinema | 1 | 0.6 | 7 | [-9.77, 1.1, 8] |  | 
+TRAVERSE | chateau_cour | 1 | 0.6 | 3 | [7.25, 1.4, 9.55] | ind_poutre:2 ind_toile:1 | 
+TRAVERSE | maison_gra_23 | 1 | 1 | 2 | [2.36, 2.48, 2.64] | kit_pierre_seuil:1 d_lampe_indus/Meubles b:1 | 
+TRAVERSE | maison_kit_10 | 2 | 0.6 | 1 | [4.14, 1.4, 2.18] | kit_bois_peint:1 | 
+VIDE | cloture_bois | 0 | 0.6 | 19 | [2.48, 0.5, -0.1] |  | 

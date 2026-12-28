@@ -8,10 +8,12 @@ const ROUES=[[-.380,-.776],[.393,-.776],[-.380,.710],[.392,.710]],HR=.3045,EMP=1
 const LIEUX=[[-140.5,-62.5,150],[166,-49,80],[-277,-60,20],[108,176,-30],[30,-73,8],[-184,131,60],[60,-34,-60],[210,190,120],[-205,-140,-20],[190,-222,80],[7.7,293.7,-155],[-280.3,-248.7,-197]];
 export const VIE_QUAD=420;
 /** Those of this map, as words of the list of vehicles: well spread, on free and flat ground, the same on every computer. */
-export function parc(W,max=12){if(!W.A.quad)return[];const L=(W.PL.quads??LIEUX).slice(),out=[],cap={start:v3(),end:v3(),radius:.95},pris=(W.PL.vehicules??[]).map(v=>[v[1],v[2]]);
+export function parc(W,max=12){if(!W.A.quad)return[];const dit=!!W.PL.quads,L=(W.PL.quads??LIEUX).slice(),out=[],cap={start:v3(),end:v3(),radius:.95},/* its own quads are no obstacle: each was sent 4 m away from itself, on ground nobody had looked at */pris=(W.PL.vehicules??[]).filter(v=>v[0]!=='quad').map(v=>[v[1],v[2]]);
  const bon=(x,y)=>{const z=-y,g=W.terrain(x,z);if(g<.55||Math.abs(W.floor(x,z,g+.5)-g)>.45)return false;for(const[a,b]of[[1.3,0],[-1.3,0],[0,1.3],[0,-1.3]])if(Math.abs(W.terrain(x+a,z+b)-g)>.5)return false;cap.start.set(x,g+1.25,z);cap.end.set(x,g+1.55,z);return!W.touch(cap)&&W.under(x,g+2.4,z,3)<g+.5&&!pris.some(q=>Math.hypot(q[0]-x,q[1]-y)<4.2)};
- while(out.length<max&&L.length){let b=0,most=-1;L.forEach(([x,y],i)=>{let d=1e9;for(const q of out)d=Math.min(d,Math.hypot(q[1]-x,q[2]-y));if(d>most){most=d;b=i}});const[x,y,a]=L.splice(b,1)[0];if(out.length&&most<26)break;
-  for(let i=0;i<40;i++){const r=i?.9+i*.13:0,g=i*2.4,X=Math.round((x+Math.cos(g)*r)*100)/100,Y=Math.round((y+Math.sin(g)*r)*100)/100;if(bon(X,Y)){out.push(['quad',X,Y,a]);pris.push([X,Y]);break}}}return out}
+ while(out.length<max&&L.length){let b=0,most=-1;L.forEach(([x,y],i)=>{let d=1e9;for(const q of out)d=Math.min(d,Math.hypot(q[1]-x,q[2]-y));if(d>most){most=d;b=i}});const[x,y,a]=L.splice(b,1)[0];if(!dit&&out.length&&most<26)break;
+  for(let i=0;i<(dit?120:40);i++){const r=i?.9+i*.13:0,g=i*2.4,X=Math.round((x+Math.cos(g)*r)*100)/100,Y=Math.round((y+Math.sin(g)*r)*100)/100;if(bon(X,Y)){out.push(['quad',X,Y,a]);pris.push([X,Y]);break}}}return out}
+/** What the map lists, and the quads it does not list itself. Montambre 2 says them twice (vehicules and quads): they were made twice, one on top of the other, and the upper one hung in the air. */
+export const garage=W=>W.PL.vehicules.some(v=>v[0]==='quad')?[...W.PL.vehicules]:[...W.PL.vehicules,...parc(W)];
 /** Puts one together: the body that sways, the handlebar on it, four wheels that follow the ground. */
 export function monteQuad(c,W){const near=new T.Group,body=c.near,g=W.single('quad_guidon');c.o.remove(body);near.add(body);g.position.set(...PIV);body.add(g);c.near=near;c.o.add(near);Object.assign(c,{caisse:body,guidon:g,braque:0,sus:0,sv:0,wy:0,vsol:0,tAir:0,mot:0,cmd:{f:0,s:0,b:0}});
  for(const[x,z]of ROUES){const o=new T.Group,w=W.single('quad_roue');if(x<0)w.rotation.y=Math.PI;o.add(w);o.position.set(x,HR,z);near.add(o);c.wheels.push({g:o,w,x,z,off:0})}}
@@ -85,5 +87,5 @@ function image(dt){const q=c.ride,L=AI.S.plus??=[];const i=L.indexOf(DRV);if(q?.
 /** Still on its four wheels, whatever the slope. */
 function gare(q){q.p.y=assiette(q);q.pitch=q.tp;q.roll=q.tr;q.yAv=undefined;roues(q,.05,0)}
 all.forEach(gare);
-return{all,gare,roule,tick,seuls,son,image,descend,par,DRV,/** Somebody of the crowd holds it, or it lies in the water. */pris:q=>!!q.bot||!!q.noye||q.p.y<(q.kind==='quad'?-.9:q.kind==='pickup'?-1.2:-99),/** Room behind a friend who drives. */place:q=>q.kind==='quad'&&q.busy&&q.other>0&&AI.actors.some(a=>a.ally&&tient(a,q))&&!AI.actors.some(a=>a.remote&&a.ride&&a.siege&&a.seat===q.id),
+return{all,gare,sol:assiette,roule,tick,seuls,son,image,descend,par,DRV,/** Somebody of the crowd holds it, or it lies in the water. */pris:q=>!!q.bot||!!q.noye||q.p.y<(q.kind==='quad'?-.9:q.kind==='pickup'?-1.2:-99),/** Room behind a friend who drives. */place:q=>q.kind==='quad'&&q.busy&&q.other>0&&AI.actors.some(a=>a.ally&&tient(a,q))&&!AI.actors.some(a=>a.remote&&a.ride&&a.siege&&a.seat===q.id),
  mot:q=>c.net?.on&&q.busy&&q.other>0?'Monter derrière':'Conduire le quad',monte(q){q.passager=!!(c.net?.on&&q.busy&&q.other>0);if(!q.passager)c.play('quad_fort',.35,.62)}}}
