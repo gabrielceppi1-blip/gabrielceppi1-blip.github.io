@@ -187,7 +187,7 @@ def ecran(B,g=0,L=5.):
     H=2.6 if g==0 else 2.9;M_=MQ if g==0 else BLC_;bx(B,SOL,-L/2,L/2,-.16,.16,-.6,H,M_,"xXyY",0,True);bx(B,SOL,-L/2-.08,L/2+.08,-.24,.24,H,H+.12,BB,"xXyYzZ",0,True)
     for x in((-L/2+.2,0,L/2-.2) if not B.loin else ()): bx(B,SOL,x-.2,x+.2,-.27,.27,-.6,H,M_ if g==0 else MQ,"xXyY")
     bx(B,SOL,-L/2,L/2,-.2,.2,-.6,.3,BB,"xXyYZ")
-    for s in(-1,1): r=R((0,s*.17,0),(-s,0,0),(0,0,1));[plaque(B,r,k,x,1.45,1.05,VERT if g==0 else BLEU,.0,.05) for k,x in((('p%d'%((1+s)//2+g*2),-L*.24),('p%d'%(3+(1+s)//2-g),L*.24)))]
+    for s in(-1,1): r=R((0,s*.17,0),(-s,0,0),(0,0,1));[plaque(B,r,k,x,1.45,1.05,VERT if g==0 else BLEU,.0,.05) for k,x in((('p%d'%((1+s)//2+g*2),-L*.24),('p%d'%(3+(1+s)//2+g),L*.24)))]
 def guerite(B):
     X,Y,H=1.25,1.7,2.5;P=[(-X,-Y),(X,-Y),(X,Y),(-X,Y)];dalle_poly(B,P,.12,.7,(),DL,BB,2.4)
     for i,(p,q) in enumerate(zip(P,P[1:]+P[:1])):

@@ -11,26 +11,26 @@ PELOUSE=rc(-42,30,-23,23);PISTE=rc(-47,35,-28,28)
 # ---- corps batis : u, v, tour, contour au sol, Z = planchers jouables (le dernier est le toit ou le haut des gradins), genre
 #  T = tribune (gradins vers la pelouse, coursive couverte dessous, salles derriere) ; B = batiment ; M = ouvrage ouvert
 BAT={
- 'honneur':dict(u=-61,v=2,a=0,g='T',Z=[0,4.2,7.6,11.4],P=[(-11,-31),(10,-31),(13,-14),(13,14),(10,27),(-11,27)],quoi="tribune d'honneur : vestiaires et tunnel au sol, coursive a 4,2, loges vitrees a 7,6, toit a haubans a 11,4"),
- 'kop':dict(u=-7,v=42,a=3,g='T',Z=[0,3.8,9.0],P=[(-30,-10),(22,-10),(22,2),(8,9),(-30,9)],quoi="kop : une seule volee raide, coursive a buvettes dessous, passerelle en haut ; le bout est est un chantier de dalles"),
- 'visiteurs':dict(u=47,v=9,a=-5,g='T',Z=[0,3.4,6.6],P=[(-8,-20),(8,-22),(9,14),(-8,17)],quoi="tribune visiteurs, basse, cage de filets a demi demontee, sanitaires et poste de secours dessous"),
- 'populaire':dict(u=-22,v=-42,a=-2,g='T',Z=[0,3.4,6.2],P=[(-21,-8),(17,-8),(17,8),(3,10),(-21,10)],quoi="tribune populaire en bois et acier, plus courte : le reste est ouvert sur le parvis"),
- 'gymnase':dict(u=77,v=41,a=9,g='B',Z=[0,4.4,8.8],P=[(-15,-11),(15,-11),(15,11),(-9,11),(-15,6)],quoi="gymnase : salle de basket, galerie de musculation a 4,4, toit en vagues a 8,8"),
+ 'honneur':dict(u=-61,v=2,a=90,g='T',Z=[0,4.8,8.4,12.36],P=rc(-29,29,-11,11),quoi="tribune d'honneur : vestiaires et tunnel au sol, coursive a 4,2, loges vitrees a 7,6, toit a haubans a 11,4"),
+ 'kop':dict(u=-7,v=42,a=3,g='T',Z=[0,4.0,9.08],P=rc(-27,27,-9.5,9.5),quoi="kop : une seule volee raide, coursive a buvettes dessous, passerelle en haut ; le bout est est un chantier de dalles"),
+ 'visiteurs':dict(u=47,v=4,a=-94,g='T',Z=[0,5.62],P=rc(-18,18,-8.5,8.5),quoi="tribune visiteurs, basse, cage de filets a demi demontee, sanitaires et poste de secours dessous"),
+ 'populaire':dict(u=-22,v=-41.5,a=178,g='T',Z=[0,5.3],P=rc(-19,19,-9,9),quoi="tribune populaire en bois et acier, plus courte : le reste est ouvert sur le parvis"),
+ 'gymnase':dict(u=77,v=41,a=9,g='B',Z=[0,4.4],P=rc(-15,15,-11,11),quoi="gymnase : salle de basket, galerie de musculation a 4,4, toit en vagues a 8,8"),
  'club':dict(u=26,v=-51,a=-11,g='B',Z=[0,3.8,7.0,10.2],P=[(-9,-8),(9,-8),(9,8),(-4,8),(-9,3)],quoi="maison du club : boutique, billetterie, musee du club, bureaux, toit-terrasse"),
- 'halle_t':dict(u=74,v=-34,a=-14,g='B',Z=[0,5.2],P=rc(-15,15,-9,9),quoi="halle technique : cars, tondeuses, atelier, mezzanine a 2,8 ; deux grandes portes"),
- 'piscine':dict(u=-88,v=46,a=-20,g='B',Z=[0,4.0,7.4],P=[(-9,-12),(9,-12),(9,12),(-3,12),(-9,6)],quoi="centre de soins : bassin vide carrele, salle de kine, solarium a 4, toit"),
+ 'halle_t':dict(u=76,v=-35,a=-14,g='B',Z=[0,2.9],P=rc(-15,15,-9,9),quoi="halle technique : cars, tondeuses, atelier, mezzanine a 2,8 ; deux grandes portes"),
+ 'piscine':dict(u=-88,v=46,a=-20,g='B',Z=[0,3.4],P=rc(-9,9,-12,12),quoi="centre de soins : bassin vide carrele, salle de kine, solarium a 4, toit"),
  'internat':dict(u=-88,v=-46,a=12,g='B',Z=[0,3.6,6.7,9.8],P=[(-8,-13),(8,-13),(8,10),(2,13),(-8,13)],quoi="internat des jeunes : cantine, chambres, balcons, toit"),
- 'foot5':dict(u=-34,v=80,a=5,g='B',Z=[0,6.0],P=[(-15,-8),(15,-8),(15,8),(-10,8),(-15,4)],quoi="foot a cinq couvert : charpente de bois en arc, toile claire, petite tribune, coursive a 2,8"),
- 'gardien':dict(u=17,v=76,a=-9,g='B',Z=[0,3.4,6.4],P=[(-10,-6),(4,-6),(4,-9),(10,-9),(10,6),(-10,6)],quoi="maison du gardien et buvette d'ete, en L, treille"),
- 'dojo':dict(u=62,v=78,a=16,g='B',Z=[0,4.6,7.8],P=rc(-11,11,-8,8),quoi="dojo : tatamis, vestiaire, toit-jardin"),
- 'serre':dict(u=-80,v=84,a=-8,g='B',Z=[0,4.2],P=rc(-13,13,-5,5),quoi="serre a gazon : tables de semis, passerelle de vitrier"),
- 'chaufferie':dict(u=-111,v=4,a=14,g='B',Z=[0,4.4,7.6],P=[(-7,-9),(7,-9),(7,9),(0,9),(0,5),(-7,5)],quoi="chaufferie de brique, cheminee, cuves, passerelle"),
- 'guinguette':dict(u=-58,v=-68,a=6,g='B',Z=[0,3.4,6.0],P=[(-9,-6),(9,-6),(9,2),(5,6),(-9,6)],quoi="guinguette de bois, terrasse a l'etage sous les tilleuls"),
+ 'foot5':dict(u=-34,v=80,a=5,g='B',Z=[0],P=rc(-15,15,-8,8),quoi="foot a cinq couvert : charpente de bois en arc, toile claire, petite tribune, coursive a 2,8"),
+ 'gardien':dict(u=17,v=76,a=-9,g='B',Z=[0,3.4,6.4],P=rc(-9,9,-6,6),quoi="maison du gardien et buvette d'ete, en L, treille"),
+ 'dojo':dict(u=62,v=78,a=16,g='B',Z=[0,2.8],P=rc(-11,11,-8,8),quoi="dojo : tatamis, vestiaire, toit-jardin"),
+ 'serre':dict(u=-80,v=84,a=-8,g='B',Z=[0],P=rc(-13,13,-5,5),quoi="serre a gazon : tables de semis, passerelle de vitrier"),
+ 'chaufferie':dict(u=-111,v=4,a=14,g='B',Z=[0,2.9],P=rc(-7,7,-7,7),quoi="chaufferie de brique, cheminee, cuves, passerelle"),
+ 'guinguette':dict(u=-58,v=-68,a=6,g='B',Z=[0,3.4],P=rc(-9,9,-6,6),quoi="guinguette de bois, terrasse a l'etage sous les tilleuls"),
  'poste':dict(u=94,v=8,a=-8,g='B',Z=[0,3.6,6.8],P=rc(-6,6,-10,10),quoi="poste de controle et de premiers secours"),
- 'scene':dict(u=17,v=1,a=84,g='M',Z=[1.5],P=[(-12,-5),(12,-5),(12,4),(6,7),(-6,7),(-12,4)],quoi="scene de concert en montage : plateau a 1,5, fond d'echafaudage de 8 m, coulisses, tours de levage"),
- 'regie':dict(u=-14,v=-3,a=10,g='M',Z=[0,2.8,5.4],P=rc(-3.4,3.4,-2.6,2.6),quoi="tour de regie : deux planchers, bache, echelles des deux cotes"),
- 'mat_n':dict(u=33,v=39,a=0,g='M',Z=[0,14],P=rc(-2.2,2.2,-2.2,2.2),quoi="pied de mat d'eclairage habitable, echelle, nid a 14"),
- 'mat_s':dict(u=-52,v=-40,a=0,g='M',Z=[0,14],P=rc(-2.2,2.2,-2.2,2.2),quoi="second mat")}
+ 'scene':dict(u=16,v=0,a=-84,g='M',Z=[1.5],P=rc(-14.8,14.8,-5,5.5),quoi="scene de concert en montage : plateau a 1,5, fond d'echafaudage de 8 m, coulisses, tours de levage"),
+ 'regie':dict(u=-14,v=-3,a=10,g='M',Z=[0,2.8],P=rc(-3.5,3.5,-2.7,2.7),quoi="tour de regie : deux planchers, bache, echelles des deux cotes"),
+ 'mat_n':dict(u=33,v=39,a=0,g='M',Z=[0,10.5],P=rc(-3.3,3.3,-3.5,3.4),quoi="pied de mat d'eclairage habitable, echelle, nid a 14"),
+ 'mat_s':dict(u=-52,v=-40,a=0,g='M',Z=[0,10.5],P=rc(-3.3,3.3,-3.5,3.4),quoi="second mat")}
 # murs d'enceinte et murs de cour (2,6 m, crepi, grilles pleines, fresques, lierre) : a, b, place du portillon (0 a 1, None = plein), largeur du portillon ; une rue qui les coupe y ouvre un portail
 MURS=[((-51,30),(-37,38),.5,3.2),((15,41),(26,38),None,0),((29,36),(40,27),.45,3.),((39,-13),(33,-31),.35,3.2),((33,-31),(5,-34),.3,3.4),((-48,-29),(-42,-34),None,0),
  ((-37,50),(-46,73),.55,3.),((11,52),(14,69),.4,3.),((35,42),(54,76),.75,3.),((-97,49),(-104,14),.5,3.),((-72,8),(-104,8),.3,3.),((-72,-20),(-81,-34),.5,3.),((-72,27),(-81,37),.4,3.),((-43,-47),(-50,-61),.5,3.),((-6,-50),(17,-58),.7,3.2),((35,-52),(59,-42),.5,3.4),((56,16),(88,13),.6,3.),((57,-14),(61,-25),.4,3.),((-19,80),(6,78),.5,3.),((28,78),(51,80),.4,3.),((-67,82),(-49,78),.5,3.),((-80,-58),(-68,-66),.5,3.),((-49,-68),(-28,-60),.3,3.2),((77,53),(74,76),.5,3.),((88,-38),(100,-30),.4,3.),((-88,-60),(-90,-74),.5,2.8),((90,18),(91,32),.5,3.),((40,-62),(72,-68),.4,3.4),((-103,-6),(-97,-34),.45,3.),((-62,78),(-60,96),None,0)]
@@ -42,10 +42,20 @@ def murs():
         o+=[(a,a+(b-a)*max(0,g-w/2/n)),(a+(b-a)*min(1,g+w/2/n),b)]
     return o
 # passages traversants au rez-de-chaussee des tribunes (vomitoires, tunnel) : corps, x, y de deux points, largeur
-PASSAGES=[('honneur',(-11,0),(13,0),3.4,'tunnel des joueurs'),('honneur',(-11,-22),(11,-22),2.4,'vomitoire'),('honneur',(-11,20),(11,20),2.4,'vomitoire'),('kop',(-20,-10),(-20,9),2.6,'vomitoire'),('kop',(2,-10),(2,9),3.2,'buvettes'),('visiteurs',(-8,-8),(9,-8),2.6,'vomitoire'),('visiteurs',(-8,8),(9,8),2.6,'secours'),('populaire',(-10,-8),(-10,10),2.8,'vomitoire'),('populaire',(9,-8),(9,9),3.2,'grande porte')]
+PASSAGES=[(n,(x,-9.5 if n=='kop' else -11 if n=='honneur' else -8.5 if n=='visiteurs' else -9),(x,9.5 if n=='kop' else 11 if n=='honneur' else 8.5 if n=='visiteurs' else 9),w,q) for n,x,w,q in(('honneur',-22,2.4,'vomitoire'),('honneur',0,3.4,'tunnel'),('honneur',20,2.4,'vomitoire'),('kop',-13,2.6,'vomitoire'),('kop',9,3.2,'buvettes'),('visiteurs',-9,2.6,'vomitoire'),('visiteurs',8,2.6,'secours'),('populaire',-9,2.8,'vomitoire'),('populaire',9,3.2,'grande porte'))]
 PLACE=[(-2,-70),(8,-40),(12,-33),(38,-34),(50,-42),(52,-66),(30,-74)]    # parvis
-RUES=[([(-30,-86),(-26,-68),(-6,-62),(4,-52),(5,-36),(-2,-27)],3.2),([(-104,-20),(-92,-18),(-78,-24)],3.),([(108,-10),(92,-10),(66,-14),(58,-20)],3.4),([(66,-14),(62,8),(60,24),(48,34),(40,30)],3.),([(-94,14),(-84,22),(-72,34),(-46,34)],3.),([(48,34),(46,58),(38,72)],3.),([(-72,34),(-62,60),(-10,64),(36,62),(46,58)],2.8)]
-HAUTS=dict(cf_car=(6.2,1.3),cf_semi_scene=(7.5,1.3),cf_camionnette=(2.7,1.05),cf_rideau=(4.4,.65),cf_haie=(5.9,.6),cf_mur_fresque=(6.2,.3),cf_guichets=(3.6,1.2),cf_tente=(2.6,2.6),cf_mur_son=(2.4,1.2),cf_rouleaux=(3.2,1.1),cf_banc_touche=(3.4,1.),cf_palissade=(3.3,.4),cf_caisses_scene=(2.4,1.),cf_ecran=(4.2,.8),cf_filet=(5.,.3),cf_tas_terre=(3.2,2.4),cf_talus=(7.5,1.8),cf_allee=(8.8,.65))
+RUES=[([(-30,-86),(-26,-68),(-6,-62),(4,-52),(5,-36),(-2,-27)],3.2),([(-104,-20),(-92,-18),(-78,-24)],3.),([(108,-10),(92,-10),(66,-14),(58,-20)],3.4),([(66,-14),(66,2),(61.5,12),(60.5,23),(49,35),(41,32)],3.),([(-94,14),(-86,24),(-74,36),(-46,37)],3.),([(49,35),(47,58),(38,72)],3.),([(-74,36),(-63,60),(-36,65),(-10,62.5),(14,66),(36,61),(47,58)],2.8)]
+HAUTS=dict(cf_car=(6.,1.35),cf_semi=(7.2,1.3),cf_tv=(7.2,1.3),cf_mobile=(3.7,2.),cf_rouleaux=(2.8,.8),cf_but=(3.7,1.),cf_tente=(2.7,2.7),cf_guichets=(4.5,1.4),cf_fresque=(6.5,.3),cf_fresque2=(4.9,.3),cf_mur=(4.1,.3),cf_mur2=(3.1,.3),cf_mur_tir=(4.3,.25),cf_pub=(3.7,.8),cf_ecran=(6.3,1.3),cf_portique=(9.,.7),cf_ballon=(2.7,2.7),cf_drapeaux=(4.8,.3),cf_banc=(3.3,.6),cf_son=(1.95,.55),cf_caisses=(2.1,.55),cf_barrieres=(3.5,.35),cf_terre=(4.2,2.4),cf_tunnel=(4.3,1.35),vt_rideau=(4.4,.65),vt_rideau2=(4.4,.65),vt_etals=(3.4,1.1),vt_kiosque=(1.7,1.4),vt_camionnette=(2.7,1.05),vt_camionnette2=(2.7,1.05),vt_camion_glace=(2.7,1.1),vt_haie2=(3.9,.6),vt_bac=(1.,.6),vt_velos=(2.4,1.3),vt_terrasse=(1.5,1.5))
+HAUTS.update({k+q:HAUTS[k] for k in('cf_car','cf_semi','cf_mobile','cf_tente','cf_pub') for q in('2','3')})
+RDCF={'club':['vdvDv','fdf','vfv','v','dv'],'internat':['fdf','fffdf','ff','fd','fdfffdf'],'gardien':['fdf','fd','fdf','ff'],'poste':['fd','GfG','df','fGf']}
+def portes():
+    o=[]
+    for n,F in RDCF.items():
+        P=contour_b(n)
+        for (p,q),c in zip(zip(P,P[1:]+P[:1]),F):
+            for j,k in enumerate(c):
+                if k in 'dD': t=(j+.5)/len(c);o.append((p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t))
+    return o+[tuple(p) for ab,w in passages() for p in ab]
 def tourne(P,u,v,a): g=math.radians(a);c,s=math.cos(g),math.sin(g);return [(u+x*c-y*s,v+x*s+y*c) for x,y in P]
 def contour_b(n): b=BAT[n];return tourne(b['P'],b['u'],b['v'],b['a'])
 def dedans(C,u,v):

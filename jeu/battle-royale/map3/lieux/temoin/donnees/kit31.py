@@ -36,7 +36,7 @@ def rouille(B,r,x0,x1,y0,y1,g,n=3,bas=2,ecl=2,dz=.007,ht=None):
     """true rust on a wall of r (x0..x1, y0..y1): runs that come down from the top edge or from a weld, bitten foot, chips. g: seed, never the same twice"""
     if B.loin: return
     q=np.random.default_rng(g);H=y1-y0;X=x1-x0
-    for i in range(n): w=min(X,q.uniform(.55,1.15));h=min(H*.95,q.uniform(1.0,2.1));y=(y1 if q.random()<.65 else y0+H*q.uniform(.55,.95))-h/2+.1*h;sr(B,r,('run1','run2','run3')[q.integers(3)],x0+w/2+(X-w)*(i+q.random())/n,min(y,y1-h/2),w,h,dz+i*.0006,q.random()<.5)
+    for i in range(n): w=min(X,q.uniform(.55,1.15));h=min(H*.95,q.uniform(1.0,2.1));y=(y1 if q.random()<.65 else y0+H*q.uniform(.55,.95))-h/2+.1*h;sr(B,r,('run1','run2','run3')[q.integers(3)],x0+w/2+(X-w)*(i+q.random())/n,max(y0+h/2,min(y,y1-h/2)),w,h,dz+i*.0006,q.random()<.5)
     for i in range(bas): w=min(X,q.uniform(.7,1.7));h=q.uniform(.25,.6);sr(B,r,('bord1','bord2')[q.integers(2)],x0+w/2+(X-w)*(i+q.random())/bas,y0+h/2,w,h,dz+.003+i*.0006,q.random()<.5,force=B.moyen and w*h>.4)
     for i in range(ecl): w=min(X,q.uniform(.35,.8));sr(B,r,('eclat1','eclat2','raye')[q.integers(3)],x0+w/2+(X-w)*q.random(),y0+w/2+(H-w)*q.random(),w,w*q.uniform(.6,1.1),dz+.005+i*.0006,q.random()<.5)
 def au_sol(s,k,x,y,w,l,a=0.,z=0.,dz=.004,mat=None):
