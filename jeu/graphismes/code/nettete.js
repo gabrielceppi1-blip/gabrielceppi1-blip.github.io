@@ -76,4 +76,4 @@ export function chaine({gl,scene,camera,w,h,p,m=NETS[0],film,fini,lisse=4,profon
  if(m.sans){c.addPass(new Dessin(scene,camera));c.addPass(fini(film))}else{const T_=new Tenue(camera,{...m,film},fini({...film,net:{value:0},gra:{value:0}}));T_.taille(W,H);c.addPass(new Dessin(scene,camera,T_));c.addPass(T_);c.tenue=T_;c.renderTarget1.setSize(1,1)/* the composer draws in its second one, and nothing is swapped */}
  c.petite=[wi,hi];c.jette=()=>{c.passes.forEach(p=>p.dispose?.());c.dispose()};return c}
 /** Under this many pictures a second for some seconds, one step down (Qualité → Équilibré → Vitesse); ips: the limit the player set. Gives the new choice, or null. */
-export function palier(ips0,seuil=55){let bas=0;return(fps,choix,limite=0)=>{const s=limite>0?Math.min(seuil,limite*.9):seuil;if(choix<2||fps>=s){bas=Math.max(0,bas-1);return null}if(++bas<6)return null;bas=0;return choix-1}}
+export function palier(ips0,seuil=48){let bas=0;return(fps,choix,limite=0)=>{const s=limite>0?Math.min(seuil,limite*.8):seuil;if(choix<2||fps>=s){bas=Math.max(0,bas-2);return null}if(++bas<10)return null;bas=0;return choix-1}}

@@ -7,7 +7,7 @@ import {CIEL2} from './m2j_base.js';
 import {CL} from './clarte.js';
 import {US} from './murs.js';
 import {ILE} from './ile_m2.js';
-import {DOSE} from './foule.js';
+import {DOSE,CHOIX} from './foule.js';
 import {HATE} from './horloge.js';
 import {demande} from './avant.js';
 /** A whole day in this many seconds. */
@@ -26,13 +26,13 @@ export function compteur({cz,W,gl,heure=()=>RN.ici?RN.R?.E?.h??0:0,modeles=()=>0
 /** o: what the game lends (jeu.js, end of start). */
 export function branche(o){const{cz,W,CIEL,NEAR,sun,scene,camera,gl}=o;let R=null,t0=0,fin0=0;/* the island has its own picture maker; the small maps have theirs (g2.js): RN.R is the one in use, RN.ile says one stands on the island */const NV=()=>window.CZ_TEL?'telephone':cz.ultra?'ultra':'normal';
  const h0=()=>7.5+(CIEL2.graine>>>4)%1000/1000*8.5,S=()=>(R?.t??0)-t0,heure=()=>M2V.fixe?.h??(h0()+S()*24/JOUR)%24,temps=()=>{const t=Math.max(0,S());return M2V.fixe?.w??tirage(CIEL2.graine+Math.floor(t/900),{duree:900}).a(t%900).w};CIEL2.s=S;CIEL2.cale=v=>{if(Math.abs(S()-v)>1.6)t0=(R?.t??0)-v};M2V.heure=heure;
- RN.camera=camera;RN.cible=()=>cz.composer?.renderTarget1;RN.fabrique=()=>{fin0=US.fin.value;R=RN.R=rendu({gl,scene,camera,sun,suit:NEAR,nat:W.nat,temps:W.temps,oeil:W.eye,niv:NV()});R.vif=true;R.moment=()=>moment(heure(),temps());return R};
+ RN.camera=camera;RN.cible=()=>cz.composer?.renderTarget1;RN.fabrique=()=>{RN.regle();fin0=US.fin.value;R=RN.R=rendu({gl,scene,camera,sun,suit:NEAR,nat:W.nat,temps:W.temps,oeil:W.eye,niv:NV()});R.vif=true;R.moment=()=>moment(heure(),temps());return R};
  /** For the pictures of the tests: M2.va(hour, weather) stops the clock there; M2.va() lets it go. */
  M2V.va=(h,w)=>{M2V.fixe=h===undefined?null:{h,w:w||"clair"};R.regle(R.moment())};
  const entre=W.enter,ciel=CIEL.va,choisit=W.choose,touffes=W.grass,ici=v=>{RN.ici=RN.ile=v;R.G.visible=v;CIEL.dome.visible=!v;W.nat.group.visible=true;if(v){RN.R=R;R.monts();W.sea.visible=false}else{US.fin.value=fin0;RN.portee=1;CL.boite.value.w=0;sun.target.position.set(0,0,0);sun.target.updateMatrixWorld()}};
  W.enter=async(id,m)=>{if(id&&RN.ile)ici(false);const r=await entre(id,m);if(!id&&W.bati&&R)ici(true);return r};
  CIEL.va=async id=>{if(id||!R||!W.bati)return ciel(id);ici(true);scene.userData.dome=R.dome();R.taille();R.cadre();R.regle(R.moment())};
- W.choose=cam=>{choisit(cam);if(RN.ile){W.sea.visible=false;R.choisis(cam)}};W.grass=(...a)=>RN.ile?R.herbes():touffes(...a);
+ W.choose=cam=>{choisit(cam);if(RN.ile){W.sea.visible=false;R.choisis(cam)}};/* what the options ask of the island: grass, how far the details go, finesse of the shadows (foule.js, rendu.js) */const regle=RN.regle=()=>{const o=cz.opt??{},n=(v,d)=>Number.isFinite(+v)?+v:d;CHOIX.herbe=Math.max(0,n(o.herbe,1));CHOIX.loin=Math.min(1.9,Math.max(.6,n(o.loin,1)));CHOIX.ombres=Math.min(2,Math.max(0,n(o.ombres,2)|0))};W.grass=(...a)=>{regle();return RN.ile?R.herbes():touffes(...a)};
  let der=0;const images=RN.apres,CO=compteur({cz,W,gl,heure:()=>RN.ile?heure():RN.ici?RN.R.E?.h??0:0,modeles:()=>ILE.charge.size,souple:()=>SO.n});
  /** The machine that does not follow is helped by small steps nobody sees: 0 as chosen, 8 at most. Each one: models a little lighter a little sooner (3 %), a few blades less (4 %), the great shadow less often; from the 6th on, the fine shadow one picture out of two. Only then « Netteté et vitesse » goes down (jeu.js). It climbs back as slowly. */
  const SO=RN.souple={n:0,max:8,encore:true},pose=n=>{SO.n=n;SO.encore=n<SO.max&&!SO.butee;const k=n/8,b=R&&R.nom!=='ultra'?1:0;if(R)R.FOULE.PORTEE.v=1-.24*k;DOSE.v=(b?.92:1)*(1-.32*k);HATE.v=1+1.5*k};

@@ -33,9 +33,9 @@ Un FPS dans la page web : Battle Royale, multi, zombies. Tu es la suite directe 
 Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de chaque fichier), `code/`. `fichiers/` est lourd (1 Go) et n'est pas descendu au départ : `python3 jeu/outils/fichiers.py prendre photos/armes`. `combat-zone/` : le journal mot à mot (`DEMANDES.md`, à fouiller avec grep seulement), les crédits et l'atelier Blender de l'île. Tout le reste d'avant (V1 à V2.6) a été supprimé le 28 déc. à sa demande ; en cas de besoin réel : `git show ed8e3fb:combat-zone/…`.
 
 ## Où on en est
-- **En ligne** : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). **V2.7 depuis le 28 déc., 2 h 40 (md5 45496bd1), une seule version** : Montambre 2 est LE Battle Royale, l'ancienne n'est plus au menu, l'ancien programme `jeu.js` est retiré du site.
+- **En ligne** : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). **V2.7 depuis le 28 déc., réparée à 3 h (md5 472f5be1), une seule version** : Montambre 2 est LE Battle Royale, l'ancienne n'est plus au menu, l'ancien programme `jeu.js` est retiré du site.
 - **Plus jamais de multiversions ni d'adresse cachée** (ordre du 28 déc. ; aucun joueur ne voit encore le jeu) : tout va directement dans le vrai jeu, `python3 jeu/outils/publier.py --normal [--liste …] --en-ligne "…"`, après une vraie partie (`br59`) sans erreur sur le programme exact.
-- `jeu/*/code/` + `jeu/en-attente/` = exactement cette V2.7 (`construire.sh --attente --interieurs`).
+- `jeu/*/code/` + `jeu/en-attente/` = la V2.7 en ligne + ce qui attend la prochaine vraie partie (clôtures, sols, menus). **À 2 h 45 la carte du joueur a lâché 3 fois : voir la première ligne de `jeu/BUGS.md`**, réparé à 3 h, à confirmer par lui.
 - **28 déc. : quatre équipes travaillent dans la conversation « Jeux combat zone »** (décor, bugs de l'île, menus, fluidité ; `S/equipes/`). Tant que cette ligne est là, ne rien modifier depuis une autre conversation.
 - Son PC (RTX 4070) : 60 images/s, ~15 s du clic à l'échauffement. F9 en partie = cadre TÉMOIN (il s'ouvre seul si une pièce est refusée ou si le sol manque).
 - **Bugs : à la fin (28 déc.).** On les note dans `jeu/BUGS.md`, on ne les répare pas avant.
