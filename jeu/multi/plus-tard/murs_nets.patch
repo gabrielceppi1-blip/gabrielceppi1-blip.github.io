@@ -1,0 +1,132 @@
+--- avant/jeu/graphismes/code/murs.js	2026-12-27 23:44:19.748617285 +0000
++++ jeu/graphismes/code/murs.js	2026-12-27 23:58:39.985227265 +0000
+@@ -4,6 +4,13 @@
+ const none=new T.DataTexture(new Uint8Array([128,40,40,255]),1,1);none.needsUpdate=true;
+ export const US={eau:{value:.15},age:{value:.75},soir:{value:0},a:{value:none},b:{value:none},c:{value:none},fin:{value:1},feux:{value:Array.from({length:8},()=>new T.Vector4(0,-99,0,0))}};
+ let ready=false;
++/** Three old buildings wear one picture stretched over the whole of them (14 to 37 points for each metre: nothing left to show at two metres). The matter itself, whole, takes its place on their walls; the old picture only says the colour, and where the stone stops. Small maps in the new picture only (grandsMurs, called by g2.js); elsewhere nothing changes.
++ f: the matter (null: the red bricks that are always there); mo: its mean colour, and how deep its joints are; q: where the picture is a wall [warm from, to, light from, to]; e: [times in a metre, 1 bricks under a plaster that falls, how far the old picture may be smoothed (0: a scan cut in crumbs)]. */
++const GRANDS={'immeuble_pierre material_001':{f:'kit_pierre_taille_col.webp',mo:[.4151,.3551,.2841,1],q:[1.18,1.42,.035,.075],e:[.5,0,1]},'eglise_ruine Material_002':{f:null,mo:[.4368,.1955,.1035,-.55],q:[1.02,1.20,.010,.032],e:[.42,1,1]},'chapelle_lierre tex_u1_v1':{f:null,mo:[.4368,.1955,.1035,-.4],q:[1.25,1.6,.012,.030],e:[.42,1,0]}};
++for(const n in GRANDS){const G=GRANDS[n];Object.assign(G,{t:null,sorte:0,on:{value:0},u:{get value(){return G.t??US.c.value}},vmo:{value:new T.Vector4(...G.mo)},vq:{value:new T.Vector4(...G.q)},ve:{value:new T.Vector3(...G.e)}})}
++export const grandMur=n=>!!GRANDS[n];
++/** W: the world, once the small map is there; on: 0 when one leaves it. */
++export function grandsMurs(W,on){const ici=new Set;if(on)for(const k of W.kinds)for(const l of k.layers)for(const m of l.ms)ici.add(String(m.material?.name).split('|')[0]);for(const n in GRANDS){const G=GRANDS[n],s=++G.sorte;G.on.value=0;G.t=null;if(!ici.has(n))continue;if(!G.f)G.on.value=1;else W.tex(G.f,true,{full:false}).then(t=>{if(G.sorte===s){G.t=t;G.on.value=1}}).catch(()=>{})}}
+ /** Four grey squares of a picture become the four numbers of a texture. */
+ async function four(im,k,aniso){const n=Math.max(64,im.width/2*k|0),c=document.createElement('canvas');c.width=c.height=2*n;const p=c.getContext('2d',{willReadFrequently:true});p.drawImage(im,0,0,2*n,2*n);const d=p.getImageData(0,0,2*n,2*n).data,o=new Uint8Array(n*n*4);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const q=(i*n+j)*4,a=(i*2*n+j)*4,b=a+n*8*n;o[q]=d[a];o[q+1]=d[a+n*4];o[q+2]=d[b];o[q+3]=d[b+n*4]}
+  const t=new T.DataTexture(o,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=aniso;t.needsUpdate=true;return t}
+@@ -23,7 +30,7 @@
+ const kindOf=n=>LIST.find(([r])=>r.test(n))?.slice(1)??REST;
+ /** Is this material worn by the shader? kind: see material() of monde.js. */
+ export const worn=(n,kind,glass)=>ready&&!glass&&!SKIP.test(n);
+-const HEADV='varying vec4 vPk,vBo;varying vec3 vN0;\n#ifdef USE_INSTANCING\nattribute vec3 boxA,boxB;\n#endif\n',HEADF=`varying vec4 vPk,vBo;varying vec3 vN0;uniform sampler2D usA,usB,usC;uniform vec4 uA,uB;uniform vec3 uT;uniform float uF,uR,uL,uAge,uC;uniform vec4 feux[8];uniform mat3 normalMatrix;\n`;
++const HEADV='varying vec4 vPk,vBo;varying vec3 vN0;\n#ifdef USE_INSTANCING\nattribute vec3 boxA,boxB;\n#endif\n',HEADF=`varying vec4 vPk,vBo;varying vec3 vN0;uniform sampler2D usA,usB,usC;uniform vec4 uA,uB;uniform vec3 uT;uniform float uF,uR,uL,uAge,uC;uniform vec4 feux[8];uniform mat3 normalMatrix;\n#ifdef MATIERE\nuniform vec4 uMo,uQ;uniform vec3 uE;uniform float uMat;\n#endif\n`;
+ const VERT=`#include <project_vertex>
+  #ifdef USE_INSTANCING
+  vPk=vec4((instanceMatrix*vec4(transformed,1.)).xyz,boxB.y-transformed.y);vN0=mat3(instanceMatrix)*objectNormal;vBo=vec4(transformed.xz-boxA.xz,boxB.xz-transformed.xz);
+@@ -50,9 +57,26 @@
+  if(uL!=0.){float k=fract(sin(floor((uL>0.?vMapUv.y:vMapUv.x)*abs(uL))*12.9898+floor((uL>0.?vMapUv.x:vMapUv.y)*.9)*78.233)*43758.5);c=mix(vec3(dot(c,vec3(.333))),c,.45+.4*k)*(.66+.62*k);}
+  #endif
+  float fl=0.;
++ #ifdef MATIERE
++ float pm=0.,fp=0.,vi_=0.;vec2 mr=vec2(0.);
++ if(uMat>.5&&uF>.5){vec2 tm=vec2(textureSize(map,0));float pxm=max(length(dFdx(vMapUv)*tm),length(dFdy(vMapUv)*tm))/max(max(length(wx),length(wy)),1e-5);fp=mur*(1.-smoothstep(110.,300.,pxm))*(1.-smoothstep(26.,60.,loin));
++  if(fp>.01){vec3 ci=c,li=mix(c,textureLod(map,vMapUv,clamp(log2(max(1.,pxm*.35)),0.,4.)).rgb*diffuse*uT,uE.z);vec4 d3=textureGrad(usB,w*.47+.13,wx*.47,wy*.47),m4=textureGrad(usA,w*1.05+.6,wx*1.05,wy*1.05);float bruit=(m4.r-.5)*.5+(d3.b-.5)*.5;
++   /* the picture of the church was taken outside: where its sky falls on a wall, the wall is there */if(uE.y>.5&&uE.z>.5){float sk=smoothstep(-.02,.05,ci.b-ci.r);ci=mix(ci,vec3(.33,.225,.155),sk);sk=smoothstep(-.02,.05,li.b-li.r);li=mix(li,vec3(.33,.225,.155),sk);}
++   float lc=dot(ci,vec3(.2126,.7152,.0722)),ch=ci.r/max(ci.b,.004);pm=smoothstep(uQ.x,uQ.y,ch+bruit*.10*uE.y)*smoothstep(uQ.z,uQ.w,lc)*(1.-smoothstep(1.0,1.12,ci.g/max(ci.r,.004)));pm=smoothstep(.30,.70,pm);
++   float br=uE.y>.5?smoothstep(-.09,.09,mix(ci,li,.5).r/max(mix(ci,li,.5).g,.004)-1.40+bruit*1.1):1.;vec2 e=w*uE.x,ex=wx*uE.x,ey=wy*uE.x;vec3 ma=textureGrad(usC,e,ex,ey).rgb/uMo.rgb;
++   if(loin<24.){float h0=dot(ma,vec3(.333));vec2 g_=vec2(dot(textureGrad(usC,e+vec2(.003,0.),ex,ey).rgb/uMo.rgb,vec3(.333)),dot(textureGrad(usC,e+vec2(0.,.003),ex,ey).rgb/uMo.rgb,vec3(.333)))-h0;mr=-clamp(g_*uMo.w*1.5,-.9,.9)*br*pm*fp*(1.-smoothstep(10.,24.,loin));}
++   ma=mix(vec3(dot(ma,vec3(.333))),ma,uE.y>.5?.55:.85);ma=mix(vec3(1.),clamp(ma,.12,2.2),br);float rim=uE.y>.5?br*(1.-br)*4.:0.;
++   vec3 mu=mix(ci,li,.78*uE.z)*ma*(1.-.38*rim);c=mix(c,mu,pm*fp);
++   /* the panes and their frames, drawn in the old picture: clean edges again */if(uE.y<.5){vi_=fp*(1.-pm)*(1.-smoothstep(1.30,1.55,ci.b/max(ci.r,.004)))*(1.-smoothstep(1.35,1.6,ch));float ca=smoothstep(.09,.21,lc);c=mix(c,mix(vec3(.016,.020,.024),vec3(.44,.43,.40),ca),vi_*.72);r=mix(r,.13,vi_*(1.-ca));qB.z*=1.-.85*vi_;qA.w*=1.-vi_;}
++   pm*=br;}}
++ #endif
+  #ifdef USE_MAP
+  /* a picture stretched over a whole house (few points for each metre) has nothing left to show from close by: its stains get edges, and the plaster its grain and its chips. Measured in points for each metre: a wall that has a fine picture is left alone */
+- if(uF>.5){vec2 tm=vec2(textureSize(map,0));fl=max(length(dFdx(vMapUv)*tm),length(dFdy(vMapUv)*tm))/max(max(length(wx),length(wy)),1e-5);fl=1.-smoothstep(110.,300.,fl);if(uC>0.){/* a plain plastered wall loses its plaster by places and cracks; a wall of bricks does not */vec3 lo=textureLod(map,vMapUv,4.5).rgb;float hi=max(lo.r,max(lo.g,lo.b)),pla=fl*(1.-smoothstep(.44,.60,(hi-min(lo.r,min(lo.g,lo.b)))/max(hi,.02)));qA.z=max(qA.z,.58*pla);qB.w=max(qB.w,.80*pla);}fl*=1.-smoothstep(18.,34.,loin);
++ if(uF>.5){vec2 tm=vec2(textureSize(map,0));fl=max(length(dFdx(vMapUv)*tm),length(dFdy(vMapUv)*tm))/max(max(length(wx),length(wy)),1e-5);fl=1.-smoothstep(110.,300.,fl);
++ #ifdef MATIERE
++ fl*=(1.-.88*pm*fp)*(1.-.9*vi_);
++ #endif
++ if(uC>0.){/* a plain plastered wall loses its plaster by places and cracks; a wall of bricks does not */vec3 lo=textureLod(map,vMapUv,4.5).rgb;float hi=max(lo.r,max(lo.g,lo.b)),pla=fl*(1.-smoothstep(.44,.60,(hi-min(lo.r,min(lo.g,lo.b)))/max(hi,.02)));qA.z=max(qA.z,.58*pla);qB.w=max(qB.w,.80*pla);}fl*=1.-smoothstep(18.,34.,loin);
+   if(fl>.02){vec4 d3=textureGrad(usB,w*.47+.13,wx*.47,wy*.47),m4=textureGrad(usA,w*1.05+.6,wx*1.05,wy*1.05);float lc=dot(c,vec3(.333)),lb=dot(textureLod(map,vMapUv,4.5).rgb*diffuse*uT,vec3(.333)),e=clamp((lc-lb)/max(lb,.02),-.6,.6),s=smoothstep(-.11,.11,e*1.5+(m4.r-.5)*.62+(d3.b-.5)*.85)-.5,ec=smoothstep(.60,.66,m4.b*.62+d3.b*.38);
+    c*=1.+fl*(s*.30+(m4.r-.5)*.26+(d3.b-.5)*.42);c=mix(c,c*vec3(1.30,1.24,1.14)+.02,fl*ec*.55);c*=1.-fl*.30*smoothstep(.55,.60,m4.b*.62+d3.b*.38)*(1.-ec);/* and never a black wall: plaster shows where the picture is only a dark smear */c=mix(c,max(c,vec3(.285,.245,.200)*(.70+.60*m4.r)*(.82+.36*m2.r)*(1.+.5*(d3.b-.5))),fl*.88*smoothstep(.13,.045,lb));}}
+  #endif
+@@ -74,15 +98,24 @@
+  float su=0.;if(uF>.5&&feux[0].w>0.)for(int i=0;i<8;i++){vec3 d=vW-feux[i].xyz;d.y*=d.y>0.?.42:1.;su+=exp(-dot(d,d)/(feux[i].w*feux[i].w+.001))*step(.01,feux[i].w);}su=clamp(su*(.55+.75*m1.r),0.,.94);c=mix(c,vec3(.018,.016,.015),su);r=mix(r,.98,su);
+  c*=1.+gr*(.75*qB.z+.35*ru);r=clamp(r-gr*.22+(m1.r-.5)*.22,.06,1.);
+  normal=normalize(normal+normalMatrix*(t0*q.x+b0*q.y)*(qB.z*(.85+.95*fl)+.5*ru+.6*mo));
++ #ifdef MATIERE
++ normal=normalize(normal+normalMatrix*(t0*mr.x+b0*mr.y)*(1.-.8*mo));
++ #endif
+  #endif
+  /* old pictures of walls lean to violet in the shade: plaster never does */if(uC>0.){float vi=max(0.,min(c.r,c.b)-c.g);c.g+=vi*.85;c.b-=vi*.55;c.b=min(c.b,max(c.r,c.g)*1.02+.004);}
+- /* never a black house: under a floor of light the stains keep their grain and turn to the brown of old plaster; soot, moss and rust stay what they are */if(uC>0.){float lu=dot(c,vec3(.2126,.7152,.0722)),pl=uC*(1.-su)*(1.-ru)*(1.-.75*mo)*(.70+.62*m1.r)*(.84+.32*m2.r)*(1.+.55*gr)*(1.-.45*fi)*mix(1.,.72,bas*mur),l2=.5*(lu+pl+sqrt((lu-pl)*(lu-pl)+.0016));vec3 q=c*min(2.4,l2/max(lu,.004));c=q+max(0.,l2-dot(q,vec3(.2126,.7152,.0722)))*vec3(1.10,.99,.80);}
++ 
++ #ifdef MATIERE
++ float sombre=1.-.9*vi_;
++ #else
++ const float sombre=1.;
++ #endif
++ /* never a black house: under a floor of light the stains keep their grain and turn to the brown of old plaster; soot, moss and rust stay what they are */if(uC>0.){float lu=dot(c,vec3(.2126,.7152,.0722)),pl=uC*sombre*(1.-su)*(1.-ru)*(1.-.75*mo)*(.70+.62*m1.r)*(.84+.32*m2.r)*(1.+.55*gr)*(1.-.45*fi)*mix(1.,.72,bas*mur),l2=.5*(lu+pl+sqrt((lu-pl)*(lu-pl)+.0016));vec3 q=c*min(2.4,l2/max(lu,.004));c=q+max(0.,l2-dot(q,vec3(.2126,.7152,.0722)))*vec3(1.10,.99,.80);}
+  /*SOL*/diffuseColor.rgb=c;roughnessFactor=r;}`;
+ /** What must never be black, and how light it is at least: the walls of the houses, not their doors nor their iron. */
+ const CLAIR=n=>/volet|door|porte|window|fenetr|vitr|glass|fer\b|metal|balcon|roof|toit|tuile|ardoise|bois|wood|poutre|planch|gutter|pipe|cable|bache|cheminee/i.test(n)?0:/^Brique brune/.test(n)?.075:/^Brique/.test(n)?.090:/^(Crepi|Enduit|Mur |Pierre|Beton)/.test(n)?.150:/^(maison|immeuble|residence|mairie|manoir|villa|chalet|longere|ferme|chapelle|eglise|bunker|grange|halle|minoterie|manufacture|vieille|usine|depot|commerce|garage|entrepot|caserne|hangar|batiment)/.test(n)?.155:0;
+ /** Puts the wear in a shader (before the FR of monde.js). */
+-export function wear(s,n,light){const[A,B]=kindOf(n);Object.assign(s.uniforms,{uC:{value:CLAIR(n)},usA:US.a,usB:US.b,usC:US.c,uF:US.fin,uAge:US.age,feux:US.feux,uL:{value:n==='Planches'?12:/^(Planches grises|Ruine poutre)$/.test(n)?-9:0},uR:{value:/^(Crepi|Beton|Pierre ruine|Brique ruine|Dalle|Enduit)/.test(n)?.9:0},uT:{value:new T.Vector3(...(/^Crepi ruine gris/.test(n)?[1.13,1.0,.86]:/^Crepi ruine rose/.test(n)?[.92,.95,.98]:/^Pierre ruine/.test(n)?[1.08,1.0,.90]:/^Bois peint/.test(n)?[.70,.68,.62]:/^(Tuiles|Vieilles tuiles)$/.test(n)?[.76,.72,.70]:[1,1,1]))},uA:{value:new T.Vector4(...A)},uB:{value:new T.Vector4(...B)}});
+- s.vertexShader=HEADV+s.vertexShader.replace('#include <project_vertex>',VERT);s.fragmentShader=(light?'#define LEGERE\n':'')+HEADF+s.fragmentShader.replace('#include <normal_fragment_maps>',WEAR)}
++export function wear(s,n,light){const[A,B]=kindOf(n),G=light?null:GRANDS[n];Object.assign(s.uniforms,{uC:{value:CLAIR(n)},usA:US.a,usB:US.b,usC:US.c,uF:US.fin,uAge:US.age,feux:US.feux,uL:{value:n==='Planches'?12:/^(Planches grises|Ruine poutre)$/.test(n)?-9:0},uR:{value:/^(Crepi|Beton|Pierre ruine|Brique ruine|Dalle|Enduit)/.test(n)?.9:0},uT:{value:new T.Vector3(...(/^Crepi ruine gris/.test(n)?[1.13,1.0,.86]:/^Crepi ruine rose/.test(n)?[.92,.95,.98]:/^Pierre ruine/.test(n)?[1.08,1.0,.90]:/^Bois peint/.test(n)?[.70,.68,.62]:/^(Tuiles|Vieilles tuiles)$/.test(n)?[.76,.72,.70]:[1,1,1]))},uA:{value:new T.Vector4(...A)},uB:{value:new T.Vector4(...B)}});if(G)Object.assign(s.uniforms,{usC:G.u,uMat:G.on,uMo:G.vmo,uQ:G.vq,uE:G.ve});
++ s.vertexShader=HEADV+s.vertexShader.replace('#include <project_vertex>',VERT);s.fragmentShader=(light?'#define LEGERE\n':G?'#define MATIERE\n':'')+HEADF+s.fragmentShader.replace('#include <normal_fragment_maps>',WEAR)}
+ /** Shade at the foot of the walls, in the light of the sky only. */
+ export const FOOT='{float h=max(0.,vLoc.y);reflectedLight.indirectDiffuse*=mix(.58,1.,smoothstep(0.,.95,h+.15*vLoc.y));}';
+ /** The fires of a map blacken what is near. L: [[x, y, size…]…] in the axes of the maps. */
+--- avant/jeu/battle-royale/code/monde.js	2026-12-27 23:44:19.726632660 +0000
++++ jeu/battle-royale/code/monde.js	2026-12-27 23:58:16.791484694 +0000
+@@ -11,7 +11,7 @@
+ import {fiche,pose} from './lieux_esc.js';import {poseDeux,outilsDeux} from './deux_pose.js';
+ import {nature} from './nature.js';
+ import {creuse,poseVilles,campagne,dalle,DALLES,peauQuai} from './sols_monts.js';
+-import {US,usure,worn,wear,fires,hard,boxed,paned,pane,FOOT} from './murs.js';
++import {US,usure,worn,wear,grandMur,fires,hard,boxed,paned,pane,FOOT} from './murs.js';
+ import {decorate} from './decor.js';
+ import {Capsule} from 'three/examples/jsm/math/Capsule.js';
+ import {garnir,soupe} from './dedans.js';import {REGLES,reparer} from './collision_formes.js';
+@@ -137,7 +137,7 @@
+     if(/^rock/.test(n)){s.uniforms.grain={value:roche};head+='uniform sampler2D grain;';ao+=`{vec3 w=pow(abs(inverseTransformDirection(normal,viewMatrix)),vec3(4.));w/=w.x+w.y+w.z;vec3 q=texture2D(grain,vW.zy*.42).rgb*w.x+texture2D(grain,vW.xz*.42).rgb*w.y+texture2D(grain,vW.xy*.42).rgb*w.z;vec3 q2=texture2D(grain,vW.zy*1.7+.3).rgb*w.x+texture2D(grain,vW.xz*1.7+.3).rgb*w.y+texture2D(grain,vW.xy*1.7+.3).rgb*w.z;float d=clamp(dot(q,vec3(.333))/0.155,.35,1.9)*mix(1.,clamp(dot(q2,vec3(.333))/0.155,.4,1.7),.6);reflectedLight.directDiffuse*=mix(1.,d,.8);reflectedLight.indirectDiffuse*=mix(1.,d,.8);reflectedLight.directSpecular*=.3;reflectedLight.indirectSpecular*=.4;}`}
+     if(ILE===2&&kind!=='in'&&kind!=='meuble'&&kind!=='eclat'){s.uniforms.blanc=uOmbre;s.uniforms.monts=uMonts;head+='uniform sampler2D blanc;uniform float monts;';ao+=`{float q=monts*smoothstep(.40,.75,texture2D(blanc,(vW.xz+448.5)/897.).b)*smoothstep(${leaf?'.05,.75':'.42,.72'},inverseTransformDirection(normal,viewMatrix).y)*smoothstep(${kind==='hall'?hall[1][1].toFixed(1)+','+(hall[1][1]+.3).toFixed(1):/^rock/.test(n)?'-9.,-8.':leaf?'.6,2.6':'2.2,2.5'},vLoc.y);vec3 u=vec3(.37,.415,.49)/max(diffuseColor.rgb,vec3(.004));reflectedLight.directDiffuse*=mix(vec3(1.),u,q);reflectedLight.indirectDiffuse*=mix(vec3(1.),u,q);}`+(n==='Beton'?`{float q=smoothstep(-1.,-3.,vLoc.y),x=vLoc.x,y=-vLoc.y,a=sin(x*1.9+sin(x*.61)*2.6+sin(x*.23)*4.1),c=sin(x*.47+1.7+sin(x*.11)*3.),d=smoothstep(.15,1.,a)*(.45+.55*smoothstep(-.4,.8,c))*smoothstep(0.,5.,y)*(.55+.45*sin(y*.17+x*.31)),e=smoothstep(.03,.0,abs(fract(y/2.5)-.5)-.0)+smoothstep(.012,.0,abs(fract(x/7.)-.5)),w=smoothstep(22.,31.,y+1.6*sin(x*.8));vec3 u=mix(vec3(.30,.285,.255)/max(diffuseColor.rgb,vec3(.04)),vec3(1.),.42)*(1.-.46*d)*(1.-.22*min(e,1.))*mix(vec3(1.),vec3(.50,.56,.42),w)*(.90+.14*sin(x*.13)*sin(y*.21));reflectedLight.directDiffuse*=mix(vec3(1.),u,q);reflectedLight.indirectDiffuse*=mix(vec3(1.),u,q);}`:'')}
+     if(/chainlink.*wire/.test(n))ao+='reflectedLight.indirectSpecular*=.4;';
+-    s.fragmentShader=FR(s.fragmentShader,head,ao);if(/^(rock|Mousse)/.test(n))NAT.mousse(s)};m.customProgramCacheKey=()=>(WORN(n,kind)?/^(maison|immeuble)/.test(n)?'U':'u':paned(n)?/^Vitrage/.test(n)?'v':'V':'')+kind+(kind==='hall'?a:'')+(/^rock/.test(n)?'r':/^Mousse/.test(n)?'m':'')+(leaf?/^Loin/.test(n)?'L':/^Feuilles/.test(n)?'F':'l':'')+(/shrub|searsia/.test(n)?'b':'')+(/^(Crepi|Brique|Pierre|Enduit|Beton)/.test(n)?'p':'')+(/chainlink.*wire/.test(n)?'w':'')+(ILE===2&&n==='Beton'?'D':'');return m}
++    s.fragmentShader=FR(s.fragmentShader,head,ao);if(/^(rock|Mousse)/.test(n))NAT.mousse(s)};m.customProgramCacheKey=()=>(WORN(n,kind)?(grandMur(n)?'G':'')+(/^(maison|immeuble)/.test(n)?'U':'u'):paned(n)?/^Vitrage/.test(n)?'v':'V':'')+kind+(kind==='hall'?a:'')+(/^rock/.test(n)?'r':/^Mousse/.test(n)?'m':'')+(leaf?/^Loin/.test(n)?'L':/^Feuilles/.test(n)?'F':'l':'')+(/shrub|searsia/.test(n)?'b':'')+(/^(Crepi|Brique|Pierre|Enduit|Beton)/.test(n)?'p':'')+(/chainlink.*wire/.test(n)?'w':'')+(ILE===2&&n==='Beton'?'D':'');return m}
+ const lumT={};
+ /** What the skins of 2.5 need to know (peaux25.js). */
+ const PEAUX={base,A:null,VW,FR,lumT,temps,neige:ILE===2?{blanc:uOmbre,monts:uMonts}:null};
+--- avant/jeu/multi/code/g2.js	2026-12-27 23:44:19.765665741 +0000
++++ jeu/multi/code/g2.js	2026-12-27 23:59:12.059926983 +0000
+@@ -15,6 +15,7 @@
+ import {recette,lampes,ESCMOUCHE} from './lieux_g2.js';
+ import {lots,ombresEnLot,etalee} from './lots.js';
+ import {peauDeux,pousses,prairie} from './matieres_g2.js';
++import {grandsMurs} from './murs.js';
+ /** o: what the game lends (jeu.js, end of start). */
+ export async function brancheMulti(o){const{cz,W,CIEL,NEAR,sun,scene,camera,gl}=o;let R=null,L=null,sauve=null,vuP=0,TAS=null,ET=null,vuG=0;const PIECES=/pieces/.test(location.hash);/* #g2verifpieces: every object by itself, to compare */
+  const noir=()=>{const t=new T.DataTexture(new Uint8Array([255,0,0,255]),1,1);t.needsUpdate=true;return{value:t}},uni=noir(),pas={value:Array.from({length:8},()=>new T.Vector4(0,-99,0,0))};
+@@ -33,12 +34,12 @@
+  const monte=m=>{const K=m.K,r=recette(K);if(!r)return false;R??=rendu({gl,scene,camera,sun,suit:NEAR,nat:W.nat,temps:W.temps,oeil:W.eye,niv:cz.ultra?'ultra':'normal'});
+   RN.R=R;sauve={air:AIR.slice(),hum:W.nat.humide.value,ombre:sun.shadow.mapSize.x,vit:VIT.VU?.nuit?.value,lampes:VIE.lampes.value};
+   for(const c of W.chunks)c.traverse(q=>{q.userData.terre=1});for(const k of W.kinds)if(k.tree)for(const l of k.layers)for(const q of l.ms)q.userData.arbre=1;
+-  if(/^(moulin|fonderie)$/.test(K.id))peauDeux(W.extra);monument();scene.traverse(habille);const O=ombres();const pre=prairie(W.nat.uMasque);TAS=W.forme&&!PIECES?lots(W):null;if(TAS){W.extra.updateMatrixWorld(true);W.extra.traverse(o=>{const g=o.geometry;if(!o.isMesh||o.isInstancedMesh||!o.visible||o.children.length||Array.isArray(o.material)||o.material.transparent||(g?.index?.count??g?.attributes.position?.count??0)<24e3)return;TAS.tranche(o,/herbe des joints/.test(o.name)?46:/feuilles mortes/.test(o.name)?58:1e9,22,/^sol_bordure/.test(o.name)?.05:0)});TAS.montre(true)}const verte=pousses(W,(x,z)=>pre(x,z));const siens=new Set([W.extra,...W.chunks]);for(const k of W.kinds)for(const l of k.layers)for(const q of l.ms)siens.add(q);
++  if(/^(moulin|fonderie)$/.test(K.id))peauDeux(W.extra);monument();grandsMurs(W,1);scene.traverse(habille);const O=ombres();const pre=prairie(W.nat.uMasque);TAS=W.forme&&!PIECES?lots(W):null;if(TAS){W.extra.updateMatrixWorld(true);W.extra.traverse(o=>{const g=o.geometry;if(!o.isMesh||o.isInstancedMesh||!o.visible||o.children.length||Array.isArray(o.material)||o.material.transparent||(g?.index?.count??g?.attributes.position?.count??0)<24e3)return;TAS.tranche(o,/herbe des joints/.test(o.name)?46:/feuilles mortes/.test(o.name)?58:1e9,22,/^sol_bordure/.test(o.name)?.05:0)});TAS.montre(true)}const verte=pousses(W,(x,z)=>pre(x,z));const siens=new Set([W.extra,...W.chunks]);for(const k of W.kinds)for(const l of k.layers)for(const q of l.ms)siens.add(q);
+   const demi=Math.min(110,m.half+(r.marge??26));L={r,O,garde:true,force:r.force??[.74,1.3],grand:v=>{O.visible=v},siens,tout:()=>W.everything(),uSol:W.uSol,uOmbre:uni,uHaut:W.uHaut,pas,eau:-1e3,solh:Object.assign((x,z,c)=>/* a square where no blade can grow is not even asked for */c&&pre(x,z,c*.72+1.2)<.115?-1e5:W.terrain(x,z),{vif:(x,z)=>pre(x,z,2)>.115}),verte,lampes:[],points:r.lampes===false?[]:lampes(m,W),boite:[0,0,demi*2+30],ombre:demi*1.18,dome:()=>{scene.userData.dome=R.dome()}};
+   R.moment=()=>moment(12.4,'clair');R.monte(L);R.G.add(O);ET=/etale=0/.test(location.search)?null:etalee({gl,sun,camera,racines:()=>[...O.children,W.extra,...W.chunks]});G2.etale=ET;if(TAS)R.G.add(TAS.dans);if(verte)R.G.add(verte);CIEL.dome.visible=false;detail();return true};
+  /* ---------- two against two: the light of the place is cooked for its hour: only the sky is new ---------- */
+  let esc=null;const monteEsc=m=>{const K=m.K,q=ESCMOUCHE[K.id];if(!q)return;R??=rendu({gl,scene,camera,sun,suit:NEAR,nat:W.nat,temps:W.temps,oeil:W.eye,niv:cz.ultra?'ultra':'normal'});RN.R=R;const a=airDe(K),l=Math.hypot(...a.cap),e=moment(q.h,q.w);Object.assign(e,{cap:a.cap.map(v=>v/l),bru:a.brume,cha:a.chaud??e.cha,...q.plus});const d=R.seul(e);esc={e};CIEL.dome.visible=false;scene.userData.dome=d};
+- const quitte=()=>{if(esc){esc=null;R.seul(null);CIEL.dome.visible=true;scene.userData.dome=CIEL.dome}if(!L)return;if(ET){ET.jette();ET=G2.etale=null;if(R.HO)R.HO.etale=null}const O=L.O;R.G.remove(O);O.traverse(q=>{q.dispose?.();if(q.isMesh)q.material.dispose()});if(TAS){TAS.montre(false);R.G.remove(TAS.dans);TAS.jette();TAS=null}if(L.verte){R.G.remove(L.verte);L.verte.userData.jette()}R.quitte();L=null;RN.ici=false;RN.portee=1;CIEL.dome.visible=true;scene.userData.dome=CIEL.dome;AIR.set(sauve.air);W.nat.humide.value=sauve.hum;if(VIT.VU?.nuit)VIT.VU.nuit.value=sauve.vit;VIE.lampes.value=sauve.lampes;for(const s of[sun.shadow]){s.mapSize.set(sauve.ombre,sauve.ombre);s.map?.dispose();s.map=null;s.needsUpdate=true}NEAR&&(NEAR.l.shadow.autoUpdate=true)};
++ const quitte=()=>{if(esc){esc=null;R.seul(null);CIEL.dome.visible=true;scene.userData.dome=CIEL.dome}if(!L)return;grandsMurs(W,0);if(ET){ET.jette();ET=G2.etale=null;if(R.HO)R.HO.etale=null}const O=L.O;R.G.remove(O);O.traverse(q=>{q.dispose?.();if(q.isMesh)q.material.dispose()});if(TAS){TAS.montre(false);R.G.remove(TAS.dans);TAS.jette();TAS=null}if(L.verte){R.G.remove(L.verte);L.verte.userData.jette()}R.quitte();L=null;RN.ici=false;RN.portee=1;CIEL.dome.visible=true;scene.userData.dome=CIEL.dome;AIR.set(sauve.air);W.nat.humide.value=sauve.hum;if(VIT.VU?.nuit)VIT.VU.nuit.value=sauve.vit;VIE.lampes.value=sauve.lampes;for(const s of[sun.shadow]){s.mapSize.set(sauve.ombre,sauve.ombre);s.map?.dispose();s.map=null;s.needsUpdate=true}NEAR&&(NEAR.l.shadow.autoUpdate=true)};
+  /* ---------- the game goes from map to map as before ---------- */
+  const entre=W.enter,va=CIEL.va,choisit=W.choose,touffes=W.grass;
+  W.enter=async(id,m)=>{const la=W.here;if(la&&(la.id??null)!==(id??null))quitte();const r=await entre(id,m);if(r&&!L&&!m){const t=performance.now();try{if(monte(r)){RN.ici=true;G2.cout=[Math.round(performance.now()-t)]}}catch(e){console.error('g2 '+(e.stack||e));try{quitte()}catch{}RN.ici=false}}return r};
+@@ -49,4 +50,4 @@
+  const image=RN.image,VRAI=gl.render,vrai=f=>(...a)=>{/* behind the loading screen the game draws once with a brush that does nothing (pret, jeu.js): the sky and its light must be painted for true, else the shade is black */const g=gl.render;gl.render=VRAI;try{return f(...a)}finally{gl.render=g}};RN.image=vrai((dt,cam)=>{if(esc){R.derive(dt,esc.e);return}if(!L){image.call(RN,dt,cam);return}if(debut){/* a match begins: until then it was noon, for the picture of the map */debut=false;sorte()}if(ET&&cam===camera){if(R.grandes!==vuG){vuG=R.grandes;ET.annule()}if(R.HO.etale!==ET)R.HO.etale=ET;ET.image(R.HO.pose)}image.call(RN,dt,cam);const n=R.t;if(n-vuP>.4||n<vuP){vuP=n;RN.portee=portee(R.E);/* a friend who came in the middle: the clock of the match says how long the sky has gone on */const V=cz.BR.AM?.V;if(V?.on&&V.guest&&V.phase==='jeu'&&/^(mme|melee|h24|conf)$/.test(V.mode))G2.cale((V.mode==='melee'?480:600)-V.t)}});
+  if(W.here){const h=W.here;if(monte(h)){RN.ici=true;G2.cout=[0];await CIEL.va(h.id)}}
+  G2.pret=true}
+-export const OUTILS=globalThis.window?window.G2_={G2,poids,RN,get R(){return RN.R},moment,CL,AIR,VIT}:{};
++export const OUTILS=globalThis.window?window.G2_={G2,grandsMurs,poids,RN,get R(){return RN.R},moment,CL,AIR,VIT}:{};
