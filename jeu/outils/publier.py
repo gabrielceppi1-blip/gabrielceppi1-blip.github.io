@@ -46,6 +46,7 @@ if NORMAL:
     t=re.sub(r'<link rel="preload" as="script" href="(jeu|m2)\.js\?\w+">','<link rel="preload" as="script" href="m2.js?%s">'%h,t)
     t=re.sub(r"\(window\.M2_ICI\?('m2\.js\?\w+'):'jeu\.js\?\w+'\)",r'\1',t);assert not re.search(r"'jeu\.js",t)
 t,n=re.subn(r'(<script id=m2ici>)(?:window\.M2_COTE=\d+;)?',lambda m:m[1]+'window.M2_COTE=%d;'%COTE,t);assert n==1
+t=t.replace('((navigator.hardwareConcurrency||4)>5&&!window.CZ_TEL?3:2)','1')  # un seul ouvrier d'ouverture des fichiers (processeur du joueur, 28 déc.) ; presse.js en a 3
 if t.encode()!=montre('index.html'): pose('index.html',t.encode())
 sert={e[3] for e in j['f']}|{e[8] for e in j['f'] if len(e)>8}|{p[0] for p in j['p']}|{'liste.json'}
 la=[x.split('\t')[1] for x in git('ls-tree','-r',BASE,'combat/f/').decode().splitlines()];vieux=[p for p in la if p.split('/')[-1] not in sert] if 'f/liste.json' in neufs else []

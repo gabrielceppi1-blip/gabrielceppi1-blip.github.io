@@ -470,3 +470,23 @@ Faits par nous : benne, marchepieds et barres de insurge, moyeux des roues, cami
 - Sons des exécutions, freesound.org, CC0 : 504626 leonelmail, 276600 insanity54, 329365 bassoonrckr, 321810 mmasonghi, 512594 foxboyprower, 789038 Mediasaur
 - Lettres dessinées dans les images, SIL OFL 1.1 : Lobster, Alfa Slab One, Bebas Neue, Pacifico, Abril Fatface, Bowlby One, Righteous, Rye, Limelight, Yellowtail, Titan One, Luckiest Guy, Passion One, Patua One, Oleo Script, Carlito ; Satisfy (Apache 2.0) ; DejaVu
 - Marques, noms, enseignes, affiches, bâtiments, machines, meubles, skins : dessinés par nous
+
+## Nouvelle map du Battle Royale (28 déc.)
+ARBRES ET BUISSONS NEUFS (28 déc.) : formes construites par nous (arbres3.js), photos CC0 (domaine public) :
+- Poly Haven (polyhaven.com), CC0 : rameaux « Fir Sapling Medium », « Pine Sapling Medium », frondes « Fern 02 », écorces « Pine Bark », « Tree Bark 03 », « Bark Willow 02 »
+- ambientCG (ambientcg.com), CC0 : feuilles « LeafSet014 », « LeafSet023 », « LeafSet024 », écorce « Bark009 »
+
+Chantier BÉTON-FRAIS
+Textures (CC0, Poly Haven) : plywood, concrete_block_wall, clay_block_wall, excavated_soil_wall, gravelly_sand (plus celles du kit TÔLE-FROIDE).
+Modèles (Sketchfab, CC Attribution 4.0, simplifiés et ramenés à une seule image) :
+- benne_jaune : « No-Brand Dump Truck » par asian3dmodel, https://sketchfab.com/3d-models/no-brand-dump-truck-48c77f54fa4d4b8c97749532a9d0fb52
+- benne_verte : « Japanese Dump Truck » par Pavel Gorbachev, https://sketchfab.com/3d-models/japanese-dump-truck-bdd68dcc73be430dbffff61017c95fb8
+- betonniere : « Cement Mixer | Construction Site Prop » par Jayst Games, https://sketchfab.com/3d-models/cement-mixer-construction-site-prop-feb675a8779a45bba90071334e25d9e5
+- bull : « DZ-27 » par hans1240, https://sketchfab.com/3d-models/dz-27-a4e3c92df5a6433e91f50d9e73d4d784
+- chargeuse : « Abandoned bulldozer » par lebeden, https://sketchfab.com/3d-models/abandoned-bulldozer-3ee4f4ffb57e4a66a968dd3491e48711
+- grue : « Tower Crane » par Chamod1999, https://sketchfab.com/3d-models/tower-crane-49851dc7a51b43bda6aea06856c26a85
+- grue_mobile : « Mobile Hydraulic Truck Crane (Telescopic) » par doty_aecom, https://sketchfab.com/3d-models/mobile-hydraulic-truck-crane-telescopic-8c343b1ce4724631b4623e9ef7778163
+- pelle : « Excavator » par RhymOne, https://sketchfab.com/3d-models/excavator-84cd8adb9d104010b10f3fa89e5f6a70
+- pelle_roues : « Atek 4321 excavator » par Randonavt, https://sketchfab.com/3d-models/atek-4321-excavator-3ed31d7a62204f758d7c8bbf519ac4e5
+- rouleau : « Road roller truck » par Sidra, https://sketchfab.com/3d-models/road-roller-truck-744cd75cc35444c6bd7015b6a9db3e6f
+- toupie : « Concrete Mixer Truck » par doty_aecom, https://sketchfab.com/3d-models/concrete-mixer-truck-8d1d88a5955f4e7da13562bb7bec146f

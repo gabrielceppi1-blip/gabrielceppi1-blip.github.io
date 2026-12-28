@@ -13,6 +13,7 @@ if et is not None:p['inst']['shop_etal']=et
 ecris(D+'m2_placements.json',p)
 c=lis(D+'m2_carte.json');c['horizon']=0;ecris(D+'m2_carte.json',c)
 L=lis(D+'fichiers.json');o=[];ph={n:Q+'herbe3/donnees/photos/'+n for n in('nat_sol0.webp','nat_rel0.webp','nat_sol5.webp','nat_rel5.webp')}
+import glob;ph.update({n.split('/')[-1]:n for n in glob.glob(Q+'arbres3/donnees/photos/arb3_*.webp')})
 for n,f,_ in L:
     f=f.replace(Q+'terrain3/data/',D).replace(Q+'terrain3/pret/',P)
     if n not in ph:o.append([n,f,os.path.getsize(f)])

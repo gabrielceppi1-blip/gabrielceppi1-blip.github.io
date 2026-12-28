@@ -108,7 +108,8 @@ def tous():
     if os.path.exists(neuf): [shutil.copyfile(PR+n,BA+n) for n in F];os.unlink(neuf)   # la base sort de refais.sh : on la garde
     else: [shutil.copyfile(BA+n,PR+n) for n in F]
     js=lambda n:json.load(open(PR+n));C=js('m2_carte.json');H,S=lis_sol(C);E=dict(C=C,H=H,S=S,G=js('m2_jeu.json'),PQ=js('m2_paquets.json'),V=js('m2_voies.json'),VB=bytearray(gzip.open(PR+'m2_voies.bin.gz').read()),LJ=js('m2_loin.json'),LB=bytearray(gzip.open(PR+'m2_loin.bin.gz').read()),mod=json.load(open(ICI+'../travail/ancienne_carte.json'))['inst'])
-    K=json.load(open(ICI+'../../temoin/pret/tf_kit.json'));E['PQ'].update({n:['tf_kit'] for n in K['assets']})
+    K=json.load(open(ICI+'../../temoin/pret/tf_kit.json'));E['PQ'].update({n:['tf_kit'] for n in K['assets']});BF=ICI+'../../beton/pret/'
+    if os.path.exists(BF+'bf_kit.json'): [shutil.copyfile(BF+f,PR+f) for f in os.listdir(BF) if f[:3]=='bf_'];E['PQ'].update({n:['bf_kit'] for n in json.load(open(BF+'bf_kit.json'))['assets']})
     for nom,d in json.load(open(ICI+'paquets.json')): pose_paquet(nom,d,E)
     G=E['G'];G['coffres'],G['panneaux']=C['coffres'],C['panneaux'];w=lambda n,o:json.dump(o,open(PR+n,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));w('m2_carte.json',C);w('m2_jeu.json',G);w('m2_paquets.json',E['PQ']);w('m2_loin.json',E['LJ']);open(PR+'m2_loin.bin.gz','wb').write(gzip.compress(bytes(E['LB']),9));open(PR+'m2_voies.bin.gz','wb').write(gzip.compress(bytes(E['VB']),9));ecrit_sol(C,H,S)
 if __name__=='__main__':

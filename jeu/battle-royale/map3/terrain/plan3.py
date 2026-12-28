@@ -33,6 +33,8 @@ PLUS=[("LE CARREFOUR","arrêt de bus",30,26,-23),("LE KIOSQUE","petit parc",32,2
 ("LA CASSE","épaves",36,29,-12),("LE BELVÉDÈRE","point de vue",28,23,12),("LE SILO","grain",28,25,19),("LES GRADINS","ruines",32,26,8),("LA GUÉRITE","barrage",28,24,-31),("LE POTAGER","cabanes",32,26,15),("LE BASSIN","retenue",34,27,-18),("LA CROIX","calvaire",27,23,-20),("LES TUYAUX","gros tubes",35,27,-9),("LA CLAIRIÈRE","grands pins",32,27,-12),
 ("LE REFUGE","chalet",30,25,-15),("LA BERGERIE","enclos",33,28,-21),("LES RUCHERS","prairie",30,25,33)]
 import re as _re
+def tasse(z): return round(z if z<=14 else 14+(z-14)*.60 if z<60 else 41.6+(z-60)*.50,1)
+ALT={'VERTIGE':12.,'GARE-MINUIT':20.,'SANG-FROID':19.}
 class Lieu:
     def __init__(s,n,q,x,y,a,b,t,z,g='O',c='#cdbb92'): s.petit=a<40;s.nom,s.quoi,s.x,s.y,s.a,s.b,s.tour,s.z,s.genre,s.coul=n,q,float(x),float(y),a,b,t,z,g,c;s.rond=n=='FORT-SILENCE';s.k=sum(map(ord,n))%97;s.mor=FORME.get(n) or [(0,0,a,b,0)]
     def loc(s,x,y): c,d=math.cos(math.radians(s.tour)),math.sin(math.radians(s.tour));x=x-s.x;y=y-s.y;return x*c+y*d,-x*d+y*c
@@ -49,6 +51,7 @@ class Lieu:
     def tour_de(s,n=72):
         A=2*math.pi*np.arange(n)/n;L=np.arange(2,230,1.5);x=s.x+L[None]*np.cos(A)[:,None];y=s.y+L[None]*np.sin(A)[:,None];k=s.net(x,y)<0;i=k.shape[1]-1-np.argmax(k[:,::-1],1);return np.c_[s.x+L[i]*np.cos(A),s.y+L[i]*np.sin(A)]
 GRANDS=[Lieu(*l) for l in L0];LIEUX=GRANDS+[Lieu(*l) for l in P0];NOM={l.nom:l for l in LIEUX}
+for l in LIEUX: l.z=ALT.get(l.nom,tasse(l.z))
 def ecarts(P): 
     n=len(P);G=np.full((n,n),1e9);V={}
     for i in range(n):
@@ -137,7 +140,7 @@ def ecarte(P,m):
 # ---------- riviere : une gorge dans les montagnes, des meandres, la baie ----------
 E_=entre;_w=[(610,1300),(640,1215),(560,1150),(585,1070),(478,1010),(455,905),E_('FORT-SILENCE','HAUTE-TENSION',.5,20),(205,650),E_('HAUTE-TENSION','BÉTON-FRAIS',.55),(330,440),(255,345),(330,215),E_('SANG-FROID','GARE-MINUIT',.6),E_('SANG-FROID','VERTIGE',.4),E_('PLEIN-PHARE','SANG-FROID',.5,-40),(-105,60),E_('CENT-MARCHES','VERTIGE',.6),E_('CENT-MARCHES','BONNE-AFFAIRE',.45,30),(-262,-232),(-352,-275),(-440,-292)]
 _rv=ligne_lisse(catmull(_w,False),6,14);_s=np.r_[0,np.cumsum(np.hypot(*np.diff(_rv,axis=0).T))];_d=np.gradient(_rv,axis=0);_d/=np.hypot(*_d.T)[:,None];_mm=(15*np.sin(_s/36.+1.5*np.sin(_s/170.)))*np.clip(np.minimum(_s-60,_s[-1]-_s-190)/80,0,1);_rv=np.c_[_rv[:,0]-_d[:,1]*_mm,_rv[:,1]+_d[:,0]*_mm];_rv=ecarte(_rv,24)
-_s=np.r_[0,np.cumsum(np.hypot(*np.diff(_rv,axis=0).T))];_i=lambda p:_s[np.hypot(_rv[:,0]-p[0],_rv[:,1]-p[1]).argmin()];_ni=[(0,84),(_i((585,1070)),68),(_i((455,905)),47),(_i((205,650)),30),(_i((255,345)),15),(_i(E_('SANG-FROID','VERTIGE')),6.4),(_i((-105,60)),4.6),(_i((-262,-232)),.7),(_i((-345,-272)),0),(_s[-1],0)]
+_s=np.r_[0,np.cumsum(np.hypot(*np.diff(_rv,axis=0).T))];_i=lambda p:_s[np.hypot(_rv[:,0]-p[0],_rv[:,1]-p[1]).argmin()];_ni=[(0,58),(_i((585,1070)),47),(_i((455,905)),33),(_i((205,650)),21.5),(_i((255,345)),12),(_i(E_('SANG-FROID','VERTIGE')),6.4),(_i((-105,60)),4.6),(_i((-262,-232)),.7),(_i((-345,-272)),0),(_s[-1],0)]
 RIVIERE=[[round(float(p[0]),1),round(float(p[1]),1),round(float(np.interp(s,[q[0] for q in _ni],[q[1] for q in _ni])),2)] for p,s in zip(_rv,_s)]
 # ---------- les petits lieux, au milieu des vides ----------
 def petits():
@@ -145,7 +148,7 @@ def petits():
     for nom_,quoi,a,b,tr in PLUS:
         G_=np.min([l.net(x,y) for l in GRANDS],0);P_=np.min([np.hypot(l.x-x,l.y-y) for l in LIEUX if l.petit],0);v=np.minimum(np.minimum(np.minimum(G_,DRV-8),(P_-60)*.62),np.minimum(ri,mo)-4);pr=np.minimum(ri,mo);v=np.where(pr<130,v*(.72 if bord<5 else .3),v);k=np.unravel_index(v.argmax(),v.shape)
         if v[k]<42: break
-        X_,Y_=float(x[k]),float(y[k]);bord+=pr[k]<130;q=sorted(GRANDS,key=lambda l:math.hypot(l.x-X_,l.y-Y_))[:3];w=[1/math.hypot(l.x-X_,l.y-Y_)**2 for l in q];l=Lieu(nom_,quoi,X_,Y_,a,b,tr,round(sum(l.z*e for l,e in zip(q,w))/sum(w)+((len(LIEUX)*37)%23)-6,1));l.t48=l.tour_de(40)-[X_,Y_];LIEUX.append(l);NOM[nom_]=l
+        X_,Y_=float(x[k]),float(y[k]);bord+=pr[k]<130;q=sorted(GRANDS,key=lambda l:math.hypot(l.x-X_,l.y-Y_))[:3];w=[1/math.hypot(l.x-X_,l.y-Y_)**2 for l in q];l=Lieu(nom_,quoi,X_,Y_,a,b,tr,round(sum(l.z*e for l,e in zip(q,w))/sum(w)+((len(LIEUX)*37)%11)-3,1));l.t48=l.tour_de(40)-[X_,Y_];LIEUX.append(l);NOM[nom_]=l
     # chaque nom va la ou il a un sens
     from scipy.optimize import linear_sum_assignment as lsa
     L=LIEUX[24+len(P0):];cen=NOM['VERTIGE'];au=lambda l:max(0,mont(l.x,l.y));ea=lambda l:float(dseg(np.array([l.x]),np.array([l.y]),_rv[::3])[0]);vi=lambda l:math.hypot(l.x-cen.x,l.y-cen.y);me=lambda l:max(0,rivage(l.x,l.y));V={'LE REFUGE':au,'LE BELVÉDÈRE':au,'LA CROIX':au,'LES TUYAUX':au,'LE KIOSQUE':vi,'LE CARREFOUR':vi,'LES GRADINS':vi,'LE BASSIN':ea,'LE LAVOIR':ea,'LE PONT CASSÉ':ea,'LE VIEUX MOULIN':ea,'LA CASSE':lambda l:math.hypot(l.x-600,l.y+380),'LA GUÉRITE':lambda l:math.hypot(l.x-1000,l.y+400),'LE SILO':lambda l:math.hypot(l.x-650,l.y-200),'LE POTAGER':me}
@@ -255,6 +258,8 @@ route('foire','route',6.5,[('BONNE-AFFAIRE','DERNIER-RANG'),('GRAND-FRISSON','DE
 route('cap','route',6,[('PORT-ROUILLE','GRAND-FRISSON'),(-590,-690),(-760,-770),(-890,-815)],flou=34)
 _r=NOM['LE RADEAU'];route('ilot','chemin',3.2,[(-690,-30),(-722,-90),(_r.x+18,_r.y+58),(_r.x+6,_r.y+30)],flou=22,direct=1)
 d_auto=lambda l:not l.petit
+# la route de TÔLE-FROIDE rejoint vraiment la crete (elle s'arretait 24 m avant)
+_r=next(r for r in ROUTES if r['nom']=='tole');_p=np.array(_r['pts'][0]);_q=np.concatenate([np.array(r['pts'])[:,:2] for r in ROUTES if r is not _r]);_q=_q[np.hypot(*(_q-_p).T).argmin()];_m=max(1,round(float(np.hypot(*(_q-_p)))/6));_r['pts']=[[round(float(v),1) for v in _q+(_p-_q)*k/_m] for k in range(_m)]+_r['pts']
 def entrees():
     for l in LIEUX:
         T_=l.tour_de(72);D_=[];

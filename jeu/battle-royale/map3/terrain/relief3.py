@@ -27,9 +27,9 @@ def fais():
     q=COTEP[::15];g_=np.array([[rivage(x+9,y)-rivage(x-9,y),rivage(x,y+9)-rivage(x,y-9)] for x,y in q]);g_/=np.hypot(*g_.T)[:,None]+1e-6
     for (x,y),(u,v) in zip(q,g_): 
         if abs(x)<1300 and abs(y)<1300: pt(x+u*34,y+v*34,3.+13*float(cap_(x,y)))
-    for x,y in ARCP[::16]: pt(x,y,74+22*math.sin(x*.011)+16*math.sin(y*.017)-(40 if y<-250 else 0))
-    for x,y in((1200,1200),(1250,300),(700,1250),(1250,800),(300,1260)): pt(x,y,120)
-    for x,y,z in[(-250,1010,48),(-860,430,34),(-640,-10,17),(-80,640,60),(560,-120,30),(300,-560,34),(620,-640,40),(-420,300,42),(480,470,50),(840,-300,42),(-560,690,58),(250,-880,8)]: pt(x,y,z)
+    for x,y in ARCP[::16]: pt(x,y,54+13*math.sin(x*.011)+10*math.sin(y*.017)-(24 if y<-250 else 0))
+    for x,y in((1200,1200),(1250,300),(700,1250),(1250,800),(300,1260)): pt(x,y,100)
+    for x,y,z in[(-250,1010,48),(-860,430,34),(-640,-10,17),(-80,640,60),(560,-120,30),(300,-560,34),(620,-640,40),(-420,300,42),(480,470,50),(840,-300,42),(-560,690,58),(250,-880,8)]: pt(x,y,tasse(z))
     c=np.arange(0,N,16);gx_,gy_=np.meshgrid(c-R,R-c);f=RBFInterpolator(np.array(P),np.array(Z),neighbors=60,smoothing=3,kernel='linear')(np.c_[gx_.ravel(),gy_.ravel()]).reshape(len(c),-1);f=nd.gaussian_filter(f,1.1);H=nd.zoom(f,(N/len(c),)*2,order=3) if False else nd.map_coordinates(f,[(R-Y)/16,(X+R)/16],order=3,mode='nearest').astype('f4')
     # distances
     DL=np.full((N,N),400.,'f4');Q=np.full((N,N),-1,'i2');MOU=np.full((N,N),400.,'f4')
@@ -42,7 +42,7 @@ def fais():
     im=Image.new('L',(N+240,N+240));[ImageDraw.Draw(im).polygon([(x+R+120,R-y+120) for x,y in P_],fill=1) for P_ in(COTEP,ILOTP)];te=np.asarray(im)>0;co=(nd.distance_transform_edt(te)-nd.distance_transform_edt(~te))[120:-120,120:-120].astype('f4');del te;mo=mont(X,Y).astype('f4');co=nd.gaussian_filter(co,1.5)
     print('champs',round(time.time()-t0),'s',flush=True)
     # collines du tour, buttes entre les lieux
-    loin=s01(12,62,MOU)*s01(20,120,co);H+=loin*(fract(230,11)*34+(1-np.abs(fract(150,17,2)))*10-5+fract(74,23,2)*8);H+=s01(5,24,MOU)*(fract(46,31,2)*3.2)*s01(10,50,co)
+    loin=s01(12,62,MOU)*s01(20,120,co);H+=loin*(fract(230,11)*26+(1-np.abs(fract(150,17,2)))*9-4+fract(74,23,2)*7);H+=s01(5,24,MOU)*(fract(46,31,2)*3.2)*s01(10,50,co)
     # rochers en marches : seulement dans les collines, avec des trous par ou l'on passe
     fa=s01(.56,.7,bruit(X/190+3,Y/190+8,41))*loin*s01(8,24,dv)*s01(60,110,co)*s01(16,40,MOU);p=9.;q=(H+fract(70,43,2)*4)/p;c=q-np.floor(q);H+=fa*(s01(.34,.62,c)-c)*p*.95
     # montagnes en arc : pieds, vallons, cretes decoupees, jamais un mur ni un sommet plat
@@ -71,10 +71,10 @@ def fais():
         if not(13<MOU[i,j]<230) or dv[i,j]<13 or da[i,j]<13 or dr[i,j]<26 or co[i,j]<34 or mo[i,j]<10 or any((x-a)**2+(y-c)**2<46**2 for a,c in pose): continue
         pose.append((x,y));h=r.uniform(1.8,4.6);A,B=r.uniform(5,9.5),r.uniform(6,14);t=r.uniform(0,3.14);m=34;a=slice(i-m,i+m);b_=slice(j-m,j+m);u=(X[a,b_]-x)*math.cos(t)+(Y[a,b_]-y)*math.sin(t);v=-(X[a,b_]-x)*math.sin(t)+(Y[a,b_]-y)*math.cos(t);e=np.hypot(u/A,v/B)*(1+.35*(bruit(u/6+n,v/6)-.5));H[a,b_]+=h*(1-s01(.25,1.75,e));n+=1
     print('buttes',n)
-    # le couloir du rail : la terre s'ouvre en vallon pour que le train roule a l'air libre, sauf deux courts tunnels
-    RA=np.array(RAIL);da2,sa,_s=trait(RAIL,True);ex=nd.gaussian_filter1d(np.maximum(nd.gaussian_filter1d(lit(H,RA[:,0],RA[:,1]),6,mode='wrap')-RA[:,2]+3.2,0),7,mode='wrap');s_=np.r_[0,np.cumsum(np.hypot(*np.diff(RA[:,:2],axis=0).T))]
-    for q_ in(entre('FORT-SILENCE','MORTE-LUNE',.55),(948,250)): ex*=s01(55,105,np.hypot(RA[:,0]-q_[0],RA[:,1]-q_[1]))
-    H-=(np.interp(sa,s_,ex)*(1-s01(9,105,da2+(bruit(X/40,Y/40,99)-.5)*30))*s01(-4,30,MOU)).astype('f4');print('couloir du rail : terre baissee de %.0f m au plus'%ex.max())
+    # vallon du rail : large et doux, la ou la colline est bien plus haute que lui
+    from hauteurs3 import profil_rail
+    zr,tun=profil_rail(H,co);da2,sa,_s=trait(RAIL,True);RA=np.array(RAIL);s_=np.r_[0,np.cumsum(np.hypot(*np.diff(RA[:,:2],axis=0).T))];g=nd.gaussian_filter1d(lit(H,RA[:,0],RA[:,1]),4,mode='wrap');ex=np.maximum(g-zr-2.,0)*(~tun);ex=nd.gaussian_filter1d(ex,5,mode='wrap')
+    H-=(np.interp(sa,s_,ex)*(1-s01(12,150,da2+(bruit(X/46,Y/46,99)-.5)*44))*s01(-4,40,MOU)).astype('f4');cr_=np.maximum(np.interp(sa,s_,(zr+13.5)*tun-99*(~tun))-H,0)*(1-s01(16,60,da2));H+=cr_*(np.interp(sa,s_,tun*1.)>.5);print('vallon du rail : %.0f m au plus ; tunnel %d m'%(ex.max(),tun.sum()*4))
     # riviere
     la=7.4+2.6*(bruit(sr/70,3.3,91)-.5)*2+s01(sr.max()-330,sr.max()-90,sr)*8;e=dr-la;lit_=nivr-1.15*s01(0,-5,e)-.25;rai=.75+.7*bruit(X/40,Y/40,93);go=s01(40,-60,mo);berge=nivr+.35+np.maximum(e,0)*.10+np.maximum(e-3,0)*.42*rai+np.maximum(e-11,0)*(.35+.6*go)*rai+np.maximum(e-36,0)*1.1;ou=(dr<260);H=np.where(ou,np.where(e<0,np.minimum(H,lit_),np.minimum(H,np.maximum(berge,lit_))),H);H=np.where((dr<30)&(e>=0),np.maximum(H,nivr+.35*s01(0,2.5,e)-.2),H)
     # la mer, la plage, le port (quai droit) et le cap (falaise)
@@ -83,52 +83,12 @@ def fais():
     # la voie qui passe trop bas ou trop haut sous le rail : la terre s'ajuste
     # petites bosses de 20 a 60 cm sur 5 a 15 m, partout sauf dalles et eau
     mi=((bruit(X/13,Y/13,101)-.5)*.62+(bruit(X/7.1,Y/7.1,103)-.5)*.34+(bruit(X/3.4,Y/3.4,105)-.5)*.09)*(.45+.55*s01(-14,6,MOU))*s01(0,14,co)*s01(-1,5,e);H+=mi
-    lignes=conforme(H,nivr,e,MOU)
+    np.save(T+'HN.npy',H.astype('f4'));np.savez(T+'nat.npz',NIV=NIV,mo=mo,MOU=MOU,Q=Q,dr=dr,nivr=nivr,e=e.astype('f4'),dv=dv,da=da,co=co,DL=DL,fa=fa.astype('f4'));print('terre naturelle',round(time.time()-t0),'s',flush=True)
+def suite():
+    t0=time.time();H=np.load(T+'HN.npy');Z=dict(np.load(T+'nat.npz'));NIV,mo,MOU,Q,dr,nivr,e,dv,da,co,DL,fa=(Z[k] for k in('NIV','mo','MOU','Q','dr','nivr','e','dv','da','co','DL','fa'))
+    from hauteurs3 import conforme
+    lignes=conforme(H,Z)
     H=np.clip(H,-14.5,HAUT-4).astype('f4');np.save(T+'H0.npy',H);H.tofile(T+'H0.f32');np.where(e<1,nivr,0).astype('f4').tofile(T+'eau.f32');json.dump(lignes,open(T+'voies.json','w'));np.save(T+'dv.npy',dv);np.savez(T+'champs.npz',NIV=NIV,mo=mo,MOU=MOU,Q=Q,dr=dr,nivr=nivr,e=e.astype('f4'),dv=dv,da=da,co=co,DL=DL,fa=fa.astype('f4'));g=np.hypot(*np.gradient(nd.gaussian_filter(H,1)));k=(co>4)&(mo>-30)&(e>0);print('terre jouable %.2f km2, hauteurs %d a %d m, pentes : plus de 45 deg %.1f %%, plus de 20 deg %.1f %%, plus de 5 deg %.0f %%'%(k.sum()/1e6,H[k].min(),H[k].max(),*(100*(g[k]>v).mean() for v in(1,.36,.09))),'bord du cadre nord',[int(v) for v in H[2,900::240]],'est',[int(v) for v in H[::240,-3]]);print('relief',H.min(),H.max(),round(time.time()-t0),'s');return H
-def raccord(z,ds,g,fixe=None):
-    """jamais plus raide que g : a mi-chemin entre la ligne du dessous et celle du dessus"""
-    a=z.copy();b=z.copy()
-    for i in range(1,len(z)): a[i]=min(a[i],a[i-1]+g*ds);b[i]=max(b[i],b[i-1]-g*ds)
-    for i in range(len(z)-2,-1,-1): a[i]=min(a[i],a[i+1]+g*ds);b[i]=max(b[i],b[i+1]-g*ds)
-    return (a+b)/2
-def sous(z,i,h,ds,g): return np.minimum(z,h+np.abs(np.arange(len(z))-i)*ds*g)
-def sur(z,i,h,ds,g): return np.maximum(z,h-np.abs(np.arange(len(z))-i)*ds*g)
-def conforme(H,nivr,e,MOU):
-    """chaque route recoit une ligne douce, et la terre vient a elle (sauf sur la riviere et sous l'autoroute sur pont)"""
-    V=[dict(genre='rail',nom='RAIL',pts=RAIL+[RAIL[0]],pente=.03)];RA=np.array(RAIL);fait=[]
-    PM=dict(route=.085,rue=.095,chemin=.16);t=NOM['TÔLE-FROIDE'];xr=[]
-    for r in ROUTES:
-        p=np.array(r['pts']);s=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))];n=max(3,int(s[-1]/3));q=np.linspace(0,s[-1],n);ds=q[1];p=np.c_[np.interp(q,s,p[:,0]),np.interp(q,s,p[:,1])];auto=r['nom']=='autoroute';ent=r['nom'][:3]=='ent';pm=.055 if auto else .13 if ent else PM[r['genre']]
-        g=lit(H,p[:,0],p[:,1]);z=nd.gaussian_filter1d(g,(26 if auto else 3 if ent else 9),mode='nearest');bouts=[]
-        for i in(0,-1):
-            on=fait and min(dseg(p[i:i+1 or None,0],p[i:i+1 or None,1],f)[0] for f in fait)<4
-            if on or ent: bouts.append((i%n,g[i]))
-        for i,h in bouts: w=np.exp(-((np.arange(n)-i)*ds/(14 if ent else 30))**2);z=z+(h-z[i])*w
-        z=raccord(z,ds,pm)
-        for i,h in bouts: z=sur(sous(z,i,h,ds,pm*1.3),i,h,ds,pm*1.3)
-        pont=np.zeros(n,bool);ee=lit(e.astype('f4'),p[:,0],p[:,1]);nv=lit(nivr,p[:,0],p[:,1])
-        if auto:
-            _p=entre('VERTIGE','BONNE-AFFAIRE');a,b=sorted((int(np.hypot(p[:,0]-_p[0],p[:,1]-_p[1]).argmin()),int(np.hypot(p[:,0]+455,p[:,1]+88).argmin())));k=(q[a:b+1]-q[a])/(q[b]-q[a]);z[a:b+1]=z[a]*(1-k)+z[b]*k+8.*np.sin(np.pi*k)**1.3;z=nd.gaussian_filter1d(z,8,mode='nearest');pont[a+4:b-3]=True
-        d=np.hypot(p[:,None,0]-RA[None,:,0],p[:,None,1]-RA[None,:,1]);k=d.min(1)
-        for i in range(1,n-1):
-            if k[i]<4 and k[i]<=k[i-1] and k[i]<k[i+1]:
-                zr=RA[d[i].argmin(),2];dz=zr-z[i]
-                i_,j_=int(R-p[i,1]),int(p[i,0]+R);dg=zr-float(H[i_-26:i_+27:4,j_-26:j_+27:4].mean())
-                if dz>2.6 or (dg>1.4 and dz>-4): h=zr-6.6;z=sous(z,i,h,ds,pm*1.25);m='dessous'
-                elif dz>-5: z=sur(sous(z,i,zr+.1,ds,pm*1.25),i,zr+.1,ds,pm*1.25);m='a niveau'
-                else: m='dessus'
-                xr.append((r['nom'],int(p[i,0]),int(p[i,1]),round(float(zr-z[i]),1),m))
-        eau_=np.nonzero(ee<3)[0]
-        for i in eau_[::2]: z=sur(z,i,nv[i]+(3.4 if r['genre']!='chemin' else 2.4),ds,pm*1.1)
-        z=nd.gaussian_filter1d(z,2.5,mode='nearest');pont|=ee<7
-        if r['nom']=='tole':
-            u,w=t.loc(p[:,0],p[:,1]);k=(np.abs(u)<51)&(np.abs(w)<9);hq=np.interp(u,[a[0] for a in VOIES_TOLE],np.array(H_TOLE)+t.z-7.2);j=np.nonzero(k)[0];de=np.where(np.arange(n)<j[0],(j[0]-np.arange(n)),np.arange(n)-j[-1]).clip(0)*ds;w_=s01(100,0,de);z=np.where(k,hq,z*(1-w_)+np.where(np.arange(n)<j[0],hq[j[0]],hq[j[-1]])*w_)
-        # la terre
-        M=46;x0,x1,y0,y1=int(p[:,0].min())-M,int(p[:,0].max())+M,int(p[:,1].min())-M,int(p[:,1].max())+M;a=slice(max(0,R-y1),min(N,R-y0));b=slice(max(0,x0+R),min(N,x1+R));m=np.full((a.stop-a.start,b.stop-b.start),-1,'i4');f=np.linspace(0,n-1,n*8);ix=np.round(np.interp(f,np.arange(n),p[:,0])).astype(int)+R-b.start;iy=R-np.round(np.interp(f,np.arange(n),p[:,1])).astype(int)-a.start;ok=(ix>=0)&(ix<m.shape[1])&(iy>=0)&(iy<m.shape[0]);m[iy[ok],ix[ok]]=np.round(f[ok]).astype(int)
-        D_,(A,B)=nd.distance_transform_edt(m<0,return_indices=True);I=m[A,B];g=nd.gaussian_filter1d(lit(H,p[:,0],p[:,1]),2,mode='nearest');dz=(z-g);l=r['largeur']/2;large=l+10+np.minimum(26,np.abs(dz)*3.2);w=1-s01(0,1,(D_-l-2.5)/(large[I]-l-2.5));w=w*(1-nd.gaussian_filter1d(pont.astype(float),1.5)[I])*np.where(D_<l+4,1,s01(-26,-4,MOU[a,b])*.75+.25);H[a,b]+=(dz[I]*w).astype('f4')
-        fait.append(p);v=dict(genre=r['genre'],nom=r['nom'],l=r['largeur'],pts=[[round(float(x),2),round(float(y),2),round(float(h),2)] for (x,y),h in zip(p[::2] if n%2 else np.r_[p[::2],p[-1:]],z[::2] if n%2 else np.r_[z[::2],z[-1:]])],pente=pm*1.3)
-        if auto: v['vide']=3.4
-        V.append(v)
-        if auto or np.abs(np.gradient(z,ds)).max()>.15: print(r['nom'],'pente max %.0f %%'%(100*np.abs(np.gradient(z,ds)).max()),end=' ; ')
-    print('\ncroisements du rail',xr);return V
-if __name__=='__main__': fais()
+if __name__=='__main__':
+    if sys.argv[1:]!=['suite']: fais()
+    suite()
