@@ -1,7 +1,7 @@
 """publier.py [--fichiers NOM…] [--liste fichiers.json] [--normal] [--jeu CHEMIN] [--en-ligne "message"]
 Prépare la mise à jour du jeu dans jeu/sortie/lien (serveur.py la sert tout de suite, pour l'essayer) : jeu/sortie/m2.js, index.html, et les fichiers nommés (déjà rangés par fichiers.py ranger).
 --liste : tous les fichiers de Montambre 2 refaits par donnees_m2.py (seuls ceux qui changent partent).
---normal : la V2.7 pour tout le monde, Montambre 2 au choix. Sans lui : seulement aux adresses #m2 et #g2.
+--normal : la V2.7 pour tout le monde, Montambre 2 à la place de l'ancienne. Sans lui : seulement aux adresses #m2 et #g2.
 --en-ligne : l'envoie vraiment sur le site (branche main, dossier combat/ seulement). À ne faire qu'après une vraie partie finie sans erreur. --jeu : une réparation du jeu normal (jeu.js), essayée avant par `tot` et une partie entière ; sans lui, jeu.js ne peut pas bouger."""
 import hashlib,json,os,re,shutil,subprocess,sys,tempfile
 import fichiers as FI
@@ -39,6 +39,7 @@ JEU=a[a.index('--jeu')+1] if '--jeu' in a else None
 if JEU:
     b=open(JEU,'rb').read();pose('jeu.js',b);t,n=re.subn(r'jeu\.js\?\w+','jeu.js?'+sha(b,10),t);assert n>=1
 if NORMAL:
+    t=t.replace('v2.6','v2.7')
     t,n=re.subn(r'<script id=m2ici>.*?</script>','<script id=m2ici>window.M2_OUVERTE=window.M2_ICI=1</script>',t);assert n==1
     t=re.sub(r'<link rel="preload" as="script" href="(jeu|m2)\.js\?\w+">','<link rel="preload" as="script" href="m2.js?%s">'%h,t)
 if t.encode()!=montre('index.html'): pose('index.html',t.encode())
