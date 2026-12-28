@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/676820219990/scratchpad; D=$S/equipes/beton; $D/donnees/tout_bf.sh > $D/tout.log 2>&1; rm -rf $D/jeu/sortie/$1; $D/donnees/vues_bf.sh $1 "$2" > $D/photos.log 2>&1; echo FIN >> $D/photos.log
