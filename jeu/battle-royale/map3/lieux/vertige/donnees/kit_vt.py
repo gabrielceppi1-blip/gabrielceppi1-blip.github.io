@@ -4,35 +4,35 @@ from base26 import prisme
 def roue(B,x,y,r_=.46,l=.26):
     r=R((x,y,r_),(1,0,0),(0,0,1));A=[(x,y-l/2,r_),(x,y+l/2,r_)];B.tube(A,r_,PE,14 if B.pres else 9,NOIR,True);B.pres and B.tube([(x,y-l/2-.012,r_),(x,y+l/2+.012,r_)],r_*.58,PE,10,GRIS,True)
 def bus(B,t=ORANGE,ky='ligne'):
-    L,w=5.9,1.27;S1=[(-w,.32),(w,.32),(w+.02,.75),(w,1.30),(-w,1.30),(-w-.02,.75)];S2=[(-w+.02,2.42),(w-.02,2.42),(w-.05,2.80),(w-.28,3.0),(-w+.28,3.0),(-w+.05,2.80)]
+    L,w=5.9,1.27;S1=[(-w,.44),(w,.44),(w+.02,.75),(w,1.30),(-w,1.30),(-w-.02,.75)];S2=[(-w+.02,2.42),(w-.02,2.42),(w-.05,2.80),(w-.28,3.0),(-w+.28,3.0),(-w+.05,2.80)]
     for S_,c in((S1,t),(S2,BL_)): B.profil((-L,0,0),(L,0,0),(0,0,1),S_,PE,c,True)
     bx(B,SOL,-L+.04,L-.04,-w+.09,w-.09,1.30,2.42,'ind_noir',"xXyY");bx(B,SOL,-L-.03,L+.03,-w-.03,w+.03,.98,1.14,PE,"xXyYzZ",BL_)
     for s in(-1,1):
         r=R((0,s*w,0),(-s,0,0),(0,0,1));B.face(r,[(-L+.1,1.3,-.015),(L-.1,1.3,-.015),(L-.1,2.42,-.015),(-L+.1,2.42,-.015)],VE)
         for x in np.linspace(-L+.05,L-.05,8): B.boite(r,x-.05,x+.05,1.28,2.44,-.06,.0,PE,"xXZ",SOMBRE)
         if s<0 and not B.loin:
-            for x in(-4.6,.4): B.boite(r,x-.62,x+.62,.42,2.40,-.02,.02,PE,"xXyYZ",SOMBRE);[B.face(r,[(x+u,.6,.024),(x+u+.5,.6,.024),(x+u+.5,2.3,.024),(x+u,2.3,.024)],VE) for u in(-.55,.05)]
+            for x in(-4.6,.4): B.boite(r,x-.62,x+.62,.50,2.40,-.02,.02,PE,"xXyYZ",SOMBRE);[B.face(r,[(x+u,.6,.024),(x+u+.5,.6,.024),(x+u+.5,2.3,.024),(x+u,2.3,.024)],VE) for u in(-.55,.05)]
         en(B,r,'ligne' if ky=='ligne' else 'bus',-3.1*s,.72,.9,dz=.03);B.pres and B.boite(r,(-L-.0)*1,(-L+.0)+.0001,2,2,0,0,PE,"") if 0 else None
-        for x in(-3.7,3.6): B.boite(R((x,s*w,.42),(-s,0,0),(0,0,1)),-.58,.58,-.12,.66,-.02,.012,PE,"xXYZ",NOIR);roue(B,x,s*(w-.12))
+        for x in(-3.7,3.6): B.boite(R((x,s*w,.42),(-s,0,0),(0,0,1)),-.64,.64,.02,.78,-.02,.012,PE,"xXYZ",NOIR);roue(B,x,s*(w-.12),.52,.30)
     for s in(-1,1):
-        r=R((s*L,0,0),(0,s,0),(0,0,1));B.face(r,[(-w+.1,1.2,.02),(w-.1,1.2,.02),(w-.14,2.62,.02),(-w+.14,2.62,.02)],VE if s>0 else 'ind_noir');B.boite(r,-w+.12,w-.12,2.5,2.86,0,.05,PE,"xXyYZ",SOMBRE);en(B,r,'bus',0,2.68,.62,dz=.055);B.boite(r,-w-.0,w,.3,.52,0,.1,PE,"xXyYZ",SOMBRE)
+        r=R((s*L,0,0),(0,s,0),(0,0,1));B.face(r,[(-w+.1,1.2,.02),(w-.1,1.2,.02),(w-.14,2.62,.02),(-w+.14,2.62,.02)],VE if s>0 else 'ind_noir');B.boite(r,-w+.12,w-.12,2.5,2.86,0,.05,PE,"xXyYZ",SOMBRE);en(B,r,'bus',0,2.68,.62,dz=.055);B.boite(r,-w-.0,w,.44,.64,0,.1,PE,"xXyYzZ",SOMBRE)
         for u in(-.95,.95): B.boite(r,u-.2,u+.2,.68,.86,0,.05,PE,"xXyYZ",BL_ if s>0 else ROUGE)
     B.pres and [bx(B,SOL,x-.8,x+.8,-.6,.6,3.,3.22,PE,"xXyYZ",GRIS) for x in(-3.,2.4)];B.bloc(SOL,-L,L,-w,w,0,3.,"xXyYZ")
 def camionnette(B,t=BL_,glace=False):
-    w=.98;Q=[(-2.65,.34),(2.62,.34),(2.66,.98),(2.1,1.22),(1.42,2.12),(1.2,2.24),(-2.6,2.24),(-2.66,2.1)];prisme(B,Q,-w,w,PE,t,bute=False);B.bloc(SOL,-2.65,1.5,-w,w,0,2.24);B.bloc(SOL,1.5,2.65,-w,w,0,1.15)
+    w=.98;Q=[(-2.65,.50),(2.62,.50),(2.66,.98),(2.1,1.22),(1.42,2.12),(1.2,2.24),(-2.6,2.24),(-2.66,2.1)];prisme(B,Q,-w,w,PE,t,bute=False);B.bloc(SOL,-2.65,1.5,-w,w,0,2.24);B.bloc(SOL,1.5,2.65,-w,w,0,1.15)
     d=N3(V3(-.68,0,.90));r=R((2.1,0,1.22),(0,1,0),d);B.face(r,[(-w+.1,.08,.012),(w-.1,.08,.012),(w-.14,1.06,.012),(-w+.14,1.06,.012)],VE)
     for s in(-1,1):
         r=R((0,s*w,0),(-s,0,0),(0,0,1));f=lambda P,m,z,c=0:B.face(r,[(-s*x,y,z) for x,y in(P if -s>0 else P[::-1])],m,c);f([(1.05,1.22),(1.92,1.22),(1.38,2.0),(1.05,2.0)],VE,.012)
-        if not B.loin: [f([(x0,.5),(x1,.5),(x1,.52),(x0,.52)],PE,.012,SOMBRE) for x0,x1 in((-2.5,2.4),)];[f([(x,.5),(x+.02,.5),(x+.02,2.1),(x,2.1)],PE,.012,SOMBRE) for x in(.95,-.6)]
+        if not B.loin: [f([(x0,.60),(x1,.60),(x1,.62),(x0,.62)],PE,.012,SOMBRE) for x0,x1 in((-2.5,2.4),)];[f([(x,.6),(x+.02,.6),(x+.02,2.1),(x,2.1)],PE,.012,SOMBRE) for x in(.95,-.6)]
         glace or f([(-2.4,1.3),(.7,1.3),(.7,1.62),(-2.4,1.62)],PE,.01,(ORANGE if t!=ORANGE else BL_));en(B,r,'e10' if not glace else 'menu',-s*-1.,1.9 if not glace else .85,1.9 if not glace else .7,dz=.02)
-        [(roue(B,x,s*(w-.08),.35,.22),B.boite(R((x,s*w,.36),(-s,0,0),(0,0,1)),-.44,.44,-.1,.5,-.02,.008,PE,"xXYZ",NOIR)) for x in(-1.75,1.75)]
+        [(roue(B,x,s*(w-.11),.42,.28),B.boite(R((x,s*w,.42),(-s,0,0),(0,0,1)),-.50,.50,.08,.50,-.02,.008,PE,"xXYZ",NOIR)) for x in(-1.9,1.75)]
         B.boite(R((1.3,s*w,1.25),(-s,0,0),(0,0,1)),-.06,.06,0,.26,.05,.22,PE,"xXyYzZ",SOMBRE);[B.boite(R((q*2.65,s*.72,.82),(0,q,0),(0,0,1)),-.14,.14,-.1,.1,0,.03,PE,"xXyYZ",BL_ if q>0 else ROUGE) for q in(-1,1)]
-    B.boite(R((2.64,0,0),(0,1,0),(0,0,1)),-w,w,.3,.52,0,.08,PE,"xXyYZ",SOMBRE)
+    B.boite(R((2.64,0,0),(0,1,0),(0,0,1)),-w,w,.48,.66,0,.08,PE,"xXyYzZ",SOMBRE);B.loin or [B.tube([(x,-w+.2,.42),(x,w-.2,.42)],.05,PE,6,SOMBRE) for x in(-1.9,1.75)];B.pres and B.tube([(-1.6,.45,.42),(-2.72,.45,.42)],.035,PE,6,GRIS)
     r=R((-2.655,0,0),(0,-1,0),(0,0,1));t2=SOMBRE
     if not B.loin:
-        for s in(-1,1): B.boite(r,s*.47-.43,s*.47+.43,.56,2.06,.0,.022,PE,"xXyYZ",t);B.boite(r,s*.47-.33,s*.47+.33,1.36,1.92,.02,.03,'ind_noir',"xXyYZ");B.face(r,[(s*.47-.31,1.38,.036),(s*.47+.31,1.38,.036),(s*.47+.31,1.90,.036),(s*.47-.31,1.90,.036)],VE);[B.boite(r,s*.92-.05,s*.92+.05,y,y+.12,.0,.05,PE,"xXyYZ",t2) for y in(.72,1.12,1.86)];B.boite(r,s*.90-.07,s*.90+.07,.62,1.02,.0,.045,PE,"xXyYZ",ROUGE);B.boite(r,s*.90-.07,s*.90+.07,1.02,1.12,.0,.045,PE,"xXyYZ",ORANGE)
-        B.boite(r,-.008,.008,.56,2.06,.0,.026,PE,"xXZ",t2);B.boite(r,.05,.09,1.02,1.26,.02,.06,PE,"xXyYZ",t2);B.boite(r,-.26,.26,.74,.86,.02,.034,PE,"xXyYZ",BL_)
-    B.boite(r,-w,w,.30,.50,0,.10,PE,"xXyYZ",t2)
+        for s in(-1,1): B.boite(r,s*.47-.43,s*.47+.43,.66,2.06,.0,.022,PE,"xXyYZ",t);B.boite(r,s*.47-.33,s*.47+.33,1.36,1.92,.02,.03,'ind_noir',"xXyYZ");B.face(r,[(s*.47-.31,1.38,.036),(s*.47+.31,1.38,.036),(s*.47+.31,1.90,.036),(s*.47-.31,1.90,.036)],VE);[B.boite(r,s*.92-.05,s*.92+.05,y,y+.12,.0,.05,PE,"xXyYZ",t2) for y in(.72,1.12,1.86)];B.boite(r,s*.90-.07,s*.90+.07,.62,1.02,.0,.045,PE,"xXyYZ",ROUGE);B.boite(r,s*.90-.07,s*.90+.07,1.02,1.12,.0,.045,PE,"xXyYZ",ORANGE)
+        B.boite(r,-.008,.008,.66,2.06,.0,.026,PE,"xXZ",t2);B.boite(r,.05,.09,1.02,1.26,.02,.06,PE,"xXyYZ",t2);B.boite(r,-.26,.26,.78,.90,.02,.034,PE,"xXyYZ",BL_)
+    B.boite(r,-w,w,.50,.62,0,.10,PE,"xXyYzZ",t2)
     if glace:
         r=R((-.8,-w,0),(1,0,0),(0,0,1));B.boite(r,-1.2,1.2,1.12,1.98,-.02,.012,'ind_noir',"Z");B.boite(r,-1.25,1.25,1.05,1.12,0,.34,W_,"xXyYzZ");store(B,r,-1.3,1.3,2.3,ROSE,1.1);bx(B,SOL,-1.7,.4,-.6,.6,2.24,2.75,PE,"xXyYZ",ROSE);en(B,R((-.65,-.6,2.24),(1,0,0),(0,0,1)),'e6',0,.26,2.,.4);B.loin or B.tour((-2.1,0,2.24),[(.05,0),(.26,.5),(.3,.55),(.2,.85),(0,.95)],PE,10,JPALE)
 def kiosque(B):
@@ -77,7 +77,7 @@ def etals(B):
         for u in range(3):
             for v in range(2):
                 a,b_=-.96+u*.65,.05+v*.58;c=((ROUGE,ORANGE,VTENDRE),(JPALE,VERT,BORDEAUX),(ORANGE,CREME,ROSE))[i][(u+v)%3];B.boite(r,a,a+.6,b_,b_+.52,0,.16,W_,"xXyY")
-                if B.pres: [B.tour(tuple(r.p(a+.1+.13*k+.03*(j%2),b_+.09+.115*j,.10)),[(.075,0),(.085,.055),(0,.125)],PE,5,c) for k in(0,1,3) for j in(0,1,3)]
+                if B.pres: [B.tour(tuple(r.p(a+.1+.13*k+.03*(j%2),b_+.09+.115*j,.10)),[(.062,0),(.082,.045),(.058,.105),(0,.122)],PE,6,c) for k in(0,1,3) for j in(0,1,3)]
                 else: B.boite(r,a+.03,a+.57,b_+.03,b_+.49,.0,.19,PE,"Z",c)
 def abribus(B):
     for x in(-2.1,2.1): B.boite(SOL,x-.05,x+.05,.62,.72,0,2.4,PE,"xXyYZ",SOMBRE);B.boite(SOL,x-.03,x+.03,-.5,.62,.12,2.25,VE,"xX")
@@ -146,9 +146,9 @@ def masse(B,x,l,z0,h,w,g,y0=0.,m=None):
     V=np.array(V);n_=len(V);c=V3(x,0,z0+h/2);X=[t if np.cross(V[t[1]]-V[t[0]],V[t[2]]-V[t[0]])@((V[t[0]]+V[t[1]]+V[t[2]])/3-V3(V[t[0]][0],0,z0+h/2))>0 else t[::-1] for t in X];V[:,1]+=y0;B.tri(HF,V,lisse(V,X),U,0,X)
     for a,s in((0,-1),(m,1)): Q=V[a*k:(a+1)*k];o=Q.mean(0);[B.tri(HF,np.array([o,Q[j],Q[(j+1)%k]] if (np.cross(Q[j]-o,Q[(j+1)%k]-o)[0]*s>0) else [o,Q[(j+1)%k],Q[j]]),(s,0,0),np.array([(o[1],-o[2]),(Q[j][1],-Q[j][2]),(Q[(j+1)%k][1],-Q[(j+1)%k][2])])/1.1) for j in range(k)]
 def rideau(B,g=0):
-    """a curtain of clipped lime trees over a low hedge, as on a town promenade: 8.6 m long, 4.3 m high"""
-    for i in range(4): x=-3.15+2.1*i;B.tour((x,0,-.2),[(.13,0),(.10,.3),(.085,1.7),(.07,2.2)],W_,8 if B.pres else 5,0);B.bloc(SOL,x-.1,x+.1,-.1,.1,0,1.6,"xXyY")
-    for i in range(2): masse(B,-2.15+4.3*i,2.22,1.45,2.75+.12*((i+g)%2),.62,g*5+i+3);masse(B,-2.15+4.3*i,2.1,.0,1.12,.40,g*7+i+40);B.bloc(SOL,-4.25+4.3*i,.05+4.3*i,-.45,.45,1.35,4.2);B.bloc(SOL,-4.2+4.3*i,.05+4.3*i,-.34,.34,0,1.15)
+    """a tall clipped hedge, one single mass from the ground to 4.3 m, a little wider at the top of its foot: 8.6 m long"""
+    for i in range(2): masse(B,-2.15+4.3*i,2.22,-.12,4.32+.12*((i+g)%2),.58,g*5+i+3);masse(B,-2.15+4.3*i,2.24,-.12,1.35,.68,g*7+i+40)
+    B.bloc(SOL,-4.3,4.3,-.5,.5,0,4.2)
 def affiche4(B):
     """a painted end wall left standing, with two large bills: 8.4 m long, 4.3 m high"""
     L=8.4;h=4.05

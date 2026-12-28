@@ -25,7 +25,16 @@ PB_=PB.W(-34.8,-80.7);VA,VC=-172.,101.     # le pylone du bord du lieu et ses de
 def oublie(n,x,y):
     u,v=PB.L(x,y);return (np.hypot(x-PB_[0],y-PB_[1])<8.) if n!='cable' else (abs(u-(-34.8+(v+80.7)*.355))<16)&(v>VA+1)&(v<VC-1)
 RV.ecrire(PR,NOM,FM,oublie);RE=js('m2_reseau.json');n_=len(RE['solides']);RE['solides']=[q for q in RE['solides'] if math.hypot(q[0]-PB_[0],-q[1]-PB_[1])>7];w('m2_reseau.json',RE);print('solides du pylone otes',n_-len(RE['solides']))
-B=json.load(open(D+'donnees/bots_vt.json'));aj=json.load(open(D+'donnees/ajouts_vt.json')) if os.path.exists(D+'donnees/ajouts_vt.json') else [];co=LB.contour(G)
+B=json.load(open(D+'donnees/bots_vt.json'));
+def grand(B):
+    """only the points one can walk to from the square: a roof cut off from its stairs keeps no bot"""
+    p=list(range(len(B['points'])))
+    def r(a):
+        while p[a]!=a: p[a]=p[p[a]];a=p[a]
+        return a
+    for a,b in B['liens']: p[r(a)]=r(b)
+    c={};[c.setdefault(r(i),[]).append(i) for i in range(len(p))];g=sorted(max(c.values(),key=len));n={i:k for k,i in enumerate(g)};print('points de bots gardes',len(g),'sur',len(p));B['points']=[B['points'][i] for i in g];B['liens']=[[n[a],n[b]] for a,b in B['liens'] if a in n and b in n]
+grand(B);aj=json.load(open(D+'donnees/ajouts_vt.json')) if os.path.exists(D+'donnees/ajouts_vt.json') else [];co=LB.contour(G)
 sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.dedans(co,*map(np.array,PB.L(x,y))))
 MIENS=set(json.load(open(D+'pret/vt_kit.json'))['assets'])|{q[0] for q in LB.BATS};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0

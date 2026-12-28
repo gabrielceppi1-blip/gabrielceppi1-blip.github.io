@@ -69,7 +69,7 @@ def refait(H,S,G):
         d=dbat(('x',q[1],q[2],q[4],*e))
         if d.min()>1: continue
         z=float(np.median(hn[d<.6])) if (d<.6).any() else float(hn.flat[np.argmin(d)]);w=d<pres;pres[w]=d[w];Zt[w]=z
-    k=(1-s01((pres-.75)/1.9))*s01((dr-3.1)/.7)*(De|(pres<1.));hn=hn*(1-k)+Zt*k;m=np.maximum(m,(k>1e-3)*1.)
+    k=(1-s01((pres-.75)/1.9))*s01((dr-3.1)/.7)*(De|(pres<1.))*s01((dligne(PB.RAIL)[0]-2.6)/1.2);hn=hn*(1-k)+Zt*k;m=np.maximum(m,(k>1e-3)*1.)
     H[I0:I1,J0:J1]=np.where(m>1e-3,hn+ZL,h0)
     # ---------- matieres : beton use en grandes taches, terre, gravier, herbe au pied des murs et dans les bords
     K=S[:,I0:I1,J0:J1];pe=np.hypot(*np.gradient(H[I0:I1,J0:J1]));t=lambda l,g,a,b:s01((bruit(l,g)-a)/(b-a));ga=t(2.6,11,-.1,.8);te=t(3.6,12,-.6,.7);ha=t(3.,13,.3,1.2);bo=1-s01((dr-4.)/8.);lis=1-s01(co/14.);pied=np.exp(-((pb-1.3)/1.1)**2)

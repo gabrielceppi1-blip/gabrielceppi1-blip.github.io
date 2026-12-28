@@ -15,7 +15,7 @@ for n,q in B_.items(): out.append('entrepot_vt_%s@%g,%g,0.17,%g'%(n,q['u'],q['v'
 u,v,z,a,_=bat_vt.PONT;out.append('entrepot_vt_pont@%g,%g,%g,%g'%(u,v,z+.17,a))
 ZB=json.load(open(D+'donnees/zb.json'))
 for n,u,v,z,a in j['garde']+aj:
-    if n.startswith('auto2'): continue
+    if n.startswith(('auto2','buisson')): continue
     k=min(B_,key=lambda m:float(PB.dpoly(np.array(u),np.array(v),PB.contour_b(m))));out.append('%s@%g,%g,%g,%g'%(n,u,v,0 if z is None else z-ZB[k]+.17,a))
 V=A[1:] or ['-44,-10,1.75>2,22,9,72','20,-3,1.75>27,40,8,75','-62,-75,16>-20,0,6,62','118,-88,9>78,-55,5,58','-6,16,1.75>-60,-22,6,75','40,88,30>10,10,4,60']
 OUT=D+(A[0] if A else 'planche.jpg');src=open(D+'donnees/rendu_vt.py').read().replace("glob.glob(D+'pret/vt_*.json')","glob.glob(D+'pret/vt_*.json')+glob.glob(D+'essai/vt_solrendu.json')");sys.argv=['x','scene',OUT,'3','640','420',*out,'spp=14','--',*V];exec(compile(src,'rendu_vt','exec'),{'__name__':'__main__','__file__':D+'donnees/rendu_vt.py'})

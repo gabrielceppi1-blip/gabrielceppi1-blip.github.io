@@ -2,7 +2,7 @@
 from lib_gm import *
 import plan_gm as PV_
 BAT,RDCF=PV_.BAT,PV_.RDCF;EP=.26;BATT={}
-def batt(n,x,y,z,a): BATT.setdefault(n,[]).append(dict(x=round(x,3),y=round(y,3),z=z,a=a,w=1.0,h=2.1,s=1,o=95,m='tf_porte',t='metal',d=[0,0],v='s'))
+def batt(n,x,y,z,a): BATT.setdefault(n,[]).append(dict(x=round(x,3),y=round(y,3),z=z,a=a,w=1.0,h=2.1,s=1,o=95,m='tf_porte',t='metal',d=[round(x+.5*math.cos(math.radians(a)),3),round(y+.5*math.sin(math.radians(a)),3)],v='s'))
 dans=lambda P,x,y,m=0.:all((q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0])>m*math.dist(p,q) for p,q in zip(P,P[1:]+P[:1]))
 def portee(P,x,m=.0):
     """south and north limits of a convex outline at x"""

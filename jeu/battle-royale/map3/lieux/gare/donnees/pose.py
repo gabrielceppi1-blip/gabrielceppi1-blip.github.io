@@ -56,7 +56,8 @@ for n,u,v,a,ta in LB.BUI: x,y=PB.W(u,v);C['inst'].setdefault(n,[]).append([round
 for q in list(C['inst'].get('vt_bac',[])):       # de vrais buissons dans les bacs
     a=math.radians(q[3])
     if math.hypot(q[0]-PB.O[0],q[1]-PB.O[1])<165: [C['inst'].setdefault(n,[]).append([round(q[0]+s*math.cos(a),3),round(q[1]+s*math.sin(a),3),round(q[2]+.56,3),round(q[3]*7+s*90)%360,t,0]) for n,s,t in(('buisson_0',-.45,.60),('buisson_1',.42,.66))]
-for u,v,z,a in B['coffres']: C['coffres'].append(f(u,v,z,a)+[NOM])
+if os.environ.get('COFFRES'):        # par defaut final/butin_lieux.py pose coffres et butin a partir des points de bots
+    for u,v,z,a in B['coffres']: C['coffres'].append(f(u,v,z,a)+[NOM])
 G['coffres'],G['panneaux']=C['coffres'],C['panneaux'];SX,SY=PB.W(*LB.SHOP[:2]);G['shops']=[s if not dans(s[0],s[1]) else [round(SX,2),round(SY,2),round(sol(SX,SY),3),round((PB.TOUR+LB.SHOP[3])%360)] for s in G['shops']]
 # bots : mes points a la place des anciens, cousus aux voisins
 bo=G['bots'];MESP=[PB.W(q[0],q[1]) for q in B['points']];dc=lambda x,y:bool(PB.coeur(G,*map(np.array,PB.L(x,y)))) or min(float(PB.dpoly(*map(np.array,PB.L(x,y)),PB.contour_b(b))) for b in PB.BAT)<3.;g=[i for i,q in enumerate(bo['points']) if abs(q[0]-PB.O[0])>170 or abs(q[1]-PB.O[1])>170 or not dc(q[0],q[1]) and not any(math.hypot(q[0]-x,q[1]-y)<3 for x,y in MESP)];re_={i:k for k,i in enumerate(g)};P2=[bo['points'][i] for i in g];LL=[[re_[a],re_[b]] for a,b in bo['liens'] if a in re_ and b in re_];n0=len(P2);pts=[f(q[0],q[1],q[2],0)[:3]+[q[3]] for q in B['points']];pr=[i for i,q in enumerate(P2) if abs(q[0]-PB.O[0])<165 and abs(q[1]-PB.O[1])<165];ra=0
@@ -112,7 +113,7 @@ for m in mi:
 if DA and os.path.exists(D+'donnees/coffres_gm.json'):       # coffres et armes : mes places, batiment par batiment (sinon le jeu prend celles de l'ancien entrepot)
     ml=json.load(open(DA+'m2_lieux.json'));ml['coffres'].update(json.load(open(D+'donnees/coffres_gm.json')));json.dump(ml,open(DA+'m2_lieux.json','w'),separators=(',',':'))
 w('m2_carte.json',C);w('m2_jeu.json',G);w('m2_paquets.json',PQ);w('m2_loin.json',LJ);open(PR+'m2_loin.bin.gz','wb').write(gzip.compress(bytes(BL),9))
-print(NOM,'pose, z local 0 = %.2f : %d batiments, %d objets a la main, %d de cloture, %d ajoutes, %d coffres, %d points de bots, %d raccords ; ote %d objets'%(ZL,len(LB.BATS),len(B['garde']),len(B['cloture']),len(aj),len(B['coffres']),len(pts),ra,ote))
+print(NOM,'pose, z local 0 = %.2f : %d batiments, %d objets a la main, %d de cloture, %d ajoutes, %d coffres possibles (non poses), %d points de bots, %d raccords ; ote %d objets'%(ZL,len(LB.BATS),len(B['garde']),len(B['cloture']),len(aj),len(B['coffres']),len(pts),ra,ote))
 # fichiers.json : chaque image de la gare (et celles des kits qu'elle emploie) qui manque a la liste y entre ; les modeles y viennent par donnees3.py
 ME={m.get(c) for f in(['gm_kit','vt_kit','bf_kit','tf_kit']+NOMU) for m in json.load(open(PR+f+'.json'))['mats'].values() for c in('couleur','relief','rugosite_metal')}
 for fj in([sys.argv[3]] if len(sys.argv)>3 else [])+([DA+'fichiers.json'] if DA and os.path.exists(DA+'fichiers.json') else []):

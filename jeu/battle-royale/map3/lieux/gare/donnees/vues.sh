@@ -1,5 +1,6 @@
 #!/bin/bash
 # vues.sh NOM [plan] "nom|heure|temps|u,v|u2,v2,dz[|z local des pieds];…" : photos en jeu de la gare, places en repere local (u, v), port 8826. Plan : vues (defaut)
+[ -n "$ESSAI" ] || { echo "essais en jeu arretes (ordre du joueur, 28 dec., 11 h 05) : ESSAI=1 pour les relancer a la fin, sur la map entiere"; exit; }
 S=/tmp/claude-0/s/676820219990/scratchpad; D=$S/equipes/gare; N=$1; V=$2; cd $D; mkdir -p jeu/sortie/$N
 V=$(python3 - "$V" <<'P'
 import sys;sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/gare/donnees');import plan_gm as PB

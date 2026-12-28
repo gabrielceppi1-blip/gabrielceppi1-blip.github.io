@@ -15,7 +15,7 @@ def matiere(n, d):
     if "lampe" in n: b.inputs["Emission Color"].default_value = (1, .75, .4, 1); b.inputs["Emission Strength"].default_value = 4; return m
     if "noir" in n: b.inputs["Base Color"].default_value = (.03, .03, .03, 1); return m
     i = t.nodes.new("ShaderNodeTexImage"); p = next((q + d["couleur"] for q in IMG if os.path.exists(q + d["couleur"])), None); i.image = bpy.data.images.load(p) if p else None; c = t.nodes.new("ShaderNodeVertexColor"); c.layer_name = "teinte"; x = t.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1; t.links.new(i.outputs["Color"], x.inputs[6]); t.links.new(c.outputs["Color"], x.inputs[7]); t.links.new(x.outputs[2], b.inputs["Base Color"]); e = t.nodes.new("ShaderNodeVertexColor"); e.layer_name = "lampes"; y = t.nodes.new("ShaderNodeMix"); y.data_type = "RGBA"; y.blend_type = "MULTIPLY"; y.inputs[0].default_value = 1; t.links.new(x.outputs[2], y.inputs[6]); t.links.new(e.outputs["Color"], y.inputs[7]); t.links.new(y.outputs[2], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 1.
-    if n.endswith("wire") or n == "ind_signes": t.links.new(i.outputs["Alpha"], b.inputs["Alpha"])
+    if n.endswith("wire") or n.startswith(("ind_signes","ind_grille")): t.links.new(i.outputs["Alpha"], b.inputs["Alpha"])
     return m
 def piece(nom, X, Y, Zz, deg, lv):
     j = json.load(open(f"{MOD}/{nom}.json")); B = np.fromfile(f"{MOD}/{nom}.bin", np.uint8); A = j["assets"][nom]; c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); boom = []

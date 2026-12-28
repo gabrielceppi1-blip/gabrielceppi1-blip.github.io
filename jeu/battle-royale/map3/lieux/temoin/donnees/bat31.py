@@ -5,6 +5,7 @@ from halles import Halle
 from objets import rack,etabli,armoire_elec,casiers,table,chaise,extincteur,sacs,etagere,pupitre,bureau_vitre,pont_roulant
 import lieu_tf as LT
 HH,SS=LT.terrain()
+OBJ=LT.objets(HH)
 def sol_h(u,v): return float(LT.lit(HH,*LT.W(u,v))-LT.DZ)
 def pose(B,f,x,y,z=0.,a=0,mur=True):
     q=Kit(int(abs(x*7+y*13))+1,B.loin,B.moyen);f(q);g=math.radians(a);c,s=math.cos(g),math.sin(g);M=np.array([[c,s,0],[-s,c,0],[0,0,1]])
@@ -58,7 +59,7 @@ def hangar_b(B):
     h.toit(MT,0);h.portiques();r=murs(B,X,Y,z0,he,T,PT['vert'],MT,ep=.16,prof="tole",soc=1.0,g=4,sauf=((2.,6.,1.05,2.3),))
     for s in(1,-1): pignon(B,(s*X,-s*Y),(s*X,s*Y),he,hr-he-.12,.12,PT['creme'],MT)
     B.dalle(-X+.02,-Y+.02,X-.02,Y-.02,z0,MS,1.3);[B.boite(r[c],a,b_,-.35,z0,-.2,.5,MB,"xXYZ") for c,a,b_ in(("s",3,7.4),("n",5.6,10),("e",5.6,10.4),("s",21.4,22.4),("n",23.4,24.4),("w",12.4,13.4))]
-    for c,a,b_ in(("s",3,7.4),("n",5.6,10),("e",5.6,10.4)): B.boite(r[c],a-.2,b_+.2,4.02,4.6,.02,.5,PE,"xXyYZ",ORANGE);B.pres and[B.boite(r[c],a,b_,3.5+k*.1,3.58+k*.1,-.08,-.03,PE,"yYZ",ORANGE) for k in range(5)]
+    for c,a,b_ in(("s",3,7.4),("n",5.6,10),("e",5.6,10.4)): B.boite(r[c],a-.2,b_+.2,4.02,4.6,.02,.5,PE,"xXyYzZ",ORANGE);B.pres and[B.boite(r[c],a,b_,3.5+k*.1,3.58+k*.1,-.08,-.03,PE,"yYZ",ORANGE) for k in range(5)]
     sg(B,r["n"],'brumal',19.6,3.4,5.,1.2,.05);sg(B,r["s"],'n12',11.4,3.2,2.6,dz=.05);sg(B,r["e"],'n12',2.6,3.4,2.4,dz=.05)
     # a gangway round two sides, reached by stairs and from the roof of the container
     m=2.76;B.tablier(-12.8,5.6,6.,7.8,m,LM);B.tablier(-12.8,-2.,-10.6,5.6,m,LM);[B.poteau(x,5.7,z0,m-.14,"x",.14,.12,BLEU) for x in(-10.5,-5.,.5,5.8)];B.poteau(-10.7,-1.9,z0,m-.14,"x",.14,.12,BLEU);B.garde([(-10.6,-2.,m),(-10.6,5.6,m),(-3.4,5.6,m)],1.05,JAUNE);B.garde([(-.6,5.6,m),(6.,5.6,m)],1.05,JAUNE);B.garde([(-12.8,-2.,m),(-10.6,-2.,m)],1.05,JAUNE);B.escalier((9.8,6.7,z0),(-1,0),3.8,m-z0,1.2,JAUNE,SOMBRE)
@@ -122,7 +123,7 @@ def portique(B):
 def loins(B,u0,v0,z0,test):
     """far away the things are drawn with the ground"""
     if not B.loin: return
-    for n,u,v,z,a in PL.INST:
+    for n,u,v,z,a in OBJ:
         if test(u,v) and n.startswith(('tf_conteneur','tf_planches','tf_benne','tf_citerne','tf_remorque','tf_mur_','tf_palissade')): pose(B,KIT[n],u-u0,v-v0,z-z0,a,False)
 def marques(B,L_,z=.036):
     for k,x,y,w,l,a in L_: sg(B,R((x,y,z),(math.cos(math.radians(a)),math.sin(math.radians(a)),0),(-math.sin(math.radians(a)),math.cos(math.radians(a)),0)),'tache',0,0,w,l,.004) if k=='tache' else B.au_sol(k,x,y,w,l,a,z)
@@ -137,8 +138,8 @@ def rive(B,x0,y0,x1,y1,b,sauf=(),haut=.13):
         g=int(x0*3+y0*7+i*11)%97;q=np.random.default_rng(g);ex=min(f[i],f[i+1])
         if hi-ex>.5: rouille(B,r,a+.1,c-.1,ex,hi,g+50,1,0,0,.055);sg(B,r,'bas',(a+c)/2,ex+.3,w,.6,.056)
         sr(B,r,'terre',(a+c)/2,max(ex,f[i])+.13,w*1.1,.36,.058,q.random()<.5,force=not B.loin)
-        s=R(r.p(0,.034,-.26),-r.x,(0,0,1)).o;fl=R(s,r.x,r.z)            # flat on the slab, y towards the edge
-        if not B.loin: sr(B,fl,'terre',(a+c)/2+q.uniform(-.3,.3),-q.uniform(.3,.55),w*q.uniform(1.,1.3),q.uniform(.7,1.3),.004+i%2*.0008,q.random()<.5,force=True);q.random()<.45 and sr(B,fl,'mousse',(a+c)/2+q.uniform(-.5,.5),-q.uniform(.3,1.2),q.uniform(.7,1.3),q.uniform(.6,1.),.006,q.random()<.5,force=True)
+        s=R(r.p(0,.034,-.26),-r.x,(0,0,1)).o;fl=R(s,-r.x,r.z)            # flat on the slab, y towards the edge
+        if not B.loin: sr(B,fl,'terre',-(a+c)/2+q.uniform(-.3,.3),-q.uniform(.3,.55),w*q.uniform(1.,1.3),q.uniform(.7,1.3),.004+i%2*.0008,q.random()<.5,force=True);q.random()<.45 and sr(B,fl,'mousse',-(a+c)/2+q.uniform(-.5,.5),-q.uniform(.3,1.2),q.uniform(.7,1.3),q.uniform(.6,1.),.006,q.random()<.5,force=True)
 def soutenement(B,p0,p1,zh,g=0,garde=True,couvre=.5,bas=0.,dos=False):
     """a retaining wall: walk it with the LOW side on the right hand; the ground behind (left hand) is zh(a) high"""
     r,lg=repere(p0,p1);n=max(1,round(lg/4.));w=lg/n
@@ -183,7 +184,7 @@ def sol_c(B):
     # the awning of the quay
     X0,X1,Y0,Y1=7.,23.,16.6,22.8;rt=R((X0,Y0-.6,q+3.5),(1,0,0),N3(V3(0,1,.13)));B.nappe(rt,-.3,X1-X0+.3,0,Y1-Y0+1.2,PT['orange'],0,"onde",rangs=(0,3.));B.nappe(rt,-.3,X1-X0+.3,0,Y1-Y0+1.2,MT,0,"plat",rangs=(0,3.),dz=-.02,envers=True);B.bute([rt.p(-.3,0),rt.p(X1-X0+.3,0),rt.p(X1-X0+.3,Y1-Y0+1.2),rt.p(-.3,Y1-Y0+1.2)]);B.bute([rt.p(-.3,0,-.1),rt.p(-.3,Y1-Y0+1.2,-.1),rt.p(X1-X0+.3,Y1-Y0+1.2,-.1),rt.p(X1-X0+.3,0,-.1)])
     for x in np.linspace(X0+.3,X1-.3,4): [B.poteau(x,y,q,q+3.4+(y-Y0+.6)*.13-.1,"y",.18,.16,VERT) for y in(Y0,Y1)];B.loin or(B.ipe((x,Y0-.5,q+3.4),(x,Y1+.5,q+3.4+(Y1-Y0+1.)*.13),(0,0,1),.2,.12,PE,VERT),B.corn((x,Y0,q+2.4),(x,Y0+1.1,q+3.4),(1,0,0),.06,PE,VERT),B.corn((x,Y1,q+3.1),(x,Y1-1.1,q+4.),(1,0,0),.06,PE,VERT))
-    B.boite(R((X0,Y1+.12,q),(1,0,0),(0,0,1),(0,1,0)),0,X1-X0,0,1.1,-.1,.1,MC,"xXyYzZ");B.bloc(R((X0,Y1+.12,q),(1,0,0),(0,0,1),(0,1,0)),0,X1-X0,0,1.1,-.1,.1);sg(B,R((X0,Y0-.62,q),(1,0,0),(0,0,1)),'nom',8.,3.42,6.4,.62,.02);B.boite(R((X0,Y0-.62,q),(1,0,0),(0,0,1)),4.7,11.3,3.08,3.76,-.03,.012,PE,"xXyYzZ",CREME);[(B.boite(SOL,x-.5,x+.5,19.6,19.75,q+3.55,q+3.64,PE,"xXyYz",GRIS),B.boite(SOL,x-.46,x+.46,19.62,19.73,q+3.53,q+3.55,LA_,"xXyYz"),B.lampes.append((x,19.68,q+3.4,(1.5,1.25,.95),9.,True))) for x in(10.,15.,20.)]
+    B.boite(R((X0,Y1+.12,q),(1,0,0),(0,0,1)),0,X1-X0,0,1.1,-.1,.1,MC,"xXyYzZ");B.bloc(R((X0,Y1+.12,q),(1,0,0),(0,0,1)),0,X1-X0,0,1.1,-.1,.1);sg(B,R((X0,Y0-.62,q),(1,0,0),(0,0,1)),'nom',8.,3.42,6.4,.62,.02);B.boite(R((X0,Y0-.62,q),(1,0,0),(0,0,1)),4.7,11.3,3.08,3.76,-.03,.012,PE,"xXyYzZ",CREME);[(B.boite(SOL,x-.5,x+.5,19.6,19.75,q+3.55,q+3.64,PE,"xXyYz",GRIS),B.boite(SOL,x-.46,x+.46,19.62,19.73,q+3.53,q+3.55,LA_,"xXyYz"),B.lampes.append((x,19.68,q+3.4,(1.5,1.25,.95),9.,True))) for x in(10.,15.,20.)]
     marques(B,[("tache",x,y,5.,4.,a) for x,y,a in((-20.,-8.,0),(-14.,8.,40),(0.,-2.,10),(8.,2.,90),(16.,-12.,0),(22.,8.,30),(-6.,-12.,60),(6.,-14.,0))]+[("pneus",x,y,9.,1.,a) for x,y,a in((-18.,4.,80),(0.,-6.,6),(14.,-8.,86),(20.,0.,88))]+[("huile1",-10.,2.,3.,2.4,0),("huile2",10.,-10.,3.,2.2,30),("fissure",-16.,-13.,5.,3.6,0),("fissure",20.,-14.,5.,3.6,60),("huile2",2.,8.,2.6,2.,0)]);marques(B,[("tache",-14.,20.,6.,4.,0),("tache",12.,19.,5.,4.,0),("pneus",-6.,20.,10.,1.,2),("fissure",24.,20.,4.,3.,0)],q+.006);loins(B,u0,v0,PL.ZC,lambda u,v:v<-3 and u>-15)
 def sol_d(B):
     u0,v0=-33.,-21.;B.dalle(-17.5,-15.,18.,14.,.03,MS,1.05 if B.pres else 3.,trous=[(-13.05,13.05,-8.05,8.05)]);b0=(u0,v0,PL.ZD);rive(B,-17.5,-15.,18.,-15.,b0);rive(B,18.,14.,-17.5,14.,b0);rive(B,-17.5,14.,-17.5,-15.,b0)
@@ -198,7 +199,7 @@ def lit_tri(f,n,niv):
 def occulteurs(nom):
     """what stands around, brought into the frame of a ground: its shadow is kept there"""
     _,u0,v0,z0,_=next(b for b in PL.BAT if b[0]==nom);O_=[];mem={}
-    for n,u,v,z,a in [b for b in PL.BAT if '_sol_' not in b[0]]+PL.INST:
+    for n,u,v,z,a in [b for b in PL.BAT if '_sol_' not in b[0]]+OBJ:
         if abs(u-u0)>48 or abs(v-v0)>36: continue
         k=('tf_kit' if n in KIT else n)
         if n not in mem: mem[n]=lit_tri(k,n,'moyen' if n in KIT else 'far')

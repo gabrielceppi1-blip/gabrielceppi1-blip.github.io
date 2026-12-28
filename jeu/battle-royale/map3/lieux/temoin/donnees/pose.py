@@ -18,14 +18,14 @@ ax_=LineString([q for q in PL.ROUTE]);cou=sh.union_all([box(q[0],q[2],q[1],q[3])
 zq=lambda x,y:RV.lit(h1,x,y)+.012;RV.ecrire(PR,NOM,RV.nappe('chaussee chemin','sol_gravier',zone,zq,None,doux))
 sol=lambda x,y:float(LT.lit(H,x,y));dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(LT.lit(dh,x,y))
 def dans(x,y,m=1.5): u,v=LT.L(x,y);return any(a-m<u<b+m and c-m<v<d+m for a,b,c,d,_,_n in LT.RECT) or -53<u<48 and -8<v<11
-K=json.load(open(KP+'tf_kit.json'))['assets'];NOMS={b[0] for b in PL.BAT};FL=[(770.4,-.8),(801.5,-35.8),(759.8,13.)];ote=0       # FL : trois objets semes a cote, penches dans le vide
+K=json.load(open(KP+'tf_kit.json'))['assets'];NOMS={b[0] for b in PL.BAT};FL=[(770.4,-.8),(801.5,-35.8),(759.8,13.),(780.2,-13.8)];ote=0       # FL : trois objets semes a cote, penches dans le vide
 for n in list(C['inst']):
     O=[]
     for q in C['inst'][n]:
         x,y=q[0],q[1]
         if n in NOMS: ote+=1;continue
         if abs(x-LT.O[0])<95 and abs(y-LT.O[1])<95:
-            if dans(x,y) or n.startswith('bf_') and any(math.hypot(x-a,y-b)<1.5 for a,b in FL): 
+            if dans(x,y) or n.startswith(("bf_","tf_caisse")) and any(math.hypot(x-a,y-b)<1.5 for a,b in FL): 
                 if not n.startswith(('lampadaire_route','pylone')): ote+=1;continue
             e=delta(x,y)
             if abs(e)>.02: q=list(q);q[2]=round(q[2]+e,2)

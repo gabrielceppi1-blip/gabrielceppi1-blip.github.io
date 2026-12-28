@@ -157,7 +157,7 @@ if __name__=='__main__':
                 for n,dx in bon: ajoute(n,uu+dx*ca,vv+dx*sa,an+rng.uniform(-2,2)+(180 if rng.random()<.5 else 0))
                 coupe(LI,viv,c[0],c[1],ca,sa,par[0],gz,E,par[1])
         for k in range(160):          # puis les abris
-            O=couv(V)|ta|BATm;d=nd.distance_transform_edt(~O[::2,::2])*E*2;d[~jouable[::2,::2]]=0;[d.__setitem__(np.hypot(u[::2,::2]-q[1],v[::2,::2]-q[2])<3.2,0) for q in inst if q[0] in('vt_velos','vt_travaux','vt_passage')];d[(dr<6.6)[::2,::2]|((ru<1.)&(np.arange(NU)[:,None]%2==0))[::2,::2]]=0;a,b=np.unravel_index(np.argmax(d),d.shape)
+            O=couv(V)|ta|BATm;d=nd.distance_transform_edt(~O[::2,::2])*E*2;d[~jouable[::2,::2]]=0;[d.__setitem__(np.hypot(u[::2,::2]-q[1],v[::2,::2]-q[2])<3.2,0) for q in inst if q[0] in('vt_velos','vt_travaux','vt_passage')];d[(dr<7.4)[::2,::2]|((ru<1.)&(np.arange(NU)[:,None]%2==0))[::2,::2]]=0;a,b=np.unravel_index(np.argmax(d),d.shape)
             if d[a,b]<6.: break
             uu,vv=u[a*2,b*2],v[a*2,b*2];pr=[q[0] for q in inst if q[3] is None and math.hypot(uu-q[1],vv-q[2])<20];n=next((n for n in PETIT[k%len(PETIT):]+PETIT if n not in pr),PETIT[k%len(PETIT)]);ajoute(n,uu,vv,rng.uniform(0,360))
         # fourres : trois arbustes hauts (2,5 m, sans choc) la ou une ligne fine passe encore ; comptes pour l'oeil, pas pour les pieds
@@ -225,7 +225,12 @@ if __name__=='__main__':
         CM['entrepot_gm_'+n]=[NB.get(n,1)]+[t for q in L_ for t in(round(q[0]*100),round(q[1]*100),round(q[2]*100)+2,q[3])]
     json.dump(CM,open(D+'donnees/coffres_gm.json','w'));print('PLACES de coffres',{k[12:]:len(v)//4 for k,v in CM.items()},'coffres',sum(v[0] for v in CM.values()))
     if POSE or 'bots' in sys.argv:
-        w=sg&D_;M=W_[(W_[:,0]%3==0)&(W_[:,1]%3==0)&w[W_[:,0],W_[:,1]]];rng.shuffle(M);X=[];T={}
+        pas_=(abs(u-(PB.UT-3.6))<5.6)&(v>PB.VT_+PB.BAT_T['y0'])&(v<PB.VT_+PB.BAT_T['y1']);w=sg&(D_|pas_);M=W_[(W_[:,0]%3==0)&(W_[:,1]%3==0)&w[W_[:,0],W_[:,1]]];rng.shuffle(M);X=[];T={}
+        Mp=M*E+[U0+E/2,V0+E/2,Z0];pr=(Mp[:,2]<-2.)&pas_[M[:,0],M[:,1]]       # d'abord dans les wagons, le passage, les etages : sinon le point du quai d'a cote les efface
+        for q in inst:
+            if q[0] in('gm_auto','gm_voiture','gm_voiture2','gm_couvert','gm_couvert2'): a_=math.radians(q[4]);z_=(q[3] if q[3] is not None else sol(q[1],q[2],H));X_,Y_=(Mp[:,0]-q[1])*math.cos(a_)+(Mp[:,1]-q[2])*math.sin(a_),-(Mp[:,0]-q[1])*math.sin(a_)+(Mp[:,1]-q[2])*math.cos(a_);pr|=(abs(X_)<(7.6 if 'v' in q[0][3:5] or 'auto' in q[0] else 5.4))&(abs(Y_)<1.)&(Mp[:,2]-z_>.85)&(Mp[:,2]-z_<1.8)
+        for n,b in PB.BAT.items(): pr|=(PB.dpoly(Mp[:,0],Mp[:,1],PB.contour_b(n))<-.4)&(Mp[:,2]>LB.ZB[n]+2.4)
+        print('places de bots en priorite',int(pr.sum()));M=np.concatenate([M[pr],M[~pr]])
         for p in M:
             i,j,k=p
             if cor[i-1:i+2,j-1:j+2,k+3:k+8].any(): continue
@@ -266,7 +271,7 @@ if __name__=='__main__':
         ix={tuple(int(c) for c in p):a for a,p in enumerate(X)}
         for a in range(len(X)):       # ce qui reste coupe est relie en suivant l'escalier ou la porte
             if np.bincount([tr(i) for i in range(len(X))])[tr(a)]>len(X)*.5: continue
-            d=proche(vu,*(int(c) for c in X[a]),80);c=sorted((n,ix[p]) for p,n in d.items() if p in ix and ix[p]!=a)
+            d=proche(vu,*(int(c) for c in X[a]),80);c=sorted((n,ix[p]) for p,n in d.items() if p in ix and tr(ix[p])!=tr(a))
             for n,b in c[:6]:
                 if tr(b)!=tr(a): li.append([min(a,b),max(a,b)]);pa[tr(a)]=tr(b)
         gr=np.bincount([tr(i) for i in range(len(X))]);ok=[gr[tr(i)]>=5 for i in range(len(X))];nv=np.cumsum(ok)-1;li=[[int(nv[a]),int(nv[b])] for a,b in li if ok[a] and ok[b]];X=X[ok]

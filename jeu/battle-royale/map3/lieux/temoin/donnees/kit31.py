@@ -36,9 +36,9 @@ def rouille(B,r,x0,x1,y0,y1,g,n=3,bas=2,ecl=2,dz=.007,ht=None):
     """true rust on a wall of r (x0..x1, y0..y1): runs that come down from the top edge or from a weld, bitten foot, chips. g: seed, never the same twice"""
     if B.loin: return
     q=np.random.default_rng(g);H=y1-y0;X=x1-x0
-    for i in range(n): w=q.uniform(.55,1.15);h=min(H*.95,q.uniform(1.0,2.1));y=(y1 if q.random()<.65 else y0+H*q.uniform(.55,.95))-h/2+.1*h;sr(B,r,('run1','run2','run3')[q.integers(3)],x0+w/2+(X-w)*(i+q.random())/n,min(y,y1-h/2),w,h,dz+i*.0006,q.random()<.5)
-    for i in range(bas): w=q.uniform(.7,1.7);h=q.uniform(.25,.6);sr(B,r,('bord1','bord2')[q.integers(2)],x0+w/2+(X-w)*(i+q.random())/bas,y0+h/2,w,h,dz+.003+i*.0006,q.random()<.5,force=B.moyen and w*h>.4)
-    for i in range(ecl): w=q.uniform(.35,.8);sr(B,r,('eclat1','eclat2','raye')[q.integers(3)],x0+w/2+(X-w)*q.random(),y0+w/2+(H-w)*q.random(),w,w*q.uniform(.6,1.1),dz+.005+i*.0006,q.random()<.5)
+    for i in range(n): w=min(X,q.uniform(.55,1.15));h=min(H*.95,q.uniform(1.0,2.1));y=(y1 if q.random()<.65 else y0+H*q.uniform(.55,.95))-h/2+.1*h;sr(B,r,('run1','run2','run3')[q.integers(3)],x0+w/2+(X-w)*(i+q.random())/n,min(y,y1-h/2),w,h,dz+i*.0006,q.random()<.5)
+    for i in range(bas): w=min(X,q.uniform(.7,1.7));h=q.uniform(.25,.6);sr(B,r,('bord1','bord2')[q.integers(2)],x0+w/2+(X-w)*(i+q.random())/bas,y0+h/2,w,h,dz+.003+i*.0006,q.random()<.5,force=B.moyen and w*h>.4)
+    for i in range(ecl): w=min(X,q.uniform(.35,.8));sr(B,r,('eclat1','eclat2','raye')[q.integers(3)],x0+w/2+(X-w)*q.random(),y0+w/2+(H-w)*q.random(),w,w*q.uniform(.6,1.1),dz+.005+i*.0006,q.random()<.5)
 def au_sol(s,k,x,y,w,l,a=0.,z=0.,dz=.004,mat=None):
     """the marks of the old atlas are changed on this island (dark squares): oil, tyres and cracks come from ours"""
     g=math.radians(a);r=R((x,y,z),(math.cos(g),math.sin(g),0),(-math.sin(g),math.cos(g),0))
@@ -284,6 +284,9 @@ def fab(P,nom,f,rayons=20,occ=None,graine=3,plus=None):
         B.T=T;oc=None
         if occ is not None and len(occ): Z_=np.zeros((len(occ),3,9));Z_[...,:3]=occ;Z_[...,5]=1;B.T[('occ',MB)]=[Z_]
         K,C=base.couleurs(B,7,rayons if couche=='near' else max(6,rayons//2));[(K.pop(k),C.pop(k,None)) for k in list(K) if k[0]=='occ']
+        for v in K.values():                       # a normal of no length (tubes that turn back) gives a point that is not a number: one of them blackens the whole picture
+            z_=np.linalg.norm(v[...,3:6],axis=2)<.05
+            if z_.any(): fn=np.cross(v[:,1,:3]-v[:,0,:3],v[:,2,:3]-v[:,0,:3]);fn/=np.linalg.norm(fn,axis=1)[:,None]+1e-12;v[...,3:6]=np.where(z_[...,None],fn[:,None],v[...,3:6])
         a['parts'][couche]=[P.part(m,v,C[(l,m)]) for(l,m),v in sorted(K.items(),key=lambda q:q[0][1])];bil[couche]=sum(len(v) for v in K.values())
         if couche=='near': G=B;Q=np.concatenate([v[...,:3].reshape(-1,3) for v in K.values()]);nd=len(K)
     col=np.array(G.col,np.float32) if G.col else np.zeros((0,3,3),np.float32);a['col']=dict(n=len(col),p=P.store(col.reshape(-1)) if len(col) else 0);a['taille']=[round(float(v),2) for v in(*Q.min(0),*Q.max(0))];a['pied']=[a['taille'][i] for i in(0,1,3,4)]
@@ -310,7 +313,7 @@ def mat_(B):
 def palissade(B,m,L=4.,H=2.5,g=0,t=GRIS):
     """a solid fence of ribbed sheet on its footing, seen from both sides (dark net panels looked black from far)"""
     A=R((0,0,0),(1,0,0),(0,0,1));Z=R((0,0,0),(-1,0,0),(0,0,1));B.boite(SOL,-L/2,L/2,-.15,.15,-.7,.24,MB,"xXyYZ",ch=.02)
-    for i,r in enumerate((A,Z)): B.nappe(r,-L/2,L/2,.24,H,m,0,"tole",dz=.022,rangs=(.24,1.),dec=(g*1.31+i*.8,g*.4),amp=.02);rouille(B,r,-L/2+.1,L/2-.1,.26,H-.04,g*17+i*5+400,3,2,2,.024);sg(B,r,'bas',.3-i,.5,3.2,.6,.0235);sr(B,r,'terre',-.6+i,.12,3.2,.36,.152)
+    for i,r in enumerate((A,Z)): B.nappe(r,-L/2,L/2,.24,H,m,0,"tole",dz=.022,rangs=(.24,1.),dec=(g*1.31+i*.8,g*.4),amp=.02);rouille(B,r,-L/2+.1,L/2-.1,.26,H-.04,g*17+i*5+400,3,2,2,.024);sg(B,r,'bas',.3-i*.6,.5,3.2,.6,.0235);sr(B,r,'terre',-.3+i*.6,.12,3.2,.36,.152)
     B.boite(SOL,-L/2,L/2,-.045,.045,H-.02,H+.05,PE,"xXyYzZ",t)
     for x in(-L/2+.05,L/2-.05): B.boite(SOL,x-.05,x+.05,-.075,.075,.2,H+.12,PE,"xXyYZ",t)
     if B.pres: [B.boite(Z,x-.03,x+.03,.24,H,.0,.055,PE,"xXyYZ",t) for x in(-.9,.9)];[B.boulon(r.p(x,z,.024),r.z,.012,PE,SOMBRE) for r in(A,Z) for z in(.5,1.4,2.3) for x in np.arange(-1.76,1.8,.5715)]
@@ -352,7 +355,6 @@ def remorque(B,c='bleu',va=0):
 KIT.update(tf_porte=porte_,tf_sacs=sacs_,tf_mat=mat_)
 for i,(k,m,t_) in enumerate((('tole',MT,SOMBRE),('bleue',PT['bleu'],GRIS),('creme',PT['creme'],SOMBRE),('verte',PT['vert'],GRIS))): KIT['tf_palissade_'+k]=lambda B,m=m,i=i,t_=t_:palissade(B,m,g=i,t=t_)
 for i in range(4): KIT['tf_mur_%d'%(i+1)]=lambda B,i=i:mur_(B,g=i)
-KIT.update(tf_remorque_bleue=lambda B:remorque(B,'bleu',1),tf_remorque_orange=lambda B:remorque(B,'orange',0),tf_remorque_creme=lambda B:remorque(B,'creme',1),tf_remorque_verte=lambda B:remorque(B,'vert',1))
 if __name__=='__main__':
     P=Paquet();N=[n for n in KIT if len(sys.argv)<2 or any(n.startswith(a) for a in sys.argv[1:] if a!='vite')]or list(KIT)
     for n in N:

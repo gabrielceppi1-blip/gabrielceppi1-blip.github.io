@@ -38,6 +38,7 @@ def refait(H,S):
         e=np.hypot(np.maximum(0,np.maximum(a-u,u-b)),np.maximum(0,np.maximum(c-v,v-d)));k=(best<=1e-6)&(e<1.7)&(q<z-.3);z[k]=q
     hors=best>1e-6;idw=(z*np.maximum(0,dr-RW)+hr*best)/(np.maximum(0,dr-RW)+best+1e-6);a=(1-s01((dr-8.)/4.))*(1-s01((best-6)/5.))*s01((dr-RW+.4)/.8)*(np.abs(u)<56);h=np.where(hors,h+(idw-h)*a,z-.05)
     k=hors&(best<1.6)&(dr>RW+.8);h[k]=h[k]+(np.clip(h[k],z[k]-.6,z[k]+.02)-h[k])*(1-s01((best[k]-.3)/1.3))*(a[k]<.5)
+    k=hors&(best<.95);h[k]=np.minimum(h[k],z[k]-.01)      # la maille du terrain fait 1 m : au ras d'une dalle il ne remonte jamais au-dessus d'elle
     for pu_,pv_,l,w,t,zp in PLATS:
         g=math.radians(t);x_=(u-pu_)*math.cos(g)+(v-pv_)*math.sin(g);y_=-(u-pu_)*math.sin(g)+(v-pv_)*math.cos(g);e=np.hypot(np.maximum(0,np.abs(x_)-l/2-.7),np.maximum(0,np.abs(y_)-w/2-.7));zp=float(zp) if zp is not None else float(lit(H,*W(*axe(np.array(pu_*1.),np.array(pv_*1.))[1:]))-DZ);m=hors&(dr>RW-.3);h[m]=(h+(zp-h)*(1-s01(e/1.3)))[m]
     # un muret, une remorque ne penche pas : son morceau de sol est aplani, a la hauteur moyenne de la terre qu'il couvre

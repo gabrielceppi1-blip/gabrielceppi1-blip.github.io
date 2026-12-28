@@ -9,12 +9,12 @@ for a in range(NU): G[a]=LT.lit(H,*LT.W(uu[a],vv))-LT.DZ
 VS=V.copy();mem={}
 def col(n):
     if n not in mem:
-        k='tf_kit' if os.path.exists(D+'pret/tf_kit.json') and n in KIT else n;b=open(PN+k+'.bin','rb').read();c=(KIT[n] if k=='tf_kit' else json.load(open(PN+k+'.json'))['assets'][n])['col'];T=np.frombuffer(b,'<f4',c['n']*9,c['p']).reshape(-1,3,3).astype(float);O=[]
+        k='tf_kit' if os.path.exists(PN+'tf_kit.json') and n in KIT else n;b=open(PN+k+'.bin','rb').read();c=(KIT[n] if k=='tf_kit' else json.load(open(PN+k+'.json'))['assets'][n])['col'];T=np.frombuffer(b,'<f4',c['n']*9,c['p']).reshape(-1,3,3).astype(float);O=[]
         for t in T:
             a=max(np.linalg.norm(t[1]-t[0]),np.linalg.norm(t[2]-t[0]),np.linalg.norm(t[2]-t[1]));m=int(a/.16)+2;i,j=np.meshgrid(np.arange(m+1),np.arange(m+1));w=(i+j)<=m;i,j=i[w]/m,j[w]/m;O.append(t[0]+i[:,None]*(t[1]-t[0])+j[:,None]*(t[2]-t[0]))
         mem[n]=np.concatenate(O) if O else np.zeros((0,3))
     return mem[n]
-KIT=json.load(open(D+'pret/tf_kit.json'))['assets']
+KIT=json.load(open(PN+'tf_kit.json'))['assets']
 for n,u,v,z,a in PL.BAT+INST:
     g=math.radians(a);c,s=math.cos(g),math.sin(g);Q=col(n)@np.array([[c,s,0],[-s,c,0],[0,0,1]])+np.array([u,v,z]);I=np.floor((Q-[U0,V0,Z0])/E).astype(int);w=((I>=0)&(I<[NU,NV,NZ])).all(1);V[tuple(I[w].T)]=True;n!='tf_grillage' and VS.__setitem__(tuple(I[w].T),True)
 for n,u,v,z,a in PL.EXT:

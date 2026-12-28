@@ -63,17 +63,18 @@ PT_,PB_,PC_,PV_=('tf_palissade_'+k for k in('tole','bleue','creme','verte'));M1,
 mele(-14.6,-45,43,-45,S,(PT_,PT_,PC_,PT_,PV_,PT_,PT_),(4,10));mele(43.2,-44.6,43.2,-14,S,(PB_,PT_,PT_,PC_),(3,))
 mele(46.8,9.6,46.8,43.6,A,(M1,M4,M4,M3),(4,));mele(46.6,43.7,-13.,43.7,A,(M4,M4,M1,PT_,PT_,PB_,PT_,M4,M3,M4),(4,11))
 mele(-15.4,-35.8,-50.2,-35.8,D_,(PT_,PC_,PT_,PT_,PV_),(4,));mele(-50.3,-35.4,-50.3,-7.4,D_,(M2,M2,M4,M2),(3,));mele(-51.8,8,-51.8,36.6,B_,(M4,M1,M4,M3),(2,));mele(-51.6,36.8,-17.4,36.8,B_,(PT_,PT_,PV_,PT_),(5,))
-# chicanes : des remorques dételées en travers d'une moitie de la chaussee, l'autre reste libre (3,6 m ou plus)
-REM=[('tf_remorque_bleue',-34.6,3.4,95),('tf_remorque_orange',-19.4,-3.9,-86),('tf_remorque_verte',-4.6,6.4,84),('tf_remorque_creme',23.2,-1.5,-94),('tf_remorque_orange',38.4,4.6,88)]
-PLATS=[(u,v,6.6,2.5,t,None) for n,u,v,t in REM]
-def _zr(u,v):
-    """altitude locale de la chaussee en face (calculee une fois sur le terrain, voir lieu_tf)"""
-    return None
+# chicanes : des conteneurs poses PAR TERRE en travers d'une moitie de la chaussee, l'autre reste libre (3,6 m ou plus). Pas de remorque : la route penche, le jeu ne sait pas pencher un objet
+REM=[('tf_conteneur_bleu_b',-34.6,2.55,95),('tf_conteneur_orange',-19.4,-3.62,-86),('tf_conteneur_vert_b',-4.6,5.75,84),('tf_conteneur_creme_b',23.2,-1.2,-94),('tf_conteneur_orange_b',38.4,4.6,88)]
+PLATS=[(u,v,6.1,2.5,t,None) for n,u,v,t in REM]
 for n,u,v,t in REM: INST.append((n,u,v,None,t))
 import json as _j,os as _o
 _f=_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'ajouts31.json')   # ce que vues31.py a ajoute pour couper les longues lignes de tir
 if _o.path.exists(_f):
     for q in _j.load(open(_f)): INST.append(tuple(q))
+_f=_f.replace('ajouts31','ajouts_tf')
+if _o.path.exists(_f):
+    for q in _j.load(open(_f)): INST.append(tuple(q))
+_f=_f.replace('ajouts_tf','ajouts31')
 EXT=[]   # vehicules et arbres deja dans l'ile
 _f=_f.replace('ajouts31','remplit31')
 if _o.path.exists(_f):

@@ -3,7 +3,7 @@ from lib_gm import *
 import plan_gm as PG
 exec(open(D+'donnees/imm_gm.py',encoding='utf8').read())
 rc=PG.rc;F_=lambda *a:False;BLC=CR['blanc'];BR=MQ
-def porte1(n,x,y,z,a): BATT.setdefault('entrepot_gm_'+n,[]).append(dict(x=round(x,3),y=round(y,3),z=z,a=a,w=1.0,h=2.1,s=1,o=95,m='tf_porte',t='metal',d=[0,0],v='s'))
+def porte1(n,x,y,z,a): BATT.setdefault('entrepot_gm_'+n,[]).append(dict(x=round(x,3),y=round(y,3),z=z,a=a,w=1.0,h=2.1,s=1,o=95,m='tf_porte',t='metal',d=[round(x+.5*math.cos(math.radians(a)),3),round(y+.5*math.sin(math.radians(a)),3)],v='s'))
 ST.clear();_c=dict(volet=None,balc=lambda *a:False,bs=0,bt=SOMBRE)
 ST.update(aile_o=dict(_c,m0=BR,m=lambda k,i:BR,bande=BLC,t=BL_,tv=VERT,mot=['fgfgfgf','mom','fgfgfgf','fff'],esc=(-9.,-1.4),sol=CA,ens=[],usage='bureau',st=[VERT]),
  aile_e=dict(_c,m0=BR,m=lambda k,i:BR if k<2 else BLC,bande=BLC,t=BL_,tv=VERT,mot=['fgffgf','fff','gfffmm','mom'],esc=(8.6,-1.4),sol=CA,ens=[],usage='bureau',st=[ROUGE,VERT]),
@@ -129,7 +129,7 @@ def tunnel(B):
     r=R((w,0,0),(0,1,0),(0,0,1));r=R((w-.0,0,0),(0,-1,0) if 0 else (0,1,0),(0,0,1));r=R((w-.23,0,0),(0,-1,0),(0,0,1)) if 0 else R((w,0,0),(0,1,0),(0,0,1))
     rf=R((w,0,0),(0,1,0),(0,0,1),(-1,0,0))
     for j,y in enumerate(np.arange(y0+3.,y1-2,4.3)):
-        k='p%d'%(j%6) if j%3 else 'reseau';a,b_,cw,ch=CG[k];h=1.45;l=h*cw/ch;u0,v0,u1,v1=a/1024,b_/1024,(a+cw)/1024,(b_+ch)/1024;x=w-.02;B.loin or B.tri(SM,np.array([(x,y+l/2,zf+.75),(x,y-l/2,zf+.75),(x,y-l/2,zf+.75+h),(x,y+l/2,zf+.75+h)]),(-1,0,0),np.array([(u0,v1),(u1,v1),(u1,v0),(u0,v0)]),0,[(0,2,1),(0,3,2)])
+        k='p%d'%(j%6) if j%3 else 'reseau';a,b_,cw,ch=CG[k];h=1.45;l=h*cw/ch;u0,v0,u1,v1=a/1024,b_/1024,(a+cw)/1024,(b_+ch)/1024;x=w-.02;B.loin or B.tri(SM,np.array([(x,y+l/2,zf+.75),(x,y-l/2,zf+.75),(x,y-l/2,zf+.75+h),(x,y+l/2,zf+.75+h)]),(-1,0,0),np.array([(u0,v1),(u1,v1),(u1,v0),(u0,v0)]),0,[(0,1,2),(0,2,3)])
     if B.pres: [banc(B,w-.35,y,zf,-90,1.6) for y in(y0+7.,y1-13.)]
     B.dedans.append((-w-6.5,y0,w,y1,zf-.1,zc+.1))
 def pontrail(B):
