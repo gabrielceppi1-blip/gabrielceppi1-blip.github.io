@@ -5,7 +5,7 @@
 - La zone se voit de loin et prévient. « Qui a tué qui » à gauche. Pas de pause.
 - On entre dans la majorité des bâtiments (touche E).
 - L'ancienne Montambre (`rue.js`, `villages.js`…, une partie de `monde.js`) : **remplacée par Montambre 2 dès que celle-ci est finie, puis totalement supprimée** (V2.7 ou V2.8, 28 déc.). On n'y répare plus rien. `monde.js` sert aussi à Montambre 2, au multi et aux zombies : on n'enlève que ce qui ne sert qu'à elle.
-## MONTAMBRE 2 (adresse `#m2`), plan validé : `combat-zone/Ile/v27/plan/PLAN.jpg`
+## MONTAMBRE 2 (la seule île depuis la V2.7), plan validé : `combat-zone/Ile/v27/plan/PLAN.jpg`
 - 15 quartiers, 152 portes, train de 3,2 km et 8 gares, 8 tyroliennes, dont deux qui montent, château, stade, port, neige, lac. L'heure avance, chaque partie commence à une heure différente, parfois la pluie, nuit toujours lisible.
 - `ile_m2.js` pose l'île dans le jeu, `ile27.js` la dessine, `m2j_*.js` : zone, train, tyroliennes, bots, carte ; `terrain27.js` sol ; `voirie27.js` routes et rails.
 - Prouvé : partie entière à 59 bots, victoire d'un robot (film, puis menu, puis nouvelle partie), 0 erreur ; toutes les portes s'ouvrent ; train ; 10 trajets de tyrolienne sur 10.

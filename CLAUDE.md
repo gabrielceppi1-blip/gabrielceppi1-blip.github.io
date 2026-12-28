@@ -33,24 +33,24 @@ Un FPS dans la page web : Battle Royale, multi, zombies. Tu es la suite directe 
 Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de chaque fichier), `code/`. `fichiers/` est lourd (1 Go) et n'est pas descendu au départ : `python3 jeu/outils/fichiers.py prendre photos/armes`. `combat-zone/` : le journal mot à mot (`DEMANDES.md`, à fouiller avec grep seulement), les crédits et l'atelier Blender de l'île. Tout le reste d'avant (V1 à V2.6) a été supprimé le 28 déc. à sa demande ; en cas de besoin réel : `git show ed8e3fb:combat-zone/…`.
 
 ## Où on en est
-- **En ligne** : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). Tout le monde a la **V2.6** (`jeu.js`). Deux adresses cachées ont la **V2.7** (`m2.js`) : `#m2` = Montambre 2 en Battle Royale, `#g2` = menu normal, multi avec les nouveaux graphismes.
-- `jeu/*/code/` = exactement cette V2.7 en ligne (vérifié à l'octet). Le code de la V2.6 seule n'est plus à toucher : la V2.7 la remplacera.
-- **28 déc., 2 h 20 : quatre équipes travaillent dans la conversation « Jeux combat zone »** (décor de l'île, bugs de l'île, menus et paramètres, fluidité ; dossiers `S/equipes/{decor,bugs2,menus,fluide3}`, consignes `S/equipes/CONSIGNES.md`). La V2.7 (md5 461f5f21) attend ses dernières preuves (`S/equipes/preuves.sh`), puis `python3 jeu/outils/publier.py --liste S/v27/v27/data/fichiers.json --en-ligne "…"` : elle va sur `#m2`, et on lui envoie le lien. Tant que cette ligne est là, ne rien modifier depuis une autre conversation.
-- **Essayée le 28 déc. sur son PC (RTX 4070)** : l'île s'affiche en entier à la 2e visite, 60 images/s, ~15 s du clic à l'échauffement. Le jeu le laissait au réglage le plus pauvre (« prudence » 2 : ni bords lissés, ni reflets, images à 30 %) : réparé dans `carte3d.js` (`confiance`), pas encore en ligne. Il n'a pas encore essayé `#g2`.
-- **Bugs : à la fin (28 déc.).** On les note dans `jeu/BUGS.md`, on ne les répare pas avant, sauf ce qui empêche d'ouvrir la V2.7.
+- **En ligne** : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). **V2.7 depuis le 28 déc., 2 h 40 (md5 45496bd1), une seule version** : Montambre 2 est LE Battle Royale, l'ancienne n'est plus au menu, l'ancien programme `jeu.js` est retiré du site.
+- **Plus jamais de multiversions ni d'adresse cachée** (ordre du 28 déc. ; aucun joueur ne voit encore le jeu) : tout va directement dans le vrai jeu, `python3 jeu/outils/publier.py --normal [--liste …] --en-ligne "…"`, après une vraie partie (`br59`) sans erreur sur le programme exact.
+- `jeu/*/code/` + `jeu/en-attente/` = exactement cette V2.7 (`construire.sh --attente --interieurs`).
+- **28 déc. : quatre équipes travaillent dans la conversation « Jeux combat zone »** (décor, bugs de l'île, menus, fluidité ; `S/equipes/`). Tant que cette ligne est là, ne rien modifier depuis une autre conversation.
+- Son PC (RTX 4070) : 60 images/s, ~15 s du clic à l'échauffement. F9 en partie = cadre TÉMOIN (il s'ouvre seul si une pièce est refusée ou si le sol manque).
+- **Bugs : à la fin (28 déc.).** On les note dans `jeu/BUGS.md`, on ne les répare pas avant.
 
 ## L'ordre du travail (décidé par lui)
 **28 déc., 2 h 20 : uniquement le Battle Royale.** L'améliorer au maximum (Montambre 2 : maisons, architecture, barrières, décors, armes, graphismes, fluidité ; et aussi les menus, les paramètres du joueur, les bugs ; « notre ADN va être centré sur Battle Royale »). On oublie zombies, Escarmouche, multi et leurs maps : ne rien y faire. **Après**, tout ce qui aura été fait pour le Battle Royale sera repris, autant que possible, dans les autres modes.
-1. **V2.7 = Montambre 2 finie**, livrée d'abord sur son lien `#m2`.
+1. **Supprimer totalement l'ancienne Montambre** (code, images, données) : elle ne sert plus à rien, garder seulement les modèles repris dans Montambre 2, le multi, les zombies ou le menu. Le site est plein (998 Mo sur 1000).
 2. **Tous les bugs du Battle Royale** (`jeu/BUGS.md`).
-3. V2.7 pour tout le monde : Montambre 2 remplace l'ancienne (plus de choix dans le menu, déjà prêt et essayé avec tous les modes : étape `ouverte`). Puis l'ancienne est **supprimée totalement** (code, images, données), une fois prouvé que ni le multi ni les zombies ni le menu ne s'en servent.
-4. Continuer à embellir le Battle Royale ; personnages 3D refaits (images à lui montrer AVANT).
-5. Reporter le tout dans les autres modes, quand il le dit.
-6. Quand il le dit : téléphone (minimum Galaxy S10 et iPhone X), packs payants, balles traçantes, comptes, serveur, Google Play d'abord, Steam après.
+3. Embellir le Battle Royale au maximum ; personnages 3D refaits (images à lui montrer AVANT).
+4. Reporter le tout dans les autres modes, quand il le dit.
+5. Quand il le dit : téléphone (minimum Galaxy S10 et iPhone X), packs payants, balles traçantes, comptes, serveur, Google Play d'abord, Steam après.
 But : que quelqu'un rachète le jeu d'ici 6 mois à 1 an.
 
 ## En attente de lui
-Ses essais de `#m2` et `#g2` ; le nom du jeu (COMBAT NATION ou STRIKE MASTERS, LAST ZONE ou DROPZONE pour le Battle Royale, disponibilité non vérifiée) ; quelle grande fin garder ; un clip de pub d'essai (bots filmés par une caméra invisible, 10 à 20 s).
+Ses essais de la V2.7 (tir, sons) ; le nom du jeu (COMBAT NATION ou STRIKE MASTERS, LAST ZONE ou DROPZONE pour le Battle Royale, disponibilité non vérifiée) ; quelle grande fin garder ; un clip de pub d'essai (bots filmés par une caméra invisible, 10 à 20 s).
 
 ## Interdits
 - **Aucun appel à ElevenLabs**, même pour un prix. Pas d'APK ni d'Unity pour l'instant.
