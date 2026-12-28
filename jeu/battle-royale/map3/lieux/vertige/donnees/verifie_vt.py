@@ -128,7 +128,7 @@ if __name__=='__main__':
     H,S=ouvre_sol();ZL=LB.refait(H,S,G);co=LB.contour(G);fa=D+'donnees/ajouts_vt.json';dr_=lambda u,v:LB.droutes(G,*PB.W(np.array(u,float),np.array(v,float)));print('altitude du z local 0 : %.2f'%ZL)
     pb=lambda u,v,m:all(math.hypot(u-b[1],v-b[2])>b[5]+m if 'ronde' in b[0] else (lambda g:max(abs((u-b[1])*math.cos(g)+(v-b[2])*math.sin(g))-b[5],abs(-(u-b[1])*math.sin(g)+(v-b[2])*math.cos(g))-b[6])>m)(math.radians(b[4])) for b in PB.BAT)
     hand=[q for q in LB.I if q[3] is not None or bool(LB.dedans(co,np.array(q[1]),np.array(q[2]))) and dr_(q[1],q[2])>4.8];print('objets a la main',len(hand),'sur',len(LB.I));garde=hand;clo=[];inst=list(hand);aj=[] if POSE and 'plus' not in sys.argv or not os.path.exists(fa) else json.load(open(fa));inst=inst+aj
-    u,v,x,y,h,gz,V=etat(inst,H,G);D_=PB.coeur(G,u,v);PT=PB.portes();dpo=np.minimum.reduce([np.hypot(u-a,v-b) for a,b in PT]);ru=PB.drue(u,v);dr=LB.droutes(G,x,y);zz=np.arange(NZ)[None,None];terre=zz<gz[...,None];rng=np.random.default_rng(int(os.environ.get('GRAINE',5)));SOLi=np.arange(NU)[:,None],np.arange(NV)[None]
+    u,v,x,y,h,gz,V=etat(inst,H,G);D_=PB.coeur(G,u,v);PT=PB.portes();dpo=np.minimum.reduce([np.hypot(u-a,v-b) for a,b in PT]);ru=PB.drue(u,v);dr=LB.droutes(G,x,y);zz=np.arange(NZ)[None,None];terre=zz<gz[...,None];rng=np.random.default_rng(int(os.environ.get('GRAINE',6)));SOLi=np.arange(NU)[:,None],np.arange(NV)[None]
     couv=lambda V:(V[SOLi[0],SOLi[1],gz+3]|V[SOLi[0],SOLi[1],gz+4])
     BATm=~np.array(LB.nd.map_coordinates(LB.empreinte().astype(float),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)>.3)
     # une butte est un abri : la terre monte d'un metre en moins de 3 m

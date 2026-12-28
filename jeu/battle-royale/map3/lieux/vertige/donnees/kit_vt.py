@@ -12,7 +12,7 @@ def bus(B,t=ORANGE,ky='ligne'):
         for x in np.linspace(-L+.05,L-.05,8): B.boite(r,x-.05,x+.05,1.28,2.44,-.06,.0,PE,"xXZ",SOMBRE)
         if s<0 and not B.loin:
             for x in(-4.6,.4): B.boite(r,x-.62,x+.62,.50,2.40,-.02,.02,PE,"xXyYZ",SOMBRE);[B.face(r,[(x+u,.6,.024),(x+u+.5,.6,.024),(x+u+.5,2.3,.024),(x+u,2.3,.024)],VE) for u in(-.55,.05)]
-        en(B,r,'ligne' if ky=='ligne' else 'bus',-3.1*s,.72,.9,dz=.03);B.pres and B.boite(r,(-L-.0)*1,(-L+.0)+.0001,2,2,0,0,PE,"") if 0 else None
+        en(B,r,'ligne' if ky=='ligne' else 'bus',-2.1*s,.74,.9,dz=.03);B.pres and B.boite(r,(-L-.0)*1,(-L+.0)+.0001,2,2,0,0,PE,"") if 0 else None
         for x in(-3.7,3.6): B.boite(R((x,s*w,.42),(-s,0,0),(0,0,1)),-.64,.64,.02,.78,-.02,.012,PE,"xXYZ",NOIR);roue(B,x,s*(w-.12),.52,.30)
     for s in(-1,1):
         r=R((s*L,0,0),(0,s,0),(0,0,1));B.face(r,[(-w+.1,1.2,.02),(w-.1,1.2,.02),(w-.14,2.62,.02),(-w+.14,2.62,.02)],VE if s>0 else 'ind_noir');B.boite(r,-w+.12,w-.12,2.5,2.86,0,.05,PE,"xXyYZ",SOMBRE);en(B,r,'bus',0,2.68,.62,dz=.055);B.boite(r,-w-.0,w,.44,.64,0,.1,PE,"xXyYzZ",SOMBRE)
