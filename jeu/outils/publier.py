@@ -1,8 +1,8 @@
-"""publier.py [--fichiers NOM…] [--liste fichiers.json] [--normal] [--en-ligne "message"]
+"""publier.py [--fichiers NOM…] [--liste fichiers.json] [--normal] [--jeu CHEMIN] [--en-ligne "message"]
 Prépare la mise à jour du jeu dans jeu/sortie/lien (serveur.py la sert tout de suite, pour l'essayer) : jeu/sortie/m2.js, index.html, et les fichiers nommés (déjà rangés par fichiers.py ranger).
 --liste : tous les fichiers de Montambre 2 refaits par donnees_m2.py (seuls ceux qui changent partent).
 --normal : la V2.7 pour tout le monde, Montambre 2 au choix. Sans lui : seulement aux adresses #m2 et #g2.
---en-ligne : l'envoie vraiment sur le site (branche main, dossier combat/ seulement). À ne faire qu'après une vraie partie finie sans erreur. jeu.js n'est jamais touché."""
+--en-ligne : l'envoie vraiment sur le site (branche main, dossier combat/ seulement). À ne faire qu'après une vraie partie finie sans erreur. --jeu : une réparation du jeu normal (jeu.js), essayée avant par `tot` et une partie entière ; sans lui, jeu.js ne peut pas bouger."""
 import hashlib,json,os,re,shutil,subprocess,sys,tempfile
 import fichiers as FI
 O=FI.O;R=FI.R;J=O+'../sortie/';L=J+'lien/';a=sys.argv[1:];NORMAL='--normal' in a;VRAI='--en-ligne' in a
@@ -35,6 +35,9 @@ if json.dumps(j)!=av: b=json.dumps(j,ensure_ascii=False,separators=(',',':')).en
 js=open(J+'m2.js','rb').read();h=sha(js,10)
 if js!=montre('m2.js'): pose('m2.js',js)
 t,n=re.subn(r"'m2\.js\?\w+'","'m2.js?%s'"%h,t);assert n>=1
+JEU=a[a.index('--jeu')+1] if '--jeu' in a else None
+if JEU:
+    b=open(JEU,'rb').read();pose('jeu.js',b);t,n=re.subn(r'jeu\.js\?\w+','jeu.js?'+sha(b,10),t);assert n>=1
 if NORMAL:
     t,n=re.subn(r'<script id=m2ici>.*?</script>','<script id=m2ici>window.M2_OUVERTE=window.M2_ICI=1</script>',t);assert n==1
     t=re.sub(r'<link rel="preload" as="script" href="(jeu|m2)\.js\?\w+">','<link rel="preload" as="script" href="m2.js?%s">'%h,t)
@@ -52,5 +55,5 @@ m=a[a.index('--en-ligne')+1];x=tempfile.mktemp();e={'GIT_INDEX_FILE':x};git('rea
 for p in vieux: git('update-index','--force-remove',p,e=e)
 for p,b in neufs.items(): git('update-index','--add','--cacheinfo','100644,'+git('hash-object','-w','--stdin',entre=b).decode().strip()+',combat/'+p,e=e)
 T=git('write-tree','--missing-ok',e=e).decode().strip();c=git('commit-tree',T,'-p',BASE,'-m',m).decode().strip();os.unlink(x)
-d=git('diff-tree','-r','--name-only',BASE,c).decode().split();assert all(p.startswith('combat/') and p!='combat/jeu.js' for p in d),d
+d=git('diff-tree','-r','--name-only',BASE,c).decode().split();assert all(p.startswith('combat/') and (JEU or p!='combat/jeu.js') for p in d),d
 git('push','origin',c+':refs/heads/main');print('ENVOYÉ',c[:9],len(d),'fichiers. En ligne dans 2 à 3 minutes : vérifier avec  curl -s https://gabrielceppi1-blip.github.io/combat/m2.js | md5sum  (attendu',hashlib.md5(js).hexdigest()+')')

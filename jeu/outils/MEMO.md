@@ -9,6 +9,11 @@
 | préparer la mise en ligne | `python3 jeu/outils/publier.py [--fichiers NOM…]` (n'envoie rien) |
 | mettre en ligne | la même avec `--en-ligne "message"`, après une vraie partie sans erreur |
 | après avoir ajouté un fichier de code | `python3 jeu/outils/index.py` |
+## Leçon du premier essai sur un vrai PC (28 décembre)
+- **Toujours passer `tot`** (`TOT=1 VIDE= bash jeu/outils/essai.sh tot tot`) : un vrai joueur clique dès que le menu est là (« Le jeu se prépare… 17 % »), pas quand tout est prêt. Et regarder l'**échauffement** (`echauffement`), que les autres essais sautent.
+- `AVANT="$(cat jeu/outils/gpu16.js)"` : imite un PC Windows, 16 images par matière au plus (la machine d'essai en permet 32).
+- `temoin.js` écrit à l'écran, aux adresses cachées, ce que la carte du joueur refuse (F9 l'enlève). À retirer avant d'ouvrir la V2.7 à tout le monde.
+- Son PC : 60 images par seconde en « Belle », 15 s du clic à l'échauffement.
 ## Essais utiles (`etapes/`)
 `menu` · `partie` avec `MAPS=moulin,quai7 HASH=#g2 VIDE=1` : parties de multi entières · `br59` : Battle Royale à 59 bots sur l'île (`HASH=#m2 VIDE=1`) · `victoire`, `gagne` : gagner et revoir le menu · `porte161` : toutes les portes · `modes` : passer du multi aux zombies et à l'île · `vues`, `br_vues` avec `PHOTO=jeu/sortie/vues LARGE=1280 HAUT=720` : images · `bilan` : fluidité, triangles, dessins.
 Une page prend 5 Go : une seule à la fois. `VIDE=1` va beaucoup plus vite. Machine sans carte graphique : le temps mesuré ici ne dit rien d'un vrai PC. Playwright : `/opt/node22/lib/node_modules/playwright`, déjà installé.
