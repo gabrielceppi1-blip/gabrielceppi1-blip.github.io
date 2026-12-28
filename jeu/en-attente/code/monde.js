@@ -29,7 +29,7 @@ export const LEGER=!!window.CZ_LEGER;
 /** Lighter after a crash of the page (see page.html). */
 export let PRUDENT=window.CZ_PRUDENT|0;
 /** The card has said what it is (carte3d.js): before the world is made. */
-export const prudence=n=>{PRUDENT=window.CZ_PRUDENT=Math.max(PRUDENT,n)};
+export const prudence=(n,net)=>{PRUDENT=window.CZ_PRUDENT=net?n:Math.max(PRUDENT,n)};
 /** Read for good: the memory goes back. */
 const forget=n=>{F[n]?.remove?.();delete F[n]};
 export const bytes=n=>{/* a place of two against two is read each time one goes there */if(/^plus_esc_/.test(n)&&F[n]&&!F[n].attend&&typeof F[n]!=='string')return F[n].nodeType?window.CZ_B(F[n].textContent,+F[n].dataset.n):F[n];if(!F[n]||F[n].attend)throw Error('fichier '+n+(F[n]?' : pas encore là':''));if(F[n].nodeType){const b=window.CZ_B(F[n].textContent,+F[n].dataset.n);if(b.length>3e5&&/\.bin$/.test(n)&&!/^(perso|anim)/.test(n))forget(n);return b}if(typeof F[n]!=='string'){const b=F[n];if(b.length>3e5&&/\.bin$/.test(n)&&!/^(perso|anim)/.test(n))delete F[n];return b}const s=atob(F[n]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};

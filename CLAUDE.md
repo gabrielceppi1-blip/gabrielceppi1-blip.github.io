@@ -36,7 +36,8 @@ Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de c
 - **En ligne** : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). Tout le monde a la **V2.6** (`jeu.js`). Deux adresses cachées ont la **V2.7** (`m2.js`) : `#m2` = Montambre 2 en Battle Royale, `#g2` = menu normal, multi avec les nouveaux graphismes.
 - `jeu/*/code/` = exactement cette V2.7 en ligne (vérifié à l'octet). Le code de la V2.6 seule n'est plus à toucher : la V2.7 la remplacera.
 - **28 déc., 0 h 50 : quatre équipes travaillent dans l'ancienne conversation « Jeux combat zone »** (assemblage de l'île, maps du multi, objets mal posés de l'île, chargement et saccades). Tant que cette ligne est là, ne rien modifier depuis une autre conversation.
-- Il doit essayer les deux adresses sur son PC. **Aucun vrai PC ne les a encore essayées** : vitesse et temps de chargement inconnus.
+- **Essayée le 28 déc. sur son PC (RTX 4070)** : l'île s'affiche en entier à la 2e visite, 60 images/s, ~15 s du clic à l'échauffement. Le jeu le laissait au réglage le plus pauvre (« prudence » 2 : ni bords lissés, ni reflets, images à 30 %) : réparé dans `carte3d.js` (`confiance`), pas encore en ligne. Il n'a pas encore essayé `#g2`.
+- **Bugs : à la fin (28 déc.).** On les note dans `jeu/BUGS.md`, on ne les répare pas avant, sauf ce qui empêche d'ouvrir la V2.7.
 
 ## L'ordre du travail (décidé par lui)
 1. **Montambre 2 et le multi** : graphismes « exceptionnels », fluidité, sensations de tir. D'abord poser `jeu/en-attente/`.

@@ -55,7 +55,7 @@ import {mien} from './noms.js';
 import {ombresLegeres,grandeOmbre,partage} from './econome.js';
 import {chaine,NETS,finesse,palier} from './nettete.js';
 import {veille as veilleImage} from './veille_image.js';import {taillePage} from './taille_page.js';
-import {ouvre as carte3d,veille as veilleCarte,modeste,PERTE,ecran as ecran3d,C3D,digere,lots,tranche,verse} from './carte3d.js';
+import {ouvre as carte3d,veille as veilleCarte,modeste,confiance,PERTE,ecran as ecran3d,C3D,digere,lots,tranche,verse} from './carte3d.js';
 import {world,bytes,PRUDENT,prudence,picture,v3,SUN,FOG} from './monde.js';
 import {RN} from './rendu.js';import {branche} from './m2.js';import {G2,brancheMulti} from './g2.js';import {ILE,ILES,SOL,fichier,oublie,retour,va,hasard,autre} from './iles.js';
 import {flotte} from './economie.js';import {ressenti,OUVRE,famille} from './tir_main.js';import {recul,reticule} from './tir_recul.js';
@@ -68,7 +68,7 @@ let dedans;const PRET=new Promise(r=>dedans=r);
 async function start(){
 const C=account();await C.ready;const opt=C.a.options;if(!window.CZ_TEL)finesse();
 await step('Ciel…',4);RN.avant();
-/* the canvas that holds the picture: a fresh one when the browser has refused the first (carte3d.js) */const gl=new T.WebGLRenderer({canvas:await carte3d(phone),antialias:phone,powerPreference:'high-performance'});veilleCarte(gl.domElement);{let l='';try{l=localStorage.cz_prudent}catch{}if(!phone&&!/verif|test/.test(location.hash))prudence(l==='0'?0:Math.max(+l||0,modeste(gl.getContext())))}gl.debug.checkShaderErrors=/verif$/.test(location.hash);   // asking after each one makes the graphics card wait
+/* the canvas that holds the picture: a fresh one when the browser has refused the first (carte3d.js) */const gl=new T.WebGLRenderer({canvas:await carte3d(phone),antialias:phone,powerPreference:'high-performance'});veilleCarte(gl.domElement);{let l='';try{l=localStorage.cz_prudent}catch{}if(!phone&&!/verif|test/.test(location.hash)){const m=modeste(gl.getContext());if(confiance())prudence(0,true);else prudence(l==='0'?0:Math.max(+l||0,m))}}gl.debug.checkShaderErrors=/verif$/.test(location.hash);   // asking after each one makes the graphics card wait
 gl.toneMapping=T.AgXToneMapping;gl.toneMappingExposure=1.32;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;gl.shadowMap.autoUpdate=true;gl.info.autoReset=false;
 const shots2={},shotOf=id=>{const n='carte_'+id+'.webp';return F[n]&&!F[n].attend?shots2[id]??=URL.createObjectURL(new Blob([bytes(n)],{type:'image/webp'})):''};
 /* The menu at once, over a light picture: its 3D, then what the matches share, come behind it (facade.js). */

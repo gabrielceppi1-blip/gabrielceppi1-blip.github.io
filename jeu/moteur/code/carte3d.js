@@ -26,7 +26,7 @@ export const PERTE={on:false,avant:[]};
 /** Would the browser give 3D again, now? */
 const permis=()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=essaie(c,false,true);if(!g)return false;g.getExtension('WEBGL_lose_context')?.loseContext();return true};
 /** From the first second to the last: loading, menu, match. */
-export function veille(c){let rendu=0;c.addEventListener('webglcontextrestored',()=>{rendu=1});c.addEventListener('webglcontextlost',async e=>{e.preventDefault();if(PERTE.on)return;PERTE.on=true;C3D.pertes++;
+export function veille(c){let rendu=0;c.addEventListener('webglcontextrestored',()=>{rendu=1});c.addEventListener('webglcontextlost',async e=>{e.preventDefault();if(PERTE.on)return;PERTE.on=true;C3D.pertes++;mets('localStorage','cz_lache',Date.now());
   for(const f of PERTE.avant)try{f()}catch(x){console.warn('[carte]',x)}
   raisonnable();const t=Date.now(),vieux=t-(+lis('sessionStorage','relance_t')||0)>9e5,n=vieux?0:+lis('sessionStorage','relance')||0;mets('sessionStorage','relance',n+1);mets('sessionStorage','relance_t',t);
   const garde='Ta progression est gardée.';ecran('Ta carte graphique a redémarré.','On relance le jeu. '+garde,'S’il ne revient pas tout seul : '+(TEL()?'recharge la page.':'appuie sur F5.'));await dors(2500);
@@ -36,6 +36,9 @@ export function veille(c){let rendu=0;c.addEventListener('webglcontextrestored',
 /** A modest card: those inside the processor, and the old ones. 2: no card at all, the processor draws. */
 export function modeste(gl){let s='';try{const x=gl.getExtension('WEBGL_debug_renderer_info');s=String(gl.getParameter(x?x.UNMASKED_RENDERER_WEBGL:gl.RENDERER))}catch{}C3D.carte=s;return juge(s)}
 export const juge=s=>/SwiftShader|llvmpipe|Basic Render|WARP/i.test(s)?navigator.webdriver?0:2:/Intel/i.test(s)&&!/\bArc\b/i.test(s)||/Radeon(\(TM\)|™)? ?(\(TM\) )?(Graphics|HD|R[2-9]\b|(RX )?Vega (3|5|6|7|8|9|10|11)\b|\d{3}M\b)/i.test(s)||/GeForce (GT\b|MX|G?\d{3}M?X?\b|GTX? ?[4-9]\d\d(M|\b)|GTX 1050)|Quadro (K|M|P)\d{3}\b|Adreno|Mali|Apple M1\b/i.test(s)?1:0;
+/** A strong card is never left in the careful picture (CZ_PRUDENT) because a page was once closed badly, the computer switched off, or two pages were open: only when the card truly let go in the last day, or when this very page has just died. Seen on 28 Dec: an RTX 4070 played with the poorest picture for days. */
+export const forte=s=>/\bRTX\b|GTX 1(06|07|08|66)0|RX ?[679]\d{3}\b|\bArc\b|Apple M[2-9]/i.test(s);
+export function confiance(){const mort=lis('sessionStorage','cz_vivant');mets('sessionStorage','cz_vivant',1);addEventListener('pagehide',()=>{try{delete sessionStorage.cz_vivant}catch{}});return forte(C3D.carte??'')&&!mort&&Date.now()-(+lis('localStorage','cz_lache')||0)>864e5}
 /** Waits until the card has done what it was asked so far: nothing more is piled on it before. A browser that never answers is not waited for more than a second and a half. */
 export async function digere(gl,ms=1500){const x=gl.getContext(),t=performance.now(),f=x.fenceSync?.(x.SYNC_GPU_COMMANDS_COMPLETE,0);if(!f)return;x.flush();do await dors(document.hidden?0:4);while(performance.now()-t<ms&&!PERTE.on&&x.getSyncParameter(f,x.SYNC_STATUS)!==x.SIGNALED);x.deleteSync(f)}
 const connues=new WeakSet;

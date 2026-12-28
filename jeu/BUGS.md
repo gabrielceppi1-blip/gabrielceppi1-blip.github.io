@@ -1,0 +1,8 @@
+# BUGS : à réparer À LA FIN (décision du joueur, 28 décembre). On note ici, on ne répare pas avant.
+| Bug | Ce qu'on sait déjà | Où chercher |
+|---|---|---|
+| Première visite sur l'île : sol tout blanc, ciel noir, pas d'arbres pendant l'échauffement (3 photos du 28, 0 h 45). À la deuxième visite tout est là (0 refus, RTX 4070). **À réparer avant d'ouvrir la V2.7 à tout le monde.** | Pas la carte ni les 16 images. Piste : à la première visite les images arrivent petites puis sont remplacées (`grandit`), ou pas encore arrivées. Essai prêt : `DEBIT=2.2 RETARD=0.04 python3 serveur.py 8798` puis étape `tot` | `moteur/code/presse.js` (`grandit`, `change`), `battle-royale/code/ile_m2.js` (`prepare`), page `index.html` (`petit`) |
+| Quad qui flotte à la hauteur d'un toit, coin d'une maison crème près d'une église (Montambre 2) | `parc()` prend les places de l'ANCIENNE Montambre (`LIEUX`) si la carte n'a pas `PL.quads` ; `neuve()` part de 3 m au-dessus du sol et peut poser sur un toit bas | `vehicules/code/quad.js`, `moteur/code/jeu.js` (`neuve`, `grande`) |
+| Barrière de bois en travers d'un trottoir, poteaux dans la bordure ou au-dessus de l'herbe (près de l'horlogerie et d'un shop) | règle à écrire pour toutes les clôtures : jamais sur une voie, chaque poteau au sol | `battle-royale/` données de l'île |
+| Image du menu devant la partie quand on clique avant la fin de la préparation | réparé en V2.7 ; le jeu normal (V2.6) l'a encore, il sera remplacé par la V2.7 | `FA.fond()` dans `jeu.js` |
+| Murs invisibles, objets traversés, maisons qui changent d'un coup, gels, caisses contre les murs, jeu à trois | liste d'avant | |
