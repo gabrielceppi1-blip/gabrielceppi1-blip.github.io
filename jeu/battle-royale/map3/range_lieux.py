@@ -1,7 +1,7 @@
 """range_lieux.py : le rangement des lieux (joueur, 28 dec., 13 h 10 : « tu surcharges trop le terrain, ca fait trop brouillon »). Appele par chaque pose.py juste apres la lecture de ses objets : ote les objets semes pour couper la vue, garde peu d'objets, repose le reste en lignes.
 REGLES[lieu] = ote : modeles retires (expression) ; max : combien on en garde, bien espaces ; si : condition de garde (n,u,v,z,a,PB) ; plus : objets ranges a la main (n,u,v,z,a) ; clot : condition de garde de la cloture ; r : demi-cotes des objets de plus."""
 import re,math
-R0={'pr_remorque':(6.2,1.4),'pr_tracteur':(5.7,1.4),'pr_cabane':(6.7,1.6),'pr_bateau':(5.3,1.8),'pr_filets':(3.1,.6),'tf_conteneur':(3.1,1.3),'gm_banc':(1.,.4)}
+R0={'vt_bus':(6.1,1.4),'vt_camion':(2.8,1.3),'vt_abribus':(2.8,1.),'pr_remorque':(6.2,1.4),'pr_tracteur':(5.7,1.4),'pr_cabane':(6.7,1.6),'pr_bateau':(5.3,1.8),'pr_filets':(3.1,.6),'tf_conteneur':(3.1,1.3),'gm_banc':(1.,.4)}
 def demi(n): return next((v for k,v in R0.items() if n.startswith(k)),(1.,1.))
 def dans(q,u,v,m=0.):
     l,w=demi(q[0]);a=math.radians(q[4]);x,y=u-q[1],v-q[2];return abs(x*math.cos(a)+y*math.sin(a))<l+m and abs(-x*math.sin(a)+y*math.cos(a))<w+m
@@ -56,6 +56,21 @@ def trie_temoin(L):
     for m,k in M.items():
         Q=[q for q in L if q[0].startswith(m) and q[0]!='tf_muret_x'];K=espace(Q,k) if k else [];L=[q for q in L if q not in Q or q in K]
     print('RANGE temoin',n0,'->',len(L));return L
+def le_long(rue,d,cote,ecart):
+    """place garee le long d'une rue : d = metres depuis son debut, cote = +1 gauche, -1 droite, ecart = metres depuis l'axe. Rend u,v,angle de la rue."""
+    P=rue[0]
+    for (x,y),(X,Y) in zip(P,P[1:]):
+        l=math.hypot(X-x,Y-y)
+        if d<=l or (X,Y)==tuple(P[-1]): t=d/l;c,s_=(X-x)/l,(Y-y)/l;return x+(X-x)*t-s_*cote*ecart,y+(Y-y)*t+c*cote*ecart,math.degrees(math.atan2(s_,c))
+        d-=l
+def ville_plus(PB):
+    """les vehicules de la ville : gares le long du trottoir, dans le sens de la rue ; un bus a chaque arret. JAMAIS en travers (joueur, 28 dec., 13 h 50 : « des bus en travers sur la route tout le temps, c'est abominable »)"""
+    R=PB.RUES;O=[]
+    for n,i,d,c in(('vt_bus',0,34.,-1),('vt_bus2',0,166.,-1),('vt_camionnette',0,8.,-1),('vt_camionnette2',2,50.,-1),('vt_camionnette',3,22.,1),('vt_camionnette2',5,20.,-1)):
+        w=R[i][1];u,v,a=le_long(R[i],d,c,w-1.32);O.append((n,round(u,2),round(v,2),None,round(a,1)))
+    for i,d,c in((0,34.,-1),(0,166.,-1)): u,v,a=le_long(R[i],d,c,R[i][1]+1.5);O.append(('vt_abribus',round(u,2),round(v,2),None,round(a+(0 if c<0 else 180),1)))
+    O.append(('vt_camion_glace',-30.,-10.5,None,-5.));return O
+def ville_si(n,u,v,z,a,PB): return not n.startswith(('vt_bus','vt_camionnette','vt_camion_glace','vt_abribus')) or n.startswith('vt_camionnette') and 64<u<98 and -76<v<-50
 BLOCS_BR=((-33,-18,12,12),(100,-76,12,12),(-63,-28,12,8),(73,-67,9,8))
 def braise_si(n,u,v,z,a,PB):
     if n.startswith(('tf_conteneur','br_camion')): return any(abs(u-x)<l and abs(v-y)<w for x,y,l,w in BLOCS_BR)
@@ -67,7 +82,7 @@ REGLES={'fort':dict(ote=r'fs_(pan|mur_haut|coin|tas|blocs|herbes)|tf_(caisse_p|b
 'stade':dict(ote=r'cf_(rideau|fresque|pub|mur|mobile|rouleaux|caisses|terre|barrieres|tv)|vt_(haie|bac\b|mur|rideau)',max={'cf_car':4,'cf_semi':1}),
 'centrale':dict(ote=r'ht_(haie|bosquet|mur|barrage|chantier|remorque)|tf_',max={'ht_bois':3,'ht_camion':2}),
 'gare':dict(ote=r'gm_(ecran|pub|traverses)|vt_(haie|mur|rideau|affiche|totem|bac\b|haut|poubelles|colonne|kiosque|bus)|tf_|bf_',max={'gm_banc':14,'gm_bagages':5,'gm_kiosque':3,'gm_salle':3,'gm_(couvert|plat|citerne|tomb)':8,'vt_terrasse':2}),
-'vertige':dict(ote=VT,max={'vt_camionnette':4,'vt_bus':2,'vt_kiosque':3,'vt_colonne':5,'vt_etals':4,'vt_camion_glace':1,'vt_abribus':2}),
+'vertige':dict(ote=VT,si=ville_si,plus=ville_plus,max={'vt_camionnette':4,'vt_kiosque':3,'vt_colonne':5,'vt_etals':4}),
 'port':dict(ote=r'pr_(remorque|tracteur|cabane|bateau|mur|filets)',si=port_si,plus=port_plus())}
 def fais(lieu,B,aj,PB=None):
     r=REGLES.get(lieu)
@@ -76,7 +91,7 @@ def fais(lieu,B,aj,PB=None):
     if si: G=[q for q in G if si(*q,PB)]
     for m,k in (r.get('max') or {}).items():
         L=[q for q in G if re.match(m,q[0])];K=espace(L,k);G=[q for q in G if q not in L or q in K]
-    P=[list(q) for q in r.get('plus') or []];G=[q for q in G if not any(dans(p,q[1],q[2],.9) for p in P)]
+    pl=r.get('plus') or [];P=[list(q) for q in (pl(PB) if callable(pl) else pl)];G=[q for q in G if not any(dans(p,q[1],q[2],.9) for p in P)]
     B['garde']=G+P;c=r.get('clot');contour_pres.L=B['cloture'];B['cloture']=[q for q in B['cloture'] if c is None or c and c(*q,PB)]
     if P:                                                                       # plus de point de bot dans un objet neuf
         bon=[i for i,q in enumerate(B['points']) if not any(p[3] is None and dans(p,q[0],q[1],.45) for p in P)];re_={i:k for k,i in enumerate(bon)}
