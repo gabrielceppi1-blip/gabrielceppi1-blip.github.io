@@ -18,6 +18,7 @@ import {chests,plate} from './coffres.js';
 import {coffresDuFond} from './nage.js';
 import {omnibus} from './bus.js';
 import {comptoir,largages} from './largages.js';
+import {ou as ouSuisJe} from './m2j_carte.js';
 import {versus} from './modes.js';
 import {contracts} from './contrats.js';
 import {rewards} from './series.js';
@@ -86,7 +87,7 @@ function fallen(a,by,head){if(a.remote&&!G.arene){feed(by?.player?'Toi':by?.name
   const y=W.under(a.x,a.y+.6,a.z,3);if(a.arm&&y>-.5){drop({k:'arme',a:a.arm.i,lv:Math.max(0,Math.round(a.lv??0)),set:a.set??dressed(a.arm.i,Math.max(0,Math.round(a.lv??0))),n:a.arm.size},a.x+.4,y,a.z);drop({k:'munitions',cal:a.arm.cal},a.x-.5,y,a.z+.3)}if(a.i_poche>0||Math.random()<.5)drop({k:'plaque',n:1},a.x,y,a.z-.6);drop({k:'argent',n:50*(1+(Math.random()*4|0))},a.x-.2,y,a.z+.7)}
 // ---------- Things on the ground: one instanced mesh for each kind ----------
 const PLATE=plate(),LOOT=loot({W,scene,camera:c.camera,phone,ARMS,PLATE,TINT,puff,tone});
-const CH=chests({W,scene,camera:c.camera,phone,puff,play,tone,at:c.sound}),MK=comptoir({$,phone,pic:c.pic,keyName:c.keyName,buy:g=>buy(g.id),close:()=>shop(null),cash:()=>G.cash,tic:()=>tone(1450,.04,.03)});
+const CH=chests({W,scene,camera:c.camera,phone,puff,play,tone,at:c.sound}),MK=comptoir({$,phone,signe,lieu:()=>ouSuisJe(W.PL,body.start.x,body.start.z)?.n??'',pic:c.pic,keyName:c.keyName,buy:g=>buy(g.id),close:()=>shop(null),cash:()=>G.cash,tic:()=>tone(1450,.04,.03)});
 const K=kit({...c,G,body,get yaw(){return c.yaw},log,weapon:n=>LOOT.build({a:ARMS.findIndex(a=>a.n===n),set:{}}),wave:()=>SV.V.wave,heal(n,m){if(G.dead)return;G.hp=Math.max(G.hp,Math.min(full(),G.hp+n));if(m)G.armor=Math.max(G.armor,Math.min(capA(),G.armor+m))}});
 const Q=speciality({...c,G,K,body,say,log,get yaw(){return c.yaw},get mode(){return c.mode},get camera(){return c.camera}});
 /** Three by three (trio.js): G.duo is worth 3. */
