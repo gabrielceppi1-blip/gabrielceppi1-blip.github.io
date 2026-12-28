@@ -40,7 +40,7 @@ Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de c
 - **Bugs : à la fin (28 déc.).** On les note dans `jeu/BUGS.md`, on ne les répare pas avant, sauf ce qui empêche d'ouvrir la V2.7.
 
 ## L'ordre du travail (décidé par lui)
-**28 déc., 2 h 20 : uniquement le Battle Royale.** L'améliorer au maximum (Montambre 2 : maisons, architecture, barrières, décors, armes, graphismes, fluidité). On oublie zombies, Escarmouche, multi et leurs maps : ne rien y faire. **Après**, tout ce qui aura été fait pour le Battle Royale sera repris, autant que possible, dans les autres modes.
+**28 déc., 2 h 20 : uniquement le Battle Royale.** L'améliorer au maximum (Montambre 2 : maisons, architecture, barrières, décors, armes, graphismes, fluidité ; et aussi les menus, les paramètres du joueur, les bugs ; « notre ADN va être centré sur Battle Royale »). On oublie zombies, Escarmouche, multi et leurs maps : ne rien y faire. **Après**, tout ce qui aura été fait pour le Battle Royale sera repris, autant que possible, dans les autres modes.
 1. **V2.7 = Montambre 2 finie**, livrée d'abord sur son lien `#m2`.
 2. **Tous les bugs du Battle Royale** (`jeu/BUGS.md`).
 3. V2.7 pour tout le monde : Montambre 2 remplace l'ancienne (plus de choix dans le menu, déjà prêt et essayé avec tous les modes : étape `ouverte`). Puis l'ancienne est **supprimée totalement** (code, images, données), une fois prouvé que ni le multi ni les zombies ni le menu ne s'en servent.
