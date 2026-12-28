@@ -44,7 +44,7 @@ ILE2.cadre(gl);const temps={value:0},sizes=Math.min(LEGER?1:phone?.5:[.3,.55,1][
 // ---------- Heights ----------
 const Hq=M2?null:new Uint16Array(bytes('hauteur.bin').buffer),N=COTE;let H=new Float32Array(N*N);for(let i=0;i<H.length&&!M2;i++)H[i]=Hq[i]/65535*(SOL.haut-SOL.bas)+SOL.bas;
 /** Height of the ground at x, z (south is +z). */
-const terrain=(x,z)=>{const c=Math.min(Math.max(x+DEMI,0),COTE-1.01),r=Math.min(Math.max(z+DEMI,0),COTE-1.01),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(H[k]*(1-b)+H[k+1]*b)*(1-a)+(H[k+N]*(1-b)+H[k+N+1]*b)*a};
+const terrain=(x,z)=>{if(M2&&(x>DEMI+400||x<-DEMI-400||z>DEMI+400||z<-DEMI-400))return -15;/* the open sea, where the ship of the duels is */const c=Math.min(Math.max(x+DEMI,0),COTE-1.01),r=Math.min(Math.max(z+DEMI,0),COTE-1.01),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(H[k]*(1-b)+H[k+1]*b)*(1-a)+(H[k+N]*(1-b)+H[k+N+1]*b)*a};
 const half=new Uint16Array(N*N);for(let i=0;i<half.length;i++)half[i]=T.DataUtils.toHalfFloat(H[i]);
 const hauteur=new T.DataTexture(half,N,N,T.RedFormat,T.HalfFloatType);hauteur.minFilter=hauteur.magFilter=T.LinearFilter;hauteur.needsUpdate=true;
 // ---------- Pictures ----------

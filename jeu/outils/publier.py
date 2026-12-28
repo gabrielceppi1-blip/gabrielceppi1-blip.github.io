@@ -38,11 +38,14 @@ t,n=re.subn(r"'m2\.js\?\w+'","'m2.js?%s'"%h,t);assert n>=1
 JEU=a[a.index('--jeu')+1] if '--jeu' in a else None
 if JEU:
     b=open(JEU,'rb').read();pose('jeu.js',b);t,n=re.subn(r'jeu\.js\?\w+','jeu.js?'+sha(b,10),t);assert n>=1
+COTE=int((re.search(r'M2_COTE=(\d+)',t) or [0,1537])[1])  # côté de la map en points : lu dans m2_carte.json, dit à la page avant le jeu (commun27.js)
+if '--liste' in a: COTE=json.load(open(next(p for n,p,_ in M if n=='m2_carte.json')))['N']
 if NORMAL:
     t=t.replace('v2.6','v2.7')
     t,n=re.subn(r'<script id=m2ici>.*?</script>','<script id=m2ici>window.M2_OUVERTE=window.M2_ICI=1</script>',t);assert n==1
     t=re.sub(r'<link rel="preload" as="script" href="(jeu|m2)\.js\?\w+">','<link rel="preload" as="script" href="m2.js?%s">'%h,t)
     t=re.sub(r"\(window\.M2_ICI\?('m2\.js\?\w+'):'jeu\.js\?\w+'\)",r'\1',t);assert not re.search(r"'jeu\.js",t)
+t,n=re.subn(r'(<script id=m2ici>)(?:window\.M2_COTE=\d+;)?',lambda m:m[1]+'window.M2_COTE=%d;'%COTE,t);assert n==1
 if t.encode()!=montre('index.html'): pose('index.html',t.encode())
 sert={e[3] for e in j['f']}|{e[8] for e in j['f'] if len(e)>8}|{p[0] for p in j['p']}|{'liste.json'}
 la=[x.split('\t')[1] for x in git('ls-tree','-r',BASE,'combat/f/').decode().splitlines()];vieux=[p for p in la if p.split('/')[-1] not in sert] if 'f/liste.json' in neufs else []

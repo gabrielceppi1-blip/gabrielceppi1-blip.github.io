@@ -136,7 +136,7 @@ const RELIEF=`{vec2 w=vW.xz,wx=dFdx(w),wy=dFdy(w);vec3 c=diffuseColor.rgb;float 
  #ifdef BORD_DOUX
  diffuseColor.a*=mix(1.,smoothstep(-.02,.16,d+(m1.r-.5)*.85+(H-.5)*.22+(dt.a-.5)*.25
  #ifdef CAMPAGNE
- +.62
+ /* earth and grass eat the edge of a road, by bites of a metre or two */+.44+(m2.b-.5)*1.15+(m2.r-.5)*.55
  #endif
  ),step(.02,vB.y));
  #endif

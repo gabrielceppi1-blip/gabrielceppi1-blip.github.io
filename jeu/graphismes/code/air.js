@@ -15,7 +15,10 @@ export const MIR={pic:{value:null},mP:{value:new T.Matrix4},mK:{value:0}};
 export const LUEUR=`uniform vec4 airZ[6];
 vec3 lueur(vec3 v){float s=max(dot(v,airZ[0].xyz),0.),a=s*s,b=a*a*a*a;return airZ[1].rgb*(a*.20+b*.36+b*b*b*.60);}
 /* d: from the eye to the point; oy: height of the eye; f: the cold colour; k: how thick. The colour of the haze, and how much of it. */
-vec4 brume(vec3 d,float oy,vec3 f,float k){float L=length(d),a=max(oy-airZ[2].x,-4.)*airZ[2].y,b=max(oy+d.y-airZ[2].x,-4.)*airZ[2].y,q=b-a,h=abs(q)<.01?exp(-a):(exp(-a)-exp(-b))/q,t=k*L,p=exp(-t*t*mix(1.,h,airZ[2].z));if(airZ[4].z>0.)p*=1.-airZ[4].x*(1.-exp(-L*airZ[4].y))*mix(1.,h,airZ[2].z*.6);return vec4(f+lueur(d/max(L,.001)),max(1.-p,smoothstep(airZ[1].w*.62,airZ[1].w*.97,L)));}
+vec4 brume(vec3 d,float oy,vec3 f,float k){float L=length(d);
+ /* the great map (airZ[5]: how thick, how fast it thins out above, -, 1): a clear haze some hundred metres high, that parts the planes and leaves the summits free, and under it the mist of the morning, that lies on the ground */
+ if(airZ[5].w>.5){float y0=max(oy-airZ[2].x,0.),y1=max(oy+d.y-airZ[2].x,0.),e=y1-y0,h1=airZ[5].y,h2=airZ[2].y*.42,m=abs(e)*h1<.01?exp(-y0*h1):(exp(-y0*h1)-exp(-y1*h1))/(e*h1),n=abs(e)*h2<.01?exp(-y0*h2):(exp(-y0*h2)-exp(-y1*h2))/(e*h2),b=k*L*n;return vec4(f+lueur(d/max(L,.001)),1.-exp(-airZ[5].x*L*m-b*b/(.35+b)));}
+ float a=max(oy-airZ[2].x,-4.)*airZ[2].y,b=max(oy+d.y-airZ[2].x,-4.)*airZ[2].y,q=b-a,h=abs(q)<.01?exp(-a):(exp(-a)-exp(-b))/q,t=k*L,p=exp(-t*t*mix(1.,h,airZ[2].z));if(airZ[4].z>0.)p*=1.-airZ[4].x*(1.-exp(-L*airZ[4].y))*mix(1.,h,airZ[2].z*.6);return vec4(f+lueur(d/max(L,.001)),max(1.-p,smoothstep(airZ[1].w*.62,airZ[1].w*.97,L)));}
 `;
 const C=T.ShaderChunk,put=(k,a,b)=>{if(!C[k].includes(a))console.warn('three',k);C[k]=C[k].replace(a,b)};
 // ---------- Haze: in place of the plain fog, in every material ----------
