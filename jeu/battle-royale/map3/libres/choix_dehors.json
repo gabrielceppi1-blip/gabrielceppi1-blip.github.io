@@ -1,0 +1,521 @@
+{
+"tablepique": [
+{
+"uid": "c962b28e2612421b9392d3ee403b9309",
+"nom": "Picnic Tables",
+"auteur": "Caboose3d",
+"licence": "CC Attribution",
+"faces": 1924,
+"likes": 492
+},
+{
+"uid": "3059668094e847e286d2a95716694b87",
+"nom": "Metallic garden table",
+"auteur": "anDDDres",
+"licence": "CC Attribution",
+"faces": 4832,
+"likes": 309
+},
+{
+"uid": "1b11474292aa40adb86a07ba3cb5efcf",
+"nom": "Picnic Table",
+"auteur": "3x1S7",
+"licence": "CC Attribution",
+"faces": 4876,
+"likes": 266
+},
+{
+"uid": "c7d39c0bcee04553894d0de081d3aa9c",
+"nom": "Wooden Picnic Table - 4096px²",
+"auteur": "Mark Peters",
+"licence": "CC Attribution",
+"faces": 1714,
+"likes": 166
+},
+{
+"uid": "a327417d40bd47fb9554ad5950d53715",
+"nom": "Dirt Outside/Outdoor Table",
+"auteur": "Belonosoff",
+"licence": "CC Attribution",
+"faces": 988,
+"likes": 98
+},
+{
+"uid": "a568c980223c44bbbba3f32427d4640f",
+"nom": "Wood table bench",
+"auteur": "Sousinho",
+"licence": "CC Attribution",
+"faces": 1088,
+"likes": 83
+}
+],
+"fontaine": [
+{
+"uid": "430b9e5354484860b8b41505e9b63298",
+"nom": "Fountain with three putts, Brno Lužánky",
+"auteur": "3dhdscan",
+"licence": "CC Attribution",
+"faces": 89129,
+"likes": 783
+},
+{
+"uid": "952a9c257db641229902c36abb97e8bc",
+"nom": "Medieval Fountain Empty (Free)",
+"auteur": "wolfgar74",
+"licence": "CC Attribution",
+"faces": 4540,
+"likes": 377
+},
+{
+"uid": "9c767b0062ac45c2b69b32c1013ef2e5",
+"nom": "Concrete Fountain",
+"auteur": "Kless",
+"licence": "CC Attribution",
+"faces": 15251,
+"likes": 112
+},
+{
+"uid": "abe0f02513574b15bc6c7463f2ddd50d",
+"nom": "Little basin",
+"auteur": "leoyone",
+"licence": "CC Attribution",
+"faces": 1896,
+"likes": 93
+},
+{
+"uid": "186392ecd7964bc7b00a6f824a3e2441",
+"nom": "Simple Fountain",
+"auteur": "Seth Santos",
+"licence": "CC Attribution",
+"faces": 6008,
+"likes": 89
+},
+{
+"uid": "228166fdd57b40c89298897bc793987e",
+"nom": "Ectofuntus Temple",
+"auteur": "Laetitia Irata",
+"licence": "CC Attribution",
+"faces": 85540,
+"likes": 59
+}
+],
+"statue": [
+{
+"uid": "ecc5e51b577a48b498dfcc87ee41f779",
+"nom": "Roman Baths - free game asset",
+"auteur": "Andy Woodhead",
+"licence": "CC Attribution",
+"faces": 44016,
+"likes": 967
+},
+{
+"uid": "430b9e5354484860b8b41505e9b63298",
+"nom": "Fountain with three putts, Brno Lužánky",
+"auteur": "3dhdscan",
+"licence": "CC Attribution",
+"faces": 89129,
+"likes": 783
+},
+{
+"uid": "4e5fc9c5f9804a1ebb5e13678cb4c529",
+"nom": "Bhuda Stone",
+"auteur": "Francesco Coldesina",
+"licence": "CC Attribution",
+"faces": 13126,
+"likes": 314
+},
+{
+"uid": "7c321a7f75c14a4493244c5a2462a989",
+"nom": "Face Decorative Screaming Statue 3DScan",
+"auteur": "ustoopia",
+"licence": "CC Attribution",
+"faces": 2916,
+"likes": 228
+},
+{
+"uid": "63b114c5e7d24f7fae421dfacfe41376",
+"nom": "Easter island head",
+"auteur": "ApproxiMakes",
+"licence": "CC Attribution",
+"faces": 2002,
+"likes": 208
+},
+{
+"uid": "ceeb68aafffd4a3d96cd4d7fe2cdc46d",
+"nom": "Pagan Candle Holder Statue",
+"auteur": "GetDeadEntertainment",
+"licence": "CC Attribution",
+"faces": 3281,
+"likes": 199
+}
+],
+"parasol": [],
+"etal": [
+{
+"uid": "2bb6ef8d3a5a4019b00bf86bbacd96cc",
+"nom": "chinese house",
+"auteur": "noyou",
+"licence": "CC Attribution",
+"faces": 3112,
+"likes": 1189
+},
+{
+"uid": "7d9b2922dd0941dab820c4763078c789",
+"nom": "Medieval Food Stall",
+"auteur": "SpatialNeglect",
+"licence": "CC Attribution",
+"faces": 25283,
+"likes": 689
+},
+{
+"uid": "9c66e47273b14057a1c6a646336cffda",
+"nom": "Low-Poly Fruit Box Assets",
+"auteur": "Bowen154",
+"licence": "CC Attribution",
+"faces": 1996,
+"likes": 685
+},
+{
+"uid": "006ffc4ac5f34a1782f567b07e6605f2",
+"nom": "Medieval Market Asset Pack",
+"auteur": "vmatthew",
+"licence": "CC Attribution",
+"faces": 31322,
+"likes": 378
+},
+{
+"uid": "89ba4f01b0e048a7b60282c9c4f5a74a",
+"nom": "Asian Wet Market barbecue street food stall scan",
+"auteur": "Alben Tan",
+"licence": "CC Attribution",
+"faces": 89151,
+"likes": 291
+},
+{
+"uid": "cb20f7fb78f84347a1bb3b72403c9944",
+"nom": "Medieval Market Stall Asset 4/4",
+"auteur": "Uğur Yakışık",
+"licence": "CC Attribution",
+"faces": 2772,
+"likes": 288
+}
+],
+"jardiniere": [
+{
+"uid": "c0c7f5fa24704a23b0f3cbdd689b8176",
+"nom": "Garden Urn",
+"auteur": "Lyskilde",
+"licence": "CC Attribution",
+"faces": 4706,
+"likes": 701
+},
+{
+"uid": "de99d6d321f441a2b595a2d7b37a5b4e",
+"nom": "Adromischus succulent young",
+"auteur": "matousekfoto",
+"licence": "CC Attribution",
+"faces": 75400,
+"likes": 218
+},
+{
+"uid": "8f4ee7cc1b5d449caef67c7a095d8556",
+"nom": "Tree S2",
+"auteur": "Snowism",
+"licence": "CC Attribution",
+"faces": 21558,
+"likes": 189
+},
+{
+"uid": "440803f8ebdb48b3aaca244567093daa",
+"nom": "Tree S1",
+"auteur": "Snowism",
+"licence": "CC Attribution",
+"faces": 16627,
+"likes": 95
+},
+{
+"uid": "9fb12d222ba145d6855d2285bbc79112",
+"nom": "Lit Welcome Sign Planter Prop",
+"auteur": "jimbogies",
+"licence": "CC Attribution",
+"faces": 1568,
+"likes": 73
+},
+{
+"uid": "5a5b8208e2484061ba0ecf2ad7f11fdf",
+"nom": "Papyracanthus Cactus #AgisoftNatureChallenge",
+"auteur": "matousekfoto",
+"licence": "CC Attribution",
+"faces": 47878,
+"likes": 51
+}
+],
+"buisson": [
+{
+"uid": "42cb7fad10ba44ecbc9ae9cf5fdd63b6",
+"nom": "Plant Bush",
+"auteur": "Batuhan13",
+"licence": "CC Attribution",
+"faces": 756,
+"likes": 941
+},
+{
+"uid": "3f97dc47b0fd4b1382f169d2f1d3b309",
+"nom": "Rose bush",
+"auteur": "RosticOstafi",
+"licence": "CC Attribution",
+"faces": 19345,
+"likes": 412
+},
+{
+"uid": "9e32430bcdfb4ee5aabcfdea64c6ee65",
+"nom": "Textured Commercial Building",
+"auteur": "Lodgelus",
+"licence": "CC Attribution",
+"faces": 70852,
+"likes": 234
+},
+{
+"uid": "c0c3aa73cc9945d2a36c01a0d8d6d4bb",
+"nom": "Linden tree",
+"auteur": "Georgeous",
+"licence": "CC Attribution",
+"faces": 46236,
+"likes": 208
+},
+{
+"uid": "9cd6cf1553844d4999530f8916991cef",
+"nom": "Elephant Ear Plant",
+"auteur": "BANDANNA",
+"licence": "CC Attribution",
+"faces": 1514,
+"likes": 182
+},
+{
+"uid": "c257b444645542da867fce0cf221e52d",
+"nom": "Nature Vegetation Pack",
+"auteur": "AnderArts",
+"licence": "CC Attribution",
+"faces": 46062,
+"likes": 181
+}
+],
+"haie": [
+{
+"uid": "a036aa74dd234c07a3a2af19cff18dc6",
+"nom": "HEDGEHOG ISLAND LABOLATORY Fan Art",
+"auteur": "polish_farmer/ Eryk Stańko",
+"licence": "CC Attribution",
+"faces": 66664,
+"likes": 552
+},
+{
+"uid": "14bd84573d5a437e89dbcd752d5993c1",
+"nom": "Shadow The Hedgehog",
+"auteur": "HiddenMatrixYT",
+"licence": "CC Attribution",
+"faces": 14937,
+"likes": 490
+},
+{
+"uid": "3c8813e9937a48caa1543eba94c307c5",
+"nom": "RUN! HEDGEHOG RUN!",
+"auteur": "polish_farmer/ Eryk Stańko",
+"licence": "CC Attribution",
+"faces": 38066,
+"likes": 342
+},
+{
+"uid": "1f316aaee4154864b465de7b879fed53",
+"nom": "Xbox 360 - Sonic Unleashed - Sonic The Hedgehog",
+"auteur": "SonicModelArchive",
+"licence": "CC Attribution",
+"faces": 19890,
+"likes": 337
+},
+{
+"uid": "047586af62a24489a7ca177d712c9c02",
+"nom": "Mario the Hedgehog - Sketchfast7 - Final",
+"auteur": "GaryStorkamp",
+"licence": "CC Attribution",
+"faces": 22170,
+"likes": 334
+},
+{
+"uid": "b1846cc0648f4abd8ba4754c17f27982",
+"nom": "silver the hedgehog",
+"auteur": "HiddenMatrixYT",
+"licence": "CC Attribution",
+"faces": 14691,
+"likes": 303
+}
+],
+"epave": [
+{
+"uid": "c853eca300e8435d8fe9206bcb524eda",
+"nom": "Abandoned street lights pack",
+"auteur": "sergeilihandristov",
+"licence": "CC Attribution",
+"faces": 22315,
+"likes": 2104
+},
+{
+"uid": "fee40d7bf3e24de5b694d7aa3486066a",
+"nom": "Abandoned Playground",
+"auteur": "sergeilihandristov",
+"licence": "CC Attribution",
+"faces": 2340,
+"likes": 1172
+},
+{
+"uid": "07bc48134b364d4f8a43d288b3a0282d",
+"nom": "Pirozhok Scan Retopo (Free Scan)",
+"auteur": "Renafox",
+"licence": "CC Attribution",
+"faces": 4851,
+"likes": 1146
+},
+{
+"uid": "11de2b21ec264c0a814ac024c45ab425",
+"nom": "Abandoned children's slide",
+"auteur": "sergeilihandristov",
+"licence": "CC Attribution",
+"faces": 1390,
+"likes": 1128
+},
+{
+"uid": "42875c098c33456b84bcfcdc4c7f1c58",
+"nom": "Train Wagon",
+"auteur": "3ddominator",
+"licence": "CC Attribution",
+"faces": 45116,
+"likes": 974
+},
+{
+"uid": "f472e10e4ed54bd5a0871da3ec753fcc",
+"nom": "Abandoned Carousel",
+"auteur": "sergeilihandristov",
+"licence": "CC Attribution",
+"faces": 1534,
+"likes": 855
+}
+],
+"conteneur": [
+{
+"uid": "772f4be391a245f699c54e6cf157c58d",
+"nom": "Classic Shipping Container (Free/Gameready)",
+"auteur": "Sebastian Webster",
+"licence": "CC Attribution",
+"faces": 17110,
+"likes": 864
+},
+{
+"uid": "ddecbe4586594bddb4822a90c0cba222",
+"nom": "Wooden Boxes",
+"auteur": "MaX3Dd",
+"licence": "CC Attribution",
+"faces": 4097,
+"likes": 719
+},
+{
+"uid": "2b787d1a02174d0bbca9eac34eb3a486",
+"nom": "Freight shipping container - Rusted",
+"auteur": "Sousinho",
+"licence": "CC Attribution",
+"faces": 11098,
+"likes": 429
+},
+{
+"uid": "6c939cde635945f6aa860ede2570610f",
+"nom": "Shipping (Level design)",
+"auteur": "ehsan.avard",
+"licence": "CC Attribution",
+"faces": 49158,
+"likes": 289
+},
+{
+"uid": "363b36fdbae940a7bee619e17da4803a",
+"nom": "Post Apocalytpic style Container",
+"auteur": "Sousinho",
+"licence": "CC Attribution",
+"faces": 2340,
+"likes": 264
+},
+{
+"uid": "69a8bf23d8d841299045bf2f8001cf84",
+"nom": "Pallets and plastic barrels",
+"auteur": "HGowl",
+"licence": "CC Attribution",
+"faces": 37036,
+"likes": 236
+}
+],
+"palette": [
+{
+"uid": "2f1abd705d4f4118b4c8d0b275441505",
+"nom": "Wooden Pallet Low-poly",
+"auteur": "MaX3Dd",
+"licence": "CC Attribution",
+"faces": 1372,
+"likes": 176
+},
+{
+"uid": "5808de168aa14f66961165f06895031e",
+"nom": "Flour Sacks on Wooden Pallet with Open Sack",
+"auteur": "Halabalo067",
+"licence": "CC Attribution",
+"faces": 3850,
+"likes": 0
+}
+],
+"generateur": [
+{
+"uid": "7a0b72c7d01944a8aafab59d44eb120e",
+"nom": "Diesel generator",
+"auteur": "epilogueronin",
+"licence": "CC Attribution",
+"faces": 10428,
+"likes": 597
+},
+{
+"uid": "ea61677def5849eb821bcb6de9a38b9c",
+"nom": "Motel Scene",
+"auteur": "HippoStance",
+"licence": "CC Attribution",
+"faces": 53714,
+"likes": 198
+},
+{
+"uid": "423cfdbd612c486aada7bb1bc44695a9",
+"nom": "Disel generator",
+"auteur": "Oleksandr Babych",
+"licence": "CC Attribution",
+"faces": 5868,
+"likes": 134
+},
+{
+"uid": "9e78d9b0aba144fa8463fa0135f2da80",
+"nom": "Diesel Generator",
+"auteur": "Lifmon",
+"licence": "CC Attribution",
+"faces": 1230,
+"likes": 101
+},
+{
+"uid": "03db834f3fd94212a6a07d3127630b3b",
+"nom": "Diesel Generator (low-poly game asset)",
+"auteur": "Eugene Flerko",
+"licence": "CC Attribution",
+"faces": 998,
+"likes": 42
+},
+{
+"uid": "ac5b94d5da1b41879b3fb32be75d158d",
+"nom": "Diesel Generator",
+"auteur": "CloudHubOmniTeam",
+"licence": "CC Attribution",
+"faces": 43114,
+"likes": 26
+}
+]
+}
