@@ -34,6 +34,16 @@ def grand(B):
         return a
     for a,b in B['liens']: p[r(a)]=r(b)
     c={};[c.setdefault(r(i),[]).append(i) for i in range(len(p))];g=sorted(max(c.values(),key=len));n={i:k for k,i in enumerate(g)};print('points de bots gardes',len(g),'sur',len(p));B['points']=[B['points'][i] for i in g];B['liens']=[[n[a],n[b]] for a,b in B['liens'] if a in n and b in n]
+def au_bord(q):
+    """a lamp post stands at the kerb, 30 cm behind it, never in the middle of the pavement; on its own without a street near: it goes (player, 28 Dec)"""
+    if q[0] not in('vt_lampadaire','vt_ru_lampe'): return q
+    p=sh.Point(*PB.W(q[1],q[2]));bd=FO['rue'].boundary;d=p.distance(bd)
+    if d>4.5: return q if FO['place'].contains(p) else None
+    k=bd.interpolate(bd.project(p));e=np.array([p.x-k.x,p.y-k.y]);l=np.hypot(*e)
+    if l<.05: return None
+    e=e/l*(-1 if FO['rue'].contains(p) else 1);c=(k.x+e[0]*.3,k.y+e[1]*.3);m=sh.Point(*c)
+    if FO['rue'].distance(m)<.22 or FO['bati'].distance(m)<.7 or not FO['trot'].union(FO['place']).buffer(.05).contains(m): return None
+    print('lampe %s : %.2f m du bord -> 0.30'%(q[0][3:],d));u,v=PB.L(*c);return [q[0],float(u),float(v),q[3],round(math.degrees(math.atan2(e[1],e[0]))-PB.TOUR,1),*q[5:]]
 def rue(B,aj):
     """the trial street: what stood there goes, its own few things come (PB.RUE_O)"""
     garde_=('vt_lampadaire','vt_plaque','vt_grille');n0=len(B['garde'])
@@ -43,7 +53,8 @@ def rue(B,aj):
         if q[0]=='vt_lampadaire': return abs(s)>8 and min(float(PB.dpoly(np.array(q[1]),np.array(q[2]),PB.contour_b(b))) for b in PB.BAT)>1.
         return False
     B['garde']=[q for q in B['garde'] if ok(q)];B['cloture']=[q for q in B['cloture'] if ok(q)];aj=[q for q in aj if ok(q)]
-    for t,s,a in((3.,4.4,0),(20.,-4.4,180),(30.5,4.4,0),(47.,-4.4,180),(62.,4.4,0)): B['garde'].append(['vt_ru_lampe',*PB.TS(t,s),None,PB.RUE_A+(90 if s>0 else -90)])
+    for t,s,a in((7.,-4.4,180),(17.,4.4,0),(27.,-4.4,180),(37.,4.4,0),(47.,-4.4,180),(57.,4.4,0),(67.,-4.4,180)): B['garde'].append(['vt_ru_lampe',*PB.TS(t,s),None,PB.RUE_A+(90 if s>0 else -90)])
+    B['garde']=[q for q in map(au_bord,B['garde']) if q]
     for q in PB.RUE_O: B['garde'].append([q[0],*PB.TS(q[1],q[2]),None if len(q)<5 else ('+',q[4]),PB.RUE_A+q[3]])
     print('rue : %d objets, %d gardes'%(n0,len(B['garde'])));return B,aj
 def bots_rue(B):

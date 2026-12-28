@@ -490,3 +490,16 @@ Modèles (Sketchfab, CC Attribution 4.0, simplifiés et ramenés à une seule im
 - pelle_roues : « Atek 4321 excavator » par Randonavt, https://sketchfab.com/3d-models/atek-4321-excavator-3ed31d7a62204f758d7c8bbf519ac4e5
 - rouleau : « Road roller truck » par Sidra, https://sketchfab.com/3d-models/road-roller-truck-744cd75cc35444c6bd7015b6a9db3e6f
 - toupie : « Concrete Mixer Truck » par doty_aecom, https://sketchfab.com/3d-models/concrete-mixer-truck-8d1d88a5955f4e7da13562bb7bec146f
+
+## Rue d'essai de VERTIGE (28 décembre, modèles gratuits, CC Attribution 4.0, modifiés et allégés)
+- immeuble en pierre r1 : "European building facades" par bean(alwayshasbean), CC Attribution, https://sketchfab.com/3d-models/european-building-facades-4d16a815c650402a9ecdc4a270f48ec5
+- immeubles en brique r2, r3, r5 : "Brownstone Building Set - Low poly model" par Daniel Zhabotinsky, CC Attribution, https://sketchfab.com/3d-models/brownstone-building-set-low-poly-model-b15e6344acd844eabc823e1cc8332574
+- tour r4 : "LOW POLY - ASIAN TOWER BLOCK" par Colin.Greenall, CC Attribution, https://sketchfab.com/3d-models/low-poly-asian-tower-block-694adf5094fa41f99a245ed822293f47
+- boutique du coin r7 : "Old Building | Lowpoly" par Frid.blend, CC Attribution, https://sketchfab.com/3d-models/old-building-lowpoly-1f304c6e56324c19955a18aa79b15b9f
+- sacs de sable : "Sandbags Pro" par 00amza, CC Attribution, https://sketchfab.com/3d-models/sandbags-pro-3e814da0420b4ccf941e405edb104778
+- herissons : "military obstacle" par _SeF_, CC Attribution, https://sketchfab.com/3d-models/military-obstacle-3e039dcb7664462790079542b8206f3f
+- blocs de beton : "Concrete Road Barrier" par Alpha, CC Attribution, https://sketchfab.com/3d-models/concrete-road-barrier-291877d8a41949e690ccc13e620117d3
+- camionnette a ridelles : "Dz 18" par sandracorvus, CC Attribution, https://sketchfab.com/3d-models/dz-18-3faaa2d47c79432c88dfcd26c5b562c5
+- berline brulee : "Kiri '10 - Low poly model" par Daniel Zhabotinsky, CC Attribution, https://sketchfab.com/3d-models/kiri-10-low-poly-model-7fd6e15785fa4aa9bfd6e31eb7c97ba6
+- fourgon brule : "French delivery van - Low poly model" par Daniel Zhabotinsky, CC Attribution, https://sketchfab.com/3d-models/french-delivery-van-low-poly-model-a350a422d200485ea57778dc42139edc
+- lampadaire : "Street Lamp" par bez_glaza, CC Attribution, https://sketchfab.com/3d-models/street-lamp-6881aa1e84b047d79860fa9297e05e22

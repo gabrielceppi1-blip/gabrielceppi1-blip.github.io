@@ -1,5 +1,6 @@
 """pose_lieux.py equipe1 [equipe2 …] : repart de la map nue (avant_lieux/), pose chaque lieu fini avec le pose.py de son équipe, refait les fichiers du site et fichiers.json. Le dernier état est dans lieux_poses.txt."""
 import json,shutil,subprocess,sys,os,glob,time
+DOS={'vertige':'rue'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
 S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';F=Q+'final/';D=F+'etat/data/';P=F+'etat/pret/';PYB=S+'blender/env/bin/python';T0=time.time()
 lis=lambda f:json.load(open(f))
 def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
@@ -8,7 +9,7 @@ for a,b in(('pret3','pret'),('data3','data')):shutil.copytree(F+'avant_lieux/'+a
 avant=lis(D+'m2_placements.json');sh=avant['shops'];et=avant['inst'].get('shop_etal')
 sys.path.insert(0,F);import range_lieux as RL;ecris(P+'m2_carte.json',RL.nettoie_map(lis(P+'m2_carte.json')))
 for e in sys.argv[1:]:
-    r=subprocess.run([PYB if e in('port','braise','vertige','stade','centrale') else sys.executable,Q+e+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+e+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
+    r=subprocess.run([PYB if e in('port','braise','vertige','stade','centrale') else sys.executable,Q+DOS.get(e,e)+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+DOS.get(e,e)+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
     if r.returncode:sys.exit('RATÉ '+e)
 r=subprocess.run([PYB,F+'flotte.py',P,'0,0','1275'],capture_output=True,text=True,env={**os.environ,'ASSEOIR':'1','MAX':'0'});print('== rien ne flotte',r.returncode,(r.stdout[-700:]+r.stderr[-500:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ flotte')

@@ -196,8 +196,6 @@ def photo_loin():
 SRC={n:(lambda lv,n=n:charge(n,lv)) for n in FAR}
 def src_r1(lv): return etage_en_plus(charge('r1',lv),8.9,4.158)
 SRC['r1']=src_r1
-def src_r5(lv): M=charge('r5',lv);return {dict(br3='br3b',rdc='rdcb').get(k,k):v for k,v in M.items()}
-SRC['r5']=src_r5
 def mur_net(f,x_,y_,mat):
     def g(lv):
         M=f(lv);N=[]
@@ -208,7 +206,7 @@ def mur_net(f,x_,y_,mat):
         if N: M[mat]=np.concatenate(N)
         return M
     return g
-SRC['r3']=mur_net(SRC['r3'],9.6,8.5,'brique');SRC['r5']=mur_net(SRC['r5'],9.6,8.5,'briquec');SRC['r2']=mur_net(SRC['r2'],14.5,8.5,'briquec')
+SRC['r3']=mur_net(SRC['r3'],9.6,8.5,'brique');SRC['r5']=mur_net(SRC['r5'],9.6,8.5,'brique');SRC['r2']=mur_net(SRC['r2'],14.5,8.5,'briquec')
 def pignon(f,X,cotes_,mur,larg=17.6):
     """the blind side walls facing a street get the same true front: whole bays of it, turned round the corner (nothing stretched)"""
     N0=f('n0');T=np.concatenate([v for k,v in N0.items() if k not in(mur,'masq')]);n,ar=nrm(T);w=n[:,1]<-.9;y=T[...,1].mean(1);h,e=np.histogram(y[w],bins=np.arange(-12,-6,.05),weights=ar[w]);y0=float(e[h.argmax()]+.025);r=T[w&(y>y0+.09)&(ar>.04)];xa=float(T[w&(abs(y-y0)<.04)][...,0].min());occ=[(t[:,0].min()-.12,t[:,0].max()+.12) for t in r];xb=next(x for x in np.arange(xa+larg,xa+8,-.05) if not any(a<x<b_ for a,b_ in occ));print('   pignon plan %.2f, travees %.1f a %.1f'%(y0,xa,xb))
@@ -229,18 +227,18 @@ def pignon(f,X,cotes_,mur,larg=17.6):
             if v: M[k]=np.concatenate([M[k],*v])
         return M
     return g
-SRC['r3']=pignon(SRC['r3'],10.,(1,),'brique');SRC['r2']=pignon(SRC['r2'],15.,(-1,1),'briquec')
+SRC['r3']=pignon(SRC['r3'],10.,(1,),'brique');SRC['r5']=pignon(SRC['r5'],10.,(1,),'brique');SRC['r2']=pignon(SRC['r2'],15.,(-1,1),'briquec')
 def enseignes(B,n,M,K):
     """the blank white boards of the shops get an invented name"""
     if 'rdc' in n: return
     q=[]
-    for k in('rdc','rdcb'):
+    for k in('rdc','rdcb','rdc7'):
         if k not in M: continue
-        T=M[k];im=np.asarray(Image.open(D+'pret/'+MR[nm(k)]['couleur']).convert('RGB'));h,w=im.shape[:2];nn,ar=nrm(T);u=T[...,6:8].mean(1)%1;c=im[(u[:,1]*(h-1)).astype(int),(u[:,0]*(w-1)).astype(int)].astype(int);m=(nn[:,1]<-.9)&(c.min(1)>150)&(ar>.25)
+        T=M[k];im=np.asarray(Image.open(D+'pret/'+MR[nm(k)]['couleur']).convert('RGB'));h,w=im.shape[:2];nn,ar=nrm(T);u=T[...,6:8].mean(1)%1;c=im[(u[:,1]*(h-1)).astype(int),(u[:,0]*(w-1)).astype(int)].astype(int);m=(nn[:,1]<-.9)&(c.min(1)>150)&(ar>.25)&((k!='rdc7')|(T[...,2].min(1)>2.6)&(np.ptp(T[...,2],axis=1)<1.7))
         for t in T[m]: q.append([t[:,0].min(),t[:,0].max(),t[:,2].min(),t[:,2].max(),t[:,1].min()])
-    for k in('rdc','rdcb'):
+    for k in('rdc','rdcb','rdc7'):
         if k in M:
-            T=M[k];im=np.asarray(Image.open(D+'pret/'+MR[nm(k)]['couleur']).convert('RGB'));h,w=im.shape[:2];u=T[...,6:8].mean(1)%1;c=im[(u[:,1]*(h-1)).astype(int),(u[:,0]*(w-1)).astype(int)].astype(int);m=(c.min(1)>150)&(nrm(T)[1]>.12);p=im[::16,::16].astype(int);a_=np.argwhere((p.sum(2)>90)&(p.sum(2)<150))[len(p)];T=T.copy();T[m,:,6]=(a_[1]*16+.5)/w;T[m,:,7]=(a_[0]*16+.5)/h;M[k]=T
+            T=M[k];im=np.asarray(Image.open(D+'pret/'+MR[nm(k)]['couleur']).convert('RGB'));h,w=im.shape[:2];u=T[...,6:8].mean(1)%1;c=im[(u[:,1]*(h-1)).astype(int),(u[:,0]*(w-1)).astype(int)].astype(int);m=(c.min(1)>150)&(nrm(T)[1]>.12)&((k!='rdc7')|(T[...,2].min(1)>2.6)&(np.ptp(T[...,2],axis=1)<1.7));p=im[::16,::16].astype(int);a_=np.argwhere((p.sum(2)>90)&(p.sum(2)<150))[len(p)];T=T.copy();T[m,:,6]=(a_[1]*16+.5)/w;T[m,:,7]=(a_[0]*16+.5)/h;M[k]=T
     G=[]
     for b_ in q:
         for g_ in [g for g in G if b_[0]<g[1]+.05 and b_[1]>g[0]-.05 and b_[2]<g[3]+.05 and b_[3]>g[2]-.05]: G.remove(g_);b_=[min(b_[0],g_[0]),max(b_[1],g_[1]),min(b_[2],g_[2]),max(b_[3],g_[3]),min(b_[4],g_[4])]
@@ -255,7 +253,7 @@ def patine(B,s,x,L):
         if k=='platre': n=26 if B.pres else 12;P=[(s*y+w/2*math.cos(t)*(1+q.uniform(-.24,.16)),max(.05,z+h/2*math.sin(t)*(1+q.uniform(-.24,.16)))) for t in np.linspace(0,2*math.pi,n,endpoint=False)];C=(s*y,z);[B.face(r,[(*C,.02),(*P[j],.02),(*P[(j+1)%n],.02)],PCR,0) for j in range(n)]
         else:
             u,v,cw,ch=dict(suie0=(0,0,256,512),imp0=(512,0,256,256),imp1=(512,256,256,256),obus0=(768,0,256,256),obus1=(768,256,256,256),fis0=(0,512,512,512),fis1=(512,512,512,512))[k];uv=np.array([(u+2,v+ch-2),(u+cw-2,v+ch-2),(u+cw-2,v+2),(u+2,v+2)])/1024;B.face(r,[(s*y-w/2,z-h/2,.03),(s*y+w/2,z-h/2,.03),(s*y+w/2,z+h/2,.03),(s*y-w/2,z+h/2,.03)],G_,0,uv=uv)
-PATINE=dict(r5=[(1,10.03,[('imp1',6.4,9.6,2.6,2.6),('fis0',6.4,13.4,4.6,4.6),('imp0',7.4,4.4,2.6,2.6)])])
+PATINE={}
 k_=.8485
 FEN1=[(-10.4,-9.1),(-6.9,-5.6),(-4.1,-2.8),(2.5,3.8),(6.0,7.3),(8.8,10.2)];FEN1H=[(-10.1,-8.8),(-7.3,-6.1),(-3.8,-2.5),(-.8,1.),(2.5,3.8),(6.1,7.3),(8.8,10.1)]
 FE3=[(-8.9,-7.9),(-6.7,-5.6),(-4.4,-3.3),(-2.1,-1.1),(1.1,2.1),(3.3,4.4),(5.6,6.7),(7.9,8.9)]
@@ -273,73 +271,15 @@ OUV=dict(r1=dict(dans=(-9.05,9.05,-4.98,5.2),Z=[.10,4.86,9.02,13.18],zr=17.16,es
   ouv={0:[(-8.0,-6.3,.1,3.6),(-3.7,-2.0,.1,3.6),(-1.7,-.6,.02,3.6),(5.4,7.3,.02,3.3)],1:[(a,b,4.2,6.6) for a,b in FE3]},
   deca=[('suie1',-3.85,7.9,2.0,3.0,-9.36),('suie0',6.15,15.6,2.,3.2,-9.36),('imp1',.0,5.2,2.2,2.2,-9.36),('imp0',-7.3,11.2,2.4,2.4,-9.36),('obus1',4.9,9.3,2.1,2.1,-9.36),('imp0',9.,5.,1.6,1.6,-9.36)]))
 OUV['r3']['Z']=[.04,3.86,7.72,11.45,15.3]
-# ---------- l'immeuble eventre ----------
-ZN=[.04,4.05,7.85,11.65,15.45];ZT=20.
-_g=np.random.default_rng(8);_n=_g.random((64,3))*6.28;_f=_g.normal(0,1.,(64,3))
-def bru(P,s=1.): return sum(np.sin(P@(_f[i]*s)+_n[i,0]) for i in range(6))/6
-XB=[(-1,8.7),(2.6,8.2),(4.,6.6),(7.8,4.6),(11.6,2.2),(15.4,-.4),(20.,-3.2),(26,-3.4)];YB=[(-1,-7.6),(2.6,-7.2),(4.,-5.),(7.8,-3.),(11.6,-1.),(15.4,1.4),(20.,3.4),(26,3.6)]
-def breche(P,m=0.):
-    """True inside the hole: the corner +x, -y, wider and wider upwards"""
-    z=P[...,2];b=bru(P,1.5)*.75+bru(P,.6)*.5;x=np.interp(z,*zip(*XB))+b+m;y=np.interp(z,*zip(*YB))-b*.8-m;return np.minimum(P[...,0]-x,y-P[...,1])
-def r5(B):
-    if B.loin:
-        T=tri_loin('r5')
-        for _ in range(3): L=np.linalg.norm(T[...,:3]-np.roll(T[...,:3],-1,1),axis=2);i=L.argmax(1);q=np.arange(len(T));g=L.max(1)>7.;a,b_,c=T[q,i][g],T[q,(i+1)%3][g],T[q,(i+2)%3][g];m=(a+b_)/2;T=np.concatenate([T[~g],np.stack([a,m,c],1),np.stack([m,b_,c],1)])
-        c=T[...,:3].mean(1);T=T[breche(c)<0];loin(B,'r5',T)
-        for z in ZN[1:]: bx(B,SOL,-9.6,9.6,-8.9,9.2,z-.25,z,BB,"xXyYZz") if z<8 else bx(B,SOL,-9.6,np.interp(z,*zip(*XB))+1.,-8.9,9.2,z-.25,z,BB,"xXyYZz")
-        bx(B,SOL,-9.6,9.6,8.4,8.9,0,ZT,PCR,"xXyYZ");bx(B,SOL,-9.6,-9.2,-8.9,8.9,0,ZT,PVE,"xXyYZ");return
-    M=SRC['r5']('n0' if B.pres else 'n1');M.pop('masq',None);pas=.8 if B.pres else 1.8;ce=(.4,.3) if B.pres else (1.1,.8)
-    for k in M: M[k]=fines(M[k],breche,pas,ce)
-    enseignes(B,'r5',M,5);[patine(B,*q) for q in PATINE['r5']];pose_m(B,M);socle(B,-9.95,9.95,-9.2,9.3)
-    ins=lambda x0,x1,y0,y1,z,m:sh.Polygon([(x0,y0),(x1,y0),(x1,y1),(x0,y1)])
-    def sol_(z,m):
-        """the floor that is left: the rectangle less the breach, its edge torn"""
-        P=ins(-9.7,9.7,-8.95,9.1,z,m);x=np.interp(z,*zip(*XB))+m;y=np.interp(z,*zip(*YB))-m;q=random.Random(int(z*10));C=[(x+q.uniform(-.3,.3),-14.)];n=9 if B.pres else 4
-        C+=[(x+q.uniform(-.45,.45),-9.6+(y+9.6)*i/n) for i in range(n)]+[(x+(14-x)*i/n,y+q.uniform(-.45,.45)) for i in range(1,n)]+[(14.,y),(14.,-14.)];return P.difference(sh.Polygon(C).buffer(0))
-    def dalle_(P,z,ep,m,mb):
-        for p in(sh.get_parts(P)):
-            p=sh.set_precision(p,.01)
-            for t in sh.get_parts(sh.constrained_delaunay_triangles(p)): c=np.array(t.exterior.coords)[:3];s=(c[1]-c[0])[0]*(c[2]-c[0])[1]-(c[1]-c[0])[1]*(c[2]-c[0])[0];c=c if s>0 else c[::-1];quad(B,[(*v,z) for v in c],(0,0,1),m,bute=True);quad(B,[(*v,z-ep) for v in c[::-1]],(0,0,-1),mb,bute=True)
-            E=np.array(p.exterior.coords);s=1 if p.exterior.is_ccw else -1
-            for a,b_ in zip(E,E[1:]):
-                if s<0: a,b_=b_,a
-                d=b_-a;l=np.hypot(*d)
-                if l>.03: quad(B,[(*a,z-ep),(*b_,z-ep),(*b_,z),(*a,z)],(d[1]/l,-d[0]/l,0),BB,bute=True)
-    MU=[PGR,PVE,PCR,PGR,PCR];H=[*ZN,ZT]
-    for k,z in enumerate(H):
-        P=sol_(z,.9 if k else 0.) if k else ins(-9.7,9.7,-8.95,9.1,0,0);dalle_(P,z,.26,[DL,PQ_,DL,PQ_,DL,BB][k],PGR)
-        if k and B.pres:     # iron bars out of the broken edge
-            q=random.Random(k);x=np.interp(z,*zip(*XB))+.9;y=np.interp(z,*zip(*YB))-.9
-            for i in range(6): v=-8.6+(y+8.4)*q.random();l=q.uniform(.4,1.1);B.tube([(x-.3,v,z-.13),(x+l*.7,v+q.uniform(-.1,.1),z-.13),(x+l,v,z-.13-q.uniform(.1,.6))],.016,PE,3,SOMBRE)
-            for i in range(5): u=x+(9.2-x)*q.random();l=q.uniform(.4,1.);B.tube([(u,y+.3,z-.13),(u+q.uniform(-.1,.1),y-l*.7,z-.13),(u,y-l,z-.13-q.uniform(.1,.6))],.016,PE,3,SOMBRE)
-    B2=type(B)(3,B.loin,B.moyen)           # inner walls, torn by the same breach
-    for k,(a,b_) in enumerate(zip(H,H[1:])):
-        c,c2=MU[k],MU[(k+2)%5];b_-=.26;MUR_=lambda p,q,T=():mur_m(B2,p,q,a,b_,'ind_ru_brique',list(T),.2,k,mi=c,lint=False)
-        MUR_((-9.7,-8.95),(9.7,-8.95),[(1.8,3.0,.05,2.5),(10.2,12.2,.05,2.5)] if k==0 else []);MUR_((9.7,-8.95),(9.7,9.1));MUR_((9.7,9.1),(-9.7,9.1));MUR_((-9.7,9.1),(-9.7,-8.95));B.pres and mur_m(B2,(-2.4,-8.75),(-2.4,8.9),a,b_,c2,[(10.,11.1,a,a+2.12),(3.,4.1,a,a+2.12)],.16,k,mi=c,lint=False);mur_m(B2,(9.5,4.2),(-2.4,4.2),a,b_,c,[(3.,4.1,a,a+2.12),(8.4,9.5,a,a+2.12)],.16,k,mi=c2,lint=False)
-    for key,v in B2.T.items():
-        T=fines(np.concatenate(v)[...,:8],lambda P:breche(P,.0),1.6,(.6,.5) if B.pres else (1.2,1.));B.tri(key[1],T[...,:3].reshape(-1,3),T[...,3:6].reshape(-1,3),T[...,6:8].reshape(-1,2),0,np.arange(len(T)*3).reshape(-1,3));B.pres and B.col.extend(list(T[nrm(T)[1]>.02][...,:3]))
-    # the heap: a slope one can climb up to the first floor, chunks of wall and slab
-    q=random.Random(4);N_=13 if B.pres else 7;xs=np.linspace(1.2,12.2,N_);ys=np.linspace(-11.9,1.5,N_);Zg=np.zeros((N_,N_))
-    for i,x in enumerate(xs):
-        for j,y in enumerate(ys): r=math.hypot((x-7.6)/4.7,(y+4.9)/6.6);h=3.75*max(0,1-r)**.85;Zg[i,j]=h*(1+.16*math.sin(x*2.3+y*1.1)+.12*math.sin(y*3.1-x))-.12
-    V=np.array([(x,y,Zg[i,j]) for i,x in enumerate(xs) for j,y in enumerate(ys)]);X=[];[X.extend([(i*N_+j,(i+1)*N_+j,(i+1)*N_+j+1),(i*N_+j,(i+1)*N_+j+1,i*N_+j+1)]) for i in range(N_-1) for j in range(N_-1) if max(Zg[i,j],Zg[i+1,j],Zg[i,j+1],Zg[i+1,j+1])>-.1]
-    B.tri(GRV,V,lisse(V,X),V[:,:2]/2.6,0,X);B.pres and B.col.extend([V[list(t)] for t in X])
-    for i in range(105 if B.pres else 18):
-        x,y=q.gauss(7.6,2.6),q.gauss(-5.2,3.0);r=math.hypot((x-7.6)/4.9,(y+4.9)/6.9)
-        if r>1.12 or y<-12.1: continue
-        h=3.75*max(0,1-r)**.85;s=q.choice((.12,.14,.18,.22,.26,.34,.5) if B.pres else (.5,.7));m=(GRV,BB,'ind_ru_brique',GRV,'ind_ru_briquec')[i%5];fr=R((x,y,h-.05),(1,0,0),(0,1,0)).rz(q.uniform(0,6.28)).rx(q.uniform(-.6,.6)).ry(q.uniform(-.6,.6));B.boite(fr,-s,s,-s*q.uniform(.35,.8),s*q.uniform(.35,.8),-s*.35,s*q.uniform(.15,.45),m,"xXyYZ")
-    if B.pres:
-        for i in range(7): x,y=q.uniform(4,11),q.uniform(-10,-1);r=math.hypot((x-7.6)/4.9,(y+4.9)/6.9);h=3.75*max(0,1-r)**.85;a=q.uniform(0,6.28);l=q.uniform(1.,2.1);B.tube([(x-l*math.cos(a),y-l*math.sin(a),h+.05),(x+l*math.cos(a),y+l*math.sin(a),h+q.uniform(.1,.9))],.06,W_,4,0)
-    [deca(B,*d) for d in(('suie0',.7,18.9,3.2,4.6,-9.62),('suie1',-3.9,14.6,2.4,3.6,-9.62),('suie0',-1.5,10.8,2.4,3.6,-9.62),('imp0',-5.8,7.9,2.8,2.8,-9.62),('obus0',-8.,11.6,2.2,2.2,-9.62),('imp1',1.8,7.7,2.6,2.6,-9.62),('fis1',-1.2,7.8,4.,4.,-9.615),('imp0',4.2,4.1,2.,2.,-9.62))];B.dedans.append((-9.7,-8.9,2.,9.1,0,11.5))
-def ferme(n,decas=()):
+def ferme(n,decas=(),K=None):
     def f(B):
         if B.loin: return loin(B,n)
-        (loin(B,n) if n=='r7' and B.moyen else pose_m(B,SRC[n]('n0' if B.pres else 'n1'),False));x0,x1,y0,y1,_=FAR[n];socle(B,x0+.05,x1-.05,y0+.08,y1-.05);[deca(B,*d) for d in decas];[patine(B,*q) for q in PATINE.get(n,())]
+        M=SRC[n]('n0' if B.pres else 'n1');K is not None and enseignes(B,n,M,K);(loin(B,n) if n=='r7' and B.moyen else pose_m(B,M,False));x0,x1,y0,y1,_=FAR[n];socle(B,x0+.05,x1-.05,y0+.08,y1-.05);[deca(B,*d) for d in decas];[patine(B,*q) for q in PATINE.get(n,())]
         if B.pres:
             for k,T in SRC[n]('n1').items(): B.col.extend(list(T[nrm(T)[1]>.004][...,:3]))
     return f
-F=dict(r1=maison_ouverte('r1',SRC['r1'],OUV['r1']),r3=maison_ouverte('r3',SRC['r3'],OUV['r3']),r5=r5,
- r2=ferme('r2',[('suie0',-9.2,9.6,2.2,3.4,-9.36),('imp0',4.6,4.2,2.6,2.6,-9.36),('imp1',-6.6,6.4,2.4,2.4,-9.36),('obus1',9.5,8.8,2.2,2.2,-9.36),('suie1',7.2,13.6,2.2,3.2,-9.36)]),
+F=dict(r1=maison_ouverte('r1',SRC['r1'],OUV['r1']),r3=maison_ouverte('r3',SRC['r3'],OUV['r3']),r5=ferme('r5',[('suie0',-3.4,14.8,2.2,3.4,-9.36),('imp0',5.6,5.2,2.4,2.4,-9.36),('obus0',1.4,8.6,2.,2.,-9.36)],5),
+ r2=ferme('r2',[('suie0',-9.2,9.6,2.2,3.4,-9.36),('imp0',4.6,4.2,2.6,2.6,-9.36),('imp1',-6.6,6.4,2.4,2.4,-9.36),('obus1',9.5,8.8,2.2,2.2,-9.36),('suie1',7.2,13.6,2.2,3.2,-9.36)],2),
  r4=ferme('r4',[('suie1',-2.4,12.4,3.,4.2,-6.12),('imp0',1.6,5.4,2.6,2.6,-6.12),('imp1',-3.8,8.6,2.2,2.2,-6.12)]),r7=ferme('r7'))
 def prop(n):
     z=np.load(D+'engins/%s.npz'%n)

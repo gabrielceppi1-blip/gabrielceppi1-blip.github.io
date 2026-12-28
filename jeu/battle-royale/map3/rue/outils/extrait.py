@@ -5,8 +5,8 @@ from PIL import Image
 R='/tmp/claude-0/s/676820219990/scratchpad/equipes/rue/';J={}
 # nom : source, garde, sauf, boite, tour, echelle, triangles pres / milieu, {matiere: (court, cote de l'image)}
 M=dict(r1=('eu6',None,None,(-14.5,-1,.6,9),0,1.4,3600,900),r2=('facade2','FlatFacade_9_C_',None,None,0,1.,4300,1300),r3=('facade2','FlatFacade_5_',None,None,0,1.,4000,1300),r4=('immeuble5',None,'SIGNS',None,0,1.,4000,1300),
- r5=('facade2','FlatFacade_7_(Br|Mask)',None,None,0,1.,4000,1300),r6=('usine5',None,None,None,0,5.5,4000,1300),r7=('ville5',None,None,None,0,1.05,4000,1300))
-C={'Brownstone_Facade_Flr_5':('br5',2048),'Brownstone_Facade_FLR_7':('rdc7',2048),'BuildingsHouseOld0202_L':('eu',2048),'BuildingsHouseOld0202_wind':('euv',512),'roof':('toit',512),'material_0':('sov',2048),'Brownstone_Facade_Flr_3':('br3',2048),'Brownstone_Firstfloor_1':('rdc',2048),'Brownstone_Maskedstuff_1':('masq',512),'standardSurface1':('tour',2048),
+ r5=('facade2','FlatFacade_3_',None,None,0,1.,4000,1300),r6=('usine5',None,None,None,0,5.5,4000,1300),r7=('ville5',None,None,None,0,1.05,4000,1300))
+C={'Brownstone_Facade_Flr_1':('br1',2048),'Brownstone_Facade_Flr_5':('br5',2048),'Brownstone_Facade_FLR_7':('rdc7',2048),'BuildingsHouseOld0202_L':('eu',2048),'BuildingsHouseOld0202_wind':('euv',512),'roof':('toit',512),'material_0':('sov',2048),'Brownstone_Facade_Flr_3':('br3',2048),'Brownstone_Firstfloor_1':('rdc',2048),'Brownstone_Maskedstuff_1':('masq',512),'standardSurface1':('tour',2048),
  'Brownstone_Facade_Flr_3_Di':('br3b',2048),'Brownstone_Firstfloor_1_di':('rdcb',1024),'Building':('graf',2048),'Windows':('grafv',512),'Material':('usine',2048),'Material.001':('usineb',1024)}
 def court(k): c=[(len(a),a) for a in C if k.startswith(a)];return C[max(c)[1]] if c else (''.join(x for x in k.lower() if x.isalnum())[:12],512)
 def image(im,f,c,mode=None):
