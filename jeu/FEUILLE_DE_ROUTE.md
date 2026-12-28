@@ -10,29 +10,19 @@ On ne passe à l'étape suivante que quand celle d'avant est finie. **Étape en 
 7. **Les armes** : supprimer celles qui ne servent à rien, garder les normales ; revoir les dégâts, « on meurt un peu trop vite parfois ».
 8. **Un vrai serveur** : Battle Royale à 2 et à 3 vrais joueurs. **Quatuor : affiché grisé, « À VENIR »** ; d'autres choses aussi en « À venir ».
 9. **Monnaie et packs** : redessiner une vraie monnaie avec le vrai nom du jeu ; packs avec armes, montres, couteaux, etc. **Passe de combat : 1 500 points gagnés au maximum, 1 800 grand maximum** (on gagne trop aujourd’hui). Relevé le 28 déc. : le passe donne déjà 1 500 au total (30 paliers, `menus/code/menu.js`), donc le trop-perçu vient d’ailleurs (niveaux, missions, exploits) : à compter à ce moment-là.
-10. **Les contrats en cartes au sol et le colis stratégique** (ci-dessous). Sa place dans l'ordre n'est pas dite : proposé à l'étape 3, avec les finitions.
+10. **Les contrats et le colis stratégique : avancés, dans la prochaine version** (sa demande, ci-dessous). **Puis le shop à refaire** (« n'oublie pas de me refaire le shop »).
 11. Déjà prévu avant, toujours valable après : téléphone (Galaxy S10, iPhone X), Google Play, puis Steam.
 
-## Les contrats, règles communes (28 déc., 10 h 45)
-- Un contrat est **une petite carte posée par terre, bien indiquée**, que l'on ramasse.
-- **4 ou 5 au maximum de chaque sorte** sur la map.
-- Quand on ouvre la carte de la map, **les contrats y sont affichés**.
-- Deux noms : **PRIME** (la traque) et **SÉCURISATION** (la zone à tenir). Il y en avait d'autres, il ne se souvient plus : lui en proposer un ou deux, à nous.
-- Aujourd'hui ce sont des téléphones qui sonnent (`contrats.js`) : à remplacer par les cartes.
+## Les contrats (dictés le 28 déc. de 10 h 35 à 11 h ; À METTRE DANS LA PROCHAINE VERSION, en cours : `battle-royale/code/contrats.js`)
+- **Une petite carte par terre, bien indiquée**, qu'on ramasse. 4 ou 5 au maximum de chaque sorte. Toutes **affichées sur la carte de la map** et à l'écran quand on est près.
+- Quand on en prend un : **un beau panneau à droite**, avec une image, le chrono et ce qu'il faut faire. « Fais-le bien. »
+- **CHASSE À L'HOMME** : le jeu tire quelqu'un **vraiment au hasard** ; 3 à 4 minutes pour l'éliminer ; seul le chasseur voit une **zone orange approximative** ; 2 000 à 5 000 $ au hasard. Raté : la cible touche la moitié. Cible tuée par un autre avant : **1 000 $ quand même**. Si c'est nous qui mourons : l'équipe d'en face touche 1 000 $.
+- **CIBLE PRIORITAIRE** : le contraire, **c'est nous qu'on chasse**, on le sait et c'est marqué à l'écran. Survivre paie. En équipe : l'équipe doit protéger la cible.
+- **SÉCURISATION DE ZONE** : tenir une zone **1 min 30**, en 3 à 4 minutes au plus. Dès qu'on est dedans, une **fusée** part en l'air avec un grand flash, sa traînée part exactement de nous, et **toute la map le voit**. Au milieu, **un coffre verrouillé** qui s'ouvre à la fin : l'argent (3 000 à 4 000 $), des plaques et **une arme légendaire par joueur de l'équipe** (duo : 2 fois plus, trio : 3 fois plus). Tué dans la zone : c'est le tueur qui gagne.
+- Les bots prennent aussi ces contrats : une chasse sur nous ou un ami, une zone tenue qu'on peut aller reprendre.
 
-## Contrat PRIME (la traque)
-- Le jeu choisit une personne au hasard : la trouver et la tuer en **3 à 4 minutes**.
-- Récompense au hasard **entre 2 000 et 5 000 $**.
-- Seul le chasseur voit où est la cible, et seulement **une zone orange approximative**, jamais l'endroit exact.
-- Raté : c'est **la cible qui gagne, moitié moins**, elle n'avait qu'à se cacher.
-- En équipe : la cible est une personne au hasard, son équipe doit la protéger.
-
-## Contrat SÉCURISATION (la zone à tenir)
-- Quand on est dans la zone, une fusée part en l'air avec un grand flash, et **sa traînée montre exactement où on est**.
-- Tenir jusqu'au bout : **3 000 à 4 000 $**.
-- Si quelqu'un nous tue pendant qu'on est dedans : c'est **le tueur qui gagne 3 000 à 4 000 $**.
-
-## Le colis stratégique (28 déc., 10 h 45)
+## Le colis stratégique (28 déc., 10 h 45 ; À METTRE DANS LA PROCHAINE VERSION, en cours : `largages.js`)
+- **Indiqué sur la map et sur l'écran du joueur.**
 - Vers la fin (exemple : 18 joueurs restants), à **l'avant-avant-dernière zone**, **tous les colis tombent en même temps** : **un par équipe** (solo : un chacun ; duo : un pour deux ; trio : un pour trois).
 - Un **bip** et une **annonce** disent que les colis stratégiques tombent et qu'on entre dans les dernières zones.
 - Dedans : **les armes de son arsenal, avec leurs atouts**. Les atouts marchent **uniquement** avec ces armes-là, reçues par le colis.
