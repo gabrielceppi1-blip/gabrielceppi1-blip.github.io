@@ -4,11 +4,13 @@ DOS={'vertige':'rue'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pr
 S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';F=Q+'final/';D=F+'etat/data/';P=F+'etat/pret/';PYB=S+'blender/env/bin/python';T0=time.time()
 lis=lambda f:json.load(open(f))
 def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
-shutil.rmtree(F+'etat',ignore_errors=True);os.makedirs(F+'etat')
-for a,b in(('pret3','pret'),('data3','data')):shutil.copytree(F+'avant_lieux/'+a,F+'etat/'+b)
+shutil.rmtree(F+'etat',ignore_errors=True);os.makedirs(F+'etat');REP=os.environ.get('REPRISE') and os.path.exists(F+'etat_lieux')   # REPRISE=1 : on repart des lieux deja poses, seul « transport » est refait (1 min au lieu de 4)
+for a,b in(('pret3','pret'),('data3','data')):shutil.copytree(F+'etat_lieux/'+b if REP else F+'avant_lieux/'+a,F+'etat/'+b)
 avant=lis(D+'m2_placements.json');sh=avant['shops'];et=avant['inst'].get('shop_etal')
-sys.path.insert(0,F);import range_lieux as RL;ecris(P+'m2_carte.json',RL.nettoie_map(lis(P+'m2_carte.json')))
+sys.path.insert(0,F);import range_lieux as RL;REP or ecris(P+'m2_carte.json',RL.nettoie_map(lis(P+'m2_carte.json')))
 for e in sys.argv[1:]:
+    if REP and e!='transport': continue
+    if e=='transport' and not REP: shutil.rmtree(F+'etat_lieux',ignore_errors=True);shutil.copytree(F+'etat',F+'etat_lieux')
     r=subprocess.run([PYB if e in('port','braise','vertige','stade','centrale') else sys.executable,Q+DOS.get(e,e)+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+DOS.get(e,e)+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
     if r.returncode:sys.exit('RATÉ '+e)
 r=subprocess.run([PYB,F+'flotte.py',P,'0,0','1275'],capture_output=True,text=True,env={**os.environ,'ASSEOIR':'1','MAX':'0'});print('== rien ne flotte',r.returncode,(r.stdout[-700:]+r.stderr[-500:]).strip(),round(time.time()-T0),'s')

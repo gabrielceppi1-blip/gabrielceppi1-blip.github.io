@@ -503,3 +503,29 @@ Modèles (Sketchfab, CC Attribution 4.0, simplifiés et ramenés à une seule im
 - berline brulee : "Kiri '10 - Low poly model" par Daniel Zhabotinsky, CC Attribution, https://sketchfab.com/3d-models/kiri-10-low-poly-model-7fd6e15785fa4aa9bfd6e31eb7c97ba6
 - fourgon brule : "French delivery van - Low poly model" par Daniel Zhabotinsky, CC Attribution, https://sketchfab.com/3d-models/french-delivery-van-low-poly-model-a350a422d200485ea57778dc42139edc
 - lampadaire : "Street Lamp" par bez_glaza, CC Attribution, https://sketchfab.com/3d-models/street-lamp-6881aa1e84b047d79860fa9297e05e22
+
+## Transport : voitures, bateaux, trains, conteneurs, station (28 décembre, CC Attribution 4.0, modifiés, repeints et allégés)
+- barque2 : « Old Boat » par donnichols, https://sketchfab.com/3d-models/old-boat-a9ce4ca0cac14f448c72bb94ad193437
+- barque4 : « Row Boat » par Sk1ttle, https://sketchfab.com/3d-models/row-boat-1152ce68ca0e4e78bbd93a10c47056e5
+- bateau3 : « Fisher boat » par Batuhan13, https://sketchfab.com/3d-models/fisher-boat-385b039e95754dca8d8c045ed0c515cf
+- bus1 : « Generic Town Bus » par own.guest, https://sketchfab.com/3d-models/generic-town-bus-14fe03d792914d51b6c6250b393c44fd
+- camion1 : « Unimog Truck » par Levi Giovani, https://sketchfab.com/3d-models/unimog-truck-72caf995b6064890b7bc62371cc79f36
+- camionnette1 : « Shvan '92 - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/shvan-92-low-poly-model-09d718c9cf72401b8534d265a06a803f
+- camionnette3 : « French delivery van - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/french-delivery-van-low-poly-model-a350a422d200485ea57778dc42139edc
+- car1 : « FREE 1940s City Bus/Coach (White Motor Co.) » par Libau Media, https://sketchfab.com/3d-models/free-1940s-city-buscoach-white-motor-co-3c9c813fedba4f5caf3fe8cefee1bd0c
+- car2 : « 1998 Hyundai Aero Space Coach Bus » par ImperialBlue3D, https://sketchfab.com/3d-models/1998-hyundai-aero-space-coach-bus-b51273fe6c19486eb71e95bc9c5c7032
+- chalutier2 : « Fishing Ship game-ready asset » par Dominik Biały, https://sketchfab.com/3d-models/fishing-ship-game-ready-asset-f791868a8b5f4996a49a3c8cd99336f6
+- chalutier4 : « Trawler » par JasperTobias, https://sketchfab.com/3d-models/trawler-421f3239115c44539686fcb62835f115
+- chariot5 : « Warehouse Forklift Gameready » par Kamran Mughal, https://sketchfab.com/3d-models/warehouse-forklift-gameready-94e21059f00c4e989c6403ada034516e
+- conteneur1 : « Classic Shipping Container (Free/Gameready) » par Sebastian Webster, https://sketchfab.com/3d-models/classic-shipping-container-freegameready-772f4be391a245f699c54e6cf157c58d
+- depanneuse1 : « Lightbody '90 MD Tow Truck - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/lightbody-90-md-tow-truck-low-poly-model-5cba208001c64e8ea164f89e4dde91e7
+- epave5 : « Train Wagon » par 3ddominator, https://sketchfab.com/3d-models/train-wagon-42875c098c33456b84bcfcdc4c7f1c58
+- foodtruck5 : « Ice Cream Truck » par Pooi Woon Hoh, https://sketchfab.com/3d-models/ice-cream-truck-57ba94f1def5409d8588a15d497e1368
+- pickup5 : « Muteki Taiga Pickup Rusty [Low Poly] » par Scigh-on, https://sketchfab.com/3d-models/muteki-taiga-pickup-rusty-low-poly-4da5409804e54308b89dd980ac156f16
+- pompe2 : « Old Gas Station » par CGMeller, https://sketchfab.com/3d-models/old-gas-station-e1d067211c8a4226b2393de0db8dad36
+- semi3 : « MAN TGX 2010 V8 – High-Detail Semi-Truck » par DevPoly3D, https://sketchfab.com/3d-models/man-tgx-2010-v8-high-detail-semi-truck-34ce748d9a4b4de7b035cfe5cb97f5d1
+- semi5 : « Simple tank trailer » par AndersonCardoso, https://sketchfab.com/3d-models/simple-tank-trailer-738d0e2db6584fe39d4bf9b284c7b614
+- voiture2 : « Kiri '86 - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/kiri-86-low-poly-model-5c17c582ef9549798f694b660feea42a
+- voiture3 : « Kiri '10 - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/kiri-10-low-poly-model-7fd6e15785fa4aa9bfd6e31eb7c97ba6
+- voiture4 : « Urban '10 - Low poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/urban-10-low-poly-model-2866efdfa943484391ef8313768e074d
+- voiture5 : « Kiri '94 - Low Poly model » par Daniel Zhabotinsky, https://sketchfab.com/3d-models/kiri-94-low-poly-model-b92072c8cd9d4ee6b3c0be45de48223c

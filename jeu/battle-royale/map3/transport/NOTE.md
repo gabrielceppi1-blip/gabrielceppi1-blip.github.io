@@ -1,0 +1,7 @@
+# TRANSPORT : les vrais modèles gratuits prennent la place des nôtres, SOUS LE MÊME NOM (28 déc., 18 h 30)
+Demande du joueur : « remplace les voitures, les bateaux, les porte-conteneurs, la station essence, les rails, les trucs comme ça ; les arbres, la map et la centrale sont plutôt bons ».
+1. `outils/table.py` (quel modèle, taille, sens : avant vers +x) → `outils/convertit.py` (ôte ce qui ne se voit pas, trois niveaux, une image) → `outils/peint.py` (couleurs, marques effacées ; table `O` : nom de la map → modèle) → `donnees/fab_tv.py` (collisions, paquet `pret/tv_kit`) → `donnees/pose.py`, dernier « lieu » de `pose_lieux.py`. 45 s pour tout refaire ; `REPRISE=1` repart des lieux déjà posés.
+2. Matière `ind_tv_*` dans `industrie.js` : peinture, vitres et chromes de l'auteur, sans la saleté de nos murs.
+3. Fait : 62 objets (taxis, fourgons, camion de glaces, bus, cars, camions, semi-remorques à conteneurs, citerne, chariot élévateur, voitures de train, chalutiers, barques, tous les conteneurs, abribus, bancs, poubelles, fontaine, étals, palettes) ; station-service neuve à la sortie est du centre-ville (228, -63).
+4. **Reste, bloqué par la limite de téléchargement du site (429)** : porte-conteneurs, cargo, locomotives, wagons, rails, grues de port, belle station. `libres/prend_transport.py` les prend tout seul dès que ça rouvre (une demande toutes les 40 min).
+5. Conteneurs : hauteur ramenée à 2,59 m, ils sont empilés. Barques : la quille est sous l'eau (0). Vérifier chaque objet en photo avec `outils/vues_objets.py`.

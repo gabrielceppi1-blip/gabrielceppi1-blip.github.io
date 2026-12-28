@@ -20,6 +20,8 @@ function lampes(m,neige){const f=m.onBeforeCompile,k=m.customProgramCacheKey();m
  * neige: {blanc:{value:texture},monts:{value}} of the big valley, to lay the snow (optional).
  */
 export function peau(m,n,neige){
+ /* real free models (28 Dec): paint, glass and chrome as their author made them, no damp and no moss of our walls; only the shade of the points and the light of the lamps are added */
+ if(/^ind_tv_/.test(n)){m.vertexColors=false;m.envMapIntensity=1;if(!m.roughnessMap)m.roughness=.5;if(!m.metalnessMap)m.metalness=0;m.onBeforeCompile=s=>{s.vertexShader='attribute vec4 eclat;attribute vec4 color;varying vec4 vE;varying float vO;\n'+s.vertexShader.replace('#include <project_vertex>','vE=eclat;vO=color.b;\n#include <project_vertex>');s.fragmentShader='varying vec4 vE;varying float vO;\n'+s.fragmentShader.replace('#include <aomap_fragment>','{float o=(1.-.62*vO)*(1.-.30*smoothstep(.62,1.,vO));reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=o;reflectedLight.directDiffuse*=1.-.2*vO;reflectedLight.indirectDiffuse+=diffuseColor.rgb*vE.rgb*vE.rgb*4.;}')};m.customProgramCacheKey=()=>'ind_tv';return m}
  if(/^ind_lampe/.test(n)){m.color.setRGB(.05,.045,.04);m.emissive.setRGB(1,.74,.42).multiplyScalar(5.5);return m}
  if(/^ind_braise/.test(n)){m.color.setRGB(.06,.02,.01);m.emissive.setRGB(1,.27,.045).multiplyScalar(4.2);return m}
  if(/^ind_noir/.test(n)){m.color.setRGB(.012,.013,.014);m.roughness=.9;m.metalness=0;return m}
