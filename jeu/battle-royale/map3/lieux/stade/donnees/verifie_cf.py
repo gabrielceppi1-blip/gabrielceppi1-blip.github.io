@@ -68,8 +68,8 @@ def vues(V,gz,ok,P,ndir,E,lim):
             if pb:
                 for s in range(int(pb*.2),int(pb*.8),12): X=int(i0+s*ca)//16;Y=int(j0+s*sa)//16;pas[X,Y]+=1;sens[X,Y,0]+=np.cos(4*np.pi*d/ndir);sens[X,Y,1]+=np.sin(4*np.pi*d/ndir)
     return best,bd,pas,sens
-GRAN=[[('vt_rideau',0.)],[('cf_fresque',0.)],[('vt_rideau2',0.)],[('cf_fresque2',0.)],[('vt_rideau',0.)],[('cf_mur',0.)],[('cf_car2',0.)]]
-MODU=[[('cf_mur',0.)],[('cf_pub',0.)],[('cf_mur2',0.)],[('vt_rideau2',0.)],[('cf_tente',0.)],[('cf_fresque2',0.)],[('vt_haie2',0.)],[('vt_etals',0.)],[('cf_mur2',0.)],[('cf_tente2',0.)],[('cf_mur_tir',0.)]]
+GRAN=[[('cf_rideau',0.)],[('cf_fresque',0.)],[('cf_rideau2',0.)],[('cf_fresque2',0.)],[('cf_rideau',0.)],[('cf_mur',0.)],[('cf_car2',0.)]]
+MODU=[[('cf_mur',0.)],[('cf_pub',0.)],[('cf_mur2',0.)],[('cf_rideau2',0.)],[('cf_tente',0.)],[('cf_fresque2',0.)],[('vt_haie2',0.)],[('vt_etals',0.)],[('cf_mur2',0.)],[('cf_tente2',0.)],[('cf_mur_tir',0.)]]
 JEU=[[('cf_pub',0.)],[('cf_mobile',0.)],[('cf_pub2',0.)],[('cf_rouleaux',0.)],[('cf_tente',0.)],[('cf_mobile2',0.)],[('cf_son',0.)]]
 @njit(cache=True)
 def lignes(V,gz,ok,P,ndir,E,lim,g):
@@ -121,7 +121,7 @@ def coupe(LI,viv,i,j,ca,sa,hw,gz,E,ht=9.4):
     for q in range(len(LI)):
         if viv[q] and croise(LI[q],i,j,ca,sa,hw,gz,E,ht): viv[q]=False
 def etat(inst,H,G):
-    uu=U0+(np.arange(NU)+.5)*E;vv=V0+(np.arange(NV)+.5)*E;u,v=np.meshgrid(uu,vv,indexing='ij');x,y=PB.W(u,v);h=nd.map_coordinates(H,[LB.R_-y,x+LB.R_],order=1)-ZL;gz=np.clip(np.floor((h-Z0)/E).astype(int),1,NZ-9);V=np.zeros((NU,NV,NZ),bool)
+    uu=U0+(np.arange(NU)+.5)*E;vv=V0+(np.arange(NV)+.5)*E;u,v=np.meshgrid(uu,vv,indexing='ij');x,y=PB.W(u,v);h=nd.map_coordinates(H,[LB.R_-y,x+LB.R_],order=1)-ZL;gz=np.clip(np.floor((h-Z0)/E).astype(int),1,NZ-9);gz[PB.dpoly(u,v,PB.PISTE)<0]=25;V=np.zeros((NU,NV,NZ),bool)
     for q in LB.BATS+inst: met(V,q[0],q[1],q[2],q[3] if q[3] is not None else sol(q[1],q[2],H),q[4])
     return u,v,x,y,h,gz,V
 def sol(u,v,H): x,y=PB.W(u,v);return float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0])-ZL
@@ -129,7 +129,7 @@ if __name__=='__main__':
     H,S=ouvre_sol();ZL=LB.refait(H,S,G);co=LB.contour(G);fa=D+'donnees/ajouts_cf.json';dr_=lambda u,v:LB.droutes(G,*PB.W(np.array(u,float),np.array(v,float)));print('altitude du z local 0 : %.2f'%ZL)
     pb=lambda u,v,m:all(math.hypot(u-b[1],v-b[2])>b[5]+m if 'ronde' in b[0] else (lambda g:max(abs((u-b[1])*math.cos(g)+(v-b[2])*math.sin(g))-b[5],abs(-(u-b[1])*math.sin(g)+(v-b[2])*math.cos(g))-b[6])>m)(math.radians(b[4])) for b in PB.BAT)
     hand=[q for q in LB.I if q[3] is not None or bool(LB.dedans(co,np.array(q[1]),np.array(q[2]))) and dr_(q[1],q[2])>4.8];print('objets a la main',len(hand),'sur',len(LB.I));garde=hand;clo=[];inst=list(hand);aj=[] if POSE and 'plus' not in sys.argv or not os.path.exists(fa) else json.load(open(fa));inst=inst+aj
-    u,v,x,y,h,gz,V=etat(inst,H,G);D_=PB.coeur(G,u,v);PT=PB.portes();dpi=PB.dpoly(u,v,PB.PISTE);dpo=np.minimum.reduce([np.hypot(u-a,v-b) for a,b in PT]);ru=PB.drue(u,v);dr=LB.droutes(G,x,y);zz=np.arange(NZ)[None,None];terre=zz<gz[...,None];rng=np.random.default_rng(int(os.environ.get('GRAINE',6)));SOLi=np.arange(NU)[:,None],np.arange(NV)[None]
+    u,v,x,y,h,gz,V=etat(inst,H,G);D_=PB.coeur(G,u,v);PT=PB.portes();dpi=PB.dpoly(u,v,PB.PISTE);dpo=PB.mini(np.hypot(u-a,v-b) for a,b in PT);ru=PB.drue(u,v);dr=LB.droutes(G,x,y);zz=np.arange(NZ)[None,None];terre=zz<gz[...,None];rng=np.random.default_rng(int(os.environ.get('GRAINE',6)));SOLi=np.arange(NU)[:,None],np.arange(NV)[None]
     couv=lambda V:(V[SOLi[0],SOLi[1],gz+3]|V[SOLi[0],SOLi[1],gz+4])
     BATm=~np.array(LB.nd.map_coordinates(LB.empreinte().astype(float),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)>.3)
     # une butte est un abri : la terre monte d'un metre en moins de 3 m
@@ -139,9 +139,9 @@ if __name__=='__main__':
     def ajoute(n,a,b,t): q=[n,round(float(a),2),round(float(b),2),(.05 if float(PB.dpoly(np.array(float(a)),np.array(float(b)),PB.PISTE))<-.3 else None),round(float(t),1)];aj.append(q);inst.append(q);met(V,n,q[1],q[2],(sol(q[1],q[2],H) if q[3] is None else q[3]),q[4])
     jouable=D_&~BATm;PLm=nd.map_coordinates(np.minimum(LB.sh.distance(LB.FO['place'],LB.sh.points(LB._x.astype(float),LB._y.astype(float))),50.),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)
     if POSE:
-        for passe in range(11):       # les ecrans d'abord : on coupe les longues vues, la meilleure place d'abord
+        for passe in range(18):       # les ecrans d'abord : on coupe les longues vues, la meilleure place d'abord
             P=np.argwhere(jouable[::14,::14])*14;P=P[dr[P[:,0],P[:,1]]>4.];LI=lignes(V|terre,gz,D_,P,48,E,45.,passe);print('ecrans, passe',passe,'lignes',len(LI),'sur',len(P)*48,'(%.1f %%), places %.3f'%(100*len(LI)/len(P)/48,len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',len(aj),flush=True)
-            if len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)<.05 or len(aj)>95: break
+            if len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)<.06 or len(aj)>165: break
             grand=passe<5;MO=GRAN if grand else MODU;par=(16.5,16.2,15) if grand else (12.5,9.4,12)
             GX=np.argwhere(D_[::10,::10]&(dr[::10,::10]>5.2)&~BATm[::10,::10]&(dpo[::10,::10]>4.)&(np.hypot(u-900,v)[::10,::10]>7)&(ru[::10,::10]>1.5))*10;viv=np.ones(len(LI),bool)
             for tour in range(34):
@@ -165,11 +165,11 @@ if __name__=='__main__':
         VF=np.zeros_like(V);nf=0
         for passe in range(30,36):
             P=np.argwhere(jouable[::14,::14])*14;P=P[dr[P[:,0],P[:,1]]>4.];LI=lignes(V|terre|VF,gz,D_,P,48,E,45.,passe);print('fourres, passe',passe,'lignes',len(LI),'places %.3f'%(len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',nf,flush=True)
-            if nf>=46 or len(LI)<25: break
+            if nf>=95 or len(LI)<25: break
             GX=np.argwhere(D_[::8,::8]&(dr[::8,::8]>4.6)&~BATm[::8,::8]&(dpo[::8,::8]>3.)&(np.hypot(u-900,v)[::8,::8]>6)&(ru[::8,::8]>2.6)&(PLm[::8,::8]>1.5))*8;viv=np.ones(len(LI),bool)
             for tour in range(16):
                 oc=nd.binary_dilation(couv(V)|BATm|(dr<4.4)|couv(VF),iterations=3);sc=notes(LI,viv,GX,gz,oc,E,24.,8.,8.8,8);b=int(np.argmax(sc));m=sc.flat[b]
-                if m<2 or nf>=46: break
+                if m<2 or nf>=95: break
                 c,o=GX[b//8],b%8;an=o*22.5;uu,vv=u[c[0],c[1]],v[c[0],c[1]];ca,sa=math.cos(math.radians(an)),math.sin(math.radians(an));nf+=1
                 for dx in(-1.35,0.,1.35): aj.append(['buisson_3',round(float(uu+dx*ca),2),round(float(vv+dx*sa),2),None,round(float(rng.uniform(0,360)))])
                 for s in np.arange(-2.,2.01,.2):

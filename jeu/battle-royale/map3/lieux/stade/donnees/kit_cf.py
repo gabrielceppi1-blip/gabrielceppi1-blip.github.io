@@ -56,6 +56,20 @@ def mur_long(B,L,h,m,faces,t=BLEU,g=0,pied=True):
 def fresque(B): mur_long(B,12.8,3.3,(EN['soleil'],EN['ciel']),lambda r,s:ec(B,r,'fresque',6.4,1.85,11.8,2.76,.012))
 def fresque2(B): mur_long(B,9.6,3.0,(EN['blanc'],EN['abricot']),lambda r,s:(ec(B,r,'stade',4.8,2.3,8.2,.9,.012),ec(B,r,'pub%d'%(2+(s>0)),4.8,1.2,6.4,.8,.012)),ORANGE,3)
 def mur_cour(B,g=0): mur_long(B,(8.,6.)[g],2.75,((EN['blanc'],EN['ciel']),(EN['abricot'],EN['blanc']))[g],lambda r,s:([ec(B,r,('blason','derby','gala','tactique')[(g+i*2+(s>0))%4],1.6+i*2.4,1.5,(1.3,1.1,1.1,2.)[(g+i*2+(s>0))%4],dz=.012) for i in range((3,2)[g])]),(BLEU,VERT)[g],g+5)
+def palis(B,L=8.,t=VERT,g=0):
+    "a fence of upright boards, coloured cap, a low hedge at its foot"
+    n=round(L/.24) if B.pres else 4;[bx(B,SOL,-L/2+L*i/n,-L/2+L*(i+1)/n-(.015 if B.pres else 0),-.03,.03,-.3,2.5+(.09*(i%2) if B.pres else 0),W_,"xXyYZ") for i in range(n)];[bx(B,SOL,-L/2,L/2,y,y+.05,h,h+.12,PE,"yYzZ",t) for y in(-.08,.03) for h in(.5,1.95)];[bx(B,SOL,x-.09,x+.09,-.09,.09,-.4,2.85,PE,"xXyYZ",t,True) for x in np.linspace(-L/2,L/2,4)];B.bloc(SOL,-L/2,L/2,-.05,.05,-.3,2.6);[kit_vt.masse(B,x,L/7,-.12,.85+.12*k,.24,k+g*5+11,.36) for k,x in enumerate((-L/4,L/4))]
+def rideau_(B,g=0):
+    "a tall clipped hedge in ONE mass from the ground to the top, 8.6 m long; g = 1: three rounded shrubs side by side"
+    if g: [kit_vt.masse(B,x,1.62,-.12,h,.62,k+5,.05*(-1)**k,8 if B.pres else None) for k,(x,h) in enumerate(((-2.75,4.0),(0.,4.45),(2.75,4.1)))]
+    else: kit_vt.masse(B,0,4.3,-.12,4.3,.6,3,0.,16 if B.pres else None)
+    B.bloc(SOL,-4.3,4.3,-.5,.5,0,4.2)
+def haie_t(B,L=6.):
+    "one clipped mass from the ground up, between two stone posts"
+    kit_vt.masse(B,0,L/2-.25,-.12,2.85,.34,31);[(bx(B,SOL,x-.22,x+.22,-.3,.3,-.5,2.5,EN['blanc'],"xXyY",0,True),bx(B,SOL,x-.28,x+.28,-.36,.36,2.5,2.62,BB,"xXyYzZ")) for x in(-L/2,L/2)];B.bloc(SOL,-L/2,L/2,-.3,.3,-.1,2.7)
+def panneaux(B,L=6.):
+    "painted boards in the colours of the club, with the posters of the match"
+    n=5;[bx(B,SOL,-L/2+L*i/n+.02,-L/2+L*(i+1)/n-.02,-.05,.05,.1,2.7,PE,"xXyYzZ",(BLEU,BL_,JAUNE,BL_,CIELP)[i],False) for i in range(n)];[bx(B,SOL,x-.05,x+.05,-.1,.1,-.4,2.8,PE,"xXyYZ",GRIS,True) for x in np.linspace(-L/2,L/2,n+1)];B.bloc(SOL,-L/2,L/2,-.06,.06,-.1,2.7);[ec(B,R((0,s*.05,0),(-s,0,0),(0,0,1)),k,x,1.5,1.0,dz=.012) for s in(-1,1) for k,x in(('derby',-L/n),('gala',L/n))]
 def mur_tir(B):
     """training wall: planks, painted targets"""
     L=8.4;h=3.2;bx(B,SOL,-L/2,L/2,-.10,.10,-.4,h,W_,"xXyYZ",0,True);[bx(B,SOL,x-.1,x+.1,-.2,.2,-.4,h+.1,PE,"xXyYZ",VERT) for x in np.linspace(-L/2,L/2,4)]
@@ -95,7 +109,7 @@ def pelouse_(B): pelouse(B)
 def echafaud(B):
     """a covered way of scaffold for the artists: cloth on both sides, one can walk through"""
     L=8.4;[B.tube([(x,y,0),(x,y,3.)],.045,PE,5,GRIS) for x in np.linspace(-L/2,L/2,5) for y in(-1.2,1.2)];[(bx(B,SOL,-L/2,L/2,y-.02,y+.02,.05,2.9,'ind_toile',"xXyYZ",t,True),[ec(B,R((s*2.1 if 0 else k*2.,y+s*.025,0),(-s,0,0),(0,0,1)),('gala','blason','derby')[k+1],0,1.55,1.2,dz=.01) for k in(-1,0,1) for s in(-1,1)]) for y,t in((-1.2,JAUNE),(1.2,BLEU))];[quad(B,[(-L/2,s*1.3,2.95),(L/2,s*1.3,2.95),(L/2,0,3.4),(-L/2,0,3.4)],(0,s*.3,q),'ind_toile',BL_,bute=q>0) for s in(-1,1) for q in(-1,1)]
-KC=dict(cf_car=car,cf_car2=lambda B:car(B,ORANGE,BL_),cf_car3=lambda B:car(B,VERT,JPALE),cf_semi=semi,cf_semi2=lambda B:semi(B,ORANGE,'derby'),cf_tv=lambda B:semi(B,VERT,'derby',True),cf_mobile=mobile,cf_mobile2=lambda B:mobile(B,ROUGE,BL_),cf_rouleaux=pile_rouleaux,cf_but=lambda B:but(B,0,0,0,0),cf_tente=tente,cf_tente2=lambda B:tente(B,ORANGE),cf_guichets=guichets,cf_fresque=fresque,cf_fresque2=fresque2,cf_mur=mur_cour,cf_mur2=lambda B:mur_cour(B,1),cf_mur_tir=mur_tir,cf_pub=pubhaut,cf_pub2=lambda B:pubhaut(B,1),cf_ecran=ecran_geant,cf_portique=portique,cf_ballon=gros_ballon,cf_drapeaux=drapeaux,cf_banc=banc_touche,cf_son=mur_son,cf_caisses=caisses,cf_barrieres=barrieres,cf_terre=terre,cf_tunnel=echafaud)
+KC=dict(cf_car=car,cf_car2=lambda B:car(B,ORANGE,BL_),cf_car3=lambda B:car(B,VERT,JPALE),cf_semi=semi,cf_semi2=lambda B:semi(B,ORANGE,'derby'),cf_tv=lambda B:semi(B,VERT,'derby',True),cf_mobile=mobile,cf_mobile2=lambda B:mobile(B,ROUGE,BL_),cf_rouleaux=pile_rouleaux,cf_but=lambda B:but(B,0,0,0,0),cf_tente=tente,cf_tente2=lambda B:tente(B,ORANGE),cf_guichets=guichets,cf_fresque=fresque,cf_fresque2=fresque2,cf_mur=mur_cour,cf_mur2=lambda B:mur_cour(B,1),cf_mur_tir=mur_tir,cf_rideau=rideau_,cf_rideau2=lambda B:rideau_(B,1),cf_mobile3=lambda B:mobile(B,VERT,JPALE),cf_palis=palis,cf_palis2=lambda B:palis(B,8.,BLEU,2),cf_haie=haie_t,cf_panneaux=panneaux,cf_pub=pubhaut,cf_pub2=lambda B:pubhaut(B,1),cf_ecran=ecran_geant,cf_portique=portique,cf_ballon=gros_ballon,cf_drapeaux=drapeaux,cf_banc=banc_touche,cf_son=mur_son,cf_caisses=caisses,cf_barrieres=barrieres,cf_terre=terre,cf_tunnel=echafaud)
 if __name__=='__main__':
     P=Paquet();v='vite' in sys.argv
     for n in KC:

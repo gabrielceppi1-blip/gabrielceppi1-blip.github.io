@@ -12,7 +12,7 @@ def ouvre_sol():
         z=np.load(AV)
         if np.abs(H[LB.I0:LB.I1,LB.J0:LB.J1]-z['H1']).max()<.02: H[LB.I0:LB.I1,LB.J0:LB.J1]=z['H0'];S[:,LB.I0:LB.I1,LB.J0:LB.J1]=z['S0']
     return H,S
-E=.25;U0,V0,Z0=-150.,-150.,-8.;NU,NV,NZ=1200,1000,150;NAGE=-7.9
+E=.25;U0,V0,Z0=-140.,-100.,-7.;NU,NV,NZ=1100,800,132;NAGE=-6.9
 KITS={}
 for f in(D+'pret/ht_kit',D+'../beton/pret/bf_kit',D+'../temoin/pret/tf_kit'):
     j=json.load(open(f+'.json'));b=open(f+'.bin','rb').read()
@@ -22,12 +22,16 @@ _M={}
 def nuage(n):
     if n not in _M:
         if n not in KITS: x,y,z=np.meshgrid(np.arange(-2.1,2.11,.15),np.arange(-.9,.91,.15),np.arange(0,1.4,.2));_M[n]=np.stack([x.ravel(),y.ravel(),z.ravel()],1);return _M[n]
-        a,b=KITS[n];c=a['col'];T=np.frombuffer(b,'<f4',c['n']*9,c['p']).reshape(-1,3,3).astype(float) if c['n'] else np.zeros((0,3,3));O=[np.zeros((0,3))]
-        for t in T:
-            l=max(np.linalg.norm(t[1]-t[0]),np.linalg.norm(t[2]-t[0]),np.linalg.norm(t[2]-t[1]));m=int(l/.17)+2;i,j=np.meshgrid(np.arange(m+1),np.arange(m+1));w=(i+j)<=m;i,j=i[w]/m,j[w]/m;O.append(t[0]+i[:,None]*(t[1]-t[0])+j[:,None]*(t[2]-t[0]))
-        if 'tf_conteneur' in n and n.endswith(('_ouvert','_traversant')):      # la poche entre une porte ouverte et le flanc : un bot s'y coince, on la bouche pour le calcul
-            x_,y_,z_=[k.ravel() for k in np.meshgrid(np.arange(2.3,3.6,.15),np.arange(1.25,1.75,.12),np.arange(.2,2.3,.2),indexing='ij')];O+=[np.stack([sx*x_,sy*y_,z_],1) for sx in((1,-1) if n.endswith('_traversant') else (1,)) for sy in(1,-1)]
-        Q=np.concatenate(O);_M[n]=np.unique(np.round(Q/.08).astype('i4'),axis=0)*.08
+        a,b=KITS[n];c=a['col'];T=np.frombuffer(b,'<f4',c['n']*9,c['p']).reshape(-1,3,3) if c['n'] else np.zeros((0,3,3),'f4');K_=[];O=[];np_=0
+        def tasse():          # une case de 8 cm = un entier : la memoire reste petite
+            if not O: return
+            Q=np.round(np.concatenate(O)/.08).astype(np.int64)+4096;K_.append(np.unique(Q[:,0]<<28|Q[:,1]<<14|Q[:,2]));O.clear()
+            if len(K_)>6: q=np.unique(np.concatenate(K_));K_.clear();K_.append(q)
+        for t in T:           # le plus long cote d'abord ; autant de rangs que la hauteur en demande, pas plus
+            L_=[np.linalg.norm(t[(k+1)%3]-t[k]) for k in range(3)];k=int(np.argmax(L_));A_,B_,C_=t[k],t[(k+1)%3],t[(k+2)%3];l=max(L_[k],1e-4);hh=np.linalg.norm(np.cross(B_-A_,C_-A_))/l;m=int(l/.17)+2;r_=int(hh/.17)+2
+            s,w=np.meshgrid(np.linspace(0,1,m+1,dtype='f4'),np.linspace(0,1,r_+1,dtype='f4'));s,w=s.ravel()[:,None],w.ravel()[:,None];O.append((A_+w*(C_-A_)+s*(1-w)*(B_-A_)).astype('f4'));np_+=len(s)
+            if np_>400000: tasse();np_=0
+        tasse();q=np.unique(np.concatenate(K_)) if K_ else np.zeros(0,np.int64);_M[n]=(np.stack([q>>28,(q>>14)&16383,q&16383],1)-4096).astype('f4')*np.float32(.08)
     return _M[n]
 def met(V,n,u,v,z,a):
     g=math.radians(a);c,s=math.cos(g),math.sin(g);Q=nuage(n);P=np.stack([Q[:,0]*c-Q[:,1]*s+u,Q[:,0]*s+Q[:,1]*c+v,Q[:,2]+z],1);I=np.floor((P-[U0,V0,Z0])/E).astype(int);w=((I>=0)&(I<[NU,NV,NZ])).all(1);V[tuple(I[w].T)]=True
@@ -131,7 +135,7 @@ if __name__=='__main__':
     H,S=ouvre_sol();ZL=LB.refait(H,S,G);co=LB.contour(G);fa=D+'donnees/ajouts_ht.json';dr_=lambda u,v:LB.droutes(G,*PB.W(np.array(u,float),np.array(v,float)));print('altitude du z local 0 : %.2f'%ZL)
     pb=lambda u,v,m:all(math.hypot(u-b[1],v-b[2])>b[5]+m if 'ronde' in b[0] else (lambda g:max(abs((u-b[1])*math.cos(g)+(v-b[2])*math.sin(g))-b[5],abs(-(u-b[1])*math.sin(g)+(v-b[2])*math.cos(g))-b[6])>m)(math.radians(b[4])) for b in PB.BAT)
     hand=[q for q in LB.I if q[3] is not None or bool(LB.zone(G,q[1],q[2])) and(dr_(q[1],q[2])>4.8 or any(q[0]==r[0] and abs(q[1]-r[1])+abs(q[2]-r[2])<.1 for r in PB.ROUTE))];print('objets a la main',len(hand),'sur',len(LB.I));garde=hand;clo=[];inst=list(hand);aj=[] if POSE and 'plus' not in sys.argv or not os.path.exists(fa) else json.load(open(fa));inst=inst+aj
-    u,v,x,y,h,gz,V=etat(inst,H,G);D_=PB.coeur(G,u,v);PT=PB.portes();dpo=np.minimum.reduce([np.hypot(u-a,v-b) for a,b in PT]);ru=PB.drue(u,v);dr=LB.droutes(G,x,y);zz=np.arange(NZ)[None,None];terre=zz<gz[...,None];rng=np.random.default_rng(5);SOLi=np.arange(NU)[:,None],np.arange(NV)[None]
+    u,v,x,y,h,gz,V=etat(inst,H,G);D_=PB.coeur(G,u,v);PT=PB.portes();dpo=PB.mini(np.hypot(u-a,v-b) for a,b in PT);ru=PB.drue(u,v);dr=LB.droutes(G,x,y);zz=np.arange(NZ,dtype=np.int16)[None,None];terre=zz<gz[...,None].astype(np.int16);rng=np.random.default_rng(5);SOLi=np.arange(NU)[:,None],np.arange(NV)[None]
     couv=lambda V:(V[SOLi[0],SOLi[1],gz+3]|V[SOLi[0],SOLi[1],gz+4])
     BATm=~np.array(LB.nd.map_coordinates(LB.empreinte().astype(float),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)>.3)
     # une butte est un abri : la terre monte d'un metre en moins de 3 m
@@ -141,10 +145,10 @@ if __name__=='__main__':
     jouable=D_&~BATm
     shop=np.minimum.reduce([np.hypot(u-a,v-b) for a,b in LB.SHOP]+[np.full(u.shape,99.)])
     if POSE:
-        for passe in range(11):       # les ecrans d'abord : on coupe les longues vues, la meilleure place d'abord
+        for passe in range(12):       # les ecrans d'abord : on coupe les longues vues, la meilleure place d'abord
             P=np.argwhere(jouable[::14,::14])*14;P=P[dr[P[:,0],P[:,1]]>4.];LI=lignes(V|terre,gz,D_,P,48,E,45.,passe);print('ecrans, passe',passe,'lignes',len(LI),'sur',len(P)*48,'(%.1f %%), places %.3f'%(100*len(LI)/len(P)/48,len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',len(aj),flush=True)
             MO=MODU12 if passe<5 else MODU;dl=22 if passe<5 else 12
-            if len(LI)<40 or len(aj)>70 or len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)<.075: break
+            if len(LI)<40 or len(aj)>185 or len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)<.075: break
             GX=np.argwhere(D_[::10,::10]&(dr[::10,::10]>5.6)&~BATm[::10,::10]&(dpo[::10,::10]>4.)&(ru[::10,::10]>4.4)&(shop[::10,::10]>8.))*10;viv=np.ones(len(LI),bool)
             for tour in range(22):
                 oc=nd.binary_dilation(couv(V)|BATm|(dr<5.),iterations=4);sc=notes(LI,viv,GX,gz,oc,E,24.,dl);sc[:,[1,3,5,7]]=0;b=int(np.argmax(sc));m=sc.flat[b]

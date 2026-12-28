@@ -23,29 +23,35 @@ BAT=dict(tour_a=B_(84.,-56.,0,rond(18.4),[0.,4.5,11.,18.]),tour_b=B_(99.,-9.,0,r
  controle=B_(-14.,-24.,-9,[(-13,-7),(9,-7),(13,-3),(13,3),(9,7),(-13,7)],[0.,3.6,7.2],grp=1),bureaux=B_(-62.,57.,7,[(-17,-5.5),(17,-5.5),(17,5.5),(3,5.5),(3,12),(-6,12),(-6,5.5),(-17,5.5)],[0.,3.4,6.8,10.2]),
  atelier=B_(8.,-49.,14,rc(-11,11,-6.5,6.5),[0.,4.]),pompes=B_(-122.,67.,38,rc(-8,8,-5,5),[0.,3.6]),chateau=B_(26.,56.,0,rond(4.8,12),[0.,19.]),
  citerne_a=B_(-84.,22.,0,rond(6.4,16),[8.4]),citerne_b=B_(-80.,6.5,0,rond(5.2,16),[6.2]),garde=B_(-40.,-52.,5,rc(-5,5,-3.2,3.2),[0.,3.2]),cantine=B_(2.,62.,-6,[(-10,-5),(10,-5),(10,5),(0,5),(-10,1)],[0.,3.8]),
- poste=B_(-68.,-31.,0,rc(-17,17,-13.5,13.5),[0.],0),halle=B_(68.,4.,0,rc(-9.5,9.5,-6,6),[0.,4.],grp=1),galerie=B_(-63.,-10.5,0,rc(-17,17,-1.9,1.9),[0.,3.1]),
+ poste=B_(-68.,-31.,0,rc(-17,17,-13.5,13.5),[0.],0),halle=B_(68.,4.,0,rc(-9.5,9.5,-6,6),[0.,4.],grp=1),galerie=B_(-63.,-10.5,0,rc(-17,23,-1.9,1.9),[0.,3.1]),
  **{n:B_(*CENTRE_C[n],0,[(x-CENTRE_C[n][0],y-CENTRE_C[n][1]) for x,y in ruban(P,1.3)],[0.]) for n,P in CONDUITE.items()})
 # les rues du dedans (axe) : asphalte, 6 m
 RUES=[[(-106,-3),(-88,-3.2),(-64,-4.),(-44,-1.5),(-20,-4.5),(4,-4.),(20,-9),(44,-22),(58,-31)],[(-30,-64),(-31.5,-46),(-34,-26),(-37,-3)],[(-26,79),(-26,56),(-32,41),(-50,38),(-58,29),(-58,-3)],[(17,78),(17,48),(30,37),(45,29),(48,18),(47.5,-6),(44,-22)]]
-PORTES=dict(turbines=[(-29,0),(29.2,-7),(-14,-12.5),(14,-12.5),(-4,12.5),(22,12.5),(-15,19),(13,19),(1,-18)],chaudiere=[(-6,-14),(13,-5),(-4,14)],controle=[(-14,0),(-4,-8),(-2,8)],bureaux=[(-8,-6.5),(10,-6.5),(-1.5,13),(18,0)],atelier=[(-4,-7.5),(6,-7.5),(12,2),(0,7.5)],pompes=[(-3,-6),(9,0)],garde=[(0,4.2),(6,0)],cantine=[(-4,-6),(6,6),(11,0)],chateau=[(0,-5.8)],tour_a=[(0,20.),(20.,0),(-20.,0),(0,-20.)],tour_b=[(-18,0),(18,0),(0,17),(0,-17)],tour_c=[(-14.5,0),(14.5,0)],halle=[(0,-7.5),(0,7.5),(10.5,0)],galerie=[(-18.5,0),(18.5,0),(-6,3),(6,-3)],citerne_a=[(7.6,-3)],citerne_b=[(6.5,-3)])
+PORTES=dict(turbines=[(-29,0),(29.2,-7),(-14,-12.5),(14,-12.5),(-4,12.5),(22,12.5),(-15,19),(13,19),(1,-18)],chaudiere=[(-6,-14),(13,-5),(-4,14)],controle=[(-14,0),(-4,-8),(-2,8)],bureaux=[(-8,-6.5),(10,-6.5),(-1.5,13),(18,0)],atelier=[(-4,-7.5),(6,-7.5),(12,2),(0,7.5)],pompes=[(-3,-6),(9,0)],garde=[(0,4.2),(6,0)],cantine=[(-4,-6),(6,6),(11,0)],chateau=[(0,-5.8)],tour_a=[(0,20.),(20.,0),(-20.,0),(0,-20.)],tour_b=[(-18,0),(18,0),(0,17),(0,-17)],tour_c=[(-14.5,0),(14.5,0)],halle=[(0,-7.5),(0,7.5),(10.5,0)],galerie=[(-18.5,0),(24.,0),(-6,3),(6,-3)],citerne_a=[(7.6,-3)],citerne_b=[(6.5,-3)])
 def portes(): return [tourne([q],BAT[n]['u'],BAT[n]['v'],BAT[n]['a'])[0] for n,P in PORTES.items() for q in P]
 contour_b=lambda n:tourne(BAT[n]['P'],BAT[n]['u'],BAT[n]['v'],BAT[n]['a'])
 CONTOUR=[L(*p[:2]) for p in _p['contour']];contour_l=lambda G=None:CONTOUR
 def dseg(U,V,a,b): dx,dy=b[0]-a[0],b[1]-a[1];t=np.clip(((U-a[0])*dx+(V-a[1])*dy)/(dx*dx+dy*dy+1e-9),0,1);return np.hypot(U-a[0]-dx*t,V-a[1]-dy*t)
-dligne=lambda U,V,P:np.minimum.reduce([dseg(U,V,a,b) for a,b in zip(P,P[1:])])
+def mini(L_):
+    """the smallest of many maps, one at a time in memory (the list of all of them took 2 GB)"""
+    o=None
+    for q in L_: o=np.array(q,float) if o is None else np.minimum(o,q)
+    return o
+def dligne(U,V,P):
+    x0,x1,y0,y1=np.min(U)-200,np.max(U)+200,np.min(V)-200,np.max(V)+200;Q=[(a,b) for a,b in zip(P,P[1:]) if max(a[0],b[0])>x0 and min(a[0],b[0])<x1 and max(a[1],b[1])>y0 and min(a[1],b[1])<y1] or list(zip(P,P[1:]))[:1];return mini(dseg(U,V,a,b) for a,b in Q)
 def dedans(P,U,V):
     r=np.zeros(np.shape(U),bool)
     for (x0,y0),(x1,y1) in zip(P,P[1:]+P[:1]):
         k=(y0>V)!=(y1>V);r^=k&(U<(x1-x0)*(V-y0)/((y1-y0) or 1e-9)+x0)
     return r
-def dpoly(U,V,P): d=np.minimum.reduce([dseg(U,V,a,b) for a,b in zip(P,P[1:]+P[:1])]);return np.where(dedans(P,U,V),-d,d)
+def dpoly(U,V,P): d=mini(dseg(U,V,a,b) for a,b in zip(P,P[1:]+P[:1]));return np.where(dedans(P,U,V),-d,d)
 def routes(G=None,ray=175):
     G=G or json.load(open(S+'equipes/final/pret3/m2_jeu.json'));o=[]
     for q in G['routes']:
         P=[L(*p[:2]) for p in (q['pts'] if isinstance(q,dict) else q)]
         if min(math.hypot(*p) for p in P)<ray: o.append(P)
     return o
-drue=lambda U,V:np.minimum.reduce([dligne(U,V,P) for P in RUES])
+drue=lambda U,V:mini(dligne(U,V,P) for P in RUES)
 coeur=lambda G,U,V:dedans(CONTOUR,U,V)|(dpoly(U,V,contour_b('pompes'))<6)
 TAL=8.2                                       # axe du talus plante, en metres depuis l'axe de la route
 def merlon(dr,ru,db,n=0.):
@@ -57,7 +63,7 @@ def haies(G=None):
     """the hedge of the road: five lengths of 4.2 m near the road, a hedge across, five lengths farther away… and a gap of 3 m at each change"""
     R_=routes(G);dr=lambda q:min(float(dligne(np.array(q[0]),np.array(q[1]),P)) for P in R_);o=[]
     def met(m,a,ec=3.3):
-        if dr(m)>4.95 and float(drue(*map(np.array,m)))>6. and min(float(dpoly(np.array(m[0]),np.array(m[1]),contour_b(b))) for b in BAT)>3.4 and float(dpoly(np.array(m[0]),np.array(m[1]),CONTOUR))<2.5 and all(math.dist(m,z[:2])>ec for z in o): o.append((round(m[0],2),round(m[1],2),round(a,1)))
+        if dr(m)>5.2 and float(drue(*map(np.array,m)))>6. and min(float(dpoly(np.array(m[0]),np.array(m[1]),contour_b(b))) for b in BAT)>3.4 and float(dpoly(np.array(m[0]),np.array(m[1]),CONTOUR))<2.5 and all(math.dist(m,z[:2])>ec for z in o): o.append((round(m[0],2),round(m[1],2),round(a,1)))
     for ip,P in enumerate(R_):
         Q=[];[Q.extend([(a[0]+(b[0]-a[0])*i/m,a[1]+(b[1]-a[1])*i/m) for i in range(m)]) for a,b in zip(P,P[1:]) for m in [max(1,int(math.dist(a,b)/.5))]]
         N=[]
@@ -68,12 +74,12 @@ def haies(G=None):
                 p,e=N[i];g=k//5;loin_=g%2;d=(9.9 if loin_ else 6.3);an=math.degrees(math.atan2(e[1],e[0]))
                 if abs(p[0])<150 and abs(p[1])<115:
                     w=lambda q:(p[0]-e[1]*q*sg,p[1]+e[0]*q*sg)
-                    if k%5==0: met(w(8.2),an+90,2.);met(w(12.),an+90,2.);i+=5;p,e=N[min(i,len(N)-1)]
+                    if k%5==0: met(w(6.5),an+90,2.);met(w(10.7),an+90,2.);met(w(14.6),an+90,2.);i+=5;p,e=N[min(i,len(N)-1)]
                     met((p[0]-e[1]*d*sg,p[1]+e[0]*d*sg),an)
                 k+=1;i+=8 if k%5 else 11
     return o
 # demi-cotes des objets hauts
-HAUTS=dict(ht_bois=(4.,1.),ht_bois2=(4.,1.),ht_camion=(5.4,1.3),ht_camion2=(5.6,1.3),ht_bobines=(4.3,1.),ht_cuve=(2.5,2.5),ht_cuve2=(3.9,1.5),ht_mur=(4.6,.3),ht_mur2=(4.6,.3),ht_groupe=(3.1,1.2),ht_tuyaux=(3.6,1.7),ht_rotor=(3.6,1.2),ht_remorque=(5.8,1.4),butte=(3.2,1.5),ht_armoires=(2.2,.5),ht_haie=(2.1,.65))
+HAUTS=dict(ht_bois=(4.,1.),ht_bois2=(4.,1.),ht_camion=(5.4,1.3),ht_camion2=(5.6,1.3),ht_bobines=(4.3,1.),ht_cuve=(2.5,2.5),ht_cuve2=(3.9,1.5),ht_mur=(4.6,.3),ht_mur2=(4.6,.3),ht_groupe=(3.1,1.2),ht_tuyaux=(3.6,1.7),ht_rotor=(3.6,1.2),ht_remorque=(5.8,1.4),butte=(3.2,1.5),ht_armoires=(2.2,.5),ht_haie=(2.1,.65),ht_barrage=(3.1,.35))
 # ensembles ranges, poses a la main : (nom, u, v, tour)
 MIS=[('ht_bois',38.4,55.6,0),('ht_bois2',38.8,40.4,0),('ht_bois2',33.2,24.4,90),('ht_bois',37.,24.4,90),('ht_bois',58,-4.5,0),('ht_bois2',66.6,-4.5,0),('ht_bois',62,13.8,0),
  ('ht_bobines',-43.5,-20,90),('ht_bobines',-44,-31,90),('ht_remorque',-60,-52,0),('ht_mur2',-76,-50.5,0),('ht_groupe',-92,-20,90),('ht_groupe',-92,-34,90),

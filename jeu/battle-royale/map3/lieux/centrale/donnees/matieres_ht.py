@@ -13,6 +13,9 @@ def tour(n,c,pe,g):
     le=np.minimum((y*5)%1,1-(y*5)%1);v=v*(1-.07*np.exp(-(le/.012)**2))[...,None]                                     # levees de coffrage
     co=s01((br(T,(90,3),g+2)-1.0)/1.5)[...,None];v=v*(1-.16*co)+np.array(pe)*.16*co;ecrit(n,v,78)
 tour('ht_tour_col',(233,229,217),(120,108,90),5);tour('ht_bande_col',(214,62,46),(96,30,24),25)
+def crepi(n,c,g,T=768):
+    v=np.array(c)*(1+.03*br(T,60,g)+.022*br(T,9,g+1)+.02*br(T,1.1,g+2))[...,None];co=s01((br(T,(70,2.5),g+3)-1.3)/1.4)[...,None];v=v*(1-.11*co);e=s01((br(T,7,g+4)-2.5)/.25)[...,None];v=v*(1-e)+np.array([188,182,170])*(.95+.04*br(T,1.5,g+5))[...,None]*e;ecrit('ht_crepi_%s_col'%n,v,76)
+for n_,c_,g_ in(('blanc',(238,234,223),61),('jaune',(244,204,120),71),('corail',(236,142,112),81),('bleu',(142,188,214),91),('menthe',(168,212,186),101)): crepi(n_,c_,g_)
 I=Image.new('RGBA',(1024,1024),(0,0,0,0));d=ImageDraw.Draw(I)
 _o=[f for f in glob.glob('/usr/share/fonts/**/*.ttf',recursive=True) if any(k in f for k in('Oswald','Anton','LiberationSansNarrow-Bold'))];F=(sorted(_o)+['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'])[0]
 def ens(x,y,w,h,t,fond=None,enc=(245,243,235),bord=None,k=.62):

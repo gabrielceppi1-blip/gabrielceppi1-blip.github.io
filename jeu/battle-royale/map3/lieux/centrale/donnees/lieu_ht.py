@@ -10,7 +10,7 @@ RY=190;I0,I1,J0,J1=[int(round(q)) for q in(R_-O[1]-RY,R_-O[1]+RY,R_+O[0]-RY,R_+O
 def bruit(l,g): b=nd.gaussian_filter(np.random.default_rng(g).standard_normal(U.shape),l,mode='wrap');return b/b.std()
 contour=PB.contour_l;dedans=PB.dedans
 def zone(G,u,v): u,v=np.asarray(u,float),np.asarray(v,float);return PB.coeur(G,u,v)|(PB.dpoly(u,v,PB.CONTOUR)<2.6)
-def droutes(G,x,y): u,v=L(np.asarray(x,float),np.asarray(y,float));return np.minimum.reduce([PB.dligne(u,v,P) for P in PB.routes(G,175)])
+def droutes(G,x,y): u,v=L(np.asarray(x,float),np.asarray(y,float));return PB.mini(PB.dligne(u,v,P) for P in PB.routes(G,175))
 SOLS=[n for n,b in PB.BAT.items() if b['sol']];DB={n:PB.dpoly(U,V,PB.contour_b(n)) for n in PB.BAT};DBM=np.minimum.reduce([DB[n] for n in PB.BAT if n!='poste']);DBT=np.minimum(DBM,DB['poste']);RU=PB.drue(U,V)
 def empreinte(): return DBM
 BATS=[];ZB={};I=[];ARB=[];COF=[];SHOP=[]
@@ -36,10 +36,9 @@ def refait(H,S,G):
     for n in SOLS: d=DB[n];r=9. if PB.BAT[n]['grp'] else 6.;e=1-s01((d-2.4)/r);w=e/(np.maximum(d,0)+.6);poi=np.maximum(poi,e);som+=w;acc+=w*(ZB[n]-.17)
     cible=cible*(1-poi)+acc/np.maximum(som,1e-9)*poi
     for n in SOLS:
-        if n!='poste' and 'conduite' not in n: cible=np.where(DB[n]<-.4,cible-.45,cible)
-    b=PB.BAT['tour_a'];cible=np.where(np.hypot(U-b['u'],V-b['v'])<13.6,np.minimum(cible,ZB['tour_a']-1.9),cible)          # le bassin a sec
-    me=PB.merlon(dr,RU,DBT,bruit(6.,7));cible=cible+me
-    objets(G)
+        if n!='poste' and 'conduite' not in n: cible=np.where(DB[n]<-.4,cible-.25,cible)
+    b=PB.BAT['tour_a'];cible=np.where(np.hypot(U-b['u'],V-b['v'])<13.6,np.minimum(cible,ZB['tour_a']-1.38),cible)          # le bassin a sec
+    objets(G);BA=[q for q in I if q[0].startswith('ht_barrage')];me=PB.merlon(dr,RU,DBT,bruit(6.,7));me=me*s01((PB.mini(np.hypot(U-q[1],V-q[2]) for q in BA)-3.4)/2.4) if BA else me;cible=cible+me
     for u,v,a in BUT: cible=np.maximum(cible,cible+PB.butte(U,V,u,v,a)*s01((DBT-1.5)/2.)*s01((RU-3.2)/2.))
     pr=PB.dpoly(U,V,PB.CONTOUR);m=s01((dr-4.3)/2.6)*np.where((pr<2.)|(DB['pompes']<5),1.,0.);m=nd.gaussian_filter(m,1.)*(dr>4.3);new=h*(1-m)+cible*m;H[I0:I1,J0:J1]=np.where(np.abs(new-h)>1e-3,new+ZL,h0)
     aj=json.load(open(D+'donnees/ajouts_ht.json')) if os.path.exists(D+'donnees/ajouts_ht.json') else [];aplanit(H,I+aj,ZL)
@@ -64,16 +63,33 @@ def _w(n,x,y): b=PB.BAT[n];return PB.tourne([(x,y)],b['u'],b['v'],b['a'])[0]
 def _pied(u,v,a,l,w): return min(_HL(u+x*math.cos(math.radians(a))-y*math.sin(math.radians(a)),v+x*math.sin(math.radians(a))+y*math.cos(math.radians(a))) for x in(-l,0,l) for y in(-w,w))
 CAM=('ht_camion','ht_camion3','ht_camion2','ht_camion','ht_remorque','ht_camion3','ht_camion2')
 def objets(G):
-    I.clear();ARB.clear();COF.clear();BUT.clear();q=random.Random(21);kc=0
+    I.clear();PB.ROUTE.clear();ARB.clear();COF.clear();BUT.clear();q=random.Random(21);kc=0
     def loin_shop(u,v,m): return all(math.hypot(u-a,v-b)>m for a,b in SHOP)
     for e in list(PB.MIS)+list(PB.ecrans()):
         n,u,v,a=e[:4]
-        if not loin_shop(u,v,7.5): continue
+        if not loin_shop(u,v,7.5) or min(float(PB.dpoly(np.array(u),np.array(v),PB.contour_b(b))) for b in PB.BAT if b!='poste')<PB.HAUTS[n][1]+.7: continue
         if n in('ht_camion','ht_camion2'): n=CAM[kc%7];kc+=1
         if n=='butte': k=len(BUT);BUT.append((u,v,a));I.append([('ht_bosquet','ht_bosquet2')[k%2],u,v,None,a+180*(k%3==0)]);c,s=math.cos(math.radians(a)),math.sin(math.radians(a));sg=1 if k%2 else -1;ARB.append([('sapin_pin','arbre_bouleau','sapin_n1','arbre_chene')[k%4],round(u+c*4.1*sg,2),round(v+s*4.1*sg,2),round(q.uniform(0,360))]);continue
         I.append([n,u,v,None,a])
+        if len(e)>4 and e[4]==12: PB.ROUTE.append(I[-1])
+    # barrages en chicane : deux murs decales de 13 m, chacun sur une moitie de la route ; 4 m restent ouverts
+    RO=PB.routes(G);k=0
+    for ip,P in enumerate(RO):
+        s_=9.;gp=[]
+        for a,b in zip(P,P[1:]):
+            l=math.dist(a,b)
+            while s_<l: gp.append((a[0]+(b[0]-a[0])*s_/l,a[1]+(b[1]-a[1])*s_/l,(b[0]-a[0])/l,(b[1]-a[1])/l));s_+=1.
+            s_-=l
+        i=0
+        while i<len(gp)-14:
+            pr=[(x-ey*2.95*sg,y+ex*2.95*sg,math.degrees(math.atan2(ey,ex))+90) for (x,y,ex,ey),sg in((gp[i],1),(gp[i+13],-1))];ok=all(float(PB.dpoly(np.array(x),np.array(y),PB.CONTOUR))<0 and float(PB.drue(np.array(x),np.array(y)))>8. and loin_shop(x,y,9.) and all(math.hypot(x-o[1],y-o[2])>9.5 for o in PB.ROUTE) and all(float(PB.dligne(np.array(x),np.array(y),Q))>9. for j,Q in enumerate(RO) if j!=ip) for x,y,_ in pr)
+            if ok:
+                for m,(x,y,t) in enumerate(pr): I.append([('ht_barrage','ht_barrage2')[(k+m)%2],round(x,2),round(y,2),None,round(t,1)]);PB.ROUTE.append(I[-1])
+                k+=1;i+=36
+            else: i+=2
+    print('barrages',k,'camions sur la route',sum('barrage' not in q[0] for q in PB.ROUTE))
     for k,(u,v,a) in enumerate(PB.haies(G)):
-        if loin_shop(u,v,6.): I.append([('ht_haie','ht_haie2','ht_haie3')[k%3],u,v,None,a+180*(k%2)])
+        if loin_shop(u,v,6.) and all(math.hypot(u-q[1],v-q[2])>(3.6 if 'barrage' in q[0] else 5.4) for q in PB.ROUTE): I.append([('ht_haie','ht_haie2','ht_haie3')[k%3],u,v,None,a+180*(k%2)])
     def lib(u,v,m): return loin_shop(u,v,4.) and all(math.hypot(u-o[1],v-o[2])>m+(4.4 if o[0].startswith(('ht_cam','ht_rem','ht_mur','ht_bois','ht_bob','ht_tuy','ht_cuve')) else 2.3) for o in I) and min(float(PB.dpoly(np.array(u),np.array(v),PB.contour_b(n))) for n in PB.BAT)>m
     # devant les batiments : bancs, bacs a fleurs, barrieres, isolateurs, armoires
     for n,B_,x,y,a in(('ht_banc','bureaux',-12.5,-6.6,180),('ht_bac','bureaux',-4.6,-6.7,0),('ht_bac','bureaux',5.4,-6.7,0),('ht_banc','bureaux',13.4,-6.6,180),('ht_bac','cantine',-7.6,-6.4,0),('ht_banc','cantine',-1.6,-6.2,180),('ht_banc','cantine',8.4,-6.2,180),('ht_bac','controle',-8.,-8.4,0),('ht_bac','controle',3.4,-8.4,0),('ht_banc','controle',7.,-8.2,180),('ht_bac','garde',-2.6,4.,0),('ht_chantier','garde',8.6,1.,90),('ht_isolateurs','poste',-14.6,0.,0),('ht_isolateurs','poste',3.6,-11.,90),('ht_isolateurs','poste',14.,-1.2,20),('tf_palette','atelier',-9.4,-8.4,8),('tf_caisse_g','atelier',-2.2,-8.3,0),('tf_bidons_bleus','atelier',12.6,-3.6,0),('ht_isolateurs','atelier',-5.4,8.,14),('tf_caisse_p','halle',2.6,-7.6,0),('tf_palette','halle',-7.4,-7.4,0),('ht_banc','chateau',5.6,-2.4,90),('ht_bac','chateau',-3.6,-5.2,0),('ht_chantier','tour_c',0.,-15.4,0),('ht_chantier','tour_c',15.4,4.4,80),('tf_bloc','tour_c',-9.6,-13.4,30),('tf_palette','tour_c',-14.6,-7.4,60),('ht_armoires','tour_a',-20.6,9.6,-64),('ht_armoires','tour_b',-10.4,14.8,35),('ht_banc','tour_a',10.4,17.6,-30),('ht_bac','tour_a',-9.2,18.6,26),('ht_bac','tour_b',9.6,-15.2,32),('ht_chantier','turbines',-31.4,-4.8,90),('tf_caisse_g','turbines',-30.6,7.2,4),('ht_isolateurs','turbines',-30.4,-9.4,0),('tf_bidons_bleus','turbines',-8.2,-13.2,0),('ht_bac','turbines',-22.6,-12.9,0),('ht_bac','turbines',9.4,-12.9,0),('ht_banc','turbines',18.4,-12.9,180),('ht_banc','turbines',3.6,12.9,0),('ht_bac','turbines',-8.4,13.,0),('tf_caisse_g','chaudiere',9.4,5.6,10),('tf_palette','chaudiere',8.4,8.8,0),('ht_armoires','chaudiere',14.,-1.8,90)):

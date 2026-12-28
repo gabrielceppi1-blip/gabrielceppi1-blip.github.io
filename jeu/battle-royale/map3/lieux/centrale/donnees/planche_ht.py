@@ -8,7 +8,7 @@ VERTP,ROUT='ind_ht_pre','ind_ht_rue'
 for n_,c_,k_ in((VERTP,'nat_sol0.webp',4.),(ROUT,'sol_asphalte',4.)): pass
 import shapely as sh
 def sol_(B):
-    st=1.5;uu=np.arange(-176,176,st);vv=np.arange(-130,130,st);Ug,Vg=np.meshgrid(uu,vv,indexing='ij');x,y=PB.W(Ug,Vg);h=LB.nd.map_coordinates(H,[LB.R_-y,x+LB.R_],order=1)-ZL;dr=LB.droutes(G,x,y);c=lambda P:sh.contains_xy(P,(x+st/2).ravel(),(y+st/2).ravel()).reshape(x.shape);ru=c(LB.FO['rue'])|(dr<4.1);pl=c(LB.FO['place']);da=c(LB.FO['dalle']);po=PB.dpoly(Ug,Vg,PB.contour_b('poste'))<1.
+    st=(3. if os.environ.get('VUE')=='A' else 2.);uu=np.arange(-176,176,st);vv=np.arange(-130,130,st);Ug,Vg=np.meshgrid(uu,vv,indexing='ij');x,y=PB.W(Ug,Vg);h=LB.nd.map_coordinates(H,[LB.R_-y,x+LB.R_],order=1)-ZL;dr=LB.droutes(G,x,y);c=lambda P:sh.contains_xy(P,(x+st/2).ravel(),(y+st/2).ravel()).reshape(x.shape);ru=c(LB.FO['rue'])|(dr<4.1);pl=c(LB.FO['place']);da=c(LB.FO['dalle']);po=PB.dpoly(Ug,Vg,PB.contour_b('poste'))<1.
     ni,nj=h.shape;T={}
     for i in range(ni-1):
         for j in range(nj-1): T.setdefault('ind_vt_toit' if ru[i,j] else PV if pl[i,j] else DL if da[i,j] else MS if po[i,j] else 'ind_herbe',[]).append((i,j))
@@ -28,5 +28,8 @@ def arbre(k):
 P_=Paquet();fab(P_,'ht_solarbre0',arbre(0),2);fab(P_,'ht_solarbre1',arbre(1),2);P_.ecrit(D+'essai/ht_solarbre',{**b.MATS,**kit31.MATS31,**kit_bf.MATB,**MATV})
 for n,u,v,a in LB.ARB: out.append('ht_solarbre%d@%g,%g,%g,%g'%(n.startswith('sapin'),u,v,LB._HL(u,v),a))
 z=lambda u,v,h:'%g,%g,%g'%(u,v,LB._HL(u,v)+h);w=lambda n,x,y,h:'%g,%g,%g'%(*LB._w(n,x,y),LB.ZB[n]+h)
-V=[eval(q,dict(z=z,w=w)) for q in A[5:]] or ['-165,-150,95>8,-8,6,50',z(-101,-3,1.7)+'>'+z(-40,2,7)+',72',z(47,-21,1.7)+'>'+w('tour_a',0,0,13)+',74',z(-58,24,1.7)+'>'+w('turbines',-20,0,7)+',74',w('poste',-14.4,-10.5,1.7)+'>'+w('poste',4,6,4)+',76',z(18,69,1.7)+'>'+w('cantine',2,-1,2.5)+',74' if 0 else z(-24,46,1.7)+'>'+w('bureaux',6,-2,4)+',72',w('turbines',-26.,-4.6,1.7)+'>'+w('turbines',6,1,4)+',80',w('controle',-3.4,3.2,5.3)+'>'+w('controle',9,-1.2,4.7)+',80']
+V=[eval(q,dict(z=z,w=w)) for q in A[5:]] or ['-165,-150,95>8,-8,6,50',z(-74,-5,1.7)+'>'+w('turbines',-20,0,8)+',74',z(66,-28,1.7)+'>'+w('tour_a',0,0,15)+',78',z(-61,22.5,1.7)+'>'+w('turbines',-20,0,7)+',74',w('poste',-14.7,11.6,1.7)+'>'+w('poste',1,-7,3.6)+',76',z(18,69,1.7)+'>'+w('cantine',2,-1,2.5)+',74' if 0 else z(-24,46,1.7)+'>'+w('bureaux',6,-2,4)+',72',w('turbines',-26.,-4.6,1.7)+'>'+w('turbines',6,1,4)+',80',w('controle',2.2,4.6,5.4)+'>'+w('controle',10,-1.6,4.5)+',80']
+# en deux moities (VUE=A : vue generale ; VUE=B : a hauteur de joueur) : moins de 2 Go chacune
+VU=os.environ.get('VUE')
+if VU: V=V[:1] if VU=='A' else V[1:];CA=[tuple(map(float,q.split('>')[0].split(',')[:2])) for q in V];PET=('tf_','bf_','ht_bac','ht_banc','ht_iso','ht_lampe','ht_chantier','ht_armoires');out=[o for o in out if o.startswith(('entrepot','ht_sol')) or (not o.startswith(PET) if VU=='A' else min(math.hypot(float(o.split('@')[1].split(',')[0])-x,float(o.split('@')[1].split(',')[1])-y) for x,y in CA)<38)]
 OUT=D+(A[0] if A else 'planche.jpg');cols,wi,he,spp=(A[1:5] if len(A)>4 else ['2','800','480','16']);src=open(D+'donnees/rendu_ht.py').read();sys.argv=['x','scene',OUT,cols,wi,he,*out,'spp='+spp,'sol=non','--',*V];exec(compile(src,'rendu_ht','exec'),{'__name__':'__main__','__file__':D+'donnees/rendu_ht.py'})

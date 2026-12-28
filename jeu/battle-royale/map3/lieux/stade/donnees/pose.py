@@ -51,13 +51,13 @@ for n in list(C['inst']):
     if not O: del C['inst'][n]
 C['coffres']=[q for q in C['coffres'] if q[4]!=NOM and not dans(q[0],q[1])];C['bat']=[b for b in C['bat'] if b['n'] not in MIENS];C['panneaux']=[q for q in C['panneaux'] if not dans(q[1],q[2])]
 f=lambda u,v,z,a:[*(round(k,3) for k in PB.W(u,v)),round(z+ZL,3),round((PB.TOUR+a)%360,2)]
-def au_sol(u,v,n):
-    """at the lowest of its corners, so that nothing floats"""
-    x,y=PB.W(u,v);return round(min(sol(x+a,y+b) for a in(-.7,0,.7) for b in(-.7,0,.7)) if not n.startswith(('bf_buse','tf_cont')) else sol(x,y)-.06,3)
+def au_sol(u,v,n,a=0):
+    """at the lowest point of its foot, so that nothing floats, long walls and hedges included"""
+    hx,hy=PB.HAUTS.get(n,(.6,.6));t=math.radians(a);hx,hy=hx*.92,hy*.9;Q=[PB.W(u+x*math.cos(t)-y*math.sin(t),v+x*math.sin(t)+y*math.cos(t)) for x in(-hx,-hx/2,0,hx/2,hx) for y in(-hy,hy)];return round(min(sol(*q) for q in Q),3)
 for n,u,v,z,a in LB.BATS: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q+[1,0])   # la taille (1) est obligatoire : sans elle les portes du batiment naissent sans position (NaN)
 for n,u,v,z,a in B['garde']+B['cloture']+aj:
     q=f(u,v,0 if z is None else z,a);
-    if z is None: q[2]=au_sol(u,v,n)
+    if z is None: q[2]=au_sol(u,v,n,a)
     if not n.startswith(('bf_','tf_','vt_','cf_')): old=next((o for o in C['inst'].get(n,[]) if len(o)>4),None);q=q+list(old[4:]) if old else q
     C['inst'].setdefault(n,[]).append(q)
 for n,u,v,a in LB.ARB: x,y=PB.W(u,v);old=next((o for o in C['inst'].get(n,[]) if len(o)>4),[0]*4);C['inst'].setdefault(n,[]).append([round(x,3),round(y,3),round(sol(x,y)-.05,3),a]+list(old[4:]))

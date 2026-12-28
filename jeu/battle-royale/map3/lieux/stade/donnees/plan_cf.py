@@ -21,7 +21,7 @@ BAT={
  'piscine':dict(u=-88,v=46,a=-20,g='B',Z=[0,3.4],P=rc(-9,9,-12,12),quoi="centre de soins : bassin vide carrele, salle de kine, solarium a 4, toit"),
  'internat':dict(u=-88,v=-46,a=12,g='B',Z=[0,3.6,6.7,9.8],P=[(-8,-13),(8,-13),(8,10),(2,13),(-8,13)],quoi="internat des jeunes : cantine, chambres, balcons, toit"),
  'foot5':dict(u=-34,v=80,a=5,g='B',Z=[0],P=rc(-15,15,-8,8),quoi="foot a cinq couvert : charpente de bois en arc, toile claire, petite tribune, coursive a 2,8"),
- 'gardien':dict(u=17,v=76,a=-9,g='B',Z=[0,3.4,6.4],P=rc(-9,9,-6,6),quoi="maison du gardien et buvette d'ete, en L, treille"),
+ 'gardien':dict(u=16,v=81,a=-9,g='B',Z=[0,3.4,6.4],P=rc(-9,9,-6,6),quoi="maison du gardien et buvette d'ete, en L, treille"),
  'dojo':dict(u=62,v=78,a=16,g='B',Z=[0,2.8],P=rc(-11,11,-8,8),quoi="dojo : tatamis, vestiaire, toit-jardin"),
  'serre':dict(u=-80,v=84,a=-8,g='B',Z=[0],P=rc(-13,13,-5,5),quoi="serre a gazon : tables de semis, passerelle de vitrier"),
  'chaufferie':dict(u=-111,v=4,a=14,g='B',Z=[0,2.9],P=rc(-7,7,-7,7),quoi="chaufferie de brique, cheminee, cuves, passerelle"),
@@ -29,8 +29,8 @@ BAT={
  'poste':dict(u=94,v=8,a=-8,g='B',Z=[0,3.6,6.8],P=rc(-6,6,-10,10),quoi="poste de controle et de premiers secours"),
  'scene':dict(u=16,v=0,a=-84,g='M',Z=[1.5],P=rc(-14.8,14.8,-5,5.5),quoi="scene de concert en montage : plateau a 1,5, fond d'echafaudage de 8 m, coulisses, tours de levage"),
  'regie':dict(u=-14,v=-3,a=10,g='M',Z=[0,2.8],P=rc(-3.5,3.5,-2.7,2.7),quoi="tour de regie : deux planchers, bache, echelles des deux cotes"),
- 'mat_n':dict(u=33,v=39,a=0,g='M',Z=[0,10.5],P=rc(-3.3,3.3,-3.5,3.4),quoi="pied de mat d'eclairage habitable, echelle, nid a 14"),
- 'mat_s':dict(u=-52,v=-40,a=0,g='M',Z=[0,10.5],P=rc(-3.3,3.3,-3.5,3.4),quoi="second mat")}
+ 'mat_n':dict(u=33,v=39,a=0,g='M',Z=[0,10.5],P=rc(-3.6,3.6,-3.8,3.4),quoi="pied de mat d'eclairage habitable, echelle, nid a 14"),
+ 'mat_s':dict(u=-52,v=-40,a=0,g='M',Z=[0,10.5],P=rc(-3.6,3.6,-3.8,3.4),quoi="second mat")}
 # murs d'enceinte et murs de cour (2,6 m, crepi, grilles pleines, fresques, lierre) : a, b, place du portillon (0 a 1, None = plein), largeur du portillon ; une rue qui les coupe y ouvre un portail
 MURS=[((-51,30),(-37,38),.5,3.2),((15,41),(26,38),None,0),((29,36),(40,27),.45,3.),((39,-13),(33,-31),.35,3.2),((33,-31),(5,-34),.3,3.4),((-48,-29),(-42,-34),None,0),
  ((-37,50),(-46,73),.55,3.),((11,52),(14,69),.4,3.),((35,42),(54,76),.75,3.),((-97,49),(-104,14),.5,3.),((-72,8),(-104,8),.3,3.),((-72,-20),(-81,-34),.5,3.),((-72,27),(-81,37),.4,3.),((-43,-47),(-50,-61),.5,3.),((-6,-50),(17,-58),.7,3.2),((35,-52),(59,-42),.5,3.4),((56,16),(88,13),.6,3.),((57,-14),(61,-25),.4,3.),((-19,80),(6,78),.5,3.),((28,78),(51,80),.4,3.),((-67,82),(-49,78),.5,3.),((-80,-58),(-68,-66),.5,3.),((-49,-68),(-28,-60),.3,3.2),((77,53),(74,76),.5,3.),((88,-38),(100,-30),.4,3.),((-88,-60),(-90,-74),.5,2.8),((90,18),(91,32),.5,3.),((40,-62),(72,-68),.4,3.4),((-103,-6),(-97,-34),.45,3.),((-62,78),(-60,96),None,0)]
@@ -44,8 +44,8 @@ def murs():
 # passages traversants au rez-de-chaussee des tribunes (vomitoires, tunnel) : corps, x, y de deux points, largeur
 PASSAGES=[(n,(x,-9.5 if n=='kop' else -11 if n=='honneur' else -8.5 if n=='visiteurs' else -9),(x,9.5 if n=='kop' else 11 if n=='honneur' else 8.5 if n=='visiteurs' else 9),w,q) for n,x,w,q in(('honneur',-22,2.4,'vomitoire'),('honneur',0,3.4,'tunnel'),('honneur',20,2.4,'vomitoire'),('kop',-13,2.6,'vomitoire'),('kop',9,3.2,'buvettes'),('visiteurs',-9,2.6,'vomitoire'),('visiteurs',8,2.6,'secours'),('populaire',-9,2.8,'vomitoire'),('populaire',9,3.2,'grande porte'))]
 PLACE=[(-2,-70),(8,-40),(12,-33),(38,-34),(50,-42),(52,-66),(30,-74)]    # parvis
-RUES=[([(-30,-86),(-26,-68),(-6,-62),(4,-52),(5,-36),(-2,-27)],3.2),([(-104,-20),(-92,-18),(-78,-24)],3.),([(108,-10),(92,-10),(66,-14),(58,-20)],3.4),([(66,-14),(66,2),(61.5,12),(60.5,23),(49,35),(41,32)],3.),([(-94,14),(-86,24),(-74,36),(-46,37)],3.),([(49,35),(47,58),(38,72)],3.),([(-74,36),(-63,60),(-36,65),(-10,62.5),(14,66),(36,61),(47,58)],2.8)]
-HAUTS=dict(cf_car=(6.,1.35),cf_semi=(7.2,1.3),cf_tv=(7.2,1.3),cf_mobile=(3.7,2.),cf_rouleaux=(2.8,.8),cf_but=(3.7,1.),cf_tente=(2.7,2.7),cf_guichets=(4.5,1.4),cf_fresque=(6.5,.3),cf_fresque2=(4.9,.3),cf_mur=(4.1,.3),cf_mur2=(3.1,.3),cf_mur_tir=(4.3,.25),cf_pub=(3.7,.8),cf_ecran=(6.3,1.3),cf_portique=(9.,.7),cf_ballon=(2.7,2.7),cf_drapeaux=(4.8,.3),cf_banc=(3.3,.6),cf_son=(1.95,.55),cf_caisses=(2.1,.55),cf_barrieres=(3.5,.35),cf_terre=(4.2,2.4),cf_tunnel=(4.3,1.35),vt_rideau=(4.4,.65),vt_rideau2=(4.4,.65),vt_etals=(3.4,1.1),vt_kiosque=(1.7,1.4),vt_camionnette=(2.7,1.05),vt_camionnette2=(2.7,1.05),vt_camion_glace=(2.7,1.1),vt_haie2=(3.9,.6),vt_bac=(1.,.6),vt_velos=(2.4,1.3),vt_terrasse=(1.5,1.5))
+RUES=[([(-30,-86),(-26,-68),(-6,-62),(4,-52),(5,-36),(-2,-27)],3.2),([(-104,-20),(-92,-18),(-78,-24)],3.),([(108,-10),(92,-10),(66,-14),(58,-20)],3.4),([(66,-14),(66,2),(61.5,12),(60.5,23),(49,35),(41,32)],3.),([(-94,14),(-86,24),(-74,36),(-46,37)],3.),([(49,35),(47,58),(38,72)],3.),([(-74,36),(-63,59),(-49,67),(-34,67),(-20,60.5),(-6,60.5),(8,69),(22,69),(34,60.5),(47,58)],2.8)]
+HAUTS=dict(cf_car=(6.,1.35),cf_semi=(7.2,1.3),cf_tv=(7.2,1.3),cf_mobile=(3.7,2.),cf_rouleaux=(2.8,.8),cf_but=(3.7,1.),cf_tente=(2.7,2.7),cf_guichets=(4.5,1.4),cf_fresque=(6.5,.3),cf_fresque2=(4.9,.3),cf_mur=(4.1,.3),cf_palis=(4.1,.45),cf_palis2=(4.1,.45),cf_haie=(3.1,.4),cf_rideau=(4.4,.65),cf_rideau2=(4.4,.65),cf_panneaux=(3.1,.3),cf_mur2=(3.1,.3),cf_mur_tir=(4.3,.25),cf_pub=(3.7,.8),cf_ecran=(6.3,1.3),cf_portique=(9.,.7),cf_ballon=(2.7,2.7),cf_drapeaux=(4.8,.3),cf_banc=(3.3,.6),cf_son=(1.95,.55),cf_caisses=(2.1,.55),cf_barrieres=(3.5,.35),cf_terre=(4.2,2.4),cf_tunnel=(4.3,1.35),vt_rideau=(4.4,.65),vt_rideau2=(4.4,.65),vt_etals=(3.4,1.1),vt_kiosque=(1.7,1.4),vt_camionnette=(2.7,1.05),vt_camionnette2=(2.7,1.05),vt_camion_glace=(2.7,1.1),vt_haie2=(3.9,.6),vt_bac=(1.,.6),vt_velos=(2.4,1.3),vt_terrasse=(1.5,1.5))
 HAUTS.update({k+q:HAUTS[k] for k in('cf_car','cf_semi','cf_mobile','cf_tente','cf_pub') for q in('2','3')})
 RDCF={'club':['vdvDv','fdf','vfv','v','dv'],'internat':['fdf','fffdf','ff','fd','fdfffdf'],'gardien':['fdf','fd','fdf','ff'],'poste':['fd','GfG','df','fGf']}
 def portes():
@@ -62,9 +62,14 @@ def dedans(C,u,v):
     r=np.zeros(np.shape(u),bool)
     for a,b in zip(C,C[1:]+C[:1]): r^=((a[1]>v)!=(b[1]>v))&(u<(b[0]-a[0])*(v-a[1])/(b[1]-a[1]+1e-12)+a[0])
     return r
+def mini(it):
+    "running minimum: never keeps more than two grids in memory (the list version took 7.9 GB)"
+    r=None
+    for a in it: r=a if r is None else np.minimum(r,a)
+    return r
 def dseg(U,V,a,b): t=np.clip(((U-a[0])*(b[0]-a[0])+(V-a[1])*(b[1]-a[1]))/((b[0]-a[0])**2+(b[1]-a[1])**2+1e-9),0,1);return np.hypot(U-a[0]-t*(b[0]-a[0]),V-a[1]-t*(b[1]-a[1]))
-def dpoly(U,V,C): d=np.minimum.reduce([dseg(U,V,a,b) for a,b in zip(C,C[1:]+C[:1])]);return np.where(dedans(C,U,V),-d,d)
-def drue(U,V,avec=RUES): return np.minimum.reduce([np.minimum.reduce([dseg(U,V,a,b) for a,b in zip(P,P[1:])])-w for P,w in avec])
+def dpoly(U,V,C): d=mini(dseg(U,V,a,b) for a,b in zip(C,C[1:]+C[:1]));return np.where(dedans(C,U,V),-d,d)
+def drue(U,V,avec=RUES): return mini(mini(dseg(U,V,a,b) for a,b in zip(P,P[1:]))-w for P,w in avec)
 def donnees(f=S+'equipes/final/pret3/'): return json.load(open(f+'m2_jeu.json'))
 def routes(G,r=190):
     o=[]
@@ -93,9 +98,13 @@ def longues(o,libre,portee=45,nd_=48,zone=None):
             if not viv.any(): break
         LG.append(lo)
     return np.array(LG),(ii,jj)
+_CO=[]
 def coeur(G,U,V):
     """the place itself: less than 13 m from a wall or on the pitch, inside the road that goes round (4 m off its axis)"""
-    d=np.minimum.reduce([dpoly(U,V,contour_b(n)) for n in BAT]+[dpoly(U,V,PISTE)]);dr=np.minimum.reduce([dseg(U,V,a,b) for P in routes(G) for a,b in zip(P,P[1:]) if min(math.hypot(*a),math.hypot(*b))<190]);q=dedans(contour_l(G),U,V)&(dr>4);l,_=nd.label(q);g=q&(l==l[108,132]);return g&(nd.binary_closing(d<13,iterations=6))
+    if np.ndim(U)==0:      # one point: read in the grid of one metre, worked out once
+        if not _CO: _CO.append(coeur(G,*grille()))
+        i,j=int(round(float(V)+108)),int(round(float(U)+132));return np.array(0<=i<216 and 0<=j<264 and bool(_CO[0][i,j]))
+    d=np.minimum(mini(dpoly(U,V,contour_b(n)) for n in BAT),dpoly(U,V,PISTE));dr=mini(dseg(U,V,a,b) for P in routes(G) for a,b in zip(P,P[1:]) if min(math.hypot(*a),math.hypot(*b))<190);q=dedans(contour_l(G),U,V)&(dr>4);l,_=nd.label(q);g=q&(l==l[108,132]);return g&(nd.binary_closing(d<13,iterations=6))
 def zones(G):
     U,V=grille();De=coeur(G,U,V);dr=np.minimum.reduce([dseg(U,V,a,b) for P in routes(G) for a,b in zip(P,P[1:]) if min(math.hypot(*a),math.hypot(*b))<190]);return U,V,De,dr
 def pied(U,V,OBJ,De): f=~occupe(U,V,OBJ,.3)&De;q,_=nd.label(f);c=np.bincount(q[q>0]);return f.sum()-c.max()

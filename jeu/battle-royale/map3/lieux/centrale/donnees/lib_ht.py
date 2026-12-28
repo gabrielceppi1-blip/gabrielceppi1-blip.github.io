@@ -5,7 +5,8 @@ MARINE_,TURQ=BLEU,18
 TC,TBR,SH='ind_ht_tour','ind_ht_bande','ind_ht_signes'
 for n_,c_ in((TC,'tour'),(TBR,'bande')): MATV[n_]=dict(couleur='ht_%s_col.webp'%c_,relief='bf_banche_nor.webp',rugosite_metal='bf_banche_arm.webp',rugosite=.9,metal=0.,verre=False);COTE[n_]=6.
 MATV[SH]=dict(couleur='ht_signes_col.webp',rugosite=.8,metal=0.,verre=False);COTE[SH]=1.;base.SANS=tuple(base.SANS)+(SH,)
-CJ,CC,CB,CM,CW,CRS=[CR[c] for c in('jaune','corail','bleu','menthe','blanc','rose')]
+CJ,CC,CB,CM,CW=['ind_ht_crepi_'+c for c in('jaune','corail','bleu','menthe','blanc')];CRS=CC
+for c_ in('jaune','corail','bleu','menthe','blanc'): MATV['ind_ht_crepi_'+c_]=dict(couleur='ht_crepi_%s_col.webp'%c_,relief='bf_banche_nor.webp',rugosite_metal='bf_banche_arm.webp',rugosite=.95,metal=0.,verre=False);COTE['ind_ht_crepi_'+c_]=4.2
 CH=dict(nom=(0,0,1024,160),danger=(0,160,192,192),mort=(192,160,384,192),controle=(576,160,448,96),bureaux=(576,256,448,96),atelier=(0,352,512,96),cantine=(512,352,512,96),**{'n%d'%(i+1):(i*128,448,128,128) for i in range(3)},**{'t%d'%(i+1):(384+i*128,448,128,64) for i in range(5)},bois=(384,512,320,64),accueil=(704,512,320,64),**{'e%d'%i:(i*256,576,256,160) for i in range(4)},pup=(0,736,512,128),eau=(512,736,512,64),sortie=(512,800,256,64),volts=(768,800,256,64),raies=(0,864,512,64),grimper=(512,864,512,64),kw=(0,928,512,96),menu=(512,928,512,96))
 def eh(B,r,k,x,y,w,h=None,dz=.014):
     a,b_,cw,ch=CH[k];h=h or w*ch/cw

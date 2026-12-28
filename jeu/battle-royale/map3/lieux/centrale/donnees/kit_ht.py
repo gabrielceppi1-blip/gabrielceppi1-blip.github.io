@@ -41,10 +41,10 @@ def bobine(B,x,t,r=1.35,w=1.25):
 def bobines(B):
     b3(B,-4.3,4.3,-.95,.95,-.4,.06,BB,"xXyYZ");[bobine(B,x,t) for x,t in((-2.85,BLEU),(0.,JAUNE),(2.85,VERT))];[b3(B,x-.14,x+.14,s*.55-.12,s*.55+.12,.05,.24,PE,"xXyYZ",ORANGE,c=False) for x in(-4.05,-1.42,1.42,4.05) for s in(-1,1)]
 def cuve(B):
-    n=20 if B.pres else 10;b3(B,-2.4,2.4,-2.4,2.4,-.5,.2,BB);[b3(B,x*1.6-.2,x*1.6+.2,y*1.6-.2,y*1.6+.2,.2,.75,PE,"xXyY",GRIS,c=False) for x in(-1,1) for y in(-1,1)];B.tour((0,0,0),[(.1,.55),(1.9,.7),(2.1,1.)],PE,n,BL_);B.tour((0,0,0),[(2.1,1.),(2.1,2.1)],PE,n,BL_);B.tour((0,0,0),[(2.11,2.1),(2.11,2.9)],PE,n,TURQ);B.tour((0,0,0),[(2.1,2.9),(2.1,4.9),(1.7,5.3),(.05,5.5)],PE,n,BL_);B.bloc(SOL,-1.75,1.75,-1.75,1.75,.2,5.3);B.bloc(SOL,-2.05,2.05,-.9,.9,.2,5.);B.bloc(SOL,-.9,.9,-2.05,2.05,.2,5.)
-    B.loin or [tub(B,[(2.2,s*.22,.2),(2.2,s*.22,5.4)],.03,JAUNE,PE,5) for s in(-1,1)];B.pres and [tub(B,[(2.2,-.22,z),(2.2,.22,z)],.02,JAUNE,PE,4) for z in np.arange(.5,5.3,.32)];tub(B,[(0,-1.9,1.2),(0,-2.35,1.2),(0,-2.35,-.2)],.16,TURQ,PE,8);pan(B,R((0,-2.13,3.6),(1,0,0),(0,0,1)),'danger',0,0,.9,.05)
+    n=20 if B.pres else 10;b3(B,-2.4,2.4,-2.4,2.4,-.25,.2,BB);[b3(B,x*1.6-.2,x*1.6+.2,y*1.6-.2,y*1.6+.2,.2,.75,PE,"xXyY",GRIS,c=False) for x in(-1,1) for y in(-1,1)];B.tour((0,0,0),[(.1,.55),(1.9,.7),(2.1,1.)],PE,n,BL_);B.tour((0,0,0),[(2.1,1.),(2.1,2.1)],PE,n,BL_);B.tour((0,0,0),[(2.11,2.1),(2.11,2.9)],PE,n,TURQ);B.tour((0,0,0),[(2.1,2.9),(2.1,4.9),(1.7,5.3),(.05,5.5)],PE,n,BL_);B.bloc(SOL,-1.75,1.75,-1.75,1.75,.2,5.3);B.bloc(SOL,-2.05,2.05,-.9,.9,.2,5.);B.bloc(SOL,-.9,.9,-2.05,2.05,.2,5.)
+    B.loin or [tub(B,[(2.2,s*.22,.2),(2.2,s*.22,5.4)],.03,JAUNE,PE,5) for s in(-1,1)];B.pres and [tub(B,[(2.2,-.22,z),(2.2,.22,z)],.02,JAUNE,PE,4) for z in np.arange(.5,5.3,.32)];tub(B,[(0,-1.9,1.2),(0,-2.35,1.2),(0,-2.35,0.)],.16,TURQ,PE,8);pan(B,R((0,-2.13,3.6),(1,0,0),(0,0,1)),'danger',0,0,.9,.05)
 def cuve2(B):
-    n=20 if B.pres else 10;b3(B,-3.8,3.8,-1.2,1.2,-.5,.12,BB);[b3(B,x-.25,x+.25,-1.1,1.1,.1,1.05,BB) for x in(-2.4,2.4)];B.tube([V3(-3.4,0,1.95),V3(3.4,0,1.95)],1.35,PE,n,CREME,True);[B.tube([V3(s*3.4,0,1.95),V3(s*3.7,0,1.95)],1.1,PE,n,CREME,True) for s in(-1,1)];[B.tube([V3(x-.12,0,1.95),V3(x+.12,0,1.95)],1.39,PE,n,ROUGE,True) for x in(-2.4,0,2.4)];B.bloc(SOL,-3.6,3.6,-1.2,1.2,.1,3.2);B.tour((1.2,0,3.2),[(.4,0),(.4,.35),(.05,.4)],PE,10,ROUGE);eh(B,R((0,-1.36,1.95),(1,0,0),(0,0,1)),'eau',1.2,0,2.,.3,.04);tub(B,[(-1.2,-.9,1.),(-1.2,-1.5,1.),(-1.2,-1.5,-.2)],.12,ROUGE,PE,8)
+    n=20 if B.pres else 10;b3(B,-3.8,3.8,-1.2,1.2,-.25,.12,BB);[b3(B,x-.25,x+.25,-1.1,1.1,.1,1.05,BB) for x in(-2.4,2.4)];B.tube([V3(-3.4,0,1.95),V3(3.4,0,1.95)],1.35,PE,n,CREME,True);[B.tube([V3(s*a,0,1.95),V3(s*b_,0,1.95)],r_,PE,n,CREME,True) for s in(-1,1) for a,b_,r_ in((3.4,3.52,1.24),(3.52,3.62,1.02),(3.62,3.69,.7))];[B.tube([V3(x-.12,0,1.95),V3(x+.12,0,1.95)],1.39,PE,n,ROUGE,True) for x in(-2.4,0,2.4)];B.bloc(SOL,-3.6,3.6,-1.2,1.2,.1,3.2);B.tour((1.2,0,3.2),[(.4,0),(.4,.35),(.05,.4)],PE,10,ROUGE);eh(B,R((0,-1.36,1.95),(1,0,0),(0,0,1)),'eau',1.2,0,2.,.3,.04);tub(B,[(-1.2,-.9,1.),(-1.2,-1.5,1.),(-1.2,-1.5,0.)],.12,ROUGE,PE,8)
 def mur_b(B,k=0):
     """a wall of concrete slabs between posts, planted at its foot"""
     L=9.2;H=2.75
@@ -54,6 +54,11 @@ def mur_b(B,k=0):
     if not B.loin:
         for s in(-1,1): r=R((0,s*.1,0),(-s,0,0),(0,0,1));sale2(B,r.a(-L/2,0,0),L,0,H,k+s+2,());eh(B,r,('danger','grimper')[k],(2.8,0.)[k],1.1,(.8,2.4)[k])
         for x,y in((-3.4,-.55),(2.6,.5)): touffe(B,x,y,0,1.1,.42,.9,k+int(x))
+def mur_r(B,k=0):
+    """two slabs across half of the road: the check-points"""
+    H=2.75;[b3(B,x0,x0+2.94,-.12,.12,0,H,(TC,CJ)[(i+k)%2],"xXyYZ") for i,x0 in enumerate((-3.,.06))];[b3(B,x-.2,x+.2,-.34,.34,0,.5,BB,"xXyYZ") for x in(-2.6,-.4,.4,2.6)];[b3(B,x-.14,x+.14,-.18,.18,0,H+.1,BB,"xXyYZ") for x in(-3.05,0,3.05)]
+    if not B.loin:
+        for s in(-1,1): r=R((0,s*.125,0),(-s,0,0),(0,0,1));[eh(B,r,'raies',x,1.05,2.8,.34,.01) for x in(-1.53,1.53)];eh(B,r,('danger','grimper')[k],-1.5,1.9,(.8,2.2)[k],None,.01);sale2(B,r.a(-3.,0,0),6.,0,H,k+s+5,())
 def groupe(B,t=JAUNE):
     b3(B,-3.05,3.05,-1.15,1.15,-.4,.15,BB);b3(B,-2.9,2.9,-1.05,1.05,.15,2.55,PE,"xXyYzZ",t,ch=.05);b3(B,-2.95,2.95,-1.1,1.1,2.55,2.66,PE,"xXyYzZ",SOMBRE)
     if not B.loin:
@@ -79,7 +84,7 @@ def armoires(B):
 def haie(B,g=0):
     """one length of the hedge of the road: one tier, uneven, leaves down to the ground"""
     q=random.Random(g+11);n=(9,5,3)[0 if B.pres else 1 if B.moyen else 2];X=np.linspace(-1.75,1.75,n)
-    for i,x in enumerate(X): touffe(B,x,q.uniform(-.08,.08),-.15,.62 if n>5 else .9,.66,q.uniform(1.75,2.15),g*9+i,q.uniform(0,180),HF)
+    for i,x in enumerate(X): touffe(B,x,q.uniform(-.08,.08),-.3,.62 if n>5 else .9,.66,q.uniform(1.75,2.15),g*9+i,q.uniform(0,180),HF)
     B.bloc(SOL,-2.1,2.1,-.5,.5,-.1,1.75)
 def bosquet(B,g=0):
     """a clump on a small mound: low bushes round two boulders"""
@@ -90,7 +95,7 @@ def bosquet(B,g=0):
         for x,y,s in((3.1,.9,.55),(-3.,-1.,.65)):
             V=[];n=7;K=[(1.,-.3),(1.08,.25),(.8,.75),(.3,1.05)];V=[(x+s*r_*math.cos(6.283*i/n+j*.3)*q.uniform(.85,1.15),y+s*r_*.8*math.sin(6.283*i/n+j*.3)*q.uniform(.85,1.15),s*z) for j,(r_,z) in enumerate(K) for i in range(n)];X=[t for j in range(3) for i in range(n) for t in((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n),(j*n+i,(j+1)*n+(i+1)%n,(j+1)*n+i))]+[(3*n,3*n+i,3*n+i+1) for i in range(1,n-1)];V=np.array(V);B.tri(MC,V,lisse(V,X),V[:,[0,2]]/2.,0,X);B.bloc(SOL,x-s*.8,x+s*.8,y-s*.65,y+s*.65,-.1,s)
 def lampadaire(B):
-    b3(B,-.22,.22,-.22,.22,-.3,.3,BB);tub(B,[(0,0,.2),(0,0,6.2),(.25,0,6.7),(1.3,0,6.85)],.07,BLEU,PE,8);b3(B,.9,1.75,-.16,.16,6.74,6.86,PE,"xXyYzZ",BL_,c=False);B.bloc(SOL,-.12,.12,-.12,.12,0,6.);B.lampes.append((1.3,0,6.5,(1.9,1.6,1.15),13.,True))
+    b3(B,-.22,.22,-.22,.22,-.2,.3,BB);tub(B,[(0,0,.2),(0,0,6.2),(.25,0,6.7),(1.3,0,6.85)],.07,BLEU,PE,8);b3(B,.9,1.75,-.16,.16,6.74,6.86,PE,"xXyYzZ",BL_,c=False);B.bloc(SOL,-.12,.12,-.12,.12,0,6.);B.lampes.append((1.3,0,6.5,(1.9,1.6,1.15),13.,True))
 def banc_(B): [b3(B,x-.12,x+.12,-.25,.25,-.1,.42,BB) for x in(-.75,.75)];b3(B,-1.,1.,-.25,.25,.42,.5,W_,"xXyYzZ");b3(B,-1.,1.,.22,.28,.62,.95,W_,"xXyYzZ");B.pres and [b3(B,x-.03,x+.03,.2,.26,.4,.95,PE,"xXyYZ",SOMBRE,c=False) for x in(-.75,.75)]
 def bac(B): b3(B,-1.1,1.1,-.45,.45,-.1,.55,BLC,"xXyYZ");B.loin or b3(B,-1.13,1.13,-.48,.48,.45,.56,PE,"xXyYzZ",ORANGE,c=False);touffe(B,0,0,.5,.95,.36,.75,4);B.pres and [B.tour((x,y,1.02+.12*(i%3)),[(.02,-.2),(.09,0),(.05,.07)],PE,6,(ROUGE,JAUNE,ROSE)[i%3]) for i,(x,y) in enumerate(((-.8,.1),(-.5,-.2),(-.15,.2),(.2,-.15),(.5,.18),(.8,-.1)))]
 def chantier(B):
@@ -98,7 +103,7 @@ def chantier(B):
     for x in(-1.05,1.05): [b3(B,x-.95,x+.95,-.03,.03,z,z+.22,PE,"xXyYzZ",(ROUGE,BL_)[k],c=False) for k,z in enumerate((.45,.8))];B.loin or [eh(B,R((x,s*.031,.91),(-s,0,0),(0,0,1)),'raies',0,0,1.8,.2,.004) for s in(-1,1)];[b3(B,x+u-.04,x+u+.04,-.3,.3,0,.06,PE,"xXyYZ",SOMBRE,c=False) for u in(-.8,.8)];[b3(B,x+u-.03,x+u+.03,-.05,.05,0,1.05,PE,"xXyYZ",GRIS,c=False) for u in(-.8,.8)]
     B.bloc(SOL,-2.,2.,-.08,.08,0,1.05)
 def palette_i(B): [b3(B,-.6,.6,y-.08,y+.08,0,.1,WC,c=False) for y in(-.42,0,.42)];b3(B,-.6,.6,-.5,.5,.1,.15,WC);[isol(B,x,y,.15,1.,.17,(BRUN,CIELP)[k%2]) for k,(x,y) in enumerate(((-.35,-.25),(0.,-.25),(.35,-.25),(-.35,.25),(0.,.25),(.35,.25)))];B.bloc(SOL,-.5,.5,-.42,.42,0,1.1)
-KHT=dict(ht_bois=bois,ht_bois2=lambda B:bois(B,1),ht_camion=camion,ht_camion2=camion2,ht_camion3=camion3,ht_bobines=bobines,ht_cuve=cuve,ht_cuve2=cuve2,ht_mur=mur_b,ht_mur2=lambda B:mur_b(B,1),ht_groupe=groupe,ht_tuyaux=tuyaux,ht_rotor=rotor,ht_remorque=remorque,ht_armoires=armoires,ht_haie=haie,ht_haie2=lambda B:haie(B,1),ht_haie3=lambda B:haie(B,2),ht_bosquet=bosquet,ht_bosquet2=lambda B:bosquet(B,1),ht_lampe=lampadaire,ht_banc=banc_,ht_bac=bac,ht_chantier=chantier,ht_isolateurs=palette_i)
+KHT=dict(ht_bois=bois,ht_bois2=lambda B:bois(B,1),ht_camion=camion,ht_camion2=camion2,ht_camion3=camion3,ht_bobines=bobines,ht_cuve=cuve,ht_cuve2=cuve2,ht_mur=mur_b,ht_mur2=lambda B:mur_b(B,1),ht_groupe=groupe,ht_barrage=mur_r,ht_barrage2=lambda B:mur_r(B,1),ht_tuyaux=tuyaux,ht_rotor=rotor,ht_remorque=remorque,ht_armoires=armoires,ht_haie=haie,ht_haie2=lambda B:haie(B,1),ht_haie3=lambda B:haie(B,2),ht_bosquet=bosquet,ht_bosquet2=lambda B:bosquet(B,1),ht_lampe=lampadaire,ht_banc=banc_,ht_bac=bac,ht_chantier=chantier,ht_isolateurs=palette_i)
 if __name__=='__main__':
     P=Paquet();A=sys.argv[1:]
     for n in KHT:

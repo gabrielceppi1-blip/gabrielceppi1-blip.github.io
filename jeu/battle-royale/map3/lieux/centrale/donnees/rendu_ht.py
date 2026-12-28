@@ -10,7 +10,7 @@ def ouvre(n):
     if f not in _C: _C[f]=(json.load(open(f)),np.fromfile(f[:-5]+'.bin',np.uint8))
     return _C[f]
 if __name__=='__main__':
-    src=open(D+'donnees/rendu27.py').read();src=src.replace('j = json.load(open(f"{MOD}/{nom}.json")); B = np.fromfile(f"{MOD}/{nom}.bin", np.uint8);','j,B=ouvre(nom);').replace('lv or meubles(','0 and meubles(').replace('or n == "ind_signes"','or "signes" in n').replace('IMG[0] =','IMG[:0]=[D+"pret/",D+"../port/pret/",D+"../beton/pret/",D+"../temoin/pret/",D+"../vertige/pret/"]; _z =').replace('__file__','_FI')
+    src=open(D+'donnees/rendu27.py').read();src=src.replace('j = json.load(open(f"{MOD}/{nom}.json")); B = np.fromfile(f"{MOD}/{nom}.bin", np.uint8);','j,B=ouvre(nom);').replace('lv or meubles(','0 and meubles(').replace('or n == "ind_signes"','or "signes" in n').replace('IMG[0] =','IMG[:0]=[D+"pret/",D+"../herbe3/donnees/photos/",D+"../port/pret/",D+"../beton/pret/",D+"../temoin/pret/",D+"../vertige/pret/"]; _z =').replace('__file__','_FI')
     if 'import controle27' in src: pass
     m=sys.argv[1];out=sys.argv[2]
     if m=='planche':
