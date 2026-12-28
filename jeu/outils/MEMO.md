@@ -18,7 +18,6 @@
 `menu` · `partie` avec `MAPS=moulin,quai7 HASH=#g2 VIDE=1` : parties de multi entières · `br59` : Battle Royale à 59 bots sur l'île (`HASH=#m2 VIDE=1`) · `victoire`, `gagne` : gagner et revoir le menu · `porte161` : toutes les portes · `modes` : passer du multi aux zombies et à l'île · `vues`, `br_vues` avec `PHOTO=jeu/sortie/vues LARGE=1280 HAUT=720` : images · `bilan` : fluidité, triangles, dessins.
 Une page prend 5 Go : une seule à la fois. `VIDE=1` va beaucoup plus vite. Machine sans carte graphique : le temps mesuré ici ne dit rien d'un vrai PC. Playwright : `/opt/node22/lib/node_modules/playwright`, déjà installé.
 ## Atelier de l'île (données de Montambre 2 : bâtiments, placements, murs, coffres)
-1. `python3 jeu/outils/atelier.py` : remet les sources en place (environ 600 Mo) sous `S=/tmp/claude-0/s/676820219990/scratchpad`.
 2. `python3 $S/v27/v27/outils/donnees_m2.py` : 10 s, refait `$S/v27/v27/data/`.
 3. Si un bâtiment a changé : effacer `data/m2_murs.bin` et `.json`, refaire 2, publier.py `--liste $S/v27/v27/data/fichiers.json`, puis `AVANT="window.M2_MESURE=1;window.M2_VIDE=1" VIDE=1 bash jeu/outils/essai.sh murs murs,mesure` (les murs, portes et coffres sont remesurés dans la page), refaire 2 puis publier.
 Construire l'île ou une maison dans Blender : anciens scripts dans `combat-zone/Ile/v27/{carte,lieux,lieux2,dedans}/outils` ; Blender et les modèles bruts ne sont pas ici (`pip install bpy`), à remettre en route seulement si on en a besoin.

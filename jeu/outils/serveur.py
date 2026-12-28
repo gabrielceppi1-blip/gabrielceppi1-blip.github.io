@@ -9,6 +9,8 @@ def lent(w,b):
         m=b[i:i+65536]
         with V: FINI[0]=max(FINI[0],time.time())+len(m)/DEB;q=FINI[0]
         time.sleep(max(0,q-time.time()));w.write(m)
+RETIRES=set(open(J+'retires.txt').read().split()) if os.path.exists(J+'retires.txt') else set()
+VUS=set()
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(s,*a): pass
@@ -17,6 +19,8 @@ class H(http.server.BaseHTTPRequestHandler):
         if RET: time.sleep(RET)
         p=s.path.split('?')[0].lstrip('/') or 'index.html'
         if '..' in p: return s.send_error(400)
+        VUS.add(p) or open(J+'demandes.txt','a').write(p+'\n')
+        if p[:2]=='f/' and p[2:] in RETIRES: open(J+'refus.txt','a').write(p+'\n');return s.send_error(404)
         for q in(J+'lien/'+p,J+p if p in('m2.js','m2.dev.js') else '',C+p):
             if q and os.path.isfile(q): b=open(q,'rb').read();break
         else:

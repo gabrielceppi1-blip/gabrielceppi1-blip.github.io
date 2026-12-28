@@ -1,4 +1,4 @@
-"""publier.py [--fichiers NOM…] [--liste fichiers.json] [--normal] [--jeu CHEMIN] [--en-ligne "message"]
+"""publier.py [--fichiers NOM…] [--liste fichiers.json] [--normal [--retirer DOSSIER]] [--jeu CHEMIN] [--en-ligne "message"]
 Prépare la mise à jour du jeu dans jeu/sortie/lien (serveur.py la sert tout de suite, pour l'essayer) : jeu/sortie/m2.js, index.html, et les fichiers nommés (déjà rangés par fichiers.py ranger).
 --liste : tous les fichiers de Montambre 2 refaits par donnees_m2.py (seuls ceux qui changent partent).
 --normal : la V2.7 pour tout le monde, Montambre 2 à la place de l'ancienne. Sans lui : seulement aux adresses #m2 et #g2.
@@ -30,6 +30,11 @@ if '--liste' in a:
         else: j['f'].append([n,len(b),z,h,0,0,1])
         pose('f/'+h,b)
         if VRAI: FI.ranger(p,FI.OU.get(n) or ('photos' if n.endswith('.webp') else 'modeles-3d')+'/montambre-2')
+NEUFS={}
+if '--retirer' in a: # ce qui ne sert plus depuis que Montambre 2 est l'île de tous (a_retirer.json)
+    assert NORMAL,'--retirer va avec --normal : la V2.6 se sert encore de ces fichiers'
+    sys.path.insert(0,os.path.abspath(a[a.index('--retirer')+1]));import retire
+    NEUFS=retire.passe(j,lambda h: neufs.get('f/'+h) or montre('f/'+h),pose)
 t=montre('index.html').decode()
 if json.dumps(j)!=av: b=json.dumps(j,ensure_ascii=False,separators=(',',':')).encode();pose('f/liste.json',b);t=re.sub(r'liste\.json\?\w+','liste.json?'+sha(b,10),t)
 js=open(J+'m2.js','rb').read();h=sha(js,10)
@@ -50,15 +55,18 @@ def suivante(v):  # règle du joueur (28 déc.) : 2.8 → 2.8.1 … 2.8.9 → 2.
     q=v.split('.');return v+'.1' if len(q)==2 or q[-1]=='9' else '.'.join(q[:-1]+[str(int(q[-1])+1)])
 V0=re.search(r'<title>Combat Zone v([\d.]+)</title>',t)[1];V=a[a.index('--version')+1] if '--version' in a else suivante(V0)
 t=re.sub(r'\bv'+re.escape(V0)+r'(?![\d.]*\d)','v'+V,t);t,n=re.subn(r'(<script id=m2ici>)(?:window\.CZ_V=\'[^\']*\';)?',lambda m:m[1]+"window.CZ_V='v%s';"%V,t);assert n==1 and 'v'+V in t;print('VERSION',V0,'→',V)
+if '--retirer' in a: t=retire.page(t,NEUFS)
 if t.encode()!=montre('index.html'): pose('index.html',t.encode())
 sert={e[3] for e in j['f']}|{e[8] for e in j['f'] if len(e)>8}|{p[0] for p in j['p']}|{'liste.json'}
+if '--retirer' in a: sert=retire.sert(j)
 la=[x.split('\t')[1] for x in git('ls-tree','-r',BASE,'combat/f/').decode().splitlines()];vieux=[p for p in la if p.split('/')[-1] not in sert] if 'f/liste.json' in neufs else []
 if NORMAL and b'combat/jeu.js' in git('ls-tree','--name-only',BASE,'combat/'): vieux.append('combat/jeu.js')
-seuls=set(la);po={p[0]:sum(p[1][1::2]) for p in j['p']};dans={x for p in j['p'] for x in p[1][0::2]}
+seuls=set(la)-set(vieux);po={p[0]:sum(p[1][1::2]) for p in j['p']};dans={x for p in j['p'] for x in p[1][0::2]}
 for e in j['f']:
     if e[3] not in dans or 'combat/f/'+e[3] in seuls: po[e[3]]=e[1]
     if len(e)>8 and (e[8] not in dans or 'combat/f/'+e[8] in seuls): po[e[8]]=e[7]
 print('à changer :',{p:len(b) for p,b in neufs.items()} or 'rien','; à enlever :',len(vieux),'; site environ',round((sum(po.values())+13e6)/1e6),'Mo sur 1000')
+open(J+'retires.txt','w').write('\n'.join(p.split('/f/')[-1] for p in vieux if '/f/' in p))  # le serveur d'essai refuse ces fichiers (serveur.py), comme le vrai site après l'envoi
 if not VRAI: print('PRÉPARÉ SEULEMENT, rien en ligne. Essayer avec essai.sh, puis --en-ligne "message".');sys.exit()
 if not neufs: sys.exit()
 m=a[a.index('--en-ligne')+1];x=tempfile.mktemp();e={'GIT_INDEX_FILE':x};git('read-tree',BASE,e=e)

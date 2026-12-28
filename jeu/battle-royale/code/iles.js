@@ -11,8 +11,8 @@ let deja=0;
 /** Before a match: the other map if the dice say so, else 0. */
 export const autre=()=>hasard()&&deja++&&Math.random()<.5?3-ILE:0;
 /** 1: the island, 2: the valley. */
-export const ILE=F[two('hauteur.bin')]?2:1;
-if(ILE===2)for(const n of SET)[F[n],F[two(n)]]=[F[two(n)],F[n]];prend();
+export const ILE=M2||F[two('hauteur.bin')]?2:1;
+if(ILE===2)for(const n of SET)if(F[two(n)])[F[n],F[two(n)]]=[F[two(n)],F[n]];prend();
 export const ILES={1:{t:'L’Île',s:'La mer tout autour, dix villages, un train',im:'ile_1.webp'},3:{t:'Montambre 2',s:'Quinze quartiers, un train, des tyroliennes',im:'m2_plan.webp'},2:{t:'Montambre',s:'Montagnes enneigées, lac, barrage et port',im:'ile_2.webp'}};
 /** The name, in the files, of what belongs to an island. */
 export const fichier=(n,i)=>i===ILE?n:two(n);
