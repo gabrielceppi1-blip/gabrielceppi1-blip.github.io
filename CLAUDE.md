@@ -42,7 +42,7 @@ Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de c
 
 ## L'ordre du travail (décidé par lui)
 **28 déc., 2 h 20 : uniquement le Battle Royale.** L'améliorer au maximum (Montambre 2 : maisons, architecture, barrières, décors, armes, graphismes, fluidité ; et aussi les menus, les paramètres du joueur, les bugs ; « notre ADN va être centré sur Battle Royale »). On oublie zombies, Escarmouche, multi et leurs maps : ne rien y faire. **Après**, tout ce qui aura été fait pour le Battle Royale sera repris, autant que possible, dans les autres modes.
-1. **Supprimer totalement l'ancienne Montambre** (code, images, données) : elle ne sert plus à rien, garder seulement les modèles repris dans Montambre 2, le multi, les zombies ou le menu. Le site est plein (998 Mo sur 1000).
+1. **Garder un maximum de la première Montambre dans la deuxième** (28 déc., 3 h 25 : « je me retrouve avec un bac à sable, c'est un peu dégueu ») : 431 modèles sur 560 n'ont pas été repris ; l'île doit être aussi remplie et vivante que la première, avec les meilleurs graphismes, déplacements et tirs. Même île, mêmes 9 shops et 2 hélicos. **La suppression de l'ancienne attend** que tout ce qui vaut la peine soit repris et qu'il le redise.
 2. **Tous les bugs du Battle Royale** (`jeu/BUGS.md`).
 3. Embellir le Battle Royale au maximum ; personnages 3D refaits (images à lui montrer AVANT).
 4. Reporter le tout dans les autres modes, quand il le dit.
