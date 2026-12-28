@@ -1,0 +1,8 @@
+"""pose_vite.py DOSSIER LIEU… : map nue + pose des lieux, dans final/vite/DOSSIER (pret, data), sans controle ni butin : pour regarder un lieu vu du ciel avec dessus.py."""
+import subprocess,sys,shutil,os,time
+S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';E=Q+'final/vite/'+sys.argv[1]+'/';PYB=S+'blender/env/bin/python';t=time.time()
+shutil.rmtree(E,ignore_errors=True);os.makedirs(E)
+for a,b in(('pret3','pret'),('data3','data')):shutil.copytree(Q+'final/avant_lieux/'+a,E+b,symlinks=True)
+sys.path.insert(0,Q+'final');import json,range_lieux as RL;_c=json.load(open(E+'pret/m2_carte.json'));json.dump(RL.nettoie_map(_c),open(E+'pret/m2_carte.json','w'),ensure_ascii=False,separators=(',',':'))
+for e in sys.argv[2:]:
+    r=subprocess.run([PYB if e in('port','braise','vertige','stade','centrale') else sys.executable,Q+e+'/donnees/pose.py',E+'pret/',E+'data/'],capture_output=True,text=True,cwd=Q+e+'/donnees');print(e,r.returncode,(r.stdout[-260:]+r.stderr[-500:]).strip().replace('\n',' '),round(time.time()-t),'s',flush=True)

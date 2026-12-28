@@ -4,6 +4,7 @@
 import sys,os,json,math,gzip,shutil,re,numpy as np
 from PIL import Image
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';sys.path.insert(0,D+'donnees')
+sys.path.insert(0,D+'../final');import range_lieux as RL_
 import plan31 as PL,lieu_tf as LT
 PR=sys.argv[1].rstrip('/')+'/';NOM=LT.NOM;KP=D+os.environ.get('TF_PRET','pret/');js=lambda n:json.load(open(PR+n));w=lambda n,o:json.dump(o,open(PR+n,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 C,G,PQ=js('m2_carte.json'),js('m2_jeu.json'),js('m2_paquets.json');H,S=LT.lis_sol(PR+'m2_sol.bin.gz',C);H=H.copy();AV=D+'donnees/avant_tf.npz';b_=LT.BL;DEJA=False
@@ -35,7 +36,7 @@ for n in list(C['inst']):
 C['bat']=[b for b in C['bat'] if b['n'] not in NOMS];C['coffres']=[q for q in C['coffres'] if q[4]!=NOM];G['coffres']=C['coffres']
 f=lambda u,v,z,a:[*(round(k,3) for k in LT.W(u,v)),round(z+LT.DZ,3),round((LT.TOUR+a)%360,2)]
 for n,u,v,z,a in PL.BAT: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q+[1,0])      # l'echelle est obligatoire : sans elle les portes naissent sans position
-OB=LT.objets(H)
+OB=RL_.trie_temoin(LT.objets(H))
 for n,u,v,z,a in OB: C['inst'].setdefault(n,[]).append(f(u,v,z,a))
 for n,u,v,z,a in PL.EXT: x,y=LT.W(u,v);old=next((o for o in C['inst'].get(n,[]) if len(o)>4),[0]*4+[1,0]);C['inst'].setdefault(n,[]).append([round(x,2),round(y,2),round(sol(x,y),2),round((LT.TOUR+a)%360),*old[4:]])
 # bots

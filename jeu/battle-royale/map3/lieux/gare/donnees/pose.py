@@ -22,7 +22,7 @@ for g in sh.get_parts(sh.line_merge(sh.intersection(FO['rue'].boundary,pav.buffe
     p=g.interpolate(g.length/2);q=g.interpolate(g.length/2+.1);e=np.array([q.x-p.x,q.y-p.y]);e/=np.hypot(*e);LI.append(g if pav.contains(sh.Point(p.x-e[1]*.25,p.y+e[0]*.25)) else g.reverse())
 FM+=RV.bordures(LI,zt,zr)
 RV.ecrire(PR,NOM,FM)
-B=json.load(open(D+'donnees/bots_gm.json'));aj=json.load(open(D+'donnees/ajouts_gm.json')) if os.path.exists(D+'donnees/ajouts_gm.json') else [];co=LB.contour(G)
+B=json.load(open(D+'donnees/bots_gm.json'));aj=json.load(open(D+'donnees/ajouts_gm.json')) if os.path.exists(D+'donnees/ajouts_gm.json') else [];sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/final');import range_lieux;B,aj=range_lieux.fais('gare',B,aj,PB);co=LB.contour(G)
 sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.dedans(co,*map(np.array,PB.L(x,y))))
 MIENS=set(json.load(open(D+'pret/gm_kit.json'))['assets'])|{q[0] for q in LB.BATS};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0

@@ -13,7 +13,7 @@ if os.path.exists(AV):          # deja pose ici : on repart du terrain d'avant
     z=np.load(AV)
     if np.abs(H[b_]-z['H1']).max()<.02: H[b_]=z['H0'];S[(slice(None),)+b_]=z['S0'];DEJA=True;print('deja pose : terrain d avant remis')
 H0,S0=H[b_].copy(),S[(slice(None),)+b_].copy();ZL=LB.refait(H,S,G);LB.cale();LB.ecrit_sol(PR+'m2_sol.bin.gz',C,H,S);h1,_=LB.lis_sol(PR+'m2_sol.bin.gz',C);np.savez_compressed(AV,H0=H0,S0=S0,H1=h1[b_].astype('f4'))
-B=json.load(open(D+'donnees/bots_br.json'));aj=json.load(open(D+'donnees/ajouts_br.json')) if os.path.exists(D+'donnees/ajouts_br.json') else [];co=LB.contour(G)
+B=json.load(open(D+'donnees/bots_br.json'));aj=json.load(open(D+'donnees/ajouts_br.json')) if os.path.exists(D+'donnees/ajouts_br.json') else [];sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/final');import range_lieux;B,aj=range_lieux.fais('braise',B,aj,PB);co=LB.contour(G)
 sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.dedans(co,*map(np.array,PB.L(x,y))))
 MIENS=set(json.load(open(D+'pret/br_kit.json'))['assets'])|{q[0] for q in LB.BATS};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0

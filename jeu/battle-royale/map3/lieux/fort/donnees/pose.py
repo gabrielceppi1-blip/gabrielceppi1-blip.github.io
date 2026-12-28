@@ -15,7 +15,7 @@ if os.path.exists(AV):          # deja pose ici : on repart du terrain d'avant
 H0,S0=H[b_].copy(),S[(slice(None),)+b_].copy();ZL=LB.refait(H,S,G);LB.ecrit_sol(PR+'m2_sol.bin.gz',C,H,S);h1,_=LB.lis_sol(PR+'m2_sol.bin.gz',C);np.savez_compressed(AV,H0=H0,S0=S0,H1=h1[b_].astype('f4'))
 import rues_vt as RV,shapely as _sh
 PV_=LB.paves();RV.ecrire(PR,NOM,RV.nappe('dalle paves_place','sol_paves',PV_,lambda x,y:RV.lit(h1,x,y)+.014,doux=PV_.boundary));print('paves : %d m2 en %d plaques'%(PV_.area,len(PV_.geoms)))
-B=json.load(open(D+'donnees/bots_fs.json'));aj=json.load(open(D+'donnees/ajouts_fs.json')) if os.path.exists(D+'donnees/ajouts_fs.json') else [];co=LB.lieu(G);pr_=lambda u,v:(float(LB.pres(np.array(float(u)),np.array(float(v)))),float(LB.dmur(np.array(float(u)),np.array(float(v)))))
+B=json.load(open(D+'donnees/bots_fs.json'));aj=json.load(open(D+'donnees/ajouts_fs.json')) if os.path.exists(D+'donnees/ajouts_fs.json') else [];sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/final');import range_lieux;B,aj=range_lieux.fais('fort',B,aj,PB);co=LB.lieu(G);pr_=lambda u,v:(float(LB.pres(np.array(float(u)),np.array(float(v)))),float(LB.dmur(np.array(float(u)),np.array(float(v)))))
 sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.dedans(co,*map(np.array,PB.L(x,y))))
 MIENS=set(json.load(open(D+'pret/fs_kit.json'))['assets'])|{q[0] for q in LB.BATS};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0
@@ -52,7 +52,7 @@ def au_sol(u,v,n):
     """at the lowest of its corners, so that nothing floats"""
     x,y=PB.W(u,v);return round(min(sol(x+a,y+b) for a in(-.7,0,.7) for b in(-.7,0,.7)) if not n.startswith(('bf_buse','tf_cont')) else sol(x,y)-.06,3)
 for n,u,v,z,a in LB.BATS: q=f(u,v,z,a);C['bat'].append(dict(n=n,voulu=n,x=q[0],y=q[1],z=q[2],tour=q[3],lieu=NOM));C['inst'].setdefault(n,[]).append(q+[1])      # l'echelle 1 doit etre ecrite : sans elle les portes du batiment ont des places « pas un nombre » (invisibles, jamais ouvertes)
-for n,u,v,z,a in B['garde']+B['cloture']+aj+REMP:
+for n,u,v,z,a in B['garde']+B['cloture']+aj:
     q=f(u,v,0 if z is None else z,a);
     if z is None: q[2]=au_sol(u,v,n)
     if not n.startswith(('bf_','tf_','fs_')): old=next((o for o in C['inst'].get(n,[]) if len(o)>4),None);q=q+list(old[4:]) if old else q

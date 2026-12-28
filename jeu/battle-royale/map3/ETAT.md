@@ -2,6 +2,8 @@
 S = /tmp/claude-0/s/676820219990/scratchpad (peut disparaître avec la machine : scripts sauvés dans `map3/lieux/`).
 **Règles du joueur** : 5 équipes au maximum ; une équipe = un lieu = un mémo (NOTE_FIN.md), puis une équipe NEUVE ; plus aucun essai en jeu par lieu (gros essais à la fin, map entière) ; envois groupés ; dire au joueur quand faire /compact.
 
+**RÈGLE N° 1 du joueur (28 déc., 13 h 10) : NE PAS SURCHARGER.** « Tu surcharges trop le terrain, ça sert à rien, ça fait trop brouillon », « on s'en fout de voir à combien de mètres ». La règle des 45 m est supprimée partout (elle avait fait semer des centaines d'objets). Texte complet en haut de `MISSION_LIEU.md`. `range_lieux.py` (appelé par chaque `pose.py`) ôte les objets semés, `nettoie_map` a retiré les 11 900 caisses, épaves et tas semés entre les lieux ; `pose_vite.py` + `dessus.py` = un lieu vu du ciel en 30 s : **regarder cette image pour CHAQUE lieu avant de l'accepter**. Une équipe qui rend un `ajouts_*.json` : l'ignorer.
+
 ## Lieux (24 grands)
 - **En ligne (V2.8.9)** : TÔLE-FROIDE (`temoin`, à poser EN DERNIER : son kit `tf_*` neuf remplace l'ancien partout), BÉTON-FRAIS (`beton`), PORT-ROUILLE (`port`), FORT-SILENCE (`fort`), VERTIGE (`vertige`), BRAISE-NOIRE (`braise`), GARE-MINUIT (`gare`) : `pose_lieux.py beton port fort vertige braise gare temoin` (6 min).
 - **Rendus, à poser au prochain envoi** : COUP-FRANC (`stade`, très beau), HAUTE-TENSION (`centrale` ; 21,9 % des places voient à plus de 45 m, intérieurs gris ; cantine, atelier, accueil jamais regardés). Commande : `pose_lieux.py beton port fort vertige braise gare stade centrale temoin`.

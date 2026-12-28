@@ -16,7 +16,7 @@ H0,S0=H[b_].copy(),S[(slice(None),)+b_].copy();ZL=LB.refait(H,S,G);LB.ecrit_sol(
 # le sol dur en modele (voir vertige/SOL.md)
 import rues_ht as RV
 FO=LB.FO;zq=lambda x,y:RV.lit(h1,x,y)+.012;FM=RV.nappe('chaussee rue','sol_asphalte',FO['rue'],zq,None,FO['doux'])+RV.nappe('dalle paves','sol_trottoir',FO['dalle'],zq,None,FO['doux'])+RV.nappe('dalle paves_place','sol_paves_place',FO['place'],zq,None,FO['doux']);RV.ecrire(PR,NOM,FM)
-B=json.load(open(D+'donnees/bots_ht.json'));aj=json.load(open(D+'donnees/ajouts_ht.json')) if os.path.exists(D+'donnees/ajouts_ht.json') else [];co=LB.contour(G)
+B=json.load(open(D+'donnees/bots_ht.json'));aj=json.load(open(D+'donnees/ajouts_ht.json')) if os.path.exists(D+'donnees/ajouts_ht.json') else [];sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/final');import range_lieux;B,aj=range_lieux.fais('centrale',B,aj,PB);co=LB.contour(G)
 sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.zone(G,*PB.L(x,y)))
 MIENS=set(json.load(open(D+'pret/ht_kit.json'))['assets'])|{q[0] for q in LB.BATS};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0

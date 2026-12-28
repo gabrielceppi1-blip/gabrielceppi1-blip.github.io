@@ -6,6 +6,7 @@ def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
 shutil.rmtree(F+'etat',ignore_errors=True);os.makedirs(F+'etat')
 for a,b in(('pret3','pret'),('data3','data')):shutil.copytree(F+'avant_lieux/'+a,F+'etat/'+b)
 avant=lis(D+'m2_placements.json');sh=avant['shops'];et=avant['inst'].get('shop_etal')
+sys.path.insert(0,F);import range_lieux as RL;ecris(P+'m2_carte.json',RL.nettoie_map(lis(P+'m2_carte.json')))
 for e in sys.argv[1:]:
     r=subprocess.run([PYB if e in('port','braise','vertige','stade','centrale') else sys.executable,Q+e+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+e+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
     if r.returncode:sys.exit('RATÉ '+e)
