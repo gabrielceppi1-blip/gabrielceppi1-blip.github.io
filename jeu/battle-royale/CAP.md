@@ -1,5 +1,6 @@
 # LE CAP DU BATTLE ROYALE (28 déc. 2026, 3 h 45)
 Le joueur a envoyé 7 min de Combat Master, mode « zone de combat » : « tu vois tout ce que je veux », « l'exemple pour notre Battle Royale », « la plupart de mes demandes correspondent à ce jeu ». Images : `S/joueur/combat_master/{a,pl_b,pl_c}.jpg` (jamais sur GitHub ni dans le jeu). **On prend le niveau, le rythme et la sensation ; jamais leur map, leurs modèles, leurs noms, leurs textes ni leurs logos.** Ses goûts restent : clair, coloré, ni noir ni violet.
+**Précisé à 3 h 40 : « les déplacements, on y est à peu près ; la map, le déroulé, tout le reste, ça ne ressemble pas. Je veux que ça s'en rapproche au maximum, sans copier à 100 % ».** Donc, dans l'ordre : la map, le déroulé de la partie, le combat et ses récompenses à l'écran, l'affichage, la zone. Les déplacements : seulement de petits réglages.
 ## Ce qui fait que ça marche chez eux, et qui nous manque
 1. **Aucun vide.** Un abri tous les 5 à 10 m : murets, conteneurs, palettes, caisses, bidons, grillages, escaliers, rampes, camions. On passe d'un abri à l'autre sans traverser un champ. C'est LA différence avec notre « bac à sable ».
 2. **Du relief dans chaque lieu** : passerelles, dessous de pont, quais, toits où l'on monte, talus de béton, escaliers. On se bat sur deux ou trois niveaux.
