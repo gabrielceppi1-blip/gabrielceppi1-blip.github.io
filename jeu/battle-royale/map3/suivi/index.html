@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La map en direct</title>
+<meta name="claude:search" content="Suivi du chantier d'une map de jeu Battle Royale : un grand plan illustré avec 24 lieux à toucher, l'état de chaque lieu (en attente, en construction, en ligne), ses photos et les dernières nouvelles.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--mer:#123f5e;--fond:#0e334d;--sable:#f3e8cc;--rouge:#e5402f;--or:#ffc93c;--vert:#5fd07a;--gris:#a9bccb}
+*{box-sizing:border-box;min-width:0}html{background:var(--mer)}
+body{margin:0;background:var(--mer);color:#fff;font:17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:700;line-height:1.05;margin:0;color:var(--sable)}
+header{padding:20px 16px 14px;max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:end;justify-content:space-between}
+h1{font-size:44px}header p{margin:0}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+#carte{position:relative;aspect-ratio:1;background:#2a77a8}
+#carte img{width:100%;height:100%;display:block}
+#carte button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer}
+#carte button::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 1px 5px #0009}
+#carte button[aria-pressed=true]::before{inset:7px;border-color:var(--rouge);border-width:5px}
+button:focus-visible{outline:3px solid var(--or);outline-offset:-4px;border-radius:50%}
+.etats{display:flex;flex-wrap:wrap;gap:6px 20px;padding:12px 16px;background:var(--fond)}
+.etats span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #fff;margin-right:8px;vertical-align:-1px}
+#lieu{padding:20px 16px;min-height:300px}#lieu h2{font-size:36px}#lieu p{margin:6px 0 14px}
+.photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.photos img{flex:none;width:min(88%,620px);aspect-ratio:16/10;object-fit:cover;scroll-snap-align:start;border-radius:6px;display:block}
+section{padding:24px 16px;max-width:1240px;margin:auto}section h2{font-size:32px;margin-bottom:12px}
+#news{list-style:none;margin:0;padding:0}#news li{display:grid;grid-template-columns:5.2em minmax(0,1fr);padding:8px 0;border-top:1px solid #ffffff2e}#news b{color:var(--or)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr}#carte{grid-row:1/3}.etats{align-self:start}}
+@media(max-width:899px){.etats{order:2}#lieu{order:3}}
+</style></head><body>
+<header><h1>La map en direct</h1><p id="maj"></p></header>
+<main><div id="carte"><img src="img/plan.jpg" alt="Plan de la map vue de dessus"></div>
+<div class="etats"><span style="--c:var(--vert)">En ligne</span><span style="--c:var(--or)">En construction</span><span style="--c:var(--gris)">À venir</span></div>
+<div id="lieu" aria-live="polite"></div></main>
+<section><h2>Dernières nouvelles</h2><ul id="news"></ul></section>
+<section><h2>Dans le jeu, en ce moment</h2><div class="photos"><img src="img/baie.jpg" alt="La baie vue du ciel"><img src="img/route.jpg" alt="Une route entre les sapins"><img src="img/mer.jpg" alt="Le bord de mer"><img src="img/soir.jpg" alt="La lumière du soir"></div></section>
+<script>{
+const $=i=>document.getElementById(i),C=['var(--gris)','var(--or)','var(--or)','var(--vert)'],M=['À venir','En construction','Bâti, on le finit','En ligne'];
+const el=(t,s,k={})=>Object.assign(document.createElement(t),{textContent:s??''},k);
+Promise.all(['lieux.json','infos.json'].map(u=>fetch(u).then(r=>r.json()))).then(([L,I])=>{
+ const fini=L.filter(l=>l.e===3).length,cours=L.filter(l=>l.e===1||l.e===2).length;
+ $('maj').textContent=`${I.version} en ligne · ${fini} grand${fini>1?'s':''} lieu${fini>1?'x':''} posé${fini>1?'s':''}, ${cours} en construction, sur ${L.length} · mis à jour à ${I.maj}`;
+ const montre=(l,b)=>{document.querySelectorAll('#carte button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const d=$('lieu');d.replaceChildren(el('h2',l.n),el('p',`${l.q} · ${M[l.e]}. ${l.t||"Pas encore commencé."}`));
+  if(l.p?.length){const f=el('div');f.className='photos';l.p.forEach((n,i)=>f.append(el('img','',{src:`img/${n}.jpg`,alt:`${l.q}, photo ${i+1}`})));d.append(f)}};
+ L.forEach((l,i)=>{const b=el('button','',{type:'button',title:`${l.n}, ${l.q}`});b.setAttribute('aria-label',`${l.n}, ${l.q}, ${M[l.e]}`);
+  b.style.cssText=`left:${(l.x*.3850+469)/9}%;top:${(463-l.y*.3895)/9+2.9}%;--c:${C[l.e]}`;b.onclick=()=>montre(l,b);$('carte').append(b);if(!i)montre(l,b)});
+ I.news.forEach(([h,t])=>{const li=el('li');li.append(el('b',h),el('span',t));$('news').append(li)});
+}).catch(()=>{$('maj').textContent='Le suivi ne s’est pas chargé, rouvre la page.'});
+}</script></body></html>
