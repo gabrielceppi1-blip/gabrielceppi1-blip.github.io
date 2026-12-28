@@ -216,7 +216,7 @@ if __name__=='__main__':
             for c_ in par:
                 q=next((q for q in c_ if all(math.dist(q[:2],o[:2])>3. or abs(q[2]-o[2])>2 for o in L_)),None)
                 if q and len(L_)<14: L_.append(q)
-        CM['entrepot_vt_'+n]=[NB.get(n,1)]+[t for q in L_ for t in(round(q[0]*100),round(q[1]*100),round(q[2]*100)+2,q[3])]
+        CM['entrepot_vt_'+n]=[NB.get(n,1)]+[t for q in L_ for t in(round(q[0]*100),round(q[1]*100),round(q[2]*100)+2,(q[3]+2)%4)]   # le jeu compte les quarts de tour depuis -y : 0 = -y, 1 = +x, 2 = +y, 3 = -x
     json.dump(CM,open(D+'donnees/coffres_vt.json','w'));print('PLACES de coffres',{k[12:]:len(v)//4 for k,v in CM.items()},'coffres',sum(v[0] for v in CM.values()))
     if POSE or 'bots' in sys.argv:
         w=sg&D_;M=W_[(W_[:,0]%3==0)&(W_[:,1]%3==0)&w[W_[:,0],W_[:,1]]];rng.shuffle(M);X=[];T={}

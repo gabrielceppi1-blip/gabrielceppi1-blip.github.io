@@ -70,6 +70,27 @@ for k,q in enumerate(pts):
     for h_,i in o:
         if h_<16: LL.append([i,n0+k]);ra+=1
 bo['points']=P2+pts;bo['liens']=LL+[[a+n0,b+n0] for a,b in B['liens']];G['departs']=[q for q in G['departs'] if not dans(q[0],q[1])];G['vehicules']=[q for q in G['vehicules'] if q[0]=='helico' or not dans(q[1],q[2]) or float(LB.droutes(G,np.array(q[1]),np.array(q[2])))<3.4]
+# aucun lien de bot ne traverse un objet : les raccords et les anciens liens de la route passaient dans les murs et les camions poses
+import shapely as sh
+_T={}
+for k_ in(D+'pret/pr_kit.json',D+'../temoin/pret/tf_kit.json',D+'../beton/pret/bf_kit.json'): _T.update({n:a['taille'] for n,a in json.load(open(k_))['assets'].items()})
+_R=[]
+for n,u,v,z,a in B['garde']+B['cloture']+aj:
+    if n not in _T or z is not None and not n.startswith('tf_conteneur') or n.endswith(('_ouvert','_traversant')) or n.startswith(('pr_wagon','tf_escalier','tf_palette')): continue
+    q=_T[n];zb=(LB._HL(u,v) if z is None else z)
+    if q[5]<.45 or zb>LB._HL(u,v)+1.2: continue
+    _R.append(sh.polygons([PB.W(*p) for p in PB.tourne([(q[0]-.3,q[1]-.3),(q[3]+.3,q[1]-.3),(q[3]+.3,q[4]+.3),(q[0]-.3,q[4]+.3)],u,v,a)]))
+_P=np.array([q[:3] for q in bo['points']],float);_L=np.array(bo['liens']);_pr=(np.hypot(_P[_L[:,0],0]-PB.O[0],_P[_L[:,0],1]-PB.O[1])<175);_s=sh.linestrings(np.stack([_P[_L[:,0],:2],_P[_L[:,1],:2]],1));_bas=np.abs(_P[_L].mean(1)[:,2]-np.array([sol(*q[:2]) for q in _P[_L].mean(1)]))<1.1
+_tr=sh.STRtree(_R);_c=np.zeros(len(_L),bool);_h=_tr.query(_s,predicate='intersects');_c[_h[0]]=True;_c&=_pr&_bas;_mi=(_L[:,0]>=n0)&(_L[:,1]>=n0)       # mes liens ont ete verifies en 3D : ceux qui frolent un objet ne s'en vont que si un autre chemin relie les memes points
+_g=list(range(len(_P)));_l2=[]
+for l,c in zip(_L.tolist(),_c):
+    if not c: _g[_f(l[0])]=_f(l[1]);_l2.append(l)
+_re=0
+for l,c,m in zip(_L.tolist(),_c,_mi):
+    if c and m and _f(l[0])!=_f(l[1]): _g[_f(l[0])]=_f(l[1]);_l2.append(l);_re+=1
+bo['liens']=_l2;_n={}
+for i_ in range(len(_g)): _n[_f(i_)]=_n.get(_f(i_),0)+1
+_m=max(_n,key=_n.get);print('liens de bots contre un objet : %d, gardes faute d autre chemin : %d ; mes points relies au grand reseau : %d sur %d'%(int(_c.sum()),_re,sum(_f(i_)==_m for i_ in range(n0,len(_P))),len(_P)-n0))
 # modeles, images, formes de loin
 BES=set()
 for f in[D+'pret/pr_kit.json']+[D+'pret/'+q[0]+'.json' for q in LB.BATS]: BES|=set(re.findall(r'"([\w]+\.webp)"',open(f).read()))

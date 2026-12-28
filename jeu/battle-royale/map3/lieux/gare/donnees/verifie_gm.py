@@ -68,7 +68,7 @@ def vues(V,gz,ok,P,ndir,E,lim):
             if pb:
                 for s in range(int(pb*.2),int(pb*.8),12): X=int(i0+s*ca)//16;Y=int(j0+s*sa)//16;pas[X,Y]+=1;sens[X,Y,0]+=np.cos(4*np.pi*d/ndir);sens[X,Y,1]+=np.sin(4*np.pi*d/ndir)
     return best,bd,pas,sens
-GRAN=[[('gm_ecran',-2.7),('gm_ecran',2.7)],[('vt_rideau',0.)],[('gm_ecran2',-2.7),('gm_ecran2',2.7)],[('vt_affiche4',0.)],[('gm_couvert',0.)],[('vt_rideau2',0.)]]
+GRAN=[[('gm_ecran',-2.7),('gm_ecran',2.7)],[('vt_rideau',0.)],[('gm_ecran2',-2.7),('gm_ecran2',2.7)],[('vt_affiche4',0.)],[('gm_couvert',0.)],[('gm_guerite',-3.),('gm_ecran2',1.6)]]
 MODU=[[('gm_ecran',0.)],[('gm_guerite',0.)],[('vt_haie2',0.)],[('gm_ecran2',0.)],[('vt_chantier',0.)],[('vt_mur2b',0.)],[('vt_haut',-2.),('vt_haut',2.)],[('vt_etals',0.)],[('vt_claustra',0.),('vt_totem',3.6)],[('vt_haie3',0.)],[('vt_abribus',-1.),('vt_colonne2',3.6)],[('vt_mur3b',0.)],[('vt_kiosque',-1.6),('vt_bac',1.4)],[('vt_claustra2',-.2),('vt_haut',4.4)],[('vt_camionnette2',0.)],[('vt_mur2',0.)],[('vt_chantier2',0.)],[('vt_colonne',-2.6),('vt_haie2',2.2)]]
 @njit(cache=True)
 def lignes(V,gz,ok,P,ndir,E,lim,g):
@@ -138,14 +138,14 @@ if __name__=='__main__':
     def ajoute(n,a,b,t): q=[n,round(float(a),2),round(float(b),2),None,round(float(t),1)];aj.append(q);inst.append(q);met(V,n,q[1],q[2],sol(q[1],q[2],H),q[4])
     D_=D_&~(nd.map_coordinates(((H<ZL-1.5)[LB.I0:LB.I1,LB.J0:LB.J1]).astype(float),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)>.01);jouable=D_&~BATm&~qz;PLm=nd.map_coordinates(np.minimum(LB.sh.distance(LB.FO['place'],LB.sh.points(LB._x.astype(float),LB._y.astype(float))),50.),[LB.R_-y-LB.I0,x+LB.R_-LB.J0],order=1)
     if POSE:
-        for passe in range(13):       # les ecrans d'abord : on coupe les longues vues, la meilleure place d'abord
-            P=np.argwhere(jouable[::14,::14])*14;P=P[dro[P[:,0],P[:,1]]>4.];LI=lignes(V|terre,gz,D_,P,48,E,45.,passe);print('ecrans, passe',passe,'lignes',len(LI),'sur',len(P)*48,'(%.1f %%), places %.3f'%(100*len(LI)/len(P)/48,len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',len(aj),flush=True)
-            if len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)<.035 or len(aj)>160: break
+        for passe in range(17):       # les ecrans d'abord : on coupe les longues vues, la meilleure place d'abord
+            P=np.argwhere(jouable[::14,::14])*14;P=P[LB.drail(u,v)[P[:,0],P[:,1]]>=3.];LI=lignes(V|terre,gz,D_,P,48,E,45.,passe);print('ecrans, passe',passe,'lignes',len(LI),'sur',len(P)*48,'(%.1f %%), places %.3f'%(100*len(LI)/len(P)/48,len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',len(aj),flush=True)
+            if len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)<.012 or len(aj)>170: break
             grand=passe<6;MO=GRAN if grand else MODU;par=(16.5,16.2,15) if grand else (12.5,9.4,12)
             GX=np.argwhere(D_[::10,::10]&(dr[::10,::10]>5.2)&~BATm[::10,::10]&(dpo[::10,::10]>4.)&(np.hypot(u-PB.SHOP[0],v-PB.SHOP[1])[::10,::10]>7)&(ru[::10,::10]>1.5)&~qz[::10,::10])*10;viv=np.ones(len(LI),bool)
-            for tour in range(34):
+            for tour in range(40):
                 oc=nd.binary_dilation(couv(V)|BATm|(dr<5.),iterations=4);sc=notes(LI,viv,GX,gz,oc,E,24.,*par);b=int(np.argmax(sc));m=sc.flat[b]
-                if m<(5 if grand else 3): break
+                if m<(4 if grand else 2): break
                 c,o=GX[b//8],b%8;an=o*22.5+rng.uniform(-5,5);uu,vv=u[c[0],c[1]],v[c[0],c[1]];ca,sa=math.cos(math.radians(an)),math.sin(math.radians(an));pr=[q[0] for q in inst if q[3] is None and math.hypot(uu-q[1],vv-q[2])<16]
                 oq=couv(V)|BATm;bon=None
                 def tient(n,p,q,t):
@@ -163,9 +163,9 @@ if __name__=='__main__':
         # fourres : trois arbustes hauts (2,5 m, sans choc) la ou une ligne fine passe encore ; comptes pour l'oeil, pas pour les pieds
         VF=np.zeros_like(V);nf=0
         for passe in range(30,36):
-            P=np.argwhere(jouable[::14,::14])*14;P=P[dro[P[:,0],P[:,1]]>4.];LI=lignes(V|terre|VF,gz,D_,P,48,E,45.,passe);print('fourres, passe',passe,'lignes',len(LI),'places %.3f'%(len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',nf,flush=True)
-            if nf>=60 or len(LI)<25: break
-            GX=np.argwhere(D_[::8,::8]&(dr[::8,::8]>4.6)&~BATm[::8,::8]&(dpo[::8,::8]>3.)&(np.hypot(u-PB.SHOP[0],v-PB.SHOP[1])[::8,::8]>6)&(ru[::8,::8]>2.6)&(PLm[::8,::8]>1.5)&~qz[::8,::8])*8;viv=np.ones(len(LI),bool)
+            P=np.argwhere(jouable[::14,::14])*14;P=P[LB.drail(u,v)[P[:,0],P[:,1]]>=3.];LI=lignes(V|terre|VF,gz,D_,P,48,E,45.,passe);print('fourres, passe',passe,'lignes',len(LI),'places %.3f'%(len(np.unique(LI[:,0]*1000+LI[:,1]))/len(P)),'poses',nf,flush=True)
+            if nf>=60 or len(LI)<8: break
+            GX=np.argwhere(D_[::8,::8]&(dr[::8,::8]>5.8)&~BATm[::8,::8]&(dpo[::8,::8]>3.)&(np.hypot(u-PB.SHOP[0],v-PB.SHOP[1])[::8,::8]>6)&(ru[::8,::8]>2.6)&(PLm[::8,::8]>1.5)&~qz[::8,::8])*8;viv=np.ones(len(LI),bool)
             for tour in range(16):
                 oc=nd.binary_dilation(couv(V)|BATm|(dr<4.4)|couv(VF),iterations=3);sc=notes(LI,viv,GX,gz,oc,E,24.,8.,8.8,8);b=int(np.argmax(sc));m=sc.flat[b]
                 if m<2 or nf>=60: break
@@ -178,6 +178,12 @@ if __name__=='__main__':
         json.dump(aj,open(fa,'w'));print('ajoutes',len(aj))
     VF=VF if POSE else np.unpackbits(np.load(D+'donnees/fourres.npy'))[:V.size].reshape(V.shape).astype(bool) if os.path.exists(D+'donnees/fourres.npy') else np.zeros_like(V);VT=V|terre;O=couv(V)|ta;d=nd.distance_transform_edt(~O[::2,::2])*E*2;m=jouable[::2,::2];print('ABRI au sol : moyenne %.1f m, pire %.1f m, part a plus de 8 m %.4f'%(d[m].mean(),d[m].max(),(d[m]>8).mean()))
     LI=lignes(VT|VF,gz,D_,(lambda P:P[dr[P[:,0],P[:,1]]>4.])(np.argwhere(jouable[::12,::12])*12),72,E,45.,99);print('LIGNES de tir de plus de 45 m hors route : %.2f %% des directions'%(100*len(LI)/72/max(1,(jouable&(dr>4.))[::12,::12].sum())));P=np.argwhere(jouable[::8,::8])*8;best,bd,*_=vues(VT|VF,gz,D_,P,72,E,45.);b2=vues(VT,gz,D_,P,72,E,45.)[0];print('sans compter le feuillage des fourres : %.3f'%(b2>45).mean());dp=dr[P[:,0],P[:,1]];print('VUES au sol : part des places qui voient a plus de 45 m : %.3f (hors route %.3f), pire %.0f m'%((best>45).mean(),(best[dp>5]>45).mean(),best.max()));b=np.argsort(-best)[:8];print('  pires',[(round(u[tuple(P[q])]),round(v[tuple(P[q])]),round(float(best[q])),int(bd[q])*5) for q in b])
+    dl=LB.drail(u,v)[P[:,0],P[:,1]];dq=dro[P[:,0],P[:,1]];lo=best>45;zo={'sur la voie du train (moins de 3 m)':dl<3,'bord de la route (moins de 5 m)':(dq<5)&(dl>=3),'tout le reste':(dq>=5)&(dl>=3)};print('PAR ZONE :',' ; '.join('%s %.1f %% des places dont %.1f %% voient loin'%(k,100*w.mean(),100*lo[w].mean()) for k,w in zo.items()))
+    from PIL import Image,ImageDraw
+    im=np.full((NV,NU,3),(120,140,90),'u1');im[(couv(V)).T]=(60,60,60);im[(~D_).T]=(160,170,150);im[(LB.drail(u,v)<.8).T]=(200,60,60);im[(BATm).T]=(230,190,140);im=Image.fromarray(im);d_=ImageDraw.Draw(im)
+    for q in np.nonzero(lo)[0]: a,b=P[q];d_.ellipse([a-2,b-2,a+2,b+2],fill=(255,230,0) if dl[q]>=3 else (255,140,0))
+    for q in np.nonzero(lo&(dl>=3))[0][::4]: a,b=P[q];t=2*math.pi*bd[q]/72;d_.line([a,b,a+best[q]/E*math.cos(t),b+best[q]/E*math.sin(t)],fill=(255,255,255))
+    im.transpose(Image.FLIP_TOP_BOTTOM).save(D+'essai/vues_longues.png')
     # ou l'on marche
     cor=VT.copy()
     for a,b in((1,0),(-1,0),(0,1),(0,-1)): cor|=np.roll(VT,(a,b),(0,1))
@@ -197,6 +203,27 @@ if __name__=='__main__':
     for a,b,c in LB.COF:
         q=np.hypot(WP[:,0]-a,WP[:,1]-b)+3*abs(WP[:,2]-c);o=np.argsort(q)[:400];ok=next((t for t in o if not cor[max(0,W_[t][0]-2):W_[t][0]+3,W_[t][1]-2:W_[t][1]+3,W_[t][2]+2:W_[t][2]+4].any()),o[0]);p=WP[ok];CO.append([round(float(p[0]),2),round(float(p[1]),2),round(float(p[2]),2),round(float(rng.uniform(0,360)))]);q[ok]>2.5 and print('  coffre loin de sa place',(a,b,c),p.round(1))
     print('COFFRES accessibles',len(CO))
+    # places de coffres et d'armes, batiment par batiment, dos a un mur : [combien, x, y, z en cm, quart de tour, ...] pour m2_lieux.json
+    CM={};NB=dict(hall=2,cheminots=2,rotonde=2,tri=2);ESC={};pt_=np.array(PT);import random as RD
+    for n,b in PB.BAT.items():
+        g=math.radians(b['a']);R2=RD.Random(len(n)*7);L_=[];par=[]
+        for z in b['Z']:
+            kz=int(round((LB.ZB[n]+z-Z0)/E));m=vu[:,:,max(0,kz-1):kz+2].any(2);w=np.argwhere(m);p=w*E+[U0+E/2,V0+E/2];x_=(p[:,0]-b['u'])*math.cos(g)+(p[:,1]-b['v'])*math.sin(g);y_=-(p[:,0]-b['u'])*math.sin(g)+(p[:,1]-b['v'])*math.cos(g);ok=PB.dpoly(p[:,0],p[:,1],PB.contour_b(n))<-.55;e_=ESC.get(n)
+            if e_: ok&=np.hypot(x_-e_[0],y_-e_[1])>3.2
+            i_=np.nonzero(ok)[0];i_=np.array([i for i in i_ if np.hypot(*(pt_-p[i]).T).min()>1.9],int);c_=[]
+            for i in i_:
+                a_,b__=w[i]
+                if cor[a_-1:a_+2,b__-1:b__+2,kz+2:kz+5].any(): continue
+                for r in range(4):
+                    h=g+r*math.pi/2;dx,dy=-math.sin(h),math.cos(h);t=lambda s:VT[int(a_-dx*s/E),int(b__-dy*s/E),kz+2:kz+4].any()
+                    if (t(.5) or t(.75)) and not any(VT[int(a_+dx*s/E),int(b__+dy*s/E),kz+2:kz+7].any() for s in(.5,.75,1.,1.25)): c_.append((float(x_[i]),float(y_[i]),float(z),r));break
+            R2.shuffle(c_);par.append(c_)
+        for tour in range(6):
+            for c_ in par:
+                q=next((q for q in c_ if all(math.dist(q[:2],o[:2])>3. or abs(q[2]-o[2])>2 for o in L_)),None)
+                if q and len(L_)<14: L_.append(q)
+        CM['entrepot_gm_'+n]=[NB.get(n,1)]+[t for q in L_ for t in(round(q[0]*100),round(q[1]*100),round(q[2]*100)+2,q[3])]
+    json.dump(CM,open(D+'donnees/coffres_gm.json','w'));print('PLACES de coffres',{k[12:]:len(v)//4 for k,v in CM.items()},'coffres',sum(v[0] for v in CM.values()))
     if POSE or 'bots' in sys.argv:
         w=sg&D_;M=W_[(W_[:,0]%3==0)&(W_[:,1]%3==0)&w[W_[:,0],W_[:,1]]];rng.shuffle(M);X=[];T={}
         for p in M:

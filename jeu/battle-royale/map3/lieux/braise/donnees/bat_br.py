@@ -5,7 +5,9 @@ from base26 import plancher
 from objets import rack,etabli,armoire_elec,etagere,pupitre,bureau_vitre,pont_roulant,extincteur
 _t=open(D+'../beton/donnees/bat31.py',encoding='utf8').read();MT=NT;exec(_t[_t.index('def vitres'):_t.index('def battant')])
 BATT={}
-def batt(n,x,y,z,a): BATT.setdefault(n,[]).append(dict(x=round(x,3),y=round(y,3),z=z,a=a,w=1.0,h=2.1,s=1,o=95,m='tf_porte',t='metal',d=[0,0],v='s'))
+def batt(n,x,y,z,a):
+    "a door hung at (x, y), turned by a. d: its middle, where the player is offered to open it; v: the side it faces"
+    g=math.radians(a);v={0:'s',90:'e',180:'n',270:'w'}[int(a)%360];BATT.setdefault(n,[]).append(dict(x=round(x,3),y=round(y,3),z=z,a=a,w=1.0,h=2.1,s=1,o=95,m='tf_porte',t='metal',d=[round(x+math.cos(g)*.5,3),round(y+math.sin(g)*.5,3)],v=v))
 kt=lambda B,n,x,y,z=0.,a=0:pose(B,(KBR.get(n) or KIT[n]),x,y,z,a)
 def env(B,X,Y,bandes,T,z0=.1,sauf=(),g=0,tj=JAUNE,soc=.7,hab=True):
     """four walls in stacked bands (z0,z1,outside,inside,prof,thickness). T[side]: openings (a0,a1,z0,z1), a along the wall, outside on the right hand"""
@@ -102,7 +104,7 @@ def bureaux(B):
     for k in range(3):
         z=F[k];zt=F[k+1]-.24;mur6(B,(-4.2,-5.7),(-4.2,1.6),z,zt,.12,MC,MC,trous=[((1.2,2.6,z,z+2.3),(4.4,5.8,z,z+2.3),(2.6,4.,z,z+2.3))[k]]);mur6(B,(-4.2,1.6),(10.7,1.6),z,zt,.12,(MC,CT,MC)[k],MC,trous=[(2.,3.4,z,z+2.3),(9.6,11.,z,z+2.3)]);mur6(B,(3.8,1.6),(3.8,-5.7) if k!=1 else (3.8,-2.2),z,zt,.12,MC,MC,trous=[(1.4,2.8,z,z+2.3)])
         meuble_etage(B,k,z,zt,T,r)
-    seuil(B,r['s'],9.6,12.,.2,1.5);seuil(B,r['n'],3.,4.2,.2);seuil(B,r['w'],5.,6.2,.2);batt(n,7.,6.,.2,180);batt(n,-11.,.9,.2,-90)
+    seuil(B,r['s'],9.6,12.,.2,1.5);seuil(B,r['n'],3.,4.2,.2);seuil(B,r['w'],5.,6.2,.2);batt(n,7.9,6.,.2,180);batt(n,-11.,.9,.2,-90)
     B.boite(r['s'],9.,12.6,3.1,3.3,0,1.7,OT,"xXyYzZ",ch=.03);sg(B,r['s'],'nom',10.8,3.95,4.2,.55,.13);sg(B,r['e'],'nordal',8.6,3.55,3.,.7,.13);sg(B,r['n'],'atelier',14.4,1.7,1.5,dz=.02)
     plate(B,F[1],[(11.02,12.5,-.6,1.4),(12.5,14.25,-.6,1.4)],(),[(10.9,11.1,-.7,1.),(11.1,12.5,-.7,-.5),(12.5,14.25,-.7,-.5)]);plate(B,F[2],[(11.02,14.25,-7.1,-5.6),(11.02,12.5,-5.6,-3.6)],(),[(10.9,11.1,-5.5,-3.8),(12.5,14.25,-5.7,-5.5),(11.1,12.5,-3.7,-3.5)]);plate(B,F[3],[(11.02,12.5,1.4,3.4)],(),[(11.1,12.5,1.3,1.5),(10.9,11.1,1.5,3.2)])
     B.escalier((11.78,-5.6,-.05),(0,1),5.,F[1]+.05,1.4,JAUNE,SOMBRE);B.escalier((13.42,-.6,F[1]),(0,-1),5.,3.4,1.65,JAUNE,SOMBRE,dessous=False);B.escalier((11.78,-3.6,F[2]),(0,1),5.,3.4,1.4,JAUNE,SOMBRE,dessous=False);[B.poteau(x,y,-1.2,z,"x",.12,.1,SOMBRE) for x,y,z in((14.1,1.3,F[1]),(14.1,-7.,F[2]),(11.1,-6.9,F[2]),(12.4,3.3,F[3]),(11.1,-3.65,F[2]))]
