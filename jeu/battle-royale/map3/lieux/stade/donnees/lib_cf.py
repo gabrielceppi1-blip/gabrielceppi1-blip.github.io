@@ -7,6 +7,42 @@ def _c(n,c,k,**q): MATV['ind_cf_'+n]=dict(couleur=c,rugosite=.85,metal=0.,verre=
 EN={c:_c(c,'cf_%s_col.webp'%c,4.2) for c in('blanc','ciel','soleil','abricot')};GZ=_c('gazon','cf_gazon_col.webp',2.2,relief='cf_gazon_nor.webp',rugosite_metal=_l);PIS=_c('piste','cf_piste_col.webp',3.);BD=_c('bardage','cf_bardage_col.webp',2.,relief='cf_bardage_nor.webp',rugosite_metal=_l)
 MATV[CF]=dict(couleur='cf_signes_col.webp',rugosite=.8,metal=0.,verre=False);COTE[CF]=1.;base.SANS=tuple(base.SANS)+(CF,)
 C_={'stade':(0,0,1024,112),'honneur':(0,112,512,80),'kop':(512,112,512,80),'visiteurs':(0,192,512,80),'populaire':(512,192,512,80),**{s:(i%4*256,272+i//4*64,256,64) for i,s in enumerate(('guichets','buvette','vestiaires','boutique','secours','gymnase','dojo','formation','soins','foot5','guinguette','atelier'))},**{'pub%d'%i:(i%2*512,464+i//2*64,512,64) for i in range(6)},**{s:(128*i,656,128,128) for i,s in enumerate(('A','B','C','D','E','F','blason','blason2'))},'fresque':(0,784,1024,240),'ecran':(0,1024,448,256),'tactique':(448,1024,256,160),**{'maillot%d'%i:(448+64*i,1184,64,96) for i in range(4)},'derby':(704,1024,160,256),'gala':(864,1024,160,256)}
+_g0=garde
+def garde(s,P,h=1.05,t=JAUNE,z=None,bute=True,pas=1.,plinthe=True): return _g0(s,P,h,t,z,bute,min(pas,1.),plinthe)      # a post every metre at most
+for _m in(kit_bf,lib_vt): _m.garde=garde
+Kit.garde=garde
+def volees(B,x0,x1,y0,ym,yn,zk,h,w=1.45,m=BB):
+    """two flights and a landing that reaches the walls; the rail follows the steps on posts and turns at the landing"""
+    marches(B,(x0,y0,zk),(0,1),ym-y0,h/2,w,m,m,plein=False,ep=.2);dalle_poly(B,rect(min(x0,x1)-w/2-.16,max(x0,x1)+w/2+.16,ym,yn+.06),zk+h/2,.2,(),m,EN['blanc']);marches(B,(x1,ym,zk+h/2),(0,-1),ym-y0,h/2,w,m,m,plein=False,ep=.2);xm=(x0+x1)/2;garde(B,[(xm-.05,y0+.1,zk+.1),(xm-.05,ym+.06,zk+h/2),(xm+.05,ym+.06,zk+h/2),(xm+.05,y0+.1,zk+h)],1.,BLEU,bute=False,plinthe=False)
+lib_vt.volees=volees
+def mur_m(B,p,q,z0,z1,m,T=(),ep=.16,g=0,mi=None,lint=True):
+    """inner wall: 14 to 18 cm, smooth paint, every doorway with its frame"""
+    ep=max(ep,.14);r=mur6(B,p,q,z0,z1,ep,m,mi or m,trous=list(T))
+    if not B.loin:
+        for t in T: [B.boite(r,*b_,-ep-.025,.025,PE,"xXyYzZ" if B.pres else "Zz",BL_) for b_ in((t[0]-.09,t[0]+.02,t[2],t[3]+.09),(t[1]-.02,t[1]+.09,t[2],t[3]+.09),(t[0]+.02,t[1]-.02,t[3]-.02,t[3]+.09))]
+    return r
+CR=dict(blanc=EN['blanc'],jaune=EN['soleil'],corail=EN['abricot'],bleu=EN['ciel'],menthe=EN['ciel'],rose=EN['blanc'])
+def en(B,r,k,x,y,w,h=None,dz=.012):
+    "the blurred sheet of the town is not used here: its posters become ours, its tags and cracks go"
+    if k[0]=='a' and k[1:].isdigit(): ec(B,r,('derby','gala')[int(k[1:])%2],x,y,min(w,1.15),dz=dz+.01)
+lib_vt.en=en
+def meuble(B,x,y,z,a,t,L=1.8,H=1.9,n=4,plein=1,prof=.4):
+    """the club's trophy cabinet: glass doors, cups, balls and books"""
+    r=sols(x,y,z,a);q=random.Random(int(x*31+y*7));bx(B,r,-L/2,L/2,.16,.2,0,H,W_,"yYXxZ");[bx(B,r,u,u+.05,-.2,.2,0,H,W_,"xXyYZ") for u in(-L/2,L/2-.05)];[bx(B,r,-L/2,L/2,-.2,.18,h,h+.04,W_,"yzZ") for h in(.45,.92,1.38,H-.04)];bx(B,r,-L/2+.03,L/2-.03,-.19,.18,0,.45,PE,"y",t);[bx(B,r,u-.03,u+.03,-.215,-.19,.2,.28,PE,"xXyYzZ",JAUNE) for u in(-.12,.12)];B.bloc(r,-L/2,L/2,-.2,.2,0,H,"xXyYZ");B.face(R(tuple(r.p(0,-.2,0)),tuple(r.x),(0,0,1)),[(-L/2+.05,.5),(L/2-.05,.5),(L/2-.05,H-.05),(-L/2+.05,H-.05)],VE)
+    if B.pres:
+        for h in(.49,.96,1.42):
+            u=-L/2+.2
+            while u<L/2-.18:
+                k=q.random();p=tuple(r.p(u,0,h))
+                if k<.45: B.tour(p,[(.07,0),(.07,.05),(.02,.08),(.02,.14),(.09,.24),(.10,.32),(.085,.32),(0,.2)],PE,9,JAUNE);u+=.3
+                elif k<.6: ballon(B,p[0],p[1],p[2],.11);u+=.3
+                else: [bx(B,r,u-.1+.045*j,u-.062+.045*j,-.1,.12,h,h+.22+.05*(j%3),PE,"xXyYZ",(ROUGE,BLEU,VERT,CREME,ORANGE)[(j+int(h*9))%5]) for j in range(5)];u+=.3
+def gondole(B,x,y,z,a,t,L=2.4):
+    """a rail of shirts"""
+    r=sols(x,y,z,a);[(B.tube([r.p(s*L/2,0,0),r.p(s*L/2,0,1.62)],.025,PE,6,GRIS),B.tube([r.p(s*L/2,-.32,.03),r.p(s*L/2,.32,.03)],.025,PE,6,GRIS)) for s in(-1,1)];B.tube([r.p(-L/2,0,1.62),r.p(L/2,0,1.62)],.025,PE,6,GRIS);B.bloc(r,-L/2,L/2,-.25,.25,0,1.6,"xXyYZ");n=int(L/.16)
+    if not B.loin: [bx(B,r,u-.03,u+.03,-.26,.26,.82,1.5,'ind_toile',"xXyYzZ",(BLEU,BL_,JAUNE,BLEU,VERT)[(i//3)%5]) for i,u in enumerate(np.linspace(-L/2+.14,L/2-.14,n if B.pres else 5))];[ec(B,R(tuple(r.p(s*(L/2-.09),0,0)),tuple(np.array(r.y)*s),(0,0,1)),'maillot%d'%(1 if s>0 else 2),0,1.18,.5,.74,.012) for s in(-1,1)]
+def cartons(B,x,y,z,a,t): r=sols(x,y,z,a);[ballon(B,*r.p(u,v,h),.12) for u,v,h in((-.4,0,0),(-.15,.05,0),(.1,-.03,0),(.35,.04,0),(-.28,.02,.2),(-.03,0,.2),(.22,.02,.2))];B.bloc(r,-.5,.5,-.2,.2,0,.35,"xXyYZ")
+TAILLE={**TAILLE,meuble:(.95,.24),gondole:(1.3,.4),cartons:(.6,.25)}
 def ec(B,r,k,x,y,w,h=None,dz=.02):
     a,b_,cw,ch=C_[k];h=h or w*ch/cw
     if B.loin and w*h<2.5 or B.moyen and w*h<.3: return

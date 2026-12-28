@@ -13,7 +13,7 @@ def tour_a(B):
     coque(B,f,n,Z,bande(8,10),TC,.32,S_)
     for z,e in((5.5,.35),(49.9,.4)): pal_c(B,f(z)-.1,f(z)+e,0,360,z+.1,TC,TC,.45,bute=False)
     for k in(0,90,180,270):       # les quatre arches
-        g=math.radians(k);r=R(po_(k,f(2)*math.cos(math.pi/n),0),(-math.sin(g),math.cos(g),0),(0,0,1));[B.boite(r,*sorted((s*2.0,s*2.5)),-.6,4.5,-.5,.45,TBR,"xXyYZ") for s in(-1,1)];B.boite(r,-2.5,2.5,4.4,5.0,-.5,.45,TBR,"xXyYzZ");[B.bloc(r,*sorted((s*2.05,s*2.5)),-.6,4.5,-.5,.45) for s in(-1,1)];eh(B,R(r.p(0,0,.46),r.x,r.y),'raies',0,4.7,4.6,.45);k in(180,90) and pan(B,R(r.p(0,0,.3),r.x,r.y),'nom',0,7.2,8.2)
+        g=math.radians(k);r=R(po_(k,f(2)*math.cos(math.pi/n),0),(-math.sin(g),math.cos(g),0),(0,0,1));[B.boite(r,*sorted((s*2.0,s*2.5)),-.6,4.5,-.5,.45,TBR,"xXyYZ") for s in(-1,1)];B.boite(r,-2.5,2.5,4.4,5.0,-.5,.45,TBR,"xXyYzZ");[B.bloc(r,*sorted((s*2.05,s*2.5)),-.6,4.5,-.5,.45) for s in(-1,1)];eh(B,R(r.p(0,0,.46),r.x,r.y),'raies',0,4.7,4.6,.45);k in(180,90) and pan(B,R(r.p(0,0,.3),r.x,r.y),'nom',0,7.2,8.)
     # dedans : allee en rond, bassin a sec, des caillebotis, les piliers de la ruissellement
     pal_c(B,12.6,17.9,0,360,0.,MS,BB,.7);pal_c(B,0,12.7,0,360,-1.15,'ind_vt_carreau',BB,.3);[B.tube([V3(*po_(a,12.6,-1.15+h_)) for a in np.arange(0,361,15)],.09,PE,5 if B.pres else 3,CIELP) for h_ in(1.2,)]
     for i in range(24): a,b_=i*15,i*15+15;m=math.radians(a+7.5);quad(B,[po_(a,12.6,-1.2),po_(b_,12.6,-1.2),po_(b_,12.6,0),po_(a,12.6,0)],(-math.cos(m),-math.sin(m),0),TU2,bute=True)
@@ -26,7 +26,7 @@ def tour_a(B):
     Ri=f(4.5)-3.45;garde_c(B,Ri,68,200,4.5);garde_c(B,Ri,248,380,4.5);[(pal_c(B,Ri-1.55,Ri+.1,a,a+10,4.5,LM,PE,.14),garde(B,[po_(a+.5,Ri-1.5,4.5) if 0 else po_(a+1,Ri-1.5,4.5),po_(a+10,Ri-1.5,4.5),po_(a+10,Ri,4.5)],1.05,JAUNE,plinthe=False)) for a in(58,238)]
     for a0,a1 in((20,58),(200,238)): esc_c(B,Ri-.05,1.5,a0,a1,0.,4.5,JAUNE,True,True)
     # l'ouverture de l'anneau vers chaque montee : la barriere est refaite avec un trou
-    for z0,z1,a0,a1 in((4.5,11.,-2,56),(11.,18.,68,130)): esc_c(B,lambda z:f(z+2.)-.42,1.75,a0,a1,z0,z1,ORANGE,True,False)
+    for z0,z1,a0,a1 in((4.5,11.,-2,56),(11.,18.,68,130)): esc_c(B,lambda z:f(z+2.)-.42,1.75,a0,a1,z0,z1,ORANGE,True,False,mu=f)
     pal_c(B,f(11)-3.,f(11)-.34,55.5,69,11.,LM,PE,.14);garde_c(B,f(11)-2.95,55.5,69,11.,ORANGE);pal_c(B,f(18)-3.1,f(18)-.34,129.5,174,18.,LM,PE,.14);garde_c(B,f(18)-3.05,132,174,18.,ORANGE)
     if B.pres: q=random.Random(5);[B.tube([V3(*po_(a,f(z)-.15,z)),V3(*po_(a+q.uniform(-1,1),f(z)+.2,z+s*q.uniform(.4,1.2)))],.02,PE,4,BRUN) for a in np.arange(129,157,1.6) for z,s in((18.1,1),(22.9,-1))]
     pal_c(B,f(18)-.4,f(18)+1.7,128,157,18.,LM,PE,.14);garde_c(B,f(18)+1.62,128,157,18.,ORANGE);[garde(B,[po_(a,f(18)+.05,18.),po_(a,f(18)+1.62,18.)],1.05,ORANGE,plinthe=False) for a in(128.3,156.7)];[tub(B,[po_(a,f(18)+1.5,17.9),po_(a,f(15.5)+.05,15.5)],.08,ORANGE) for a in(131,142.5,154)]
@@ -56,7 +56,7 @@ def tour_c(B):
     pal_c(B,0,12.2,0,360,0.,MS,BB,.5);pal_c(B,4.2,f(5)-.36,60,325,5.,BB,BB,.26);garde_c(B,4.25,60,325,5.);[garde(B,[po_(a,4.25,5.),po_(a,f(5)-.4 if a==60 else 9.6,5.)],1.05,JAUNE,plinthe=False) for a in(60,)]
     pal_c(B,6.4,f(9.5)-.36,150,325,9.5,BB,BB,.26);garde_c(B,6.45,150,325,9.5)
     esc_c(B,11.4,1.5,8,58,0.,5.,JAUNE,True,True) if 0 else esc_c(B,lambda z:f(z)-.45,1.5,325,383,0.,5.,JAUNE,True,False) if 0 else None
-    esc_c(B,lambda z:f(z+2.)-.42,1.75,318,382,0.,5.,JAUNE,True,False) if 0 else esc_c(B,lambda z:f(z+2.)-.42,1.75,386,326,0.,5.,JAUNE,True,False);esc_c(B,lambda z:f(z+2.)-.42,1.75,88,149,5.,9.5,ORANGE,True,False)
+    esc_c(B,lambda z:f(z+2.)-.42,1.75,318,382,0.,5.,JAUNE,True,False,mu=f) if 0 else esc_c(B,lambda z:f(z+2.)-.42,1.75,386,326,0.,5.,JAUNE,True,False,mu=f);esc_c(B,lambda z:f(z+2.)-.42,1.75,88,149,5.,9.5,ORANGE,True,False,mu=f)
     for a in np.arange(66,325,37): p=po_(a,8.6,0);b3(B,p[0]-.3,p[0]+.3,p[1]-.3,p[1]+.3,0,9.3 if a>150 else 4.8,BB,"xXyY")
     # l'echafaudage dehors, du cote bas
     for a in np.arange(200,300,14): [tub(B,[po_(a,r_,-.4),po_(a,r_,12.6)],.045,OCRE,PE,5) for r_ in(13.3,14.6)];[tub(B,[po_(a,13.3,z),po_(a,14.6,z)],.04,OCRE,PE,4) for z in(2.4,5.,7.4,9.6)]
@@ -81,15 +81,15 @@ def turbines(B):
     S1=[PA]+[(a,b_,5.6,9.2) for a,b_ in F if b_<PA[0]-.3 or a>PA[1]+.3];murs4(B,-X,X,-Y,Y,4.75,10.,dict(s=S1,n=[(a,b_,5.6,9.2) for a,b_ in F],e=[(6.2,7.8,5.,7.4),(-8.6,-5.4,5.6,9.2),(-3.4,-.2,5.6,9.2),(1.8,5.,5.6,9.2)],w=[(-2.6,2.6,4.75,5.2),(-9.,-5.4,5.6,9.2),(5.4,9.,5.6,9.2)]),PT['bleu'],CW,.3,tf=BL_,g=2,croise=3,hab=False,soc=None)
     murs4(B,-X,X,-Y,Y,10.,h-.3,dict(s=[(a,b_,11.2,14.) for a,b_ in F],n=[(a,b_,11.2,14.) for a,b_ in F],e=[(-6.,-1.,11.,14.2),(1.,6.,11.,14.2)],w=[(-6.,-1.,11.,14.2),(1.,6.,11.,14.2)]),CW,CW,.3,tf=BLEU,g=3,croise=3,hab=False,soc=None)
     for x,s in[(a-.35,s) for a,_ in F for s in(-1,1)]+[(X-.6,1),(X-.6,-1)]: x>-X+1 and all(not(s>0 and a-.1<x<b_+.1) for a,b_ in an) and not(s<0 and -3.4<x<5.4) and not(s<0 and abs(x-13.4)<1.4) and b3(B,x-.16,x+.16,*sorted((s*Y,s*(Y+.22))),-.3,h,PE,"xXyY",BLEU,c=False)
-    r=R((-X,0,0),(0,-1,0),(0,0,1));B.boite(r,-3.1,3.1,5.2,5.6,0,.3,JAU,"xXyYZ");[B.boite(r,*sorted((s*2.6,s*3.1)),0,5.2,0,.3,JAU,"xXyYZ") for s in(-1,1)];pan(B,r,'nom',0,9.75,13.,.12,BLEU);pan(B,R((0,-Y,0),(1,0,0),(0,0,1)),'kw',-20.,10.1,6.)
-    trou_sol(B,-X,X,-Y,Y,0.,(),MS,BB,.5);T=[(-20.,-12.,-2.2,2.2),(-4.,4.,-2.2,2.2),(12.,20.,-2.2,2.2),(16.7,26.4,9.75,11.3)];trou_sol(B,-X-.4,X+.4,-Y-.4,Y+.4,h,T,'ind_vt_toit',BLC,.3)
+    r=R((-X,0,0),(0,-1,0),(0,0,1));B.boite(r,-3.1,3.1,5.2,5.6,0,.3,JAU,"xXyYZ");[B.boite(r,*sorted((s*2.6,s*3.1)),0,5.2,0,.3,JAU,"xXyYZ") for s in(-1,1)];pan(B,r,'nom',0,9.75,8.,.12,BLEU);pan(B,R((0,-Y,0),(1,0,0),(0,0,1)),'kw',-20.,10.1,4.)
+    trou_sol(B,-X,X,-Y,Y,0.,(),MS,BB,.5);T=[(-20.,-12.,-2.2,2.2),(-4.,4.,-2.2,2.2),(12.,20.,-2.2,2.2),(16.7,26.4,9.75,11.3)];trou_sol(B,-X-.4,X+.4,-Y-.4,Y+.4,h,T,'ind_vt_toit',CW,.3)
     for a,b_,c,d in T[:3]:        # lanterneaux
         [b3(B,*q,h,h+.9,PE,"xXyYZ",BL_) for q in((a-.15,b_+.15,c-.15,c),(a-.15,b_+.15,d,d+.15),(a-.15,a,c,d),(b_,b_+.15,c,d))];quad(B,[(a,c,h+.8),(b_,c,h+.8),(b_,d,h+.8),(a,d,h+.8)],(0,0,1),VE);B.bloc(SOL,a,b_,c,d,h+.7,h+.85);B.loin or [b3(B,x-.04,x+.04,c,d,h+.72,h+.84,PE,"xXyYzZ",BL_,c=False) for x in np.linspace(a,b_,6)[1:-1]]
     rebord(B,[(-X-.4,-Y-.4),(X+.4,-Y-.4),(X+.4,5.4),],h,.85,BLC,.18,BLEU,(1,2));rebord(B,[(X+.4,8.6),(X+.4,Y+.4),(-X-.4,Y+.4),(-X-.4,-Y-.4)],h,.85,BLC,.18,BLEU,(3,));b3(B,X+.2,X+.4,-Y-.4,5.4,h,h+.85,BLC,"xXyYZ")
     garde(B,[(16.7,9.7,h),(26.4,9.7,h)],1.05,JAUNE,plinthe=False);garde(B,[(16.7,11.3,h),(16.7,9.7,h)],1.05,JAUNE,plinthe=False)
     for x,y in((-24,5.5),(-8.5,-6.),(8,6.2),(23,-5.5)): b3(B,x-1.3,x+1.3,y-1.,y+1.,h,h+1.7,BLC);B.pres and B.tour((x,y,h+1.7),[(.7,0),(.7,.35),(.1,.4)],PE,12,GRIS)
     for a,b_,s,g in((-19,-11,1,4),(9,17,1,5),(-3,5,-1,6)):       # trois annexes
-        y0,y1=sorted((s*Y,s*18. if s>0 else -17.));m=(CJ,CM,CC)[g-4];o={('n' if s>0 else 's'):[((a+b_)/2-1.,(a+b_)/2+1.,0,2.5)],'w':[((y0+y1)/2-1.,(y0+y1)/2+1.,1.,2.4)],'e':[((y0+y1)/2-1.,(y0+y1)/2+1.,1.,2.4,'o')]};murs4(B,a,b_,y0,y1,0,3.4,o,m,CW,.22,tf=BL_,g=g,sauf='s' if s>0 else 'n');trou_sol(B,a,b_,y0,y1,0,(),'ind_vt_carreau',BB,.5);trou_sol(B,a-.3,b_+.3,*((y0,y1+.3) if s>0 else (y0-.3,y1)),3.6,(),'ind_vt_toit',BLC,.24);neon(B,(a+b_)/2,(y0+y1)/2,3.3)
+        y0,y1=sorted((s*Y,s*18. if s>0 else -17.));m=(CJ,CM,CC)[g-4];o={('n' if s>0 else 's'):[((a+b_)/2-1.,(a+b_)/2+1.,0,2.5)],'w':[((y0+y1)/2-1.,(y0+y1)/2+1.,1.,2.4)],'e':[((y0+y1)/2-1.,(y0+y1)/2+1.,1.,2.4,'o')]};murs4(B,a,b_,y0,y1,0,3.4,o,m,CW,.22,tf=BL_,g=g,sauf='s' if s>0 else 'n');trou_sol(B,a,b_,y0,y1,0,(),'ind_vt_carreau',BB,.5);trou_sol(B,a-.3,b_+.3,*((y0,y1+.3) if s>0 else (y0-.3,y1)),3.6,(),'ind_vt_toit',CW,.24);neon(B,(a+b_)/2,(y0+y1)/2,3.3)
         if B.pres:
             if g==4: [bx(B,sols(a+1.+i*1.15,y1-1.3 if 0 else y0+3.2,0,0),-.5,.5,-.35,.35,0,2.05,PE,"xXyYZ",(CIELP,BL_)[i%2],True) for i in range(2)];bureau(B,b_-1.5,y1-1.5,0,0,BLEU)
             if g==5: cuisine(B,a+2.,y1-.5,0,0,VTENDRE);tab(B,b_-2.,y0+2.4,0,90,ROUGE,1.4)
@@ -152,8 +152,8 @@ def chaudiere(B):
         for x,y in((7.5,-11.),(-11.6,6.2)): b3(B,x-.6,x+.6,y-.6,y+.6,0,1.1,PE,"xXyYZ",JAUNE)
 def controle(B):
     ap=4.8;ARC=[(9.+4.6*math.cos(t),7.*math.sin(t)) for t in np.linspace(-math.pi/2,math.pi/2,9)];P=[(-13.,-7.)]+ARC+[(-13.,7.)];Z=[0,3.6,7.4];ne=len(P)
-    DO={0:[(8.2,9.8,0,2.35)],ne-1:[(6.2,7.8,0,2.35)],ne-2:[(8.,9.6,0,2.35)]}
-    facades(B,P,0,3.6,DO,CB,CW,.24,BL_,g=1,sans=set(range(1,ne-2)));DV={ne-2:[(8.,9.6,3.6,5.95)]}
+    DO={0:[(8.2,9.8,0,2.3)],ne-1:[(6.2,7.8,0,2.3)],ne-2:[(8.,9.6,0,2.3)]}
+    facades(B,P,0,3.6,DO,CB,CW,.24,BL_,g=1,sans=set(range(1,ne-2)));DV={ne-2:[(8.,9.6,3.6,5.9)]}
     H=set(range(1,ne-2))
     for i in range(ne):
         p,q=P[i],P[(i+1)%ne];L=math.dist(p,q);r,_=repere(p,q)
@@ -161,19 +161,19 @@ def controle(B):
         else: facades(B,[p,q,q] if 0 else P,3.6,7.3,{**DV,**{j:[] for j in ()}},BLC,CW,.24,BLEU,g=2,sans=set(range(ne))-{i},hab=False,soc=None) if 0 else None
     for i in(0,ne-2,ne-1):
         p,q=P[i],P[(i+1)%ne];L=math.dist(p,q);r,_=repere(p,q);D_=DV.get(i,[]);n=int(L/3.);T=D_+[(L*(k+.5)/n-.8,L*(k+.5)/n+.8,4.5,5.9) for k in range(n) if all(abs(L*(k+.5)/n-(d[0]+d[1])/2)>2. for d in D_)];mur(B,p,q,3.6,7.3,.24,BLC,CW,0,0,trous=sorted(T));[fen(B,r,t,BLEU,k%3==1,.24,k) for k,t in enumerate(T) if t not in D_];sale2(B,r,L,3.6,7.3,i,[],False);B.pres and [B.boite(r,0,L,z,z+.16,0,.05,PE,"yYZ",BLEU) for z in(3.55,7.05)]
-    dalle_poly(B,P,0.,.5,(),'ind_vt_carreau',BB);sx,sy=-10.4,-5.6;LL=2.4;h_=(sx-.05,sx+LL+1.3,sy-.74,sy+2.2);dalle_poly(B,P,3.6,.26,(h_,),'ind_vt_parquet',CW);dalle_poly(B,offset(P,.35),7.4,.28,(h_,),'ind_vt_toit',BLC);cage(B,sx,sy,Z,LL,1.35,BLEU);rebord(B,offset(P,.35),7.4,.8,BLC,.16,BLEU)
-    [mur(B,(a,-6.8),(a,-1.),0,3.3,.12,CW,CW,trous=[(4.2,5.6,0,2.3)]) for a in(-4.4,)];mur(B,(-4.4,1.2),(8.,1.2),0,3.3,.12,CW,CW,trous=[(2.,3.5,0,2.3),(9.,10.5,0,2.3)])
+    dalle_poly(B,P,0.,.5,(),'ind_vt_carreau',BB);sx,sy=-10.4,-5.6;LL=2.4;h_=(sx-.05,sx+LL+1.3,sy-.74,sy+2.2);dalle_poly(B,P,3.6,.26,(h_,),'ind_vt_parquet',CW);dalle_poly(B,offset(P,.35),7.4,.28,(h_,),'ind_vt_toit',CW);cage(B,sx,sy,Z,LL,1.35,BLEU);cage_murs(B,-12.76,-6.5,-6.76,-3.2,Z,(3.34,3.5),'ne',('n',-12.3,-10.95),CW,BLEU,2.45,CB);rebord(B,offset(P,.35),7.4,.8,BLC,.16,BLEU)
+    [mur(B,(a,-6.8),(a,-1.),0,3.3,.15,CW,CW,trous=[(4.2,5.6,0,2.3)]) for a in(-4.4,)];mur(B,(-4.4,1.2),(8.,1.2),0,3.3,.15,CW,CW,trous=[(2.,3.5,0,2.3),(9.,10.5,0,2.3)])
     for i in(3,5,7): q=ARC[i];pan(B,R(((q[0]+ARC[i-1][0])/2+.1,(q[1]+ARC[i-1][1])/2,0),repere(ARC[i-1],q)[0].x,(0,0,1)),('danger','n1','danger')[i//2-1],0,2.,.8) if B.pres else None
-    pan(B,R((-2.,-7.,0),(1,0,0),(0,0,1)),'controle',5.4,2.95,4.4)
+    pan(B,R((-2.,-7.,0),(1,0,0),(0,0,1)),'controle',5.4,2.95,3.5)
     # le grand pupitre en arc et le mur d'ecrans
     for k in range(7):
         a=-66+22*k;g=math.radians(a);c=(6.6+4.2*math.cos(g),4.6*math.sin(g));r=sols(*c,3.6,a-90);bx(B,r,-.86,.86,-.42,.42,0,.78,PE,"xXyY",BL_);B.bloc(r,-.86,.86,-.42,.42,0,1.05);B.loin or(quad(B,[r.p(-.88,-.46,.78),r.p(.88,-.46,.78),r.p(.88,.42,1.05),r.p(-.88,.42,1.05)],r.z,PE,VTENDRE),eh(B,R(r.p(0,-.06,.915),r.x,N3(r.y*.88+r.z*.27)),'pup',0,0,1.6,.6));B.pres and(bx(B,r,-.5,.5,.3,.36,1.1,1.75,PE,"xXyYzZ",SOMBRE),eh(B,R(r.p(0,.295,1.42),r.x,r.z),'e%d'%(k%4),0,0,.94,.58),k%2==0 and chaise_(B,*r.p(0,-1.05,0)[:2],3.6,a+90,BLEU))
-    mur(B,(1.2,-5.2),(1.2,3.6),3.6,6.9,.14,CW,CW);r=R((1.28,-.8,0),(0,1,0),(0,0,1));[(B.boite(r,u-1.02,u+1.02,4.7,6.05,0,.08,PE,"xXyYZ",SOMBRE),eh(B,R(r.p(0,0,.085),r.x,r.y),'e%d'%i,u,5.375,1.95,1.25)) for i,u in enumerate((-3.2,-1.07,1.07,3.2))] if not B.loin else None
+    mur(B,(1.2,-5.2),(1.2,3.6),3.6,6.9,.16,CW,CW);r=R((1.28,-.8,0),(0,1,0),(0,0,1));[(B.boite(r,u-1.02,u+1.02,4.7,6.05,0,.08,PE,"xXyYZ",SOMBRE),eh(B,R(r.p(0,0,.085),r.x,r.y),'e%d'%i,u,5.375,1.95,1.25)) for i,u in enumerate((-3.2,-1.07,1.07,3.2))] if not B.loin else None
     # passerelle fermee vers les turbines : 26 m, elle monte de 1,4 m
     ya,yb=6.9,33.2;xa,xb=-1.,1.;f=lambda y:3.6+1.4*np.clip((y-ya)/(yb-ya-.6),0,1);nn=9 if B.pres else 3;X0=(P[ne-2][0]) ;cx=ARC[-1][0]-8.8
     for i in range(nn):
         y0,y1=ya+(yb-ya)*i/nn,ya+(yb-ya)*(i+1)/nn;z0,z1=f(y0),f(y1);q=lambda x,dz:[(cx+x,y0,z0+dz),(cx+x,y1,z1+dz)];sq=lambda a,b_,da,db,n_,m,t=0,bu=True:quad(B,[q(a,da)[0],q(b_,db)[0],q(b_,db)[1],q(a,da)[1]],n_,m,t,bute=bu);sq(xa-.1,xb+.1,0,0,(0,0,1),LM);sq(xa-.1,xb+.1,-.3,-.3,(0,0,-1),PE,BLEU);sq(xa-.2,xb+.2,2.55,2.55,(0,0,1),PE,BLEU);sq(xa-.2,xb+.2,2.45,2.45,(0,0,-1),PE,BL_)
-        for x,s in((xa-.1,-1),(xb+.1,1)): sq(x,x,-.3,.95,(s,0,0),BLC);sq(x-s*.1,x-s*.1,0,.95,(-s,0,0),BLC);sq(x,x,2.2,2.55,(s,0,0),BLC);sq(x-s*.03,x-s*.03,.95,2.2,(s,0,0),VE,0,i%3!=1);b3(B,cx+x-.07,cx+x+.07,y0-.07,y0+.07,z0-.3,z0+2.5,PE,"xXyY",BLEU,c=False)
+        for x,s in((xa-.1,-1),(xb+.1,1)): sq(x,x,-.3,.95,(s,0,0),BLC);sq(x-s*.1,x-s*.1,0,.95,(-s,0,0),BLC);sq(x,x,2.2,2.55,(s,0,0),BLC);sq(x-s*.03,x-s*.03,.95,2.2,(s,0,0),VE,0,i%3!=1);sq(x-s*.13,x+s*.03,.96,.96,(0,0,1),PE,BLEU);sq(x-s*.13,x+s*.03,2.19,2.19,(0,0,-1),PE,BLEU);sq(x-s*.12,x-s*.12,2.19,2.5,(-s,0,0),CW);b3(B,cx+x-.07,cx+x+.07,y0-.07,y0+.07,z0-.3,z0+2.5,PE,"xXyY",BLEU,c=False)
     for y in(12.2,25.2): [tub(B,[(cx+s*.8,y,f(y)-.3),(cx+s*1.7,y,-.6)],.16,ORANGE,PE,8,True) for s in(-1,1)];b3(B,cx-1.3,cx+1.3,y-.15,y+.15,f(y)-.6,f(y)-.3,PE,"xXyYzZ",ORANGE)
     if B.pres:
         bureau(B,-9.,5.2,0,0,BLEU);bureau(B,-1.6,5.4,0,0,ORANGE);tab(B,3.4,4.2,0,90,TURQ,2.,4);canape(B,6.6,-3.4,0,140,ORANGE);comptoir(B,2.,-2.6,0,0,TURQ);meuble(B,-1.6,-6.4,0,180,BLEU);pots(B,9.4,4.,0,1,1.2,60);bureau(B,-8.2,5.2,3.6,0,VERT);canape(B,-4.4,5.9,3.6,0,ROUGE);meuble(B,-1.6,-6.3,3.6,180,ORANGE);pots(B,-12.2,3.,3.6,2,1.2,90)
@@ -183,16 +183,16 @@ def controle(B):
 # ---------- 3. autour
 def bureaux(B):
     P=[(-17.,-5.5),(17.,-5.5),(17.,5.5),(3.,5.5),(3.,12.),(-6.,12.),(-6.,5.5),(-17.,5.5)];Z=[0,3.4,6.8,10.2];sx,sy=-3.6,7.4;LL=2.3;h_=(sx-.05,sx+LL+1.3,sy-.74,sy+2.2)
-    DO={0:[(8.2,9.8,0,2.35),(26.2,27.8,0,2.35)],1:[(4.7,6.3,0,2.35)],4:[(3.7,5.3,0,2.35)]}
+    DO={0:[(8.2,9.8,0,2.3),(26.2,27.8,0,2.3)],1:[(4.7,6.3,0,2.3)],4:[(3.7,5.3,0,2.3)]}
     for k in range(3): facades(B,P,Z[k],Z[k+1]-.2,DO if k==0 else {},(CM,CW,CJ)[k],CW,.24,BL_,1.9,2.85,(.85,2.4),g=k*2+1,volet=None,hab=k!=1,soc=MB if k==0 else None,ouv=4)
     for k,z in enumerate(Z):
         m='ind_vt_carreau' if k==0 else 'ind_vt_parquet' if k<3 else 'ind_vt_toit';e=.5 if k==0 else .24;trou_sol(B,-17.,17.,-5.5,5.5,z,(),m,CW,e);trou_sol(B,-6.,3.,5.5,12.,z,[h_] if k else (),m,CW,e)
         if k and not B.loin: [B.boite(repere(P[i],P[(i+1)%8])[0],-.04,math.dist(P[i],P[(i+1)%8])+.04,z-.26,z+.02,0,.07,PE,"xXyYZ",(VTENDRE,ORANGE,BL_)[k-1]) for i in range(8)]
-    cage(B,sx,sy,Z,LL,1.35,VTENDRE);rebord(B,P,Z[3],.9,CW,.22,VTENDRE)
+    cage(B,sx,sy,Z,LL,1.35,VTENDRE);cage_murs(B,-5.76,.25,6.5,9.8,Z,(3.16,3.16,3.16),'sne',('s',-5.35,-4.),CW,VTENDRE,2.45,CM);rebord(B,P,Z[3],.9,CW,.22,VTENDRE)
     r=R((0,-5.5,0),(1,0,0),(0,0,1));pan(B,r,'bureaux',-8.,3.05,3.6);b3(B,-10.2,-5.8,-7.4,-5.5,2.72,2.86,PE,"xXyYzZ",VTENDRE);[tub(B,[(x,-7.2,-.3),(x,-7.2,2.72)],.05,BL_) for x in(-10.,-6.)]
     if B.loin: return
     for k,z in enumerate(Z[:3]):    # couloir au nord, pieces au sud
-        mur(B,(-16.8,2.1),(16.8,2.1),z,z+3.1,.1,CW,CW,trous=[(3.,4.5,z,z+2.3),(11.6,13.1,z,z+2.3),(20.4,21.9,z,z+2.3),(29.4,30.9,z,z+2.3)]);[mur(B,(x,-5.3),(x,2.05),z,z+3.1,.1,CW,(CB,CJ,CRS)[k]) for x in(-8.7+(k%2)*.2,.1,8.6)]
+        mur(B,(-16.8,2.1),(16.8,2.1),z,z+3.1,.14,CW,CW,trous=[(3.,4.5,z,z+2.3),(11.6,13.1,z,z+2.3),(20.4,21.9,z,z+2.3),(29.4,30.9,z,z+2.3)]);[mur(B,(x,-5.3),(x,2.05),z,z+3.1,.14,CW,(CB,CJ,CRS)[k]) for x in(-8.7+(k%2)*.2,.1,8.6)]
         if B.pres:
             for i,x in enumerate((-13.,-4.4,4.3,12.8)):
                 w=(i+k*3)%6;t=(BLEU,ORANGE,VERT,ROUGE)[(i+k)%4];neon(B,x,-1.6,z+3.1)
@@ -206,8 +206,8 @@ def bureaux(B):
     if B.pres: z=Z[3];[b3(B,x-1.2,x+1.2,-1.,1.,z,z+1.5,BLC) for x in(-12.,11.)];[bx(B,sols(x,-2.8,z,0).rx(.5) if hasattr(R,'rx') else sols(x,-2.8,z,0),-1.1,1.1,-.7,.7,.4,.46,PE,"xXyYzZ",MARINE_) for x in(-6.,-3.4,3.,5.6)];tab(B,1.,2.4,z,10,ORANGE,1.6,4)
     BATT['bureaux']=[*double(-8.,-5.5+.12,0,0,1.6,2.3,'s'),*double(10.,-5.5+.12,0,0,1.6,2.3,'s'),*double(17.-.12,0.,0,90,1.6,2.3,'e'),*double(-1.5,12.-.12,0,0,1.6,2.3,'n')]
 def atelier(B):
-    X,Y=11.,6.5;P=[(-X,-Y),(X,-Y),(X,Y),(-X,Y)];DO={0:[(2.,5.6,0,3.1),(8.,11.6,0,3.1),(14.6,18.2,0,3.1)],1:[(8.,9.6,0,2.35)],2:[(9.8,11.4,0,2.35)]};facades(B,P,0,4.4,DO,CJ,CW,.24,BLEU,1.8,3.2,(1.,2.5),g=3,ouv=3);facades(B,P,4.4,7.2,{},PT['creme'],CW,.2,BLEU,2.,3.6,(.7,1.9),g=5,hab=False,soc=None)
-    trou_sol(B,-X,X,-Y,Y,0,(),MS,BB,.5);r=R((0,-Y,0),(1,0,0),(0,0,1));pan(B,r,'atelier',0,3.95,4.4)
+    X,Y=11.,6.5;P=[(-X,-Y),(X,-Y),(X,Y),(-X,Y)];DO={0:[(2.,5.6,0,3.1),(8.,11.6,0,3.1),(14.6,18.2,0,3.1)],1:[(8.,9.6,0,2.3)],2:[(9.8,11.4,0,2.3)]};facades(B,P,0,4.4,DO,CJ,CW,.24,BLEU,1.8,3.2,(1.,2.5),g=3,ouv=3);facades(B,P,4.4,7.2,{},PT['creme'],CW,.2,BLEU,2.,3.6,(.7,1.9),g=5,hab=False,soc=None)
+    trou_sol(B,-X,X,-Y,Y,0,(),MS,BB,.5);r=R((0,-Y,0),(1,0,0),(0,0,1));pan(B,r,'atelier',0,3.8,4.)
     for i,(a,b_) in enumerate(((-9.,-5.4),(3.6,7.2))): f=r.a(0,0,-.12);B.boite(f,a,b_,(2.2,0)[i],3.1,-.03,.03,PE,"xXyYzZ",(BL_,ORANGE)[i]);[B.boite(f,a,b_,z,z+.04,.03,.05,PE,"yYZ",GRIS) for z in np.arange(.4,3.,.45) if z>(2.2,0)[i]];B.bloc(f,a,b_,(2.2,0)[i],3.1,-.03,.03)
     for i in range(4):            # toit en dents de scie, vitres au nord
         a,b_=-X-.3+i*5.65,-X-.3+(i+1)*5.65;quad(B,[(a,-Y-.3,7.2),(b_,-Y-.3,9.2),(b_,Y+.3,9.2),(a,Y+.3,7.2)],(-.35,0,1),VRT,bute=True);quad(B,[(a,-Y-.3,7.1),(b_,-Y-.3,9.1),(b_,Y+.3,9.1),(a,Y+.3,7.1)],(.35,0,-1),CW,bute=True);quad(B,[(b_,-Y-.3,7.2),(b_,Y+.3,7.2),(b_,Y+.3,9.2),(b_,-Y-.3,9.2)],(1,0,0),VE,bute=True);quad(B,[(b_-.02,-Y-.3,7.2),(b_-.02,Y+.3,7.2),(b_-.02,Y+.3,9.2),(b_-.02,-Y-.3,9.2)],(-1,0,0),VE)
@@ -222,7 +222,7 @@ def etabli_(B,x,y,z,a): r=sols(x,y,z,a);bx(B,r,-1.3,1.3,-.35,.4,.82,.9,W_,"xXyYz
 def fenwick_(B,x,y,a):
     r=sols(x,y,0,a);bx(B,r,-.9,.75,-.55,.55,.28,.95,PE,"xXyYzZ",JAUNE);bx(B,r,-1.05,-.6,-.52,.52,.5,1.25,PE,"xXyYzZ",SOMBRE);[bx(B,r,u-.03,u+.03,s*.48-.03,s*.48+.03,.9,2.1,PE,"xXyY",SOMBRE) for u in(-.7,.5) for s in(-1,1)];bx(B,r,-.8,.6,-.55,.55,2.1,2.16,PE,"xXyYzZ",JAUNE);[bx(B,r,.8,.9,s*.3-.05,s*.3+.05,.05,2.4,PE,"xXyYZ",SOMBRE) for s in(-1,1)];[bx(B,r,.9,1.9,s*.28-.06,s*.28+.06,.06,.11,PE,"xXyYZ",GRIS) for s in(-1,1)];[B.tube([r.p(u,s*.36,.28),r.p(u,s*.56,.28)],.28,PE,12,NOIR,True) for u in(-.6,.5) for s in(-1,1)];B.bloc(r,-1.05,.95,-.56,.56,0,1.25)
 def pompes(B):
-    X,Y=8.,5.;P=[(-X,-Y),(X,-Y),(X,Y),(-X,Y)];facades(B,P,0,3.4,{0:[(4.2,5.8,0,2.35)],1:[(4.2,5.8,0,2.35)],3:[(3.,7.,0,2.7)]},CB,CW,.26,BL_,1.6,3.,(1.1,2.5),g=2);trou_sol(B,-X,X,-Y,Y,0,(),MS,BB,1.6);trou_sol(B,-X-.3,X+.3,-Y-.3,Y+.3,3.6,(),'ind_vt_toit',BLC,.24);rebord(B,offset(P,.3),3.6,.8,BLC,.18,TURQ,(2,));B.escalier((-5.2,Y+1.05,-.2),(1,0),6.6,3.8,1.4,JAUNE,SOMBRE);B.tablier(1.35,Y+.25,3.4,Y+1.8,3.6,LM);garde(B,[(1.4,Y+1.75,3.6),(3.35,Y+1.75,3.6),(3.35,Y+.3,3.6),(X+.2,Y+.2,3.6)],1.05,JAUNE,plinthe=False);garde(B,[(-X-.2,Y+.2,3.6),(1.35,Y+.3,3.6)],1.05,JAUNE,plinthe=False);b3(B,1.4,1.6,Y+1.6,Y+1.8,-.8,3.5,PE,"xXyY",JAUNE);b3(B,3.2,3.4,Y+1.6,Y+1.8,-.8,3.5,PE,"xXyY",JAUNE)
+    X,Y=8.,5.;P=[(-X,-Y),(X,-Y),(X,Y),(-X,Y)];facades(B,P,0,3.4,{0:[(4.2,5.8,0,2.3)],1:[(4.2,5.8,0,2.3)],3:[(3.,7.,0,2.7)]},CB,CW,.26,BL_,1.6,3.,(1.1,2.5),g=2);trou_sol(B,-X,X,-Y,Y,0,(),MS,BB,1.6);trou_sol(B,-X-.3,X+.3,-Y-.3,Y+.3,3.6,(),'ind_vt_toit',CW,.24);rebord(B,offset(P,.3),3.6,.8,BLC,.18,TURQ,(2,));B.escalier((-5.2,Y+1.05,-.2),(1,0),6.6,3.8,1.4,JAUNE,SOMBRE);B.tablier(1.35,Y+.25,3.4,Y+1.8,3.6,LM);garde(B,[(1.4,Y+1.75,3.6),(3.35,Y+1.75,3.6),(3.35,Y+.3,3.6),(X+.2,Y+.2,3.6)],1.05,JAUNE,plinthe=False);garde(B,[(-X-.2,Y+.2,3.6),(1.35,Y+.3,3.6)],1.05,JAUNE,plinthe=False);b3(B,1.4,1.6,Y+1.6,Y+1.8,-.8,3.5,PE,"xXyY",JAUNE);b3(B,3.2,3.4,Y+1.6,Y+1.8,-.8,3.5,PE,"xXyY",JAUNE)
     for i,(x,t) in enumerate(((-4.6,TURQ),(-.2,ORANGE),(4.4,BLEU))): b3(B,x-1.1,x+1.1,-1.6,1.4,0,.4,MB);tub(B,[(x,-.8,.4),(x,-.8,2.)],.62,t,PE,16,True);tub(B,[(x,-.8,1.),(x,1.6,1.),(x,3.6,1.),(x,3.6,-.4)],.3,BL_,PE,12,True);B.pres and tub(B,[(x-.5,1.6,1.5),(x+.5,1.6,1.5)],.05,ROUGE,PE,6)
     pan(B,R((0,-Y,0),(1,0,0),(0,0,1)),'eau',2.6,2.95,4.);tub(B,[(-X-.1,-3.,.9),(-X-3.,-3.,.9),(-X-3.,-3.,-1.2)],.8,0,TUR,14,True)
     if B.pres: bureau(B,6.2,3.8,0,0,BLEU);meuble(B,6.4,-4.6,0,180,TURQ,1.8);[neon(B,x,0,3.3) for x in(-4,3)];b3(B,-4.,-1.6,-2.,0.,3.6,4.8,BLC);tab(B,4.,0,3.6,30,BLEU,1.4,3)
@@ -244,14 +244,14 @@ def citerne(R0,H,m,ban,a0,a1,g):
         aa=(a0+a1)/2+180;gg=math.radians(aa);r=R(po_(aa,R0*math.cos(math.pi/n)+.0,0),(-math.sin(gg),math.cos(gg),0),(0,0,1));pan(B,r,'danger',0,2.1,.9,.12);tub(B,[po_(aa+30,R0-.1,.9),po_(aa+30,R0+1.2,.9),po_(aa+30,R0+1.2,-.4)],.22,TURQ,PE,10,True)
     return f
 def garde_h(B):
-    X,Y=5.,3.2;P=[(-X,-Y),(X,-Y),(X,Y),(-X,Y)];facades(B,P,0,3.,{2:[(4.2,5.8,0,2.35)],1:[(2.4,4.,0,2.35)]},CC,CW,.22,BL_,1.9,2.6,(1.,2.4),g=4,ouv=2);trou_sol(B,-X,X,-Y,Y,0,(),'ind_vt_carreau',BB,.5);trou_sol(B,-X-.6,X+.6,-Y-.6,Y+.6,3.2,(),'ind_vt_toit',BLC,.22);rebord(B,offset(P,.5),3.2,.8,BLC,.16,ROUGE,(3,));B.escalier((-X-1.4,-Y+.3 if 0 else 3.4,-.17),(0,-1),4.8,3.37,1.3,JAUNE,SOMBRE);B.tablier(-X-2.05,-3.2,-X-.4,-1.35,3.2,LM);garde(B,[(-X-2.,-1.4,3.2),(-X-2.,-3.15,3.2),(-X-.5,-3.15,3.2)],1.05,JAUNE,plinthe=False);garde(B,[(-X-.5,-1.3,3.2),(-X-.5,Y+.5,3.2)],1.05,JAUNE,plinthe=False);b3(B,-X-2.,-X-1.85,-3.1,-2.95,-.6,3.1,PE,"xXyY",JAUNE)
+    X,Y=5.,3.2;P=[(-X,-Y),(X,-Y),(X,Y),(-X,Y)];facades(B,P,0,3.,{2:[(4.2,5.8,0,2.3)],1:[(2.4,4.,0,2.3)]},CC,CW,.22,BL_,1.9,2.6,(1.,2.4),g=4,ouv=2);trou_sol(B,-X,X,-Y,Y,0,(),'ind_vt_carreau',BB,.5);trou_sol(B,-X-.6,X+.6,-Y-.6,Y+.6,3.2,(),'ind_vt_toit',CW,.22);rebord(B,offset(P,.5),3.2,.8,BLC,.16,ROUGE,(3,));B.escalier((-X-1.4,-Y+.3 if 0 else 3.4,-.17),(0,-1),4.8,3.37,1.3,JAUNE,SOMBRE);B.tablier(-X-2.05,-3.2,-X-.4,-1.35,3.2,LM);garde(B,[(-X-2.,-1.4,3.2),(-X-2.,-3.15,3.2),(-X-.5,-3.15,3.2)],1.05,JAUNE,plinthe=False);garde(B,[(-X-.5,-1.3,3.2),(-X-.5,Y+.5,3.2)],1.05,JAUNE,plinthe=False);b3(B,-X-2.,-X-1.85,-3.1,-2.95,-.6,3.1,PE,"xXyY",JAUNE)
     pan(B,R((0,Y,0),(-1,0,0),(0,0,1)),'accueil',2.6,2.72,1.9);tub(B,[(3.,-1.,3.2),(3.,-1.,7.5)],.05,BL_);B.loin or voile_b(B,(3.05,-1.),(4.7,-1.),6.2,7.3,2,'ind_toile',False,.3,0,BLEU)
     if B.pres: comptoir(B,-1.,.4,0,180,BLEU);bureau(B,-3.4,-1.8,0,180,ORANGE);canape(B,3.2,-2.4,0,180,ROUGE);meuble(B,-4.5,1.4,0,90,VERT,1.8);neon(B,0,0,2.95);pots(B,4.4,2.4,0,1,1.);tab(B,0,-1.,3.2,0,ORANGE,1.4,2)
     BATT['garde']=[*double(0.,Y-.11,0,0,1.6,2.3,'n'),*double(X-.11,0.,0,90,1.6,2.3,'e')]
 def cantine(B):
-    P=[(-10.,-5.),(10.,-5.),(10.,5.),(0.,5.),(-10.,1.)];DO={0:[(5.2,6.8,0,2.35),(8.4,11.2,.5,2.8),(11.7,14.5,.5,2.8),(15.,17.8,.5,2.8)],1:[(4.2,5.8,0,2.35)],2:[(3.2,4.8,0,2.35)]};facades(B,P,0,3.6,DO,CC,CW,.24,BL_,1.7,2.8,(.9,2.5),g=1,volet=VTENDRE);r=R((-10.,-5.,0),(1,0,0),(0,0,1));[vitrine(B,r,q,BL_,False,.24,i) for i,q in enumerate(DO[0][1:])];[store(B,r,a-.1,b_+.1,3.35,t,1.5) for a,b_,t in((4.4,7.6,ROUGE),(8.4,11.2,VERT),(11.7,14.5,ROUGE),(15.,17.8,VERT))];pan(B,r,'cantine',2.4,2.9,3.6)
+    P=[(-10.,-5.),(10.,-5.),(10.,5.),(0.,5.),(-10.,1.)];DO={0:[(5.2,6.8,0,2.3),(8.4,11.2,.5,2.8),(11.7,14.5,.5,2.8),(15.,17.8,.5,2.8)],1:[(4.2,5.8,0,2.3)],2:[(3.2,4.8,0,2.3)]};facades(B,P,0,3.6,DO,CC,CW,.24,BL_,1.7,2.8,(.9,2.5),g=1,volet=VTENDRE);r=R((-10.,-5.,0),(1,0,0),(0,0,1));[vitrine(B,r,q,BL_,False,.24,i) for i,q in enumerate(DO[0][1:])];[store(B,r,a-.1,b_+.1,3.35,t,1.5) for a,b_,t in((4.4,7.6,ROUGE),(8.4,11.2,VERT),(11.7,14.5,ROUGE),(15.,17.8,VERT))];pan(B,r,'cantine',2.4,2.9,3.6)
     dalle_poly(B,P,0.,.5,(),'ind_vt_carreau',BB);dalle_poly(B,offset(P,.3),3.8,.24,(),W_,CW);rebord(B,offset(P,.3),3.8,.8,CW,.18,ROUGE,(1,));B.escalier((11.25,3.6,-.17),(0,-1),5.6,3.97,1.35,JAUNE,SOMBRE);B.tablier(10.2,-3.9,11.95,-1.9,3.8,LM);garde(B,[(11.9,-1.95,3.8),(11.9,-3.85,3.8),(10.2,-3.85,3.8)],1.05,JAUNE,plinthe=False);garde(B,[(10.2,-1.9,3.8),(10.2,5.2,3.8)],1.05,JAUNE,plinthe=False);garde(B,[(10.2,-5.2,3.8),(10.2,-3.9,3.8)],1.05,JAUNE,plinthe=False);b3(B,11.75,11.95,-3.9,-3.7,-.6,3.7,PE,"xXyY",JAUNE)
-    mur(B,(-9.8,-1.) if 0 else (1.4,1.4),(9.8,1.4),0,3.5,.12,CW,CW,trous=[(1.,2.6,0,2.3),(4.,7.4,1.,2.2)])
+    mur(B,(-9.8,-1.) if 0 else (1.4,1.4),(9.8,1.4),0,3.5,.15,CW,CW,trous=[(1.,2.6,0,2.3),(4.,7.4,1.,2.2)])
     if B.pres:
         for x,y,t in((-7.6,-2.6,ROUGE),(-4.4,-.8,VERT),(-1.4,-3.2,BLEU),(2.6,-3.,JAUNE),(6.6,-3.,ROUGE),(-1.4,2.,ORANGE)): tab(B,x,y,0,(0,90)[int(abs(x))%2],t,1.5,4)
         comptoir(B,7.1,.7,0,0,ROUGE,3.);cuisine(B,6.6,4.4,0,0,VTENDRE,3.2);cuisine(B,2.6,4.4,0,0,VTENDRE,2.);pots(B,-9.4,-4.2,0,1,1.1);[neon(B,x,y,3.4) for x,y in((-6,-2),(0,-2),(6,-2),(5.5,3.2))];eh(B,R((3.4,1.33,2.7),(1,0,0),(0,0,1)),'menu',.2,0,1.6)
@@ -265,13 +265,13 @@ def halle(B):
         b3(B,x-.14,x+.14,-5.7,5.7,6.6,7.,WC,"xXyYzZ",c=False);[tub(B,[(x,s*5.7,7.),(x,0,9.2)],.12,0,WC,4) for s in(-1,1)];tub(B,[(x,0,6.9),(x,0,9.2)],.1,0,WC,4)
     for s in(-1,1): q=[(-X-.6,s*6.7,6.75),(X+.6,s*6.7,6.75),(X+.6,0,9.5),(-X-.6,0,9.5)];quad(B,q,(0,s*.38,1),VRT,bute=True);quad(B,[(x,y,z-.12) for x,y,z in q],(0,-s*.38,-1),W_,bute=True)
     [quad(B,[(x,-6.3,6.9),(x,6.3,6.9),(x,0,9.45),(x,0,9.45)],(x,0,0),PT['orange']) for x in(-X-.3,X+.3)];[quad(B,[(x*.995,-6.3,6.9),(x*.995,6.3,6.9),(x*.995,0,9.45),(x*.995,0,9.45)],(-x,0,0),W_) for x in(-X-.3,X+.3)]
-    mur(B,(-X,5.9),(X,5.9),0,2.8,.2,CJ,CJ,trous=[(8.6,10.4,0,2.4)]) if 0 else mur(B,(X,5.9),(-X,5.9),0,2.8,.2,CJ,CW,trous=[(8.6,10.4,0,2.4)]);mur(B,(-X,-5.9),(-4.,-5.9),0,2.8,.2,CM,CW);mur(B,(4.6,-5.9),(X,-5.9),0,2.8,.2,CM,CW);pan(B,R((0,-6.75,6.35),(1,0,0),(0,0,1)),'bois',0,-.1,4.4)
+    mur(B,(-X,5.9),(X,5.9),0,2.8,.2,CJ,CJ,trous=[(8.6,10.4,0,2.4)]) if 0 else mur(B,(X,5.9),(-X,5.9),0,2.8,.2,CJ,CW,trous=[(8.6,10.4,0,2.4)]);mur(B,(-X,-5.9),(-4.,-5.9),0,2.8,.2,CM,CW);mur(B,(4.6,-5.9),(X,-5.9),0,2.8,.2,CM,CW);pan(B,R((0,-6.75,6.35),(1,0,0),(0,0,1)),'bois',0,-.1,2.6)
     butte(B,3.4,2.4,2.3,SA_,3,5.4,-2.6);butte(B,2.8,2.2,1.9,SA_,5,-6.2,-3.);b3(B,1.4,1.6,-5.6,-.6,0,1.5,WC);b3(B,-2.9,-2.7,-5.6,-1.,0,1.5,WC)
     B.tablier(-X+.1,2.6,X-.1,5.6,4.,LM,.16);B.escalier((8.4,1.75,0),(-1,0),6.6,4.,1.4,JAUNE,SOMBRE);B.tablier(-.6,1.0,1.8,2.62,4.,LM,.16);garde(B,[(1.75,1.05,4.),(-.55,1.05,4.),(-.55,2.65,4.),(-X+.2,2.65,4.)],1.05,JAUNE,plinthe=False) ;garde(B,[(1.8,2.65,4.),(X-.2,2.65,4.),(X-.2,5.55,4.),(-X+.2,5.55,4.)],1.05,JAUNE,plinthe=False);[b3(B,x-.1,x+.1,2.7,2.9,0,3.85,PE,"xXyY",ORANGE) for x in(-6.,6.)]
     yc=4.2;x0,x1=-X-.1,-32.3;f=lambda x:4.+6.*np.clip((-x-9.6)/22.,0,1);nn=8 if B.pres else 3          # la galerie du tapis, praticable
     for i in range(nn):
         a,b_=x0+(x1-x0)*i/nn,x0+(x1-x0)*(i+1)/nn;za,zb=f(a),f(b_);q=lambda y,dz:[(a,yc+y,za+dz),(b_,yc+y,zb+dz)];sq=lambda y0,y1,d0,d1,n_,m,t=0,bu=True:quad(B,[q(y0,d0)[0],q(y1,d1)[0],q(y1,d1)[1],q(y0,d0)[1]],n_,m,t,bute=bu);sq(-1.4,1.4,0,0,(.27,0,1),LM);sq(-1.4,1.4,-.35,-.35,(-.27,0,-1),PT['orange']);sq(-1.5,1.5,2.6,2.6,(.27,0,1),VRT);sq(-1.5,1.5,2.5,2.5,(-.27,0,-1),CW)
-        for y,s in((-1.4,-1),(1.4,1)): sq(y,y,-.35,1.,(0,s,0),PT['orange']);sq(y-s*.1,y-s*.1,0,1.,(0,-s,0),CW);sq(y,y,2.15,2.6,(0,s,0),PT['orange']);sq(y-s*.03,y-s*.03,1.,2.15,(0,s,0),VE,0,i%3!=1);b3(B,a-.08,a+.08,yc+y-.08,yc+y+.08,za-.35,za+2.55,PE,"xXyY",BL_,c=False)
+        for y,s in((-1.4,-1),(1.4,1)): sq(y,y,-.35,1.,(0,s,0),PT['orange']);sq(y-s*.1,y-s*.1,0,1.,(0,-s,0),CW);sq(y,y,2.15,2.6,(0,s,0),PT['orange']);sq(y-s*.03,y-s*.03,1.,2.15,(0,s,0),VE,0,i%3!=1);sq(y-s*.13,y+s*.03,1.01,1.01,(0,0,1),PE,BL_);sq(y-s*.13,y+s*.03,2.14,2.14,(0,0,-1),PE,BL_);sq(y-s*.12,y-s*.12,2.14,2.5,(0,-s,0),CW);b3(B,a-.08,a+.08,yc+y-.08,yc+y+.08,za-.35,za+2.55,PE,"xXyY",BL_,c=False)
         sq(.45,1.25,.62,.62,(.27,0,1),PE,SOMBRE,True);sq(.45,.45,.0,.62,(0,-1,0),PE,JAUNE,True);B.pres and [b3(B,x-.18,x+.18,yc+.6,yc+1.1,f(x)+.62,f(x)+.82,WC,"xXyYZ",c=False) for x in np.linspace(a,b_,4)[:-1]]
     for x in(-15.,-25.6): [tub(B,[(x,yc+s*1.1,f(x)-.3),(x,yc+s*2.1,-.8)],.17,ORANGE,PE,8,True) for s in(-1,1)];b3(B,x-.15,x+.15,yc-1.7,yc+1.7,f(x)-.65,f(x)-.3,ORG,"xXyYzZ");tub(B,[(x,yc-1.9,.8),(x,yc+1.4,f(x)-.6)],.07,ORANGE)
     B.pres and [neon(B,x,y,z) for x,y,z in((-5,4,3.7),(5,4,3.7),(0,-2,6.5),(-17,yc,f(17)*0+8.1),(-27,yc,11.))]

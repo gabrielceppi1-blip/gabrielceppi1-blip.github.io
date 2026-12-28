@@ -14,8 +14,11 @@ def formes(G):
     """streets, paved ring round the stands and forecourt, pavements of the houses, in true shapes"""
     w=lambda P:[W(*q) for q in P];AX=[w(P) for P,_ in PB.RUES];ro=sh.union_all([sh.LineString(w(P)).buffer(.01) for P in PB.routes(G,175)]);ba={n:sh.Polygon(w(PB.contour_b(n))) for n in PB.BAT};pel=sh.Polygon(w(PB.PISTE));T=[n for n in PB.BAT if PB.BAT[n]['g']=='T'];im=sh.union_all([b.buffer(1.7 if PB.BAT[n]['g']=='B' else .02,join_style='mitre') for n,b in ba.items() if n not in('scene','regie')]+[pel])
     ru=sh.union_all([sh.LineString(a).buffer(l,quad_segs=6) for a,(_,l) in zip(AX,PB.RUES)]).buffer(2.4).buffer(-2.4).difference(ro.buffer(1.2)).difference(im);ru=sh.union_all([g for g in sh.get_parts(ru) if g.area>30])
+    try: VH=[q for q in json.load(open(D+'donnees/bots_cf.json'))['garde']+json.load(open(D+'donnees/ajouts_cf.json')) if q[0].startswith(('cf_car','cf_semi','vt_cami')) and q[3] is None]
+    except Exception: VH=[]
+    bay=sh.union_all([sh.Polygon(w(PB.tourne(PB.rc(-a-.9,a+.9,-c-.8,c+.8),q[1],q[2],q[4]))) for q in VH if q[0] in PB.HAUTS for a,c in(PB.HAUTS[q[0]],)]+[sh.Point(0,0).buffer(.01)])
     pl=sh.union_all([sh.Polygon(w(PB.PLACE)).buffer(2.),sh.union_all([ba[n].buffer(5.2) for n in T]+[pel.buffer(3.)]).buffer(5.).buffer(-5.)]).difference(ru).difference(im).difference(ro.buffer(5.))
-    tr=sh.union_all([ru.buffer(1.7),sh.union_all([ba[n].buffer(3.) for n in ba if n not in T])]).buffer(1.2).buffer(-1.2).difference(ro.buffer(5.)).difference(ru).difference(pl).difference(im);tr=sh.union_all([g for g in sh.get_parts(tr) if g.geom_type=='Polygon' and g.area>1.])
+    tr=sh.union_all([ru.buffer(1.7),sh.union_all([ba[n].buffer(3.) for n in ba if n not in T]),bay]).buffer(1.2).buffer(-1.2).difference(ro.buffer(5.)).difference(ru).difference(pl).difference(im);tr=sh.union_all([g for g in sh.get_parts(tr) if g.geom_type=='Polygon' and g.area>1.])
     return dict(rue=ru,trot=tr,place=pl,axes=AX,routes=ro,bati=im)
 FO={};NIV={}
 contour=PB.contour_l;dedans=PB.dedans

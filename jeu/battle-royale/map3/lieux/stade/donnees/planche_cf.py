@@ -2,7 +2,9 @@
 import sys,json,math
 A=sys.argv[1:];sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/stade/donnees')
 D='/tmp/claude-0/s/676820219990/scratchpad/equipes/stade/';PR=D+'essai/pret/'
-VUES=[(-118,-92,62,0,4,0,52,'moyen'),(-12.,8.,1.75,16,0,4.4,74,0),(26.,-59.,1.75,11,-52,3.6,74,0),(-20.,-24.,1.75,-10,32.,5.5,76,0),(-45.4,14.,7.6,4,-6,1.,74,0),(-6.,59.,1.75,-42,62.5,2.4,72,0),(-61.,-3.6,1.7,-54.,-12.6,1.2,86,0),(68.,33.6,1.75,83.,45.4,2.3,82,0)]
+VUES=[(-118,-92,62,0,4,0,52,'moyen'),(-12.,8.,1.75,16,0,4.4,74,0),(26.,-59.,1.75,11,-52,3.6,74,0),(-20.,-24.,1.75,-10,32.,5.5,76,0),(-45.4,14.,7.6,4,-6,1.,74,0),(-6.,59.,1.75,-42,62.5,2.4,72,0),(-61.,-3.6,1.7,-54.,-12.6,1.2,86,0),(68.,33.6,1.75,83.,45.4,2.3,82,0),(0,0,0,0,0,0,80,0)]
+_u=lambda n,x,y:__import__('plan_cf').tourne([(x,y)],*[__import__('plan_cf').BAT[n][q] for q in 'uva'])[0]
+VUES[8]=(*_u('club',4.6,-5.6),5.7,*_u('club',5.6,-1.),5.3,80,0)
 if A[0]=='sol':
     from lib_cf import *
     import lieu_cf as LB,plan_cf as PB,rues_vt as RV,shapely as sh
@@ -17,8 +19,12 @@ import plan_cf as PB
 C=json.load(open(PR+'m2_carte.json'));ZL=json.load(open(D+'essai/zl.json'));q=VUES[int(A[0])];px,py,pz,tx,ty,tz,fov,lod=q;OU=set()
 if int(A[0]) in(1,2,3):      # stand where a bot can stand, with the clearest view near the place wished for
     J=json.load(open(D+'donnees/bots_cf.json'));O=[(PB.L(o[0],o[1]),PB.HAUTS.get(n,(.8,.8))[0]) for n,L_ in C['inst'].items() if n.startswith(('cf_','vt_')) and n not in('vt_plaque',) for o in L_]
-    def clair(p): return min([12.]+[math.hypot(u-p[0],v-p[1])-r*.7 for (u,v),r in O if abs((math.atan2(v-p[1],u-p[0])-math.atan2(ty-p[1],tx-p[0])+math.pi)%(2*math.pi)-math.pi)<.55])
-    k=[p for p in J['points'] if math.hypot(p[0]-px,p[1]-py)<15 and p[2]<1. and min(float(PB.dpoly(PB.np.array(p[0]),PB.np.array(p[1]),PB.contour_b(n))) for n in PB.BAT)>1.2];p=max(k,key=lambda p:clair(p)-.12*math.hypot(p[0]-px,p[1]-py));px,py,pz=p[0],p[1],p[2]+1.7;print('camera',p,round(clair(p),1))
+    U_,V_=PB.grille(.5);oc=PB.occupe(U_,V_,[[n,*PB.L(o[0],o[1]),o[3]-PB.TOUR] for n,L_ in C['inst'].items() if n in PB.HAUTS for o in L_],.1)
+    def clair(p):
+        g0=math.atan2(ty-p[1],tx-p[0]);D_=[]
+        for g in PB.np.linspace(-.62,.62,15): r=next((r for r in PB.np.arange(.5,26,.5) if oc[int((p[1]+math.sin(g0+g)*r+108)*2)%432,int((p[0]+math.cos(g0+g)*r+132)*2)%528]),26.);D_.append(r)
+        return min(D_)*1.6+sum(D_)/len(D_)
+    k=[p for p in J['points'] if math.hypot(p[0]-px,p[1]-py)<15 and p[2]<1. and min(float(PB.dpoly(PB.np.array(p[0]),PB.np.array(p[1]),PB.contour_b(n))) for n in PB.BAT)>1.2];p=max(k,key=lambda p:clair(p)-.2*math.hypot(p[0]-px,p[1]-py));px,py,pz=p[0],p[1],p[2]+1.7;print('camera',p,round(clair(p),1))
 import glob
 for f in glob.glob(D+'pret/*.json')+[D+'../vertige/pret/vt_kit.json']: OU|=set(json.load(open(f))['assets'])
 out=['cf_sol@0,0,0,0:near'];ang=math.atan2(ty-py,tx-px)

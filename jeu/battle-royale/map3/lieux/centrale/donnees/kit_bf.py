@@ -16,7 +16,7 @@ _b(BB,'banche',3.);_b(BL,'bloc',2.);_b(AG,'argile',2.);_b(PY,'ply',2.2,'v');_b(T
 kit31.SG=SB;SG=SB;base.SANS=tuple(base.SANS)+(SB,);NEUVES.update({'ind_beton':BB,'ind_planches':WC,'ind_poutre':WC,'ind_brique':MQ,'ind_enduit':SA_,'kit_pierre_taille':BB,'ind_pierre':BB,'ind_moellon':BB,'ind_beton_use':BL})
 ENG=('pelle','pelle_roues','bull','chargeuse','benne_jaune','benne_verte','toupie','grue_mobile','betonniere','rouleau')
 for e in ENG: _b('ind_bf_'+e,e,1.,None,False)
-def garde(s,P,h=1.05,t=JAUNE,z=None,bute=True,pas=1.9,plinthe=True):
+def garde(s,P,h=1.05,t=JAUNE,z=None,bute=True,pas=1.,plinthe=True):
     """a rail of tubes: two bars stop people, bullets go through between them"""
     P=[V3(*p) for p in P];up=V3(0,0,h)
     for a,b_ in zip(P[:-1],P[1:]):

@@ -16,12 +16,18 @@ tour('ht_tour_col',(233,229,217),(120,108,90),5);tour('ht_bande_col',(214,62,46)
 def crepi(n,c,g,T=768):
     v=np.array(c)*(1+.03*br(T,60,g)+.022*br(T,9,g+1)+.02*br(T,1.1,g+2))[...,None];co=s01((br(T,(70,2.5),g+3)-1.3)/1.4)[...,None];v=v*(1-.11*co);e=s01((br(T,7,g+4)-2.5)/.25)[...,None];v=v*(1-e)+np.array([188,182,170])*(.95+.04*br(T,1.5,g+5))[...,None]*e;ecrit('ht_crepi_%s_col'%n,v,76)
 for n_,c_,g_ in(('blanc',(238,234,223),61),('jaune',(244,204,120),71),('corail',(236,142,112),81),('bleu',(142,188,214),91),('menthe',(168,212,186),101)): crepi(n_,c_,g_)
-I=Image.new('RGBA',(1024,1024),(0,0,0,0));d=ImageDraw.Draw(I)
+class D2:
+    """draws at twice the size with the numbers of a 1024 sheet"""
+    def __init__(s,I): s.d=ImageDraw.Draw(I)
+    def _p(s,q): return [2*v for v in q] if not isinstance(q[0],(tuple,list)) else [(2*a,2*b_) for a,b_ in q]
+    def textlength(s,q,font): return s.d.textlength(q,font=font)/2
+    def __getattr__(s,n): return lambda q,*a,**k:getattr(s.d,n)(tuple(s._p(q)) if n=='text' else s._p(q),*a,**{**k,**({'width':2*k['width']} if 'width' in k else {})})
+I=Image.new('RGBA',(2048,2048),(0,0,0,0));d=D2(I)
 _o=[f for f in glob.glob('/usr/share/fonts/**/*.ttf',recursive=True) if any(k in f for k in('Oswald','Anton','LiberationSansNarrow-Bold'))];F=(sorted(_o)+['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'])[0]
 def ens(x,y,w,h,t,fond=None,enc=(245,243,235),bord=None,k=.62):
     if fond: d.rectangle((x+2,y+2,x+w-3,y+h-3),fill=fond+(255,));bord and d.rectangle((x+8,y+8,x+w-9,y+h-9),outline=bord+(255,),width=4)
-    s=int(h*k);f=ImageFont.truetype(F,s);T_=t.split('\n')
-    while max(d.textlength(q,font=f) for q in T_)>w*.88 or s*len(T_)*1.12>h*.9: s-=2;f=ImageFont.truetype(F,s)
+    s=int(h*k);f=ImageFont.truetype(F,2*s);T_=t.split('\n')
+    while max(d.textlength(q,font=f) for q in T_)>w*.88 or s*len(T_)*1.12>h*.9: s-=2;f=ImageFont.truetype(F,2*s)
     for i,q in enumerate(T_): d.text((x+w/2,y+h/2+(i-(len(T_)-1)/2)*s*1.12),q,font=f,fill=enc+(255,),anchor='mm')
 R,BLE,C,V,J,N=(200,52,40),(30,98,150),(246,240,222),(34,132,104),(246,190,44),(32,34,38)
 ens(0,0,1024,160,'HAUTE-TENSION',BLE,C,J,.8)
@@ -45,5 +51,5 @@ for j in range(16):
 ens(512,736,512,64,'EAU DE REFROIDISSEMENT',k=.8);ens(512,800,256,64,'SORTIE',V,C,C);ens(768,800,256,64,'11 000 V',J,N,N)
 for i in range(16): d.polygon([(i*32,864),(16+i*32,864),(i*32,926),(-16+i*32,926)],fill=(246,190,44,255))
 ens(512,864,512,64,'DÉFENSE DE GRIMPER',C,R,R);ens(0,928,512,96,'KILOWATTS & CIE',k=.85);ens(512,928,512,96,'MENU : FRITES',(40,70,60),C,C)
-A=np.asarray(I,'f4').copy();n=br(1024,3,51)+.8*br(1024,14,52);A[...,:3]*=(.97+.03*br(1024,5,53))[...,None];A[...,3]*=1-s01((n-2.1)/.5)*.7;Image.fromarray(np.clip(A,0,255).astype('u1')).save(O+'ht_signes_col.webp',quality=84,method=5,exact=True)
+A=np.asarray(I,'f4').copy();n=br(2048,4,51)+.8*br(2048,20,52);A[...,:3]*=(.97+.03*br(2048,8,53))[...,None];A[...,3]*=1-s01((n-2.1)/.5)*.7;Image.fromarray(np.clip(A,0,255).astype('u1')).save(O+'ht_signes_col.webp',quality=80,method=5,exact=True)
 print(F,{f:os.path.getsize(O+f)//1000 for f in sorted(os.listdir(O)) if f.endswith('.webp')})

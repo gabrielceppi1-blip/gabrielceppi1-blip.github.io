@@ -1,6 +1,5 @@
 """trib_cf.py : les quatre tribunes. Repere : x en long, la pelouse du cote -y, l'arriere en +y. Rangs de sieges en mosaique, tunnels traversants, coursives, salles, escaliers, toits tous differents."""
 from lib_cf import *
-def mur_m(B,p,q,z0,z1,m,T=(),ep=.2,g=0,mi=None,lint=True): return mur6(B,p,q,z0,z1,ep,m,mi or m,trous=list(T))      # inner walls: clean, no dirt
 def texte(n,m,s,f,e,b2=None,h=None):
     """seat colours: words written across the rows"""
     I=Image.new('L',(n*4,m*4),0);d=ImageDraw.Draw(I);k=int(m*4*1.12)
@@ -76,7 +75,7 @@ def front(B,L,yf,h0,cuts,ST_,pubs):
     G=sorted([(a-.18,b_+.18) for a,b_ in cuts]+[(x-.75,x+.75) for x in ST_]);e=-L/2;W=[]
     for a,b_ in G+[(L/2,0)]: a-e>.2 and W.append((e,a));e=b_
     for i,(a,b_) in enumerate(W):
-        bx(B,SOL,a,b_,yf,yf+.2,-.5,h0+.35,BB,"xXyYZ",0,True);B.bute_barre((a,yf+.1,h0+1.),(b_,yf+.1,h0+1.));B.loin or B.tube([(a,yf+.1,h0+1.),(b_,yf+.1,h0+1.)],.03,PE,6,BL_);B.pres and [B.tube([(u,yf+.1,h0+.3),(u,yf+.1,h0+1.)],.025,PE,5,BL_) for u in np.linspace(a+.05,b_-.05,max(2,round((b_-a)/2.4)))];r=R((a,yf,0),(1,0,0),(0,0,1));n=max(1,round((b_-a)/6.4));l=(b_-a)/n
+        bx(B,SOL,a,b_,yf,yf+.2,-.5,h0+.35,BB,"xXyYZ",0,True);B.bute_barre((a,yf+.1,h0+1.),(b_,yf+.1,h0+1.));B.loin or B.tube([(a,yf+.1,h0+1.),(b_,yf+.1,h0+1.)],.03,PE,6,BL_);B.pres and [B.tube([(u,yf+.1,h0+.3),(u,yf+.1,h0+1.)],.025,PE,5,BL_) for u in np.linspace(a+.05,b_-.05,max(2,round((b_-a)/1.)+1))];B.loin or B.tube([(a,yf+.1,h0+.68),(b_,yf+.1,h0+.68)],.022,PE,5,BL_);r=R((a,yf,0),(1,0,0),(0,0,1));n=max(1,round((b_-a)/6.4));l=(b_-a)/n
         for k in range(n): w=min(l-.2,7.);h=min(.86,w/8);ec(B,r,'pub%d'%((pubs+i*2+k)%6),l*(k+.5),.62,w,h,.02)
         dalle_poly(B,rect(a,b_,yf+.2,yf+1.32),h0,.2,(),BB,BB,3.)
     for x in ST_:
@@ -108,7 +107,7 @@ def honneur(B):
     dalle_poly(B,rect(-L/2,L/2,yb,y1),zb,ep,(),PQ_,EN['blanc'],3.);flancs(B,L,yf+1.3,h0,yb,zb,EN['blanc'],BLEU);yw=yf+4.6
     # ground floor: tunnel, changing rooms, physio, press
     X=[c for q in cuts for c in q];[mur_m(B,(x,yk+.2),(x,y1-.24),0,zb-ep,EN[('ciel','soleil','blanc')[i//2]],[(4.6,6.1,0,2.3)] if i in(1,2,3,4) else [(9.,10.5,0,2.3)],.16,i,EN['blanc'],lint=False) for i,x in enumerate(X)]
-    [mur_m(B,(a,yw),(b_,yw),0,2.6,BB,[],.16,3,lint=False) for a,b_ in((-L/2+.2,-23.2),(-20.8,-1.7),(1.7,18.8),(21.2,L/2-.2))];salle_murs(B,[-11.5,10.2],yw+.2,y1-.24,0,zb-ep)
+    [mur_m(B,(a,yw),(b_,yw),0,2.6,EN['blanc'],[],.16,3,lint=False) for a,b_ in((-L/2+.2,-23.2),(-20.8,-1.7),(1.7,18.8),(21.2,L/2-.2))];salle_murs(B,[-11.5,10.2],yw+.2,y1-.24,0,zb-ep)
     arriere(B,L,yw,y1,0,zb-ep,'mfDfmfmDmfmfDfm',BD,BLEU,3,True,[(29-20,2.4),(29,3.4),(29+22,2.4)])
     [casier(B,x,y,0,a,t,k) for x,y,a,t,k in((-7.,yw+.5,180,BLEU,7),(-7.,y1-.75,0,BLEU,5),(-11.,1.2,90,JPALE,5),(6.,yw+.5,180,VERT,7),(6.,y1-.75,0,VERT,5),(9.7,1.5,-90,CIELP,5))];[massage(B,x,y,0,a,t) for x,y,a,t in((-14.2,-2.,90,CIELP),(-16.6,-2.,90,ORANGE),(-19.,5.5,0,VERT),(13.,-2.,90,ROUGE),(15.4,-2.,90,CIELP))];[tab(B,x,y,0,a,t) for x,y,a,t in((-15.,6.5,10,JPALE),(14.,6.8,-8,ORANGE),(-26.,3.,90,BLEU),(25.,3.,80,VERT))];canape(B,-26.2,9.8,0,0,BLEU);canape(B,16.6,9.8,0,0,ROUGE);bureau(B,24.5,8.4,0,180,ORANGE)
     f=R((-1.86 if 0 else -2.,3.6,0),(0,1,0),(0,0,1));ec(B,R((-1.52,2.,0),(0,1,0),(0,0,1)),'blason',0,1.7,1.5,dz=.02);ec(B,R((1.52,5.,0),(0,-1,0),(0,0,1)),'blason',0,1.7,1.5,dz=.02);B.pres and [(bx(B,SOL,s*1.45-.02,s*1.45+.02,yk+.3,y1-.3,1.0,1.12,PE,"xXzZ",JAUNE)) for s in(-1,1)]
@@ -133,7 +132,7 @@ def kop(B):
     L,D_=54.,19.;yf=-D_/2;h0=1.4;cuts=[(-14.3,-11.7),(7.4,10.6)];AL=[-24.6,-18,-5,1.5,14.2];nr=16;n=104;C=texte(n,nr,'LES BLEUS',JAUNE,BLEU,BL_);vd=lambda x,i:x>16.5+(i%5)*.5
     dalle_poly(B,rect(-L/2,L/2,yf,-yf),0.,1.2,(),MS,BB,3.);yb,zb,ic,yk=gradin(B,L,yf+1.3,h0,nr,.48,.80,cuts,AL,C,vd);front(B,L,yf,h0,cuts,[-20,4.5],2);y1=-yf;zm=4.0;ym=-.2;yw=yf+3.6;dalle_poly(B,rect(-L/2,L/2,ym,y1),zm,.28,(),PQ_,EN['blanc'],3.);dalle_poly(B,rect(-L/2,L/2,yb,y1),zb,.3,(),BB,EN['blanc'],3.);flancs(B,L,yf+1.3,h0,yb,zb,EN['soleil'],BLEU)
     for i,x in enumerate([c for q in cuts for c in q]): mur_m(B,(x,yk+.2),(x,y1-.24),0,3.7 if 0 else 3.4,EN['soleil'],[(5.,8.4,0,2.6)],.16,i,EN['blanc'],lint=False)
-    [mur_m(B,(a,yw),(b_,yw),0,2.2,BB,[],.16,3,lint=False) for a,b_ in((-L/2+.2,-14.3),(-11.7,7.4),(10.6,L/2-.2))]
+    [mur_m(B,(a,yw),(b_,yw),0,2.2,EN['blanc'],[],.16,3,lint=False) for a,b_ in((-L/2+.2,-14.3),(-11.7,7.4),(10.6,L/2-.2))]
     arriere(B,L,yw,y1,0,zm-.28,'mfDfmGmfDfmGmf',BB,BLEU,2,True,[(27-9,3.2),(27+13,2.6)]);arriere(B,L,ym,y1,zm,zb-.3 if 0 else 6.9,'GfGfGfGfGfG',EN['ciel'],BLEU,7,True,[(27-23.375,1.4),(27+16.625,1.4)]);r,_=repere((L/2,y1),(-L/2,y1));[mur6(B,p,q,6.9,zb-.28,.2,BD,BB,trous=[]) for p,q in(((L/2,y1),(-L/2,y1)),((L/2,yb),(L/2,y1)),((-L/2,y1),(-L/2,yb)))];ec(B,r,'kop',L/2,8.0,11.,1.7,.05)
     for i in range(18): x=-L/2+1.5+3.*i;B.loin or B.boite(r,x-.35,x+.35,6.95,zb-.3,.0,.16,PE,"xXyYZ",(JAUNE,BLEU,BL_)[i%3])
     bar(B,-4.,6.6,0,0,BLEU,6.);bar(B,-20.,6.6,0,0,ORANGE,5.);bar(B,1.,7.,zm,0,JAUNE,6.);[tab(B,x,y,z,a,t) for x,y,z,a,t in((-2.,2.4,0,10,JPALE),(-21.,2.,0,-10,CIELP),(18.,3.,0,0,ORANGE),(-20,3.,zm,5,BLEU),(-12,3.4,zm,20,ORANGE),(12.,3.2,zm,-10,VERT),(21.,3.6,zm,8,CIELP))];[canape(B,x,8.6,zm,0,t) for x,t in((-10.,ROUGE),(12.,BLEU))];salle_murs(B,[-16.,6.5],ym+.3,y1-.24,zm,6.9)
@@ -153,7 +152,7 @@ def kop(B):
     if B.pres: [B.lampes.append((x,4.,z_,(3.,2.8,2.4),10.,False)) for x in(-21,-13,-3,3.5,9,18) for z_ in(3.3,6.4)]
 def visiteurs(B):
     L,D_=36.,17.;yf=-D_/2;h0=1.;cuts=[(-10.3,-7.7),(6.7,9.3)];AL=[-15.6,-3.5,2.5,13.4];nr=11;n=68;C=np.where((np.arange(n)[None]//5+np.arange(nr)[:,None]//2)%3==0,BL_,np.where((np.arange(n)[None]//5+np.arange(nr)[:,None]//2)%3==1,ORANGE,ROUGE));dalle_poly(B,rect(-L/2,L/2,yf,-yf),0.,1.2,(),DL,BB,3.);yb,zb,ic,yk=gradin(B,L,yf+1.3,h0,nr,.42,.82,cuts,AL,C);front(B,L,yf,h0,cuts,[-12.6,0.],4);y1=-yf;yw=yf+4.6
-    dalle_poly(B,rect(-L/2,L/2,yb,y1),zb,.3,(),DL,EN['blanc'],3.);flancs(B,L,yf+1.3,h0,yb,zb,EN['abricot'],ROUGE);[mur_m(B,(x,yk+.2),(x,y1-.24),0,zb-.3,EN['blanc'],[(3.4,4.9,0,2.3)],.16,i,EN['abricot'],lint=False) for i,x in enumerate([c for q in cuts for c in q])];[mur_m(B,(a,yw),(b_,yw),0,2.4,BB,[],.16,3,lint=False) for a,b_ in((-L/2+.2,-10.3),(-7.7,6.7),(9.3,L/2-.2))]
+    dalle_poly(B,rect(-L/2,L/2,yb,y1),zb,.3,(),DL,EN['blanc'],3.);flancs(B,L,yf+1.3,h0,yb,zb,EN['abricot'],ROUGE);[mur_m(B,(x,yk+.2),(x,y1-.24),0,zb-.3,EN['blanc'],[(3.4,4.9,0,2.3)],.16,i,EN['abricot'],lint=False) for i,x in enumerate([c for q in cuts for c in q])];[mur_m(B,(a,yw),(b_,yw),0,2.4,EN['blanc'],[],.16,3,lint=False) for a,b_ in((-L/2+.2,-10.3),(-7.7,6.7),(9.3,L/2-.2))]
     arriere(B,L,yw,y1,0,zb-.3,'fmGfmmGfDf',EN['abricot'],ROUGE,4,True,[(18-8,2.6),(18+9,2.6)]);r,_=repere((L/2,y1),(-L/2,y1));ec(B,r,'visiteurs',L/2+1,4.6,8.,1.2,.05);ec(B,r,'secours',31.,3.7,2.8,dz=.05)
     [massage(B,x,y,0,a,t) for x,y,a,t in((-15.6,1.,90,CIELP),(-12.8,1.,90,BL_))];cuisine(B,-14.,7.6,0,0,VERT);bar(B,1.,5.6,0,0,ROUGE,5.);tab(B,3.6,1.4,0,20,ORANGE);tab(B,-3.6,1.6,0,-10,JPALE);casier(B,13.4,7.7,0,0,ROUGE,8);casier(B,17.2,3.,0,-90,ROUGE,6)
     garde(B,[(L/2-.1,yb,zb),(L/2-.1,y1-.1,zb),(8.45,y1-.1,zb)],1.05,ROUGE);garde(B,[(7.2,y1-.1,zb),(-L/2+.1,y1-.1,zb),(-L/2+.1,yb,zb)],1.05,ROUGE);pose(B,lambda q_:tour_esc(q_,[0,zb/2,zb],.05,4.4,1.4,ROUGE),10.6,y1,0.,0)
@@ -169,7 +168,7 @@ def visiteurs(B):
     B.dedans.append((-L/2,yw,L/2,y1,-.1,zb-.3));B.pres and [B.lampes.append((x,3.,4.2,(3.,2.8,2.4),10.,False)) for x in(-14,-9,0,8,13.5)]
 def populaire(B):
     L,D_=38.,18.;yf=-D_/2;h0=.9;cuts=[(-10.4,-7.6),(7.4,10.6)];AL=[-16.4,-4.,3.,14.6];nr=11;n=72;C=np.full((nr,n),VERT);C[:, :]=np.where((np.arange(n)//9%2)[None]==0,VERT,VTENDRE);dalle_poly(B,rect(-L/2,L/2,yf,-yf),0.,1.2,(),MS,BB,3.);yb,zb,ic,yk=gradin(B,L,yf+1.3,h0,nr,.40,.84,cuts,AL,C,banc=True,mat=W_);front(B,L,yf,h0,cuts,[-13.,0.],1);y1=-yf;yw=yf+4.8
-    dalle_poly(B,rect(-L/2,L/2,yb,y1),zb,.24,(),W_,W_,3.);flancs(B,L,yf+1.3,h0,yb,zb,W_,VERT);[mur_m(B,(x,yk+.2),(x,y1-.24),0,zb-.3,W_,[(3.4,4.9,0,2.3)],.14,i,W_,lint=False) for i,x in enumerate([c for q in cuts for c in q])];[mur_m(B,(a,yw),(b_,yw),0,2.3,BB,[],.16,3,lint=False) for a,b_ in((-L/2+.2,-10.4),(-7.6,7.4),(10.6,L/2-.2))]
+    dalle_poly(B,rect(-L/2,L/2,yb,y1),zb,.24,(),W_,EN['blanc'],3.);flancs(B,L,yf+1.3,h0,yb,zb,W_,VERT);[mur_m(B,(x,yk+.2),(x,y1-.24),0,zb-.3,EN['soleil'],[(3.4,4.9,0,2.3)],.14,i,EN['blanc'],lint=False) for i,x in enumerate([c for q in cuts for c in q])];[mur_m(B,(a,yw),(b_,yw),0,2.3,EN['blanc'],[],.16,3,lint=False) for a,b_ in((-L/2+.2,-10.4),(-7.6,7.4),(10.6,L/2-.2))]
     arriere(B,L,yw,y1,0,zb-.24,'fmGfDfmGfmf',MQ,VERT,6,True,[(19-9,3.2),(19+9,2.8)]);r,_=repere((L/2,y1),(-L/2,y1));bar(B,0.,5.8,0,0,VERT,6.);tab(B,-3.,1.6,0,10,ORANGE);tab(B,3.8,1.4,0,-14,JPALE);[banc(B,x,y,0,a) for x,y,a in((13.,2.,0),(16.,2.,0),(13.,4.,0))];casier(B,14.6,8.2,0,0,VERT,7);B.pres and [ballon(B,-13.+.28*(i%5),7.6+.27*(i//5),.0,.12) for i in range(14)];but(B,-14.5,2.6,0,0,3.,2.,1.)
     garde(B,[(L/2-.1,yb,zb),(L/2-.1,y1-.1,zb),(11.55,y1-.1,zb)],1.05,VERT);garde(B,[(10.3,y1-.1,zb),(-L/2+.1,y1-.1,zb),(-L/2+.1,yb,zb)],1.05,VERT);pose(B,lambda q_:tour_esc(q_,[0,zb/2,zb],.05,4.4,1.4,VERT),13.7,y1,0.,0)
     # the old roof: two slopes on posts, painted boards, a gable with the clock

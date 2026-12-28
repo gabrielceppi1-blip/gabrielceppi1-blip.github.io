@@ -39,7 +39,7 @@ def pal_c(B,r0,r1,a0,a1,z,m=LM,mb=PE,ep=.12,t=0,bute=True):
         if ep:
             D=[(x,y,z-ep) for x,y,_ in Q];quad(B,D,(0,0,-1),mb,SOMBRE if mb==PE else 0,bute=bute);quad(B,[po_(a,r1,z-ep),po_(b_,r1,z-ep),po_(b_,r1,z),po_(a,r1,z)],(math.cos(g),math.sin(g),0),mb,SOMBRE if mb==PE else 0);r0>.05 and quad(B,[po_(a,r0,z-ep),po_(b_,r0,z-ep),po_(b_,r0,z),po_(a,r0,z)],(-math.cos(g),-math.sin(g),0),mb,SOMBRE if mb==PE else 0)
 def garde_c(B,r,a0,a1,z,t=JAUNE,h=1.05): n=max(1,round(abs(a1-a0)/15));garde(B,[po_(a0+(a1-a0)*i/n,r,z) for i in range(n+1)],h,t,plinthe=False)
-def esc_c(B,r1,w,a0,a1,z0,z1,t=JAUNE,ri=True,re=False,m=LM):
+def esc_c(B,r1,w,a0,a1,z0,z1,t=JAUNE,ri=True,re=False,m=LM,mu=None):
     """a stair that follows a round wall: r1 outer radius (number or function of z)"""
     f=r1 if callable(r1) else (lambda z:r1);n=max(2,round((z1-z0)/(.19 if B.pres else .5)));A=lambda s:a0+(a1-a0)*s;H=lambda s:z0+(z1-z0)*s
     if not B.loin:
@@ -49,6 +49,7 @@ def esc_c(B,r1,w,a0,a1,z0,z1,t=JAUNE,ri=True,re=False,m=LM):
     for i in range(k):
         s,u=i/k,(i+1)/k;P=[po_(A(s),f(H(s))-w,H(s)),po_(A(s),f(H(s)),H(s)),po_(A(u),f(H(u)),H(u)),po_(A(u),f(H(u))-w,H(u))];B.bute(P);B.bute(P[::-1])
         for d in(-w,0): B.loin or B.barre(V3(*po_(A(s),f(H(s))+d,H(s)-.1)),V3(*po_(A(u),f(H(u))+d,H(u)-.1)),(0,0,1),.06,.28,PE,t,False)
+    if mu and not B.loin: [tub(B,[po_(A(i/k),f(H(i/k))-w*.6,H(i/k)-.16),po_(A(i/k),mu(H(i/k))-.2,H(i/k)-.16)],.05,t,PE,5) for i in range(0,k+1,2 if B.pres else 4)]
     for on,d in((ri,-w+.05),(re,-.05)): on and garde(B,[po_(A(i/k),f(H(i/k))+d,H(i/k)) for i in range(k+1)],1.0,t,plinthe=False)
 def cage(B,sx,sy,Z,LL,w=1.35,t=JAUNE,ts=SOMBRE,toit=True,gd=True):
     """two flights per storey, always the same shaft; one comes out at x = sx, walking to -x. gives the hole to leave in each floor"""
@@ -57,6 +58,18 @@ def cage(B,sx,sy,Z,LL,w=1.35,t=JAUNE,ts=SOMBRE,toit=True,gd=True):
         zig(B,sx,sy,z0,z1,2,LL,w,t,ts,False,1.2)
         if gd: garde(B,[(h_[0],h_[2],z1),(h_[1],h_[2],z1),(h_[1],h_[3],z1),(h_[0],h_[3],z1)],1.05,t,plinthe=False);k==len(Z)-2 and garde(B,[(h_[0],h_[2],z1),(h_[0],sy+w/2,z1)],1.05,t,plinthe=False)
     return h_
+def cage_murs(B,X0,X1,Y0,Y1,Z,H,cotes,porte,m=CW,t=BLEU,edicule=2.45,ms=CW):
+    """a stair well closed on every side: full walls, one framed opening a storey; on the roof a closed hut. cotes: sides to build below the roof (the others are walls of the house); porte = (side, a, b) in the true x or y"""
+    C_=dict(s=((X0,Y0),(X1,Y0)),e=((X1,Y0),(X1,Y1)),n=((X1,Y1),(X0,Y1)),w=((X0,Y1),(X0,Y0)))
+    for k,z in enumerate(Z):
+        haut=k==len(Z)-1;h=edicule if haut else H[k]
+        for c in('snew' if haut else cotes):
+            p,q=C_[c];T=[]
+            if c==porte[0]: a,b_=sorted(abs(v-(p[0] if c in'sn' else p[1])) for v in porte[1:]);T=[(a,b_,z,z+2.3)]
+            mur(B,p,q,z,z+h,.15,ms if haut else m,CW,trous=T);r,L=repere(p,q)
+            for a,b_,z0,z1 in ([] if B.loin else T): [B.boite(r,u,u+.1,z0,z1+.1,-.19,.04,PE,"xXyYZz",t) for u in(a-.1,b_)];B.boite(r,a,b_,z1,z1+.1,-.19,.04,PE,"yYZz",t)
+        if haut: trou_sol(B,X0-.2,X1+.2,Y0-.2,Y1+.2,z+h+.16,(),'ind_vt_toit',CW,.16)
+        B.pres and lampe_(B,X0+.9 if porte[1]<(X0+X1)/2 else X1-.9,(Y0+Y1)/2,z+2.2,(1.7,1.6,1.4),6.)
 def facades(B,P,z0,z1,DO,me,mi=CW,ep=.24,tf=BL_,lw=1.6,pas=3.1,hw=(.95,2.35),g=0,sans=(),volet=None,hab=True,soc=MB,ouv=5,haut=True):
     """walls along any outline (turning left); DO {edge: [(a, b, z0, z1)]} doors and holes, metres from the first corner; windows find their own place"""
     out=[]
@@ -84,7 +97,7 @@ def rebord(B,P,z,h=.9,m=BB,ep=.22,t=0,sauf=()):
 def ht_vantail(w,h,s,t=BLEU):
     """the leaf of a metal door, only the old paint of the game (a new matter would make it invisible in play)"""
     def f(B):
-        l=w-.015;X=lambda a,b_:sorted((s*a,s*b_));B.boite(SOL,*X(.01,l),-.03,.03,.02,h-.03,PE,"xXyYzZ",t)
+        l=w-.015;X=lambda a,b_:sorted((s*a,s*b_));B.boite(SOL,*X(.0,w-.004),-.03,.03,.01,h-.005,PE,"xXyYzZ",t)
         if not B.loin:
             for e in(-1,1): [B.boite(SOL,*X(a,b_),*sorted((e*.03,e*.042)),c,d,PE,"xXyYzZ",tt) for a,b_,c,d,tt in((.12,l-.1,1.25,h-.3,BL_),(.12,l-.1,.2,.95,CIELP),(.01,l,1.02,1.12,JAUNE))];B.boite(SOL,*X(l-.12,l-.07),*sorted((e*.04,e*.09)),.92,1.2,PE,"xXyYzZ",SOMBRE)
     return f

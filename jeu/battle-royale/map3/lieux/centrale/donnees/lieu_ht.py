@@ -36,7 +36,7 @@ def refait(H,S,G):
     for n in SOLS: d=DB[n];r=9. if PB.BAT[n]['grp'] else 6.;e=1-s01((d-2.4)/r);w=e/(np.maximum(d,0)+.6);poi=np.maximum(poi,e);som+=w;acc+=w*(ZB[n]-.17)
     cible=cible*(1-poi)+acc/np.maximum(som,1e-9)*poi
     for n in SOLS:
-        if n!='poste' and 'conduite' not in n: cible=np.where(DB[n]<-.4,cible-.25,cible)
+        if n!='poste' and 'conduite' not in n: cible=np.where(DB[n]<-.4,cible-.05,cible)
     b=PB.BAT['tour_a'];cible=np.where(np.hypot(U-b['u'],V-b['v'])<13.6,np.minimum(cible,ZB['tour_a']-1.38),cible)          # le bassin a sec
     objets(G);BA=[q for q in I if q[0].startswith('ht_barrage')];me=PB.merlon(dr,RU,DBT,bruit(6.,7));me=me*s01((PB.mini(np.hypot(U-q[1],V-q[2]) for q in BA)-3.4)/2.4) if BA else me;cible=cible+me
     for u,v,a in BUT: cible=np.maximum(cible,cible+PB.butte(U,V,u,v,a)*s01((DBT-1.5)/2.)*s01((RU-3.2)/2.))
@@ -69,6 +69,9 @@ def objets(G):
         n,u,v,a=e[:4]
         if not loin_shop(u,v,7.5) or min(float(PB.dpoly(np.array(u),np.array(v),PB.contour_b(b))) for b in PB.BAT if b!='poste')<PB.HAUTS[n][1]+.7: continue
         if n in('ht_camion','ht_camion2'): n=CAM[kc%7];kc+=1
+        if len(e)>4:
+            if e[4]==12 and kc%2: continue
+            Y_=[(PB.dseg(np.array(u),np.array(v),p,r),p,r) for P in (PB.routes(G) if e[4]==12 else PB.RUES) for p,r in zip(P,P[1:])];_,p,r=min(Y_,key=lambda q:float(q[0]));l=math.dist(p,r) or 1.;ex,ey=(r[0]-p[0])/l,(r[1]-p[1])/l;d_=-(u-p[0])*ey+(v-p[1])*ex;sg=1 if d_>0 else -1;s_=(u-p[0])*ex+(v-p[1])*ey;of=3.3 if e[4]==12 else 2.7;u,v=round(p[0]+ex*s_-ey*of*sg,2),round(p[1]+ey*s_+ex*of*sg,2);a=round(math.degrees(math.atan2(ey,ex))+(180 if sg>0 else 0),1)
         if n=='butte': k=len(BUT);BUT.append((u,v,a));I.append([('ht_bosquet','ht_bosquet2')[k%2],u,v,None,a+180*(k%3==0)]);c,s=math.cos(math.radians(a)),math.sin(math.radians(a));sg=1 if k%2 else -1;ARB.append([('sapin_pin','arbre_bouleau','sapin_n1','arbre_chene')[k%4],round(u+c*4.1*sg,2),round(v+s*4.1*sg,2),round(q.uniform(0,360))]);continue
         I.append([n,u,v,None,a])
         if len(e)>4 and e[4]==12: PB.ROUTE.append(I[-1])

@@ -2,6 +2,15 @@
 from lib_cf import *
 import plan_cf as PC
 _s=open(D+'donnees/bat_vt.py',encoding='utf8').read().split('# ---------- la rangee')[0].replace('from lib_vt import *','').replace('import plan_vt as PV_','import plan_cf as PV_').replace("'entrepot_vt_'","'entrepot_cf_'").replace("u=S['usage'] if k else (","u=S['usage'] if k else S['usage0'] if 'usage0' in S else (")
+_a="dalle_poly(B,PV_.rc(a-.35,b_+.35,c-.9,d+.35)";assert _s.count(_a)==1
+_s=_s.replace(_a,"B.loin or [B.boite(repere((a-o,c),(b_+o,c))[0],*q_,-.12,.03,PE,'xXyYzZ',BL_) for q_ in((1.8,1.84,z,z+2.36),(2.83,3.1,z,z+2.36),(1.84,2.83,z+2.11,z+2.36))];"+_a)      # the frame closes the opening on the leaf (1 m x 2,1 m)
+_n=len(re.findall(r"            for x_,s in\(\(T\[0\],-1\),\(T\[1\],1\)\):\n.*\n.*\n",_s));assert _n==1,_n
+_s=re.sub(r"            for x_,s in\(\(T\[0\],-1\),\(T\[1\],1\)\):\n.*\n.*\n","            cage(B,T,z,zt,k)\n",_s)
+def cage(B,T,z,zt,k):
+    """the stair well is a closed room: solid walls on both sides and at the back, one framed opening per floor"""
+    a,b_,c,d=T[0]-.07,T[1]+.07,T[2]-1.35,T[3]+.14;m=(EN['ciel'],EN['soleil'],EN['abricot'])[k%3];L=b_-a
+    mur_m(B,(a,d),(a,c),z,zt,EN['blanc'],[],.14,k,m);mur_m(B,(b_,c),(b_,d),z,zt,EN['blanc'],[],.14,k,m);mur_m(B,(b_,d),(a,d),z,zt,EN['blanc'],[],.14,k,m);mur_m(B,(a,c),(b_,c),z,zt,EN['blanc'],[(L/2-.75,L/2+.75,z,z+2.35)],.14,k,m)
+    B.pres and B.lampes.append(((a+b_)/2,c+.7,zt-.25,(2.6,2.4,2.),7.,False))
 exec(_s);EP=.26
 _st=dict(volet=None,bs=2,bt=BLEU,ens=[],st=[BLEU,JAUNE])
 ST=dict(
@@ -40,7 +49,7 @@ def salle(n,h,prof,murs,tm,t,sol,ouv,meub,mezz=None,creux=None,toit=BD,verre=Fal
         [B.barre((X0-.6,y,z-.06),(X1+.6,y,z-.06),(0,0,1),.08,.34,PE,t) for y,z in(A[0],A[-1])]
         if ouv[0]=='O' or ouv[2]=='O': [(bx(B,SOL,x-.15,x+.15,y-.15,y+.15,0,h,W_,"xXyY",0,True)) for i,y in((0,Y0+.2),(2,Y1-.2)) if ouv[i]=='O' for x in np.linspace(X0+.3,X1-.3,7)]
         if mezz:
-            x0,x1,y0,y1,z,xe,d=mezz;dalle_poly(B,rect(x0,x1,y0,y1),z,.24,(),PQ_,EN['blanc'],2.6);[bx(B,SOL,x-.13,x+.13,y0+.1,y0+.36,0,z-.24,PE,"xXyY",t,True) for x in np.linspace(x0+.4,x1-.4,5)];L_=z*1.35;ya=y0-.75;B.escalier((xe,ya,0),(d,0),L_,z,1.4,t,SOMBRE,marche=.18);xf=xe+d*L_;u,v=sorted((xf-d*.05,xf+d*1.5));B.tablier(u,y0-1.5,v,y0+.02,z,LM,.14,SOMBRE);garde(B,[(xf+d*1.45,y0,z),(xf+d*1.45,y0-1.45,z),(xf,y0-1.45,z)],1.05,t,plinthe=False);[garde(B,[(a,y0+.08,z),(b_,y0+.08,z)],1.05,t) for a,b_ in((x0,u),(v,x1)) if b_-a>.3]
+            x0,x1,y0,y1,z,xe,d=mezz;dalle_poly(B,rect(x0,x1,y0,y1),z,.24,(),PQ_,EN['blanc'],2.6);[bx(B,SOL,x-.13,x+.13,y0+.1,y0+.36,0,z-.24,PE,"xXyY",t,True) for x in np.linspace(x0+.4,x1-.4,5)];L_=z*1.35;ya=y0-.75;xa_,xb_=sorted((xe-d*.3,xe+d*(L_+1.5)));mur_m(B,(xa_,y0),(xb_,y0),0,z-.24,EN['soleil'],[],.14,1,EN['blanc']);B.escalier((xe,ya,0),(d,0),L_,z,1.4,t,SOMBRE,marche=.18);xf=xe+d*L_;u,v=sorted((xf-d*.05,xf+d*1.5));B.tablier(u,y0-1.5,v,y0+.02,z,LM,.14,SOMBRE);garde(B,[(xf+d*1.45,y0,z),(xf+d*1.45,y0-1.45,z),(xf,y0-1.45,z)],1.05,t,plinthe=False);[garde(B,[(a,y0+.08,z),(b_,y0+.08,z)],1.05,t) for a,b_ in((x0,u),(v,x1)) if b_-a>.3]
         meub(B,X0,X1,Y0,Y1);B.dedans.append((X0,Y0,X1,Y1,-.1 if not creux else -1.8,h));B.pres and [B.lampes.append((x,0,h-.6,(1.9,1.75,1.5),11.,False)) for x in np.linspace(X0+4,X1-4,3)]
     return f
 arcp=lambda h,H,n=8:[(math.sin(math.radians(-90+180*i/n)),h+(H-h)*math.cos(math.radians(-90+180*i/n))**.8) for i in range(n+1)]

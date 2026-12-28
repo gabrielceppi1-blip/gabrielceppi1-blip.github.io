@@ -90,11 +90,11 @@ def portique(B):
     for x in(-7.4,-6.,-4.6,4.6,6.,7.4): bx(B,SOL,x-.14,x+.14,-.6,.6,0,1.05,PE,"xXyYZ",JAUNE,True);B.pres and [B.tube([(x+.14,0,.9),(x+.75,math.cos(a)*.2,.9+math.sin(a)*.35-.25)],.025,PE,5,GRIS) for a in(0,2.1,4.2)]
 def gros_ballon(B):
     """a ball 4 m across on a round plinth"""
-    B.tour((0,0,0),[(2.6,-.4),(2.6,.45),(2.7,.47),(2.7,.6),(1.6,.62),(1.5,1.1),(0,1.1)],BB,24 if B.pres else 12);B.bloc(SOL,-1.9,1.9,-1.9,1.9,0,.6,"xXyYZ");r_=2.;c=V3(0,0,3.);ph=(1+5**.5)/2;IC=np.array([N3(V3(*p)) for a in(-1,1) for d in(-ph,ph) for p in((0,a,d),(a,d,0),(d,0,a))]);n,m=(40,20) if B.pres else (16,8);G={0:[],1:[]}
-    for i in range(n):
-        for j in range(m):
-            f=lambda i,j:V3(math.cos(2*math.pi*i/n)*math.sin(math.pi*j/m),math.sin(2*math.pi*i/n)*math.sin(math.pi*j/m),-math.cos(math.pi*j/m));P=[f(i,j),f(i+1,j),f(i+1,j+1),f(i,j+1)];G[int((IC@N3(sum(P))).max()>.935)].append(P)
-    for k,t in((0,BL_),(1,BLEU)): P=np.array(G[k]).reshape(-1,3);X=[q for e in range(len(G[k])) for q in((4*e,4*e+1,4*e+2),(4*e,4*e+2,4*e+3))];B.tri(PE,c+P*r_,P,np.zeros((len(P),2)),t,X)
+    B.tour((0,0,0),[(2.6,-.4),(2.6,.45),(2.7,.47),(2.7,.6),(1.6,.62),(1.5,1.1),(0,1.1)],BB,24 if B.pres else 12);B.bloc(SOL,-1.9,1.9,-1.9,1.9,0,.6,"xXyYZ");r_=2.;c=V3(0,0,3.);ph=(1+5**.5)/2;IC=np.array([N3(V3(*p)) for a in(-1,1) for d in(-ph,ph) for p in((0,a,d),(a,d,0),(d,0,a))]);n,m=(32,16) if B.pres else (14,7)
+    f=lambda i,j:V3(math.cos(2*math.pi*i/n)*math.sin(math.pi*j/m),math.sin(2*math.pi*i/n)*math.sin(math.pi*j/m),-math.cos(math.pi*j/m));P=np.array([f(i,j) for j in range(m+1) for i in range(n)]);B.tri(PE,c+P*r_,P,np.zeros((len(P),2)),BL_,[t for j in range(m) for i in range(n) for t in((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n),(j*n+i,(j+1)*n+(i+1)%n,(j+1)*n+i))])
+    k=5 if B.pres else 2                     # twelve true pentagons, laid on the ball
+    for v in IC:
+        o=N3(np.cross(v,(0.,.13,1.) if abs(v[2])<.9 else (1.,0,0)));w=np.cross(v,o);K_=[v+.40*(o*math.cos(1.2566*e)+w*math.sin(1.2566*e)) for e in range(5)];E_=[K_[e]*(1-a/k)+K_[(e+1)%5]*a/k for e in range(5) for a in range(k)];N_=[v]+[N3(v*(1-g)+q*g) for g in(.5,1.) for q in E_];N_=np.array(N_);z=len(E_);B.tri(PE,c+N_*(r_+.025),N_,np.zeros((len(N_),2)),BLEU,[(0,1+e,1+(e+1)%z) for e in range(z)]+[t for e in range(z) for t in((1+e,1+z+e,1+z+(e+1)%z),(1+e,1+z+(e+1)%z,1+(e+1)%z))])
     B.bloc(SOL,-1.5,1.5,-1.5,1.5,.6,4.6,"xXyYZ");r=[R((2.61*math.cos(a),2.61*math.sin(a),0),(-math.sin(a),math.cos(a),0),(0,0,1)) for a in(0,math.pi/2,math.pi,-math.pi/2)];[ec(B,q,'stade',0,.16,2.4,.26,.02) for q in r]
 def drapeaux(B):
     for i,x in enumerate((-4.5,-1.5,1.5,4.5)): B.tube([(x,0,-.3),(x,0,8.)],.05,PE,6,BL_);B.tour((x,0,0),[(.22,0),(.22,.25),(0,.27)],BB,8);B.bloc(SOL,x-.1,x+.1,-.1,.1,0,3.,"xXyY");[quad(B,[(x+.05,s*.01,5.),(x+1.0,s*.01+.12,4.95),(x+1.0,s*.01+.12,7.8),(x+.05,s*.01,7.85)],(0,s,0),'ind_toile',(BLEU,JAUNE,BL_,CIELP)[i]) for s in(-1,1)]

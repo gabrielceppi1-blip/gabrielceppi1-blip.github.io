@@ -20,7 +20,11 @@ FM=RV.nappe('chaussee rue','sol_asphalte',FO['rue'],zr,FO['axes'])+RV.nappe('dal
 for g in sh.get_parts(sh.line_merge(sh.intersection(FO['rue'].boundary,pav.buffer(.08)))):
     if g.length<1.: continue
     p=g.interpolate(g.length/2);q=g.interpolate(g.length/2+.1);e=np.array([q.x-p.x,q.y-p.y]);e/=np.hypot(*e);LI.append(g if pav.contains(sh.Point(p.x-e[1]*.25,p.y+e[0]*.25)) else g.reverse())
-FM+=RV.bordures(LI,zt,zr)
+FM+=RV.bordures(LI,zt,zr);L2=[]      # a stone edge wherever paving meets grass
+for g in sh.get_parts(sh.line_merge(sh.intersection(pav.boundary,bo_.buffer(.05)).simplify(.12))):
+    if g.geom_type!='LineString' or g.length<.8: continue
+    p=g.interpolate(g.length/2);q=g.interpolate(g.length/2+.1);e=np.array([q.x-p.x,q.y-p.y]);e/=np.hypot(*e)+1e-9;L2.append(g if pav.contains(sh.Point(p.x-e[1]*.25,p.y+e[0]*.25)) else g.reverse())
+FM+=RV.bordures(L2,zt,hq);print('bordures de pierre au bord des dalles : %.0f m'%sum(g.length for g in L2))
 RV.ecrire(PR,NOM,FM)
 B=json.load(open(D+'donnees/bots_cf.json'));
 def grand(B):
@@ -35,9 +39,11 @@ grand(B);aj=json.load(open(D+'donnees/ajouts_cf.json')) if os.path.exists(D+'don
 sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.dedans(co,*map(np.array,PB.L(x,y))))
 MIENS=set(json.load(open(D+'pret/cf_kit.json'))['assets'])|{q[0] for q in LB.BATS};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0
+PLA=PR+'cf_poses.json';DEJ={(n,x,y) for n,x,y in json.load(open(PLA))} if os.path.exists(PLA) else set()      # ce que la pose d'avant avait plante
 for n in list(C['inst']):
     O=[]
     for q in C['inst'][n]:
+        if (n,q[0],q[1]) in DEJ: ote+=1;continue
         if n in NOMS: ote+=1;continue
         if abs(q[0]-PB.O[0])<165 and abs(q[1]-PB.O[1])<165:
             u,v=PB.L(q[0],q[1])
@@ -49,6 +55,7 @@ for n in list(C['inst']):
         O.append(q)
     C['inst'][n]=O
     if not O: del C['inst'][n]
+AVN={n:len(L_) for n,L_ in C['inst'].items()}
 C['coffres']=[q for q in C['coffres'] if q[4]!=NOM and not dans(q[0],q[1])];C['bat']=[b for b in C['bat'] if b['n'] not in MIENS];C['panneaux']=[q for q in C['panneaux'] if not dans(q[1],q[2])]
 f=lambda u,v,z,a:[*(round(k,3) for k in PB.W(u,v)),round(z+ZL,3),round((PB.TOUR+a)%360,2)]
 def au_sol(u,v,n,a=0):
@@ -119,5 +126,5 @@ for m in mi:
     im.save(m,quality=88)
 if DA:       # plus aucun coffre pose ici : final/butin_lieux.py les place a partir des points de bots
     ml=json.load(open(DA+'m2_lieux.json'));ml['coffres']={k:v for k,v in ml['coffres'].items() if not k.startswith('entrepot_cf_')};json.dump(ml,open(DA+'m2_lieux.json','w'),separators=(',',':'))
-w('m2_carte.json',C);w('m2_jeu.json',G);w('m2_paquets.json',PQ);w('m2_loin.json',LJ);open(PR+'m2_loin.bin.gz','wb').write(gzip.compress(bytes(BL),9))
+json.dump([[n,q[0],q[1]] for n,L_ in C['inst'].items() if n.startswith(GARDES) for q in L_[AVN.get(n,0):]],open(PLA,'w'));w('m2_carte.json',C);w('m2_jeu.json',G);w('m2_paquets.json',PQ);w('m2_loin.json',LJ);open(PR+'m2_loin.bin.gz','wb').write(gzip.compress(bytes(BL),9))
 print(NOM,'pose, z local 0 = %.2f : %d batiments, %d objets a la main, %d de cloture, %d ajoutes, %d coffres, %d points de bots, %d raccords ; ote %d objets'%(ZL,len(LB.BATS),len(B['garde']),len(B['cloture']),len(aj),len(B['coffres']),len(pts),ra,ote))
