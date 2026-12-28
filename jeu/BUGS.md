@@ -19,3 +19,5 @@
 | Une porte sur 152 (2e battant d'une porte double) ne s'ouvre pas | cas connu | étape `porte161` |
 | Murs invisibles, objets traversés, maisons qui changent d'un coup, gels, caisses contre les murs, jeu à trois | liste d'avant | |
 | Le Moulin, au début de la partie (robot, `pub_multi`, 28 déc.) : 38 avertissements « Framebuffer is incomplete: Attachments are not all the same size », une seule fois, parties finies normalement | dessins groupés (`glMultiDraw`) dans une image dont la profondeur n'a pas la même taille ; peut-être une ombre dessinée après avoir rendu sa profondeur (2 s) sur machine lente. Pas vu à l'œil, pas vérifié | `moteur/code/econome.js` (`grandeOmbre`), `en-attente/code/g2.js` |
+
+- **TÔLE-FROIDE (essai bots, 28 déc. 9 h)** : aucune porte posée sur la nouvelle map, 3 coffres hors d'atteinte (776,58 · 802,-8 · 797,-1). À reprendre par une équipe quand un créneau se libère.
