@@ -1,1 +1,0 @@
-window.CADRE=A.c;return await window.bustes(A.l)

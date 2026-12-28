@@ -1,2 +1,0 @@
-(async()=>{const O=[];const L=cz.PT.all;let c=0;for(const d of L)c+=[...cz.PT.near(d.cx,d.cz)].includes(d)?1:0;O.push('portes dans les cases '+c+' sur '+L.length);let ko=0,er='';for(const n of new Set(L.map(d=>d.q.m)))try{cz.W.single(n)}catch(e){ko++;er=n+' '+(e.stack??'').split('\n').slice(0,4).join('<')}O.push('single rate '+ko+' '+er);O.push(JSON.stringify(ILE2.charge.size)+' vide '+window.M2_VIDE);
-await new Promise(r=>setTimeout(r,1));return O.join('\n')})()

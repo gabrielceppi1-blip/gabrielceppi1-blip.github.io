@@ -30,7 +30,7 @@ Un FPS dans la page web : Battle Royale, multi, zombies. Tu es la suite directe 
 | Fabriquer, essayer, mettre en ligne | `jeu/outils/` (lire son `MEMO.md` avant de s'en servir) |
 | Travail fini le 27 au soir, pas encore posé | `jeu/en-attente/` |
 | **Photos, modèles 3D, sons, vidéos, polices** | `fichiers/` : la liste est dans `fichiers/INDEX.md` |
-Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de chaque fichier), `code/`. `fichiers/` est lourd (1 Go) et n'est pas descendu au départ : `python3 jeu/outils/fichiers.py prendre photos/armes`. L'ancien rangement `combat-zone/` ne sert que d'archive : son journal mot à mot est `combat-zone/DEMANDES.md`, à fouiller avec grep seulement.
+Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de chaque fichier), `code/`. `fichiers/` est lourd (1 Go) et n'est pas descendu au départ : `python3 jeu/outils/fichiers.py prendre photos/armes`. `combat-zone/` : le journal mot à mot (`DEMANDES.md`, à fouiller avec grep seulement), les crédits et l'atelier Blender de l'île. Tout le reste d'avant (V1 à V2.6) a été supprimé le 28 déc. à sa demande ; en cas de besoin réel : `git show ed8e3fb:combat-zone/…`.
 
 ## Où on en est
 - **En ligne** : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). Tout le monde a la **V2.6** (`jeu.js`). Deux adresses cachées ont la **V2.7** (`m2.js`) : `#m2` = Montambre 2 en Battle Royale, `#g2` = menu normal, multi avec les nouveaux graphismes.

@@ -1,1 +1,0 @@
-S=/tmp/claude-0/s/676820219990/scratchpad; cd $S/v192/pose; NODE_PATH=$S/view/node_modules $S/web/npm/node_modules/.bin/esbuild hors/${JS:-nav}.mjs --bundle --platform=node --format=esm --log-level=error --outfile=hors/${JS:-nav}_b.mjs && node hors/${JS:-nav}_b.mjs "$@"

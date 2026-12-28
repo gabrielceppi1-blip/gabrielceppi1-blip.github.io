@@ -1,1 +1,0 @@
-const g=document.getElementById('vue').fauxgl,e=g.getExtension('WEBGL_multisampled_render_to_texture');e.framebufferTexture2DMultisampleEXT=()=>{};e.renderbufferStorageMultisampleEXT=()=>{};return'greffe '+typeof e.framebufferTexture2DMultisampleEXT+' '+cz.BR.G.on
