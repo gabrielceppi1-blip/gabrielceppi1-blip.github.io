@@ -26,7 +26,7 @@ export const PERTE={on:false,avant:[]};
 /** Would the browser give 3D again, now? */
 const permis=()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=essaie(c,false,true);if(!g)return false;g.getExtension('WEBGL_lose_context')?.loseContext();return true};
 /** From the first second to the last: loading, menu, match. */
-export function veille(c){let rendu=0;c.addEventListener('webglcontextrestored',()=>{rendu=1});c.addEventListener('webglcontextlost',async e=>{e.preventDefault();if(PERTE.on)return;PERTE.on=true;C3D.pertes++;mets('localStorage','cz_lache',Date.now());
+export function veille(c){let rendu=0;c.addEventListener('webglcontextrestored',()=>{rendu=1});c.addEventListener('webglcontextlost',async e=>{e.preventDefault();if(PERTE.on)return;PERTE.on=true;C3D.pertes++;mets('localStorage','cz_lache',Date.now());mets('localStorage','cz_perte',[Math.round(performance.now()/1000)+' s',(window.cz?.gl?.info.programs.length??'?')+' matières',window.CZ_ETAPE??'',e.statusMessage??'','prudence '+(window.CZ_PRUDENT??0)].join(', '));
   for(const f of PERTE.avant)try{f()}catch(x){console.warn('[carte]',x)}
   raisonnable();const t=Date.now(),vieux=t-(+lis('sessionStorage','relance_t')||0)>9e5,n=vieux?0:+lis('sessionStorage','relance')||0;mets('sessionStorage','relance',n+1);mets('sessionStorage','relance_t',t);
   const garde='Ta progression est gardée.';ecran('Ta carte graphique a redémarré.','On relance le jeu. '+garde,'S’il ne revient pas tout seul : '+(TEL()?'recharge la page.':'appuie sur F5.'));await dors(2500);
