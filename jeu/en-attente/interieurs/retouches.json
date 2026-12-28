@@ -32,7 +32,7 @@
  [
   "ile_m2.js",
   "t&&NAT.teinte?NAT.teinte(n,x,y)??[1,1,1]:null;",
-  "t&&/^sapin_n/.test(n)&&z>40+((x*7.13+y*3.77)%9)?[2.12,2.12,2.12]:t&&NAT.teinte?NAT.teinte(n,x,y)??[1,1,1]:null;"
+  "t&&/^sapin_n/.test(n)&&I.ombre[(Math.round(I.carte.R-y)*I.carte.N+Math.round(x+I.carte.R))*4+2]>110?[2.12,2.12,2.12]:t&&NAT.teinte?NAT.teinte(n,x,y)??[1,1,1]:null;"
  ],
  [
   "ile_m2.js",

@@ -19,3 +19,10 @@ Grand mur de gaz vert très lisible, annonce au centre avec un symbole, carte ro
 Tout est petit et dans les coins : en haut à gauche mini-carte, vivants, éliminations, vie, plaques, argent, temps ; en haut à droite l'arme et les munitions ; au milieu, rien que le viseur.
 ## Comment on y va
 Un **quartier témoin** d'abord, refait à ce niveau avec des modèles neufs (maisons, sols, abris, relief), jusqu'à ce qu'il tienne la comparaison image contre image ; puis on refait les 14 autres avec la même recette. Mesures à tenir partout : abri à moins de 10 m de tout point d'un quartier, aucun mur nu de plus de 6 m, deux niveaux de jeu au moins, 60 images/s sur sa RTX 4070.
+## Ce qu'ajoutent ses trois autres vidéos (28 déc., 4 h 20 ; `S/joueur/cm2/{s1-1,t2,s3-1}.jpg`)
+- **On meurt, on revient vite** : tant que l'état est « actif », retour en parachute au-dessus de la zone en quelques secondes, avec ses mains, jusqu'à 3 ou 4 fois ; le rythme ne tombe jamais. (Chez nous : duel sur le bateau, décision du joueur ; lui demander s'il veut aussi ce retour en début de partie.)
+- **Largages qu'on voit de très loin** : caisse sous parachute et grande fumée rouge ; hélico qu'on pilote vu du cockpit.
+- **Types de lieux** : hameau de bois avec palissades et caisses, manoir aux fenêtres en arche et papier peint, forteresse ronde aux couloirs de pierre, chantier avec grue et tuyaux géants, parking de béton, station-service avec camions, immeubles en construction où l'on monte, stade. Chaque lieu a des intérieurs jouables et des toits.
+- **Fouille** : grande caisse ouverte au sol, l'arme apparaît avec sa petite carte ; « chargeur » et « plaque » ramassés en passant.
+- **Zone** : « nouvelle zone identifiée », puis « la zone a commencé à fermer », symbole au centre ; dedans, tout devient vert et le sang monte sur les bords.
+- **Menu** : le soldat en 3D au milieu, les modes en grandes tuiles à gauche, l'offre et le défi à droite.
