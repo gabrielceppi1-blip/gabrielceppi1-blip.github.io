@@ -1,0 +1,4 @@
+// AVANT="$(cat jeu/outils/froid.js)": a Windows computer on its very first visit: programs are made one after the other in the back (KHR_parallel_shader_compile), CZ_FROID ms each. The test machine has no such thing and never goes that way.
+(()=>{const P=WebGL2RenderingContext.prototype,K=0x91B1,D=window.CZ_FROID??160,fin=new WeakMap;let T=0;const ge=P.getExtension,gs=P.getSupportedExtensions,gp=P.getProgramParameter,lp=P.linkProgram;
+P.getExtension=function(n){return n==='KHR_parallel_shader_compile'?{COMPLETION_STATUS_KHR:K}:ge.call(this,n)};P.getSupportedExtensions=function(){return[...gs.call(this)??[],'KHR_parallel_shader_compile']};
+P.linkProgram=function(p){T=Math.max(T,performance.now())+D;fin.set(p,T);return lp.call(this,p)};P.getProgramParameter=function(p,k){return k===K?performance.now()>=(fin.get(p)??0):gp.call(this,p,k)};window.CZ_FROID_RESTE=()=>Math.max(0,T-performance.now())})();

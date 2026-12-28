@@ -8,8 +8,8 @@ Un FPS dans la page web : Battle Royale, multi, zombies. Tu es la suite directe 
 
 ## Consommer peu (sa demande la plus forte : la semaine dernière, la limite a sauté deux fois)
 1. **Lire peu** : ce mémo, puis SEULEMENT le `MEMO.md` du dossier concerné, puis les lignes utiles (grep, `sed -n`). Jamais un fichier entier de plus de 250 lignes, jamais un journal entier.
-2. **Faire soi-même** les petites demandes. Une équipe seulement pour un gros morceau ; **2 en même temps au maximum**, plus s'il le demande.
-3. **Une équipe = une tâche = une note.** Tâche finie : l'équipe écrit ce qu'elle a appris dans le `MEMO.md` du dossier (10 lignes au plus, remplacer l'ancien, ne pas empiler) et s'arrête. La tâche suivante part avec une équipe **neuve** qui lit cette note. Ne jamais relancer une vieille équipe.
+2. **Faire soi-même** les petites demandes. Une équipe seulement pour un gros morceau ; **2 en même temps au maximum**, plus s'il le demande (28 déc. : il en veut 3 ou 4 pour finir la V2.7).
+3. **Une équipe = une tâche = une note.** Tâche finie : l'équipe écrit ce qu'elle a appris dans le `MEMO.md` du dossier (10 lignes au plus, remplacer l'ancien, ne pas empiler) et s'arrête. La tâche suivante part avec une équipe **neuve** qui lit cette note. Ne jamais relancer une vieille équipe. **Une équipe qui consomme trop (40 étapes, ou environ 250 000 de mémoire) écrit sa note même si ce n'est pas fini, et une neuve reprend** (ordre du 28 déc.).
 4. Mission d'équipe : un seul but, les fichiers à ouvrir, la preuve attendue, 45 étapes au plus, 6 images au plus, compte rendu de 10 lignes. Toujours le modèle fort, jamais de modèle économique.
 5. Pas de travail de nuit ni de réveil programmé sans qu'il le demande. Pas de coups d'œil répétés : une seule attente longue.
 6. Quand cette conversation devient longue (gros sujet fini), mettre les mémos à jour, envoyer sur GitHub et lui proposer d'en ouvrir une neuve : tout est ici, rien ne se perd.
@@ -35,7 +35,7 @@ Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de c
 ## Où on en est
 - **En ligne** : https://gabrielceppi1-blip.github.io/combat/ (branche `main`, dossier `combat/`). Tout le monde a la **V2.6** (`jeu.js`). Deux adresses cachées ont la **V2.7** (`m2.js`) : `#m2` = Montambre 2 en Battle Royale, `#g2` = menu normal, multi avec les nouveaux graphismes.
 - `jeu/*/code/` = exactement cette V2.7 en ligne (vérifié à l'octet). Le code de la V2.6 seule n'est plus à toucher : la V2.7 la remplacera.
-- **28 déc., 0 h 50 : quatre équipes travaillent dans l'ancienne conversation « Jeux combat zone »** (assemblage de l'île, maps du multi, objets mal posés de l'île, chargement et saccades). Tant que cette ligne est là, ne rien modifier depuis une autre conversation.
+- **28 déc., 1 h 30 : quatre équipes travaillent dans l'ancienne conversation « Jeux combat zone »** (assemblage de l'île meublée, fluidité, tir, image de l'île). Tant que cette ligne est là, ne rien modifier depuis une autre conversation.
 - **Essayée le 28 déc. sur son PC (RTX 4070)** : l'île s'affiche en entier à la 2e visite, 60 images/s, ~15 s du clic à l'échauffement. Le jeu le laissait au réglage le plus pauvre (« prudence » 2 : ni bords lissés, ni reflets, images à 30 %) : réparé dans `carte3d.js` (`confiance`), pas encore en ligne. Il n'a pas encore essayé `#g2`.
 - **Bugs : à la fin (28 déc.).** On les note dans `jeu/BUGS.md`, on ne les répare pas avant, sauf ce qui empêche d'ouvrir la V2.7.
 
