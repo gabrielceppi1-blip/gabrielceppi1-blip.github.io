@@ -10,5 +10,6 @@ for q in Q:
     if len(a)>2:
         l['p']=[]
         for i,s in enumerate(a[2].split(',')):
-            k=a[0].lower().replace("'",'').encode('ascii','ignore').decode()+f'_{v}_{i+1}'.replace('.','-');im=Image.open(s).convert('RGB');im.thumbnail((1280,800));im.save(D+f'img/{k}.jpg',quality=82);l['p'].append(k);F.append(f'img/{k}.jpg')
+            k=a[0].lower().replace("'",'').replace(' ','-').encode('ascii','ignore').decode()+f'_{v}_{i+1}'.replace('.','-');im=Image.open(s).convert('RGB');im.thumbnail((1280,800));im.save(D+f'img/{k}.jpg',quality=82);l['p'].append(k);F.append(f'img/{k}.jpg')
+I['news']=I['news'][:8]
 json.dump(I,open(D+'infos.json','w'),ensure_ascii=False,indent=0);json.dump(L,open(D+'lieux.json','w'),ensure_ascii=False,indent=0);print(F)

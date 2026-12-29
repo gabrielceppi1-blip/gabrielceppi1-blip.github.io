@@ -1,6 +1,34 @@
-{"version":"V2.8","maj":"8 h 33","news":[
-["8 h 30","Usine bâtie, on la finit dans le jeu."],
-["8 h 07","Port bâti : cargo, grues, cale sèche."],
-["8 h 04","V2.8 en ligne : la nouvelle map."],
-["7 h 45","Centre-ville et forteresse bâtis."]
-]}
+{
+"version": "V2.8.9.7",
+"maj": "6 h 50",
+"news": [
+[
+"6 h 50",
+"7 immeubles neufs du centre-ville construits, bientôt posés. Hôpital, manoir, fête et grande place : équipes au travail."
+],
+[
+"6 h 33",
+"4 équipes reprennent la map : aérodrome, hôpital, manoir, fête foraine. Je refais les immeubles du centre-ville moi-même."
+],
+[
+"Hier, 21 h 55",
+"V2.8.9.7 en ligne : vrai porte-conteneurs, locomotives, wagons, rails de la gare."
+],
+[
+"Hier, 19 h 15",
+"V2.8.9.6 : voitures, bus, camions, bateaux et station essence en vrais modèles."
+],
+[
+"11 h 52",
+"V2.8.9 en ligne : port, forteresse, centre-ville, usine, gare, entrepôts réparés. Visite libre, sans bots ni zone."
+],
+[
+"11 h 12",
+"Gare bâtie : grand hall, quais, passage souterrain. Contrats, colis d'équipe et nouveau shop faits, pas encore en ligne."
+],
+[
+"10 h 24",
+"Forteresse bâtie. Port : les 24 wagons deviennent des cabanes de pêcheurs."
+]
+]
+}
