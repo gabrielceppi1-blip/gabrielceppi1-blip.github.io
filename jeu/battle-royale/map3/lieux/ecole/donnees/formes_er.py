@@ -42,7 +42,7 @@ def huis(B,r,a0,a1,y0,y1,t=VE_,ep=.24,lampe_=True,s=1):
     if B.loin: return
     for q in((a0-.09,a0,y0,y1+.1),(a1,a1+.09,y0,y1+.1),(a0,a1,y1,y1+.1)): FA._bo(B,r,*q,-ep-.02,.05,PE,'xXyYzZ',t)
     if B.pres:
-        w=a1-a0-.04;h=r.a(a0+.03,y0+.02,-ep).ry(math.radians(82));B.boite(h,0,w,0,y1-y0-.04,-.025,.025,PE,'xXyYzZ',t);B.boite(h,.12,w-.12,1.1,y1-y0-.2,.025,.035,PE,'xXyYZ',CREM)
+        w=a1-a0-.04;h=r.a(a0+.03,y0+.02,-ep).ry(math.radians(82));B.boite(h,0,w,0,y1-y0-.04,-.025,.025,PE,'xXyYzZ',t);[B.boite(h,.12,w-.12,p_,q_,.025,.04,PIE,'xXyYZ',0) for p_,q_ in((.18,.95),(1.1,y1-y0-.2))]
         lampe_ and FA.lanterne_mur(B,r,a1+.45,y0+1.75,.9)
 def pan(B,A,Bb,D_,t=VE_,ds=PLAF,bord=CREM,prof='onde',ep=.16,cotes_=(1,1),dt=0):
     """one slope of corrugated iron: A, Bb = the eave from left to right seen from outside, D_ above A"""

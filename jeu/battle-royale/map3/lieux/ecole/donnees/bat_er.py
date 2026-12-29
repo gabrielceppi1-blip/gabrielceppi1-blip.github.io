@@ -2,6 +2,7 @@
 import sys;sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/ecole/donnees')
 from formes_er import *
 import plan_er as PL
+PLAF='ind_im_enduit_er_plaf';MATL[PLAF]=dict(couleur='er_plafond_col.webp',relief='im_enduit_nor.webp',rugosite_metal='im_enduit_arm.webp',rugosite=.9,metal=0.,verre=False);COTE[PLAF]=2.;OV.PLAF=PLAF;COTE[DL]=1.5      # plafonds clairs ; dalles deux fois plus petites
 D='/tmp/claude-0/s/676820219990/scratchpad/equipes/ecole/';SAU,OCR,BLE='ind_im_sauge','ind_im_ocre','ind_im_bleu';BOI='ind_tf_bois'
 import lib_vt as LV_;_dp=dalle_poly;LV_.JAUNE=VE_;OV.BB=PIE;OV.dalle_poly=lambda B,P,z,ep=.28,T=(),m=PIE,mb=PLAF,**k:_dp(B,P,z,ep,T,m,mb,**k)      # cages d'escalier : marches de pierre, rampe verte (avant : beton et jaune)
 class Dep:
@@ -34,8 +35,8 @@ def dl(B,R_,z,m,ep=.28,T=(),mb=PLAF,sauf=(0,1,2,3)): dalle_poly(B,rect(*R_),z,ep
 def principal(B):
     Z=Z0,Z1,Z2=[.45,4.65,8.65];U=PL.U_;st=S_('rouge',pierre=PIE,bois=CREM,linteau='cle',carreaux=3,corniche=PIE,bandeau=(1,),chaine=True);sp=S_('pierre',mur=MUE,pierre=PIE,bois=CREM,linteau='cle',carreaux=3,corniche=PIE,bandeau=(1,),chaine=False);kw=dict(mi=ENDUIT,ferme={0,1},larg=1.25,haut=2.,appui=.85)
     dr=lambda c,z=Z0,w=.65,h=2.45:(c-w,c+w,z,z+h);X,xi,xr=25.76,14.24,17.1
-    G=dict(A=((-26,-24),(-14,-24),['fff.','ffff'],[dr(10.4)],(1,1),st),B=((-14,-24),(-14,0),['ffffffmf','f'*8],[],(1,0),st),C=((-14,0),(-5.5,0),['f.f','f.f'],[dr(4.25),dr(4.25,Z1)],(0,0),st),V1=((-5.5,0),(-5.5,-4.4),['.','f'],[dr(1.7)],(0,1),sp),V2=((-5.5,-4.4),(5.5,-4.4),['...','fff'],[(1.08,2.58,Z0,3.65),(4.35,6.65,Z0,3.65),(8.42,9.92,Z0,3.65)],(1,1),sp),V3=((5.5,-4.4),(5.5,0),['.','f'],[dr(2.7)],(1,0),sp),
-        C2=((5.5,0),(14,0),['f.f','f.f'],[dr(4.25),dr(4.25,Z1)],(0,0),st),D=((14,0),(14,-24),['fmffffff','f'*8],[],(0,1),st),E=((14,-24),(26,-24),['.fff','ffff'],[dr(1.6)],(1,1),st),F=((26,-24),(26,12),['f'*12]*2,[],(1,1),st),G=((26,12),(-26,12),['f'*8+'..'+'f'*8,'f'*18],[(25.2,26.8,Z0,Z0+2.6)],(1,1),st),H=((-26,12),(-26,-24),['f'*12]*2,[],(1,1),st))
+    G=dict(A=((-26,-24),(-14,-24),['fmf.','fmff'],[dr(10.4)],(1,1),st),B=((-14,-24),(-14,0),['ffffffmf','f'*8],[],(1,0),st),C=((-14,0),(-5.5,0),['f.f','f.f'],[dr(4.25),dr(4.25,Z1)],(0,0),st),V1=((-5.5,0),(-5.5,-4.4),['.','f'],[dr(1.7)],(0,1),sp),V2=((-5.5,-4.4),(5.5,-4.4),['...','fff'],[(1.08,2.58,Z0,3.65),(4.35,6.65,Z0,3.65),(8.42,9.92,Z0,3.65)],(1,1),sp),V3=((5.5,-4.4),(5.5,0),['.','f'],[dr(2.7)],(1,0),sp),
+        C2=((5.5,0),(14,0),['f.f','f.f'],[dr(4.25),dr(4.25,Z1)],(0,0),st),D=((14,0),(14,-24),['fmffffff','f'*8],[],(0,1),st),E=((14,-24),(26,-24),['.fmf','ffff'],[dr(1.6)],(1,1),st),F=((26,-24),(26,12),['f'*12]*2,[],(1,1),st),G=((26,12),(-26,12),['f'*8+'..'+'f'*8,'f'*18],[(25.2,26.8,Z0,Z0+2.6)],(1,1),st),H=((-26,12),(-26,-24),['f'*12]*2,[],(1,1),st))
     TU=dict(A=(.25,),B=(.3,),D=(23.7,),E=(11.75,),F=(12.,24.),G=(.3,17.35,34.65,51.7),H=(12.,24.));o={}
     for g,(n,(p,q,plan,T,co,s)) in enumerate(G.items()):
         r,Hh=FA.facade(B,p,q,Z,s,plan,troue=T,coins=co,g=300+g,tuyaux=TU.get(n,()),clims=0,**kw);o[n]=r;L=math.dist(p,q)
@@ -91,7 +92,7 @@ def principal(B):
             for i,(ya,yb_,m,_) in enumerate(SE):
                 L=yb_-ya;pp=(1.2,L-2.35);p,q=((s*xr,ya),(s*xr,yb_))[::-s];r=cl2(B,p,q,z,z1,ENDUIT,m,pp);u=(s*xr+s*.14,s*X);R_=(*sorted(u),ya+(.14 if i else 0),yb_);do=[(*sorted((s*xr-.3,s*xr+.3)),(ya+a if s<0 else yb_-a-1.15),(ya+a+1.15 if s<0 else yb_-a)) for a in pp];cr=[(*sorted((s*24.7,s*23.55)),y-.2,y+.2) for y in(-12.,0.)]
                 bas_mur(B,R_,z,do+cr,m=ACJ,h=.8,cap=FA.T_BRUN);[lampe(B,s*21.4,ya+L*(j+.5)/(4 if bib else 2),z1,1.8,10.) for j in range(4 if bib else 2)]
-                if n0 and not(bib and i==1): numero(B,r,'c%d'%min(7,n0+i),pp[0]+1.55 if 1 else 0,z+1.75);tableau_n(B,R((s*20.4,ya+(.145 if i else .005),0),(-1,0,0),Z3),0,z)
+                if n0 and not(bib and i==1): numero(B,r,'c%d'%min(7,n0+i),pp[0]+1.55 if 1 else 0,z+1.75);tableau_n(B,R((s*(20.4 if i else 21.5),ya+(.145 if i else .005),0),(-1,0,0),Z3),0,z)
                 if bib and i==1: panneau(B,r,'bib',L/2,z+2.75,3.,.44)
                 if i: r2=cl2(B,(-X,ya),(-xr-.14,ya),z,z1,SE[i-1][2],m,(1.06,)) if s<0 else cl2(B,(xr+.14,ya),(X,ya),z,z1,SE[i-1][2],m,(X-xr-.14-2.21,))
         # la partie du milieu
@@ -231,9 +232,7 @@ def cloture(c):
 # ---------------------------------------------------------------- 7. le sol : rue, cours, allees, terrains peints
 def sol(B):
     sys.path.insert(0,D+'../aerodrome/pylib');import shapely as sh;from shapely import affinity as AF
-    bo=lambda q:sh.box(q[0],q[2],q[1],q[3]);bat=sh.union_all([AF.translate(AF.rotate(sh.Polygon(b_['P']),b_['a'],origin=(0,0)),b_['u'],b_['v']) for b_ in PL.BAT.values()]+[sh.box(-31.5,23.6,-20.5,28)])
-    ru=sh.union_all([sh.LineString(PL.RUE).buffer(PL.RUE_L,cap_style='flat',join_style='round'),bo(PL.CARS)]).buffer(2.5).buffer(-2.5);bk=bo(PL.BASKET);al=bo(PL.ALLEE);sp=bo(PL.SPORT)
-    da=sh.union_all([sh.box(-53.2,-3,1.6,28),bat.buffer(1.3,join_style='mitre').intersection(sh.box(-53.6,2.5,1.6,41.6)),sh.box(-53.9,-33.8,-51.5,-3),sh.box(-51.6,-33.8,-29,-32.4),sh.box(-17.4,-24,-14,-3),sh.box(-23.1,-32.1,-19.7,-29.9),sh.box(1.5,-1.9,21.2,.9),sh.box(26.8,-17,37,-13),sh.box(-27.4,41,-24.6,52.),sh.box(40.,-27.,66.,-25.),sh.box(51,-32,57,-26)]).difference(bat.buffer(-.3,join_style='mitre')).difference(sh.union_all([al,bk,ru]))
+    bo=lambda q:sh.box(q[0],q[2],q[1],q[3]);Z_=PL.surfaces(sh,AF);bat,ru,bk,al,sp,da,bouts,jonc=[Z_[k] for k in('bat','ru','bk','al','sp','da','bouts','jonc')];pe=lambda c:float(PL.pente(*c[:2]));fin=1.5 if B.pres else 3. if B.moyen else 8.
     p=5. if B.pres else 10. if B.moyen else 40.
     def pose_(G,m,z,t=0,bute=True,pas=None):
         pas=pas or p
@@ -243,16 +242,16 @@ def sol(B):
                 for v in np.arange(math.floor(y0/pas)*pas,y1,pas):
                     for g in sh.get_parts(g0.intersection(sh.box(u,v,u+pas,v+pas))):
                         if g.geom_type!='Polygon' or g.area<.0004: continue
-                        for q in([g] if len(g.exterior.coords)==5 and not g.interiors and g.equals(g.convex_hull) else sh.get_parts(sh.constrained_delaunay_triangles(g))): q=sh.geometry.polygon.orient(q);quad(B,[(*c,z) for c in list(q.exterior.coords)[:-1]],Z3,m,t,bute=bute)
+                        for q in([g] if len(g.exterior.coords)==5 and not g.interiors and g.equals(g.convex_hull) else sh.get_parts(sh.constrained_delaunay_triangles(g))): q=sh.geometry.polygon.orient(q);quad(B,[(*c[:2],z+pe(c)) for c in list(q.exterior.coords)[:-1]],Z3,m,t,bute=bute)
     def bord(G,z):
         if B.loin: return
         for g in sh.get_parts(G):
             c=list(sh.geometry.polygon.orient(g).exterior.coords)
-            for a,b_ in zip(c,c[1:]): l=math.dist(a,b_);l>.05 and quad(B,[(*a,z-.4),(*b_,z-.4),(*b_,z),(*a,z)],((b_[1]-a[1])/l,-(b_[0]-a[0])/l,0),PIE)
-    pose_(ru,BIT,0.);pose_(da,DL,.03);pose_(al,PV,.03);pose_(bk,BIT,.03);pose_(sp,TER,.02);[bord(g,z) for g,z in((ru,0.),(sh.union_all([da,al,bk]),.03),(sp,.02))]
+            for a,b_ in zip(c,c[1:]): l=math.dist(a,b_);l>.05 and quad(B,[(*a[:2],z-.4+pe(a)),(*b_[:2],z-.4+pe(b_)),(*b_[:2],z+pe(b_)),(*a[:2],z+pe(a))],((b_[1]-a[1])/l,-(b_[0]-a[0])/l,0),PIE)
+    pose_(ru.difference(bouts),BIT,0.);pose_(ru.intersection(bouts),BIT,0.,pas=fin);pose_(da,DL,.03);pose_(al,PV,.03);pose_(bk,BIT,.03);pose_(sp,TER,.02);[bord(g,z) for g,z in((ru.segmentize(3.),0.),(sh.union_all([da,al,bk]),.03),(sp,.02))]
     if B.loin: return
     tout=sh.union_all([da,al,bk]);liser=lambda G,w=.16:G.difference(G.buffer(-w,join_style='mitre'))
-    pose_(liser(tout).difference(bat.buffer(.5)),PIE,.045,0,False,20.);pose_(sh.union_all([liser(al,.22),liser(bk,.18)]),PIE,.044,0,False,20.);pose_(liser(sp,.22),PIE,.035,0,False,20.);pose_(ru.buffer(.16,join_style='mitre').difference(ru).difference(tout),PIE,.05,0,True,20.)
+    pose_(liser(tout).difference(bat.buffer(.5)),PIE,.045,0,False,20.);pose_(sh.union_all([liser(al,.22),liser(bk,.18)]),PIE,.044,0,False,20.);pose_(liser(sp,.22),PIE,.035,0,False,20.);bd=ru.buffer(.16,join_style='mitre').difference(ru).difference(tout).difference(jonc);pose_(bd.difference(bouts),PIE,.05,0,True,20.);pose_(bd.intersection(bouts),PIE,.05,0,True,fin)
     M=lambda G,t=BLA,z=.040:pose_(G,PE,z,t,False,20.);li=lambda *P,w=.05:sh.LineString(P).buffer(w,cap_style='square');an=lambda x,y,ra,w=.05,cl=None:(lambda k:k.intersection(cl) if cl else k)(sh.Point(x,y).buffer(ra+w,quad_segs=16).difference(sh.Point(x,y).buffer(ra-w,quad_segs=16)))
     # basket : raquettes vertes, rond central jaune, lignes blanches
     x0,x1,y0,y1=PL.BASKET;xc,yc=(x0+x1)/2,(y0+y1)/2;hx,hy=6.6,12.9;co=sh.box(xc-hx,yc-hy,xc+hx,yc+hy);M(sh.union_all([sh.box(xc-2.45,yc-hy,xc+2.45,yc-hy+5.8),sh.box(xc-2.45,yc+hy-5.8,xc+2.45,yc+hy)]),VE_,.036);M(sh.Point(xc,yc).buffer(1.8,quad_segs=10),JAUNE,.036)
@@ -262,11 +261,26 @@ def sol(B):
     # places des cars, bord de rue
     x0,x1,y0,y1=PL.CARS;[M(li((x,y0+1.4),(x,y1-1.6),w=.07),BLA,.010) for x in(9.9,14.5,19.1,23.7)];M(li((9.9,y0+1.4),(23.7,y0+1.4),w=.07),BLA,.010);[lettre(B,sols(x,y1-3.4,0,0),'cars',0,0,2.6,.012) for x in(12.2,16.8,21.4)];M(sh.union_all([li((x,-44.),(x+2.,-44.),w=.05) for x in np.arange(-56.,18.,5.)]),BLA,.010);M(sh.union_all([sh.box(-29.+k*1.,-46.4,-28.5+k*1.,-41.6) for k in range(6)]),BLA,.011)
 def herbe(B): quad(B,[(-220,-200,-.03),(220,-200,-.03),(220,200,-.03),(-220,200,-.03)],Z3,'ind_herbe2')
+BX_={}
+def boites():
+    """collision box of every piece of furniture that has none of its own (kits of the manor and the hospital)"""
+    import json
+    for f in('manoir/pret/ml_kit_meubles','hopital/pret/sf_meubles'):
+        for n,a in json.load(open(D+'../'+f+'.json'))['assets'].items(): P=a['parts']['near'];BX_[n]=(np.min([p['mn'] for p in P],0),np.max([np.add(p['mn'],p['sz']) for p in P],0))
+def avec(n,f):
+    def g(B):
+        f(B)
+        if not B.pres: return
+        BX_ or boites()
+        for b_,o,x,y,z,a in PL.DEDANS:
+            if b_!=n or o not in BX_ or o=='sf_m_pc': continue
+            m,M=BX_[o];h=min(M[2],{'ml_mb_chaise':.46,'ml_mb_chaisebureau':.48,'sf_m_chaise_b':.48,'ml_mb_club':.55,'ml_mb_chester':.55,'ml_mb_lit_fer':.62,'sf_m_lit_vieux':.62,'ml_mb_globe':.9}.get(o,9.));B.bloc(sols(x,y,z,a),m[0]+.03,M[0]-.03,m[1]+.03,M[1]-.03,0,h)
+    return g
 TOUS=dict(principal=principal,gymnase=gymnase,cantine=cantine,internat=internat,gardien=gardien,sol=sol,**{'grille_'+c:cloture(c) for c in('sud','nord','est','ouest')})
 if __name__=='__main__':
     import traceback,json
     for n in sys.argv[1:] or [*TOUS,'herbe']:
         t0=time.time()
         try:
-            P_=Paquet();fab(P_,'entrepot_er_'+n,rentre(TOUS.get(n,herbe)),8);[q.pop('vieux',None) for q in P_.assets.values()];f=D+('pret/' if n!='herbe' else 'essai/')+'entrepot_er_'+n;P_.ecrit(f,{**b.MATS,**kit31.MATS31,**kit_bf.MATB,**MATV,**FA.MATN,**MATL});print('OK',n,round(time.time()-t0),'s',os.path.getsize(f+'.bin')//1024,'Ko',flush=True)
+            P_=Paquet();fab(P_,'entrepot_er_'+n,rentre(avec(n,TOUS.get(n,herbe))),8);[q.pop('vieux',None) for q in P_.assets.values()];f=D+('pret/' if n!='herbe' else 'essai/')+'entrepot_er_'+n;P_.ecrit(f,{**b.MATS,**kit31.MATS31,**kit_bf.MATB,**MATV,**FA.MATN,**MATL});print('OK',n,round(time.time()-t0),'s',os.path.getsize(f+'.bin')//1024,'Ko',flush=True)
         except Exception: print('RATE',n,traceback.format_exc()[-900:],flush=True)

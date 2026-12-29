@@ -642,3 +642,16 @@ Modèles 3D Sketchfab, allégés, recolorés et sans marques :
 - « Coffee Cart » par Outlier Spa, CC Attribution, https://sketchfab.com/3d-models/coffee-cart-1a97f872c1ac4a83a0132cd749d0b2a8
 - « Ice Cream Truck » par Pooi Woon Hoh, CC Attribution, https://sketchfab.com/3d-models/ice-cream-truck-57ba94f1def5409d8588a15d497e1368
 - « Food Truck Textured » par Arrangemonk, CC Attribution, https://sketchfab.com/3d-models/food-truck-textured-3fc12b9392af4cffb9faf2546b73c369
+
+## Meubles et sports de l’école (29 décembre)
+Modèles 3D Sketchfab, allégés et recolorés :
+- « School Desk » par barism09, CC Attribution, https://sketchfab.com/3d-models/school-desk-a74180ee97bb4917b24cd48580663b44
+- « Basketball Hoop Panel » par Nimrod Assaf, CC Attribution, https://sketchfab.com/3d-models/basketball-hoop-panel-a30a5de53a6748c39cbd2923946b5993
+- « Basketball Hoop » par Umut Calim, CC Attribution, https://sketchfab.com/3d-models/basketball-hoop-758f9c854fde422d8efa3b7f99858660
+- « Gym Props. Mat and push-up equipment » par draakon_4d, CC Attribution, https://sketchfab.com/3d-models/gym-props-mat-and-push-up-equipment-4bd89c4f43374912b9421b2b127108b4
+- « Gary Fixter Football Goal » par Gary Fixter - Physical Training in Soccer, CC Attribution, https://sketchfab.com/3d-models/gary-fixter-football-goal-3001e42d65d3486ba56da3a36d6e5219
+- « CC0 - Bicycle Stand 4 » par plaggy, CC Attribution, https://sketchfab.com/3d-models/cc0-bicycle-stand-4-597656d383f94bca8fa098905a126ee1
+- « Classic Bicycle | LowPoly | Game ready » par by__Rx, CC Attribution, https://sketchfab.com/3d-models/classic-bicycle-lowpoly-game-ready-da6507928c0c4a5c8776008cdb9f747e
+- « Big Old Rusted Oven » par Sousinho, CC Attribution, https://sketchfab.com/3d-models/big-old-rusted-oven-dd490f0219074655a8b08a97452b8b28
+- « School Cafeteria Table » par Avot, CC Attribution, https://sketchfab.com/3d-models/school-cafeteria-table-e0a0be3011da4e19963467d20daeaf61
+- « 1800s Simple Wooden Benches » par Mad_Lobster_Workshop, CC Attribution, https://sketchfab.com/3d-models/1800s-simple-wooden-benches-078f3701a4e041c4bf968cc78bf82eb6
