@@ -13,7 +13,7 @@ BAT=dict(
  cantine=dict(u=-6.,v=-12.5,a=0,P=rc(-8.6,6,-10,10)),       # cote est, verriere vers l'allee
  gardien=dict(u=-16.2,v=-31.,a=-90,P=rc(-4.2,4.2,-3.6,3.6)),   # a droite du portail
  gymnase=dict(u=54.,v=-15.,a=-90,P=rc(-14.6,10,-17,14)))     # pignon vers l'allee des cars, long cote vers le terrain de sport
-ALLEE=(-29.,-23.,-38.,21.4)                    # du portail au perron, axe u = -26
+ALLEE=(-29.,-23.,-41.1,21.4)                    # du portail au perron, axe u = -26
 COUR=(-53.,1.,-3.,28.);BASKET=(-51.5,-36.5,-32.5,-4.5)      # cour dallee ; terrain de basket peint (15 x 28)
 RUE=[(-74.,-38.5),(-62.,-44.),(24.,-44.),(24.,5.5)];RUE_L=2.9          # de la route ouest a la route est, devant la grille
 CARS=(8.,32.,-61.,-46.5);SPORT=(40.,84.,-60.,-32.)       # parking a cars, 3 places ; terre battue 44 x 28

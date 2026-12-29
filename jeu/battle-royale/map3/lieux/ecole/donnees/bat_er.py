@@ -3,6 +3,7 @@ import sys;sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/ec
 from formes_er import *
 import plan_er as PL
 D='/tmp/claude-0/s/676820219990/scratchpad/equipes/ecole/';SAU,OCR,BLE='ind_im_sauge','ind_im_ocre','ind_im_bleu';BOI='ind_tf_bois'
+import lib_vt as LV_;_dp=dalle_poly;LV_.JAUNE=VE_;OV.BB=PIE;OV.dalle_poly=lambda B,P,z,ep=.28,T=(),m=PIE,mb=PLAF,**k:_dp(B,P,z,ep,T,m,mb,**k)      # cages d'escalier : marches de pierre, rampe verte (avant : beton et jaune)
 class Dep:
     def __init__(s,z0,b_,rec,h): s.z0,s.b,s.rec,s.h=z0,b_,rec,h
     def __call__(s,h): return -s.b+(s.rec+s.b)*h/s.h

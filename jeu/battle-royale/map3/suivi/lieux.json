@@ -143,8 +143,8 @@
 "q": "Manoir",
 "x": -356,
 "y": 506,
-"e": 1,
-"t": "L’équipe y travaille.",
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
 "p": [
 "morte-lune_V2-8-9-9_1"
 ]
@@ -161,7 +161,8 @@
 "q": "Hameau de bois",
 "x": -880,
 "y": 250,
-"e": 0
+"e": 1,
+"t": "L’équipe y travaille."
 },
 {
 "n": "GARDE-À-VOUS",
@@ -175,8 +176,11 @@
 "q": "Hôpital",
 "x": 90,
 "y": 218,
-"e": 1,
-"t": "L’équipe y travaille."
+"e": 2,
+"t": "Bâti, on le vérifie dans le jeu.",
+"p": [
+"sang-froid_V2-8-9-9-2_1"
+]
 },
 {
 "n": "BOTTE-D'OR",
@@ -204,7 +208,11 @@
 "q": "École",
 "x": 115,
 "y": -443,
-"e": 0
+"e": 1,
+"t": "L’équipe y travaille.",
+"p": [
+"dernier-rang_V2-8-9-9-2_1"
+]
 },
 {
 "n": "GRAND-FRISSON",
@@ -241,8 +249,8 @@
 "q": "Aérodrome",
 "x": 819,
 "y": -495,
-"e": 1,
-"t": "L’équipe y travaille.",
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
 "p": [
 "vent-debout_V2-8-9-9_1"
 ]
@@ -252,6 +260,7 @@
 "q": "Bord de mer",
 "x": 117,
 "y": -804,
-"e": 0
+"e": 1,
+"t": "L’équipe y travaille."
 }
 ]
