@@ -1,0 +1,1 @@
+Images de l'ecole : lettres, horloge, damier, terre battue faites par nous (lettres_er.py, polices OFL de batir/polices). er_mur, er_taille, er_acajou : copies de manoir/pret (ml_mur, ml_pierre, ml_taille, ml_acajou2) ; er_tole_verte : copie de aerodrome/pret (vd_tole_verte). Auteurs : manoir/donnees/CREDITS_AJOUT.txt et aerodrome/donnees/CREDITS_AJOUT.txt.

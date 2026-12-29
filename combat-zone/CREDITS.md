@@ -586,3 +586,59 @@ Modèles 3D Sketchfab, licence Creative Commons Attribution 4.0, allégés, reco
 - « Airport Luggage Cart » par Dayvable, https://sketchfab.com/3d-models/airport-luggage-cart-d603df609698459a98d797b5a7618845
 - « Frieghtliner Oil Tanker » par ROGUE, https://sketchfab.com/3d-models/frieghtliner-oil-tanker-41ac5e159b5a49819206f196509c0427
 - « Tractor - game asset » par piscopancer, https://sketchfab.com/3d-models/tractor-game-asset-fe97d02daaac44bea0caffc4f1cb93a4
+
+## Meubles et ambulance de l’hôpital (29 décembre)
+Modèles 3D Sketchfab, allégés, recolorés et sans marques :
+- « Waiting Chair » par Ranaha Creative Studio, CC Attribution, https://sketchfab.com/3d-models/waiting-chair-3bd109dcaaab463b92e747ad6f95f46f
+- « C Arm Neurosurgery Operating Table » par INGSOC1984, CC Attribution, https://sketchfab.com/3d-models/c-arm-neurosurgery-operating-table-f92ebb77ec8249f8bb53cb9f256f55cc
+- « Ambulance stretcher - Free 3D Model » par Horrd, CC Attribution, https://sketchfab.com/3d-models/ambulance-stretcher-free-3d-model-d6fcbc0e7ec244318af541e0d4b237a8
+- « Medical Examination Bed - Game Ready Asset » par INGSOC1984, CC Attribution, https://sketchfab.com/3d-models/medical-examination-bed-game-ready-asset-6e27dde82d9c4af5b0b3fd03ce01ae58
+- « Wheelchair » par Maxence Rouillet, CC Attribution, https://sketchfab.com/3d-models/wheelchair-54911b7d81a44991804c87c6fc58c4df
+- « Sink » par lagesnpiet, CC Attribution, https://sketchfab.com/3d-models/sink-a278d63585494921906ab3500c421ff7
+- « Toilet » par HippoStance, CC Attribution, https://sketchfab.com/3d-models/toilet-132a8ee2af3a40d39d270fbed3d3666c
+- « Washing Machine » par Zlat, CC Attribution, https://sketchfab.com/3d-models/washing-machine-a27aa928a6664473a0ebfbe2c7f72b23
+- « School Locker » par FLUXIUM3D, CC Attribution, https://sketchfab.com/3d-models/school-locker-40e01fc8b917476cb173a754d289dca2
+- « Tree S2 » par Snowism, CC Attribution, https://sketchfab.com/3d-models/tree-s2-8f4ee7cc1b5d449caef67c7a095d8556
+- « Modern  Sofa » par 3dimentionalben, CC Attribution, https://sketchfab.com/3d-models/modern-sofa-ac92f6e97eaa43c4ad6cb8f7c65ac43f
+- « Plastic Chair » par Jazavac, CC Attribution, https://sketchfab.com/3d-models/plastic-chair-be3d5131e634424e89ffd57ebb19804e
+- « Hospital X-Ray with Table » par yellowbeebee, CC Attribution, https://sketchfab.com/3d-models/hospital-x-ray-with-table-31e022d372a842d9b91d6cb7fd43dd10
+- « Realistic Air Conditioning Unit » par LukeModels75, CC Attribution, https://sketchfab.com/3d-models/realistic-air-conditioning-unit-842688f07aa44a3e8af07181848569d2
+- « Shvan '92 Ambulance - Low Poly model » par Daniel Zhabotinsky, CC Attribution, https://sketchfab.com/3d-models/shvan-92-ambulance-low-poly-model-2856dd3c61f940909dced9a5c0379484
+- « Hospital Bed » par Ansh_Singla, CC Attribution, https://sketchfab.com/3d-models/hospital-bed-0e974ea6eb9a4c069c56f152ae5162a4
+- « Hospital Bed » par loxfear, CC Attribution, https://sketchfab.com/3d-models/hospital-bed-f8c13a19e84343e7b644c19f7b9488d3
+- « Post apocalyptic examination table » par Sousinho, CC Attribution, https://sketchfab.com/3d-models/post-apocalyptic-examination-table-41c14888e60b4910bd5edddf5d0d16c6
+- « Bed Curtain and Vital Signs Monitor » par Ethan Cragun, CC Attribution, https://sketchfab.com/3d-models/bed-curtain-and-vital-signs-monitor-295ed50eeaa249e8bbeed7b305d3da71
+- « Office Chair Modern » par thethieme, CC Attribution, https://sketchfab.com/3d-models/office-chair-modern-675f34f7304e4d92812a41e9750539aa
+- « 90s Retro Office Pack » par MadeByYeshe, CC Attribution, https://sketchfab.com/3d-models/90s-retro-office-pack-dadca97505214b9481d35e22c48e18df
+- « Office - Assets » par Evan Petrov, CC Attribution, https://sketchfab.com/3d-models/office-assets-16c1a779bb0a4055a26367741d39e059
+- « 6k subscriptors: "Starvending" - Tokyo » par Raiz, CC Attribution, https://sketchfab.com/3d-models/6k-subscriptors-starvending-tokyo-7602bef4b19742ddabb68a1231414ce1
+
+## Stands, manèges et roulottes de la fête foraine (29 décembre)
+Modèles 3D Sketchfab, allégés, recolorés et sans marques :
+- « Ticket booth » par gemmaballesteros, CC Attribution, https://sketchfab.com/3d-models/ticket-booth-8ff9678d9c534855bd9ce70ed3591931
+- « FREE 1950s American Caravan » par Libau Media, CC Attribution, https://sketchfab.com/3d-models/free-1950s-american-caravan-a414984c0fab4e9aafb67df67ff1b221
+- « Niewiadów N-126 camper trailer » par Cnodax, CC Attribution, https://sketchfab.com/3d-models/niewiadow-n-126-camper-trailer-9e417075b9ed4a7c8a6da6d115c03452
+- « Circus wagons » par Xuan, CC Attribution, https://sketchfab.com/3d-models/circus-wagons-b2055c70257949ddb0c9b6c886223b06
+- « Abandonded Roller Coaster Cart » par Matt Rafferty, CC Attribution, https://sketchfab.com/3d-models/abandonded-roller-coaster-cart-e557ecfcacb74d148ca25422d7685331
+- « Carousel Horse » par Ramón Ruiz, CC Attribution, https://sketchfab.com/3d-models/carousel-horse-7872323d00cf4654845c8f39d907e57d
+- « Vintage lamp post » par dasmodal, CC Attribution, https://sketchfab.com/3d-models/vintage-lamp-post-56f6dcb3865144cd84e049ca6a736fae
+- « Cotton Candy Machine » par hirairmak, CC Attribution, https://sketchfab.com/3d-models/cotton-candy-machine-971fd0043c594d1b8493f4d0f93e24b7
+- « Ice Cream Cart » par tylerlherring, CC Attribution, https://sketchfab.com/3d-models/ice-cream-cart-4db2e349882a49e0b73e259d73257165
+- « Mexican Ice Cream Cart » par landout, CC Attribution, https://sketchfab.com/3d-models/mexican-ice-cream-cart-8a7151da2e6847b3a20311f6a7d22457
+- « Low Poly Popcorn Cart » par Vault Models, CC Attribution, https://sketchfab.com/3d-models/low-poly-popcorn-cart-15637c2732ed4497afc7db5a40939a1c
+- « Street food cart (low/mid-poly) » par NikolasSE, CC Attribution, https://sketchfab.com/3d-models/street-food-cart-lowmid-poly-250f319d162f48f787082a72adc4f9c5
+- « Hot street food (low/mid-poly) » par NikolasSE, CC Attribution, https://sketchfab.com/3d-models/hot-street-food-lowmid-poly-46bc6f7caef64bac88278c08bd4ed1cb
+- « Patio Set » par zhixson, CC Attribution, https://sketchfab.com/3d-models/patio-set-37c3f6ee451f495ba183427a38a804b4
+- « Pool Table » par Pieter Ferreira, CC Attribution, https://sketchfab.com/3d-models/pool-table-4dcb0e9d6802443fb4f8ea8ff79c2dc4
+- « Claw machine (with textures) » par octopushh, CC Attribution, https://sketchfab.com/3d-models/claw-machine-with-textures-db47f6a61d3b49e39ddefb269825e4bf
+- « Pinball Machine » par Ranguel, CC Attribution, https://sketchfab.com/3d-models/pinball-machine-cc2a49ca2ad14910abce89b5a78bb09f
+- « 👩‍🎨 Arcade Game Machine 001 » par @sanyabeast, CC Attribution, https://sketchfab.com/3d-models/arcade-game-machine-001-94124b539e714bd29d7889c3cb4c5325
+- « FREE GMC Motorhome reimagined low poly » par Lionsharp Studios, CC Attribution, https://sketchfab.com/3d-models/free-gmc-motorhome-reimagined-low-poly-6hiH0iyDqXqtdD9wbqSbyLLhKmz
+- « Party Balloon Bunch - Free CC0 Game Asset » par Stuffin3D.com, CC0 Public Domain, https://sketchfab.com/3d-models/party-balloon-bunch-free-cc0-game-asset-d933d2e2f85c44d69e4f5d072da89164
+- « Rusty Japanese Arcade » par Hawtor Studio, CC Attribution, https://sketchfab.com/3d-models/rusty-japanese-arcade-2938ae13a77c46e8afabb41eba18e699
+- « Jukebox » par SamTheCaribbean, CC Attribution, https://sketchfab.com/3d-models/jukebox-f93f606c43f8454fa428b6c365ac789b
+- « Rocket ship kiddie ride » par BobbyNofoot, CC Attribution, https://sketchfab.com/3d-models/rocket-ship-kiddie-ride-1e2cc6a66e354a868b10c52d11fc15fd
+- « Wheel of Fortune » par nyu_grad_alley_2020, CC Attribution, https://sketchfab.com/3d-models/wheel-of-fortune-3164c3ea0e3f4ae0bc2e843f101cc207
+- « Coffee Cart » par Outlier Spa, CC Attribution, https://sketchfab.com/3d-models/coffee-cart-1a97f872c1ac4a83a0132cd749d0b2a8
+- « Ice Cream Truck » par Pooi Woon Hoh, CC Attribution, https://sketchfab.com/3d-models/ice-cream-truck-57ba94f1def5409d8588a15d497e1368
+- « Food Truck Textured » par Arrangemonk, CC Attribution, https://sketchfab.com/3d-models/food-truck-textured-3fc12b9392af4cffb9faf2546b73c369
