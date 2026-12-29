@@ -1595,13 +1595,6 @@
 "porte_villa_4"
 ],
 "plus_finale": [
-"buggy_roue",
-"buggy",
-"quatre4_roue",
-"quatre4",
-"technique_arme",
-"technique_roue",
-"technique",
 "helico_geant",
 "helico_geant_avant",
 "helico_geant_arriere",
@@ -1621,7 +1614,6 @@
 "balise_piste"
 ],
 "plus_finale2": [
-"technique_barres",
 "drapeau_pickup",
 "char_maillon",
 "char_poulie",
@@ -1747,8 +1739,6 @@
 "poubelle_ville"
 ],
 "plus_vehicules": [
-"pickup_porte_g",
-"pickup_porte_d",
 "auto2_citadine",
 "auto2_citadine_brule",
 "auto2_citadine_retournee",

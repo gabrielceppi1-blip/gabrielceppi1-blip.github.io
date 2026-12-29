@@ -157,7 +157,7 @@ function besoin(inst){const L=new Set;for(const n of avec(inst)){L.add(DE[n]+'.b
 /** Fetches them; the weights come from the link (lien25.js). */
 async function arrive(L){const P=window.CZ_POIDS,R=[...new Set(L)].filter(n=>F[n]?.attend);if(!R.length)return;const z=n=>P?.get(n)??1e5;let a=0,t=0;for(const n of R)t+=z(n);avance('tel',0,t);await Promise.race([new Promise((_,no)=>{lache=no}),Promise.all(R.map(n=>F[n].attend.then(()=>{a+=z(n);avance('tel',a,t)})))]).finally(()=>{lache=null})}let lache=null;
 /** A single object that moves: vehicle, weapon. */
-function single(n,layer='near',kind='air'){const o=new T.Group;for(const p of A[n].parts[layer]??A[n].parts.near)o.add(new T.Mesh(geometry(p,A[n].bin),material(p.m,kind,n)));return o}
+function single(n,layer='near',kind='air'){const o=new T.Group;/* a model that is not on the site any more: said, and the game goes on */if(!A[n]){console.warn('avis m2 modele absent : '+n);return o}for(const p of A[n].parts[layer]??A[n].parts.near)o.add(new T.Mesh(geometry(p,A[n].bin),material(p.m,kind,n)));return o}
 // ---------- The menu first: the weapons and nothing else; it opens, and the world is built behind it ----------
 const APRES=[];{const pack={};for(const f of files)for(const n in f.D.assets)pack[n]=f;const tard=n=>!!F[pack[n]?.n+'.bin']?.attend||Object.values(A[n]?.parts??{}).flat().some(p=>!base[p.m]);
  if(menu){const L=[...menu.noms,'lampe'].filter(n=>A[n]&&pack[n]);await la([...new Set(L.map(n=>pack[n].n+'.bin'))]);await Promise.all([...new Set(L.flatMap(n=>Object.values(A[n].parts).flat().map(p=>p.m)))].map(faite));await menu({A,tex,serre:press,single,terrain,temps,base,material,tard,apres:f=>APRES.push(f)})}
