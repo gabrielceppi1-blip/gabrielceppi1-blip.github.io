@@ -1,0 +1,7 @@
+# CE QUE LE CHEF A AJOUTÉ DE LUI-MÊME (rapport promis au joueur le 29 déc., à donner avec la V3.4)
+À tenir à jour : une ligne par ajout que le joueur n'a PAS demandé.
+- Routes : 3 coins de tri de campagne placés, 59 abris de combat dans les champs, vergers, tournesols, vignes, blé, feux par branche à 4 carrefours.
+- Montagnes : poste d'observation militaire au sommet de la grande, cairns le long des sentiers, vélos et glacière au camping.
+- Forêt : ruisseau de pierres, ruches, coupe de bois, cabane, 3 cachettes à coffre.
+- Gratte-ciel : horloge, aigles dorés, galerie sur le toit (L'AÎNÉE) ; jardin suspendu, héliport, nacelle de laveur de vitres (LA CADETTE).
+- Repères neufs : voir `idees/RAPPORT.md`.

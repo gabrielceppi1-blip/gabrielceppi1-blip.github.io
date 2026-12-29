@@ -32,3 +32,4 @@ E=/tmp/claude-0/s/676820219990/scratchpad/equipes ; Python : `$E/../blender/env/
 | modeles | trouver et alléger 45 à 60 modèles neufs (`rp_`), ne pose rien | aucun |
 | scenes | contrôle de police, stations avec leurs accès, bases de l'armée, citerne, tri… | 9, 10, 12, 13, 15, 18, 20 (l'équipe routes les laisse) |
 | geantes | refaire les deux gratte-ciel | leur parvis |
+| idees | 10 à 12 grands repères, idées du chef | l'îlot, et des points de vue hors des vides des autres |
