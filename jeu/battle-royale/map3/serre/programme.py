@@ -3,9 +3,8 @@ import sys,os,re,json,shutil,math
 D=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,D);import tisse as TS,numpy as np
 J=sys.argv[1].rstrip('/')+'/battle-royale/code/';O=D+'avant_quetes_places.js'
 if not os.path.exists(O): shutil.copy(J+'quetes_places.js',O)
-DE=np.load(D+'sol_neuf.npz')['DE']
-def z(x,y): return float(TS.lit(DE[::-1].T,x,y))
-def p(q): x,y=TS.T(q[0],q[1]);x,y=float(x),float(y);return[round(x,2),round(y,2)]+[round(q[2]+z(x,y),2)]+q[3:]
+_z=np.load(D+'sol_neuf.npz');HF,H0=_z['H'],_z['H0']
+def p(q): x,y=TS.T(q[0],q[1]);x,y=float(x),float(y);return[round(x,2),round(y,2)]+[round(q[2]+float(TS.lit(HF[::-1].T,x,y))-float(TS.lit(H0[::-1].T,q[0],q[1])),2)]+q[3:]
 t=open(O,encoding='utf8').read();i=t.index('={')+1;P=json.loads(t[i:].rstrip().rstrip(';'))
 for c in P['cartes']+P['cles']: c['p']=p(c['p'])
 for k in('cave','abri','coffre'):

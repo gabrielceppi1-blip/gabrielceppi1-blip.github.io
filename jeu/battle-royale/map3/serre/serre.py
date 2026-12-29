@@ -25,10 +25,10 @@ tr=np.array(C['tranchees'],float).reshape(-1,2);TM=np.full(N*N,np.nan);TM[tr[:,0
 # ------------------------------------------------ 2. les voies : axes resserres, pas regulier
 def regul(P_,w):
     x,y=T(P_[:,0],P_[:,1]);n=len(x);d=np.hypot(np.diff(x),np.diff(y));s=np.r_[0,np.cumsum(d)];return np.stack([x,y],1),s
-W=RS['W'];LONG={};LN=[];AX=[];AD=[];AI=[];AK=[]
+W=RS['W'];LONG={};LN=[];AX=[];AH=[];AD=[];AI=[];AK=[]
 for w in W:
     p=np.array(w['P'])*[1,-1];q,s=regul(p,w);n=len(p);st=np.linspace(0,s[-1],n);a=np.interp(st,s,np.arange(n));f=lambda v:np.interp(a,np.arange(n),v)      # a[k] = ancien indice de la nouvelle case k
-    AX.append(q);AD.append(np.full(n,w['l']/2));AI.append(np.full(n,w['i']));AK.append(np.arange(n));LONG[w['i']]=s;w['anc']=p
+    AX.append(q);AD.append(np.full(n,w['l']/2));AI.append(np.full(n,w['i']));AK.append(np.arange(n));LONG[w['i']]=s;w['anc']=p;AH.append(np.where(np.array(list(w['f']))=='0',np.array(w['h'],float),1e6))
     nv=np.interp(np.arange(n),a,np.arange(n))            # nouvel indice d'un ancien
     w['P']=np.stack([np.interp(st,s,q[:,0]),-np.interp(st,s,q[:,1])],1).round(2).tolist();w['h']=f(np.array(w['h'])).round(3).tolist();w['f']=''.join(w['f'][int(round(v))] for v in a);LN.append(w['L']-s[-1]);w['L']=float(s[-1]);w['ds']=float(s[-1]/(n-1));w['nv']=nv
     for c in('ponts','tunnels'): w[c]=[[int(round(np.interp(u,np.arange(n),nv))) for u in o] for o in w[c]]
@@ -44,6 +44,8 @@ jj,ii=np.meshgrid(np.arange(N)-R_,R_-np.arange(N));m=np.hypot(jj-JX,ii-JY)<JR+17
 pts=np.stack([jj[m],ii[m]],1);d,k=TA.query(pts,workers=4);libre=np.zeros((N,N),bool);dv=np.full((N,N),99.);dv[m]=d-ADC[k];bl=np.zeros((N,N),bool)
 B8=TS.BLOC>=0;bi=np.repeat(np.repeat(B8,8,0),8,1)[:N,:N];bs=bi[np.clip(np.round(co).astype(int),0,N-1),np.clip(2560-np.round(li).astype(int),0,N-1)] # source dans un lieu
 ri=np.array(C['riviere']);rx,ry=T(ri[:,0],ri[:,1]);dr=np.full((N,N),99.);dr[m]=cKDTree(np.stack([rx,ry],1)).query(pts,workers=4)[0]
+# une route n'est jamais sous la terre : le talus d'a cote s'arrete a son bord
+hr=np.full((N,N),1e6);hr[m]=np.concatenate(AH)[k];plaf=hr+np.where(dv<1.2,.02,.02+(dv-1.2)*.7);z=(dv<9)&(hr<1e5)&(HN>plaf+.12)&~bs;dit('talus rabattus',int(z.sum()),'m2, au plus',round(float((HN-plaf)[z].max()),1) if z.any() else 0);HN=np.where(z,plaf,HN)
 obj=np.zeros((N,N),bool);nat=('arbre','sapin','buisson','rocher','herbe','fleur','souche','fougere')
 for n,L in list(C['inst'].items())+[('',[[b['x'],b['y']] for b in C['bat']])]:
     if n.startswith(nat): continue
@@ -73,13 +75,14 @@ for s in(9,5): HF=HF*(1-we)+gaussian_filter(HF,s)*we
 HF=adoucit(HF,libre,.55,120)
 # les petites mares au niveau de la mer, coincees entre deux morceaux : rebouchees
 from scipy.ndimage import label
-lb,nl=label(HF<.6);nb_=np.bincount(lb.ravel());dans=np.hypot(jj-JX,ii-JY)<JR+60;ma=(nb_[lb]<6000)&(lb>0)&dans&(dr>25)
+lb,nl=label(HF<.6);nb_=np.bincount(lb.ravel());dans=np.hypot(jj-JX,ii-JY)<JR+60;from scipy.ndimage import minimum as mini;pr_=np.asarray(mini(np.minimum(dv,dr-15),lb,np.arange(nl+1)));ma=(nb_[lb]<6000)&(lb>0)&dans&(pr_[lb]>12)
 if ma.any(): big=binary_dilation(ma,iterations=9);i_=distance_transform_edt(big,return_distances=False,return_indices=True);r_=gaussian_filter(HF[tuple(i_)],6);HF=np.where(big&~bs,np.maximum(HF,r_),HF);HF=np.where(ma&~bs,np.maximum(HF,1.6),HF);dit('mares rebouchees',int(ma.sum()),'m2')
 z=libre&(np.abs(HF-HN)>.02);g=gaussian_filter(HF,2.2);w_=np.clip(gaussian_filter(z.astype('f4'),3)*1.6,0,1)*np.clip(distance_transform_edt(libre)/6,0,1);HF=np.where(libre,HF*(1-w_)+g*w_,HF);DE=HF-HN
 ap=pn(HF)[libre];dit('pentes > 39 degres',round((av>.8).mean()*100,2),'% ->',round((ap>.8).mean()*100,2),'% ; terre bougee max',DE.min().round(1),DE.max().round(1))
 de=lambda x,y:map_coordinates(DE,[R_-np.atleast_1d(np.asarray(y,float)),np.atleast_1d(np.asarray(x,float))+R_],order=1,mode='nearest')
+solv=lambda x,y:map_coordinates(H,[R_-np.atleast_1d(np.asarray(y,float)),np.atleast_1d(np.asarray(x,float))+R_],order=1,mode='nearest')      # l'ancien sol
 sol=lambda x,y:map_coordinates(HF,[R_-np.atleast_1d(np.asarray(y,float)),np.atleast_1d(np.asarray(x,float))+R_],order=1,mode='nearest')
-np.savez_compressed(S+'serre/sol_neuf.npz',H=HF.astype('f4'),libre=libre,DE=DE.astype('f4'));C['tranchees'] and None;ecrit_sol(P+'m2_sol.bin.gz',C,HF,KN);dit('sol ecrit')
+np.savez_compressed(S+'serre/sol_neuf.npz',H=HF.astype('f4'),H0=H.astype('f4'),libre=libre,DE=DE.astype('f4'));C['tranchees'] and None;ecrit_sol(P+'m2_sol.bin.gz',C,HF,KN);dit('sol ecrit')
 # raideur des routes
 pire=[]
 for w in W:
@@ -90,7 +93,7 @@ pire.sort(reverse=True);dit('routes raides (pente, nom, ou, metres > 20 %)',pire
 rd=lambda v,n=3:round(float(v),n)
 def lot(L,ang=3,signe=1):
     if not L: return L
-    M=np.array([q[:3] for q in L],float);x,y=T(M[:,0],M[:,1]);r=np.degrees(tour(M[:,0],M[:,1]));z=M[:,2]+de(x,y);o=[]
+    M=np.array([q[:3] for q in L],float);x,y=T(M[:,0],M[:,1]);r=np.degrees(tour(M[:,0],M[:,1]));z=M[:,2]+sol(x,y)-solv(M[:,0],M[:,1]);o=[]
     for i,q in enumerate(L):
         q=list(q);q[0],q[1],q[2]=rd(x[i]),rd(y[i]),rd(z[i])
         if ang is not None and abs(r[i])>.05: q[ang]=rd((q[ang]+signe*r[i])%360,2)
@@ -120,10 +123,10 @@ for n in C['inst']:
     C['inst'][n]=o
 dit('nature otee (route, doublon)',ot)
 for b in C['bat']:
-    x,y=T(b['x'],b['y']);r=math.degrees(float(tour(b['x'],b['y'])));b['z']=rd(b['z']+de(x,y)[0]);b['x'],b['y']=rd(x),rd(y)
+    x,y=T(b['x'],b['y']);r=math.degrees(float(tour(b['x'],b['y'])));b['z']=rd(b['z']+sol(x,y)[0]-solv(b['x'],b['y'])[0]);b['x'],b['y']=rd(x),rd(y)
     if abs(r)>.05: b['tour']=rd((b['tour']+r)%360,2)
 xy=lambda q,n=3:[rd(v,n) for v in T(q[0],q[1])]
-def xyz(q,n=3): x,y=T(q[0],q[1]);return[rd(x,n),rd(y,n),rd(q[2]+de(x,y)[0],n)]
+def xyz(q,n=3): x,y=T(q[0],q[1]);return[rd(x,n),rd(y,n),rd(q[2]+sol(x,y)[0]-solv(q[0],q[1])[0],n)]
 for l in C['lacs']: l['contour']=[xy(q,2) for q in l['contour']]
 C['riviere']=[[rd(a,2),rd(b,2),q[2]] for a,b,q in zip(rx,ry,ri.tolist())]
 for n in C['details31']: C['details31'][n]=ecarte(n,C['details31'][n],lot(C['details31'][n]))
@@ -154,7 +157,7 @@ def jeu(o):      # m2_jeu et m2_placements ont les memes cles
     for c in('jeu','depart'):
         if c in z: z[c]=dict(z[c],x=float(JX),y=float(JY),rayon=JR)
     if 'avion' in o:o['avion'].update(centre=[float(JX),float(JY)],rayon=JR+90)
-    M=np.array([q[:3] for q in o['bots']['points']]);x,y=T(M[:,0],M[:,1]);zz=M[:,2]+de(x,y);o['bots']['points']=[[rd(a,1),rd(b,1),rd(c,1),*q[3:]] for a,b,c,q in zip(x,y,zz,o['bots']['points'])]
+    M=np.array([q[:3] for q in o['bots']['points']]);x,y=T(M[:,0],M[:,1]);zz=M[:,2]+sol(x,y)-solv(M[:,0],M[:,1]);o['bots']['points']=[[rd(a,1),rd(b,1),rd(c,1),*q[3:]] for a,b,c,q in zip(x,y,zz,o['bots']['points'])]
     for c in('quartiers','petits'):
         for q in o[c]: q['centre']=xyz(q['centre'],1) if len(q['centre'])>2 else xy(q['centre'],1);q['contour']=[xy(a,1) for a in q['contour']]
     if 'routes' in o:o['routes']=[[xyz(q,2) if len(q)>2 else xy(q,2) for q in L] for L in o['routes']]

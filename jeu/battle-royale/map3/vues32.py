@@ -8,7 +8,8 @@ def coupe(nom,a,b,sol_):
     m,g,az=joint(a,b);print(nom,m.round(),'ecart',round(g),'m',file=sys.stderr)
     if not sol_: ciel(nom,m[0],m[1],95,48,az+90,2);return
     k=np.hypot(*(WP-m).T);c=np.flatnonzero((k>18)&(k<120));t=WT[c]/np.hypot(*WT[c].T)[:,None];v=(m-WP[c])/k[c][:,None];s=np.abs((t*v).sum(1));i=c[s.argmax()];p=WP[i];q=p+(m-p)*2.2;libre(nom,p[0],p[1],h(*p)+1.75,q[0],q[1],h(*q)+3)
-coupe('c1_mortelune_beton','MORTE-LUNE','BÉTON-FRAIS',0);coupe('c2_centmarches_vertige','CENT-MARCHES','VERTIGE',0);coupe('c3_braise_vent','BRAISE-NOIRE','VENT-DEBOUT',0);coupe('c4_port_marche','PORT-ROUILLE','BONNE-AFFAIRE',0);coupe('c5_gare_tole','GARE-MINUIT','TÔLE-FROIDE',0);coupe('c6_haute_bois','HAUTE-TENSION','BOIS-DEBOUT',0)
-coupe('r1_mortelune_beton','MORTE-LUNE','BÉTON-FRAIS',1);coupe('r2_sang_phare','SANG-FROID','PLEIN-PHARE',1);coupe('r3_braise_vent','BRAISE-NOIRE','VENT-DEBOUT',1);coupe('r4_haute_bois','HAUTE-TENSION','BOIS-DEBOUT',1);coupe('r5_rang_fete','DERNIER-RANG','GRAND-FRISSON',1);coupe('r6_franc_phare','COUP-FRANC','PLEIN-PHARE',1)
+coupe('c1_mortelune_beton','MORTE-LUNE','BÉTON-FRAIS',0);coupe('c2_centmarches_vertige','CENT-MARCHES','VERTIGE',0);coupe('c3_braise_vent','BRAISE-NOIRE','VENT-DEBOUT',0);coupe('c5_gare_tole','GARE-MINUIT','TÔLE-FROIDE',0);coupe('c6_haute_bois','HAUTE-TENSION','BOIS-DEBOUT',0)
+coupe('r1_mortelune_beton','MORTE-LUNE','BÉTON-FRAIS',1);coupe('r3_braise_vent','BRAISE-NOIRE','VENT-DEBOUT',1);coupe('r4_haute_bois','HAUTE-TENSION','BOIS-DEBOUT',1)
+W0=np.array(json.load(open(F+'pret/m2_reseau.json'))['W'][0]['P'])*[1,-1];i=int(np.hypot(*(W0-[561,-20]).T).argmin());ciel('train_gare',W0[i][0],W0[i][1],55,22,250,2)
 O.append('ile_ciel|11|clair|165,-760|165,70,0|430')
 open('jeu/sortie/v32.vues','w').write(';'.join(O))
