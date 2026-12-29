@@ -8,5 +8,6 @@
 6. **Le chef** : tout poser ensemble, partie entière avec 59 bots, photos À PIED partout, réparer, envoyer la V3.4.
 7. **Ses précisions de 22 h 32** (`remplit/DEMANDE.md`, mot pour mot) : 45 à 60 modèles gratuits neufs avec crédits (`remplit/modeles/`) ; scènes de vie (contrôle de police, stations AVEC entrée et sortie goudronnées, grosse citerne, tri à la campagne, bases de l'armée laissées, petits bâtiments reliés à la route : `remplit/scenes/`) ; les deux gratte-ciel LES GÉANTES refaits (`remplit/geantes/`).
 **Ordre des équipes** : montagnes, routes, modèles, gratte-ciel d'abord ; dès qu'une s'arrête : forêt, scènes, lieux pauvres. Jamais deux au même endroit (tableau des vides dans `remplit/COMMUN.md`).
+**V3.5 (accord du joueur, 29 déc., 22 h 40) : REMETTRE LES BOTS ET LA ZONE** (`VISITE` dans `regles.js`), petites retouches, bugs et réglages (avion, parachute, duel, shop, fin de partie), ses retours sur V3.3 et V3.4 d'abord. La V3.3 et la V3.4 restent en visite libre.
 **Plus tard, dans l'ordre** : mots des contrats par-dessus les noms sur la carte, fond du menu, parking de l'école, meubles des cabanons, puis `jeu/FEUILLE_DE_ROUTE.md`.
 **Équipes** : 4 au plus, un sujet chacune, 35 étapes ou 200 000 de mémoire, mémo, arrêt, équipe neuve (`remplit/conso.py` lit les compteurs). Consigne commune : `remplit/COMMUN.md`.
