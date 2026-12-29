@@ -3,7 +3,7 @@
 // SÉCURISATION DE ZONE (zone): a zone to hold for a minute and a half, a locked chest in the middle; each flare that goes up from the holder tells the whole map where he stands.
 // CIBLE PRIORITAIRE (cible): the contrary of the first one: one is hunted, knows it, and is paid for staying alive. By a card one takes, or because somebody took the hunt on one's head (then half of it).
 // The others take them too: a price on the head of the player (or of a friend), a zone held by somebody one may go and shoot.
-import * as T from 'three';
+import {loinDuJeu} from './m2j_base.js';import * as T from 'three';
 import {IMG} from './contrats_img.js';
 const TENIR=90,RZ=14,RP=80,OR='#ff9a2e',BL='#58b9ee',RO='#ff5140',VE='#7fd35a';
 const U=/(-?\d*\.?\d+)u\b/g,CSS=`
@@ -57,7 +57,7 @@ const equipe=()=>G.duo===3?3:G.duo||c.net?.on&&G.duo?2:1;
 const pres=()=>{const p=body.start;return V.cartes.find(q=>q.on&&hyp(q.x-p.x,q.z-p.z)<2&&Math.abs(q.y+.85-p.y)<2)};
 function offer(){const q=pres();if(!q)return null;return V.now||q.k==='cible'&&V.sur?{t:'Finis d’abord ton contrat',f:()=>c.tone(160,.15,.15)}:{t:'Prendre : '+NOM[q.k],f:()=>prend(q)}}
 /** A zone: flat, open, not far, inside the circle of the match when there is one near; its chest is there, locked. */
-function zone(x0,z0){const N=G.next??G.zone;let b=null;for(let i=0;i<14;i++){const s=c.clearing(x0,z0,45,i<7?130:220);if(!s)continue;const h=[[8,0],[-8,0],[0,8],[0,-8]].map(([u,w])=>W.terrain(s[0]+u,s[1]+w)),e=Math.max(...h)-Math.min(...h),d=hyp(s[0]-N.x,s[1]-N.z)-N.r,k=e+Math.max(0,d)*.06;if(!b||k<b[2])b=[s[0],s[1],k]}if(!b)return null;const[x,z]=b,y=W.terrain(x,z),q={x,y,z,b:2,r:Math.atan2(x0-x,z0-z),o:0,open:false,pose:1,verrou:true};CH.all.push(q);verrous();return{x,y,z,coffre:q}}
+function zone(x0,z0){const N=G.next??G.zone;let b=null;for(let i=0;i<14;i++){const s=c.clearing(x0,z0,45,i<7?130:220);if(!s||loinDuJeu(s[0],s[1],20))continue;const h=[[8,0],[-8,0],[0,8],[0,-8]].map(([u,w])=>W.terrain(s[0]+u,s[1]+w)),e=Math.max(...h)-Math.min(...h),d=hyp(s[0]-N.x,s[1]-N.z)-N.r,k=e+Math.max(0,d)*.06;if(!b||k<b[2])b=[s[0],s[1],k]}if(!b)return null;const[x,z]=b,y=W.terrain(x,z),q={x,y,z,b:2,r:Math.atan2(x0-x,z0-z),o:0,open:false,pose:1,verrou:true};CH.all.push(q);verrous();return{x,y,z,coffre:q}}
 function prend(q){const p=body.start;let N;
  if(q.k==='prime'){/* truly by lot: anybody of the match one can still reach in time */const L=eux(),P=L.filter(a=>hyp(a.x-p.x,a.z-p.z)<1000),foe=(P.length?P:L)[Math.random()*(P.length||L.length)|0];if(!foe){c.log('Plus personne à traquer');return}const d=hyp(foe.x-p.x,foe.z-p.z),t=Math.round(Math.min(240,180+Math.max(0,d-250)*.12));N={k:'prime',t,T:t,foe,name:foe.name,n:cent(2000,5000),see:0};voit(N)}
  else if(q.k==='cible'){q.on=false;V.fini=null;V.sur={k:'cible',soi:true,by:null,qui:null,t:200,T:200,n:cent(2000,5000),see:0,x:p.x,z:p.z,appel:0};[392,392,523].forEach((f,i)=>setTimeout(()=>c.tone(f,.16,.24),i*150));c.sound('recharge0',p,.5,1.5);c.say('CIBLE PRIORITAIRE · toute la map te cherche, reste en vie',3.8);return}

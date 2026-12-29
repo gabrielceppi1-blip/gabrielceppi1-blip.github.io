@@ -26,10 +26,16 @@ export const SOL2={bas:-16,haut:150,pente:1.32,bord:M2?DEMI:768,ciel:GRANDE?Math
 export const VOL=GRANDE?45*DEMI/1024:M2?60:48,LARGAGE=GRANDE?1100*DEMI/1024:M2?820:430;
 /** [seconds of wait, seconds of closing, radius after it, life lost per second outside]: a wider island, never a wall faster than 8.2 m/s (9 on the first map). */
 /* the great map: 9 to 10 minutes from the landing to the last circle; the first two radii follow its real edge (regle) */export const PHASES2=GRANDE?[[65,100,640,2],[45,75,340,4],[40,50,160,7],[35,35,65,11],[25,30,18,16],[10,35,1.5,20]]:[[120,80,500,2],[85,80,300,4],[70,70,165,7],[55,50,75,11],[35,40,20,16],[15,45,1.5,20]];
-/** The first zone holds the whole island. */
-export const DEPART=GRANDE?{x:0,z:0,r:1040}:M2?{x:-11,z:55,r:826}:{x:0,z:0,r:530};
-/** Once the map is read (m2j_zone.js, pose): the first circle holds its edge B ([[x,z]…]), the first two closings follow. The first MONTAMBRE 2 keeps its own numbers. */
-export function regle(B,depart){if(depart)SOL2.depart.splice(0,3,depart[0],depart[1],depart[2]??.6);if(!GRANDE||!B?.length)return;let x=0,z=0,r=1e9;const bb=[0,1].map(k=>B.map(p=>p[k])),X=(Math.min(...bb[0])+Math.max(...bb[0]))/2,Z=(Math.min(...bb[1])+Math.max(...bb[1]))/2;/* the smallest circle, by steps */for(let s=160,a=X,b=Z;s>2;s/=2)for(let t=0;t<12;t++){let ok=0;for(const[u,v]of[[0,0],[s,0],[-s,0],[0,s],[0,-s]]){const d=Math.max(...B.map(p=>Math.hypot(p[0]-a-u,p[1]-b-v)));if(d<r-.01){r=d;x=a+u;z=b+v;ok=1}}if(!ok)break;a=x;b=z}Object.assign(DEPART,{x:Math.round(x),z:Math.round(z),r:Math.ceil(r)+6});const P=PHASES2,borne=(v,a,b)=>Math.round(Math.min(b,Math.max(a,v)));P[0][2]=borne(DEPART.r*.62,420,720);P[1][2]=borne(P[0][2]*.53,230,380);P[0][1]=borne(2*(DEPART.r-P[0][2])/8.2,60,130);P[1][1]=borne(2*(P[0][2]-P[1][2])/8.2,45,85)}
+/** THE GROUND OF THE MATCH (order of the player, 29 Dec: a smaller map), the only place where it is written (applique.py reads it here): middle and radius of the circle in metres (z goes south), side of the square the maps show, how far one may go past the edge during a visit without a zone, and for how many seconds. Beyond it the land stays, to be looked at. */
+export const JEU={x:120,z:-50,r:1000,cadre:2100,marge:40,delai:12};
+/** The great map shows the square round that circle: points of the drawing for a metre, and the metre of its left and top sides. */
+export const KG=GRANDE?1024/JEU.cadre:PX,GX=GRANDE?JEU.x-JEU.cadre/2:-DEMI-.5,GZ=GRANDE?JEU.z-JEU.cadre/2:-DEMI-.5;
+/** Is this place farther than m metres inside the edge? */
+export const loinDuJeu=(x,z,m=0)=>GRANDE&&Math.hypot(x-JEU.x,z-JEU.z)>JEU.r-m;
+/** The first zone is the ground of the match. */
+export const DEPART=GRANDE?{x:JEU.x,z:JEU.z,r:JEU.r}:M2?{x:-11,z:55,r:826}:{x:0,z:0,r:530};
+/** Once the map is read (m2j_zone.js, pose): the first circle is the ground of the match (JEU), the first two closings follow. The first MONTAMBRE 2 keeps its own numbers. */
+export function regle(B,depart){if(depart)SOL2.depart.splice(0,3,depart[0],depart[1],depart[2]??.6);if(!GRANDE||!B?.length)return;Object.assign(DEPART,{x:JEU.x,z:JEU.z,r:JEU.r});const P=PHASES2,borne=(v,a,b)=>Math.round(Math.min(b,Math.max(a,v)));P[0][2]=borne(DEPART.r*.62,420,720);P[1][2]=borne(P[0][2]*.53,230,380);P[0][1]=borne(2*(DEPART.r-P[0][2])/8.2,60,130);P[1][1]=borne(2*(P[0][2]-P[1][2])/8.2,45,85)}
 /** Plain name of a file → its name in the link when this map is on. */
 export const FICHIERS2={'hauteur.bin':'m2_hauteur.bin','placements.json':'m2_placements.json','carte.webp':'m2_plan.webp','ind_signes_col.webp':'m2_signes_col.webp'};
 /** Before anybody reads them: the files of MONTAMBRE 2 take the plain names (they are fetched now, and only now). */

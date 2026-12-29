@@ -1,7 +1,11 @@
 {
-"version": "V2.8.9.9.4",
-"maj": "8 h 44",
+"version": "V2.8.9.9.6",
+"maj": "9 h 10",
 "news": [
+[
+"9 h 10",
+"V2.8.9.9.6 en ligne : l'école, et la map réduite à 15 grands lieux et 18 petits."
+],
 [
 "8 h 44",
 "V2.8.9.9.4 en ligne : l'hôpital et la fête foraine, partie entière sans erreur."
@@ -29,10 +33,6 @@
 [
 "Hier, 21 h 55",
 "V2.8.9.7 en ligne : vrai porte-conteneurs, locomotives, wagons, rails de la gare."
-],
-[
-"Hier, 19 h 15",
-"V2.8.9.6 : voitures, bus, camions, bateaux et station essence en vrais modèles."
 ]
 ]
 }

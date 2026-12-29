@@ -1,0 +1,7 @@
+// The edge of the ground of the match in the free visit (29 Dec): a player set 60 m outside must read the message, then come back inside after 12 s; nothing 100 m inside. Then the great map.
+module.exports=async({p,say,attend,pause,photo,E_})=>{await p.evaluate(m=>{const K=cz.composer;window.__r??=K.render;K.render=()=>{};cz.begin(m)},E_.MODE||'solo');if(!await attend(()=>cz.BR.G.on&&document.getElementById('charge').style.display==='none'&&/avion|chute|voile|sol/.test(cz.mode),600000)){say('PAS DE PARTIE');return}
+ await pause(1500);say('BORD',await p.evaluate(()=>{cz.manual=true;const C={x:120,z:-50,r:1000},W=cz.W,o=[],T=n=>{for(let i=0;i<n;i++)cz.tick(1/30)};T(60);if(cz.mode==='avion'){cz.leap();for(let k=0;k<12&&cz.mode!=='sol';k++)T(200)}o.push(cz.mode);
+  const pose=d=>{for(let a=0;a<6.28;a+=.05){const x=C.x+Math.cos(a)*d,z=C.z+Math.sin(a)*d,y=W.terrain(x,z);if(y>4&&Math.abs(W.terrain(x+2,z)-y)<.6&&Math.abs(W.terrain(x,z+2)-y)<.6){cz.go(x,y+.1,z);return[x|0,z|0]}}return null};
+  const e=()=>{const q=cz.body.start;return{d:Math.hypot(q.x-C.x,q.z-C.z)|0,mode:cz.mode,dit:document.getElementById('annonce')?.textContent??''}};
+  for(const d of[900,1060]){const a=document.getElementById('annonce');if(a)a.textContent='';const q=pose(d);const L=[];for(let s=0;s<15;s+=3){T(90);L.push({s:s+3,...e()})}o.push({pose:d,ou:q,L})}return JSON.stringify(o)}));
+ await p.evaluate(()=>{const K=cz.composer;K.render=window.__r;cz.manual=false});await p.keyboard.press('KeyM');await pause(6000);await photo('grande_carte')};
