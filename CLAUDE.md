@@ -17,7 +17,7 @@ Un FPS dans la page web : Battle Royale, multi, zombies. Tu es la suite directe 
 
 **Ponytail TOUT LE TEMPS, chef et équipes (joueur, 29 déc., 22 h 58 : « h24 sur /ponytail pour ton code »)** ; installé dans `.claude/settings.json` : le plus petit changement qui règle tout, réutiliser ce qui existe avant d'écrire, un petit contrôle pour chaque logique neuve. **Toujours le remettre dans le texte `/compact` donné au joueur** (sa demande). Il ne vaut que pour le CODE ; pour la map, ses ordres gagnent (« le maximum », « comble la map »).
 
-**Agent-skills d'Addy Osmani** (installé à sa demande le 29 déc., 24 méthodes de travail) : n'ouvrir que celle dont on a besoin, jamais toutes.
+**Agent-skills d'Addy Osmani** : installé puis COUPÉ à sa demande (29 déc., il coûte 4 300 de mémoire à chaque session) ; à rallumer seulement s'il le dit (`claude plugin enable agent-skills@addy-agent-skills --scope project`).
 
 **Graphify** (installé à sa demande le 29 déc., `.claude/skills/graphify`) : la carte du code. Avant de chercher dans `jeu/*/code`, demander `graphify def NOM`, `callers NOM`, `outline FICHIER` ou `query "…"` plutôt que lire des fichiers entiers ; `graphify update .` après une modification. Machine neuve : `uv tool install graphifyy` puis `graphify update .` (le graphe n'est pas dans GitHub).
 
