@@ -61,7 +61,7 @@ Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de c
 4. Reporter le tout dans les autres modes, quand il le dit.
 5. Quand il le dit : téléphone (minimum Galaxy S10 et iPhone X), packs payants, balles traçantes, comptes, serveur, Google Play d'abord, Steam après.
    - Google Play : il a DÉJÀ un compte Play Console **professionnel** (jeu « Dernier Rempart » envoyé en production le 17/12) : pas de test à 12 personnes à lui demander.
-   - Sortie en **bêta** (son choix) : bêta ouverte Google Play, Playtest Steam, puis accès anticipé avec skins. Dans le jeu, accepté le 29/12, après le lot 1 : « BÊTA » à côté du nom, message au premier lancement, bouton « Donner mon avis » avec note de la carte en fin de partie.
+   - Sortie en **bêta** (son choix) : bêta ouverte Google Play, Playtest Steam, puis accès anticipé avec skins. Dans le jeu, accepté le 29/12, à faire au moment du menu (feuille de route), pas avant : « BÊTA » à côté du nom, message au premier lancement, bouton « Donner mon avis » avec note de la carte en fin de partie.
 But : que quelqu'un rachète le jeu d'ici 6 mois à 1 an.
 
 ## En attente de lui
