@@ -11,10 +11,12 @@ X0,Y0,R=float(m[1]),-float(m[2]),float(m[3])
 GRANDS="VERTIGE,CENT-MARCHES,MORTE-LUNE,VENT-DEBOUT,SANG-FROID,DERNIER-RANG,GRAND-FRISSON,BÉTON-FRAIS,PORT-ROUILLE,FORT-SILENCE,BRAISE-NOIRE,GARE-MINUIT,COUP-FRANC,HAUTE-TENSION,TÔLE-FROIDE".split(',')
 PETITS="BOIS-DEBOUT,BOTTE-D'OR,CLAIR-ALLÉE,BONNE-AFFAIRE,MARÉE-BASSE,PLEIN-PHARE,PIERRE-FENDUE,LA BERGERIE,LA CITERNE,LE PONT CASSÉ,LE VIEUX MOULIN,L'ANTENNE,LE TERRAIN VAGUE,LA CASSE,LE KIOSQUE,LE POTAGER,LE TRANSFO,LES TUYAUX".split(',')
 GARDE=set(GRANDS+PETITS);assert len(GRANDS)==15 and len(PETITS)==18 and len(GARDE)==33
+PLUS=['LE LAC','LES GÉANTES']   # 29 dec., demandes du joueur : gardes s'ils sont poses
 lis=lambda f:json.load(open(f,encoding='utf8'));d=lambda x,y:math.hypot(x-X0,y-Y0);dedans=lambda x,y,m=0:d(x,y)<=R-m
 def ecris(f,o):
     t=f+'.tmp';json.dump(o,open(t,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));os.replace(t,f)
 F={'jeu':P+'m2_jeu.json','pcarte':P+'m2_carte.json','place':D+'m2_placements.json','carte':D+'m2_carte.json'};O={k:lis(f) for k,f in F.items()};PL=O['place']
+PLUS=[n for n in PLUS if n in {q[0] for q in PL['noms']}];PETITS+=PLUS;GARDE|=set(PLUS);print('en plus :',PLUS)
 manque=GARDE-{n[0] for n in PL['noms']}
 if manque: sys.exit('LIEUX ABSENTS DES DONNÉES : '+', '.join(sorted(manque)))
 B={}
@@ -74,7 +76,7 @@ if M is not None:
         for c in('coffres','butin'): v[c]=[q for q in v[c] if dedans(q[0],q[1])]
     compte('butin_m (coffres+butin)',a,sum(len(v['coffres'])+len(v['butin']) for v in M.values()))
 assert len(PL['helis'])==2 and len(PL['shops'])==9 and all(dedans(*q[:2]) for q in PL['helis']+PL['shops'])
-assert {n[0] for n in PL['noms']}==GARDE and len(PL['quartiers'])+len(PL['petits'])==33
+assert {n[0] for n in PL['noms']}==GARDE and len(PL['quartiers'])+len(PL['petits'])>=33
 for k,f in F.items(): ecris(f,O[k])
 print('== map réduite : cercle',X0,Y0,'rayon',R)
 for k,(a,b) in B.items(): print('  %-26s %6d -> %6d'%(k,a,b))
