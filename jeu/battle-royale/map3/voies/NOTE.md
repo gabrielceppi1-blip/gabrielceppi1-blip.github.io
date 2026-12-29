@@ -7,3 +7,5 @@
 **Contrôles par calcul** (30 s) : `coudes.py` (virages trop secs), `controle.py` (pentes). Photos à pied : `vues33.py v1,v3…` puis `photos_apres.sh`.
 
 **Entrées de ville : `vue_portes.py tout`** dessine en 15 s les 77 entrées vues de dessus avec les vraies formes (`PRET=dossier` pour une pose d'essai). À regarder après TOUT changement de route : c'est là qu'étaient les zigzags que les photos au hasard ne montraient pas.
+
+**`passage.py`** (20 s) : une voiture roule par calcul sur toutes les voies et dit quelle forme la bloque. **À lancer après TOUTE reconstruction des routes, il faut 0.** Le 29 déc. il a retrouvé 14 ponts fermés par une plaque en travers (bout des ponts en béton, `neuf/ouvrages27.js`, réparé). `murets.py` : les murs de collision qui coupent une route.

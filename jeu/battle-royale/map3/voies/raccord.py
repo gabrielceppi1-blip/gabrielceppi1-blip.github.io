@@ -7,6 +7,8 @@ def ang(u,v): return abs(np.degrees(np.arctan2(u[0]*v[1]-u[1]*v[0],u@v)))
 def pire(p,k=3):
     t=np.diff(p,axis=0);return max([ang(t[i],t[i+k]) for i in range(len(t)-k)]+[0])
 V=json.load(open('neuf_avant_raccord.json'));g=np.load('rail_gare_avant.npy');C,E=18,14                    # m ôtés dans la gare, points (2 m) ôtés dehors
+for w in V:      # p27 (sud de CENT-MARCHES) arrivait sur le pont de l'autoroute : elle la rejoint 15 m avant
+    if w['nom']=='p27': w['pts']=her(np.array([-81.2,-130.7]),np.array([-.45,-.9]),np.array([-107.4,-151.]),np.array([-.4,-.92])).round(2).tolist()
 for w in V:
     p=np.array(w['pts'],float)
     if w['genre']=='rail':
