@@ -41,11 +41,11 @@ def prend(o,n,q=None,parpiece=99,t=None,ok=lambda f:True,saut=1):
 A=lambda s:lambda f:f['b'] in s
 # le grand hall : les sieges du bas, puis les canapes le long des vitres a chaque etage (22 m de large, le milieu reste libre)
 [pris.add(f['k']) for f in F if f['b']=='coeur' and (f['o']=='sieges' and f['z']<5 or f['o'] in('sofa','roulant','fontaine_eau') or f['o']=='plante' and f['z']<1 and f['y']<-9)]
-[prend(o,9) for o in('table_op','radio','laveuse','clim')];prend('brancard',5,ok=A(('urgences',)));prend('moniteur',4,ok=A(('urgences',)))
+[prend(o,9) for o in('table_op','radio','laveuse')];prend('brancard',5,ok=A(('urgences',)));prend('moniteur',4,ok=A(('urgences',)))
 prend('lit',10,'r');prend('moniteur',5,'r');prend('moniteur',3,'B');prend('lit',45,'c',1);prend('lit',18,'m',1);prend('lit',3,'n',1)
 prend('sieges',9,('couloir','h'));prend('sieges',9,'a',2);prend('sieges',12,parpiece=1,ok=lambda f:f['q'] not in('couloir','a','h'));prend('bureau',7,'b');prend('bureau',5,('o','x'))
 prend('wc',16,'s');prend('lavabo',9,'s',1);prend('brancard',7,'o',1);prend('brancard',5,parpiece=1)
-prend('chaise',10,'hall',t=True);prend('chaise',12,'q',2,True);prend('chaise',8,'K',2,True);prend('chaise',7,'i',1,True);prend('chaise',3,'L',1,True)
+prend('chaise',10,'hall',t=True,ok=lambda f:f['i']%2==0);prend('chaise',12,'q',2,True);prend('chaise',8,'K',2,True);prend('chaise',7,'i',1,True);prend('chaise',3,'L',1,True)
 prend('sofa',9,'S',1);print('hall',[(f['o'],f['x'],f['y'],f['z'],[round(v,1) for v in f['d']]) for f in F if f['b']=='coeur' and f['o']=='sieges' and f['z']<5]);prend('casier',8,'hall');prend('plante',10,('a','h','S'),1);prend('plante',4,('couloir',))
 O={}
 for k in sorted(pris): f=F[k];O.setdefault('entrepot_sf_'+f['b'],[]).append([f['o'],f['x'],f['y'],f['z']])

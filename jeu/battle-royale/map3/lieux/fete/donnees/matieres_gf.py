@@ -12,7 +12,7 @@ for k,(n,c) in enumerate((('blanc',(242,234,214)),('ciel',(126,206,204)),('solei
 b=br(t,0,60,(2.6,.7));g=np.array([98,150,66])/255*(1+.13*b+.08*br(t,14,61)+.10*br(t,.9,62))[...,None];sav('gf_gazon_col',g,60)
 # painted boards, upright, five to the tile, a little worn on the edges
 x=np.arange(t)/t*6;f=x%1;id_=np.floor(x).astype(int);ed=(np.minimum(f,1-f)<.022);v=np.random.default_rng(5).uniform(-.055,.055,6)[id_];gr=br(t,0,70,(26,.8));us=np.clip(br(t,0,71,(9,2.2))-1.75,0,1)*np.clip(1.25-np.minimum(f,1-f)*4,0,1)
-for n,c in(('brouge',(206,62,52)),('bturq',(74,176,176)),('bcreme',(244,234,208)),('bjaune',(244,190,66))):
+for n,c in(('brouge',(146,50,40)),('bturq',(84,118,98)),('bcreme',(244,234,208)),('bjaune',(244,190,66))):
     a=np.array(c)/255*(1+v+.022*gr+.03*br(t,30,72)+0*x)[...,None];w_=np.array([176,142,104])/255*(1+.12*gr)[...,None];m=np.clip(us*1.1,0,.85)[...,None];a=a*(1-m)+w_*m;a*=np.where(ed,.62,1.)[None,:,None];sav('gf_%s_col'%n,a,74)
 nor('gf_bois_nor',np.where(ed,0.,1.)[None]*np.ones((t,1))+.05*gr,.7,64)
 y,x=np.mgrid[0:256,0:256]/256;m=.80+.10*np.clip(np.sin((x+y)*2*np.pi*2)*3,-1,1)+.05*np.clip(np.sin((x+y)*2*np.pi*5+1)*2,-1,1);sav('gf_miroir_col',np.dstack([m*.93,m*.99,m*1.0]),80)
@@ -51,8 +51,9 @@ def ens(x,y,w,h,s,f,e,cad=True,am=True):
         k-=1
     f!=CRE and d.text((x+w/2+1.6,y+h/2+1.6),s,font=g,fill=o(NUI),anchor='mm');d.text((x+w/2,y+h/2),s,font=g,fill=o(e),anchor='mm')
 ens(0,0,1024,112,'GRAND-FRISSON',ROU,CRE);[etoile(x,56,30,JAU) for x in(70,954)]
-for i,(s,f,e) in enumerate((('CIRQUE FARANDOLE',ROU,CRE),('LE MANOIR GROGNON',TUR,CRE),('PALAIS DES GLACES',CRE,TUR),('AUTOS TAMPONNEUSES',JAU,ROU),('LE GRAND HUIT',ROU,JAU),('LA GRANDE GAUFRERIE',CRE,ROU),('SALLE DE JEUX',BLE,CRE),('LE CARROUSEL',TUR,JAU))): ens(i%2*512,112+i//2*80,512,80,s,f,e)
-for i,(s,f,e) in enumerate((('CAISSES',ROU,CRE),('TIR AUX BALLONS',JAU,ROU),('PÊCHE AUX CANARDS',TUR,CRE),('GAUFRES CHAUDES',CRE,ROU),('BARBE À PAPA',ROU,CRE),('LOTERIE',BLE,JAU),('DIRECTION',CRE,TUR),('CANTINE',VER,CRE),('ATELIER',ORA,CRE),('SECOURS',CRE,ROU),('LA GRANDE CHUTE',ROU,JAU),('LE TOBOGGAN',CRE,ROU),('SORTIE',VER,CRE),('PRIVÉ : FORAINS',NUI,CRE),('LES TASSES',TUR,CRE),('LES AVIONS',BLE,CRE))): ens(i%4*256,432+i//4*64,256,64,s,f,e)
+RB,VB,BB_=(132,42,34),(36,72,54),(42,74,106)      # fonds passes, lettres creme : lisibles de loin (29 dec.)
+for i,(s,f,e) in enumerate((('CIRQUE FARANDOLE',RB,CRE),('LE MANOIR GROGNON',RB,CRE),('PALAIS DES GLACES',BB_,CRE),('AUTOS TAMPONNEUSES',RB,CRE),('LE GRAND HUIT',VB,CRE),('LA GRANDE GAUFRERIE',RB,CRE),('SALLE DE JEUX',VB,CRE),('LE CARROUSEL',BB_,CRE))): ens(i%2*512,112+i//2*80,512,80,s,f,e)
+for i,(s,f,e) in enumerate((('CAISSES',RB,CRE),('TIR AUX BALLONS',VB,CRE),('PÊCHE AUX CANARDS',BB_,CRE),('GAUFRES CHAUDES',RB,CRE),('BARBE À PAPA',BB_,CRE),('LOTERIE',BB_,JAU),('DIRECTION',VB,CRE),('CANTINE',VB,CRE),('ATELIER',VB,CRE),('SECOURS',CRE,ROU),('LA GRANDE CHUTE',RB,CRE),('LE TOBOGGAN',BB_,CRE),('SORTIE',VER,CRE),('PRIVÉ : FORAINS',NUI,CRE),('LES TASSES',BB_,CRE),('LES AVIONS',BB_,CRE))): ens(i%4*256,432+i//4*64,256,64,s,f,e)
 def roue(x,y,r,c=ROU,n=12):
     d.line([(x,y),(x-r*.62,y+r*1.28)],fill=o(CRE),width=max(1.5,r*.07));d.line([(x,y),(x+r*.62,y+r*1.28)],fill=o(CRE),width=max(1.5,r*.07));d.ellipse([x-r,y-r,x+r,y+r],outline=o(c),width=max(1.5,r*.08));d.ellipse([x-r*.8,y-r*.8,x+r*.8,y+r*.8],outline=o(CRE),width=max(1,r*.03))
     for i in range(n): a=6.2832*i/n;X,Y=x+r*math.cos(a),y+r*math.sin(a);d.line([(x,y),(X,Y)],fill=o(CRE),width=max(1,r*.03));rond(X,Y+r*.07,r*.12,(JAU,TUR,CRE,ORA)[i%4],NUI,.8)

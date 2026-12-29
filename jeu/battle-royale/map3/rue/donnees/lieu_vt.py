@@ -81,8 +81,9 @@ def objets(G):
     for u0 in q.sample([(a,b) for a in uu for b in np.arange(-88,74,3.)],len(uu)*54):
         u,v=u0[0]+q.uniform(-1,1),u0[1]+q.uniform(-1,1)
         if len(T)>=46: break
-        if not bool(PB.coeur(G,np.array(u),np.array(v))) or any(math.hypot(u-a,v-b)<8.2 for a,b in T) or not lib(u,v,1.6,1.5,5.) or float(droutes(G,*W(np.array(u),np.array(v))))<6.5 or (dedans(PB.PLACE,np.array(u),np.array(v)) and math.hypot(u+23,v-6)<8): continue
+        if not bool(PB.coeur(G,np.array(u),np.array(v))) or any(math.hypot(u-a,v-b)<8.2 for a,b in T) or not lib(u,v,1.6,1.5,5.) or float(droutes(G,*W(np.array(u),np.array(v))))<6.5 or bool(dedans(PB.PLACE,np.array(u),np.array(v))): continue
         T.append((u,v));ARB.append([ES[len(T)%6],u,v,round(q.uniform(0,360))])
+    for n_,u,v in(('arbre_erable',-35.5,-6.5),('arbre_erable',-19.,-9.5),('arbre_erable',-17.,15.),('arbre_erable',-45.,7.5)): ARB.append([n_,u,v,round(q.uniform(0,360))])     # quatre arbres sur la place, pas plus
     pav=sh.union_all([FO[k] for k in('rue','trot','place','bati')]);BN=('buisson_0','buisson_3','buisson_1','buisson_roux','buisson_0','buisson_or');sh.prepare(pav);A=[(a,b) for a in np.arange(-112,100,2.) for b in np.arange(-92,78,2.)];q.shuffle(A)      # true bushes: thickets in the gardens, along the walls of the pavement
     for a,b in A:
         u,v=a+q.uniform(-.8,.8),b+q.uniform(-.8,.8)

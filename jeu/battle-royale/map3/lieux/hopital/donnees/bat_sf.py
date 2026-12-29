@@ -5,9 +5,9 @@ _t=noms.lire('bat_vt.py');exec(_t[_t.index('def batt'):_t.index('ST={')].replace
 import os
 exec(_t[_t.index('def dessus'):_t.index('# ---------- la rangee')].replace("def dessus(B,n,z,P,T,S)","def dessus(B,n,z,P,T,S,OC=(),NM=5)").replace("[(1.8,3.1,z,z+2.36)]","[(b_-a-W14(a,b_)/2+o-.65,b_-a-W14(a,b_)/2+o+.65,z,z+2.36)]").replace("batt(nm,a-o+1.83,","batt(nm,b_-W14(a,b_)/2-.635,").replace("CR['blanc']","Fb").replace("    for p,q,t in(((a-o","    for p,q,t in () if a<-90 else(((a-o").replace("    dalle_poly(B,PV_.rc(a-.35","    if a>-90: dalle_poly(B,PV_.rc(a-.35").replace(",3.2)];X=",",3.2)]+list(OC);X=").replace("len(occ)>13","len(occ)>NM").replace("K=['clim','cheminee','pots','clim','verriere','table','linge','citerne','caisses','clim','cheminee','antenne','pots','caisses']","K=['clim','verriere','clim','antenne','clim','verriere','clim']"))
 def batt(n,x,y,z,a): BATT.setdefault(n,[]).append(dict(x=round(x,3),y=round(y,3),z=z,a=a,w=1.27,h=2.34,s=1,o=95,m='sf_porte',t='metal',d=[round(x+.635*math.cos(math.radians(a)),3),round(y+.635*math.sin(math.radians(a)),3)],v='s'))
-def sf_porte(B): feuille(B,R((0,0,0),(1,0,0),(0,0,1)),1.27,2.34,ORANGE);sn(B,R((0,0,0),(1,0,0),(0,0,1)),'sortie',.635,2.1,.7,None,.03)
+def sf_porte(B): feuille(B,R((0,0,0),(1,0,0),(0,0,1)),1.27,2.34,VERT);sn(B,R((0,0,0),(1,0,0),(0,0,1)),'sortie',.635,2.1,.7,None,.03)
 W14=lambda a,b_:(b_-a-.14)/2
-def style(m0,m,pan,bande,t,tv,fin=None,cas=True,mot=(),cour=(),ct=None): return dict(m0=m0,m=m,pan=pan,bande=bande,t=t,tv=tv,fin=fin,cas=cas,mot=mot,cour=cour,ct=ct)
+def style(m0,m,pan,bande,t,tv,fin=None,cas=True,mot=(),cour=(),ct=None): return dict(m0=m0,m=m,pan=pan,bande=bande,t=t,tv=VERT,fin=None,cas=False,mot=mot,cour=cour,ct=ct or tv)
 def fac(B,p,q,z,zt,z2,mo,S,k,g=0,ext=(),cour=False):
     """one storey of one front: bays g wide window, G glazing, f window, l high window, b door-window, d door, D O openings, v shop window, a tall old window, c round child window, m wall"""
     L=math.dist(p,q);n=len(mo);w=L/n;O=[];X=[];pd=[]
@@ -57,6 +57,7 @@ def toit_bords(B,P,z,t,sauf=(),style_='mur'):
 def tour_sec(B,P,i,sec,Zs,t):
     """outside stairs on side i; gives the gap of the last landing"""
     p,q=P[i],P[(i+1)%len(P)];r,L=repere(p,q);o=r.p(sec,0,0);a=math.degrees(math.atan2(-r.x[0],r.x[1]))-90;pose(B,lambda b_:tour_esc(b_,list(Zs),.03,5.,1.3,t),o[0],o[1],0.,a);return [sec-(1 if k%2==0 else -1)*3.2 for k in range(len(Zs)-1)]
+exec(open(D+'donnees/neuf_sf.py',encoding='utf8').read())
 def aile(n,PR,S,span=None,cw=1.35,sol=(LI,LI2),sig=(),trou=(),zt_=-.06,plus=None,OC=(),pig=None):
     """a wing: corridor in the middle, rooms on both sides (one letter per room, '=' : joined to the one before, E stairs, S open lounge)"""
     def f(B):
@@ -110,21 +111,20 @@ def aile(n,PR,S,span=None,cw=1.35,sol=(LI,LI2),sig=(),trou=(),zt_=-.06,plus=None
             if B.pres and k<len(sig) and sig[k]:
                 for e in(X0+1.2,X1-1.2): r=mural(e,0,zt-.36,90);B.boite(r,-.95,.95,-.2,.2,-.05,.05,PE,"xXyYzZ",S['tv']);sn(B,r,sig[k],0,0,1.8,None,.062);sn(B,mural(e,0,zt-.36,-90),sig[k],0,0,1.8,None,.062);[B.tube([(e,s*.7,zt-.16),(e,s*.7,zt)],.012,PE,4,GRIS) for s in(-1,1)]
         z=Z[nb];dn=dict(tv=S['tv'])
-        if pig: pig(B,z,P)
-        else: toit_bords(B,P,z,S['tv'],{3:[(0,99)]} if n.startswith('aile_') else {})
-        dessus(B,n,z,P if not pig else rc(-7.6,7.6,-Y,Y),T or (-99,-98,0,1),dn,OC);B.dedans.append((X0+.1,-Y+.1,X1-.1,Y-.1,-.1,Z[nb]-.3));plus and plus(B)
+        TOITS[n](B,n,z,P,T)
+        B.dedans.append((X0+.1,-Y+.1,X1-.1,Y-.1,-.1,Z[nb]-.3));plus and plus(B)
     return f
-SA=style(Fb,lambda k:Fb,Fo,Fb,BL_,ORANGE,ORANGE,mot=['ggggg','fbf','ggggg',''])
-SB=style(Fb,lambda k:Fb,Fm,Fb,BL_,VERT,VTENDRE,mot=['ggggg','fbf','ggggg',''],cour=(0,))
-SC=style(Fb,lambda k:Fb,Fc,Fb,BL_,BLEU,CIELP,mot=['ggggg','fbf','ggggg',''],cour=(0,))
+SA=style(Fb,lambda k:Fb,Fo,Fb,BL_,ORANGE,ORANGE,mot=['ggggg','fbf','gnggg',''])
+SB=style(Fb,lambda k:Fb,Fm,Fb,BL_,VERT,VTENDRE,mot=['ggggg','fbf','gnggg',''],cour=(0,))
+SC=style(Fb,lambda k:Fb,Fc,Fb,BL_,BLEU,CIELP,mot=['ggggg','fbf','gnggg',''],cour=(0,))
 def coeur(B):
     P,Z=PV_.hexa,PV_.ZH;S=style(Fb,lambda k:Fb,Fm,Fb,BL_,VERT,None,mot=0);T=(-7.2,-4.,.5,4.95);V=(-3.4,3.4,-8.4,-2.2);trottoir(B,P,3.,-.045);dalle_poly(B,P,0.,1.2,(),LI2,BB,2.6);nb=5;NIV={1:4,3:5,5:3};CT=(VERT,ORANGE,BLEU,VERT,ORANGE)
     for k in range(1,6): dalle_poly(B,P,Z[k],EP,[T,V] if k==1 else [T],TO_ if k==5 else (LI2,LI)[k%2],PLA,2.6)
     for k in range(5):
         z,zt=Z[k],Z[k+1]-EP
         for i,(p,q) in enumerate(zip(P,P[1:]+P[:1])):
-            if i in NIV and k<NIV[i]: r=mur6(B,p,q,z,zt,EP,IN_,IN_,0,(VTENDRE,BL_,CIELP)[k%3],trous=[(6.5-1.35,6.5+1.35,z,min(zt-.3,z+2.75))]);B.pres and (ens(B,repere(q,p)[0].a(0,0,EP),('sortie','ch1','bloc','ch3','rea')[k] if i==5 else ('consult','ch1','ch2','ch3','rea')[k] if i==3 else ('radio','ch1','ch2','ch3','kine')[k],6.5,z+3.0 if k else z+3.2,2.,GRIS,.05),[B.boite(r,u-.08,u+.08,z,z+2.8,-EP-.03,.0,PE,"xXzZ",{5:ORANGE,3:VERT,1:BLEU}[i]) for u in(5.1,7.9)],B.boite(r,5.02,7.98,min(zt-.3,z+2.75),min(zt-.2,z+2.85),-EP-.03,.0,PE,"xXyYzZ",{5:ORANGE,3:VERT,1:BLEU}[i]))
-            else: fac(B,p,q,z,zt,Z[k+1],RDCF['coeur'][i] if k==0 and i not in NIV else 'fdf' if i in NIV and k==NIV[i] else 'GGG' if i==0 else 'gGg',dict(S,pan=(Fm,Fo,Fc)[k%3]),k,i)
+            if i in NIV and k<NIV[i]: r=mur6(B,p,q,z,zt,EP,S_BL['mur'],(SAU,ENT,BLU)[k%3],0,0,trous=[(6.5-1.35,6.5+1.35,z,min(zt-.3,z+2.75))]);B.pres and (ens(B,repere(q,p)[0].a(0,0,EP),('sortie','ch1','bloc','ch3','rea')[k] if i==5 else ('consult','ch1','ch2','ch3','rea')[k] if i==3 else ('radio','ch1','ch2','ch3','kine')[k],6.5,z+3.0 if k else z+3.2,2.,GRIS,.05),[B.boite(r,u-.08,u+.08,z,z+2.8,-EP-.03,.0,PE,"xXzZ",{5:ORANGE,3:VERT,1:BLEU}[i]) for u in(5.1,7.9)],B.boite(r,5.02,7.98,min(zt-.3,z+2.75),min(zt-.2,z+2.85),-EP-.03,.0,PE,"xXyYzZ",{5:ORANGE,3:VERT,1:BLEU}[i]))
+            else: fac(B,p,q,z,zt,Z[k+1],RDCF['coeur'][i] if k==0 and i not in NIV else 'fdf' if i in NIV and k==NIV[i] else ('GnG' if k==4 else 'GGG') if i==0 else 'gGg',dict(S,pan=(Fm,Fo,Fc)[k%3]),k,i)
         volees(B,T[0]+.825,T[1]-.825,T[2],T[2]+3.,T[3],z,Z[k+1]-z,1.45,BB,droite=k==0,xg=T[0]+.05,t=CT[k]);cloison(B,(T[0]-.02,T[3]),(T[0]-.02,T[2]+.1),z,zt,(),CT[k],Fm,main=False);cloison(B,(T[1]+.14,T[3]),(T[0]-.02,T[3]),z,zt,(),CT[k],Fm,main=False);k and (cloison(B,(T[1]+.05,T[2]-.02),(T[1]+.05,T[3]),z,zt,(),CT[k],Fm,main=False),sn(B,cloison(B,(T[0]-.02,T[2]-.16),(T[1]+.14,T[2]-.16),z,zt,[(.2,T[1]-T[0]-.04,z,z+2.45)],CT[k],Fb,bat=(0,)),'esc',1.7,z+2.655,.9,None,.03))
         bx(B,SOL,4.,7.,.8,4.4,z,zt,IN_,"xXyY",(VTENDRE,21,CIELP,VTENDRE,JPALE)[k],True)      # les ascenseurs
         if not B.pres: continue
@@ -139,20 +139,18 @@ def coeur(B):
             if k==1: garde(B,[(V[0],V[2],z),(V[1],V[2],z),(V[1],V[3],z),(V[0],V[3],z),(V[0],V[2],z)],1.05,VERT)
             comptoir_h(B,1.4,3.2,z,0,CT[k],3.,('accueil','accueil','bloc','silence','heli')[k]);y=-9.7 if k==1 else -7.5;[sieges(B,x,y,z,180,c,4) for x,c in((-1.6,CT[k]),(1.6,CIELP))] if k>1 else sieges(B,7.6,-6.,z,-120,VTENDRE,4);pots(B,3.4,8.8,z,k,1.5,30,1.1);meuble(B,-2.6,8.,z,30,ORANGE,1.8,1.3,3);k>1 and (tapis(B,0,-5.6,z+.004,8,(CIELP,JPALE,VTENDRE,ORANGE)[k-1]),tab(B,0,-5.4,z,10,CT[k],1.2,4),canape(B,-3.4,-9.9,z,180,CT[k]),canape(B,3.4,-9.9,z,180,CIELP),tab(B,-3.4,-8.3,z,0,ORANGE,1.,0),[fauteuil(B,x,y,z,a,c) for x,y,a,c in((-5.6,-8.6,120,JPALE),(5.6,-8.4,-120,VTENDRE),(9.6,-3.2,-90,ORANGE))],meuble(B,-9.9,-2.2,z,75,ORANGE,1.8,1.3,3),lit_h(B,8.2,3.4,z,60,CIELP),chariot(B,6.6,6.6,z,35,VTENDRE),panier(B,3.4,5.6,z,20,CIELP),moniteur(B,9.4,1.6,z,-100),[pots(B,x,y,z,i,1.6,a,1.) for i,(x,y,a) in enumerate(((-9.6,2.2,60),(10.6,-1.4,60),(0.,-10.6,0)))]);brancard(B,8.9,.8,z,95,CIELP)
         B.dedans.append((-6.4,-11.1,6.4,11.1,z-.1,zt));B.dedans.append((-9.7,-5.6,9.7,5.6,z-.1,zt))
-    z=Z[5];cx,cy=2.5,-2.3;toit_bords(B,P,z,VERT,{3:[(0,99)]});H_=PV_.pol(6.5,16,11.25);H_=[(cx+a,cy+b_) for a,b_ in H_];dalle_poly(B,H_,z+.6,.62,(),MS,BB,2.6)
-    dessus(B,'coeur',z,P,T,dict(tv=VERT),[(cx,cy,7.3)],5);AN=lambda r0,r1,c,n=32:[quad(B,[(cx+r0*math.cos(a),cy+r0*math.sin(a),z+.625),(cx+r1*math.cos(a),cy+r1*math.sin(a),z+.625),(cx+r1*math.cos(b_),cy+r1*math.sin(b_),z+.625),(cx+r0*math.cos(b_),cy+r0*math.sin(b_),z+.625)],(0,0,1),PE,c) for a,b_ in zip(np.linspace(0,2*math.pi,n+1)[:-1],np.linspace(0,2*math.pi,n+1)[1:])];AN(0.01,5.2,BLEU);AN(5.2,5.75,BL_);AN(6.0,6.25,ORANGE);[bx(B,sols(cx,cy,z,8),*q,z*0+.6,.65,PE,"xXyYZ",BL_) for q in((-1.7,-.95,-2.4,2.4),(.95,1.7,-2.4,2.4),(-.95,.95,-.38,.38))]
+    z=Z[5];cx,cy=2.5,-2.3;tour_h(B,P,z);H_=PV_.pol(6.5,16,11.25);H_=[(cx+a,cy+b_) for a,b_ in H_];dalle_poly(B,H_,z+.6,.62,(),MS,BB,2.6)
+    dessus(B,'coeur',z,P,T,dict(tv=VERT),[(cx,cy,7.3)],5);AN=lambda r0,r1,c,n=32:[quad(B,[(cx+r0*math.cos(a),cy+r0*math.sin(a),z+.625),(cx+r1*math.cos(a),cy+r1*math.sin(a),z+.625),(cx+r1*math.cos(b_),cy+r1*math.sin(b_),z+.625),(cx+r0*math.cos(b_),cy+r0*math.sin(b_),z+.625)],(0,0,1),PE,c) for a,b_ in zip(np.linspace(0,2*math.pi,n+1)[:-1],np.linspace(0,2*math.pi,n+1)[1:])];AN(0.01,5.2,VERT);AN(5.2,5.75,BL_);AN(6.0,6.25,ROUGE);[bx(B,sols(cx,cy,z,8),*q,z*0+.6,.65,PE,"xXyYZ",BL_) for q in((-1.7,-.95,-2.4,2.4),(.95,1.7,-2.4,2.4),(-.95,.95,-.38,.38))]
     for a in(150,-20,65): r=sols(cx,cy,z,a);bx(B,r,6.3,6.9,-.8,.8,0,.32,BB,"xXyYZ",0,True)
     B.loin or [B.tour((cx+6.2*math.cos(a),cy+6.2*math.sin(a),z+.6),[(.09,0),(.07,.12),(0,.14)],PE,7,JPALE) for a in np.arange(.2,6.4,.785)];B.tube([(-1.6,8.6,z),(-1.6,8.6,z+4.6)],.05,PE,6,BL_);r=R((-1.6,8.6,z+4.4),(.94,.34,-.12),(0,0,1));[B.tube([r.p(.1+.42*i,0,0),r.p(.1+.42*(i+1),0,0)],.24-.035*i,'ind_toile' if 0 else PE,8,(ORANGE,BL_)[i%2]) for i in range(5)]
-    # l'enseigne sur l'avancee d'entree
-    r,L=repere(P[0],P[1]);bx_=lambda *q,**k:B.boite(r,*q,**k);B.boite(r,.6,L-.6,3.35,3.65,.0,4.6,PE,"xXyYzZ",BL_);B.bloc(r,.6,L-.6,3.35,3.65,0,4.6,"xXyYzZ");B.boite(r,.55,L-.55,3.3,3.7,4.6,4.68,PE,"xXyYzZ",VERT);[(B.tour((*r.p(u,0,4.1)[:2],0),[(.17,0),(.17,3.35)],PE,10,BL_),B.bloc(r,u-.15,u+.15,0,3.35,3.95,4.25,"xXzZ")) for u in(1.3,L-1.3)];o=r.a(L/2,4.45,4.3);ens(B,o,'hopital',0,0,8.1,VERT,.14,-.07);[B.tube([o.p(u,-.8,0),o.p(u,.0,0)],.05,PE,5,GRIS) for u in(-3.6,0,3.6)]
-    o=repere(P[0],P[1])[0].a(L/2,15.9,.1);ens(B,o,'i_croix',0,0,2.2,BL_,.12)
+    entree(B,P)
 def boite_simple(n,S,int_,sec=None,Zs=None,sol=LI,trou=(),NM=4,OC=(),moi=PLA,toitm=TO_,plus=None,zt_=-.06):
     """a one-storey building with a free inside"""
     def f(B):
         P,Z=[tuple(map(float,p)) for p in BAT[n]['P']],BAT[n]['Z'];trottoir(B,P,2.4,zt_);dalle_poly(B,P,0.,1.2,trou,sol,BB,2.6);dalle_poly(B,P,Z[1],EP,[],toitm,moi,2.6);g=sum(map(ord,n));Zs_=Zs or Z;gap={};ext=[]
         if sec: c=tour_sec(B,P,sec[0],sec[1],Zs_,S['tv']);gap={sec[0]:[(c[-1]-.66,c[-1]+.66)]};ext=[(u-.62,u+.62,Zs_[k+1],Zs_[k+1]+2.25) for k,u in enumerate(c[:-1])]
         for i,(p,q) in enumerate(zip(P,P[1:]+P[:1])): fac(B,p,q,0.,Z[1]-EP,Z[1],RDCF[n][i],S if not S.get('ms') else dict(S,m0=S['ms'][i%len(S['ms'])]),0,g+i,ext if sec and i==sec[0] else ())
-        toit_bords(B,P,Z[1],S['tv'],gap);dessus(B,n,Z[1],P,(-99,-98,0,1),dict(tv=S['tv']),list(OC)+([(*tuple(repere(P[sec[0]],P[(sec[0]+1)%len(P)])[0].p(gap[sec[0]][0][0]+.6,0,-1.)[:2]),1.6)] if sec else []),NM);xs,ys=[p[0] for p in P],[p[1] for p in P];B.dedans.append((min(xs)+.2,min(ys)+.2,max(xs)-.2,max(ys)-.2,-.1,Z[1]-.3));int_(B,0.,Z[1]-EP);plus and plus(B)
+        TOITS[n](B,n,Z[1],P,None,gap);xs,ys=[p[0] for p in P],[p[1] for p in P];B.dedans.append((min(xs)+.2,min(ys)+.2,max(xs)-.2,max(ys)-.2,-.1,Z[1]-.3));int_(B,0.,Z[1]-EP);plus and plus(B)
     return f
 def int_urg(B,z,zt):
     for i in range(6):      # les boxes de soins
@@ -179,8 +177,8 @@ def enfants(B):
                 a=math.radians(d+s*30);p,q=(4.9*math.cos(a),4.9*math.sin(a)),(9.6*math.cos(a),9.6*math.sin(a))
                 if (j+k+(s>0))%2==0: cloison(B,p,q,z,zt,[(1.4,2.75,z,z+2.25)],(ORANGE,BLEU,JAUNE,VERT)[j],(Fj,Fc,Fo,Fm)[(j+k)%4],Fb)
         [neon(B,3.6*math.cos(a),3.6*math.sin(a),zt,math.degrees(a),1.25,i%2==0) for i,a in enumerate(np.arange(0,6.2,1.57))];B.pres and (sieges(B,2.1,.2,z,90,ORANGE,4),sieges(B,-2.1,.4,z,-90,CIELP,4),tapis_s(B,3.9,3.1,z,45,ROUGE),tapis_s(B,-3.7,-3.2,z,40,VERT),ballon(B,3.7,2.9,z+.07,JAUNE,.3),ballon(B,-3.2,-3.5,z+.07,ORANGE,.26),pots(B,0,2.9,z,k,1.4,0,1.2),[sn(B,mural(-1.9+i*.0-.0,-1.2+i*.9,z+1.62,-90),'k%d'%i,0,0,.6) for i in range(0)])
-    z=Z[2];toit_bords(B,P,z,ORANGE);dessus(B,'enfants',z,P,T,dict(tv=ORANGE),[(6.2,2.8,1.8),(-6.,-3.,1.8)],6);B.dedans+=[(-8.8,-5.2,8.8,5.2,-.1,Z[2]-.3),(-5.2,-8.8,5.2,8.8,-.1,Z[2]-.3)]
-    for x,y,c in((6.2,2.8,ROUGE),(-6.,-3.,BLEU)): bx(B,sols(x,y,z,25),-1.2,1.2,-1.,1.,0,1.35,Fj,"xXyY",0,True);r=sols(x,y,z,25);[quad(B,[r.p(-1.35,s*1.15,1.3),r.p(1.35,s*1.15,1.3),r.p(1.35,0,2.1),r.p(-1.35,0,2.1)][::s],r.y*s*.55+r.z,PE,c) for s in(1,-1)];[quad(B,[r.p(s*1.2,-1.,1.35),r.p(s*1.2,1.,1.35),r.p(s*1.2,0,2.05)],r.x*s,Fj) for s in(-1,1)];bx(B,r,-.35,.35,-1.02,-1.,0,1.05,PE,"xXyYZ",c)
+    z=Z[2];TOITS['enfants'](B,'enfants',z,P,T);B.dedans+=[(-8.8,-5.2,8.8,5.2,-.1,Z[2]-.3),(-5.2,-8.8,5.2,8.8,-.1,Z[2]-.3)]
+    for x,y,c in((6.2,2.8,ROUGE),(-6.,-3.,BLEU)): bx(B,sols(x,y,z,25),-1.2,1.2,-1.,1.,0,1.35,BLB,"xXyY",0,True);r=sols(x,y,z,25);[quad(B,[r.p(-1.35,s*1.15,1.3),r.p(1.35,s*1.15,1.3),r.p(1.35,0,2.1),r.p(-1.35,0,2.1)][::s],r.y*s*.55+r.z,ARD) for s in(1,-1)];[quad(B,[r.p(s*1.2,-1.,1.35),r.p(s*1.2,1.,1.35),r.p(s*1.2,0,2.05)],r.x*s,BLB) for s in(-1,1)];bx(B,r,-.35,.35,-1.02,-1.,0,1.05,PE,"xXyYZ",c)
     def tob(b_):     # le toboggan, de l'etage au jardin
         h=Z[1]-.25;l=6.6;bx(b_,SOL,-.2,1.3,-.85,.85,Z[1]-.2,Z[1]-.01,PE,"xXyYzZ",JAUNE,True);d=N3(V3(l,0,-h));r=R((1.3,-.6,Z[1]-.02),d,(0,1,0));H_=math.hypot(l,h);n=6 if b_.pres else 2;[b_.boite(r,H_*i/n,H_*(i+1)/n,0,1.2,-.07,0,PE,"yYzZ",JAUNE) for i in range(n)];b_.bloc(r,0,H_,0,1.2,-.07,0,"xXyYzZ");[(b_.boite(r,0,H_,*w,-.07,.42,PE,"xXyYzZ",ROUGE),b_.bloc(r,0,H_,*w,-.07,.42,"yYZ")) for w in((-.09,0),(1.2,1.29))];bx(b_,SOL,1.3+l,2.9+l,-.6,.6,-.3,.23,PE,"xXyYZ",JAUNE,True);[b_.tube([(x,y,-.4),(x,y,Z[1]-.02-(x-1.3)*h/l-.06)],.05,PE,6,BLEU) for x in(1.,3.6,5.8) for y in(-.62,.62)];garde(b_,[(-.1,-.8,Z[1]),(1.3,-.8,Z[1])],1.05,ROUGE,plinthe=False);garde(b_,[(-.1,.8,Z[1]),(1.3,.8,Z[1])],1.05,ROUGE,plinthe=False)
     a=PV_.pol(10.4*math.cos(math.radians(15)),12,30)[10];pose(B,tob,a[0],a[1],0.,330);r=mural(0,0,0,0)
@@ -205,7 +203,7 @@ def int_caf(B,z,zt):
 def int_pha(B,z,zt):
     if B.pres: [gondole(B,x,y,z,a,c,2.4) for x,y,a,c in((-3.6,-.9,90,VERT),(-1.3,-.7,90,CIELP),(4.2,-1.4,90,VTENDRE))];comptoir_h(B,1.2,1.5,z,0,VERT,3.,'pharmacie');[meuble(B,x,4.0,z,0,VERT,2.2,2.2,6,quoi='pharma') for x in(-3.8,-1.2,1.4)];meuble(B,-6.,1.6,z,90,CIELP,2.,2.,6,quoi='pharma');[neon(B,x,y,zt,0,1.25,i<2) for i,(x,y) in enumerate(((-3,-1.5),(2.5,-1.5),(-3,2.6),(2,2.6)))]
 def plus_pha(B):
-    ens(B,mural(-.2,-4.56,3.5,0),'pharmacie',0,0,4.6,BL_,.14);r=mural(7.7,-5.6,0,20);B.tube([(7.7,-5.6,-.4),(7.7,-5.6,4.)],.08,PE,8,GRIS);B.bloc(SOL,7.6,7.8,-5.7,-5.5,-.4,4,"xXyY");[(B.boite(r,-.3,.3,3.9,5.7,-.1,.1,PE,"xXyYzZ",VERT),B.boite(r,-.9,-.3,4.5,5.1,-.1,.1,PE,"xXyYzZ",VERT),B.boite(r,.3,.9,4.5,5.1,-.1,.1,PE,"xXyYzZ",VERT))]
+    ens(B,mural(-.2,-4.95,4.6,0),'pharmacie',0,0,4.4,VERT,.14);r=mural(7.7,-5.6,0,20);B.tube([(7.7,-5.6,-.4),(7.7,-5.6,4.)],.08,PE,8,GRIS);B.bloc(SOL,7.6,7.8,-5.7,-5.5,-.4,4,"xXyY");[(B.boite(r,-.3,.3,3.9,5.7,-.1,.1,PE,"xXyYzZ",VERT),B.boite(r,-.9,-.3,4.5,5.1,-.1,.1,PE,"xXyYzZ",VERT),B.boite(r,.3,.9,4.5,5.1,-.1,.1,PE,"xXyYzZ",VERT))]
 def int_lin(B,z,zt):
     if B.pres: machine_l(B,-4.6,4.2,z,0,CIELP,4);machine_l(B,3.2,4.2,z,0,ORANGE,3);[panier(B,x,y,z,a,c) for x,y,a,c in((-5.5,1.6,20,VTENDRE),(-3.4,1.9,-30,CIELP),(1.6,1.7,70,BL_),(5.8,-3.6,0,JPALE))];tab(B,-1.2,-1.,z,0,CIELP,2.6,0);tab(B,3.2,-1.4,z,90,VTENDRE,2.2,0);meuble(B,-7.45,-1.8,z,90,CIELP,2.4,2.,5,quoi='linge');meuble(B,7.45,1.2,z,-90,CIELP,2.4,2.,5,quoi='linge');[neon(B,x,y,zt,0,1.25,i%2==0) for i,(x,y) in enumerate(((-5,0),(0,0),(5,0),(-2.5,3),(2.5,-3)))];sn(B,mural(7.72,-1.6,1.9,-90),'propre',0,0,1.5)
 def int_gar(B,z,zt):
@@ -233,11 +231,12 @@ def pont(B):
     a,b_=PV_.tourne([(24.,0.)],*[BAT['aile_c'][q] for q in 'uva'])[0],PV_.tourne([(-12.,0.)],*[BAT['maternite'][q] for q in 'uva'])[0];L=math.dist(a,b_);h=L/2+.12;w=1.5
     bx(B,SOL,-h,h,-w,w,-.42,0,BB,"xXyYz",0,False);bx(B,SOL,-h,h,-w+.1,w-.1,0,.012,LI,"Z");bx(B,SOL,-h,h,-w-.06,w+.06,2.55,2.75,PE,"xXyYzZ",BL_,True);B.bloc(SOL,-h,h,-w,w,-.42,0.01,"xXyYzZ")
     for s in(-1,1):
-        r=R((0,s*w,0),(-s,0,0),(0,0,1));B.boite(r,-h,h,-.45,.18,-.05,.06,PE,"xXyYzZ",ORANGE);B.face(r,[(-h,.18,0),(h,.18,0),(h,2.55,0),(-h,2.55,0)],VE);n=max(3,round(2*h/1.7));[B.boite(r,-h+2*h*i/n-.05,-h+2*h*i/n+.05,.1,2.6,-.06,.06,PE,"xXzZ",BL_) for i in range(n+1)];B.boite(r,-h,h,1.0,1.06,-.05,.05,PE,"yYzZ",ORANGE);B.bloc(r,-h,h,0,1.06,-.04,.04,"zZY")
+        r=R((0,s*w,0),(-s,0,0),(0,0,1));B.boite(r,-h,h,-.45,.18,-.05,.06,PE,"xXyYzZ",VERT);B.face(r,[(-h,.18,0),(h,.18,0),(h,2.55,0),(-h,2.55,0)],VE);n=max(3,round(2*h/1.7));[B.boite(r,-h+2*h*i/n-.05,-h+2*h*i/n+.05,.1,2.6,-.06,.06,PE,"xXzZ",BL_) for i in range(n+1)];B.boite(r,-h,h,1.0,1.06,-.05,.05,PE,"yYzZ",VERT);B.bloc(r,-h,h,0,1.06,-.04,.04,"zZY")
+    [_tri(B,[(-h,-s*(w+.2),2.72),(h,-s*(w+.2),2.72),(h,0,3.45),(-h,0,3.45)],ARD,0,(0,-s*.5,1.)) for s in(-1,1)]
     neon(B,0,0,2.55,0,1.4,True);B.dedans.append((-h,-w,h,w,-.1,2.5))
 _p=noms.lire('bat2_vt.py');_p=_p[_p.index('def parking'):];_p=_p[:_p.index('\ndef ',5)] if '\ndef ' in _p[5:] else _p
 _p='\n'.join(l for l in _p.split('\n') if l.startswith((' ','def')))
-_p=_p.replace("COL=(JPALE,ORANGE,BLEU,BL_,CIELP,BL_)","COL=(VTENDRE,BL_,CIELP,BL_,ORANGE,BL_)").replace("for k in(1,2,3)","for k in(1,2)").replace("range(3)","range(2)").replace("Z[3]","Z[2]").replace("range(4)","range(3)").replace("k==3","k==2").replace("k<3","k<2").replace("en(B,r,'parking'","sn(B,r,'parking'").replace('ORANGE,BLEU,BL_','ORANGE,CIELP,BL_')
+_p=_p.replace("COL=(JPALE,ORANGE,BLEU,BL_,CIELP,BL_)","COL=(8,VERT,8,BL_,8,VERT)").replace("for k in(1,2,3)","for k in(1,2)").replace("range(3)","range(2)").replace("Z[3]","Z[2]").replace("range(4)","range(3)").replace("k==3","k==2").replace("k<3","k<2").replace("en(B,r,'parking'","sn(B,r,'parking'").replace('ORANGE,BLEU,BL_','VERT,VERT,BL_')
 _l=next(l for l in _p.split('\n') if 'mur_m(B,(b_+.1,c),(b_+.1,d-.0)' in l)      # la cage du parking : quatre murs pleins, une ouverture encadree par etage
 _p=_p.replace(_l,_l+"\n    for k in range(2):\n        z=Z[k];zt=Z[k+1]-ep;[mur_m(B,p,q,z,zt,CR['jaune'],[],.14,k,lint=False) for p,q in(((a-.1,d+.14),(a-.1,c)),((a-.1,c),(b_+.1,c)))];rc_=cloison(B,(b_+.1,d+.14),(a-.1,d+.14),z,zt,[(.35,3.05,z,z+2.4)],BLEU,Fb,Fj,bat=(0,));sn(B,rc_,'esc',1.7,z+2.58,.8,None,.03)")
 _p=_p.replace('(),MS,BB,3.2)','(),SOLB,BB,3.6)').replace('[RA,T],MS,BB,3.2)','[RA,T],SOLB,IN_,3.6)').replace('MS,"yYzZ"','SOLB,"yYzZ"').replace("k and B.lampes.append((0.,-3.,zt-.3,(1.5,1.5,1.4),10.,False))","B.lampes+=[(x_,y_,zt-.35,(1.7,1.7,1.6),9.,False) for x_,y_ in((-9.,-6.),(4.,-6.),(14.,-2.),(-3.,2.))]")
@@ -247,22 +246,22 @@ F_={'coeur':coeur,
  'aile_a':aile('aile_a',[('xx==h','rEoos'),('ccscS','cEccS'),('B=B=S','iElrS')],SA,sig=('radio','ch1','bloc')),
  'aile_b':aile('aile_b',[('ookKS','aEook'),('ccccS','cEcsS'),('ccicS','cEccS'),('ccscS','cEccS'),('r=bbS','bEb=S')],SB,sig=('consult','ch1','ch2','ch3','rea')),
  'aile_c':aile('aile_c',[('KlolS','sEKah'),('ccccS','cEcsS'),('cciclS'[:5],'cEccS'),('ccscS','cEkcS')],SC,sig=('kine','ch1','ch2','ch3')),
- 'urgences':boite_simple('urgences',style(Fb,lambda k:Fb,Fo,PE and Fb,BL_,ORANGE,None),int_urg,(2,14.),NM=4,plus=plus_urg),
- 'maternite':aile('maternite',[('msmim','aEmsm'),('mmsm'+'m','iEmmm'),('mmimm','mElmm')],style(Fe,lambda k:Fb,Fo,Fb,BL_,ROSE,ROSE,mot=['ggggg','g','G','G','G','g','ggggg','fbf']),span=(-12.,8.),sig=('attente','ch1','ch2'),plus=lambda B:[ens(B,mural(-6.,-6.62,3.55,0),'maternite',0,0,4.4,BL_,.1)]+[(canape(B,10.2,y,z,-90,c),pots(B,9.2,-4.4,z,1,1.4,0,.7)) for z,y,c in((0.,1.4,ROSE),(4.2,-1.2,CIELP),(7.5,1.2,JPALE)) if B.pres]),
- 'parking':parking,'enfants':enfants,
- 'ancienne':aile('ancienne',[('cc=EbSl'.replace('E','S'),'cc=E=Sb'.replace('E=','El')),('ql=c=cb','c=qEbll')],style(PIE,lambda k:PIE,Fe,BB,BL_,VERT,None,cas=False,mot=['afaaafa','fdf'.replace('d','a'),'aafafaa','faf']),cw=1.15,sol=(LI2,PQ_),sig=('silence','ch1'),pig=pig_anc,plus=lambda B:ens(B,mural(-10.5,-5.56,3.75,0),'ancienne',0,0,4.2,OCRE,.08)),
- 'centrale':boite_simple('centrale',dict(SBR,pan=Fe),int_cent,(2,9.5),[0,3.5,7.],SOLB,[(4.6,6.4,-5.2,1.0)],6,plus=plus_cent,moi=IN_),
- 'labo':aile('labo',[('LoL=','lELs'),('LL=r','iELL')],style(BRQ,lambda k:Fb,Fc,BB,BL_,BLEU,None,mot=['gggg','fbf','gggg','fbf']),cw=1.2,sig=('radio','consult'),trou=[(4.6,6.4,-2.,4.2)],plus=lambda B:(ens(B,mural(-3.,-6.1,3.45,0),'labo',0,0,4.2,BL_,.1),[garde(B,q,1.05,JAUNE) for q in([(4.55,4.25,0),(4.55,-2.,0)],[(6.45,4.25,0),(6.45,-2.,0)],[(4.55,4.25,0),(6.45,4.25,0)])])),
- 'cafeteria':boite_simple('cafeteria',style(Fe,lambda k:Fe,Fj,Fb,BL_,JAUNE,None),int_caf,(2,5.2),NM=4,sol=PQ_,plus=lambda B:[ens(B,repere(P_[i],P_[(i+1)%8])[0],'cafet',2.98,3.55,3.9,BL_,.1) for P_ in [[tuple(p) for p in BAT['cafeteria']['P']]] for i in(5,1)]),
+ 'urgences':boite_simple('urgences',style(Fb,lambda k:Fb,Fo,PE and Fb,BL_,ORANGE,None),int_urg,(2,14.),NM=4,plus=auvent_urg),
+ 'maternite':aile('maternite',[('msmim','aEmsm'),('mmsm'+'m','iEmmm'),('mmimm','mElmm')],style(Fe,lambda k:Fb,Fo,Fb,BL_,ROSE,ROSE,mot=['ggggg','g','G','G','G','g','ggggg','fbf']),span=(-12.,8.),sig=('attente','ch1','ch2'),plus=lambda B:[ens(B,mural(-6.,-6.62,3.55,0),'maternite',0,0,4.4,VERT,.1)]+[(canape(B,10.2,y,z,-90,c),pots(B,9.2,-4.4,z,1,1.4,0,.7)) for z,y,c in((0.,1.4,ROSE),(4.2,-1.2,CIELP),(7.5,1.2,JPALE)) if B.pres]),
+ 'parking':parking2,'enfants':enfants,
+ 'ancienne':aile('ancienne',[('cc=EbSl'.replace('E','S'),'cc=E=Sb'.replace('E=','El')),('ql=c=cb','c=qEbll')],style(PIE,lambda k:PIE,Fe,BB,BL_,VERT,None,cas=False,mot=['afaaafa','faf','aafafaa','faf']),cw=1.15,sol=(LI2,PQ_),sig=('silence','ch1'),pig=pig_anc,plus=lambda B:ens(B,mural(-7.3,-5.56,3.62,0),'ancienne',0,0,3.6,VERT,.06)),
+ 'centrale':boite_simple('centrale',dict(SBR,pan=Fe),int_cent,(2,9.5),[0,3.5,7.],SOLB,[(4.6,6.4,-5.2,1.0)],6,plus=cheminee,moi=IN_),
+ 'labo':aile('labo',[('LoL=','lELs'),('LL=r','iELL')],style(BRQ,lambda k:Fb,Fc,BB,BL_,BLEU,None,mot=['gggg','fbf','gggg','fbf']),cw=1.2,sig=('radio','consult'),trou=[(4.6,6.4,-2.,4.2)],plus=lambda B:(ens(B,mural(-3.,-6.1,3.45,0),'labo',0,0,4.2,VERT,.1),[garde(B,q,1.05,JAUNE) for q in([(4.55,4.25,0),(4.55,-2.,0)],[(6.45,4.25,0),(6.45,-2.,0)],[(4.55,4.25,0),(6.45,4.25,0)])])),
+ 'cafeteria':boite_simple('cafeteria',style(Fe,lambda k:Fe,Fj,Fb,BL_,JAUNE,None),int_caf,(2,5.2),NM=4,sol=PQ_,plus=lambda B:[ens(B,repere(P_[i],P_[(i+1)%8])[0].a(0,0,.36),'cafet',2.98,4.62,3.4,ROUGE,.12) for P_ in [[tuple(p) for p in BAT['cafeteria']['P']]] for i in(5,1)]),
  'pharmacie':boite_simple('pharmacie',style(Fm,lambda k:Fm,Fb,Fb,BL_,VERT,None),int_pha,(4,4.5),NM=5,plus=plus_pha),
- 'admin':aile('admin',[('bEa'.replace('E','l'),'Ebl'),('bK'+'b','Eib')],dict(SBR,mot=['fff','fff','fff','fff']),cw=.95,sig=('attente','consult'),plus=lambda B:ens(B,mural(0,-5.06,3.5,0),'admin',0,0,4.,BL_,.08)),
- 'ecole':aile('ecole',[('q=KlS','bEq=S'),('q=q=S','oEq=S'),('b=q=S','lEq=S')],style(BRQ,lambda k:(Fb,Fb,Fe)[k],Fm,BB,BL_,ORANGE,ORANGE,mot=['ggggg','fgf','ggggg','fgf']),cw=1.1,sig=('consult','silence','attente'),plus=lambda B:(ens(B,mural(0,-5.3,3.5,0),'ecole',0,0,4.6,BL_,.1),ens(B,mural(11.1,0,9.2,90),'i_coeur',0,0,1.7,BL_,.08))),
- 'lingerie':boite_simple('lingerie',style(Fc,lambda k:Fc,Fb,Fb,BL_,BLEU,None),int_lin,(1,5.2),NM=4,plus=lambda B:ens(B,mural(0,-5.06,4.05,0),'linge',0,0,4.6,BL_,.1)),
- 'garage':boite_simple('garage',dict(SBR,m0=BRQ,tv=ORANGE),int_gar,(1,5.2),NM=4,sol=SOLB,moi=IN_,plus=lambda B:ens(B,mural(0,-5.06,4.05,0),'garage',0,0,5.6,BL_,.1)),
+ 'admin':aile('admin',[('bEa'.replace('E','l'),'Ebl'),('bK'+'b','Eib')],dict(SBR,mot=['fff','fff','fff','fff']),cw=.95,sig=('attente','consult'),plus=lambda B:ens(B,mural(0,-5.06,3.5,0),'admin',0,0,4.,VERT,.08)),
+ 'ecole':aile('ecole',[('q=KlS','bEq=S'),('q=q=S','oEq=S'),('b=q=S','lEq=S')],style(BRQ,lambda k:(Fb,Fb,Fe)[k],Fm,BB,BL_,ORANGE,ORANGE,mot=['ggggg','fgf','ggggg','fgf']),cw=1.1,sig=('consult','silence','attente'),plus=lambda B:(ens(B,mural(0,-5.3,3.5,0),'ecole',0,0,4.6,VERT,.1),ens(B,mural(11.1,0,9.2,90),'i_coeur',0,0,1.7,BL_,.08))),
+ 'lingerie':boite_simple('lingerie',style(Fc,lambda k:Fc,Fb,Fb,BL_,BLEU,None),int_lin,(1,5.2),NM=4,plus=lambda B:ens(B,mural(-2.2,-5.4,5.5,0),'linge',0,0,4.2,VERT,.14)),
+ 'garage':boite_simple('garage',dict(SBR,m0=BRQ,tv=ORANGE),int_gar,(1,5.2),NM=4,sol=SOLB,moi=IN_,plus=lambda B:ens(B,mural(-2.2,-5.06,5.0,0),'garage',0,0,3.6,ROUGE,.08)),
  'tunnel':tunnel,'pont':pont}
 if __name__=='__main__':
     vite='vite' in sys.argv;N=[a for a in sys.argv[1:] if a!='vite'] or list(F_)
     for n in N:
-        e='entrepot_sf_'+n
+        e='entrepot_sf_'+n;CUR[0]=n
         try: BATT.pop(e,None);P=Paquet();LARG.clear();MEUB.clear();prend_garde(e);fab(P,e,F_[n],5 if vite else 14);e in BATT and P.assets[e].update(battants=BATT[e][:1]);e in BATT and fab(P,'sf_porte',sf_porte,8);[q.pop('vieux',None) for q in P.assets.values()];ecrit(P,e);ecrit_meubles(e);_j=D+'donnees/larg.json';_l=json.load(open(_j)) if os.path.exists(_j) else {};_l[e]=dict(LARG);json.dump(_l,open(_j,'w'))
         except Exception: import traceback;print('RATE',n,traceback.format_exc()[-900:],flush=True)

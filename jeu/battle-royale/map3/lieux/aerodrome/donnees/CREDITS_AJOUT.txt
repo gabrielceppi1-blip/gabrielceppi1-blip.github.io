@@ -1,0 +1,2 @@
+Aerodrome VENT-DEBOUT : tous les avions, vehicules, batiments, panneaux et affiches ont ete modeles ou dessines ici (noms inventes).
+Matieres reprises des lots deja credites : temoin (tf_*), beton (bf_*), vertige (vt_*), gare (gm_acier, gm_faience, gm_taxi, gm_guerite). Aucune source nouvelle.

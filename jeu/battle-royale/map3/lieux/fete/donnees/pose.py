@@ -97,7 +97,7 @@ bo['points']=P2+pts;bo['liens']=LL+[[a+n0,b+n0] for a,b in B['liens']];G['depart
 MODI=D+'pret/'
 for d in(D+'pret/',D+'../vertige/pret/',D+'../beton/pret/',D+'../temoin/pret/'):
     for n in os.listdir(d):
-        if n.endswith(('.json','.bin','.webp')) and (d==D+'pret/' and n.startswith(('gf_','entrepot_gf','tv_')) or d!=D+'pret/' and n.startswith(('bf_','tf_','vt_')) and 'essai' not in n and not os.path.exists(PR+n)): shutil.copyfile(d+n,PR+n)
+        if n.endswith(('.json','.bin','.webp')) and (d==D+'pret/' and n.startswith(('gf_','entrepot_gf','tv_','im_')) or d!=D+'pret/' and n.startswith(('bf_','tf_','vt_')) and 'essai' not in n and not os.path.exists(PR+n)): shutil.copyfile(d+n,PR+n)
 PQ.update({n:['gf_kit'] for n in json.load(open(D+'pret/gf_kit.json'))['assets']});PQ.update({n:['vt_kit'] for n in json.load(open(D+'../vertige/pret/vt_kit.json'))['assets']});PQ.update({n:['bf_kit'] for n in json.load(open(D+'../beton/pret/bf_kit.json'))['assets']});PQ.update({n:['tf_kit'] for n in json.load(open(D+'../temoin/pret/tf_kit.json'))['assets']});PQ.update({q[0]:[q[0]] for q in LB.BATS})
 TV=json.load(open(D+'../transport/pret/tv_kit.json'));TVN={n for n in TV['assets'] if n in C['inst']};PQ.update({n:['tv_kit'] for n in TVN})      # vrais vehicules, bancs, fontaine : le paquet de l'equipe transport, avec ses images
 for n in ['tv_kit.json','tv_kit.bin']+sorted({v for m in {q['m'] for a in TV['assets'].values() for l in a['parts'].values() for q in l} for v in TV['mats'].get(m,{}).values() if isinstance(v,str) and v.endswith('.webp')}):

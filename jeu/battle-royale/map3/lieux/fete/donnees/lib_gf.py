@@ -1,5 +1,5 @@
 """lib_gf.py : matieres, enseignes et petits meubles du stade, au-dessus de lib_vt (copie du centre-ville)."""
-import lib_vt
+import sys,lib_vt
 from lib_vt import *
 from PIL import Image,ImageDraw,ImageFont
 D='/tmp/claude-0/s/676820219990/scratchpad/equipes/fete/';CF='ind_signes_gf';_l='gf_lisse_arm.webp'
@@ -78,4 +78,4 @@ def but(B,x,y,z,a,L=7.32,H=2.44,P=1.9):
     [B.tube([b0(-L/2+L*i/n,0),b0(-L/2+L*i/n,1)],.007,PE,3,BL_) for i in range(n+1)];[B.tube([b0(-L/2,j/m),b0(L/2,j/m)],.007,PE,3,BL_) for j in range(m+1)];[B.tube([r.p(-L/2+L*i/n,0,H),b0(-L/2+L*i/n,0)],.007,PE,3,BL_) for i in range(0,n+1,2)]
 def ballon(B,x,y,z,r_): B.tour((x,y,z),[(0.001,0)]+[(r_*math.sin(math.pi*i/8),r_-r_*math.cos(math.pi*i/8)) for i in range(1,8)]+[(0,2*r_)],PE,10,BL_)
 import vrais as VR
-def ecrit(P,f): [q.pop('vieux',None) for q in P.assets.values()];P.ecrit(D+'pret/'+f,{**b.MATS,**kit31.MATS31,**kit_bf.MATB,**MATV,**VR.MATT});VR.finit(f)
+def ecrit(P,f): [q.pop('vieux',None) for q in P.assets.values()];P.ecrit(D+'pret/'+f,{**b.MATS,**kit31.MATS31,**kit_bf.MATB,**MATV,**VR.MATT,**(sys.modules['facade'].MATN if 'facade' in sys.modules else {})});VR.finit(f)

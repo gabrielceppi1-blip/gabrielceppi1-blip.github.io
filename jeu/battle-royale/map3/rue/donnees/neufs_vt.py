@@ -67,8 +67,15 @@ def etage(B,R_,k,Z,sol,trou=(),haut=False,ep=.24):
     x0,x1,y0,y1=R_;i=(x0+ep,x1-ep,y0+ep,y1-ep);dalle_poly(B,rect(*i),Z[k]+(.03 if k==0 else 0),.22,list(trou) if k else [],m=sol,mb=PLAF)
     if haut: dalle_poly(B,rect(*i),Z[k+1],.22,list(trou),m=BB,mb=PLAF)
     return i
+def mur_net_(B,p,q,z0,z1,m,T=(),ep=.14):
+    """an inside wall, clean, cut fine enough for the light of the lamps to lie smoothly"""
+    r,L=repere(p,q);K=dict(rangs=tuple(np.arange(z0,z1,.8)),pas=1.)
+    B.nappe(r,0,L,z0,z1,m,0,'plat',T,**K);B.nappe(r,0,L,z0,z1,m,0,'plat',T,dz=-ep,envers=True,**K);[B.tableau(r,*t_,ep,m,0,False) for t_ in T]
+    X=sorted({0.,L,*[v for t_ in T for v in t_[:2]]})
+    for a,b_ in zip(X,X[1:]):
+        t_=next((t_ for t_ in T if t_[0]<(a+b_)/2<t_[1]),None);B.bloc(r,a,b_,t_[3] if t_ else z0,z1,-ep,0,'xXyYzZ')
 def cloison(B,p,q,z0,z1,m,portes=(),g=0):
-    mur_m(B,p,q,z0,z1,m,[(a,a+1.15,z0,z0+2.15) for a in portes],.14,g,lint=False);[huisserie(B,p,q,a,a+1.15,z0,2.15) for a in portes]
+    mur_net_(B,p,q,z0,z1,m,[(a,a+1.15,z0,z0+2.15) for a in portes],.14);[huisserie(B,p,q,a,a+1.15,z0,2.15) for a in portes]
 # ---------------------------------------------------------------- 1. loft : l'angle de la rue de l'ouest (la photo du joueur)
 def loft(B):
     R_=(-9,9,-12,12);Z=[.10,4.4,7.7,10.9,14.1,17.3];st=S_('rouge');x0,x1,y0,y1=R_;ouv=(0,1)
@@ -183,6 +190,9 @@ def halle_(B,R_,h,hf,st,F,num,tt,g,porteF,sol=DL,socle=1.05):
             elif not B.loin:  # a big door: steel lintel and corner irons
                 FA._bo(B,r,a-.3,b_+.3,c1,c1+.36,-.32,.06,PE,'xXyYzZ',FA.T_VERT if b_-a>2 else FA.T_ACIER);[FA._bo(B,r,u,v,c0,c1,-.31,.03,PE,'xXzZ',FA.T_ACIER) for u,v in((a-.06,a),(b_,b_+.06))]
                 b_-a<2 and FA.applique(B,r,(a+b_)/2,c1+.75)
+    # a wide painted beam under the roof, all round, above the windows
+    yh=max(q[3] for F_l in F.values() for q in F_l)+.34
+    if not B.loin: [FA._bo(B,o[c],-.05,L_[c]+.05,yh,h+.02,-.02,.05,PE,'xXyYZ',tt) for c in o];B.pres and [FA._bo(B,o[c],-.07,L_[c]+.07,yh-.05,yh+.05,-.02,.09,PE,'xXyYZ',FA.T_CREME) for c in o]
     # the roof: two slopes of corrugated iron with a wide edge; gables in the same iron
     yc=(y0+y1)/2;d=.7;e=.9;pz=(hf-h)/(yc-y0);OND='ind_ondulee';zb=h-pz*d
     for s in(-1,1):

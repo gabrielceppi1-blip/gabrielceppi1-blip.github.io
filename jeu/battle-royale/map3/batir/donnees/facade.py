@@ -191,8 +191,8 @@ def facade(B,p,q,Z,st,plan,ep=.24,mi=None,g=0,coins=(1,1),cor=True,fer=None,clim
     T=[*H,*troue]
     if B.loin: B.nappe(r,0,L,Z[0]-bas,Z[-1],st['mur'],0)
     else:
-        B.nappe(r,0,L,Z[0]-bas,Z[-1],st['mur'],0,'plat',T,rangs=(Z[0]-bas,Z[0]+.5,*[z for z in Z[1:-1]]));[B.tableau(r,*h,ep if h in troue else .20,st['mur'],0,h[2]>Z[0]+.1) for h in T]
-        if mi: B.nappe(r,ep,L-ep,Z[0],Z[-1],mi,0,'plat',[h for h in T if ferme is not True and (h in troue or next(w[3] for w in W if w[1]==h) in ferme)],rangs=(Z[0],*Z[1:-1]),dz=-ep,envers=True)
+        B.nappe(r,0,L,Z[0]-bas,Z[-1],st['mur'],0,'plat',T,rangs=tuple(sorted({Z[0]-bas,Z[0]+.5,*Z[1:-1],*([z0+k for z0,z1 in zip(Z,Z[1:]) for k in((1.7,) if z1-z0<5 else (1.5,2.6,3.7,4.8)) if z0+k<z1-.5] if B.pres else [])})));[B.tableau(r,*h,ep if h in troue else .20,st['mur'],0,h[2]>Z[0]+.1) for h in T]
+        if mi: B.nappe(r,ep,L-ep,Z[0],Z[-1],mi,0,'plat',[h for h in T if ferme is not True and (h in troue or next(w[3] for w in W if w[1]==h) in ferme)],rangs=tuple(float(v) for v in np.arange(Z[0],Z[-1],.8)) if B.pres else (Z[0],*Z[1:-1]),pas=1.,dz=-ep,envers=True)
     # what stops people and bullets: the wall in strips between the holes
     X=sorted({0.,L,*[v for h in T for v in h[:2]]})
     for a,b in zip(X,X[1:]):

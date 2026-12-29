@@ -1,13 +1,19 @@
 # autres_ml.py : orangerie, ecuries, remise, pigeonnier, maisons du gardien et du jardinier, lavoir, gloriette, etang, tunnel (lu par bat_ml.py)
 def citronnier(B,x,y,z,s=1.,g=0):
-    """an orange tree in its white wooden tub"""
-    r=sols(x,y,z,g*17%30);w=.42*s;B.bloc(r,-w,w,-w,w,0,.8*s,"xXyYZ");B.boite(r,-w,w,-w,w,.08,.72*s,PE,"xXyY",BL_);B.boite(r,-w+.05,w-.05,-w+.05,w-.05,.6*s,.66*s,'ind_bf_terre',"Z")
-    if B.pres: [(B.boite(r,u-.05,u+.05,v-.05,v+.05,0,.8*s,PE,"xXyYZ",VTENDRE),B.tour(r.p(u,v,.8*s),[(.05,0),(.07,.05),(0,.12)],PE,6,VTENDRE)) for u in(-w,w) for v in(-w,w)]
-    B.tube([(x,y,z+.6*s),(x+.03,y,z+1.5*s)],.05*s,W_,6);tete_feuilles(B,x,y,z+1.95*s,.66*s,g);q=random.Random(g);B.pres and [B.tour((x+.62*s*C_(a)*math.sqrt(max(.1,1-(h/s/.66-.6)**2)),y+.62*s*S__(a)*math.sqrt(max(.1,1-(h/s/.66-.6)**2)),z+1.52*s+h),[(0,0),(.06,.05),(.06,.08),(0,.12)],PE,6,ORANGE) for a,h in((q.uniform(0,6.28),q.uniform(0,.8)*s) for _ in range(9))]
+    """a clipped shrub in its stone tub: one uneven ball on a short trunk, or two balls, small oranges (no flat leaves)"""
+    r=sols(x,y,z,g*17%30);w=.38*s;B.bloc(r,-w,w,-w,w,0,.8*s,"xXyYZ");B.boite(r,-w,w,-w,w,0,.60*s,TP,"xXyY");B.boite(r,-w-.05,w+.05,-w-.05,w+.05,.60*s,.70*s,TP,"xXyYzZ");B.boite(r,-w-.04,w+.04,-w-.04,w+.04,0,.09*s,TP,"xXyYZ")
+    B.boite(r,-w+.05,w-.05,-w+.05,w-.05,.60*s,.705*s,'ind_bf_terre',"Z");q=random.Random(g);n,m=(14,9) if B.pres else (8,5) if B.moyen else (6,4);L=[(1.72*s,.56*s)] if g%3 else [(1.32*s,.50*s),(2.02*s,.33*s)];B.loin or B.tube([(x,y,z+.6*s),(x,y,z+1.6*s)],.045*s,W_,6)
+    for h0,R0 in L:
+        a,b_=q.uniform(0,6),q.uniform(0,6);V=[];U=[]
+        for i in range(n+1):
+            for j in range(m+1): u,v=2*math.pi*(i%n)/n,math.pi*j/m;k=R0*(1+(.055*math.sin(3*u+a)*math.sin(2*v+b_)+.04*math.sin(5*u+b_+3*v)+(q.uniform(-.02,.02) if 0<i<n else 0))*math.sin(v));V.append((x+k*S__(v)*C_(u),y+k*S__(v)*S__(u),z+h0-k*.96*C_(v)));U.append((u*R0/1.1,v*R0/1.1))
+        X=[t for i in range(n) for j in range(m) for t in((i*(m+1)+j,(i+1)*(m+1)+j,(i+1)*(m+1)+j+1),(i*(m+1)+j,(i+1)*(m+1)+j+1,i*(m+1)+j+1))];V=np.array(V);N=lisse(V,X);N[:m+1]=N[-m-1:]=N3_(N[:m+1]+N[-m-1:]);B.tri(HF,V,N,np.array(U),0,X)
+        if B.pres:
+            for i in range(6): u,v=q.uniform(0,6.3),q.uniform(.9,2.2);B.tour((x+R0*.97*S__(v)*C_(u),y+R0*.97*S__(v)*S__(u),z+h0-R0*.94*C_(v)-.05),[(0,0),(.05,.03),(.05,.08),(0,.11)],PE,6,ORANGE)
 def orangerie(B):
     X,Y,H=13.,4.2,4.9;z=.3;dalle_poly(B,rc(-X+G,X-G,-Y+G,Y-G),z,.9,(),MR,PS,2.6);n=9
     O=[(1.9+2.775*i,'g' if i in(1,4,7) else 'G') for i in range(n)];fac_kit(B,(-X,-Y),(X,-Y),z,H,O,PS,BC,.4,2,VTENDRE,None,(1,1),'c',socle=1.2);fac_kit(B,(X,-Y),(X,Y),z,H,[(4.2,'g')],PS,BC,.4,3,VTENDRE,None,(1,1),'c',socle=1.2);fac_kit(B,(X,Y),(-X,Y),z,H,[(3.,'f'),(13.,'d'),(22.6,'f')],PS,BC,.4,4,VTENDRE,VTENDRE,(1,1),True,socle=1.2,tp=VERT);fac_kit(B,(-X,Y),(-X,-Y),z,H,[(4.2,'g')],PS,BC,.4,5,VTENDRE,None,(1,1),'c',socle=1.2)
-    [B.boite(SOL,-8.75,8.75,*sorted((s_*(Y-.44),s_*(Y+.01))),H-.12,H+.015,FA.PIERRE,'xXyYzZ') for s_ in(-1,1)]
+    [B.boite(SOL,-8.75,8.75,*sorted((s_*(Y-.44),s_*(Y+.01))),H-.12,H+.015,TP,'xXyYzZ') for s_ in(-1,1)]
     T=(-11.4,-8.55,2.45,3.75);r_=repere((-X,-Y),(X,-Y))[0];[(FA._bo(B,r_,x-.24,x+.24,z-.3,H-.8,-.02,.11,PS,'xXyYZ'),B.pres and [FA._bo(B,r_,x-.29,x+.29,a,b_,-.02,.16,PS) for a,b_ in((z-.3,z+.5),(H-1.02,H-.82))]) for x in [1.9+2.775*(i+.5) for i in range(n-1)]]
     for q in((-X+G,-11.4,-Y+G,Y-G),(-11.4,-8.6,-Y+G,2.45),(-11.4,-8.6,3.78,Y-G),(8.6,X-G,-Y+G,Y-G)): dalle_poly(B,rc(*q),H,.3,[],DL,PF,2.6)
     for i in range(-3,4): x=i*2.45;B.loin or [B.barre((x,s*(Y-.2),H+.05),(x,0,H+2.3),(0,0,1),.07,.09,PE,VTENDRE) for s in(-1,1)]
@@ -68,7 +74,7 @@ def remise(B):
     """the carriage house: three great doors, a wooden gallery, a tiled roof"""
     X,Y,za,zg,H=8.5,4.8,.15,3.6,5.6;JA=ENDUIT;dalle_poly(B,rc(-X+G,X-G,-Y+G,Y-G),za,.9,(),PV,VI,2.6);T=(-1.2,3.4,2.88,4.32)
     dalle_poly(B,rc(-X+G,X-G,.6,Y-G),zg,.22,[T],W_,PLA,2.4);B.loin or [B.barre((x,.7,zg-.33),(x,2.7 if -1.4<x<3.6 else 4.4,zg-.33),(0,0,1),.16,.22,W_,0,False) for x in(-7.4,-5.6,-3.6,-1.6,0.,2.,3.8,5.6,7.4)]
-    for i,(p,q,O,o1) in enumerate((((-X,-Y),(X,-Y),[(3.,'D'),(8.5,'D'),(14.,'D')],[(5.7,'f'),(11.3,'f')]),((X,-Y),(X,Y),[(2.6,'f'),(7.2,'d')],[(4.8,'f')]),((X,Y),(-X,Y),[(3.4,'f'),(8.2,'f'),(13.6,'d')],[(3.4,'f'),(13.6,'f')]),((-X,Y),(-X,-Y),[(4.8,'f')],[(4.8,'B')]))): fac_kit(B,p,q,za,zg,O,FA.ROUGE_B,BC,.4,i,BL_,None,(1,1),False,socle=1.2,tp=BORDEAUX);fac_kit(B,p,q,zg,H+.6,o1,JA,BC,.4,i+4,BL_,BORDEAUX if i!=3 else None,(1,1),False);B.boite(repere(p,q)[0],-.05,math.dist(p,q)+.05,zg-.1,zg+.1,0,.09,PS,"xXyYZ")
+    for i,(p,q,O,o1) in enumerate((((-X,-Y),(X,-Y),[(3.,'D'),(8.5,'D'),(14.,'D')],[(5.7,'f'),(11.3,'f')]),((X,-Y),(X,Y),[(2.6,'f'),(7.2,'d')],[(4.8,'f')]),((X,Y),(-X,Y),[(3.4,'f'),(8.2,'f'),(13.6,'d')],[(3.4,'f'),(13.6,'f')]),((-X,Y),(-X,-Y),[(4.8,'f')],[(4.8,'B')]))): fac_kit(B,p,q,za,zg,O,FA.ROUGE_B,BC,.4,i,BL_,None,(1,1),False,socle=1.2,tp=BORDEAUX);fac_kit(B,p,q,zg,H+.6,o1,JA,BC,.4,i+4,BL_,VERT if i!=3 else None,(1,1),False);B.boite(repere(p,q)[0],-.05,math.dist(p,q)+.05,zg-.1,zg+.1,0,.09,PS,"xXyYZ")
     [pignon_kit(B,p,q,H+.6,3.,.4,JA,BC) for p,q in(((X,-Y),(X,Y)),((-X,Y),(-X,-Y)))];toit_kit(B,-X,X,-Y,Y,H+.6,H+3.6,'x',.5,.45,TLM,PLA);garde(B,[(-X+.4,.65,zg),(X-.4,.65,zg)],1.,BORDEAUX,plinthe=False);esc(B,(3.4,3.64,za),(-1,0),4.6,zg-za,1.5,W_,W_);flanc(B,-1.2,3.4,2.88,4.4,za,zg-.22);grille_f(B,(-1.2,2.83,zg),(3.45,2.83,zg),1.);grille_f(B,(3.45,2.83,zg),(3.45,4.37,zg),1.);[(B.boite(SOL,x-.12,x+.12,.5,.74,za,zg-.2,W_,"xXyY",fil='z'),B.bloc(SOL,x-.12,x+.12,.5,.74,za,zg-.2,"xXyY")) for x in(-5.6,0.,5.6)];[B.loin or B.barre((x,-Y+.2,H+.5),(x,Y-.2,H+.5),(0,0,1),.2,.2,W_,0,False) for x in(-4.,0.,4.)]
     carrosse(B,-5.4,-1.6,za,94,BORDEAUX);carrosse(B,5.7,-1.4,za,86,VERT);[roue_c(B,sols(x,y,za,a),0,0,R0) for x,y,a,R0 in((-7.7,3.9,0,.6),(-6.6,4.15,4,.48))];tonneau(B,7.4,3.6,za,0);bx(B,sols(1.2,1.7,za,0),-1.2,1.2,-.4,.4,.8,.88,W_,"xXyYzZ",0);B.bloc(sols(1.2,1.7,za,0),-1.2,1.2,-.4,.4,0,.88,"xXyYZ");[bx(B,sols(1.2,1.7,za,0),u-.06,u+.06,-.34,.34,0,.8,W_,"xXyY") for u in(-1.,1.)];[malle(B,x,y,zg,a,k) for k,(x,y,a) in enumerate(((-7.4,4.,0),(-6.2,4.1,8),(6.8,3.9,-6),(5.6,2.,60)))];[foin(B,x,y,zg,a,2) for x,y,a in((-4.6,1.8,20),(7.4,1.6,85))];B.lampes+=[(x,-1.5,4.6,(1.7,1.5,1.1),10.,False) for x in(-4.5,4.5)];V_.trottoir(B,rc(-X,X,-Y,Y),1.4,.03);B.dedans.append((-X,-Y,X,Y,0,H+.6))
 def pigeonnier(B):

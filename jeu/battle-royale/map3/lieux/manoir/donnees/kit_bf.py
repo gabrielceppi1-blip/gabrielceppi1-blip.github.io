@@ -35,9 +35,9 @@ def pose(B,f,x,y,z=0.,a=0,mur=True):
     mur and B.col.extend([[V3(*(np.asarray(p)@M+V3(x,y,z))) for p in t] for t in q.col])
     B.lampes+=[(*(V3(*l[:3])@M+V3(x,y,z)),*l[3:]) for l in q.lampes]
 def net(q): return [p for i,p in enumerate(q) if math.dist(p,q[i-1])>1e-3]
-def dalle_poly(B,P,z,ep=.28,T=(),m=BB,mb=BB,pas=2.2,bute=True,sauf=()):
-    """a slab of any convex outline (turning left), with rectangular holes (x0,x1,y0,y1); sauf: edges not drawn"""
-    xs,ys=[p[0] for p in P],[p[1] for p in P];cl=lambda v,E:min(max(v,min(E)),max(E));X=sorted({min(xs),max(xs),*[round(cl(t[i],xs),4) for t in T for i in(0,1)]});Y=sorted({min(ys),max(ys),*[round(cl(t[i],ys),4) for t in T for i in(2,3)]});H=[]
+def dalle_poly(B,P,z,ep=.28,T=(),m=BB,mb=BB,pas=2.2,bute=True,sauf=(),li=()):
+    """li: rectangles (x0,x1,y0,y1) that only add lines of points (light kept near the walls). a slab of any convex outline (turning left), with rectangular holes (x0,x1,y0,y1); sauf: edges not drawn"""
+    xs,ys=[p[0] for p in P],[p[1] for p in P];cl=lambda v,E:min(max(v,min(E)),max(E));X=sorted({min(xs),max(xs),*[round(cl(t[i],xs),4) for t in (*T,*li) for i in(0,1)]});Y=sorted({min(ys),max(ys),*[round(cl(t[i],ys),4) for t in (*T,*li) for i in(2,3)]});H=[]
     for i,p in enumerate(P): q=P[(i+1)%len(P)];dx,dy=q[0]-p[0],q[1]-p[1];H.append((dy,-dx,dy*p[0]-dx*p[1]))
     def gr(E,p):
         o=[E[0]]

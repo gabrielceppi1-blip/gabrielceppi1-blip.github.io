@@ -45,7 +45,7 @@ for n in list(C['inst']):
         if abs(q[0]-PB.O[0])<165 and abs(q[1]-PB.O[1])<165:
             u,v=PB.L(q[0],q[1])
             if dans(q[0],q[1]):
-                g=n.startswith(GARDES);vieux=n in MIENS or not g and n.startswith(('tf_','auto2_','caisse','tonneau','palette','barriere','bf_','vt_','sf_'))
+                g=n.startswith(GARDES);vieux=n in MIENS or not g and (n=='fourgon' or n.startswith(('tf_','auto2_','caisse','tonneau','palette','barriere','bf_','vt_','sf_')))
                 if vieux or g and ((min(float(PB.dpoly(np.array(u),np.array(v),PB.contour_b(b))) for b in PB.BAT)<4. or float(PB.drue(np.array(u),np.array(v)))<1.2 or bool(LB.dedans(PB.PLACE,np.array(u),np.array(v))) or bool(PB.coeur(G,np.array(u),np.array(v)))) or min(math.hypot(u-a,v-b) for a,b in ob)<2.4): ote+=1;continue
             e=delta(q[0],q[1])
             if abs(e)>.02: q=list(q);q[2]=round(q[2]+e,2)
@@ -100,7 +100,7 @@ bo['points']=P2+pts;bo['liens']=LL+[[a+n0,b+n0] for a,b in B['liens']];G['depart
 # modeles, images, formes de loin
 for d in(D+'pret/',D+'../vertige/pret/',D+'../fort/pret/',D+'../braise/pret/',D+'../beton/pret/',D+'../temoin/pret/'):
     for n in os.listdir(d):
-        if n.endswith(('.json','.bin','.webp')) and (d==D+'pret/' and n.startswith(('sf_','entrepot_sf')) or d!=D+'pret/' and n.startswith(('bf_','tf_','vt_','fs_pierre','fs_tuile','br_eau')) and 'essai' not in n and not os.path.exists(PR+n)): shutil.copyfile(d+n,PR+n)
+        if n.endswith(('.json','.bin','.webp')) and (d==D+'pret/' and n.startswith(('sf_','entrepot_sf','im_')) or d!=D+'pret/' and n.startswith(('bf_','tf_','vt_','fs_pierre','fs_tuile','br_eau')) and 'essai' not in n and not os.path.exists(PR+n)): shutil.copyfile(d+n,PR+n)
 PQ.update({n:['sf_kit'] for n in json.load(open(D+'pret/sf_kit.json'))['assets']});PQ.update({n:['sf_meubles'] for n in json.load(open(D+'pret/sf_meubles.json'))['assets']});PQ.update({n:['vt_kit'] for n in json.load(open(D+'../vertige/pret/vt_kit.json'))['assets']});PQ.update({n:['bf_kit'] for n in json.load(open(D+'../beton/pret/bf_kit.json'))['assets']});PQ.update({n:['tf_kit'] for n in json.load(open(D+'../temoin/pret/tf_kit.json'))['assets']});PQ.update({q[0]:[q[0]] for q in LB.BATS})
 LJ=js('m2_loin.json');BL=bytearray(gzip.open(PR+'m2_loin.bin.gz').read());PAL=np.array(json.loads(re.sub(r'(?<![\d])\.','0.',re.search(r'PAL=(\[\[.*?\]\])',open(D+'../temoin/donnees/applique.py').read()).group(1))));lin=lambda c:np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 def met(a):

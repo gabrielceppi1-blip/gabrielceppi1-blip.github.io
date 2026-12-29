@@ -132,7 +132,7 @@ const RELIEF=`{vec2 w=vW.xz,wx=dFdx(w),wy=dFdy(w);vec3 c=diffuseColor.rgb;float 
   #endif
   c=mix(c,o,b*.93);r=mix(r,.86,b);H=mix(H,max(H,boue*.6),b);oP=mix(oP,1.,b*.7);N=normalize(mix(N,normalize(vNormal),b*.75));sP=mix(sP,1.,b*.7);q*=1.+1.2*b;}}
  /* water: first damp, then the joints, then the stones */
- niveau+=uP.w;float hu=smoothstep(-.60,.02,niveau),fl=smoothstep(.0,.07,niveau-H*.34);c*=mix(vec3(1.),vec3(.56,.555,.55),hu);r=mix(r,min(r,.46),hu*.85);c*=mix(vec3(1.),vec3(.50,.49,.45),fl);r=mix(r-g*.10,.035,fl);oP=mix(oP,1.,fl);sP=mix(sP,1.,fl*.8);
+ /* temps sec : plus de flaques qui refletent les nuages en taches blanches ; sous la pluie, comme avant */niveau+=uP.w-.24*(1.-smoothstep(.06,.30,uP.x));float hu=smoothstep(-.60,.02,niveau),fl=smoothstep(.0,.07,niveau-H*.34);c*=mix(vec3(1.),vec3(.56,.555,.55),hu);r=mix(r,min(r,.46),hu*.85);c*=mix(vec3(1.),vec3(.50,.49,.45),fl);r=mix(r-g*.10,.035,fl);oP=mix(oP,1.,fl);sP=mix(sP,1.,fl*.8);
  #ifdef BORD_DOUX
  diffuseColor.a*=mix(1.,smoothstep(-.02,.16,d+(m1.r-.5)*.85+(H-.5)*.22+(dt.a-.5)*.25
  #ifdef CAMPAGNE

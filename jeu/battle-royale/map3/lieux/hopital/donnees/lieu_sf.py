@@ -7,8 +7,9 @@ _k=_a.index("    a,b=PB.tourne([(13,-5)]");_e=_a.index('\n',_k);_a=_a[:_k]+"    
 # le sous-sol : la terre est a plat au-dessus (les dalles la couvrent), creusee dessous
 _n="    NIV.clear();";assert _n in _a
 _a=_a.replace(_n,"""    X,Y=tunnel_xy(U,V);zp=ZB['centrale']-.17+ZL;plat=1-s01((np.maximum(abs(X-6.5)-6.4,abs(Y+14.5)-10.)-0.)/3.);HB=HB*(1-plat)+zp*plat;CREUX[0]=dedans_tunnel(X,Y,1.45)
+    b_=PB.BAT['urgences'];c_,s_=math.cos(math.radians(b_['a'])),math.sin(math.radians(b_['a']));X_,Y_=(U-b_['u'])*c_+(V-b_['v'])*s_,-(U-b_['u'])*s_+(V-b_['v'])*c_;d_=np.maximum(abs(X_)-6.5,abs(Y_+10.4)-3.6);pl=1-s01(np.maximum(d_,0)/16.);HB=HB*(1-pl)+(ZB['urgences']-.17+ZL)*pl      # la cour des ambulances, plate sous l'auvent, puis 16 m de pente douce (7 avant : un talus de 1,6 m au bord de la rue)
     for u_,v_,a_,hx_,hy_ in PARCS: c_,s_=math.cos(math.radians(a_)),math.sin(math.radians(a_));d_=np.maximum(abs((U-u_)*c_+(V-v_)*s_)-hx_,abs(-(U-u_)*s_+(V-v_)*c_)-hy_);pl=1-s01(d_/3.);HB=HB*(1-pl)+HB[d_<0].mean()*pl
-"""+_n,1).replace("H[I0:I1,J0:J1]=HB-fade*(dR<.5)*(DBM>.8)","H[I0:I1,J0:J1]=np.where(CREUX[0],ZB['centrale']+ZL-4.6,HB-fade*(dR<.5)*(DBM>.8))")
+"""+_n,1).replace("H[I0:I1,J0:J1]=HB-fade*(dR<.5)*(DBM>.8)","H[I0:I1,J0:J1]=np.where(CREUX[0],ZB['centrale']+ZL-4.33,HB-fade*(dR<.5)*(DBM>.8))")
 ALLEES=[[(-31,16),(-50,8.5)],[(-31,16),(-38,24)],[(-31,16),(-20,22)],[(-31,16),(-26,3)]]
 ALLEE_E=[(4.6,-56.2),(3.4,-41.5),(.8,-27.)]      # l'allee d'honneur : du portail au parvis, entre l'administration et la pharmacie
 CREUX=[None]
@@ -17,7 +18,7 @@ def tunnel_xy(U,V): c,s=math.cos(math.radians(PB.TUN[2])),math.sin(math.radians(
 def dedans_tunnel(X,Y,m): return (X>4-m)&(X<7+m)&(Y>-31.2-m)&(Y<1.2+m)|(X>6)&(X<9.6+m)&(Y>-17-m)&(Y<-12.6+m)
 def _w(n,x,y): b=PB.BAT[n];return PB.tourne([(x,y)],b['u'],b['v'],b['a'])[0]
 # deux parcs de stationnement plats et marques : u, v, angle, demi-longueur, demi-largeur
-PARCS=[(-44.,-43.4,0.,6.2,3.1),(38.4,-46.5,26.6,6.2,3.1)]
+PARCS=[(-44.,-43.4,0.,6.2,3.1),(38.4,-46.5,26.6,6.2,3.1),(11.4,-34.1,151.6,6.2,1.7),(64.1,-15.8,12.3,5.4,1.8)]      # les deux derniers : les arrets de bus, plats sous le bus
 def objets(G):
     """RANGE A LA MAIN (joueur, 28 dec. : « tu surcharges trop, ca fait brouillon ») : une quatre-vingtaine d'objets par ensembles alignes sur les batiments et les rues ; rien de seme"""
     I.clear();ARB.clear();COF.clear();BUI.clear();q=random.Random(12);JU,JV,JR=PB.JARDIN;PO=PB.portes();PLQ=[]

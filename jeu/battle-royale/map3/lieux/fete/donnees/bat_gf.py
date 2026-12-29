@@ -1,6 +1,8 @@
 """bat_gf.py : les batiments autour des tribunes. club, internat, gardien, poste : generateur du centre-ville (immeuble) avec nos matieres ; les autres : salle(). py.sh bat_gf.py [vite] [noms]"""
 from lib2 import *
 import plan_gf as PC
+sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/batir/donnees')
+import facade as FK      # le kit de facades (FA est pris : devanture de lib2)
 cheval=VR.cheval
 _s=open(D+'donnees/bat_vt.py',encoding='utf8').read().split('# ---------- la rangee')[0].replace('from lib_vt import *','').replace('import plan_vt as PV_','import plan_gf as PV_').replace("'entrepot_vt_'","'entrepot_gf_'").replace("u=S['usage'] if k else (","u=S['usage'] if k else S['usage0'] if 'usage0' in S else (")
 _a="dalle_poly(B,PV_.rc(a-.35,b_+.35,c-.9,d+.35)";assert _s.count(_a)==1
@@ -23,8 +25,8 @@ def salle(n,h,prof,murs,tm,t,sol,ouv,meub,mezz=None,creux=None,toit=BD,verre=Fal
     """one tall room: walls with bays, a roof drawn by its profile [(y,z)…] along x, a mezzanine, its furniture. ouv: letters per side (south, east, north, west)"""
     def f(B):
         P=PC.BAT[n]['P'];xs,ys=[p[0] for p in P],[p[1] for p in P];X0,X1,Y0,Y1=min(xs),max(xs),min(ys),max(ys);P=rect(X0,X1,Y0,Y1)
-        dalle_poly(B,P,0.,1.2,[creux] if creux else (),sol,BB,2.6);trottoir(B,P,1.8)
-        for i,(p,q) in enumerate(zip(P,P[1:]+P[:1])):
+        dalle_poly(B,P,0.,1.2,[creux] if creux else (),sol,BB,2.6,sauf=(0,1,2,3) if n in KS else ());trottoir(B,P,1.8);n in KS and KS[n](B,P,h)
+        for i,(p,q) in () if n in KS else enumerate(zip(P,P[1:]+P[:1])):
             L=math.dist(p,q);mo=ouv[i];w=L/len(mo);O=[]
             for j,c in enumerate(mo): x=(j+.5)*w;o=dict(d=(x-.8,x+.8,0,2.5),D=(x-1.9,x+1.9,0,3.5),G=(x-w*.42,x+w*.42,.9,h-.7),H=(x-w*.42,x+w*.42,h-1.9,h-.5),V=(x-w*.46,x+w*.46,.25,h-.35)).get(c);o and O.append((*o,c,j))
             if ouv[i]!='O':
@@ -70,12 +72,12 @@ def murs_n(B,P,k,z,zt,me,t,mots,mi,ens_=None,sauf=()):
 def maison(n,Z,me,t,sol,mots,clo,esc,deco=None,meub=None,mi=None,rdc=None):
     """storeys with true partitions, a closed stair well up to a roof one can live on"""
     def f(B):
-        P=PC.BAT[n]['P'];xs,ys=[p[0] for p in P],[p[1] for p in P];X0,X1,Y0,Y1=min(xs),max(xs),min(ys),max(ys);P=rect(X0,X1,Y0,Y1);mi_=mi or EN['blanc'];dalle_poly(B,P,0.,1.2,(),sol,BB,2.6);trottoir(B,P,1.6);tr=cage2(B,*esc,Z,EN['soleil'],EN['ciel'])
+        P=PC.BAT[n]['P'];xs,ys=[p[0] for p in P],[p[1] for p in P];X0,X1,Y0,Y1=min(xs),max(xs),min(ys),max(ys);P=rect(X0,X1,Y0,Y1);mi_=mi or EN['blanc'];B.gf_n=n;CLOS[n]=[[(a,b_) for a,b_,*_ in c] for c in clo];TS=(0,1,2,3);dalle_poly(B,P,0.,1.2,(),sol,BB,2.6,sauf=TS);trottoir(B,P,1.6);tr=cage2(B,*esc,Z,EN['soleil'],EN['ciel'])
         for k,z in enumerate(Z[:-1]):
-            zt=Z[k+1];(rdc(B,z,zt) if rdc and k==0 else murs_n(B,P,k,z,zt,me[k%len(me)],t,mots[k],mi_));dalle_poly(B,P,zt,.24,(tr,),PQ_ if k<len(Z)-2 else SE,EN['blanc'],2.6)
+            zt=Z[k+1];(rdc(B,z,zt) if rdc and k==0 else murs_n(B,P,k,z,zt,me[k%len(me)],t,mots[k],mi_));dalle_poly(B,P,zt,.24,(tr,),PQ_ if k<len(Z)-2 else SE,EN['blanc'],2.6,sauf=TS)
             for p,q,T,c in clo[k]: mur_m(B,p,q,z,zt-.24,c,[(a-.62,a+.62,z,z+2.25) for a in T],.15,k,c)
             B.dedans.append((X0,Y0,X1,Y1,z-.1,zt-.2));B.pres and [B.lampes.append((x,y,zt-.5,(2.1,1.95,1.7),9.,False)) for x in(X0*.55,X1*.4) for y in(Y0*.45,Y1*.45)]
-        zr=Z[-1];[(lambda r:(B.boite(r,0,math.dist(p,q),zr-.1,zr+1.0,-.2,0,EN['blanc'],"xXyYzZ"),B.bloc(r,0,math.dist(p,q),zr-.1,zr+1.0,-.2,0),B.boite(r,-.05,math.dist(p,q)+.05,zr+1.0,zr+1.08,-.26,.06,PE,"xXyYzZ",t)))(repere(p,q)[0]) for p,q in zip(P,P[1:]+P[:1])]
+        toit2(B,n,P,Z[-1])
         meub and meub(B);deco and deco(B)
     return f
 SE=DL
@@ -102,7 +104,7 @@ def e_meub(B):
     [banc(B,x,-2.6,6.8,180) for x in(-10.,10.)];[pots(B,x,2.9,6.8,i,1.4,0,1.) for i,x in enumerate((-13.,-4.,4.))];tab(B,-6.4,.6,6.8,20,ROUGE)
 E_CL=[[],[((-8.,-4.),(-8.,4.),[2.2],EN['ciel']),((8.6,-4.),(8.6,4.),[2.],EN['ciel'])]]
 # ---- le palais des glaces
-G_CL=[[((-5.2,-6),(-5.2,.3),[3.2],MIR),((-2.2,-3.),(-2.2,6),[1.6,7.6],MIR),((1.,-6),(1.,2.8),[1.4,7.2],MIR),((4.6,-3.2),(4.6,6),[2.2,7.8],MIR),((-2.2,-3.),(1.,-3.),[1.6],MIR),((1.,2.8),(4.6,2.8),[1.8],MIR),((4.6,-.2),(9,-.2),[1.3],MIR),((1.,-1.6),(4.6,-1.6),[2.6],MIR)]]
+G_CL=[[((-5.2,-6),(-5.2,.3),[3.2],MIR),((-2.2,-3.),(-2.2,6),[1.6,7.6],MIR),((1.,-6),(1.,2.8),[1.4,7.2],MIR),((4.6,-3.2),(4.6,6),[2.2,7.8],MIR),((-2.2,-3.),(1.,-3.),[1.6],MIR),((1.,2.8),(4.6,2.8),[1.8],MIR),((4.6,-.2),(7.3,-.2),[1.3],MIR),((1.,-1.6),(4.6,-1.6),[2.6],MIR)]]
 def g_deco(B):
     f=FA(-6.02)
     for i in range(6): x=-4.6+1.84*i;A=[(x-.62,.35),(x+.62,.35),(x+.62,2.1)]+[(x+.62*math.cos(a),2.1+.62*math.sin(a)) for a in(.52,1.05,1.57,2.09,2.62)]+[(x-.62,2.1)];B.face(f.a(0,0,.03),A,MIR);[B.barre(f.p(*a,.04),f.p(*b_,.04),(0,1,0),.1,.1,PE,(CIELP,JAUNE)[i%2]) for a,b_ in zip(A,A[1:]+A[:1])] if not B.loin else None
@@ -227,7 +229,6 @@ def gare(B):
     B.bute([(-X-.6,-Y-.7,z+3.1),(X+.6,-Y-.7,z+3.1),(X+.6,Y+2.6,z+3.95),(-X-.6,Y+2.6,z+3.95)]);[B.barre((-X-.6,y,h),(X+.6,y,h),(0,0,1),.12,.3,PE,JAUNE) for y,h in((-Y-.7,z+3.02),(Y+2.6,z+3.87))];enseigne(B,FA(-Y-.72),'gare',0,z+3.75,6.1,JAUNE);amp(B,[(-X,-Y-.8,z+3.),(X,-Y-.8,z+3.)],26);[enseigne(B,FA(-Y-.02),'atelier',x,2.62 if 0 else 2.72,1.,JAUNE) for x in()]
     [bx(B,SOL,x-.04,x+.04,1.2,Y+.1,z,z+1.,PE,"xXyYZ",JAUNE,True) for x in(-6.,-3.,0.,3.,6.)];etabli(B,-6.2,2.6,0,0,ROUGE,3.);etabli(B,6.4,2.6,0,0,VERT,3.);wagon(B,0.,1.2,.2,0,JAUNE);[bidon(B,x,-2.6,0,c) for x,c in((8.4,'bleu'),(-8.3,'orange'))];bx(B,SOL,-8.6,-7.2,-1.6,-.4,z,z+2.2,BT,"xXyYZ",0,True);[banc(B,x,-2.6,z,180) for x in(-3.,3.)];B.dedans.append((-X,-Y,X,Y,-.1,z-.2))
 def m_autos(B,X0,X1,Y0,Y1):
-    [(enseigne(B,FA(s*8.95,s),'autos',0,4.15,6.1,ROUGE),[B.barre((x,s*8.9,3.5),(x,s*8.9,4.6),(1,0,0),.08,.08,PE,GRIS) for x in(-2.4,2.4)],amp(B,[(-11.5,s*8.8,3.5),(11.5,s*8.8,3.5)],30)) for s in(-1,1)]
     quad(B,[(X0+1.4,Y0+1.4,.02),(X1-1.4,Y0+1.4,.02),(X1-1.4,Y1-1.4,.02),(X0+1.4,Y1-1.4,.02)],(0,0,1),PE,GRIS);C_=(ROUGE,BLEU,JAUNE,VERT,ORANGE,CIELP,ROSE)
     for a,b_,c,d in((X0+1.2,X1-1.2,Y0+1.15,Y0+1.4),(X0+1.2,X1-1.2,Y1-1.4,Y1-1.15),(X0+1.15,X0+1.4,Y0+1.4,Y1-1.4),(X1-1.4,X1-1.15,Y0+1.4,Y1-1.4)): bx(B,SOL,a,b_,c,d,0,.28,PE,"xXyYZ",ROUGE,True)
     [auto_t(B,x,y,.02,a,C_[i%7]) for i,(x,y,a) in enumerate(((-8.4,-4.2,30),(-5.,-1.,100),(-7.6,3.6,200),(-1.6,-4.6,-20),(3.8,-3.6,60),(8.,-4.2,140),(8.6,1.,-80),(5.4,4.6,10),(-2.,4.8,170)))];bx(B,SOL,-1.1,1.9,-.9,1.3,0,1.0,BR_,"xXyYZ",0,True);[bx(B,SOL,x-.05,x+.05,y-.05,y+.05,1.,2.5,PE,"xXyY",JAUNE,True) for x in(-1.05,1.85) for y in(-.85,1.25)];bx(B,SOL,-1.2,2.,-1.,1.4,2.5,2.65,PE,"xXyYzZ",CREME);[enseigne(B,FA(y,s),'caisses',.4*-s,2.95 if 0 else 2.2,2.2,JAUNE) for y,s in((-.92,-1),(1.32,1))]
@@ -292,15 +293,16 @@ def grand_huit(B):
             a,b_=pt(f[1],0),pt(g[1],0);r,_=repere((a[0],a[1]),(b_[0],b_[1]));L=math.dist(a[:2],b_[:2]);m=max(2,round(L/.45)) if B.pres else 2;K_=(BT,BC);[B.boite(r,L*q/m,L*(q+1)/m,-.8,2.5,-.03,.03,K_[q%2],"xXyYzZ" if B.pres else "zZY") for q in range(m)];B.bloc(r,0,L,-.8,2.5,-.05,.05);B.loin or (B.boite(r,0,L,2.42,2.56,-.08,.08,PE,"xXyYzZ",JAUNE),(i//pas)%3==0 and [ec(B,q,('af%d'%((i//pas)//3%6)),L/2 if s>0 else -L/2,1.35,1.2,dz=.012) for q,s in((r.a(0,0,.03),1),(R(tuple(r.p(0,0,-.03)),tuple(-r.x),tuple(r.y)),-1))])
     i=int(np.argmin(np.abs(sg_-.55)));[(lambda c,t:wagon(B,c[0],c[1],c[2]+.06,0,t))(C_[(i+round(2.75*k/ds))%n],(JAUNE,ROUGE,ROUGE)[2-k]) for k in range(3)];i=int(np.argmin(np.abs(sg_-1.7)))
     [(lambda c,t:wagon(B,c[0],c[1],c[2]+.06,0,t))(C_[(i+round(2.75*k/ds))%n],BLEU) for k in range(2)];i=int(np.argmin(np.abs(sg_-10)));c=at(i,0,.1);[fanion(B,*at(int(np.argmin(np.abs(sg_-q))),2.0,1.0),t,1.6) for q,t in((8.9,ROUGE),(9.5,JAUNE),(10.3,CIELP),(11.,ROUGE))]
+exec(open(D+'donnees/fac_gf.py',encoding='utf8').read())      # les facades, 29 dec.
 BA_=PC.BAT
-FB={**{n:immeuble(n) for n in ST},
- 'entree':maison('entree',[0,3.4,6.8],[EN['abricot'],EN['blanc']],BL_,DL,[None,['f ffff f','f','f ffff f','f']],E_CL,(13.15,-.36),e_deco,e_meub,rdc=e_rdc),
- 'glaces':maison('glaces',[0,3.6],[EN['blanc']],BT and CIELP,CA,[['d    d','d','fdf','f']],G_CL,(-7.1,1.64),g_deco,g_meub),
- 'hante':maison('hante',[0,3.4,6.8],[(BT,BC,BT,BC),(BC,BT,BC,BT)],JAUNE,PQ_,[['fdf','ff','fdf','dff'],['ff ff','fdf' if 0 else 'fff','fff','ff']],H_CL,(5.9,2.64),h_deco,h_meub),
+FB={**{n:imm2(n) for n in ST},
+ 'entree':maison('entree',[0,3.4,6.8],STE,BL_,DL,[None,['mfffffffm','mfm','mfffffffm','mfm']],E_CL,(13.15,-.36),e_deco,e_meub,rdc=e_rdc),
+ 'glaces':maison('glaces',[0,3.6],STG,0,CA,[['d    d','fdf','ffdff','fff']],G_CL,(-7.1,1.64),g_deco,g_meub),
+ 'hante':maison('hante',[0,3.4,6.8],STH,0,PQ_,[['fdf','ffff','ffdff','dff'],['ff ff','mfff','fffff','ffff']],H_CL,(5.9,2.64),h_deco,h_meub),
  'cirque':cirque,'manege':carrousel,'roue':grande_roue,'chute':chute,'phare':phare,'gare':gare,'coaster':grand_huit,
- 'autos':salle('autos',3.7,[(-1.08,3.6),(-.5,5.2),(0,5.7),(.5,5.2),(1.08,3.6)],EN['ciel'],ROUGE,JAUNE,MS,['O','GdG','O','GdG'],m_autos,toit='ind_tole',cadres=5.),
- 'jeux':salle('jeux',6.3,[(-1,6.4),(-.3,7.6),(.3,7.6),(1,6.4)],EN['soleil'],BLEU,ROUGE,PQ_,['VdV','GdV','GdGG','GG'],m_jeux,toit='ind_tole',ens=(0,'jeux',.5,4.6,6.1)),
- 'hangar':salle('hangar',5.6,arcp(5.7,8.6),BR_,0,JAUNE,MS,['DHD','D','HdHH','D'],m_hangar,mezz=(-10.7,2.6,4.6,6.7,2.9,-9.8,1),ens=(0,'atelier',.5,4.2,3.))}
+ 'autos':salle('autos',3.7,[(-1.08,3.6),(-.5,5.2),(0,5.7),(.5,5.2),(1.08,3.6)],CR_E,FK.T_ROUGE,FK.T_VERT,MS,['O','GdG','O','GdG'],m_autos,toit='ind_tole',cadres=5.),
+ 'jeux':salle('jeux',6.3,[(-1,6.4),(-.3,7.6),(.3,7.6),(1,6.4)],FK.ROUGE_B,FK.T_CREME,FK.T_VERT,PQ_,['VdV','GdV','GdGG','GG'],m_jeux,toit='ind_tole',ens=(0,'jeux',.5,4.6,6.1)),
+ 'hangar':salle('hangar',5.6,arcp(5.7,8.6),BR_,FK.T_CREME,FK.T_VERT,MS,['DHD','D','HdHH','D'],m_hangar,mezz=(-10.7,2.6,4.6,6.7,2.9,-9.8,1),ens=(0,'atelier',.5,4.2,3.))}
 if __name__=='__main__':
     v='vite' in sys.argv;S0=list(PC.BAT);PC.BAT['coaster']=dict(PC.GH,g='M',Z=[2.5],P=PC.GH['P'])
     for n in [a for a in sys.argv[1:] if a!='vite'] or FB:

@@ -6,10 +6,11 @@ MATM={}
 def _n(n,c,k,r=0,fil=None):
     MATM[n]=dict(couleur='ml_%s_col.webp'%c,**(dict(relief='ml_%s_nor.webp'%c,rugosite_metal='ml_%s_arm.webp'%c) if r==1 else dict(relief=r+'_nor.webp',rugosite_metal=r+'_arm.webp') if r else {}),rugosite=.85,metal=0.,verre=False);COTE[n]=k
     if fil: FIL[n]=fil
-PS,SL,MR,PH,AJ,PF,LV,SM='ind_ml_pierre','ind_ml_ardoise','ind_ml_marbre','ind_ml_parquet','ind_ml_acajou','ind_ml_plafond','ind_ml_livres','ind_signes_ml'
-_n(PS,'pierre',3.,1);_n(SL,'ardoise',2.6,1);_n(MR,'marbre',2.4,1);_n(PH,'parquet',2.2);_n(AJ,'acajou',1.3,'tf_bois','v');_n(PF,'plafond',3.6,1);_n(LV,'livres',1.36);_n(SM,'signes',1.);PA={};PLA='ind_ml_platre';_n(PLA,'platre',3.);PAI='ind_ml_paille';_n(PAI,'paille',.8)
-for c in('vert','bleu','corail'): PA[c]='ind_ml_papier_'+c;_n(PA[c],'papier_'+c,2.2)
-base.SANS=tuple(base.SANS)+(SM,);TO='ind_toile'
+# les noms en ind_im_enduit_* passent par la matiere PROPRE du jeu (industrie.js : ni taches ni coulures)
+PS,SL,MR,PH,AJ,PF,LV,SM='ind_im_enduit_mur','ind_im_enduit_ardoise','ind_im_enduit_marbre','ind_im_enduit_parquet','ind_im_enduit_acajou','ind_im_plafond','ind_ml_livres','ind_signes_ml';LAI='ind_im_enduit_laiton';MATM[LAI]=dict(couleur='ml_laiton_col.webp',rugosite=.35,metal=0.,verre=False);AJC='ind_im_enduit_acajou_c';TP,PLAN_,VEL='ind_im_enduit_taille','ind_im_enduit_plancher','ind_im_enduit_velours'
+_n(PS,'pierre',3.,1);MATM[PS]['couleur']='ml_mur_col.webp';_n(SL,'ardoise',2.6,1);_n(MR,'marbre',2.4,1);MATM[MR]['couleur']='ml_marbre2_col.webp';_n(PH,'parquet2',2.2);_n(AJ,'acajou2',1.3,'tf_bois','v');_n(TP,'taille',2.,'im_enduit');_n(PLAN_,'plancher',1.8,'tf_bois','v');_n(VEL,'velours',.62);PQ_=PLAN_;MATM[PF]=dict(couleur='im_plafond_col.webp',relief='im_enduit_nor.webp',rugosite_metal='im_enduit_arm.webp',rugosite=.95,metal=0.,verre=False);COTE[PF]=2.;_n(LV,'livres',1.36);_n(SM,'signes',1.);PA={};PLA='ind_im_enduit';MATM[PLA]=dict(MATM[PF],couleur='im_enduit_col.webp');COTE[PLA]=2.;PAI='ind_ml_paille';_n(PAI,'paille',.8)
+for c,k in(('vert','sauge'),('bleu','bleu'),('corail','ocre')): PA[c]='ind_im_'+k;MATM[PA[c]]=dict(MATM[PF],couleur='im_%s_col.webp'%k);COTE[PA[c]]=2.
+base.SANS=tuple(base.SANS)+(SM,VEL,LAI,AJC);MATM[AJC]=MATM[AJ];COTE[AJC]=COTE[AJ];FIL[AJC]=FIL[AJ];TO='ind_toile'
 CT=__import__('json').load(open(D+'donnees/signes.json'))   # planche 2048 (signes_ml.py)
 def si(B,r,k,x,y,w,dz=.012,h=None):
     a,b_,cw,ch=CT[k];h=h or w*ch/cw
@@ -97,8 +98,8 @@ def chem2(B,x,y,z,a,zt,k='p1',feu=True):
 def lustre2(B,x,y,z,haut,rr=.62,n=8,f=1.7):
     B.lampes.append((x,y,z-.1,(f,f*.86,f*.62),10.,False))
     if not B.pres: return
-    B.tube([(x,y,haut),(x,y,z+.3)],.012,PE,4,OCRE);B.tour((x,y,z-.2),[(0,0),(.07,.06),(.03,.14),(.09,.26),(.04,.4),(.02,.56)],PE,8,OCRE)
-    for i in range(n): c,s=C_(2*math.pi*i/n),S__(2*math.pi*i/n);k=1. if i%2 else .72;B.tube([(x,y,z),(x+c*rr*k*.5,y+s*rr*k*.5,z-.13),(x+c*rr*k,y+s*rr*k,z+.06)],.012,PE,3,OCRE);B.tube([(x+c*rr*k,y+s*rr*k,z+.06),(x+c*rr*k,y+s*rr*k,z+.2)],.014,PE,4,BL_);B.tour((x+c*rr*k,y+s*rr*k,z+.2),[(.012,0),(.016,.03),(0,.08)],LA_,4)
+    B.tube([(x,y,haut),(x,y,z+.3)],.012,LAI,4);B.tour((x,y,z-.2),[(0,0),(.07,.06),(.03,.14),(.09,.26),(.04,.4),(.02,.56)],LAI,8)
+    for i in range(n): c,s=C_(2*math.pi*i/n),S__(2*math.pi*i/n);k=1. if i%2 else .72;B.tube([(x,y,z),(x+c*rr*k*.5,y+s*rr*k*.5,z-.13),(x+c*rr*k,y+s*rr*k,z+.06)],.012,LAI,3);B.tube([(x+c*rr*k,y+s*rr*k,z+.06),(x+c*rr*k,y+s*rr*k,z+.2)],.014,PE,4,BL_);B.tour((x+c*rr*k,y+s*rr*k,z+.2),[(.016,0),(0,.08)],LA_,4)
 def piano(B,x,y,z,a):
     """a grand piano, its lid up"""
     r=sols(x,y,z,a);C=[(-.74,-.6),(.74,-.6),(.74,.1),(.70,.5),(.5,.78),(.2,.95),(0.,1.2),(-.2,1.4),(-.5,1.46),(-.74,1.3)];B.bloc(r,-.74,.74,-.6,.9,.0,1.,"xXyYZ");w=lambda p,h:tuple(r.p(p[0],p[1],h));E_=AJ
@@ -139,16 +140,20 @@ def tonneaux(B,x,y,z,a,n=3):
 def rideaux(B,r,q,t,ep=.45,zh=None):
     """two curtains inside a window"""
     if not B.pres: return
-    a0,a1,b0,b1=q;f=R(r.p(0,0,-ep),-r.x,r.y);zb=zh if zh is not None else b0;B.tube([f.p(-a1-.3,b1+.12,.1),f.p(-a0+.3,b1+.12,.1)],.016,PE,5,OCRE)
-    for u0,u1 in((-a1-.24,-a1+.12),(-a0-.12,-a0+.24)): p,q_=f.p(u0,0,0),f.p(u1,0,0);voile_b(B,tuple(p[:2]),tuple(q_[:2]),r.o[2]+zb+.05,r.o[2]+b1+.1,int(u0*3)%7,TO,False,.09,.05,t)
+    a0,a1,b0,b1=q;f=R(r.p(0,0,-ep),-r.x,r.y);zb=zh if zh is not None else b0;B.tube([f.p(-a1-.3,b1+.12,.12),f.p(-a0+.3,b1+.12,.12)],.016,PE,5,OCRE)
+    for u0,u1 in((-a1-.34,-a1+.05),(-a0-.05,-a0+.34)): p,q_=f.p(u0,0,.12),f.p(u1,0,.12);voile_b(B,tuple(p[:2]),tuple(q_[:2]),r.o[2]+zb+.05,r.o[2]+b1+.1,int(u0*3)%7,VEL,False,.10,.045,0)
 # ---------- facades ----------
+RANGS=lambda B,plus,f:f()
+FAC=OUVRE=None      # facade_ml.py : le mur et la croisee du kit
+def fen2(B,r,q,t,ouv,ep,g): return OUVRE(B,r,q,ouv,ep,g) if OUVRE else fen(B,r,q,t,ouv,ep,g)
 DEHORS=None      # facade_ml.py : soubassement et travees closes
 GEN={'D':(2.5,0,3.15,1),'d':(1.3,0,2.4,0),'P':(1.5,0,3.05,1),'A':(1.5,.8,3.05,1),'a':(1.5,.8,3.05,1),'F':(1.3,.8,2.75,0),'f':(1.3,.8,2.75,0),'B':(1.5,0,2.75,0),'s':(.9,1.1,2.2,1),'G':(2.3,.45,3.6,1),'g':(2.3,0,3.6,1),'E':(1.3,1.15,2.35,0)}
-def fac(B,p,q,z0,z1,O,me=PS,mi=None,ep=.45,g=0,t=BL_,volet=None,coin=(1,1),band=True,sf=PS,rid=None,lam=None,socle=0.,sal=True,tp=None):
+def fac(B,p,q,z0,z1,O,me=PS,mi=None,ep=.45,g=0,t=BL_,volet=None,coin=(1,1),band=True,sf=TP,rid=None,lam=None,socle=0.,sal=True,tp=None):
     """a wall with its openings (x, kind) framed in cut stone, corner stones, cornice, leaves, curtains; lam: panelling inside"""
+    if FAC: return FAC(B,p,q,z0,z1,O,me,mi,ep,g,t,volet,coin,band,sf,rid,lam,socle,sal,tp)
     L=math.dist(p,q);T=[];mi=mi or me
     for x,k in O: w,b0,b1,ar=GEN[k];b1=min(b1,z1-z0-.35);T.append((x-w/2,x+w/2,z0+b0,z0+b1,k))
-    T.sort();r=mur6(B,p,q,z0-socle,z1,ep,me,mi,trous=[u[:4] for u in T])
+    T.sort();r=RANGS(B,(z0+.66,z0+1.5,z1-.5),lambda:mur6(B,p,q,z0-socle,z1,ep,me,mi,trous=[u[:4] for u in T]))
     for i,u in enumerate(T):
         k=u[4];w=u[1]-u[0]
         if GEN[k][3]: base27.arc(B,r,u[0],u[1],u[3]-w*.46,u[3],ep,me,jamb=u[2],mv=sf,l=.2,n=7,dos=False)
@@ -180,7 +185,7 @@ def fac(B,p,q,z0,z1,O,me=PS,mi=None,ep=.45,g=0,t=BL_,volet=None,coin=(1,1),band=
     sal and FS_.sale(B,r,L,z0-socle if z0<2 else z0,z1-.35,g,T);return r
 def balustre(B,r,a0,a1,z,d=.95):
     """a small iron balcony on stone brackets"""
-    B.boite(r,a0,a1,z-.2,z-.02,0,d,PS,"xXyYZ");B.bloc(r,a0,a1,z-.2,z-.02,0,d,"xXyYZ");P=[r.p(a0+.05,z,0),r.p(a0+.05,z,d-.05),r.p(a1-.05,z,d-.05),r.p(a1-.05,z,0)]
+    B.boite(r,a0,a1,z-.2,z-.02,0,d,TP,"xXyYZ");B.bloc(r,a0,a1,z-.2,z-.02,0,d,"xXyYZ");P=[r.p(a0+.05,z,0),r.p(a0+.05,z,d-.05),r.p(a1-.05,z,d-.05),r.p(a1-.05,z,0)]
     for p,q in zip(P,P[1:]): grille_f(B,p,q,1.)
     B.pres and [B.boite(r,x-.1,x+.1,z-.55,z-.2,0,.45,PS,"xXyZ") for x in(a0+.2,a1-.2)]
 def grille_f(B,p,q,h=1.,t=SOMBRE,bute=True):
@@ -200,17 +205,17 @@ def garde(B,P,h=1.05,t=VTENDRE,z=None,bute=True,pas=1.,plinthe=True):
         if B.loin: continue
         c=6 if B.pres else 4;k=max(1,math.ceil(L/1.05));B.tube([a+up,b_+up],.028,PE,c,t);B.tube([a+up*.52,b_+up*.52],.02,PE,c,t);[B.tube([a+(b_-a)*i/k-V3(0,0,.03),a+(b_-a)*i/k+up],.024,PE,c,t) for i in range(k+1)]
         plinthe and B.pres and abs(b_[2]-a[2])<.05 and B.barre(a+V3(0,0,.08),b_+V3(0,0,.08),(0,0,1),.02,.15,PE,t,False)
-def balus(B,p,q,z0,z1=None,h=.95,m=PS):
+def balus(B,p,q,z0,z1=None,h=.95,m=TP):
     """a stone balustrade, level or along a flight"""
     z1=z0 if z1 is None else z1;a,b_=V3(*p[:2],z0),V3(*q[:2],z1);L=math.dist(p[:2],q[:2])
     if L<.3: return
     e=(b_-a)/L;k=R(a,e,V3(0,0,1),V3(e[1],-e[0],0));g=math.degrees(math.atan2(e[1],e[0]));B.boite(k,0,L,h-.13,h,-.13,.13,m,"xXyYzZ");B.boite(k,0,L,-.02,.12,-.12,.12,m,"xXYzZ");B.bloc(k,0,L,0,h,-.1,.1)
     if B.loin: return
-    n=max(1,round(L/(.5 if B.pres else .8)))
+    n=max(1,round(L/(.6 if B.pres else .8)))
     if B.pres: [B.tour(k.p((i+.5)*L/n,.12,0),[(.055,0),(.075,.2),(.035,.45),(.06,h-.27)],m,5) for i in range(n)]
     else: [B.boite(k,(i+.5)*L/n-.08,(i+.5)*L/n+.08,.12,h-.13,-.05,.05,m,"xXzZ") for i in range(n)]
     for x in(0,L): c=sols(*k.p(x,0,0),g);B.boite(c,-.17,.17,-.17,.17,-.05,h+.1,m,"xXyYZ");B.bloc(c,-.17,.17,-.17,.17,0,h+.1,"xXyYZ")
-def boule(B,p,z,s=.24): B.loin or B.tour((p[0],p[1],z),[(s*.7,0),(s*.4,s*.3),(s,s*1.2),(s*.8,s*2),(0,s*2.4)],PS,10)
+def boule(B,p,z,s=.24): B.loin or B.tour((p[0],p[1],z),[(s*.7,0),(s*.4,s*.3),(s,s*1.2),(s*.8,s*2),(0,s*2.4)],TP,10)
 def brisis(B,p,q,p2,q2,z0,z1,LU=(),g=0,mi=W_):
     """one side of a mansard roof: slates from p-q (z0) up to p2-q2 (z1), with stone dormers at LU"""
     r,L=repere(p,q);e=((q[0]-p[0])/L,(q[1]-p[1])/L);H=z1-z0;pr=lambda s:((s[0]-p[0])*e[0]+(s[1]-p[1])*e[1]);xa,xb=pr(p2),pr(q2);D_=abs((p2[0]-p[0])*e[1]-(p2[1]-p[1])*e[0]);w=.86;ht=2.5
@@ -227,12 +232,13 @@ def brisis(B,p,q,p2,q2,z0,z1,LU=(),g=0,mi=W_):
         if not B.loin:      # la tranche des pans, de chaque cote de la lucarne et au-dessus
             e_=nr*.17;[quad(B,[P(c+s*w,0),P(c+s*w,ht),tuple(V3(*P(c+s*w,ht))-e_),tuple(V3(*P(c+s*w,0))-e_)],r.x*-s,mi) for s in(-1,1)];quad(B,[P(c-w,ht),P(c+w,ht),tuple(V3(*P(c+w,ht))-e_),tuple(V3(*P(c-w,ht))-e_)],r.y*-1,mi)
         pan(c-w,c+w,ht,H);dz=-D_*ht/H;O=(c-.55,c+.55,z0+.75,z0+2.1)
-        for b_ in((c-w,c-.55,z0,z0+ht),(c+.55,c+w,z0,z0+ht),(c-.55,c+.55,z0,z0+.75),(c-.55,c+.55,z0+2.1,z0+ht)): B.boite(r,*b_,-.28,.03,PS,"xXyYzZ");B.bloc(r,*b_,-.28,.03,"xXyYzZ")
-        fen(B,r,O,BL_,(int(c*3)+g)%3!=0,.28,int(c)+g);B.boite(r,c-w-.1,c+w+.1,z0+ht-.02,z0+ht+.12,-.28,.14,PS,"xXyYZz")
+        for b_ in((c-w,c-.55,z0,z0+ht),(c+.55,c+w,z0,z0+ht),(c-.55,c+.55,z0,z0+.75),(c-.55,c+.55,z0+2.1,z0+ht)): B.boite(r,*b_,-.28,.03,TP,"xXyYzZ");B.bloc(r,*b_,-.28,.03,"xXyYzZ")
+        fen2(B,r,O,BL_,(int(c*3)+g)%3!=0,.28,int(c)+g);B.boite(r,c-w-.1,c+w+.1,z0+ht-.02,z0+ht+.12,-.28,.14,TP,"xXyYZz")
         for s in(-1,1): T_=[r.p(c+s*w,z0,0),r.p(c+s*w,z0+ht,0),r.p(c+s*w,z0+ht,dz)];quad(B,T_,r.x*s,SL,bute=True);B.loin or quad(B,[tuple(V3(*k)-r.x*s*.1) for k in T_[::-1]],r.x*-s,PLA,bute=True)
-        hr=.62;zr=lambda h_:-D_*min(1.,(h_-z0)/H)-.03;A=[(c-w-.14,z0+ht+.1),(c,z0+ht+.1+hr),(c+w+.14,z0+ht+.1)];quad(B,[r.p(*k,.06) for k in A[::1]],r.z,PS);si(B,r,'lune' if int(c)%2 else 'soleil',c,z0+ht+.32,.32,.075)
+        hr=.62;zr=lambda h_:-D_*min(1.,(h_-z0)/H)-.03;A=[(c-w-.14,z0+ht+.1),(c,z0+ht+.1+hr),(c+w+.14,z0+ht+.1)];quad(B,[r.p(*k,.06) for k in A[::1]],r.z,TP);si(B,r,'lune' if int(c)%2 else 'soleil',c,z0+ht+.32,.32,.075)
         for (x0,h0),(x1,h1) in zip(A,A[1:]): quad(B,[r.p(x0,h0,.16),r.p(x1,h1,.16),r.p(x1,h1,zr(h1)),r.p(x0,h0,zr(h0))],r.y*1.3-r.x*((h1-h0)/(x1-x0)),SL,bute=True)
         B.loin or quad(B,[r.p(c-w,z0+ht,-.2),r.p(c+w,z0+ht,-.2),r.p(c+w,z0+ht,dz),r.p(c-w,z0+ht,dz)],-r.y,PLA)
+def N3_(v): v=np.asarray(v,float);return v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-9)
 def tete_feuilles(B,x,y,z,R0=.6,g=0):
     """a clipped round head of real leaves: a dark core and bunches of leaves turned outwards"""
     q=random.Random(g*31+7);k=.80 if B.pres else .92;P=[(R0*k*S__(math.pi*i/7),-R0*k*C_(math.pi*i/7)) for i in range(8)];n=12 if B.pres else 7 if B.moyen else 5;B.tour((x,y,z),[(max(a,.001),h) for a,h in P],HF,n)

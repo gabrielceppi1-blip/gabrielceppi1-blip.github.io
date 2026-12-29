@@ -26,3 +26,4 @@ MEUBLES (modeles gratuits, allegés et eclaircis par nous)
 - « Low Poly Clawfoot Bathtub » de Vault Models, CC Attribution, https://sketchfab.com/3d-models/low-poly-clawfoot-bathtub-4335db80196f43fb9e4c6ec272dba80e
 - « Chest » de Mouch, CC Attribution, https://sketchfab.com/3d-models/chest-e30f6b8aca7c4af081f6b5f6997ea551
 - « Game-Ready Antique Globe » de Okapiguy, CC Attribution, https://sketchfab.com/3d-models/game-ready-antique-globe-07c3e5fa70174f41b6a8298471ab27d7
+Images des facades (kit batir) : briques et crepi de Poly Haven, CC0 (brick_wall_09, exterior_wall_cladding, beige_wall_002), recolorees par nous.
