@@ -6,6 +6,8 @@ S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';F=Q+'final/';D=F+'et
 lis=lambda f:json.load(open(f))
 def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
 p=lis(D+'m2_placements.json');sh=p.get('shops') or []
+r=subprocess.run([sys.executable,Q+'reduit/applique.py',P,D],capture_output=True,text=True);print('== map reduite',r.returncode,(r.stdout[-900:]+r.stderr[-600:]).strip())
+if r.returncode: sys.exit('RATE map reduite')
 r=subprocess.run([PYB,F+'butin_lieux.py',P,D],capture_output=True,text=True);print('== butin',r.returncode,(r.stdout[-900:]+r.stderr[-600:]).strip())
 if r.returncode:sys.exit('RATÉ butin')
 c=lis(D+'m2_carte.json');c['horizon']=0;ecris(D+'m2_carte.json',c)

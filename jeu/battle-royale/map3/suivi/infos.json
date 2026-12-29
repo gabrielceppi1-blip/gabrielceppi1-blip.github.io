@@ -1,7 +1,11 @@
 {
-"version": "V2.8.9.9.2",
-"maj": "8 h 19",
+"version": "V2.8.9.9.4",
+"maj": "8 h 44",
 "news": [
+[
+"8 h 44",
+"V2.8.9.9.4 en ligne : l'hôpital et la fête foraine, partie entière sans erreur."
+],
 [
 "8 h 19",
 "Décidé : 15 grands lieux et 18 petits, map plus petite d'environ 800 m."
@@ -29,10 +33,6 @@
 [
 "Hier, 19 h 15",
 "V2.8.9.6 : voitures, bus, camions, bateaux et station essence en vrais modèles."
-],
-[
-"11 h 52",
-"V2.8.9 en ligne : port, forteresse, centre-ville, usine, gare, entrepôts réparés. Visite libre, sans bots ni zone."
 ]
 ]
 }
