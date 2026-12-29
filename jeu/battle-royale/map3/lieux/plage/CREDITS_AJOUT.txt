@@ -1,4 +1,4 @@
 MARÉE-BASSE (plage) : jetee, pavillon, cabines, phare, maison, poste de secours, promenade, murets, enseignes : faits par nous. Planches rayees, crepi, enseignes : images dessinees par nous.
 Transat : « deck chair » par MaX3Dd, CC Attribution 4.0, https://sketchfab.com/3d-models/deck-chair-38de6171cbeb41c5bdc49c07df76ede9
-Barques retournees (pr_barque, pr_barque2) : kit du transport ; parasol (gf_parasol) : kit de la fete ; lanternes et bancs : kit de la grande place ; meubles (ml_mb_*) : kit du manoir ; auteurs deja notes chez eux.
+Barques retournees et gueridons du cafe : faits par nous. Parasol (gf_parasol) : kit de la fete ; lanternes et bancs : kit de la grande place ; meubles (ml_mb_*) : kit du manoir ; auteurs deja notes chez eux.
 Bois, bardeaux, pierre : images de la ferme (Poly Haven, CC0), reteintees.

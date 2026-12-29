@@ -16,9 +16,17 @@ for n,a,b in(('rb',BLEU,CRE),('rr',ROUG,CRE),('cv',CRE,CRE),('bl',BLEU,BLEU)):
 h=(joint*g);dx=(np.roll(h,-1,1)-np.roll(h,1,1))*2.2;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*1.2;n=np.stack([-dx,dy,np.ones_like(h)],-1);n/=np.linalg.norm(n,axis=-1,keepdims=True);sort(np.asarray(Image.fromarray(np.clip(n*127.5+127.5,0,255).astype('u1')).resize((512,512)),'f4'),'mr_pl_nor.webp',82);a=np.zeros((64,64,3),'f4');a[...,0]=235;a[...,1]=205;sort(a,'mr_pl_arm.webp')
 # crepi du phare (3 m) : taches de sel, petites ecailles qui montrent le mur creme dessous
 e=lis(S+'batir/pret/im_enduit_col.webp',t);ec=np.clip(doux(t,4)*.7+doux(t,14)*.8-2.0,0,1)[...,None]
-for n,ton in(('cb',(240,230,206)),('cg',(188,58,46))): c=teint(e,ton,.8,.15,.6,1.25)*(1+.035*doux(t,40)+.02*doux(t,6))[...,None];sort(c*(1-ec)+np.array((214,196,164),'f4')*ec,'mr_%s_col.webp'%n,84)
+sort(np.array((240,231,210),'f4')*(1+.012*doux(t,1.5)+.006*doux(t,5))[...,None],'mr_cb_col.webp',84)      # blanc casse uni
+for n,ton in(('cg',(188,58,46)),): c=teint(e,ton,.8,.15,.6,1.25)*(1+.035*doux(t,40)+.02*doux(t,6))[...,None];sort(c*(1-ec)+np.array((214,196,164),'f4')*ec,'mr_%s_col.webp'%n,84)
 sort(teint(lis(F_+'bo_toi_col.webp'),(104,144,168),.85,.12),'mr_tb_col.webp',84);sort(teint(lis(F_+'bo_toi_col.webp'),(184,72,56),.85,.12),'mr_tr_col.webp',84)
-sort(teint(lis(F_+'bo_pl_col.webp'),(190,148,102),1.,.22),'mr_po_col.webp',85)
+# lames du ponton : 16 lames de 15 cm sur 2,4 m, en longueur (verticales dans l'image), un bout de lame par lame, jamais aligne avec sa voisine
+nl=16;yy,xx=np.mgrid[0:t,0:t].astype('f4');xx=(xx+.5)/t*nl;k=xx.astype(int)%nl;f=xx-np.floor(xx);bout=((np.arange(nl)*7%nl+rg.uniform(.15,.85,nl))/nl*t)[k];dy=np.abs((yy-bout+t/2)%t-t/2)
+fi=lambda sx,sy:(lambda z:z/z.std())(np.fft.ifft2(np.fft.fft2(rg.normal(0,1,(t,t)))*np.exp(-20*((np.fft.fftfreq(t)[:,None]*sy)**2+(np.fft.fftfreq(t)[None]*sx)**2))).real)
+gr=fi(1.2,60)*.05+fi(3.5,130)*.055+fi(.7,8)*.02;ton_=(1+rg.uniform(-.085,.085,nl))[k];chaud=rg.uniform(-.03,.03,nl)[k]
+rai=1-.72*np.exp(-(np.minimum(f,1-f)/.026)**2);bo=1-.62*np.exp(-(dy/2.4)**2);clou=np.zeros((t,t),'f4')
+for c_ in(.22,.78): clou=np.maximum(clou,np.exp(-(((f-c_)*t/nl)**2+(dy-11)**2)/7.))
+h=rai*bo;c=np.array((190,152,110),'f4')*(h*ton_*(1+gr)*(1-.5*clou))[...,None]*np.stack([1+chaud,np.ones_like(chaud),1-chaud],-1);sort(c,'mr_po_col.webp',86)
+h=h*(1+gr*.5);dx=(np.roll(h,-1,1)-np.roll(h,1,1))*2.;dy=(np.roll(h,-1,0)-np.roll(h,1,0))*2.;n=np.stack([-dx,dy,np.ones_like(h)],-1);n/=np.linalg.norm(n,axis=-1,keepdims=True);sort(np.asarray(Image.fromarray(np.clip(n*127.5+127.5,0,255).astype('u1')).resize((512,512)),'f4'),'mr_po_nor.webp',82)
 # enseignes : fond creme, lettres bleues ; numeros des cabines
 B=np.zeros((2048,2048,3),'f4')+CRE*.99;B*=(1+.02*doux(2048,30)+.015*doux(2048,4))[...,None];B[900:964]=BLEU;im=Image.fromarray(np.clip(B,0,255).astype('u1'));d=ImageDraw.Draw(im);F='/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'
 CEL={'raie':(0,900,2048,64)};T=dict(nom=('MARÉE-BASSE',0,0,2048,300,(52,96,128)),cafe=('CAFÉ DE LA JETÉE',0,300,2048,300,(52,96,128)),sec=('SECOURS',0,600,1024,200,(178,46,36)),cab=('CABINES',1024,600,1024,200,(52,96,128)),phare=('LE PHARE',0,1200,1024,200,(178,46,36)));T.update({'n%d'%(i+1):(str(i+1),170*i,1000,170,170,(52,96,128)) for i in range(12)})
@@ -32,6 +40,5 @@ for k_,(s,x0,y0,w_,h_,co) in T.items():
 im.save(O+'mr_lettres_col.webp',quality=86,method=5);open(D+'donnees/lettres_mr.py','w').write('CEL='+repr(CEL)+'\n')
 # le parasol de la fete, bleu vif -> rouge passe
 q=lis(S+'fete/pret/tv_gf_parasol_col.webp');m=(q[...,2]>q[...,0]+22)&(q[...,2]>q[...,1]+8);l=q@W;l=np.clip(l/np.median(l[m]),.55,1.35);q=np.where(m[...,None],ROUG*1.06*l[...,None],q);sort(q,'mr_parasol_col.webp',86)
-q=lis(S+'transport/pret/tv_pr_barque2_col.webp');l=q@W;sort(BLEU*1.05*np.clip(l/np.median(l),.45,1.6)[...,None],'mr_barque2_col.webp',86)
 # seulement pour la visionneuse : l'eau
 t=512;c=np.array((74,140,160),'f4')*(1+.07*doux(t,9)+.05*doux(t,3))[...,None];Image.fromarray(np.clip(c,0,255).astype('u1')).save(D+'essai/img/mr_eau_col.webp',quality=80);print('images faites',sum(os.path.getsize(O+f) for f in os.listdir(O))//1024,'Ko')

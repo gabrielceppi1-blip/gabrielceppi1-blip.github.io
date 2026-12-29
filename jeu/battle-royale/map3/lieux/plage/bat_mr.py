@@ -7,7 +7,7 @@ def mat(n,c,k,fil=None,nor='mr_pl_nor.webp',ar='mr_pl_arm.webp'):
     m='ind_im_enduit_mr_'+n;MATL[m]=dict(couleur=c+'_col.webp',relief=nor,rugosite_metal=ar,rugosite=.85,metal=0.,verre=False);COTE[m]=k
     if fil: FIL[m]=fil
     return m
-RB,RR,CV,BL=[mat(n,'mr_'+n,2.,'v') for n in('rb','rr','cv','bl')];EN=dict(nor='im_enduit_nor.webp',ar='im_enduit_arm.webp');CB,CG=mat('cb','mr_cb',3.,**EN),mat('cg','mr_cg',3.,**EN);TV=dict(nor='bo_tav_nor.webp',ar='bo_tav_arm.webp');TB,TR=mat('tb','mr_tb',2.4,**TV),mat('tr','mr_tr',2.4,**TV);PON=mat('po','mr_po',1.5,'u','bo_pl_nor.webp','bo_pl_arm.webp')
+RB,RR,CV,BL=[mat(n,'mr_'+n,2.,'v') for n in('rb','rr','cv','bl')];EN=dict(nor='im_enduit_nor.webp',ar='im_enduit_arm.webp');CB,CG=mat('cb','mr_cb',3.,nor='im_enduit_nor.webp'),mat('cg','mr_cg',3.,**EN);TV=dict(nor='bo_tav_nor.webp',ar='bo_tav_arm.webp');TB,TR=mat('tb','mr_tb',2.4,**TV),mat('tr','mr_tr',2.4,**TV);PON=mat('po','mr_po',2.4,'v','mr_po_nor.webp','mr_pl_arm.webp')
 _t=open(E_+'rue/donnees/base27.py',encoding='utf8').read();exec('def colimacon'+_t.split('\ndef colimacon')[1].split('\ndef marches')[0])
 rad=math.radians;octo=PL.octo;BLEU=FA.T_BLEU
 def garde_w(B,P,h=1.02,t=CREM,pas=2.):
@@ -96,9 +96,9 @@ def pavillon(B):
     for y in(1.45,1.95): FA_(B,r,.8,L-.8,y,y+.05,-.5,-.18,PLA,'xXyYzZ');B.pres and [B.tour(r.p(1.+.3*i,y+.05,-.34),[(.05,0),(.055,.02),(.055,.16),(.02,.22),(.02,.28),(0,.28)] if (i+int(y*2))%3 else [(.0,0),(.05,0),(.06,.11),(.045,.11),(0,.03)],PE,6,(BLEU,CREM,ROU)[i%3]) for i in range(9)]
 # ---------------------------------------------------------------- 2. les 12 cabines rayees, quatre ouvertes
 def cabines(B):
-    dalle_poly(B,rect(-14.9,14.9,-1.9,1.6),.25,.4,(),pas=3.,m=PON,mb=BH);B.barre((-14.9,-1.93,.17),(14.9,-1.93,.17),Z3,.05,.16,PE,CREM,True);z0,z1,w=.25,2.45,1.1;ya,yb=-.8,1.4
+    dalle_poly(B,rect(-14.9,14.9,-1.9,1.6),.25,.4,(),pas=3.,m=PON,mb=BH);B.barre((-14.9,-1.93,.17),(14.9,-1.93,.17),Z3,.05,.16,PE,CREM,True);z0,z1,w=.25,2.62,1.1;ya,yb=-.8,1.4
     for i in range(12):
-        x=(i-5.5)*2.44;m,mt=(RB,TB) if i%2==0 else (RR,TR);o=i in(1,4,7,10) and not B.loin;r,L=mur_p(B,(x-w,ya),(x+w,ya),z0,z1,m,[(.55,1.65,z0,z0+2.03)] if o else (),.08,CV if o else None)
+        x=(i-5.5)*2.44;m,mt=(RB,TB) if i%2==0 else (RR,TR);o=i in(1,4,7,10) and not B.loin;r,L=mur_p(B,(x-w,ya),(x+w,ya),z0,z1,m,[(.5,1.7,z0,z0+2.25)] if o else (),.08,CV if o else None)
         for p,q in(((x+w,ya),(x+w,yb)),((x+w,yb),(x-w,yb)),((x-w,yb),(x-w,ya))): B.loin and p[1]!=q[1] and i not in(0,11) or mur_p(B,p,q,z0,z1,m if p[1]==q[1] else CV,(),.08,CV if o else None)
         h=.86;rb_=FA.repere((x+w,yb),(x-w,yb))[0]
         for f in(r,rb_): Q=[(0,z1,0),(L,z1,0),(L/2,z1+h,0)];B.face(f,Q,m);B.bute([f.p(*q) for q in Q])
@@ -108,12 +108,12 @@ def cabines(B):
         [FA_(B,r,k-.05,k+.05,z0,z1+.02,0,.03,PE,'xXZ',CREM) for k in(.05,L-.05)]
         lettre(B,r,'n%d'%(i+1),L/2,z1+.30,.40,.04)
         if o:
-            cad(B,r,(.55,1.65,z0,z0+2.03),.07,-.09,.05,CREM);[vant(B,r,q,z0+.03,.42,1.96,CV,.03) for q in(.05,1.73)];bx(B,SOL,x-.98,x+.98,yb-.5,yb-.1,z0+.42,z0+.48,PLA,'xXyYzZ');[bx(B,SOL,x+q-.03,x+q+.03,yb-.45,yb-.12,z0,z0+.42,PE,'xXyY',CREM) for q in(-.8,.8)];B.bloc(SOL,x-.98,x+.98,yb-.5,yb-.1,z0,z0+.48)
+            cad(B,r,(.5,1.7,z0,z0+2.25),.07,-.09,.05,CREM);[vant(B,r,q,z0+.03,.35,2.17,CV,.03) for q in(.06,1.79)];bx(B,SOL,x-.98,x+.98,yb-.5,yb-.1,z0+.42,z0+.48,PLA,'xXyYzZ');[bx(B,SOL,x+q-.03,x+q+.03,yb-.45,yb-.12,z0,z0+.42,PE,'xXyY',CREM) for q in(-.8,.8)];B.bloc(SOL,x-.98,x+.98,yb-.5,yb-.1,z0,z0+.48)
             B.dedans.append((x-1.3,ya-.3,x+1.3,yb+.3,z0,z1));B.lampes.append((x,ya+.5,2.2,(1.1,1.,.85),4.,False));B.pres and [bx(B,SOL,x-.7,x+.7,yb-.12,yb-.08,1.75,1.85,PE,'xXyYzZ',BLEU if i%2==0 else ROU)]
-        else: vant(B,r,.62,z0+.03,.96,1.96,CV,.0);cad(B,r,(.60,1.60,z0,z0+2.),.07,0,.05,CREM);B.pres and B.tour(r.p(1.48,z0+1.,.06),[(.03,0),(.035,.03),(0,.05)],PE,6,JAUNE)
+        else: vant(B,r,.62,z0+.03,.96,2.13,CV,.0);cad(B,r,(.60,1.60,z0,z0+2.17),.07,0,.05,CREM);B.pres and B.tour(r.p(1.48,z0+1.,.06),[(.03,0),(.035,.03),(0,.05)],PE,6,JAUNE)
 # ---------------------------------------------------------------- 3. le phare : 22 m, cinq anneaux rouges et blancs, escalier rond, galerie, lanterne ; la maison du gardien
 def phare(B):
-    n=24;F=.15;zv=15.8;Ri=2.6;rf=lambda z:3.9-(z-.3)*.95/15.1;P=lambda i,R_,z:(R_*math.cos(2*math.pi*i/n),R_*math.sin(2*math.pi*i/n),z);H=[(315,F),(635,4.06),(675,4.06),(995,7.97),(1035,7.97),(1355,11.88),(1395,11.88),(1715,zv),(1890,zv)];hz=lambda g:float(np.interp(g,[a for a,_ in H],[z for _,z in H]))
+    n=24;F=.15;zv=15.8;Ri=2.6;rf=lambda z:3.9-(z-.3)*.95/15.1;P=lambda i,R_,z:(R_*math.cos(2*math.pi*i/n),R_*math.sin(2*math.pi*i/n),z);H=[(315,F),(635,4.06),(675,4.06),(995,7.97),(1035,7.97),(1355,11.88),(1395,11.88),(1715,zv),(1855,zv)];hz=lambda g:float(np.interp(g,[a for a,_ in H],[z for _,z in H]))
     T={i:[(F,2.55)] for i in(17,18,11,12)};W_=[]
     if not B.loin:
         for i in(23,20,8,4):
@@ -138,18 +138,18 @@ def phare(B):
     B.tour((0,0,15.45),[(rf(15.45),0),(3.35,.12),(3.75,.15)],PE,n if not B.loin else 12,CREM);B.tour((0,0,zv-.24),[(4.5,0),(4.62,0),(4.62,.26),(4.5,.26)],PE,n if not B.loin else 12,ROU);garde_w(B,[P(i,4.42,zv) for i in range(0,25,1 if B.pres else 2)],1.05,CREM,1.4)
     B.pres and [B.barre(P(i,2.98,14.7),P(i,4.3,zv-.22),(-math.sin(2*math.pi*i/n),math.cos(2*math.pi*i/n),0),.12,.16,PE,CREM,True) for i in range(0,n,2)]
     # la lanterne : verre, montants, coupole rouge
-    ou=(23,0,4,5)
+    ou=(23,0,20,21)
     for i in range(n):
         p,q=P(i,2.95,0)[:2],P((i+1)%n,2.95,0)[:2];r,L=FA.repere(p,q)
         if B.loin: i%2 or FA.vitre(B,FA.repere(p,P((i+2)%n,2.95,0)[:2])[0],0,2*L,zv+.5,zv+2.55,0,(i,0));continue
         if i not in ou: FA_(B,r,0,L,zv,zv+.6,-.12,0,PE,'zZ',CREM);FA_(B,r,0,L,zv+.6,zv+.67,-.16,.05,PE,'yYzZ',ROU);FA.vitre(B,r,0,L,zv+.67,zv+2.45,-.06,(i,0),FA.CLAIR);B.bloc(r,0,L,zv,zv+.67,-.12,0)
-        (i%2==0 or i in(5,)) and i not in(0,) and B.barre((*p,zv),(*p,zv+2.6),X3,.09,.09,PE,CREM,False);FA_(B,r,0,L,zv+2.45,zv+2.75,-.12,.02,PE,'yYzZ',CREM)
+        (i%2==0 or i in(23,1)) and i!=0 and B.barre((*p,zv),(*p,zv+2.6),X3,.09,.09,PE,CREM,False);FA_(B,r,0,L,zv+2.45,zv+2.75,-.12,.02,PE,'yYzZ',CREM)
     D_=[(2.9,-.02),(3.4,-.1),(3.4,.04),(3.0,.35),(2.2,1.05),(1.2,1.6),(.45,1.8),(.45,2.15),(.62,2.2),(.55,2.5),(.2,2.75),(.05,2.9),(.03,4.1),(0,4.15)];B.tour((0,0,zv+2.7),D_ if not B.loin else D_[1:7]+[(0,2.6)],PE,n if not B.loin else 10,ROU);B.bute([(2.9*math.cos(a),2.9*math.sin(a),zv+2.75) for a in np.linspace(0,2*math.pi,9)[:-1]])
     B.bloc(SOL,-.4,.4,-.4,.4,zv+.9,zv+2.4,'xXyY')
     if not B.loin:
-        FA._tri(B,[P(i,2.92,zv+2.68) for i in range(n)][::-1],PE,CREM,(0,0,-1));B.tour((0,0,zv+.95),[(0,0),(.42,0),(.46,.1),(.3,.14)],PE,12,ROU);B.tour((0,0,zv+1.09),[(.3,0),(.46,.25),(.52,.55),(.46,.85),(.3,1.1)],'ind_lampe',12);B.tour((0,0,zv+2.19),[(.3,0),(.46,.04),(.42,.14),(0,.3)],PE,12,ROU);B.lampes.append((0,0,zv+1.7,(1.6,1.35,.95),9.,False))
+        FA._tri(B,[P(i,2.92,zv+2.68) for i in range(n)][::-1],CB,0,(0,0,-1));B.tour((0,0,zv+.95),[(0,0),(.42,0),(.46,.1),(.3,.14)],PE,12,ROU);B.tour((0,0,zv+1.09),[(.3,0),(.46,.25),(.52,.55),(.46,.85),(.3,1.1)],'ind_lampe',12);B.tour((0,0,zv+2.19),[(.3,0),(.46,.04),(.42,.14),(0,.3)],PE,12,ROU);B.lampes.append((0,0,zv+1.7,(1.6,1.35,.95),9.,False))
         # dedans : mur creme, escalier rond, ebrasements
-        tube(lambda z:Ri,[(F,5.,CB),(5.,10.,CB),(10.,zv-.2,CB)],-1);dalle_poly(B,[P(i,2.7,0)[:2] for i in range(n)],F,.2,(),m=DL,mb=PIB);colimacon(B,(0,0),.3,2.54,H,m=PLA,mb=CB,noyau=(F,zv+.95),marche=.17,tn=CREM);garde_w(B,[(.03,.4,zv),(.03,2.5,zv)]);garde_w(B,[(2.52*math.cos(rad(273)),2.52*math.sin(rad(273)),zv),(.36*math.cos(rad(273)),.36*math.sin(rad(273)),zv)]);B.dedans.append((-2.7,-2.7,2.7,2.7,F,zv));[B.lampes.append((1.9*math.cos(rad(g)),1.9*math.sin(rad(g)),z,(.9,.78,.6),5.5,False)) for g,z in((200,2.3),(300,6.2),(120,8.2),(300,10.2),(60,12.4),(300,14.3))]
+        tube(lambda z:Ri,[(F,5.,CB),(5.,10.,CB),(10.,zv-.2,CB)],-1);dalle_poly(B,[P(i,2.7,0)[:2] for i in range(n)],F,.2,(),m=DL,mb=PIB);colimacon(B,(0,0),.3,2.54,H,m=PLA,mb=CB,noyau=(F,zv+.95),marche=.17,tn=CREM);garde_w(B,[(q*math.cos(rad(53)),q*math.sin(rad(53)),zv) for q in(.36,2.5)]);B.dedans.append((-2.7,-2.7,2.7,2.7,F,zv));[B.lampes.append((1.9*math.cos(rad(g)),1.9*math.sin(rad(g)),z,(.9,.78,.6),5.5,False)) for g,z in((200,2.3),(300,6.2),(120,8.2),(300,10.2),(60,12.4),(300,14.3))]
         for i,j,a,b_ in[(17,19,F,2.55),(11,13,F,2.55)]+[(i,i+1,a,b_) for i,a,b_ in W_]:
             for k,s in((i,1),(j,-1)): g=2*math.pi*k/n;quad(B,[P(k,Ri,a),P(k,rf(a),a),P(k,rf(b_),b_),P(k,Ri,b_)],(-s*math.sin(g),s*math.cos(g),0),CB,bute=True)
             for k in range(i,j): quad(B,[P(k,Ri,b_),P(k,rf(b_),b_),P(k+1,rf(b_),b_),P(k+1,Ri,b_)],(0,0,-1),CB,bute=True);quad(B,[P(k,Ri,a+.004),P(k,rf(a),a+.004),P(k+1,rf(a),a+.004),P(k+1,Ri,a+.004)],Z3,PIE if a>1 else DL,bute=True)
@@ -177,19 +177,19 @@ def phare(B):
     dalle_poly(B,rect(x0+.1,-2.9,-3.0,3.0),F,.3,(),m=PLA,mb=PIB);[ferme_b(B,x,Y-.2,ze,.25,ze+h-.25,.16) for x in(-8.6,-5.9)];B.dedans.append((x0,-Y,-3.2,Y,F,ze+1.));[lampe(B,x,-.0,ze+.1,1.5,8.) for x in(-9.4,-7.2)];lampion(B,FA.repere(*Q_['S'])[0],4.95,1.6)
 # ---------------------------------------------------------------- 4. le poste de secours sur pilotis
 def secours(B):
-    G=2.4;x0,x1,y0,y1=-1.75,1.75,-.7,2.2;ze,h=G+2.35,1.15;dalle_poly(B,rect(-2.9,2.9,-3.,2.6),G,.16,(),m=PON,mb=BH)
+    G=2.4;x0,x1,y0,y1=-1.75,1.75,-.7,2.2;ze,h=G+2.65,1.15;dalle_poly(B,rect(-2.9,3.2,-3.,2.6),G,.16,(),m=PON,mb=BH)
     for x in(-2.6,0.,2.6):
         for y in(-2.7,0.,2.3): x==0 and y==0 or B.tube([(x,y,-1.5),(x,y,G-.1)],.13,POU,8 if B.pres else 5 if B.moyen else 4) is None and B.bloc(SOL,x-.13,x+.13,y-.13,y+.13,-1.5,G-.1,'xXyY')
-    for y in(-2.7,0.,2.3): ba(B,(-2.9,y,G-.26),(2.9,y,G-.26),.18,.24)
+    for y in(-2.7,0.,2.3): ba(B,(-2.9,y,G-.26),(3.2,y,G-.26),.18,.24)
     if B.pres: [ba(B,(-2.6*s,2.36,.1),(2.6*s,2.36,G-.4),.1,.14) for s in(-1,1)];[ba(B,(x,-2.7,.1),(x,2.3,G-.4),.1,.14) for x in(-2.66,)]
-    B.loin or [B.barre((*p,G-.09),(*q,G-.09),Z3,.07,.24,PE,CREM,True) for p,q in(((-2.93,-3.03),(2.93,-3.03)),((2.93,-3.03),(2.93,2.63)),((2.93,2.63),(-2.93,2.63)),((-2.93,2.63),(-2.93,-3.03)))]
-    garde_w(B,[(2.8,-1.12,G),(2.8,-2.9,G),(-2.8,-2.9,G),(-2.8,2.5,G),(2.8,2.5,G),(2.8,.42,G)]);escal(B,(7.6,-.35,-.80),(-1,0),4.7,G+.80,1.5,(1,1),CREM)
-    Q_=dict(S=((x0,y0),(x1,y0)),E=((x1,y0),(x1,y1)),N=((x1,y1),(x0,y1)),W=((x0,y1),(x0,y0)));TT=dict(S=[(.45,3.05,G+.95,G+1.95)],E=[(.75,1.85,G,G+2.05)],N=[(1.2,2.3,G+.95,G+1.9)],W=[(.9,2.,G+.95,G+1.9)])
+    B.loin or [B.barre((*p,G-.09),(*q,G-.09),Z3,.07,.24,PE,CREM,True) for p,q in(((-2.93,-3.03),(3.23,-3.03)),((3.23,-3.03),(3.23,2.63)),((3.23,2.63),(-2.93,2.63)),((-2.93,2.63),(-2.93,-3.03)))]
+    garde_w(B,[(3.1,-1.12,G),(3.1,-2.9,G),(-2.8,-2.9,G),(-2.8,2.5,G),(3.1,2.5,G),(3.1,.42,G)]);escal(B,(7.9,-.35,-.80),(-1,0),4.7,G+.80,1.5,(1,1),CREM)
+    Q_=dict(S=((x0,y0),(x1,y0)),E=((x1,y0),(x1,y1)),N=((x1,y1),(x0,y1)),W=((x0,y1),(x0,y0)));TT=dict(S=[(.45,3.05,G+.95,G+1.95)],E=[(.65,1.85,G,G+2.27)],N=[(1.2,2.3,G+.95,G+1.9)],W=[(.9,2.,G+.95,G+1.9)])
     for k,(p,q) in Q_.items():
         t=TT[k][0];r,L=mur_p(B,p,q,G,ze,RR if k in 'SN' else CV,TT[k],.12,CV)
         if B.loin: FA.vitre(B,r,*t,.03,(1,0))
         elif k=='S': cad(B,r,t,.1,-.13,.06,CREM,True);a=u3(r.p(t[0]-.05,t[3]+.06,.04));b_=u3(r.p(t[1]+.05,t[3]+.06,.04));v=u3(r.p(0,.42,.95))-u3(r.p(0,0,0));nap(B,[a,a+v,b_+v,b_],BL,.04,BL);[B.barre(u3(r.p(x,t[2]+.3,.05)),u3(r.p(x,t[3]+.42,.9)),X3,.04,.04,PE,CREM,False) for x in(t[0]+.05,t[1]-.05)]
-        elif k=='E': cad(B,r,t,.1,-.13,.06,CREM);vant(B,r,t[1]+.12,G+.03,.9,1.98,BL,.03)
+        elif k=='E': cad(B,r,t,.1,-.13,.06,CREM);vant(B,r,t[1]+.12,G+.03,.9,2.2,BL,.03)
         else: verr(B,r,t,2,CREM,None);cad(B,r,t,.1,-.05,.06,CREM,True)
         [FA_(B,r,x-.06,x+.06,G,ze,0,.03,PE,'xXZ',CREM) for x in(.06,L-.06)]
         if k in 'SN': Q=[(0,ze,0),(L,ze,0),(L/2,ze+h,0)];B.face(r,Q,RR);B.bute([r.p(*g) for g in Q]);B.loin or (B.face(r,[(a,b_,-.12) for a,b_,_ in Q[::-1]],CV),ens(B,r,'sec',L/2,ze+.28,1.9,.02))
@@ -216,13 +216,6 @@ def lod(f,n,l):
     j=json.load(open(E_+f+'.json'));b_=open(E_+f+'.bin','rb').read();o=[]
     for p in j['assets'][n]['parts'][l]: g=lambda t,k,m:np.frombuffer(b_,t,p['n']*m,p[k]).reshape(-1,m).astype(float);o.append((p['m'],g('<u2','p',4)[:,:3]/65535*np.array(p['sz'])+np.array(p['mn']),g('i1','r',4)[:,:3]/127.,g('<f4','u',2),np.frombuffer(b_,'<u4' if p['w'] else '<u2',p['i'],p['x']).astype(int).reshape(-1,3)));MATL[p['m']]=j['mats'][p['m']];COTE[p['m']]=1.
     return o
-def barque(n,x1,y1):
-    def f(B):
-        for m,P,N,U,I_ in lod('transport/pret/tv_kit',n,'near' if B.pres else 'moyen' if B.moyen else 'far'):
-            if n=='pr_barque2': MATL['ind_tv_mr_barque2']=dict(MATL[m],couleur='mr_barque2_col.webp');COTE['ind_tv_mr_barque2']=1.;m='ind_tv_mr_barque2'
-            B.tri(m,P*(1,-1,-1)+(0,0,1.42),N*(1,-1,-1),U,0,I_)
-        B.bloc(SOL,-x1,x1,-y1,y1,0,.62);B.bloc(SOL,-x1*.86,x1*.86,-y1*.62,y1*.62,.62,.98)
-    return f
 def parasol(B):
     for m,P,N,U,I_ in lod('fete/pret/gf_kit','gf_parasol','moyen' if B.pres or B.moyen else 'far'): MATL['ind_tv_mr_parasol']=dict(MATL[m],couleur='mr_parasol_col.webp');COTE['ind_tv_mr_parasol']=1.;B.tri('ind_tv_mr_parasol',P,N,U,0,I_)
     B.bloc(SOL,-.1,.1,-.1,.1,0,2.2)
@@ -253,7 +246,35 @@ def transat(B):
     if B.loin: bx(B,SOL,a[0],b_[0],a[1],b_[1],.3,.36,PE,'yYzZ',ROU)
     else: B.tri(m,P,N,U,0,np.arange(n).reshape(-1,3))
     B.bloc(SOL,a[0],b_[0],a[1],b_[1],0,.42)
-KIT=dict(mr_barque=barque('pr_barque',2.75,1.12),mr_barque2=barque('pr_barque2',2.45,.98),mr_parasol=parasol,mr_transat=transat);BX_={}
+def coque(t,s):
+    """the upturned hull: t from the stern (0) to the stem (1), s from the keel (0) to the gunwale (1); half a section"""
+    b=.80*(1-((t-.42)/.58)**2.5) if t>.42 else .80-.24*((.42-t)/.42)**2;b=max(b,.012);q=max(0.,(t-.55)/.45);a=s*math.pi/2;zg=.05*(1-(2*t-1)**2);H=.70-.09*(2*t-.9)**2
+    return np.array([-2.2+4.25*t+.32*s*q*q,b*((1-.8*q)*math.sin(a)+.8*q*s),zg+(H-zg)*((1-.7*q)*math.cos(a)**.85+.7*q*(1-s))])
+def barque(m):
+    def f(B):
+        nt,ns=(18,6) if B.pres else (10,6) if B.moyen else (6,3);T=[i/nt for i in range(nt+1)];e=1e-3
+        def pn_(t,s,c):
+            t0,s0=min(max(t,e),1-e),min(max(s,e),1-e);n=N3(np.cross(coque(t0+e,s0)-coque(t0-e,s0),coque(t0,s0+e)-coque(t0,s0-e)));n=n*(1,-1,1) if n[1]<0 and s>.3 else n;n=-n if n[2]<-.05 or (n[1]<0) else n;return coque(t,s)+n*c,n
+        for sg in(1,-1):
+            for i in range(ns):
+                s0,s1=i/ns,(i+1)/ns;col=.1*(1 if i==ns-1 else 2*(i%5));lap=0. if B.loin else .02
+                for a,b_ in zip(T,T[1:]):
+                    K=[pn_(a,s0,lap if i else 0.),pn_(b_,s0,lap if i else 0.),pn_(b_,s1,0.),pn_(a,s1,0.)];P=np.array([k[0]*(1,sg,1) for k in K]);N=np.array([k[1]*(1,sg,1) for k in K]);U=np.array([(col+.006,P[0][0]/2),(col+.006,P[1][0]/2),(col+.094,P[2][0]/2),(col+.094,P[3][0]/2)])
+                    o=[0,1,2,3] if np.cross(P[1]-P[0],P[2]-P[0])@N[0]>0 else [3,2,1,0];B.tri(m,P[o],N[o],U[o],0)
+                    if i and B.pres: q=[pn_(a,s0,0.)[0]*(1,sg,1),pn_(b_,s0,0.)[0]*(1,sg,1),P[1],P[0]];FA._tri(B,q,POU,0,(0,sg*.2,1))
+            for a,b_ in zip(T,T[1:]): B.loin or B.barre(coque(a,1.)*(1,sg,1)+(0,sg*.015,.03),coque(b_,1.)*(1,sg,1)+(0,sg*.015,.03),Z3,.05,.06,PE,CREM,True)
+            for a,b_ in zip((0,.3,.6,.85),(.3,.6,.85,1.)):
+                for s0,s1 in((0,.5),(.5,1)): Q=[coque(*q)*(1,sg,1) for q in((a,s0),(b_,s0),(b_,s1),(a,s1))];B.bute(Q if np.cross(Q[1]-Q[0],Q[2]-Q[0])[2]+sg*np.cross(Q[1]-Q[0],Q[2]-Q[0])[1]>0 else Q[::-1])
+        S_=[coque(0.,s/8) for s in range(9)];Q=[p*(1,-1,1) for p in S_[::-1]]+S_[1:];FA._tri(B,Q,PLA,0,(-1,0,0));B.bute([Q[k] for k in(0,4,8,12,16)][::-1])
+        for a,b_ in zip(T,T[1:]): B.barre(coque(a,0.)+(0,0,.03),coque(b_,0.)+(0,0,.03),Z3,.06,.11,POU,0,True)
+        for a,b_ in((0,.34),(.34,.67),(.67,1.)): B.barre(coque(1.,a)+(.02,0,0),coque(1.,b_)+(.02,0,0),(1,0,0),.06,.09,POU,0,True)
+        B.bloc(SOL,-2.1,1.1,-.55,.55,0,.45)
+    return f
+def gueridon(B):
+    """a small round bistro table"""
+    n=20 if B.pres else 12 if B.moyen else 8;B.tour((0,0,0),[(0,.70),(.33,.70),(.36,.712),(.36,.735),(.345,.747),(0,.747)],PE,n,CREM);B.tour((0,0,0),[(.075,.05),(.05,.10),(.028,.16),(.026,.55),(.05,.64),(.13,.70)],PE,10 if B.pres else 6,BLEU)
+    B.loin or [B.barre((.03*math.cos(g),.03*math.sin(g),.11),(.27*math.cos(g),.27*math.sin(g),.025),Z3,.045,.05,PE,BLEU,True) for g in(.5,.5+2*math.pi/3,.5+4*math.pi/3)];B.bloc(SOL,-.25,.25,-.25,.25,0,.747)
+KIT=dict(mr_barque=barque(RR),mr_barque2=barque(RB),mr_gueridon=gueridon,mr_parasol=parasol,mr_transat=transat);BX_={}
 def avec(n,f):
     def g(B):
         f(B)
