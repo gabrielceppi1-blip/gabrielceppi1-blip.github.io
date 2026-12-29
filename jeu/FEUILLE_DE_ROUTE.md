@@ -2,6 +2,7 @@
 ## CE QUE LE CHEF PEUT FAIRE SEUL (joueur, 29 déc., 22 h 30)
 « La 1, 2, 3, tu peux le faire sans moi sans problème. La 6 pareil. Même la 7. Tout le reste, on doit le voir ensemble avant que tu commences. » Numéros de la liste donnée ce soir-là, une fois la V3.3 et la V3.4 livrées :
 - **SEUL, dans cet ordre** : 1. petites retouches (mots des contrats sur la carte, parking de l'école, meubles des cabanons) ; 2. bugs et réglages (avion, parachute, duel, shop, fin de partie) ; 3. finesse du Battle Royale et 80 joueurs ; 6. menu refait complètement (bêta, bouton « Donner mon avis ») ; 7. armes (tri et dégâts).
+- **CARTE BLANCHE SUR LE BATTLE ROYALE (joueur, 29 déc., 23 h 18)** : « tu as carte blanche pour faire de ce Battle Royale un jeu à 10 millions de téléchargements ». Donc idées à moi dans la map, le rythme, les réglages, la finesse, sans demander ; tout noter dans `battle-royale/map3/remplit/MES_IDEES.md` et le rapporter à chaque version. Ce qui décide d'un jeu pareil, à garder en tête : les dix premières minutes, la fluidité sur un téléphone moyen, l'envie d'inviter un ami. La ligne suivante reste vraie.
 - **ENSEMBLE AVANT DE COMMENCER** : 4. skins (images d'abord) ; 5. maps du multi et des zombies, plaques en multi ; 8. vrai serveur ; 9. monnaie, packs, passe de combat ; 10. téléphone, Google Play, Steam.
 - Faire seul ne veut pas dire mettre en ligne : une version part quand il le dit (la V3.3 et la V3.4 ont déjà son accord).
 
