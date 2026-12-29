@@ -5,7 +5,15 @@ PIB,PIR,_tri,_bo,ARD,PEI=FA.PIERRE,FA.ROUGE_B,FA._tri,FA._bo,FA.ARD,FA.PEINT;ENT
 [COTE.setdefault(m,2.5) for m in(ENT,SAU,BLU,PLF,OCB)];COTE.setdefault(ARD,1.);INT.clear()      # dedans : enduits du kit, plus de blanc tache
 _k31.NEUVES.update({Fb:ENT,Fe:ENT,Fm:SAU,Fc:BLU,Fo:OCB,Fj:ENT,PLA:PLF})
 VB,RB,CB,WB=FA.T_VERT,FA.T_ROUGE,FA.T_CREME,FA.T_BLANC
-BLB=_w_('brblanc','sf_brblanc',2.01,'im_brique') if '_w_' in globals() else FA.BLANC_B
+import lib_sf as _ls;BLB=_ls._w_('brblanc','sf_brblanc',2.01,'im_brique');_k31.NEUVES[IN_]=PEI      # la peinture : seule ind_peint prend sa teinte dans le programme, sf_enduit restait blanche
+_co=base.couleurs;PROPRE={BLB:(.22,.12),PIB:(.45,.3),PIR:(.6,.45)}      # moins d'humidite et de coulures noires sur les murs clairs
+def _coul(B,*a,**k):
+    K,C=_co(B,*a,**k)
+    for q,v in C.items():
+        f=PROPRE.get(q[1])
+        if f: A=v[0] if isinstance(v,(tuple,list)) else v;A[...,0]=A[...,0]*f[0];A[...,1]=A[...,1]*f[1];A[...,2]=A[...,2]*(.72 if q[1]==BLB else .85)
+    return K,C
+base.couleurs=_coul
 _s=lambda k,**o:dict(FA.STYLES[k],bandeau=(),**o) if not(set(o)&set(FA.STYLES[k])) else {**FA.STYLES[k],'bandeau':(),**o}
 S_BL=_s('blanc',bois=VB,linteau='cle',carreaux=2,corniche=PIB,chaine=True);S_B2=_s('blanc',bois=WB,linteau='chapeau',carreaux=2,corniche=VB);S_BL['mur']=S_B2['mur']=BLB;S_AN=_s('rouge',bois=WB,linteau='cle',carreaux=3,corniche=PIB,chaine=True)
 S_RO=_s('rouge',bois=VB,linteau='arc',carreaux=2,corniche=PIB);S_PI=_s('pierre',bois=VB,linteau='cle',carreaux=2,corniche=PIB);S_EN=_s('blanc',bois=RB,linteau='arc',carreaux=1,corniche=RB);S_EN['mur']=BLB
@@ -172,7 +180,7 @@ def fac(B,p,q,z,zt,z2,mo,S,k,g=0,ext=(),cour=False):
             o=H[0];_bo(B,r,o[0]-.02,o[1]+.02,o[3]-.42,o[3]+.02,-.2,.03,PEI,'xXyYzZ',VB);[_bo(B,r,u,v,z,o[3],-.03,.10,pr,F) for u,v in((o[0]-.34,o[0]),(o[1],o[1]+.34))];_bo(B,r,o[0]-.44,o[1]+.44,o[3],o[3]+.3,-.02,.14,pr,F);B.pres and [_bo(B,r,o[0],o[1],o[3]-.40+i*.1,o[3]-.34+i*.1,.03,.05,PEI,'yYZ',VB) for i in range(4)];FA.applique(B,r,x,o[3]+.42)
         elif c=='m':
             if k==0: FA.coffret(B,r,x-.5,z+1.,haut=zt-.2);FA.grille(B,r,x+.6,z+.95)
-            else: h=(x-.56,x+.56,z+.85,min(z+2.6,lim));_bo(B,r,h[0]-.1,h[1]+.1,h[2]-.12,h[2],-.03,.085,pr);FA.linteau(B,r,h,st);[_bo(B,r,u,v,h[2],h[3],-.01,.03,pr,'xXZ') for u,v in((h[0]-.1,h[0]),(h[1],h[1]+.1))]
+            for x in ([x] if w<3.6 else [x-w/4,x+w/4]) if k else []: h=(x-.56,x+.56,z+.85,min(z+2.6,lim));_bo(B,r,h[0]-.1,h[1]+.1,h[2]-.12,h[2],-.03,.085,pr);FA.linteau(B,r,h,st);[_bo(B,r,u,v,h[2],h[3],-.01,.03,pr,'xXZ') for u,v in((h[0]-.1,h[0]),(h[1],h[1]+.1))]
         if c=='v' and H and not any(h[0]-.4<e_[1] and h[1]+.4>e_[0] for h in H for e_ in ext) and n_ in('cafeteria','pharmacie'): FA.store(B,r,H[0][0]-.25,H[-1][1]+.25,H[0][3]+.36,RB if n_=='cafeteria' else VB,CB,1.15,.62)
     if haut:
         FA.corniche(B,r,L,z2-.55,st['corniche'],h=.62,pas=1.0)

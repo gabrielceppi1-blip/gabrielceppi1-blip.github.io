@@ -28,7 +28,7 @@ PLACES=[('petit avion a helice',-57,5,180,'poste 1'),('petit avion',24,5,180,'po
 
 # ---- 29 dec., 2e morceau : ce qui est pose pour de bon (nom, u, v, z ou None = au sol, tour ; avant du modele vers +x, donc -90 = nez au sud)
 OBJ=[('vd_ligne',64.,2.,0,-90),('vd_biplan',24.,5.,0,-90),('vd_avion1',38.,5.,0,-90),('vd_avion2',-57.,5.,0,-90),('vd_helico',100.,4.,0,-90),('vd_ancien',-35.,31.,.02,-90),
- ('vd_pompier',-100.4,20.,.02,-90),('vd_citerne',-79.,-1.,0,0),('vd_bagages',82.5,11.,0,180),('vd_tracteur',-62.3,24.,.02,-90),
+ ('vd_pompier',-100.4,9.6,0,-90),('vd_citerne',-79.,-1.,0,0),('vd_bagages',82.5,11.,0,180),('vd_tracteur',-62.3,24.,.02,-90),
  *[(n,43.+2+1.35+2.7*i-2.,42.3,0,a) for i,(n,a) in enumerate((('gm_taxi',90),('break_bleu',90),('tv_citadine',-90),('fourgon',90),('gm_taxi2',90),('vt_camionnette',-90)))],('vt_bus',72.,36.2,0,180),
  *[('vt_banc',u,16.9,0,0) for u in(49.,55.,79.)],('vt_banc',56.,23.7,.13,90),('vt_banc',76.6,20.6,.13,-90),
  ('tf_bidons_bleus',-52.,41.5,.02,0),('tf_bidons_bleus',17.6,30.6,.02,0),('tf_bidons_bleus',113.6,29.6,.02,0),('tf_palette',-50.6,38.6,.02,90),('tf_palette',95.,28.,.02,0),('pr_fenwick',-19.,40.,.02,180),('vt_poubelles',90.6,30.8,0,180),
@@ -38,4 +38,4 @@ def cloture():
     o=[('vd_portail',PORTE_U,GRILLE_V,None,0)];n=lambda a,b:[a+4.*(i+.5) for i in range(int(round((b-a)/4.)))]
     o+=[('vd_grille',u,GRILLE_V,None,0) for u in n(PORTE_U+6.,PORTE_U+130.)+n(PORTE_U-126.,PORTE_U-6.)]
     return o+[('vd_grille',PORTE_U+130.,v,None,90) for v in n(GRILLE_V,GRILLE_V+32.)]+[('vd_grille',PORTE_U-126.,v,None,90) for v in n(GRILLE_V,GRILLE_V+28.)]
-HAUTS=dict(vd_ligne=(10.6,12.),vd_biplan=(3.6,4.4),vd_avion1=(3.7,5.4),vd_avion2=(3.5,5.5),vd_ancien=(5.3,7.4),vd_helico=(5.7,3.9),vd_pompier=(3.5,1.3),vd_citerne=(8.8,1.3),vd_bagages=(4.5,.8),vd_tracteur=(2.,1.),gm_taxi=(2.3,1.),gm_taxi2=(2.3,1.),break_bleu=(2.4,1.),tv_citadine=(2.2,.9),fourgon=(2.6,1.1),vt_camionnette=(2.6,1.1),vt_bus=(6.,1.3),vt_banc=(1.,.35),tf_bidons_bleus=(1.,.8),tf_palette=(.6,.5),pr_fenwick=(1.6,.7),vt_poubelles=(1.,.5),vd_manche=(.3,.3),vd_grille=(2.,.1),vd_portail=(6.,.5))
+HAUTS=dict(vd_ligne=(10.6,12.),vd_biplan=(3.6,4.4),vd_avion1=(3.7,5.4),vd_avion2=(3.5,5.5),vd_ancien=(5.3,7.4),vd_helico=(5.7,3.9),vd_pompier=(3.5,1.3),vd_citerne=(8.8,1.3),vd_bagages=(4.5,.8),vd_tracteur=(2.,1.),gm_taxi=(2.3,1.),gm_taxi2=(2.3,1.),break_bleu=(2.4,1.),tv_citadine=(2.2,.9),fourgon=(2.6,1.1),vt_camionnette=(2.6,1.1),vt_bus=(6.,1.3),vt_banc=(1.,.35),tf_bidons_bleus=(1.,.8),tf_palette=(.6,.5),pr_fenwick=(1.6,.7),vt_poubelles=(1.,.5),vd_manche=(.3,.3),vd_grille=(2.,.1),vd_portail=(9.2,.5))

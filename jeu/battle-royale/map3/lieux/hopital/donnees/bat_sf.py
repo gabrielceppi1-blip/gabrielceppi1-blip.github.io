@@ -240,6 +240,7 @@ _p=_p.replace("COL=(JPALE,ORANGE,BLEU,BL_,CIELP,BL_)","COL=(8,VERT,8,BL_,8,VERT)
 _l=next(l for l in _p.split('\n') if 'mur_m(B,(b_+.1,c),(b_+.1,d-.0)' in l)      # la cage du parking : quatre murs pleins, une ouverture encadree par etage
 _p=_p.replace(_l,_l+"\n    for k in range(2):\n        z=Z[k];zt=Z[k+1]-ep;[mur_m(B,p,q,z,zt,CR['jaune'],[],.14,k,lint=False) for p,q in(((a-.1,d+.14),(a-.1,c)),((a-.1,c),(b_+.1,c)))];rc_=cloison(B,(b_+.1,d+.14),(a-.1,d+.14),z,zt,[(.35,3.05,z,z+2.4)],BLEU,Fb,Fj,bat=(0,));sn(B,rc_,'esc',1.7,z+2.58,.8,None,.03)")
 _p=_p.replace('(),MS,BB,3.2)','(),SOLB,BB,3.6)').replace('[RA,T],MS,BB,3.2)','[RA,T],SOLB,IN_,3.6)').replace('MS,"yYzZ"','SOLB,"yYzZ"').replace("k and B.lampes.append((0.,-3.,zt-.3,(1.5,1.5,1.4),10.,False))","B.lampes+=[(x_,y_,zt-.35,(1.7,1.7,1.6),9.,False) for x_,y_ in((-9.,-6.),(4.,-6.),(14.,-2.),(-3.,2.))]")
+_p=_p.replace("g%3==0 and en(B,r,'a%d'%(g%6),x,1.4,1.2)",'None').replace("g%3==0 and sn(B,r,'a%d'%(g%6),x,1.4,1.2)",'None').replace('COL[(g+j)%6]','(VERT if g%4==0 else 8)').replace("CR['jaune']",'FA.ROUGE_B').replace('m=(MQ,BL)[(j//3)%2]','m=FA.ROUGE_B')
 exec(_p)
 SBR=style(BRQ,lambda k:BRQ,Fo,BB,BL_,ORANGE,None,cas=True)
 F_={'coeur':coeur,

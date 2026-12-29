@@ -34,7 +34,6 @@ def ligne():
         met(B,mod('n262',D,B),m)
         if B.loin: return
         B.escalier((ESC['x'],w+2.35,0),(0,-1),2.05,zf,.95,BLA,JAUNE)
-        for a in(d0-.05,d1): FA._bo(B,R((0,w+.02,0),(1,0,0),Z3),a,a+.05,zf,z1,-.10,.06,PE,'xXyYzZ',ROU)
         bx(B,SOL,d0,d1,w-.35,w+.22,zf-.07,zf+.012,PE,'xXyYzZ',ACI)
         if not B.pres: return
         xc=xb-2.3;bl=lambda *q:B.bloc(SOL,*q);bl(xa,xb,-w,w+.12,zf-.35,zf);bl(xa,d0,w-.04,w+.12,zf,h);bl(d1,xb,w-.04,w+.12,zf,h);bl(d0,d1,w-.04,w+.12,z1,h);bl(xa,xb,-w-.12,-w+.04,zf,h);bl(xa,xb,-w,w,h,h+.12);bl(xa-.1,xa,-w,w,zf,h);bl(xc,xb,-w,w,zf,h);bl(sa,min(sb,xc),-w,-.18,zf,zf+.95)
@@ -51,30 +50,30 @@ def manche(B):
         for a,b_ in zip(t,t[1:]):
             f=lambda o,r,g_:tuple(o+r*(math.cos(g_)*u+math.sin(g_)*v_));m=(a+b_)/2;N=tuple(math.cos(m)*u+math.sin(m)*v_);P=[f(p,r0,a),f(q_,r1,a),f(q_,r1,b_),f(p,r0,b_)];nn=np.cross(np.subtract(P[1],P[0]),np.subtract(P[2],P[0]));P=P if nn@np.array(N)>0 else P[::-1];quad(B,P,N,PE,ROU if k%2==0 else BLA);k<5 and quad(B,P[::-1],tuple(-np.array(N)),PE,ROU if k%2==0 else BLA)
     B.pres and B.bloc(SOL,-.1,.1,-.1,.1,-.3,6.5);bx(B,SOL,-.32,.32,-.32,.32,-.4,.14,BET,'xXyYZ',0,B.pres)
-FIL_='ind_grille_wire'
+FIL_='ind_grille_tf_wire';MATL[FIL_]=dict(couleur='tf_grille_col.webp',rugosite=.7,metal=0.,verre=False);COTE[FIL_]=1.;base.SANS=tuple(base.SANS)+(FIL_,)
 def poteau(B,x,h=2.45): B.loin or (bx(B,SOL,x-.035,x+.035,-.035,.035,0,h,PE,'xXyYZ',VE_),B.barre((x,0,h),(x,.28,h+.30),(0,-.7,.7),.05,.05,PE,VE_,False))
 def maille(B,x0,x1,z0,z1):
     e=(x1-x0)/1.;f=(z1-z0)/1.;UV=np.array([(0,f),(e,f),(e,0),(0,0)]);B.face(SOL,[(x0,0,z0),(x1,0,z0),(x1,0,z1),(x0,0,z1)],FIL_,0,uv=UV)
 def grille(B):
     """4 m of mesh fence on a low concrete kerb, two barbed strands leaning out"""
-    bx(B,SOL,-2,2,-.10,.10,-.7,.16,BET,'xXyYZ');maille(B,-2,2,.16,2.4)
+    bx(B,SOL,-2,2,-.10,.10,-.28,.16,BET,'xXyYZ');maille(B,-2,2,.16,2.4)
     if B.loin: return
     for x in(-2.,0.): poteau(B,x)
     for z in(.24,1.3,2.4): B.barre((-2,0,z),(2,0,z),Z3,.035,.035,PE,VE_,False)
     for k in(.5,1.): B.barre((-2,.28*k,2.45+.30*k),(2,.28*k,2.45+.30*k),Z3,.012,.012,PE,ACI,False)
-    B.pres and B.bloc(SOL,-2,2,-.10,.10,-.7,2.45)
+    B.pres and B.bloc(SOL,-2,2,-.10,.10,-.28,2.45)
 def portail(B):
     """12 m: two brick pillars with their lantern, two leaves standing open, a red and white boom raised"""
     for s in(-1,1):
-        x=s*4.6;bx(B,SOL,x-.42,x+.42,-.42,.42,-.7,.5,BET,'xXyYZ');bx(B,SOL,x-.36,x+.36,-.36,.36,.5,2.9,BRI,'xXyY');bx(B,SOL,x-.46,x+.46,-.46,.46,2.9,3.08,PIE,'xXyYzZ');B.pres and B.bloc(SOL,x-.42,x+.42,-.42,.42,-.7,3.1)
-        a,b_=sorted((s*5.02,s*6.));bx(B,SOL,a,b_,-.10,.10,-.7,.16,BET,'xXyYZ');maille(B,a,b_,.16,2.4);B.pres and B.bloc(SOL,a,b_,-.1,.1,-.7,2.4)
+        x=s*4.6;bx(B,SOL,x-.42,x+.42,-.42,.42,-.40,.5,BET,'xXyYZ');bx(B,SOL,x-.36,x+.36,-.36,.36,.5,2.9,BRI,'xXyY');bx(B,SOL,x-.46,x+.46,-.46,.46,2.9,3.08,PIE,'xXyYzZ');B.pres and B.bloc(SOL,x-.42,x+.42,-.42,.42,-.4,3.1)
+        a,b_=sorted((s*5.02,s*6.));bx(B,SOL,a,b_,-.10,.10,-.28,.16,BET,'xXyYZ');maille(B,a,b_,.16,2.4);B.pres and B.bloc(SOL,a,b_,-.1,.1,-.4,2.4)
         if B.loin: continue
         B.tour((x,0,3.08),[(.13,0),(.17,.06),(.17,.34),(.05,.46)],PE,8,VE_);bx(B,SOL,x-.11,x+.11,-.185,.185,3.18,3.38,PE,'yY',BLA)
-        for z in(.12,1.2,2.3): B.barre((s*4.14,.42,z),(s*4.14,4.5,z),Z3,.06,.05,PE,VE_,True)          # the leaf, open at right angles
-        for y in np.linspace(.45,4.45,21 if B.pres else 9): B.barre((s*4.14,y,.12),(s*4.14,y,2.3),(1,0,0),.028,.028,PE,VE_,False)
-        B.pres and B.bloc(SOL,s*4.14-.05,s*4.14+.05,.42,4.5,.05,2.3)
+        for z in(.06,1.2,2.3): B.barre((s*5.1,.30,z),(s*9.2,.30,z),Z3,.06,.05,PE,VE_,True)          # the sliding leaf, drawn back along the fence
+        for y in np.linspace(5.12,9.18,21 if B.pres else 9): B.barre((s*y,.30,.06),(s*y,.30,2.3),(0,1,0),.028,.028,PE,VE_,False)
+        B.pres and B.bloc(SOL,*sorted((s*5.1,s*9.2)),.25,.35,.03,2.3)
     if B.loin: return
-    bx(B,SOL,-4.02,-3.72,-1.5,-1.2,-.5,1.05,PE,'xXyYZ',ROU,B.pres)
+    bx(B,SOL,-4.02,-3.72,-1.5,-1.2,-.4,1.05,PE,'xXyYZ',ROU,B.pres)
     for k in range(6): p,q_=[(-3.87+.42*.62*t,-1.35,1.+.62*t*1.35) for t in(k,k+1)];B.barre(p,q_,(0,1,0),.10,.07,PE,ROU if k%2 else BLA,True)
 def efface(L,flou=0):
     """registration letters and roundels painted over with the colour just around: L = list of (x0,x1,y0,y1) in 0..1 of the picture"""
@@ -83,9 +82,9 @@ def efface(L,flou=0):
         for x0,x1,y0,y1 in L:
             a,b_,c,d=int(x0*s),int(x1*s),int(y0*s),int(y1*s);e=max(3,s//200);T=np.concatenate([C[max(0,c-e):c,a:b_].reshape(-1,3),C[d:d+e,a:b_].reshape(-1,3)]);C[c:d,a:b_]=np.median(T,0)*(1+.02*np.random.default_rng(1).standard_normal((d-c,b_-a,1)))
     return f
-SUR={}
+SUR={};T_=D+'../transport/'
 exec(open(D+'donnees/marques_vd.py').read()) if os.path.exists(D+'donnees/marques_vd.py') else None
-T_=D+'../transport/'
+
 F=dict(vd_ligne=ligne(),vd_biplan=objet('biplan','stampe',f=SUR.get('biplan')),vd_ancien=objet('ancien','rapide',f=SUR.get('ancien')),vd_avion1=objet('avion1','pa28',f=SUR.get('avion1')),vd_avion2=objet('avion2','pa18',f=SUR.get('avion2')),vd_helico=objet('helico','alouette',f=SUR.get('helico')),
  vd_pompier=objet('pompier','pompier',f=SUR.get('pompier')),vd_bagages=objet('bagages','bagages',f=SUR.get('bagages')),vd_tracteur=objet('tracteur','ferme',f=SUR.get('tracteur')),vd_citerne=objet('citerne','citerne',dos=T_,f=SUR.get('citerne')),vd_manche=manche,vd_grille=grille,vd_portail=portail)
 if __name__=='__main__':

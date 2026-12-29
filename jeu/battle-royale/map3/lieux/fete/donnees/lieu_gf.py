@@ -35,9 +35,9 @@ def refait(H,S,G):
     h0=H[I0:I1,J0:J1].copy();De=dedans(contour(G),U,V);co=PB.coeur(G,U,V);dr=droutes(G,_x,_y);pl=dedans(PB.PLAT,U,V);ZL=round(float(np.median(h0[pl])),2);h=h0-ZL
     hs=nd.gaussian_filter(h,9.)*.75;ZB.clear();gr={}
     for n,b in PB.BAT.items(): ZB[n]=.10 if n=='manege' else round(float(np.median(hs[DB[n]<1.5]))+.10,2)
-    ZB.update(gaufre=.35,roue=.45,chute=.6,manege=.05)      # au niveau de la place : plus de talus entre eux (29 dec.)
+    ZB.update(gaufre=.35,roue=.7,chute=.6,manege=.05)      # au niveau de la place : plus de talus entre eux (29 dec.)
     n1,n2=bruit(5.,1),bruit(2.2,2);dal=np.minimum(DPL,np.minimum.reduce([PB.dseg(U,V,a,b)-w for P,w in PB.ALLEES for a,b in zip(P,P[1:])]));cible=hs+.10*n1*s01((RU-1.)/3.)*s01((DBM-4)/4.)*s01((dal-3.)/5.)
-    a,b=PB.ALLEES[0][0];ban=(abs(V-a[1])<7)&(U>a[0]-2)&(U<b[0]+2);iu=np.clip(np.round(U+200).astype(int),0,400);nb_=np.bincount(iu[ban],minlength=401);pr=np.bincount(iu[ban],hs[ban],401)/np.maximum(nb_,1);ou=np.nonzero(nb_)[0];pr=nd.gaussian_filter1d(np.interp(np.arange(401),ou,pr[ou]),6.);ka=1-s01((PB.dseg(U,V,a,b)-10.)/6.);cible=cible*(1-ka)+np.interp(U+200,np.arange(401),pr)*ka
+    a,b=PB.ALLEES[0][0];ban=(abs(V-a[1])<7)&(U>a[0]-2)&(U<b[0]+2);iu=np.clip(np.round(U+200).astype(int),0,400);nb_=np.bincount(iu[ban],minlength=401);pr=np.bincount(iu[ban],hs[ban],401)/np.maximum(nb_,1);ou=np.nonzero(nb_)[0];pr=nd.gaussian_filter1d(np.interp(np.arange(401),ou,pr[ou]),6.);_d=PB.dseg(U,V,a,b);ka=np.where(V<a[1],1-s01((_d-12.)/11.),1-s01((_d-10.)/6.));cible=cible*(1-ka)+np.interp(U+200,np.arange(401),pr)*ka
     a,b=PB.ALLEES[1][0];ban=(abs(U-a[0])<4.5)&(V>a[1]+4)&(V<b[1]+2);iv=np.clip(np.round(V+200).astype(int),0,400);nb_=np.bincount(iv[ban],minlength=401);p2=np.bincount(iv[ban],hs[ban],401)/np.maximum(nb_,1);p2[185:197]=np.interp(a[0]+200,np.arange(401),pr);nb_[185:197]=1;ou=np.nonzero(nb_)[0];p2=nd.gaussian_filter1d(np.interp(np.arange(401),ou,p2[ou]),6.);k2=(1-s01((PB.dseg(U,V,a,b)-4.)/5.))*(1-ka);cible=cible*(1-k2)+np.interp(V+200,np.arange(401),p2)*k2      # la rue des maneges, pareil
         # la grande allee : une seule pente reguliere, plate en travers
     k=1-s01((DPL-1.)/10.);kg=1-s01((DGH-.5)/7.);cible=cible*(1-kg)+(ZB['gare']-.14)*kg;cible=cible*(1-k)-.02*k;km=1-s01((DB['manege']-5.)/5.);cible=cible*(1-km)-.02*km      # paves plats au pied du manege

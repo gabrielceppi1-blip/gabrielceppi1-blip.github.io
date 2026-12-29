@@ -364,9 +364,9 @@ def claire(B,*a):
     for k,c in C.items():
         if k[1] in CLAIRS or k[1].startswith('ind_im_') or k[1]==PE:
             A,E_=c if isinstance(c,(tuple,list)) else (c,None)
-            if A is not None: A[...,0]*=.30;A[...,1]*=.15;A[...,2]=np.minimum(A[...,2]*.6,.26)
+            if A is not None: A[...,0]*=.30;A[...,1]*=.15;A[...,2]=np.minimum(A[...,2]*.5,.16)
             if E_ is not None:
-                for i in range(3): E_[...,i]=np.maximum(E_[...,i],np.median(E_[...,i])*.6)
+                for i in range(3): q=np.median(E_[...,i]);E_[...,i]=np.clip(E_[...,i],q*.6,max(q*2.2,.25*float(E_[...,i].max())))
     return K,C
 base.couleurs=claire
 def rentre(f):

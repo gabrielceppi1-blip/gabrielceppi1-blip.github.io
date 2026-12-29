@@ -239,6 +239,6 @@ def k_hangar(B,P,h):
         if i==0: enseigne(B,r,'atelier',L/2,2.35,3.,FK.T_VERT);[FK.lanterne_mur(B,r,x,2.6) for x in(8.,14.)]
 def k_autos(B,P,h):
     for i,(p,q) in enumerate(cote4(P)):
-        if i%2: mur_k(B,p,q,[0.,h],STT,['F.F'],[(7.2,8.8,0.,2.5)],g=56+i)
+        if i%2: mur_k(B,p,q,[0.,h],STT,['F.F'],[(7.2,8.8,0.,2.5)],g=56+i);r,L=FK.repere(p,q);marquise(B,r,6.3,9.7,3.42,1.3,RC,.4);[ec(B,r,'af%d'%k,x,1.75,.95,dz=.03) for k,x in((i%3,5.15),(i%3+2,10.85))];FK.bandeau(B,r,L,h-.12,STT)
         else: r,L=FK.repere(p,q);lambrequin(B,r,-.3,L+.3,h-.06,.46,RC,.78);ampo(B,[r.p(-.2,h-.05,.84),r.p(L+.2,h-.05,.84)],.5);fronton(B,r,L/2,11.,h-.02,3.,'accolade',CR_E,0,FK.T_ROUGE,'autos','etoile',ws=5.4,dz=.95);[chaud(B,r.p(x,h-.6,.3),1.,6.) for x in(4.,12.,20.)]
 KS=dict(jeux=k_jeux,hangar=k_hangar,autos=k_autos)

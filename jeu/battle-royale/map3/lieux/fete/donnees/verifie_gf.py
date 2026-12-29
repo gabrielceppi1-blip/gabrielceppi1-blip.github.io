@@ -231,11 +231,16 @@ if __name__=='__main__':
             return i
         for a,b in li: pa[tr(a)]=tr(b)
         ix={tuple(int(c) for c in p):a for a,p in enumerate(X)}
-        for a in range(len(X)):       # ce qui reste coupe est relie en suivant l'escalier ou la porte
-            if np.bincount([tr(i) for i in range(len(X))])[tr(a)]>len(X)*.5: continue
-            d=proche(vu,*(int(c) for c in X[a]),80);c=sorted((n,ix[p]) for p,n in d.items() if p in ix and ix[p]!=a)
-            for n,b in c[:6]:
-                if tr(b)!=tr(a): li.append([min(a,b),max(a,b)]);pa[tr(a)]=tr(b)
+        rate=set()       # chaque groupe coupe est relie au reste par le plus court chemin a pied (escalier, porte), 29 dec.
+        while True:
+            T_=[tr(i) for i in range(len(X))];gr=np.bincount(T_);pr=int(np.argmax(gr));R_=[g for g in set(T_) if g!=pr and g not in rate]
+            if not R_: break
+            g=min(R_,key=lambda q:gr[q]);best=None
+            for a in [i for i,t in enumerate(T_) if t==g]:
+                for p,n in proche(vu,*(int(c) for c in X[a]),260).items():
+                    if p in ix and T_[ix[p]]!=g and (best is None or n<best[0]): best=(n,a,ix[p])
+            if best is None: rate.add(g);continue
+            _,a,b=best;li.append([min(a,b),max(a,b)]);pa[tr(a)]=tr(b)
         gr=np.bincount([tr(i) for i in range(len(X))]);ok=[gr[tr(i)]>=5 for i in range(len(X))];nv=np.cumsum(ok)-1;li=[[int(nv[a]),int(nv[b])] for a,b in li if ok[a] and ok[b]];X=X[ok]
         json.dump(dict(points=[[round(float(p[0]*E+U0+E/2),2),round(float(p[1]*E+V0+E/2),2),round(float(p[2]*E+Z0),2),2] for p in X],liens=li,coffres=CO,cloture=clo,garde=garde),open(D+'donnees/bots_gf%s.json'%os.environ.get('SUITE',''),'w'));pa=list(range(len(X)))
         def tr(i):

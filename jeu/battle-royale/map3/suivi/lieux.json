@@ -4,13 +4,14 @@
 "q": "Centre-ville",
 "x": 107,
 "y": -95,
-"e": 1,
-"t": "Déjà dans le jeu ; ses vieux immeubles sont remplacés par ceux des photos.",
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
 "p": [
-"vertige_V2-8-9-7_1",
-"vertige_V2-8-9-7_2",
-"vertige_V2-8-9-7_3",
-"vertige_V2-8-9-7_4"
+"vertige_V2-8-9-9_1",
+"vertige_V2-8-9-9_2",
+"vertige_V2-8-9-9_3",
+"vertige_V2-8-9-9_4",
+"vertige_V2-8-9-9_5"
 ]
 },
 {
@@ -143,7 +144,10 @@
 "x": -356,
 "y": 506,
 "e": 1,
-"t": "L’équipe y travaille."
+"t": "L’équipe y travaille.",
+"p": [
+"morte-lune_V2-8-9-9_1"
+]
 },
 {
 "n": "BOIS-DEBOUT",
@@ -208,15 +212,22 @@
 "x": -225,
 "y": -717,
 "e": 1,
-"t": "L’équipe y travaille."
+"t": "L’équipe y travaille.",
+"p": [
+"grand-frisson_V2-8-9-9_1"
+]
 },
 {
 "n": "CENT-MARCHES",
 "q": "Grande place",
 "x": -250,
 "y": -63,
-"e": 1,
-"t": "L’équipe y travaille."
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"cent-marches_V2-8-9-9_1",
+"cent-marches_V2-8-9-9_2"
+]
 },
 {
 "n": "BONNE-AFFAIRE",
@@ -231,7 +242,10 @@
 "x": 819,
 "y": -495,
 "e": 1,
-"t": "L’équipe y travaille."
+"t": "L’équipe y travaille.",
+"p": [
+"vent-debout_V2-8-9-9_1"
+]
 },
 {
 "n": "MARÉE-BASSE",

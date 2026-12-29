@@ -1,2 +1,11 @@
-Aerodrome VENT-DEBOUT : tous les avions, vehicules, batiments, panneaux et affiches ont ete modeles ou dessines ici (noms inventes).
-Matieres reprises des lots deja credites : temoin (tf_*), beton (bf_*), vertige (vt_*), gare (gm_acier, gm_faience, gm_taxi, gm_guerite). Aucune source nouvelle.
+VENT-DEBOUT, 29 dec. : modeles gratuits (marques, cocardes et immatriculations effacees, allegees et recolorees)
+grand avion a helices : « Nord-Aviation N262 Fregate » par helijah, CC Attribution, https://sketchfab.com/3d-models/nord-aviation-n262-fregate-8d66cde0c190433e9444a771e6115208
+biplan : « Stampe S.V.4 » par helijah, CC Attribution, https://sketchfab.com/3d-models/stampe-sv4-952733347b6d4a1d8ceb7c3b816dea82
+biplan ancien du grand hangar : « de Havilland DH.89 Dragon Rapide » par helijah, CC Attribution, https://sketchfab.com/3d-models/de-havilland-dh89-dragon-rapide-6326334acdf940fbada7016e6565fe8c
+petit avion : « Piper Pa 28 "Cadet" » par helijah, CC Attribution, https://sketchfab.com/3d-models/piper-pa-28-cadet-ba310f1e1ba349c7a54ab9db92e48970
+petit avion rouge et blanc : « Piper Pa 18 » par helijah, CC Attribution, https://sketchfab.com/3d-models/piper-pa-18-413e3f81b0db4e0ebba0f27490732770
+helicoptere : « SNCASE SE.3130 Alouette II » par helijah, CC Attribution, https://sketchfab.com/3d-models/sncase-se3130-alouette-ii-ebfc77d41a0641d6a4f422f23e8a4a36
+camion de pompiers : « Zil 131 AC 40 » par Phobos, CC Attribution, https://sketchfab.com/3d-models/zil-131-ac-40-aac70737c4f5478ebf9e14387a123214
+tracteur et chariots a bagages : « Airport Luggage Cart » par Dayvable, CC Attribution, https://sketchfab.com/3d-models/airport-luggage-cart-d603df609698459a98d797b5a7618845
+camion-citerne : « Frieghtliner Oil Tanker » par ROGUE, CC Attribution, https://sketchfab.com/3d-models/frieghtliner-oil-tanker-41ac5e159b5a49819206f196509c0427
+tracteur : « Tractor - game asset » par piscopancer, CC Attribution, https://sketchfab.com/3d-models/tractor-game-asset-fe97d02daaac44bea0caffc4f1cb93a4
