@@ -18,8 +18,13 @@ for e in sys.argv[1:]:
     if r.returncode:sys.exit('RATÉ '+e)
 r=subprocess.run(['true'],capture_output=True,text=True) if SUITE else subprocess.run([PYB,F+'flotte.py',P,'0,0','1275'],capture_output=True,text=True,env={**os.environ,'ASSEOIR':'1','MAX':'0'});print('== rien ne flotte',r.returncode,(r.stdout[-700:]+r.stderr[-500:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ flotte')
-r=subprocess.run([sys.executable,F+'repare31.py','ecrit'],capture_output=True,text=True);print('== retouches',r.returncode,(r.stdout[-300:]+r.stderr[-400:]).strip())      # retouches du chef : autos tamponneuses, pas d'herbe dans les pieces
-if r.returncode:sys.exit('RATÉ retouches')
+SR=Q+'serre/'      # 29 dec., 20 h : LA MAP SERREE (serre/serre.py). Tout se pose aux anciennes places, puis le vide est coupe ; la map posee large est gardee dans serre/etat_31
+if not SUITE:
+    r=subprocess.run([sys.executable,F+'repare31.py','ecrit'],capture_output=True,text=True);print('== retouches',r.returncode,(r.stdout[-300:]+r.stderr[-400:]).strip())      # retouches du chef : autos tamponneuses, pas d'herbe dans les pieces
+    if r.returncode:sys.exit('RATÉ retouches')
+    shutil.rmtree(SR+'etat_31',ignore_errors=True);shutil.copytree(F+'etat',SR+'etat_31')
+r=subprocess.run([PYB,SR+'serre.py',SR+'etat_31',P,D],capture_output=True,text=True);print('== map serree',r.returncode,(r.stdout[-900:]+r.stderr[-600:]).strip())
+if r.returncode:sys.exit('RATÉ serre')
 V={**os.environ,'CZ_PRET':P,'CZ_DATA':D}
 r=subprocess.run([sys.executable,Q+'beton/essai/donnees/donnees3.py'],capture_output=True,text=True,env=V,cwd=Q+'beton/essai/donnees');print('== données',r.returncode,(r.stdout[-400:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ données')

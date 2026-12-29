@@ -27,9 +27,9 @@ export const VOL=GRANDE?45*DEMI/1024:M2?60:48,LARGAGE=GRANDE?1100*DEMI/1024:M2?8
 /** [seconds of wait, seconds of closing, radius after it, life lost per second outside]: a wider island, never a wall faster than 8.2 m/s (9 on the first map). */
 /* the great map: 9 to 10 minutes from the landing to the last circle; the first two radii follow its real edge (regle) */export const PHASES2=GRANDE?[[65,100,640,2],[45,75,340,4],[40,50,160,7],[35,35,65,11],[25,30,18,16],[10,35,1.5,20]]:[[120,80,500,2],[85,80,300,4],[70,70,165,7],[55,50,75,11],[35,40,20,16],[15,45,1.5,20]];
 /** THE GROUND OF THE MATCH (order of the player, 29 Dec: a smaller map), the only place where it is written (applique.py reads it here): middle and radius of the circle in metres (z goes south), side of the square the maps show, how far one may go past the edge during a visit without a zone, and for how many seconds. Beyond it the land stays, to be looked at. */
-export const JEU={x:120,z:-50,r:1000,cadre:2100,marge:40,delai:12};
+export const JEU={x:165,z:-70,r:822,cadre:2300,marge:40,delai:12};
 /** The great map shows the square round that circle: points of the drawing for a metre, and the metre of its left and top sides. */
-export const KG=GRANDE?1024/JEU.cadre:PX,GX=GRANDE?JEU.x-JEU.cadre/2:-DEMI-.5,GZ=GRANDE?JEU.z-JEU.cadre/2:-DEMI-.5;
+export const KG=GRANDE?1024/JEU.cadre:PX,GX=GRANDE?Math.min(DEMI-JEU.cadre,JEU.x-JEU.cadre/2):-DEMI-.5,GZ=GRANDE?JEU.z-JEU.cadre/2:-DEMI-.5;
 /** Is this place farther than m metres inside the edge? */
 export const loinDuJeu=(x,z,m=0)=>GRANDE&&Math.hypot(x-JEU.x,z-JEU.z)>JEU.r-m;
 /** The first zone is the ground of the match. */
