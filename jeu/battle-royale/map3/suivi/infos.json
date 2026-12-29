@@ -1,7 +1,11 @@
 {
-"version": "V2.8.9.9.6",
-"maj": "9 h 10",
+"version": "V3",
+"maj": "11 h 42",
 "news": [
+[
+"11 h 42",
+"V3 en ligne : port, gare, usine et entrepôts refaits, scierie et ferme neuves. Hôpital en réparation d'après la vidéo : un seul sol."
+],
 [
 "9 h 10",
 "V2.8.9.9.6 en ligne : l'école, et la map réduite à 15 grands lieux et 18 petits."
@@ -29,10 +33,6 @@
 [
 "6 h 33",
 "4 équipes reprennent la map : aérodrome, hôpital, manoir, fête foraine. Je refais les immeubles du centre-ville moi-même."
-],
-[
-"Hier, 21 h 55",
-"V2.8.9.7 en ligne : vrai porte-conteneurs, locomotives, wagons, rails de la gare."
 ]
 ]
 }

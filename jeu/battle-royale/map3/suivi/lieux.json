@@ -50,10 +50,7 @@
 "e": 3,
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
-"port-rouille_V2-8-9-7_1",
-"port-rouille_V2-8-9-7_2",
-"port-rouille_V2-8-9-7_3",
-"port-rouille_V2-8-9-7_4"
+"port-rouille_V3_1"
 ]
 },
 {
@@ -64,9 +61,8 @@
 "e": 3,
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
-"braise-noire_V2-8-9-7_1",
-"braise-noire_V2-8-9-7_2",
-"braise-noire_V2-8-9-7_3"
+"braise-noire_V3_1",
+"braise-noire_V3_2"
 ]
 },
 {
@@ -77,9 +73,7 @@
 "e": 3,
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
-"tle-froide_V2-8-9-7_1",
-"tle-froide_V2-8-9-7_2",
-"tle-froide_V2-8-9-7_3"
+"tle-froide_V3_1"
 ]
 },
 {
@@ -90,9 +84,8 @@
 "e": 3,
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
-"gare-minuit_V2-8-9-7_1",
-"gare-minuit_V2-8-9-7_2",
-"gare-minuit_V2-8-9-7_3"
+"gare-minuit_V3_1",
+"gare-minuit_V3_2"
 ]
 },
 {
@@ -196,6 +189,28 @@
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
 "vent-debout_V2-8-9-9_1"
+]
+},
+{
+"n": "BOIS-DEBOUT",
+"q": "Scierie",
+"x": 690,
+"y": 690,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"bois-debout_V3_1"
+]
+},
+{
+"n": "BOTTE-D'OR",
+"q": "Ferme",
+"x": 650,
+"y": 340,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"botte-dor_V3_1"
 ]
 }
 ]
