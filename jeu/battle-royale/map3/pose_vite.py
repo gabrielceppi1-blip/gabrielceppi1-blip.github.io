@@ -1,6 +1,6 @@
 """pose_vite.py DOSSIER LIEU… : map nue + pose des lieux, dans final/vite/DOSSIER (pret, data), sans controle ni butin : pour regarder un lieu vu du ciel avec dessus.py."""
 import subprocess,sys,shutil,os,time
-DOS={'vertige':'rue','port':'port29','gare':'gare29','braise':'braise29','temoin':'temoin29','beton':'beton29','stade':'stade29','hopital':'hopital29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
+DOS={'vertige':'rue29','port':'port29','gare':'gare29','braise':'braise29','temoin':'temoin29','beton':'beton29','stade':'stade29','hopital':'hopital29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
 S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';E=Q+'final/vite/'+sys.argv[1]+'/';PYB=S+'blender/env/bin/python';t=time.time()
 shutil.rmtree(E,ignore_errors=True);os.makedirs(E)
 for a,b in(('pret3','pret'),('data3','data')):shutil.copytree(Q+'final/avant_lieux/'+a,E+b,symlinks=True)
