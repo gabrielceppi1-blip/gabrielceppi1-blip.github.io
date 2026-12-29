@@ -8,4 +8,4 @@
 7. REFAIRE : `cd donnees && bash ../../place.sh bash suite29.sh`, puis `bash vues.sh ../essai/x.jpg` (12 vues) ou `vues2.sh` (8 vues).
 8. POSER : dans final/pose_lieux.py, DOS : 'vertige':'rue' -> 'vertige':'rue29' ; dans final/enligne29.sh, le `rm -f …/rue/donnees/avant_vt.npz` -> rue29. Seul : `cd donnees && rm -f avant_vt.npz && bash py.sh pose.py <pret> <data>`.
 9. RESTE : talus raide à la sortie est du parking (41 %) et rue du marché vers le sud (jusqu'à 51 % par endroits) ; beaucoup de dalle nue derrière les maisons de l'est ; voir dans le jeu.
-10. OBJETS QUI FLOTTENT (final/flotte.py sur une copie, après la mise à niveau automatique) : hors câbles, restent 8 meubles d'étage (lits, armoires du loft et de l'hôtel) donnés à 0.61 m au-dessus de leur appui, absents de la liste de la ville en ligne ; à régler avant la pose (ET1 dans ville29.py). Étagères, étals et voitures : remis au sol par cette mise à niveau.
+10. OBJETS QUI FLOTTENT : réglé par le chef (ET1 = hauteur du plan : loft 4,2, hôtel 4,0) ; hôtel contrôlé par flotte.py ; loft redescendu de 0,2 m, à recontrôler à la prochaine pose entière.
