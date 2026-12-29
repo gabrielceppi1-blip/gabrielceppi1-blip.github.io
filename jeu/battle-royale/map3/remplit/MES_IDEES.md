@@ -6,3 +6,4 @@
 - Gratte-ciel : horloge, aigles dorés, galerie sur le toit (L'AÎNÉE) ; jardin suspendu, héliport, nacelle de laveur de vitres (LA CADETTE).
 - Repères neufs : voir `idees/RAPPORT.md`.
 - Lieux pauvres : une histoire pour chacun (fouilles à l'aqueduc, dimanche de pêche au lac, réparation du pont par le génie, carrière en activité, match arrêté et infirmerie sur la pelouse du stade, dernier jour de vacances à la plage).
+- Lieux pauvres, suite : camp militaire dans la cour de la forteresse, voitures en rangs devant l'écran du cinéma, moissonneuse et atelier à la ferme, livraison de carburant à la station, pose d'un pipeline aux Tuyaux, banquet et camion à pizzas au Kiosque.
