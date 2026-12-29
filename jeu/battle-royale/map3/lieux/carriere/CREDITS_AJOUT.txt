@@ -1,0 +1,3 @@
+PIERRE-FENDUE (carriere) : front de taille, galerie, concasseur, tapis couvert, bureau, forge, blocs, wagonnets, voie, tas, enseignes, horloge, eau : faits par nous.
+Roche : image rock_07 de Poly Haven (CC0), teintee. Bois, pierre, gravier : images de la ferme teintees en gris et brun (voir ferme/donnees/CREDITS_AJOUT.txt). Ardoise, lanternes : kit batir. Meubles (ml_mb_*) : credits du manoir.
+Camion-benne (bf_benne_verte) : « Japanese Dump Truck » par Pavel Gorbachev, Sketchfab. Bulldozer (bf_bull) : voir les credits de beton (deja dans le jeu).
