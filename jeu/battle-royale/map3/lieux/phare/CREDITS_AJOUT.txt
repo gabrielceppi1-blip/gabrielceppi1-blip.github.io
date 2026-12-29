@@ -1,0 +1,1 @@
+PLEIN-PHARE : aucun modele nouveau. Camion-citerne = tracteur routier et citerne du dossier transport (auteurs : ligne « tracteur » et « citerne » du dossier transport, a verifier dans CREDITS.md), modifies : sigle enleve, peinture rouge, nom PLEIN-PHARE sur la citerne.
