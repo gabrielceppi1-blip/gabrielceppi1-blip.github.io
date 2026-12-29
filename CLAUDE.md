@@ -15,6 +15,8 @@ Un FPS dans la page web : Battle Royale, multi, zombies. Tu es la suite directe 
 5. Pas de travail de nuit ni de réveil programmé sans qu'il le demande. Pas de coups d'œil répétés : une seule attente longue.
 6. Quand cette conversation devient longue (gros sujet fini) : mettre les mémos à jour, envoyer sur GitHub et **lui dire de faire `/compact`** avec le texte à coller (sa demande du 28 déc.). Une équipe qui prend trop de place : mémo, puis équipe neuve.
 
+**Ponytail** (installé à sa demande le 29 déc., `.claude/settings.json`) : le moins de code possible. Il ne vaut que pour le CODE ; pour la map, ses ordres gagnent (« le maximum », « comble la map »).
+
 ## Où est quoi
 | Besoin | Dossier |
 |---|---|
