@@ -1,0 +1,12 @@
+# LE PONT CASSÉ, LE POTAGER, LES TUYAUX : NOTE DE FIN (29 déc.)
+1. BÂTI par nous. PONT : ravin sec creusé dans le terrain (3,2 m, ouvert au nord vers la route basse), pont à 3 arches dont celle du milieu est tombée, 20 blocs dessous (passage au milieu), passerelle de planches, barrière levée, péage en pierre (étage, 2 portes, guichet, clocheton, ardoise). POTAGER : murs de brique de 1,85 m, 3 entrées, 8 carrés (choux, salades, potirons, tomates, tournesols), serre blanche (3 portes), cabane à étage (escalier dehors, balcon), puits, 3 châssis. TUYAUX : 3 lignes de 2 + une pile de 3 = 9 tuyaux (2,4 m dedans), palier de bois pour entrer dans celui du haut, tranchée étayée de 1,6 m avec un 10e tuyau, baraque à étage et galerie, pelle (vrai modèle libre, kit de beton).
+2. UN SEUL SOL : une nappe par lieu, à z = 0 (elle suit le fond du ravin et de la tranchée), jusqu'au pied des murs. Terre brune (113, 88, 62) au lieu de (188, 163, 122) ; bord effiloché sur 1,25 m (pv_frange, découpé).
+3. VU dans la visionneuse : planche.jpg (une colonne par lieu). La visionneuse a un dallage à z = 0 : la copie essai/photo.cjs + essai/vue.out.js le descend, sinon il bouche le ravin.
+4. CONTRÔLE hors jeu sur une copie : toutes les portes, étages, arches et tuyaux se marchent (PORTES dans plan_pv.py, verifie_pv.py) ; bots 79 / 78 / 64, un seul groupe par lieu ; 2 poses : 6 sommes identiques.
+5. flotte.py : 1 ligne à nous, entrepot_pv_pont « 24 % du dessous en l'air » : ce sont les arches et le trou, au-dessus du ravin. Rien d'autre à nous.
+6. PAS PROUVÉ : rien en jeu. Pentes du ravin (32 degrés au plus sur le papier), raccord du ravin avec la route basse, terrain abaissé sous la nappe autour de la tranchée, frange dans l'herbe du jeu, couleur au soleil du jeu, sens des coffres, fluidité. Contrôle fait sur la map nue.
+7. COFFRES posés par pose.py : 5 / 5 / 4 ; pas d'autre butin au sol (comme petits1).
+8. RESTE LAID : pierre du pont encore claire et sans mousse ; tuyaux un peu bleus à l'ombre ; nord du potager et milieu du chantier nus ; étages peu meublés.
+9. POIDS de près / milieu / loin : 20 500 / 7 500 / 1 900 ; 42 600 / 15 200 / 3 100 ; 36 700 / 11 000 / 2 800 (dont pelle 14 900).
+10. REFAIRE : `bash donnees/suite.sh` (effacer ensuite essai/etat et donnees/avant_pv_*.npz). Un modèle : `PV=pont bash py.sh bat_pv.py peage`.
+11. POSER : ajouter « petits3 » avant « transport » dans les arguments de pose_lieux.py ET aux noms lancés avec le python de Blender (PYB). Un seul pose.py pour les trois.
