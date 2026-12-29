@@ -5,7 +5,7 @@ const de=n=>{let s=(n^0x5bd1e995)>>>0;return()=>(s=Math.imul(s^s>>>15,0x2c1b3c6d
 /** A long night (zombies): it begins at dusk, the day comes back after three quarters of an hour. brume: how thick the mist is. */
 const soir=(h0,brume)=>n=>{const r=de(n),h=h0+r()*.7,v=(3.4+r())/900,b=brume*(.75+.5*r()),q=r(),a=240+r()*900,d=300+r()*400,nu=.30+.35*r();return{numero:n,a(t){const p=q<.6?lisse(a,a+80,t)*(1-lisse(a+d,a+d+80,t)):0;return moment((h+v*t)%24,{nuages:Math.max(nu,.92*p),brume:b*(1-.5*p),pluie:.7*p,neige:0,mouille:Math.max(.45,p),flaques:.7*p})}}};
 /** detail: 1 as elsewhere; less: the finest shapes of this map from closer only. */
-const LIEUX={valbrune:{ciel:soir(18.3,.22),detail:.62},ligne:{ciel:soir(17.6,.45),detail:.9},bourg:{detail:.6},casse:{detail:.62},marche:{detail:.78},hameau:{detail:.88},fonderie:{force:[1,1.05]},cite:{detail:.82},ruines:{detail:.82},gare:{detail:.9},base:{detail:.9}};
+const LIEUX={valbrune:{ciel:soir(18.3,.22),detail:.52},ligne:{ciel:soir(17.6,.45),detail:.9},bourg:{detail:.55},casse:{detail:.62},marche:{detail:.78},hameau:{detail:.88},fonderie:{force:[1,1.05]},cite:{detail:.82},ruines:{detail:.82},gare:{detail:.9},base:{detail:.9}};
 /** The places of two against two say their hour in their name and their light is cooked for it: here is only what the sky shows then. */
 export const ESCMOUCHE={cloitre:{h:7.35,w:{nuages:.42,brume:.18}},rotonde:{h:19.95,w:{nuages:.40}},serre:{h:11.2,w:{nuages:.80}},toits:{h:20.7,w:{nuages:.66,neige:.5}},chai:{h:17.9,w:{nuages:.34}},train:{h:6.15,w:{nuages:.36}},palace:{h:9.2,w:{nuages:.45}},theatre:{h:23.6,w:{nuages:.30}}};
 /** null: this map keeps the picture it has. */

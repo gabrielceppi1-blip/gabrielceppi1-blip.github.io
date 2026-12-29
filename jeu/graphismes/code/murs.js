@@ -23,7 +23,7 @@ const REST=[[.7,.4,0,.2],[.12,.5,.35,.15]];
 const kindOf=n=>LIST.find(([r])=>r.test(n))?.slice(1)??REST;
 /** Is this material worn by the shader? kind: see material() of monde.js. */
 export const worn=(n,kind,glass)=>ready&&!glass&&!SKIP.test(n);
-const HEADV='varying vec4 vPk,vBo;varying vec3 vN0;\n#ifdef USE_INSTANCING\nattribute vec3 boxA,boxB;\n#endif\n',HEADF=`varying vec4 vPk,vBo;varying vec3 vN0;uniform sampler2D usA,usB,usC;uniform vec4 uA,uB;uniform vec3 uT;uniform float uF,uR,uL,uAge;uniform vec4 feux[8];uniform mat3 normalMatrix;\n`;
+const HEADV='varying vec4 vPk,vBo;varying vec3 vN0;\n#ifdef USE_INSTANCING\nattribute vec3 boxA,boxB;\n#endif\n',HEADF=`varying vec4 vPk,vBo;varying vec3 vN0;uniform sampler2D usA,usB,usC;uniform vec4 uA,uB;uniform vec3 uT;uniform float uF,uR,uL,uAge,uC;uniform vec4 feux[8];uniform mat3 normalMatrix;\n`;
 const VERT=`#include <project_vertex>
  #ifdef USE_INSTANCING
  vPk=vec4((instanceMatrix*vec4(transformed,1.)).xyz,boxB.y-transformed.y);vN0=mat3(instanceMatrix)*objectNormal;vBo=vec4(transformed.xz-boxA.xz,boxB.xz-transformed.xz);
@@ -52,9 +52,9 @@ const WEAR=`#include <normal_fragment_maps>
  float fl=0.;
  #ifdef USE_MAP
  /* a picture stretched over a whole house (few points for each metre) has nothing left to show from close by: its stains get edges, and the plaster its grain and its chips. Measured in points for each metre: a wall that has a fine picture is left alone */
- if(uF>.5&&loin<34.){vec2 tm=vec2(textureSize(map,0));fl=max(length(dFdx(vMapUv)*tm),length(dFdy(vMapUv)*tm))/max(max(length(wx),length(wy)),1e-5);fl=(1.-smoothstep(110.,300.,fl))*(1.-smoothstep(18.,34.,loin));
+ if(uF>.5){vec2 tm=vec2(textureSize(map,0));fl=max(length(dFdx(vMapUv)*tm),length(dFdy(vMapUv)*tm))/max(max(length(wx),length(wy)),1e-5);fl=1.-smoothstep(110.,300.,fl);if(uC>0.){/* a plain plastered wall loses its plaster by places and cracks; a wall of bricks does not */vec3 lo=textureLod(map,vMapUv,4.5).rgb;float hi=max(lo.r,max(lo.g,lo.b)),pla=fl*(1.-smoothstep(.44,.60,(hi-min(lo.r,min(lo.g,lo.b)))/max(hi,.02)));qA.z=max(qA.z,.58*pla);qB.w=max(qB.w,.80*pla);}fl*=1.-smoothstep(18.,34.,loin);
   if(fl>.02){vec4 d3=textureGrad(usB,w*.47+.13,wx*.47,wy*.47),m4=textureGrad(usA,w*1.05+.6,wx*1.05,wy*1.05);float lc=dot(c,vec3(.333)),lb=dot(textureLod(map,vMapUv,4.5).rgb*diffuse*uT,vec3(.333)),e=clamp((lc-lb)/max(lb,.02),-.6,.6),s=smoothstep(-.11,.11,e*1.5+(m4.r-.5)*.62+(d3.b-.5)*.85)-.5,ec=smoothstep(.60,.66,m4.b*.62+d3.b*.38);
-   c*=1.+fl*(s*.30+(m4.r-.5)*.26+(d3.b-.5)*.42);c=mix(c,c*vec3(1.30,1.24,1.14)+.02,fl*ec*.55);c*=1.-fl*.30*smoothstep(.55,.60,m4.b*.62+d3.b*.38)*(1.-ec);}}
+   c*=1.+fl*(s*.30+(m4.r-.5)*.26+(d3.b-.5)*.42);c=mix(c,c*vec3(1.30,1.24,1.14)+.02,fl*ec*.55);c*=1.-fl*.30*smoothstep(.55,.60,m4.b*.62+d3.b*.38)*(1.-ec);/* and never a black wall: plaster shows where the picture is only a dark smear */c=mix(c,max(c,vec3(.285,.245,.200)*(.70+.60*m4.r)*(.82+.36*m2.r)*(1.+.5*(d3.b-.5))),fl*.88*smoothstep(.13,.045,lb));}}
  #endif
  float k=0.,coin=9.,ha=9.;if(vBo.x+vBo.z>.2){vec2 q=min(vBo.xy,vBo.zw);if(min(q.x,q.y)<.05)coin=max(q.x,q.y);ha=max(0.,vPk.w);}
  float ar=exp(-coin/.034)*mur,bas=1.-smoothstep(.02,.55+1.55*g+.9*(m1.r-.5),h);
@@ -75,9 +75,13 @@ const WEAR=`#include <normal_fragment_maps>
  c*=1.+gr*(.75*qB.z+.35*ru);r=clamp(r-gr*.22+(m1.r-.5)*.22,.06,1.);
  normal=normalize(normal+normalMatrix*(t0*q.x+b0*q.y)*(qB.z*(.85+.95*fl)+.5*ru+.6*mo));
  #endif
- diffuseColor.rgb=c;roughnessFactor=r;}`;
+ /* old pictures of walls lean to violet in the shade: plaster never does */if(uC>0.){float vi=max(0.,min(c.r,c.b)-c.g);c.g+=vi*.85;c.b-=vi*.55;c.b=min(c.b,max(c.r,c.g)*1.02+.004);}
+ /* never a black house: under a floor of light the stains keep their grain and turn to the brown of old plaster; soot, moss and rust stay what they are */if(uC>0.){float lu=dot(c,vec3(.2126,.7152,.0722)),pl=uC*(1.-su)*(1.-ru)*(1.-.75*mo)*(.70+.62*m1.r)*(.84+.32*m2.r)*(1.+.55*gr)*(1.-.45*fi)*mix(1.,.72,bas*mur),l2=.5*(lu+pl+sqrt((lu-pl)*(lu-pl)+.0016));vec3 q=c*min(2.4,l2/max(lu,.004));c=q+max(0.,l2-dot(q,vec3(.2126,.7152,.0722)))*vec3(1.10,.99,.80);}
+ /*SOL*/diffuseColor.rgb=c;roughnessFactor=r;}`;
+/** What must never be black, and how light it is at least: the walls of the houses, not their doors nor their iron. */
+const CLAIR=n=>/volet|door|porte|window|fenetr|vitr|glass|fer\b|metal|balcon|roof|toit|tuile|ardoise|bois|wood|poutre|planch|gutter|pipe|cable|bache|cheminee/i.test(n)?0:/^Brique brune/.test(n)?.075:/^Brique/.test(n)?.090:/^(Crepi|Enduit|Mur |Pierre|Beton)/.test(n)?.150:/^(maison|immeuble|residence|mairie|manoir|villa|chalet|longere|ferme|chapelle|eglise|bunker|grange|halle|minoterie|manufacture|vieille|usine|depot|commerce|garage|entrepot|caserne|hangar|batiment)/.test(n)?.155:0;
 /** Puts the wear in a shader (before the FR of monde.js). */
-export function wear(s,n,light){const[A,B]=kindOf(n);Object.assign(s.uniforms,{usA:US.a,usB:US.b,usC:US.c,uF:US.fin,uAge:US.age,feux:US.feux,uL:{value:n==='Planches'?12:/^(Planches grises|Ruine poutre)$/.test(n)?-9:0},uR:{value:/^(Crepi|Beton|Pierre ruine|Brique ruine|Dalle|Enduit)/.test(n)?.9:0},uT:{value:new T.Vector3(...(/^Crepi ruine gris/.test(n)?[1.13,1.0,.86]:/^Crepi ruine rose/.test(n)?[.92,.95,.98]:/^Pierre ruine/.test(n)?[1.08,1.0,.90]:/^Bois peint/.test(n)?[.70,.68,.62]:/^(Tuiles|Vieilles tuiles)$/.test(n)?[.76,.72,.70]:[1,1,1]))},uA:{value:new T.Vector4(...A)},uB:{value:new T.Vector4(...B)}});
+export function wear(s,n,light){const[A,B]=kindOf(n);Object.assign(s.uniforms,{uC:{value:CLAIR(n)},usA:US.a,usB:US.b,usC:US.c,uF:US.fin,uAge:US.age,feux:US.feux,uL:{value:n==='Planches'?12:/^(Planches grises|Ruine poutre)$/.test(n)?-9:0},uR:{value:/^(Crepi|Beton|Pierre ruine|Brique ruine|Dalle|Enduit)/.test(n)?.9:0},uT:{value:new T.Vector3(...(/^Crepi ruine gris/.test(n)?[1.13,1.0,.86]:/^Crepi ruine rose/.test(n)?[.92,.95,.98]:/^Pierre ruine/.test(n)?[1.08,1.0,.90]:/^Bois peint/.test(n)?[.70,.68,.62]:/^(Tuiles|Vieilles tuiles)$/.test(n)?[.76,.72,.70]:[1,1,1]))},uA:{value:new T.Vector4(...A)},uB:{value:new T.Vector4(...B)}});
  s.vertexShader=HEADV+s.vertexShader.replace('#include <project_vertex>',VERT);s.fragmentShader=(light?'#define LEGERE\n':'')+HEADF+s.fragmentShader.replace('#include <normal_fragment_maps>',WEAR)}
 /** Shade at the foot of the walls, in the light of the sky only. */
 export const FOOT='{float h=max(0.,vLoc.y);reflectedLight.indirectDiffuse*=mix(.58,1.,smoothstep(0.,.95,h+.15*vLoc.y));}';

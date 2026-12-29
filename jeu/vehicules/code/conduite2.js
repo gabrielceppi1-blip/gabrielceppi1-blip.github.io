@@ -1,6 +1,7 @@
 // The cars one drives, as one sees them: doors that open when one gets in, a wheel turned by the hands of the driver, lamps, springs, tyres, and what bullets and shocks do to them. The way they move, their places, their life and what is said to the other computers stay in jeu.js: this file only looks at them and draws.
 // Everything that breaks follows from the life that is left (c.hp), so that every computer shows the same without a word more on the network.
 import * as T from 'three';
+import * as FO_ from './foule.js';
 import {peauAuto,nombres,teinte} from './autos2.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),doux=t=>t*t*(3-2*t),v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 /** One entry for each model one can drive. roues: [x, z] front left, front right, rear left, rear right; ray: radius; haut: height of the hubs; emp, voie: wheel base and track; portes: hinge [x, z], side, how far they open; volant: middle, axis; phares, feux: [x, y, z]; vitres: in the order they give way; oeil: the eye of the driver; banc: places of the friends; corps: length and radius of what hits the walls. */
@@ -24,7 +25,8 @@ export function construis(W,nom,i,o){const M=MODELES[nom],U=nombres(),near=new T
  for(const[n,p]of M.plus??[]){const a=habille(W.single(n)),b=habille(W.single(n,'far'));a.position.set(...p);b.position.set(...p);near.add(a);far.add(b)}
  const wheels=M.roues.map(([x,z])=>{const g=new T.Group,w=new T.Group,a=habille(W.single(M.roue)),b=habille(W.single(M.roue,'far'));a.visible=false;/* image() shows the fine one close by */w.add(a,b);const r=new T.Group;r.add(w);if(x<0)r.rotation.y=Math.PI;/* the left ones are turned round: they roll with -spin, as jeu.js says */g.add(r);g.position.set(x,M.haut,z);o.add(g);return{g,w,x,z,a,b,off:0,but:0}});
  for(const[L,c,s]of[[M.phares,0xfff0cf,.95],[M.feux,0xff2a18,.42]])for(const p of L){const l=new T.Sprite(new T.SpriteMaterial({map:halo(),color:c,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));l.position.set(...p);l.scale.setScalar(s);l.visible=false;near.add(l);q.lampes.push({l,s,av:L===M.phares})}
- near.userData.auto=q;return{near,far,wheels,auto:q}}
+ near.userData.auto=q;/* its shadow from the light model, as soon as one is not right next to it */if(FO_.OMBRE.v===false){const S=OMBRE_AUTO??=FO_.seule(new T.MeshBasicMaterial),V=[];near.traverse(m=>{if(m.isMesh&&m.castShadow)V.push(m)});q.omb=far.clone();q.omb.visible=false;q.omb.traverse(m=>{if(!m.isMesh)return;if(!m.castShadow)m.visible=false;m.material=S;m.receiveShadow=false;m.raycast=()=>{};m.userData={ombre:1}});o.add(q.omb);q.ombre=v=>{if(q.omb.visible===v)return;q.omb.visible=v;for(const m of V)m.castShadow=!v}}return{near,far,wheels,auto:q}}
+let OMBRE_AUTO=null;
 /** The quad wears the same skin: its own colour, its own dents. */
 export function peinsQuad(c,i,W){const U=nombres(),L=['armee','ocre','vert','sauge','rouge','armee'],n=L[(i*7+2)%L.length],P={};let n_=0;U.uTeinte.value.set(...teinte(n));U.uSale.value=.35;c.o.traverse(m=>{if(!m.isMesh||!/^Auto2/.test(m.material.name))return;m.geometry=partage(m.geometry);m.material=P[m.material.name.split('|')[0]]??=peauAuto(new T.MeshStandardMaterial({name:m.material.name.split('|')[0]}),{...W.autos2??{},u:U});n_++});if(n_)c.quad2={U,couleur:n,brule:false}}
 /** c: the same words as those of quad.js (W, cars, AI, PP, camera, puff, play, at, axis, ride, habit, film, net…). */
