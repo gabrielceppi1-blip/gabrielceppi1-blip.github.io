@@ -246,6 +246,8 @@ for g in np.unique(GR[PRI==2]):
     if g==200 or a.sum()<1500: continue
     rn=np.random.default_rng(int(g));
     for i in rn.choice(k,int(a.sum()/200),p=a/a.sum()): c=T2[i].mean(0);compte['trous cours']+=trou(c,rn,(1,0)) if libre(c,2.) and all(np.hypot(*(c-t))>4.5 for t in TRO) else 0
+sys.path.insert(0,D+'../remplit/chantiers')
+if os.path.exists(D+'../remplit/chantiers/marques.json') and os.environ.get('REMPLIT'): import marques;compte['cases neuves']=marques.pose(F_,ATL)
 # ---- 7. ecrire
 OUT=[];o=0;Lj=[]
 def met(b):

@@ -24,12 +24,16 @@ if os.environ.get('REMPLIT'):      # V3.4 : les montagnes, puis le sous-bois de 
         if os.path.exists(S+'remplit/%s/%s.py'%(_d,_m)): sys.path.insert(0,S+'remplit/'+_d);_f(__import__(_m));dit('remplissage',_d)
 br=np.clip(ROU,0,1);K[7]=np.where(v,255,np.where(hors,np.maximum(K[7],(np.clip((br-.55)/.45,0,1)*200)),K[7])).astype('u1');K[3]=np.where(v,np.clip(TON,0,1)*255,np.where(hors&(br>.5)&(K[3]==128),84,K[3])).astype('u1')
 n1=np.clip(.5+.5*fl(2.5,1),0,1);K[11]=np.where(hors,np.maximum(K[11],np.clip(br*1.3-.15,0,1)*(70+110*n1)),K[11]).astype('u1');K[0]=np.where(hors,np.maximum(K[0],np.maximum(np.clip(br*1.2-.1,0,1)*(60+120*(1-n1)),MA[...,2]/255.*(40+150*np.clip(fl(3,2)*.5+.35,0,1)))),K[0]).astype('u1');K[8]=np.where(hors|(br>.02),K[8]*np.clip(1-br*1.25,0,1),K[8]).astype('u1')
-if os.environ.get('REMPLIT') and os.path.exists(S+'remplit/scenes/cours.json'):
+if os.environ.get('REMPLIT'):
+    import glob;COURS=[c for f in sorted(glob.glob(S+'remplit/*/cours.json')) for c in js(f)]      # scenes, chantiers, stations…
     from PIL import Image as _I,ImageDraw as _D
-    for c in js(S+'remplit/scenes/cours.json'):
-        i=_I.new('L',(N,N));_D.Draw(i).polygon([(x+R_,R_-y) for x,y in c['pts']],fill=1);m=np.array(i)>0;y,x=np.nonzero(m);p=np.linalg.lstsq(np.c_[x,y,np.ones(len(x))],HF[m],rcond=None)[0];b=(slice(max(0,y.min()-6),y.max()+7),slice(max(0,x.min()-6),x.max()+7));Y,Z=np.mgrid[b];f=np.clip(1-edt(~m[b])/5,0,1);HF[b]=HF[b]*(1-f)+(p[0]*Z+p[1]*Y+p[2])*f
+    for c in COURS:
+        i=_I.new('L',(N,N));_D.Draw(i).polygon([(x+R_,R_-y) for x,y in c['pts']],fill=1);m=np.array(i)>0
+        if c.get('appui'): i=_I.new('L',(N,N));_D.Draw(i).polygon([(x+R_,R_-y) for x,y in c['appui']],fill=1);ap=np.array(i)>0      # un parking prolonge le plan de sa station
+        else: ap=m
+        y,x=np.nonzero(ap);p=np.linalg.lstsq(np.c_[x,y,np.ones(len(x))],HF[ap],rcond=None)[0];y,x=np.nonzero(m);b=(slice(max(0,y.min()-6),y.max()+7),slice(max(0,x.min()-6),x.max()+7));Y,Z=np.mgrid[b];f=np.clip(1-edt(~m[b])/5,0,1);HF[b]=HF[b]*(1-f)+(p[0]*Z+p[1]*Y+p[2])*f
         K[7][m]=255;K[3][m]={'asphalte':245,'gravier':84,'terre':40}[c.get('sol','gravier')];K[8][m]=0
-    dit('cours',len(js(S+'remplit/scenes/cours.json')))
+    dit('cours',len(COURS))
 COU=js(V+'coupes.json');CO={}
 for a,b,c in COU: CO.setdefault(a,[]).append((b,c))
 _n=[w for w in RS0['W'] if not w['rail']];_g=np.concatenate([np.array(w['P'])*[1,-1] for w in _n if w['nom'].startswith(('rue','tole'))]);_g=cKDTree(np.stack(T(*_g.T),1));_c=[]      # vieux bouts : ou ils etaient, hors des rues gardees

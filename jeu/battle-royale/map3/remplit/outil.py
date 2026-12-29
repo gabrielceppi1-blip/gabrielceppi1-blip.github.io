@@ -4,7 +4,7 @@ from scipy.spatial import cKDTree
 S='/tmp/claude-0/s/676820219990/scratchpad/equipes/';N,R_=2561,1280;JX,JY,JR=165.,70.,822.
 class Map:
     def __init__(s,P,D):
-        s.P,s.D=P.rstrip('/')+'/',D.rstrip('/')+'/';L=lambda f:json.load(open(f,encoding='utf8'));s.C=L(s.P+'m2_carte.json');s.PL=L(s.D+'m2_placements.json');s.H=np.load(S+'serre/sol_neuf.npz')['H'].astype('f8');s.E=np.load(S+'voies/base.npz')['eau'];s.DI=L(S+'plein/dims.json');import os;s.DI.update(L(S+'remplit/modeles/dims_rp.json') if os.path.exists(S+'remplit/modeles/dims_rp.json') else {});s.W=L(s.P+'m2_reseau.json')['W'];s.neufs=[];s.refus=[]
+        s.P,s.D=P.rstrip('/')+'/',D.rstrip('/')+'/';L=lambda f:json.load(open(f,encoding='utf8'));s.C=L(s.P+'m2_carte.json');s.PL=L(s.D+'m2_placements.json');s.H=np.load(S+'serre/sol_neuf.npz')['H'].astype('f8');s.E=np.load(S+'voies/base.npz')['eau'];s.DI=L(S+'plein/dims.json');import os;import glob;[s.DI.update(L(f)) for f in sorted(glob.glob(S+'remplit/*/dims_*.json')+glob.glob(S+'remplit/*/kit/dims_*.json'))];s.W=L(s.P+'m2_reseau.json')['W'];s.neufs=[];s.refus=[]
         a=[];b=[]
         for w in s.W:
             p=np.array(w['P'])*[1,-1];t=np.gradient(p,axis=0) if len(p)>1 else np.zeros_like(p);a.append(np.c_[p,np.full(len(p),w['l']/2),np.degrees(np.arctan2(t[:,1],t[:,0])),np.array(w['h']),np.array([c!='0' for c in w['f']],float)]);b+=[w['nom']]*len(p)

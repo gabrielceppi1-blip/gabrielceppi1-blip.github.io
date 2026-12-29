@@ -27,7 +27,7 @@ body.choixcl #tescl{display:block}body.choixcl :is(#action,#annonce,#mission,#vi
 `.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');
 /** The shop and the screen of the classes have the same keys, pointer and gamepad: only one is open at a time. */
 let ecran=null;
-export function comptoir(o){const Z=market(o),B=marche(o);let M=Z;const q=()=>ecran?.on?ecran:M;return{get on(){return M.on||!!ecran?.on},open:s=>{M=s.z?Z:B;M.open(s)},paint:(...a)=>M.paint(...a),close(){Z.close();B.close();ecran?.close()},move:(x,y)=>q().move(x,y),click:()=>q().click(),key:n=>q().key(n),turn:d=>q().turn(d)}}
+export function comptoir(o){const Z=market(o),B=marche(o);let M=Z;const q=()=>ecran?.on?ecran:M;return{get on(){return M.on||!!ecran?.on},open:s=>{M=s.z?Z:B;M.open(s)},paint:(...a)=>M.paint(...a),close(){Z.close();B.close();ecran?.close()},move:(x,y)=>q().move(x,y),click:()=>q().click(),key:n=>q().key(n),turn:d=>q().turn(d),dir:(x,y)=>ecran?.on?ecran.turn(x||y):M.dir?.(x,y),valide:()=>!ecran?.on&&!!M.valide?.()}}
 export function largages(c,o){const{W,scene,AI,ARMS,phone,tone,play,puff,body}=c,{G,CH}=o,A=()=>c.compte.a;
 // ---------- What is built once, behind the loading of the game ----------
 const POOL=(()=>{const g=CH.cloth([.33,.39,.41]),gM=CH.cloth([.90,.36,.05]),m=new T.MeshStandardMaterial({vertexColors:true,roughness:.85,side:T.DoubleSide}),L=[];for(let i=0;i<8;i++){const a=i*.785;L.push(Math.cos(a)*3.15,3.6,Math.sin(a)*3.15,Math.cos(a)*.35,.6,Math.sin(a)*.25)}const f=new T.BufferGeometry;f.setAttribute('position',new T.Float32BufferAttribute(L,3));

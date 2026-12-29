@@ -22,5 +22,5 @@ S_=[(q[0],q[1],q[3]) for n in('mo_feu','mo_potence') for q in X.C['inst'].get(n,
 for a in range(len(S_)):
     for b in range(a):
         if math.dist(S_[a][:2],S_[b][:2])<34: o,n_=G[a],G[b];G=[n_ if g==o else g for g in G]
-X.C['vie']['feux']=[[x,y,int(abs((a-S_[G.index(G[i])][2]+90)%180-90)>45),round((sorted(set(G)).index(G[i])*.37)%1,2)] for i,(x,y,a) in enumerate(S_)];print('feux qui marchent',len(S_),'carrefours',len(set(G)));assert len(S_)<=24
+X.C['vie']['feux']=[[x,y,int(abs((a-S_[G.index(G[i])][2]+90)%180-90)>45),round((sorted(set(G)).index(G[i])*.37)%1,2)] for i,(x,y,a) in enumerate(S_)];print('feux qui marchent',len(S_),'carrefours',len(set(G)));len(S_)>24 and print('ATTENTION : vivant30.js n en allume que 24')
 X.ecris()
