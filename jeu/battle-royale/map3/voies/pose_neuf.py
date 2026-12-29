@@ -18,6 +18,7 @@ blo=np.repeat(np.repeat(TS.BLOC>=0,8,0),8,1)[:N,:N].T[::-1]          # lieux, da
 dans_lieu=lambda x,y:blo[np.clip(np.round(R_-np.asarray(y,float)).astype(int),0,N-1),np.clip(np.round(np.asarray(x,float)+R_).astype(int),0,N-1)]
 # ------------------------------------------------ 1. le sol : terrain neuf, talus et couleurs des routes
 HF=np.where(bs&(MA[...,0]==0),HN,H1);hors=~bs;v=TON>=0;fl=lambda s,g:gaussian_filter(np.random.default_rng(g).standard_normal((N,N)).astype('f4'),s)*s*3.5
+sys.path.insert(0,V);import apres_sol;apres_sol.lisse(HF,K,bs,js(V+'o/m2_reseau.json')['W'],ville=True);dit('sol raccorde aux routes et aux villes')      # NOTE_SOL.md
 br=np.clip(ROU,0,1);K[7]=np.where(v,255,np.where(hors,np.maximum(K[7],(np.clip((br-.55)/.45,0,1)*200)),K[7])).astype('u1');K[3]=np.where(v,np.clip(TON,0,1)*255,np.where(hors&(br>.5)&(K[3]==128),84,K[3])).astype('u1')
 n1=np.clip(.5+.5*fl(2.5,1),0,1);K[11]=np.where(hors,np.maximum(K[11],np.clip(br*1.3-.15,0,1)*(70+110*n1)),K[11]).astype('u1');K[0]=np.where(hors,np.maximum(K[0],np.maximum(np.clip(br*1.2-.1,0,1)*(60+120*(1-n1)),MA[...,2]/255.*(40+150*np.clip(fl(3,2)*.5+.35,0,1)))),K[0]).astype('u1');K[8]=np.where(hors|(br>.02),K[8]*np.clip(1-br*1.25,0,1),K[8]).astype('u1')
 COU=js(V+'coupes.json');CO={}
@@ -109,6 +110,7 @@ for n in C['inst']:
     C['inst'][n]=o
 for n,L in JN['inst'].items():
     for q in L:
+        q=[*q[:2],rd(q[2]+sol(q[0],q[1])[0]-bi(H1,q[0],q[1])[0]),*q[3:]]
         if math.hypot(q[0]-JX,q[1]-JY)<JR+80 and not (n.startswith('rocher') and bs[int(round(R_-q[1])),int(round(q[0]+R_))]): C['inst'].setdefault(n,[]).append(q)
 for b in C['bat']:
     x,y=T(b['x'],b['y']);r=math.degrees(float(tour(b['x'],b['y'])));b['z']=rd(b['z']+sol(x,y)[0]-solv(b['x'],b['y'])[0]);b['x'],b['y']=rd(x),rd(y)

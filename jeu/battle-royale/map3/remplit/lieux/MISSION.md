@@ -1,0 +1,2 @@
+# LES LIEUX PAUVRES, UN PAR UN
+LE VIEIL AQUEDUC, LE LAC, LE PONT CASSÉ, LES TUYAUX, LE KIOSQUE, PIERRE-FENDUE, FORT-SILENCE, MARÉE-BASSE, LE GRAND ÉCRAN, BOTTE-D'OR, PLEIN-PHARE, COUP-FRANC (LES GÉANTES sont à une autre équipe). Six par équipe, 15 à 40 objets chacun, qui racontent la vie du lieu ; rien dans les passages, rien devant une porte, abris de combat. Sers-toi aussi de `modeles/dims_rp.json` s'il existe. Contrôle : vue du ciel avant et après de chaque lieu sur une seule image.

@@ -6,5 +6,7 @@
 4. **Grosse forêt dense** (`remplit/foret/`) : arbres, buissons, herbe, clairières, sentiers, entre HAUTE-TENSION et BOIS-DEBOUT ; haies et bosquets ailleurs.
 5. **Lieux pauvres, un par un** (`remplit/lieux/`) : LE VIEIL AQUEDUC, LE LAC, LE PONT CASSÉ, LES GÉANTES, PIERRE-FENDUE, FORT-SILENCE, MARÉE-BASSE, LE GRAND ÉCRAN, BOTTE-D'OR, PLEIN-PHARE, COUP-FRANC.
 6. **Le chef** : tout poser ensemble, partie entière avec 59 bots, photos À PIED partout, réparer, envoyer la V3.4.
+7. **Ses précisions de 22 h 32** (`remplit/DEMANDE.md`, mot pour mot) : 45 à 60 modèles gratuits neufs avec crédits (`remplit/modeles/`) ; scènes de vie (contrôle de police, stations AVEC entrée et sortie goudronnées, grosse citerne, tri à la campagne, bases de l'armée laissées, petits bâtiments reliés à la route : `remplit/scenes/`) ; les deux gratte-ciel LES GÉANTES refaits (`remplit/geantes/`).
+**Ordre des équipes** : montagnes, routes, modèles, gratte-ciel d'abord ; dès qu'une s'arrête : forêt, scènes, lieux pauvres. Jamais deux au même endroit (tableau des vides dans `remplit/COMMUN.md`).
 **Plus tard, dans l'ordre** : mots des contrats par-dessus les noms sur la carte, fond du menu, parking de l'école, meubles des cabanons, puis `jeu/FEUILLE_DE_ROUTE.md`.
 **Équipes** : 4 au plus, un sujet chacune, 35 étapes ou 200 000 de mémoire, mémo, arrêt, équipe neuve (`remplit/conso.py` lit les compteurs). Consigne commune : `remplit/COMMUN.md`.

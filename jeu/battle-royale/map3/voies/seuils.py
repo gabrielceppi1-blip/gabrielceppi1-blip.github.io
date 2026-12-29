@@ -92,4 +92,12 @@ for z,(w,q) in enumerate(WQ):                       # les bouts de rue qui ne me
         d=NP.query(q[a:b_])[0].min()
         if d>5: COU.append([w['nom'],int(a),int(b_-1)]);print('bout sans suite',w['nom'],b_-a,q[a].round(),q[b_-1].round(),round(float(d),1))
 NE=[r for r in NE if r['nom']!='p6']      # p6 menait a un bout de rue qui n'existe plus
+for r in NE:                        # p76 finissait 1,4 m sous la cour des tuyaux ; p1 mordait la dalle du parking
+    for bout,k in((0,'ha'),(-1,'hb')):
+        e=r['pts'][bout]
+        if r['nom']=='p76' and math.hypot(e[0]-864,e[1]-202)<9: r[k]=round(r.get(k,0)+1.4,3);print('p76',k,r[k],e)
+        if r['nom']=='p1' and math.hypot(e[0]-487,e[1]+389)<9:
+            q=r['pts'] if bout==0 else r['pts'][::-1]
+            while math.hypot(q[0][0]-e[0],q[0][1]-e[1])<2.6: q=q[1:]
+            r['pts']=q if bout==0 else q[::-1];print('p1 raccourcie',q[0])
 json.dump(NE,open('neuf.json','w'));json.dump(COU,open('coupes.json','w'));[print(*b) for b in BIL];print(len(BIL),'portes',len(COU),'coupes',round(time.time()-t0),'s')

@@ -1,6 +1,8 @@
 # REMPLIR LA MAP : consigne commune (29 déc., 22 h 25)
 Le joueur : « la map est vide », « fais un maximum de choses pour la rendre vivante ». Carte blanche, mais **rien de semé au hasard, rien en double côte à côte, bâtiments faits par nous, objets = modèles déjà dans le jeu**. Ambiance : champ de guerre européen de jour, naturel ; jamais violet, sombre, désert, néon, futuriste ; aucune vraie marque.
 
+**Ses mots exacts : `remplit/DEMANDE.md` (10 lignes).**
+
 ## Travailler sans gaspiller (ordre du joueur)
 - **Un seul sujet : le tien.** Ne lis, ne cherche, ne répare rien d'autre. 35 étapes d'outils au plus, 4 images regardées au plus, sorties courtes (`| tail`, `| cut -c`).
 - À 35 étapes ou au bout de ton sujet : écris `MEMO.md` dans TON dossier (12 lignes : fait et vu, pas prouvé, reste, prochaine commande exacte, pièges) et ARRÊTE-toi. Une équipe neuve reprendra. Compte rendu final : 10 lignes.
@@ -21,6 +23,9 @@ E=/tmp/claude-0/s/676820219990/scratchpad/equipes ; Python : `$E/../blender/env/
 | Équipe | Sujet | Vides réservés |
 |---|---|---|
 | montagnes | trois montagnes, chalet, camping, tyrolienne | 0, 19, 24 (la très grande) ; 4, 7 (douce + camping) ; 8 (chalet) |
-| routes | bord des routes, carrefours, entrées de ville, stations, et les champs vides | 5, 9, 10, 11, 12, 13, 15, 17, 18, 20, 21, 22, 23, 25, 3, 14 |
+| routes | bord des routes, carrefours, entrées de ville, et les champs vides (PAS les stations) | 5, 11, 17, 21, 22, 23, 25, 3, 14 |
 | foret | la grosse forêt dense, haies et bosquets | 1, 2, 6, 16 |
 | lieux | l'intérieur des lieux pauvres, un par un | aucun |
+| modeles | trouver et alléger 45 à 60 modèles neufs (`rp_`), ne pose rien | aucun |
+| scenes | contrôle de police, stations avec leurs accès, bases de l'armée, citerne, tri… | 9, 10, 12, 13, 15, 18, 20 (l'équipe routes les laisse) |
+| geantes | refaire les deux gratte-ciel | leur parvis |
