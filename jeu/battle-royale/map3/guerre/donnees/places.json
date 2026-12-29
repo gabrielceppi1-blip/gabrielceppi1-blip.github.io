@@ -1,0 +1,123 @@
+[
+{
+"nom": "barrage A",
+"x": 13.24,
+"y": -213.72,
+"a": 242.6,
+"sc": "barrage_a",
+"l": 5.5,
+"lieu": "VERTIGE",
+"W": 3.6
+},
+{
+"nom": "barrage B",
+"x": -188.67,
+"y": -149.11,
+"a": 249.1,
+"sc": "barrage_b",
+"l": 5.5,
+"lieu": "CENT-MARCHES",
+"W": 3.6
+},
+{
+"nom": "barrage C",
+"x": 426.17,
+"y": 163.66,
+"a": 62.5,
+"sc": "barrage_c",
+"l": 5.5,
+"lieu": "GARE-MINUIT",
+"W": 3.6
+},
+{
+"nom": "la file de voitures",
+"x": 565.35,
+"y": -705.96,
+"a": 20.9,
+"sc": "file",
+"l": 5.5,
+"lieu": "CLAIR-ALLÉE",
+"W": 1.0
+},
+{
+"nom": "la tente de l'hopital",
+"x": -1.23,
+"y": 205.53,
+"a": 290.0,
+"sc": "tente"
+},
+{
+"nom": "le vieux char",
+"x": -197.4,
+"y": -321.7,
+"a": 322.0,
+"sc": "char",
+"lieu": "BONNE-AFFAIRE"
+},
+{
+"nom": "l'avion",
+"x": -644.71,
+"y": -104.02,
+"a": 339.6,
+"sc": "avion"
+},
+{
+"nom": "l'helicoptere",
+"x": 45.5,
+"y": 207.2,
+"a": 298.0,
+"sc": "helico"
+},
+{
+"nom": "la cave de la grange",
+"x": 704.0,
+"y": 411.0,
+"a": 180.0,
+"sc": "cave"
+},
+{
+"nom": "le passage de la ville",
+"x": -19.0,
+"y": -92.0,
+"a": 90.0,
+"sc": "passage"
+},
+{
+"nom": "le bunker",
+"x": -395.0,
+"y": 340.0,
+"a": 180.0,
+"sc": "bunker"
+},
+{
+"nom": "le parachute",
+"x": 492.7,
+"y": -134.82,
+"a": 0.0,
+"sc": "para",
+"arbre": "arbre_chene",
+"e": 1.08
+},
+{
+"nom": "le camion en panne",
+"x": 245.87,
+"y": 10.19,
+"a": 302.4,
+"sc": "camion",
+"l": 5.5
+},
+{
+"nom": "le poste radio",
+"x": 656.67,
+"y": -45.57,
+"a": 135.2,
+"sc": "radio"
+},
+{
+"nom": "la tranchee",
+"x": 103.0,
+"y": 318.0,
+"a": 0.0,
+"sc": "tranchee"
+}
+]
