@@ -29,6 +29,10 @@ r=subprocess.run([sys.executable,Q+'routes/pose.py',P],capture_output=True,text=
 if r.returncode:sys.exit('RATÉ marquages')
 r=subprocess.run([PYB,Q+'voies/apres_objets.py',P,D],capture_output=True,text=True,env={**os.environ,'OUI':'1'});print('== objets hors des routes',r.returncode,(r.stdout[-1200:]+r.stderr[-600:]).strip())      # NOTE_OBJETS.md
 if r.returncode:sys.exit('RATÉ objets')
+if os.environ.get('REMPLIT'):      # V3.4 (map3/PLAN_REMPLISSAGE.md) : modeles neufs, puis chaque equipe
+    for nom,cmd in(('modeles neufs',[sys.executable,Q+'remplit/modeles/ajoute.py',P,D]),('remplissage',[PYB,Q+'remplit/pose.py',P,D])):
+        r=subprocess.run(cmd,capture_output=True,text=True);print('==',nom,r.returncode,(r.stdout[-1500:]+r.stderr[-700:]).strip(),round(time.time()-T0),'s')
+        if r.returncode:sys.exit('RATÉ '+nom)
 V={**os.environ,'CZ_PRET':P,'CZ_DATA':D}
 r=subprocess.run([sys.executable,Q+'beton/essai/donnees/donnees3.py'],capture_output=True,text=True,env=V,cwd=Q+'beton/essai/donnees');print('== données',r.returncode,(r.stdout[-400:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ données')

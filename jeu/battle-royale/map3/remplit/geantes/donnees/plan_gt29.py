@@ -12,7 +12,7 @@ def coeur(G,U,V):
         for a,b in zip(P,P[1:]):
             if min(math.hypot(*a),math.hypot(*b))<150: d=np.minimum(d,dseg(U,V,a,b))
     return dedans(contour_l(G),U,V)&(d>4)
-KITS_=dict(ml_kit_meubles='manoir',cm_kit='place_cm',tv_kit='transport');BOX={}
+KITS_=dict(ml_kit_meubles='manoir',cm_kit='place_cm',tv_kit='transport',mo_kit='mobilier',ca_kit='campagne');BOX={}
 for k,e in KITS_.items():
     f=S+'equipes/%s/pret/%s.json'%(e,k)
     if os.path.exists(f):

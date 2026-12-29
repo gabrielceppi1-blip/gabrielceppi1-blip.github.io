@@ -81,7 +81,7 @@ def volee(B,xa,za,s,y0,y1,m):
     B.face(r,[(0,w/2,-.2),(Lg,w/2,h-.2),(Lg,-w/2,h-.2),(0,-w/2,-.2)],PLAF);e=(w/2 if s*(y0+y1)<0 else -w/2)*1.;a,b_=r.p(-.02,e,-.03),r.p(Lg,e,h-.03);B.barre(a,b_,Z3,.05,.36,PE,VE_,True)      # limon du cote du vide
     up=lambda u,k:r.p(Lg*u,e,h*u+k);B.barre(up(0,.98),up(1,.98),Z3,.07,.05,POU,0,True);B.bute_barre(up(0,.95),up(1,.95),.05);B.bute_barre(up(0,.5),up(1,.5),.04)
     if B.pres: [B.barre(up(0,k),up(1,k),Z3,.025,.025,PE,VE_,False) for k in(.35,.66)];[B.barre(up(u,.1),up(u,.96),X3,.035,.035,PE,VE_,False) for u in(.02,.5,.98)]
-def cage(B,N,sol_,g=0,st=None):
+def cage(B,N,sol_,g=0,st=None,porte=None):
     """the staircase from the hall to the roof: two flights a floor, a window and something else to see on every landing"""
     q=rect(XS,XE,-YS,YS)
     for k in range(N):
@@ -89,7 +89,7 @@ def cage(B,N,sol_,g=0,st=None):
         if B.loin: continue
         bx(B,SOL,XM,XE,-YS,YS,zm-.2,zm,sol_,'Z');bx(B,SOL,XM,XE,-YS,YS,zm-.2,zm,PLAF,'xz');bx(B,SOL,XS-.14,XL,-YS,YS,z+H-.2,z+H,sol_,'Z');bx(B,SOL,XS,XL,-YS,YS,z+H-.2,z+H,PLAF,'Xz')
         rN=pano(B,(XS,YS),(XE,YS),z,z+H,ENDUIT);rS=pano(B,(XE,-YS),(XS,-YS),z,z+H,ENDUIT);rE=pano(B,(XE,YS),(XE,-YS),zm-H/2 if k==0 else zm,zm+H if k<N-1 else z+H,ENDUIT,[(YS-.85,YS+.85,zm+.85,zm+2.35)] if k<N-1 else [(YS-.85,YS+.85,zm+.85,z+H-.12)]);c=ETG[k%4]
-        if k==0: rW=None
+        if k in(0,porte): rW=None
         elif k<N-1:
             rW=pano(B,(XS,-YS),(XS,YS),z,z+H-.2,ENDUIT);[fermee(B,rW,a,z,ETG[(k+(a>2)+g)%4],a>2) for a in(.62,2.88)]
             B.pres and (carte(B,XS+.1,XS+.62,.9,1.5,z,'r%d'%((k+g)%4),True),objet(B,OBJ_[(k*1+g*4)%len(OBJ_)],XS,0.,z,k))
@@ -111,7 +111,7 @@ def cage(B,N,sol_,g=0,st=None):
     zt=Z(N);B.dedans.append((XS,-YS,XE,YS,0.,zt+2.7));B.bute([(XL,-YS,zt),(XL,-.1,zt),(XL,-.1,zt+1.),(XL,-YS,zt+1.)]);B.bute([(XL,-YS,zt+1.),(XL,-.1,zt+1.),(XL,-.1,zt),(XL,-YS,zt)])
     if B.pres: B.barre((XL,-YS,zt+1.),(XL,-.1,zt+1.),Z3,.07,.05,POU,0,True);[B.barre((XL,-YS,zt+u),(XL,-.1,zt+u),Z3,.025,.025,PE,VE_,False) for u in(.3,.65)];[B.barre((XL,y,zt),(XL,y,zt+1.),X3,.035,.035,PE,VE_,False) for y in(-1.7,-.9,-.12)]
     for s in(-1,1): B.bloc(SOL,XS-.14,7.5,min(s*YS,s*1.99),max(s*YS,s*1.99),-.9,zt+2.7)
-    B.bloc(SOL,XS-.14,XS,-YS,YS,Z(1)-.2,Z(N-1))      # le mur des portes fermees
+    [B.bloc(SOL,XS-.14,XS,-YS,YS,a,b_) for a,b_ in(((Z(1)-.2,Z(N-1)),) if porte is None else ((Z(1)-.2,Z(porte)),(Z(porte+1)-.2,Z(N-1))))]      # le mur des portes fermees
 # ---------------------------------------------------------------- facades
 def fen(B,r,h,st,num,ouv=False,simple=False):
     a,b_,c,d=h
@@ -235,7 +235,7 @@ def banquette(B,x,y,z,a,w_=1.9,t=NU):
     r=sols(x,y,z,a);b=lambda *q,f='xXyYZ',m=PE,t=t:B.boite(r,*q,m,f,t);b(-w_/2,w_/2,-.4,.4,.1,.26,m=POU,t=0,f='xXyY');[b(-w_/2+.14+(w_-.28)*i/2+.01,-w_/2+.14+(w_-.28)*(i+1)/2-.01,-.42,.2,.26,.45) for i in(0,1)];b(-w_/2,w_/2,.2,.42,.1,.86);[b(min(s*w_/2,s*(w_/2-.14)),max(s*w_/2,s*(w_/2-.14)),-.42,.3,.1,.62) for s in(-1,1)];B.bloc(r,-w_/2,w_/2,-.4,.4,0,.45);B.bloc(r,-w_/2,w_/2,.2,.42,0,.86)
 exec(open(D+'donnees/tours_gt.txt',encoding='utf8').read())
 exec(open(D+'donnees/deco_gt.py').read());exec(open(D+'donnees/ainee2.txt',encoding='utf8').read())
-exec(open(D+'donnees/sol_gt.txt',encoding='utf8').read())
+exec(open(D+'donnees/cadette2.txt',encoding='utf8').read());exec(open(D+'donnees/sol_gt.txt',encoding='utf8').read())
 _h=herbe
 def herbe(B): _h(B);[B.tube([PL.L(*PL.W(*a[:2]))+(a[2],),PL.L(*PL.W(*b_[:2]))+(b_[2],)],.05,PE,5,SOMBRE) for _,a,b_ in PL.TYRO]      # les cables, pour la visionneuse seulement
 BX_={}

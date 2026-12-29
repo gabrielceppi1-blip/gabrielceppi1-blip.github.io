@@ -7,3 +7,4 @@
 - Repères neufs : voir `idees/RAPPORT.md`.
 - Lieux pauvres : une histoire pour chacun (fouilles à l'aqueduc, dimanche de pêche au lac, réparation du pont par le génie, carrière en activité, match arrêté et infirmerie sur la pelouse du stade, dernier jour de vacances à la plage).
 - Lieux pauvres, suite : camp militaire dans la cour de la forteresse, voitures en rangs devant l'écran du cinéma, moissonneuse et atelier à la ferme, livraison de carburant à la station, pose d'un pipeline aux Tuyaux, banquet et camion à pizzas au Kiosque.
+- Gratte-ciel, parvis : voie de dépose avec taxis et abri, fontaine, grande sculpture dorée et acier, bacs plantés.

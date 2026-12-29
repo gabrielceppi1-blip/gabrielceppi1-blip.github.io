@@ -1,0 +1,136 @@
+# ---------------------------------------------------------------- LA CADETTE refaite : tour de bureaux de verre et d acier, facette qui s ouvre vers le parvis, jardin suspendu de trois etages, couronne en biais, heliport
+BUR,ALU='ind_im_enduit_gt_bureau','ind_im_enduit_gt_alu';MATL[BUR]=dict(couleur='gt_bureau_col.webp',rugosite_metal='gt_bureau_arm.webp',rugosite=1.,metal=1.,verre=False);COTE[BUR]=1.;MATL[ALU]=dict(couleur='gt_alu_col.webp',rugosite=.5,metal=0.,verre=False);COTE[ALU]=3.
+CQ,KT,NX,NY=5.2,10,-.125,-3.           # coupe du coin en haut, etage du jardin, bord du jardin (x, y)
+cz=lambda z:CQ*min(1.,max(0.,(z-Z(1))/(Z(PL.NC)-Z(1))))
+def coupe_(Q,f):
+    o=[]
+    for i in range(len(Q)):
+        p,q=Q[i-1],Q[i];s,t=f(*p[:2]),f(*q[:2])
+        if (s<0)!=(t<0): k=s/(s-t);o.append(tuple(p[j]+(q[j]-p[j])*k for j in range(4)))
+        if t>=0: o.append(q)
+    return o
+def suites(L):
+    """[(a, b), ...] joined when they touch"""
+    S=[]
+    for a,b_ in L:
+        if S and abs(S[-1][1]-a)<1e-6: S[-1][1]=b_
+        else: S.append([a,b_])
+    return S
+def rideau(B,r,A,Zs,k0,g,F=(),ouv=(),saut=lambda i,k:False):
+    """a curtain wall: one painted pane a bay and a floor (clear glass on the floors one walks in), thin steel fins from bottom to top, a white line at every floor"""
+    n,m=len(A)-1,len(Zs)-1
+    def cl(q):
+        for f in F: q=coupe_(q,f) if len(q)>2 else q
+        return q if len(q)>2 and abs(sum(q[i-1][0]*q[i][1]-q[i][0]*q[i-1][1] for i in range(len(q))))>.03 else None
+    for k in range(m):
+        for i in range(n):
+            if saut(i,k0+k): continue
+            a,b_,u,v=A[i],A[i+1],Zs[k],Zs[k+1];Q=lambda y0,y1:cl([(a,y0,0,(y0-u)/(v-u)),(b_,y0,1,(y0-u)/(v-u)),(b_,y1,1,(y1-u)/(v-u)),(a,y1,0,(y1-u)/(v-u))])
+            if k0+k in ouv and B.pres:
+                q=Q(u+.1,v-.32);q and B.face(r,[(*p[:2],-.03) for p in q],CLA,0,uv=np.array([(g*37+i*3+.2+.6*p[2],k0+k+1+.9*p[3]) for p in q]))
+                for y0,y1,t in((u-.02,u+.1,BLA),(v-.32,v,FA.T_GRIS)): q=Q(y0,y1);q and (B.face(r,[(*p[:2],0) for p in q],PE,t),B.face(r,[(*p[:2],-.06) for p in q[::-1]],PE,t))
+                continue
+            q=Q(u,v)
+            if not q: continue
+            c=(i*7+k*11+g*5+(i*k)%3)%16;s=math.sin(i*.5+g*2.1+(k0+k)*.31)+.8*math.sin((k0+k)*.47-i*.23+g);l=int(min(7,max(0,2.4+1.5*s+2.4*(k0+k)/PL.NC)));B.face(r,[(*p[:2],0) for p in q],BUR,0,uv=np.array([((c+.012+.976*p[2])/16,(l+1-.006-.988*p[3])/8) for p in q]))
+    if B.loin: return
+    dans=lambda a,z:all(f(a,z)>=-1e-6 for f in F)
+    for i in range(n+1):
+        for u,v in suites([(Zs[k],Zs[k+1]) for k in range(m) if not((i==0 or saut(i-1,k0+k)) and (i==n or saut(i,k0+k)))]):
+            z=[y for y in np.linspace(u,v,int((v-u)/.12)+2) if dans(A[i],y)]
+            if len(z)>3: bo(B,r,A[i]-.035,A[i]+.035,z[0],z[-1],-.05 if B.pres else 0,.30 if i%3==0 else .17,PE,'xXYZ',BLA if i%3==0 else ACI)
+    for k in range(m+1):
+        z=Zs[k]
+        for i,j in suites([(i,i+1) for i in range(n) if any(0<=h<m and not saut(i,k0+h) for h in(k-1,k))]):
+            a=[x for x in np.linspace(A[i],A[j],160) if dans(x,z)]
+            if len(a)>3: bo(B,r,a[0],a[-1],z-.07,z+.07,0,.10,PE,'yYZ',BLA)
+def murc(B,r,P): P=r.P(np.array([(*p[:2],0.) for p in P],float));B.bute(P);B.bute(P[::-1])
+def barres(B,r,a0,a1,z,HH=(.3,.75,1.2,1.7,2.3)): [B.bute_barre(r.p(a0,z+h,-.05),r.p(a1,z+h,-.05),.05) for h in HH]
+def garde_v(B,p,q,z,h=1.08):
+    """a glass railing from p to q"""
+    r,L=FA.repere(p,q);murc(B,r,[(0,z),(L,z),(L,z+h),(0,z+h)])
+    if B.loin: return
+    B.face(r,[(0,z+.08,0),(L,z+.08,0),(L,z+h,0),(0,z+h,0)],CLA,0,uv=np.array([(3.2,1.1),(3.8,1.1),(3.8,1.6),(3.2,1.6)]));bo(B,r,0,L,z+h,z+h+.05,-.04,.04,PE,'xXyYzZ',ACI);bo(B,r,0,L,z,z+.09,-.03,.03,PE,'YzZ',ACI);n=max(1,round(L/1.5));B.pres and [bo(B,r,L*i/n-.025,L*i/n+.025,z,z+h,-.05,-.01,PE,'xXzZ',ACI) for i in range(n+1)]
+def para(B,p,q,z,T=(),h=1.):
+    """a low aluminium wall with a white cap along any segment; T: openings along it"""
+    r,L=FA.repere(p,q);K=[0.,*[v for t in T for v in t],L]
+    for a,b_ in zip(K[::2],K[1::2]): bo(B,r,a,b_,z,z+h,-.24,0,ALU,'xXzZ' if not B.loin else 'zZ');B.bloc(r,a,b_,z,z+h+.08,-.24,0);B.loin or bo(B,r,a,b_,z+h,z+h+.08,-.29,.05,PE,'xXyYzZ',BLA)
+    if B.pres: [bo(B,r,*v,z,z+.012,-.55,0,PE,'Y',DORE) for v in T]
+def touffe(B,x,y,z,h):
+    """long green leaves straight out of the earth"""
+    q=B.loc((x,y,z))
+    for i in range(9 if B.pres else 4):
+        g=2*math.pi*(i*.382)+q.uniform(-.3,.3);l=h*q.uniform(.6,1.);e=(.12+.3*(i%3)/2)*h;c,s=math.cos(g),math.sin(g);w=.05+.03*h;a,m,b_=np.array([x,y,z]),np.array([x+c*e*.5,y+s*e*.5,z+l*.7]),np.array([x+c*e,y+s*e,z+l*(.92 if i%3 else .6)]);t=np.array([-s,c,0])*w
+        for P in([a-t*.4,m-t,b_,m+t],[a+t*.4,m+t,b_,m-t]): B.face(SOL,P,PE,FA.T_VERTCL if i%3 else VE_)
+_bu=open(D+'donnees/tours_gt.txt',encoding='utf8').read();_bu=_bu[_bu.index('def bureau(B,z):'):]
+for _a,_b in((';radiateur(B,R((XS,-8.76,z),(-1,0,0),Z3),6.,0,1.)',''),('plante(B,-6.9,8.3,z,1.5,NU)','plante(B,-6.6,2.7,z,1.5,NU)'),('banquette(B,-2.6,8.2,z,0,2.)','banquette(B,-1.3,8.15,z,0,2.)'),('table_(B,-2.6,7.0,z,1.1,.6,.42)','table_(B,-1.3,6.9,z,1.1,.6,.42)'),('(-5.2,6.2)','(-4.2,5.2)'),('.48,PE,ROU))]','.48,PE,FA.T_BLEUCL))]')): assert _a in _bu,_a;_bu=_bu.replace(_a,_b)
+exec(_bu)
+def cadette(B):
+    N=PL.NC;zr,zh,zt=Z(N),Z(N-1),Z(KT);st=dict(S_('rouge',bois=ACI),mur=ALU,pierre=ALU);R0=(-7.5,7.25,-9.,9.);C_=cotes(R0);ZS=[Z(k) for k in range(N+1)];O_=(0,KT,N-1)
+    AW=[1.5*i for i in range(13)];AS=[1.475*i for i in range(11)];fW=lambda a,z:a-cz(z);fN=lambda a,z:14.75-cz(z)-a;T3=range(KT,KT+3)
+    # le rez : vitre devant, aluminium sur les cotes
+    for c in 'SN': fac(B,R0,c,0,ZS[:2],[-5.4,-2.6],st,larg=1.6,haut=2.1,appui=.5,ouv=(0,),bas=.9,g=12)
+    for a,b_,C in((-9.,-1.99,[-6.7,-3.8]),(1.99,9.,[6.7,3.8])): fac(B,(7.,7.25,a,b_),'E',0,ZS[:2],C,st,larg=1.1,bas=.9,g=13)
+    # les faces de verre
+    r,L=FA.repere(*C_['W']);rideau(B,r,AW,ZS,0,1,(fW,),O_,lambda i,k:k==0 and i in(5,6) or k in T3 and i>7 or k==N-1 and i==6);bo(B,r,0,L,-.9,.06,-.05,.06,GRA,'xXYZ')
+    s,_=FA.repere(*C_['S']);rideau(B,s,AS,ZS[1:],1,2,(),(N-1,),lambda i,k:k in T3 and i<5 or k==N-1 and i>4);rideau(B,s,AS[5:],ZS[-2:],N-1,2)
+    n_,_=FA.repere(*C_['N']);rideau(B,n_,AS,ZS[1:],1,3,(fN,),O_,lambda i,k:k in O_ and i<5);[rideau(B,n_,AS[:6],[Z(k),Z(k+1)],k,3) for k in(KT,N-1)]
+    for y0,y1 in((-9.,-1.99),(1.99,9.)): e,l=FA.repere((7.25,y0),(7.25,y1));rideau(B,e,[l*i/5 for i in range(6)],ZS[1:],1,4 if y0<0 else 5);murc(B,e,[(0,Z(1)),(l,Z(1)),(l,zr),(0,zr)])
+    P0=np.array((-7.5,9.,Z(1)));up=np.array((CQ/2,-CQ/2,zr-Z(1)));HF=np.linalg.norm(up);f=R(P0,(-.70710678,-.70710678,0),up/HF);kz=HF/(zr-Z(1));SZ=[(z-Z(1))*kz for z in ZS[1:]];hw=lambda y:CQ*.70710678*y/HF
+    rideau(B,f,[-3.75,-2.25,-.75,.75,2.25,3.75],SZ,1,6,(lambda a,y:hw(y)-a,lambda a,y:hw(y)+a),O_)
+    HA,HB=(-7.5,9.-CQ,zr),(-7.5+CQ,9.,zr);[B.barre(tuple(P0),q,X3,.24,.24,PE,BLA,False) for q in(HA,HB)];[bx(B,SOL,x-.13,x+.13,y-.13,y+.13,z0,z1,PE,'xXyY',BLA) for x,y,z0,z1 in((-7.5,-9.,-.9,Z(KT)),(-7.5,-9.,Z(KT+3),zr),(7.25,-9.,-.9,zr),(7.25,9.,-.9,zr),(-7.5,9.,-.9,Z(1)))]
+    # ce qui arrete les gens et les balles : les etages fermes d un bloc, des barres derriere les vitres claires
+    for u,v in((Z(1),zt),(Z(KT+1),zh)):
+        w=18. if u<zt else 12.;x=0. if u<zt else 7.375;a,b_,yu,yv=cz(u),cz(v),(u-Z(1))*kz,(v-Z(1))*kz
+        murc(B,r,[(a,u),(w,u),(w,v),(b_,v)]);murc(B,n_,[(0,u),(14.75-a,u),(14.75-b_,v),(0,v)]);murc(B,f,[(-hw(yu)-.01,yu),(hw(yu)+.01,yu),(hw(yv),yv),(-hw(yv),yv)]);murc(B,s,[(x,u),(14.75,u),(14.75,v),(x,v)])
+    murc(B,r,[(12,Z(KT+3)),(18,Z(KT+3)),(18,zh),(12,zh)]);murc(B,s,[(0,Z(KT+3)),(7.375,Z(KT+3)),(7.375,zh),(0,zh)]);murc(B,s,[(7.375,zt),(14.75,zt),(14.75,Z(KT+1)),(7.375,Z(KT+1))])
+    for z in(zt,zh): murc(B,n_,[(0,z),(7.375,z),(7.375,z+H),(0,z+H)]);barres(B,n_,7.375,14.75-cz(z+1.5),z);w=hw((z+1.5-Z(1))*kz);[B.bute_barre(f.p(-w,(z+h-Z(1))*kz,-.05),f.p(w,(z+h-Z(1))*kz,-.05),.05) for h in(.3,.75,1.2,1.7,2.3)]
+    murc(B,s,[(7.375,zh),(14.75,zh),(14.75,zr),(7.375,zr)]);barres(B,s,0,7.375,zh);barres(B,r,cz(zt+1.5),12.,zt);barres(B,r,cz(zh+1.5),9.,zh);barres(B,r,10.5,18.,zh);barres(B,r,0,7.45,Z(0));barres(B,r,10.55,18.,Z(0))
+    # l entree : deux portes, l auvent blanc sur deux colonnes, le nom
+    z=Z(0);[battant(B,r,*q,z,z+2.3,ACI,.24,82,g_) for q,g_ in(((9.2,10.45),False),((7.55,8.8),True))]
+    if not B.loin: bo(B,r,8.8,9.2,z,z+2.38,-.1,.06,PE,'xXzZ',BLA);bo(B,r,7.5,10.5,z+2.38,z+3.16,-.06,.03,PE,'yzZ',FA.T_GRIS);[bo(B,r,a-.05,a+.05,z,z+2.38,-.1,.06,PE,'xXzZ',BLA) for a in(7.5,10.5)]
+    bo(B,r,4.,14.,z+3.1,z+3.42,0,3.3,PE,'xXyYZ',BLA);B.bloc(r,4.,14.,z+3.1,z+3.42,0,3.3)
+    for a in(4.7,13.3): p=r.p(a,0,2.8);B.tour((p[0],p[1],-.3),[(.13,0),(.13,3.5)],PE,10,ACI);B.bloc(SOL,p[0]-.13,p[0]+.13,p[1]-.13,p[1]+.13,-.3,3.1)
+    B.loin or [bo(B,r,a-.5,a+.5,z+3.08,z+3.1,d,d+.12,'ind_lampe','y') for a in(5.6,7.8,10.2,12.4) for d in(.9,2.1)];w=6.;h=w*224/1536;bo(B,r,9-w/2-.08,9+w/2+.08,z+3.42,z+3.56+h,2.98,3.08,PE,'xXyYzZ',SOMBRE);deco(B,r,(9-w/2,9+w/2,z+3.49,z+3.49+h),'cadette2',3.09);B.lampes.append((-9.3,0.,z+2.6,(1.5,1.5,1.4),8.,False))
+    # la cage, le rez, l entree du jardin
+    baie_cage(B,N,st,zr+2.7);cage(B,N,TOM,1,st,porte=KT);rez(B,R0,1,'cadette',TOM,st)
+    for a,b_ in((-1.99,1),(1.99,-1)): p,q=((7.,a),(7.5,a)) if b_>0 else ((7.5,a),(7.,a));u,l=FA.repere(p,q);B.nappe(u,0,l,-.9,zr+2.7,ALU,0)
+    plan_=lambda z,y0,x1:[(-7.48,y0),(x1,y0),(x1,8.98),(-7.48+cz(z),8.98),(-7.48,8.98-cz(z))]
+    # le jardin suspendu et son salon
+    zp=zt+H-.2;haut_porte(B,zt,1);dalle_poly(B,plan_(zt,NY+.02,XS-.14),zt,.2,(),m=PLA,mb=PLAF);bx(B,SOL,-7.45,NX,-8.95,NY,zt-.2,zt,BH,'Z');B.bloc(SOL,-7.45,NX,-8.95,NY,zt-.2,zt);bx(B,SOL,-7.45,NX,-8.95,NY,Z(KT+3)-.1,Z(KT+3),PLAF,'z')
+    q,l=FA.repere((-7.5,NY),(NX,NY));Z4=[Z(k) for k in range(KT,KT+4)];rideau(B,q,AS[:6],Z4,KT,7,(),(KT,),lambda i,k:k==KT and i==3);murc(B,q,[(0,Z4[1]),(l,Z4[1]),(l,Z4[3]),(0,Z4[3])]);barres(B,q,0,4.42,zt);barres(B,q,5.9,l,zt);q,l=FA.repere((NX,NY),(NX,-9.));rideau(B,q,[1.5*i for i in range(5)],Z4,KT+20,8);murc(B,q,[(0,zt),(l,zt),(l,Z4[3]),(0,Z4[3])])
+    B.tour((-7.05,-8.55,zt),[(.2,0),(.2,Z(KT+3)-zt)],PE,12,BLA);B.bloc(SOL,-7.25,-6.85,-8.75,-8.35,zt,zt+3.);garde_v(B,(-7.45,NY),(-7.45,-8.95),zt);garde_v(B,(-7.45,-8.95),(NX,-8.95),zt)
+    for x0,x1,y0,y1 in((-6.5,-3.6,-8.6,-7.9),(-2.9,-.45,-8.6,-7.9),(-1.15,-.45,-7.3,-4.6),(-7.1,-6.4,-7.6,-4.2)):
+        bx(B,SOL,x0,x1,y0,y1,zt,zt+.55,PE,'xXyYZ',BLA,True)
+        if B.loin: continue
+        bx(B,SOL,x0+.06,x1-.06,y0+.06,y1-.06,zt+.5,zt+.553,TER,'Z');m=int(max(x1-x0,y1-y0)/.55);[touffe(B,(x0+x1)/2 if x1-x0<1 else x0+(x1-x0)*(i+.5)/m,(y0+y1)/2 if y1-y0<1 else y0+(y1-y0)*(i+.5)/m,zt+.55,.75+.35*((i*5)%3)/2) for i in range(m)]
+    if not B.loin:
+        bx(B,SOL,NX,XS,NY,NY+.14,zt,zp,SAU,'Y');bx(B,SOL,NX,XS,8.62,8.98,zt,zp,SAU,'xy');mur2(B,(XS,1.75),(XS,8.76),zt,zp,SAU,(),.14,SAU);mur2(B,(XS,NY),(XS,-1.75),zt,zp,SAU,(),.14,SAU);B.dedans.append((-7.4,NY+.05,XS,8.9,zt,zp));dalle_poly(B,plan_(zt+H,NY+.02,XS-.14),zp+.02,.02,(),m=PLAF,mb=PLAF,bute=False);[lampe_p(B,x,y,zp,1.3,8.) for x,y in((-4.6,0.),(-1.4,0.),(-3.6,4.4),(-1.,6.8))]
+        carte(B,-6.2,-2.9,.6,3.,zt,'r1');banquette(B,-4.4,3.4,zt,0,2.);table_(B,-4.4,1.9,zt,1.1,.6,.42);[chaise_(B,x,y,zt,a,t) for x,y,a,t in((-5.9,1.7,70,DORE),(-2.9,1.9,-80,DORE),(-1.6,6.0,20,NU),(-2.6,7.3,-150,NU))];table_(B,-2.1,6.7,zt,.7,.7,.74);bx(B,SOL,-.1,.4,3.2,5.6,zt,zt+1.05,PE,'xXyY',SOMBRE,True);bx(B,SOL,-.2,.5,3.1,5.7,zt+1.05,zt+1.1,PLA,'xXyYzZ');plante(B,.45,2.2,zt,1.6,BLA);plante(B,.45,8.2,zt,1.5,BLA);plante(B,-7.,-.2,zt,1.4,DORE)
+        table_(B,-3.6,-5.6,zt,.8,.8,.74);[chaise_(B,x,y,zt,a,DORE) for x,y,a in((-4.5,-5.6,90),(-2.7,-5.5,-90))];B.tour((-3.6,-5.6,zt+.74),[(.02,0),(.02,1.5)],PE,6,BLA);B.tour((-3.6,-5.6,zt+2.1),[(1.35,0),(.06,.42)],PE,12,ROU);B.lampes.append((-3.6,-5.,Z(KT+3)-1.,(1.2,1.1,.9),9.,False))
+    # le dernier etage : le bureau d architecte, tout en verre
+    haut_porte(B,zh,1);dalle_poly(B,plan_(zh,-8.98,XS-.14),zh,.2,(),m=PLA,mb=PLAF);bureau(B,zh);B.loin or [bx(B,SOL,NX,XS,*q,zh,zr-.2,OCR,'x'+j) for q,j in(((8.62,8.98),'y'),((-8.98,-8.62),'Y'))]
+    bo(B,r,7.,11.,zh-.22,zh,0,1.35,PE,'xXyYZ',BLA);B.bloc(r,7.,11.,zh-.22,zh,0,1.35);[garde_v(B,p,q,zh,1.05) for p,q in(((-7.5,2.),(-8.8,2.)),((-8.8,2.),(-8.8,-2.)),((-8.8,-2.),(-7.5,-2.)))]
+    # le toit : dalle a cinq cotes, garde corps avec trois passages, couronne en biais
+    dalle_poly(B,[(-7.5,-9.),(7.25,-9.),(7.25,9.),HB[:2],HA[:2]],zr,.2,((XS-.14,7.6,-1.99,1.99),),m='ind_vt_toit',mb=PLAF);para(B,HA[:2],(-7.5,-9.),zr);para(B,HB[:2],HA[:2],zr,((CQ*.7071-1.15,CQ*.7071+1.15),));para(B,(7.25,9.),HB[:2],zr,((2.75,4.75),(7.85,9.2)))
+    tS=lambda a:1.2+6.9*a/14.75;tE=lambda a:8.1-5.*a/18.;Zc=[zr+2.7*i for i in range(4)];e,_=FA.repere((7.25,-9.),(7.25,9.));AE=[0,1.4,2.8,4.2,5.6,7.01,9.,10.99,12.4,13.8,15.2,16.6,18.]
+    rideau(B,s,AS,Zc,30,9,(lambda a,z:zr+tS(a)-z,));rideau(B,e,AE,Zc,33,10,(lambda a,z:zr+tE(a)-z,),(),lambda i,k:k==33 and i in(5,6))
+    for u,A_,to in((s,((0,14.75,0),),tS),(e,((0,7.01,0),(10.99,18.,0),(7.01,10.99,2.7)),tE)):
+        for a,b_,y in A_: q=[(a,zr+y),(b_,zr+y),(b_,zr+to(b_)),(a,zr+to(a))];murc(B,u,q);B.face(u,[(*p,-.26) for p in q[::-1]],ALU)
+        l=14.75 if u is s else 18.;B.barre(u.p(-.1,zr+to(0),-.13),u.p(l+.1,zr+to(l),-.13),Z3,.42,.14,PE,BLA,False)
+    B.barre((7.12,-8.87,zr),(7.12,-8.87,zr+8.1),X3,.3,.3,PE,BLA,False)
+    if not B.loin: [B.barre((x,-8.7,zr+tS(x+7.5)*.86),(x,-8.7+tS(x+7.5)*.30,zr),X3,.09,.09,PE,ACI,False) for x in(-1.,2.,4.9)];[B.barre((6.95,y,zr+tE(y+9)*.86),(6.95-tE(y+9)*.28,y,zr),Y3,.09,.09,PE,ACI,False) for y in(-6.9,-3.4,3.4)]
+    edicule(B,zr,ALU,PE,1)
+    # l heliport peint, la manche a air
+    c=(-2.95,-4.6);B.loin or (B.tour((*c,zr),[(3.3,0),(3.3,.02),(0,.02)],PE,28,FA.T_GRIS),B.tour((*c,zr+.024),[(3.1,0),(2.8,0)],PE,28,DORE),[trait(B,c[0]+a,c[0]+b_,c[1]+u,c[1]+v,zr+.03,BLA) for a,b_,u,v in((-1.3,1.3,-1.,-.65),(-1.3,1.3,.65,1.),(-.18,.18,-.65,.65))])
+    B.pres and [B.tour((c[0]+3.2*math.cos(g),c[1]+3.2*math.sin(g),zr),[(.09,0),(.09,.1),(.05,.14),(0,.14)],'ind_lampe',8) for g in[(i+.5)*math.pi/4 for i in range(8)]]
+    B.barre((-7.,3.,zr),(-7.,3.,zr+3.4),X3,.07,.07,PE,BLA,False);[B.barre((-7.+.3*i,3.+.3*i,zr+3.3-.07*i),(-6.7+.3*i,3.3+.3*i,zr+3.23-.07*i),Z3,.34-.05*i,.34-.05*i,PE,ROU if i%2==0 else BLA,False) for i in range(4)]
+    # la machinerie, le mat, la nacelle du laveur de vitres
+    clim_t(B,4.6,-6.9,zr,2.6,1.7,1.9,BLA);clim_t(B,4.4,-3.6,zr,2.2,1.4,1.5);clim_t(B,5.6,4.4,zr,1.7,1.6,1.7,BLA);bx(B,SOL,4.3,4.9,-6.1,-4.2,zr+.7,zr+1.2,PE,'xXyYzZ',ACI);bx(B,SOL,5.2,6.,1.95,3.65,zr+.5,zr+1.,PE,'xXyYzZ',ACI)
+    zm=zr+2.7;B.tour((4.2,0,zm),[(.5,0),(.5,.3),(.17,.45),(.15,4.2),(.08,4.4),(.06,7.4),(.015,9.3)],PE,8,BLA)
+    if not B.loin:
+        [B.tour((4.2,0,zm+y),[(.2,0),(.2,.5)],PE,8,ROU) for y in(1.6,3.2)];[B.barre((4.2,0,zm+3.6),(4.2+1.9*math.cos(g),1.7*math.sin(g),zm),Z3,.035,.035,PE,ACI,False) for g in(.8,2.4,3.9,5.5)]
+        zn=Z(15)+.6
+        for y in(-7.6,-5.): B.barre((-6.9,y,zr),(-6.9,y,zr+2.),X3,.14,.14,PE,DORE);B.barre((-6.5,y,zr+2.),(-8.45,y,zr+2.),Z3,.14,.16,PE,DORE,False);B.barre((-6.9,y,zr+.08),(-5.9,y,zr+.08),Z3,.16,.16,PE,DORE,False);B.tube([(-8.35,y,zr+1.95),(-8.35,y,zn+1.)],.018,PE,4,SOMBRE)
+        bx(B,SOL,-8.7,-7.95,-8.,-4.6,zn,zn+.1,PE,'xXyYzZ',ACI,True);[bx(B,SOL,*q,zn+.1,zn+1.05,PE,'xXyYzZ',DORE) for q in((-8.7,-8.66,-8.,-4.6),(-8.7,-7.95,-8.,-7.96),(-8.7,-7.95,-4.64,-4.6))];bx(B,SOL,-8.4,-8.1,-7.4,-7.1,zn+.1,zn+.45,PE,'xXyYZ',FA.T_BLEUCL);B.bloc(SOL,-8.7,-7.95,-8.,-4.6,zn,zn+1.05)
+    B.pres and print('CADETTE toit',round(zr,1),'couronne',round(zr+8.1,1),'mat',round(zm+9.3,1))

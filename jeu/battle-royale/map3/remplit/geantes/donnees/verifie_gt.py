@@ -13,9 +13,9 @@ def ouvre_sol():
         z=np.load(AV)
         if np.abs(H[LB.I0:LB.I1,LB.J0:LB.J1]-z['H1']).max()<.02: H[LB.I0:LB.I1,LB.J0:LB.J1]=z['H0'];S[:,LB.I0:LB.I1,LB.J0:LB.J1]=z['S0']
     return H,S
-E=.25;U0,V0,Z0=-66.,-66.,-10.;NU,NV,NZ=528,528,280
+E=.25;U0,V0,Z0=-66.,-66.,-10.;NU,NV,NZ=528,528,330
 KITS={}
-for f in(D+'../../manoir/pret/ml_kit_meubles',D+'../../place_cm/pret/cm_kit',D+'../../gare/pret/gm_kit',D+'../../port/pret/pr_kit',D+'../../vertige/pret/vt_kit',D+'../../beton/pret/bf_kit',D+'../../temoin/pret/tf_kit',D+'../../transport/pret/tv_kit',*[D+'pret/entrepot_gt_'+n for n in[*PB.BAT,'sol']]):
+for f in(D+'../../manoir/pret/ml_kit_meubles',D+'../../place_cm/pret/cm_kit',D+'../../gare/pret/gm_kit',D+'../../port/pret/pr_kit',D+'../../vertige/pret/vt_kit',D+'../../beton/pret/bf_kit',D+'../../temoin/pret/tf_kit',D+'../../transport/pret/tv_kit',D+'../../mobilier/pret/mo_kit',D+'../../campagne/pret/ca_kit',*[D+'pret/entrepot_gt_'+n for n in[*PB.BAT,'sol']]):
     if not os.path.exists(f+'.json'): continue
     j=json.load(open(f+'.json'));b=open(f+'.bin','rb').read()
     for n,a in j['assets'].items(): KITS[n]=(a,b)
@@ -61,7 +61,7 @@ def inonde(V,cor,si,sj,sk,HMAX):
     return vu
 
 import random as RD
-H,S_=ouvre_sol();ZL=LB.refait(H,S_,G);V=np.zeros((NU,NV,NZ),bool)
+H,S_=ouvre_sol();ZL=LB.refait(H,S_,G);H=np.load(D+'../../serre/sol_neuf.npz')['H'].astype('f8');V=np.zeros((NU,NV,NZ),bool)
 uu=U0+(np.arange(NU)+.5)*E;vv=V0+(np.arange(NV)+.5)*E;UU,VV=np.meshgrid(uu,vv,indexing='ij');X_,Y_=PB.W(UU,VV);gz=nd.map_coordinates(H,[LB.R_-Y_,X_+LB.R_],order=1)-ZL
 gk=np.clip(np.floor((gz-Z0)/E).astype(int),1,NZ-2);V|=(np.arange(NZ)[None,None,:]<gk[:,:,None])
 sol=lambda u,v:float(gz[int((u-U0)/E),int((v-V0)/E)]);garde=[list(q) for q in LB.I];clo=PB.cloture();inst=[[q[0],q[1],q[2],q[3],q[4]] for q in garde+clo]+[list(q) for q in LB.BATS]
@@ -96,9 +96,14 @@ from plan_gt import Z as Z__,NA,NC
 AT={'parking':(-9.,0.,0.),'entre les tours':(19.,0.,.05),'pied tyro 4':(28.5,11.,.05),'pied tyro 1':(-11.,10.6,.05),'pied tyro 2':(-11.,-10.6,.05)}
 for n_,v_,N_ in(('ainee',23.,NA),('cadette',-23.,NC)):
     AT.update({n_+' hall':(20.,v_,.06),n_+' gauche':(21.,v_+5.,.06),n_+' droite':(21.,v_-5.,.06),n_+' etage 1':(27.,v_,Z__(1)),n_+' etage 7':(27.,v_,Z__(7)),n_+' haut':(23.5,v_,Z__(N_-1)),n_+' toit':(23.5,v_,Z__(N_))})
-AT.update({'terrasse ainee':(22.5,16.,Z__(NA-1)),'balcon cadette':(16.9,-23.,Z__(NC-1)),'arrivee 1':(19.9,20.,Z__(NA)),'arrivee 2':(18.4,-17.,Z__(NC)),'arrivee 3':(22.5,18.5,Z__(NA)),'depart 3':(22.5,-15.6,Z__(NC)),'arrivee 4':(28.5,-14.9,Z__(NC))})
+AT.update({'terrasse ainee':(22.5,16.,Z__(NA-1)),'balcon cadette':(16.9,-23.,Z__(NC-1)),'arrivee 1':(19.9,20.,Z__(NA)),'arrivee 2':(20.5,-16.9,Z__(NC)),'cadette jardin':(21.,-17.5,Z__(10)),'estrade':(13.,3.,.77),'fontaine':(6.5,0.,.05),'arrivee 3':(22.5,18.5,Z__(NA)),'depart 3':(23.4,-15.8,Z__(NC)),'arrivee 4':(28.5,-14.9,Z__(NC))})
 print('ATTEINT',{n:bool((vu[int((u-U0)/E)-3:int((u-U0)/E)+4,int((v-V0)/E)-3:int((v-V0)/E)+4,int((z-Z0)/E)-1:int((z-Z0)/E)+3]).any()) for n,(u,v,z) in AT.items()})
 
+i_,j_,k_=W_.T;br_=np.zeros(len(W_),bool)       # relais 3 : cases ou l'on tient debout, pour brancher.py
+for a in(-1,0,1):
+    for b_ in(-1,0,1):
+        for h in range(3,8): br_|=cor[i_+a,j_+b_,k_+h]
+g2=np.full((NU,NV),-1,'i2');m_=up[:,2]<2.2;g2[i_[m_],j_[m_]]=k_[m_];m_=~br_&(np.hypot(up[:,0]-12,up[:,1])<48);np.savez_compressed(D+'donnees/marche_gt.npz',M=up[m_].astype('f4'),g2=g2,U0=U0,V0=V0,Z0=Z0,E=E)
 json.dump(CM,open(D+'donnees/coffres_gt.json','w'));print('coffres possibles',{k[12:]:len(q)//4 for k,q in CM.items()})
 CO=[];rng=np.random.default_rng(3);co_=PB.contour_l(G);dd=PB.dedans(co_,up[:,0],up[:,1])&(up[:,1]>P9_V) if False else (PB.dedans(co_,up[:,0],up[:,1])|(np.min([PB.dpoly(up[:,0],up[:,1],PB.contour_b(n)) for n in PB.BAT],0)<0))&(up[:,2]>-5.2);M=W_[dd&(W_[:,0]%3==0)&(W_[:,1]%3==0)&(up[:,2]<70)];rng.shuffle(M);X=[];T={};Mp=M*E+[U0+E/2,V0+E/2,Z0];pr=np.zeros(len(M),bool)
 for q in inst:
