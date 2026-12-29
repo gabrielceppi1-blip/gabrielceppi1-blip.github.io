@@ -7,10 +7,10 @@ def S(nom,ou,obj,**k): T.append(dict(nom=nom,ou=ou,obj=[(*o[:4],o[4] if len(o)>4
 B=dict(bat=1);P=dict(sur=1);F_=90;C='rp_cone'
 # ---------------- 1. stations : entree et sortie, auvent, pompes, gonflage, citerne en livraison, prix
 S('station du port',(34,28,'asphalte',[('d',-10.6),('g',-10.6)]),[('entrepot_pp_station',0,4.3,0,B),*[('pp_pompe',u,-2.5,0,dict(sur=1,dz=.15)) for u in(-7.4,-4.7,-.8,1.9)],('cm_banc',-5.7,3.7,0,P),('tv_citadine',-6.1,.9,0,P),
- ('ca_gasoline',14.6,-5.6,0),('rp_gonfle',-13.6,-4.6,0),('rp_camion_citerne',12.6,4.2,0),('mo_benne',14.6,11.6,0),('rp_bacs_rang',-13.6,11.8,0),('rp_moto',-11.6,4.6,-90),('ca_huiles',-11.4,8.2,90),('mo_poubelle',10.2,-5.2,0)],pente=.017,fort=1)
+ ('ca_gasoline',14.6,-5.6,0),('rp_gonfle',-13.6,-4.6,0),('rp_camion_citerne',12.6,4.2,0),('mo_benne',14.6,11.6,0),('rp_bacs_rang',-13.6,11.8,0),('rp_moto',-11.6,4.6,-90),('ca_huiles',-11.4,8.2,90),('mo_poubelle',10.2,-5.2,0),('break_bleu',-11.6,-4.2,90)],pente=.017,fort=1)
 S('station des champs',(34,28,'asphalte',[('d',-10.6),('g',-10.6)]),[('entrepot_tv_station',0,4,-90,B),('break_bleu',1.2,-3.9,0,P),('ca_gasoline',-14.6,-5.6,0),('rp_gonfle',13.6,-5.2,0),('rp_camion_citerne',-13.6,3.4,180),('rp_charge',13.8,1.2,-90),
- ('rp_bacs_rang',13.6,11.8,0),('tf_palette',-14.6,11.4,8),('rp_scooter',12.6,6.6,-70)],pente=.024,fort=1)
-S('station de la grande route',(34,28,'asphalte',[('d',-10.6),('g',-10.6)]),[('entrepot_tv_station',0,4,-90,B),('pk_auto',1.2,-3.9,180,P),('tv_depanneuse',7.4,9.2,-90,P),('ca_gasoline',14.6,-5.6,0),('rp_gonfle',-13.8,-5.2,0),('pp_camion',-14.2,6.2,90),('rp_futs',13.4,11.4,0),('rp_pompe',12.9,-1.2,0),('mo_poubelle',12.3,2.2,0)],pente=.024,fort=1)
+ ('rp_bacs_rang',13.6,11.8,0),('tf_palette',-14.6,11.4,8),('rp_scooter',12.6,6.6,-70),('tv_citadine',12.1,1.2,90)],pente=.024,fort=1)
+S('station de la grande route',(34,28,'asphalte',[('d',-10.6),('g',-10.6)]),[('entrepot_tv_station',0,4,-90,B),('pk_auto',1.2,-3.9,180,P),('tv_depanneuse',7.4,9.2,-90,P),('ca_gasoline',14.6,-5.6,0),('rp_gonfle',-13.8,-5.2,0),('rp_camion_citerne',-12.8,4.8,0),('tv_citadine',-11.9,-4.8,90),('rp_futs',13.4,11.4,0),('rp_pompe',12.9,-1.2,0),('mo_poubelle',12.3,2.2,0)],pente=.024,fort=1)
 # ---------------- 2. police
 S('controle de police','route',[('tv_citadine',-4.6,1.1,180),('rp_police',2.2,1.1,-90),(C,-8.2,.3,0),(C,-9.8,.7,0),(C,5.8,.3,0),(C,7.4,.6,0),('rp_herisson',-11.8,1.5,15),('rp_barriere_police',-1.2,3.6,0),('rp_barriere_police',1.6,3.7,4)],fort=1,large=6.5)
 S('barrage de police','route',[('rp_police',-5.2,2.6,20),('gu_guerite',.4,3.6,0),('rp_jersey_raye',-2.0,.6,0),('rp_jersey',.4,.6,0),('rp_jersey_raye',2.8,.6,0),('rp_barriere_police',5.6,1.2,-8),('rp_barriere_tordue',8.0,1.6,14),('rp_generateur',4.0,4.4,0),('rp_phare',6.2,3.8,20)],fort=1)
@@ -19,13 +19,15 @@ S('depanneuse au travail','route',[('tv_depanneuse',-4.0,1.2,180),('auto2_citadi
 S('voiture en feu, pompiers','route',[('rp_epave_a',-4.6,2.4,-75),('rp_pompier',4.2,2.2,-90),('rp_incendie',.4,.7,0),(C,-8.4,.6,0),(C,-1.6,.5,0),('rp_barriere_rouge',-10.0,1.6,60)])
 # ---------------- 3. citernes
 S('chateau d eau',(24,18,'gravier',[('f',6)]),[('rp_chateau_eau',-5.4,2,0,B),('ca_cabanon_ocre',7,5.4,0,B),('rp_cuve_rouille',1.9,-1.6,0),('ca_cloture_a',-9.5,-7.6,0),('ca_cloture_a',-4.6,-7.6,0),('tf_palette',10.2,.6,10)],fort=1)
-S('grosse citerne',(26,20,'gravier',[('f',6.5)]),[('rp_cuve_grande',-5.4,2.4,0,B),('ca_cabanon_bleu',7.6,6.2,0,B),('rp_camion_citerne',2.4,-.6,180),('rp_cuve_gaz',-6.4,-7.4,0),('rp_futs',10.6,1.6,0),('vd_grille',-10.8,-6.6,90)],fort=1)
+G='vd_grille'
+S('grosse citerne',(28,22,'gravier',[('f',6.5)]),[('rp_cuve_grande',-5.8,3.4,0,B),('ca_cabanon_bleu',9.1,6.3,0,B),('ht_tuyaux',3.0,4.8,90),('rp_camion_citerne',2.6,-2.6,180),('rp_cuve_gaz',-7.6,-6.4,0),('gu_edicule',11.5,-4.6,90),('rp_futs',11.4,.6,0),('pu_tuyaux',-1.4,-6.2,90),
+ *[(G,u,10.3,0) for u in(-11.8,-7.8,-3.8,.2,8.2,12)],*[(G,-13.7,v,90) for v in(-8,-4,0,4,8)],*[(G,13.7,v,90) for v in(-8,-4,0,4,8)],*[(G,u,-10.4,0) for u in(-11.8,-7.8,-3.8,.2,11.6)]],fort=1)
 S('depot de carburant',(30,20,'asphalte',[('f',9)]),[('rp_cuves_rondes',-5.6,3.8,0,B),('rp_cuve_gaz',8.6,7.4,0),('rp_camion_citerne',12.2,-1.4,0),('rp_jersey',-10,-4.6,0),('rp_jersey_raye',-6.4,-4.6,0),('rp_jersey',-2.8,-4.6,0),('rp_fut_rouge',4.2,3.6,0),('rp_fut_noir',5.1,3.9,0),('gu_edicule',-10.8,-8.2,0)])
 # ---------------- 4. l'armee est venue, elle a tout laisse
 S('le camp de toile',(34,26,'terre',[('f',0)]),[('rp_tente_a',-9,6.6,0,B),('rp_tente_b',3.6,7.4,0,B),('fs_tente_mil',13,8,0,B),('rp_camion_bache',-14,-5.4,8),('rp_jeep',5.4,-5.2,-60),('gu_table_carte',-1.6,.6,10),('gu_radio',-4.4,.2,0),('rp_generateur',-1.9,9.6,90),('gu_brasero',1.4,-1.4,0),('rp_caisses',14.4,-.6,0),
  ('gu_sacs_c',-8.4,-10.6,90),('gu_sacs_l',-4.6,-11,90),('gu_sacs_c',8.2,-10.8,90),('bf_projecteur',14,-9.6,0),('rp_lit_camp',-10.6,-1.4,85),('rp_lit_camp',-7.8,-1.8,70),('rp_palette_bache',10.2,-1.6,6)],acl=4,fort=1)
 S('l helico pose',(32,28,'terre',[('f',0)]),[('rp_helico',0,2.2,18,B),('rp_camion_citerne',-13,3,0),('rp_futs',-13,9,20),('rp_caisses',13,4,0),('bf_projecteur',12.6,-9.6,0),('gu_sacs_l',12.4,10.6,0),('gu_sacs_c',-10.4,-10.6,90),('rp_phare',-6.6,-11,30),('rp_phare',6.6,-11,-30),('gu_caisses',-12.6,-4.6,80)],acl=4,fort=1)
-S('le radar',(30,22,'terre',[('f',-3)]),[('rp_radar',5,2.6,0,B),('rp_camion_fret',-11.4,3.6,0),('rp_groupe',-5.4,6.4,0),('gu_radio',-5.6,3.2,0),('gu_table_carte',-7.6,-.6,-20),('rp_herisson',-11.6,-8.4,20),('rp_herisson',-8.4,-8.8,70),('rp_herisson',9.6,-8.6,40),('gu_sacs_c',4.6,-7.4,90)],acl=4,fort=1)
+S('le radar',(30,22,'terre',[('f',-3)]),[('rp_radar',5,2.6,0,B),('rp_camion_fret',-11.4,3.6,0),('rp_groupe',-5.4,6.4,0),('gu_radio',-5.6,3.2,0),('gu_table_carte',-7.6,-.6,-20),('rp_herisson',-11.6,-8.4,20),('rp_herisson',-8.4,-8.8,70),('rp_herisson',9.6,-8.6,40),('gu_sacs_c',4.6,-7.4,90),('bf_projecteur',13.4,7.6,90),('bf_projecteur',-13,8.8,0),('rp_generateur',-9.0,8.6,0),('gu_caisses',11.4,-5.6,10)],acl=4,fort=1)
 S('la batterie',(28,20,'terre',[('f',-.6)]),[('rp_canon_b',-7.6,2.6,0),('rp_char',9.6,1.4,-12),('rp_camion_bache',2.4,4,0),('gu_caisse_m',-3.4,4.4,80),('gu_caisse_m',-3.2,.4,20),('gu_caisse_f',-3.6,2.2,60),('rp_caisses',-12.4,5.2,0),('gu_sacs_c',-10.4,-3.6,90),('gu_sacs_c',-5.8,-3.8,86),('rp_herisson',5,-7.6,30),('rp_herisson',12,-7.4,75),('fs_radio',5.6,8,0)],acl=4,fort=1)
 S('poste militaire','route',[('gu_guerite',-3.4,3.2,0),('gu_levante',.2,1.0,0),('rp_jersey',-6.6,.7,0),('rp_jersey',4.6,.7,0),('rp_jeep',4.6,4.4,-65),('gu_sacs_c',-7.6,3.7,0),('gu_brasero',.4,4.6,0),('rp_herisson',7.8,1.2,30)])
 S('le char abandonne','route',[('rp_char',-1.8,3.0,-78),('rp_caisses',6.2,3.0,0),('gu_caisse_m',-7.6,2.0,30),('rp_fut_noir',3.9,1.0,0),('rp_fut_jaune',2.6,6.2,0)])
@@ -66,3 +68,7 @@ S('la maison en chantier',(26,18,'terre',[('f',0)]),[('bf_toupie',-6.4,4.8,0),('
 S('la peche aux melons','route',[('rp_melons',-1.6,2.6,20),('rp_tracteur',3.4,3,-75),('ca_cageots',-4.6,1.6,0),('ca_lettres',6.8,.8,0)])
 S('la sieste du routier',(24,12,'asphalte',[('g',-2)]),[('pr_remorque',2.4,3.2,0),('rp_transats',-6.8,3.4,0),('mo_corbeille',-9.6,4.2,0),('ca_tablepique',9.6,-3.4,0)])
 S('le panneau et la caravane','route',[('gf_caravane_snack',-3.6,3.2,90),('ca_tablepique',1.4,3,0),('ca_tonneau',3.6,2,0),('rp_bac_jaune',5,2.4,0),('rp_bac_vert',5.9,2.4,0)])
+# scenes de bord de route refusees par le talus : une bande de terre aplanie, a 5 m au moins de la route (L, P, du, dv)
+for _n,(_L,_P,_u,_v) in {'accident':(29,9,-.2,2.6),'voiture en feu, pompiers':(21,9,-1.2,2.8),'le char abandonne':(18,12,-.4,3.4),'le largage':(15,9,1.6,3)}.items():
+    _t=next(t for t in T if t['nom']==_n);_t['ou']=(_L,_P,'terre',[]);_t['obj']=[(n,u-_u,v-_v,r,k) for n,u,v,r,k in _t['obj']]
+next(t for t in T if t['nom']=='hopital de campagne')['ou']=(24,16,'terre',[])

@@ -11,7 +11,7 @@ b=[k for k in C['bat'] if k.get('lieu')==q]
 if ',' in q: X0,Y0=map(float,q.split(','))
 else: X0,Y0=np.mean([(k['x'],k['y']) for k in b],0)
 KIT={}
-for f in sorted(glob.glob(S+'*/pret/*.json')+glob.glob(PR+'*.json')):
+for f in sorted(glob.glob(S+'*/pret/*.json'))+sorted(glob.glob(PR+'*.json')):
     try: j=json.load(open(f))
     except Exception: continue
     if isinstance(j,dict) and 'assets' in j and os.path.exists(f[:-5]+'.bin'):

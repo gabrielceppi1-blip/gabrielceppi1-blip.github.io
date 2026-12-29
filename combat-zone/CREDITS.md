@@ -773,3 +773,64 @@ Modèles 3D Sketchfab, allégés et recolorés :
 
 ## Écran du cinéma en plein air (29 décembre)
 - « Le Voyage dans la Lune », Georges Méliès, 1902, domaine public (auteur mort en 1938), https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_lune.jpg
+
+## Grands repères (29 décembre)
+- « Radio tower » par Gunnar Correa, CC Attribution, https://sketchfab.com/3d-models/radio-tower-4b3c733d8bfd4ee2b91dcbcd02670686
+- « Old Lighthouse » par Nirved Kamble, CC Attribution, https://sketchfab.com/3d-models/old-lighthouse-19e1ff049db74dc8b6173976417c1048
+- « Railway Gun Howitzer » par trolosqlfod, CC Attribution, https://sketchfab.com/3d-models/railway-gun-howitzer-73c19fe0cc4943948da076762682b4da
+- « Beached Old Submarine PBR Scan » par Pers Scans, CC Attribution, https://sketchfab.com/3d-models/beached-old-submarine-pbr-scan-702b2386ddce4b71ab283095b4cbd52b
+- « Pack of old towers in ruins » par JB3D, CC Attribution, https://sketchfab.com/3d-models/pack-of-old-towers-in-ruins-f213359c6cbb4c29bf8880764faa0fb8
+- « Angel (old marble version) » par SebastianSosnowski, CC Attribution, https://sketchfab.com/3d-models/angel-old-marble-version-2c879fc654b44f5e8d12527948535b51
+- « Fort Amherst Bomb » par artfletch, CC Attribution, https://sketchfab.com/3d-models/fort-amherst-bomb-80ae085311c1407594ee6fcd71f4ea03
+- « Train_boxcar_small » par zairiq zairiq, CC Attribution, https://sketchfab.com/3d-models/train-boxcar-small-b5c4c69585a64c269343bd337f8c187f
+- « River Barge Amar » par martyn169, CC Attribution, https://sketchfab.com/3d-models/river-barge-amar-8d56ba310e654b8da3413c27ff0e4ed1
+
+## Remplissage de la map (29 décembre)
+- « Fairheaven LT '80 Cop Cruiser - Low poly model » par Daniel Zhabotinsky, CC Attribution, https://sketchfab.com/3d-models/fairheaven-lt-80-cop-cruiser-low-poly-model-61766c1e6e1e4b2b803c174f33433a74
+- « Large Industrial Storage Tanks » par Duane's Mind, CC Attribution, https://sketchfab.com/3d-models/large-industrial-storage-tanks-bd3ac97071104b64bc388a155b64f79e
+- « Water Tower Water Tanker_14_MB » par Mehdi Shahsavan, CC Attribution, https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219
+- « Cardboard recycling bin » par Bee.Lucas, CC Attribution, https://sketchfab.com/3d-models/cardboard-recycling-bin-3d436b0b30a24114b407467496091e5e
+- « Garbage Bin » par Rob Ortiz, CC Attribution, https://sketchfab.com/3d-models/garbage-bin-fba6b5a8afdd4eb0a43be29aabceb3d6
+- « Jeep » par rajibkc, CC Attribution, https://sketchfab.com/3d-models/jeep-ae6528c1735848a99de368936413fb9b
+- « Large militery tent » par challe3d, CC Attribution, https://sketchfab.com/3d-models/large-militery-tent-bd3d3d8afa3c4a5097d3d22911d6a921
+- « Tent » par VENIKAMEN, CC Attribution, https://sketchfab.com/3d-models/tent-979c0784868b4fdeb2b4563f65e0b5b4
+- « Camping bed (comfort not guaranteed) » par Freyorr Res Bina, CC Attribution, https://sketchfab.com/3d-models/camping-bed-comfort-not-guaranteed-6c9d6c64d2634ddeabd625d704862175
+- « Farm Combiner – 3D Modeled & Textured » par Parham Mazloumin, CC Attribution, https://sketchfab.com/3d-models/farm-combiner-3d-modeled-textured-b3ed2a4e851948929e15363579ea775b
+- « New York Hot Dog Cart » par Outlier Spa, CC Attribution, https://sketchfab.com/3d-models/new-york-hot-dog-cart-d363905ab6db442789acf06e031e2b21
+- « Abandoned Playground » par sergeilihandristov, CC Attribution, https://sketchfab.com/3d-models/abandoned-playground-fee40d7bf3e24de5b694d7aa3486066a
+- « Diesel generator » par epilogueronin, CC Attribution, https://sketchfab.com/3d-models/diesel-generator-7a0b72c7d01944a8aafab59d44eb120e
+- « Rusted Tank storage » par Mkc, CC Attribution, https://sketchfab.com/3d-models/rusted-tank-storage-57be2eaf4d6b4d2980bcee4ccb35f780
+- « water tower » par Lora, CC Attribution, https://sketchfab.com/3d-models/water-tower-1c2f86dc8f794c85a91706d401d104db
+- « Motorcycle - Custom Bike "JAWA" (LOW-POLY) » par kreems, CC Attribution, https://sketchfab.com/3d-models/motorcycle-custom-bike-jawa-low-poly-13771fe558604aedae09b5157029e790
+- « Old Scooter » par Nadia Ribitis, CC Attribution, https://sketchfab.com/3d-models/old-scooter-5e9b5072b2224ba982366490ad5f31d9
+- « Barrier & Traffic Cone Pack » par Sabri Ayeş, CC Attribution, https://sketchfab.com/3d-models/barrier-traffic-cone-pack-23c4dfca76a24bf0b21894847867af2a
+- « Simple Leopard 2 » par Malcolm Hopper, CC Attribution, https://sketchfab.com/3d-models/simple-leopard-2-b950debdcfde48aabe69d9ae1710bd1c
+- « Construction Site Light - 4096px² » par Mark Peters, CC Attribution, https://sketchfab.com/3d-models/construction-site-light-4096px2-6715ecfea9ed4dcca99bb2fe2641579a
+- « ping pong » par alixor22, CC Attribution, https://sketchfab.com/3d-models/ping-pong-c954dcfaec2744e381a30d09afbb6e47
+- « Rusty Soviet Slide » par shtran, CC Attribution, https://sketchfab.com/3d-models/rusty-soviet-slide-ed352ad8725a47c79c786ddc398936ed
+- « Playground » par Tetiana_Andronova, CC Attribution, https://sketchfab.com/3d-models/playground-7901a2157cd94deda3d1e9621f9f04fc
+- « Barbecue grill » par MyVisoin, CC Attribution, https://sketchfab.com/3d-models/barbecue-grill-d2b1e612f17141f3ae8921167ca91efb
+- « umbrella, wooden chair » par quyrommap, CC Attribution, https://sketchfab.com/3d-models/umbrella-wooden-chair-f5c2c70847bf43b9a6d2ce30126bb347
+- « Beach table » par Jayson Stauffer, CC Attribution, https://sketchfab.com/3d-models/beach-table-e559392994e04527b3f5ee35a8c3c418
+- « Pile of Old Tires » par Оrрндп ЯТG, CC Attribution, https://sketchfab.com/3d-models/pile-of-old-tires-3ee27bba4aa7400aac276fb07d47cb21
+- « Old Well with Hanging Bucket » par Glowbox 3D, CC Attribution, https://sketchfab.com/3d-models/old-well-with-hanging-bucket-7fa29793eff14a7587ee0af15446a675
+- « The statue of St. Jan Nepomucký » par 3dhdscan, CC Attribution, https://sketchfab.com/3d-models/the-statue-of-st-jan-nepomucky-6b559515f88449138a9366d22b0ccaed
+- « Ancient Ruins ARC - (Low Poly) » par Berk Gedik, CC Attribution, https://sketchfab.com/3d-models/ancient-ruins-arc-low-poly-d6ae5d9b0a2f4ac582965e0dda9e4f2e
+- « Abbey Wall Ruins » par tonyflanagan, CC Attribution, https://sketchfab.com/3d-models/abbey-wall-ruins-37936ba6a1674f15be60075315469a43
+- « Melon Cart » par disco, CC Attribution, https://sketchfab.com/3d-models/melon-cart-ebe4f604a0af4a1986d6f2690d2d3b6d
+- « Free Burned Police Cars » par Renafox, CC Attribution, https://sketchfab.com/3d-models/free-burned-police-cars-ad16f7085cb047b494997cf9efed5059
+- « Mi-24 Hind » par Duane's Mind, CC Attribution, https://sketchfab.com/3d-models/mi-24-hind-004d68143e1a4df88e136dbc0a05f181
+- « Wind Turbine » par Shivansh Singh, CC Attribution, https://sketchfab.com/3d-models/wind-turbine-285032402a8543ae8bf3e3c4d8c9f98a
+- « Excavator Animation » par tori1243, CC Attribution, https://sketchfab.com/3d-models/excavator-animation-940258497f9f4eba9710bb359a9e777e
+- « P-18 Terek Radar (Spoon Rest D) on Ural-4320 » par xFORTUNAx, CC Attribution, https://sketchfab.com/3d-models/p-18-terek-radar-spoon-rest-d-on-ural-4320-5958ea3b6776430e9df24e5cb1b2d5bc
+- « D-30 howitzer » par 42manako, CC Attribution, https://sketchfab.com/3d-models/d-30-howitzer-0f37641766054d9c9ff0666158b26426
+- « Gasoline pump » par Artem Goyko, CC Attribution, https://sketchfab.com/3d-models/gasoline-pump-b5a77ed450b64dac9141da87fc7d4c64
+- « Tire inflator station - Free 3D Model » par Horrd, CC Attribution, https://sketchfab.com/3d-models/tire-inflator-station-free-3d-model-8efd65102c454580afee2d074cea099f
+- « EV Charger - Generic low poly » par LagzDesign, CC Attribution, https://sketchfab.com/3d-models/ev-charger-generic-low-poly-dd82fa534ef44037b840943a9c4f1fa7
+- « GuardRail and Terminal » par xplanepilot, CC Attribution, https://sketchfab.com/3d-models/guardrail-and-terminal-693dee3dc6a1495f90ab0ba1f8237cb4
+- « Glass recycling bin » par Bee.Lucas, CC Attribution, https://sketchfab.com/3d-models/glass-recycling-bin-d69838a4110946b7a315a88a32ecc3a6
+- « Rusted Czech Hedgehog » par Kane Griffiths, CC Attribution, https://sketchfab.com/3d-models/rusted-czech-hedgehog-cfa712e8851a4881989ea890bfc6910e
+- « T - Bollard » par Sebastian Webster, CC Attribution, https://sketchfab.com/3d-models/t-bollard-e7e5f9b0c9c046869e81dd2fecd9dbc1
+- « Tarp-Covered Palettes » par dayuchuu, CC Attribution, https://sketchfab.com/3d-models/tarp-covered-palettes-f0eb9522edf14d94baf9f748f3a2e843
+- « Cement Bag Pallet » par Aparicio Silva 3D, CC Attribution, https://sketchfab.com/3d-models/cement-bag-pallet-27f71d7b2cfc4e0ea988ce260466d292
+- « Low Poly | Closed Barrels » par Anna Denisova, CC Attribution, https://sketchfab.com/3d-models/low-poly-closed-barrels-8df46c47099a4b9d9bc4a69edcad1b88

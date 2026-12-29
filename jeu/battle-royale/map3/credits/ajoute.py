@@ -2,11 +2,11 @@
 import re,glob,sys,html
 R='/home/user/gabrielceppi1-blip.github.io/';Q='/tmp/claude-0/s/676820219990/scratchpad/equipes/'
 M=open(R+'combat-zone/CREDITS.md').read();J=open(R+'jeu/menus/code/credits.js').read()
-NOM={'mobilier':'Mobilier de rue','campagne':'Campagne','details':'Détails et murets','guerre':'Traces de guerre','hopital29':'Hôpital','fete29':'Fête foraine','petits4':'Casse et terrain vague','plage':'Plage','routes':'Routes'}
+NOM={'mobilier':'Mobilier de rue','campagne':'Campagne','details':'Détails et murets','guerre':'Traces de guerre','hopital29':'Hôpital','fete29':'Fête foraine','petits4':'Casse et terrain vague','plage':'Plage','routes':'Routes','modeles':'Remplissage de la map','idees':'Grands repères'}
 id_=lambda u:u.rstrip('/ ;').split('-')[-1] if 'sketchfab' in u else u.rstrip('/ ;')
 T=[];douteux=[]
-for f in sorted(glob.glob(Q+'*/CREDITS_AJOUT.txt')+glob.glob(Q+'*/donnees/CREDITS_AJOUT.txt')):
-    eq=f[len(Q):].split('/')[0]
+for f in sorted(glob.glob(Q+'*/CREDITS_AJOUT.txt')+glob.glob(Q+'*/donnees/CREDITS_AJOUT.txt')+glob.glob(Q+'remplit/*/CREDITS_AJOUT.txt')):
+    eq=f[len(Q):].replace('remplit/','').split('/')[0]
     if eq not in NOM: continue
     for l in open(f,encoding='utf8'):
         u=re.search(r'https://(?:sketchfab\.com/3d-models|polyhaven\.com/a|www\.loc\.gov/item)/[^\s|;),]+',l)

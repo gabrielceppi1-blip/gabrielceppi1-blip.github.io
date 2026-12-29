@@ -12,7 +12,7 @@ def aplat(H,pts):
     """meme calcul que voies/pose_neuf.py : le plan moyen du sol dans le polygone, raccord de 5 m"""
     from PIL import Image,ImageDraw
     i=Image.new('L',H.shape[::-1]);ImageDraw.Draw(i).polygon([(x+1280,1280-y) for x,y in pts],fill=1);m=np.array(i)>0;y,x=np.nonzero(m);p=np.linalg.lstsq(np.c_[x,y,np.ones(len(x))],H[m],rcond=None)[0];b=(slice(max(0,y.min()-6),y.max()+7),slice(max(0,x.min()-6),x.max()+7));Y,Z=np.mgrid[b];f=np.clip(1-edt(~m[b])/5,0,1);H[b]=H[b]*(1-f)+(p[0]*Z+p[1]*Y+p[2])*f
-def place(a,t,x,y,cap,mi,essai=True):
+def place(a,t,x,y,cap,mi,essai=True,main=0):
     """les objets de la scene avec leur hauteur ; essai : None si un seul ne tient pas ; sinon la liste de ceux qui tiennent"""
     o=[];zb=a.X.sol(x,y);g=-1 if mi else 1
     for n,u,v,r,k in t['obj']:
@@ -20,8 +20,8 @@ def place(a,t,x,y,cap,mi,essai=True):
         if k.get('sur'): z=zb+k['dz'] if 'dz' in k else zb if t['obj'][0][0]=='entrepot_tv_station' else a.X.sol(X_,Y_)
         elif k.get('bat'):
             z=a.ok(n,X_,Y_,r,m=.2,dz=.95,liens=False,non=DUR|R.ROUTE)
-            if z is not None: z=zb=float(a.sols(a.monde(n,X_,Y_,r)).max())-.05 if n.startswith(('entrepot','rp_ch','rp_cu')) else z
-        else: z=a.ok(n,X_,Y_,r,m=.15,non=DUR|R.ROUTE|R.PT)
+            if z is not None: z=zb=float(a.sols(a.monde(n,X_,Y_,r)).max())-.05 if n.startswith(('entrepot','rp_ch')) else z
+        else: z=a.ok(n,X_,Y_,r,m=.15,non=DUR|R.ROUTE|(0 if main else R.PT),liens=not main)      # main : place choisie a la main, elle passe avant les chemins de bots
         if z is None:
             if essai: a.rate=n;return None
             a.X.refus.append((t['nom'],n))
@@ -33,15 +33,35 @@ def met(a,t,o):
     for n,x,y,r,z,k in o:
         a.met(n,x,y,r,t['nom'],1,z)
         if n.startswith('entrepot'): a.X.C['bat'].append(dict(n=n,voulu=n,x=round(x,3),y=round(y,3),z=round(z,3),tour=round(r,2),lieu=t['nom'].upper()))
+VEG=('arbre','sapin','buisson','ca_buisson','rocher_0','souche')
+def defriche(X,J,W):
+    """enterre (-500, comme a_oter.json) les arbres et buissons des cours, des acces et des scenes choisies a la main"""
+    from PIL import Image,ImageDraw
+    i=Image.new('L',X.H.shape[::-1]);d=ImageDraw.Draw(i);p=lambda q:[(x+1280,1280-y) for x,y in q]
+    for s in J:
+        if not s.get('main'): continue
+        if s.get('cour'): d.polygon(p(s['cour']),fill=1)
+        else:
+            for n,u,v,_,_ in W[s['nom']]['obj']: x,y=p([rep(s['x'],s['y'],s['cap'],-u if s['mi'] else u,v)])[0];k=min(3.6,X.rayon(n));d.ellipse((x-k,y-k,x+k,y+k),fill=1)
+    for v in json.load(open(ICI+'acces.json')): d.line(p(v['pts']),fill=1,width=int(v['l']+1))
+    m=edt(np.array(i)==0)<=2.6;o=0
+    for n,l in X.C['inst'].items():
+        if not n.startswith(VEG): continue
+        for I in(l,X.PL['inst'].get(n,[])):
+            for q in I:
+                if q[2]>-100 and 0<=1280-q[1]<2560 and 0<=q[0]+1280<2560 and m[int(1280-q[1]+.5),int(q[0]+1280.5)]: q[2]=-500.;o+=1
+    print('arbres et buissons enterres',o//2)
 def pose(X):
-    a=R.A(X);J=json.load(open(ICI+'sites.json'));W={t['nom']:t for t in T};n0=len(X.neufs);tot=0
+    J=json.load(open(ICI+'sites.json'));W={t['nom']:t for t in T};n0=len(X.neufs);r0=len(X.refus);tot=0;defriche(X,J,W)
     for s in J:
         if s.get('cour'): aplat(X.H,s['cour'])
+    a=R.A(X)
     for s in J:
-        t=W[s['nom']];o=place(a,t,s['x'],s['y'],s['cap'],s['mi'],False);tot+=len(t['obj'])
+        t=W[s['nom']];o=place(a,t,s['x'],s['y'],s['cap'],s['mi'],False,s.get('main',0));tot+=len(t['obj'])
         if len(o)*2<len(t['obj']): X.refus.append((t['nom'],'SCENE PERDUE'));continue
         met(a,t,o)
     print('SCENES',len(J),'objets',len(X.neufs)-n0,'sur',tot,'; chemins de bots touches',a.coupes)
+    print('SCENES refusees',X.refus[r0:])
 # ------------------------------------------------------------------ choix des places (hors jeu)
 class Choix:
     def __init__(s,X):

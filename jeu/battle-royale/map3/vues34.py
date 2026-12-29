@@ -1,0 +1,18 @@
+"""vues34.py a1,a2,... : photos A PIED du remplissage (V3.4), 2 vues par lot ; memes aides que vues33.py."""
+import sys as _s;_k=_s.argv[1].split(',') if len(_s.argv)>1 else None;_s.argv=_s.argv[:1]
+exec(open('/tmp/claude-0/s/676820219990/scratchpad/equipes/final/vues33.py').read().split("pied('v1_")[0]);O.clear()
+pour={a['nom']:a for a in json.load(open(S+'remplit/scenes/sites.json'))}
+def scene(nom,cle,d=20,haut=2.4,az=None):              # l'oeil du cote de la route, ou a l'angle demande
+    a=pour[cle];x,y=a['x'],a['y']
+    if az is None:
+        b=min((float(np.hypot(*(np.array(w['P'])*[1,-1]-[x,y]).T).min()),n) for n,w in W.items());q=np.array(W[b[1]]['P'])*[1,-1];q=q[np.hypot(*(q-[x,y]).T).argmin()];az=math.degrees(math.atan2(q[1]-y,q[0]-x))+25
+    ciel(nom,x,y,d,haut,az,1.2)
+vu('a1_foret',610,700,1.5,14,40);vu('a2_foret2',690,640,1.5,14,40);vu('a3_douce_camp',-507,417,1.2,5,30);ciel('a4_douce_loin',-507,417,190,-34,100,0)
+g=json.load(open(S+'remplit/scenes/../montagnes/plan.json')) if __import__('os').path.exists(S+'remplit/montagnes/plan.json') else None
+ciel('a5_tours_loin',394,-78,330,6,215,45);ciel('a6_parvis',400,-70,46,2.2,215,14)
+scene('b1_police','controle de police',22);scene('b2_barrage','barrage de police',22);scene('b3_depanneuse','depanneuse au travail',20);scene('b4_convoi','le convoi detruit',24);scene('b5_basket','terrain de basket',24);scene('b6_jeux','aire de jeux',22);scene('b7_eau','chateau d eau',34)
+for i,n in enumerate(('station du port','station des champs','station de la grande route','grosse citerne','le camp de toile','l helico pose','la batterie','accident','poste militaire','hopital de campagne','voiture en feu, pompiers','le largage')):
+    if n in pour: scene('c%d_%s'%(i+1,n.replace(' ','').replace(',','')[:14]),n,34 if 'station' in n or 'camp' in n else 26)
+for i,(n,x,y) in enumerate((('aqueduc',-140,-496),('lac',290,330),('cinema',330,-540))): vu('d%d_%s'%(i+1,n),x,y,2,18,45)
+L=[l for l in O if not _k or l.split('|')[0].split('_')[0] in _k]
+open('jeu/sortie/v34.vues','w').write(';'.join(L));print([l.split('|')[0] for l in L])
