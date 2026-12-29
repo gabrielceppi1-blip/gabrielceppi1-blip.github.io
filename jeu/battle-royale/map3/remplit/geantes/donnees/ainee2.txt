@@ -1,0 +1,139 @@
+# ---------------------------------------------------------------- outils art deco (planche gt_deco, granit) puis L AINEE refaite : socle de granit, cinq retraits, loggia, horloge, lanterne et fleche
+GRA,DEC='ind_im_enduit_gt_granit','ind_signes_gtd';MATL[GRA]=dict(couleur='gt_granit_col.webp',relief='gt_granit_nor.webp',rugosite=.42,metal=0.,verre=False);COTE[GRA]=2.4;MATL[DEC]=dict(couleur='gt_deco_col.webp',relief='gt_deco_nor.webp',rugosite=.6,metal=0.,verre=False)
+def deco(B,r,q,k,z=.0,part=None):
+    """one picture of the art deco sheet on q=(a0,a1,y0,y1) at depth z; part: share of its width"""
+    a,b_,w,h=CE2[k];u0,v0,u1,v1=(a+3)/2048,(b_+3)/2048,(a+w-3)/2048,(b_+h-3)/2048
+    if part: u0,u1=u0+(u1-u0)*part[0],u0+(u1-u0)*part[1]
+    B.face(r,[(q[0],q[2],z),(q[1],q[2],z),(q[1],q[3],z),(q[0],q[3],z)],DEC,0,uv=np.array([(u0,v1),(u1,v1),(u1,v0),(u0,v0)]))
+_lettre=lettre
+def lettre(B,r,k,x,y,w,dz=.03):
+    if k not in CE2: return _lettre(B,r,k,x,y,w,dz)
+    h=w*CE2[k][3]/CE2[k][2];B.loin and w*h<3 or B.moyen and w*h<.5 or deco(B,r,(x-w/2,x+w/2,y-h/2,y+h/2),k,dz)
+def pan_t(B,p,q,Zs,e0,mur,g=0,coin=.8,pw=.8,mod=2.4,som=1.,tech=(),al='allege',sous=.72,sur=.5,fb=VE_,sail=.22,col=True,verre=None):
+    """one side of a tier: tall piers from bottom to top, between them dark strips (window, bronze panel, window...); the piers end above the parapet in two steps"""
+    r,L=FA.repere(p,q);z0,z1=Zs[0],Zs[-1];col and B.bloc(r,0,L,z0,z1+(.8 if som else 0),-.3,.06)
+    if L<1.7: bo(B,r,0,L,z0,z1+(.8 if som else 0),-.3,0,mur,'zZY' if som else 'Z');return r,L
+    n=max(1,round((L-2*coin+pw)/mod));s=(L-2*coin-(n-1)*pw)/n;A=[coin+i*(s+pw) for i in range(n)];PI_=[(0.,coin,.10)]+[(a+s,a+s+pw,sail) for a in A[:-1]]+[(L-coin,L,.10)];Y_=[(z+sous,Zs[i+1]-sur) for i,z in enumerate(Zs[:-1])]
+    for j,(a,b_,d) in enumerate(PI_):
+        bo(B,r,a,b_,z0,z1,-.26,d,mur,'xXZ')
+        if som: bo(B,r,a,b_,z1,z1+som*.95,-.3,d,mur,'xXZYz')
+        if not B.loin: m,w=(a+b_)/2,(b_-a)*.24;bo(B,r,m-w,m+w,z0,z1+som*1.5,(-.2 if som else d-.02),d+.13,mur,'xXZYz' if som and B.pres else 'xXZY')
+    for i,a in enumerate(A):
+        b_=a+s;c=(a+b_)/2;tt=[k for k in range(len(Y_)) if e0+k in tech]
+        if verre: bo(B,r,a,b_,z0,z1,-.24,-.2,verre,'Z')
+        else: FA.vitre(B,r,a,b_,Y_[0][0],Y_[-1][1],-.2,(g*37+i*3+e0,e0+1)) if not B.pres else [FA.vitre(B,r,a,b_,*y,-.2,(g*37+i*3+(e0+k)*5,e0+k+1)) for k,y in enumerate(Y_) if k not in tt]
+        for k in range(len(Y_)+1):       # les panneaux de bronze entre deux fenetres
+            u,v=(z0 if k==0 else Y_[k-1][1]),(z1 if k==len(Y_) else Y_[k][0])
+            if v-u>.95 and not B.loin: deco(B,r,(a,b_,u,v),al if (k+e0)%4 else 'allege2',-.08)
+            else: bo(B,r,a,b_,u,v,-.2,-.08,PE,'Z',fb)
+            if B.pres: 0<k and bo(B,r,a,b_,u-.05,u,-.2,-.05,PE,'yZ',DORE);k<len(Y_) and bo(B,r,a,b_,v-.05,v+.03,-.2,-.03,PIE,'yYZ')
+        for k in tt: deco(B,r,(a,b_,*Y_[k]),'persienne',-.1) if not B.loin else bo(B,r,a,b_,*Y_[k],-.2,-.1,PE,'Z',SOMBRE)
+        if not B.loin: s>1.1 and bo(B,r,c-.06,c+.06,z0,z1,-.2,.0,PE,'xXZ' if B.pres else 'Z',fb)
+        if B.pres and not verre:
+            for k,(u,v) in enumerate(Y_):
+                m=max(1,round((v-u)/1.35))
+                if k not in tt: [bo(B,r,a,b_,u+(v-u)*h/m-.03,u+(v-u)*h/m+.03,-.2,-.13,PE,'Z',fb) for h in range(1,m)] if m>1 else bo(B,r,a,b_,u+(v-u)*.68,u+(v-u)*.68+.05,-.2,-.13,PE,'Z',fb)
+        if som:
+            bo(B,r,a,b_,z1,z1+.8*som,-.3,.0,mur,'zZY');B.loin or deco(B,r,(a,b_,z1-.06,z1+.52),'frise',.015,(.0,min(1.,s/8.)))
+    return r,L
+def cont(R_,nx=0.,ny=0.):
+    """the outline of a tier: a rectangle whose two front corners are cut in steps, open at the back for the staircase. [(p, q), ...]"""
+    x0,x1,y0,y1=R_;S_1=[((x0+nx,y0),(x1,y0)),((x1,y0),(x1,-1.99)),((x1,1.99),(x1,y1)),((x1,y1),(x0+nx,y1))]
+    return S_1+([((x0,y1),(x0,y0))] if not nx else [((x0+nx,y1),(x0+nx,y1-ny)),((x0+nx,y1-ny),(x0,y1-ny)),((x0,y1-ny),(x0,y0+ny)),((x0,y0+ny),(x0+nx,y0+ny)),((x0+nx,y0+ny),(x0+nx,y0))])
+def gradin(B,R_,nx,ny,k0,k1,mur,g,**k):
+    [pan_t(B,p,q,[Z(i) for i in range(k0,k1+1)],k0,mur,g+j,**k) for j,(p,q) in enumerate(cont(R_,nx,ny))];x0,x1,y0,y1=R_;z=Z(k1)
+    if k.get('som',1.): rebord(B,(x0,x1,y0+ny,y1-ny),z,'ind_vt_toit');nx and [(bx(B,SOL,x0+nx,x1,a,b_,z-.25,z,'ind_vt_toit','Z'),B.bloc(SOL,x0+nx,x1,a,b_,z-.25,z)) for a,b_ in((y0,y0+ny),(y1-ny,y1))]
+def aigle(B,x,y,z,a,f=1.,t=DORE):
+    """a gilded art deco eagle, wings folded, looking to the local +x"""
+    r=sols(x,y,z,a);b=lambda *q,fa='xXyYZ',t=t:B.boite(r,*[v*f for v in q],PE,fa,t);b(-.35,.25,-.34,.34,0,1.2);b(-.14,.34,-.2,.2,1.2,1.86)
+    if B.loin: return
+    b(.25,.44,-.27,.27,.15,1.02);b(.34,.62,-.075,.075,1.5,1.7,fa='xXyYzZ',t=OCRE if 0 else SOMBRE);b(-.24,.42,-.12,.12,1.86,1.95)
+    for s in(-1,1):
+        for i,(u,v,w) in enumerate(((-.72,.12,1.62),(-.66,-.02,1.32),(-.6,-.16,1.0))): b(u,v,*sorted((s*(.34+.13*i),s*(.47+.13*i))),.06,w)
+        B.pres and [b(-.7,.13,*sorted((s*.47,s*.49)),.3+.3*i,.34+.3*i,t=SOMBRE) for i in range(4)];b(.1,.5,*sorted((s*.1,s*.26)),-.05,.12)
+    B.bloc(r,-.6*f,.45*f,-.6*f,.6*f,0,1.6*f)
+def socle_(B,x,y,z,a,h,m): bx(B,SOL,x-a,x+a,y-a,y+a,z,z+h,m,'xXyYZ',0,True);B.loin or [bx(B,SOL,x-a-d,x+a+d,y-a-d,y+a+d,z+u,z+v,PIE,'xXyYzZ') for d,u,v in((.08,h-.18,h),(.1,0,.22))]
+def torchere(B,x,y,z,f=1.):
+    """a great square lantern in steps, lit"""
+    k=lambda a,u,v,m,fa='xXyYZ',t=0:bx(B,SOL,x-a*f,x+a*f,y-a*f,y+a*f,z+u*f,z+v*f,m,fa,t);k(.3,0,1.5,'ind_lampe','xXyY');k(.42,1.5,1.66,PE,'xXyYzZ',DORE);k(.28,1.66,1.95,PE,'xXyYZ',VE_);k(.14,1.95,2.3,PE,'xXyYZ',DORE)
+    if not B.loin: k(.42,0,.14,PE,'xXyYZ',DORE);[bx(B,SOL,x+(s*.33-.05)*f,x+(s*.33+.05)*f,y+(q*.33-.05)*f,y+(q*.33+.05)*f,z,z+1.5*f,PE,'xXyY',VE_) for s in(-1,1) for q in(-1,1)]
+    B.bloc(SOL,x-.4*f,x+.4*f,y-.4*f,y+.4*f,z,z+2.*f);B.lampes.append((x,y,z+.8*f,(1.5,1.15,.7),7.,False))
+def portail(B,z,zc,nom):
+    """the great entrance, two floors high: granite pylons in steps, a bronze and glass screen, a sunburst, the marquee and the name"""
+    r,L=FA.repere((-7.5,3.),(-7.5,-3.));a=3.;P=lambda *q,f='xXYZ',m=GRA,t=0:bo(B,r,*q,m,f,t)
+    for s in(-1,1):
+        S=lambda u,v:sorted((a+s*u,a+s*v));P(*S(2.42,3.02),-.9,zc+2.1,-.3,.62,f='xXYZz');P(*S(1.98,2.42),-.9,zc+1.2,-.3,.40,f='xXYZz');P(*S(1.62,1.98),-.9,zc+.3,-.1,.22)
+        if not B.loin: deco(B,r,(*S(2.5,2.94),zc-2.2,zc+1.6),'ble',.635);P(*S(2.36,3.08),zc+2.1,zc+2.3,-.34,.7,f='xXyYZz',m=PE,t=DORE);P(*S(1.98,2.42),zc+1.2,zc+1.32,-.3,.45,f='xXyYZ',m=PE,t=DORE)
+    P(a-1.98,a+1.98,zc-.5,zc+.55,-.3,.12,f='yYZz');P(a-1.3,a+1.3,zc+.55,zc+1.5,-.3,.12,f='xXYZz');P(a-.6,a+.6,zc+1.5,zc+2.5,-.3,.12,f='xXYZz');B.bloc(r,0,L,zc-.5,zc+1.,-.3,.5)
+    FA.vitre(B,r,a-1.62,a+1.62,z+3.35,zc-2.1,-.12,(3,2));B.loin and bo(B,r,a-1.62,a+1.62,zc-2.1,zc-.5,-.1,.02,PE,'Z',DORE) or deco(B,r,(a-1.62,a+1.62,zc-2.12,zc-.5),'soleil',.02);P(a-1.62,a+1.62,z+2.75,z+3.35,-.24,.1,f='yYZ')
+    if B.loin: P(a-2.75,a+2.75,z+3.05,z+3.45,0,2.3,f='xXyYZ',m=PE,t=VE_);return
+    for i in range(7): x=a-1.62+3.24*i/6;P(x-.045,x+.045,z+3.35,zc-2.12,-.12,.02 if i%2 else .10,f='xXZ',m=PE,t=DORE if i%2==0 else VE_)
+    [P(a-1.62,a+1.62,y-.04,y+.04,-.12,.0,f='yYZ',m=PE,t=VE_) for y in(z+4.4,z+5.45)]
+    # la marquise : lame de bronze, dessous eclaire, deux tirants, le nom debout sur le bord
+    P(a-2.75,a+2.75,z+3.05,z+3.42,.0,2.3,f='xXyYZ',m=PE,t=VE_);[P(a-2.75-d,a+2.75+d,z+u,z+v,.62 if d else 0,2.3+d,f='xXyYZ',m=PE,t=DORE) for d,u,v in((.05,3.05,3.13),(.05,3.34,3.42))];B.bloc(r,a-2.75,a+2.75,z+3.05,z+3.42,0,2.3)
+    [bo(B,r,a+x-.75,a+x+.75,z+3.03,z+3.05,y,y+.22,'ind_lampe','y') for x in(-1.75,0.,1.75) for y in(.5,1.1,1.7)];B.lampes.append((-8.9,0.,z+2.6,(1.7,1.4,.95),8.,False))
+    [B.barre(r.p(a+s*2.3,z+3.4,2.1),r.p(a+s*2.3,z+6.2,.55),Z3,.06,.06,PE,DORE) for s in(-1,1)];w=4.3;h=w*224/1280;P(a-w/2-.06,a+w/2+.06,z+3.42,z+3.5+h,2.12,2.2,f='xXyYzZ',m=PE,t=VE_);deco(B,r,(a-w/2,a+w/2,z+3.46,z+3.46+h),nom,2.215)
+    for s in(-1,1): x=a+s*3.72;deco(B,r,(x-.56,x+.56,z+.9,z+3.14),'aile',.03);[bo(B,r,*q,0,.07,PE,'xXyYZ',DORE) for q in((x-.62,x-.56,z+.84,z+3.2),(x+.56,x+.62,z+.84,z+3.2),(x-.56,x+.56,z+.84,z+.9),(x-.56,x+.56,z+3.14,z+3.2))]
+    q=FA.repere((-8.12,3.),(-8.12,-3.))[0];[FA.lanterne_mur(B,q,a+s*2.72,z+1.85,1.15) for s in(-1,1)]
+    # les deux portes ouvertes, dans leur cadre
+    for x0,x1 in((a-1.62,a-1.55),(a+1.55,a+1.62),(a-.2,a+.2)): bo(B,r,x0,x1,z,z+2.75,-.24,.08,PE,'xXYZ',DORE if x1-x0>.2 else VE_)
+    bo(B,r,a-1.62,a+1.62,z+2.3,z+2.75,-.24,.06,PE,'xXyYZ',VE_)
+    for s in(-1,1): battant(B,r,*((a+.2,a+1.55) if s>0 else (a-1.55,a-.2)),z,z+2.3,VE_,.24,82,s<0)
+def couronne(B,zr,m):
+    """above the roof: a loggia one walks under, the clock, two more steps, the lantern, a green dome and the needle"""
+    x0,x1,y=-3.4,5.9,3.9;zl=zr+4.2;XP=[-3.4,-.3,2.8,5.9];c=(x0+x1)/2
+    for s in(-1,1):
+        for i,a in enumerate(XP): w=.5 if i in(0,3) else .32;k=(min(max(a,x0+w),x1-w)-w,min(max(a,x0+w),x1-w)+w,*sorted((s*y,s*(y-2*w))));bx(B,SOL,*k,zr,zl-.5,m,'xXyY',0,True);B.pres and bx(B,SOL,k[0]-.07,k[1]+.07,k[2]-.07,k[3]+.07,zr,zr+.35,GRA,'xXyYZ')
+    for s in(-1,1): bx(B,SOL,x0,x0+.6,s*1.25-.3,s*1.25+.3,zr,zl-.5,m,'xXyY',0,True)
+    bx(B,SOL,x0,x1,-y,y,zl-.9,zl,m,'xXyYZ');B.loin or bx(B,SOL,x0,x1,-y,y,zl-.9,zl-.88,PLAF,'z');B.bloc(SOL,x0,x1,-y,y,zl-.9,zl);R_=(x0,x1,-y,y)
+    if not B.loin:
+        for q,(p_,q_) in cotes(R_).items():
+            r,l=FA.repere(p_,q_);[deco(B,r,(l*i/2,l*(i+1)/2,zl-.72,zl-.24),'frise',.02,(0.,l/2/7.5)) for i in(0,1)];bo(B,r,-.14,l+.14,zl-.2,zl,-.05,.14,PIE,'xXyYZ')
+            B.pres and [bo(B,r,a+s*w-(.0 if s>0 else .28),a+s*w+(.28 if s>0 else .0),zl-1.25,zl-.9,-.55,-.02,m,'xXyZz') for a,w in(((.5,.5),(3.1,.32),(6.2,.32),(8.8,.5)) if q in 'SN' else ((.5,.5),(2.65,.3),(5.15,.3),(7.3,.5))) for s in(-1,1) if .3<a+s*w<l-.3 and not(q=='E')]      # corbeaux en gradins
+        [lampe_p(B,u,v,zl-.9,1.3,8.) for u,v in((-1.8,2.6),(-1.8,-2.6),(3.,3.),(3.,-3.))]
+    st_=lambda R_,za,zb_,md,pw,al,g:[pan_t(B,p,q,[za,zb_],1,m,g+j,coin=.62,pw=pw,mod=md,som=.8,al=al,sous=.7,sur=.55,sail=.16,col=False) for j,(p,q) in enumerate(cotes(R_).values())]+[bx(B,SOL,*R_,zb_-.1,zb_,'ind_vt_toit','Z'),B.bloc(SOL,*R_,za,zb_)]
+    za,zb_=zl,zl+4.6;R1=(-2.8,5.3,-3.3,3.3);st_(R1,za,zb_,1.75,.55,'allege',50)
+    for q,(p_,q_) in cotes(R1).items():        # l horloge, sur les quatre cotes
+        r,l=FA.repere(p_,q_);a=l/2;bo(B,r,a-1.95,a+1.95,za,zb_+.9,-.3,.34,m,'xXYZz');bo(B,r,a-1.3,a+1.3,zb_+.9,zb_+1.5,-.3,.34,m,'xXYZz');deco(B,r,(a-1.7,a+1.7,za+.75,za+4.15),'horloge',.36);B.loin or [bo(B,r,*k,.34,.46,PE,'xXyYZ',DORE) for k in((a-1.82,a-1.7,za+.63,za+4.27),(a+1.7,a+1.82,za+.63,za+4.27),(a-1.7,a+1.7,za+.63,za+.75),(a-1.7,a+1.7,za+4.15,za+4.27))]
+        B.lampes.append((*r.p(a,za+2.4,1.6),(1.1,.95,.65),6.,False)) if q in 'WS' else None
+    if not B.loin: [torchere(B,x,y_,zb_,.72) for x in(-2.35,4.85) for y_ in(-2.85,2.85)]
+    R2=(-1.7,4.2,-2.3,2.3);st_(R2,zb_,zb_+3.4,1.5,.5,'allege2',60);R3=(-.6,3.1,-1.5,1.5);z=zb_+3.4;st_(R3,z,z+2.7,1.25,.45,'allege',70);z+=2.7
+    # lanterne a huit pans, coupole de cuivre vert, aiguille
+    n=8;B.tour((c,0,z),[(1.32,0),(1.32,.35),(1.15,.35)],m,n);B.tour((c,0,z+.35),[(.88,0),(.88,2.1)],'ind_lampe',n);B.loin or [B.barre((c+1.05*math.cos(g),1.05*math.sin(g),z+.35),(c+1.05*math.cos(g),1.05*math.sin(g),z+2.45),X3,.2,.2,m,0) for g in[(i+.5)*math.pi/4 for i in range(8)]]
+    B.tour((c,0,z+2.4),[(1.3,0),(1.36,.12),(1.3,.3),(1.12,.75),(.82,1.2),(.45,1.6),(.3,1.8),(.3,2.3),(.2,2.45)],PE,n if not B.pres else 16,FA.T_VERTCL);B.loin or [B.tour((c,0,z+2.4+u),[(w,0),(w+.05,.05),(w,.12)],PE,16,DORE) for u,w in((.0,1.36),(1.78,.36))];B.lampes.append((c,0.,z+1.4,(1.7,1.3,.7),11.,False));B.bloc(SOL,c-1.2,c+1.2,-1.2,1.2,z,z+3.8)
+    z+=4.8;top=95.2-z;B.tour((c,0,z),[(.24,0),(.2,.4),(.13,.5),(.11,top*.42),(.2,top*.43),(.2,top*.46),(.075,top*.47),(.06,top*.8),(.02,top)],PE,8,DORE);B.loin or [B.tour((c,0,z+top*u),[(0,0),(w,.12),(w,.2),(0,.32)],PE,10,DORE) for u,w in((.2,.34),(.62,.24),(.8,.17))];return z+top
+_ap=open(D+'donnees/tours_gt.txt',encoding='utf8').read();_ap=_ap[_ap.index('def appart(B,z):'):_ap.index('# ---------------------------------------------------------------- LA CADETTE')]
+for _a,_b in(('5.76,6.96,z','5.76,5.66,z'),('-2.6,4.75,z','-2.6,4.2,z'),('4.75+v','4.2+v'),('(-3.2,5.6,0),(-2.,5.55,10),(-3.1,3.85,180),(-1.9,3.95,170)','(-3.2,5.05,0),(-2.,5.,10),(-3.1,3.3,180),(-1.9,3.4,170)'),('(-3.2,5.05),(-2.,5.05),(-3.1,4.45)','(-3.2,4.5),(-2.,4.5),(-3.1,3.9)'),('3.6,6.1,z','3.6,5.6,z')): assert _a in _ap,_a;_ap=_ap.replace(_a,_b)
+exec(_ap)
+def ainee(B):
+    N=PL.NA;zr,zb=Z(N),Z(N-1);cr=FA.PIERRE;st=S_('pierre',bois=VE_);sg=dict(st,mur=GRA,pierre=PIE);R0,R2=(-7.5,7.25,-9.,9.),(-6.,6.,-5.9,5.9);SX=[-5.4,-2.6,.2,3.0,5.6]
+    # socle de granit : le rez, puis deux etages derriere de hautes baies, et le portail
+    zz=[Z(0),Z(1)];r,L,s_=fac(B,R0,'W',0,zz,[-7.71,-5.6,5.6,7.71],sg,larg=1.45,haut=1.75,appui=.85,trous=[(.2,1.55,Z(0),Z(0)+2.3),(-1.55,-.2,Z(0),Z(0)+2.3)],ouv=(0,),bas=.9,g=1)
+    for c in 'SN': fac(B,R0,c,0,zz,[-5.4,-2.6],sg,larg=1.5,haut=1.75,appui=.85,ouv=(0,),bas=.9,g=2)
+    for a,b_,C in((-9.,-1.99,[-6.7,-3.8]),(1.99,9.,[6.7,3.8])): fac(B,(7.,7.25,a,b_),'E',0,zz,C,sg,larg=1.1,bas=.9,g=3)
+    if not B.loin:
+        for c,(p,q) in cotes(R0).items(): u,l=FA.repere(p,q);[bo(B,u,a,b_,-.9,.62,-.02,.1,GRA,'xXYZ') for a,b_ in(((0,5.95),(12.05,l)) if c=='W' else ((0,7.01),(10.99,l)) if c=='E' else ((0,l),))];[bo(B,u,-.1,l+.1,a,b_,-.02,d,PE if t else PIE,'xXyYZ',t) for a,b_,d,t in((3.12,3.3,.14,0),(3.3,3.36,.18,DORE))]
+    z3=[Z(1),Z(3)];kw=dict(coin=.95,pw=.9,mod=2.9,sous=.6,sur=.75,sail=.28)
+    for j,(p,q) in enumerate([((-7.5,-9.),(7.25,-9.)),((7.25,-9.),(7.25,-1.99)),((7.25,1.99),(7.25,9.)),((7.25,9.),(-7.5,9.)),((-7.5,9.),(-7.5,3.)),((-7.5,-3.),(-7.5,-9.))]): pan_t(B,p,q,z3,1,GRA,10+j,**kw)
+    portail(B,Z(0),Z(3),'ainee2');rebord(B,R0,Z(3),'ind_vt_toit')
+    # quatre volumes de pierre creme, chacun plus etroit
+    gradin(B,(-7.4,7.1,-8.7,8.7),1.,2.,3,8,cr,20);gradin(B,(-7.2,6.9,-7.9,7.9),1.,2.,8,13,cr,30,tech=(12,));gradin(B,(-7.,6.6,-6.9,6.9),.8,1.9,13,17,cr,40);gradin(B,(-6.2,6.2,-6.1,6.1),0,0,17,N-1,cr,45,som=0,al='allege2')
+    for s in(-1,1):
+        socle_(B,-6.95,s*8.3,Z(3),.42,1.25,GRA);torchere(B,-6.95,s*8.3,Z(3)+1.25,1.1);socle_(B,-6.85,s*7.6,Z(8),.5,1.1,cr);aigle(B,-6.95,s*7.6,Z(8)+1.1,180-s*28,1.25);socle_(B,-6.7,s*6.55,Z(13),.42,1.5,cr);aigle(B,-6.75,s*6.55,Z(13)+1.5,180-s*28,1.)
+        socle_(B,6.3,s*8.1,Z(8),.4,1.8,cr)
+    baie_cage(B,N,st,zr+2.7);cage(B,N,DAM,0,st);rez(B,R0,0,'ainee',DAM,st)
+    for a,b_ in((-1.99,1),(1.99,-1)): p,q=((6.,a),(7.5,a)) if b_>0 else ((7.5,a),(6.,a));u,l=FA.repere(p,q);B.nappe(u,0,l,-.9,zr+2.7,cr,0)
+    # le dernier etage : l appartement, son balcon au sud et le meme au nord
+    z2s=[zb,zr];kk=dict(ouv=(N-1,),mi=SAU);fac(B,R2,'W',N-1,z2s,[-3.85,-1.28,1.28,3.85],st,larg=1.5,appui=.5,haut=2.2,g=6,**kk);q,l,f=fac(B,R2,'S',N-1,z2s,[-.4],st,trous=[(-5.,-2.4,zb,zb+2.4)],spec={N-1:([-.4,3.6],2.2,.35,2.35)},g=7,**kk);fac(B,R2,'N',N-1,z2s,[-3.6,-.4,3.6],st,larg=1.6,appui=.6,haut=2.1,g=8,**kk)
+    B.loin or [bo(B,q,*k,-.26,.06,PE,'xXyYzZ',VE_) for k in((.92,1.,zb,zb+2.48),(3.6,3.68,zb,zb+2.48),(1.,3.6,zb+2.4,zb+2.48))]
+    for a,b_,C in((-5.9,-1.99,[-4.]),(1.99,5.9,[4.])): fac(B,(5.6,6.,a,b_),'E',N-1,z2s,C,st,larg=1.5,g=9,**kk)
+    haut_porte(B,zb,0);murs_cage(B,zb,zr-.2,R2,SAU);rebord(B,(-5.76,5.76,-5.66,5.66),zb+.02,PLA,ep=.02,col=False);rebord(B,R2,zb,cr,ep=.25);rebord(B,R2,zr,'ind_vt_toit',ep=.2,mb=PLAF);appart(B,zb)
+    for s in(-1,1):
+        k=(-5.7,5.3,*sorted((s*7.55,s*5.88)));bx(B,SOL,*k,zb-.3,zb,cr,'xXyYzZ',0,True);bx(B,SOL,*k,zb,zb+.004,DAM,'Z') if not B.loin else None;parapet(B,k,zb,cr,PIE,(),.92,.22,'N' if s<0 else 'S')
+        for x in(-5.2,-2.7,-.2,2.3,4.8): bx(B,SOL,x-.22,x+.22,*sorted((s*7.35,s*6.05)),zb-.75,zb-.3,cr,'xXyYz');B.loin or bx(B,SOL,x-.22,x+.22,*sorted((s*6.8,s*6.05)),zb-1.3,zb-.75,cr,'xXyYz')
+    B.loin or [bx(B,SOL,*q,zr,zr+.006,PE,'Z',DORE) for q in((-5.95,-5.,-4.,-3.9),(-5.95,-5.,-2.1,-2.),(-3.5,-3.4,-5.85,-4.9),(-1.6,-1.5,-5.85,-4.9))]
+    parapet(B,R2,zr,cr,PIE,[('W',-4.,-2.),('S',-3.5,-1.5)],1.,.26,'E');[parapet(B,(5.,6.,a,b_),zr,cr,PIE,(),1.,.26,'WNS') for a,b_ in((-5.9,-1.99),(1.99,5.9))]
+    for c,A in(('W',(-5.55,0.,2.57,5.55)),('S',(-5.65,1.6,5.65)),('N',(-5.65,-2.,1.6,5.65))):
+        p,q_=cotes(R2)[c];u,l=FA.repere(p,q_);[(bo(B,u,v-.3,v+.3,zb-.1,zr+1.5,-.1,.2,cr,'xXYZz'),B.loin or bo(B,u,v-.13,v+.13,zb-.1,zr+2.1,-.04,.32,PIE,'xXYZz')) for v in[(l-(v-R2[2]) if c=='W' else v-R2[0] if c=='S' else R2[1]-v) for v in A]]
+        if not B.loin: bo(B,u,-.05,l+.05,zr-.6,zr-.1,-.02,.07,cr,'xXyYZ');[deco(B,u,(l*i/2,l*(i+1)/2,zr-.57,zr-.13),'frise',.08,(0.,l/2/7.)) for i in(0,1)];bo(B,u,-.05,l+.05,zr-.1,zr-.03,-.02,.14,PE,'xXyYZ',DORE)
+    edicule(B,zr,cr,PIE,0);print('sommet',round(couronne(B,zr,cr),1)) if B.pres else couronne(B,zr,cr);clim_t(B,4.3,4.85,zr,1.6,.9)

@@ -1,0 +1,31 @@
+def muret(B,x0,x1,y0,y1): bx(B,SOL,x0,x1,y0,y1,-1.2,.52,PIB,'xXyY',0,True);bx(B,SOL,x0-.06,x1+.06,y0-.06,y1+.06,.52,.64,PIE,'xXyYzZ',0,True)
+def sol(B):
+    sys.path.insert(0,D+'../../aerodrome/pylib');import shapely as sh;from shapely import affinity as AF
+    Z_=PL.surfaces(sh,AF);ru,da,bat=Z_['ru'],Z_['da'],Z_['bat'];pe=lambda c:float(PL.pente(*c[:2]));p=4. if B.pres else 8. if B.moyen else 40.
+    def pose_(G,m,z,t=0,bute=True,pas=None):
+        pas=pas or p
+        for g0 in sh.get_parts(G):
+            x0,y0,x1,y1=g0.bounds
+            for u in np.arange(math.floor(x0/pas)*pas,x1,pas):
+                for v in np.arange(math.floor(y0/pas)*pas,y1,pas):
+                    for g in sh.get_parts(g0.intersection(sh.box(u,v,u+pas,v+pas))):
+                        if g.geom_type!='Polygon' or g.area<.0004: continue
+                        for q in([g] if len(g.exterior.coords)==5 and not g.interiors and g.equals(g.convex_hull) else sh.get_parts(sh.constrained_delaunay_triangles(g))): q=sh.geometry.polygon.orient(q);quad(B,[(*c[:2],z+pe(c)) for c in list(q.exterior.coords)[:-1]],Z3,m,t,bute=bute)
+    def bord(G,z,m):
+        if B.loin: return
+        for g in sh.get_parts(G):
+            c=list(sh.geometry.polygon.orient(g).exterior.coords)
+            for a,b_ in zip(c,c[1:]): l=math.dist(a,b_);l>.05 and quad(B,[(*a[:2],z-1.2+pe(a)),(*b_[:2],z-1.2+pe(b_)),(*b_[:2],z+pe(b_)),(*a[:2],z+pe(a))],((b_[1]-a[1])/l,-(b_[0]-a[0])/l,0),m)
+    pose_(ru,BIT,0.,pas=2. if B.pres else 5.);bord(ru.segmentize(3.),0.,PIE);trous=bat.buffer(-.24,join_style='mitre');pose_(da.difference(trous),DL,.05);bord(da,.05,PIE)
+    for q in PL.MURETS: muret(B,*q)
+    if B.loin: return
+    # les 12 places : lignes blanches, butees de beton ; un filet de pierre au bord du pave
+    for s in(-1,1):
+        [trait(B,-7.5+2.5*i-.05,-7.5+2.5*i+.05,min(s*3.2,s*8.1),max(s*3.2,s*8.1),.012,BLA) for i in range(7)]
+        [(bx(B,SOL,-7.+2.5*i,-5.5+2.5*i,min(s*7.75,s*7.9),max(s*7.75,s*7.9),0,.12,'ind_beton_use','xXyYZ')) for i in range(6)]
+    [trait(B,a,a+1.4,-.05,.05,.012,BLA) for a in(-9.,-6.,-3.,0.,3.,6.)]
+    pose_(da.difference(da.buffer(-.35,join_style='mitre')).difference(bat.buffer(.02)),PIE,.058,0,False,20.)
+def herbe(B):
+    z=np.load(D+'essai/terrain.npz');u,v,h=z['u'],z['v'],z['z']
+    for i in range(u.shape[0]-1):
+        for j in range(u.shape[1]-1): I_=((i,j),(i+1,j),(i+1,j+1),(i,j+1));quad(B,[(u[k],v[k],h[k]) for k in I_],Z3,BIT if u[i,j]<-17 and abs(v[i,j]+1.2)<2.6 else 'ind_herbe2')
