@@ -89,8 +89,9 @@ export const atelier={compile:null};
 export function eclats({scene,camera,gl,phone}){
 const NT=phone?10:28,NG=phone?50:150,sec=()=>performance.now()/1000%3600,U={t:{value:0}},C={},BASE=new T.Color(5,2.6,.8);let tour=0,finT=-1,finG=-1;
 for(const k in VIFS)C[k]=VIFS[k].b.map(b=>{const c=new T.Color(...b);return{k,c,/* what the tracer of everybody must be multiplied by */r:new T.Color(c.r*6/BASE.r,c.g*6/BASE.g,c.b*6/BASE.b),h:c.getHex()}});
+/* golden tracers of the weapons found behind the steel door (quetes_secretes.js) */C['#or']=[[1,.62,.10],[1,.78,.30]].map(b=>{const c=new T.Color(...b);return{k:'#or',c,r:new T.Color(c.r*6/BASE.r,c.g*6/BASE.g,c.b*6/BASE.b),h:c.getHex()}});
 /** The colour of the next bullet; vu: only looked at. */
-const balle=(a,vu)=>{const k=typeof a==='string'?a:peau(a),L=C[k];return L?L[L.length>1?(vu?tour:tour++)%L.length:0]:null};
+const balle=(a,vu)=>{const k=typeof a==='string'?a:a?.tr?'#or':peau(a),L=C[k];return L?L[L.length>1?(vu?tour:tour++)%L.length:0]:null};
 const at=(g,n,z,N)=>{const a=new T.InstancedBufferAttribute(new Float32Array(N*z),z);a.setUsage(T.DynamicDrawUsage);g.setAttribute(n,a);return a},met=(a,i,...v)=>{a.array.set(v,i*a.itemSize);a.needsUpdate=true};
 const mk=(g,n,vs,fs)=>{g.instanceCount=n;const o=new T.Mesh(g,new T.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,fog:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,side:T.DoubleSide}));o.frustumCulled=false;o.visible=false;o.renderOrder=8;o.userData.vif=true;scene.add(o);return o};
 // ---------- The streak ----------

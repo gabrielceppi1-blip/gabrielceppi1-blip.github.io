@@ -23,6 +23,7 @@ function carte(L){const Q=[...(W.PL?.quartiers??[])],fait=W.PL?.butin_m??{};
  L.push(['Aller à','',[...Q.filter(q=>fait[q.nom]),...Q.filter(q=>!fait[q.nom])].map(q=>[q.nom,()=>{if(S.vole){const x=q.centre[0],z=-q.centre[1];c.va(x,W.terrain(x,z)+45,z);ferme()}else lieu(q.centre)},!!fait[q.nom]])]);
  L.push(['','',[['Au repère de ma carte',()=>{const m=c.marque();if(!m){c.say('Pose d’abord un repère : ouvre la carte et clique',3);return}lieu([m.x??m[0],-(m.z??m[1])])}]]]);
  L.push(bool('perce','Ennemis à travers les murs'));
+ {const q=BR.QT;if(q?.V.on)L.push(['Quêtes',q.V.montre?'VISIBLES':'CACHÉES',[[q.V.montre?'Cacher sur la carte':'Montrer sur la carte',()=>{q.V.montre=!q.V.montre},q.V.montre],...q.places().map(p=>[p.nom,()=>{vole(false);c.va(p.x,p.y+.15,p.z);ferme()}]),['Tout remettre à zéro',()=>{q.begin();c.say('QUÊTES REMISES À ZÉRO',3)}],['Faire sonner la cabine',()=>q.appelle()]]])}
  for(const[k,t]of[['bots','Bots'],['zone','Zone']])L.push([t,sans(k)?'NON':'OUI',[[sans(k)?'Remettre':'Enlever',()=>{window.CZ_SANS[k]=!sans(k);c.say((sans(k)?'SANS ':'AVEC ')+(k==='bots'?'BOTS':'ZONE')+' : clique sur Relancer',3)},!sans(k)]]]);
  L.push(['Relancer','',[['En solo',false],['En duo',true],['En trio',3]].map(([t,d])=>[t,()=>{vole(false);ferme();c.relance(d)}])])}
 const bool=(k,t)=>[t,S[k]?'OUI':'NON',[[S[k]?'Arrêter':'Activer',()=>{S[k]=!S[k];if(k==='gel')AI.S.fige=S.gel},S[k]]]];

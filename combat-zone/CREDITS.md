@@ -659,3 +659,65 @@ Modèles 3D Sketchfab, allégés et recolorés :
 ## Tracteur et remorque de la ferme (29 décembre)
 - « Tractor Low Poly » par bhagathgoud, CC Attribution, https://sketchfab.com/3d-models/tractor-low-poly-6a585922ed344639824958d82d15d0f5 (allégé, nom de marque effacé)
 - « Autosan D46 farming trailer Pack » par Armored Wave, CC Attribution, https://sketchfab.com/3d-models/autosan-d46-farming-trailer-pack-0b033f7a2e904aca940dfba0230e29d9 (allégé, nom de marque effacé)
+
+## Campagne (29 décembre)
+- « Wooden Garden Shed » par Poligonik, CC Attribution, https://sketchfab.com/3d-models/wooden-garden-shed-9211065317ae4705b4b42bcb336585a4
+- « Worn Shed PBR Game-Ready » par donnichols, CC Attribution, https://sketchfab.com/3d-models/worn-shed-pbr-game-ready-be6edd62e55a4f9a99da940fc164a5b9
+- « Wooden Cabin » par donnichols, CC Attribution, https://sketchfab.com/3d-models/wooden-cabin-c90674a377864ac1b8fd141ad1917ee3
+- « Wooden Log Cabin » par donnichols, CC Attribution, https://sketchfab.com/3d-models/wooden-log-cabin-21bf3df011b147598cdb43fea839cef7
+- « Dog House Free » par donnichols, CC Attribution, https://sketchfab.com/3d-models/dog-house-free-fc9e3897b3564f36be62748aaf46adb5
+- « Wooden fence Building Farm » par Mehdi Shahsavan, CC Attribution, https://sketchfab.com/3d-models/wooden-fence-building-farm-3a1e2a4bcbcf4a66a465e34e8ac5fb8f
+- « Wooden Fence (game ready asset) » par Aparicio Silva 3D, CC Attribution, https://sketchfab.com/3d-models/wooden-fence-game-ready-asset-1514b58714ba4532af673b69804a1755
+- « Wheelbarrow » par 33V1, CC Attribution, https://sketchfab.com/3d-models/wheelbarrow-21d35a8beafb4492a00fbf56cb5d32f0
+- « Gardening Tools » par TeenWolf, CC Attribution, https://sketchfab.com/3d-models/gardening-tools-eacf394c1cbf496ca2c77373504ffaac
+- « Metal Billboard Advertising Single Sided [Free] » par JoTrain The Aussie 🇦🇺, CC Attribution, https://sketchfab.com/3d-models/metal-billboard-advertising-single-sided-free-33c164cf9e4346d1b48eb0c49cb2643f
+- « Bill Board » par VertexForge, CC Attribution, https://sketchfab.com/3d-models/bill-board-2c189952dba64982b2eb2b4f26f35fcd
+- « Gasstation Sign - 2048px² » par Mark Peters, CC Attribution, https://sketchfab.com/3d-models/gasstation-sign-2048px2-11416edc56e941b7b10bcc87a6dc0ee7
+- « Abandoned Soviet gas station » par olegolegperepelica, CC Attribution, https://sketchfab.com/3d-models/abandoned-soviet-gas-station-76f8b45993f14303a5071e456b668290
+- « Wooden Picnic Table - 4096px² » par Mark Peters, CC Attribution, https://sketchfab.com/3d-models/wooden-picnic-table-4096px2-c7d39c0bcee04553894d0de081d3aa9c
+- « Small Bus Stop Shelter » par Ottto3d, CC Attribution, https://sketchfab.com/3d-models/small-bus-stop-shelter-2286fddbe24d45d482f9b94a406eca49
+- « Shrub 02 » par Rico Cilliers, CC0, https://polyhaven.com/a/shrub_02
+- « "Carmen" Municipal Auditorium, Long Beach. » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/2001695228/
+- « Grand Canyon National Park, a free government service » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/2007676131/
+- « Yellowstone National Park, Ranger Naturalist Service » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/2007676133/
+- « Visit the Brookfield Zoo by the "L" » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/95514304/
+- « Brookfield Zoo--By the "L" » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98513301/
+- « Information - Brookfield Zoo » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/96501239/
+- « Winter sports festival, Jr. Chamber of Commerce, Recreation Department, sponsors » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/89715174/
+- « City of New York municipal airports No. 1 Floyd Bennett Field - No. 2 North Beach. » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/96510345/
+- « Halloween roller skating carnival On the mall, Central Park : Bring your skates : Come in costume : Prizes will be given for costumes. » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98518535/
+- « Model yacht and motor boat races Final championship, Conservatory Lake 72nd St. and 5th Ave., Central Park. » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98513938/
+- « Skiing in the East The best trails and how to get there : A guide for winter sport fans : Describing over 1000 trails in 216 localities. » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98514616/
+- « See America » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/96503125/
+- « See America. Welcome to Montana » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/96503139/
+- « The national parks preserve wild life » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98518597/
+- « Who's who in the zoo Illustrated natural history prepared by the WPA Federal Writers Project : On sale at all book stores, zoos, and museums. » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98514973/
+- « Dept of Parks water carnival Music, dancing, singing. » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98518392/
+- « Learn to swim campaign Classes for all ages forming in all pools / » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98516763/
+- « Foreign trade zone no. 1 Staten Island, City of New York, opened February 1, 1937 / » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98518526/
+- « Swim for health in safe and pure pools » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98518824/
+- « Protect your parks » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/98517128/
+- « Visit the zoo » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/92500639/
+- « Visit the zoo - Philadelphia » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/94502736/
+- « Visit the aquarium in Fairmount Park » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/95514347/
+- « The Devil passes Comedy drama by Benn W. Levy : opening Dec. 26. » par WPA (Library of Congress), domaine public, https://www.loc.gov/item/2001695224/
+
+## Mobilier de rue (29 décembre)
+- « Street and City Props Dumpster Traffic Light » par Spookyghostboo, CC Attribution, https://sketchfab.com/3d-models/street-and-city-props-dumpster-traffic-light-27a6775c51e44bfda8e1ac8725eb3e9e
+- « Modular Russian Road Signs Pack (URBAN) » par Unka II, CC Attribution, https://sketchfab.com/3d-models/modular-russian-road-signs-pack-urban-5d6e2672d73c44b3b0f7bf62e43fad55
+- « Street Asset Pack » par vmatthew, CC Attribution, https://sketchfab.com/3d-models/street-asset-pack-f3eb47d02e2e4ab290e66752fa354b48
+- « Street Lamp / Victorian Lamp Post - Low Poly » par wallstreetgoat, CC Attribution, https://sketchfab.com/3d-models/street-lamp-victorian-lamp-post-low-poly-adeab5f156bf4f77b3732065e7abfe8e
+- « Clock Street Lamp - Vintage » par gozdemrl, CC Attribution, https://sketchfab.com/3d-models/clock-street-lamp-vintage-043dfbe13d8041289e277e175df2f279
+- « Phone Booth » par Mouch, CC Attribution, https://sketchfab.com/3d-models/phone-booth-94fca8c5ac9f4974bd4a02e8f571f493
+- « Large Mailbox » par Raphael Escamilla, CC Attribution, https://sketchfab.com/3d-models/large-mailbox-d3efdb58cce44aa78446f8c620e49738
+- « Goldfinger Parking Meter (Q's Lab) » par Mattyew, CC Attribution, https://sketchfab.com/3d-models/goldfinger-parking-meter-qs-lab-d039718acc6842cc9ae40de0740716b4
+- « London Street Objects » par Pukka Films, CC Attribution, https://sketchfab.com/3d-models/london-street-objects-286fbd6933c0411a9808db6cf815bbd3
+- « Newspaper Box With Mat » par neverfollow81, CC Attribution, https://sketchfab.com/3d-models/newspaper-box-with-mat-e4dd34bb4e384dee82d80889fa3742b9
+- « Metallic garden table » par anDDDres, CC Attribution, https://sketchfab.com/3d-models/metallic-garden-table-3059668094e847e286d2a95716694b87
+- « Street light Lamp spotlight - 10MB » par Mehdi Shahsavan, CC Attribution, https://sketchfab.com/3d-models/street-light-lamp-spotlight-10mb-b3534b9033a24f0aad2e1f9527bd4ca8
+
+## Plage (29 décembre)
+- « deck chair » par MaX3Dd, CC Attribution, https://sketchfab.com/3d-models/deck-chair-38de6171cbeb41c5bdc49c07df76ede9
+
+## Bitume, plaques d’égout (29 décembre)
+- ambientCG : Asphalt015, Asphalt027C, ManholeCover004, Grate001, CC0, https://ambientcg.com

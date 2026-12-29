@@ -68,7 +68,7 @@ function cards(){const s=c.held();if(!s)return[];const a=ARMS[s.a],f=s.fo??0;ret
 function buy(k){if(!isF(k))return false;run(+k[2]);return true}
 function offer(){if(!F.q||G.shop)return null;const p=body.start;F.at(.1,0,.75,t3);if(Math.hypot(t3.x-p.x,t3.z-p.z)>2.5||Math.abs(F.q.y+.28-p.y)>1.8)return null;if(!on())return{t:'Forge · elle est froide, démarre le générateur',f:()=>tone(160,.2,.18)};const s=c.held();if(!s)return{t:'Forge · prends une arme en main',f:()=>tone(160,.2,.18)};const f=s.fo??0,n=ARMS[s.a].n;if(f>=3)return{t:'Forge · '+n+' ★★★, rien à ajouter',f:()=>{}};return{t:`Forger ${n} ${'★'.repeat(f+1)} · ${fr(PRIX[f])} $`,f:()=>c.stand([F.q.x,-F.q.z])}}
 /** Damage of what is in hand. */
-const dmg=a=>FORCE[a.fo??0];
+const dmg=a=>FORCE[a.fo??0]*(a.tr?1.06:1);
 /** Puts the look of the forge, or that of the arsenal, on a weapon of the player. */
 function dress(a){if(!a.fo&&!a.o.userData.forge)return;a.o.userData.forge=a.fo||0;c.paint(a,a.fo?'*'+a.fo:c.camo(a.n))}
 let look=0;function hud(){mark('forge','forge','#ff9a4a',on()?F.q:null,2.2,'');const a=c.arme;if(a?.fo&&!a.none&&(look=(look+1)%6)===0){let ok=true;a.o.traverse(m=>{if(ok&&m.isMesh&&m.visible&&m.userData.nu&&m.material!==m.userData.nu&&!m.material.userData?.forge)ok=false;if(ok&&m===a.core.children[0]&&!m.material.userData?.forge)ok=false});if(!ok)dress(a)}}
