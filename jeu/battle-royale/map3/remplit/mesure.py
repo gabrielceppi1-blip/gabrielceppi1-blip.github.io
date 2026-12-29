@@ -3,7 +3,15 @@ import json,glob,os,statistics as st
 P='/root/.claude/projects/-home-user-gabrielceppi1-blip-github-io/';T='/tmp/claude-0/-home-user-gabrielceppi1-blip-github-io/da990838-a54a-54ca-9449-267c5b5602b5/tasks/';SEUIL='2026-12-29T22:00';DEB='2026-12-29T20:17'
 def lire(f):
     vu={};n=set()
-    for l in open(f,encoding='utf8',errors='ignore'):
+    h=open(f,encoding='utf8',errors='ignore');lo,hi=0,os.path.getsize(f)      # le journal du chef fait 1,4 Go : on saute par moities jusqu'a DEB
+    while hi-lo>8_000_000:
+        m=(lo+hi)//2;h.seek(m);h.readline();t=''
+        for _ in range(60):
+            l=h.readline()
+            if '"timestamp":"' in l: t=l.rsplit('"timestamp":"',1)[1][:16];break
+        lo,hi=(m,hi) if t and t<DEB else (lo,m)
+    h.seek(lo);h.readline() if lo else None
+    for l in h:
         if '"usage"' not in l and '"tool_use"' not in l: continue
         try: d=json.loads(l)
         except ValueError: continue

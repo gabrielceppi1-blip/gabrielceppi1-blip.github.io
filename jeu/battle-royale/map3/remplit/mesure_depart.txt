@@ -1,0 +1,19 @@
+21:22 a1732d {'etapes': 25, 'neuf': 227, 'relu': 3015, 'ecrit': 65} par etape : neuf 9.1 k, ecrit 2.6 k
+21:22 a9a7b1 {'etapes': 28, 'neuf': 235, 'relu': 3835, 'ecrit': 57} par etape : neuf 8.4 k, ecrit 2.0 k
+21:25 a3a331 {'etapes': 29, 'neuf': 167, 'relu': 3409, 'ecrit': 63} par etape : neuf 5.8 k, ecrit 2.2 k
+21:25 aa925d {'etapes': 28, 'neuf': 183, 'relu': 3162, 'ecrit': 80} par etape : neuf 6.5 k, ecrit 2.9 k
+21:34 a6a407 {'etapes': 23, 'neuf': 168, 'relu': 2799, 'ecrit': 49} par etape : neuf 7.3 k, ecrit 2.1 k
+21:34 ac74a9 {'etapes': 28, 'neuf': 181, 'relu': 3189, 'ecrit': 49} par etape : neuf 6.5 k, ecrit 1.8 k
+21:40 ab8710 {'etapes': 21, 'neuf': 141, 'relu': 2340, 'ecrit': 44} par etape : neuf 6.7 k, ecrit 2.1 k
+21:45 a09dc0 {'etapes': 31, 'neuf': 158, 'relu': 3351, 'ecrit': 46} par etape : neuf 5.1 k, ecrit 1.5 k
+21:47 a79faa {'etapes': 28, 'neuf': 157, 'relu': 3739, 'ecrit': 42} par etape : neuf 5.6 k, ecrit 1.5 k
+21:48 a88157 {'etapes': 30, 'neuf': 161, 'relu': 3698, 'ecrit': 51} par etape : neuf 5.4 k, ecrit 1.7 k
+21:53 a00495 {'etapes': 21, 'neuf': 212, 'relu': 2186, 'ecrit': 69} par etape : neuf 10.1 k, ecrit 3.3 k
+22:02 a7b04f {'etapes': 22, 'neuf': 148, 'relu': 2280, 'ecrit': 41} par etape : neuf 6.7 k, ecrit 1.9 k
+22:02 ad0727 {'etapes': 20, 'neuf': 165, 'relu': 1730, 'ecrit': 49} par etape : neuf 8.2 k, ecrit 2.5 k
+22:02 ad1c00 {'etapes': 20, 'neuf': 121, 'relu': 2157, 'ecrit': 29} par etape : neuf 6.0 k, ecrit 1.4 k
+22:03 adf885 {'etapes': 21, 'neuf': 120, 'relu': 1662, 'ecrit': 16} par etape : neuf 5.7 k, ecrit 0.8 k
+AVANT 11 equipes ; mediane par etape : neuf 6.5 k, ecrit 2.10 k
+APRES 4 equipes ; mediane par etape : neuf 6.4 k, ecrit 1.66 k
+CHEF V3.3 {'etapes': 246, 'neuf': 528, 'relu': 56576, 'ecrit': 164}
+CHEF V3.4 {'etapes': 43, 'neuf': 66, 'relu': 18630, 'ecrit': 25}
