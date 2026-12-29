@@ -35,4 +35,6 @@ for v in V:      # les petites liaisons : la grande route passe a une hauteur qu
         d=np.hypot(*(np.array(w['pts'])-e).T).min()
         if d<2.5 and (b is None or d<b[0]): b=(d,w)
     if b: g=.12*max(1.,L-b[1]['l']/2-2);b[1].setdefault('ancres',[]).append([*e.tolist(),round(v['ha']-g,2),round(v['ha']+g,2)])
+for v in V:      # p24 (nord de BETON-FRAIS) monte du rail a la route du nord en 27 m : la route du nord passe un peu plus bas la
+    if v['nom']=='nord': e=[w for w in V if w['nom']=='p24'][0]['pts'][-1];v.setdefault('ancres',[]).append([*e,0.,39.4])
 V.sort(key=lambda v:(v['genre']!='rail',-v['l'],v['nom'].startswith('p')));json.dump(V,open('t/voies.json','w'));print(len(V),'voies ; rail',V[0]['ha'],V[0]['hb'])
