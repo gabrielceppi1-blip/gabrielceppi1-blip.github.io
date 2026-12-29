@@ -545,3 +545,31 @@ Modèles (Sketchfab, CC Attribution 4.0, simplifiés et ramenés à une seule im
 - wagon_c : « Railway Boxcar Freight Wagon | Detailed 3D Model » par saadthedesigner314, https://sketchfab.com/3d-models/railway-boxcar-freight-wagon-detailed-3d-model-6cede42e50cc4042addfbedac1311551
 - wagon_k : « Railway tank » par Dmitriev Nikita, https://sketchfab.com/3d-models/railway-tank-c87b96181fd249ae8de1ac14575ec475
 - wagon_t : « Coal Hopper Railway Wagon | Detailed 3D Model » par saadthedesigner314, https://sketchfab.com/3d-models/coal-hopper-railway-wagon-detailed-3d-model-287266d5edf749318cb9869fe583e0ae
+
+## Meubles et lanternes du centre-ville (29 décembre)
+Modèles 3D Sketchfab, licence Creative Commons Attribution 4.0, allégés et recolorés pour ce jeu :
+- « Leather armchair/ Coffee table/ Floorlamp » par YJ_, https://sketchfab.com/3d-models/leather-armchair-coffee-table-floorlamp-fcce92a09de84456a071ea6117b57cbc
+- « Victorian Armchair » par Graham, https://sketchfab.com/3d-models/victorian-armchair-8ab8caf90a0b4d47ac2dc7911febfa66
+- « old_leather_armchair » par VoGAn, https://sketchfab.com/3d-models/old-leather-armchair-ae47fb3d061045569f1089aaabd840ca
+- « Mercury Chair Regency Period » par Ant Gregory, https://sketchfab.com/3d-models/mercury-chair-regency-period-f16281407afc45ceb189b5d870afb849
+- « Wooden Table/Chair | Low-Poly | Game-ready » par kEam, https://sketchfab.com/3d-models/wooden-tablechair-low-poly-game-ready-d2b7e1dcfcc94f9bb015d01aad7e6ee8
+- « Antique Desk » par Matthew Collings, https://sketchfab.com/3d-models/antique-desk-c491f647da5947978ba8113951ee2efc
+- « Victorian Chairs » par Matthew Collings, https://sketchfab.com/3d-models/victorian-chairs-a12b3c2a6f9c4b99ad618242e86e12fe
+- « Wooden Bookcases with Books » par Matthew Collings, https://sketchfab.com/3d-models/wooden-bookcases-with-books-d0618ac16b2a4a87b9b6c7d5e6765626
+- « Antique wooden bookcase - Game model » par Lorenzo Drago, https://sketchfab.com/3d-models/antique-wooden-bookcase-game-model-75aa9519195647d99cf1e2d4863dbe87
+- « Hospital Bed » par loxfear, https://sketchfab.com/3d-models/hospital-bed-f8c13a19e84343e7b644c19f7b9488d3
+- « Victorian inspired sofa » par ljungman, https://sketchfab.com/3d-models/victorian-inspired-sofa-539459be79b7483590f941ead5a6475e
+- « Victorian Lounge Sofa » par Jamie McFarlane, https://sketchfab.com/3d-models/victorian-lounge-sofa-c7b7999b5c3d425bae23e74b669e97d6
+- « Vintage Brown Leather Chesterfield Sofa » par polymount3d, https://sketchfab.com/3d-models/vintage-brown-leather-chesterfield-sofa-9ca9efea7aa74cf687e0cc87dc9665bf
+- « Victorian Bed » par Abdullah Mohammed, https://sketchfab.com/3d-models/victorian-bed-c56b0776992041648ba5c1615f6e1fed
+- « Low Poly Vintage Bedframe » par Nico Perry, https://sketchfab.com/3d-models/low-poly-vintage-bedframe-a43da6c283e246799e2525a2578dfdff
+- « wardrobe antique » par lagesnpiet, https://sketchfab.com/3d-models/wardrobe-antique-b003c56eb67e487d93c7cdc83497a5ba
+- « Antique Wooden Wardrobe » par Kuutti Siitonen, https://sketchfab.com/3d-models/antique-wooden-wardrobe-a3c221e5504d40a8ba019f8f1bf5ab0e
+- « Old Wooden Grand Piano » par Mikael H., https://sketchfab.com/3d-models/old-wooden-grand-piano-c7c82e2445544191b541f2240ae8c4e7
+- « Grandfather Clock » par Wille Evensson, https://sketchfab.com/3d-models/grandfather-clock-5dfff9d9c87f44cba61fb83179b0e3e2
+- « Pool-table » par Khoa Nguyen, https://sketchfab.com/3d-models/pool-table-93caca9c690d48c28ef136dfa8f8a9d9
+- « Low Poly Clawfoot Bathtub » par Vault Models, https://sketchfab.com/3d-models/low-poly-clawfoot-bathtub-4335db80196f43fb9e4c6ec272dba80e
+- « Chest » par Mouch, https://sketchfab.com/3d-models/chest-e30f6b8aca7c4af081f6b5f6997ea551
+- « Game-Ready Antique Globe » par Okapiguy, https://sketchfab.com/3d-models/game-ready-antique-globe-07c3e5fa70174f41b6a8298471ab27d7
+- « Victorian Street Lamp » par Luca Giardina, https://sketchfab.com/3d-models/victorian-street-lamp-d4006d2762ab434cb262d46d69433f1f
+Murs, sols et briques des immeubles : photos CC0 de Poly Haven (brick_wall_09 de Rob Tuytel et Matterfield, plastered_wall d’Amal Kumar, beige_wall_002 de Dimitrios Savva et Rico Cilliers), recolorées par nous. Enseignes : polices libres (OFL) Abril Fatface, Bebas Neue, Alfa Slab One, Limelight, Yeseva One, Pacifico, Rye.

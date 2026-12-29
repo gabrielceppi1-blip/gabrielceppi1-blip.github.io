@@ -11,7 +11,7 @@ sys.path.insert(0,F);import range_lieux as RL;REP or ecris(P+'m2_carte.json',RL.
 for e in sys.argv[1:]:
     if REP and e!='transport': continue
     if e=='transport' and not REP: shutil.rmtree(F+'etat_lieux',ignore_errors=True);shutil.copytree(F+'etat',F+'etat_lieux')
-    r=subprocess.run([PYB if e in('port','braise','vertige','stade','centrale') else sys.executable,Q+DOS.get(e,e)+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+DOS.get(e,e)+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
+    r=subprocess.run([PYB if e in('port','braise','vertige','stade','centrale','place_cm','hopital','manoir','fete','aerodrome') else sys.executable,Q+DOS.get(e,e)+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+DOS.get(e,e)+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
     if r.returncode:sys.exit('RATÉ '+e)
 r=subprocess.run([PYB,F+'flotte.py',P,'0,0','1275'],capture_output=True,text=True,env={**os.environ,'ASSEOIR':'1','MAX':'0'});print('== rien ne flotte',r.returncode,(r.stdout[-700:]+r.stderr[-500:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ flotte')
