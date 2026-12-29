@@ -1,7 +1,7 @@
 """suite_pose.py LIEUX… : reprend pose_lieux.py au butin, quand tout est pose et que seul le butin avait plante."""
 
 import json,shutil,subprocess,sys,os,glob,time
-DOS={'vertige':'rue29','port':'port29','gare':'gare29','braise':'braise29','temoin':'temoin29','beton':'beton29','stade':'stade29','hopital':'hopital29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
+DOS={'vertige':'rue29','port':'port29','gare':'gare29','braise':'braise29','temoin':'temoin29','beton':'beton29','stade':'stade29','hopital':'hopital29','place_cm':'place29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
 S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';F=Q+'final/';D=F+'etat/data/';P=F+'etat/pret/';PYB=S+'blender/env/bin/python';T0=time.time()
 lis=lambda f:json.load(open(f))
 def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
