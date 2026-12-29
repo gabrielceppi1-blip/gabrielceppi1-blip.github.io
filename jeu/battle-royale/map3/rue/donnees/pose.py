@@ -70,9 +70,9 @@ def bots_rue(B):
             if h_<11 and all(dl(P[i][0]+(P[j][0]-P[i][0])*f,P[i][1]+(P[j][1]-P[i][1])*f)>.5 for f in(.2,.4,.6,.8)): L.append([i,j])
     B['points'],B['liens']=P,L
 bots_rue(B);grand(B);aj=json.load(open(D+'donnees/ajouts_vt.json')) if os.path.exists(D+'donnees/ajouts_vt.json') else [];sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/final');import range_lieux;B,aj=range_lieux.fais('vertige',B,aj,PB);B,aj=rue(B,aj);co=LB.contour(G)
-sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
+sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);import ville29 as V29;B['garde']=V29.compose(PB,LB,sol,ZL);B['cloture']=[];aj=[];B['points'],B['liens']=V29.bots(B['garde'],sol,ZL,LB);grand(B);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.dedans(co,*map(np.array,PB.L(x,y))))
-MIENS=set(json.load(open(D+'pret/vt_kit.json'))['assets'])|set(json.load(open(D+'pret/vt_ru_kit.json'))['assets'])|{q[0] for q in LB.BATS};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0
+MIENS=set(json.load(open(D+'pret/vt_kit.json'))['assets'])|set(json.load(open(D+'pret/vt_v29.json'))['assets'])|set(json.load(open(D+'pret/vt_ru_kit.json'))['assets'])|{q[0] for q in LB.BATS};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0
 for n in list(C['inst']):
     O=[]
     for q in C['inst'][n]:
@@ -127,8 +127,8 @@ bo['points']=P2+pts;bo['liens']=LL+[[a+n0,b+n0] for a,b in B['liens']];G['depart
 # modeles, images, formes de loin
 for d in(D+'pret/',D+'../beton/pret/',D+'../temoin/pret/'):
     for n in os.listdir(d):
-        if n.endswith(('.json','.bin','.webp')) and (d==D+'pret/' and n.startswith(('vt_','entrepot_vt')) or d!=D+'pret/' and n.startswith(('bf_','tf_')) and 'essai' not in n and not os.path.exists(PR+n)): shutil.copyfile(d+n,PR+n)
-PQ.update({n:['vt_kit'] for n in json.load(open(D+'pret/vt_kit.json'))['assets']});PQ.update({n:['vt_ru_kit'] for n in json.load(open(D+'pret/vt_ru_kit.json'))['assets']});PQ.update({n:['bf_kit'] for n in json.load(open(D+'../beton/pret/bf_kit.json'))['assets']});PQ.update({n:['tf_kit'] for n in json.load(open(D+'../temoin/pret/tf_kit.json'))['assets']});PQ.update({q[0]:[q[0]] for q in LB.BATS})
+        if n.endswith(('.json','.bin','.webp')) and (d==D+'pret/' and n.startswith(('vt_','entrepot_vt','im_')) or d!=D+'pret/' and n.startswith(('bf_','tf_')) and 'essai' not in n and not os.path.exists(PR+n)): shutil.copyfile(d+n,PR+n)
+PQ.update({n:['vt_kit'] for n in json.load(open(D+'pret/vt_kit.json'))['assets']});PQ.update({n:['vt_v29'] for n in json.load(open(D+'pret/vt_v29.json'))['assets']});PQ.update({n:['vt_ru_kit'] for n in json.load(open(D+'pret/vt_ru_kit.json'))['assets']});PQ.update({n:['bf_kit'] for n in json.load(open(D+'../beton/pret/bf_kit.json'))['assets']});PQ.update({n:['tf_kit'] for n in json.load(open(D+'../temoin/pret/tf_kit.json'))['assets']});PQ.update({q[0]:[q[0]] for q in LB.BATS})
 LJ=js('m2_loin.json');BL=bytearray(gzip.open(PR+'m2_loin.bin.gz').read());PAL=np.array(json.loads(re.sub(r'(?<![\d])\.','0.',re.search(r'PAL=(\[\[.*?\]\])',open(D+'../temoin/donnees/applique.py').read()).group(1))));lin=lambda c:np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 def met(a):
     while len(BL)%4: BL.append(0)
@@ -141,7 +141,7 @@ for n in [q[0] for q in LB.BATS]:
     j=json.load(open(D+'pret/'+n+'.json'));b=open(D+'pret/'+n+'.bin','rb').read();pos,nor,col,idx,v0=[],[],[],[],0
     for p in j['assets'][n]['parts']['far']:
         if 'signes' in p['m'] or 'wire' in p['m']: continue
-        q=np.frombuffer(b,'<u2',p['n']*4,p['p']).reshape(-1,4)[:,:3]/65535*np.array(p['sz'])+np.array(p['mn']);k=np.frombuffer(b,'u1',p['n']*4,p['c']).reshape(-1,4);im=next((d+str(j['mats'].get(p['m'],{}).get('couleur')) for d in(D+'pret/',D+'../beton/pret/',D+'../temoin/pret/') if os.path.exists(d+str(j['mats'].get(p['m'],{}).get('couleur')))),None);c=np.tile(lin(np.asarray(Image.open(im).convert('RGB').resize((32,32)),float)/255).reshape(-1,3).mean(0) if im else np.ones(3)*.4,(p['n'],1))
+        q=np.frombuffer(b,'<u2',p['n']*4,p['p']).reshape(-1,4)[:,:3]/65535*np.array(p['sz'])+np.array(p['mn']);k=np.frombuffer(b,'u1',p['n']*4,p['c']).reshape(-1,4);im=next((d+str(j['mats'].get(p['m'],{}).get('couleur')) for d in(D+'pret/',D+'../beton/pret/',D+'../temoin/pret/') if os.path.exists(d+str(j['mats'].get(p['m'],{}).get('couleur')))),None);c=np.tile(lin(np.asarray(Image.open(im).convert('RGB').resize((32,32)),float)/255).reshape(-1,3).mean(0) if im else np.array([.10,.13,.17]) if 'verre' in p['m'] else np.ones(3)*.4,(p['n'],1))
         if p['m']=='ind_ru_loin': u_=np.frombuffer(b,'<f4',p['n']*2,p['u']).reshape(-1,2);t_=lin(np.asarray(Image.open(D+'pret/vt_ru_loin_col.webp').convert('RGB').resize((8,4),Image.BOX),float)/255);c=t_[np.minimum((u_[:,1]*4).astype(int),3),np.minimum((u_[:,0]*8).astype(int),7)]
         if p['m'] in('ind_peint','ind_tole','ind_toile'): c=PAL[np.minimum(k[:,3],len(PAL)-1)]
         pos.append(q);nor.append(np.frombuffer(b,'i1',p['n']*4,p['r']).reshape(-1,4));col.append(c*(1-.45*k[:,2:3]/255));idx.append(np.frombuffer(b,'<u4' if p['w'] else '<u2',p['i'],p['x']).astype(int)+v0);v0+=p['n']

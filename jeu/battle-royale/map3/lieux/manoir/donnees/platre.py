@@ -1,0 +1,2 @@
+_s=open('/tmp/claude-0/s/676820219990/scratchpad/equipes/manoir/donnees/matieres_ml.py',encoding='utf8').read().split('# pierre de taille claire')[0];exec(_s)
+a=np.array([238,230,212],'f4')/255*(.90+.13*bruit(t,3,71)+.05*bruit(t,24,72))[...,None];c=np.clip(bruit(t,2,73)-.55,0,1)[...,None]*2;a=a*(1-.10*c)+np.array([214,198,170],'f4')/255*.10*c;Image.fromarray((np.clip(a,0,1)*255).astype('u1')).resize((384,384),Image.LANCZOS).save(O+'ml_platre_col.webp',quality=80,method=5)

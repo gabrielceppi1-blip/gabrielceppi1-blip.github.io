@@ -1,0 +1,29 @@
+GRAND-FRISSON (fete foraine) : batiments, maneges, baraques et cloture sont a nous, faits par script. Images : photos CC0 de Poly Haven deja au credit, reprises et recolorees ; enseignes et affiches dessinees par nous, noms inventes.
+Vrais modeles gratuits (les 27 sont poses ; couleurs retouchees, marques effacees) :
+- ticket2 : « Ticket booth » de gemmaballesteros, CC Attribution, https://sketchfab.com/3d-models/ticket-booth-8ff9678d9c534855bd9ce70ed3591931 ; reduit et recolore, marques a effacer
+- roulotte2 : « FREE 1950s American Caravan » de Libau Media, CC Attribution, https://sketchfab.com/3d-models/free-1950s-american-caravan-a414984c0fab4e9aafb67df67ff1b221 ; reduit et recolore, marques a effacer
+- roulotte3 : « Niewiadów N-126 camper trailer » de Cnodax, CC Attribution, https://sketchfab.com/3d-models/niewiadow-n-126-camper-trailer-9e417075b9ed4a7c8a6da6d115c03452 ; reduit et recolore, marques a effacer
+- cirque1 : « Circus wagons » de Xuan, CC Attribution, https://sketchfab.com/3d-models/circus-wagons-b2055c70257949ddb0c9b6c886223b06 ; reduit et recolore, marques a effacer
+- coaster6 : « Abandonded Roller Coaster Cart » de Matt Rafferty, CC Attribution, https://sketchfab.com/3d-models/abandonded-roller-coaster-cart-e557ecfcacb74d148ca25422d7685331 ; reduit et recolore, marques a effacer
+- cheval2 : « Carousel Horse » de Ramón Ruiz, CC Attribution, https://sketchfab.com/3d-models/carousel-horse-7872323d00cf4654845c8f39d907e57d ; reduit et recolore, marques a effacer
+- lampe3 : « Vintage lamp post » de dasmodal, CC Attribution, https://sketchfab.com/3d-models/vintage-lamp-post-56f6dcb3865144cd84e049ca6a736fae ; reduit et recolore, marques a effacer
+- barbapapa1 : « Cotton Candy Machine » de hirairmak, CC Attribution, https://sketchfab.com/3d-models/cotton-candy-machine-971fd0043c594d1b8493f4d0f93e24b7 ; reduit et recolore, marques a effacer
+- glace1 : « Ice Cream Cart » de tylerlherring, CC Attribution, https://sketchfab.com/3d-models/ice-cream-cart-4db2e349882a49e0b73e259d73257165 ; reduit et recolore, marques a effacer
+- glace2 : « Mexican Ice Cream Cart » de landout, CC Attribution, https://sketchfab.com/3d-models/mexican-ice-cream-cart-8a7151da2e6847b3a20311f6a7d22457 ; reduit et recolore, marques a effacer
+- popcorn6 : « Low Poly Popcorn Cart » de Vault Models, CC Attribution, https://sketchfab.com/3d-models/low-poly-popcorn-cart-15637c2732ed4497afc7db5a40939a1c ; reduit et recolore, marques a effacer
+- hotdog5 : « Street food cart (low/mid-poly) » de NikolasSE, CC Attribution, https://sketchfab.com/3d-models/street-food-cart-lowmid-poly-250f319d162f48f787082a72adc4f9c5 ; reduit et recolore, marques a effacer
+- hotdog3 : « Hot street food (low/mid-poly) » de NikolasSE, CC Attribution, https://sketchfab.com/3d-models/hot-street-food-lowmid-poly-46bc6f7caef64bac88278c08bd4ed1cb ; reduit et recolore, marques a effacer
+- parasol2 : « Patio Set » de zhixson, CC Attribution, https://sketchfab.com/3d-models/patio-set-37c3f6ee451f495ba183427a38a804b4 ; reduit et recolore, marques a effacer
+- billard1 : « Pool Table » de Pieter Ferreira, CC Attribution, https://sketchfab.com/3d-models/pool-table-4dcb0e9d6802443fb4f8ea8ff79c2dc4 ; reduit et recolore, marques a effacer
+- griffe2 : « Claw machine (with textures) » de octopushh, CC Attribution, https://sketchfab.com/3d-models/claw-machine-with-textures-db47f6a61d3b49e39ddefb269825e4bf ; reduit et recolore, marques a effacer
+- flipper5 : « Pinball Machine » de Ranguel, CC Attribution, https://sketchfab.com/3d-models/pinball-machine-cc2a49ca2ad14910abce89b5a78bb09f ; reduit et recolore, marques a effacer
+- flipper1 : « 👩‍🎨 Arcade Game Machine 001 » de @sanyabeast, CC Attribution, https://sketchfab.com/3d-models/arcade-game-machine-001-94124b539e714bd29d7889c3cb4c5325 ; reduit et recolore, marques a effacer
+- camping1 : « FREE GMC Motorhome reimagined low poly » de Lionsharp Studios, CC Attribution, https://sketchfab.com/3d-models/free-gmc-motorhome-reimagined-low-poly-6hiH0iyDqXqtdD9wbqSbyLLhKmz ; reduit et recolore, marques a effacer
+- ballons5 : « Party Balloon Bunch - Free CC0 Game Asset » de Stuffin3D.com, CC0 Public Domain, https://sketchfab.com/3d-models/party-balloon-bunch-free-cc0-game-asset-d933d2e2f85c44d69e4f5d072da89164 ; reduit et recolore, marques a effacer
+- arcade4 : « Rusty Japanese Arcade » de Hawtor Studio, CC Attribution, https://sketchfab.com/3d-models/rusty-japanese-arcade-2938ae13a77c46e8afabb41eba18e699 ; reduit et recolore, marques a effacer
+- jukebox1 : « Jukebox » de SamTheCaribbean, CC Attribution, https://sketchfab.com/3d-models/jukebox-f93f606c43f8454fa428b6c365ac789b ; reduit et recolore, marques a effacer
+- maneton1 : « Rocket ship kiddie ride » de BobbyNofoot, CC Attribution, https://sketchfab.com/3d-models/rocket-ship-kiddie-ride-1e2cc6a66e354a868b10c52d11fc15fd ; reduit et recolore, marques a effacer
+- roue_loterie3 : « Wheel of Fortune » de nyu_grad_alley_2020, CC Attribution, https://sketchfab.com/3d-models/wheel-of-fortune-3164c3ea0e3f4ae0bc2e843f101cc207 ; reduit et recolore, marques a effacer
+- foodtruck3 : « Coffee Cart » de Outlier Spa, CC Attribution, https://sketchfab.com/3d-models/coffee-cart-1a97f872c1ac4a83a0132cd749d0b2a8 ; reduit et recolore, marques a effacer
+- foodtruck5 : « Ice Cream Truck » de Pooi Woon Hoh, CC Attribution, https://sketchfab.com/3d-models/ice-cream-truck-57ba94f1def5409d8588a15d497e1368 ; reduit et recolore, marques a effacer
+- foodtruck6 : « Food Truck Textured » de Arrangemonk, CC Attribution, https://sketchfab.com/3d-models/food-truck-textured-3fc12b9392af4cffb9faf2546b73c369 ; reduit et recolore, marques a effacer

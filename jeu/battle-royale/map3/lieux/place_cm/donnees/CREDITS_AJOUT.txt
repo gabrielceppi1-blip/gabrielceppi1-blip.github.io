@@ -1,0 +1,4 @@
+VERTIGE (centre-ville) : tous les modeles (11 batiments, passerelle, 23 objets de ville) sont a nous, faits par script.
+Images : tirees des photos CC0 de Poly Haven deja au credit de TOLE-FROIDE et BETON-FRAIS (crepi, beton, gravier, bois), reprises et recolorees ; feuillage, enseignes et affiches dessines par nous, noms inventes.
+Rien de NonCommercial, aucune marque reelle voulue, aucun modele telecharge pour ce lieu. Arbres et voitures garees : modeles deja dans le jeu (arbre_*, auto2_*_epave).
+Pierre de taille : photo « sandstone_blocks_05 » de Poly Haven (CC0), recoloree. Briques et pierre lisse : kit batir (Poly Haven, CC0). Fontaine, bancs, kiosque, voitures : modeles de transport/pret/tv_kit (auteurs dans transport/CREDITS*). Polices des enseignes : OFL (batir/polices).

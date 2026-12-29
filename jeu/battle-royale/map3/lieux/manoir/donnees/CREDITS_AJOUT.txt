@@ -1,0 +1,28 @@
+MORTE-LUNE (le manoir) : matieres CC0 de Poly Haven (https://polyhaven.com, licence CC0), deja creditees pour les autres lieux, reprises et recolorees par nous : ml_pierre, ml_ardoise, ml_marbre, ml_parquet, ml_acajou.
+Dessines par nous : papiers peints (ml_papier_*), livres (ml_livres), tableaux, horloge et pancartes (ml_signes), platre et plafond (ml_platre, ml_plafond), paille (ml_paille). Police des pancartes : DejaVu Serif (licence libre).
+Tous les modeles ml_* et entrepot_ml_* : a nous.
+Reutilises : matieres et objets tf_* (TOLE-FROIDE), bf_* (BETON-FRAIS), vt_* (VERTIGE), fs_* (FORT-SILENCE), credits dans leurs dossiers.
+MEUBLES (modeles gratuits, allegés et eclaircis par nous)
+- « Leather armchair/ Coffee table/ Floorlamp » de YJ_, CC Attribution, https://sketchfab.com/3d-models/leather-armchair-coffee-table-floorlamp-fcce92a09de84456a071ea6117b57cbc
+- « Victorian Armchair » de Graham, CC Attribution, https://sketchfab.com/3d-models/victorian-armchair-8ab8caf90a0b4d47ac2dc7911febfa66
+- « old_leather_armchair » de VoGAn, CC Attribution, https://sketchfab.com/3d-models/old-leather-armchair-ae47fb3d061045569f1089aaabd840ca
+- « Mercury Chair Regency Period » de Ant Gregory, CC Attribution, https://sketchfab.com/3d-models/mercury-chair-regency-period-f16281407afc45ceb189b5d870afb849
+- « Wooden Table/Chair | Low-Poly | Game-ready » de kEam, CC Attribution, https://sketchfab.com/3d-models/wooden-tablechair-low-poly-game-ready-d2b7e1dcfcc94f9bb015d01aad7e6ee8
+- « Antique Desk » de Matthew Collings, CC Attribution, https://sketchfab.com/3d-models/antique-desk-c491f647da5947978ba8113951ee2efc
+- « Victorian Chairs » de Matthew Collings, CC Attribution, https://sketchfab.com/3d-models/victorian-chairs-a12b3c2a6f9c4b99ad618242e86e12fe
+- « Wooden Bookcases with Books » de Matthew Collings, CC Attribution, https://sketchfab.com/3d-models/wooden-bookcases-with-books-d0618ac16b2a4a87b9b6c7d5e6765626
+- « Antique wooden bookcase - Game model » de Lorenzo Drago, CC Attribution, https://sketchfab.com/3d-models/antique-wooden-bookcase-game-model-75aa9519195647d99cf1e2d4863dbe87
+- « Hospital Bed » de loxfear, CC Attribution, https://sketchfab.com/3d-models/hospital-bed-f8c13a19e84343e7b644c19f7b9488d3
+- « Victorian inspired sofa » de ljungman, CC Attribution, https://sketchfab.com/3d-models/victorian-inspired-sofa-539459be79b7483590f941ead5a6475e
+- « Victorian Lounge Sofa » de Jamie McFarlane, CC Attribution, https://sketchfab.com/3d-models/victorian-lounge-sofa-c7b7999b5c3d425bae23e74b669e97d6
+- « Vintage Brown Leather Chesterfield Sofa » de polymount3d, CC Attribution, https://sketchfab.com/3d-models/vintage-brown-leather-chesterfield-sofa-9ca9efea7aa74cf687e0cc87dc9665bf
+- « Victorian Bed » de Abdullah Mohammed, CC Attribution, https://sketchfab.com/3d-models/victorian-bed-c56b0776992041648ba5c1615f6e1fed
+- « Low Poly Vintage Bedframe » de Nico Perry, CC Attribution, https://sketchfab.com/3d-models/low-poly-vintage-bedframe-a43da6c283e246799e2525a2578dfdff
+- « wardrobe antique » de lagesnpiet, CC Attribution, https://sketchfab.com/3d-models/wardrobe-antique-b003c56eb67e487d93c7cdc83497a5ba
+- « Antique Wooden Wardrobe » de Kuutti Siitonen, CC Attribution, https://sketchfab.com/3d-models/antique-wooden-wardrobe-a3c221e5504d40a8ba019f8f1bf5ab0e
+- « Old Wooden Grand Piano » de Mikael H., CC Attribution, https://sketchfab.com/3d-models/old-wooden-grand-piano-c7c82e2445544191b541f2240ae8c4e7
+- « Grandfather Clock » de Wille Evensson, CC Attribution, https://sketchfab.com/3d-models/grandfather-clock-5dfff9d9c87f44cba61fb83179b0e3e2
+- « Pool-table » de Khoa Nguyen, CC Attribution, https://sketchfab.com/3d-models/pool-table-93caca9c690d48c28ef136dfa8f8a9d9
+- « Low Poly Clawfoot Bathtub » de Vault Models, CC Attribution, https://sketchfab.com/3d-models/low-poly-clawfoot-bathtub-4335db80196f43fb9e4c6ec272dba80e
+- « Chest » de Mouch, CC Attribution, https://sketchfab.com/3d-models/chest-e30f6b8aca7c4af081f6b5f6997ea551
+- « Game-Ready Antique Globe » de Okapiguy, CC Attribution, https://sketchfab.com/3d-models/game-ready-antique-globe-07c3e5fa70174f41b6a8298471ab27d7

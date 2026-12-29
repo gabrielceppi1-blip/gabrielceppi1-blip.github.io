@@ -25,29 +25,30 @@ BAT={
 # ---------- LA RUE D'ESSAI : axe droit de la place a l'est, repere (t le long, s vers le nord) ; vrais immeubles r1..r7 ----------
 RUE_A=14.04;_rc,_rs=math.cos(math.radians(RUE_A)),math.sin(math.radians(RUE_A));TS=lambda t,s:(-5+t*_rc-s*_rs,1+t*_rs+s*_rc);ST=lambda u,v:((u+5)*_rc+(v-1)*_rs,-(u+5)*_rs+(v-1)*_rc)
 for _n in('proue','gradins','angle','halle'): BAT.pop(_n)
-RUE_B=dict(r1=(10.,1,(-9.35,9.35,-5.55,5.5)),r7=(24.7,1,(-4.72,4.72,-4.72,4.72)),r2=(56.1,1,(-14.9,14.9,-9.15,9.6)),r3=(8.2,-1,(-9.9,9.9,-9.15,9.6)),r5=(39.2,-1,(-9.9,9.9,-9.3,9.6)),r4=(56.1,-1,(-6.6,6.6,-6.1,6.5)))
+RUE_B=dict(r1=(9.6,1,(-9.2,9.2,-5.6,5.6)),r7=(24.6,1,(-5.,5.,-5.,5.)),r2=(48.6,1,(-7.4,7.4,-7.4,7.4)),r8=(63.8,1,(-7.4,7.4,-7.4,7.4)),r3=(8.2,-1,(-9.8,9.8,-8.,8.)),r5=(39.,-1,(-9.4,9.4,-8.,8.)),r4=(56.4,-1,(-7.4,7.4,-6.4,6.4)))
 for _n,(_t,_k,_e) in RUE_B.items(): _u,_v=TS(_t,_k*(6.6-_e[2]));BAT[_n]=dict(u=_u,v=_v,a=RUE_A+(0 if _k>0 else 180),P=rc(*_e),Z=H(5),g='rue_'+('a' if _t<30 else 'b'))
 def ZONE(u,v): t,s=ST(u,v);return -6.<t<81. and abs(s)<29.
 # objets de la rue : nom, t, s, tour dans le repere de la rue. Barrage au bout (t 71 a 76) avec un passage de 3,6 m au milieu, trois epaves contre le trottoir
 RUE_O=[('vt_ru_sacs',73.,4.4,90),('vt_ru_sacs',73.2,-4.6,92),('vt_ru_sacs',73.05,4.5,91,.9),('vt_ru_sacs',73.2,-4.7,91,.9),('vt_ru_sacs2',71.6,6.2,180),('vt_ru_herisson',76.4,3.4,20),('vt_ru_herisson',76.8,-3.6,70),('vt_ru_herisson',77.2,6.2,120),('vt_ru_herisson',76.9,-6.2,10),('vt_ru_bloc',69.6,3.3,90),('vt_ru_bloc',69.7,-3.4,86),('vt_ru_bloc',69.5,5.6,90),('vt_ru_bloc',69.6,-5.7,93),
  ('vt_ru_voiture3',13.,-2.7,3),('vt_ru_camionnette3',45.5,2.55,178),('vt_ru_pickup1',58.5,-2.6,-4)]
 # facades du rez-de-chaussee, cote par cote (sud, est, nord, ouest pour un rectangle) : v vitrine, q vitrine cassee ou l'on passe, d porte, D grande ouverture, f fenetre, G verriere d'atelier, m mur habille
-RDCF={'proue':['fmdfm','vvdvqv','v','v','v','d','v','v','v','vqvdvv'],'barre':['vdvvfdvf','fmf','fmdfmfdm','mdm'],'gradins':['vvdvqvv','fdmf','fmfdfmf','vdvm'],'loft':['GdGm','GdGGDG','GmdG','GGmGdG'],
- 'rangee':['fdffdfmdf','mfm','vdvqdvvdv','fmd'],'angle':['fdfmf','vdvq','vvdv','d','fmd'],'hotel':['ffdmff','vdvf','fvDvmf','mfdm'],'residence':['fdfmfdf','mfm','fmfdfmf','fdm'],'marche':['mdmfmm','mDmd','vvDvqv','fmdm']}
-for _n in('proue','gradins','angle'): RDCF.pop(_n)
-def portes():
-    o=[]
-    for n,F in RDCF.items():
-        P=contour_b(n)
-        for i,f in enumerate(F):
-            a,b=P[i],P[(i+1)%len(P)]
-            for k,c in enumerate(f):
-                if c in 'dDq': t=(k+.5)/len(f);o.append((a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))
-    C=tourne([(19,0),(19,8),(-19,-8),(-10,12.5),(4,-12.5),(-19,6)],BAT['parking']['u'],BAT['parking']['v'],BAT['parking']['a']);return o+C
+RDCF={}
+# ---------- 29 DEC. : LA VILLE RESSERREE (batiments faits par nous, neufs_vt.py) ; trois couleurs : brique, pierre creme, vert bouteille ----------
+def _face(u,v,fx,fy): return math.degrees(math.atan2(fx,-fy))
+BAT['loft'].update(u=-88.5,v=19.);BAT['hotel'].update(u=-76.6);BAT['barre'].update(u=-50.,v=38.4,P=rc(-15,15,-12.6,6.5))      # la barre avance sur la place par sa terrasse (1,1 m plus haut)
+# maisons : axe de rue (point, direction), cote (+1 a gauche, -1 a droite), recul de facade, largeur, profondeur
+def _mais(p,q,s,rec,w,d):
+    e=(q[0]-p[0],q[1]-p[1]);l=math.hypot(*e);e=(e[0]/l,e[1]/l);n=(-e[1]*s,e[0]*s);c=((p[0]+q[0])/2,(p[1]+q[1])/2);k=rec+d/2;return dict(u=c[0]+n[0]*k,v=c[1]+n[1]*k,a=round(math.degrees(math.atan2(-n[0],n[1])),2),P=rc(-w/2,w/2,-d/2,d/2),Z=H(4),g=None)
+MAIS=dict(m1=((-60.9,-8.2),(-66.2,5.),1,5.4,13.,11.5),m2=((-76.9,36.4),(-78.4,47.),1,5.4,12.6,11.),m3=((-58.9,-33.),(-60.3,-48.),-1,5.6,14.,11.5),m4=((-60.2,-43.6),(-61.6,-55.6),1,5.5,13.,10.6),
+ m5=((-36.,-38.4),(-19.,-37.8),-1,4.9,17.,11.),m6=((-14.,-37.4),(2.,-36.2),-1,4.9,15.6,11.),m7=((-31.,54.6),(-16.,48.7),1,5.5,16.,10.4),m8=((-51.,59.6),(-34.,55.4),1,5.4,17.,8.6),m9=((-20.6,26.),(-20.6,40.),-1,5.3,13.4,11.),m10=((-1.6,47.4),(12.6,46.),-1,5.6,14.4,11.))
+for _n,_q in MAIS.items(): BAT[_n]=_mais(*_q)
+NEUFS=('loft','hotel','rangee','barre','residence','marche','parking',*MAIS)
+def portes(): return []
 PLACE=[(-46,-13),(-14,-15.5),(-7,-9),(0,6),(-9,13),(-17,20),(-33,24),(-46,20),(-50,4)]
 # rues : axe, demi-largeur de chaussee
 RUES=[([(-62,-60),(-60,-42),(-58,-24),(-60,-6),(-66,8),(-73,22),(-78,42),(-70,56),(-52,60),(-32,55),(-18,49),(-2,47.5),(12,46.),(23,43)],3.2),
  ([(-50,2),(-60,-2)],3.),([(-5,1),TS(36,0),TS(68,0),TS(78,0)],3.7),([TS(36,0),TS(36,14),(24,32),(27,45),(36,50),(52,52),(69,60)],3.),([(-19,20),(-23,34),(-20,48)],2.7),
+ ([(-59,-39.2),(-30,-38.4),(-4,-37),(12,-35.4),(21,-36)],2.3),
  ([TS(24,0),TS(24,-27),(21,-36),(34,-42),(50,-46),(54,-62),(58,-80),(63,-92)],2.8),([TS(68,0),(68,-6),(66,-26),(52,-44)],2.8),([(102,-55),(112,-52)],3.)]
 SHOP_R=5.
 def tourne(P,u,v,a): g=math.radians(a);c,s=math.cos(g),math.sin(g);return [(u+x*c-y*s,v+x*s+y*c) for x,y in P]

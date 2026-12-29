@@ -3,8 +3,8 @@ import bpy,sys,os,numpy as np,math
 from PIL import Image,ImageFilter
 D='/tmp/claude-0/s/676820219990/scratchpad/equipes/rue/';rng=np.random.default_rng(4)
 # nom : longueur (m, axe long), tour (deg) pour mettre l'avant vers +x, triangles pres/moyen/loin, cote de l'image, objets oublies, teinte
-M=dict(lampe=(6.4,0,1500,500,120,512,()),sacs=(4.4,0,1700,500,120,512,('sandbags 2',)),sacs2=(2.5,0,1300,400,100,512,('sandbags 1',)),herisson=(1.7,0,900,300,80,512,('hedgehog2',)),bloc=(2.1,0,500,160,40,512,('LOD_3','LOD__')),pickup1=(4.9,0,4600,1500,350,1024,()),voiture3=(4.4,0,6000,1800,400,1024,('nterior','badge')),camionnette3=(4.6,0,5500,1800,400,1024,()))
-SRC=dict(lampe='lampadaire4',sacs='guerre2',sacs2='guerre2',herisson='barrage1',bloc='barrage2')
+M=dict(lanterne=(1.7,0,4200,1300,160,1024,('WallPiece',)),poteau=(8.6,0,2600,800,90,1024,()),lampe=(6.4,0,1500,500,120,512,()),sacs=(4.4,0,1700,500,120,512,('sandbags 2',)),sacs2=(2.5,0,1300,400,100,512,('sandbags 1',)),herisson=(1.7,0,900,300,80,512,('hedgehog2',)),bloc=(2.1,0,500,160,40,512,('LOD_3','LOD__')),pickup1=(4.9,0,4600,1500,350,1024,()),voiture3=(4.4,0,6000,1800,400,1024,('nterior','badge')),camionnette3=(4.6,0,5500,1800,400,1024,()))
+SRC=dict(lanterne='lampadaire5',poteau='lampadaire2',lampe='lampadaire4',sacs='guerre2',sacs2='guerre2',herisson='barrage1',bloc='barrage2')
 def bruit(t,f): 
     o=np.zeros((t,t));k=1.;s=0
     for i in range(4): n=f*2**i;a=np.asarray(Image.fromarray(rng.random((n,n)).astype('f4')).resize((t,t),Image.BICUBIC));o+=a*k;s+=k;k*=.55
