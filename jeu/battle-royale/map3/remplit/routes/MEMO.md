@@ -1,11 +1,9 @@
-# ROUTES : mémo de reprise (29 déc., 22 h 50)
-1. **Fait** : `pose_routes.py` (def pose(X)), 1139 objets, 86 lampadaires, détail dans `compte.json`, dessin `carte.jpg` (`carte.py`). Commande : `bash essai.sh` depuis ce dossier (repart de `base/`, copie propre de la map).
-2. **Partage** : PAS de stations ni les vides 9, 10, 12, 13, 15, 18, 20 (équipe scenes) ; montagnes et forêt exclues aussi (`AUTRES` dans le code).
-3. **Sens vérifié dans les tables et sur la map** : l'avant des modèles mo_, ca_, gu_ regarde -y (tour = angle vers la route + 90). Bras de `mo_potence` = -x (angle + 180). Voitures : nez jamais vérifié.
-4. **Fils électriques** : liste `fils` de m2_placements.json = [[a,b,k]], a=[x,y,z,tour], dessinés par le jeu à z+5,75 (monde.js) ; pour `mo_poteau`, z = pied + 0,45. Jamais vus dans le jeu.
-5. `mo_dir_NN` : flèches dans `mobilier/donnees/poteaux.json` (L=[lieu,(km/100)-1,angle]) ; le code ne garde qu'un poteau dont les flèches tombent juste au nouvel endroit.
-6. `ok()` refuse : objet, route + 0,8 m, eau, point de bot, lieu, pente. `strict` = pas non plus sur un lien de bot. Les liens encore touchés sont comptés dans la sortie : à recalculer ou couper.
-7. `scenes_routes.py` : 25 scènes et 11 abris ; `verif_scenes.py` dit ce qui se touche. Une scène jamais à moins de 365 m d'elle-même.
-8. **Pas prouvé** : rien vu dans le jeu, `carte.jpg` pas regardée, `flotte.py` pas lancé, vitesse pas mesurée.
-9. **Pièges** : `arbre_*` absents de dims.json (X.scene les refuse) ; pas de moto dans les modèles ; ne jamais laisser un int64 dans les listes (json casse) ; un seul calcul à la fois (`calcul.lock`).
-10. **Prochaine commande** : `bash essai.sh`, puis regarder `carte.jpg`, puis `flotte.py` sur `essai/pret`.
+# ROUTES : mémo (relais 2 fini, 29 déc., 22 h 30 UTC environ)
+1. **Marche** : `pose_routes.py` (def pose(X), 22 s), 1571 objets, 122 lampadaires (18 m d'écart, anciens compris). `bash essai.sh` depuis ce dossier, repart de `base/` (copie de `final/etat` prise à 21 h 48 UTC : la recopier si la map a changé). Compte dans `compte.json`, sortie dans `essai/sortie.txt`.
+2. **Posé** : 4 carrefours à feux (12 feux, un par branche), 8 stops en plus de ceux du chef (39 carrefours en avaient déjà un, 3 sans place), 18 vitesse, 14 directions, 12 grands panneaux publicitaires, 9 arrêts de bus, 29 bouches d'incendie, 30 poubelles, 3 coins de tri, 87 scènes (arrêts, pub et tri compris), 52 abris, 9 champs (`plan.json` = quoi dans quel vide).
+3. **Contrôlé en chiffres** : `flotte.sh` (9 carrés, seulement nos objets) : rien ne flotte ; il signale les 12 affiches, qui sont accrochées à leur panneau (même hauteur que les anciennes). « ENFONCE » = fondations de 35 cm des murets, voulu. `final_verif.py` : rien à moins de 0,8 m d'une route. `dur.py` : 16 objets durs touchent encore un chemin de bot (choux, salades, caisses basses, 4 clôtures ou murets, 1 seau) ; le blé et les haricots n'ont pas de collision.
+4. **Partage** : vides 9, 10, 12, 13, 15, 18, 20, stations, forêt, montagnes laissés libres (`AUTRES`).
+5. **Reste** : directions 14 sur 20 (les flèches des 44 poteaux sont déjà peintes, peu tombent juste ; jusqu'à 45 degrés d'écart acceptés) ; moissonneuse sans place au bord du blé ; champs 21, 22 et 23 petits (7, 8 et 6 pièces).
+6. **Pas prouvé** : rien vu dans le jeu ; `carte.jpg` regardée une fois avant les dernières retouches ; jamais posé avec les autres équipes ; sens du nez des voitures et fils électriques jamais vus ; vitesse du jeu pas mesurée.
+7. **Pièges** : `rp_…` demande `modeles/ajoute.py` avant `pose.py` ; `flotte.sh` a besoin du lien `essai/pret/rpm_kit*` ; `arbre_*` absents de dims.json ; pas d'int64 dans les listes ; un seul calcul à la fois.
+8. **Prochaine commande** : `modeles/ajoute.py`, puis `remplit/pose.py` avec toutes les équipes, puis `bash flotte.sh` et `dur.py` sur le tout. Anciennes versions dans `vieux/`.

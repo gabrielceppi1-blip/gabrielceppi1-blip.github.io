@@ -1,0 +1,11 @@
+combat/
+fichiers/
+combat-zone/
+**/pret/
+**/data/
+**/*.json
+**/*.md
+**/*.txt
+**/*.jpg
+**/*.png
+**/*.webp

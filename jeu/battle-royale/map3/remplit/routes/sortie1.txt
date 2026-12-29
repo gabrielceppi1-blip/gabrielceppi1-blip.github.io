@@ -1,0 +1,13 @@
+   carrefours 148 2.7 s
+   entrees 225 3.0 s
+   bus 267 3.5 s
+   champs 382 6.2 s
+   scenes 625 14.2 s
+   rythme 982 15.0 s
+   abris 1159 15.5 s
+ROUTES 1139 objets, 86 lampadaires Counter({'mo_reverbere': 33, 'mo_globes': 31, 'mo_potence': 22}) 15.5 s
+{'abris des champs': 177, 'murets de bord de route': 156, 'scènes neuves': 123, 'champs cultivés': 115, 'clôtures de champ': 114, 'scènes connues': 104, 'lampadaires': 76, 'mobilier de carrefour': 73, "mobilier d'entrée de ville": 62, 'arrêts de bus': 42, "arbres d'alignement": 36, 'poteaux électriques': 31, '(travées de fils)': 20, 'buissons des scènes': 16, 'feux tricolores': 12, 'panneaux de direction': 1, "bouches d'incendie": 1}
+carrefours 54 entrees 39 bus 7 feux 12 scenes 46 abris 59 liens de bots touches 223
+champs [(5, 'ble', 7), (11, 'vigne', 24), (17, 'foin', 0), (21, 'potager', 6), (22, 'tour', 11), (23, 'foin', 8), (14, 'verger', 23), (25, 'potager', 0), (3, 'verger', 24)]
+non placees [(0, 'grande affiche 2', 'ca_buches'), (0, 'grande affiche 4', 'ca_lettres'), (0, 'grande affiche 3', 'ca_cloture_a'), (0, 'grande affiche 1', 'ca_cloture_a'), (0, 'grande affiche 6', 'ca_cloture_a'), (0, 'la caravane', 'gf_caravane_n'), (0, 'poste de contrôle', 'gu_guerite'), (0, 'la coupe de bois', 'bd_troncs'), (0, "l'abri de chasse", 'gu_appentis'), (0, 'le puits des soldats', 'fs_puits'), (0, 'la barque au sec', 'mr_barque'), (0, 'le convoi oublié', 'br_camion_b'), (0, 'les campeurs', 'ev_tente_b'), (0, 'la famille partie à pied', 'break_bleu'), (0, 'la route en travaux', 'pu_bobine'), (0, 'la vente de fruits', 'pr_etal'), (0, 'fourgon en panne', 'fourgon'), (0, 'le jardin ouvrier', 'ca_cabanon_vert'), (0, 'barrage abandonné', 'gu_auto_b'), (0, 'le dépôt bâché', 'gu_baches')]
+== routes 1139 objets poses, 1 refuses 15.9 s

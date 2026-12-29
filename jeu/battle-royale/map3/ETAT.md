@@ -1,3 +1,10 @@
+# REPRISE (29 déc., 23 h 10 Paris) : V3.3 EN LIGNE, V3.4 EN CONSTRUCTION
+1. **V3.3 en ligne** (22 h 02 UTC, md5 778bab9f, envoi 4a0875b18). Contrôles à relancer après tout changement de route : `voies/passage.py` (0 blocage), `voies/vue_portes.py tout`, `voies/coudes.py`.
+2. **V3.4 = le remplissage** : `PLAN_REMPLISSAGE.md`, consigne `remplit/COMMUN.md`, un dossier par équipe avec `MEMO.md`. Rendus : routes (1 571 objets), montagnes (relief + camping, chalet, tyrolienne), forêt (2 900 arbres), 84 modèles neufs `rp_`, L'AÎNÉE (95 m). En cours : scènes, lieux, lieux2, LA CADETTE.
+3. **Poser la V3.4** : branchement prêt derrière `REMPLIT=1` dans `voies/pose_neuf.py` et `final/pose_lieux.py`. Il reste à faire par le chef : `scenes/acces.json` (voies à construire) et `cours.json` (sols), coffres de chaque équipe dans `C['coffres']`, `montagnes/a_oter.json`, LES GÉANTES (`geantes/brancher.py`), crédits `modeles/CREDITS_AJOUT.txt`, puis `REMPLIT=1 SUITE=1 prepare29.sh v34 3.4 … br59`, photos à pied, fluidité (forêt : 193 arbres par carré de 64 m).
+4. **Surveillance** : `remplit/conso.py` ; couper à 200 000. Pas de messages entre-deux au joueur. Ponytail pour tout code.
+5. **Reste de la V3.3** : photo du rail à la gare pas refaite ; une quarantaine de petits endroits où la terre affleure sur une route (`voies/NOTE_SOL.md`, point 6).
+
 # ÉTAT DU CHANTIER DE LA MAP (28 déc., 13 h 55). À lire en premier après un compact, à tenir à jour.
 ## REPRISE APRÈS /compact (29 déc., 21 h 20 à Paris) : à lire en premier
 1. **EN LIGNE : V3.2** (map serrée), REFUSÉE par le joueur (12 photos + 1 du quai) : routes et rails tordus partout, ponts qui se croisent, bout du quai du port mordu par la plage. Mon erreur : annoncée bonne en la regardant du ciel. **Règle : photos À PIED sur les routes avant de dire que c'est bon.**
