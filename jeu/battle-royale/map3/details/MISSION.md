@@ -1,0 +1,19 @@
+# LES DÉTAILS : que rien ne soit vide (demande du joueur, 29 déc., 13 h 12)
+Ses mots : « des murets, des trucs comme ça ; hésite pas à placer pas mal de détails ; que ce soit pas vide ».
+Ses autres règles, toujours vraies : cohérent, jamais deux fois le même objet côte à côte, rien de semé au hasard ni posé de travers, aucune vraie marque, bâtiments à nous et objets en vrais modèles gratuits (CC0 ou CC Attribution, auteur cité). En clair : **des détails partout, mais chacun a une raison d'être là.**
+S = /tmp/claude-0/s/676820219990/scratchpad. Dossier : D = S/equipes/details, préfixe `dt_`.
+
+## La matière de travail
+Copie de la map avec TOUS les lieux finis, le transport, les routes et le mobilier : S/equipes/final/vite/tout31 (pret, data ; à LIRE seulement ; copier ailleurs pour essayer). Calculer, pour chaque lieu, les zones vides : plus de 9 m de tout objet ou mur, à l'intérieur du contour, hors chaussée, hors pelouse du stade, hors piste de l'aérodrome.
+
+## Ce qu'on ajoute
+1. **Des murets**, d'abord : pierre, brique ou béton selon le lieu, 0,9 à 1,1 m de haut (on se cache accroupi, on saute par-dessus), en vraies limites : bord de parking, bord de jardin, séparation de cours, soutien d'un talus, enclos. Toujours parallèles ou perpendiculaires aux bâtiments ou à la rue, avec un vrai début, une vraie fin, une ouverture, un couronnement. Certains portent une grille basse, une haie taillée ou des jardinières. Environ 3 à 6 par grand lieu, 1 à 3 par petit lieu.
+2. **Les coins de vie**, propres à chaque lieu, 3 à 7 objets chacun : derrière un magasin (palettes, cagettes, diable, sacs), devant un atelier (établi, pneus rangés, bidons, compresseur), cour de l'hôpital (fauteuil roulant, brancard, bancs de fumeurs, bouteilles d'oxygène dans leur rack), école (marelle peinte, panier de ballons, cartables, jeux), port (cordages, casiers, bouées, filets), gare (chariot à bagages, valises, sacs postaux), chantier (sacs de ciment, brouette, barrières, plans sur une table), fête (tonneaux, ballots, caisses de lots), manoir (statues, bancs de pierre, vases), aérodrome (cales, escabeau, fûts, manche à air), usine, entrepôts, centrale (dévidoirs, armoires, chariots).
+3. **Les façades et les murs nus** : descentes d'eau, boîtiers, climatiseurs, plaques, volets, bacs aux fenêtres, vigne ou lierre sur un mur de pierre, gamelle et bois empilé contre une maison.
+4. **Le sol** : feuilles au pied des arbres, traces d'eau sous les descentes, grilles d'arbre, marquages de cour, petite touffe d'herbe au pied des murets. Dessiné à plat, sans relief.
+5. **Dedans, au rez-de-chaussée des pièces trop vides** repérées dans les notes (bas de la tour de la carrière, café de BONNE-AFFAIRE, chambres du motel, étages du moulin et de la bergerie, atelier de la casse) : tapis, lampes, étagères, cadres, livres, vaisselle.
+Lieux signalés comme nus par les équipes : cours du moulin, de la bergerie, de la citerne et du transfo ; parvis du stade ; dalles derrière l'hôpital ; nord de la casse ; bitume entre le motel et la station ; dalle derrière les maisons à l'est de VERTIGE ; abords de la gare (vidés ce midi de murets posés de travers : remettre des murets DROITS et utiles) ; chantier ; cours de la scierie et de la ferme.
+
+## Mesure
+Grand lieu : 35 à 60 objets ajoutés ; petit lieu : 10 à 20. Aucun cercle vide de plus de 14 m dans une cour ou un trottoir après passage, mais toutes les allées de 3 m restent libres, les portes ont 2 m devant elles, et vu du ciel on comprend toujours le lieu. Un même objet : 10 m au moins entre deux, sauf ce qui va par paire ou en pile.
+Contraintes : 40 modèles au plus, 10 Mo au plus, objets répétés, rien de près au-delà de 1 500 triangles, disparaît à 90 m (murets 220 m). Collisions simples et justes. Points de bots toujours reliés, un seul groupe par lieu comme avant. Un seul `donnees/pose.py <pret> <data>`, APRÈS le mobilier. flotte.py : 0 ligne à nous.
