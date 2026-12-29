@@ -20,7 +20,7 @@ def col(n):
     if n not in _c:
         c=KIT[n][1].get('col') if n in KIT else None
         if c and c['n']:
-            with open(KIT[n][0],'rb') as f: f.seek(c['p']);_c[n]=np.frombuffer(f.read(c['n']*36),'<f4').reshape(-1,3,3).astype('f8')
+            with open(KIT[n][0],'rb') as f: f.seek(c['p']);b=f.read(c['n']*36);_c[n]=np.frombuffer(b,'<f4').reshape(-1,3,3).astype('f8') if len(b)==c['n']*36 else (print('COLLISION TRONQUEE',n,KIT[n][0]) or np.zeros((0,3,3)))
         else: _c[n]=np.zeros((0,3,3))
     return _c[n]
 INST=[(n,q,i) for n,l in C['inst'].items() for i,q in enumerate(l) if q[2]>-100]
@@ -117,6 +117,8 @@ class Bat:
         return out
     def obstacle(s,L):
         """plus bas solide au-dessus du sol L, case par case (99 = rien)"""
-        k=int((L+.06-s.o[2])/DZ)+1;B=s.A[:,:,k:k+int(6/DZ)];a=B.argmax(2);return np.where(B.any(2),a*DZ+(s.o[2]+k*DZ-L),99.).astype('f4')
+        k=int((L+.06-s.o[2])/DZ)+1;B=s.A[:,:,k:k+int(6/DZ)];
+        if not B.shape[2]: return np.full(s.dim[:2],99.,'f4')
+        a=B.argmax(2);return np.where(B.any(2),a*DZ+(s.o[2]+k*DZ-L),99.).astype('f4')
     def mur(s,L,h): return s.A[:,:,min(int((L+h-s.o[2])/DZ),s.dim[2]-1)]>0
     def ij(s,u,v): return (u-s.o[0])/CEL,(v-s.o[1])/CEL

@@ -5,10 +5,11 @@ ICI=os.path.dirname(os.path.abspath(__file__))+'/';MAX=2800;ORDRE='tbsp'       #
 def pose(X):
     I=X.C['inst'];con={(n,*p) for n,l in json.load(open(ICI+'connus.json')).items() for p in l}
     N=[(q[0],q[1],q[2],min(X.rayon(n),12.)) for n,l in I.items() for q in l if q[2]>-100 and (n,round(q[0],1),round(q[1],1)) not in con];T=cKDTree(np.array([a[:2] for a in N])) if N else None
-    tas={k:[] for k in ORDRE};perdus=0
+    tas={k:[] for k in ORDRE};perdus=0;f=ICI+'a_sauter.json';non={tuple(p) for p in json.load(open(f))} if os.path.exists(f) else set()      # releves par controle.py (flottants)
     for (n,bx,by,bz),L in json.load(open(ICI+'poses.json')):
         if not any(abs(q[0]-bx)<.02 and abs(q[1]-by)<.02 and abs(q[2]-bz)<.02 for q in I.get(n,[])): perdus+=1;continue
-        for g,o in L: tas[g].append(o)
+        for g,o in L:
+            if not any((m[0].split('@')[0],round(m[1],1),round(m[2],1)) in non for m in o): tas[g].append(o)
     p=tas['p'];tas['p']=[p[int(k)] for k in np.random.default_rng(7).permutation(len(p))];nb=0;gene=0      # si le budget manque, on eclaircit partout pareil
     for g in ORDRE:
         for o in tas[g]:

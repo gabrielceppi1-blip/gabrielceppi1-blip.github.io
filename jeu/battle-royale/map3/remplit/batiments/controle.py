@@ -10,6 +10,7 @@ for f in glob.glob('essai/essai2/flotte_*.json'):
         if nous(o[1],o[2]) and k not in vu:
             vu.add(k);G[o[0]][o[1]]+=1
             if sum(G[o[0]].values())<=6: print('  ',o[0],o[1],o[2][:4],[round(x,2) for x in o[3:5]])
+f='a_sauter.json';A={tuple(a) for a in json.load(open(f))} if __import__('os').path.exists(f) else set();A|={(k[1],round(k[2],1),round(k[3],1)) for k in vu if k[0]!='ENFONCE' and k[4]>-100};json.dump(sorted(A),open(f,'w'));print('a sauter',len(A))
 print(len(O),'objets a nous ;',{g:(sum(c.values()),dict(c.most_common(8))) for g,c in G.items()})
 P=np.array([p[:3] for p in D['bots']['points']]);L=np.array(D['bots']['liens'],int)[:,:2];a,b=P[L[:,0]],P[L[:,1]];T=cKDTree(((a+b)/2)[:,:2]);R=np.hypot(*(a-b)[:,:2].T).max()/2;sur=collections.Counter()
 for n,q in O:

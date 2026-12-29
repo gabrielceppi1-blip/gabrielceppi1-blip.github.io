@@ -52,7 +52,7 @@ for k,h in tr:
     i,j=divmod(int(k),N)
     if blo[i,j]:
         x,y=T(j-R_,R_-i);o+=[int(round(R_-float(y)))*N+int(round(float(x)+R_)),rd(h,2)]
-C['tranchees']=o+cv;ecrit_sol(P+'m2_sol.bin.gz',C,HF,K);np.savez_compressed(S+'serre/sol_neuf.npz',H=HF.astype('f4'),H0=H0.astype('f4'));dit('sol ecrit ; tranchees gardees',len(o)//2,'neuves',len(cv)//2)
+C['tranchees']=o+cv;dit('tranchees gardees',len(o)//2,'neuves',len(cv)//2)
 # ------------------------------------------------ 2. le reseau : les bouts de rue des lieux, et les voies neuves
 RN=js(V+'o/m2_reseau.json');JN=js(V+'t/jeu.json');W=[];garde=[];vw=[]
 for w in RS0['W']:
@@ -86,6 +86,50 @@ for w in RS0['W']:       # un bout coupe qui entre dans une rue gardee : la rue 
         q=np.array(w['P'][a:b+1])*[1,-1];VG[_o+a:_o+b+1]|=_g.query(np.stack(T(*q.T),1))[0]<3.2
     _o+=n
 VL=np.concatenate([np.full(len(w['P']),w['l']/2) for w in RS0['W']]);TV=cKDTree(VX)
+# ------------------------------------------------ 5. les formes : celles des lieux, et les voies neuves
+J=js(A+'pret/m2_voies.json');B=gzip.open(A+'pret/m2_voies.bin.gz').read();BN=gzip.open(V+'o/m2_voies.bin.gz').read();OUT=[];oo=0;nJ=[]
+def met(b):
+    global oo
+    r=oo;OUT.append(b);oo+=len(b);e=(4-oo%4)%4
+    if e: OUT.append(b'\0'*e);oo+=e
+    return r
+_nr=np.array([bool(w['rail']) for w in RS0['W']]);_ow=np.concatenate([np.full(len(w['P']),i) for i,w in enumerate(RS0['W'])]);_ir=np.flatnonzero(_nr[_ow]);_iv=np.flatnonzero(~_nr[_ow]);T_r=cKDTree(VX[_ir]);T_v=cKDTree(VX[_iv])
+_vk=np.flatnonzero(~_nr[_ow]&VG);_cu=np.zeros(len(VX),bool);_o=0          # les points des bouts coupes ; pres d'eux, une rue gardee garde sa largeur, pas plus
+for w in RS0['W']:
+    for a,b in CO.get(w['nom'],[]) if not w['rail'] else []: _cu[_o+a:_o+b+1]=True
+    _o+=len(w['P'])
+_vk=np.flatnonzero(~_nr[_ow]&VG&~_cu);T_k=cKDTree(VX[_vk])
+def garde_route(cx,cy,marge):
+    q=np.stack([cx,cy],1);i=_iv[T_v.query(q)[1]];d,k=T_k.query(q);return np.where(_cu[i]|~VG[i],(d<VL[_vk[k]]+marge)&dans_lieu(cx,cy),True)
+garde_rail=lambda cx,cy:VG[_ir[T_r.query(np.stack([cx,cy],1))[1]]]
+jetes=collections.Counter();mpo=np.array([b_ for b_ in js(S+'serre/blocs.json')['lieux'] if b_['nom']=='PORT-ROUILLE'][0]['contour']);tpo=cKDTree(mpo)
+for f in J:
+    nv,ni=f['nv'],f['ni'];w=4 if nv>65535 else 2;PV=np.frombuffer(B,'<u2',nv*3,f['p']).reshape(-1,3)/65535*np.array(f['sz'])+np.array(f['mn']);X=np.frombuffer(B,'<u%d'%w,ni,f['x']).astype(np.int64);so_=f['m'].startswith('sol_');x,y=PV[:,0],-PV[:,2]
+    li=f.get('lieu')
+    if li is None:
+        t=X.reshape(-1,3);dl=dans_lieu(x,y);k=dl[t].all(1);cx,cy=x[t].mean(1),y[t].mean(1);port=tpo.query(np.stack([cx,cy],1))[0]<75;n=f['n']
+        if n.startswith(('chaussee','bordure')): k&=garde_route(cx,cy,.1 if n[0]=='c' else .45)
+        elif n.startswith(('ballast','rail_loin','platelage')): k&=garde_rail(cx,cy)
+        elif n in('pylone','cable'): k&=port&(PV[:,1][t].max(1)-solv(cx,cy)<3.5)
+        elif n=='socle': k&=port
+        elif n in('acier','voute','couvercle','passerelle','maconnerie','taille','mur','couronne','lampes','ballast viaduc'): k&=VG[TV.query(np.stack([cx,cy],1))[1]]
+        if len(t): xt,yt=T(x,y);xt,yt=np.asarray(xt),np.asarray(yt);k&=np.max([np.hypot(xt[t[:,i]]-xt[t[:,j]],yt[t[:,i]]-yt[t[:,j]])-np.hypot(x[t[:,i]]-x[t[:,j]],y[t[:,i]]-y[t[:,j]]) for i,j in((0,1),(1,2),(2,0))],0)<.6      # rien d'etire entre deux blocs
+        jetes[n]+=int((~k).sum());t=t[k]
+        if not len(t): continue
+        us,X=np.unique(t.ravel(),return_inverse=True)
+    elif li=='ROUTES': us=np.arange(nv)
+    else: us=np.arange(nv)
+    xn,yn=T(x[us],y[us]);z_=PV[us,1];PN_=np.stack([xn,z_,-yn],1);mn=PN_.min(0);sz=np.maximum(PN_.max(0)-mn,1e-3);g=dict(f,nv=int(len(us)),ni=int(len(X)),mn=[round(float(v),3) for v in mn],sz=[round(float(v),4) for v in sz]);g['k']=int(math.floor((PN_[:,0].mean()+R_)/128)*100+math.floor((PN_[:,2].mean()+R_)/128))
+    g['p']=met(np.round(np.clip((PN_-np.array(g['mn']))/np.array(g['sz']),0,1)*65535).astype('<u2').tobytes());g['q']=met(np.frombuffer(B,'i1',nv*4,f['q']).reshape(-1,4)[us].tobytes());g['u']=met(np.frombuffer(B,'<f4',nv*2,f['u']).reshape(-1,2)[us].tobytes());g['b']=met((np.frombuffer(B,'<i2',nv*4,f['b']) if so_ else np.frombuffer(B,'u1',nv*4,f['b'])).reshape(-1,4)[us].tobytes());g['x']=met(X.astype('<u4' if len(us)>65535 else '<u2').tobytes())
+    if 'passages' in f: g['passages']=[[*xy(p[:2]),rd(p[2]+float(tour(p[0],p[1]))),*p[3:]] for p in f['passages']]
+    nJ.append(g)
+for f in js(V+'o/m2_voies.json'):
+    nv=f['nv'];w=4 if nv>65535 else 2;ta=dict(p=nv*6,q=nv*4,u=nv*8,b=nv*(8 if f['m'].startswith('sol_') else 4),x=f['ni']*w);nJ.append({**f,**{k:met(BN[f[k]:f[k]+v]) for k,v in ta.items()}})
+open(P+'m2_voies.bin.gz','wb').write(gzip.compress(b''.join(OUT),7,mtime=0));ecris(P+'m2_voies.json',nJ);dit('formes',len(nJ),'; vieux triangles jetes',dict(jetes))
+# ------------------------------------------------ 5 bis. la terre ne perce plus rien : apres les cours et les formes, avant les objets (NOTE_SOL.md)
+import percees as PC;_F=PC.lis_formes(P);_S=PC.surfaces(_F);_z=np.load(PC.TENU);_r=z['eau'];_l=(z['dr']<5)|((_r>0)&(z['dr']>16.5)&(HF<_r+.1))|(HF<0);_b=np.minimum(PC.murs(P),_z['murs']);_p=PC.ponts(W)
+_D,_L,_a,_c=PC.corrige(HF,_S,_b,_p,_z['pieds'],_l);C['dessous']=[*(C.get('dessous') or []),*_a];C['tranchees']+=_c;_n=PC.nommeur(W);PC.mesure(HF,_S,_b,_p,'POSE',4,nom=_n,D=_D,L=_L);PC.falaises(HF,_S,_b,_p,_n,'POSE',4);del _F,_S,_b,_p,_D,_L
+ecrit_sol(P+'m2_sol.bin.gz',C,HF,K);np.savez_compressed(S+'serre/sol_neuf.npz',H=HF.astype('f4'),H0=H0.astype('f4'));dit('sol ecrit ; dessous',len(_a)//2,'de loin',len(_c)//2)
 # ------------------------------------------------ 3. les objets
 nat=('arbre','sapin','buisson','rocher','herbe','fleur','souche','fougere');xy=lambda q,n=3:[rd(v,n) for v in T(q[0],q[1])]
 def xyz(q,n=3): x,y=T(q[0],q[1]);return[rd(x,n),rd(y,n),rd(q[2]+sol(x,y)[0]-solv(q[0],q[1])[0],n)]
@@ -230,46 +274,6 @@ def jeu(o,un):
 jeu(G,1);filet(G['bots']);C['coffres']=G['coffres'];b=G['bots'];jeu(PL,0);PL['bots']=b
 if 'shop_etal' in PL['inst']: PL['inst']['shop_etal']=[xyz(q)+list(q[3:]) for q in PL['inst']['shop_etal']]
 ecris(P+'m2_carte.json',C);ecris(P+'m2_jeu.json',G);ecris(D+'m2_placements.json',PL);dit('donnees ecrites')
-# ------------------------------------------------ 5. les formes : celles des lieux, et les voies neuves
-J=js(A+'pret/m2_voies.json');B=gzip.open(A+'pret/m2_voies.bin.gz').read();BN=gzip.open(V+'o/m2_voies.bin.gz').read();OUT=[];oo=0;nJ=[]
-def met(b):
-    global oo
-    r=oo;OUT.append(b);oo+=len(b);e=(4-oo%4)%4
-    if e: OUT.append(b'\0'*e);oo+=e
-    return r
-_nr=np.array([bool(w['rail']) for w in RS0['W']]);_ow=np.concatenate([np.full(len(w['P']),i) for i,w in enumerate(RS0['W'])]);_ir=np.flatnonzero(_nr[_ow]);_iv=np.flatnonzero(~_nr[_ow]);T_r=cKDTree(VX[_ir]);T_v=cKDTree(VX[_iv])
-_vk=np.flatnonzero(~_nr[_ow]&VG);_cu=np.zeros(len(VX),bool);_o=0          # les points des bouts coupes ; pres d'eux, une rue gardee garde sa largeur, pas plus
-for w in RS0['W']:
-    for a,b in CO.get(w['nom'],[]) if not w['rail'] else []: _cu[_o+a:_o+b+1]=True
-    _o+=len(w['P'])
-_vk=np.flatnonzero(~_nr[_ow]&VG&~_cu);T_k=cKDTree(VX[_vk])
-def garde_route(cx,cy,marge):
-    q=np.stack([cx,cy],1);i=_iv[T_v.query(q)[1]];d,k=T_k.query(q);return np.where(_cu[i]|~VG[i],(d<VL[_vk[k]]+marge)&dans_lieu(cx,cy),True)
-garde_rail=lambda cx,cy:VG[_ir[T_r.query(np.stack([cx,cy],1))[1]]]
-jetes=collections.Counter();mpo=np.array([b_ for b_ in js(S+'serre/blocs.json')['lieux'] if b_['nom']=='PORT-ROUILLE'][0]['contour']);tpo=cKDTree(mpo)
-for f in J:
-    nv,ni=f['nv'],f['ni'];w=4 if nv>65535 else 2;PV=np.frombuffer(B,'<u2',nv*3,f['p']).reshape(-1,3)/65535*np.array(f['sz'])+np.array(f['mn']);X=np.frombuffer(B,'<u%d'%w,ni,f['x']).astype(np.int64);so_=f['m'].startswith('sol_');x,y=PV[:,0],-PV[:,2]
-    li=f.get('lieu')
-    if li is None:
-        t=X.reshape(-1,3);dl=dans_lieu(x,y);k=dl[t].all(1);cx,cy=x[t].mean(1),y[t].mean(1);port=tpo.query(np.stack([cx,cy],1))[0]<75;n=f['n']
-        if n.startswith(('chaussee','bordure')): k&=garde_route(cx,cy,.1 if n[0]=='c' else .45)
-        elif n.startswith(('ballast','rail_loin','platelage')): k&=garde_rail(cx,cy)
-        elif n in('pylone','cable'): k&=port&(PV[:,1][t].max(1)-solv(cx,cy)<3.5)
-        elif n=='socle': k&=port
-        elif n in('acier','voute','couvercle','passerelle','maconnerie','taille','mur','couronne','lampes','ballast viaduc'): k&=VG[TV.query(np.stack([cx,cy],1))[1]]
-        if len(t): xt,yt=T(x,y);xt,yt=np.asarray(xt),np.asarray(yt);k&=np.max([np.hypot(xt[t[:,i]]-xt[t[:,j]],yt[t[:,i]]-yt[t[:,j]])-np.hypot(x[t[:,i]]-x[t[:,j]],y[t[:,i]]-y[t[:,j]]) for i,j in((0,1),(1,2),(2,0))],0)<.6      # rien d'etire entre deux blocs
-        jetes[n]+=int((~k).sum());t=t[k]
-        if not len(t): continue
-        us,X=np.unique(t.ravel(),return_inverse=True)
-    elif li=='ROUTES': us=np.arange(nv)
-    else: us=np.arange(nv)
-    xn,yn=T(x[us],y[us]);z_=PV[us,1];PN_=np.stack([xn,z_,-yn],1);mn=PN_.min(0);sz=np.maximum(PN_.max(0)-mn,1e-3);g=dict(f,nv=int(len(us)),ni=int(len(X)),mn=[round(float(v),3) for v in mn],sz=[round(float(v),4) for v in sz]);g['k']=int(math.floor((PN_[:,0].mean()+R_)/128)*100+math.floor((PN_[:,2].mean()+R_)/128))
-    g['p']=met(np.round(np.clip((PN_-np.array(g['mn']))/np.array(g['sz']),0,1)*65535).astype('<u2').tobytes());g['q']=met(np.frombuffer(B,'i1',nv*4,f['q']).reshape(-1,4)[us].tobytes());g['u']=met(np.frombuffer(B,'<f4',nv*2,f['u']).reshape(-1,2)[us].tobytes());g['b']=met((np.frombuffer(B,'<i2',nv*4,f['b']) if so_ else np.frombuffer(B,'u1',nv*4,f['b'])).reshape(-1,4)[us].tobytes());g['x']=met(X.astype('<u4' if len(us)>65535 else '<u2').tobytes())
-    if 'passages' in f: g['passages']=[[*xy(p[:2]),rd(p[2]+float(tour(p[0],p[1]))),*p[3:]] for p in f['passages']]
-    nJ.append(g)
-for f in js(V+'o/m2_voies.json'):
-    nv=f['nv'];w=4 if nv>65535 else 2;ta=dict(p=nv*6,q=nv*4,u=nv*8,b=nv*(8 if f['m'].startswith('sol_') else 4),x=f['ni']*w);nJ.append({**f,**{k:met(BN[f[k]:f[k]+v]) for k,v in ta.items()}})
-open(P+'m2_voies.bin.gz','wb').write(gzip.compress(b''.join(OUT),7,mtime=0));ecris(P+'m2_voies.json',nJ);dit('formes',len(nJ),'; vieux triangles jetes',dict(jetes))
 # ------------------------------------------------ 6. le dessin de la carte : le paysage glisse, les vieilles routes s'effacent, les neuves se dessinent
 SX,SY,_=TS.inverse();li_=2560-SY.T[::-1];co_=SX.T[::-1]
 for a,b in((A+'pret/m2_mini.webp',P+'m2_mini.webp'),(A+'data/m2_plan.webp',D+'m2_plan.webp')):

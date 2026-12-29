@@ -15,5 +15,6 @@ for i,n in enumerate(('station du port','station des champs','station de la gran
     if n in pour: scene('c%d_%s'%(i+1,n.replace(' ','').replace(',','')[:14]),n,34 if 'station' in n or 'camp' in n else 26)
 for i,(n,x,y) in enumerate((('aqueduc',-140,-496),('lac',290,330),('cinema',330,-540))): vu('d%d_%s'%(i+1,n),x,y,2,18,45)
 for i,(n,x,y,d,ht,dz) in enumerate((('antenne',333,-521,70,2.5,24),('phare',-541,-180,55,2.5,14),('eoliennes',51,764,75,2.5,20),('train',282,462,34,5,3),('canon',600,-45,30,2.2,2),('sousmarin',262,-716,42,3,3),('tour',714,219,24,2.2,5),('ange',-128,190,22,2.2,6),('bombe',55,11,24,2.4,2),('peniche',-130,-185,40,5,1),('camion',338,728,24,4,1))): ciel('e%d_%s'%(i+1,n),x,y,d,ht,(250,300,210,120,60,200,250,270,290,320,140)[i],dz)
+for i,(n,x,y,d,ht,az) in enumerate((('basevie',18,405,34,3,300),('stadeparking',-475,-2,34,3,40),('terminal',-425,-362,36,4,60),('stationecran',143,-557,30,2.4,200),('garagiste',-187,-262,30,2.4,30),('stationbrulee',128,-217,30,2.4,90),('travaux',0,-184,24,2.2,10),('accident1',-30,-318,18,2.2,200),('accident2',686,-335,18,2.2,120),('accident3',-258,118,18,2.2,60),('depot',27,355,34,4,200),('tole',772,117,34,3,150))): ciel('f%d_%s'%(i+1,n),x,y,d,ht,az,1.5)
 L=[l for l in O if not _k or l.split('|')[0].split('_')[0] in _k]
 open('jeu/sortie/v34.vues','w').write(';'.join(L));print([l.split('|')[0] for l in L])

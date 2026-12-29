@@ -34,6 +34,9 @@ if os.environ.get('REMPLIT'):      # V3.4 (map3/PLAN_REMPLISSAGE.md) : modeles n
         r=subprocess.run(cmd,capture_output=True,text=True);print('==',nom,r.returncode,(r.stdout[-1500:]+r.stderr[-700:]).strip(),round(time.time()-T0),'s')
         if r.returncode:sys.exit('RATÉ '+nom)
 AV=lis(D+'m2_placements.json')      # donnees3 repart de m2_jeu : fils electriques et tyroliennes des equipes seraient perdus
+if os.environ.get('REMPLIT'):
+    import shutil
+    for n in('plan.json','masque.npz'): shutil.copy(Q+'remplit/foret/'+n,Q+'remplit/foret/bon/'+n)
 V={**os.environ,'CZ_PRET':P,'CZ_DATA':D}
 r=subprocess.run([sys.executable,Q+'beton/essai/donnees/donnees3.py'],capture_output=True,text=True,env=V,cwd=Q+'beton/essai/donnees');print('== données',r.returncode,(r.stdout[-400:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ données')

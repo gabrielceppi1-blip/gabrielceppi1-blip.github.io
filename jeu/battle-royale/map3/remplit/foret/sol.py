@@ -7,7 +7,8 @@ D=os.path.dirname(os.path.abspath(__file__));R_=1280;q8=lambda a:np.clip(np.roun
 def _dist(P,Z):
     x0,x1,y0,y1=Z;gx,gy=np.meshgrid(np.arange(x0,x1+1),np.arange(y1,y0-1,-1));Q=np.concatenate([a+(b-a)*np.linspace(0,1,max(2,int(2*np.hypot(*(b-a)))+1))[:,None] for a,b in zip(P[:-1],P[1:])]);return cKDTree(Q).query(np.stack([gx,gy],-1).reshape(-1,2))[0].reshape(gx.shape)
 def seme(K,HF,bs):
-    P=json.load(open(D+'/plan.json'));M=np.load(D+'/masque.npz');g=np.random.default_rng(58);bilan={}
+    P=json.load(open(D+'/bon/plan.json'));M=np.load(D+'/bon/masque.npz')      # bon/ : copie faite par la chaine (final/pose_lieux.py) ; les essais des equipes reecrivent plan.json
+    g=np.random.default_rng(58);bilan={}
     for nom,Z in(('foret',P['Z']),('bosquets',P['ZB'])):
         x0,x1,y0,y1=Z;s=np.s_[R_-y1:R_-y0+1,x0+R_:x1+R_+1];m=M[nom]/255.;sh=m.shape;b=lambda k:(lambda a:a/a.std())(gaussian_filter(g.standard_normal(sh),k));n1,n2=b(5),b(1.6);nu=(K[7][s]<20)&(K[2][s]<140)      # ni route, ni dalle, ni roche
         pose=lambda k,a:K[k].__setitem__(s,np.where(nu,np.maximum(K[k][s],q8(a)),K[k][s]).astype(K.dtype))
