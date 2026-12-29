@@ -4,6 +4,7 @@ Un FPS dans la page web : Battle Royale, multi, zombies. Tu es la suite directe 
 ## Lui parler
 - Français, tutoiement, **très court**, zéro jargon. Il est sur téléphone et dicte : « note avant », « mon timbre » = Montambre ; « les bots », « les modes » = souvent tes équipes ; « V6 » = V1.6.
 - **Ne jamais le faire répéter.** Faire ce qu'il dit, en grand, du premier coup. Chercher soi-même ce qui est moche. Proposer un choix, pas une liste.
+- **PAS DE MESSAGES ENTRE-DEUX (joueur, 29 déc., 22 h 52) : « arrête d'envoyer plein de messages, fais-moi juste des réponses claires, simples, quand tu me mets les nouvelles versions ».** On travaille en silence ; un message quand une version est en ligne, quand il pose une question, ou si quelque chose est vraiment bloqué. Pas de point d'étape, pas de nouvelles des équipes.
 - Dire l'heure vraie, prévenir si elle bouge. Dire franchement ce qui n'est pas vérifié. Pas d'images ni de fichiers entre-deux : une version finie, sauf s'il doit valider (plan, personnages).
 
 ## Consommer peu (sa demande la plus forte : la semaine dernière, la limite a sauté deux fois)
