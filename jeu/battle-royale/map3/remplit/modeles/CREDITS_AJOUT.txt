@@ -1,0 +1,19 @@
+MODELES NEUFS (rp_) : a recopier dans combat-zone/CREDITS.md et jeu/menus/code/credits.js
+police | « Fairheaven LT '80 Cop Cruiser - Low poly model » par Daniel Zhabotinsky | CC Attribution | https://sketchfab.com/3d-models/fairheaven-lt-80-cop-cruiser-low-poly-model-61766c1e6e1e4b2b803c174f33433a74
+cuves | « Large Industrial Storage Tanks » par Duane's Mind | CC Attribution | https://sketchfab.com/3d-models/large-industrial-storage-tanks-bd3ac97071104b64bc388a155b64f79e
+chateau_eau | « Water Tower Water Tanker_14_MB » par Mehdi Shahsavan | CC Attribution | https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219
+tri | « Cardboard recycling bin » par Bee.Lucas | CC Attribution | https://sketchfab.com/3d-models/cardboard-recycling-bin-3d436b0b30a24114b407467496091e5e
+bacs | « Garbage Bin » par Rob Ortiz | CC Attribution | https://sketchfab.com/3d-models/garbage-bin-fba6b5a8afdd4eb0a43be29aabceb3d6
+jeep | « Jeep » par rajibkc | CC Attribution | https://sketchfab.com/3d-models/jeep-ae6528c1735848a99de368936413fb9b
+tente_a | « Large militery tent » par challe3d | CC Attribution | https://sketchfab.com/3d-models/large-militery-tent-bd3d3d8afa3c4a5097d3d22911d6a921
+tente_b | « Tent » par VENIKAMEN | CC Attribution | https://sketchfab.com/3d-models/tent-979c0784868b4fdeb2b4563f65e0b5b4
+lit | « Camping bed (comfort not guaranteed) » par Freyorr Res Bina | CC Attribution | https://sketchfab.com/3d-models/camping-bed-comfort-not-guaranteed-6c9d6c64d2634ddeabd625d704862175
+caisses | « Crates And Barrels » par SpatialNeglect | CC Attribution | https://sketchfab.com/3d-models/crates-and-barrels-5ae3c72285474862a89d69c2f2ad2246
+pompier | « Zil 131 AC 40 » par Phobos | CC Attribution | https://sketchfab.com/3d-models/zil-131-ac-40-aac70737c4f5478ebf9e14387a123214
+citerne4 | « Military Truck Pack Low Poly Pack » par KidBi-Gaming | CC Attribution | https://sketchfab.com/3d-models/military-truck-pack-low-poly-pack-9d4df5dc5c8d4443850ff900024b01fa
+tracteur6 | « Farm Combiner – 3D Modeled & Textured » par Parham Mazloumin | CC Attribution | https://sketchfab.com/3d-models/farm-combiner-3d-modeled-textured-b3ed2a4e851948929e15363579ea775b
+tracteur3 | « Tractor Low Poly » par bhagathgoud | CC Attribution | https://sketchfab.com/3d-models/tractor-low-poly-6a585922ed344639824958d82d15d0f5
+foodtruck1 | « New York Hot Dog Cart » par Outlier Spa | CC Attribution | https://sketchfab.com/3d-models/new-york-hot-dog-cart-d363905ab6db442789acf06e031e2b21
+epave2 | « Abandoned Playground » par sergeilihandristov | CC Attribution | https://sketchfab.com/3d-models/abandoned-playground-fee40d7bf3e24de5b694d7aa3486066a
+generateur1 | « Diesel generator » par epilogueronin | CC Attribution | https://sketchfab.com/3d-models/diesel-generator-7a0b72c7d01944a8aafab59d44eb120e
+futs | « Low Poly | Closed Barrels » par Anna Denisova | CC Attribution | https://sketchfab.com/3d-models/low-poly-closed-barrels-8df46c47099a4b9d9bc4a69edcad1b88

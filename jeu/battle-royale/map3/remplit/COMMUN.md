@@ -17,6 +17,7 @@ E=/tmp/claude-0/s/676820219990/scratchpad/equipes ; Python : `$E/../blender/env/
 - Essai : copie `final/etat/pret/{m2_carte,m2_reseau}.json` et `final/etat/data/m2_placements.json` (lecture seule) dans ton dossier `essai/pret`, `essai/data`, puis `SEULS=<nom> python remplit/pose.py …`.
 - Angle : degrés, sens trigo ; vérifie le sens d'un modèle (où est son devant) sur un exemple déjà posé avant d'en mettre vingt.
 - `remplit/vides.png` et `python remplit/vides.py` : les 26 plus grands vides, numérotés (x, y, rayon).
+- Modèles neufs `rp_…` : `remplit/modeles/planche.jpg` et `dims_rp.json` ; le chef lance `modeles/ajoute.py` avant `remplit/pose.py`, et `outil.py` charge leurs tailles tout seul. Devant vers -y.
 - 34 scènes prêtes à l'emploi : `campagne/donnees/scenes.py`.
 
 ## Qui prend quoi (ne sors pas de ta part)
