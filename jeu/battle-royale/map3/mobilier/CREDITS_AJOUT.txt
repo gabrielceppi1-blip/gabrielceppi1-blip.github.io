@@ -1,0 +1,34 @@
+MOBILIER DE RUE : a recopier dans combat-zone/CREDITS.md et jeu/menus/code/credits.js
+stop1 | « Street and City Props Dumpster Traffic Light » par Spookyghostboo | CC Attribution | https://sketchfab.com/3d-models/street-and-city-props-dumpster-traffic-light-27a6775c51e44bfda8e1ac8725eb3e9e
+panneau3 | « Modular Russian Road Signs Pack (URBAN) » par Unka II | CC Attribution | https://sketchfab.com/3d-models/modular-russian-road-signs-pack-urban-5d6e2672d73c44b3b0f7bf62e43fad55
+borne1 | « Street Asset Pack » par vmatthew | CC Attribution | https://sketchfab.com/3d-models/street-asset-pack-f3eb47d02e2e4ab290e66752fa354b48
+reverbere3 | « Vintage lamp post » par dasmodal | CC Attribution | https://sketchfab.com/3d-models/vintage-lamp-post-56f6dcb3865144cd84e049ca6a736fae
+reverbere6 | « Street Lamp / Victorian Lamp Post - Low Poly » par wallstreetgoat | CC Attribution | https://sketchfab.com/3d-models/street-lamp-victorian-lamp-post-low-poly-adeab5f156bf4f77b3732065e7abfe8e
+horloge3 | « Clock Street Lamp - Vintage » par gozdemrl | CC Attribution | https://sketchfab.com/3d-models/clock-street-lamp-vintage-043dfbe13d8041289e277e175df2f279
+cabine2 | « Phone Booth » par Mouch | CC Attribution | https://sketchfab.com/3d-models/phone-booth-94fca8c5ac9f4974bd4a02e8f571f493
+lettres4 | « Large Mailbox » par Raphael Escamilla | CC Attribution | https://sketchfab.com/3d-models/large-mailbox-d3efdb58cce44aa78446f8c620e49738
+parcmetre2 | « Goldfinger Parking Meter (Q's Lab) » par Mattyew | CC Attribution | https://sketchfab.com/3d-models/goldfinger-parking-meter-qs-lab-d039718acc6842cc9ae40de0740716b4
+velos1 | « CC0 - Bicycle Stand 4 » par plaggy | CC Attribution | https://sketchfab.com/3d-models/cc0-bicycle-stand-4-597656d383f94bca8fa098905a126ee1
+potelet4 | « London Street Objects » par Pukka Films | CC Attribution | https://sketchfab.com/3d-models/london-street-objects-286fbd6933c0411a9808db6cf815bbd3
+journaux5 | « Newspaper Box With Mat » par neverfollow81 | CC Attribution | https://sketchfab.com/3d-models/newspaper-box-with-mat-e4dd34bb4e384dee82d80889fa3742b9
+velo_a | « Classic Bicycle | LowPoly | Game ready » par by__Rx | CC Attribution | https://sketchfab.com/3d-models/classic-bicycle-lowpoly-game-ready-da6507928c0c4a5c8776008cdb9f747e
+jardiniere3 | « Tree S2 » par Snowism | CC Attribution | https://sketchfab.com/3d-models/tree-s2-8f4ee7cc1b5d449caef67c7a095d8556
+tablepique2 | « Metallic garden table » par anDDDres | CC Attribution | https://sketchfab.com/3d-models/metallic-garden-table-3059668094e847e286d2a95716694b87
+lampadaire2 | « Street light Lamp spotlight - 10MB » par Mehdi Shahsavan | CC Attribution | https://sketchfab.com/3d-models/street-light-lamp-spotlight-10mb-b3534b9033a24f0aad2e1f9527bd4ca8
+ManholeCover004, Grate001 | ambientCG | CC0 | https://ambientcg.com
+Affiches : WPA Posters, Library of Congress, domaine public (« No known restrictions on publication ») :
+  « "Carmen" Municipal Auditorium, Long Beach. » https://www.loc.gov/item/2001695228/
+  « Grand Canyon National Park, a free government service » https://www.loc.gov/item/2007676131/
+  « Yellowstone National Park, Ranger Naturalist Service » https://www.loc.gov/item/2007676133/
+  « Visit the Brookfield Zoo by the "L" » https://www.loc.gov/item/95514304/
+  « City of New York municipal airports No. 1 Floyd Bennett Field - No. 2 North Beach. » https://www.loc.gov/item/96510345/
+  « Halloween roller skating carnival On the mall, Central Park : Bring your skates : Come in costume : Prizes will be given for costumes. » https://www.loc.gov/item/98518535/
+  « Model yacht and motor boat races Final championship, Conservatory Lake 72nd St. and 5th Ave., Central Park. » https://www.loc.gov/item/98513938/
+  « Skiing in the East The best trails and how to get there : A guide for winter sport fans : Describing over 1000 trails in 216 localities. » https://www.loc.gov/item/98514616/
+  « The national parks preserve wild life » https://www.loc.gov/item/98518597/
+  « Who's who in the zoo Illustrated natural history prepared by the WPA Federal Writers Project : On sale at all book stores, zoos, and museums. » https://www.loc.gov/item/98514973/
+  « Learn to swim campaign Classes for all ages forming in all pools / » https://www.loc.gov/item/98516763/
+  « Swim for health in safe and pure pools » https://www.loc.gov/item/98518824/
+  « Visit the zoo » https://www.loc.gov/item/92500639/
+  « Visit the aquarium in Fairmount Park » https://www.loc.gov/item/95514347/
+  « Dept of Parks water carnival Music, dancing, singing. » https://www.loc.gov/item/98518392/

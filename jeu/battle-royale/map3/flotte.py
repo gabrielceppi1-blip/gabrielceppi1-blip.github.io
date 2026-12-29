@@ -108,7 +108,7 @@ if os.environ.get('ASSEOIR'):      # descend ce qui flotte de peu, et les petite
     PET=('auto2_','fourgon','break','bf_tubes','bf_dalles','bf_gravats','bf_tas','bf_tole','bf_panneau','bf_cabine','tf_muret','tf_planches','tf_bidons','tf_palette','pr_filets');k=0
     for o in out:
         g,n,q=o[:3]
-        if n.startswith(('entrepot','grue')) or n.startswith(BATEAU): continue
+        if n.startswith(('entrepot','grue','mo_affiche')) or n.startswith(BATEAU): continue
         d=o[3] if g=='FLOTTE' and o[3]<.45 else min(o[4],.6)*.8 if g=='VIDE' and o[4]<1. and n.startswith(PET) else 0
         if d: q[2]=round(q[2]-d,3);k+=1
     json.dump(C,open(PR+'m2_carte.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));print('assis',k)

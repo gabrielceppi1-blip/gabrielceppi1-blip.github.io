@@ -1,0 +1,21 @@
+# par rue de VERTIGE : longueur, objets (lampadaires compris, plaques au sol non), pour 100 m
+0 BOULEVARD DU GUET 218 m : 18 deja la + 16 = 15.6 pour 100 m
+1 - 11 m : 0 deja la + 2 = 18.6 pour 100 m
+2 RUE DES TROIS-CLOCHES 78 m : 12 deja la + 11 = 29.5 pour 100 m
+3 RUE HAUTE 82 m : 5 deja la + 8 = 15.9 pour 100 m
+4 RUE DU PUITS 29 m : 3 deja la + 2 = 17.3 pour 100 m
+5 RUE DES TANNEURS 80 m : 7 deja la + 5 = 15.0 pour 100 m
+6 RUE DU MARCHÉ 125 m : 9 deja la + 11 = 16.0 pour 100 m
+7 RUE DE LA VERRERIE 67 m : 8 deja la + 2 = 15.0 pour 100 m
+8 - 10 m : 0 deja la + 1 = 9.6 pour 100 m
+## VERTIGE : benne x3, le plus pres 69 m ; borne x1 ; borne_j x1 ; cabine x1 ; colonne_b x1 ; corbeille x2, le plus pres 127 m ; egout x14, le plus pres 23 m ; feu x6, le plus pres 11 m ; grille x15, le plus pres 34 m ; horloge x1 ; jardiniere x1 ; journaux x2, le plus pres 65 m ; lettres x2, le plus pres 77 m ; parcmetre x16, le plus pres 11 m ; poteau x5, le plus pres 20 m ; potence x3, le plus pres 28 m ; poubelle x5, le plus pres 47 m ; rue x8, le plus pres 21 m ; s_bus x1 ; s_p x1 ; stop x5, le plus pres 30 m ; terrasse x2, le plus pres 93 m ; velos x2, le plus pres 60 m
+## CENT-MARCHES : egout x2, le plus pres 106 m ; grille x2, le plus pres 101 m ; horloge x1 ; s_p x1
+## SANG-FROID : bloc x3, le plus pres 35 m ; bois x2, le plus pres 70 m ; borne x2, le plus pres 127 m ; cabine x1 ; corbeille x4, le plus pres 34 m ; lettres x1 ; s_hopital x1 ; s_p x1 ; s_passage x2, le plus pres 70 m ; s_urgences x1 ; s_vitesse x1
+## GARE-MINUIT : bloc x2, le plus pres 24 m ; bois x2, le plus pres 74 m ; cabine x1 ; corbeille x2, le plus pres 75 m ; egout x3, le plus pres 25 m ; grille x3, le plus pres 42 m ; horloge x1 ; journaux x1 ; lettres x1 ; reverbere x2, le plus pres 32 m ; s_bus x2, le plus pres 61 m ; s_p x1 ; velos x1
+## COUP-FRANC : bloc x4, le plus pres 62 m ; bois x3, le plus pres 65 m ; borne x2, le plus pres 61 m ; corbeille x4, le plus pres 60 m ; globes x8, le plus pres 48 m ; velos x1
+## DERNIER-RANG : bloc x2, le plus pres 83 m ; bois x1 ; borne x1 ; corbeille x2, le plus pres 103 m ; lettres x1 ; poubelle x1 ; s_enfants x2, le plus pres 74 m ; s_p x1
+## GRAND-FRISSON : bloc x3, le plus pres 35 m ; bois x3, le plus pres 68 m ; corbeille x4, le plus pres 69 m ; s_p x1 ; velos x1
+## CLAIR-ALLÉE : bloc x1 ; borne x1 ; poubelle x2, le plus pres 59 m ; s_vitesse x1
+## BONNE-AFFAIRE : benne x1 ; bois x1 ; lettres x1 ; poubelle x1 ; s_p x1 ; velos x1
+## PLEIN-PHARE : benne x1 ; bois x1 ; borne x1 ; cabine x1 ; journaux x1 ; s_p x1
+## MARÉE-BASSE : bloc x1 ; bois x1 ; corbeille x1 ; s_p x1 ; velos x1
