@@ -59,6 +59,8 @@ for lieu in PL['quartiers']:
         return Q[ok],R[ok]
     def choisit(Q,R,e,n,deja=()):
         I=list(range(len(Q)));rng.shuffle(I);zb=np.median(Q[:,2]) if len(Q) else 0;ha=[i for i in I if Q[i][2]>zb+2.2];I=ha[:40]+I;O=[]
+        if n==60 and len(Q) and lieu['nom']=='LES GÉANTES':      # un coffre rare sur chacun des deux toits, toujours
+            h=max(I,key=lambda i:Q[i][2]);h2=max((i for i in I if math.hypot(Q[i][0]-Q[h][0],Q[i][1]-Q[h][1])>24),key=lambda i:Q[i][2],default=h);I=[h,h2]+I
         for i in I:
             q=Q[i]
             if q[2]>zb+2.2 and sum(o[2]>zb+2.2 for o in O)>n*.3: continue
