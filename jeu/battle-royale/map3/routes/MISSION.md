@@ -1,4 +1,4 @@
-# LES ROUTES : de vraies routes, abîmées et bien dessinées (demande du joueur, 29 déc., 12 h 45)
+# LES ROUTES : de vraies routes, abîmées et bien dessinées (demande du joueur, 29 déc., vers 12 h 30)
 Ses mots : « des parcmètres, des places de parking bien dessinées. Les routes, je veux pas forcément des routes ultra plates, mais que ce soit bien fait : par exemple des nids-de-poule. Beaucoup mieux que ça. On est encore qu'au début. »
 S = /tmp/claude-0/s/676820219990/scratchpad. Dossier : D = S/equipes/routes (tout s'y écrit).
 

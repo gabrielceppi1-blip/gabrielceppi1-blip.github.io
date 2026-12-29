@@ -1,7 +1,7 @@
 # MOBILIER DE RUE : rendre la ville vivante (demande du joueur, 29 déc., midi)
 Ses mots : « rajoute en modèles 3D des vrais trucs cohérents : des lampadaires, des bancs, des panneaux, des feux de circulation ; rendre la ville vraiment plus vivante ; n'hésite pas ».
 Ses règles, toujours vraies : vrais modèles gratuits (CC0 ou CC Attribution, auteur cité), aucune vraie marque, rien au milieu du trottoir, rien de semé au hasard, tout rangé en lignes le long des rues, et on ne surcharge pas : une rue doit rester facile à lire et à traverser.
-**Ses précisions (12 h 36) : « des bouches d'égout, des poubelles ; juste, tu mets pas 50 fois le même truc l'un à côté de l'autre, faut pas abuser ; une poubelle, une grosse poubelle, des poteaux, des lampadaires ».** Donc :
+**Ses précisions (vers 12 h 30) : « des bouches d'égout, des poubelles ; juste, tu mets pas 50 fois le même truc l'un à côté de l'autre, faut pas abuser ; une poubelle, une grosse poubelle, des poteaux, des lampadaires ».** Donc :
 - **Jamais deux fois le même objet côte à côte.** Entre deux objets identiques : 15 m au moins (seules exceptions : les lampadaires, tous les 20 à 25 m, et une rangée de 4 à 5 parcmètres).
 - **De la variété** : 3 sortes de poubelles (corbeille, poubelle ronde, grosse benne de ruelle : une seule benne par ruelle, contre un mur), 2 sortes de bancs, 2 sortes de lampadaires selon le quartier, 2 couleurs de bornes ; chaque coin de rue a son petit groupe à lui (par exemple une corbeille, une boîte aux lettres et un banc).
 - **Bouches d'égout** : plaque ronde sur la chaussée tous les 30 m environ et avant les carrefours, grille le long de la bordure ; à plat dans la rue, sans collision.

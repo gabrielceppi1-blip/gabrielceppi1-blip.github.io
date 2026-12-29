@@ -1,4 +1,4 @@
-# LA CAMPAGNE HABITÉE (demande du joueur, 29 déc., 12 h 50)
+# LA CAMPAGNE HABITÉE (demande du joueur, 29 déc., vers 12 h 30)
 Ses mots : « des panneaux d'affiches publicitaires, fais-les pas toi-même que ça se voit ; quelques stations essence ; des cabanons de jardin, parfois un petit peu à gauche, à droite, des petits buissons ; tu rends la map vivante, cohérente » ; puis : « fais le maximum pour qu'elle soit grave vivante ».
 S = /tmp/claude-0/s/676820219990/scratchpad. Dossier : D = S/equipes/campagne. Règles communes : S/equipes/REGLES_29DEC.md (points 9, 10, 11), S/equipes/MAP_REDUITE.md (cercle de 1000 m : tout reste dedans).
 **Attention, la même personne a refusé en décembre 11 900 objets semés partout.** Donc aucun objet seul au hasard : que de petites SCÈNES composées, qu'on comprend d'un coup d'œil, espacées d'au moins 90 m, au bord des chemins et des routes.

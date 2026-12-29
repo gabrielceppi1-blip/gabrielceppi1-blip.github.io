@@ -1,4 +1,4 @@
-# CE QUI BOUGE : la map vit toute seule (« fais le maximum pour qu'elle soit grave vivante », joueur, 29 déc., 13 h)
+# CE QUI BOUGE : la map vit toute seule (« fais le maximum pour qu'elle soit grave vivante », joueur, 29 déc., vers 12 h 30)
 S = /tmp/claude-0/s/676820219990/scratchpad. Dossier : D = S/equipes/vie. À faire dans le programme, léger, sur une copie de S/equipes/final/jeu ; rendre un `pose_code.py` relançable. Tout s'arrête au-delà de 150 m (180 m pour les grandes choses) et rien ne coûte plus de 0,3 ms par image en tout.
 1. **Feux de circulation** : vert, orange, rouge, chaque carrefour cohérent (matières `feu_rouge`, `feu_orange`, `feu_vert` du mobilier).
 2. **Ailes du moulin, grande roue et manèges, faisceau du phare, girouettes, roue du concasseur, aimant de la casse** : tournent ou se balancent doucement. Les collisions ne bougent pas : seulement ce qu'on ne peut pas toucher.
