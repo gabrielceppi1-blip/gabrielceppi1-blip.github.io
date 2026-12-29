@@ -1,6 +1,6 @@
 """pose_lieux.py equipe1 [equipe2 …] : repart de la map nue (avant_lieux/), pose chaque lieu fini avec le pose.py de son équipe, refait les fichiers du site et fichiers.json. Le dernier état est dans lieux_poses.txt."""
 import json,shutil,subprocess,sys,os,glob,time
-DOS={'vertige':'rue','port':'port29','gare':'gare29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
+DOS={'vertige':'rue','port':'port29','gare':'gare29','braise':'braise29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
 S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';F=Q+'final/';D=F+'etat/data/';P=F+'etat/pret/';PYB=S+'blender/env/bin/python';T0=time.time()
 lis=lambda f:json.load(open(f))
 def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
