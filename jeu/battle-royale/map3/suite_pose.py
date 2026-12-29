@@ -1,11 +1,13 @@
 """suite_pose.py LIEUX… : reprend pose_lieux.py au butin, quand tout est pose et que seul le butin avait plante."""
 
 import json,shutil,subprocess,sys,os,glob,time
-DOS={'vertige':'rue','port':'port29','gare':'gare29','braise':'braise29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
+DOS={'vertige':'rue','port':'port29','gare':'gare29','braise':'braise29','temoin':'temoin29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
 S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';F=Q+'final/';D=F+'etat/data/';P=F+'etat/pret/';PYB=S+'blender/env/bin/python';T0=time.time()
 lis=lambda f:json.load(open(f))
 def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
 p=lis(D+'m2_placements.json');sh=p.get('shops') or []
+r=subprocess.run([PYB,F+'perce_portes.py',P,'--ecrit'],capture_output=True,text=True);print('== portes',r.returncode,(r.stdout[-1500:]+r.stderr[-600:]).strip())
+if r.returncode: sys.exit('RATE portes')
 r=subprocess.run([sys.executable,Q+'reduit/applique.py',P,D],capture_output=True,text=True);print('== map reduite',r.returncode,(r.stdout[-900:]+r.stderr[-600:]).strip())
 if r.returncode: sys.exit('RATE map reduite')
 r=subprocess.run([PYB,F+'butin_lieux.py',P,D],capture_output=True,text=True);print('== butin',r.returncode,(r.stdout[-900:]+r.stderr[-600:]).strip())

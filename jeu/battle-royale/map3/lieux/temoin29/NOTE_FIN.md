@@ -1,0 +1,13 @@
+# TÔLE-FROIDE (temoin29) : BATIMENTS REFAITS AVEC LE KIT, 29 dec. Rien n'est en ligne. L'ancien lieu (equipes/temoin) n'a pas bouge.
+1. FAIT ET VU (planche.jpg, visionneuse, vrai relief) : HALLE 7 (brique, toit cintre, grandes verrieres rondes aux deux bouts), HALLE 12 (pierre creme, piles de brique, toit en dents de scie, marquises), BUREAUX (angle rond sous un dome, terrasse a balustres), tour de la glaciere (repere, environ 31 m, nom peint), chateau d'eau sur pieds (a la place d'une citerne), quai couvert, pont en fer sur piles de brique. Trois couleurs : brique, pierre creme, vert d'eau.
+2. GARDE : places, contours, portes, etages, escaliers ; kit tf_* identique (memes fichiers). Les bureaux depassent de 1,5 m a l'angle rond. Portique jaune et conteneurs pas touches.
+3. DEDANS : murs clairs, plafonds blancs, carrelage creme et vert d'eau (halle 12, bureaux), rayonnages et caisses d'equerre, plus de lampes.
+4. CONTROLES (donnees/tout29.sh fait tout) : deux poses de suite = memes nombres, la 2e avec python3 comme la chaine ; flotte.py : aucune ligne nouvelle a nous ; tous les etages atteints a pied ; portes essayees une par une par le calcul.
+5. PIEGE TROUVE : base26.mur ne garde qu'UN trou par colonne dans le mur invisible : une fenetre au-dessus d'une porte bouche la porte. neuf_tf.py a sa fonction `plein` pour ca ; a verifier dans tout lieu qui empile les deux.
+6. BOTS : les 228 points gardes (1 deplace sur le toit des bureaux), 285 liens sur 294 ; 14 morceaux separes contre 13 avant.
+7. FICHIERS : neuf_tf.py (tous les batiments, tout se regle la), bat31.py (sols, pont, l'execute), images_tf.py (tole, fer, lettres, carrelage), bots_net.py (liens et portes), vue_tf.py et v.sh (photos), formes_pr.txt et formes_sf.txt (formes reprises du port et de l'hopital).
+8. REFAIRE : `cd donnees && python3 images_tf.py && bash tout29.sh > ../essai/tout.log` (6 a 10 min avec la file d'attente).
+9. POSER : dans final/pose_lieux.py et final/pose_vite.py, ajouter 'temoin':'temoin29' a DOS, puis la chaine habituelle. A la main : `python3 temoin29/donnees/pose.py <pret> <data>`.
+10. PAS PROUVE : aucun essai en jeu, fluidite pas mesuree, portes jamais ouvertes en jeu ; les 7 portes battantes sont aux memes places.
+11. RESTE LAID : cour des conteneurs toujours chargee ; sols de beton taches (kit commun) ; dans la halle 12 l'escalier de la galerie gene un bord de la porte nord, et un pilier du pont est devant la grande porte sud de la halle 7 (deja le cas avant) ; plafonds un peu gris.
+12. POIDS, tout le lieu, avant -> apres : pres 201890 -> 185006 triangles, milieu 30715 -> 46316, loin 31293 -> 30594.

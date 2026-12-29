@@ -655,3 +655,7 @@ Modèles 3D Sketchfab, allégés et recolorés :
 - « Big Old Rusted Oven » par Sousinho, CC Attribution, https://sketchfab.com/3d-models/big-old-rusted-oven-dd490f0219074655a8b08a97452b8b28
 - « School Cafeteria Table » par Avot, CC Attribution, https://sketchfab.com/3d-models/school-cafeteria-table-e0a0be3011da4e19963467d20daeaf61
 - « 1800s Simple Wooden Benches » par Mad_Lobster_Workshop, CC Attribution, https://sketchfab.com/3d-models/1800s-simple-wooden-benches-078f3701a4e041c4bf968cc78bf82eb6
+
+## Tracteur et remorque de la ferme (29 décembre)
+- « Tractor Low Poly » par bhagathgoud, CC Attribution, https://sketchfab.com/3d-models/tractor-low-poly-6a585922ed344639824958d82d15d0f5 (allégé, nom de marque effacé)
+- « Autosan D46 farming trailer Pack » par Armored Wave, CC Attribution, https://sketchfab.com/3d-models/autosan-d46-farming-trailer-pack-0b033f7a2e904aca940dfba0230e29d9 (allégé, nom de marque effacé)
