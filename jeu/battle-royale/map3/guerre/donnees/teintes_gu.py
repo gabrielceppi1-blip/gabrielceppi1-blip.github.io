@@ -11,3 +11,8 @@ for m,v in j['mats'].items():
     for n in R:
         if v.get('couleur')==n+'_col.webp': v['couleur']='gu_t_%s_col.webp'%n;s+=1
 json.dump(j,open(P+'gu_kit.json','w'),separators=(',',':'),ensure_ascii=False);print(s,'matieres')
+# les matieres du jeu sont communes a tous les paquets : un nom = une image. Noms a nous, sinon les autres lieux changent de couleur (ou nous).
+R2={'ind_im_enduit_pv_bet':'ind_im_enduit_gu_tbet','ind_im_enduit_pv_bh':'ind_im_enduit_gu_tbh','ind_im_enduit_pv_bv':'ind_im_enduit_gu_tbv','ind_im_enduit_pv_tav':'ind_im_enduit_gu_ttav'};j=json.load(open(P+'gu_kit.json'))
+for a,b in R2.items():
+    if a in j['mats']: j['mats'][b]=j['mats'].pop(a)
+[q.update(m=R2.get(q['m'],q['m'])) for o in j['assets'].values() for L in o['parts'].values() for q in L];json.dump(j,open(P+'gu_kit.json','w'),separators=(',',':'),ensure_ascii=False)

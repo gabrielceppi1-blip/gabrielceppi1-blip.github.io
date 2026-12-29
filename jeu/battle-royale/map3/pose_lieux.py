@@ -4,17 +4,19 @@ DOS={'vertige':'rue29','port':'port29','gare':'gare30','braise':'braise29','temo
 S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';F=Q+'final/';D=F+'etat/data/';P=F+'etat/pret/';PYB=S+'blender/env/bin/python';T0=time.time()
 lis=lambda f:json.load(open(f))
 def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
-shutil.rmtree(F+'etat',ignore_errors=True);os.makedirs(F+'etat');REP=os.environ.get('REPRISE') and os.path.exists(F+'etat_lieux')   # REPRISE=1 : on repart des lieux deja poses, seul « transport » est refait (1 min au lieu de 4)
-for a,b in(('pret3','pret'),('data3','data')):shutil.copytree(F+'etat_lieux/'+b if REP else F+'avant_lieux/'+a,F+'etat/'+b)
+SUITE=os.environ.get('SUITE')      # SUITE=1 : les lieux sont deja poses dans etat/ ; on refait seulement donnees, portes, coffres, fichiers
+if not SUITE: shutil.rmtree(F+'etat',ignore_errors=True);os.makedirs(F+'etat')
+REP=os.environ.get('REPRISE') and os.path.exists(F+'etat_lieux')   # REPRISE=1 : on repart des lieux deja poses, seul « transport » est refait (1 min au lieu de 4)
+for a,b in(('pret3','pret'),('data3','data')):SUITE or shutil.copytree(F+'etat_lieux/'+b if REP else F+'avant_lieux/'+a,F+'etat/'+b)
 avant=lis(D+'m2_placements.json');sh=avant['shops'];et=avant['inst'].get('shop_etal')
-sys.path.insert(0,F);import range_lieux as RL;REP or ecris(P+'m2_carte.json',RL.nettoie_map(lis(P+'m2_carte.json')))
-if not REP: r=subprocess.run([sys.executable,Q+'reduit/plan_net.py',P,D],capture_output=True,text=True);print('== carte nettoyee',r.returncode,(r.stdout[-120:]+r.stderr[-400:]).strip())
+sys.path.insert(0,F);import range_lieux as RL;REP or SUITE or ecris(P+'m2_carte.json',RL.nettoie_map(lis(P+'m2_carte.json')))
+if not REP and not SUITE: r=subprocess.run([sys.executable,Q+'reduit/plan_net.py',P,D],capture_output=True,text=True);print('== carte nettoyee',r.returncode,(r.stdout[-120:]+r.stderr[-400:]).strip())
 for e in sys.argv[1:]:
-    if REP and e!='transport': continue
+    if SUITE or REP and e!='transport': continue
     if e=='transport' and not REP: shutil.rmtree(F+'etat_lieux',ignore_errors=True);shutil.copytree(F+'etat',F+'etat_lieux')
     r=subprocess.run([PYB if e in('beton','port','braise','vertige','stade','centrale','place_cm','hopital','manoir','fete','aerodrome','ecole','scierie','ferme','plage','lotissement','petits1','petits2','petits3','petits4','marche','phare','carriere','geantes','lac','campagne','mobilier','routes','reperes','evasion','details','quetes','guerre','vie') else sys.executable,Q+DOS.get(e,e)+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+DOS.get(e,e)+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
     if r.returncode:sys.exit('RATÉ '+e)
-r=subprocess.run([PYB,F+'flotte.py',P,'0,0','1275'],capture_output=True,text=True,env={**os.environ,'ASSEOIR':'1','MAX':'0'});print('== rien ne flotte',r.returncode,(r.stdout[-700:]+r.stderr[-500:]).strip(),round(time.time()-T0),'s')
+r=subprocess.run(['true'],capture_output=True,text=True) if SUITE else subprocess.run([PYB,F+'flotte.py',P,'0,0','1275'],capture_output=True,text=True,env={**os.environ,'ASSEOIR':'1','MAX':'0'});print('== rien ne flotte',r.returncode,(r.stdout[-700:]+r.stderr[-500:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ flotte')
 V={**os.environ,'CZ_PRET':P,'CZ_DATA':D}
 r=subprocess.run([sys.executable,Q+'beton/essai/donnees/donnees3.py'],capture_output=True,text=True,env=V,cwd=Q+'beton/essai/donnees');print('== données',r.returncode,(r.stdout[-400:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s')
@@ -32,7 +34,7 @@ if r.returncode:sys.exit('RATÉ butin')
 r=subprocess.run([PYB,F+'coffres_fixes.py',P,D],capture_output=True,text=True);print('== coffres a la main',r.returncode,(r.stdout[-1800:]+r.stderr[-600:]).strip())
 if r.returncode:sys.exit('RATÉ coffres')
 c=lis(D+'m2_carte.json');c['horizon']=0;ecris(D+'m2_carte.json',c)
-ph={n:Q+'herbe3/donnees/photos/'+n for n in('nat_sol0.webp','nat_rel0.webp','nat_sol5.webp','nat_rel5.webp')};ph.update({n.split('/')[-1]:n for n in glob.glob(Q+'arbres3/donnees/photos/arb3_*.webp')});ph['m2_monts.bin.gz']=F+'monts/m2_monts.bin.gz'
+ph={n:Q+'herbe3/donnees/photos/'+n for n in('nat_sol0.webp','nat_rel0.webp','nat_sol5.webp','nat_rel5.webp')};ph.update({n.split('/')[-1]:n for n in glob.glob(Q+'arbres3/donnees/photos/arb3_*.webp')});ph['m2_monts.bin.gz']=F+'monts/m2_monts.bin.gz';ph.update({n.split('/')[-1]:n for n in glob.glob(P+'sol_bitume_*.webp')+glob.glob(P+'rt_marques_*.webp')})   # images demandees par le programme seulement (bitume30.js)
 o=[[n,f,os.path.getsize(f)] for n,f,_ in lis(D+'fichiers.json') if n not in ph]+[[n,f,os.path.getsize(f)] for n,f in ph.items()]
 hors=[f for _,f,_ in o if not f.startswith((D,P,Q+'herbe3/',Q+'arbres3/',F+'monts/'))];av=lis(F+'avant_lieux/fichiers.json');N={x[0] for x in o}
 ecris(F+'fichiers.json',o);open(F+'lieux_poses.txt','w').write(' '.join(sys.argv[1:])+'\n')
