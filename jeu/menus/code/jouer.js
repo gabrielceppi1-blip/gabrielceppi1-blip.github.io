@@ -48,12 +48,7 @@ function tete(){const l=C.level(),J=(X.salle()?.joueurs??[]).filter(j=>!j.moi),n
 // ---------- The page ----------
 /** Each way to play: [key, name, small word, sentence, picture, room for the enormous word, what is set under it]. */
 const VOIES=()=>{const r=X.groupe(),n=r?.joueurs.length??1,z=[me.stats.vague,...Object.values(me.records??{}).map(q=>q.manche)].reduce((a,b)=>Math.max(a,b??0),0),k=AC.coches().length,D=pris().length,deux=S.mode!=='solo',t=me.vu.tournoi&&mode('tournoi');
- return[['br','Battle Royale','60 joueurs',r?deux?`À ${n} contre tous`:'Chacun pour soi, même entre amis':deux?S.mode==='trio'?'Deux équipiers avec toi, 60 joueurs en bas':'Un équipier avec toi, 60 joueurs en bas':'La portière est ouverte, l’île est en bas','royale',975,()=>ligne([['Solo','data-mode="solo"',{ici:!deux}],[n>2?'Équipe':'Duo','data-mode="duo"',{ici:S.mode==='duo'}],['Trio','data-mode="trio"',{ici:S.mode==='trio'}]])],
- ['rapide','Partie rapide',k>1?k+' modes':court(mode(AC.coches()[0])),(D?D+(D>1?' cartes':' carte'):'Toutes les cartes')+(me.dur?', hardcore':''),'',1010,()=>lien('Filtre','data-win="filtre"')],
- mode('conf')&&['conf','Kill confirmé','24/7','Ramasse les plaques, sinon ça ne compte pas','confirme',1235],
- mode('esc')&&['esc','Escarmouche',mode('tournoi')?'2 contre 2, tournoi':'2 contre 2',t?'Enchaîne les victoires jusqu’en finale':'Une seule vie par manche','escarmouche',1050,mode('tournoi')&&(()=>ligne([['Partie','data-tournoi="0"',{ici:!t}],['Tournoi','data-tournoi="1"',{ici:t}]]))],
- mode('inf')&&['inf','Infecté','12 joueurs','Reste en vie, ou contamine tout le monde','infecte',985],
- ['zombies','Zombies',z?'record, manche '+z:'','Tiens jusqu’à la manche 100, ou pars avant','zombies',1000,(c.zmaps??[]).length>1&&(()=>ligne(c.zmaps.map(q=>[q.t,`data-zlieu="${q.id}"`,{ici:lieu()===q.id}])))]].filter(Boolean)};
+ return[['br','Battle Royale','60 joueurs',r?deux?`À ${n} contre tous`:'Chacun pour soi, même entre amis':deux?S.mode==='trio'?'Deux équipiers avec toi, 60 joueurs en bas':'Un équipier avec toi, 60 joueurs en bas':'La portière est ouverte, l’île est en bas','royale',975,()=>ligne([['Solo','data-mode="solo"',{ici:!deux}],[n>2?'Équipe':'Duo','data-mode="duo"',{ici:S.mode==='duo'}],['Trio','data-mode="trio"',{ici:S.mode==='trio'}]])],/* the old modes are gone until they are made again */].filter(Boolean)};
 const lieu=()=>(c.zmaps??[]).some(q=>q.id===me.vu.zlieu)?me.vu.zlieu:c.zmaps?.[0]?.id,voie=()=>{const L=VOIES();return L.find(v=>v[0]===me.vu.voie)??L[0]};
 const defis=()=>X.today().map(k=>{const[t,m]=X.DAILY[k],n=Math.min(m,me.fait[k]??0);return p(t,n>=m?'fait':n+' sur '+m)}).join('');
 /** The last match and the pack of the day, said low. */

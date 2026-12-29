@@ -3,7 +3,7 @@ a lancer avec le python de Blender (numba), sans verrou"""
 import sys,os,json,math,numpy as np
 from numba import njit
 D='/tmp/claude-0/s/676820219990/scratchpad/equipes/gare29/';sys.path.insert(0,D+'donnees')
-import lieu_gm as LB,plan_gm as PB
+import lieu_gm as LB,plan_gm as PB,meubles_gm as MB
 from scipy import ndimage as nd
 PRET=sys.argv[1].rstrip('/')+'/';POSE='pose' in sys.argv;C=json.load(open(PRET+'m2_carte.json'));G=json.load(open(PRET+'m2_jeu.json'));AV=D+'donnees/avant_gm.npz'
 def ouvre_sol():
@@ -14,7 +14,7 @@ def ouvre_sol():
     return H,S
 E=.25;U0,V0,Z0=-144.,-72.,-6.;NU,NV,NZ=1152,576,166
 KITS={}
-for f in(D+'pret/gm_kit',D+'../vertige/pret/vt_kit',D+'../beton/pret/bf_kit',D+'../temoin/pret/tf_kit',*[D+'pret/entrepot_gm_'+n for n in(*PB.BAT,'travee','pignon','tunnel','pontrail','passerelle')]):
+for f in(D+'pret/gm_kit',D+'../vertige/pret/vt_kit',D+'../beton/pret/bf_kit',D+'../temoin/pret/tf_kit',*[D+'../'+d+'/pret/'+k for k,d in MB.KITS.items()],*[D+'pret/entrepot_gm_'+n for n in(*PB.BAT,'travee','pignon','tunnel','pontrail','passerelle')]):
     j=json.load(open(f+'.json'));b=open(f+'.bin','rb').read()
     for n,a in j['assets'].items(): KITS[n]=(a,b)
 _M={}
@@ -121,7 +121,7 @@ def coupe(LI,viv,i,j,ca,sa,hw,gz,E,ht=9.4):
         if viv[q] and croise(LI[q],i,j,ca,sa,hw,gz,E,ht): viv[q]=False
 def etat(inst,H,G):
     uu=U0+(np.arange(NU)+.5)*E;vv=V0+(np.arange(NV)+.5)*E;u,v=np.meshgrid(uu,vv,indexing='ij');x,y=PB.W(u,v);h=nd.map_coordinates(H,[LB.R_-y,x+LB.R_],order=1)-ZL;gz=np.clip(np.floor((h-Z0)/E).astype(int),1,NZ-9);V=np.zeros((NU,NV,NZ),bool)
-    for q in LB.BATS+inst: met(V,q[0],q[1],q[2],q[3] if q[3] is not None else sol(q[1],q[2],H),q[4])
+    for q in LB.BATS+[q for q in inst if not MB.gene(q)]+MB.objets(): met(V,q[0],q[1],q[2],q[3] if q[3] is not None else sol(q[1],q[2],H),q[4])
     return u,v,x,y,h,gz,V
 def sol(u,v,H): x,y=PB.W(u,v);return float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0])-ZL
 if __name__=='__main__':

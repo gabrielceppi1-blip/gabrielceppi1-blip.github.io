@@ -36,19 +36,17 @@ def hall(B):
             front_hall(B,r,L,i,H,X,Y)
         else:            # sides : doors to the wings below and above, clerestory
             d=L/2-3.95 if i==1 else L/2+3.95;O=[(d-.72,d+.72,0,2.45),(d-.72,d+.72,zm,zm+2.3)]+([(L/2+5.7-.72,L/2+5.7+.72,0,2.45)] if i==1 else [(L/2-5.2,L/2-3.4,1.4,3.6),(L/2-8.6,L/2-6.8,1.4,3.6)]);r=mur6(B,p,q,0,H,.4,BR,ENT,trous=sorted(O));FA.corniche(B,r,L,H-.5,PIB,h=.75);i==3 and [fen2(B,r,o,S_GA,(int(o[0]),1),False) for o in O[2:]]
-    verriere(B,X,4.2,H+.2,-Y,Y,12 if not B.loin else 6,VERT)
+    verriere_h(B,X,4.2,H+.2,-Y,Y,12 if not B.loin else 6,VERT)
     for y in((-10,-6.67,-3.33,0,3.33,6.67,10) if B.pres else (-10,0,10)): A=arc_(X-.1,4.1,12 if B.pres else 6);[B.barre((a,y,H+.12+h),(b_,y,H+.12+k),(0,1,0),.12,.2,PE,VERT) for (a,h),(b_,k) in zip(A,A[1:])]
     B.loin or [B.barre((a,-Y,H+.1+h),(a,Y,H+.1+h),(0,0,1),.08,.12,PE,VERT) for a,h in arc_(X,4.2,6)[1:-1]]
     # gallery on three sides, its stairs
     x=X-.4;xi=6.1
     for Q in(rc(-x,-xi,-Y+.4,1.4),rc(xi,x,-Y+.4,8.),rc(-xi,xi,-Y+.4,-7.2)): dalle_poly(B,Q,zm,.24,(),PQ_,PLF,2.4)
-    garde(B,[(-xi+.06,1.4,zm),(-xi+.06,-7.2,zm),(xi-.06,-7.2,zm),(xi-.06,8.,zm),(x,8.,zm)],1.05,VERT,plinthe=False);marches(B,(-7.35,8.6,0),(0,-1),7.2,zm,2.1,CA,BLC,True);garde(B,[(-6.25,8.6,0),(-6.25,1.4,zm)],1.05,VERT,plinthe=False)
+    garde(B,[(-xi+.06,1.4,zm),(-xi+.06,-7.2,zm),(xi-.06,-7.2,zm),(xi-.06,8.,zm),(x,8.,zm)],1.05,VERT,plinthe=False);escalier_hall(B,zm);garde(B,[(-6.25,8.6,0),(-6.25,1.4,zm)],1.05,VERT,plinthe=False)
     for a,y in((-xi,-7.2),(xi,-7.2),(xi,-1.8),(xi,3.4),(xi,8.),(-xi,-2.8),(-2.,-7.2),(2.,-7.2)): B.tour((a,y,0),[(.26,0),(.26,.3),(.15,.45),(.12,3.4),(.24,3.75),(.24,zm-.24)],PE,12 if B.pres else 7,VERT);B.bloc(SOL,a-.16,a+.16,y-.16,y+.16,0,zm-.24,"xXyY")
     if not B.pres: B.dedans.append((-X,-Y,X,Y,-.1,H+3.6));return
     # desks, board, benches
-    for j,y in enumerate((-.6,1.9,4.4)):
-        if j==2: y=3.9
-        r=sols(7.3,y,0,-90);bx(B,r,-1.15,1.15,-.35,.35,0,1.02,W_,"xXyY",0,True);bx(B,r,-1.2,1.2,-.42,.42,1.02,1.08,BB,"xXyYzZ");feuille(B,[r.p(-1.1,.05,1.08),r.p(1.1,.05,1.08),r.p(1.1,.05,2.),r.p(-1.1,.05,2.)],-r.y,VE)
+    guichets_hall(B)
     plaque(B,R((xi-.08,1.6,3.62),(0,-1,0),(0,0,1)),'guichets',0,0,3.,VERT);r=R((0,-7.12,4.72),(-1,0,0),(0,0,1))
     r=R((0,-6.9,6.55),(-1,0,0),(0,0,1));B.boite(r,-2.7,2.7,-1.4,1.4,-.12,0,PE,"xXyYzZ",SOMBRE);sn(B,r,'departs',0,0,5.2,2.6,.012);[B.tube([r.p(u,1.4,-.06),r.p(u,4.,-.06)],.025,PE,5,SOMBRE) for u in(-2.2,2.2)];r2=R((-8.58,-1.,2.2),(0,1,0) if 0 else (0,-1,0),(0,0,1));sn(B,R((-8.57,6.8,5.9),(0,-1,0),(0,0,1)),'reseau',0,0,3.4,None,.02);[sn(B,R((-8.57,-6.6+j*1.45,1.75),(0,-1,0),(0,0,1)),'p%d'%j,0,0,1.15,None,.02) for j in(0,1)];sn(B,R((8.57,-6.6,1.75),(0,1,0),(0,0,1)),'p3',0,0,1.15,None,.02)
     xi_,yi_=8.6,9.6
@@ -60,7 +58,7 @@ def hall(B):
         rs=R((s*xi_,0,0),(0,-s,0),(0,0,1));V_=[(-9.6,-4.67),(-3.23,4.98),(6.42,9.6)] if s>0 else [(-9.6,-4.67),(-3.23,9.6)]
         for c,d in V_: c,d=(-d,-c) if s>0 else (c,d);B.boite(rs,c,d,0,1.38,0,.05,FA_,"xXZ");B.boite(rs,c,d,1.38,1.5,0,.09,PE,"xXyYZ",VERT)
         B.boite(rs,-9.6,9.6,H-.35,H+.1,0,.28,BLC,"yYZ");[B.boite(rs,y-.3,y+.3,zm+.02,H-.3,0,.12,BLC,"xXZ") for y in(-9.2,-6.4,-1.6,2.6,6.6,9.2)];[sn(B,rs,'p%d'%k,y,6.4,1.7,None,.03) for k,y in(((1,-4.),(3,.6),(0,4.6)) if s>0 else ((5,-4.),(2,.6)))]
-    for a,y in((-4.4,8.4),(4.6,8.5),(-4.6,-8.6),(4.4,-5.)): pots(B,a,y,0,int(a*3),1.7,20,1.2)
+    for a,y in((-4.4,8.4),(4.6,8.5),(-4.6,-8.6),(4.6,-8.6)): pots(B,a,y,0,int(a*3),1.7,20,1.2)
     [B.lampes.append((a,y,h,(2.2,1.95,1.5),14.,False)) for a,y,h in((0,-4.,7.),(0,4.,7.),(-7.,-3.,3.6),(7.,-3.,3.6))]
     for y in(-3.4,3.4): B.tube([(0,y,H+4.1),(0,y,7.4)],.02,PE,4,SOMBRE);B.tour((0,y,6.9),[(0,0),(.7,.12),(.75,.3),(.2,.55),(0,.6)],PE,14,BL_)
     B.dedans.append((-X,-Y,X,Y,-.1,H+3.6))
@@ -216,6 +214,8 @@ def depot(B):
 exec(open(D+'donnees/neuf_gm.py',encoding='utf8').read())
 F={**{'entrepot_gm_'+n:imm(n) for n in ST},**{'entrepot_gm_'+f.__name__:f for f in(hall,tour,travee,pignon,tunnel,pontrail,passerelle,poste,rotonde,depot)}}
 for n,x,y,z,a in(('tour',-.5,3.6,0,0),('depot',2.5,-5.2,0,0)): porte1(n,x,y,z,a)
+SANSB=lambda *a,**k:None
+F={n:nomme(n,f) for n,f in F.items()}
 if __name__=='__main__':
     vite='vite' in sys.argv;N=[a for a in sys.argv[1:] if a!='vite'] or list(F)
     for n in N:

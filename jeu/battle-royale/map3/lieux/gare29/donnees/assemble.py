@@ -13,7 +13,7 @@ def rp(a,b,must=True):
 rp("            elif k==0:\n                y=o[3]+.42","            elif k==0 and n_[:4]!='aile':\n                y=o[3]+.42")
 rp("    if B.pres and k==0:      # un peu","    if False:      # un peu")
 i=t.index("        if c=='v' and H and not any(");j=t.index('\n',i);t=t[:i]+"        if c=='v' and H and k==0 and n_ in STORE and j%2==STORE[n_]: FA.store(B,r,H[0][0]-.25,H[-1][1]+.25,H[0][3]+.36,VB,CB,1.15,.62)"+t[j:]
-open('neuf_gm.py','w',encoding='utf8').write(o[0]+'\n'+t+'\n'+open('gm_formes.py',encoding='utf8').read())
+open('neuf_gm.py','w',encoding='utf8').write(o[0]+'\n'+t+'\n'+open('gm_formes.py',encoding='utf8').read()+'\n'+open('dedans_gm.py',encoding='utf8').read())
 b=open('avant/bat_gm.py',encoding='utf8').read();k="F={**{'entrepot_gm_'+n:imm(n)"
 b=b.replace(k,"exec(open(D+'donnees/neuf_gm.py',encoding='utf8').read())\n"+k)
 def rb(a,c,n=0):
@@ -52,6 +52,13 @@ rb("[B.boite(r,x-.22,x+.22,0,H,0,.14,BR,\"xXZ\")","[B.boite(r,x-.26,x+.26,0,H,0,
 rb("VE if v else MT,0,True,VE if v else W_)\n    for x in np.arange(-15","VE if v else PEI,0 if v else VERT,True,VE if v else W_)\n    toit_depot(B,X,Y,H)\n    for x in np.arange(-15")
 i=b.index("def depot(B):");b=b[:i]+b[i:].replace('BLEU','VERT').replace("PT['bleu']","PT['vert']").replace("-r.z,BLC)","-r.z,ENT)")
 i=b.index('def depot(B):');rb("for x in(-15.,-11.,-6.,8.,12.)]","for x in(-15.9,-13.7,-9.9,-7.7,-3.9,-1.8,1.2,7.4,9.6,13.6,15.8)]");rb("sale2(B,r,L,0,H,i+2,sorted(O))","murs_depot(B,r,L,i)")
+# dedans (dedans_gm.py)
+rb("verriere(B,X,4.2,H+.2,-Y,Y,12 if not B.loin else 6,VERT)","verriere_h(B,X,4.2,H+.2,-Y,Y,12 if not B.loin else 6,VERT)")
+rb("marches(B,(-7.35,8.6,0),(0,-1),7.2,zm,2.1,CA,BLC,True)","escalier_hall(B,zm)")
+i=b.index("    for j,y in enumerate((-.6,1.9,4.4)):");j=b.index("    plaque(B,R((xi-.08",i);b=b[:i]+"    guichets_hall(B)\n"+b[j:]
+i=b.index("def hall(B):");j=b.index("def tour(B):");h_=b[i:j];print('bancs du hall otes',h_.count('banc('));h_=h_.replace(' banc(',' SANSB(').replace('[banc(','[SANSB(').replace(';banc(',';SANSB(');b=b[:i]+h_+b[j:]
+rb("(4.4,-5.)","(4.6,-8.6)")
+rb("if __name__=='__main__':","SANSB=lambda *a,**k:None\nF={n:nomme(n,f) for n,f in F.items()}\nif __name__=='__main__':")
 rb("PQ_,BLC,2.","PQ_,PLF,2.");open('bat_gm.py','w',encoding='utf8').write(b)
 m=open('avant/imm_gm.py',encoding='utf8').read()
 for a,c in(("CL=CR[('blanc','jaune','blanc','menthe','rose')[(g+k)%5]] if u!='atelier' else BL","CL=(ENT,SAU,OCB,ENT,SAU)[(g+k)%5]"),("/2/(21 if k<4 else 34)))","/2/34))"),(".14,g+k,CR['blanc'],lint",".14,g+k,CL,lint")):

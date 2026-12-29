@@ -22,10 +22,10 @@ for g in sh.get_parts(sh.line_merge(sh.intersection(FO['rue'].boundary,pav.buffe
     p=g.interpolate(g.length/2);q=g.interpolate(g.length/2+.1);e=np.array([q.x-p.x,q.y-p.y]);e/=np.hypot(*e);LI.append(g if pav.contains(sh.Point(p.x-e[1]*.25,p.y+e[0]*.25)) else g.reverse())
 FM+=RV.bordures(LI,zt,zr)
 RV.ecrire(PR,NOM,FM)
-B=json.load(open(D+'donnees/bots_gm.json'));aj=json.load(open(D+'donnees/ajouts_gm.json')) if os.path.exists(D+'donnees/ajouts_gm.json') else [];sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/final');import range_lieux;B,aj=range_lieux.fais('gare',B,aj,PB);co=LB.contour(G)
+B=json.load(open(D+'donnees/bots_gm.json'));aj=json.load(open(D+'donnees/ajouts_gm.json')) if os.path.exists(D+'donnees/ajouts_gm.json') else [];sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/final');import range_lieux;B,aj=range_lieux.fais('gare',B,aj,PB);import meubles_gm as MB;MEU=MB.objets();B['garde']=[q for q in B['garde'] if not MB.gene(q)];aj=[q for q in aj if not MB.gene(q)]+MEU;co=LB.contour(G)
 sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.dedans(co,*map(np.array,PB.L(x,y))))
-MIENS=set(json.load(open(D+'pret/gm_kit.json'))['assets'])|{q[0] for q in LB.BATS};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0
+MIENS=set(json.load(open(D+'pret/gm_kit.json'))['assets'])|{q[0] for q in LB.BATS}|{q[0] for q in MEU};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0
 for n in list(C['inst']):
     O=[]
     for q in C['inst'][n]:
@@ -84,6 +84,12 @@ for d in(D+'pret/',D+'../vertige/pret/',D+'../beton/pret/',D+'../temoin/pret/'):
     for n in sorted(os.listdir(d)):
         if n.endswith(('.json','.bin','.webp')) and 'essai' not in n and (d==D+'pret/' and n.startswith(('gm_','entrepot_gm','im_')) or not os.path.exists(PR+n) and n.startswith(('vt_','bf_','tf_')) and (d!=D+'pret/' or n.endswith('.webp'))): shutil.copyfile(d+n,PR+n)
 PQ.update({n:['gm_kit'] for n in json.load(open(D+'pret/gm_kit.json'))['assets']});PQ.update({n:['vt_kit'] for n in json.load(open(D+'../vertige/pret/vt_kit.json'))['assets']});PQ.update({n:['bf_kit'] for n in json.load(open(D+'../beton/pret/bf_kit.json'))['assets']});PQ.update({n:['tf_kit'] for n in json.load(open(D+'../temoin/pret/tf_kit.json'))['assets']});PQ.update({q[0]:[q[0]] for q in LB.BATS})
+KM=sorted({MB.kit(q[0]) for q in MEU})       # les kits de meubles : manoir, hopital, ecole, transport
+for k in KM:
+    dk=D+'../'+MB.KITS[k]+'/pret/';[PQ.update({n:[k]}) for n in json.load(open(dk+k+'.json'))['assets'] if n in {q[0] for q in MEU}]
+    for n in [k+'.json',k+'.bin',*{m.get(c) for m in json.load(open(dk+k+'.json'))['mats'].values() for c in('couleur','relief','rugosite_metal')}]:
+        if n and not os.path.exists(PR+n):
+            s_=next((d_+n for d_ in(dk,D+'../batir/pret/',D+'../vertige/pret/',D+'../temoin/pret/') if os.path.exists(d_+n)),None);shutil.copyfile(s_,PR+n) if s_ else print('IMAGE ABSENTE',n)
 LJ=js('m2_loin.json');BL=bytearray(gzip.open(PR+'m2_loin.bin.gz').read());PAL=np.array(json.loads(re.sub(r'(?<![\d])\.','0.',re.search(r'PAL=(\[\[.*?\]\])',open(D+'../temoin/donnees/applique.py').read()).group(1))));lin=lambda c:np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 def met(a):
     while len(BL)%4: BL.append(0)
@@ -115,6 +121,6 @@ if DA and os.path.exists(D+'donnees/coffres_gm.json'):       # coffres et armes 
 w('m2_carte.json',C);w('m2_jeu.json',G);w('m2_paquets.json',PQ);w('m2_loin.json',LJ);open(PR+'m2_loin.bin.gz','wb').write(gzip.compress(bytes(BL),9))
 print(NOM,'pose, z local 0 = %.2f : %d batiments, %d objets a la main, %d de cloture, %d ajoutes, %d coffres possibles (non poses), %d points de bots, %d raccords ; ote %d objets'%(ZL,len(LB.BATS),len(B['garde']),len(B['cloture']),len(aj),len(B['coffres']),len(pts),ra,ote))
 # fichiers.json : chaque image de la gare (et celles des kits qu'elle emploie) qui manque a la liste y entre ; les modeles y viennent par donnees3.py
-ME={m.get(c) for f in(['gm_kit','vt_kit','bf_kit','tf_kit']+NOMU) for m in json.load(open(PR+f+'.json'))['mats'].values() for c in('couleur','relief','rugosite_metal')}
+ME={m.get(c) for f in(['gm_kit','vt_kit','bf_kit','tf_kit']+KM+NOMU) for m in json.load(open(PR+f+'.json'))['mats'].values() for c in('couleur','relief','rugosite_metal')}
 for fj in([sys.argv[3]] if len(sys.argv)>3 else [])+([DA+'fichiers.json'] if DA and os.path.exists(DA+'fichiers.json') else []):
     Lf=json.load(open(fj));la={q[0] for q in Lf};aj_=[n for n in sorted(os.listdir(PR)) if n.endswith('.webp') and n not in la and n in ME];Lf+=[[n,os.path.abspath(PR+n),os.path.getsize(PR+n)] for n in aj_];json.dump(Lf,open(fj,'w'),ensure_ascii=False);print(os.path.basename(fj),'+',len(aj_),'images')

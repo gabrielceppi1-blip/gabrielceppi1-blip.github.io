@@ -144,7 +144,7 @@ def immeuble(n):
     S=ST[n];Z=BAT[n]['Z'];nb=len(Z)-1;P=[tuple(map(float,p)) for p in BAT[n]['P']]
     def f(B):
         CUR[0]=n;st=FAS[n];xc,ys=S['esc'];T=(xc-1.6,xc+1.6,ys,ys+4.45);sec=S.get('sec');g0=sum(map(ord,n));dalle_poly(B,P,0.,1.2,(),S['sol'],BB,2.6);n.startswith('aile') or trottoir(B,P)
-        for k in range(1,nb): dalle_poly(B,P,Z[k],EP,[T],PQ_ if S['sol']==CA else S['sol'],PLF,2.6)
+        for k in range(1,nb): dalle_poly(B,P,Z[k],EP,[T],PQ_,PLF,2.6)
         if n=='aile_o': dalle_poly(B,RC(-14,-6,-6,6),Z[nb],EP,[T],PQ_,PLF,2.6);dalle_poly(B,RC(-6,14,-6,6),Z[nb],EP,[],DL,PLF,2.6)
         elif n=='aile_e': k=13-26/3;dalle_poly(B,RC(k,13,-6,6),Z[nb],EP,[T],PQ_,PLF,2.6);dalle_poly(B,RC(-13,k,-6,6),Z[nb],EP,[],DL,PLF,2.6)
         else: dalle_poly(B,P,Z[nb],EP,[T],PQ_ if n in COMB else DL,PLF,2.6)
