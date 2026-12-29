@@ -1,5 +1,6 @@
 # BOTS
-`ia.js` chemins, yeux, combats ; `cerveaux.js` ce que chacun veut (Battle Royale) ; `humains.js` quatre niveaux ; `ruses.js` face à un joueur. Chemins de Montambre 2 : `../battle-royale/code/m2j_chemins.js`.
+`ia.js` chemins, yeux, combats ; `cerveaux.js` ce que chacun veut (Battle Royale) ; `humains.js` quatre niveaux ; `ruses.js` face à un joueur (**table `FACE` = tous les réglages par niveau**) ; `feuillage.js` ce que cachent buissons, haies, arbres. Essai : `essai_tirs.mjs` (tableau par niveau et distance). Chemins de Montambre 2 : `../battle-royale/code/m2j_chemins.js`.
 ## Décisions
-Chacun son caractère, répartis partout (jamais 50 à l'église), jamais collés, plusieurs niveaux dans une partie. Un bot qui voit quelqu'un tire vraiment. Assez forts et malins. Ils entrent dans les maisons et ouvrent les coffres.
+Chacun son caractère, répartis partout (jamais 50 à l'église), jamais collés. Ils entrent dans les maisons et ouvrent les coffres. Par partie : 30 % débutants, 40 % moyens, 22 % forts, 8 % experts (`SAC`).
+**Nuit du 29 au 30 déc.** : pas de vue à travers les feuilles (0,8 m de feuillage devant la tête ET le torse) ; au plus quelques balles au hasard dans le buisson ; 8 s de paix à l'atterrissage et au retour, finies si le joueur tire ; 2 bots au plus sur lui (3 experts dès la phase 4) ; sniper : 1 à 2,2 s de visée avant chaque balle ; aucune balle de bot ne tue d'un coup un joueur qui a 60 points ou plus. Entre bots, la justesse et les dégâts n'ont pas changé, mais la répartition des niveaux et les manies (débutant figé, expert qui se cache plus) jouent aussi : la durée d'une partie peut bouger.
 Zombies et armée de la manche 21 : inchangés.

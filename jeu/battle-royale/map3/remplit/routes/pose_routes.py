@@ -7,9 +7,9 @@ from scenes_routes import N,AB
 JX,JY,JR=165.,70.,822.;RES=.5;X0,Y0=JX-834,JY-834;NN=int(1668/RES)
 OBJ,ROUTE,EAU,PT,VERT,LIEU,CIME,LIEN=1,2,4,8,16,32,64,128
 MONT={0,19,24,4,7,8};FORET={1,2,6,16};SCENES={9,10,12,13,15,18,20};AUTRES=MONT|FORET|SCENES   # vides des autres equipes : rien au milieu
-PIED=('mo_potence','mo_poteau','mo_feu','mo_stop','mo_s_','mo_dir','mo_reverbere','mo_globes','ca_arret','arbre','sapin')   # seul le pied touche le sol
+PIED=('cm_lampe','mo_poteau','mo_feu','mo_stop','mo_s_','mo_dir','mo_reverbere','mo_globes','ca_arret','arbre','sapin')   # seul le pied touche le sol
 TD=[66,22,.45,45]
-LAMPES=('mo_reverbere','mo_globes','mo_potence')
+LAMPES=('mo_reverbere','mo_globes','cm_lampe')
 rad=math.radians;ang=lambda dx,dy:math.degrees(math.atan2(dy,dx));ecart=lambda a,b:abs((a-b+180)%360-180)
 GROUPES=[['ca_cabanon_bois','ca_cabanon_vert','ca_cabanon_rouge'],['ca_cabanon_bleu','ca_cabanon_ocre'],['break_bleu','tv_citadine','pk_auto'],['mr_barque','mr_barque2','lc_barque'],['ev_tente_b','ev_tente_a'],['gu_camion','gu_camion_b'],['gu_auto_b','gu_auto_a','gu_auto_c'],['gu_auto_e','gu_auto_d'],['dt_mur_p','dt_mur_c'],['pr_etal','pr_etal2'],['br_camion_b','br_camion'],['auto2_citadine_epave','auto2_berline_epave'],['ca_ruche_a','ca_ruche_c'],['dt_fut_a','dt_fut_b']]
 class A:
@@ -89,7 +89,7 @@ class A:
             R.append((n,X,Y,(t+cap)%360,k.get('s',1),zz))
         for n,X,Y,t,e,zz in R: s.met(n,X,Y,t,sorte,e,zz)
         return len(R)
-    def lampe(s,n,x,y,vers): return s.met(n,x,y,(vers+180 if n=='mo_potence' else vers+90)%360,'lampadaires')
+    def lampe(s,n,x,y,vers): return s.met(n,x,y,(vers+180 if n=='cm_lampe' else vers+90)%360,'lampadaires')
     # ---- 1. carrefours
     def carrefours(s):
         R=[w for w in s.W if not w['rail'] and w['h']>=2.5];J=[]
@@ -107,7 +107,7 @@ class A:
         C=[]
         for q in J:
             if math.hypot(*(q-[JX,JY]))<JR-25 and s.vlieu(*q)>2 and all(math.hypot(*(q-c))>16 for c in C): C.append(q)
-        s.car=[];s.feux=[];JP=sorted(C,key=lambda q:(round(q[0]/7),q[1]));types=['mo_reverbere','mo_globes','mo_potence'];der=[]
+        s.car=[];s.feux=[];JP=sorted(C,key=lambda q:(round(q[0]/7),q[1]));types=['mo_reverbere','mo_globes','cm_lampe'];der=[]
         T=importlib.util.spec_from_file_location('tm',S+'mobilier/donnees/textes_mo.py');sys.path.insert(0,S+'mobilier/donnees');T_=importlib.util.module_from_spec(T);T.loader.exec_module(T_);PD=json.load(open(S+'mobilier/donnees/poteaux.json'));f=S+'final/etat/pret/m2_jeu.json';NO={q[0]:q[1:3] for q in json.load(open(f))['noms']}
         BR=[]
         for q in JP:
@@ -234,7 +234,7 @@ class A:
             if s.scene(x,y,cap,V[n],'bacs de tri'): n+=1;D.append((x,y));s.sc.append((x,y))
     # ---- 1 bis. entrees de ville
     def entrees(s):
-        E=[];ty=['mo_globes','mo_potence','mo_reverbere'];nl={}
+        E=[];ty=['mo_globes','cm_lampe','mo_reverbere'];nl={}
         for w in s.W:
             if w['rail'] or w['h']<2.7: continue
             v=np.array([s.vlieu(*p) for p in w['p']])>0
@@ -468,7 +468,7 @@ class A:
         s.ab=neufs;s.strict=False
     def bilan(s):
         X=s.X;O={k:v for k,v in s.sorte.most_common()};n=sum(v for k,v in O.items() if k[0]!='(')
-        print('ROUTES',n,'objets,',s.lampes,'lampadaires',Counter({k:len(s.quoi[k]) for k in('mo_reverbere','mo_globes','mo_potence')}),round(time.time()-s.t,1),'s');print(O);print('carrefours',len(s.car),'entrees',len(s.ent),'bus',len(s.bu),'feux',len(s.feux),'sur',s.cand_feux,'stops deja la',getattr(s,'deja',0),'sans place',getattr(s,'sans',0),'routes a caractere',s.nr,'pub',s.pub,'scenes',len(s.sc),'abris',len(s.ab),'liens de bots touches',s.coupes,dict(s.blo));print('champs',s.ch);print('non placees',[(a,b,c) for a,b,c in getattr(s,'nonpl',[]) if a==0][:20])
+        print('ROUTES',n,'objets,',s.lampes,'lampadaires',Counter({k:len(s.quoi[k]) for k in('mo_reverbere','mo_globes','cm_lampe')}),round(time.time()-s.t,1),'s');print(O);print('carrefours',len(s.car),'entrees',len(s.ent),'bus',len(s.bu),'feux',len(s.feux),'sur',s.cand_feux,'stops deja la',getattr(s,'deja',0),'sans place',getattr(s,'sans',0),'routes a caractere',s.nr,'pub',s.pub,'scenes',len(s.sc),'abris',len(s.ab),'liens de bots touches',s.coupes,dict(s.blo));print('champs',s.ch);print('non placees',[(a,b,c) for a,b,c in getattr(s,'nonpl',[]) if a==0][:20])
         try: json.dump(dict(objets=n,lampadaires=s.lampes,sortes=O,modeles={k:len(v) for k,v in s.quoi.items() if v},carrefours=[[round(float(a)),round(float(b))] for a,b in s.car],bus=s.bu,stations=s.sta,scenes={k:[[round(float(a)),round(float(b))] for a,b in v] for k,v in s.faites.items()},champs=s.ch),open(ICI+'compte.json','w'),ensure_ascii=False)
         except OSError: pass
 def pose(X):

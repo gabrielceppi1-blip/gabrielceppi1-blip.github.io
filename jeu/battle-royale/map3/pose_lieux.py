@@ -33,13 +33,14 @@ if os.environ.get('REMPLIT'):      # V3.4 (map3/PLAN_REMPLISSAGE.md) : modeles n
     for nom,cmd in(('gratte-ciel',[PYB,Q+'remplit/geantes/brancher.py',P,D]),('modeles neufs',[sys.executable,Q+'remplit/modeles/ajoute.py',P,D]),('modeles des reperes',[sys.executable,Q+'remplit/idees/ajoute.py',P,D]),('remplissage',[PYB,Q+'remplit/pose.py',P,D])):
         r=subprocess.run(cmd,capture_output=True,text=True);print('==',nom,r.returncode,(r.stdout[-1500:]+r.stderr[-700:]).strip(),round(time.time()-T0),'s')
         if r.returncode:sys.exit('RATÉ '+nom)
+AV=lis(D+'m2_placements.json')      # donnees3 repart de m2_jeu : fils electriques et tyroliennes des equipes seraient perdus
 V={**os.environ,'CZ_PRET':P,'CZ_DATA':D}
 r=subprocess.run([sys.executable,Q+'beton/essai/donnees/donnees3.py'],capture_output=True,text=True,env=V,cwd=Q+'beton/essai/donnees');print('== données',r.returncode,(r.stdout[-400:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ données')
 r=subprocess.run([sys.executable,F+'repare_mat.py'],capture_output=True,text=True);print('== matieres',r.returncode,(r.stdout[-200:]+r.stderr[-400:]).strip())
 if r.returncode:sys.exit('RATÉ matieres')
 p=lis(D+'m2_placements.json');sh=p.get('shops') or sh;et=p['inst'].get('shop_etal',et)
-subprocess.run([sys.executable,Q+'duel/donnees/applique.py',D],check=True,stdout=subprocess.DEVNULL);p=lis(D+'m2_placements.json');p['shops']=sh
+subprocess.run([sys.executable,Q+'duel/donnees/applique.py',D],check=True,stdout=subprocess.DEVNULL);p=lis(D+'m2_placements.json');p['shops']=sh;p['fils']=AV.get('fils',[]);p['tyroliennes']+=[t for t in AV['tyroliennes'] if t['n'] not in{q['n'] for q in p['tyroliennes']}];print('fils',len(p['fils']),'tyroliennes',len(p['tyroliennes']))
 if et is not None:p['inst']['shop_etal']=et
 ecris(D+'m2_placements.json',p)
 r=subprocess.run([PYB,F+'perce_portes.py',P,'--ecrit'],capture_output=True,text=True);print('== portes',r.returncode,(r.stdout[-1500:]+r.stderr[-600:]).strip())

@@ -1,11 +1,12 @@
 // Version 1.9.2: what the others do against a person. How sure their hand is in front of him (four levels), what they guess of his state (his plates are broken, he is loading), how two of them take him from two sides, how they come out of a cover by another place, and how the next one avoids the door where the last one fell. Nothing here goes through a wall: every bullet is still stopped by the first thing on its way (fire(), ia.js). The dead and the allied army know nothing of this.
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),R=(a,b)=>a+Math.random()*(b-a),hyp=(a,b)=>Math.sqrt(a*a+b*b),ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
-/** DOSE: one number for all of them in front of a person: .85 and fewer of their bullets hit, and each hurts less. p: how sure he is when everything is right, haut: never more than this share of his bullets; pas: how fast he steps aside while he shoots; cale: seconds to settle on him; suit, glisse: what is left of it when he runs, when he slides; marche: when the bot walks himself; grace: the first bullets after a quiet moment; force: share of the true damage; pause, long: rest between two bursts, bullets in one; court: how fast he goes after him; malin: how often he thinks of something. */
+/** Everything about a bot in front of a PERSON, one line for each level; between themselves they use NIVEAUX and EUX (humains.js).
+ reac: seconds from the first sight to the first bullet; vise: seconds with an eye in the scope before each bullet of a sniper; p: share of his bullets that hit when everything is right, close by; haut: never more; cale: seconds to settle on somebody; suit, glisse, saute: what is left of it when the person runs, slides, jumps; marche, court_, air, mal: when the bot walks, runs or slides, is off the ground, has just been hit; tete, jambe: share of the bursts aimed at the head, at the legs (the rest: the chest); grace: the first bullets after a quiet moment; force: share of the true damage; un: never more than this share of a life with one bullet; pause, long: rest between two bursts, bullets in one; arrose: how often he sprays the bush where somebody went in; court: how fast he goes after him; pas: how fast he steps aside while he shoots; malin: how often he thinks of something. DOSE: one number for all of them. */
 export const DOSE=1,FACE=[
- {p:2.4,haut:.62,cale:.42,suit:.60,glisse:.50,marche:.76,grace:.48,force:.80,pause:[.18,.45],long:[4,9],court:3.6,pas:[2.3,3.4],malin:0},
- {p:2.6,haut:.68,cale:.34,suit:.68,glisse:.58,marche:.82,grace:.52,force:.82,pause:[.14,.36],long:[4,9],court:4.3,pas:[2.7,4.1],malin:.38},
- {p:2.8,haut:.70,cale:.30,suit:.79,glisse:.68,marche:.88,grace:.62,force:.85,pause:[.10,.27],long:[4,9],court:4.8,pas:[3.3,4.7],malin:.62},
- {p:2.8,haut:.72,cale:.25,suit:.87,glisse:.76,marche:.93,grace:.68,force:.86,pause:[.08,.20],long:[5,10],court:5.1,pas:[3.7,5.1],malin:.80}];
+ {t:'débutant',reac:[.90,1.60],vise:[1.6,2.2],p:.40,haut:.40,cale:1.5,suit:.45,glisse:.32,saute:.45,marche:.62,court_:.60,air:.25,mal:.55,tete:.05,jambe:.38,grace:.40,force:.78,un:.45,pause:[.50,1.20],long:[3,8],arrose:.50,court:3.6,pas:[1.8,3.0],malin:0},
+ {t:'moyen',reac:[.50,.90],vise:[1.4,2.0],p:.66,haut:.60,cale:.95,suit:.55,glisse:.42,saute:.55,marche:.72,court_:.68,air:.35,mal:.68,tete:.11,jambe:.32,grace:.45,force:.82,un:.50,pause:[.32,.80],long:[3,7],arrose:.45,court:4.3,pas:[2.5,3.9],malin:.38},
+ {t:'fort',reac:[.30,.55],vise:[1.2,1.7],p:.68,haut:.63,cale:.80,suit:.66,glisse:.52,saute:.64,marche:.80,court_:.76,air:.45,mal:.80,tete:.18,jambe:.26,grace:.55,force:.85,un:.55,pause:[.22,.55],long:[4,8],arrose:.45,court:4.8,pas:[3.3,4.7],malin:.65},
+ {t:'expert',reac:[.22,.40],vise:[1.0,1.4],p:.70,haut:.66,cale:.55,suit:.74,glisse:.60,saute:.70,marche:.86,court_:.82,air:.55,mal:.88,tete:.25,jambe:.20,grace:.62,force:.86,un:.65,pause:[.16,.42],long:[4,9],arrose:.55,court:5.1,pas:[3.7,5.1],malin:.85}];
 export function ruses(o){
 const{S,c,wall,ix,free,linked,line,way,sight,actors,humain}=o;let now=0,tour=0,deuil=[],moi=null;
 const f=a=>FACE[a.hu.n];
@@ -17,9 +18,11 @@ const doux=()=>DOSE*(S.dose??1)*(S.skill>1.15?.72:1)*(S.neuf?.86:1);
 const grace=(a,t)=>{const k=now-(t.h_al??-9);return k<.18?f(a).grace:k<.5?(1+f(a).grace)/2:1};
 /** How far a weapon is worth something: nobody is touched by a pistol from the other end of a field. */
 const portee=m=>m.scope?210:m.shot?30:m.cal==='9'?78:135;
-function chance(a,t,d,run){const h=a.hu,F=f(a),m=a.arm,s=m.scope,P=portee(m);if(d>P*1.2)return 0;const e=Math.abs(ang(a.yaw-Math.atan2(a.x-t.x,a.z-t.z)));return clamp(F.p*(s?d<12?.8:1.25:1)*S.skill*(1-Math.min(1,d/P)*.88)*(1-.5*Math.exp(-(a.h_suit??0)/F.cale))*(run>6.4?F.glisse:run>4?F.suit:run>1.6?(1+F.suit)/2:1)*(a.v>2?F.marche:1)*((t.eye??1.5)<1.2?.84:1)*(1-Math.min(.35,h.recul*(a.h_br??0)))*clamp(1.15-e*4,.2,1)*(a.air?.5:1)*grace(a,t),.01,F.haut*(S.arene?1.03:1-clamp((d-25)/P,0,1)*.8)*doux())}
+function chance(a,t,d,run){const h=a.hu,F=f(a),m=a.arm,s=m.scope,P=portee(m);if(d>P*1.2)return 0;const e=Math.abs(ang(a.yaw-Math.atan2(a.x-t.x,a.z-t.z)));return clamp(F.p*(s?d<12?.7:1.2:1)*S.skill*(1-Math.min(1,d/P)*.88)*(1-.75*Math.exp(-(a.h_suit??0)/F.cale))*(run>6.4?F.glisse:run>4?F.suit:run>1.6?(1+F.suit)/2:1)*(Math.abs(t.h_vy??0)>1.5?F.saute:1)*(a.glisse>0||a.v>4.6?F.court_:a.v>2?F.marche:1)*(a.air?F.air:1)*((a.h_mal??9)<.5?F.mal:1)*((t.eye??1.5)<1.2?.84:1)*(1-Math.min(.35,h.recul*(a.h_br??0)))*clamp(1.15-e*4,.2,1)*(s&&!a.h_prem?run>1.6?.25:.6:1)*grace(a,t),.01,F.haut*doux())}
+/** The part he aims at, drawn again for each burst: 0 head, 1 chest, 2 legs. */
+const partie=a=>{const F=f(a),r=Math.random();return r<F.tete?0:r<F.tete+F.jambe?2:1};
 /** The damage he really takes: known here, so that they can guess how he is. */
-function dose(a,t,d){if(!a.hu)return .5;if(t.player)moi=t;const k=f(a).force*(S.dur?.7:1)*doux();t.r_mal=(t.r_mal??0)*Math.exp(-(now-(t.r_t??now))/6)+d*k;t.r_t=now;return k}
+function dose(a,t,d){if(!a.hu)return .5;if(t.player)moi=t;let k=f(a).force*(S.dur?.7:1)*doux();/* nobody falls to one bullet of a bot: never more than a share (un) of what he has left, as long as he is not nearly dead */{const G=t.player?c.zone():null,v=G?.hp>0?G.hp+(G.armor??0):100;if(v>=60)k=Math.min(k,f(a).un*v/d)}t.r_mal=(t.r_mal??0)*Math.exp(-(now-(t.r_t??now))/6)+d*k;t.r_t=now;return k}
 /** What he has left, as somebody who shot at him would guess it: he is patched up after a while. */
 const vie=t=>Math.max(12,(S.dur||(S.arene?100:145))-(t.r_mal??0)*Math.exp(-(now-(t.r_t??-99))/6));
 const rafale=(a,d)=>{const[u,v]=f(a).long;return Math.round(R(u,v)*(d<11?1.6:d>40?.6:1))},pause=(a,d)=>R(...f(a).pause)*(1+d/70);
@@ -33,7 +36,7 @@ function combat(a,t,d,dt,M){if(!humain(t)||!M||a.inside||a.arm.scope||!a.hu.n||d
 /** Out of a cover: not by the place where one is waited for, when there is another one from which one sees him too. */
 function sortie(a,t,q){const v=[a.x,a.z,a.y];if(!t||a.inside||!a.hu.n||Math.random()>f(a).malin+.1)return v;const i0=ix(q[0],q[1]),b={x:t.x,y:t.y,z:t.z,eye:t.eye??1.5};for(let i=0;i<8;i++){const g=R(0,6.28),d=R(2.2,7),x=q[0]+Math.cos(g)*d,z=q[1]+Math.sin(g)*d,j=ix(x,z);if(hyp(x-a.x,z-a.z)<3.2||!free(j)||!linked(j)||!line(i0,j))continue;if(sight({x,y:a.y,z,eye:1.5},b))return[x,z,a.y]}return v}
 /** Somebody throws at him: one grenade every six seconds at the most, whoever throws it. */
-const grenade=(t,oui)=>{if(!humain(t))return true;if(oui){t.r_gr=now;return true}return now-(t.r_gr??-9)>6};
+const grenade=(t,oui)=>{if(!humain(t))return true;if((t.h_paix??0)>0)return false;if(oui){t.r_gr=now;return true}return now-(t.r_gr??-9)>6};
 /** While he goes where he saw him last, his eyes are on the corner, not on his feet. */
 function coin(a){const l=a.last;if(!l||!a.hu.n)return null;const d=hyp(l.x-a.x,l.z-a.z);if(d<1.5||d>24)return null;return clamp(ang(Math.atan2(a.x-l.x,a.z-l.z)-Math.atan2(-a.vx,-a.vz)),-1.25,1.25)}
 // ---------- One after the other through the same door ----------
@@ -56,4 +59,4 @@ function touche(a,by){if(!by||by===a.target||by.alive===false||!a.hu.n)return;a.
 const poids=b=>now-(b.r_tue??-99)<9?.72:1;
 /** On the island: is it time to leave his corner for the next circle? */
 const tard=a=>{const z=c.zone(),t=z.next;if(!t)return false;const e=hyp(a.x-t.x,a.z-t.z)-t.r;return e>0&&(z.closing||z.left<e/3+20)};
-return{touche,tard,paire,poids,chance,dose,vie,rafale,pause,recharge,combat,sortie,grenade,coin,detour,bord,naitre,rythme,tick,vide(){deuil=[]},court:a=>f(a).court,vif:a=>R(...f(a).pas),malin:a=>f(a).malin}}
+return{f,partie,touche,tard,paire,poids,chance,dose,vie,rafale,pause,recharge,combat,sortie,grenade,coin,detour,bord,naitre,rythme,tick,vide(){deuil=[]},court:a=>f(a).court,vif:a=>R(...f(a).pas),malin:a=>f(a).malin}}
