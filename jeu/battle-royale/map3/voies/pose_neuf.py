@@ -18,8 +18,19 @@ blo=np.repeat(np.repeat(TS.BLOC>=0,8,0),8,1)[:N,:N].T[::-1]          # lieux, da
 dans_lieu=lambda x,y:blo[np.clip(np.round(R_-np.asarray(y,float)).astype(int),0,N-1),np.clip(np.round(np.asarray(x,float)+R_).astype(int),0,N-1)]
 # ------------------------------------------------ 1. le sol : terrain neuf, talus et couleurs des routes
 HF=np.where(bs&(MA[...,0]==0),HN,H1);hors=~bs;v=TON>=0;fl=lambda s,g:gaussian_filter(np.random.default_rng(g).standard_normal((N,N)).astype('f4'),s)*s*3.5
-br=np.clip(ROU,0,1);K[7]=np.where(hors&v,255,np.where(hors,np.maximum(K[7],(np.clip((br-.55)/.45,0,1)*200)),K[7])).astype('u1');K[3]=np.where(hors&v,np.clip(TON,0,1)*255,np.where(hors&(br>.5)&(K[3]==128),84,K[3])).astype('u1')
-n1=np.clip(.5+.5*fl(2.5,1),0,1);K[11]=np.where(hors,np.maximum(K[11],np.clip(br*1.3-.15,0,1)*(70+110*n1)),K[11]).astype('u1');K[0]=np.where(hors,np.maximum(K[0],np.maximum(np.clip(br*1.2-.1,0,1)*(60+120*(1-n1)),MA[...,2]/255.*(40+150*np.clip(fl(3,2)*.5+.35,0,1)))),K[0]).astype('u1');K[8]=np.where(hors,K[8]*np.clip(1-br*1.25,0,1),K[8]).astype('u1')
+br=np.clip(ROU,0,1);K[7]=np.where(v,255,np.where(hors,np.maximum(K[7],(np.clip((br-.55)/.45,0,1)*200)),K[7])).astype('u1');K[3]=np.where(v,np.clip(TON,0,1)*255,np.where(hors&(br>.5)&(K[3]==128),84,K[3])).astype('u1')
+n1=np.clip(.5+.5*fl(2.5,1),0,1);K[11]=np.where(hors,np.maximum(K[11],np.clip(br*1.3-.15,0,1)*(70+110*n1)),K[11]).astype('u1');K[0]=np.where(hors,np.maximum(K[0],np.maximum(np.clip(br*1.2-.1,0,1)*(60+120*(1-n1)),MA[...,2]/255.*(40+150*np.clip(fl(3,2)*.5+.35,0,1)))),K[0]).astype('u1');K[8]=np.where(hors|(br>.02),K[8]*np.clip(1-br*1.25,0,1),K[8]).astype('u1')
+COU=js(V+'coupes.json');CO={}
+for a,b,c in COU: CO.setdefault(a,[]).append((b,c))
+_n=[w for w in RS0['W'] if not w['rail']];_g=np.concatenate([np.array(w['P'])*[1,-1] for w in _n if w['nom'].startswith(('rue','tole'))]);_g=cKDTree(np.stack(T(*_g.T),1));_c=[]      # vieux bouts : ou ils etaient, hors des rues gardees
+for w in _n:
+    for a,b in CO.get(w['nom'],[]):
+        q=np.stack(T(*(np.array(w['P'][a:b+1])*[1,-1]).T),1);q=q[_g.query(q)[0]>5.5];_c+=[(x,y,w['l']/2) for x,y in q]
+_c=np.array(_c);_m=np.zeros((N,N),bool)
+for x,y,l in _c:
+    i,j=int(round(R_-y)),int(round(x+R_));_m[i-5:i+6,j-5:j+6]|=np.hypot(*np.mgrid[-5:6,-5:6])<l+1.1
+_m&=~v&(br<.35);_f=np.clip(gaussian_filter(_m.astype('f4'),.8)*1.6,0,1)*_m;_t=np.clip(170+45*fl(3,5),90,255)
+K[7]=(K[7]*(1-_f)).astype('u1');K[3]=np.where(_f>.5,128,K[3]).astype('u1');K[11]=(K[11]*(1-_f*.8)).astype('u1');K[0]=(K[0]*(1-_f*.6)).astype('u1');K[8]=np.maximum(K[8],_f*_t*(1-br)).astype('u1')
 sl=np.hypot(*np.gradient(gaussian_filter(HF,1.2)));K[2]=np.where(hors&(HF>1.5),np.maximum(K[2]*np.where(sl<.5,.55,1),np.clip((sl-.72)/.25,0,1)*(150+80*n1)),K[2]).astype('u1');K[8]=np.where(hors,K[8]*(1-np.clip((sl-.75)/.25,0,1)),K[8]).astype('u1')
 bi=lambda F,x,y:map_coordinates(F,[R_-np.atleast_1d(np.asarray(y,float)),np.atleast_1d(np.asarray(x,float))+R_],order=1,mode='nearest');sol=lambda x,y:bi(HF,x,y);solv=lambda x,y:bi(H0,x,y)
 cv=js(V+'t/couv.json');tr=np.array(C['tranchees'],float).reshape(-1,2);o=[]
@@ -31,7 +42,8 @@ C['tranchees']=o+cv;ecrit_sol(P+'m2_sol.bin.gz',C,HF,K);np.savez_compressed(S+'s
 # ------------------------------------------------ 2. le reseau : les bouts de rue des lieux, et les voies neuves
 RN=js(V+'o/m2_reseau.json');JN=js(V+'t/jeu.json');W=[];garde=[];vw=[]
 for w in RS0['W']:
-    p=np.array(w['P'])*[1,-1];d=dans_lieu(*p.T);n=len(p);vw.append(np.zeros(n,bool))
+    p=np.array(w['P'])*[1,-1];d=dans_lieu(*p.T).copy();n=len(p);vw.append(np.zeros(n,bool))
+    for a,b in CO.get(w['nom'],[]) if not w['rail'] else []: d[a:b+1]=False
     if w['rail'] or not w['nom'].startswith(('entree','rue','centre','ecole','tole','ilot')): continue
     q=np.stack(T(*p.T),1);e=np.flatnonzero(np.diff(np.r_[0,d.astype(int),0]))
     for a,b in zip(e[::2],e[1::2]):
@@ -53,7 +65,13 @@ for a in RS0['solides']:
     if dans_lieu(a[0],-a[1]) and dans_lieu(a[2],-a[3]): x,y=T(a[0],-a[1]);u,v=T(a[2],-a[3]);so.append([rd(x,2),rd(-y,2),rd(u,2),rd(-v,2),*a[4:]])
 RS=dict(W=W,croix=CR,solides=so+RN['solides']);ecris(P+'m2_reseau.json',RS);dit('reseau',len(W),'voies, rail',round(L),'m, passages',len([c for c in CR if c.get('passage')]),'murs',len(so),'+',len(RN['solides']))
 AX=np.concatenate([np.array(w['P'])*[1,-1] for w in W]);AL=np.concatenate([np.full(len(w['P']),w['l']/2) for w in W]);AN_=np.concatenate([[int(c) for c in w['f']] for w in W]);TA=cKDTree(AX);TR=cKDTree(np.array(RAIL['P'])*[1,-1])
-VX=np.concatenate([np.array(w['P'])*[1,-1] for w in RS0['W']]);VG=np.concatenate(vw);VL=np.concatenate([np.full(len(w['P']),w['l']/2) for w in RS0['W']]);TV=cKDTree(VX)
+VX=np.concatenate([np.array(w['P'])*[1,-1] for w in RS0['W']]);VG=np.concatenate(vw);_o=0
+for w in RS0['W']:       # un bout coupe qui entre dans une rue gardee : la rue garde ses triangles
+    n=len(w['P'])
+    for a,b in CO.get(w['nom'],[]) if not w['rail'] else []:
+        q=np.array(w['P'][a:b+1])*[1,-1];VG[_o+a:_o+b+1]|=_g.query(np.stack(T(*q.T),1))[0]<3.2
+    _o+=n
+VL=np.concatenate([np.full(len(w['P']),w['l']/2) for w in RS0['W']]);TV=cKDTree(VX)
 # ------------------------------------------------ 3. les objets
 nat=('arbre','sapin','buisson','rocher','herbe','fleur','souche','fougere');xy=lambda q,n=3:[rd(v,n) for v in T(q[0],q[1])]
 def xyz(q,n=3): x,y=T(q[0],q[1]);return[rd(x,n),rd(y,n),rd(q[2]+sol(x,y)[0]-solv(q[0],q[1])[0],n)]
@@ -65,10 +83,10 @@ def lot(L,ang=3):
         if abs(r[i])>.05: q[ang]=rd((q[ang]+r[i])%360,2)
         o.append(q)
     return o
-ot=collections.Counter();pousse=[]
+ot=collections.Counter();pousse=[];_D=js(S+'plein/dims.json');PETIT={n for n,(a,b,*_) in _D.items() if max(b[0]-a[0],b[1]-a[1])<2.4 and not n.startswith('gu_')};TN=cKDTree(np.concatenate([np.array(w['P'])*[1,-1] for w in RN['W'][1:]]))
 def bord(L0,L,n):      # un objet arrive sur une voie neuve : pousse au bord
     if not L or n.startswith(('entrepot','gm_voie')): return L
-    p=np.array([q[:2] for q in L]);p0=np.array([q[:2] for q in L0]);h=~dans_lieu(*p0.T);d,k=TA.query(p)
+    p=np.array([q[:2] for q in L]);p0=np.array([q[:2] for q in L0]);h=~dans_lieu(*p0.T)|((TN.query(p)[0]<3.4)&(n in PETIT));d,k=TA.query(p)
     for i in np.flatnonzero(h&(d<AL[k]+.6)):
         v=p[i]-AX[k[i]];t=AX[min(k[i]+2,len(AX)-1)]-AX[max(k[i]-2,0)];m=np.array([-t[1],t[0]])/(np.hypot(*t)+1e-9);m=m if v@m>=0 else -m;q=AX[k[i]]+m*(AL[k[i]]+1.7);L[i][:3]=rd(q[0]),rd(q[1]),rd(L[i][2]+sol(*q)[0]-sol(*p[i])[0]);pousse.append(n)
     return L
@@ -107,14 +125,14 @@ for c in('fumees','vapeurs'): v[c]=[xyz(q,2)+list(q[3:]) for q in v[c]]
 for o in v['oiseaux']: o['p']=[xy(q,2) for q in o['p']];o['x'],o['y']=xy((o['x'],o['y']),2)
 v['drapeaux']=[xyz(q,2)+list(q[3:]) for q in v['drapeaux']];v['linge']=[xy(q[:2],2)+xy(q[2:4],2)+list(q[4:]) for q in v['linge']];v['lampes']=[(lambda a:a+[rd(q[3]+a[2]-q[2],2)]+list(q[4:]))(xyz(q,2)) for q in v['lampes'] if dans_lieu(q[0],q[1])];v['feux']=[xy(q)+list(q[2:]) for q in v['feux'] if dans_lieu(q[0],q[1])];v['phares']=[xyz(q,2)+list(q[3:]) for q in v['phares']];v['sons']={k:[xyz(q,2)+list(q[3:]) for q in L] for k,L in v['sons'].items()}
 # panneaux de nom : a chaque entree de ville, au bord de la route neuve ; un stop la ou une petite route rejoint une grande
-PN=[];PO=js(V+'portes.json');nr={w['nom']:w for w in RN['W']}
+PN=[];vus_p=set();PO=js(V+'portes.json');nr={w['nom']:w for w in RN['W']}
 for w in RN['W']:
     if w['rail'] or w['genre']=='chemin' or w['nom']=='passage': continue
     p=np.array(w['P'])*[1,-1]
     for bout in(0,1):
-        q=p if bout==0 else p[::-1];d,k=min(((math.hypot(a['x']-q[0][0],a['y']-q[0][1]),i) for i,a in enumerate(PO)));
-        if d>4 or len(q)<14: continue
-        i=min(8,len(q)//2);u=q[min(i+2,len(q)-1)]-q[i-2];u/=np.hypot(*u);m=np.array([-u[1],u[0]]);a=q[i]+m*(w['l']/2+1.5);PN.append([PO[k]['lieu'],rd(a[0]),rd(a[1]),rd(sol(*a)[0]),rd((math.degrees(math.atan2(u[1],u[0]))+90)%360,1)])
+        q=p if bout==0 else p[::-1];d,k,i=min(((float(e.min()),i,int(e.argmin())) for i,a in enumerate(PO) for e in[np.hypot(a['x']-q[:70,0],a['y']-q[:70,1])]))
+        if d>5 or i>55 and bout or len(q)<14 or PO[k]['i'] in vus_p: continue
+        vus_p.add(PO[k]['i']);i=min(max(i+3,8),len(q)-4);u=q[min(i+2,len(q)-1)]-q[i-2];u/=np.hypot(*u);m=np.array([-u[1],u[0]]);a=q[i]+m*(w['l']/2+1.5);PN.append([PO[k]['lieu'],rd(a[0]),rd(a[1]),rd(sol(*a)[0]),rd((math.degrees(math.atan2(u[1],u[0]))+90)%360,1)])
 gr={'n':collections.Counter(a[0] for a in PN)};G['panneaux']=C['panneaux']=PN;dit('panneaux de ville',len(PN),dict(gr['n']))
 ST=[]
 for w in RN['W'][1:]:
@@ -204,16 +222,27 @@ def met(b):
     r=oo;OUT.append(b);oo+=len(b);e=(4-oo%4)%4
     if e: OUT.append(b'\0'*e);oo+=e
     return r
+_nr=np.array([bool(w['rail']) for w in RS0['W']]);_ow=np.concatenate([np.full(len(w['P']),i) for i,w in enumerate(RS0['W'])]);_ir=np.flatnonzero(_nr[_ow]);_iv=np.flatnonzero(~_nr[_ow]);T_r=cKDTree(VX[_ir]);T_v=cKDTree(VX[_iv])
+_vk=np.flatnonzero(~_nr[_ow]&VG);_cu=np.zeros(len(VX),bool);_o=0          # les points des bouts coupes ; pres d'eux, une rue gardee garde sa largeur, pas plus
+for w in RS0['W']:
+    for a,b in CO.get(w['nom'],[]) if not w['rail'] else []: _cu[_o+a:_o+b+1]=True
+    _o+=len(w['P'])
+_vk=np.flatnonzero(~_nr[_ow]&VG&~_cu);T_k=cKDTree(VX[_vk])
+def garde_route(cx,cy,marge):
+    q=np.stack([cx,cy],1);i=_iv[T_v.query(q)[1]];d,k=T_k.query(q);return np.where(_cu[i]|~VG[i],(d<VL[_vk[k]]+marge)&dans_lieu(cx,cy),True)
+garde_rail=lambda cx,cy:VG[_ir[T_r.query(np.stack([cx,cy],1))[1]]]
 jetes=collections.Counter();mpo=np.array([b_ for b_ in js(S+'serre/blocs.json')['lieux'] if b_['nom']=='PORT-ROUILLE'][0]['contour']);tpo=cKDTree(mpo)
 for f in J:
     nv,ni=f['nv'],f['ni'];w=4 if nv>65535 else 2;PV=np.frombuffer(B,'<u2',nv*3,f['p']).reshape(-1,3)/65535*np.array(f['sz'])+np.array(f['mn']);X=np.frombuffer(B,'<u%d'%w,ni,f['x']).astype(np.int64);so_=f['m'].startswith('sol_');x,y=PV[:,0],-PV[:,2]
     li=f.get('lieu')
     if li is None:
         t=X.reshape(-1,3);dl=dans_lieu(x,y);k=dl[t].all(1);cx,cy=x[t].mean(1),y[t].mean(1);port=tpo.query(np.stack([cx,cy],1))[0]<75;n=f['n']
-        if n.startswith(('chaussee','bordure','ballast','rail_loin','platelage')): k&=VG[TV.query(np.stack([cx,cy],1))[1]]
+        if n.startswith(('chaussee','bordure')): k&=garde_route(cx,cy,.1 if n[0]=='c' else .45)
+        elif n.startswith(('ballast','rail_loin','platelage')): k&=garde_rail(cx,cy)
         elif n in('pylone','cable'): k&=port&(PV[:,1][t].max(1)-solv(cx,cy)<3.5)
         elif n=='socle': k&=port
         elif n in('acier','voute','couvercle','passerelle','maconnerie','taille','mur','couronne','lampes','ballast viaduc'): k&=VG[TV.query(np.stack([cx,cy],1))[1]]
+        if len(t): xt,yt=T(x,y);xt,yt=np.asarray(xt),np.asarray(yt);k&=np.max([np.hypot(xt[t[:,i]]-xt[t[:,j]],yt[t[:,i]]-yt[t[:,j]])-np.hypot(x[t[:,i]]-x[t[:,j]],y[t[:,i]]-y[t[:,j]]) for i,j in((0,1),(1,2),(2,0))],0)<.6      # rien d'etire entre deux blocs
         jetes[n]+=int((~k).sum());t=t[k]
         if not len(t): continue
         us,X=np.unique(t.ravel(),return_inverse=True)

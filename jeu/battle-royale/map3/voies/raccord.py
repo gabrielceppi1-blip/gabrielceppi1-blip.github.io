@@ -19,5 +19,5 @@ for w in V:
         return q,k
     q,k=bout(p);q,j=bout(q[::-1]);q=q[::-1]
     if k or j: print('%-14s fin -%d debut -%d  pire coude %3.0f -> %3.0f'%(w['nom'],k,j,pire(p),pire(q)));w['pts']=q.round(2).tolist()
-json.dump(V,open('neuf.json','w'))
+if __name__=="__main__": json.dump(V,open('neuf.json','w'))
 print('restent > 55 :',[(w['nom'],round(pire(np.array(w['pts'],float)))) for w in V if pire(np.array(w['pts'],float))>55])
