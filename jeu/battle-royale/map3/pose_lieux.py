@@ -1,6 +1,6 @@
 """pose_lieux.py equipe1 [equipe2 …] : repart de la map nue (avant_lieux/), pose chaque lieu fini avec le pose.py de son équipe, refait les fichiers du site et fichiers.json. Le dernier état est dans lieux_poses.txt."""
 import json,shutil,subprocess,sys,os,glob,time
-DOS={'vertige':'rue','port':'port29','gare':'gare29','braise':'braise29','temoin':'temoin29','beton':'beton29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
+DOS={'vertige':'rue','port':'port29','gare':'gare29','braise':'braise29','temoin':'temoin29','beton':'beton29','stade':'stade29'}   # 28 dec. : la rue d'essai (vrais modeles gratuits) a pris la place de l'ancien centre-ville
 S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';F=Q+'final/';D=F+'etat/data/';P=F+'etat/pret/';PYB=S+'blender/env/bin/python';T0=time.time()
 lis=lambda f:json.load(open(f))
 def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
@@ -11,7 +11,7 @@ sys.path.insert(0,F);import range_lieux as RL;REP or ecris(P+'m2_carte.json',RL.
 for e in sys.argv[1:]:
     if REP and e!='transport': continue
     if e=='transport' and not REP: shutil.rmtree(F+'etat_lieux',ignore_errors=True);shutil.copytree(F+'etat',F+'etat_lieux')
-    r=subprocess.run([PYB if e in('beton','port','braise','vertige','stade','centrale','place_cm','hopital','manoir','fete','aerodrome','ecole','scierie','ferme') else sys.executable,Q+DOS.get(e,e)+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+DOS.get(e,e)+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
+    r=subprocess.run([PYB if e in('beton','port','braise','vertige','stade','centrale','place_cm','hopital','manoir','fete','aerodrome','ecole','scierie','ferme','plage','lotissement','petits1','petits2') else sys.executable,Q+DOS.get(e,e)+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+DOS.get(e,e)+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
     if r.returncode:sys.exit('RATÉ '+e)
 r=subprocess.run([PYB,F+'flotte.py',P,'0,0','1275'],capture_output=True,text=True,env={**os.environ,'ASSEOIR':'1','MAX':'0'});print('== rien ne flotte',r.returncode,(r.stdout[-700:]+r.stderr[-500:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ flotte')

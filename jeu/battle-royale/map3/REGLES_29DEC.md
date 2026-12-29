@@ -22,3 +22,5 @@ Le joueur a regardé la ville : « pour les bâtiments, améliore-toi à fond »
    - **Quelques hauteurs où marcher** : perron, terrasse, passerelle, toit bas, reliés par de vrais escaliers larges.
    - **Des bords propres** : trottoir net avec sa bordure, muret bas, bac à plantes, banc contre le mur ; le milieu est libre. Rien de semé (la règle n° 1 reste vraie).
    - **Un repère** visible de loin dans chaque lieu (tour, enseigne, château d'eau, grande roue).
+
+11. **UN SEUL SOL (joueur, 29 déc., 11 h 30, sa vidéo de l'hôpital : « des trottoirs sur des trottoirs, il faut supprimer le dessous de chaque maison »).** Aucun bâtiment n'apporte son trottoir, sa dalle ni son socle qui dépasse : interdiction de la fonction `trottoir` de lib_vt. Le sol du lieu (rue, trottoir, cour) est fait UNE fois, d'un seul morceau, et vient jusqu'au pied des murs. Le terrain est mis à la hauteur de la porte sur 2 m devant chaque entrée ; le bas du mur descend sous le sol. Un seul dallage par trottoir. Pas de taches d'herbe déchirées au milieu des pavés, pas de bordure qui traverse un trottoir, aucun véhicule sur l'herbe, aucun poteau inutile autour des escaliers.
