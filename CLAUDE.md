@@ -43,6 +43,8 @@ Chaque dossier : `MEMO.md` (décisions, état, reste), `FICHIERS.md` (rôle de c
 3. Tous les bugs : murs invisibles, objets traversés, maisons qui changent d'un coup, gels, caisses contre les murs, jeu à trois.
 4. Personnages 3D refaits (images à lui montrer AVANT). Zombies en nouveaux graphismes quand il le dit.
 5. Quand il le dit : téléphone (minimum Galaxy S10 et iPhone X), packs payants, balles traçantes, comptes, serveur, Google Play d'abord, Steam après.
+   - Google Play : il a DÉJÀ un compte Play Console **professionnel** (jeu « Dernier Rempart » envoyé en production le 17/12) : pas de test à 12 personnes à lui demander.
+   - Sortie en **bêta** (son choix) : bêta ouverte Google Play, Playtest Steam, puis accès anticipé avec skins. Dans le jeu, accepté le 29/12, après le lot 1 : « BÊTA » à côté du nom, message au premier lancement, bouton « Donner mon avis » avec note de la carte en fin de partie.
 But : que quelqu'un rachète le jeu d'ici 6 mois à 1 an.
 
 ## En attente de lui
