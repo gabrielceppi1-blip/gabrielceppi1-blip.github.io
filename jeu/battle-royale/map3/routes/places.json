@@ -1,0 +1,1550 @@
+[
+{
+"id": 0,
+"rangee": 1,
+"lieu": "COUP-FRANC",
+"x": -549.988,
+"y": 56.2,
+"angle": 106.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-551.01,
+59.76
+]
+},
+{
+"id": 1,
+"rangee": 1,
+"lieu": "COUP-FRANC",
+"x": -552.872,
+"y": 55.373,
+"angle": 106.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": "vt_camion_glace",
+"decalage": 0.0,
+"parcmetre": [
+-553.89,
+58.93
+]
+},
+{
+"id": 2,
+"rangee": 2,
+"lieu": "GRAND-FRISSON",
+"x": -215.109,
+"y": -704.04,
+"angle": 99.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-215.69,
+-700.39
+]
+},
+{
+"id": 3,
+"rangee": 2,
+"lieu": "GRAND-FRISSON",
+"x": -218.072,
+"y": -704.509,
+"angle": 99.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-218.65,
+-700.85
+]
+},
+{
+"id": 4,
+"rangee": 2,
+"lieu": "GRAND-FRISSON",
+"x": -221.035,
+"y": -704.979,
+"angle": 99.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-221.61,
+-701.32
+]
+},
+{
+"id": 5,
+"rangee": 2,
+"lieu": "GRAND-FRISSON",
+"x": -223.998,
+"y": -705.448,
+"angle": 99.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": "gf_camion_pizza",
+"decalage": 0.0,
+"parcmetre": [
+-224.58,
+-701.79
+]
+},
+{
+"id": 6,
+"rangee": 3,
+"lieu": "GRAND-FRISSON",
+"x": -213.817,
+"y": -710.923,
+"angle": 99.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-214.4,
+-707.27
+]
+},
+{
+"id": 7,
+"rangee": 3,
+"lieu": "GRAND-FRISSON",
+"x": -216.78,
+"y": -711.392,
+"angle": 99.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-217.36,
+-707.74
+]
+},
+{
+"id": 8,
+"rangee": 3,
+"lieu": "GRAND-FRISSON",
+"x": -219.743,
+"y": -711.862,
+"angle": 99.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-220.32,
+-708.21
+]
+},
+{
+"id": 9,
+"rangee": 3,
+"lieu": "GRAND-FRISSON",
+"x": -222.706,
+"y": -712.331,
+"angle": 99.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": "gf_camion_glace",
+"decalage": 0.0,
+"parcmetre": [
+-223.28,
+-708.68
+]
+},
+{
+"id": 10,
+"rangee": 4,
+"lieu": "CENT-MARCHES",
+"x": -205.86,
+"y": -113.618,
+"angle": 262.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": "vt_camionnette",
+"decalage": 0.0,
+"parcmetre": [
+-206.29,
+-116.69
+]
+},
+{
+"id": 11,
+"rangee": 4,
+"lieu": "CENT-MARCHES",
+"x": -202.889,
+"y": -114.035,
+"angle": 262.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-203.32,
+-117.11
+]
+},
+{
+"id": 12,
+"rangee": 5,
+"lieu": "GRAND-FRISSON",
+"x": -155.659,
+"y": -767.167,
+"angle": 99.0,
+"long": 5.0,
+"large": 2.68,
+"sorte": "bataille",
+"usage": "",
+"voiture": "vt_camionnette2",
+"decalage": 0.1,
+"parcmetre": [
+-156.14,
+-764.11
+]
+},
+{
+"id": 13,
+"rangee": 5,
+"lieu": "GRAND-FRISSON",
+"x": -158.388,
+"y": -767.599,
+"angle": 99.0,
+"long": 5.0,
+"large": 2.85,
+"sorte": "bataille",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-158.87,
+-764.54
+]
+},
+{
+"id": 14,
+"rangee": 5,
+"lieu": "GRAND-FRISSON",
+"x": -161.203,
+"y": -768.045,
+"angle": 99.0,
+"long": 5.0,
+"large": 2.85,
+"sorte": "bataille",
+"usage": "",
+"voiture": "gm_taxi2",
+"decalage": 0.05,
+"parcmetre": [
+-161.69,
+-764.98
+]
+},
+{
+"id": 15,
+"rangee": 5,
+"lieu": "GRAND-FRISSON",
+"x": -164.018,
+"y": -768.491,
+"angle": 99.0,
+"long": 5.0,
+"large": 2.85,
+"sorte": "bataille",
+"usage": "",
+"voiture": "vt_camionnette",
+"decalage": 0.25,
+"parcmetre": [
+-164.5,
+-765.43
+]
+},
+{
+"id": 16,
+"rangee": 5,
+"lieu": "GRAND-FRISSON",
+"x": -166.833,
+"y": -768.937,
+"angle": 99.0,
+"long": 5.0,
+"large": 2.85,
+"sorte": "bataille",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-167.32,
+-765.88
+]
+},
+{
+"id": 17,
+"rangee": 5,
+"lieu": "GRAND-FRISSON",
+"x": -169.648,
+"y": -769.383,
+"angle": 99.0,
+"long": 5.0,
+"large": 2.85,
+"sorte": "bataille",
+"usage": "",
+"voiture": "tv_citadine",
+"decalage": 0.05,
+"parcmetre": [
+-170.13,
+-766.32
+]
+},
+{
+"id": 18,
+"rangee": 5,
+"lieu": "GRAND-FRISSON",
+"x": -172.463,
+"y": -769.829,
+"angle": 99.0,
+"long": 5.0,
+"large": 2.85,
+"sorte": "bataille",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+-172.95,
+-766.77
+]
+},
+{
+"id": 19,
+"rangee": 5,
+"lieu": "GRAND-FRISSON",
+"x": -175.28,
+"y": -770.275,
+"angle": 99.0,
+"long": 5.0,
+"large": 2.86,
+"sorte": "bataille",
+"usage": "",
+"voiture": "break_bleu",
+"decalage": 0.05,
+"parcmetre": [
+-175.77,
+-767.21
+]
+},
+{
+"id": 20,
+"rangee": 5,
+"lieu": "GRAND-FRISSON",
+"x": -178.014,
+"y": -770.708,
+"angle": 99.0,
+"long": 5.0,
+"large": 2.68,
+"sorte": "bataille",
+"usage": "",
+"voiture": "gm_taxi",
+"decalage": 0.1,
+"parcmetre": [
+-178.5,
+-767.65
+]
+},
+{
+"id": 21,
+"rangee": 6,
+"lieu": "VERTIGE",
+"x": 28.734,
+"y": -63.373,
+"angle": 126.53,
+"long": 6.25,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "tv_citadine",
+"decalage": 0.12,
+"parcmetre": [
+27.72,
+-62.01
+]
+},
+{
+"id": 22,
+"rangee": 6,
+"lieu": "VERTIGE",
+"x": 23.711,
+"y": -67.094,
+"angle": 126.53,
+"long": 6.25,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "gm_taxi2",
+"decalage": 0.12,
+"parcmetre": [
+22.7,
+-65.73
+]
+},
+{
+"id": 23,
+"rangee": 6,
+"lieu": "VERTIGE",
+"x": 18.79,
+"y": -70.739,
+"angle": 126.53,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+17.78,
+-69.37
+]
+},
+{
+"id": 24,
+"rangee": 7,
+"lieu": "SANG-FROID",
+"x": 50.935,
+"y": 179.031,
+"angle": 118.0,
+"long": 5.0,
+"large": 2.9,
+"sorte": "bataille",
+"usage": "",
+"voiture": "sf_ambulance",
+"decalage": 0.05,
+"parcmetre": [
+49.48,
+181.77
+]
+},
+{
+"id": 25,
+"rangee": 7,
+"lieu": "SANG-FROID",
+"x": 48.375,
+"y": 177.67,
+"angle": 118.0,
+"long": 5.0,
+"large": 2.9,
+"sorte": "bataille",
+"usage": "",
+"voiture": "sf_ambulance",
+"decalage": 0.05,
+"parcmetre": [
+46.92,
+180.41
+]
+},
+{
+"id": 26,
+"rangee": 8,
+"lieu": "VERTIGE",
+"x": 49.361,
+"y": -117.592,
+"angle": 47.2,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "tv_citadine",
+"decalage": 0.0,
+"parcmetre": [
+50.52,
+-116.34
+]
+},
+{
+"id": 27,
+"rangee": 8,
+"lieu": "VERTIGE",
+"x": 44.959,
+"y": -113.515,
+"angle": 47.2,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+46.11,
+-112.27
+]
+},
+{
+"id": 28,
+"rangee": 8,
+"lieu": "VERTIGE",
+"x": 40.556,
+"y": -109.439,
+"angle": 47.2,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+41.71,
+-108.19
+]
+},
+{
+"id": 29,
+"rangee": 9,
+"lieu": "SANG-FROID",
+"x": 50.936,
+"y": 265.315,
+"angle": 100.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": "fourgon",
+"decalage": 0.0,
+"parcmetre": [
+50.4,
+268.37
+]
+},
+{
+"id": 30,
+"rangee": 9,
+"lieu": "SANG-FROID",
+"x": 47.982,
+"y": 264.794,
+"angle": 100.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "handicape",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+47.44,
+267.85
+]
+},
+{
+"id": 31,
+"rangee": 10,
+"lieu": "VERTIGE",
+"x": 52.221,
+"y": -125.445,
+"angle": 210.34,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "livraison",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+50.75,
+-126.3
+]
+},
+{
+"id": 32,
+"rangee": 10,
+"lieu": "VERTIGE",
+"x": 55.252,
+"y": -130.623,
+"angle": 210.34,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "fourgon",
+"decalage": 0.0,
+"parcmetre": [
+53.78,
+-131.48
+]
+},
+{
+"id": 33,
+"rangee": 10,
+"lieu": "VERTIGE",
+"x": 58.283,
+"y": -135.801,
+"angle": 210.34,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+56.82,
+-136.66
+]
+},
+{
+"id": 34,
+"rangee": 11,
+"lieu": "VERTIGE",
+"x": 57.114,
+"y": -59.893,
+"angle": 270.8,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "break_bleu",
+"decalage": 0.0,
+"parcmetre": [
+57.14,
+-61.59
+]
+},
+{
+"id": 35,
+"rangee": 11,
+"lieu": "VERTIGE",
+"x": 63.113,
+"y": -59.809,
+"angle": 270.8,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "livraison",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+63.14,
+-61.51
+]
+},
+{
+"id": 36,
+"rangee": 11,
+"lieu": "VERTIGE",
+"x": 69.113,
+"y": -59.725,
+"angle": 270.8,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+69.14,
+-61.43
+]
+},
+{
+"id": 37,
+"rangee": 11,
+"lieu": "VERTIGE",
+"x": 75.112,
+"y": -59.642,
+"angle": 270.8,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+75.14,
+-61.34
+]
+},
+{
+"id": 38,
+"rangee": 12,
+"lieu": "VERTIGE",
+"x": 70.199,
+"y": -154.975,
+"angle": 287.66,
+"long": 5.0,
+"large": 2.5,
+"sorte": "bataille",
+"usage": "",
+"voiture": "gm_taxi",
+"decalage": 0.0,
+"parcmetre": [
+71.14,
+-157.93
+]
+},
+{
+"id": 39,
+"rangee": 13,
+"lieu": "VERTIGE",
+"x": 75.811,
+"y": -172.602,
+"angle": 17.66,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "livraison",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+77.43,
+-172.09
+]
+},
+{
+"id": 40,
+"rangee": 13,
+"lieu": "VERTIGE",
+"x": 73.991,
+"y": -166.885,
+"angle": 17.66,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+75.61,
+-166.37
+]
+},
+{
+"id": 41,
+"rangee": 13,
+"lieu": "VERTIGE",
+"x": 72.171,
+"y": -161.168,
+"angle": 17.66,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "break_bleu",
+"decalage": 0.0,
+"parcmetre": [
+73.79,
+-160.65
+]
+},
+{
+"id": 42,
+"rangee": 14,
+"lieu": "VERTIGE",
+"x": 97.597,
+"y": -105.439,
+"angle": 239.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+95.69,
+-108.61
+]
+},
+{
+"id": 43,
+"rangee": 14,
+"lieu": "VERTIGE",
+"x": 100.169,
+"y": -106.984,
+"angle": 239.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": "vt_camion_glace",
+"decalage": 0.0,
+"parcmetre": [
+98.26,
+-110.16
+]
+},
+{
+"id": 44,
+"rangee": 14,
+"lieu": "VERTIGE",
+"x": 102.741,
+"y": -108.529,
+"angle": 239.0,
+"long": 5.0,
+"large": 3.0,
+"sorte": "bataille",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+100.83,
+-111.7
+]
+},
+{
+"id": 45,
+"rangee": 15,
+"lieu": "VERTIGE",
+"x": 112.289,
+"y": -55.044,
+"angle": 220.23,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+110.99,
+-56.14
+]
+},
+{
+"id": 46,
+"rangee": 15,
+"lieu": "VERTIGE",
+"x": 116.164,
+"y": -59.625,
+"angle": 220.23,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "tv_citadine",
+"decalage": 0.0,
+"parcmetre": [
+114.87,
+-60.72
+]
+},
+{
+"id": 47,
+"rangee": 15,
+"lieu": "VERTIGE",
+"x": 120.039,
+"y": -64.206,
+"angle": 220.23,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+118.74,
+-65.3
+]
+},
+{
+"id": 48,
+"rangee": 16,
+"lieu": "VERTIGE",
+"x": 117.915,
+"y": -39.634,
+"angle": 323.05,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "gm_taxi",
+"decalage": 0.0,
+"parcmetre": [
+119.27,
+-40.66
+]
+},
+{
+"id": 49,
+"rangee": 17,
+"lieu": "VERTIGE",
+"x": 104.872,
+"y": -96.996,
+"angle": 308.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+105.92,
+-98.33
+]
+},
+{
+"id": 50,
+"rangee": 17,
+"lieu": "VERTIGE",
+"x": 109.597,
+"y": -93.299,
+"angle": 308.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+110.64,
+-94.64
+]
+},
+{
+"id": 51,
+"rangee": 17,
+"lieu": "VERTIGE",
+"x": 114.323,
+"y": -89.601,
+"angle": 308.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+115.37,
+-90.94
+]
+},
+{
+"id": 52,
+"rangee": 17,
+"lieu": "VERTIGE",
+"x": 119.048,
+"y": -85.904,
+"angle": 308.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "gm_taxi",
+"decalage": 0.0,
+"parcmetre": [
+120.1,
+-87.24
+]
+},
+{
+"id": 53,
+"rangee": 18,
+"lieu": "VERTIGE",
+"x": 136.716,
+"y": -99.316,
+"angle": 38.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+138.06,
+-98.27
+]
+},
+{
+"id": 54,
+"rangee": 18,
+"lieu": "VERTIGE",
+"x": 133.019,
+"y": -94.591,
+"angle": 38.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "tv_citadine",
+"decalage": 0.0,
+"parcmetre": [
+134.36,
+-93.54
+]
+},
+{
+"id": 55,
+"rangee": 18,
+"lieu": "VERTIGE",
+"x": 129.322,
+"y": -89.866,
+"angle": 38.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+130.66,
+-88.82
+]
+},
+{
+"id": 56,
+"rangee": 18,
+"lieu": "VERTIGE",
+"x": 125.624,
+"y": -85.14,
+"angle": 38.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+126.96,
+-84.09
+]
+},
+{
+"id": 57,
+"rangee": 18,
+"lieu": "VERTIGE",
+"x": 121.927,
+"y": -80.415,
+"angle": 38.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+123.27,
+-79.37
+]
+},
+{
+"id": 58,
+"rangee": 19,
+"lieu": "VERTIGE",
+"x": 152.134,
+"y": -53.542,
+"angle": 128.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "livraison",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+151.09,
+-52.2
+]
+},
+{
+"id": 59,
+"rangee": 19,
+"lieu": "VERTIGE",
+"x": 147.409,
+"y": -57.239,
+"angle": 128.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+146.36,
+-55.9
+]
+},
+{
+"id": 60,
+"rangee": 19,
+"lieu": "VERTIGE",
+"x": 142.683,
+"y": -60.937,
+"angle": 128.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+141.64,
+-59.6
+]
+},
+{
+"id": 61,
+"rangee": 19,
+"lieu": "VERTIGE",
+"x": 137.958,
+"y": -64.634,
+"angle": 128.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "vt_camionnette2",
+"decalage": 0.0,
+"parcmetre": [
+136.91,
+-63.3
+]
+},
+{
+"id": 62,
+"rangee": 19,
+"lieu": "VERTIGE",
+"x": 133.233,
+"y": -68.331,
+"angle": 128.04,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+132.18,
+-66.99
+]
+},
+{
+"id": 63,
+"rangee": 20,
+"lieu": "VERTIGE",
+"x": 143.439,
+"y": -121.136,
+"angle": 269.22,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "fourgon",
+"decalage": 0.0,
+"parcmetre": [
+143.42,
+-122.84
+]
+},
+{
+"id": 64,
+"rangee": 20,
+"lieu": "VERTIGE",
+"x": 149.439,
+"y": -121.218,
+"angle": 269.22,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "livraison",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+149.42,
+-122.92
+]
+},
+{
+"id": 65,
+"rangee": 20,
+"lieu": "VERTIGE",
+"x": 155.438,
+"y": -121.299,
+"angle": 269.22,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+155.42,
+-123.0
+]
+},
+{
+"id": 66,
+"rangee": 21,
+"lieu": "VERTIGE",
+"x": 174.777,
+"y": -74.483,
+"angle": 40.66,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+176.07,
+-73.38
+]
+},
+{
+"id": 67,
+"rangee": 21,
+"lieu": "VERTIGE",
+"x": 170.867,
+"y": -69.932,
+"angle": 40.66,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+172.16,
+-68.82
+]
+},
+{
+"id": 68,
+"rangee": 21,
+"lieu": "VERTIGE",
+"x": 166.958,
+"y": -65.38,
+"angle": 40.66,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "break_bleu",
+"decalage": 0.0,
+"parcmetre": [
+168.25,
+-64.27
+]
+},
+{
+"id": 69,
+"rangee": 21,
+"lieu": "VERTIGE",
+"x": 163.049,
+"y": -60.828,
+"angle": 40.66,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+164.34,
+-59.72
+]
+},
+{
+"id": 70,
+"rangee": 22,
+"lieu": "GARE-MINUIT",
+"x": 455.137,
+"y": 114.561,
+"angle": 73.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "handicape",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+455.63,
+116.19
+]
+},
+{
+"id": 71,
+"rangee": 22,
+"lieu": "GARE-MINUIT",
+"x": 449.399,
+"y": 116.315,
+"angle": 73.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+449.9,
+117.94
+]
+},
+{
+"id": 72,
+"rangee": 22,
+"lieu": "GARE-MINUIT",
+"x": 443.661,
+"y": 118.069,
+"angle": 73.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+444.16,
+119.7
+]
+},
+{
+"id": 73,
+"rangee": 22,
+"lieu": "GARE-MINUIT",
+"x": 437.93,
+"y": 119.821,
+"angle": 73.0,
+"long": 5.99,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "gm_taxi2",
+"decalage": 0.31,
+"parcmetre": [
+438.43,
+121.45
+]
+},
+{
+"id": 74,
+"rangee": 22,
+"lieu": "GARE-MINUIT",
+"x": 432.206,
+"y": 121.572,
+"angle": 73.0,
+"long": 5.99,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "gm_taxi",
+"decalage": 0.31,
+"parcmetre": [
+432.7,
+123.2
+]
+},
+{
+"id": 75,
+"rangee": 23,
+"lieu": "GARE-MINUIT",
+"x": 466.508,
+"y": 108.862,
+"angle": 71.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+467.06,
+110.47
+]
+},
+{
+"id": 76,
+"rangee": 23,
+"lieu": "GARE-MINUIT",
+"x": 460.835,
+"y": 110.816,
+"angle": 71.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+461.39,
+112.42
+]
+},
+{
+"id": 77,
+"rangee": 23,
+"lieu": "GARE-MINUIT",
+"x": 455.162,
+"y": 112.769,
+"angle": 71.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "gm_taxi",
+"decalage": 0.0,
+"parcmetre": [
+455.72,
+114.38
+]
+},
+{
+"id": 78,
+"rangee": 24,
+"lieu": "GARE-MINUIT",
+"x": 453.504,
+"y": 108.322,
+"angle": 254.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+453.04,
+106.69
+]
+},
+{
+"id": 79,
+"rangee": 24,
+"lieu": "GARE-MINUIT",
+"x": 459.271,
+"y": 106.668,
+"angle": 254.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+458.8,
+105.03
+]
+},
+{
+"id": 80,
+"rangee": 24,
+"lieu": "GARE-MINUIT",
+"x": 465.039,
+"y": 105.014,
+"angle": 254.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": "gm_taxi2",
+"decalage": 0.0,
+"parcmetre": [
+464.57,
+103.38
+]
+},
+{
+"id": 81,
+"rangee": 24,
+"lieu": "GARE-MINUIT",
+"x": 470.807,
+"y": 103.36,
+"angle": 254.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+470.34,
+101.73
+]
+},
+{
+"id": 82,
+"rangee": 24,
+"lieu": "GARE-MINUIT",
+"x": 476.574,
+"y": 101.706,
+"angle": 254.0,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+476.11,
+100.07
+]
+},
+{
+"id": 83,
+"rangee": 25,
+"lieu": "VERTIGE",
+"x": 184.009,
+"y": -130.799,
+"angle": 36.58,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "P",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+185.37,
+-129.79
+]
+},
+{
+"id": 84,
+"rangee": 25,
+"lieu": "VERTIGE",
+"x": 187.585,
+"y": -135.617,
+"angle": 36.58,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+188.95,
+-134.6
+]
+},
+{
+"id": 85,
+"rangee": 25,
+"lieu": "VERTIGE",
+"x": 191.16,
+"y": -140.436,
+"angle": 36.58,
+"long": 6.0,
+"large": 2.2,
+"sorte": "trottoir",
+"usage": "",
+"voiture": null,
+"decalage": null,
+"parcmetre": [
+192.53,
+-139.42
+]
+}
+]
