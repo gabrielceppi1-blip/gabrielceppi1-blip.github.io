@@ -1,0 +1,3 @@
+BONNE-AFFAIRE (marche couvert) : halle, cafe, boucherie-epicerie, place, murets, etals et marchandises, fontaine, grilles, caisses, gueridons, enseignes, horloge, toile, carrelage : faits par nous.
+Bois, tuiles, pierre, pave : images de la ferme (voir ferme/donnees/CREDITS_AJOUT.txt). Briques, crepi : kit batir.
+Camionnettes (fourgon, vt_camionnette2) : voir les credits de transport. Chaises (ml_mb_chaise) : voir les credits du manoir. Bancs, lampadaires, tables a parasol : place_cm.
