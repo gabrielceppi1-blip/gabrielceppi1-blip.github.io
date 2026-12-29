@@ -368,6 +368,8 @@ def buvette(B):
         for z in(1.2,1.65): bx(B,SOL,-X+.13,-X+.45,-1.2,1.2,z,z+.04,PLA,'xXyYzZ',0,False,'y');B.pres and [B.tour((-X+.29,y,z+.04),[(.045,0),(.045,.17),(.018,.22),(.018,.29),(0,.29)],PE,6,(ROB,VCL,CRE,JAUNE,BLE)[int(abs(y*7+z*3))%5]) for y in np.arange(-1.05,1.1,.3)]
     B.pres and lampe(B,0,0,3.05,1.9,6.)
 # ---------------------------------------------------------------- les sols
+import sol_brun as SB
+FRG='ind_grille_pt_frange';MATL[FRG]=dict(couleur='pt_frange_col.webp',rugosite=.95,metal=0.,verre=False);COTE[FRG]=1.      # terre brune et bord effiloche (sol_brun.py)
 def sol(B):
     sys.path.insert(0,D+'../aerodrome/pylib');import shapely as sh;from shapely import affinity as AF
     Z_=PL.surfaces(sh,AF);ru,da,bat=Z_['ru'],Z_['da'],Z_['bat'];p=4. if B.pres else 8. if B.moyen else 40.
@@ -388,7 +390,7 @@ def sol(B):
             c=list(sh.geometry.polygon.orient(g).exterior.coords)
             for a,b_ in zip(c,c[1:]): l=math.dist(a,b_);l>.05 and quad(B,[(*a[:2],z-.35),(*b_[:2],z-.35),(*b_[:2],z),(*a[:2],z)],((b_[1]-a[1])/l,-(b_[0]-a[0])/l,0),m)
     # UN SEUL SOL (joueur, 29 dec.) : tout a z = 0, rien l'un sur l'autre, jusqu'au pied des murs
-    pose_(ru.difference(da).difference(bat.buffer(-.06)),COU,0.);bord(ru,0.,COU)
+    pose_(ru.difference(da).difference(bat.buffer(-.06)),COU,0.);bord(ru,0.,COU);SB.frange(B,sh,ru,lambda u,v:0.,FRG,QUI,bat,da)
     if QUI=='moulin': muret(B,[(-13.,-19.6),(-9.,-21.4),(-3.6,-22.2)]);muret(B,[(1.6,-22.2),(7.,-21.4),(11.,-19.4)])       # deux murets ferment la cour au sud
     if QUI!='kiosque': return
     c=(7.,4.);n=72 if B.pres else 36 if B.moyen else 24;E=[4.2,5.4,6.6,7.0,8.3,9.6,10.2,10.55,11.9,13.2,13.8];pl=sh.Polygon([(c[0]+13.8*ca(360*k/n),c[1]+13.8*sa(360*k/n)) for k in range(n)]);pose_(da.difference(pl).difference(bat.buffer(-.06)),DL,0.);bord(da,0.,PIE)

@@ -391,6 +391,8 @@ def vant(B,r,x0,x1,h,ep):
     for x,g in((x0+.02,82),(x1-.02,98)): v=r.a(x,F+.02,-ep+.02).ry(d_(g));B.boite(v,0,w,0,h-.08,-.03,.03,BV,'xXyYzZ');[B.boite(v,.0,w,y,y+.14,-.05,.05,PE,'xXyYzZ',VD) for y in(.2,h-.6)]
 # ---------------------------------------------------------------- 4. les sols : un seul morceau par lieu, jusque sous les murs
 SOUS=dict(tour=.70,pompe=.28,radio=.22,poste=.33)
+import sol_brun as SB
+FRG='ind_grille_pu_frange';MATL[FRG]=dict(couleur='pu_frange_col.webp',rugosite=.95,metal=0.,verre=False);COTE[FRG]=1.      # terre brune et bord effiloche (sol_brun.py)
 def sol(B,qui):
     os.environ['PU']=qui;import importlib;importlib.reload(PL);sys.path.insert(0,D+'../aerodrome/pylib');import shapely as sh;from shapely import affinity as AF
     ru=PL.surfaces(sh,AF)['ru'];pe=lambda c:float(PL.pente(*c[:2]));p=4. if B.pres else 8. if B.moyen else 40.;pos=lambda n:AF.translate(AF.rotate(sh.Polygon(PL.BAT[n]['P']).buffer(-SOUS[n],join_style='mitre'),PL.BAT[n]['a'],origin=(0,0)),PL.BAT[n]['u'],PL.BAT[n]['v']);ru=ru.difference(sh.union_all([pos(n) for n in PL.BAT if n in SOUS]))
@@ -403,7 +405,7 @@ def sol(B,qui):
                     for g in sh.get_parts(g0.intersection(sh.box(u,v,u+pas,v+pas))):
                         if g.geom_type!='Polygon' or g.area<.0004: continue
                         for q in([g] if len(g.exterior.coords)==5 and not g.interiors and g.equals(g.convex_hull) else sh.get_parts(sh.constrained_delaunay_triangles(g))): q=sh.geometry.polygon.orient(q);quad(B,[(*c[:2],z+pe(c)) for c in list(q.exterior.coords)[:-1]],Z3,m,0,bute=bute)
-    A,Z_,_=PL.CHEM;ch=sh.LineString((A,Z_)).buffer(3.4,cap_style='flat');pose_(ru.difference(ch),COU,0.);pose_(ru.intersection(ch),COU,0.,pas=2. if B.pres else 4.)
+    A,Z_,_=PL.CHEM;SB.frange(B,sh,PL.surfaces(sh,AF)['ru'],lambda u,v:float(PL.pente(u,v)),FRG,qui,PL.surfaces(sh,AF)['bat'],None,sh.LineString([(Z_[0]-(Z_[1]-A[1]),Z_[1]+(Z_[0]-A[0])),(Z_[0]+(Z_[1]-A[1]),Z_[1]-(Z_[0]-A[0]))]));ch=sh.LineString((A,Z_)).buffer(3.4,cap_style='flat');pose_(ru.difference(ch),COU,0.);pose_(ru.intersection(ch),COU,0.,pas=2. if B.pres else 4.)
     if not B.loin:
         for g in sh.get_parts(ru.segmentize(2.)):
             c=list(sh.geometry.polygon.orient(g).exterior.coords)
