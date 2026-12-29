@@ -11,7 +11,7 @@
 5. **À VÉRIFIER, jamais prouvé** : tyroliennes des Géantes et de la cabane en vrai ; nage au lac ; coffre du canot sous la jetée ; marche sur le pont penché de l'épave ; sons de `vie` et des quêtes jamais écoutés ; fluidité sur sa machine (calcul d'une image de jeu : 2,6 ms contre 1,5 en V3 dans nos essais) ; mémoire (tampons 1650 Mo, 2570 en courant toute la map) ; bots qui viennent à l'alarme.
 6. **Encore un peu vide** : carrière, stade, fête, plage ; LE PONT CASSÉ, LES TUYAUX, LE KIOSQUE presque sans détails ; cabanons sans meubles.
 7. **À FAIRE PLUS TARD** : mots de contrat sur les noms de la carte, image de fond du menu, places de parking devant l'école, puis `FEUILLE_DE_ROUTE.md`.
-8. Page « La map en direct » : `S/suivi/maj.py`, base_version `1798560881-ff44`. Carte avec les surprises : `carte31.py` -> `CARTE.jpg`.
+8. Page « La map en direct » : `S/suivi/maj.py`, base_version `1798573313-b7dc`. Carte avec les surprises : `carte31.py` -> `CARTE.jpg`.
 
 **CHANTIER REFAIT (`beton29`), accepté, branché dans `pose_lieux.py` pour l'envoi d'APRÈS V2.8.9.9.9.3.** À voir en jeu : trop vide ? (29 % des places à plus de 8 m d'un abri), couleur de la terre (jamais désert).
 **RETRAIT DES VIEUX MODES (ordre du 29 déc., 9 h)** : programme = `python3 S/equipes/sansvieux/pose_code.py final/jeu` (menu, salles d'amis, défis ; essayé sur une copie, jamais vu à l'écran) ; données = équipe `S/equipes/poids` (`NOTE_FIN.md`). Les deux partent ENSEMBLE, dans l'envoi qui suit V2.8.9.9.6, après une partie entière ET un coup d'œil au menu.

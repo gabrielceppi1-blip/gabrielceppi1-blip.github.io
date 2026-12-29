@@ -23,7 +23,8 @@ B.append(dict(nom='ÎLOT',c=dense([[-730+78*math.cos(a/12*math.pi),-262+78*math.
 for t in range(4):      # ce qui est a moins de 16 m du bloc en fait partie
     for b in B:
         base=np.r_[b['c'],ob[b['k']]] if b['k'].any() else b['c'];d=cKDTree(base).query(ob)[0];k=(d<16)&~pris;b['k']|=k;pris|=k
-for b in B: b['pts']=np.r_[b['c'],ob[b['k']]];b['pts']=np.unique(np.round(b['pts']/4)*4,axis=0)
+EX=json.load(open('bords.json'))
+for b in B: b['pts']=np.r_[b['c'],ob[b['k']],np.array(EX.get(b['nom'],[]),float).reshape(-1,2)];b['pts']=np.unique(np.round(b['pts']/4)*4,axis=0)
 # --- le reste : petits groupes a la campagne
 from scipy.sparse.csgraph import connected_components
 r=np.flatnonzero(~pris);t=cKDTree(ob[r]);n,l=connected_components(t.sparse_distance_matrix(t,9))
@@ -35,14 +36,14 @@ print(len(B),'lieux',len(GR),'groupes ; plus grand',max(g['e'] for g in GR))
 # --- largeur dure entre deux lieux : routes, rail, riviere
 ri=np.array(C['riviere'])[:,:2];lac=dense(C['lacs'][0]['contour']);rail=np.array(W[0]['P'])*[1,-1]
 wl=np.concatenate([np.full(len(w['P']),w['l']/2) for w in W if not w['rail']]);tr,tl,tv=cKDTree(rail),cKDTree(ri),wt
-def dur(q): d,i=wt.query(q);return (d<wl[i]+4)|(tr.query(q)[0]<5)|(tl.query(q)[0]<20)
+def dur(q): return (tl.query(q)[0]<20)|(tr.query(q)[0]<6)
 m=len(B);X=np.zeros((m,2));PT=[b['pts'] for b in B];CE=np.array([p.mean(0) for p in PT]);PA=[]
 for i in range(m):
     ti=cKDTree(PT[i])
     for j in range(i+1,m):
         d,k=ti.query(PT[j]);z=d.argmin();g=d[z]
         if g>420: continue
-        a,b=PT[i][k[z]],PT[j][z];n_=max(2,int(g));L=a+(b-a)*np.linspace(0,1,n_)[:,None];h=dur(L).mean()*g;mou=g-h;PA.append((i,j,min(g,max(40,h+max(27,.27*mou))),g,h))
+        a,b=PT[i][k[z]],PT[j][z];n_=max(2,int(g));L=a+(b-a)*np.linspace(0,1,n_)[:,None];h=dur(L).mean()*g;mou=g-h;PA.append((i,j,min(g,max(46,h+max(34,.30*mou))),g,h))
 SOL=[(n_,m_) for n_,m_ in (('PORT-ROUILLE','ÎLOT'),)]
 print(len(PA),'paires')
 c0=np.array([120.,50.]);X=(CE-c0)*F+c0-CE

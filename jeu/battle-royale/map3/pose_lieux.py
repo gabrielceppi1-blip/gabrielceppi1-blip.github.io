@@ -23,8 +23,10 @@ if not SUITE:
     r=subprocess.run([sys.executable,F+'repare31.py','ecrit'],capture_output=True,text=True);print('== retouches',r.returncode,(r.stdout[-300:]+r.stderr[-400:]).strip())      # retouches du chef : autos tamponneuses, pas d'herbe dans les pieces
     if r.returncode:sys.exit('RATÉ retouches')
     shutil.rmtree(SR+'etat_31',ignore_errors=True);shutil.copytree(F+'etat',SR+'etat_31')
-r=subprocess.run([PYB,SR+'serre.py',SR+'etat_31',P,D],capture_output=True,text=True);print('== map serree',r.returncode,(r.stdout[-900:]+r.stderr[-600:]).strip())
+r=subprocess.run([PYB,Q+'voies/pose_neuf.py',SR+'etat_31',P,D],capture_output=True,text=True);print('== map serree, routes neuves',r.returncode,(r.stdout[-1500:]+r.stderr[-600:]).strip())      # 29 dec., 21 h : les lieux glissent, tout ce qui est route ou rail entre eux est refait (voies/NOTE.md)
 if r.returncode:sys.exit('RATÉ serre')
+r=subprocess.run([sys.executable,Q+'routes/pose.py',P],capture_output=True,text=True,env={**os.environ,'PLACES':Q+'voies/places.json'});print('== marquages',r.returncode,(r.stdout[-300:]+r.stderr[-600:]).strip())
+if r.returncode:sys.exit('RATÉ marquages')
 V={**os.environ,'CZ_PRET':P,'CZ_DATA':D}
 r=subprocess.run([sys.executable,Q+'beton/essai/donnees/donnees3.py'],capture_output=True,text=True,env=V,cwd=Q+'beton/essai/donnees');print('== données',r.returncode,(r.stdout[-400:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ données')
