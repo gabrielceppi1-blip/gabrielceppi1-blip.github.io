@@ -23,6 +23,8 @@ if r.returncode:sys.exit('RATÉ retouches')
 V={**os.environ,'CZ_PRET':P,'CZ_DATA':D}
 r=subprocess.run([sys.executable,Q+'beton/essai/donnees/donnees3.py'],capture_output=True,text=True,env=V,cwd=Q+'beton/essai/donnees');print('== données',r.returncode,(r.stdout[-400:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s')
 if r.returncode:sys.exit('RATÉ données')
+r=subprocess.run([sys.executable,F+'repare_mat.py'],capture_output=True,text=True);print('== matieres',r.returncode,(r.stdout[-200:]+r.stderr[-400:]).strip())
+if r.returncode:sys.exit('RATÉ matieres')
 p=lis(D+'m2_placements.json');sh=p.get('shops') or sh;et=p['inst'].get('shop_etal',et)
 subprocess.run([sys.executable,Q+'duel/donnees/applique.py',D],check=True,stdout=subprocess.DEVNULL);p=lis(D+'m2_placements.json');p['shops']=sh
 if et is not None:p['inst']['shop_etal']=et
