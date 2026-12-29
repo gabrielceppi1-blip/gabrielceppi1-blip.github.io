@@ -18,7 +18,7 @@ const RAW=`
 #menu .vt-l button:is([data-k=c],[data-k=f]) .a-im{height:98u;min-width:206u}#menu .vt-l button:is([data-k=c],[data-k=f]) img{width:206u;height:78u;max-width:none;max-height:none;object-fit:cover;-webkit-mask:var(--p-long) 0 0/100% 100%;mask:var(--p-long) 0 0/100% 100%;filter:brightness(1.25)}#menu .vt-l button:is([data-k=c],[data-k=f]) .a-im::before{left:-14u;right:-20u;top:-2u;bottom:-6u}#menu .vt-l button[data-k=f] .a-im{min-width:270u}#menu .vt-l button[data-k=f] img{width:270u;filter:none}
 #menu .vt-l [data-vif] img{animation:vt_vive 14s ease-in-out infinite alternate}@keyframes vt_vive{from{object-position:0 10%}to{object-position:100% 90%}}
 #menu .vt-gros{gap:84u}
-#menu .vt-h{position:absolute;z-index:3;display:flex;align-items:baseline;gap:18u;white-space:nowrap}#menu .vt-hl{left:96u;bottom:208u;color:var(--mauve);text-shadow:0 0 12u rgba(18,8,20,.7)}#menu .vt-hl:empty{display:none}#menu .vt-d{right:96u;top:150u}
+#menu .vt-h{position:absolute;z-index:3;display:flex;align-items:baseline;gap:18u;white-space:nowrap}#menu .vt-hl{left:96u;bottom:208u;color:var(--mauve);text-shadow:0 0 12u rgba(15,14,18,.7)}#menu .vt-hl:empty{display:none}#menu .vt-d{right:96u;top:150u}
 body.affiche #menu:has(.vt-l) .vt-s:not(.vt-q *){bottom:262u}body.affiche #menu .vt-s .a-lien{margin-right:0}
 #menu .a-action small{margin-left:12u;font:500 26u/1 Affiche;letter-spacing:0;color:#ffe3d2}#menu .a-action s{opacity:.65}
 /* before paying: the page goes dark, the soldier stays */

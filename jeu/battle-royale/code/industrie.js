@@ -3,7 +3,7 @@ import * as T from 'three';
 import {US} from './murs.js';
 import {mur2} from './murs2.js';
 /** The number written in the alpha of the points: paint of the sheets, of the machines, colour of the cloths. */
-export const PALETTE=[[1,1,1],[.80,.47,.05],[.10,.19,.13],[.36,.075,.05],[.13,.23,.36],[.50,.52,.50],[.13,.14,.145],[.19,.205,.115],[.76,.69,.53],[.62,.22,.05],[.36,.47,.50],[.30,.42,.34],[.20,.12,.075],[.035,.036,.04],[.50,.39,.23],[.24,.05,.06],[.74,.43,.37],[.86,.68,.33],[.42,.58,.70],[.50,.63,.44],[.90,.88,.82],[.84,.52,.32],[.58,.50,.66],[.72,.60,.44],[.58,.38,.20],[.26,.16,.09],[.92,.95,.99],[.22,.42,.12],[.62,.09,.05],[.05,.11,.26],[.72,.52,.20],[.16,.46,.48],[.17,.22,.25]];
+export const PALETTE=[[1,1,1],[.80,.47,.05],[.10,.19,.13],[.36,.075,.05],[.13,.23,.36],[.50,.52,.50],[.13,.14,.145],[.19,.205,.115],[.76,.69,.53],[.62,.22,.05],[.36,.47,.50],[.30,.42,.34],[.20,.12,.075],[.035,.036,.04],[.50,.39,.23],[.24,.05,.06],[.74,.43,.37],[.86,.68,.33],[.42,.58,.70],[.50,.63,.44],[.90,.88,.82],[.84,.52,.32],[.48,.60,.70],[.72,.60,.44],[.58,.38,.20],[.26,.16,.09],[.92,.95,.99],[.22,.42,.12],[.62,.09,.05],[.05,.11,.26],[.72,.52,.20],[.16,.46,.48],[.17,.22,.25]];
 const uP={value:PALETTE.map(c=>new T.Vector3(...c))};
 /** Which skin of murs2.js each of our materials wears, and how old it is. */
 const COMME={ind_tole:['kit_bois_peint'],ind_peint:['kit_bois_peint'],ind_toile:['kit_bois_peint'],ind_bois:['kit_bois_peint'],ind_enduit:['kit_bois_peint'],ind_ondulee:['kit_fer',.30],ind_plaques:['kit_fer',.35],ind_larmee:['kit_fer',.25],ind_fer:['kit_fer',.30],ind_zinc:['kit_zinc',.30],ind_beton:['kit_pierre_taille'],ind_beton_use:['kit_pierre_taille'],ind_dalle:['kit_pierre_taille'],ind_brique:['kit_brique'],ind_brique_claire:['kit_brique_claire'],ind_planches:['kit_planches'],ind_poutre:['kit_poutre']};
@@ -20,6 +20,8 @@ function lampes(m,neige){const f=m.onBeforeCompile,k=m.customProgramCacheKey();m
  * neige: {blanc:{value:texture},monts:{value}} of the big valley, to lay the snow (optional).
  */
 export function peau(m,n,neige){
+ /* real free models (28 Dec): paint, glass and chrome as their author made them, no damp and no moss of our walls; only the shade of the points and the light of the lamps are added */
+ if(/^ind_tv_/.test(n)){m.vertexColors=false;m.envMapIntensity=1;if(!m.roughnessMap)m.roughness=.5;if(!m.metalnessMap)m.metalness=0;m.onBeforeCompile=s=>{s.vertexShader='attribute vec4 eclat;attribute vec4 color;varying vec4 vE;varying float vO;\n'+s.vertexShader.replace('#include <project_vertex>','vE=eclat;vO=color.b;\n#include <project_vertex>');s.fragmentShader='varying vec4 vE;varying float vO;\n'+s.fragmentShader.replace('#include <aomap_fragment>','{float o=(1.-.62*vO)*(1.-.30*smoothstep(.62,1.,vO));reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=o;reflectedLight.directDiffuse*=1.-.2*vO;reflectedLight.indirectDiffuse+=diffuseColor.rgb*vE.rgb*vE.rgb*4.;}')};m.customProgramCacheKey=()=>'ind_tv';return m}
  if(/^ind_lampe/.test(n)){m.color.setRGB(.05,.045,.04);m.emissive.setRGB(1,.74,.42).multiplyScalar(5.5);return m}
  if(/^ind_braise/.test(n)){m.color.setRGB(.06,.02,.01);m.emissive.setRGB(1,.27,.045).multiplyScalar(4.2);return m}
  if(/^ind_noir/.test(n)){m.color.setRGB(.012,.013,.014);m.roughness=.9;m.metalness=0;return m}

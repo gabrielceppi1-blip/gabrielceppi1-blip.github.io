@@ -1,0 +1,4 @@
+#!/bin/bash
+# essai_rue.sh DOSSIER NOM PORT : photos en jeu de la rue (jeu3 = apres, jeu_avant = avant)
+cd /tmp/claude-0/s/676820219990/scratchpad/equipes/rue; mkdir -p $1/sortie/$2
+METIER=decor bash /tmp/claude-0/s/676820219990/scratchpad/v25/tour.sh 11 env EQUIPE=v26/rue PORT=$3 VIDE= REDUIT=${REDUIT:-1} METIER=decor PHOTO=/tmp/claude-0/s/676820219990/scratchpad/equipes/rue/$1/sortie/$2 LARGE=1280 HAUT=720 HASH= VUES="rue1|11|clair|94.5,-100.7|126.1,-78.7,4.6;rue2|11|clair|120.5,-82.8|143.2,-74.6,5.5;rue3|11|clair|165.4,-45.3|118.1,-84.7,4.2;lampe|11|clair|123.0,-76.3|144.6,-71.5,4.0;pres1|11|clair|104.7,-92.0|107.1,-83.6,2.2;pres2|11|clair|137.8,-66.1|139.4,-58.4,3.0;pres3|11|clair|113.7,-88.8|112.1,-96.5,3.0;pres4|11|clair|142.0,-66.6|149.9,-66.9,3.2;ciel|11|clair|109.6,-148.5|130.1,-74.0,0|48.2" bash $1/outils/essai.sh $2 vues > $1/sortie/$2.sh.out 2>&1

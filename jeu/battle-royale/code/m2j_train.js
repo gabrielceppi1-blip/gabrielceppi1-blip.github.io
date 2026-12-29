@@ -4,7 +4,7 @@ import {v3} from './monde.js';
 import {mobile} from './decors2.js';
 import {horaire} from './m2j_horaire.js';import {CIEL2} from './m2j_base.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-export function boucle({W,scene,blob,horn,bell}){
+export function boucle({W,scene,blob,horn,bell}){if(!W.PL.rail?.voie?.length){/* a map without rails yet: a ring at the bottom of the open sea, nobody sees it */const V=Array.from({length:601},(_,i)=>[-3600+190*Math.cos(i%600*Math.PI/300),-3600+190*Math.sin(i%600*Math.PI/300),-60]);W.PL.rail={voie:V,gares:[{nom:'',x:V[0][0],y:V[0][1]},{nom:'',x:V[300][0],y:V[300][1]}],passages:[],tunnels:[]}}
 /* One point for each metre, whatever the drawing of the map says (Montambre has one for two metres: the wagons stood twice too far apart). */const L=W.PL.rail.voie.flatMap((p,i,V)=>{const q=V[i+1];if(!q)return[p];const n=Math.max(1,Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])));return Array.from({length:n},(_,k)=>p.map((v,j)=>v+(q[j]-v)*k/n))}),N=L.length-1,SPEED=20,near=(x,y)=>{let b=0,d=1e9;L.forEach((p,i)=>{const e=(p[0]-x)**2+(p[1]-y)**2;if(e<d){d=e;b=i}});return b};
 const H=horaire(L,W.PL.rail.gares.map(g=>near(g.x,g.y)),SPEED),TOUR=N;
 const at=(s,o)=>{s=((s%N)+N)%N;const i=s|0,k=s-i,p=L[i],q=L[i+1];return o.set(p[0]+(q[0]-p[0])*k,p[2]+(q[2]-p[2])*k,-(p[1]+(q[1]-p[1])*k))};

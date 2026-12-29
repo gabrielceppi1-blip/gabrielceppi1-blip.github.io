@@ -8,10 +8,11 @@ function nearest(p,q,u,v,o1,o2,juste){R.subVectors(q,p);S.subVectors(v,u);W.subV
   t2=clamp(t2);t1=clamp(t1);o1.copy(R).multiplyScalar(t1).add(p);o2.copy(S).multiplyScalar(t2).add(u)}
 export class Solid{
   /** f: nine numbers per triangle. */
-  constructor(f,two=false){if(f)for(const _ of this.faire(f,two));}
+  /** M: one small number per triangle (its matter), given back with each ray. */
+  constructor(f,two=false,M){if(f)for(const _ of this.faire(f,two,M));}
   /** The same, by small steps: const s=yield*Solid.doux(f). */
-  static*doux(f,two=false){const s=new Solid;yield*s.faire(f,two);return s}
-  *faire(f,two){this.two=two;let q0=0;const n=f.length/9,ix=new Uint32Array(n),C=new Float32Array(n*3);for(let i=0;i<n;i++){ix[i]=i;for(let k=0;k<3;k++)C[i*3+k]=(Math.min(f[i*9+k],f[i*9+3+k],f[i*9+6+k])+Math.max(f[i*9+k],f[i*9+3+k],f[i*9+6+k]))/2}
+  static*doux(f,two=false,M){const s=new Solid;yield*s.faire(f,two,M);return s}
+  *faire(f,two,M){this.two=two;let q0=0;const n=f.length/9,ix=new Uint32Array(n),C=new Float32Array(n*3);for(let i=0;i<n;i++){ix[i]=i;for(let k=0;k<3;k++)C[i*3+k]=(Math.min(f[i*9+k],f[i*9+3+k],f[i*9+6+k])+Math.max(f[i*9+k],f[i*9+3+k],f[i*9+6+k]))/2}
     const box=[],node=[];
     const make=function*(from,to){if((q0+=to-from)>5000){q0=0;yield}const me=node.length/2;node.push(0,0);const m=[1e9,1e9,1e9,-1e9,-1e9,-1e9],q=[1e9,1e9,1e9,-1e9,-1e9,-1e9];for(let i=from;i<to;i++){const t=ix[i]*9;for(let j=0;j<9;j++){const k=j%3,v=f[t+j];if(v<m[k])m[k]=v;if(v>m[k+3])m[k+3]=v}for(let k=0;k<3;k++){const v=C[ix[i]*3+k];if(v<q[k])q[k]=v;if(v>q[k+3])q[k+3]=v}}
       box.push(m[0]-1e-4,m[1]-1e-4,m[2]-1e-4,m[3]+1e-4,m[4]+1e-4,m[5]+1e-4);let ax=0;for(let k=1;k<3;k++)if(q[k+3]-q[k]>q[ax+3]-q[ax])ax=k;
@@ -19,14 +20,14 @@ export class Solid{
       // Cut in the middle of the space; in the middle of the list when that leaves one side almost empty.
       const cut=(q[ax]+q[ax+3])/2;let i=from,j=to-1;while(i<=j){if(C[ix[i]*3+ax]<cut)i++;else{const w=ix[i];ix[i]=ix[j];ix[j--]=w}}let mid=i;if(mid-from<(to-from)*.04||to-mid<(to-from)*.04){ix.subarray(from,to).sort((x,y)=>C[x*3+ax]-C[y*3+ax]);mid=(from+to)>>1}
       yield*make(from,mid);node[me*2]=yield*make(mid,to);node[me*2+1]=0;return me};
-    yield*make(0,n);yield;this.box=new Float32Array(box);this.node=new Int32Array(node);this.f=new Float32Array(f.length);for(let i=0;i<n;i++)this.f.set(f.subarray(ix[i]*9,ix[i]*9+9),i*9)}
+    yield*make(0,n);yield;this.box=new Float32Array(box);this.node=new Int32Array(node);this.f=new Float32Array(f.length);for(let i=0;i<n;i++)this.f.set(f.subarray(ix[i]*9,ix[i]*9+9),i*9);if(M){this.m=new Uint8Array(n);for(let i=0;i<n;i++)this.m[i]=M[ix[i]]}}
   /** Nearest triangle facing a ray (unit direction): {distance, triangle}. far: nothing beyond matters. any: the first one will do. */
   rayIntersect(ray,far=1e9,any=false){const{box:X,node:N,f,two}=this,o=ray.origin,d=ray.direction,ox=o.x,oy=o.y,oz=o.z,dx=d.x,dy=d.y,dz=d.z,ux=1/(dx||1e-20),uy=1/(dy||1e-20),uz=1/(dz||1e-20);let sp=0,best=far,hit=-1;stack[sp++]=0;
     while(sp){const n=stack[--sp],i=n*6;let t0=(X[i]-ox)*ux,t1=(X[i+3]-ox)*ux,lo=Math.min(t0,t1),hi=Math.max(t0,t1);t0=(X[i+1]-oy)*uy;t1=(X[i+4]-oy)*uy;lo=Math.max(lo,Math.min(t0,t1));hi=Math.min(hi,Math.max(t0,t1));t0=(X[i+2]-oz)*uz;t1=(X[i+5]-oz)*uz;lo=Math.max(lo,Math.min(t0,t1),0);hi=Math.min(hi,Math.max(t0,t1));if(hi<lo||lo>best)continue;
       const k=N[n*2+1];if(!k){stack[sp++]=N[n*2];stack[sp++]=n+1;continue}
       for(let j=N[n*2]*9,e=j+k*9;j<e;j+=9){const ax=f[j],ay=f[j+1],az=f[j+2],x1=f[j+3]-ax,y1=f[j+4]-ay,z1=f[j+5]-az,x2=f[j+6]-ax,y2=f[j+7]-ay,z2=f[j+8]-az,nx=y1*z2-z1*y2,ny=z1*x2-x1*z2,nz=x1*y2-y1*x2,D0=-(dx*nx+dy*ny+dz*nz);if(D0===0||D0<0&&!two)continue;const g=D0<0?-1:1,D=D0*g;
         const qx=ox-ax,qy=oy-ay,qz=oz-az,t=(qx*nx+qy*ny+qz*nz)*g;if(t<0||t>=best*D)continue;const v=-(dx*(qy*z2-qz*y2)+dy*(qz*x2-qx*z2)+dz*(qx*y2-qy*x2))*g;if(v<0)continue;const w=-(dx*(y1*qz-z1*qy)+dy*(z1*qx-x1*qz)+dz*(x1*qy-y1*qx))*g;if(w<0||v+w>D)continue;best=t/D;hit=j;if(any)return true}}
-    return hit<0?false:{distance:best,triangle:this.get(hit)}}
+    return hit<0?false:{distance:best,triangle:this.get(hit),m:this.m?this.m[hit/9]:0}}
   get(j){const f=this.f;a.fromArray(f,j);b.fromArray(f,j+3);c.fromArray(f,j+6);return tri}
   /** Is there a triangle closer than r to a point? */
   near(p,r){const{box:X,node:N}=this;let sp=0;stack[sp++]=0;while(sp){const m=stack[--sp],i=m*6;if(X[i]>p.x+r||X[i+3]<p.x-r||X[i+1]>p.y+r||X[i+4]<p.y-r||X[i+2]>p.z+r||X[i+5]<p.z-r)continue;const k=N[m*2+1];if(!k){stack[sp++]=N[m*2];stack[sp++]=m+1}else for(let j=0;j<k;j++){this.get((N[m*2]+j)*9).closestPointToPoint(p,P);if(P.distanceToSquared(p)<r*r)return true}}return false}

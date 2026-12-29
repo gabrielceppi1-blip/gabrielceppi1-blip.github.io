@@ -1,0 +1,7 @@
+/* A real PC under Windows (Chrome, Direct3D 11): 16 pictures at most in a program, where the software card of the tests takes 32. What goes over does not link: nothing is drawn with it. window.GPU16.trop lists them. */
+{const P=WebGL2RenderingContext.prototype,G=window.GPU16={max:window.GPU_MAX??16,trop:[],n:0,liste:[]},S=new Set([0x8B5E,0x8B5F,0x8B60,0x8B62,0x8DC1,0x8DC4,0x8DC5,0x8DCA,0x8DCB,0x8DCC,0x8DCF,0x8DD2,0x8DD3,0x8DD4,0x8DD7]),mal=new WeakSet,vu=new WeakMap,gp=P.getParameter,link=P.linkProgram,pp=P.getProgramParameter,up=P.useProgram,il=P.getProgramInfoLog,sh=P.getShaderSource;let cour=null;
+const juge=(g,p)=>{if(vu.has(p))return vu.get(p);let n=0;const L=[];if(pp.call(g,p,g.LINK_STATUS))for(let i=0,k=pp.call(g,p,g.ACTIVE_UNIFORMS);i<k;i++){const u=g.getActiveUniform(p,i);if(S.has(u.type)){n+=u.size;L.push(u.name+(u.size>1?'x'+u.size:''))}}const s=(g.getAttachedShaders(p)??[]).map(q=>sh.call(g,q)).join('\n'),nom=(s.match(/#define SHADER_NAME (.*)/)??[])[1]??'?';G.n++;const o={nom,n,L};G.liste.push(o);if(n>G.max){mal.add(p);G.trop.push(o)}vu.set(p,o);return o};
+P.getParameter=function(k){return k===0x8872?G.max:gp.call(this,k)};
+P.getProgramParameter=function(p,k){if(k===this.LINK_STATUS){juge(this,p);if(mal.has(p))return false}return pp.call(this,p,k)};
+P.useProgram=function(p){if(p)juge(this,p);cour=p;return up.call(this,p)};
+for(const n of['drawElements','drawElementsInstanced','drawArrays','drawArraysInstanced']){const f=P[n];P[n]=function(...a){if(cour&&mal.has(cour))return;return f.apply(this,a)}}}

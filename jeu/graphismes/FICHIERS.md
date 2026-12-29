@@ -25,6 +25,7 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `rendu.js` (13 Ko) The new picture, for any place
 - `sols2.js` (35 Ko) The ground of the streets
 - `sols2_points.js` (6 Ko) Lowest points of the joints of the pavings, in parts of the picture (made by outils/details.py).
+- `temoin.js` (3 Ko) The witness of the hidden address
 - `temps.js` (2 Ko) The one command for the hour and the weather
 - `traces2.js` (3 Ko) The marks of the new houses, all our own
 - `veille_image.js` (4 Ko) The picture of the match is looked at while it begins

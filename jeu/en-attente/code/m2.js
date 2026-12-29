@@ -2,12 +2,12 @@
 import * as T from 'three';
 import {RN,rendu} from './rendu.js';
 import {moment} from './temps.js';
-import {tirage,portee} from './heure.js';
+import {ambiance,portee} from './heure.js';import {AIR} from './air.js';
 import {CIEL2} from './m2j_base.js';
 import {CL} from './clarte.js';
 import {US} from './murs.js';
 import {ILE} from './ile_m2.js';
-import {DOSE} from './foule.js';
+import {DOSE,CHOIX} from './foule.js';
 import {HATE} from './horloge.js';
 import {demande} from './avant.js';
 /** A whole day in this many seconds. */
@@ -25,18 +25,18 @@ export function compteur({cz,W,gl,heure=()=>RN.ici?RN.R?.E?.h??0:0,modeles=()=>0
  return{image,dit}}
 /** o: what the game lends (jeu.js, end of start). */
 export function branche(o){const{cz,W,CIEL,NEAR,sun,scene,camera,gl}=o;let R=null,t0=0,fin0=0;/* the island has its own picture maker; the small maps have theirs (g2.js): RN.R is the one in use, RN.ile says one stands on the island */const NV=()=>window.CZ_TEL?'telephone':cz.ultra?'ultra':'normal';
- const h0=()=>7.5+(CIEL2.graine>>>4)%1000/1000*8.5,S=()=>(R?.t??0)-t0,heure=()=>M2V.fixe?.h??(h0()+S()*24/JOUR)%24,temps=()=>{const t=Math.max(0,S());return M2V.fixe?.w??tirage(CIEL2.graine+Math.floor(t/900),{duree:900}).a(t%900).w};CIEL2.s=S;CIEL2.cale=v=>{if(Math.abs(S()-v)>1.6)t0=(R?.t??0)-v};M2V.heure=heure;
- RN.camera=camera;RN.cible=()=>cz.composer?.renderTarget1;RN.fabrique=()=>{fin0=US.fin.value;R=RN.R=rendu({gl,scene,camera,sun,suit:NEAR,nat:W.nat,temps:W.temps,oeil:W.eye,niv:NV()});R.vif=true;R.moment=()=>moment(heure(),temps());return R};
+ /* the sky of the match (heure.js, AMBIANCES): drawn with its number, the same for all */let AM=null,AMg=null;const am=()=>{if(AMg!==CIEL2.graine){AMg=CIEL2.graine;AM=ambiance(AMg)}return AM},S=()=>(R?.t??0)-t0,heure=()=>M2V.fixe?.h??am().a(S()).h,temps=()=>M2V.fixe?.w??am().a(S()).w;CIEL2.s=S;CIEL2.cale=v=>{if(Math.abs(S()-v)>1.6)t0=(R?.t??0)-v};M2V.heure=heure;
+ RN.camera=camera;RN.cible=()=>cz.composer?.renderTarget1;RN.fabrique=()=>{RN.regle();fin0=US.fin.value;R=RN.R=rendu({gl,scene,camera,sun,suit:NEAR,nat:W.nat,temps:W.temps,oeil:W.eye,niv:NV()});R.vif=true;R.moment=()=>moment(heure(),temps());return R};
  /** For the pictures of the tests: M2.va(hour, weather) stops the clock there; M2.va() lets it go. */
  M2V.va=(h,w)=>{M2V.fixe=h===undefined?null:{h,w:w||"clair"};R.regle(R.moment())};
- const entre=W.enter,ciel=CIEL.va,choisit=W.choose,touffes=W.grass,ici=v=>{RN.ici=RN.ile=v;R.G.visible=v;CIEL.dome.visible=!v;W.nat.group.visible=true;if(v){RN.R=R;R.monts();W.sea.visible=false}else{US.fin.value=fin0;RN.portee=1;CL.boite.value.w=0;sun.target.position.set(0,0,0);sun.target.updateMatrixWorld()}};
+ const entre=W.enter,ciel=CIEL.va,choisit=W.choose,touffes=W.grass,ici=v=>{RN.ici=RN.ile=v;/* the haze of the great map, and how far the eye goes there (rendu.js, suis) */AIR[23]=v?1:0;if(!v&&camera.far>2600){camera.far=2600;camera.updateProjectionMatrix()}R.G.visible=v;CIEL.dome.visible=!v;W.nat.group.visible=true;if(v){RN.R=R;R.monts();W.sea.visible=false}else{US.fin.value=fin0;RN.portee=1;CL.boite.value.w=0;sun.target.position.set(0,0,0);sun.target.updateMatrixWorld()}};
  W.enter=async(id,m)=>{if(id&&RN.ile)ici(false);const r=await entre(id,m);if(!id&&W.bati&&R)ici(true);return r};
  CIEL.va=async id=>{if(id||!R||!W.bati)return ciel(id);ici(true);scene.userData.dome=R.dome();R.taille();R.cadre();R.regle(R.moment())};
- W.choose=cam=>{choisit(cam);if(RN.ile){W.sea.visible=false;R.choisis(cam)}};W.grass=(...a)=>RN.ile?R.herbes():touffes(...a);
+ W.choose=cam=>{choisit(cam);if(RN.ile){W.sea.visible=false;R.choisis(cam)}};/* what the options ask of the island: grass, how far the details go, finesse of the shadows (foule.js, rendu.js) */const regle=RN.regle=()=>{const o=cz.opt??{},n=(v,d)=>Number.isFinite(+v)?+v:d;CHOIX.herbe=Math.max(0,n(o.herbe,1));CHOIX.loin=Math.min(1.9,Math.max(.6,n(o.loin,1)));CHOIX.ombres=Math.min(2,Math.max(0,n(o.ombres,2)|0))};W.grass=(...a)=>{regle();return RN.ile?R.herbes():touffes(...a)};
  let der=0;const images=RN.apres,CO=compteur({cz,W,gl,heure:()=>RN.ile?heure():RN.ici?RN.R.E?.h??0:0,modeles:()=>ILE.charge.size,souple:()=>SO.n});
  /** The machine that does not follow is helped by small steps nobody sees: 0 as chosen, 8 at most. Each one: models a little lighter a little sooner (3 %), a few blades less (4 %), the great shadow less often; from the 6th on, the fine shadow one picture out of two. Only then « Netteté et vitesse » goes down (jeu.js). It climbs back as slowly. */
  const SO=RN.souple={n:0,max:8,encore:true},pose=n=>{SO.n=n;SO.encore=n<SO.max&&!SO.butee;const k=n/8,b=R&&R.nom!=='ultra'?1:0;if(R)R.FOULE.PORTEE.v=1-.24*k;DOSE.v=(b?.92:1)*(1-.32*k);HATE.v=1+1.5*k};
- let sT=0,sN=0,sP=0,bas=0,haut=0,repos=0,patience=8,monte=-1e9,f0=0;const suit=(d,n)=>{const o=cz.opt??{};if(!RN.ile||!o.auto||window.CZ_FIGE||cz.mode==='menu'||document.hidden){sT=sN=sP=bas=haut=0;if(SO.n&&!o.auto)pose(0);return}if(d>250)return;sT+=d;sN++;sP=Math.max(sP,d);if(sT<1000)return;const f=1000*sN/sT,vise=Math.min(60,o.ipsMax>0?o.ipsMax:60),regulier=sP<1300/f;sT=sN=sP=0;SO.ips=f;if(repos>0){repos--;return}
+ let sT=0,sN=0,sP=0,bas=0,haut=0,repos=0,patience=8,monte=-1e9,f0=0;const suit=(d,n)=>{const o=cz.opt??{};if(!RN.ile||!o.auto||window.CZ_FIGE||cz.mode==='menu'||document.hidden||!document.hasFocus()){sT=sN=sP=bas=haut=0;if(SO.n&&!o.auto)pose(0);return}if(d>250)return;sT+=d;sN++;sP=Math.max(sP,d);if(sT<1000)return;const f=1000*sN/sT,vise=Math.min(60,o.ipsMax>0?o.ipsMax:60),regulier=sP<1300/f;sT=sN=sP=0;SO.ips=f;if(repos>0){repos--;return}
   if(f<vise*.96){haut=0;if(++bas<3||SO.n>=SO.max||SO.butee)return;bas=0;if(!SO.n)f0=f;/* a screen that shows 50 pictures a second and no more: nothing to gain, the beauty comes back */if(SO.n===4&&f<f0*1.03&&regulier){SO.butee=true;pose(0);return}if(n-monte<9000)patience=Math.min(120,patience*2);pose(SO.n+1);repos=1}
   else{bas=0;if(!SO.n||f<vise*.985){haut=0;return}if(++haut<patience)return;haut=0;monte=n;pose(SO.n-1);repos=1}};SO.pose=pose;
  RN.apres=()=>{images();if(RN.ile)RN.portee=portee(R.E);const n=performance.now(),d=n-der;der=n;/* the quality chosen in the options */if(RN.ile){const v=NV();if(v!==R.nom||!SO.mis){SO.mis=true;R.niveau(v);pose(SO.n)}}

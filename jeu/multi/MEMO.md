@@ -10,3 +10,6 @@
 - Dans `en-attente/` : murs jamais noirs, dalles de La Fonderie, grande ombre dessinée par morceaux.
 ## Reste
 Grands murs flous de près (Cité, Ruines) ; sapins à grosses palmes (Scierie) ; Coude-à-Coude : cadres et fenêtres qui flottent, tache blanche au sol ; textes de map qui disent une heure alors qu'elle est tirée au sort ; passer sous 500 dessins (Marché, Cité, Ruines, Bourg) ; deux ordinateurs voient-ils le même ciel ? (jamais essayé)
+
+## Mis de côté (28 déc., « maps multi plus belles » retiré de la V2.7)
+`plus-tard/` : murs nets de Cité et Ruines (`murs_nets.patch`, code jamais essayé dans la page), les images à prendre (`multi_vues.cjs`) et tout pour reprendre (`NOTE.md`).

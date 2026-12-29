@@ -1,10 +1,13 @@
-# EN ATTENTE : travail du 27 décembre au soir, PAS encore en ligne
-Deux lots séparés. `construire.sh --attente` pose le lot 1 par-dessus sans toucher aux dossiers ; `--attente --interieurs` pose les deux.
-| Lot | Contenu | État |
-|---|---|---|
-| **1. `code/`** (20 fichiers) | Fluidité de l'île (saccades, chargement, réglage qui s'adapte seul, compteur F8 et F9) ; multi (murs jamais noirs, dalles de La Fonderie, grande ombre par morceaux) | fluidité essayée seule, 0 erreur ; ensemble : Le Moulin et La Fonderie joués jusqu’au bout par des bots, 0 erreur (28 déc.) ; île et images pas encore essayées |
-| **2. `interieurs/`** | 55 bâtiments meublés, château, stade, sapins | essayé seul, 0 erreur. **Ne marche qu'avec ses photos et modèles** (`fichiers/atelier/S/v27/v27/dedans/`) : sans eux, « Error: fichier dd_plancher.webp » |
+# EN ATTENTE : V2.7 de l'île, PRÊTE À PUBLIER, pas en ligne (28 déc., 01 h 02 UTC)
+S = /tmp/claude-0/s/676820219990/scratchpad ; V = S/v27/v27. `code/` = lot 1 (fluidité, multi), `interieurs/` = lot 2 (55 bâtiments meublés) ; les objets reposés (île 28) sont dans les données de V.
+1. **Lot 1** : bon. Partie à 59 bots finie, 0 erreur (programme e725e2e3…, version lisible du même code). Publication : conversation principale.
+2. **Lot 2 + objets reposés** : prêts. Programme md5 **7bd19147024bab7829a15143a33d4a46** (5,4 Mo). Partie à 59 bots finie, 0 erreur, 1 tireur d'élite immobile (posté). Joueur pressé (`tot`) : `vite` faux aux états 0, 1 et 2, 318 matières, 0 refusée.
+3. **Fabriquer** : `bash jeu/outils/construire.sh --attente --interieurs` (si le code a bougé depuis, le md5 change : rejouer `br59` et `tot`). **Publier** : `python3 jeu/outils/publier.py --liste /tmp/claude-0/s/676820219990/scratchpad/v27/v27/data/fichiers.json` (178 fichiers). Ne pas relancer donnees_m2.py. Paquet déjà préparé : V/publie/jeu/sortie/lien.
+4. **Poids** : site environ 998 Mo sur 1000, 61 fichiers ôtés. Marge 2 Mo ; ôter l'ancienne île en rendra.
+5. **Portes** : 152, 151 bonnes ; la 152e (maison_gra_21) est le 2e battant d'une porte double, connu. Coffres : 282 à 295 par partie (308 avant). Portes et passages île / ancienne île en solo, duo, trio : 0 erreur, joués sur 0135ae97…, le même programme avant trois petites retouches (jeu.js, presse.js, temoin.js).
+6. **Pièges trouvés** : `etapes/mesure.cjs` écrivait portes et coffres dans v27/tout au lieu de v27/v27 : corrigé dans V, PAS dans jeu/outils/etapes. `temoin` coupait un if/else dans code/jeu.js : réparé ; construire.sh affiche quand même le md5 de l'ancien programme quand il échoue. `jeu/sortie` est partagé : une autre fabrication y a remplacé mon programme une fois.
+7. **Défaut vu, pas réparé (bugs à la fin)** : les 12 quads sont en double, le 2e flotte 2,6 m au-dessus du premier (présents dans `vehicules` ET dans `quads` de m2_placements.json) ; sans doute déjà là avant (38 véhicules aussi dans l'ancien essai).
+8. **Images** (V/vues/planche_dehors.jpg, planche_dedans.jpg), prises AVANT les objets reposés : rien de violet ni de troué ; murs du château très sombres. Château, stade et parking pas visibles dehors (cachés par les arbres).
+9. **PAS vérifié** : images avec les objets reposés ; vrai PC, téléphone, fluidité réelle ; mode `--normal` ; zombies et Escarmouche avec ce programme. Toutes les portes dans une seule page : la mémoire de la machine a lâché deux fois, faites en 4 pages.
+10. **À sauver** : V/pret (4 fichiers), V/dedans/modeles/immeuble_coin_m3.*, V/data ne sont que sur cette machine. Anciennes données : V/garde/avant28.
 `horloge.js` réunit deux versions à la main (multi et île) : à regarder en premier si une ombre est fausse.
-## Première tâche conseillée (une seule équipe)
-1. Lot 1 : `construire.sh --attente`, essais `partie` (`HASH=#g2 MAPS=cite,ruines,quai7 VIDE=1`) et `br59` (`HASH=#m2 VIDE=1`), quelques images des ombres. 0 erreur : copier `code/*.js` dans leurs dossiers, `index.py`, `publier.py`, mettre en ligne aux adresses cachées, vider `code/`.
-2. Lot 2 ensuite : « Atelier de l'île » dans `../outils/MEMO.md` (murs, portes et coffres à remesurer ; environ 12 Mo de plus, le site a 986 Mo sur 1000 : faire de la place avant).

@@ -1,0 +1,562 @@
+{
+"bus": [
+{
+"uid": "14fe03d792914d51b6c6250b393c44fd",
+"nom": "Generic Town Bus",
+"auteur": "own.guest",
+"licence": "CC Attribution",
+"faces": 55542,
+"likes": 1115
+},
+{
+"uid": "36646fcf41da498ca24a02f4b6fb1d95",
+"nom": "City Bus - rigged | РоАЗ-5236",
+"auteur": "Yo.Ri",
+"licence": "CC Attribution",
+"faces": 5564,
+"likes": 668
+},
+{
+"uid": "d9df5cfa079f4da8a18ef1372c00d01c",
+"nom": "Modular City Road Pack – Game Ready",
+"auteur": "Salah3D",
+"licence": "CC Attribution",
+"faces": 9402,
+"likes": 524
+},
+{
+"uid": "2f52ea53c58e455f9b69d11f58763c96",
+"nom": "City Props Collection (volume 2)",
+"auteur": "TampaJoey",
+"licence": "CC Attribution",
+"faces": 52212,
+"likes": 423
+},
+{
+"uid": "310c806355814c3794f5e3022b38db85",
+"nom": "Free Low Poly Simple Urban City 3D Asset Pack",
+"auteur": "Syoma Pozdeev",
+"licence": "CC Attribution",
+"faces": 37780,
+"likes": 389
+},
+{
+"uid": "050e8acd0bbc4da0902a8a874ef10fca",
+"nom": "Isuzu Erga Mio bus",
+"auteur": "own.guest",
+"licence": "CC Attribution",
+"faces": 3434,
+"likes": 375
+}
+],
+"car": [
+{
+"uid": "3c9c813fedba4f5caf3fe8cefee1bd0c",
+"nom": "FREE 1940s City Bus/Coach (White Motor Co.)",
+"auteur": "Libau Media",
+"licence": "CC Attribution",
+"faces": 75725,
+"likes": 117
+},
+{
+"uid": "b51273fe6c19486eb71e95bc9c5c7032",
+"nom": "1998 Hyundai Aero Space Coach Bus",
+"auteur": "ImperialBlue3D",
+"licence": "CC Attribution",
+"faces": 2250,
+"likes": 89
+},
+{
+"uid": "89866d7d4a314f1f81b024280b1cf416",
+"nom": "Coach bus",
+"auteur": "own.guest",
+"licence": "CC Attribution",
+"faces": 11210,
+"likes": 59
+},
+{
+"uid": "650bfb150cd84e2f9d61e4f51541b855",
+"nom": "Halo 2 bus",
+"auteur": "42manako",
+"licence": "CC Attribution",
+"faces": 1452,
+"likes": 27
+},
+{
+"uid": "c794a70aeaa54685ab3f53a4ec4dbc2f",
+"nom": "2006 Hyundai Super Aero Space City",
+"auteur": "asian3dmodel",
+"licence": "CC Attribution",
+"faces": 3938,
+"likes": 22
+},
+{
+"uid": "232aeedf868b4e70b864bc4a8f24170a",
+"nom": "Greyhound GX-1 - Bus Simulator: Original",
+"auteur": "Villanueva-Jonatan-32621",
+"licence": "CC Attribution",
+"faces": 65033,
+"likes": 6
+}
+],
+"voiture": [
+{
+"uid": "1f50f0d6ec5a493d8e91d7db1106b324",
+"nom": "City",
+"auteur": "SpatialNeglect",
+"licence": "CC Attribution",
+"faces": 80408,
+"likes": 3132
+},
+{
+"uid": "5c17c582ef9549798f694b660feea42a",
+"nom": "Kiri '86 - Low poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 20319,
+"likes": 802
+},
+{
+"uid": "7fd6e15785fa4aa9bfd6e31eb7c97ba6",
+"nom": "Kiri '10 - Low poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 13035,
+"likes": 299
+},
+{
+"uid": "2866efdfa943484391ef8313768e074d",
+"nom": "Urban '10 - Low poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 16577,
+"likes": 185
+},
+{
+"uid": "b92072c8cd9d4ee6b3c0be45de48223c",
+"nom": "Kiri '94 - Low Poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 14646,
+"likes": 153
+},
+{
+"uid": "64d5d6f074a84717ac6d764f35c95285",
+"nom": "Kiri '94 Racemod - Low Poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 18042,
+"likes": 141
+}
+],
+"camionnette": [
+{
+"uid": "09d718c9cf72401b8534d265a06a803f",
+"nom": "Shvan '92 - Low poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 23045,
+"likes": 1390
+},
+{
+"uid": "2856dd3c61f940909dced9a5c0379484",
+"nom": "Shvan '92 Ambulance - Low Poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 25943,
+"likes": 783
+},
+{
+"uid": "a350a422d200485ea57778dc42139edc",
+"nom": "French delivery van - Low poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 6963,
+"likes": 395
+},
+{
+"uid": "ebe7c5e98a7448b5abb2eaf0cb22b766",
+"nom": "Low Poly Small car",
+"auteur": "scailman",
+"licence": "CC Attribution",
+"faces": 7292,
+"likes": 216
+},
+{
+"uid": "2b8cda7a787d4c2ca8ea51f9baa4a1ec",
+"nom": "Low-Poly AS \"Val\"",
+"auteur": "notcplkerry",
+"licence": "CC Attribution",
+"faces": 6363,
+"likes": 122
+},
+{
+"uid": "aeb2699532b4402e8b75ec8888b800b9",
+"nom": "Low-Poly Sedan car",
+"auteur": "scailman",
+"licence": "CC Attribution",
+"faces": 6348,
+"likes": 111
+}
+],
+"pickup": [
+{
+"uid": "3faaa2d47c79432c88dfcd26c5b562c5",
+"nom": "Dz 18",
+"auteur": "sandracorvus",
+"licence": "CC Attribution",
+"faces": 4656,
+"likes": 136
+},
+{
+"uid": "7e3ca54fb0bd40e9af69db7d719d8ad5",
+"nom": "PSX/PS1 Rusty Cars",
+"auteur": "domi",
+"licence": "CC Attribution",
+"faces": 2482,
+"likes": 38
+},
+{
+"uid": "e549600391eb46b1aad1099fd39cffdc",
+"nom": "low poly pickup -blockbench (all formats)",
+"auteur": "Artbor",
+"licence": "CC Attribution",
+"faces": 6336,
+"likes": 29
+},
+{
+"uid": "ccc4ed18e7a94bdebf7d1fe46bbe64d9",
+"nom": "Old truck",
+"auteur": "UlissesVinicios",
+"licence": "CC Attribution",
+"faces": 5204,
+"likes": 22
+},
+{
+"uid": "4da5409804e54308b89dd980ac156f16",
+"nom": "Muteki Taiga Pickup Rusty [Low Poly]",
+"auteur": "Scigh-on",
+"licence": "CC Attribution",
+"faces": 10175,
+"likes": 14
+},
+{
+"uid": "813647cb02614fa3bcd6c3401bd69f02",
+"nom": "Old Pickup Truck",
+"auteur": "Pivoga",
+"licence": "CC Attribution",
+"faces": 4262,
+"likes": 3
+}
+],
+"camion": [
+{
+"uid": "72caf995b6064890b7bc62371cc79f36",
+"nom": "Unimog Truck",
+"auteur": "Levi Giovani",
+"licence": "CC Attribution",
+"faces": 18048,
+"likes": 47
+},
+{
+"uid": "34266603acc1418ba0ad8776b6df9269",
+"nom": "Low Poly Cargo Truck",
+"auteur": "Pyber Studio",
+"licence": "CC Attribution",
+"faces": 1244,
+"likes": 1
+}
+],
+"semi": [
+{
+"uid": "43876b554e364239baff169fbb40548c",
+"nom": "Truck Wheels",
+"auteur": "HGowl",
+"licence": "CC Attribution",
+"faces": 5986,
+"likes": 251
+},
+{
+"uid": "9d446fa31b4b4b7886b9f7383c928c7f",
+"nom": "Vintage Train Bogie.",
+"auteur": "Sassiska",
+"licence": "CC Attribution",
+"faces": 20400,
+"likes": 92
+},
+{
+"uid": "34ce748d9a4b4de7b035cfe5cb97f5d1",
+"nom": "MAN TGX 2010 V8 – High-Detail Semi-Truck",
+"auteur": "DevPoly3D",
+"licence": "CC Attribution",
+"faces": 37692,
+"likes": 90
+},
+{
+"uid": "055c6431cdaa440f85e2ac588c4a5ea8",
+"nom": "Gas Tanker",
+"auteur": "Unknown Canadian",
+"licence": "CC Attribution",
+"faces": 43729,
+"likes": 59
+},
+{
+"uid": "738d0e2db6584fe39d4bf9b284c7b614",
+"nom": "Simple tank trailer",
+"auteur": "AndersonCardoso",
+"licence": "CC Attribution",
+"faces": 4144,
+"likes": 51
+},
+{
+"uid": "9a7315c51eed4da7b9032e0e7bf348f4",
+"nom": "BAZ-6909",
+"auteur": "SanderWolf",
+"licence": "CC Attribution",
+"faces": 25224,
+"likes": 31
+}
+],
+"citerne": [
+{
+"uid": "d1a986c5d7f34d9eb027e612502c4874",
+"nom": "M978 HEMTT",
+"auteur": "42manako",
+"licence": "CC Attribution",
+"faces": 8477,
+"likes": 191
+},
+{
+"uid": "41ac5e159b5a49819206f196509c0427",
+"nom": "Frieghtliner Oil Tanker",
+"auteur": "ROGUE",
+"licence": "CC Attribution",
+"faces": 7930,
+"likes": 58
+},
+{
+"uid": "2b87535b2a7148b596a10f22e1c6354d",
+"nom": "German V3000 Low-Poly Truck",
+"auteur": "Red Fox / nokillnando",
+"licence": "CC Attribution",
+"faces": 37617,
+"likes": 48
+},
+{
+"uid": "9d4df5dc5c8d4443850ff900024b01fa",
+"nom": "Military Truck Pack Low Poly Pack",
+"auteur": "KidBi-Gaming",
+"licence": "CC Attribution",
+"faces": 43598,
+"likes": 2
+},
+{
+"uid": "c708780b0fe94ff99a01fa260efe0ba0",
+"nom": "Fuel Tanker Truck Ungroup",
+"auteur": "3DMODEL",
+"licence": "CC Attribution",
+"faces": 33052,
+"likes": 0
+}
+],
+"ambulance": [
+{
+"uid": "2856dd3c61f940909dced9a5c0379484",
+"nom": "Shvan '92 Ambulance - Low Poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 25943,
+"likes": 783
+},
+{
+"uid": "9b8a51478e404a3594e11584b90a0e91",
+"nom": "Low Poly Car Set",
+"auteur": "BetelgeuseMan",
+"licence": "CC Attribution",
+"faces": 32674,
+"likes": 421
+},
+{
+"uid": "310c806355814c3794f5e3022b38db85",
+"nom": "Free Low Poly Simple Urban City 3D Asset Pack",
+"auteur": "Syoma Pozdeev",
+"licence": "CC Attribution",
+"faces": 37780,
+"likes": 389
+},
+{
+"uid": "cb7640039e7a40679a53be705ebff50e",
+"nom": "Free Low Poly Vehicles Pack",
+"auteur": "RgsDev",
+"licence": "CC Attribution",
+"faces": 39644,
+"likes": 308
+},
+{
+"uid": "46ebb084bed64843b8311d87fb0459d4",
+"nom": "Shvan 92 Custom - Low poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 25155,
+"likes": 246
+},
+{
+"uid": "517c71f55eeb40bfb138c75640f45f64",
+"nom": "L-P Car Crash Scene",
+"auteur": "EdwiixGG",
+"licence": "CC Attribution",
+"faces": 25492,
+"likes": 205
+}
+],
+"depanneuse": [
+{
+"uid": "5cba208001c64e8ea164f89e4dde91e7",
+"nom": "Lightbody '90 MD Tow Truck - Low poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 26150,
+"likes": 154
+},
+{
+"uid": "cfdd696ab7874b40b2d420cdb6c39062",
+"nom": "Tow Truck",
+"auteur": "Dakta.Grower.Nzl",
+"licence": "CC Attribution",
+"faces": 81461,
+"likes": 54
+},
+{
+"uid": "a2e5cdccebba4bdbb76039feb06c34aa",
+"nom": "longnose cab (burnout 3)",
+"auteur": "amogusstrikesback2",
+"licence": "CC Attribution",
+"faces": 5840,
+"likes": 41
+},
+{
+"uid": "72734faad3a040d9aeb8a1c548538e6e",
+"nom": "tow truck (burnout 1)",
+"auteur": "amogusstrikesback2",
+"licence": "CC Attribution",
+"faces": 2964,
+"likes": 40
+},
+{
+"uid": "294d3aece350442d9ea9b9e4acb6f8b4",
+"nom": "Mater",
+"auteur": "Mona x Supercars",
+"licence": "CC Attribution",
+"faces": 13936,
+"likes": 27
+},
+{
+"uid": "757d041f1f0045d5a4c532b469a09684",
+"nom": "Tow Truck - Construction Sim 2017",
+"auteur": "Villanueva-Jonatan-32621",
+"licence": "CC Attribution",
+"faces": 14712,
+"likes": 18
+}
+],
+"chariot": [
+{
+"uid": "8ab650b3982243f8b661142de50f79c9",
+"nom": "Forklift low poly",
+"auteur": "Ricardo Sanchez",
+"licence": "CC Attribution",
+"faces": 4426,
+"likes": 525
+},
+{
+"uid": "060f3f8bc7de4e6ca2f348d414702e9d",
+"nom": "Forklift Truck",
+"auteur": "louis-muir",
+"licence": "CC Attribution",
+"faces": 9645,
+"likes": 267
+},
+{
+"uid": "69a8bf23d8d841299045bf2f8001cf84",
+"nom": "Pallets and plastic barrels",
+"auteur": "HGowl",
+"licence": "CC Attribution",
+"faces": 37036,
+"likes": 236
+},
+{
+"uid": "20d69358f05d4d4d8c8447b013d11a97",
+"nom": "Forklift_TS",
+"auteur": "DanixsDesigner",
+"licence": "CC Attribution",
+"faces": 948,
+"likes": 214
+},
+{
+"uid": "94e21059f00c4e989c6403ada034516e",
+"nom": "Warehouse Forklift Gameready",
+"auteur": "Kamran Mughal",
+"licence": "CC Attribution",
+"faces": 7786,
+"likes": 198
+},
+{
+"uid": "5dc8cc11062c4ce59b8e93eb24a11cf9",
+"nom": "Forklift",
+"auteur": "Zell-Wu",
+"licence": "CC Attribution",
+"faces": 5189,
+"likes": 175
+}
+],
+"tracteur": [
+{
+"uid": "fe97d02daaac44bea0caffc4f1cb93a4",
+"nom": "Tractor - game asset",
+"auteur": "piscopancer",
+"licence": "CC Attribution",
+"faces": 2186,
+"likes": 61
+},
+{
+"uid": "bb5315eb208345be8265032651d734ed",
+"nom": "Tractor - Farmer's Best Friend",
+"auteur": "3dsofsan",
+"licence": "CC Attribution",
+"faces": 8404,
+"likes": 46
+},
+{
+"uid": "6a585922ed344639824958d82d15d0f5",
+"nom": "Tractor Low Poly",
+"auteur": "bhagathgoud",
+"licence": "CC Attribution",
+"faces": 4808,
+"likes": 44
+},
+{
+"uid": "675258ef52724a8da076eb73d284f6e9",
+"nom": "Plow_lowpoly",
+"auteur": "Vebis_V_stolb_GT",
+"licence": "CC Attribution",
+"faces": 866,
+"likes": 6
+},
+{
+"uid": "ce8df28df8f04f43991cc7c3c64e3479",
+"nom": "Tractor (Low Poly)",
+"auteur": "Rabit",
+"licence": "CC Attribution",
+"faces": 4046,
+"likes": 6
+},
+{
+"uid": "b3ed2a4e851948929e15363579ea775b",
+"nom": "Farm Combiner – 3D Modeled & Textured",
+"auteur": "Parham Mazloumin",
+"licence": "CC Attribution",
+"faces": 19422,
+"likes": 5
+}
+]
+}

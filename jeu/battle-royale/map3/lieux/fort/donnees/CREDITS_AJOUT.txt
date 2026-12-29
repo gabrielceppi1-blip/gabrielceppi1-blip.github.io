@@ -1,0 +1,4 @@
+FORT-SILENCE : matieres CC0 de Poly Haven (https://polyhaven.com, licence CC0), reprises et recolorees par nous :
+- sandstone_blocks_05 -> fs_pierre ; medieval_blocks_05 -> fs_vieux ; cobblestone_floor_04 -> fs_pave ; clay_roof_tiles_02 -> fs_tuile
+Feuille de lierre, d'herbe et de fleurs (fs_feuille) : dessinee par nous. Tous les modeles fs_* et entrepot_fs_* : a nous.
+Reutilises : objets et matieres tf_* (TOLE-FROIDE) et bf_* (BETON-FRAIS), credits dans leurs dossiers.

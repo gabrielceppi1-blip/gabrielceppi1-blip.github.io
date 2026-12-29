@@ -1,5 +1,5 @@
 # Où est quoi : photos, modèles 3D, sons
-Refait par `jeu/outils/fichiers.py index`. Un nom de fichier est unique dans tout le jeu. `.bin.z` = modèle 3D compressé ; le `.json` du même nom dit ce qu'il contient. `atelier/` = de quoi refaire Montambre 2 (voir `jeu/outils/MEMO.md`).
+Refait par `jeu/outils/fichiers.py index`. Un nom de fichier est unique dans tout le jeu. `.bin.z` = modèle 3D compressé ; le `.json` du même nom dit ce qu'il contient.
 
 | Dossier | Fichiers | Exemples |
 |---|---|---|

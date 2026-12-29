@@ -1,7 +1,7 @@
 // The one command for the hour and the weather. Whoever makes the match draws a number (tire); everybody else receives that number and has the same sky, to the second.
 import {etat,tirage,TEMPS_CLAIR} from './heure.js';
 /** The five weathers. A word is enough: 'clair', 'nuages', 'brume', 'pluie', 'neige'. */
-export const TEMPS={clair:{},nuages:{nuages:.66},brume:{nuages:.30,brume:.75},pluie:{nuages:.95,pluie:.85,mouille:1,flaques:.9},neige:{nuages:.90,neige:.80,manteau:.9}};
+export const TEMPS={clair:{},/* the four skies of the great map, for the pictures (heure.js, AMBIANCES) */matin:{nuages:.35},dore:{nuages:.51},rose:{nuages:.45},voile:{nuages:.31,brume:.34},nuages:{nuages:.66},brume:{nuages:.30,brume:.75},pluie:{nuages:.95,pluie:.85,mouille:1,flaques:.9},neige:{nuages:.90,neige:.80,manteau:.9}};
 /** What the picture needs, for an hour (0 to 24) and a weather: a word, or numbers. force: 0 to 1, how strong. */
 export function moment(heure,temps='clair',force=1){const w=typeof temps==='string'?TEMPS[temps]:temps;if(!w)throw Error('temps '+temps);const m={...TEMPS_CLAIR};for(const k in w)m[k]=k==='nuages'?m[k]+(w[k]-m[k])*force:w[k]*force;return etat(heure,m)}
 /** By the one who makes the match: a whole number, sent to the others with the map. */
