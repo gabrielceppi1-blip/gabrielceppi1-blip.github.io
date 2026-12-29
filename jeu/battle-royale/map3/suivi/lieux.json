@@ -7,11 +7,9 @@
 "e": 3,
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
-"vertige_V2-8-9-9_1",
-"vertige_V2-8-9-9_2",
-"vertige_V2-8-9-9_3",
-"vertige_V2-8-9-9_4",
-"vertige_V2-8-9-9_5"
+"vertige_V3-1_1",
+"vertige_V3-1_2",
+"vertige_V3-1_3"
 ]
 },
 {
@@ -84,8 +82,7 @@
 "e": 3,
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
-"gare-minuit_V3_1",
-"gare-minuit_V3_2"
+"gare-minuit_V3-1_1"
 ]
 },
 {
@@ -143,7 +140,8 @@
 "e": 3,
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
-"sang-froid_V2-8-9-9-2_1"
+"sang-froid_V3-1_1",
+"sang-froid_V3-1_2"
 ]
 },
 {
@@ -154,7 +152,7 @@
 "e": 3,
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
-"dernier-rang_V2-8-9-9-4_1"
+"dernier-rang_V3-1_1"
 ]
 },
 {
@@ -211,6 +209,143 @@
 "t": "Posé sur la map, tu peux y aller.",
 "p": [
 "botte-dor_V3_1"
+]
+},
+{
+"n": "LES GÉANTES",
+"q": "Les deux grandes tours",
+"x": 394,
+"y": -78,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"les-gantes_V3-1_1",
+"les-gantes_V3-1_2",
+"les-gantes_V3-1_3"
+]
+},
+{
+"n": "LE LAC",
+"q": "Le lac et son île",
+"x": 290,
+"y": 330,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-lac_V3-1_1",
+"le-lac_V3-1_2"
+]
+},
+{
+"n": "LE VIEIL AQUEDUC",
+"q": "Un aqueduc en ruine",
+"x": -140,
+"y": -496,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-vieil-aqueduc_V3-1_1"
+]
+},
+{
+"n": "L'OBSERVATOIRE",
+"q": "Coupole et télescope",
+"x": 456,
+"y": 416,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"lobservatoire_V3-1_1"
+]
+},
+{
+"n": "LE GRAND ÉCRAN",
+"q": "Cinéma en plein air",
+"x": 330,
+"y": -540,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-grand-cran_V3-1_1",
+"le-grand-cran_V3-1_2"
+]
+},
+{
+"n": "LE BATEAU ÉCHOUÉ",
+"q": "Surprise",
+"x": -528,
+"y": -160,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-bateau-chou_V3-1_1"
+]
+},
+{
+"n": "LA CABANE DANS LES ARBRES",
+"q": "Surprise",
+"x": 685,
+"y": -273,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"la-cabane-dans-les-arbres_V3-1_1"
+]
+},
+{
+"n": "LE CAMPEMENT",
+"q": "Surprise",
+"x": -298,
+"y": -284,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-campement_V3-1_1"
+]
+},
+{
+"n": "LA MONTGOLFIÈRE",
+"q": "Surprise",
+"x": 634,
+"y": 164,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"la-montgolfire_V3-1_1"
+]
+},
+{
+"n": "CLAIR-ALLÉE",
+"q": "Lotissement, et sa cave secrète",
+"x": 465,
+"y": -730,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"clair-alle_V3-1_1",
+"clair-alle_V3-1_2"
+]
+},
+{
+"n": "MARÉE-BASSE",
+"q": "La plage",
+"x": 117,
+"y": -806,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"mare-basse_V3-1_1"
+]
+},
+{
+"n": "PIERRE-FENDUE",
+"q": "La carrière",
+"x": -440,
+"y": 830,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"pierre-fendue_V3-1_1"
 ]
 }
 ]

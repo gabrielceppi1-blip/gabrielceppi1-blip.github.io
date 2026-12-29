@@ -1,7 +1,11 @@
 {
-"version": "V3",
-"maj": "11 h 42",
+"version": "V3.1",
+"maj": "17 h 08",
 "news": [
+[
+"17 h 08",
+"V3.1 en ligne : lac et son île, deux grandes tours, aqueduc, observatoire, cinéma, bateau échoué, cabane dans les arbres, montgolfière, quêtes secrètes, vraies routes et mobilier de rue."
+],
 [
 "11 h 42",
 "V3 en ligne : port, gare, usine et entrepôts refaits, scierie et ferme neuves. Hôpital en réparation d'après la vidéo : un seul sol."
@@ -29,10 +33,6 @@
 [
 "6 h 50",
 "7 immeubles neufs du centre-ville construits, bientôt posés. Hôpital, manoir, fête et grande place : équipes au travail."
-],
-[
-"6 h 33",
-"4 équipes reprennent la map : aérodrome, hôpital, manoir, fête foraine. Je refais les immeubles du centre-ville moi-même."
 ]
 ]
 }
