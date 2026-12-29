@@ -143,21 +143,6 @@
 ]
 },
 {
-"n": "COUDE-À-COUDE",
-"q": "Hameau de bois",
-"x": -880,
-"y": 250,
-"e": 1,
-"t": "L’équipe y travaille."
-},
-{
-"n": "GARDE-À-VOUS",
-"q": "Caserne",
-"x": -690,
-"y": 545,
-"e": 0
-},
-{
 "n": "SANG-FROID",
 "q": "Hôpital",
 "x": 90,
@@ -184,8 +169,8 @@
 "q": "Fête foraine",
 "x": -225,
 "y": -717,
-"e": 1,
-"t": "L’équipe y travaille.",
+"e": 2,
+"t": "Finie, elle part au prochain envoi avec l’hôpital.",
 "p": [
 "grand-frisson_V2-8-9-9_1"
 ]
@@ -212,13 +197,5 @@
 "p": [
 "vent-debout_V2-8-9-9_1"
 ]
-},
-{
-"n": "MARÉE-BASSE",
-"q": "Bord de mer",
-"x": 117,
-"y": -804,
-"e": 1,
-"t": "L’équipe y travaille."
 }
 ]
