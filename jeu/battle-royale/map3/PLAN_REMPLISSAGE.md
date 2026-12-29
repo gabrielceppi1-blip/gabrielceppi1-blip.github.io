@@ -7,4 +7,4 @@
 5. **Lieux pauvres, un par un** (`remplit/lieux/`) : LE VIEIL AQUEDUC, LE LAC, LE PONT CASSÉ, LES GÉANTES, PIERRE-FENDUE, FORT-SILENCE, MARÉE-BASSE, LE GRAND ÉCRAN, BOTTE-D'OR, PLEIN-PHARE, COUP-FRANC.
 6. **Le chef** : tout poser ensemble, partie entière avec 59 bots, photos À PIED partout, réparer, envoyer la V3.4.
 **Plus tard, dans l'ordre** : mots des contrats par-dessus les noms sur la carte, fond du menu, parking de l'école, meubles des cabanons, puis `jeu/FEUILLE_DE_ROUTE.md`.
-**Équipes** : 4 au plus, un sujet chacune, 35 étapes ou 230 000 de mémoire, mémo, arrêt, équipe neuve (`remplit/conso.py` lit les compteurs). Consigne commune : `remplit/COMMUN.md`.
+**Équipes** : 4 au plus, un sujet chacune, 35 étapes ou 200 000 de mémoire, mémo, arrêt, équipe neuve (`remplit/conso.py` lit les compteurs). Consigne commune : `remplit/COMMUN.md`.
