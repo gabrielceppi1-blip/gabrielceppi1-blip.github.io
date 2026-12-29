@@ -132,13 +132,6 @@
 ]
 },
 {
-"n": "PIERRE-FENDUE",
-"q": "Carrière",
-"x": -440,
-"y": 830,
-"e": 0
-},
-{
 "n": "MORTE-LUNE",
 "q": "Manoir",
 "x": -356,
@@ -148,13 +141,6 @@
 "p": [
 "morte-lune_V2-8-9-9_1"
 ]
-},
-{
-"n": "BOIS-DEBOUT",
-"q": "Scierie",
-"x": 690,
-"y": 690,
-"e": 0
 },
 {
 "n": "COUDE-À-COUDE",
@@ -181,27 +167,6 @@
 "p": [
 "sang-froid_V2-8-9-9-2_1"
 ]
-},
-{
-"n": "BOTTE-D'OR",
-"q": "Serres et ferme",
-"x": 650,
-"y": 340,
-"e": 0
-},
-{
-"n": "CLAIR-ALLÉE",
-"q": "Lotissement",
-"x": 465,
-"y": -728,
-"e": 0
-},
-{
-"n": "PLEIN-PHARE",
-"q": "Station-service",
-"x": -228,
-"y": 221,
-"e": 0
 },
 {
 "n": "DERNIER-RANG",
@@ -236,13 +201,6 @@
 "cent-marches_V2-8-9-9_1",
 "cent-marches_V2-8-9-9_2"
 ]
-},
-{
-"n": "BONNE-AFFAIRE",
-"q": "Marché couvert",
-"x": -154,
-"y": -347,
-"e": 0
 },
 {
 "n": "VENT-DEBOUT",
