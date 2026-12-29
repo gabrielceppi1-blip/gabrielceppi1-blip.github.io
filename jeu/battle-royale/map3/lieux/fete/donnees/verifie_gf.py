@@ -239,8 +239,9 @@ if __name__=='__main__':
             for a in [i for i,t in enumerate(T_) if t==g]:
                 for p,n in proche(vu,*(int(c) for c in X[a]),260).items():
                     if p in ix and T_[ix[p]]!=g and (best is None or n<best[0]): best=(n,a,ix[p])
-            if best is None: rate.add(g);continue
-            _,a,b=best;li.append([min(a,b),max(a,b)]);pa[tr(a)]=tr(b)
+            if best is None:       # pas de chemin a pied : dire ou il s'arrete
+                a=next(i for i,t in enumerate(T_) if t==g);d=proche(vu,*(int(c) for c in X[a]),900);b=min(d,key=lambda p:p[2]);print('COUPE',sum(t==g for t in T_),'points ; cases a pied',len(d),'; point le plus bas',[round(float(b[0]*E+U0),1),round(float(b[1]*E+V0),1),round(float(b[2]*E+Z0),2)],'; depart',[round(float(X[a][0]*E+U0),1),round(float(X[a][1]*E+V0),1),round(float(X[a][2]*E+Z0),2)],flush=True);rate.add(g);continue
+            _,a,b=best;li.append([min(a,b),max(a,b)]);pa[tr(a)]=tr(b);rate.clear()
         gr=np.bincount([tr(i) for i in range(len(X))]);ok=[gr[tr(i)]>=5 for i in range(len(X))];nv=np.cumsum(ok)-1;li=[[int(nv[a]),int(nv[b])] for a,b in li if ok[a] and ok[b]];X=X[ok]
         json.dump(dict(points=[[round(float(p[0]*E+U0+E/2),2),round(float(p[1]*E+V0+E/2),2),round(float(p[2]*E+Z0),2),2] for p in X],liens=li,coffres=CO,cloture=clo,garde=garde),open(D+'donnees/bots_gf%s.json'%os.environ.get('SUITE',''),'w'));pa=list(range(len(X)))
         def tr(i):

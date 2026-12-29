@@ -573,3 +573,16 @@ Modèles 3D Sketchfab, licence Creative Commons Attribution 4.0, allégés et re
 - « Game-Ready Antique Globe » par Okapiguy, https://sketchfab.com/3d-models/game-ready-antique-globe-07c3e5fa70174f41b6a8298471ab27d7
 - « Victorian Street Lamp » par Luca Giardina, https://sketchfab.com/3d-models/victorian-street-lamp-d4006d2762ab434cb262d46d69433f1f
 Murs, sols et briques des immeubles : photos CC0 de Poly Haven (brick_wall_09 de Rob Tuytel et Matterfield, plastered_wall d’Amal Kumar, beige_wall_002 de Dimitrios Savva et Rico Cilliers), recolorées par nous. Enseignes : polices libres (OFL) Abril Fatface, Bebas Neue, Alfa Slab One, Limelight, Yeseva One, Pacifico, Rye.
+
+## Avions et engins de l’aérodrome (29 décembre)
+Modèles 3D Sketchfab, licence Creative Commons Attribution 4.0, allégés, recolorés et sans marques :
+- « Nord-Aviation N262 Fregate » par helijah, https://sketchfab.com/3d-models/nord-aviation-n262-fregate-8d66cde0c190433e9444a771e6115208
+- « Stampe S.V.4 » par helijah, https://sketchfab.com/3d-models/stampe-sv4-952733347b6d4a1d8ceb7c3b816dea82
+- « de Havilland DH.89 Dragon Rapide » par helijah, https://sketchfab.com/3d-models/de-havilland-dh89-dragon-rapide-6326334acdf940fbada7016e6565fe8c
+- « Piper Pa 28 "Cadet" » par helijah, https://sketchfab.com/3d-models/piper-pa-28-cadet-ba310f1e1ba349c7a54ab9db92e48970
+- « Piper Pa 18 » par helijah, https://sketchfab.com/3d-models/piper-pa-18-413e3f81b0db4e0ebba0f27490732770
+- « SNCASE SE.3130 Alouette II » par helijah, https://sketchfab.com/3d-models/sncase-se3130-alouette-ii-ebfc77d41a0641d6a4f422f23e8a4a36
+- « Zil 131 AC 40 » par Phobos, https://sketchfab.com/3d-models/zil-131-ac-40-aac70737c4f5478ebf9e14387a123214
+- « Airport Luggage Cart » par Dayvable, https://sketchfab.com/3d-models/airport-luggage-cart-d603df609698459a98d797b5a7618845
+- « Frieghtliner Oil Tanker » par ROGUE, https://sketchfab.com/3d-models/frieghtliner-oil-tanker-41ac5e159b5a49819206f196509c0427
+- « Tractor - game asset » par piscopancer, https://sketchfab.com/3d-models/tractor-game-asset-fe97d02daaac44bea0caffc4f1cb93a4

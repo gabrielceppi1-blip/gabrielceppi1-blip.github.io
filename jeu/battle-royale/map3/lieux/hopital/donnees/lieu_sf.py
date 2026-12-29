@@ -8,7 +8,8 @@ _k=_a.index("    a,b=PB.tourne([(13,-5)]");_e=_a.index('\n',_k);_a=_a[:_k]+"    
 _n="    NIV.clear();";assert _n in _a
 _a=_a.replace(_n,"""    X,Y=tunnel_xy(U,V);zp=ZB['centrale']-.17+ZL;plat=1-s01((np.maximum(abs(X-6.5)-6.4,abs(Y+14.5)-10.)-0.)/3.);HB=HB*(1-plat)+zp*plat;CREUX[0]=dedans_tunnel(X,Y,1.45)
     b_=PB.BAT['urgences'];c_,s_=math.cos(math.radians(b_['a'])),math.sin(math.radians(b_['a']));X_,Y_=(U-b_['u'])*c_+(V-b_['v'])*s_,-(U-b_['u'])*s_+(V-b_['v'])*c_;d_=np.maximum(abs(X_)-6.5,abs(Y_+10.4)-3.6);pl=1-s01(np.maximum(d_,0)/16.);HB=HB*(1-pl)+(ZB['urgences']-.17+ZL)*pl      # la cour des ambulances, plate sous l'auvent, puis 16 m de pente douce (7 avant : un talus de 1,6 m au bord de la rue)
-    for u_,v_,a_,hx_,hy_ in PARCS: c_,s_=math.cos(math.radians(a_)),math.sin(math.radians(a_));d_=np.maximum(abs((U-u_)*c_+(V-v_)*s_)-hx_,abs(-(U-u_)*s_+(V-v_)*c_)-hy_);pl=1-s01(d_/3.);HB=HB*(1-pl)+HB[d_<0].mean()*pl
+    for u_,v_,a_,hx_,hy_ in PARCS: c_,s_=math.cos(math.radians(a_)),math.sin(math.radians(a_));d_=np.maximum(abs((U-u_)*c_+(V-v_)*s_)-hx_,abs(-(U-u_)*s_+(V-v_)*c_)-hy_);amb=(u_,v_)==PARCS[0][:2];pl=1-s01(np.maximum(d_,0)/(7. if amb else 3.));HB=HB*(1-pl)+(ZB['urgences']-.17+ZL+.7 if amb else HB[d_<0].mean())*pl      # les places d'ambulances, en face des urgences : a mi-hauteur, pente douce des deux cotes
+
 """+_n,1).replace("H[I0:I1,J0:J1]=HB-fade*(dR<.5)*(DBM>.8)","H[I0:I1,J0:J1]=np.where(CREUX[0],ZB['centrale']+ZL-4.33,HB-fade*(dR<.5)*(DBM>.8))")
 ALLEES=[[(-31,16),(-50,8.5)],[(-31,16),(-38,24)],[(-31,16),(-20,22)],[(-31,16),(-26,3)]]
 ALLEE_E=[(4.6,-56.2),(3.4,-41.5),(.8,-27.)]      # l'allee d'honneur : du portail au parvis, entre l'administration et la pharmacie

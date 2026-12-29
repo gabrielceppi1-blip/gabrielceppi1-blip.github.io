@@ -27,8 +27,9 @@ rp("mural(0,-5.06,4.05,0),'linge',0,0,4.6,BL_,.1","mural(-2.2,-5.4,5.5,0),'linge
 rp("mural(-.2,-4.56,3.5,0),'pharmacie',0,0,4.6,BL_,.14","mural(-.2,-4.95,4.6,0),'pharmacie',0,0,4.4,VERT,.14")
 rp("'cafet',2.98,3.55,3.9,BL_,.1","'cafet',2.98,4.62,3.4,ROUGE,.12");rp("repere(P_[i],P_[(i+1)%8])[0],'cafet'","repere(P_[i],P_[(i+1)%8])[0].a(0,0,.36),'cafet'")
 for a in("'maternite',0,0,4.4,BL_","'labo',0,0,4.2,BL_","'admin',0,0,4.,BL_","'ecole',0,0,4.6,BL_"): rp(a,a[:-3]+"VERT")
+rp("mural(-6.,-6.62,3.55,0),'maternite',0,0,4.4","mural(1.2,-6.1,3.52,0),'maternite',0,0,3.8");rp("mural(0,-5.06,3.5,0),'admin',0,0,4.","mural(-3.85,-5.06,3.44,0),'admin',0,0,3.")
 # passerelle : vert et creme, petit toit d'ardoise
-i=t.index("def pont(B)");u=t[i:t.index("_p=noms.lire")];v=u.replace("ORANGE","VERT").replace("    neon(B,0,0,2.55","    [_tri(B,[(-h,-s*(w+.2),2.72),(h,-s*(w+.2),2.72),(h,0,3.45),(-h,0,3.45)],ARD,0,(0,-s*.5,1.)) for s in(-1,1)]\n    neon(B,0,0,2.55");t=t.replace(u,v)
+i=t.index("def pont(B)");u=t[i:t.index("_p=noms.lire")];v=u.replace("ORANGE","VERT").replace('B.face(r,[(-h,.18,0),(h,.18,0),(h,2.55,0),(-h,2.55,0)],VE)','FA.vitre(B,r,-h,h,.18,2.55,0,(3,3),FA.CLAIR)').replace("    neon(B,0,0,2.55","    [_tri(B,[(-h,-s*(w+.2),2.72),(h,-s*(w+.2),2.72),(h,0,3.45),(-h,0,3.45)],ARD,0,(0,-s*.5,1.)) for s in(-1,1)]\n    neon(B,0,0,2.55");t=t.replace(u,v)
 rp("COL=(VTENDRE,BL_,CIELP,BL_,ORANGE,BL_)","COL=(8,VERT,8,BL_,8,VERT)");rp(".replace('ORANGE,BLEU,BL_','ORANGE,CIELP,BL_')",".replace('ORANGE,BLEU,BL_','VERT,VERT,BL_')")
 rp("exec(_p)\n","_p=_p.replace("+repr("g%3==0 and en(B,r,'a%d'%(g%6),x,1.4,1.2)")+","+repr("None")+").replace("+repr("g%3==0 and sn(B,r,'a%d'%(g%6),x,1.4,1.2)")+","+repr("None")+").replace("+repr("COL[(g+j)%6]")+","+repr("(VERT if g%4==0 else 8)")+").replace("+repr("CR['jaune']")+","+repr("FA.ROUGE_B")+").replace('m=(MQ,BL)[(j//3)%2]','m=FA.ROUGE_B')\nexec(_p)\n")
 rp("for n in N:\n        e='entrepot_sf_'+n\n        try: ","for n in N:\n        e='entrepot_sf_'+n;CUR[0]=n\n        try: ")

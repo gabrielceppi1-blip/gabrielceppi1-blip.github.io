@@ -231,7 +231,7 @@ def pont(B):
     a,b_=PV_.tourne([(24.,0.)],*[BAT['aile_c'][q] for q in 'uva'])[0],PV_.tourne([(-12.,0.)],*[BAT['maternite'][q] for q in 'uva'])[0];L=math.dist(a,b_);h=L/2+.12;w=1.5
     bx(B,SOL,-h,h,-w,w,-.42,0,BB,"xXyYz",0,False);bx(B,SOL,-h,h,-w+.1,w-.1,0,.012,LI,"Z");bx(B,SOL,-h,h,-w-.06,w+.06,2.55,2.75,PE,"xXyYzZ",BL_,True);B.bloc(SOL,-h,h,-w,w,-.42,0.01,"xXyYzZ")
     for s in(-1,1):
-        r=R((0,s*w,0),(-s,0,0),(0,0,1));B.boite(r,-h,h,-.45,.18,-.05,.06,PE,"xXyYzZ",VERT);B.face(r,[(-h,.18,0),(h,.18,0),(h,2.55,0),(-h,2.55,0)],VE);n=max(3,round(2*h/1.7));[B.boite(r,-h+2*h*i/n-.05,-h+2*h*i/n+.05,.1,2.6,-.06,.06,PE,"xXzZ",BL_) for i in range(n+1)];B.boite(r,-h,h,1.0,1.06,-.05,.05,PE,"yYzZ",VERT);B.bloc(r,-h,h,0,1.06,-.04,.04,"zZY")
+        r=R((0,s*w,0),(-s,0,0),(0,0,1));B.boite(r,-h,h,-.45,.18,-.05,.06,PE,"xXyYzZ",VERT);FA.vitre(B,r,-h,h,.18,2.55,0,(3,3),FA.CLAIR);n=max(3,round(2*h/1.7));[B.boite(r,-h+2*h*i/n-.05,-h+2*h*i/n+.05,.1,2.6,-.06,.06,PE,"xXzZ",BL_) for i in range(n+1)];B.boite(r,-h,h,1.0,1.06,-.05,.05,PE,"yYzZ",VERT);B.bloc(r,-h,h,0,1.06,-.04,.04,"zZY")
     [_tri(B,[(-h,-s*(w+.2),2.72),(h,-s*(w+.2),2.72),(h,0,3.45),(-h,0,3.45)],ARD,0,(0,-s*.5,1.)) for s in(-1,1)]
     neon(B,0,0,2.55,0,1.4,True);B.dedans.append((-h,-w,h,w,-.1,2.5))
 _p=noms.lire('bat2_vt.py');_p=_p[_p.index('def parking'):];_p=_p[:_p.index('\ndef ',5)] if '\ndef ' in _p[5:] else _p
@@ -248,14 +248,14 @@ F_={'coeur':coeur,
  'aile_b':aile('aile_b',[('ookKS','aEook'),('ccccS','cEcsS'),('ccicS','cEccS'),('ccscS','cEccS'),('r=bbS','bEb=S')],SB,sig=('consult','ch1','ch2','ch3','rea')),
  'aile_c':aile('aile_c',[('KlolS','sEKah'),('ccccS','cEcsS'),('cciclS'[:5],'cEccS'),('ccscS','cEkcS')],SC,sig=('kine','ch1','ch2','ch3')),
  'urgences':boite_simple('urgences',style(Fb,lambda k:Fb,Fo,PE and Fb,BL_,ORANGE,None),int_urg,(2,14.),NM=4,plus=auvent_urg),
- 'maternite':aile('maternite',[('msmim','aEmsm'),('mmsm'+'m','iEmmm'),('mmimm','mElmm')],style(Fe,lambda k:Fb,Fo,Fb,BL_,ROSE,ROSE,mot=['ggggg','g','G','G','G','g','ggggg','fbf']),span=(-12.,8.),sig=('attente','ch1','ch2'),plus=lambda B:[ens(B,mural(-6.,-6.62,3.55,0),'maternite',0,0,4.4,VERT,.1)]+[(canape(B,10.2,y,z,-90,c),pots(B,9.2,-4.4,z,1,1.4,0,.7)) for z,y,c in((0.,1.4,ROSE),(4.2,-1.2,CIELP),(7.5,1.2,JPALE)) if B.pres]),
+ 'maternite':aile('maternite',[('msmim','aEmsm'),('mmsm'+'m','iEmmm'),('mmimm','mElmm')],style(Fe,lambda k:Fb,Fo,Fb,BL_,ROSE,ROSE,mot=['ggggg','g','G','G','G','g','ggggg','fbf']),span=(-12.,8.),sig=('attente','ch1','ch2'),plus=lambda B:[ens(B,mural(1.2,-6.1,3.52,0),'maternite',0,0,3.8,VERT,.1)]+[(canape(B,10.2,y,z,-90,c),pots(B,9.2,-4.4,z,1,1.4,0,.7)) for z,y,c in((0.,1.4,ROSE),(4.2,-1.2,CIELP),(7.5,1.2,JPALE)) if B.pres]),
  'parking':parking2,'enfants':enfants,
  'ancienne':aile('ancienne',[('cc=EbSl'.replace('E','S'),'cc=E=Sb'.replace('E=','El')),('ql=c=cb','c=qEbll')],style(PIE,lambda k:PIE,Fe,BB,BL_,VERT,None,cas=False,mot=['afaaafa','faf','aafafaa','faf']),cw=1.15,sol=(LI2,PQ_),sig=('silence','ch1'),pig=pig_anc,plus=lambda B:ens(B,mural(-7.3,-5.56,3.62,0),'ancienne',0,0,3.6,VERT,.06)),
  'centrale':boite_simple('centrale',dict(SBR,pan=Fe),int_cent,(2,9.5),[0,3.5,7.],SOLB,[(4.6,6.4,-5.2,1.0)],6,plus=cheminee,moi=IN_),
  'labo':aile('labo',[('LoL=','lELs'),('LL=r','iELL')],style(BRQ,lambda k:Fb,Fc,BB,BL_,BLEU,None,mot=['gggg','fbf','gggg','fbf']),cw=1.2,sig=('radio','consult'),trou=[(4.6,6.4,-2.,4.2)],plus=lambda B:(ens(B,mural(-3.,-6.1,3.45,0),'labo',0,0,4.2,VERT,.1),[garde(B,q,1.05,JAUNE) for q in([(4.55,4.25,0),(4.55,-2.,0)],[(6.45,4.25,0),(6.45,-2.,0)],[(4.55,4.25,0),(6.45,4.25,0)])])),
  'cafeteria':boite_simple('cafeteria',style(Fe,lambda k:Fe,Fj,Fb,BL_,JAUNE,None),int_caf,(2,5.2),NM=4,sol=PQ_,plus=lambda B:[ens(B,repere(P_[i],P_[(i+1)%8])[0].a(0,0,.36),'cafet',2.98,4.62,3.4,ROUGE,.12) for P_ in [[tuple(p) for p in BAT['cafeteria']['P']]] for i in(5,1)]),
  'pharmacie':boite_simple('pharmacie',style(Fm,lambda k:Fm,Fb,Fb,BL_,VERT,None),int_pha,(4,4.5),NM=5,plus=plus_pha),
- 'admin':aile('admin',[('bEa'.replace('E','l'),'Ebl'),('bK'+'b','Eib')],dict(SBR,mot=['fff','fff','fff','fff']),cw=.95,sig=('attente','consult'),plus=lambda B:ens(B,mural(0,-5.06,3.5,0),'admin',0,0,4.,VERT,.08)),
+ 'admin':aile('admin',[('bEa'.replace('E','l'),'Ebl'),('bK'+'b','Eib')],dict(SBR,mot=['fff','fff','fff','fff']),cw=.95,sig=('attente','consult'),plus=lambda B:ens(B,mural(-3.85,-5.06,3.44,0),'admin',0,0,3.,VERT,.08)),
  'ecole':aile('ecole',[('q=KlS','bEq=S'),('q=q=S','oEq=S'),('b=q=S','lEq=S')],style(BRQ,lambda k:(Fb,Fb,Fe)[k],Fm,BB,BL_,ORANGE,ORANGE,mot=['ggggg','fgf','ggggg','fgf']),cw=1.1,sig=('consult','silence','attente'),plus=lambda B:(ens(B,mural(0,-5.3,3.5,0),'ecole',0,0,4.6,VERT,.1),ens(B,mural(11.1,0,9.2,90),'i_coeur',0,0,1.7,BL_,.08))),
  'lingerie':boite_simple('lingerie',style(Fc,lambda k:Fc,Fb,Fb,BL_,BLEU,None),int_lin,(1,5.2),NM=4,plus=lambda B:ens(B,mural(-2.2,-5.4,5.5,0),'linge',0,0,4.2,VERT,.14)),
  'garage':boite_simple('garage',dict(SBR,m0=BRQ,tv=ORANGE),int_gar,(1,5.2),NM=4,sol=SOLB,moi=IN_,plus=lambda B:ens(B,mural(-2.2,-5.06,5.0,0),'garage',0,0,3.6,ROUGE,.08)),
