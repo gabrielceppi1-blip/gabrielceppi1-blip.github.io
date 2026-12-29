@@ -18,6 +18,9 @@ import rues_vt as RV,shapely as sh
 FO=LB.FO;FM=LB.US.faces(FO,FO['axes'],h1,LB.NIV['base'],LB.NIV['creux'])
 RV.ecrire(PR,NOM,FM)
 B=json.load(open(D+'donnees/bots_gm.json'));aj=json.load(open(D+'donnees/ajouts_gm.json')) if os.path.exists(D+'donnees/ajouts_gm.json') else [];sys.path.insert(0,'/tmp/claude-0/s/676820219990/scratchpad/equipes/final');import range_lieux;B,aj=range_lieux.fais('gare',B,aj,PB);import meubles_gm as MB;MEU=MB.objets();B['garde']=[q for q in B['garde'] if not MB.gene(q)];aj=[q for q in aj if not MB.gene(q)]+MEU;co=LB.contour(G)
+MURETS={'gm_ecran','gm_ecran2','gm_pub','gm_pub2','bf_mur_dalle','bf_mur_dalle_casse','bf_mur_dalle_nom','vt_mur2','vt_mur2b','vt_mur3','vt_haut','vt_claustra','vt_rideau','vt_haie2','vt_haie3','vt_totem','vt_chantier2','vt_travaux','vt_affiche4','bf_buses_pile','bf_tole'}   # 29 dec. (chef) : plus aucun objet seme (ajouts_gm.json ignore, regle du joueur) ; les murets et haies poses de travers s'en vont, les alignes restent
+n0=len(aj)+len(B['garde']);aj=MEU;droit=lambda q:min((q[4] or 0)%90,90-(q[4] or 0)%90)<7
+B['garde']=[q for q in B['garde'] if q[0] not in MURETS or droit(q)];print('gare degagee :',n0-len(aj)-len(B['garde']),'objets semes ou de travers otes')
 sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.dedans(co,*map(np.array,PB.L(x,y))))
 MIENS=set(json.load(open(D+'pret/gm_kit.json'))['assets'])|{q[0] for q in LB.BATS}|{q[0] for q in MEU};GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS};ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0
