@@ -721,3 +721,52 @@ Modèles 3D Sketchfab, allégés et recolorés :
 
 ## Bitume, plaques d’égout (29 décembre)
 - ambientCG : Asphalt015, Asphalt027C, ManholeCover004, Grate001, CC0, https://ambientcg.com
+
+## Détails et murets (29 décembre)
+- « Rusty Wheelbarrow » par MrM0lten, CC Attribution, https://sketchfab.com/3d-models/rusty-wheelbarrow-2be2971dbfa742c292bfff11451d5bb8
+- « Hand Truck Cart » par louis-muir, CC Attribution, https://sketchfab.com/3d-models/hand-truck-cart-4ca4915c16e64a5c8f46fe03ac8777bf
+- « Two gas cylinders (lowpoly) » par Zuckergelee, CC Attribution, https://sketchfab.com/3d-models/two-gas-cylinders-lowpoly-5c10132b60374199b037e2369e24acc5
+- « Grey backpack » par kj3987, CC Attribution, https://sketchfab.com/3d-models/grey-backpack-e00d974c4e994e76a8f69e7e3fdf0a30
+- « Japanese School Backpack » par AFX/CGMotion 3DModel Maker, CC Attribution, https://sketchfab.com/3d-models/japanese-school-backpack-608a48391a534d9aa67bbe82e2a96748
+- « Old Wooden Ladder » par CurlyFryWhy, CC Attribution, https://sketchfab.com/3d-models/old-wooden-ladder-5e818740606642c0885b32bda78cd479
+- « Stacked Firewood » par Seth Santos, CC Attribution, https://sketchfab.com/3d-models/stacked-firewood-24694d04c1704aa1838ac775e1013f07
+- « Old Tool Box » par Марк, CC Attribution, https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305
+- « Workbench » par JJ Chalupnik, CC Attribution, https://sketchfab.com/3d-models/workbench-9634d6a81a494925a909512c8048f446
+- « Old briefcase with number lock (Reupload) » par janexx (looking for work), CC Attribution, https://sketchfab.com/3d-models/old-briefcase-with-number-lock-reupload-ed4b07fefb24469da3866fac29715e31
+- « CC0 - Watering Can 6 » par plaggy, CC Attribution, https://sketchfab.com/3d-models/cc0-watering-can-6-038c29fc5ca5443b9a688c518cec2576
+- « Lowpoly village tools set » par slmgr, CC Attribution, https://sketchfab.com/3d-models/lowpoly-village-tools-set-1cbb89a29318478cb9e9d6b3df403622
+- « Flower pot » par Ryoce, CC Attribution, https://sketchfab.com/3d-models/flower-pot-ea1e03b01f8d45039d900e379f1f87d0
+- « [FREE] Pilea Peperomioides Terracotta pot » par AllQuad, CC Attribution, https://sketchfab.com/3d-models/free-pilea-peperomioides-terracotta-pot-891b276aa29b4c42a0e3bc476203cb9b
+- « Bird Statue Scan LOWPOLY » par sixonetwo, CC Attribution, https://sketchfab.com/3d-models/bird-statue-scan-lowpoly-2f0587953dbf4a9db4b6809bd3e797b2
+- « Persian Tabriz Pictorial Carpet » par mfb64, CC Attribution, https://sketchfab.com/3d-models/persian-tabriz-pictorial-carpet-0ce2fc1e54724cb79cbb08ab2182760a
+- « Persian Qashqai Rug » par mfb64, CC Attribution, https://sketchfab.com/3d-models/persian-qashqai-rug-fa968bf5d57a4265bedb233293870dc2
+- « Floor Lamp » par bilgehan.korkmaz, CC Attribution, https://sketchfab.com/3d-models/floor-lamp-33eb258d9873435690254cfbb0ea46ec
+- « Fancy Victorian Square Picture Frame » par Jamie McFarlane, CC Attribution, https://sketchfab.com/3d-models/fancy-victorian-square-picture-frame-772e7ca1bdc64a2ea537c2d191ab8918
+- « Cement bags Low-poly » par Dmytro Nikonov, CC Attribution, https://sketchfab.com/3d-models/cement-bags-low-poly-31a738878cac4b768addb44860d30da3
+- « Barrel Pack - Low Poly Props » par Vlaxled, CC Attribution, https://sketchfab.com/3d-models/barrel-pack-low-poly-props-99483dc2d26548e1955898b063ad87cb
+- « Low-Poly Fruit Box Assets » par Bowen154, CC Attribution, https://sketchfab.com/3d-models/low-poly-fruit-box-assets-9c66e47273b14057a1c6a646336cffda
+- « Flour Sacks on Wooden Pallet with Open Sack » par Halabalo067, CC Attribution, https://sketchfab.com/3d-models/flour-sacks-on-wooden-pallet-with-open-sack-5808de168aa14f66961165f06895031e
+- « Bin liners / refuse sack » par Sousinho, CC Attribution, https://sketchfab.com/3d-models/bin-liners-refuse-sack-ccaee8c3cf8a4ad5be2ed4bb65b688a8
+
+## Traces de guerre (29 décembre)
+- « Douglas C-47 Skytrain » par Spark_Customs, CC Attribution, https://sketchfab.com/3d-models/douglas-c-47-skytrain-bd01ee417416492f919a4b988f03bc8b
+- « WWII Medical Tent » par creationwasteland, CC Attribution, https://sketchfab.com/3d-models/wwii-medical-tent-36d7107c4a5f4799bac06808aff146b2
+- « Guard Booth with interior » par castleonsandYT, CC Attribution, https://sketchfab.com/3d-models/guard-booth-with-interior-181cd7b921c14f70ba5b64d3f4fdd8db
+- « Sandbag Wall 04 » par Pypunk, CC Attribution, https://sketchfab.com/3d-models/sandbag-wall-04-a5ea125e9d534b54a3185f349da6aabd
+- « Sandbag Wall 02 » par Pypunk, CC Attribution, https://sketchfab.com/3d-models/sandbag-wall-02-6ab8f2c7db3d46f49b5b58ae0b686e2e
+- « Old Ammo Crate » par SuperMopsek, CC Attribution, https://sketchfab.com/3d-models/old-ammo-crate-6a834e917e4f4194a29e9f66e6915d8a
+- « Cargo Crate » par boysichterman, CC Attribution, https://sketchfab.com/3d-models/cargo-crate-19a32159a3d6443e95105f4f7cb51c39
+- « Rifle Box (Low Poly) » par Berk Gedik, CC Attribution, https://sketchfab.com/3d-models/rifle-box-low-poly-aaa6d521741944359a6b5a6b67a0bee7
+- « Crates And Barrels » par SpatialNeglect, CC Attribution, https://sketchfab.com/3d-models/crates-and-barrels-5ae3c72285474862a89d69c2f2ad2246
+- « Army Parachute » par amaraklov, CC Attribution, https://sketchfab.com/3d-models/army-parachute-af52e08feebc4d94a244692212ac25bb
+- « Supply drop with parashute » par Hatori, CC Attribution, https://sketchfab.com/3d-models/supply-drop-with-parashute-9d507612169a421db08833fa4646c72e
+- « Old Style Military Radio » par Dungar Singh Balecha, CC Attribution, https://sketchfab.com/3d-models/old-style-military-radio-d33869e8bec44de4b60d528712e6fc04
+- « SIMPLE Antenna Tower » par YouniqueĪdeaStudio, CC Attribution, https://sketchfab.com/3d-models/simple-antenna-tower-2e96af1aa06b454989e81f830742fff3
+- « AS350 B2 » par Artyotrix, CC Attribution, https://sketchfab.com/3d-models/as350-b2-76cf31c232bf4514ab1794d28a2b0ee1
+- « Hard won victory-FT17 Tank » par JonTan, CC Attribution, https://sketchfab.com/3d-models/hard-won-victory-ft17-tank-349e4388ca794d1fa5a1e0332dbdc34c
+- « Old Suitcase » par Amarveer, CC Attribution, https://sketchfab.com/3d-models/old-suitcase-e5a6bbb4b916430e9440c571d3ab1f93
+- « Suitcase » par sergeilihandristov, CC Attribution, https://sketchfab.com/3d-models/suitcase-73505b69be8f4be09194deafdd96c684
+- « Jerry Can - Game Ready PBR » par Billy Jackman, CC Attribution, https://sketchfab.com/3d-models/jerry-can-game-ready-pbr-612cdbbed93242c0b158c01fe2b5ea34
+- « Portable Generator » par KalelJuarez, CC Attribution, https://sketchfab.com/3d-models/portable-generator-55c4f6bc14ff4cdebd8e70bd149588da
+- « First aid box » par TahirNilin, CC Attribution, https://sketchfab.com/3d-models/first-aid-box-b09587662ab3469bb24f23be6a6fd033
+- « Military Truck Pack Low Poly Pack » par KidBi-Gaming, CC Attribution, https://sketchfab.com/3d-models/military-truck-pack-low-poly-pack-9d4df5dc5c8d4443850ff900024b01fa

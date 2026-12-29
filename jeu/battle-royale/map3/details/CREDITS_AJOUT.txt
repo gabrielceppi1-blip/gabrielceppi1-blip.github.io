@@ -1,0 +1,28 @@
+LES DETAILS (prefixe dt_) : modeles gratuits ajoutes, Sketchfab, a recopier dans combat-zone/CREDITS.md et jeu/menus/code/credits.js
+- brouette : « Rusty Wheelbarrow » par MrM0lten, CC Attribution, https://sketchfab.com/3d-models/rusty-wheelbarrow-2be2971dbfa742c292bfff11451d5bb8
+- roulant : « Wheelchair » par Maxence Rouillet, CC Attribution, https://sketchfab.com/3d-models/wheelchair-54911b7d81a44991804c87c6fc58c4df
+- diable : « Hand Truck Cart » par louis-muir, CC Attribution, https://sketchfab.com/3d-models/hand-truck-cart-4ca4915c16e64a5c8f46fe03ac8777bf
+- bouteille : « Two gas cylinders (lowpoly) » par Zuckergelee, CC Attribution, https://sketchfab.com/3d-models/two-gas-cylinders-lowpoly-5c10132b60374199b037e2369e24acc5
+- sac_a : « Grey backpack » par kj3987, CC Attribution, https://sketchfab.com/3d-models/grey-backpack-e00d974c4e994e76a8f69e7e3fdf0a30
+- sac_b : « Japanese School Backpack » par AFX/CGMotion 3DModel Maker, CC Attribution, https://sketchfab.com/3d-models/japanese-school-backpack-608a48391a534d9aa67bbe82e2a96748
+- escabeau : « Old Wooden Ladder » par CurlyFryWhy, CC Attribution, https://sketchfab.com/3d-models/old-wooden-ladder-5e818740606642c0885b32bda78cd479
+- buches : « Stacked Firewood » par Seth Santos, CC Attribution, https://sketchfab.com/3d-models/stacked-firewood-24694d04c1704aa1838ac775e1013f07
+- outils : « Old Tool Box » par Марк, CC Attribution, https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305
+- etabli : « Workbench » par JJ Chalupnik, CC Attribution, https://sketchfab.com/3d-models/workbench-9634d6a81a494925a909512c8048f446
+- valise : « Old briefcase with number lock (Reupload) » par janexx (looking for work), CC Attribution, https://sketchfab.com/3d-models/old-briefcase-with-number-lock-reupload-ed4b07fefb24469da3866fac29715e31
+- clim : « Realistic Air Conditioning Unit » par LukeModels75, CC Attribution, https://sketchfab.com/3d-models/realistic-air-conditioning-unit-842688f07aa44a3e8af07181848569d2
+- arrosoir : « CC0 - Watering Can 6 » par plaggy, CC Attribution, https://sketchfab.com/3d-models/cc0-watering-can-6-038c29fc5ca5443b9a688c518cec2576
+- manches : « Lowpoly village tools set » par slmgr, CC Attribution, https://sketchfab.com/3d-models/lowpoly-village-tools-set-1cbb89a29318478cb9e9d6b3df403622
+- urne : « Flower pot » par Ryoce, CC Attribution, https://sketchfab.com/3d-models/flower-pot-ea1e03b01f8d45039d900e379f1f87d0
+- plante : « [FREE] Pilea Peperomioides Terracotta pot » par AllQuad, CC Attribution, https://sketchfab.com/3d-models/free-pilea-peperomioides-terracotta-pot-891b276aa29b4c42a0e3bc476203cb9b
+- oiseau : « Bird Statue Scan LOWPOLY » par sixonetwo, CC Attribution, https://sketchfab.com/3d-models/bird-statue-scan-lowpoly-2f0587953dbf4a9db4b6809bd3e797b2
+- tapis_a : « Persian Tabriz Pictorial Carpet » par mfb64, CC Attribution, https://sketchfab.com/3d-models/persian-tabriz-pictorial-carpet-0ce2fc1e54724cb79cbb08ab2182760a
+- tapis_b : « Persian Qashqai Rug » par mfb64, CC Attribution, https://sketchfab.com/3d-models/persian-qashqai-rug-fa968bf5d57a4265bedb233293870dc2
+- lampadaire : « Floor Lamp » par bilgehan.korkmaz, CC Attribution, https://sketchfab.com/3d-models/floor-lamp-33eb258d9873435690254cfbb0ea46ec
+- cadre : « Fancy Victorian Square Picture Frame » par Jamie McFarlane, CC Attribution, https://sketchfab.com/3d-models/fancy-victorian-square-picture-frame-772e7ca1bdc64a2ea537c2d191ab8918
+- ciment : « Cement bags Low-poly » par Dmytro Nikonov, CC Attribution, https://sketchfab.com/3d-models/cement-bags-low-poly-31a738878cac4b768addb44860d30da3
+- futs : « Barrel Pack - Low Poly Props » par Vlaxled, CC Attribution, https://sketchfab.com/3d-models/barrel-pack-low-poly-props-99483dc2d26548e1955898b063ad87cb
+- cagettes : « Low-Poly Fruit Box Assets » par Bowen154, CC Attribution, https://sketchfab.com/3d-models/low-poly-fruit-box-assets-9c66e47273b14057a1c6a646336cffda
+- farine : « Flour Sacks on Wooden Pallet with Open Sack » par Halabalo067, CC Attribution, https://sketchfab.com/3d-models/flour-sacks-on-wooden-pallet-with-open-sack-5808de168aa14f66961165f06895031e
+- sacpoub : « Bin liners / refuse sack » par Sousinho, CC Attribution, https://sketchfab.com/3d-models/bin-liners-refuse-sack-ccaee8c3cf8a4ad5be2ed4bb65b688a8
+Murets, piliers, haies, descentes, boitiers, bacs, lierre, feuilles, herbe, marelle : faits par nous. Les objets repris de la map (tf_, mo_, vt_, pt_, ml_, bf_, pr_…) sont deja credites.
