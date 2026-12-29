@@ -14,5 +14,6 @@ scene('b1_police','controle de police',22);scene('b2_barrage','barrage de police
 for i,n in enumerate(('station du port','station des champs','station de la grande route','grosse citerne','le camp de toile','l helico pose','la batterie','accident','poste militaire','hopital de campagne','voiture en feu, pompiers','le largage')):
     if n in pour: scene('c%d_%s'%(i+1,n.replace(' ','').replace(',','')[:14]),n,34 if 'station' in n or 'camp' in n else 26)
 for i,(n,x,y) in enumerate((('aqueduc',-140,-496),('lac',290,330),('cinema',330,-540))): vu('d%d_%s'%(i+1,n),x,y,2,18,45)
+for i,(n,x,y,d,ht,dz) in enumerate((('antenne',333,-521,70,2.5,24),('phare',-541,-180,55,2.5,14),('eoliennes',51,764,75,2.5,20),('train',282,462,34,5,3),('canon',600,-45,30,2.2,2),('sousmarin',262,-716,42,3,3),('tour',714,219,24,2.2,5),('ange',-128,190,22,2.2,6),('bombe',55,11,24,2.4,2),('peniche',-130,-185,40,5,1),('camion',338,728,24,4,1))): ciel('e%d_%s'%(i+1,n),x,y,d,ht,(250,300,210,120,60,200,250,270,290,320,140)[i],dz)
 L=[l for l in O if not _k or l.split('|')[0].split('_')[0] in _k]
 open('jeu/sortie/v34.vues','w').write(';'.join(L));print([l.split('|')[0] for l in L])

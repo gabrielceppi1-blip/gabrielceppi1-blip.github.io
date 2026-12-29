@@ -44,7 +44,7 @@ def defriche(X,J,W):
         else:
             for n,u,v,_,_ in W[s['nom']]['obj']: x,y=p([rep(s['x'],s['y'],s['cap'],-u if s['mi'] else u,v)])[0];k=min(3.6,X.rayon(n));d.ellipse((x-k,y-k,x+k,y+k),fill=1)
     for v in json.load(open(ICI+'acces.json')): d.line(p(v['pts']),fill=1,width=int(v['l']+1))
-    m=edt(np.array(i)==0)<=2.6;o=0
+    m=edt(np.array(i)==0)<=5.5;o=0      # 5.5 : la cime (2.6 m) d un arbre voisin fait refuser un grand batiment
     for n,l in X.C['inst'].items():
         if not n.startswith(VEG): continue
         for I in(l,X.PL['inst'].get(n,[])):
