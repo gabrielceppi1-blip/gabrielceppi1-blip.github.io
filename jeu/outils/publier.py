@@ -53,6 +53,7 @@ t,n=re.subn(r'(<script id=m2ici>)(?:window\.M2_COTE=\d+;)?',lambda m:m[1]+'windo
 t=t.replace('((navigator.hardwareConcurrency||4)>5&&!window.CZ_TEL?3:2)','1')  # un seul ouvrier d'ouverture des fichiers (processeur du joueur, 28 déc.) ; presse.js en a 3
 def suivante(v):  # règle du joueur (28 déc.) : 2.8 → 2.8.1 … 2.8.9 → 2.8.9.1 … ; le grand numéro ne change que par --version
     q=v.split('.');return v+'.1' if len(q)==2 or q[-1]=='9' else '.'.join(q[:-1]+[str(int(q[-1])+1)])
+t=t.replace('BATTLE ROYALE · ZOMBIES · MULTIJOUEUR · ','BATTLE ROYALE · ')  # 29 dec. : les vieux modes sont partis
 V0=re.search(r'<title>Combat Zone v([\d.]+)</title>',t)[1];V=a[a.index('--version')+1] if '--version' in a else suivante(V0)
 t=re.sub(r'\bv'+re.escape(V0)+r'(?![\d.]*\d)','v'+V,t);t,n=re.subn(r'(<script id=m2ici>)(?:window\.CZ_V=\'[^\']*\';)?',lambda m:m[1]+"window.CZ_V='v%s';"%V,t);assert n==1 and 'v'+V in t;print('VERSION',V0,'→',V)
 if '--retirer' in a: t=retire.page(t,NEUFS)
