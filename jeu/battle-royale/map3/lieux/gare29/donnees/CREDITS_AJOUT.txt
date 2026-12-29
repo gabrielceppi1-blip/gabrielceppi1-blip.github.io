@@ -1,0 +1,2 @@
+GARE-MINUIT (28 déc. 2026) : bâtiments, trains, quais, objets, affiches, panneaux, faïence et ballast faits par nous (gare/donnees : bat_gm.py, imm_gm.py, kit_gm.py, matieres_gm.py). Noms, lignes et affiches inventés, aucune vraie marque. Rien de nouveau pris ailleurs.
+Matières reprises des lieux déjà faits : vt_* (VERTIGE, voir vertige/donnees/CREDITS_AJOUT.txt), bf_* (BÉTON-FRAIS), tf_* (TÔLE-FROIDE).
