@@ -25,6 +25,8 @@ for r in R:
     if r['genre']=='rail':
         g=np.load('rail_gare.npy');J=json.load(open(S+'serre/etat_31/pret/m2_reseau.json'))['W'][0];p=np.stack(TS.T(*(np.array(J['P'])*[1,-1]).T),1);h=np.array(J['h']);t=cKDTree(p);v['ha']=round(float(h[t.query(r['pts'][0])[1]]),3);v['hb']=round(float(h[t.query(r['pts'][-1])[1]]),3);k=min(range(len(r['pts'])),key=lambda i:math.hypot(r['pts'][i][0]-285,r['pts'][i][1]-452));v['acier']=[r['pts'][k][0],r['pts'][k][1]];v['lignes']=LI
     V.append(v)
+if os.environ.get('REMPLIT') and os.path.exists(S+'remplit/scenes/acces.json'):
+    for a in json.load(open(S+'remplit/scenes/acces.json')): V.append(dict(genre='route',nom=a['nom'],l=a.get('l',4.5),pts=a['pts'],pente=.13,vide=7.,tunnel=False,hb=round(float(at(H,*a['pts'][-1])),2)))
 for v in V:      # les petites liaisons : la grande route passe a une hauteur que la liaison peut rejoindre
     if not(v['nom'][0]=='p' and v['nom'][1:].isdigit()) or 'ha' not in v: continue
     q=np.array(v['pts']);L=float(np.hypot(*np.diff(q,axis=0).T).sum())
