@@ -1,0 +1,5 @@
+LES REPÈRES (équipe reperes, 29 déc. 2026)
+Bâtiments, poteaux à haut-parleurs, enseignes, cartes du ciel, cuivre, pierre moussue, herbe : faits par nous.
+IMAGE DE L'ÉCRAN : « Le Voyage dans la Lune », Georges Méliès, 1902. Film de 1902, auteur mort en 1938 : domaine public. Fichier : https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_lune.jpg (l'étiquette de licence de la page n'a pas pu être relue : le site refusait trop de demandes ; à regarder une fois).
+Matières reprises de la ferme, du lac et du kit batir (bo_*, lc_*, im_*) : déjà au crédit de ces équipes.
+Modèles déjà dans le jeu, déjà au crédit de leurs équipes : 7 voitures et le banc de tv_kit (transport), banc et lampadaire de cm_kit (place_cm), globe, table, bibliothèque et lit de ml_kit_meubles (manoir), table de pique-nique de ca_kit (campagne). Aucun nouveau modèle téléchargé.

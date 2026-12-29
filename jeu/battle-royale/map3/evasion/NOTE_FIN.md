@@ -1,0 +1,10 @@
+# L'ÉVASION (ev_) : NOTE DE FIN (29 déc.) : quatre scènes finies, prêtes à poser
+1. PLACES (PLACES.json) : L'ÉPAVE (-528, -160) ; LA CABANE DANS LES ARBRES (685, -273) ; LE CAMPEMENT (-298, -284) ; LA MONTGOLFIÈRE (634, 164, ancien plateau du SILO). 83 m au moins de tout lieu, 88 m de toute scène, 264 m de l'équipe repères.
+2. BÂTI : cargo GROS-TEMPS de 34 m penché de 10 degrés (brèche, cale, escalier, pont, poste d'équipage, timonerie, gaillard) ; deux plateformes à 5 et 7 m, escalier tournant de 28 marches, pont de cordes, cabane meublée, tyrolienne de 46 m, pneu, hamac ; 4 tentes différentes dont 2 où l'on entre ; ballon de 15 m, nacelle à 2,5 m, remorque, ventilateur.
+3. POSE : `python de Blender evasion/donnees/pose.py <pret> <data>`, après les lieux, « details », « campagne », « guerre », avant « transport ». Écrit aussi une tyrolienne et 5 coffres dans m2_jeu / m2_carte.
+4. PREUVES : deux poses sur une copie de tout32, 6 sommes pareilles ; marche à pied (marches de 25 cm) OK jusqu'aux 5 coffres ; 62 points de bots, tous dans le grand groupe ; flotte.py : rien qui flotte. 88 450 triangles de près, 30 570 au milieu, 5 650 de loin ; 4,3 Mo.
+5. À FAIRE PAR LE CHEF : ajouter « evasion » à la liste de final/pose_lieux.py. Aucun nom n'est ajouté sur la carte (applique.py compte 33 lieux) : à décider.
+6. PIÈGE : coffres « rares » : aucun réglage de rareté dans ce format ; ce sont des coffres normaux. butin_lieux.py ne remplit que les quartiers, donc pas de butin au sol ici.
+7. PAS PROUVÉ : rien vu dans le jeu ; eau contre la poupe, coque penchée sous les pieds, tyrolienne en vrai (hors jeu : 0,82 m de libre au plus serré, au départ, `tyro_ev.py` ; arbre le plus près à 3,1 m), vrais arbres autour de la cabane.
+8. RESTE LAID : bout des feuilles en brosse de près ; toiles de tente un peu lisses ; le filet de pêche cache une partie de la coque ; les bouteilles de gaz grises.
+9. REFAIRE (donnees/) : `bash py.sh images_ev.py` ; `bash py.sh fab_ev.py` ; `bash tout.sh` ; `bash flotte_tout.sh` ; voir : `bash py.sh sol_vue.py` puis `python3 voir_scenes.py SCENE NOM "vues"`. Le décor autour se règle dans scenes_ev.py.

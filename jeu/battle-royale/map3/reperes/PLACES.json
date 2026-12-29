@@ -1,0 +1,23 @@
+[
+ {
+  "nom": "LE VIEIL AQUEDUC",
+  "x": -140,
+  "y": -496,
+  "a": 30,
+  "r": 85
+ },
+ {
+  "nom": "L'OBSERVATOIRE",
+  "x": 456,
+  "y": 416,
+  "a": 0,
+  "r": 45
+ },
+ {
+  "nom": "LE CINÉMA EN PLEIN AIR",
+  "x": 330,
+  "y": -540,
+  "a": 0,
+  "r": 62
+ }
+]

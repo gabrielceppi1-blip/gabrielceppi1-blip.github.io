@@ -11,7 +11,7 @@ X0,Y0,R=float(m[1]),-float(m[2]),float(m[3])
 GRANDS="VERTIGE,CENT-MARCHES,MORTE-LUNE,VENT-DEBOUT,SANG-FROID,DERNIER-RANG,GRAND-FRISSON,BÉTON-FRAIS,PORT-ROUILLE,FORT-SILENCE,BRAISE-NOIRE,GARE-MINUIT,COUP-FRANC,HAUTE-TENSION,TÔLE-FROIDE".split(',')
 PETITS="BOIS-DEBOUT,BOTTE-D'OR,CLAIR-ALLÉE,BONNE-AFFAIRE,MARÉE-BASSE,PLEIN-PHARE,PIERRE-FENDUE,LA BERGERIE,LA CITERNE,LE PONT CASSÉ,LE VIEUX MOULIN,L'ANTENNE,LE TERRAIN VAGUE,LA CASSE,LE KIOSQUE,LE POTAGER,LE TRANSFO,LES TUYAUX".split(',')
 GARDE=set(GRANDS+PETITS);assert len(GRANDS)==15 and len(PETITS)==18 and len(GARDE)==33
-PLUS=['LE LAC','LES GÉANTES']   # 29 dec., demandes du joueur : gardes s'ils sont poses
+PLUS=['LE LAC','LES GÉANTES','LE VIEIL AQUEDUC',"L'OBSERVATOIRE",'LE GRAND ÉCRAN'];SCENES={'CAMPAGNE','GUERRE','EVASION'}   # 29 dec., demandes du joueur : gardes s'ils sont poses
 lis=lambda f:json.load(open(f,encoding='utf8'));d=lambda x,y:math.hypot(x-X0,y-Y0);dedans=lambda x,y,m=0:d(x,y)<=R-m
 def ecris(f,o):
     t=f+'.tmp';json.dump(o,open(t,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));os.replace(t,f)
@@ -67,7 +67,7 @@ for k in('place','jeu'):
     n=len(N);assert all(0<=i<n for l in b['liens'] for i in l[:2]);assert all(dedans(*q[:2]) for q in b['points'])
     o['zone']['jeu']={'x':X0,'y':Y0,'rayon':R}
 O['jeu']['zone']['depart']={'x':X0,'y':Y0,'rayon':R};O['jeu']['avion'].update(centre=[X0,Y0],rayon=R+90)
-for o in O.values(): filtre(o,'coffres',lambda q:q[4] in GARDE and dedans(q[0],q[1]));filtre(o,'panneaux',tete)
+for o in O.values(): filtre(o,'coffres',lambda q:q[4] in GARDE|SCENES and dedans(q[0],q[1]));filtre(o,'panneaux',tete)
 M=PL.get('butin_m')
 if M is not None:
     a=sum(len(v['coffres'])+len(v['butin']) for v in M.values())

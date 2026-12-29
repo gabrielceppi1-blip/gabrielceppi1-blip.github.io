@@ -770,3 +770,6 @@ Modèles 3D Sketchfab, allégés et recolorés :
 - « Portable Generator » par KalelJuarez, CC Attribution, https://sketchfab.com/3d-models/portable-generator-55c4f6bc14ff4cdebd8e70bd149588da
 - « First aid box » par TahirNilin, CC Attribution, https://sketchfab.com/3d-models/first-aid-box-b09587662ab3469bb24f23be6a6fd033
 - « Military Truck Pack Low Poly Pack » par KidBi-Gaming, CC Attribution, https://sketchfab.com/3d-models/military-truck-pack-low-poly-pack-9d4df5dc5c8d4443850ff900024b01fa
+
+## Écran du cinéma en plein air (29 décembre)
+- « Le Voyage dans la Lune », Georges Méliès, 1902, domaine public (auteur mort en 1938), https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_lune.jpg

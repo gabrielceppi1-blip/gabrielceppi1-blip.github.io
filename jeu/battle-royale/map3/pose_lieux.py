@@ -27,8 +27,10 @@ r=subprocess.run([PYB,F+'perce_portes.py',P,'--ecrit'],capture_output=True,text=
 if r.returncode: sys.exit('RATE portes')
 r=subprocess.run([sys.executable,Q+'reduit/applique.py',P,D],capture_output=True,text=True);print('== map reduite',r.returncode,(r.stdout[-900:]+r.stderr[-600:]).strip())
 if r.returncode: sys.exit('RATE map reduite')
-r=subprocess.run([PYB,F+'butin_lieux.py',P,D],capture_output=True,text=True);print('== butin',r.returncode,(r.stdout[-900:]+r.stderr[-600:]).strip())
+r=subprocess.run([PYB,F+'butin_lieux.py',P,D],capture_output=True,text=True);print('== butin',r.returncode,(r.stdout[-3500:]+r.stderr[-600:]).strip())
 if r.returncode:sys.exit('RATÉ butin')
+r=subprocess.run([PYB,F+'coffres_fixes.py',P,D],capture_output=True,text=True);print('== coffres a la main',r.returncode,(r.stdout[-1800:]+r.stderr[-600:]).strip())
+if r.returncode:sys.exit('RATÉ coffres')
 c=lis(D+'m2_carte.json');c['horizon']=0;ecris(D+'m2_carte.json',c)
 ph={n:Q+'herbe3/donnees/photos/'+n for n in('nat_sol0.webp','nat_rel0.webp','nat_sol5.webp','nat_rel5.webp')};ph.update({n.split('/')[-1]:n for n in glob.glob(Q+'arbres3/donnees/photos/arb3_*.webp')});ph['m2_monts.bin.gz']=F+'monts/m2_monts.bin.gz'
 o=[[n,f,os.path.getsize(f)] for n,f,_ in lis(D+'fichiers.json') if n not in ph]+[[n,f,os.path.getsize(f)] for n,f in ph.items()]

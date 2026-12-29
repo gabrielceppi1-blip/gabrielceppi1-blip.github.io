@@ -1,0 +1,6 @@
+[
+ {"nom":"L'ÉPAVE","sc":"epave","x":-528,"y":-160,"a":50,"r":28},
+ {"nom":"LA CABANE DANS LES ARBRES","sc":"cabane","x":685,"y":-273,"a":170,"r":30},
+ {"nom":"LE CAMPEMENT","sc":"camp","x":-298,"y":-284,"a":-20,"r":16},
+ {"nom":"LA MONTGOLFIÈRE","sc":"ballon","x":634,"y":164,"a":-67,"r":24}
+]

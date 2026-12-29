@@ -37,10 +37,12 @@ def libre(P,T,c,L,ox,oy,G,n_,HZ):
                         if d<o[q]: o[q]=d
     return o
 P_=np.array([p[:3] for p in PL['bots']['points']],float);OUT={};HC=np.array([.35,.8,1.2]);HM=np.array([.45,.9,1.4])
-for lieu in PL['quartiers']:
-    X,Y=lieu['centre'][:2];w=np.hypot(P_[:,0]-X,P_[:,1]-Y)<128;P=P_[w]
-    if len(P)<300 and (np.hypot(P[:,0]-X,P[:,1]-Y)<60).sum()<90: continue   # 29 dec. : un lieu bati a au moins 90 points a moins de 60 m (nu : 62 au plus)
-    sys.argv=['flotte',A_[1],'%f,%f'%(X,Y),'135'];g={'__name__':'x'};exec(compile(SRC,'flotte','exec'),g);dessous,H,nd=g['dessous'],g['H'],g['nd'];sm=lambda Q:nd.map_coordinates(H,[1280-Q[:,1],Q[:,0]+1280],order=1)
+_q={q['nom'] for q in PL['quartiers']}
+for lieu in PL['quartiers']+[dict(q,_petit=1) for q in PL['petits'] if q['nom'] not in _q]:      # 29 dec. : les petits lieux aussi (rayon 70 m, 25 points de bots au moins)
+    pt=lieu.get('_petit');X,Y=lieu['centre'][:2];w=np.hypot(P_[:,0]-X,P_[:,1]-Y)<(70 if pt else 128);P=P_[w]
+    if pt and len(P)<25: print(lieu['nom'],'petit, trop peu de points',len(P));continue
+    if not pt and len(P)<300 and (np.hypot(P[:,0]-X,P[:,1]-Y)<60).sum()<90: continue   # 29 dec. : un lieu bati a au moins 90 points a moins de 60 m (nu : 62 au plus)
+    sys.argv=['flotte',A_[1],'%f,%f'%(X,Y),'80' if pt else '135'];g={'__name__':'x'};exec(compile(SRC,'flotte','exec'),g);dessous,H,nd=g['dessous'],g['H'],g['nd'];sm=lambda Q:nd.map_coordinates(H,[1280-Q[:,1],Q[:,0]+1280],order=1)
     TV=np.concatenate([g['tourne'](g['CO'][n],q) for n,q in g['IN']]);_e=np.minimum.reduce([np.linalg.norm(TV[:,i,:3]-TV[:,(i+1)%3,:3],axis=1) for i in range(3)]);_a=np.linalg.norm(np.cross(TV[:,1,:3]-TV[:,0,:3],TV[:,2,:3]-TV[:,0,:3]),axis=1);TV=TV[(_e>1e-3)&(_a>1e-6)];cv,Lv=g['compte'](TV,g['ox'],g['oy'],2.,g['n_']);ar=(g['c'],g['L'],g['ox'],g['oy'],2.,g['n_']);lb=lambda Q,h:libre(Q,TV,cv,Lv,g['ox'],g['oy'],2.,g['n_'],h)
     pose=lambda Q,t:np.maximum(sm(Q),dessous(Q,-1,g['T'],g['K'],*ar,t))
     P[:,2]=np.where(np.abs(pose(P,.45)-P[:,2])<.6,pose(P,.45),np.nan);P=P[np.isfinite(P[:,2])];P=P[lb(P,HM)>.27]
@@ -59,7 +61,7 @@ for lieu in PL['quartiers']:
         return Q[ok],R[ok]
     def choisit(Q,R,e,n,deja=()):
         I=list(range(len(Q)));rng.shuffle(I);zb=np.median(Q[:,2]) if len(Q) else 0;ha=[i for i in I if Q[i][2]>zb+2.2];I=ha[:40]+I;O=[]
-        if n==60 and len(Q) and lieu['nom']=='LES GÉANTES':      # un coffre rare sur chacun des deux toits, toujours
+        if n==26 and len(Q) and lieu['nom']=='LES GÉANTES':      # un coffre rare sur chacun des deux toits, toujours
             h=max(I,key=lambda i:Q[i][2]);h2=max((i for i in I if math.hypot(Q[i][0]-Q[h][0],Q[i][1]-Q[h][1])>24),key=lambda i:Q[i][2],default=h);I=[h,h2]+I
         for i in I:
             q=Q[i]
@@ -67,7 +69,7 @@ for lieu in PL['quartiers']:
             if all(math.hypot(q[0]-o[0],q[1]-o[1])+2.2*abs(q[2]-o[2])>e for o in O) and all(math.dist(q,o[:3])>1.6 for o in deja): O.append((*q,R[i]))
             if len(O)>=n: break
         return O
-    Q,R=essai((1.1,1.7,2.4),True);CF=choisit(Q,R,7.5,60);Q,R=essai((.5,1.2),False);BU=choisit(Q,R,4.2,190,CF);zm=np.median([c[2] for c in CF]) if CF else 0
+    Q,R=essai((1.1,1.7,2.4,3.3,4.4,5.6) if pt else (1.1,1.7,2.4),True);CF=choisit(Q,R,7.5,26 if pt else 60);Q,R=essai((.5,1.2),False);BU=choisit(Q,R,4.2,60 if pt else 190,CF);zm=np.median([c[2] for c in CF]) if CF else 0
     cf=[[round(float(c[0]),2),round(float(c[1]),2),round(float(c[2]),2),round(math.atan2(-D[int(c[3][1])][0],D[int(c[3][1])][1])%6.2832,2),2 if c[2]>zm+5 else 1 if k%4==0 else 0] for k,c in enumerate(CF)]
     OUT[lieu['nom']]=dict(coffres=cf,butin=[[round(float(v),2) for v in c[:3]] for c in BU]);print(lieu['nom'],len(P),'points,',len(cf),'places de coffres,',len(BU),'de butin ; en hauteur',sum(c[2]>zm+2.5 for c in CF),flush=True)
 PL['butin_m']=OUT;PL['coffres_m']={k:v for k,v in PL.get('coffres_m',{}).items() if not k.startswith('entrepot_')}      # les coffres a la main des batiments neufs : remplaces par ceux d'ici

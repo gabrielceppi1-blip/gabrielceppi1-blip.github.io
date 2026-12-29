@@ -45,8 +45,10 @@ for n,u,v,z,a in B['garde']+B['cloture']+aj:
     C['inst'].setdefault(n,[]).append(q)
 for n,u,v,a in LB.ARB: x,y=PB.W(u,v);old=next((o for o in C['inst'].get(n,[]) if len(o)>4),[0]*4);C['inst'].setdefault(n,[]).append([round(x,3),round(y,3),round(sol(x,y)-.05,3),a]+list(old[4:]))
 for n,u,v,a,ta in LB.BUI: x,y=PB.W(u,v);C['inst'].setdefault(n,[]).append([round(x,3),round(y,3),round(sol(x,y)-.05,3),a,ta,0])
-if os.environ.get('COFFRES'):        # par defaut final/butin_lieux.py pose coffres et butin a partir des points de bots
-    for u,v,z,a in B['coffres']: C['coffres'].append(f(u,v,z,a)+[NOM])
+# 29 dec. : par tour, 2 coffres sur le toit, 2 dans l'appartement ou le bureau du haut, 1 a mi-hauteur, 1 en bas (repris par final/coffres_fixes.py)
+for n_,v_ in json.load(open(D+'donnees/coffres_gt.json')).items():
+    m_=C['inst'][n_][0];co_,si_=math.cos(math.radians(m_[3])),math.sin(math.radians(m_[3]));L_=sorted([tuple(k/100 for k in v_[i:i+3])+(v_[i+3],) for i in range(1,len(v_),4)],key=lambda q:-q[2]);zt=L_[0][2];nv=lambda a_,b_:[q for q in L_ if a_<=q[2]<=b_];loin=lambda L:[L[0]]+[q for q in L[1:] if math.hypot(q[0]-L[0][0],q[1]-L[0][1])>4][:1] if L else []
+    for u,v,z,a in loin(nv(zt-.6,zt+1))+loin(nv(zt-6,zt-.7))+nv(15,zt-12)[:1]+nv(-3,3)[:1]: C['coffres'].append([round(m_[0]+u*co_-v*si_,3),round(m_[1]+u*si_+v*co_,3),round(m_[2]+z,3),round((m_[3]+90*a)%360),NOM])
 G['coffres'],G['panneaux']=C['coffres'],C['panneaux'];SX,SY=PB.W(*LB.SHOP[:2]);G['shops']=[s if not dans(s[0],s[1]) else [round(SX,2),round(SY,2),round(sol(SX,SY),3),round((PB.TOUR+LB.SHOP[3])%360)] for s in G['shops']]
 # bots : mes points a la place des anciens, cousus aux voisins
 bo=G['bots'];MESP=[PB.W(q[0],q[1]) for q in B['points']];dc=lambda x,y:bool(PB.coeur(G,*map(np.array,PB.L(x,y)))) or min(float(PB.dpoly(*map(np.array,PB.L(x,y)),PB.contour_b(b))) for b in PB.BAT)<3.;g=[i for i,q in enumerate(bo['points']) if abs(q[0]-PB.O[0])>170 or abs(q[1]-PB.O[1])>170 or not dc(q[0],q[1]) and not any(math.hypot(q[0]-x,q[1]-y)<3 for x,y in MESP)];re_={i:k for k,i in enumerate(g)};P2=[bo['points'][i] for i in g];LL=[[re_[a],re_[b]] for a,b in bo['liens'] if a in re_ and b in re_];n0=len(P2);pts=[f(q[0],q[1],q[2],0)[:3]+[q[3]] for q in B['points']];pr=[i for i,q in enumerate(P2) if abs(q[0]-PB.O[0])<165 and abs(q[1]-PB.O[1])<165];ra=0
