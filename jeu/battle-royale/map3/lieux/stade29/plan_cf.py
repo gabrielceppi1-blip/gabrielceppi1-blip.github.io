@@ -18,7 +18,7 @@ BAT={
  'virage_o':dict(u=-53.5,v=0,a=90,g='T',Z=[0,2.52],P=_vir,quoi="virage ouest, gradins de pierre"),
  'virage_e':dict(u=41.5,v=0,a=-90,g='T',Z=[0,2.52],P=_vir,quoi="virage est, gradins de pierre"),
  'club':dict(u=-52,v=-58,a=131.6,g='B',Z=[.15,3.95],P=rc(-10,10,-8.6,6),quoi="club-house de brique, galerie de bois et terrasse dessus"),
- 'gymnase':dict(u=92,v=26,a=0,g='B',Z=[.15],P=rc(-15,15,-11,11),quoi="gymnase de brique, toit cintre"),
+ 'gymnase':dict(u=88,v=26,a=0,g='B',Z=[.15],P=rc(-15,15,-11,11),quoi="gymnase de brique, toit cintre"),
  'bar':dict(u=46,v=-62,a=0,g='B',Z=[.15,4.2],P=rc(-7,7,-6,6),quoi="maison d'angle a tourelle, bar des supporters au rez-de-chaussee")}
 MURS=[((500,500),(501,500),None,0)]
 def murs():
@@ -31,7 +31,7 @@ def murs():
 # passages traversants au rez-de-chaussee des tribunes (vomitoires, tunnel) : corps, x, y de deux points, largeur
 PASSAGES=[('honneur',(-19.1,-8),(-19.1,8),2.4,'v'),('honneur',(0,-8),(0,9.4),4.,'tunnel'),('honneur',(19.1,-8),(19.1,8),2.4,'v'),('bois',(-12,-6),(-12,6),2.6,'v'),('bois',(12,-6),(12,6),2.6,'v')]
 PLACE=[(-38,-46),(28,-46),(55,-44),(55,-80),(30,-83),(-24,-83),(-36,-76),(-52,-62),(-46,-48)]    # parvis
-RUES=[([(-78,-22),(-80,0),(-76,24),(-66,44),(-48,55),(-6,57),(38,55),(56,44),(64,24),(66,0),(66,-16)],3.2),([(-104,-20),(-92,-19),(-78,-22),(-78,-38),(-72,-54),(-56,-72),(-38,-80),(-30,-86)],3.2),([(108,-10),(92,-10),(76,-13),(66,-16),(62,-34),(60,-56),(58,-72),(58,-85)],3.2)]
+RUES=[([(-78,-22),(-80,0),(-76,24),(-66,44),(-48,55),(-6,57),(38,55),(56,44),(64,24),(66,0),(66,-16)],3.2),([(-78,-22),(-78,-38),(-72.5,-54.5),(-57.5,-73),(-38.5,-81.2),(-30.5,-86),(-29,-87.5)],3.2),([(109.5,-10),(92,-10),(76,-13),(66,-16),(62,-34),(60,-56),(58,-72),(58,-85),(58.6,-87.5)],3.2)]
 HAUTS=dict(cf_car=(6.,1.35),cf_car2=(6.,1.35),cf_car3=(6.,1.35),cf_but=(3.7,1.),cf_banc=(3.3,.8),cf_pubbas=(2.45,.35),cf_pubbas2=(2.45,.35),cf_rouleau=(1.3,.65),cf_tondeuse=(1.25,.75),cf_mat=(1.3,1.3),cf_tableau=(5.4,.9),cf_grille=(3.05,.3),cf_ballon=(2.7,2.7),cf_drapeaux=(5.,.4),tv_citadine=(2.1,.95),break_bleu=(2.4,1.),gm_voiture=(2.3,1.),vt_camionnette=(2.6,1.1),vt_banc=(1.,.4),vt_bac=(1.,.5),vt_terrasse=(1.6,1.6),vt_poubelles=(.9,.5),vt_velos=(1.6,.7))
 for _n in('cf_car','cf_car2','tv_citadine','break_bleu','gm_taxi','fourgon','vt_camionnette'): _t=json.load(open(S+'equipes/transport/pret/tv_kit.json'))['assets'][_n]['taille'];HAUTS[_n]=(round(max(-_t[0],_t[3]),2),round(max(-_t[1],_t[4]),2))
 RDCF={}

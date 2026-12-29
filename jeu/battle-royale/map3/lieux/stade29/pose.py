@@ -16,16 +16,7 @@ for f_ in(AV,D+'donnees/avant_cf.npz'):          # deja pose ici (la version neu
 H0,S0=H[b_].copy(),S[(slice(None),)+b_].copy();ZL=LB.refait(H,S,G);LB.ecrit_sol(PR+'m2_sol.bin.gz',C,H,S);h1,_=LB.lis_sol(PR+'m2_sol.bin.gz',C);np.savez_compressed(AV,H0=H0,S0=S0,H1=h1[b_].astype('f4'))
 # rues, trottoirs, place et bordures en modele : le programme ne peint le sol (plans 9 et 5) qu'au dela de 120 m (voir SOL.md)
 import rues_vt as RV,shapely as sh
-FO=LB.FO;hq=lambda x,y:RV.lit(h1,x,y);nb=lambda x,y:RV.lit(LB.NIV['base'],x,y);zt=lambda x,y:np.maximum(nb(x,y),hq(x,y))+.012;zr=lambda x,y:np.maximum(nb(x,y)-RV.lit(LB.NIV['creux'],x,y),hq(x,y))+.012;pav=FO['trot'].union(FO['place']);dur=sh.union_all([FO[k] for k in('rue','trot','place','bati')]);bo_=dur.boundary.difference(FO['routes'].buffer(4.))
-FM=RV.nappe('chaussee rue','sol_asphalte',FO['rue'],zr,FO['axes'])+RV.nappe('dalle paves','sol_trottoir',FO['trot'],zt,None,bo_)+RV.nappe('dalle paves_place','sol_paves_place',FO['place'],zt,None,bo_);LI=[]
-for g in sh.get_parts(sh.line_merge(sh.intersection(FO['rue'].boundary,pav.buffer(.08)))):
-    if g.length<1.: continue
-    p=g.interpolate(g.length/2);q=g.interpolate(g.length/2+.1);e=np.array([q.x-p.x,q.y-p.y]);e/=np.hypot(*e);LI.append(g if pav.contains(sh.Point(p.x-e[1]*.25,p.y+e[0]*.25)) else g.reverse())
-FM+=RV.bordures(LI,zt,zr);L2=[]      # a stone edge wherever paving meets grass
-for g in sh.get_parts(sh.line_merge(sh.intersection(pav.boundary,bo_.buffer(.05)).simplify(.12))):
-    if g.geom_type!='LineString' or g.length<.8: continue
-    p=g.interpolate(g.length/2);q=g.interpolate(g.length/2+.1);e=np.array([q.x-p.x,q.y-p.y]);e/=np.hypot(*e)+1e-9;L2.append(g if pav.contains(sh.Point(p.x-e[1]*.25,p.y+e[0]*.25)) else g.reverse())
-FM+=RV.bordures(L2,zt,hq);print('bordures de pierre au bord des dalles : %.0f m'%sum(g.length for g in L2))
+FO=LB.FO;FM=LB.US.faces(FO,FO['axes'],h1,LB.NIV['base'],LB.NIV['creux'])
 RV.ecrire(PR,NOM,FM)
 B=json.load(open(D+'donnees/bots_cf.json'));
 def grand(B):
@@ -40,6 +31,7 @@ grand(B);aj=json.load(open(D+'donnees/ajouts_cf.json')) if os.path.exists(D+'don
 sol=lambda x,y:float(nd.map_coordinates(H,[[LB.R_-y],[x+LB.R_]],order=1)[0]);dh=np.zeros_like(H);dh[b_]=0 if DEJA else H[b_]-H0;delta=lambda x,y:float(nd.map_coordinates(dh,[[LB.R_-y],[x+LB.R_]],order=1)[0])
 def dans(x,y): return bool(LB.dedans(co,*map(np.array,PB.L(x,y))))
 VIEUX={n for n in list(PQ)+list(C['inst']) if n.startswith('entrepot_cf_')}-{q[0] for q in LB.BATS};MIENS=set(json.load(open(D+'pret/cf_kit.json'))['assets'])|{q[0] for q in LB.BATS}|VIEUX;GARDES=('arbre','sapin','pin','buisson','rocher','souche');NOMS={q[0] for q in LB.BATS}|VIEUX;ob=[q[1:3] for q in B['garde']+B['cloture']+aj];ote=0
+LISTE={q[0] for q in LB.I}      # nos vehicules viennent d'un autre paquet : sans cela ils etaient doubles a chaque pose
 PLA=PR+'cf_poses.json';DEJ={(n,x,y) for n,x,y in json.load(open(PLA))} if os.path.exists(PLA) else set()      # ce que la pose d'avant avait plante
 for n in list(C['inst']):
     O=[]
@@ -49,7 +41,7 @@ for n in list(C['inst']):
         if abs(q[0]-PB.O[0])<165 and abs(q[1]-PB.O[1])<165:
             u,v=PB.L(q[0],q[1])
             if dans(q[0],q[1]):
-                g=n.startswith(GARDES);vieux=n in MIENS or not g and n.startswith(('cf_','vt_','tf_','auto2_','caisse','tonneau','palette','barriere','bf_'))
+                g=n.startswith(GARDES);vieux=n in MIENS or n in LISTE or not g and n.startswith(('cf_','vt_','tf_','auto2_','caisse','tonneau','palette','barriere','bf_'))
                 if vieux or g and ((min(float(PB.dpoly(np.array(u),np.array(v),PB.contour_b(b))) for b in PB.BAT)<4. or float(PB.drue(np.array(u),np.array(v)))<1.2 or bool(LB.dedans(PB.PLACE,np.array(u),np.array(v))) or bool(PB.coeur(G,np.array(u),np.array(v)))) or min(math.hypot(u-a,v-b) for a,b in ob)<2.4): ote+=1;continue
             e=delta(q[0],q[1])
             if abs(e)>.02: q=list(q);q[2]=round(q[2]+e,2)

@@ -32,7 +32,7 @@ def lampe(B,x,y,z,f=1.,port=9.):
     if not B.loin: B.tube([(x,y,z),(x,y,z-.55)],.012,PE,4,NO);B.pres and B.tour((x,y,z-.9),[(.34,0),(.32,.05),(.12,.24),(.05,.38),(0,.38)],PE,12,VB);B.tour((x,y,z-.95),[(0,0),(.13,.02),(.11,.1)],'ind_lampe',8)
     B.lampes.append((x,y,z-1.2,(2.3*f,1.95*f,1.45*f),port,False))
 def seuil(B,r,x0,x1,z=.3):
-    for d,h in((.42,z),(.8,z/2)): _bo(B,r,x0-.3,x1+.3,-.6,h,-.02,d,PIE,'xXYZ');B.bloc(r,x0-.3,x1+.3,-.6,h,0,d,'xXyYZ')
+    _bo(B,r,x0-.05,x1+.05,-.6,z-.01,-.02,.12,PIE,'xXYZ')      # a flush sill: the ground of the place comes up to the wall (rule 11)
 def cadre(B,r,o,h=.26,m=PIE):
     if B.loin: return
     [_bo(B,r,a,b_,o[2]-.05,o[3],-.02,.09,m) for a,b_ in((o[0]-h,o[0]),(o[1],o[1]+h))];_bo(B,r,o[0]-h-.06,o[1]+h+.06,o[3],o[3]+.3,-.02,.12,m)
@@ -132,7 +132,7 @@ def bois(B):
     for s in(-1,1):
         a=((X,yb),(X,6.)) if s>0 else ((-X,6.),(-X,yb));rr,l=repere(*a);FA.facade(B,*a,[0,z1],S_BO,['f'],g=33+s,cor=False,**g);FA.facade(B,*a,[z1,z2],dict(S_BO,mur=BOC,pierre=BOB,bois=VB),['f'],bas=0,haut=1.5,g=36+s,cor=False,**g);B.loin or _bo(B,rr,-.05,l+.05,z1-.16,z1+.12,-.02,.12,BOC,'xXyYZ')
         r2=tri_pignon(B,s*X,-6.,6.,7.72,3.3,BOB,s);oculus(B,r2,0,9.4,.9,s+5,CRE);ens(B,r2,0,8.35,4.6,5,.09,PE)
-    pan2(B,-X-.7,X+.7,-6.,6.,7.8,3.4,TOLE,RB,.6,(1,1),dessous=W2 if not B.loin else None)
+    pan2(B,-X-.7,X+.7,-6.,6.,7.8,3.4,TOLE,BC,.6,(1,1),dessous=W2 if not B.loin else None)
     for x in(-21.6,-15.4,-9.2,-3.,3.,9.2,15.4,21.6):
         for y,z in((-5.15,h0),(yb+.35,z1)): bx(B,SOL,x-.11,x+.11,y-.11,y+.11,z,7.65 if y<0 else 9.6,PE,'xXyY',CRE,True);B.loin or [B.barre(V3(x,y,7.65-1.1),V3(x+q,y,7.6),(0,1,0),.09,.11,PE,CRE,False) for q in(-1.05,1.05) if y<0]
         if not B.loin: B.barre(V3(x,-5.9,7.7),V3(x,5.9,7.7),(0,0,1),.12,.18,PE,CRE,False);[B.barre(V3(x,s*5.8,7.8),V3(x,0,10.95),(1,0,0),.1,.14,PE,CRE,False) for s in(-1,1)];B.barre(V3(x,0,7.7),V3(x,0,10.9),(1,0,0),.1,.1,PE,CRE,False)
@@ -180,7 +180,7 @@ def club(B):
     PX=(-9.7,-6.5,-3.3,-1.75,1.75,3.3,6.5,9.7);dalle_poly(B,rect(-10.,10.,-8.7,-6.),z1,.2,(),W2,W2);e=R((0,-8.72,0),(1,0,0),(0,0,1));B.loin or _bo(B,e,-10.05,10.05,z1-.34,z1+.04,-.06,.05,PE,'xXyYzZ',CRE);lambrequin(B,e,-10.,10.,z1-.22,.36)
     for x in PX: bx(B,SOL,x-.09,x+.09,-8.55,-8.37,z0,z1-.2,PE,'xXyY',CRE,True);B.loin or [B.barre(V3(x,-8.46,z1-1.05),V3(x+q,-8.46,z1-.3),(0,1,0),.07,.09,PE,CRE,False) for q in(-.6,.6)]
     garde(B,[(-9.9,-6.1,z1),(-9.9,-8.55,z1),(9.9,-8.55,z1),(9.9,-6.1,z1)],1.0,VB,plinthe=False);[(bx(B,SOL,a,b_,-8.5,-8.42,z0+.75,z0+.85,PE,'xXyYzZ',CRE),B.bloc(SOL,a,b_,-8.5,-8.42,z0,z0+.85),B.pres and [bx(B,SOL,u-.025,u+.025,-8.48,-8.44,z0,z0+.75,PE,'xXyY',CRE) for u in np.arange(a+.15,b_,.24)]) for a,b_ in((-9.6,-1.85),(1.85,9.6))]
-    ens(B,e,0,z1-.62,4.4,1,.09,PE);B.boite(SOL,-2.2,2.2,-9.05,-8.6,-.5,0.,PIE,'xXyZ');B.bloc(SOL,-2.2,2.2,-9.05,-8.6,-.5,0.);B.pres and [FA.lanterne_mur(B,r,x,2.35) for x in(8.2,11.8)]
+    ens(B,e,0,z1-.62,4.4,1,.09,PE);B.pres and [FA.lanterne_mur(B,r,x,2.35) for x in(8.2,11.8)]
     volees(B,7.1,8.9,.25,4.2,5.7,z0,z1-z0,1.45,W2);garde(B,[(8.05,.22,z1),(6.3,.22,z1),(6.3,5.7,z1),(9.7,5.7,z1)],1.05,VB,plinthe=False);lambris(B,(-9.76,5.76),(9.76,5.76),[(8.86,10.66)],z0) if 0 else None
     lambris(B,(-9.76,5.76),(9.76,5.76),[(8.86,10.66)],z0,.75);lambris(B,(-9.76,-5.76),(-9.76,5.76),(),z0,.75);lambris(B,(9.76,-5.76),(-9.76,-5.76),[(8.5,11.05)],z0,.75)
     bar(B,-6.2,3.7,z0,0,VB,5.);[tab(B,x,-3.3,z0,0,VB) for x in(-7.,-3.6,4.2)];meuble(B,3.6,5.5,z0,0,VB);meuble(B,-2.2,5.5,z1,0,VB);[tab(B,x,-1.,z1,0,VB) for x in(-5.4,-.6)];canape(B,-8.8,3.,z1,90,VB);[lampe(B,x,y,z) for x in(-6.,0.,6.) for y,z in((-1.6,z1-.28),(-1.6,z2-.25))];B.dedans+=[(-9.7,-5.7,9.7,5.7,z0,z1-.25),(-9.7,-5.7,9.7,5.7,z1,z2-.2)]
@@ -270,13 +270,20 @@ def grille_e(B):
     bx(B,SOL,-3.,3.,-.15,.15,-.4,.75,BRI,'yYZ');bx(B,SOL,-3.,3.,-.2,.2,.75,.87,PIE,'yYzZ')
     for s in(-1,1): bx(B,SOL,s*2.8-.25,s*2.8+.25,-.25,.25,-.4,2.35,BRI,'xXyY');bx(B,SOL,s*2.8-.32,s*2.8+.32,-.32,.32,2.35,2.5,PIE,'xXyYzZ');B.loin or B.tour((s*2.8,0,2.5),[(.1,0),(.2,.14),(.22,.26),(.12,.42),(0,.46)],PIE,8)
     [B.tube([(-2.6,0,z),(2.6,0,z)],.025,PE,5,VB) for z in(1.05,2.05)];B.loin or [B.tube([(x,0,.87),(x,0,2.3)],.016,PE,4 if B.pres else 3,VB) for x in np.arange(-2.4,2.45,.16 if B.pres else .32)];B.bloc(SOL,-3.05,3.05,-.15,.15,-.4,2.3)
+def grille_arbre(B):
+    """an iron grate round the foot of a tree, flush with the paving, nothing to stumble on"""
+    for a,b_,c,d in((-.8,.8,-.8,-.7),(-.8,.8,.7,.8),(-.8,-.7,-.7,.7),(.7,.8,-.7,.7)): bx(B,SOL,a,b_,c,d,-.12,.035,PE,'xXyYZ',NO)
+    for k in range(4 if B.pres else 2):
+        h=.62-k*(.13 if B.pres else .26)
+        for a,b_,c,d in((-h,h,-h,-h+.07),(-h,h,h-.07,h),(-h,-h+.07,-h,h),(h-.07,h,-h,h)): bx(B,SOL,a,b_,c,d,-.02,.028,PE,'Z',NO)
+    B.loin or [B.barre(V3(s*.75,t*.75,.02),V3(s*.2,t*.2,.02),(0,0,1),.05,.03,PE,NO,False) for s in(-1,1) for t in(-1,1)];bx(B,SOL,-.7,.7,-.7,.7,-.12,.012,'ind_tf_terre' if 'ind_tf_terre' in MATV else W_,'Z')
 def vuesol(B):
     """for the viewer only: grass, streets, paving seen from the sky"""
     import shapely as sh;G=PC.donnees();ro=sh.union_all([sh.LineString([p for p in P if math.hypot(*p)<190] ).buffer(3.) for P in PC.routes(G,150) if sum(math.hypot(*p)<190 for p in P)>1]);ru=sh.union_all([sh.LineString(P).buffer(w) for P,w in PC.RUES]);ba={n:sh.Polygon(PC.contour_b(n)) for n in PC.BAT};pi=sh.Polygon(PC.PISTE);im=sh.union_all([*ba.values(),pi]);pl=sh.union_all([sh.Polygon(PC.PLACE).buffer(2.),sh.union_all([ba[n].buffer(5.2) for n in ba if PC.BAT[n]['g']=='T']+[pi.buffer(3.)]).buffer(5.).buffer(-5.)]).difference(ru).difference(im);tr=sh.union_all([ru.buffer(1.7)]+[ba[n].buffer(3.) for n in ba if PC.BAT[n]['g']=='B']).difference(ru).difference(pl).difference(im).difference(ro)
     for g,m,t,z in((sh.box(-130,-110,130,110).difference(sh.union_all([ro,ru,pl,tr,im])),GZ,0,.0),(ro.union(ru).difference(im),'ind_beton_use',0,.01),(tr,PIE,0,.03),(pl,DL,0,.03)):
         for q in sh.get_parts(sh.constrained_delaunay_triangles(g)): quad(B,[(x,y,z) for x,y in list(q.exterior.coords)[:3]],(0,0,1),m,t,bute=False)
 F29=dict(honneur=honneur,bois=bois,virage_o=virage,virage_e=virage,club=club,gymnase=gymnase,bar=barm,pelouse=pelouse)
-K29=dict(cf_pubbas=lambda B:pubbas(B,0),cf_pubbas2=lambda B:pubbas(B,3),cf_rouleau=rouleau,cf_tondeuse=lambda B:tondeuse(B,0,0,0,0,RB),cf_mat=mat,cf_tableau=tableau,cf_grille=grille_e,cf_but=lambda B:but(B,0,0,0,0),cf_banc=KC_.banc_touche,cf_ballon=KC_.gros_ballon,cf_drapeaux=KC_.drapeaux)
+K29=dict(cf_pubbas=lambda B:pubbas(B,0),cf_pubbas2=lambda B:pubbas(B,3),cf_rouleau=rouleau,cf_tondeuse=lambda B:tondeuse(B,0,0,0,0,RB),cf_mat=mat,cf_tableau=tableau,cf_grille=grille_e,cf_but=lambda B:but(B,0,0,0,0),cf_banc=KC_.banc_touche,cf_ballon=KC_.gros_ballon,cf_drapeaux=KC_.drapeaux,cf_grille_arbre=grille_arbre)
 if __name__=='__main__':
     import traceback;v='vite' in _a
     for n in [a for a in _a[1:] if a!='vite'] or [*F29,'kit','sol']:
