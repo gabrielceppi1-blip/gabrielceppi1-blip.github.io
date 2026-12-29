@@ -1,0 +1,72 @@
+"""lieux_places.py : les six lieux. Une scene = (x,y,cap,[(modele,u,v,tour)],options). u le long du cap, v a gauche. Le moteur la decale de quelques metres si la place est prise.
+options : r rayon de recherche (m), pente (m, denivele permis sous l'objet), eau=1 (flotte), libre=1 (cap ajustable de 0 a 180)"""
+RES=.25
+Z={'AQUEDUC':(-71,-431,75),'LAC':(249,287,75),'PONT':(144,351,60),'PIERRE':(-371,532,85),'STADE':(-466,105.5,100),'PLAGE':(154,-650,85)}
+o=lambda n,x,y,t=0,**k:(x,y,t,[(n,0,0,0)],k)
+P={
+'AQUEDUC':[  # des archeologues fouillaient les blocs tombes ; le front est arrive, ils ont tout laisse en plan
+ (-74,-454,30,[('rp_ruine',0,0,90),('gu_tertre',-1,-4,0),('ca_brouette',2,-4.2,20),('gu_outils',-4,-3.6,0)],dict(r=9)),
+ (-62,-462,30,[('fs_colonne',0,0,0),('ev_bache',0,-3.6,0),('dt_seau',4,-2,0)],dict(r=9)),
+ o('rp_ruine',-94,-476,20,r=12,pente=.9),o('fs_colonne',-88,-484,0,r=10,pente=.7),
+ (-84,-463,30,[('gu_table_carte',0,0,0),('cl_chaise',0,-1.3,0),('cl_table',2.8,0,0),('dt_cagettes',2.8,-1.2,0),('cl_chaise',2.8,1,180)],dict(r=9)),
+ (-112,-484,10,[('ev_feu',0,0,0),('ev_rondin_a',0,-2,0),('ev_rondin_b',2.4,0,90)],dict(r=12)),
+ o('fs_tente_b',-128,-484,20,r=12,pente=.8),o('ev_tente_a',-122,-440,30,r=10,pente=.8),
+ o('rp_caisses',-104,-474,30,r=9),o('tf_conteneur_vert_ouvert',-104,-424,20,r=10,pente=.7),o('bf_gros_sacs',-98,-466,10,r=9),o('gu_tertre',-82,-470,0,r=9),
+ o('rp_jeep',-74,-408,-60,r=8),o('break_bleu',-62,-402,30,r=9),o('ev_remorque',-54,-398,30,r=9),o('bf_wc',-90,-424,30,r=8),o('bf_panneau',-84,-409,20,r=8),
+ (-52,-409,30,[('tf_planches',0,0,0),('tf_caisse_g',2.8,.2,10),('tf_caisse_p',2.7,1.4,30)],dict(r=9)),o('tf_escalier',-68,-420,30,r=8),
+ o('rp_canon_b',-44,-468,60,r=12,pente=.8),(-52,-474,150,[('vt_ru_sacs',0,0,0),('gu_caisses',0,-2,0)],dict(r=10)),
+ o('gu_sacs_l',-36,-396,120,r=9),o('ca_buches',-112,-412,20,r=10),o('gu_sacs_c',-100,-388,60,r=10),o('gu_caisse_m',-110,-477,20,r=6),o('dt_brouette',-88,-456,60,r=6),
+ o('fs_colonne',-28,-430,60,r=12,pente=.8),o('gu_sacs_l',-122,-404,20,r=9),o('dt_buches',-60,-436,30,r=9)],
+'LAC':[  # dimanche de peche : barques, cannes et barbecue au sud, canoes au nord ; un guetteur garde l'embouchure
+ (272,250,0,[('rp_barbecue',0,0,0),('ca_tablepique',3.2,0,0),('ca_tablepique',6,.6,20),('ev_panier_a',4.6,-1.5,0)],dict(r=9)),
+ o('rp_transats',292,252,180,r=8),o('rp_transats',262,247,160,r=8),o('ca_buches',280,244,0,r=8),
+ (184,270,90,[('cl_chaise',0,0,0),('ev_panier_b',.9,.1,0)],dict(r=10)),
+ (199,251,130,[('cl_chaise',0,0,180),('dt_seau',.8,0,0),('ev_glaciere',-.9,0,0)],dict(r=8)),
+ (198,328,50,[('ev_canoe',0,0,0),('ev_canoe',0,1.8,0)],dict(r=9,pente=.7)),o('ev_canoe',207,336,40,r=9,pente=.7),o('ca_cabanon_bois',204,342,30,r=14,pente=.7),
+ (284,347,0,[('rp_caravane',0,0,90),('rp_table_parasol',0,-3,0),('cl_chaise',2,-2.8,-90)],dict(r=12)),o('break_bleu',192,242,-50,r=14),
+ o('pr_casiers',318,288,90,r=9),o('pr_cordages',313,283,0,r=9),o('ev_remorque',319,276,80,r=9),
+ (264,345,0,[('gu_sacs_l',0,0,0),('gu_caisses',0,-2.4,0)],dict(r=10)),o('gu_brasero',268,349,0,r=8),o('vt_ru_sacs',236,344,10,r=10),
+ o('lc_barque',222,312,40,eau=1),o('mr_barque',274,326,110,eau=1),o('mr_barque2',296,284,80,eau=1),o('pr_barque',287,289,5,eau=1),o('ca_barque',222,276,-20,eau=1),
+ (252,284,0,[('ev_feu',0,0,0),('ev_rondin_a',0,-1.9,0)],dict(r=9)),o('gu_sacs_c',266,286,-40,r=9),o('gu_caisses',262,300,30,r=9),o('ca_muret_3',246,292,0,r=8),
+ o('ca_muret_3',183,290,90,r=10),o('ev_rondin_b',206,246,20,r=8),o('ca_buches',304,252,30,r=9),o('rp_transats',305,262,240,r=8),o('ca_muret_3',312,326,80,r=9),o('ca_buches',300,338,140,r=9),o('ev_rondin_a',212,331,30,r=8),o('gu_sacs_c',214,335,30,r=9)],
+'PONT':[  # le pont a saute ; le genie commencait a le reparer, la route est deviee
+ (118,357,75,[('rp_jersey_raye',-4,0,0),('rp_jersey_raye',-1.9,0,0),('rp_cone_grand',-5.6,0,0)],dict(r=8)),(116,364,75,[('rp_jersey_raye',0,0,0),('rp_jersey_raye',2.1,0,0),('rp_cone_grand',3.8,0,0)],dict(r=8)),
+ (170,341,75,[('rp_jersey_raye',0,0,0),('rp_jersey_raye',2.1,0,0),('rp_barriere_police',4.4,0,0)],dict(r=9)),o('bf_panneau',110,350,60,r=9),
+ (124,318,-42,[('rp_fut_route',0,0,0),('rp_fut_route',3,0,0),('rp_fut_route',6,0,0)],dict(r=9)),
+ o('rp_pelle',146,368,120,r=9),o('br_tubes',134,373,-15,r=9),o('bf_treillis',152,374,70,r=9),(160,362,-15,[('rp_ciment',0,0,0),('rp_ciment',2,.2,8),('bf_benne_beton',4.4,0,0)],dict(r=9)),o('rp_palette_bache',126,366,20,r=9),
+ o('bf_bois',150,331,-15,r=9),o('bf_banche',140,328,-15,r=9),o('tf_planches',130,335,60,r=9),(133,342,-15,[('bf_etabli',0,0,0),('rp_generateur',2.6,0,0)],dict(r=9)),
+ o('tf_conteneur_vert_ouvert',112,336,-42,r=10,pente=.7),(104,343,-42,[('cl_table',0,0,0),('cl_chaise',0,-1,0),('gu_brasero',2.2,0,0)],dict(r=10)),o('bf_wc',120,329,-42,r=9),
+ o('rp_camion_bache',138,315,48,r=10),o('gu_camion',104,330,-42,r=10,pente=.7),o('bf_projecteur',128,376,0,r=9),o('bf_projecteur',162,332,0,r=9),
+ o('gu_sacs_l',172,356,80,r=9),o('gu_frise',116,374,60,r=9),o('rp_jeep',176,366,10,r=10,pente=.7),o('fs_tente_b',160,318,0,r=14,pente=.7),(152,317,0,[('rp_caisses',0,0,90),('gu_caisses',0,2.4,0)],dict(r=9)),
+ o('bf_parpaings',154,358,0,r=8),o('tf_muret',140,380,-10,r=8),o('gu_sacs_c',98,362,0,r=9),o('gu_sacs_l',186,334,0,r=9),o('rp_herisson',178,346,20,r=9)],
+'PIERRE':[  # la carriere tourne encore : on extrait, on scie les blocs, on charge le camion
+ (-410,549,55,[('gu_guerite',0,0,0)],dict(r=9)),o('barriere_levante',-412,542,55,r=9),o('bf_panneau',-404,562,40,r=9),
+ o('br_camion_b',-392,561,20,r=9),o('rp_pelle',-382,566,60,r=9),(-372,570,20,[('bf_gros_sacs',0,0,0),('bf_gros_sacs',2.7,.2,10)],dict(r=9)),
+ o('bf_gros_sacs',-356,560,20,r=10),o('bf_pelle',-340,552,200,r=12),o('br_silo',-416,496,59,r=11),
+ (-326,552,34,[('pf_bloc_a',0,0,0),('pf_bloc_b',3.6,0,0),('pf_bloc_b',0,-3,0)],dict(r=12)),(-396,478,20,[('pf_bloc_b',0,0,0),('pf_bloc_a',3.7,.2,0)],dict(r=10)),(-352,546,34,[('pf_bloc_a',0,0,0),('bf_etabli',3,0,90),('rp_groupe',4.6,0,0)],dict(r=10)),
+ (-404,488,59,[('rp_futs',0,0,0),('rp_groupe',2.4,0,0)],dict(r=11)),(-392,488,0,[('rp_fut_rouge',0,0,0),('rp_fut_rouge',.8,.1,0),('rp_fut_jaune',.4,.8,0)],dict(r=8)),
+ (-330,574,10,[('tf_conteneur_orange_ouvert',0,0,0),('rp_barriere_rouge',0,-3,0),('rp_barriere_rouge',2,-3,0)],dict(r=12,pente=.7)),
+ (-363,494,160,[('pf_wagonnet',0,0,0),('pf_wagonnet_vide',2.4,0,0)],dict(r=8)),
+ o('rp_caravane',-362,580,105,r=12,pente=.7),(-370,584,15,[('cl_table',0,0,0),('cl_chaise',0,-1.1,0)],dict(r=11)),o('bf_wc',-398,547,-20,r=8),
+  o('bf_projecteur',-372,556,0,r=9),o('bf_projecteur',-394,506,0,r=8),o('rp_palette_bache',-398,536,34,r=8),
+ o('rp_reservoir',-420,530,0,r=11),o('tf_benne',-388,533,-20,r=8),o('gu_sacs_l',-346,466,20,r=10),o('br_palettes',-388,554,-20,r=8),(-310,560,40,[('pf_bloc_a',0,0,0),('pf_bloc_a',3.7,0,8)],dict(r=12)),
+ o('gu_sacs_c',-420,514,60,r=9),o('dt_ciment',-376,551,-20,r=7),o('rp_camion_citerne',-416,478,40,r=12),o('gu_sacs_l',-402,592,20,r=9),o('ca_buches',-366,598,10,r=9)],
+'STADE':[  # le match s'est arrete net : la pelouse sert d'infirmerie, les cars et les buvettes sont restes
+ o('cf_car',-500,177,-12,r=8),o('cf_car2',-436,163,-14,r=8),
+ (-468,36,-14,[('rp_barriere_police',-2.2,0,0),('rp_barriere_police',0,0,0),('rp_barriere_police',2.2,0,0)],dict(r=8)),(-466,42,-14,[('rp_barriere_police',-2.2,0,0),('rp_barriere_police',0,0,0),('rp_barriere_tordue',2.3,.4,15)],dict(r=8)),
+ (-454,46,-14,[('rp_hotdog',0,0,0),('rp_table_parasol',3.4,0,0)],dict(r=9)),(-506,42,-14,[('rp_hotdog',0,0,0),('rp_table_parasol',3.4,0,0)],dict(r=9)),o('vt_camion_glace',-418,56,76,r=10),o('rp_table_parasol',-424,50,0,r=8),
+ (-534,160,-14,[('br_camion',0,0,0),('pr_bobines',0,-3.6,0),('rp_generateur',5.4,0,90)],dict(r=12)),o('gu_antenne',-546,148,0,r=12),
+ o('sf_ambulance',-406,136,-14,r=10),(-476,107,-14,[('gu_tentemed',0,0,0),('gu_caisses_med',4,0,0),('sf_m_brancard',4,-1.6,0)],dict(r=8)),(-450,103,-14,[('gu_tentemed',0,0,0),('sf_m_brancard',-3.4,0,90)],dict(r=8)),o('gu_sacs_l',-464,116,76,r=8),o('gu_sacs_l',-490,110,-104,r=8),o('gu_caisses_med',-438,112,30,r=8),o('gu_sacs_c',-462,94,-14,r=8),
+ (-404,36,-14,[('rp_police',0,0,90),('rp_cone_grand',-3.4,0,0)],dict(r=10)),o('rp_police',-546,38,70,r=11),
+ (-404,104,76,[('rp_moto',0,0,0),('rp_scooter',1.4,0,0)],dict(r=8)),(-388,144,-14,[('rp_basket',0,0,180),('rp_ping',6,0,0)],dict(r=11)),
+ (-550,92,76,[('rp_aire_jeux',0,0,0),('pt_banc',0,-5,0)],dict(r=12)),o('rp_tri_rang',-548,64,76,r=10),o('rp_bacs_rang',-452,30,-14,r=8),o('rp_statue',-484,48,-14,r=8),o('vt_camionnette2',-420,74,76,r=9),
+ (-514,158,-14,[('rp_barriere_police',0,0,0),('rp_barriere_police',2.2,0,0)],dict(r=8)),o('gu_sacs_l',-540,108,76,r=9),o('vt_ru_sacs',-424,150,40,r=9)],
+'PLAGE':[  # dernier jour des vacances sur une plage qu'on barricadait : transats et glacier en haut, herissons au bord de l'eau
+ o('rp_transats',104,-690,0,r=6),o('rp_transats',117,-691,0,r=6),o('rp_transats',130,-692,0,r=6),o('rp_transats',171,-674,0,r=6),o('rp_transats',200,-671,0,r=6),
+ (216,-672,0,[('rp_balancoire',0,0,0),('rp_toboggan',4.4,0,0),('rp_tourniquet',-4.2,0,0)],dict(r=9)),
+ o('pr_filets',214,-692,0,r=8),o('pr_casiers',226,-692,10,r=8),o('pr_cordages',204,-693,0,r=8),o('ca_cabanon_rouge',232,-683,0,r=9),
+ *[o('rp_herisson',x,-706+(i%2)*1.5,37*i,r=5) for i,x in enumerate((84,94,104,115,127,170,181,192))],
+ o('gu_sacs_l',112,-699,180,r=8),o('gu_sacs_l',178,-698,180,r=8),o('vt_ru_sacs',92,-664,0,r=8),o('vt_ru_sacs',166,-663,0,r=8),o('gu_caisses',116,-696,0,r=8),o('rp_jersey',140,-664,0,r=7),o('rp_jersey',212,-657,0,r=7),
+ (182,-641,-3,[('vt_camion_glace',0,0,0),('rp_table_parasol',5.4,0,0),('rp_table_parasol',8.6,.3,40)],dict(r=9)),(204,-640,87,[('tv_citadine',0,0,0),('break_bleu',0,-3.2,180)],dict(r=9)),o('rp_scooter',170,-641,20,r=7),o('rp_bacs_rang',164,-642,-3,r=7),
+ (197,-688,-3,[('ev_canoe',0,0,0),('ev_canoe',0,1.8,0)],dict(r=8)),(181,-688,-3,[('gu_caisses_med',0,0,0),('sf_m_brancard',0,-1.6,0)],dict(r=8)),o('rp_jeep',194,-677,70,r=8),
+ o('pr_barque2',172,-722,20,eau=1),o('mr_barque',128,-724,-30,eau=1),o('ev_ancre',220,-706,0,r=6),o('gu_sacs_l',160,-616,80,r=8),o('rp_jersey',148,-606,80,r=8),o('pr_barque2',88,-694,60,r=9)]}

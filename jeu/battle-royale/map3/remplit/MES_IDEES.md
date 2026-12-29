@@ -5,3 +5,4 @@
 - Forêt : ruisseau de pierres, ruches, coupe de bois, cabane, 3 cachettes à coffre.
 - Gratte-ciel : horloge, aigles dorés, galerie sur le toit (L'AÎNÉE) ; jardin suspendu, héliport, nacelle de laveur de vitres (LA CADETTE).
 - Repères neufs : voir `idees/RAPPORT.md`.
+- Lieux pauvres : une histoire pour chacun (fouilles à l'aqueduc, dimanche de pêche au lac, réparation du pont par le génie, carrière en activité, match arrêté et infirmerie sur la pelouse du stade, dernier jour de vacances à la plage).
