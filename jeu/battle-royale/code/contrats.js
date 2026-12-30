@@ -47,7 +47,7 @@ function vole(dt){if(FUS.t<0)return;const F=FUS,e=c.camera.position;F.t+=dt;cons
 // ---------- Where the cards lie ----------
 const eux=()=>AI.actors.filter(a=>a.alive&&!a.hidden&&!a.ally&&!a.duel&&!a.boss&&!/saut|avion|chute|voile/.test(a.state));
 function begin(){stop();V.done=0;V.t=0;V.suite=0;V.prochain=[R(150,230),R(240,330),R(400,480)];const Q=(W.PL.quartiers??[]).map(q=>({n:q.nom,x:q.centre[0],z:-q.centre[1]})).sort(()=>Math.random()-.5),P=W.PL.bots?.points??[];
- const ou=q=>{const L=W.PL.butin_m?.[q.n]?.butin??P.filter(p=>hyp(p[0]-q.x,-p[1]-q.z)<75&&W.terrain(p[0],-p[1])>1.2&&Math.abs(p[2]-W.terrain(p[0],-p[1]))<.6);for(let i=0;i<20&&L.length;i++){const p=L[Math.random()*L.length|0],x=p[0],z=-p[1];if(V.cartes.every(o=>hyp(o.x-x,o.z-z)>40))return{x,y:p[2],z}}const s=c.clearing(q.x,q.z,0,60);return s&&{x:s[0],y:W.terrain(s[0],s[1]),z:s[1]}};
+ const ou=q=>{const L=P.filter(p=>hyp(p[0]-q.x,-p[1]-q.z)<75&&W.terrain(p[0],-p[1])>1.2&&Math.abs(p[2]-W.terrain(p[0],-p[1]))<.6);for(let i=0;i<20&&L.length;i++){const p=L[Math.random()*L.length|0],x=p[0],z=-p[1];if(V.cartes.every(o=>hyp(o.x-x,o.z-z)>40))return{x,y:p[2],z}}const s=c.clearing(q.x,q.z,0,60);return s&&{x:s[0],y:W.terrain(s[0],s[1]),z:s[1]}};
  let i=0;for(const k of['prime','zone','cible']){const n=4+(Math.random()<.5?1:0);let j=0;for(;j<n&&Q.length;i++){if(i>60)break;const p=ou(Q[i%Q.length]);if(p){V.cartes.push({k,...p,on:true,r:R(0,6.28),m:POOL.find(m=>m.k===k&&!V.cartes.some(o=>o.m===m))});j++}}}}
 function vide(q){const N=q?.coffre;if(N){const i=CH.all.indexOf(N);if(i>=0&&!N.open&&N.verrou){if(i===CH.all.length-1)CH.all.length=i;else N.open=true}}verrous()}
 const verrous=()=>{V.libres=CH.all.some(q=>q.verrou)?CH.all.filter(q=>!q.verrou):null};

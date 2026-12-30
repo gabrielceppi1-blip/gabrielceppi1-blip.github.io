@@ -52,6 +52,11 @@ def solides():
                 if (r or p or ba).get('taille')!=a.get('taille'): ou.setdefault('CHANGE, laisse',[]).append(n);continue
                 if B is None: B=bytearray(open(P+f[:-5]+'.bin','rb').read())
                 c0=a.get('col_avant') or a.get('col') or {'n':0,'p':0};a['col_avant']=c0
+                for x,y,z in (ba or {}).get('lampes',[]):      # lanterne dessinee devant une porte coulissante : triangles aplatis, lumiere retiree
+                    a['lamps']=[l for l in a['lamps'] if math.dist(l[:3],(x,y,z))>.5]
+                    for k in a['parts']['near']:
+                        lg=(k['r']-k['p'])//k['n'];q=np.frombuffer(bytes(B[k['p']:k['p']+k['n']*lg]),'<u2').reshape(-1,lg//2)[:,:3]/65535.*np.array(k['sz'])+np.array(k['mn']);w='<u4' if k['w'] else '<u2';i=np.frombuffer(bytes(B[k['x']:k['x']+k['i']*(4 if k['w'] else 2)]),w).reshape(-1,3).copy()
+                        g=(abs(q[i]-[x,y,z])<[.45,.45,.6]).all((1,2));i[g]=i[g][:,:1];B[k['x']:k['x']+i.size*i.itemsize]=i.tobytes()
                 if r and 'lod' in r:
                     O=[]
                     for k in a['parts'][r['lod']]:
