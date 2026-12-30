@@ -12,6 +12,11 @@ SU=[('Métro (entrée 1)',26,190),('Métro (entrée 2)',-57,248),('Grande antenn
 STA=[(-217,744),(-389,-500),(875,-268),(143,-557),(-187,-262),(128,-217),(-217,160),(281,-16)]
 for x,y in STA:
     a,b=q(x,y);d.rounded_rectangle((a-15,b-15,a+15,b+15),7,fill=(38,120,70),outline=(255,255,255),width=3);d.text((a,b),'S',font=fo(20),fill=(255,255,255),anchor='mm')
+V=[q(p[0],p[1]) for p in P['rail']['voie']];LT=[(780,938),(2140,2258)]      # le train (V3.7) : pointilles sous terre
+for l,f in((9,(20,24,30)),(5,(255,255,255))):
+    for i in range(0,len(V)-6,6):
+        if not any(u<i<v for u,v in LT) or i%24<12: d.line([V[i],V[i+6]],fill=f,width=l)
+for g in P['rail']['gares']: a,b=q(g['x'],g['y']);d.rounded_rectangle((a-15,b-15,a+15,b+15),7,fill=(36,92,190),outline=(255,255,255),width=3);d.text((a,b),'G',font=fo(20),fill=(255,255,255),anchor='mm')
 for n in P['inst']:      # les grands panneaux ou l'on monte (V3.7)
     if n.startswith('r3_pub'):
         for w in P['inst'][n]: a,b=q(w[0],w[1]);d.rectangle((a-16,b-10,a+16,b+10),fill=(240,176,48),outline=(255,255,255),width=2);d.text((a,b),'PUB',font=fo(13),fill=(20,24,30),anchor='mm')
@@ -24,5 +29,6 @@ L=[(i,n) for i,(n,x,_) in enumerate(SU) if x!=''];h=60;B=Image.new('RGB',(W,W+5*
 for j,(i,n) in enumerate(L):
     x,y=30+(j%5)*335,W+42+(j//5)*h;d.ellipse((x,y-17,x+34,y+17),fill=(214,60,48));d.text((x+17,y),str(i+1),font=fo(21),fill=(255,255,255),anchor='mm');d.text((x+44,y),n,font=fo(25),fill=(255,255,255),anchor='lm')
 x,y=30,W+42+4*h;d.rounded_rectangle((x+2,y-15,x+32,y+15),7,fill=(38,120,70),outline=(255,255,255),width=2);d.text((x+17,y),'S',font=fo(20),fill=(255,255,255),anchor='mm');d.text((x+44,y),'Station-service (8), on y répare sa voiture',font=fo(25),fill=(255,255,255),anchor='lm')
-x+=700;d.rectangle((x+1,y-10,x+33,y+10),fill=(240,176,48),outline=(255,255,255),width=2);d.text((x+17,y),'PUB',font=fo(13),fill=(20,24,30),anchor='mm');d.text((x+44,y),'Grand panneau où l’on monte (14)',font=fo(25),fill=(255,255,255),anchor='lm')
+x+=640;d.rectangle((x+1,y-10,x+33,y+10),fill=(240,176,48),outline=(255,255,255),width=2);d.text((x+17,y),'PUB',font=fo(13),fill=(20,24,30),anchor='mm');d.text((x+44,y),'Grand panneau où l’on monte (14)',font=fo(25),fill=(255,255,255),anchor='lm')
+x+=560;d.rounded_rectangle((x+2,y-15,x+32,y+15),7,fill=(36,92,190),outline=(255,255,255),width=2);d.text((x+17,y),'G',font=fo(20),fill=(255,255,255),anchor='mm');d.text((x+44,y),'Gare du train (9)',font=fo(25),fill=(255,255,255),anchor='lm')
 B.save(S+'final/carte32.jpg',quality=88);print(B.size)

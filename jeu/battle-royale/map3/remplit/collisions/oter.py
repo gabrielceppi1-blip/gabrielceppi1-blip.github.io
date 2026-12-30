@@ -31,6 +31,11 @@ def coupe(P,k,s,v):      # garde le cote s*(p[k]-v)>=0 d'un polygone
         if da>=0: O.append(a)
         if (da>0)!=(db>0) and abs(da-db)>1e-9: O.append(a+(b-a)*(da/(da-db)))
     return O
+def rabat(a,B,L):      # [x0,x1,y0,y1,z0,z1,axe,valeur] : les points dessines de la boite sont ramenes a cette valeur : un long morceau (lisse de cloture) s'arrete la
+    for bo in L:
+        for k in [k for l in a['parts'].values() for k in l if k.get('n')]:
+            lg=(k['r']-k['p'])//k['n'];q=np.frombuffer(bytes(B[k['p']:k['p']+k['n']*lg]),'<f4' if lg==12 else '<u2').reshape(k['n'],-1).copy();v=q[:,:3].astype(float) if lg==12 else q[:,:3]/65535.*np.array(k['sz'])+np.array(k['mn'])
+            g=((v>[bo[0],bo[2],bo[4]])&(v<[bo[1],bo[3],bo[5]])).all(1);x=int(bo[6]);q[g,x]=bo[7] if lg==12 else round(max(0,min(1,(bo[7]-k['mn'][x])/k['sz'][x]))*65535);B[k['p']:k['p']+k['n']*lg]=q.tobytes()
 def creuse(T,b):      # retire des triangles ce qui est dans la boite [x0,x1,y0,y1,z0,z1]
     N=[]
     for t in T:
@@ -58,6 +63,11 @@ def solides():
                     for k in a['parts']['near']:
                         lg=(k['r']-k['p'])//k['n'];q=np.frombuffer(bytes(B[k['p']:k['p']+k['n']*lg]),'<u2').reshape(-1,lg//2)[:,:3]/65535.*np.array(k['sz'])+np.array(k['mn']);w='<u4' if k['w'] else '<u2';i=np.frombuffer(bytes(B[k['x']:k['x']+k['i']*(4 if k['w'] else 2)]),w).reshape(-1,3).copy()
                         g=(abs(q[i]-[x,y,z])<[.45,.45,.6]).all((1,2));i[g]=i[g][:,:1];B[k['x']:k['x']+i.size*i.itemsize]=i.tobytes()
+                for bo in (ba or {}).get('efface',[]):      # morceau dessine qui n'a plus sa place (cloture sur les rails) : triangles aplatis a toutes les distances ; son solide part par « boites »
+                    for k in [k for l in a['parts'].values() for k in l if k.get('i')]:
+                        lg=(k['r']-k['p'])//k['n'];q=np.frombuffer(bytes(B[k['p']:k['p']+k['n']*lg]),'<f4').reshape(-1,3).astype(float) if lg==12 else np.frombuffer(bytes(B[k['p']:k['p']+k['n']*lg]),'<u2').reshape(-1,lg//2)[:,:3]/65535.*np.array(k['sz'])+np.array(k['mn']);w='<u4' if k['w'] else '<u2';i=np.frombuffer(bytes(B[k['x']:k['x']+k['i']*(4 if k['w'] else 2)]),w).reshape(-1,3).copy()
+                        g=((q[i]>[bo[0],bo[2],bo[4]])&(q[i]<[bo[1],bo[3],bo[5]])).all((1,2));i[g]=i[g][:,:1];B[k['x']:k['x']+i.size*i.itemsize]=i.tobytes()
+                rabat(a,B,(ba or {}).get('rabat',[]))
                 if r and 'lod' in r:
                     O=[]
                     for k in a['parts'][r['lod']]:

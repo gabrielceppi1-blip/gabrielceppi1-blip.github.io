@@ -8,7 +8,10 @@ MOI=os.path.dirname(os.path.abspath(__file__))+'/';PR,DA=sys.argv[1].rstrip('/')
 E_='/tmp/claude-0/s/676820219990/scratchpad/equipes/'
 def lieux(PL): return [(q['nom'],*q['centre'][:2],128) for q in PL['quartiers']]+[(q['nom'],*q['centre'][:2],70) for q in PL['petits']]
 def assemble():
-    PL=json.load(open(DA+'m2_placements.json'));L=lieux(PL);G=sum([json.load(open(f)) for f in sorted(glob.glob(MOI+'part_*.json'))],[]);O={}
+    PL=json.load(open(DA+'m2_placements.json'));L=lieux(PL);G=sum([json.load(open(f)) for f in sorted(glob.glob(MOI+'part_*.json'))],[]);
+    CLOS=[(78,794),(81,796),(82,798),(117,818),(180,789),(359,-263),(360,-264),(362,-271),(-77,-435),(-125,-461),(-125,-463)];clos=lambda q:any(math.hypot(q[0]-x,q[1]-y)<2.2 for x,y in CLOS);n0=sum(len(g['c'])+len(g['a']) for g in G)      # endroits fermes trouves par chasse5 : murs creux, conteneurs pleins
+    for g in G: g['c']=[q for q in g['c'] if not clos(q)];g['a']=[q for q in g['a'] if not clos(q)];g['n']=min(g['n'],len(g['c']));g['m']=min(g['m'],len(g['a']))
+    print('places en lieu clos retirees',n0-sum(len(g['c'])+len(g['a']) for g in G));O={}
     vus={}      # deux modeles qui se couvrent (le fort, la centrale) : la meme piece ne compte qu'une fois
     for i,g in enumerate(G):
         k=lambda c:(int(c[0]//3),int(c[1]//3),int(c[2]//2.4));c=[c for c in g['c'] if vus.setdefault(k(c),i)==i];g['n']=min(g['n'],(len(c)+1)//2 if len(c)<len(g['c']) else len(c));g['c']=c
