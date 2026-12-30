@@ -2,7 +2,7 @@
 module.exports=async({p,say,attend,E_})=>{const er=[];p.on('pageerror',e=>er.push(String(e.message).slice(0,160)));
  await p.evaluate(()=>{const K=cz.composer;window.__r??=K.render;K.render=()=>{}});await p.evaluate(m=>cz.begin(m),E_.MODE_CLAVIER||'solo');
  if(!await attend(()=>cz.BR.G.on&&document.getElementById('charge').style.display==='none'&&cz.mode==='avion',300000)){say('PAS D AVION',await p.evaluate(()=>cz.mode));return}
- const etat=()=>p.evaluate(()=>({mode:cz.mode,carte:document.getElementById('carte')?.className,shop:!!cz.BR.G.shop,arme:cz.BR.G.slot??cz.BR.G.sel??null,reperes:cz.BR.RJ?.L?.length,menu:document.body.className}));
+ const etat=()=>p.evaluate(()=>({mode:cz.mode,carte:document.getElementById('carte')?.className,shop:!!cz.BR.G.shop,arme:cz.BR.G.slot??cz.BR.G.sel??null,reperes:cz.BR.RJ?.L?.length,menu:document.body.className,pause:[...document.querySelectorAll('#halte,#pause,.halte')].filter(q=>getComputedStyle(q).display!=='none').map(q=>q.id||q.className).join()}));
  const tape=async(k,ms=60)=>{await p.keyboard.down(k);await new Promise(r=>setTimeout(r,ms));await p.keyboard.up(k);await new Promise(r=>setTimeout(r,250))};
  await p.evaluate(()=>{cz.manual=true;const pas=n=>{for(let i=0;i<n&&cz.BR.G.on;i++)cz.tick(1/30)};pas(300);cz.manual=false});
  await tape('Space');await new Promise(r=>setTimeout(r,1500));const saut=(await etat()).mode;say('ESPACE dans l avion',saut);
@@ -12,5 +12,6 @@ module.exports=async({p,say,attend,E_})=>{const er=[];p.on('pageerror',e=>er.pus
  {const n=er.length;await tape('KeyZ');const a=await etat();say('Z : repere',JSON.stringify([a.reperes,er.length-n]))}
  {const n=er.length;await p.mouse.move(400,200);await p.mouse.down({button:'middle'});await p.mouse.up({button:'middle'});await p.mouse.wheel(0,120);await p.mouse.down();await p.mouse.up();await p.mouse.down({button:'right'});await p.mouse.up({button:'right'});await new Promise(r=>setTimeout(r,400));say('souris',JSON.stringify([(await etat()).reperes,er.length-n]))}
  {const x=await p.evaluate(()=>{const s=cz.body.start;return[s.x,s.z]});await p.keyboard.down('KeyW');await new Promise(r=>setTimeout(r,2500));await p.keyboard.up('KeyW');const y=await p.evaluate(()=>{const s=cz.body.start;return[s.x,s.z]});say('avance',Math.hypot(x[0]-y[0],x[1]-y[1]).toFixed(1)+' m')}
- {const n=er.length;await tape('Escape');const a=await etat();await new Promise(r=>setTimeout(r,600));await tape('Escape');say('ECHAP',JSON.stringify([a.menu,(await etat()).menu,er.length-n]))}
+ {const n=er.length;await tape('Escape');const a=await etat();await new Promise(r=>setTimeout(r,600));await tape('Escape');say('ECHAP',JSON.stringify([a.menu,a.pause,(await etat()).pause,er.length-n]))}
+ say('marche',JSON.stringify(await p.evaluate(()=>{cz.manual=true;const s=cz.body.start,o={};for(const[k,n]of[['KeyW',60],['KeyD',30]]){let m=0;for(let a=0;a<6.28;a+=1.05){cz.look(a,0);const x=s.x,z=s.z;cz.keys[k]=1;for(let i=0;i<n;i++)cz.tick(1/30);cz.keys[k]=0;m=Math.max(m,Math.hypot(s.x-x,s.z-z))}o[k]=+m.toFixed(1)}const y=s.y;cz.keys.Space=1;let h=0;for(let i=0;i<20;i++){cz.tick(1/30);h=Math.max(h,s.y-y)}cz.keys.Space=0;o.saut=+h.toFixed(2);cz.manual=false;return o})));
  say('TOUCHES',JSON.stringify({ratees:O,erreurs:er.length,er:er.slice(0,4),encore:await p.evaluate(()=>cz.BR.G.on)}))};
