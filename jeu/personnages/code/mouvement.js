@@ -26,7 +26,7 @@ import {finsExe} from './executions.js';
 export function mouvement(c){
 const{W,body,speed,keys,pad,opt,phone}=c,p=body.start,M={on:false,x:0,z:-1,v:0,t:0,k:0,nb:0,roulis:0,dy:0,fov:0,sprint:0,BAS};
 let t=0,c0=0,g0=0,p0=0,r0=0,tampon=0,leve=0,fat=0,u=0,pente=0,bute=0,prevu=0,airT=0,sol0=0,suite=0,vol=0,rapide=0,lis=0,dip=0,dipV=0,tapT=-9,envie=0,force=FORCE,repos=0,vite=false,sp=0,prT=0,mur=0,cote=-1,poudre=0,ph=0;
-const dur=()=>{const h=W.terrain(p.x,p.z);return p.y-R-h>.1||W.floor(p.x,p.z,p.y)-h>.02},courir=()=>!!(keys.ShiftLeft||keys.ShiftRight||keys.Sprint||pad.run);
+const dur=()=>{const h=W.terrain(p.x,p.z);return Math.abs(p.y-R-h)>.1||W.floor(p.x,p.z,p.y)-h>.02},courir=()=>!!(keys.ShiftLeft||keys.ShiftRight||keys.Sprint||pad.run);
 // ---------- What one hears ----------
 let F=null;/** The rub of the cloth on the ground: made here, it follows the speed. */
 function frotte(v){const a=c.audio;if(!a||!c.noise)return;if(!F&&v>0){const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),h=dur();s.buffer=c.noise;s.loop=true;s.playbackRate.value=h?.9:.62;f.type='bandpass';f.frequency.value=h?1450:820;f.Q.value=h?.9:.55;g.gain.value=0;s.connect(f).connect(g).connect(c.loops.sfx);s.start(0,Math.random());F={s,g,k:h?.15:.24}}
