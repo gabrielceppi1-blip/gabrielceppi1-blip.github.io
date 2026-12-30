@@ -25,7 +25,7 @@ const f2=x=>Math.round(x*100)/100,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),MAX=4
 const HUE=['#7cc4ff','#ffd24a','#7fe39a','#ff9a73'],TINT=[[.94,.99,1.10],[1.10,1.02,.84],[.92,1.08,.92],[1.12,.94,.88]];
 const TXT={...WHY,plein:'Cette salle est complète (4 joueurs).',partie:'Ils ont déjà commencé. Attends la fin de leur partie, puis réessaie.',version:'Vous n’avez pas la même version du jeu. Rechargez la page tous les deux (ou prenez le dernier fichier).',carte:'Cette salle joue sur une autre carte.',parti:'La salle vient de fermer.',loin:'La salle ne répond pas. Réessaie.'},FIND={net:'Pas d’internet sur ce PC : la recherche de joueurs n’est pas possible. Tu peux jouer seul.',muet:'Le service de recherche ne répond pas. Réessaie dans une minute, ou joue seul.',plein:'Toutes les salles sont complètes. Réessaie dans une minute.',vieux:WHY.vieux};
 /** What a guest says for the host alone. Everything else, the words of the other modules too, the host passes on to the other guests as it is. */
-const ALONE=new Set(['s','qui','touche','jette','chien','troupe','passe','gel','auto','helico','gagne','paie','monde','objet']);
+const ALONE=new Set(['s','qui','touche','jette','chien','troupe','passe','gel','auto','helico','gagne','paie','monde','objet','veut']);
 /** g: what the game lends (read late, it is built after us). */
 import {DUR} from './dur.js';
 export function network(g){
@@ -42,6 +42,8 @@ const crie=(t,s)=>{if(g.BR.G.on)g.BR.shout(t,s);else if(N.ech)g.ech?.mot(t,s)},v
 /** From the host: to all, or to one. From a guest: to the host, or through him to one. */
 function send(o,to){if(!R)return;if(N.ech)o={...o,_e:1};if(R.host){const l=to===undefined?crewLinks():linkOf(to);if(to===undefined?l.length:l)hubb.send(o,l)}else hubb.send(to?{...o,_a:to}:to===0?{...o,_h:1}:o,hostLink)}
 const tous=o=>{if(N.on)send(o)};
+/** What I have asked the host for: number of the demand -> what to do when it is mine. */
+const VEUT=new Map;let veux=0;
 /** Something wrong in one part of a message: told three times, and the rest goes on. */
 const fautes=new Map,sauf=(n,f)=>{try{f()}catch(e){const k=n+e.message,c=fautes.get(k)??0;if(c<3){fautes.set(k,c+1);console.error('['+n+']',e)}}};
 // ---------- The bodies of the others ----------
@@ -97,7 +99,7 @@ const VT=voitures({g,N,f2,note,lis});
 // ---------- Things on the ground ----------
 const flat=i=>{const{on,l,f,...o}=i;for(const k of['x','y','z'])o[k]=f2(o[k]);o.r=f2(o.r);if(on){o.on=g.TR.cars.indexOf(on);o.l=[f2(l.x),f2(l.y),f2(l.z)]}return o};
 const back=o=>{if(o.on!==undefined){o.on=g.TR.cars[o.on];o.l=v3(...o.l)}return o};
-const world=()=>{const G=g.BR.G;if(N.ech)return{k:'monde',pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),vl:VT.tout()};return{k:'monde',vl:VT.tout(),pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),items:G.items.map(flat),coffres:g.BR.CH.all.filter(q=>!q.verrou).map(q=>[...g.BR.CH.lieu(q),q.b|0,f2(q.r),q.open?1:0,q.pose]),avion:g.planeOf(),moi:(s=>[s.x,s.y,s.z])(g.self()),dr:g.BR.CH.drops.filter(q=>q.nid&&!q.open&&!q.lot).map(q=>[q.nid,f2(q.x),f2(q.z),q.own&&!q.theirs?1:0]),suite:Object.values(DIT).map(f=>f()).filter(Boolean),co:G.survie?g.BR.CO.S.src:undefined,el:G.survie&&g.BR.CO.S.on?1:0,pose:g.BR.K.L.map(q=>({t:q.k,p:[f2(q.p.x),f2(q.p.y),f2(q.p.z)],a:f2(q.yaw),d:f2(q.t),l:q.lv??0}))}};
+const world=()=>{const G=g.BR.G;if(N.ech)return{k:'monde',pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),vl:VT.tout()};return{k:'monde',vl:VT.tout(),pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),items:G.items.map(flat),coffres:g.BR.CH.all.filter(q=>!q.verrou).map(q=>[...g.BR.CH.lieu(q),q.b|0,f2(q.r),q.open?1:0,q.pose]),avion:g.planeOf(),moi:(s=>[s.x,s.y,s.z])(g.self()),dr:g.BR.CH.drops.filter(q=>q.nid&&!q.open&&!q.lot).map(q=>[q.nid,f2(q.x),f2(q.z),q.own||q.theirs?1:0]),suite:Object.values(DIT).map(f=>f()).filter(Boolean),co:G.survie?g.BR.CO.S.src:undefined,el:G.survie&&g.BR.CO.S.on?1:0,pose:g.BR.K.L.map(q=>({t:q.k,p:[f2(q.p.x),f2(q.p.y),f2(q.p.z)],a:f2(q.yaw),d:f2(q.t),l:q.lv??0}))}};
 // ---------- What comes in ----------
 /** Words of the room: heard at any time. The others only count during the match. */
 const ROOM=new Set(['ping','pong','toc','etat','salut','bienvenue','non','salle','ile','charge','oui','regle','go','pret','fini','parti','encore','vote','voix','elu','arrive','vol']);
@@ -115,9 +117,10 @@ function play(o,a,from){const G=g.BR.G;if(EAR[o.k]){if(G.on)EAR[o.k](o,a);return
  case'touche':{const z=person(o.i);if(N.host&&z&&!z.remote&&z.alive&&!(G.arene&&g.BR.AM.V.phase!=='jeu')){g.AI.S.boum=o.b?1:0;g.AI.damage(z,o.d,a,o.h);g.AI.S.boum=0}break}
  case'mal':{const s=person(o.i);if(N.ech){if(vif())g.ech.mal(+o.d||0,s);break}if(!G.on)break;g.BR.hurt(o.d,'Éliminé par '+(s?.name??o.q??a.name),false,s&&s!==g.AI.player?s:undefined);break}
  case'mort':{const d=person(o.i),by=person(o.b);if(!d||!vif()||d===g.AI.player)break;if(d.remote){d.pend=!!o.p;d.hidden=false;d.up=false;d.mort_=performance.now();if(d.alive)g.AI.kill(d,by===d?null:by,o.h);break}if(N.guest&&d.alive){g.AI.S.boum=o.x?1:0;g.AI.kill(d,by,o.h);g.AI.S.boum=0}break}
- case'objet':if(N.guest&&G.on)g.BR.lay(back(o.o),o.de,o.j);break;
+ case'objet':if(N.guest&&G.on&&!G.items.some(i=>i.id===o.o.id))g.BR.lay(back(o.o),o.de,o.j);break;
  case'jette':if(N.host&&G.on)g.BR.drop(o.o,o.o.x,o.o.y,o.o.z,o.de,o.j);break;
  case'pris':{const i=G.items.findIndex(i=>i.id===o.i);if(i>=0)G.items.splice(i,1);break}
+ case'veut':if(N.host&&G.on){const k=o.i===undefined?-1:G.items.findIndex(i=>i.id===o.i),q=o.p?g.BR.CH.a(o.p):o.c&&g.BR.CH.drops.find(c=>c.nid===o.c);if(k>=0)G.items.splice(k,1);else if(q&&!q.open)q.open=true;else break;send({k:'tien',n:o.n},from)}break;case'tien':{const f=VEUT.get(o.n);VEUT.delete(o.n);if(G.on)f?.()}break;
  case'coffre':{const q=g.BR.CH.a(o.p);if(q&&!q.open){q.open=true;q.h=o.h;q.by=null;if(o.far){q.o=1;q.g=9}else g.sound('pompe',q,.5,.6)}break}
  case'colis':if(G.on){const c=g.BR.CH.parcel(o.x,o.z,false);c.nid=o.i;c.theirs=o.own&&N.mode!=='versus';if(!o.own)g.BR.shout('COLIS EN APPROCHE : suis la fumée rouge',4)}break;
  case'colisouvert':{const c=g.BR.CH.drops.find(c=>c.nid===o.i);if(c)c.open=true;break}
@@ -249,6 +252,8 @@ Object.assign(N,{moi:()=>g.self().mode,tick,over,lache,note:(o,s)=>{if(N.ici)not
  dropped(i,from,j){if(N.on&&N.host)send({k:'objet',o:flat(i),de:from?{x:f2(from.x),y:f2(from.y),z:f2(from.z)}:undefined,j})},
  give(o,from,j){send({k:'jette',o:flat(o),de:from?{x:f2(from.x),y:f2(from.y),z:f2(from.z)}:undefined,j})},
  taken(i){if(N.on&&i.id!==undefined)send({k:'pris',i:i.id})},
+ /** A thing on the ground, a chest or a parcel that a guest wants while somebody else stands near it: the host says who has it. True: asked, f is called if it is his. */
+ veut(q,f){const p=q.p??q;if(!N.guest||!N.others.some(a=>a.up&&Math.hypot(a.x-p.x,a.z-p.z)<6))return false;const t=performance.now();if(t<(q.veut??0))return true;q.veut=t+2000;VEUT.set(++veux,f);send({k:'veut',n:veux,...(q.parcel?{c:q.nid}:q.id!==undefined?{i:q.id}:{p:g.BR.CH.lieu(q)})},0);return true},
  chest(q,far){if(N.on)send({k:'coffre',p:g.BR.CH.lieu(q),h:f2(q.h??0),far:far?1:0})},
  parcel(c,own){if(!N.on)return;c.nid='c'+N.pid+'_'+(N.np=(N.np??0)+1);send({k:'colis',x:f2(c.p.x),z:f2(c.p.z),own:own?1:0,i:c.nid})},
  porte(i,o){if(N.on)send({k:'porte',i,o})},

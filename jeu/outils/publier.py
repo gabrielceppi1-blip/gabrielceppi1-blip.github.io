@@ -55,6 +55,7 @@ def suivante(v):  # règle du joueur (28 déc.) : 2.8 → 2.8.1 … 2.8.9 → 2.
     q=v.split('.')
     if len(q)==2 and int(q[0])>=3 and q[1]!='9': return q[0]+'.'+str(int(q[1])+1)  # V3 (29 déc., joueur) : 3.0 → 3.1 … 3.9 → 3.9.1
     return v+'.1' if len(q)==2 or q[-1]=='9' else '.'.join(q[:-1]+[str(int(q[-1])+1)])
+t=t.replace('if(x.plie&&x.z>2e5&&/^(batiments|','if(x.plie&&x.z>1e5&&/^(m2p_(?!objets|nature)\\w+|batiments|');assert '|batiments|objets|' in t  # les formes de la map : ouvertes quand on les lit, refermées 15 s après (reserve.js), 400 Mo de moins ; les deux paquets lus sans arrêt restent ouverts
 t=t.replace('BATTLE ROYALE · ZOMBIES · MULTIJOUEUR · ','BATTLE ROYALE · ')  # 29 dec. : les vieux modes sont partis
 V0=re.search(r'<title>Combat Zone v([\d.]+)</title>',t)[1];V=a[a.index('--version')+1] if '--version' in a else suivante(V0)
 t=re.sub(r'\bv'+re.escape(V0)+r'(?![\d.]*\d)','v'+V,t);t,n=re.subn(r'(<script id=m2ici>)(?:window\.CZ_V=\'[^\']*\';)?',lambda m:m[1]+"window.CZ_V='v%s';"%V,t);assert n==1 and 'v'+V in t;print('VERSION',V0,'→',V)
