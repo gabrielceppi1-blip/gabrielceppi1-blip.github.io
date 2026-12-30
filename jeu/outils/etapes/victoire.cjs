@@ -1,5 +1,5 @@
 // A man who is NOT protected plays the island alone against 59: he jumps, loots, walks by the ways of the bots, fights, stays in the circle. ESSAIS= matches at most, until one is won; then the screen of the victory as a player sees it (cz.manual off when the match ends), a picture, and back to the menu.
-module.exports=async({p,say,etat,attend,pause,photo,E_})=>{const N=+(E_.ESSAIS??14);let gagne=false;/* the software card draws nothing until the end */await p.evaluate(()=>{const K=cz.composer;window.__r??=K.render;K.render=()=>{}});
+module.exports=async({p,say,etat,attend,pause,photo,E_})=>{const N=+(E_.ESSAIS??14);let gagne=false;/* the software card draws nothing until the end */await p.evaluate(()=>{const K=cz.composer??cz.gl;window.__r??=K.render;K.render=()=>{}});
  for(let e=1;e<=N&&!gagne;e++){await p.evaluate(()=>{cz.manual=false;window.ROB=null;cz.begin('solo')});
   if(!await attend(()=>cz.BR.G.on&&document.getElementById('charge').style.display==='none'&&/avion|chute|voile|sol/.test(cz.mode),600000)){say('PAS DE PARTIE');return}
   let r;for(let n=0;n<400;n++){r=await p.evaluate(async()=>{const s0=()=>cz.state.hits;const G=cz.BR.G,AI=cz.AI,W=cz.W,K=cz.keys,P=AI.player,B=window.ROB??={t:0,tirs:0,vu:0,but:null,ch:null,pi:0,fige:0,lx:0,lz:0,essais:new Map,hp:0,morts:0,coffres:0,min:100,err:{},tue:0,rec:0,safe:0,duels:0};

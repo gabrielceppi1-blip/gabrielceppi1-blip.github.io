@@ -1,6 +1,6 @@
 // The shots seen picture by picture. MAPS=moulin ARMES="M4A1,M2010,M870" PHOTO=folder (without VIDE). Also says the table of the weapons and the names of the matters. TUE=1: an enemy stands in front.
 module.exports=async o=>{const{p,say,attend,pause,photo,E}=o;if(!await attend(()=>window.cz?.ready&&(!window.G2_||G2_.G2.pret),700000)){say('PAS PRÊT');return}
-await p.evaluate(()=>{const K=cz.composer;window.__r??=K.render;K.render=()=>{};cz.C.a.nom||(cz.C.a.nom='Essai');cz.manual=false;cz.free=false});await p.evaluate(id=>{cz.begin('mme',undefined,id)},(E.MAPS??'moulin').split(',')[0]);await pause(1200);
+await p.evaluate(()=>{const K=cz.composer??cz.gl;window.__r??=K.render;K.render=()=>{};cz.C.a.nom||(cz.C.a.nom='Essai');cz.manual=false;cz.free=false});await p.evaluate(id=>{cz.begin('mme',undefined,id)},(E.MAPS??'moulin').split(',')[0]);await pause(1200);
 say('venue',await attend(()=>cz.BR.G.on&&document.getElementById('charge').style.display==='none'&&cz.mode==='sol',500000));
 const t=await p.evaluate(()=>{cz.manual=true;const W=cz.W,M={},n={};const A=W.A??{};for(const s of W.solids){n[s.n]=(n[s.n]??0)+1}for(const k in A)if(n[k])for(const l of['near','abri','in','meuble'])for(const q of A[k].parts?.[l]??[])(M[q.m??q.geo?.name??'?']??=new Set).add(k);
 return{A:!!W.A,noms:Object.entries(n).map(q=>q.join(' ')).join(', '),mats:Object.entries(M).map(([k,s])=>k+' <'+[...s].slice(0,2)).join(' | '),armes:cz.arms.map(a=>[a.n,a.none?'':cz.TI.famille(a),a.cal,a.snd,a.rate??1,a.up,a.base?.up,+(a.wait??0).toFixed(3),a.size,a.quiet?1:0].join(';'))}});

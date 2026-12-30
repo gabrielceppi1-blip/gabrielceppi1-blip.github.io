@@ -1,6 +1,6 @@
 // De VRAIES touches (page.keyboard, molette) dans une vraie partie, comme un joueur : chaque appui doit faire son effet et ne casser rien (30 déc. : le programme allégé plantait à chaque touche, aucun essai ne le voyait).
 module.exports=async({p,say,attend,E_})=>{const er=[];p.on('pageerror',e=>er.push(String(e.message).slice(0,160)));
- await p.evaluate(()=>{const K=cz.composer;window.__r??=K.render;K.render=()=>{}});await p.evaluate(m=>cz.begin(m),E_.MODE_CLAVIER||'solo');
+ await p.evaluate(()=>{const K=cz.composer??cz.gl;window.__r??=K.render;K.render=()=>{}});await p.evaluate(m=>cz.begin(m),E_.MODE_CLAVIER||'solo');
  if(!await attend(()=>cz.BR.G.on&&document.getElementById('charge').style.display==='none'&&cz.mode==='avion',300000)){say('PAS D AVION',await p.evaluate(()=>cz.mode));return}
  const etat=()=>p.evaluate(()=>({mode:cz.mode,carte:document.getElementById('carte')?.className,shop:!!cz.BR.G.shop,arme:cz.BR.G.slot??cz.BR.G.sel??null,reperes:cz.BR.RJ?.L?.length,menu:document.body.className,pause:[...document.querySelectorAll('#halte,#pause,.halte')].filter(q=>getComputedStyle(q).display!=='none').map(q=>q.id||q.className).join()}));
  const tape=async(k,ms=60)=>{await p.keyboard.down(k);await new Promise(r=>setTimeout(r,ms));await p.keyboard.up(k);await new Promise(r=>setTimeout(r,250))};
