@@ -1,0 +1,7 @@
+# Équipe véhicules, nuit du 29 au 30 : rendu, posé dans le dépôt (aucun commit)
+Fichiers neufs : `vehicules/code/vie_auto.js` (force, chute, atelier), `battle-royale/code/ferraille.js` (formes des tyroliennes, `fils` des suspentes).
+Changés : `moteur/code/jeu.js` (imports, FULL/nerf, drive, fly, AT=atelier, offer, barre du véhicule, canopyG, veil, camera voile, slide, V3 `filin`, ENT `vue`, boucle `vuTout`), `vehicules/code/quad.js` (choque, roule), `battle-royale/code/m2j_tyro.js` (monte, draw, glisse, porte), `menus/code/entree.js` (voir), `personnages/code/vue3.js` (poignee), `vehicules/MEMO.md`.
+**Si une autre équipe recopie son jeu.js par-dessus** : `grep -c vie_auto jeu/moteur/code/jeu.js` doit donner 1 ou plus ; sinon remettre les 4 fichiers concernés d'aplomb avec `python3 applique.py jeu` (refuse d'écrire si un texte manque ou est déjà posé ; ne garder dans R que le fichier perdu).
+**À FAIRE PAR LE CHEF, après la pose de la map** : `/tmp/claude-0/s/676820219990/scratchpad/blender/env/bin/python place.py <pret> <data>` (sans ça : 26 véhicules et AUCUNE station où réparer). Essai sur la map de 23 h 50 : 26 + 14 = 40 (22 quads), 17 stations, 3 places sautées, 2 anciennes à regarder (n° 20 en 628.97,-540.29 : arbre ; n° 24 en 484.29,-388.34 : objet).
+`cherche.py <pret> places.json` refait la liste si la map change beaucoup (2 min).
+Contrôles : `essai/conduite.mjs` (conduite, chutes, 4 000 atterrissages, réparation) et `essai/tyro.mjs` + `vue.py` (dessin hors jeu) avec `node --preserve-symlinks`.

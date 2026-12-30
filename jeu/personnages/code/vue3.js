@@ -180,7 +180,7 @@ function corps(dt,now){const s=c.etat(),nom=POSE_ETAT[s.mode];
  dt=Math.min(dt,.05);st.t+=dt;const cy=Math.cos(s.yaw),sy=Math.sin(s.yaw),mx=s.vx*cy-s.vz*sy,mz=s.vx*sy+s.vz*cy,v=Math.hypot(mx,mz);s.mx=mx;s.mz=mz;let etat=nom;if(etat==='sol'&&(s.wet||s.eau))etat=s.eau&&PP.clips.nage&&!s.echelle?'nage:'+nageur(s,v):s.echelle?'tyro':'nage';if(etat==='sol'&&s.climb)etat='grimpe';if(etat==='sol'&&s.exe)etat='exe';
  if(etat!==st.etat){if(st.etat){for(let i=0;i<NB;i++)Rs[i].copy(R[i]);Xs.copy(X[0]);st.fondu=0;st.fT=etat==='mort'?.10:etat==='voile'?.5:etat[0]==='n'||st.etat[0]==='n'||etat==='chute'?.4:.24}if(etat==='mort'){st.mort=0;st.mortYaw=s.yaw;st.mortN=[1,2,3,5,6][Math.random()*5|0]}if(st.etat==='mort')st.fondu=1;st.etat=etat;st.pl=[s.yaw,s.yaw]}
  // Where he is and which way he looks.
- poignee.visible=etat==='tyro'&&!s.corde&&!s.echelle;M.position.set(s.x,s.y-(etat==='sol'?s.eyeFix:0)+(poignee.visible?.02:0),s.z);M.rotation.set(0,etat==='mort'?st.mortYaw:s.yaw,0);M.updateMatrixWorld();
+ poignee.visible=etat==='tyro'&&!s.corde&&!s.echelle&&!s.filin/* the trolley of the line has its own */;M.position.set(s.x,s.y-(etat==='sol'?s.eyeFix:0)+(poignee.visible?.02:0),s.z);M.rotation.set(0,etat==='mort'?st.mortYaw:s.yaw,0);M.updateMatrixWorld();
  st.pitch+=(clamp(s.pitch,-1.35,1.35)-st.pitch)*(1-Math.exp(-dt*28));const low=clamp((1.8-s.tall)/.65);st.bas=etat==='sol'?low:0;
  const enAir=!s.ground&&!s.climb&&!s.wet;st.airT=enAir?st.airT+dt:0;if(enAir)st.vy=s.vy;st.air+=((st.airT>.07?1:0)-st.air)*(1-Math.exp(-dt*(enAir?11:16)));if(st.air<.01)st.air=0;if(!enAir&&st.vy<-2.4){st.choc=1;st.force=clamp(-st.vy/9,.25,1.1);st.vy=0}else if(!enAir)st.vy=0;st.choc=Math.max(0,st.choc-dt/.30);
  let arme=false;

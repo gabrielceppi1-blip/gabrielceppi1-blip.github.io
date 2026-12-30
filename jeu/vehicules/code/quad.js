@@ -1,6 +1,7 @@
 // The quad: light, quick, two seats, no cabin. It jumps, slides on earth and grass, throws dust and mud; the hands of the driver stay on the handlebar. The bots know how to ride it.
 import * as T from 'three';
 import {v3} from './monde.js';
+import {force} from './vie_auto.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /** The measures are those of plus_quad.py: wheels [x, z], how high their middle is, the axis of the handlebar. */
 const ROUES=[[-.380,-.776],[.393,-.776],[-.380,.710],[.392,.710]],HR=.3045,EMP=1.486,VOIE=.773,AXE=new T.Vector3(0,.838,.546),PIV=[0,.9134,-.4217],BRAQUE=.55;
@@ -26,10 +27,10 @@ const tient=(a,q)=>a.remote&&a.ride&&!a.siege&&a.seat===q.id;
 const loin=q=>Math.hypot(q.p.x-camera.position.x,q.p.z-camera.position.z);
 /** The steep flank of a mountain is a wall: ground much higher right ahead gives a part of the speed back. */
 function paroi(q,on){const m=Math.hypot(q.v,q.lat);if(m<.05)return;const s=Math.sin(q.yaw),k=Math.cos(q.yaw),vx=-s*q.v+k*q.lat,vz=-k*q.v-s*q.lat,X=q.p.x+vx/m*.95,Z=q.p.z+vz/m*.95;if(W.terrain(X,Z)<q.p.y+.95)return;let x=W.terrain(X-.6,Z)-W.terrain(X+.6,Z),z=W.terrain(X,Z-.6)-W.terrain(X,Z+.6);const h=Math.hypot(x,z)||1;x/=h;z/=h;const e=-(vx*x+vz*z),b=e*h/Math.hypot(h,1.2);if(e<=0)return;q.v-=(s*x+k*z)*e*1.22;q.lat+=(k*x-s*z)*e*1.22;choque(q,b,on)}
-function choque(q,b,on){if(b>7.5)c.wreck(q,(b-6.5)*12);if(b>3.5){if(on){if(b>13)c.hurt((b-12)*6,'Accident de quad',true);c.shake(Math.min(.2,b*.012));c.play('pas1',Math.min(1,b*.065),.5);c.buzz(.8,.5,120)}else if(loin(q)<70)c.at('pas1',q.p,Math.min(1,b*.07),.5)}}
+function choque(q,b,on){if(b>7.5)c.wreck(q,(b-6.5)*12);if(b>13)for(const a of[q.bot,q.ami])if(a?.alive)AI.damage(a,(b-12)*6);if(b>3.5){if(on){if(b>13)c.hurt((b-12)*6,'Accident de quad',true);c.shake(Math.min(.2,b*.012));c.play('pas1',Math.min(1,b*.065),.5);c.buzz(.8,.5,120)}else if(loin(q)<70)c.at('pas1',q.p,Math.min(1,b*.07),.5)}}
 /** One step. on: I am on it. */
-function roule(q,dt,on){if(on&&q.passager||!on&&!q.bot&&q.other>0&&q.to)return;paroi(q,on);const go=on?c.axis():q.bot?q.cmd:{f:0,s:0},frein=!q.dead&&(on?!!(keys.Space||pad.jump):q.bot?!!q.cmd.b:false);let s=Math.sin(q.yaw),k=Math.cos(q.yaw),v=q.v,l=q.lat,a=0;const mort=q.dead||q.noye,f=mort?0:go.f,sol=W.terrain(q.p.x,q.p.z),route=W.floor(q.p.x,q.p.z,q.p.y+.4)-sol>.02,max=route?25:20.5;
- if(!q.air){if(f>0)a=v<0?19:13*(1-Math.max(0,v)/max)*(route?1:.94);else if(f<0)a=v>.5?-19:-7.5*(1-Math.max(0,-v)/7);v+=a*Math.abs(f)*dt;v*=Math.exp(-dt*(f?.05:.85));v-=9.8*Math.sin(q.pitch)*dt*(f||Math.abs(v)>.8?.85:0);if(frein)v*=Math.exp(-dt*1.7);if(!on&&!q.bot||!f&&Math.abs(v)<.5)v*=Math.exp(-dt*(mort?5:4))}
+function roule(q,dt,on){if(on&&q.passager||!on&&!q.bot&&q.other>0&&q.to)return;paroi(q,on);const go=on?c.axis():q.bot?q.cmd:{f:0,s:0},frein=!q.dead&&(on?!!(keys.Space||pad.jump):q.bot?!!q.cmd.b:false);let s=Math.sin(q.yaw),k=Math.cos(q.yaw),v=q.v,l=q.lat,a=0;const mort=q.dead||q.noye,f=mort?0:go.f,sol=W.terrain(q.p.x,q.p.z),route=W.floor(q.p.x,q.p.z,q.p.y+.4)-sol>.02,nf=force(q.hp/VIE_QUAD,performance.now()/1000),max=(route?25:20.5)*nf;
+ if(!q.air){if(f>0)a=v<0?19:13*nf*(1-Math.max(0,v)/max)*(route?1:.94);else if(f<0)a=v>.5?-19:-7.5*(1-Math.max(0,-v)/7);v+=a*Math.abs(f)*dt;v*=Math.exp(-dt*(f?.05:.85));v-=9.8*Math.sin(q.pitch)*dt*(f||Math.abs(v)>.8?.85:0);if(frein)v*=Math.exp(-dt*1.7);if(!on&&!q.bot||!f&&Math.abs(v)<.5)v*=Math.exp(-dt*(mort?5:4))}
  q.steer+=((mort?0:-go.s)*(.60/(1+Math.abs(v)*.072))-q.steer)*Math.min(1,dt*9.5);let w=v*Math.tan(q.steer)/EMP;const lim=(route?12.5:10.5)*(frein?1.55:1)/Math.max(3,Math.abs(v));w=clamp(w,-lim,lim)*(1+Math.min(.7,Math.abs(l)*.07));if(q.air){q.wy*=Math.exp(-dt*.5);q.wy-=go.s*1.1*dt}else q.wy+=(w-q.wy)*Math.min(1,dt*10);
  // The machine turns, its speed stays where it was going: that is the slide.
  const d=q.wy*dt,cd=Math.cos(d),sd=Math.sin(d);q.yaw+=d;[v,l]=[v*cd-l*sd,v*sd+l*cd];if(!q.air){const g=frein?1.15:route?8:4.1,was=l;l*=Math.exp(-dt*g);v+=Math.sign(v)*Math.abs(was-l)*.30}s=Math.sin(q.yaw);k=Math.cos(q.yaw);

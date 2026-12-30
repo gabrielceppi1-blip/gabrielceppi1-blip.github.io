@@ -16,13 +16,13 @@ for f in sorted(glob.glob(S+'*/pret/*.json'))+sorted(glob.glob(PR+'*.json')):
     except Exception: continue
     if isinstance(j,dict) and 'assets' in j and os.path.exists(f[:-5]+'.bin'):
         for n in j['assets']: KIT[n]=(f,j)
-_B={}
+_B=globals().get('_B0',{})      # butin_lieux.py garde les fichiers lus d'un lieu a l'autre
 def oct_(f):
     if f not in _B: _B[f]=np.fromfile(f[:-5]+'.bin',np.uint8)
     return _B[f]
 def col(n):
     f,j=KIT[n];c=j['assets'][n].get('col')
-    return np.frombuffer(oct_(f).tobytes()[c['p']:c['p']+c['n']*36],'<f4').reshape(-1,3,3).astype(float) if c and c['n'] else np.zeros((0,3,3))
+    return np.frombuffer(oct_(f)[c['p']:c['p']+c['n']*36].tobytes(),'<f4').reshape(-1,3,3).astype(float) if c and c['n'] else np.zeros((0,3,3))
 def vis(n):
     f,j=KIT[n];B=oct_(f);O=[]
     P=j['assets'][n]['parts'];P=P.get('near') or P.get('pres') or next(iter(P.values()))

@@ -37,12 +37,13 @@ def libre(P,T,c,L,ox,oy,G,n_,HZ):
                         if d<o[q]: o[q]=d
     return o
 P_=np.array([p[:3] for p in PL['bots']['points']],float);OUT={};HC=np.array([.35,.8,1.2]);HM=np.array([.45,.9,1.4])
+_B0={};import gc
 _q={q['nom'] for q in PL['quartiers']}
 for lieu in PL['quartiers']+[dict(q,_petit=1) for q in PL['petits'] if q['nom'] not in _q]:      # 29 dec. : les petits lieux aussi (rayon 70 m, 25 points de bots au moins)
     pt=lieu.get('_petit');X,Y=lieu['centre'][:2];w=np.hypot(P_[:,0]-X,P_[:,1]-Y)<(70 if pt else 128);P=P_[w]
     if pt and len(P)<25: print(lieu['nom'],'petit, trop peu de points',len(P));continue
     if not pt and len(P)<300 and (np.hypot(P[:,0]-X,P[:,1]-Y)<60).sum()<90: continue   # 29 dec. : un lieu bati a au moins 90 points a moins de 60 m (nu : 62 au plus)
-    sys.argv=['flotte',A_[1],'%f,%f'%(X,Y),'80' if pt else '135'];g={'__name__':'x'};exec(compile(SRC,'flotte','exec'),g);dessous,H,nd=g['dessous'],g['H'],g['nd'];sm=lambda Q:nd.map_coordinates(H,[1280-Q[:,1],Q[:,0]+1280],order=1)
+    sys.argv=['flotte',A_[1],'%f,%f'%(X,Y),'80' if pt else '135'];g={'__name__':'x','_B0':_B0};exec(compile(SRC,'flotte','exec'),g);dessous,H,nd=g['dessous'],g['H'],g['nd'];sm=lambda Q:nd.map_coordinates(H,[1280-Q[:,1],Q[:,0]+1280],order=1)
     TV=np.concatenate([g['tourne'](g['CO'][n],q) for n,q in g['IN']]);_e=np.minimum.reduce([np.linalg.norm(TV[:,i,:3]-TV[:,(i+1)%3,:3],axis=1) for i in range(3)]);_a=np.linalg.norm(np.cross(TV[:,1,:3]-TV[:,0,:3],TV[:,2,:3]-TV[:,0,:3]),axis=1);TV=TV[(_e>1e-3)&(_a>1e-6)];cv,Lv=g['compte'](TV,g['ox'],g['oy'],2.,g['n_']);ar=(g['c'],g['L'],g['ox'],g['oy'],2.,g['n_']);lb=lambda Q,h:libre(Q,TV,cv,Lv,g['ox'],g['oy'],2.,g['n_'],h)
     pose=lambda Q,t:np.maximum(sm(Q),dessous(Q,-1,g['T'],g['K'],*ar,t))
     P[:,2]=np.where(np.abs(pose(P,.45)-P[:,2])<.6,pose(P,.45),np.nan);P=P[np.isfinite(P[:,2])];P=P[lb(P,HM)>.27]
