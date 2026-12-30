@@ -19,7 +19,7 @@ import {balancoires,lampes as lampesLieux,lueurs,VIE} from './decors2.js';
 /* the swings and the light round the lamps of the island (made once the island stands) */let BAL=null,LU=null;
 
 import {la,toutLa,souffle} from './avant.js';import {POSES} from './charge_liste.js';
-import {peau,surBrique} from './peaux25.js';import {clair as clair27} from './dedans27.js';import {deNom} from './impacts.js';
+import {peau,surBrique} from './peaux25.js';import {proche} from './murs2.js';import {clair as clair27} from './dedans27.js';import {deNom} from './impacts.js';
 
 
 export const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -107,7 +107,7 @@ const faite=async n=>{const d=all[n],m=new T.MeshStandardMaterial({roughness:d.r
 /** Asked for before its pictures are there: plain for a moment, then as it should be. */
 function tardive(n){base[n]=new T.MeshStandardMaterial({color:0x6e675c,roughness:.9});base[n].name=n;faite(n).then(()=>{const b=base[n];for(const k in M)if(k.startsWith(n+'|')){const o=M[k];for(const c of['map','normalMap','roughnessMap','metalnessMap','metalness','roughness','side','alphaTest'])o[c]=b[c];o.normalScale.copy(b.normalScale);o.color.copy(b.color);o.needsUpdate=true}}).catch(e=>console.warn(n,e))}
 /** One kind of material per use: open air, baked rooms, furniture, halls, leaves. */
-function material(n,kind,a){if(!base[n]&&all[n])tardive(n);if(QUAI&&n==='Dalle'&&kind==='air'&&/^(quai|heliport)$/.test(a))return QUAI;const key=n+'|'+kind+(kind==='in'||kind==='hall'?a:surBrique(n,a)?'b':'');if(M[key])return M[key];{const P=peau(n,kind,a,PEAUX);if(P)return M[key]=P}if(/ n_/.test(n))return M[key]=NAT.arbre(base[n],n,key);const m=M[key]=base[n].clone(),leaf=/^Feuilles|^Loin|shrub|searsia/.test(n),hall=HALLS[a];m.name=key;if(leaf)m.normalMap=null;
+function material(n,kind,a){if(!base[n]&&all[n])tardive(n);if(QUAI&&n==='Dalle'&&kind==='air'&&/^(quai|heliport)$/.test(a))return QUAI;const key=n+'|'+kind+(kind==='in'||kind==='hall'?a:surBrique(n,a)?'b':'');if(M[key])return M[key];{const P=peau(n,kind,a,PEAUX);if(P)return M[key]=proche(P)}if(/ n_/.test(n))return M[key]=NAT.arbre(base[n],n,key);const m=M[key]=base[n].clone(),leaf=/^Feuilles|^Loin|shrub|searsia/.test(n),hall=HALLS[a];m.name=key;if(leaf)m.normalMap=null;
   m.onBeforeCompile=s=>{s.uniforms.temps=temps;s.vertexShader=VW(s.vertexShader);let head='',ao='';if(WORN(n,kind))wear(s,n,phone||LEGER);else if(paned(n)&&!phone&&!LEGER)pane(s,n);
     if(kind==='in'){s.uniforms.lum={value:lumT[a]};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 lumiere;varying vec2 vL;').replace('#include <project_vertex>','vL=lumiere;\n#include <project_vertex>');head='varying vec2 vL;uniform sampler2D lum;';
       ao='{vec3 l=texture2D(lum,vL).rgb;l=l*l*9.;reflectedLight.directDiffuse=vec3(0.);reflectedLight.indirectDiffuse=diffuseColor.rgb*(l*1.25+vec3(.046,.041,.034));reflectedLight.directSpecular=vec3(0.);reflectedLight.indirectSpecular*=(.10+l*.9)*mix(.7,1.6,step(.8,inverseTransformDirection(normal,viewMatrix).y));}'}

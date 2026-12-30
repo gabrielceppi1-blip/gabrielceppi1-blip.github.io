@@ -88,3 +88,20 @@ export function mur2(m,nom,o={}){const G=GENRE[nom]??'PIERRE',nu=!m.roughnessMap
  m.customProgramCacheKey=()=>'mur2'+(net?'n':'')+G+(fond?'f':'')+(o.ao?.length??'');m.needsUpdate=true;return m}
 /** The three pictures of a name, by the loader of the game (tex of monde.js): for who makes a material without a file of objects. */
 export async function images(nom,tex){const m=new T.MeshStandardMaterial;m.name=nom;[m.map,m.normalMap,m.roughnessMap]=await Promise.all([tex(nom+'_col.webp',true),tex(nom+'_nor.webp',0,{relief:1}),tex(nom+'_arm.webp',0)]);m.normalScale.set(1,-1);return m}
+/** Close to the eye (less than 9 m), a picture too coarse for its object (less than about 200 points per metre): its edges are made sharp again and broken by the fine grain of usure_b, held to the object itself so that it never slides on what moves. The skins that have no grain of their own (ind_tv_, ind_im_) also take the grain. Same number of programs: every skin goes through here. */
+const FINIR=`vec3 brutP=diffuseColor.rgb;
+#include <map_fragment>
+vec3 grainP=vec3(0.);float finP=0.;vec2 finX,finY;
+#ifdef USE_MAP
+{vec2 tz=vec2(textureSize(map,0));vec3 lx=dFdx(vLoc),ly=dFdy(vLoc);float pas=max(max(length(lx),length(ly)),1e-6),pts=length(vec4(dFdx(vMapUv)*tz,dFdy(vMapUv)*tz))/max(length(vec2(length(lx),length(ly))),1e-6);finP=(1.-smoothstep(100.,220.,pts))*(1.-smoothstep(5.,9.,length(vViewPosition)))*step(2.,float(textureSize(usB,0).x));
+ if(finP>0.){vec3 a=abs(cross(lx,ly));vec2 w;if(a.y>max(a.x,a.z)){w=vLoc.xz;finX=lx.xz;finY=ly.xz;}else if(a.x>a.z){w=vLoc.zy;finX=lx.zy;finY=ly.zy;}else{w=vLoc.xy;finX=lx.xy;finY=ly.xy;}
+  vec3 d=textureLod(usB,w*1.31,log2(pas*1341.)).rgb-.5,e=textureLod(usB,w*7.7+.21,log2(pas*7885.)).rgb-.5;grainP=d*vec3(1.,1.,.45)+e*vec3(.8,.8,.9);
+  vec2 u=vMapUv+(d.xy*1.4+e.xy)*1.5/tz;vec3 n=textureLod(map,u,0.).rgb,f=textureLod(map,u,2.).rgb;diffuseColor.rgb=mix(diffuseColor.rgb,brutP*clamp(n+(n-f)*.8,n*.55,n*1.5+.01)*(1.+(d.z*.9+e.z*.35)*(1.-smoothstep(18.,42.,pts))),finP);}}
+#endif`,GRAIN=`#include <normal_fragment_maps>
+if(finP>0.){float k=finP*mix(.35,1.,smoothstep(.15,.55,roughnessFactor)),g=clamp(grainP.z,-.6,.6)*k;diffuseColor.rgb*=1.+g*.55;roughnessFactor=clamp(roughnessFactor-g*.18,.05,1.);
+ vec3 X=dFdx(-vViewPosition),Y=dFdy(-vViewPosition),P=cross(Y,normal),Q=cross(normal,X),t=P*finX.x+Q*finY.x,b=P*finX.y+Q*finY.y;float l=max(dot(t,t),dot(b,b));if(l>0.)normal=normalize(normal+(t*grainP.x+b*grainP.y)*inversesqrt(l)*.35*k);}`;
+export function proche(m){if(!m.map||m.alphaTest||m.transparent||!/^ind_(?!d_)/.test(m.name))return m;const f=m.onBeforeCompile,k=m.customProgramCacheKey();
+ m.onBeforeCompile=(s,r)=>{f.call(m,s,r);if(!/varying vec3 [\w,]*vLoc/.test(s.vertexShader)){s.vertexShader='varying vec3 vLoc;\n'+s.vertexShader.replace('#include <project_vertex>','vLoc=transformed;\n#include <project_vertex>');s.fragmentShader='varying vec3 vLoc;\n'+s.fragmentShader}
+  if(!/uniform sampler2D [\w,]*usB/.test(s.fragmentShader)){s.uniforms.usB=US.b;s.fragmentShader='uniform sampler2D usB;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>',GRAIN)}
+  s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',FINIR)};
+ m.customProgramCacheKey=()=>k+'fin';return m}
