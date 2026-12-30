@@ -22,7 +22,7 @@ const qui=n=>`<svg viewBox="0 0 ${8+n*12} 28" fill="currentColor">${Array.from({
 export function liste(X){const{me,C,c,S,esc,fr,root}=X;{const s=document.createElement('style');s.textContent=RAW.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');document.head.append(s)}
 /** What each choice says: [key, name, sentence, last taken]. With friends, only what they can play together. */
 function choix(){const n=X.groupe()?.joueurs.length??1;
- return[['solo','Solo',n>1?'Chacun pour soi, même entre amis':'80 combattants, un seul gagne',S.mode==='solo'],n!==3&&['duo',n>3?'Équipe':'Duo',n>1?`Vous ${n===2?'deux':'quatre'} contre tous les autres`:'Avec un équipier ou un ami',S.mode==='duo'||n>3&&S.mode==='trio'],n<4&&['trio','Trio',n>2?'Vous trois contre 26 équipes':n>1?'Vous deux et un bot, contre 26 équipes':'Avec deux équipiers, 27 équipes',S.mode==='trio'||n===3&&S.mode==='duo']].filter(Boolean)}
+ return[['solo','Solo',n>1?'Chacun pour soi, même entre amis':'80 combattants, un seul gagne',S.mode==='solo'],n!==3&&['duo',n>3?'Équipe':'Duo',n>1?`Vous ${n===2?'deux':'quatre'} contre tous les autres`:'Avec un équipier ou un ami',S.mode==='duo'||n>3&&S.mode==='trio'],n<4&&['trio','Trio',n>2?'Vous trois contre 19 équipes':n>1?'Vous deux et un bot, contre 19 équipes':'Avec deux équipiers, 27 équipes',S.mode==='trio'||n===3&&S.mode==='duo']].filter(Boolean)}
 const pris=()=>{const L=choix();return(L.find(q=>q[3])??L[0])[0]};
 /** The picture of a mode (br_solo.webp…): the island of the loading while it is not there. */
 const urls={},url=n=>F[n]&&!F[n].attend?urls[n]??=URL.createObjectURL(new Blob([bytes(n)],{type:'image/webp'})):'',image=k=>{const n=`br_${k}.webp`;F[n]?.attend?.then(()=>montre(k),()=>{});return url(n)||url('entree_1.webp')};

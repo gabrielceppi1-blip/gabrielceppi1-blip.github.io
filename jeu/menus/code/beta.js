@@ -1,10 +1,10 @@
 // What goes with a game in beta: the word of welcome (once), « Donner mon avis », the mark of the map at the end of a match, and the result of a match. Everything stays in the browser (localStorage cz_avis); « Copier mon avis » puts it in the clipboard, nothing is sent anywhere.
 /** The news of the version, on the home page: to be written again with each one. */
-export const NOUVEAU=[['Ajouts',['Les 80 combattants et la zone sont de retour','Nouveau menu, nouvelle recherche de partie','Shops, véhicules et lieux en plus sur la map']],['Corrections',['Routes, trottoirs et bâtiments repris']]];
+export const NOUVEAU=[['Ajouts',['80 combattants, zone de retour','Map remplie, 100 modèles neufs','8 stations-service','Shops et menu refaits']],['Changements',['Bots plus humains','Armes triées, dégâts revus','Routes et bâtiments repris']]];
 const lis=()=>{try{return JSON.parse(localStorage.cz_avis||'[]')}catch{return[]}},garde=L=>{try{localStorage.cz_avis=JSON.stringify(L.slice(-50))}catch{}};
 /** One opinion in one line, as it is copied. */
 export const enLigne=a=>[new Date(a.d).toLocaleDateString('fr-FR'),a.v,a.o,a.n?`${a.n} étoile${a.n>1?'s':''} sur 5`:'',a.t?`« ${a.t} »`:''].filter(Boolean).join(' · ');
-const place=r=>r.won?'1er':r.place+'e',tot=r=>r.trio?27:80,CSS=`
+const place=r=>r.won?'1er':r.place+'e',tot=r=>r.trio?Math.ceil(r.sur/3):r.sur,CSS=`
 #menu .a-voile.sl-v{background:linear-gradient(90deg,rgba(20,13,18,.9),rgba(20,13,18,.62) 46%,rgba(20,13,18,.12) 78%)}
 #menu .sl-f{position:absolute;left:96u;top:50%;transform:translateY(-50%);width:820u;max-height:calc(100vh - 60u);overflow:auto;box-sizing:border-box;padding:40u 44u;border-radius:26u!important;background:rgba(30,21,25,.94);border:1px solid rgba(255,255,255,.12);color:#f3e9e2;font-size:24u;line-height:1.4}#menu .sl-f h2{margin:0 0 4u;font:800 54u/1.1 Affiche;font-stretch:78%;color:#fff}#menu .sl-f h3{margin:0;font:600 22u/1.3 Affiche;color:#ffb48f}#menu .sl-f h4{margin:30u 0 10u;font:700 26u/1.2 Affiche;color:#fff}#menu .sl-f p{margin:10u 0 0;color:#d8c6cc}
 #menu .sl-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:12u;margin-top:26u}#menu .sl-ch div{padding:14u 14u;white-space:nowrap;border-radius:16u!important;background:rgba(255,255,255,.07)}#menu .sl-ch span{display:block;font-size:20u;color:#c6b3c1}#menu .sl-ch b{font-weight:800;font-size:40u;line-height:1.15;font-variant-numeric:tabular-nums;color:#fff}#menu .sl-ch small{font-size:18u;color:#c6b3c1}

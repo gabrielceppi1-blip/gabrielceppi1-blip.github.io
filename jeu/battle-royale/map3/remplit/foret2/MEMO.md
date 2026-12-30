@@ -1,0 +1,9 @@
+# FORET2 : memo final (30 dec., 1 h 30 Paris ; controle hors jeu, RIEN VU EN JEU)
+1. `pose_foret2.py`, `pose(X)`, 10 s, memes places a chaque fois : LE BOIS DE LA DOUCE (x -629..-515, y 258..411 : camp de bucherons -559,347 ; vieux puits et filet de pierres -553,293), LE BOIS DES GUETTEURS (x 722..851, y -232..-106 : bivouac 795,-216 ; queue d'avion et parachute 837,-168), couloirs de buissons. Moteur importe de foret/pose_foret.py (`F.D=D` : n'ecrit jamais dans foret/).
+2. Couloirs : `couloirs.json`, calcule UNE fois par `plan_couloirs.py` (Douce-foret 1740 m, chalet-foret 201, chalet-bois 559, bois-grande 414, bergerie-Douce 222).
+3. Comptes (map complete jusqu'a `rues`) : arbres 13 392 -> 14 091 (+5,2 %), buissons +2 052 dont 577 en couloirs, poids +9,2 %, au plus 163 arbres par carre de 64 m la ou on ajoute (209 ailleurs, deja la avant nous).
+4. SOL : `sol_foret2.py`, `seme(K,HF,bs)`, lit `plan_douce/bon/` et `plan_monts/bon/` ({plan.json, masque.npz}), reecrits a CHAQUE `pose` (essais compris). Se sert de foret/sol.py, qui doit garder `D+'/bon/…'`. PAS branche dans voies/pose_neuf.py.
+5. `coffres.json` : 3 coffres, lus tout seuls par remplit/pose.py.
+6. Essais : `chaine.sh` (toutes les equipes d'avant, copie privee essai/chaine, essai/base -> essai/avant ; si elles changent, recopier leurs dossiers) puis `essai.sh`, `controle.py`, `controle_objets.py`, `vue2.py` (bois.jpg, d'avant la derniere retouche des objets).
+7. Pas prouve : le jeu, la fluidite, les bots, le sol peint (chiffres seulement), l'effet de `metro` et `batiments` qui passent apres.
+8. Restes : trou de 67 m sans couvert vers (211,697), FORT-SILENCE ; 43 buissons et 11 arbres juste derriere le bord du cercle (10 m au plus) ; tas de troncs et remorque enfonces de 0,6 m cote montagne (pente) ; 3e bois possible.

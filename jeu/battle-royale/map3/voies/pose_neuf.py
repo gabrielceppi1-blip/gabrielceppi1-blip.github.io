@@ -20,7 +20,7 @@ dans_lieu=lambda x,y:blo[np.clip(np.round(R_-np.asarray(y,float)).astype(int),0,
 HF=np.where(bs&(MA[...,0]==0),HN,H1);hors=~bs;v=TON>=0;fl=lambda s,g:gaussian_filter(np.random.default_rng(g).standard_normal((N,N)).astype('f4'),s)*s*3.5
 sys.path.insert(0,V);import apres_sol;apres_sol.lisse(HF,K,bs,js(V+'o/m2_reseau.json')['W'],ville=True);dit('sol raccorde aux routes et aux villes')      # NOTE_SOL.md
 if os.environ.get('REMPLIT'):      # V3.4 : les montagnes, puis le sous-bois de la foret (remplit/)
-    for _d,_m,_f in(('montagnes','relief',lambda m:m.monte(HF,K,bs,js(V+'o/m2_reseau.json')['W'])),('foret','sol',lambda m:m.seme(K,HF,bs))):
+    for _d,_m,_f in(('montagnes','relief',lambda m:m.monte(HF,K,bs,js(V+'o/m2_reseau.json')['W'])),('foret','sol',lambda m:m.seme(K,HF,bs)),('foret2','sol_foret2',lambda m:m.seme(K,HF,bs))):
         if os.path.exists(S+'remplit/%s/%s.py'%(_d,_m)): sys.path.insert(0,S+'remplit/'+_d);_f(__import__(_m));dit('remplissage',_d)
 br=np.clip(ROU,0,1);K[7]=np.where(v,255,np.where(hors,np.maximum(K[7],(np.clip((br-.55)/.45,0,1)*200)),K[7])).astype('u1');K[3]=np.where(v,np.clip(TON,0,1)*255,np.where(hors&(br>.5)&(K[3]==128),84,K[3])).astype('u1')
 n1=np.clip(.5+.5*fl(2.5,1),0,1);K[11]=np.where(hors,np.maximum(K[11],np.clip(br*1.3-.15,0,1)*(70+110*n1)),K[11]).astype('u1');K[0]=np.where(hors,np.maximum(K[0],np.maximum(np.clip(br*1.2-.1,0,1)*(60+120*(1-n1)),MA[...,2]/255.*(40+150*np.clip(fl(3,2)*.5+.35,0,1)))),K[0]).astype('u1');K[8]=np.where(hors|(br>.02),K[8]*np.clip(1-br*1.25,0,1),K[8]).astype('u1')
