@@ -7,5 +7,6 @@ Style « affiche de film » (`affiche.js`, `style.js`), piste d'avion au couchan
 - Avis : `localStorage.cz_avis`, 50 au plus, jamais envoyés ; bienvenue une fois (`cz_beta`).
 - **À chaque version : refaire `NOUVEAU` en haut de `beta.js`.** Images de l'accueil : `br_solo`, `br_duo`, `br_trio.webp` (fichiers/photos/menus).
 - 10 classes au plus, la vraie arme en couleur. Menu ouvert en 1 s, barre lisse.
+- **Aides (30 déc.)** : tout est dans `entree.js` (`lecons`, et `UNE` pour celles dites une seule fois : plaque, descendre, shop). Coupées par le réglage `aides`. Aide à la visée (`armes/code/aide_visee.js`, manette et doigt, jamais la souris) : réglage `aideVise`.
 ## Reste
 Pages Opérateurs et Passe : seul leur en-tête est neuf. Boutons de l'ancienne recherche (`entree.js`, `attente.js`) : seulement pour le multi à venir.

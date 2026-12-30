@@ -68,3 +68,4 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `ville25.js` (12 Ko) The new look of a map, from the placements written by the program (pose_data.js)
 - `vivant30.js` (30 Ko) WHAT MOVES on the island (29 Dec.)
 - `voirie27.js` (20 Ko) Roads, paved lanes, tracks and railways laid on a ground
+- `annonces.js` (2 Ko) The big words in the middle of a match: one at a time, the most important first
