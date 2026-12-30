@@ -6,6 +6,8 @@
 - On entre dans la majorité des bâtiments (touche E).
 - L'ancienne Montambre (`rue.js`, `villages.js`…, une partie de `monde.js`) : **remplacée par Montambre 2 dès que celle-ci est finie, puis totalement supprimée** (V2.7 ou V2.8, 28 déc.). On n'y répare plus rien. `monde.js` sert aussi à Montambre 2, au multi et aux zombies : on n'enlève que ce qui ne sert qu'à elle.
 - **Shop (30 déc., jamais joué)** : écran `marche.js` (panneau à gauche ; E achète, F ou Échap ferme), règles `ravitaille.js` (rayons, promotion −30 %, stock 1 missile et 1 hélico, bots, signe, boussole).
+- **Événements publics (30 déc., jamais joués)** : `evenements.js`, 1 ou 2 par partie, annoncés 15 s avant : soldes −50 %, réassort des coffres, convoi d'or, retour au combat, brouillard. Textes, durées et seuils dans `TABLE` et `REGLES` ; rien en visite ni en ligne.
+- Contrôle : `node jeu/battle-royale/essai_evenements.mjs` ; en vraie partie : étape `evenements` (`cz.BR.EV.annonce('convoi')` en déclenche un).
 - Contrôle : `node jeu/battle-royale/essai_shop.mjs <dossier jeu>`. Prix dans `GOODS` (`regles.js`).
 - Reste : station militaire à la place de `shop_etal`, 3 étals loin de leur shop, places à vérifier.
 ## MONTAMBRE 2 (la seule île depuis la V2.7), plan validé : `combat-zone/Ile/v27/plan/PLAN.jpg`

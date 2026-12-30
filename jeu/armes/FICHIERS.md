@@ -1,16 +1,17 @@
 # Fichiers de « armes »
 Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
-- `armes_neuves.js` (1 Ko) The weapons of version 1.9, one list for each workshop
-- `degats.js` (2 Ko) Dégâts, tête, niveaux, distance : le joueur, les bots et `essai_degats.mjs` le lisent
+- `armes_neuves.js` (2 Ko) The weapons of version 1.9, one list for each workshop
 - `arsenal.js` (67 Ko) The page ARSENAL of version 1.9.1
 - `arsenal_scene.js` (4 Ko) Behind the weapon of the ARSENAL: the picture of the poster and its immense word, drawn in the scene itself, s
 - `atouts.js` (16 Ko) Perks
 - `camos.js` (7 Ko) Weapon finishes
 - `collision_arme.js` (1 Ko) The weapon in hand near a wall (V2.6)
+- `degats.js` (2 Ko) What one bullet takes, in the Battle Royale
 - `eclats.js` (23 Ko) The living paints
 - `effets.js` (19 Ko) What the perks do during a match (Battle Royale and small maps, never against the dead)
-- `etabli.js` (67 Ko) The workbench of the ARSENAL: a heavy table in a dark workshop at night, the weapon of the class on its stand,
+- `etabli.js` (68 Ko) The workbench of the ARSENAL: a heavy table in a dark workshop at night, the weapon of the class on its stand,
 - `fusils.js` (35 Ko) Weapons seen by the player
+- `impacts.js` (7 Ko) What a bullet of the player does to what it meets
 - `matiere_armes.js` (19 Ko) The skin of the weapons seen from near (V2.5)
 - `montures.js` (9 Ko) Where the sights, the grips, the bipods and the lamps are fixed on each weapon, measured on the metal (V2.6)
 - `munitions.js` (13 Ko) Cartridges of V2.5
@@ -23,6 +24,6 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `recharges.js` (47 Ko) The reloads seen by the player, weapon by weapon
 - `stand.js` (27 Ko) The shooting range
 - `stand_salle.js` (49 Ko) The shooting range, its house
-- `tir_main.js` (14 Ko) What the hand feels
+- `tir_main.js` (16 Ko) What the hand feels
 - `tir_marque.js` (5 Ko) The mark in the middle of the screen when a bullet hits, and the short note of an elimination
 - `tir_recul.js` (3 Ko) The climb of the eye when a weapon goes off, and the cross in the middle of the screen

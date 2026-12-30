@@ -37,4 +37,4 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `soldats.js` (8 Ko) Trained soldiers
 - `survie.js` (36 Ko) Survival against the dead
 - `telephone.js` (8 Ko) The commander's telephone
-- `triche.js` (9 Ko) The test menu, key O: choose the round, the money, freeze the dead… to try everything without playing fifty ro
+- `triche.js` (12 Ko) The test menu, key O: choose the round, the money, freeze the dead… to try everything without playing fifty ro

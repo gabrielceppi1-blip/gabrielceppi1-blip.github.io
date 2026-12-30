@@ -50,7 +50,7 @@ function parcel(x,z,own,kind='colis'){const o=new T.Group,b=W.single('coffre_arm
  const c={x,z,o,v,l,p:v3(x,Math.max(y,0)+115,z),floor:y,own,kind,land:false,open:false,t:0,s:0,parcel:1};drops.push(c);return c}
 function fall(dt){for(const c of[...drops]){c.t+=dt;if(!c.land){c.p.y-=dt*(c.p.y-c.floor>45?15:7.5);c.o.rotation.set(Math.sin(c.t*1.3)*.05,c.t*.12,Math.cos(c.t*1.1)*.05);if(c.p.y<=c.floor){c.p.y=c.floor;c.land=true;c.o.rotation.set(0,c.t*.12,0);c.l.visible=false;c.fold=1.6;at?.('pas1',c.p,2.4,.45);for(let i=0;i<8;i++)puff(P.set(c.p.x,c.p.y+.2,c.p.z),v3((Math.random()-.5)*5,1,(Math.random()-.5)*5),.8,1.8,0x9c8f78)}}
   else if(c.fold>0){c.fold-=dt;const k=Math.max(0,c.fold/1.6);c.v.scale.set(1+(1-k)*.25,Math.max(.03,k*k),1+(1-k)*.25);c.v.position.set((1-k)*2.6,1.6*k-1.42*(1-k)+.02,(1-k)*.8);if(c.fold<=0)c.v.material.transparent=true}else if(c.v.visible&&c.t>40){c.v.visible=false}
-  c.o.position.copy(c.p);c.s-=dt;const d=c.p.distanceTo(camera.position);if(c.s<0&&!c.open&&d<420){c.s=c.land?.13:.09;puff(P.set(c.p.x+(c.land?.5:0),c.p.y+(c.land?.5:-.1),c.p.z),v3(.5+Math.random()*.5,c.land?2.6+Math.random():.4,.3),c.land?3.6:2.4,c.land?4.2:2.4,c.own?0x7d9cba:0xb0705f)}
+  c.o.position.copy(c.p);c.s-=dt;const d=c.p.distanceTo(camera.position);if(c.s<0&&!c.open&&d<420){c.s=c.land?.13:.09;puff(P.set(c.p.x+(c.land?.5:0),c.p.y+(c.land?.5:-.1),c.p.z),v3(.5+Math.random()*.5,c.land?2.6+Math.random():.4,.3),c.land?3.6:2.4,c.land?4.2:2.4,c.kind==='or'?0xe8b64a:c.own?0x7d9cba:0xb0705f)}
   if(c.open&&(c.gone=(c.gone??30)-dt)<0){scene.remove(c.o);drops.splice(drops.indexOf(c),1)}}}
 // ---------- Drone ----------
 let fly=null;const drone=(()=>{const o=W.single('drone');o.visible=false;scene.add(o);return o})();
