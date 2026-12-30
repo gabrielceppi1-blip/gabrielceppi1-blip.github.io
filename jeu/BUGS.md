@@ -1,5 +1,6 @@
 # BUGS : à réparer À LA FIN (décision du joueur, 28 décembre). On note ici, on ne répare pas avant.
 - **30 déc., nuit : réparés en V3.6** : 1 601 butins et coffres sous le bitume (la terre est 3 à 33 cm sous la chaussée : `remplit/chasse/butin_route.py`), 69 trous d'herbe dans les routes (`rustines.py`), 348 objets mal posés, 7 coffres jamais posés, à-coup pendant le saut (haies, oiseaux et tissus préparés avant : `repete()` dans `moteur/code/jeu.js`, essai `accrocs` avec `DESSIN=1`).
+- **Fête foraine (GRAND-FRISSON)** : fine fente claire dans la toile du chapiteau aux gradins (vue `k15` de `vues34.py`), pots de fleurs sur les gradins à enlever.
 - **Reste à faire (map)** : virages trop serrés à retracer : (455,231) (505,302) (-186,114) (-468,-395) (-479,495) (662,426) (-237,440) (-290,161) (-174,56) (-289,524) ; rue_21 s'arrête à (626,-174) ; voie « tole » qui rétrécit en (837,-70) ; 499 pièces vides ; bâtiments de TÔLE-FROIDE à remplir.
 - **Pour le téléphone plus tard** : le choix de ce qui est dessiné (`W2.choose`, `choisis`) prend 3 ms par image et la petite carte (`chart`) 1,7 ms sur la machine d'essai : à faire une image sur deux.
 | Bug | Ce qu'on sait déjà | Où chercher |
