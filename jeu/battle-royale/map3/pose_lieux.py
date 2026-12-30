@@ -30,7 +30,7 @@ if r.returncode:sys.exit('RATÉ marquages')
 r=subprocess.run([PYB,Q+'voies/apres_objets.py',P,D],capture_output=True,text=True,env={**os.environ,'OUI':'1'});print('== objets hors des routes',r.returncode,(r.stdout[-1200:]+r.stderr[-600:]).strip())      # NOTE_OBJETS.md
 if r.returncode:sys.exit('RATÉ objets')
 if os.environ.get('REMPLIT'):      # V3.4 (map3/PLAN_REMPLISSAGE.md) : modeles neufs, puis chaque equipe
-    for nom,cmd in(('gratte-ciel',[PYB,Q+'remplit/geantes/brancher.py',P,D]),('modeles neufs',[sys.executable,Q+'remplit/modeles/ajoute.py',P,D]),('modeles des reperes',[sys.executable,Q+'remplit/idees/ajoute.py',P,D]),('modeles de la nuit',[sys.executable,Q+'remplit/modeles2/ajoute.py',P,D]),('epaves et ruines',[sys.executable,Q+'remplit/chantiers/kit/ajoute.py',P,D]),('panneaux des rues',[sys.executable,Q+'remplit/rues/kit/ajoute.py',P,D]),('metro',[sys.executable,Q+'remplit/metro/kit/ajoute.py',P,D]),('remplissage',[PYB,Q+'remplit/pose.py',P,D]),('vehicules',[PYB,Q+'nuit/vehicules/place.py',P,D]),('collisions',[PYB,Q+'nuit/collisions/oter.py',P,D]),('chemins',[PYB,Q+'nuit/chemins/chemins.py',P,D]),('bouches du metro',[PYB,Q+'remplit/metro/ouvre_bouches.py',P,D]),('chasse',[PYB,Q+'nuit/chasse/chasse.py',P,D])):
+    for nom,cmd in(('gratte-ciel',[PYB,Q+'remplit/geantes/brancher.py',P,D]),('modeles neufs',[sys.executable,Q+'remplit/modeles/ajoute.py',P,D]),('modeles des reperes',[sys.executable,Q+'remplit/idees/ajoute.py',P,D]),('modeles de la nuit',[sys.executable,Q+'remplit/modeles2/ajoute.py',P,D]),('epaves et ruines',[sys.executable,Q+'remplit/chantiers/kit/ajoute.py',P,D]),('panneaux des rues',[sys.executable,Q+'remplit/rues/kit/ajoute.py',P,D]),('metro',[sys.executable,Q+'remplit/metro/kit/ajoute.py',P,D]),('kit rues3',[PYB,Q+'remplit/rues3/kit/ajoute.py',P,D]),('kit geantes3',[PYB,Q+'remplit/geantes3/kit/ajoute.py',P,D]),('remplissage',[PYB,Q+'remplit/pose.py',P,D]),('vehicules',[PYB,Q+'nuit/vehicules/place.py',P,D]),('collisions',[PYB,Q+'nuit/collisions/oter.py',P,D]),('chemins',[PYB,Q+'nuit/chemins/chemins.py',P,D]),('bouches du metro',[PYB,Q+'remplit/metro/ouvre_bouches.py',P,D]),('chasse',[PYB,Q+'nuit/chasse/chasse.py',P,D])):
         r=subprocess.run(cmd,capture_output=True,text=True);print('==',nom,r.returncode,(r.stdout[-1500:]+r.stderr[-700:]).strip(),round(time.time()-T0),'s')
         if r.returncode:sys.exit('RATÉ '+nom)
 AV=lis(D+'m2_placements.json')      # donnees3 repart de m2_jeu : fils electriques et tyroliennes des equipes seraient perdus
@@ -53,8 +53,8 @@ if r.returncode: sys.exit('RATE map reduite')
 r=subprocess.run([PYB,F+'coffres_fixes.py',P,D],capture_output=True,text=True);print('== coffres a la main',r.returncode,(r.stdout[-1800:]+r.stderr[-600:]).strip())
 if r.returncode:sys.exit('RATÉ coffres')
 for f in glob.glob(Q+'butin3/part_*.json'): os.remove(f)
-for p in [subprocess.Popen([PYB,Q+'butin3/butin3.py',P,D,'%d/3'%i]) for i in range(3)]:      # les caisses et les armes, batiment par batiment (apres celles posees a la main, qu'il compte)
-    if p.wait(): sys.exit('RATÉ butin')
+for part in [subprocess.Popen([PYB,Q+'butin3/butin3.py',P,D,'%d/3'%i]) for i in range(3)]:      # les caisses et les armes, batiment par batiment (apres celles posees a la main, qu'il compte)
+    if part.wait(): sys.exit('RATÉ butin')
 r=subprocess.run([PYB,Q+'butin3/butin3.py',P,D],capture_output=True,text=True);print('== butin',r.returncode,(r.stdout[-1500:]+r.stderr[-600:]).strip())
 if r.returncode:sys.exit('RATÉ butin')
 r=subprocess.run([PYB,Q+'nuit/chasse/butin_route.py',P,D],capture_output=True,text=True);print('== butin hors du bitume',r.returncode,(r.stdout[-600:]+r.stderr[-600:]).strip())

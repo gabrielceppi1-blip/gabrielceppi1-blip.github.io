@@ -1,0 +1,50 @@
+5408232 triangles 33241 objets 15910523 cases ; departs [ 26141   4117  64064 112610]
+prepare 4 s 958 Mo
+0 25867 departs ; sans sol, dans un solide [5228 2205] metres 1843100 contacts 191647 sans sortie 183 vide 9
+tour 24 s 940 Mo
+1 25867 departs ; sans sol, dans un solide [5276 2314] metres 1818322 contacts 190837 sans sortie 183 vide 5
+tour 25 s 940 Mo
+2 25867 departs ; sans sol, dans un solide [5060 2291] metres 1846046 contacts 192677 sans sortie 156 vide 11
+tour 25 s 940 Mo
+3 25867 departs ; sans sol, dans un solide [5126 2353] metres 1842403 contacts 190766 sans sortie 150 vide 2
+tour 25 s 940 Mo
+4 25866 departs ; sans sol, dans un solide [4951 2159] metres 1875160 contacts 195199 sans sortie 202 vide 9
+tour 26 s 940 Mo
+5 25866 departs ; sans sol, dans un solide [5337 2237] metres 1807678 contacts 191798 sans sortie 170 vide 5
+tour 26 s 940 Mo
+6 25866 departs ; sans sol, dans un solide [4941 2274] metres 1867554 contacts 194193 sans sortie 131 vide 4
+tour 24 s 940 Mo
+7 25866 departs ; sans sol, dans un solide [5461 2297] metres 1813994 contacts 187897 sans sortie 156 vide 7
+tour 23 s 940 Mo
+0 159 modeles ; 476406 contacts, vus 78648
+juge 15 s 990 Mo
+1 159 modeles ; 476406 contacts, vus 63813
+juge 6 s 401 Mo
+2 159 modeles ; 476406 contacts, vus 60027
+juge 7 s 404 Mo
+3 159 modeles ; 476406 contacts, vus 61936
+juge 9 s 452 Mo
+4 159 modeles ; 476406 contacts, vus 66594
+juge 7 s 494 Mo
+5 159 modeles ; 476406 contacts, vus 65375
+juge 8 s 450 Mo
+6 159 modeles ; 476406 contacts, vus 64942
+juge 6 s 381 Mo
+7 158 modeles ; 476406 contacts, vus 53121
+juge 4 s 377 Mo
+0 71 faces traversees 21 modeles
+traverse 21 s 832 Mo
+1 126 faces traversees 26 modeles
+traverse 20 s 850 Mo
+2 74 faces traversees 26 modeles
+traverse 22 s 865 Mo
+3 95 faces traversees 22 modeles
+traverse 19 s 839 Mo
+4 97 faces traversees 26 modeles
+traverse 19 s 862 Mo
+5 45 faces traversees 12 modeles
+traverse 21 s 830 Mo
+61033 chemins, barres 120 [('RESEAU', 46), ('entrepot_ht_tour_c', 5), ('entrepot_ml_etang', 4), ('entrepot_br_halle', 3), ('ml_carre2', 3), ('entrepot_tf_sol_a', 3), ('rocher_0', 2), ('entrepot_bf_chantier', 2), ('entrepot_pr_chalutier', 2), ('entrepot_br_rack', 2), ('gm_quai_esc4', 2), ('entrepot_sf_urgences', 2), ('entrepot_sf_coeur', 2), ('entrepot_gf_cantine', 2), ('rocher_3', 1), ('rocher_2', 1), ('entrepot_pr_quai_d', 1), ('entrepot_pr_quai_a', 1), ('pr_barque', 1), ('entrepot_fs_tour_se', 1), ('entrepot_br_chaufferie', 1), ('entrepot_br_bureaux', 1), ('entrepot_br_cuve_4', 1), ('entrepot_gm_depot', 1), ('entrepot_gm_tri', 1)]
+liens 6 s 652 Mo
+{'marcheurs': 206932, 'metres': 14714259, 'contacts': 476406, 'invisibles': 837, 'mouvants': 16, 'traverses': 508, 'sans_sortie': 125, 'vide': 18, 'depart_dans_solide': 280, 'liens_barres': 120}
+bilan 3 s 644 Mo

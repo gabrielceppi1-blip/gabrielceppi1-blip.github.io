@@ -1,0 +1,16 @@
+TÔLE-FROIDE       neufs  86 | a 70 m du nom : tout 423 -> 495, sans verdure ni murets 289 -> 361 | a plus de 10 m d un abri 0 -> 0 % | poches +0 m2 | problemes 0
+BOTTE-D'OR        neufs  73 | a 70 m du nom : tout 127 -> 198, sans verdure ni murets 64 -> 134 | a plus de 10 m d un abri 19 -> 3 % | poches +0 m2 | problemes 0
+LA CASSE          neufs  66 | a 70 m du nom : tout 197 -> 263, sans verdure ni murets 42 -> 108 | a plus de 10 m d un abri 8 -> 0 % | poches +0 m2 | problemes 0
+LE TERRAIN VAGUE  neufs  50 | a 70 m du nom : tout 266 -> 316, sans verdure ni murets 47 -> 97 | a plus de 10 m d un abri 12 -> 3 % | poches +0 m2 | problemes 0
+LES TUYAUX        neufs  55 | a 70 m du nom : tout 237 -> 292, sans verdure ni murets 50 -> 104 | a plus de 10 m d un abri 11 -> 5 % | poches +1 m2 | problemes 0
+LE POTAGER        neufs  96 | a 70 m du nom : tout 130 -> 226, sans verdure ni murets 14 -> 110 | a plus de 10 m d un abri 17 -> 0 % | poches +0 m2 | problemes 0
+L'OBSERVATOIRE    neufs  49 | a 70 m du nom : tout 271 -> 320, sans verdure ni murets 27 -> 75 | a plus de 10 m d un abri 13 -> 7 % | poches +0 m2 | problemes 0
+L'ANTENNE         neufs  50 | a 70 m du nom : tout 268 -> 318, sans verdure ni murets 29 -> 79 | a plus de 10 m d un abri 6 -> 2 % | poches +0 m2 | problemes 0
+LE VIEIL AQUEDUC  neufs  58 | a 70 m du nom : tout 188 -> 245, sans verdure ni murets 51 -> 108 | a plus de 10 m d un abri 24 -> 5 % | poches +0 m2 | problemes 0
+LA CITERNE        neufs  52 | a 70 m du nom : tout 210 -> 262, sans verdure ni murets 30 -> 82 | a plus de 10 m d un abri 17 -> 0 % | poches +0 m2 | problemes 0
+LE TRANSFO        neufs  63 | a 70 m du nom : tout 261 -> 324, sans verdure ni murets 41 -> 104 | a plus de 10 m d un abri 13 -> 3 % | poches +0 m2 | problemes 0
+LE VIEUX MOULIN   neufs  51 | a 70 m du nom : tout 592 -> 643, sans verdure ni murets 36 -> 86 | a plus de 10 m d un abri 18 -> 7 % | poches +0 m2 | problemes 0
+LA BERGERIE       neufs  50 | a 70 m du nom : tout 330 -> 380, sans verdure ni murets 60 -> 110 | a plus de 10 m d un abri 11 -> 1 % | poches +0 m2 | problemes 0
+LE PONT CASSÉ     neufs  51 | a 70 m du nom : tout 187 -> 238, sans verdure ni murets 76 -> 126 | a plus de 10 m d un abri 0 -> 0 % | poches +0 m2 | problemes 0
+LE LAC            neufs  42 | a 70 m du nom : tout 142 -> 184, sans verdure ni murets 84 -> 126 | a plus de 10 m d un abri 45 -> 42 % | poches +0 m2 | problemes 0
+TOTAL 1 {'poches m2': 1}

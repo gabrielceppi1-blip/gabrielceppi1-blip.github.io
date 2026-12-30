@@ -1,6 +1,7 @@
 """oter.py <pret> <data> : pose les reparations de l'equipe collisions sur une map posee. A lancer AVANT donnees3 (juste apres « remplissage » / « vehicules » dans final/pose_lieux.py) : donnees3 recopie les solides dans les paquets du jeu. Relancable.
  1. a_oter.json [modele,x,y,raison] : objet enterre a z=-500 (jamais efface : les rangs servent ailleurs) ; fils_oter.json [x1,y1,x2,y2] : travee otee de PL.fils
  2. cols.json (solide remplace : boites, ou version de loin du modele) et ajouts.json (boites en plus), baies.json (portes ouvertes a percer) : ecrits a la fin du .bin du kit ; refuse si le modele a change de taille
+ 2b. retailles.json {modele:{taille,n0,ote,plus}} (chasse3) : sur le solide obtenu, triangles sans rien de visible retires, faces visibles sans solide ajoutees
  3. m2_murs.json : les vieux murs en travers des vehicules retournes (TOURNES) sont retires : le jeu prend alors ceux du kit"""
 import sys,os,json,math,numpy as np
 ICI=os.path.dirname(os.path.abspath(__file__))+'/';P=sys.argv[1].rstrip('/')+'/';D=sys.argv[2].rstrip('/')+'/'
@@ -8,7 +9,7 @@ L=lambda f,d=None:json.load(open(f,encoding='utf8')) if os.path.exists(f) else d
 def ecris(f,o):
     with open(f+'.tmp','w',encoding='utf8') as h: json.dump(o,h,ensure_ascii=False,separators=(',',':'))
     os.replace(f+'.tmp',f)
-TOURNES=('fourgon','break_bleu','auto2_berline_epave','auto2_citadine_epave')
+TOURNES=('fourgon','break_bleu','auto2_berline_epave','auto2_citadine_epave','barriere_levante')
 F_=np.array([[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]])
 def tris(B): return np.concatenate([np.array([[a,c,e],[b,c,e],[b,d,e],[a,d,e],[a,c,f],[b,c,f],[b,d,f],[a,d,f]],float)[F_] for a,b,c,d,e,f in B]) if B else np.zeros((0,3,3))
 def objets():
@@ -41,15 +42,15 @@ def creuse(T,b):      # retire des triangles ce qui est dans la boite [x0,x1,y0,
                 N+=[x for x in(np.array([g[0],g[i],g[i+1]]) for i in range(1,len(g)-1)) if np.linalg.norm(np.cross(x[1]-x[0],x[2]-x[0]))>1e-5]
     return np.array(N)
 def solides():
-    BA=L(ICI+'baies.json',{});R=L(ICI+'cols.json',{});J_=L(ICI+'ajouts.json',{});ou={};PQ=L(P+'m2_paquets.json',{})
+    BA=L(ICI+'baies.json',{});R=L(ICI+'cols.json',{});J_=L(ICI+'ajouts.json',{});RT=L(ICI+'retailles.json',{});ou={};PQ=L(P+'m2_paquets.json',{})
     for f in sorted(os.listdir(P)):
         if f.endswith('.json') and os.path.exists(P+f[:-5]+'.bin'):
             j=L(P+f);B=None
             if not isinstance(j,dict) or 'assets' not in j: continue
             for n,a in j['assets'].items():
-                r,p,ba=R.get(n),J_.get(n),BA.get(n)
-                if not r and not ba and not (p and (p['boites'] or p.get('ote'))) or PQ.get(n,[f[:-5]])[0]!=f[:-5]: continue
-                if (r or p or ba).get('taille')!=a.get('taille'): ou.setdefault('CHANGE, laisse',[]).append(n);continue
+                r,p,ba,rt=R.get(n),J_.get(n),BA.get(n),RT.get(n)
+                if not r and not ba and not rt and not (p and (p['boites'] or p.get('ote'))) or PQ.get(n,[f[:-5]])[0]!=f[:-5]: continue
+                if (r or p or ba or rt).get('taille')!=a.get('taille'): ou.setdefault('CHANGE, laisse',[]).append(n);continue
                 if B is None: B=bytearray(open(P+f[:-5]+'.bin','rb').read())
                 c0=a.get('col_avant') or a.get('col') or {'n':0,'p':0};a['col_avant']=c0
                 for x,y,z in (ba or {}).get('lampes',[]):      # lanterne dessinee devant une porte coulissante : triangles aplatis, lumiere retiree
@@ -67,6 +68,8 @@ def solides():
                 else:
                     p=p or {'boites':[]};T=np.frombuffer(bytes(B[c0['p']:c0['p']+c0['n']*36]),'<f4').reshape(-1,3,3);T=np.concatenate([np.delete(T,p['ote'],0) if p.get('ote') and p.get('n0')==len(T) else T,tris(p['boites'])])
                 for b in (ba or {}).get('boites',[]): T=creuse(T,b)      # grandes portes ouvertes que le solide fermait
+                if rt and rt['n0']==len(T): T=np.concatenate([np.delete(T,rt['ote'],0),np.array(rt['plus'],float).reshape(-1,3,3)])
+                elif rt: ou.setdefault('CHANGE, laisse',[]).append(n+' retaille')
                 t=T.astype('<f4').tobytes();c1=a.get('col') or {}
                 if c1.get('n')==len(T) and bytes(B[c1['p']:c1['p']+len(t)])==t: ou.setdefault('deja',[]).append(n);continue
                 while len(B)%8: B.append(0)

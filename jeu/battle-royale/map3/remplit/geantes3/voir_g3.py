@@ -1,0 +1,4 @@
+"""voir_g3.py : planche des modeles g3_ avec le rendu de metro/voir.py -> kit.jpg"""
+import os,sys,json;I=os.path.dirname(os.path.abspath(__file__))+'/';os.chdir(I+'../metro');sys.path.insert(0,'.');s=open('voir.py').read().split('\nw=lambda')[0].replace("'kit/pret/mt_kit","'../geantes3/kit/pret/g3_kit").replace("'plan' not in str(c)","'plan' not in str(c) and 'signes' not in str(c)").replace("'kit/pret/'","'../geantes3/kit/pret/'");exec(s);D=json.load(open(I+'kit/dims_g3.json'))
+M=[('g3_totem',0,6,0,0),('g3_plan',-2.6,3,0,0),('g3_fleche',2.6,3,0,0),('g3_panneau',5.6,4,0,0),('g3_muret',-4,9,0,0),('g3_muret',0,9,0,0),('g3_pilier',2.3,9,0,0),('g3_local_poubelles',6.5,9,0,0),('g3_abri_velos',-7.5,6,0,0),('g3_bac_sable',-5.5,1.6,0,0),('g3_potager_a',.2,1.6,0,0),('g3_barriere',4,1,0,0),('g3_barriere',6,1,0,0),('g3_pan_jeux',-8,2,0,0),('g3_place_3',2.,-2.,0,0)]
+Image.fromarray((vue((0,-9,2.6),(0,6,2.2),74)*255).astype('u1')).save(I+'kit.jpg',quality=85);print('vu')

@@ -1,0 +1,9 @@
+# chasse3 (30 déc.) : marcheurs sur toute la map
+1. **Relancer sur une map posée** (6 à 10 min, plus si la file est chargée ; `final/etat` par défaut, ou `./va.sh -e DOSSIER commande` avec DOSSIER contenant `data/` et `pret/`) :
+   `cd /tmp/claude-0/s/676820219990/scratchpad/equipes/remplit/chasse3; export SORT=$PWD/tmp_neuf; ./va.sh prepare; ./va.sh tour 5; ./va.sh juge 8; ./va.sh traverse 4; ./va.sh liens; ./va.sh bilan; cp tmp_neuf/marche.json marche_neuf.json; python3 voir.py 30`
+   `SORT` = dossier de brouillons, **neuf ou vide à chaque fois** (sinon les anciens contacts sont repris). Une ligne `RATE` = part échouée (58 s) : relancer avec plus de parts, sinon le total est faux. `prepare` et `juge` montent à environ 1 Go.
+2. **Réparer la suite** : `marche_avant.json` + brouillons dans `tmp/`, copie `essai/` absente, puis `./passe.sh p1` (repare.py en 8 parts, copie essai/, marcheurs dessus) et `filtre.py` (variables de va.sh) : ne garde dans `col/retailles.json` que les modèles prouvés. Copier ensuite dans `nuit/collisions/`. Jamais relancé depuis mes dernières retouches de `repare.py` et `passe.sh`.
+3. **Livré** : 42 modèles + `barriere_levante`. Les 2 premières parts sur 3 de `repare.py` ont dépassé 58 s sans le dire (va.sh corrigé depuis) : ces modèles-là n'ont pas été réparés. 30 autres essayés et écartés : `ecarte.json`.
+4. **Pièges** : `solides` de m2_reseau est en repère du jeu (y de la carte = -z) ; mes chiffres RESEAU de la V3.7 (704 contacts, 214 parapets) sont faux, rien n'en a été livré, et `marche.py` est corrigé. Solide du jeu = `col` du kit. Ce qui tourne (`vie`) est compté à part (`mouvants`).
+5. Si un modèle change de solide, `oter.py` dit « CHANGE, laisse … retaille » et n'y touche pas.
+6. `dessin.py` (images, clignote, pose) : images et clignote ont tourné, listes à trier ; `pose` n'a jamais fini.
