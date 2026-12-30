@@ -33,7 +33,7 @@ setSize(w,h){this.w=w;this.h=h}
 render(gl,out,inp){const U=this.q.material.uniforms;U.t.value=inp.texture;U.zz.value=this.z;U.nf.value.set(this.cam.near,this.cam.far);U.px.value.set(1/this.w,1/this.h);if(!this.z)U.foc.value.y=0;gl.setRenderTarget(this.renderToScreen?null:out);this.q.render(gl)}
 dispose(){this.q.material.dispose();this.q.dispose()}}
 /** Places of the eye: eye, aim, angle. The soldier stands at zero and looks south. */
-const VIEWS={jouer:[.10,1.40,3.15,0,1.33,0,26.5],accueil:[.12,1.14,4.75,.0,1.13,0,31],multi:[-.35,1.10,5.15,.05,1.16,0,32],br:[.75,.92,5.0,.02,1.22,0,33],zombies:[1.25,1.02,4.1,.10,1.24,0,31],operateurs:[-.30,1.28,4.35,-.02,1.06,0,29],defis:[-1.75,1.50,5.0,-.65,1.34,-2,33],caserne:[-1.05,1.42,3.05,.06,1.42,0,27],passe:[.55,1.22,4.9,.05,1.08,0,31],boutique:[2.3,1.30,5.0,.95,1.22,-2,33],options:[1.5,1.95,6.6,-.3,1.95,-3,36],arme:[0,.03,31.55,0,0,30,28],musee:[0,.05,31.9,0,-.05,30,28]};
+const VIEWS={jouer:[.10,1.20,4.9,0,.97,0,30],accueil:[.12,1.14,4.75,.0,1.13,0,31],multi:[-.35,1.10,5.15,.05,1.16,0,32],br:[.75,.92,5.0,.02,1.22,0,33],zombies:[1.25,1.02,4.1,.10,1.24,0,31],operateurs:[-.30,1.28,4.35,-.02,1.06,0,29],defis:[-1.75,1.50,5.0,-.65,1.34,-2,33],caserne:[-1.05,1.42,3.05,.06,1.42,0,27],passe:[.55,1.22,4.9,.05,1.08,0,31],boutique:[2.3,1.30,5.0,.95,1.22,-2,33],options:[1.5,1.95,6.6,-.3,1.95,-3,36],arme:[0,.03,31.55,0,0,30,28],musee:[0,.05,31.9,0,-.05,30,28]};
 /** Where up to three friends stand: x, z, turn. */
 const AMIS=[[-1.12,-.95,.20],[1.18,-1.05,-.22],[-2.15,-1.95,.30]];
 export async function showcase({gl,W,scene:island,phone,look,opt}){

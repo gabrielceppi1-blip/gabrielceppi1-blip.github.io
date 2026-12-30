@@ -6,6 +6,7 @@ pret,data=[a.rstrip('/')+'/' for a in sys.argv[1:3]];TOTAL=int(sys.argv[3]) if l
 g=ouvre(pret);prepare(g,pret);lis=lambda f:json.load(open(f,encoding='utf8'));J=lis(pret+'m2_jeu.json');P=lis(data+'m2_placements.json');L=lis(os.path.dirname(os.path.abspath(__file__))+'/places.json')
 V=[v for v in J['vehicules'] if not any(math.hypot(v[1]-q[1],v[2]-q[2])<.5 for q in L)];av=len(V)
 for i,(k,x,y,a) in enumerate(V):
+    if k=='helico': continue
     k='gros' if k=='pickup' and i%10 in(3,8) else k;r=libre(g,pris(g,x,y,12),k,x,y,a,False)
     if r: print('déjà là, à regarder :',i,k,x,y,r)
 bon=[]

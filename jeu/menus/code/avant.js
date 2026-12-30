@@ -1,6 +1,6 @@
 // The menu first: what one sees and may ask for while the rest of the game is still being read and built behind it.
 import {WebGLRenderTarget,Group,Mesh,PlaneGeometry} from 'three';
-import {film} from './film.js';import {LIGNE} from './ligne.js'; import {PERTE,digere,poidsImage} from './carte3d.js';
+import {film} from './film.js';import {LIGNE} from './ligne.js';import {quete} from './cherche_br.js'; import {PERTE,digere,poidsImage} from './carte3d.js';
 const F=window.FICHIERS,$=i=>document.getElementById(i);
 /** Once these files are there. In a page that has read everything already (the workshop) it is at once. */
 export const la=L=>Promise.all([].concat(L).map(n=>F[n]?.attend));
@@ -29,7 +29,7 @@ export async function tiede(gl,S,cam,cible,objets){const x=gl.getContext(),seuls
 /** la suite: opt, lance(f): starts the match one had asked for, nom(carte): the title and the kind of a place. */
 export function avant({opt,phone,gl,lance,nom,FA}){
  let natif=0,pret=false,plein=false,veut=null,part=0,vu=-1,x0=0,ligne=null,V=null,MENU=null,titres=null,quoi='',reseau=null;const dus=[];
- const rend=()=>{const e=$('charge');if(titres){e.querySelector('h1').textContent=titres[0];$('sous').textContent=titres[1];e.classList.remove('lieu')}e.style.display='none'};
+ const rend=()=>{const e=$('charge');if(titres){e.querySelector('h1').textContent=titres[0];$('sous').textContent=titres[1];e.classList.remove('lieu')}quete.stop();e.style.display='none'};
  /* one may change one's mind while it gets ready */addEventListener('keydown',e=>{if(!veut||e.code!=='Escape')return;e.preventDefault();e.stopImmediatePropagation();veut=null;court=true;rend()},true);
  /* a held mouse: the browser keeps Escape for itself and lets the mouse go. Another window in front is no refusal. */{let tenue=false;document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement){tenue=true;if(!veut&&!plein)document.exitPointerLock();return}if(tenue&&veut&&document.hasFocus()){veut=null;court=true;rend()}tenue=false})}
  /* « J’ai un code » is answered by jeu.js, which is not there yet */document.addEventListener('click',e=>{if(!plein&&ligne&&e.target.closest?.('[data-salon]'))attend(()=>reseau.ui.open(),'')});
@@ -37,7 +37,7 @@ export function avant({opt,phone,gl,lance,nom,FA}){
  const ecoute=setInterval(montre,200);
  window.CZ_COUPE=()=>{if(ligne&&!pret){vu=-1;ligne.lastChild.textContent='Connexion coupée : le jeu réessaie tout seul…'}};window.CZ_CASSE=()=>{if(ligne&&!pret)ligne.lastChild.textContent='Un fichier du jeu manque : recharge la page.'};
  /** The loading screen, until what was asked for can be given. */
- function attend(f,k,souris,mode=''){if(veut)return;veut=f;demande=performance.now();quoi=mode;court=false;const e=$('charge'),q=nom(k);titres??=[e.querySelector('h1').textContent,$('sous').textContent];e.classList.remove('fini');e.classList.toggle('lieu',!!q);if(q){e.querySelector('h1').textContent=q[0];$('sous').textContent=q[1]}$('texte').textContent=attente_(0);if(/^(solo|duo|trio)$/.test(mode))LIGNE.mesure();vu=-1;e.style.background='';e.style.display='flex';montre();try{film({phone}).marche(e,5.02)}catch{}if(!phone&&souris)try{gl.domElement.requestPointerLock()?.catch?.(()=>{})}catch{}}
+ function attend(f,k,souris,mode=''){if(veut)return;veut=f;demande=performance.now();quoi=mode;court=false;const e=$('charge'),q=nom(k);titres??=[e.querySelector('h1').textContent,$('sous').textContent];e.classList.remove('fini');e.classList.toggle('lieu',!!q);if(q){e.querySelector('h1').textContent=q[0];$('sous').textContent=q[1]}$('texte').textContent=attente_(0);if(/^(solo|duo|trio)$/.test(mode))LIGNE.mesure();vu=-1;e.style.background='';e.style.display='flex';montre();if(/^(solo|duo|trio)$/.test(mode))quete.debut(demande,mode,{phone});else try{film({phone}).marche(e,5.02)}catch{}if(!phone&&souris)try{gl.domElement.requestPointerLock()?.catch?.(()=>{})}catch{}}
  /** What the menu may ask for before the game is there. */
  const DOUX={started:()=>false,state:()=>({}),tirage:()=>false,quality:q=>q??(opt.q>=0?opt.q:phone?1:2),begin:(f,a)=>a[0]&&attend(()=>f(...a),a[2]??a[0],1,a[0]),cherche:(f,a,o)=>a[0]&&attend(()=>/^(solo|duo|trio)$/.test(a[0])?f(...a):o.begin(...a),a[2]??a[0],1,a[0]),zombies:(f,a)=>attend(()=>f(...a),'survie',0,'survie'),invite:(f,a)=>attend(()=>f(...a),'')},DIRECT=/^(begin|cherche|zombies|invite)$/;
  const salle={on:false,room:null,others:[],ui:{},onRoom:f=>{dus.push(N=>N.onRoom?.(f))}};
