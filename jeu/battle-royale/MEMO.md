@@ -10,6 +10,7 @@
 - Contrôle : `node jeu/battle-royale/essai_evenements.mjs` ; en vraie partie : étape `evenements` (`cz.BR.EV.annonce('convoi')` en déclenche un).
 - Contrôle : `node jeu/battle-royale/essai_shop.mjs <dossier jeu>`. Prix dans `GOODS` (`regles.js`).
 - **Annonces (30 déc., jamais jouées)** : `say(texte, secondes, rang)` passe par `annonces.js`, une à la fois, 2,5 s s’il y en a d’autres. Rang 1 normal, 2 zone et duel (passe devant), 3 compte à rebours (tout de suite). La mort dit l’arme et la distance (`die`). Contrôle : `node jeu/battle-royale/essai_finesse.mjs`.
+- **Repères du joueur (30 déc., jamais joués)** : `repere_joueur.js`, touche W (`KeyZ`), molette cliquée, croix gauche, bouton REPÈRE au doigt ; deux appuis = ennemi. Sortes et durées dans `SORTES`, délais dans `REGLES`. Les équipiers robots obéissent par `AI.S.ordre` (ia.js). La marque de la grande carte (`MQ.but`) devient un repère. Rien n’est envoyé en ligne. Contrôle : `node jeu/battle-royale/essai_ping.mjs` ; vraie partie : étape `ping`.
 - Reste : station militaire à la place de `shop_etal`, 3 étals loin de leur shop, places à vérifier.
 ## MONTAMBRE 2 (la seule île depuis la V2.7), plan validé : `combat-zone/Ile/v27/plan/PLAN.jpg`
 - 15 quartiers, 152 portes, train de 3,2 km et 8 gares, 8 tyroliennes, dont deux qui montent, château, stade, port, neige, lac. L'heure avance, chaque partie commence à une heure différente, parfois la pluie, nuit toujours lisible.

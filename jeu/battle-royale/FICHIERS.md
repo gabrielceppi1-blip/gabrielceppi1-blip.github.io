@@ -13,6 +13,7 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `defile.js` (4 Ko) What runs past the train
 - `echauffe.js` (13 Ko) Before the match of the Battle Royale
 - `evenements.js` (9 Ko) The public events of the Battle Royale (30 Dec.)
+- `repere_joueur.js` (13 Ko) The mark of the player: one key shows an enemy, a thing or a place to the team (30 Dec.)
 - `ferraille.js` (9 Ko) Steel, cables and straps
 - `fins.js` (3 Ko) Where the zone of a Battle Royale ends
 - `fond.js` (4 Ko) The houses of the valley seen from far away

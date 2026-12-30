@@ -88,7 +88,8 @@ function lecons(m){const A=C.a.lecons??={},n=A[m]??0;A[m]=n+1;C.save();document.
 /** Told once in a life, when it is of use: [name, when, what]. The rest is written on the spot (open, take, drive). */
 const UNE=[['plaque',(G,m)=>m==='sol'&&G.plates>0&&G.armor<150&&!G.busy,()=>c.phone?'<b>Touche ta plaque pour la mettre</b><p>Chaque plaque arrête 50 de dégâts.</p>':`<b>${touche('Digit3')}mets tes plaques</b><p>Chaque plaque arrête 50 de dégâts.</p>`],
 ['auto',(G,m)=>m!=='sol',()=>c.phone?'':`<b>${touche('KeyE')}pour descendre</b>`],
-['shop',(G,m)=>m==='sol'&&G.cash>=1000&&!G.duel,()=>`<b>Tu as de quoi acheter</b><p>Les shops ont un $ sur ta carte${c.phone?'':' ('+esc(c.touche('KeyM'))+')'} : plaques, armes, soins.</p>`]];
+['shop',(G,m)=>m==='sol'&&G.cash>=1000&&!G.duel,()=>`<b>Tu as de quoi acheter</b><p>Les shops ont un $ sur ta carte${c.phone?'':' ('+esc(c.touche('KeyM'))+')'} : plaques, armes, soins.</p>`],
+['repere',(G,m)=>m==='sol'&&G.pied>45&&!G.duel,()=>`<b>${c.phone?'Touche REPÈRE : montrer un endroit':touche('KeyZ')+'montrer un endroit'}</b><p>${c.BR.G.duo?'Ton équipe y va. ':''}Deux fois : ennemi.</p>`]];
 function une(G,dt){const A=C.a.lecons;if(!C.a.options.aides||!A)return'';let q=L.une;if(q&&!q.d[1](G,c.mode)){if(q.t>1.5){A['une_'+q.d[0]]=1;C.save()}q=L.une=null}if(!q){const d=UNE.find(d=>!A['une_'+d[0]]&&d[1](G,c.mode)&&d[2]());if(!d)return'';q=L.une={d,t:0}}if(!(c.grande()||G.say>0)&&(q.t+=dt)>5){A['une_'+q.d[0]]=1;C.save();L.une=null;return''}return q.d[2]()}
 /** Time that really passes for the player: neither under the menu nor under a film. */
 E.tick=dt=>{const G=c.BR.G;if(!L||!G.on||G.dead||G.end||G.spec||c.mode==='spec'){if(L||dit){L=null;dit='';mot('');document.body.classList.remove('sauteur')}return}
