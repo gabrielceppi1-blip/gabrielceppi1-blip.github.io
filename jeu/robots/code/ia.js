@@ -10,7 +10,7 @@ import {cible} from './touche.js';import {souffle} from './avant.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 import {tire} from './noms.js';
 import {cerveaux} from './cerveaux.js';import {portee as reste,ENTRE} from './degats.js';
-import {etages} from './nav_esc.js';
+import {etages} from './nav_esc.js';import {metro,sous} from './planchers29.js';
 export function brains(c){
 const{W,PP,scene,phone,body,DAMAGE}=c,PL=W.PL,actors=[],S={skill:1,pace:1},ST=steps(W,body);
 // ---------- Ways: squares of 2 m ----------
@@ -45,9 +45,9 @@ function way(x0,z0,x1,z1,most=14000,a){const nage=main&&main===whole&&!!a&&a.kin
 // ---------- Doors: where one goes in ----------
 const DOORS={...json('portes.json'),...(M2?PL.portes_m:null)},HOMES=[];for(const k in DOORS)(PL.inst[k]??[]).forEach(m=>{const a=m[3]*Math.PI/180,co=Math.cos(a),s=Math.sin(a),at=(x,y)=>[m[0]+x*co-y*s,-(m[1]+x*s+y*co)];const L=DOORS[k].slice(0,3).map(([x,y,f,z0])=>{const d={s:[0,-1],n:[0,1],e:[1,0],w:[-1,0]}[f];const t=[1.8,2.3,2.8,3.4,4,4.8,5.6,6.4].find(t=>free(ix(...at(x+d[0]*t,y+d[1]*t))));return t&&{o:at(x+d[0]*t,y+d[1]*t),i:at(x-d[0]*2.2,y-d[1]*2.2),y:z0===undefined?undefined:m[2]+z0}}).filter(Boolean);if(L.length&&!loinDuJeu(m[0],-m[1],12))HOMES.push({k,x:m[0],z:-m[1],y:m[2],doors:L})});
 /* the great map is played before all its quarters are built: a place where no house stands yet draws people all the same */if(GRANDE)for(const q of PL.quartiers??[]){const[X_,Y_]=q.centre;if(HOMES.some(h=>!h.vide&&Math.hypot(h.x-X_,h.z+Y_)<90))continue;for(let i=0;i<6;i++){const g=i*2.4+.4,r=12+i*8,x=X_+Math.cos(g)*r,z=-Y_+Math.sin(g)*r,y=W.terrain(x,z);if(loinDuJeu(x,z,12)||y<1.5||y<W.niveau(x,z)+.3||Math.abs(W.terrain(x+2,z)-y)>1.2||Math.abs(W.terrain(x,z+2)-y)>1.2)continue;HOMES.push({k:'lieu',vide:1,x,z,y,doors:[{o:[x+1.5,z],i:[x,z]}],in:(a,b)=>Math.hypot(a-x,b-z)<7,deep:(a,b)=>Math.hypot(a-x,b-z)<5})}}
-for(const h of HOMES){const e=W.solids.find(e=>e.n===h.k&&Math.hypot(e.x-h.x,e.z-h.z)<1);h.id=h.k+h.x.toFixed(0)+'_'+h.z.toFixed(0);if(!e){h.r=9;h.top=h.y+8;continue}const b=e.b,m=2.6;h.r=Math.hypot(b.max.x-b.min.x,b.max.z-b.min.z)/2;h.top=Math.min(e.hi+.5,h.y+16);h.in=(x,z)=>{const a=x-e.x,q=z-e.z,X=(a*e.c-q*e.s)/e.k,Y=(a*e.s+q*e.c)/e.k;return X>b.min.x-m&&X<b.max.x+m&&Y>b.min.z-m&&Y<b.max.z+m};h.deep=(x,z)=>{const a=x-e.x,q=z-e.z,X=(a*e.c-q*e.s)/e.k,Y=(a*e.s+q*e.c)/e.k;return X>b.min.x+.7&&X<b.max.x-.7&&Y>b.min.z+.7&&Y<b.max.z-.7}}
+if(M2)HOMES.push(...metro(W.terrain));for(const h of HOMES){if(h.haut)continue;const e=W.solids.find(e=>e.n===h.k&&Math.hypot(e.x-h.x,e.z-h.z)<1);h.id=h.k+h.x.toFixed(0)+'_'+h.z.toFixed(0);if(!e){h.r=9;h.top=h.y+8;continue}const b=e.b,m=2.6;h.r=Math.hypot(b.max.x-b.min.x,b.max.z-b.min.z)/2;h.top=Math.min(e.hi+.5,h.y+16);h.in=(x,z)=>{const a=x-e.x,q=z-e.z,X=(a*e.c-q*e.s)/e.k,Y=(a*e.s+q*e.c)/e.k;return X>b.min.x-m&&X<b.max.x+m&&Y>b.min.z-m&&Y<b.max.z+m};h.deep=(x,z)=>{const a=x-e.x,q=z-e.z,X=(a*e.c-q*e.s)/e.k,Y=(a*e.s+q*e.c)/e.k;return X>b.min.x+.7&&X<b.max.x-.7&&Y>b.min.z+.7&&Y<b.max.z-.7}}
 /** The inside of a house, measured when the first one comes close. */
-const inside=h=>ST.area(h.id,{x0:h.x-h.r-2.6,x1:h.x+h.r+2.6,z0:h.z-h.r-2.6,z1:h.z+h.r+2.6,y0:h.y-.6,y1:h.top,in:h.in,doors:h.doors.map(d=>d.y===undefined?[...d.o]:[...d.o,d.y])});
+const inside=h=>ST.area(h.id,{x0:h.x-h.r-2.6,x1:h.x+h.r+2.6,z0:h.z-h.r-2.6,z1:h.z+h.r+2.6,y0:h.bas??h.y-.6,y1:h.top,in:h.in,haut:h.haut,keep:!!h.haut,doors:h.doors.map(d=>d.y===undefined?[...d.o]:[...d.o,d.y])});
 /** Follows a way inside: every point has its height. */
 function climb(a,v,dt){if(!a.steps)return true;while(a.si<a.steps.length){const p=a.steps[a.si];if(!go(a,p[0],p[1],v,dt,a.si===a.steps.length-1?.32:.34)){a.floorY=p[2];a.slow=(a.slow??0)+dt;if(a.slow>2.2){a.slow=0;a.steps=null;return true}return false}a.slow=0;a.si++}a.steps=null;return true}
 function walkTo(a,x,y,z){const P=a.area&&ST.path(a.area,a,x,y,z);if(!P)return false;a.steps=P;a.si=0;a.slow=0;return true}
@@ -141,9 +141,9 @@ function wander(a){a.c_but=null;const q0=S.arene||a.ally?null:C.coin(a);if(q0){t
 const close=a=>Math.min(Math.hypot(a.x-c.camera.position.x,a.z-c.camera.position.z),c.net?.near(a.x,a.z)??1e9)<(phone?70:170);
 /** What to do in a house: the chest, then what lies there, then a look through the windows. */
 function errand(a){const h=a.home,A=a.area;if(!A?.ready||!h||a.rooms>8)return false;let best=null,b=1e9;
-  for(const q of S.chests?.()??[])if(!q.open&&q.by!==a&&!(q.by?.alive)&&h.in?.(q.x,q.z)&&Math.abs(q.y-a.y)<14){const d=Math.hypot(q.x-a.x,q.z-a.z)+Math.abs(q.y-a.y)*3;if(d<b){b=d;best=q}}
+  for(const q of S.chests?.()??[])if(!q.open&&q.by!==a&&!(q.by?.alive)&&h.in?.(q.x,q.z,q.y)&&Math.abs(q.y-a.y)<14){const d=Math.hypot(q.x-a.x,q.z-a.z)+Math.abs(q.y-a.y)*3;if(d<b){b=d;best=q}}
   if(best){for(const g of[0,.6,-.6,1.2,-1.2]){const i=ST.near(A,best.x+Math.sin(best.r+g)*1.0,best.y,best.z+Math.cos(best.r+g)*1.0,.5);if(i>=0&&walkTo(a,A.x[i],A.y[i],A.z[i])){best.by=a;a.todo={k:'coffre',q:best};return true}}}
-  let it=null;b=1e9;for(const i of S.items?.()??[]){if(i.f||i.on||!h.in?.(i.x,i.z)||!wants(a,i)||Math.abs(i.y-a.y)>9)continue;const d=Math.hypot(i.x-a.x,i.z-a.z)+Math.abs(i.y-a.y)*3;if(d<b){b=d;it=i}}
+  let it=null;b=1e9;for(const i of S.items?.()??[]){if(i.f||i.on||!h.in?.(i.x,i.z,i.y)||!wants(a,i)||Math.abs(i.y-a.y)>9)continue;const d=Math.hypot(i.x-a.x,i.z-a.z)+Math.abs(i.y-a.y)*3;if(d<b){b=d;it=i}}
   if(it&&(a.chores=(a.chores??0)+1)<5&&walkTo(a,it.x,it.y,it.z)){a.todo={k:'objet',i:it};return true}
   if((a.rooms=(a.rooms??0)+1)<=C.pieces(a)){const q=ST.any(A,(x,y,z)=>h.deep?.(x,z)&&Math.hypot(x-a.x,z-a.z)>2.5);if(q&&walkTo(a,...q)){a.todo={k:'guet'};return true}}
   return false}
@@ -187,6 +187,7 @@ function live(a,dt){if(G2&&c.mode==='br'){if(G2.tient(a,dt,()=>{const z=c.zone()
   // The zone comes first.
   const zn=z.next??z.zone,off=Math.hypot(a.x-zn.x,a.z-zn.z)-zn.r;if(off>0&&a.state!=='fuite'&&!(a.state==='aller'&&a.i_sauf===zn)&&C.part(a,off,z)){if(a.inside&&a.area?.ready){a.rooms=9;if(!a.leaving&&(a.todo?.k!=='coffre'||a.steps)){if(a.todo?.q)a.todo.q.by=null;a.todo=null;a.chores=9}}else{a.inside=false;const h=!a.arm&&z.phase<4?home(a):null;if(h){vise(a,h);a.i_sauf=zn}else if(a.arm||!glane(a,zn)){a.state='fuite';a.goal=null;wander(a)}}}
   if(a.state==='fuite'){if(follow(a,C.presse(a,z),dt)&&!a.asked){a.state='libre'}else a.look=Math.atan2(-a.wx,-a.wz);return}
+  /* lost in the metro (a fall, a fight): back to the nearest stairs */if(M2&&!a.inside&&sous(a.x,a.z,a.y+1)!==null&&a.y<W.terrain(a.x,a.z)-1.5){const h=HOMES.find(h=>h.haut&&h.in(a.x,a.z,a.y));if(h){const A=inside(h);a.home=h;a.door=h.doors.reduce((p,q)=>Math.hypot(q.o[0]-a.x,q.o[1]-a.z)<Math.hypot(p.o[0]-a.x,p.o[1]-a.z)?q:p);if(A.ready&&ST.near(A,a.x,a.y,a.z,1.7)<0){[a.x,a.z]=a.door.o;a.y=a.door.y;a.sol=undefined}else{a.area=A;a.inside=true;a.state='dedans';a.todo=null;a.leaving=false;a.rooms=9;a.steps=null}}}
   if(a.inside&&a.area){dwell(a,dt);return}
   if(a.state==='pause'){a.wx=a.wz=0;a.hold-=dt;a.look+=Math.sin(a.t*6+a.id)*dt*.9;if(a.hold<=0){if(a.inside){a.state='sortir'}else a.state='libre'}return}
   if(a.state==='entrer'){a.look=Math.atan2(-a.wx,-a.wz);if(go(a,...a.door.i,2.6,dt,.6)||(a.tryT-=dt)<0){a.state='pause';a.hold=C.pause(a);a.inside=true;loot(a)}return}

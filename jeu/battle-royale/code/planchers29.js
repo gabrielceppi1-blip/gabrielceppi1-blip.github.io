@@ -12,6 +12,11 @@ export function pied(x,z,h){const L=ici(x,-z);if(!L)return h;for(const p of L){i
 /** Under the ground (the metro): souterrains [x, y, cos, sin, u0, v0, u1, v1, floor, top]. Whoever is lower than `top` inside a box has the box for a ground, not the earth above; null elsewhere. */
 let SOUS=[],SB=[1e9,1e9,-1e9,-1e9];export function creuse(I){SOUS=I.carte.souterrains??[];SB=[1e9,1e9,-1e9,-1e9];for(const p of SOUS){const r=Math.hypot(Math.max(-p[4],p[6]),Math.max(-p[5],p[7]));SB=[Math.min(SB[0],p[0]-r),Math.min(SB[1],p[1]-r),Math.max(SB[2],p[0]+r),Math.max(SB[3],p[1]+r)]}}
 export function sous(x,z,y=1e9){if(x<SB[0]||x>SB[2]||-z<SB[1]||-z>SB[3])return null;let h=null;for(const p of SOUS){if(y>=p[9])continue;const[u,v]=uv(p,x,-z);if(u>p[4]&&u<p[6]&&v>p[5]&&v<p[7]&&(h===null||p[8]<h))h=p[8]}return h}
+/** The metro for the bots (ia.js): each station and the tunnel is a « house » measured by pas.js, whose doors are the stairs. A box without a top is a flight of stairs open to the street; `haut`: where one starts looking for floors, under the earth. */
+export function metro(sol){const at=(p,u)=>[p[0]+u*p[2],-(p[1]+u*p[3])],d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),big=SOUS.filter(p=>p[6]-p[4]>25),Z=big.map(b=>({b,L:[b],doors:[]}));
+ for(const p of SOUS)if(!big.includes(p)){const k=Z.find(z=>z.b[4]<0&&d(z.b,p)<30)??Z.find(z=>z.b[4]>=0);k.L.push(p);if(p[9]>1e6){const[x,z]=at(p,p[6]+1.6);k.doors.push({o:[x,z],i:at(p,p[6]+.6),y:sol(x,z)})}}
+ return Z.filter(z=>z.doors.length).map(({b,L,doors},i)=>{const dans=(p,x,z)=>{const[u,v]=uv(p,x,-z);return u>p[4]&&u<p[6]&&v>p[5]&&v<p[7]},[x,z]=at(b,(b[4]+b[6])/2),top=Math.max(...doors.map(q=>q.y))+1;
+  return{k:'metro',id:'metro'+i,x,z,y:sol(x,z),bas:b[8]+.4,top,r:Math.hypot(b[6]-b[4],b[7]-b[5])/2+14,doors,in:(x,z,y=-1e9)=>L.some(p=>y<p[9]&&dans(p,x,z))||doors.some(q=>Math.hypot(q.o[0]-x,q.o[1]-z)<2.4),deep:(x,z)=>L.some(p=>p[9]<b[9]+.1&&dans(p,x,z)),haut:(x,z)=>Math.min(top,Math.max(...L.map(p=>dans(p,x,z)?p[9]-.02:-1e9).filter(h=>h>-1e8),-1e9))}})}
 /** Heights of the drawn earth: Map(point -> metres). */
 export const dessous=I=>{const M=new Map,L=I.carte.dessous??[];for(let i=0;i<L.length;i+=2)M.set(L[i],L[i+1]);return M};
 /** Paving laid on the ground: the triangles are cut along the outline of the houses, what is inside goes. */
