@@ -23,9 +23,9 @@ def bilan(v,n): return dict(etapes=len(n),neuf=sum(a[1] for a in v)//1000,relu=s
 E=[]
 for f in glob.glob(T+'a*.output'):
     v,n=lire(f)
-    if v: E.append((min(a[0] for a in v)[11:16],os.path.basename(f)[:6],bilan(v,n)))
+    if v: E.append((min(a[0] for a in v)[:16],os.path.basename(f)[:6],bilan(v,n)))
 for h,a,b in sorted(E): print(h,a,b,'par etape : neuf %.1f k, ecrit %.1f k'%(b['neuf']/max(1,b['etapes']),b['ecrit']/max(1,b['etapes'])))
-for nom,L in(('AVANT',[b for h,_,b in E if h<SEUIL[11:]]),('APRES',[b for h,_,b in E if h>=SEUIL[11:]])):
+for nom,L in(('AVANT',[b for h,_,b in E if h<SEUIL]),('APRES',[b for h,_,b in E if h>=SEUIL])):
     if L: print(nom,len(L),'equipes ; mediane par etape : neuf %.1f k, ecrit %.2f k'%(st.median(b['neuf']/max(1,b['etapes']) for b in L),st.median(b['ecrit']/max(1,b['etapes']) for b in L)))
 v,n=lire(P+'da990838-a54a-54ca-9449-267c5b5602b5.jsonl')
 for nom,ok in(('CHEF V3.3',lambda t:t<SEUIL),('CHEF V3.4',lambda t:t>=SEUIL)): print(nom,bilan([a for a in v if ok(a[0])],{x for x in n if ok(x[1])}))

@@ -21,7 +21,23 @@
 4. Les bois de LA DOUCE et des GUETTEURS avec camp de bûcherons, bivouac, queue d'avion.
 5. Bêta : note de la map en fin de partie, « Donner mon avis », « Copier mon avis ».
 6. Programme allégé de 43 % (vieux modes et ancienne île sortis du programme, gardés dans le dépôt).
-7. 131 véhicules avaient des murs invisibles tournés de travers : réparé ; 231 objets avec des solides faux : réparés.
+7. Marquer un endroit pour l'équipe (touche Z) : lieu, ennemi, coffre, voiture.
+8. Message de bienvenue « bêta », file d'attente des annonces (elles ne se marchent plus dessus), arme et distance de celui qui t'a tué.
+
+## Bugs trouvés sans que tu les aies vus, et réparés
+- 1 601 butins et coffres (sur 6 800) cachés sous le bitume : remontés. 69 trous d'herbe dans les routes : rebouchés.
+- 131 véhicules avec des murs invisibles de travers, 231 objets aux solides faux, 343 objets mal posés (flottants, dans un mur, dans l'eau).
+- Bande grise en bas de l'image ; bouche du métro recouverte par la rue ; 5 583 passages de bots gênés par un arbre ou un rocher → 0.
+- Code : programme de 6,5 à 3,7 Mo, 225 morceaux jamais utilisés et 5 fichiers morts retirés.
 
 ## Franchement, pas vérifié ou pas fait
-(à compléter à la fin)
+- Rien n'a été vu sur une vraie carte graphique ni écouté : fluidité, sons et ombres sont à juger par lui.
+- Difficulté des bots à 80 : à juger par lui (mes parties automatiques ne disent pas si c'est agréable).
+- 499 pièces sur 1 553 encore vides. TÔLE-FROIDE (entrepôts) moins remplie que le reste.
+- Une dizaine de virages de route très serrés : pour les corriger il faut retracer la route.
+- Pas de camion radar ni d'hélicoptère écrasé : licences douteuses, refusés.
+- En ligne à plusieurs : toujours 60, pas 80 (étape « vrai serveur », à voir avec lui).
+- Pas touché, comme demandé : skins, multi, zombies, monnaie, packs, passe, téléphone, Google Play.
+
+## Consommation (Ponytail + Graphify)
+Équipes, par étape : 22 % de lecture en moins, 37 % d'écriture en moins. Chef : −11 % et −13 %. Ce qui coûte le plus reste la longueur de la conversation : `/compact` à chaque version.
