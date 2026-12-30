@@ -35,7 +35,7 @@ module.exports=async({p,say,attend,pause,photo,E_})=>{const N=+(E_.ESSAIS??9),FA
   const w=await p.evaluate(()=>({mode:cz.mode,vif:cz.BR.G.hp|0,txt:document.body.innerText.replace(/\s+/g,' ').slice(0,160)}));gagne=!r.on&&!r.fini&&r.hp>0;say('ESSAI',e,gagne?'GAGNÉ':'perdu',JSON.stringify(r).slice(0,560),gagne?JSON.stringify(w):'');
   if(!gagne){await p.evaluate(()=>{for(const k in cz.keys)cz.keys[k]=0;cz.manual=true;if(cz.BR.G.on)cz.BR.quit?.()});await pause(2500)}}
  if(!gagne){say('AUCUNE VICTOIRE');return}
- await p.evaluate(()=>{for(const k in cz.keys)cz.keys[k]=0;cz.composer.render=window.__r;__rien(false);cz.manual=false});const dit=()=>p.evaluate(()=>cz.mode+' | '+document.body.innerText.replace(/\s+/g,' ').slice(0,420));
+ await p.evaluate(()=>{for(const k in cz.keys)cz.keys[k]=0;(cz.composer??cz.gl).render=window.__r;__rien(false);cz.manual=false});const dit=()=>p.evaluate(()=>cz.mode+' | '+document.body.innerText.replace(/\s+/g,' ').slice(0,420));
  for(let i=0;i<4;i++){await pause(i?9000:1500);await photo('victoire'+i);say('écran',i,await dit())}
  const but=()=>p.evaluate(()=>[...document.querySelectorAll('button,[data-a],[role=button]')].filter(e=>e.offsetWidth>0).map(e=>e.textContent.trim().slice(0,30)).filter(Boolean).slice(0,16));say('boutons',JSON.stringify(await but()));
  await p.evaluate(()=>{[...document.querySelectorAll('button,[data-a],[role=button]')].filter(e=>e.offsetWidth>0).find(e=>/menu|quitter|continuer|retour/i.test(e.textContent))?.click()});await pause(8000);await photo('apres_victoire');say('après',await p.evaluate(()=>cz.BR.G.on),await dit(),JSON.stringify(await but()));

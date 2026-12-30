@@ -90,7 +90,7 @@ def pose(X):
             if not o[4].get('rien') or m and m.startswith('nu_'): O.append(glisse(a,s,t,(m or o[0],*o[1:])))
         t['obj']=O;tot+=len(O);PS.met(a,t,PS.place(a,t,s['x'],s['y'],s['cap'],0,False,1))
         for u,v,g in t['coffres']: x,y=rep(s['x'],s['y'],s['cap'],u,v);K.append([round(x,3),round(y,3),round(X.sol(x,y),3),round((s['cap']+g)%360,1)])
-        if t['fumee']: u,v,h=t['fumee'];x,y=rep(s['x'],s['y'],s['cap'],u,v);X.C['vie']['fumees'].append([round(x,2),round(y,2),round(X.sol(x,y)+h,2),2])
+        if t['fumee']: u,v,h=t['fumee'];x,y=rep(s['x'],s['y'],s['cap'],u,v);math.hypot(x-119.82,y+214.65)>.5 and X.C['vie']['fumees'].append([round(x,2),round(y,2),round(X.sol(x,y)+h,2),2])
     json.dump(K,open(ICI+'coffres.json','w'));F=bitume(a,J,C)+marques(a,J)
     if os.path.exists(X.P+'m2_voies.bin.gz'): ecrit(X.P,F)
     print('STATIONS',len(J),'objets',len(X.neufs)-n0,'sur',tot,'; mini enterrees',ot,'objets ; chemins de bots touches',a.coupes,'; nappes',len(F),'triangles',sum(len(f['X']) for f in F));print('refuses',X.refus[r0:]);return a

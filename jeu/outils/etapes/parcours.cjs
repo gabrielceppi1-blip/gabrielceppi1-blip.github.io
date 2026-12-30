@@ -12,5 +12,5 @@ module.exports=async({p,say,attend,pause,photo})=>{const er=[];p.on('pageerror',
  const lu=await clique("^(C.est compris|C.est parti|Compris|OK)",6);say('message bêta',lu);await pause(800);await photo('accueil');say('accueil',await texte());
  say('clic Solo',await clique('^Solo'));await partie('SOLO');await meurs('SOLO');await pause(2500);await photo('mort');say('écran de mort',await texte());
  say('relancer',await clique('^(Relancer|Rejouer)',10));await partie('RELANCE');await meurs('RELANCE');await pause(2000);
- say('retour',await clique('^(Retour au menu|Menu|Quitter)',10));await pause(5000);await p.evaluate(()=>{cz.composer.render=window.__r});await photo('resultats');say('après',await texte());const m=await clique('^Menu$',4);await pause(3000);say('menu',m,await texte());
+ say('retour',await clique('^(Retour au menu|Menu|Quitter)',10));await pause(5000);await p.evaluate(()=>{(cz.composer??cz.gl).render=window.__r});await photo('resultats');say('après',await texte());const m=await clique('^Menu$',4);await pause(3000);say('menu',m,await texte());
  say('clic Duo',await clique('^Duo'));await partie('DUO');say('FIN DU PARCOURS',JSON.stringify({erreurs:er.length,er:er.slice(0,5)}))};

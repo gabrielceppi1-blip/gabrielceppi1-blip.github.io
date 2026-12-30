@@ -35,6 +35,6 @@ module.exports=async({p,say,etat,attend,pause,photo,E_})=>{const N=+(E_.ESSAIS??
   gagne=!!r.res?.won;say('ESSAI',e,gagne?'GAGNÉ':'perdu',JSON.stringify(r).slice(0,600));
   if(!gagne){await p.evaluate(()=>{for(const k in cz.keys)cz.keys[k]=0;cz.manual=true;if(cz.BR.G.on)cz.BR.quit?.()});await pause(2500)}}
  if(!gagne){say('AUCUNE VICTOIRE');return}
- await p.evaluate(()=>{for(const k in cz.keys)cz.keys[k]=0;cz.composer.render=window.__r;cz.manual=false});for(let i=0;i<4;i++){await pause(9000);await photo('victoire'+i);say('écran',i,await p.evaluate(()=>cz.mode+' | '+document.body.innerText.replace(/\s+/g,' ').slice(0,260)))}
+ await p.evaluate(()=>{for(const k in cz.keys)cz.keys[k]=0;(cz.composer??cz.gl).render=window.__r;cz.manual=false});for(let i=0;i<4;i++){await pause(9000);await photo('victoire'+i);say('écran',i,await p.evaluate(()=>cz.mode+' | '+document.body.innerText.replace(/\s+/g,' ').slice(0,260)))}
  await p.keyboard.press('Space');await pause(3000);const b=await p.evaluate(()=>[...document.querySelectorAll('button,[data-a],[role=button]')].filter(e=>e.offsetWidth>0).map(e=>e.textContent.trim().slice(0,30)).filter(Boolean).slice(0,14));say('boutons',JSON.stringify(b));
  await p.evaluate(()=>{const e=[...document.querySelectorAll('button,[data-a],[role=button]')].filter(e=>e.offsetWidth>0).find(e=>/menu|quitter|continuer|retour/i.test(e.textContent));e?.click()});await pause(6000);await photo('apres_victoire');say('après',await p.evaluate(()=>cz.mode+' '+cz.BR.G.on+' | '+document.body.innerText.replace(/\s+/g,' ').slice(0,200)))};
