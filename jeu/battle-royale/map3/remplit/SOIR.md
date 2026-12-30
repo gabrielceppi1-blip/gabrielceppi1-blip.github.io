@@ -1,0 +1,8 @@
+# LE 30 DÉC., APRÈS-MIDI : LA V3.7 AVEC LE TRAIN, LES SECRETS ET LA VIE (à rendre à 17 h 30 à Paris, 16 h 30 UTC)
+Lis `JOUR.md` (règles, consommation) et les dernières lignes de `DEMANDE_30DEC.md`. Changements :
+- **Map de départ** : `final/etat` posée ce midi, avec `rues3`, `geantes3`, `lieux3`, les solides et les images réparés. Lecture seule pour tous. Copies en LIENS (`ln -s`), jamais une copie entière : **2 Go libres sur le disque**.
+- 4 équipes : `train` (voie, terrain, tunnels), `gares4` (9 gares, têtes de tunnel, voie désaffectée), `secrets4` (secrets et quêtes), `vie4` (pièces vides et choses qui bougent). Reste dans ta part.
+- Le train change le terrain sur une bande autour de `train/ligne.json` (3 424 m ; emprise et objets à enlever : `train/liste.json`). **Personne d'autre que `train` et `gares4` ne pose à moins de 25 m de cette ligne.** Prends toujours la hauteur du sol avec `X.sol` au moment de la pose, jamais une hauteur écrite en dur.
+- Qualité : il veut « de belles images 3D » : vrais modèles libres et nets (CC0 ou CC Attribution, 5 000 triangles au plus pour un objet répété, auteur dans `CREDITS_AJOUT.txt`), matières riches, rien en cube brut. Bâtiments : kit `map3/batir/`. Jamais violet, désert, néon, futuriste ; aucune vraie marque ; aucun modèle sorti d'un jeu.
+- Caisses et armes : `butin3.py` les range tout seul dans les bâtiments ; pour une caisse voulue à un endroit précis (cachette), un `coffres.json` [x,y,z,angle,lieu] dans ton dossier (voir `idees/`).
+- 40 étapes au plus, 220 000 de mémoire au plus, 4 images au plus, `MEMO.md` dès l'étape 12. Ponytail pour le code, Graphify avant de lire du code.

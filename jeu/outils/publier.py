@@ -77,4 +77,5 @@ for p in vieux: git('update-index','--force-remove',p,e=e)
 for p,b in neufs.items(): git('update-index','--add','--cacheinfo','100644,'+git('hash-object','-w','--stdin',entre=b).decode().strip()+',combat/'+p,e=e)
 T=git('write-tree','--missing-ok',e=e).decode().strip();c=git('commit-tree',T,'-p',BASE,'-m',m).decode().strip();os.unlink(x)
 d=git('diff-tree','-r','--name-only',BASE,c).decode().split();assert all(p.startswith('combat/') and (JEU or NORMAL or p!='combat/jeu.js') for p in d),d
+if '--garder' in a: git('update-ref','refs/garde/v'+V,c);print('GARDÉ',c[:9],'version',V,': rien en ligne ; pour envoyer : git push origin refs/garde/v'+V+':refs/heads/main');sys.exit()  # prête, sous clé, en attendant le mot du joueur
 git('push','origin',c+':refs/heads/main');print('ENVOYÉ',c[:9],len(d),'fichiers. En ligne dans 2 à 3 minutes : vérifier avec  curl -s https://gabrielceppi1-blip.github.io/combat/m2.js | md5sum  (attendu',hashlib.md5(js).hexdigest()+')')
