@@ -5,4 +5,4 @@
 - **V3.5 (30 déc., 3 h 52 UTC, md5 a47ebe30, bb9ab904c)** : métro, événements, ping, programme −43 %, murs invisibles et chemins des bots réparés, bande grise réparée.
 - **V3.6 (30 déc., 5 h 52 UTC, md5 552c693f, 9f09ed9a5)** : 1 601 butins sortis du bitume, 69 trous de route, 348 objets mal posés, 7 coffres, code allégé, saut sans à-coup.
 - **V3.6 (30 déc., 5 h 52 UTC, md5 552c693f, 9f09ed9a5)** : butin sorti du bitume, routes rebouchées, code allégé.
-- **V3.7 (30 déc., 16 h 45 UTC, md5 d423e619, 7ee4eebbb)** : train et 8 gares, 5 secrets, pièces meublées, choses qui bougent, bots, caisses par bâtiment, largages, synchronisation entre amis, 350 Mo de mémoire en moins. 792 Mo sur le site.
+- **V3.7 (30 déc., 18 h 49 UTC, md5 d423e619, 86f1d6fa8)** : train et 8 gares, 5 secrets, pièces meublées, choses qui bougent, bots, caisses par bâtiment, largages, synchronisation entre amis, 350 Mo de mémoire en moins. 792 Mo sur le site.
