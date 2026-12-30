@@ -2,7 +2,7 @@
 import json,glob,collections
 R=[];[R.extend(json.load(open(f))) for f in sorted(glob.glob('essai/tirage_*.json'),key=lambda f:int(f.split('_')[1][:-5]))]
 B=collections.OrderedDict()
-for n,q,g,o in R: B.setdefault((n,*q),[]).append([g.split()[0][0],o])
+for n,q,g,o in R: B.setdefault((n,*q),[]).append([g[0]+(g.split()[-1] if g[0]=='p' else ''),o])
 json.dump([[list(k),v] for k,v in B.items()],open('poses.json','w'),separators=(',',':'))
 C=json.load(open('essai/pret/m2_carte.json'));li={(b['n'],round(b['x'],2)):b.get('lieu') for b in C['bat']};G=collections.Counter();M=collections.Counter();L=collections.defaultdict(collections.Counter)
 for n,q,g,o in R:

@@ -7,7 +7,7 @@ O=[(n,q) for n,l in C['inst'].items() for q in l if q[2]>-100 and nous(n,q)];vu=
 for f in glob.glob('essai/essai2/flotte_*.json'):
     for o in json.load(open(f)):
         k=(o[0],o[1],*o[2][:3])
-        if nous(o[1],o[2]) and k not in vu:
+        if nous(o[1],o[2]) and k not in vu and not o[1].startswith(('nu_cadre_','nu_horloge')):
             vu.add(k);G[o[0]][o[1]]+=1
             if sum(G[o[0]].values())<=6: print('  ',o[0],o[1],o[2][:4],[round(x,2) for x in o[3:5]])
 f='a_sauter.json';A={tuple(a) for a in json.load(open(f))} if __import__('os').path.exists(f) else set();A|={(k[1],round(k[2],1),round(k[3],1)) for k in vu if k[0]!='ENFONCE' and k[4]>-100};json.dump(sorted(A),open(f,'w'));print('a sauter',len(A))

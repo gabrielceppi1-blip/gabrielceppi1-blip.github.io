@@ -2,7 +2,7 @@
 import re,glob,sys,html
 R='/home/user/gabrielceppi1-blip.github.io/';Q='/tmp/claude-0/s/676820219990/scratchpad/equipes/'
 M=open(R+'combat-zone/CREDITS.md').read();J=open(R+'jeu/menus/code/credits.js').read()
-NOM={'mobilier':'Mobilier de rue','campagne':'Campagne','details':'Détails et murets','guerre':'Traces de guerre','hopital29':'Hôpital','fete29':'Fête foraine','petits4':'Casse et terrain vague','plage':'Plage','routes':'Routes','modeles':'Remplissage de la map','idees':'Grands repères'}
+NOM={'mobilier':'Mobilier de rue','campagne':'Campagne','details':'Détails et murets','guerre':'Traces de guerre','hopital29':'Hôpital','fete29':'Fête foraine','petits4':'Casse et terrain vague','plage':'Plage','routes':'Routes','modeles':'Remplissage de la map','idees':'Grands repères','modeles2':'Chantiers, rues, toits et intérieurs','metro':'Métro','rues':'Rues','chantiers':'Chantiers'}
 id_=lambda u:u.rstrip('/ ;').split('-')[-1] if 'sketchfab' in u else u.rstrip('/ ;')
 T=[];douteux=[]
 for f in sorted(glob.glob(Q+'*/CREDITS_AJOUT.txt')+glob.glob(Q+'*/donnees/CREDITS_AJOUT.txt')+glob.glob(Q+'remplit/*/CREDITS_AJOUT.txt')):

@@ -35,13 +35,15 @@ def gab(a,L):
     if a not in _g:
         P=[]
         for n,u,v0,t,dz in L:
+            dz=DI[dz][1][2]-.004 if isinstance(dz,str) else dz
             lo,hi=np.array(DI[n][:2]);r=math.radians(t-DOS.get(n,90)+90);c,s=math.cos(r),math.sin(r);k=np.array([[x,y] for x in(lo[0],hi[0]) for y in(lo[1],hi[1])]);k=np.c_[k[:,0]*c-k[:,1]*s,k[:,0]*s+k[:,1]*c]     # repere : mur vers +y
             a0,a1=k.min(0),k.max(0);P.append((n,u-(a0[0]+a1[0])/2,-v0-a1[1],math.degrees(r),dz-max(lo[2],-.02) if lo[2]>-.06 else dz,u-(a1-a0)[0]/2,u+(a1-a0)[0]/2,v0,v0+(a1-a0)[1],hi[2]+dz))
-        A=np.array([p[5:] for p in P]);_g[a]=(P,A[:,0].min(),A[:,1].max(),A[:,3].max(),A[:,4].max(),max(p[9] for p in P if p[7]<.3))
+        A=np.array([p[5:] for p in P]);_g[a]=(P,A[:,0].min(),A[:,1].max(),A[:,3].max(),A[:,4].max(),max((p[9] for p in P if p[7]<.3),default=1.))
     return _g[a]
 def som(a): return np.pad(a.astype('i4').cumsum(0).cumsum(1),((1,0),(1,0)))
 def boite(S,w,d): return S[w:,d:]-S[:-w,d:]-S[w:,:-d]+S[:-w,:-d]
 TOUR={90:lambda a:a,270:lambda a:a[:,::-1],0:lambda a:a.T,180:lambda a:a[::-1].T}
+ETAGE=26      # objets de piece au plus par etage
 class Niveau:
     """un etage : libre (cases ou l'on peut poser), ob (hauteur du premier obstacle), murs, interdits"""
     def __init__(s,B,L,M,F,portes):
@@ -55,7 +57,7 @@ class Niveau:
         p=loc(PTS[:,:3],q);p[:,2]-=L;w=np.abs(p[:,2])<1.2
         for ray in np.unique(PTS[w,3]): g|=met(p[w&(PTS[:,3]==ray)],ray)
         w=(B.R[:,2]>L-.5)&(B.R[:,2]<L+.7);z=np.zeros((n,m),bool);z[B.R[w,0].astype(int),B.R[w,1].astype(int)]=True;z&=~M|(s.ob<.8);z=nd.binary_opening(z,np.ones((3,3)));g|=dilate(z,1.2)
-        k0=int((L-.34-B.o[2])/DZ);Z=B.Z[:,:,max(k0,0):k0+4];z=((np.abs(Z-L)>.1)&(np.abs(Z-L)<.33)).any(2)&~M;z=nd.binary_opening(z,np.ones((3,3)));s.pas=z;g|=dilate(z,.3 if (F[M]>=20).mean()>.6 else 1.)          # sur un toit, un rebord de 20 cm n'est pas un escalier
+        k0=int((L-.34-B.o[2])/DZ);Z=B.Z[:,:,max(k0,0):k0+4];z=((np.abs(Z-L)>.1)&(np.abs(Z-L)<.33)).any(2)&~M;z=nd.binary_opening(z,np.ones((3,3)));z&=~dilate(nd.distance_transform_edt(z)*CEL>.45,.6);s.pas=z;g|=dilate(z,.3 if (F[M]>=20).mean()>.6 else 1.)          # sur un toit, un rebord de 20 cm n'est pas un escalier
         for b in KIT[B.n][1].get('battants') or []:
             if abs(b['z']-L)<.6: g|=met(np.array([[*b.get('d',(b['x'],b['y'])),0.]]),1.35)
         for k in TP.query_ball_point((cx,cy),r+4):
@@ -66,10 +68,22 @@ class Niveau:
         s.portes=[];med=float(np.median(F[M&(F<9)])) if (M&(F<9)).any() else 9.;d=M&(F>1.8)&(F<min(2.85,med-.2));l,c=nd.label(d)
         for k,sl in enumerate(nd.find_objects(l)):
             h=sorted((x.stop-x.start)*CEL for x in sl);a=int((l[sl]==k+1).sum())*CEL*CEL
-            if h[1]<=4.6 and h[0]<=1.1 and .08<a: s.portes.append((sl,l[sl]==k+1))
+            if h[1]<=4.6 and h[0]<=1.1 and .08<a and s.passage(sl,l[sl]==k+1): s.portes.append((sl,l[sl]==k+1))
         s.D=np.zeros(M.shape,bool)
         for sl,z in s.portes: s.D[sl]|=z
         g|=dilate(s.D,1.2)
+    def passage(s,sl,z):
+        """vraie porte : on passe a travers le mur ; faux linteau (corniche, appui, barre) : un mur juste derriere"""
+        c=np.argwhere(z)+[x.start for x in sl];d=[x.stop-x.start for x in sl];W=s.W[2]|s.W[1];ok=[]
+        for ax in(0,1):
+            if d[ax]>1.3*d[1-ax]: ok.append(False);continue
+            f=[]
+            for g in(-1,1):
+                p=c[c[:,ax]==(sl[ax].start if g<0 else sl[ax].stop-1)].copy();r=[]
+                for e in(1,2,3): q=p.copy();q[:,ax]+=g*e;q=q[((q>=0)&(q<W.shape)).all(1)];r.append(W[tuple(q.T)].mean() if len(q) else 0.)
+                f.append(max(r)<.5)
+            ok.append(all(f))
+        return any(ok)
     def pose(s,a,L,zone,rng,mur=None,devant=1.2,taux=.85):
         """cherche dans la zone (masque) une place dos a un mur ; mur : masque a la place du vrai mur (bord de toit, rambarde). -> objets poses ou None"""
         P,u0,u1,dep,haut,hm=gab(a,L);w,d=int(math.ceil((u1-u0)/CEL-.2)),int(math.ceil(dep/CEL-.2));w,d=max(w,1),max(d,1);ij=np.argwhere(zone)
@@ -92,12 +106,17 @@ class Niveau:
         _,th,I,J=best;ro=s.ob.copy();ro[I,J]=0;
         if not s.passe(ro,I,J): s.X[I,J]=True;return None
         g=math.radians(th);dx,dy=math.cos(g),math.sin(g);cu,cv=(I.mean()+.5)*CEL+s.B.o[0],(J.mean()+.5)*CEL+s.B.o[1]      # centre de l'emprise
-        bu,bv=cu+dx*d*CEL/2,cv+dy*d*CEL/2;lo=np.array([bu,bv,s.L])-1.5;w_=((s.T_().max(1)>lo)&(s.T_().min(1)<lo+3)).all(1) if mur is None else None
+        bu,bv=cu+dx*d*CEL/2,cv+dy*d*CEL/2;lo=np.array([bu,bv,s.L])-2.6;w_=((s.T_().max(1)>lo)&(s.T_().min(1)<lo+5.2)).all(1) if mur is None else None
         r=0.
         if mur is None and w_.any(): r=min(rayon_mur(s.T_()[w_],np.array([bu-dx*.15+k*-dy,bv-dy*.15+k*dx,s.L+min(.35,hm*.6)]),np.array([dx,dy,0.]),.6) for k in(-(u1-u0)*.35,0.,(u1-u0)*.35))-.15;r=r-.02 if r<.4 else 0.
         r=min(max(r,-.1),.14);bu+=dx*r;bv+=dy*r;um=(u0+u1)/2;out=[]
-        for n,u,v,t,dz,*_ in P: u-=um;out.append([n,bu+dy*u+dx*v,bv-dx*u+dy*v,s.L+dz,t+th-90])       # repere du lot : u=(dy,-dx) (a droite face au mur), mur = +v
-        s.ob[I,J]=0;s.X[I,J]=True;s.M[I,J]=False;return out
+        for n,u,v,t,dz,a0,a1,v0,*_ in P:
+            u-=um;e=0.
+            if n.startswith(MURAL):
+                c=(a0+a1)/2-um;e=rayon_mur(s.T_()[w_],np.array([bu+dy*c-dx*(v0+.2),bv-dx*c-dy*(v0+.2),s.L+dz+.25]),np.array([dx,dy,0.]),.6)-.205 if mur is None and w_.any() else 9.
+                if not -.15<e<.25: continue          # pas de mur derriere : pas de cadre
+            out.append([n,bu+dy*u+dx*(v+e),bv-dx*u+dy*(v+e),s.L+dz,t+th-90])       # repere du lot : u=(dy,-dx) (a droite face au mur), mur = +v
+        s.ob[I,J]=0;s.X[I,J]=True;s.M[I,J]=False;return out or None
     def T_(s):
         if not hasattr(s.B,'moi_T'): s.B.moi_T=loc(tourne(col(s.B.n),s.B.q),s.B.q)
         return s.B.moi_T
@@ -109,10 +128,10 @@ class Niveau:
             if (t>12).sum()>1 or (nb==0 and (la==k).sum()>60): return False
         return True
 def batiment(n,q,lieu):
-    rng=np.random.default_rng(zlib.crc32(('%s %.1f %.1f'%(n,q[0],q[1])).encode()));B=Bat(n,q);fam=famille(n);R=[];fo=1. if lieu in GRANDES else .8;st=dict(pieces=0,meublees=0,toits=0,balcons=0,portes=0,vides=0);hab=rng.random()<.36;nb=0
+    rng=np.random.default_rng(zlib.crc32(('%s %.1f %.1f'%(n,q[0],q[1])).encode()));B=Bat(n,q);fam=famille(n);R=[];fo=1. if lieu in GRANDES else .8;st=dict(pieces=0,meublees=0,toits=0,balcons=0,portes=0,vides=0);hab=rng.random()<.36;nb=0;vus={};et=[]
     fait=lambda g,o:R.append([n,[round(v,2) for v in q[:3]],g,[[m,*[round(float(v),3) for v in (*monde(u,v_,q),z+q[2])],round((t+q[3])%360,2)] for m,u,v_,z,t in o]])
     for L,M,F in B.niveaux():
-        N=Niveau(B,L,M,F,None);hs=L-B.TE;lib=M&(N.ob>1.75);clos=None;W15=B.mur(L,1.5)
+        N=Niveau(B,L,M,F,None);ici=sum(c for l,c in et if abs(l-L)<1.5);hs=L-B.TE;lib=M&(N.ob>1.75);clos=None;W15=B.mur(L,1.5)
         # --- toits et balcons
         ext=lib&(hs>2.3);l,k=nd.label(ext&~N.D)
         for i,sl in enumerate(nd.find_objects(l)):
@@ -154,14 +173,16 @@ def batiment(n,q,lieu):
             m=int(m+rng.random()*.6);ch=MOTS[fam];ty=ch[(nb+(L>2)*1)%len(ch)];nb+=1;large=2*nd.distance_transform_edt(np.pad(z[sl],1)).max()*CEL
             if fam in('logement','hotel') and a<6: ty='sdb'
             if large<1.75: ty='couloir';m=min(m,1)
-            c=PIECES[ty];c=c[:2]+list(rng.permutation(c[2:]));p=0
-            for x in c+c[:3]:
-                if p>=m: break
-                x=x.split('|');nom,lo=existe(x[int(rng.integers(len(x)))])
-                if not lo: nom,lo=existe('|'.join(x))
-                if not lo: continue
-                r=N.pose(nom,lo,z,rng,None,1.2 if a>7 else .8)
-                if r: fait('piece '+ty,r);p+=1
+            c=PIECES[ty];c=c[:2]+list(rng.permutation(c[2:]));p=0;nob=0;cap=min(np.interp(a,[3,6,12,25,60,200],[2,4,8,12,17,26]),ETAGE-ici);la=set()
+            for x in c+c[2:]:
+                if p>=m or nob>=cap: break
+                noms=x.lstrip('>').split('|');noms=noms if x[0]=='>' else list(rng.permutation(noms));noms.sort(key=lambda k:(k in la,vus.get(k,0) if x[0]=='>' else 0))      # pas deux fois le meme ensemble dans une piece, ni de suite dans un batiment
+                for k in noms:
+                    nom,lo=existe(k)
+                    if not lo or nob+len(lo)>cap+1 or ici+nob+len(lo)>ETAGE or (k in la and a<40): continue
+                    r=N.pose(nom,lo,z,rng,None,1.2 if a>7 else .8)
+                    if r: fait('piece %s %d'%(ty,p),r);p+=1;nob+=len(r);la.add(k);vus[k]=vus.get(k,0)+1;break
+            ici+=nob;et.append((L,nob))
             if not p: st['vides']+=1
         # --- seuils
         if abs(float(np.median(hs[M])))<1.6 and len(N.portes)<60:
@@ -192,7 +213,7 @@ def seuil(B,N,sl,z,rng,fait,st,W15,fam):
         if fam not in('atelier','ferme','garage','gare') and lar<2.2:
             u,v=np.array([cu,cv])+n*s*(ep/2+.5);zz=appui(B,u,v,*((1.,.6) if t[0] else (.6,1.)),N.L,1.7)
             if zz is not None and libre(u,v,.3): fait('seuil',[['dt_tapis_b@.48',u,v,zz,g+90]])
-        ch=[('dt_urne','dt_urne'),('dt_plante','dt_plante'),('dt_bac','dt_bac'),('dt_urne','mo_poubelle'),('dt_bac','rp_bac_vert')][int(rng.integers(5))]
+        ch=[('dt_urne','dt_urne'),('nu_plante_d','nu_plante_d'),('nu_pot_fleurs','nu_pot_fleurs'),('dt_bac','dt_bac'),('dt_urne','mo_poubelle'),('dt_bac','rp_bac_vert')][int(rng.integers(6))]
         for m,cote in zip(ch if fam not in('atelier','ferme','garage') else ('mo_poubelle','dt_fut_a'),(1,-1)):
             if m not in DI: continue
             lo,hi=np.array(DI[m][:2]);w,d,h=hi-lo;ok=False

@@ -1,7 +1,7 @@
 """pose_batiments.py : pose(X) applique poses.json (cuit par tout.sh). Deja controle au bake ; ici on revoit seulement ce qui a change depuis : batiment bouge ou otee, objet neuf d'une autre equipe a cote."""
 import json,os,math,numpy as np
 from scipy.spatial import cKDTree
-ICI=os.path.dirname(os.path.abspath(__file__))+'/';MAX=2800;ORDRE='tbsp'       # toits, balcons, seuils, pieces
+ICI=os.path.dirname(os.path.abspath(__file__))+'/';MAX=4200;ORDRE='tbsp'       # toits, balcons, seuils, pieces
 def pose(X):
     I=X.C['inst'];con={(n,*p) for n,l in json.load(open(ICI+'connus.json')).items() for p in l}
     N=[(q[0],q[1],q[2],min(X.rayon(n),12.)) for n,l in I.items() for q in l if q[2]>-100 and (n,round(q[0],1),round(q[1],1)) not in con];T=cKDTree(np.array([a[:2] for a in N])) if N else None
@@ -9,10 +9,10 @@ def pose(X):
     for (n,bx,by,bz),L in json.load(open(ICI+'poses.json')):
         if not any(abs(q[0]-bx)<.02 and abs(q[1]-by)<.02 and abs(q[2]-bz)<.02 for q in I.get(n,[])): perdus+=1;continue
         for g,o in L:
-            if not any((m[0].split('@')[0],round(m[1],1),round(m[2],1)) in non for m in o): tas[g].append(o)
-    p=tas['p'];tas['p']=[p[int(k)] for k in np.random.default_rng(7).permutation(len(p))];nb=0;gene=0      # si le budget manque, on eclaircit partout pareil
+            if not any((m[0].split('@')[0],round(m[1],1),round(m[2],1)) in non for m in o): tas[g[0]].append((int(g[1:] or 0),o))
+    p=tas['p'];tas['p']=sorted((p[int(k)] for k in np.random.default_rng(7).permutation(len(p))),key=lambda a:a[0]);nb=0;gene=0      # si le budget manque : chaque piece garde d'abord son ensemble principal
     for g in ORDRE:
-        for o in tas[g]:
+        for _,o in tas[g]:
             if nb+len(o)>MAX: continue
             o=[(*(m[0].split('@')+['1'])[:2],*m[1:]) for m in o]
             if any(m[0] not in X.DI and m[0] not in I for m in o): X.refus.append(('batiments',o[0][0],'modele absent'));continue

@@ -91,3 +91,45 @@ ardoise | « Standing Chalkboard 01 » par ParzivalCG | CC0 | https://polyhaven.
 auto_bachee | « Covered Car » par MP | CC0 | https://polyhaven.com/a/covered_car
 sable | « A pile of sand » par 3dhdscan | CC Attribution | https://sketchfab.com/3d-models/107f6a1f6aa74449bcd32ef136311d86
 volet | « Rollershutter Window 01 » par MP | CC0 | https://polyhaven.com/a/rollershutter_window_01
+vitrine | « Food shop showcase » par bretzel44 | CC Attribution | https://sketchfab.com/3d-models/food-shop-showcase-9079bf17aacf4570a0c2b2587104c5ab
+caisses_vertes | « Military Crates » par LuddePudde | CC Attribution | https://sketchfab.com/3d-models/military-crates-4c9619e4336f4cbe9390d4c679e04fc2
+canape_use | « Old Couch » par Oliver Triplett | CC Attribution | https://sketchfab.com/3d-models/old-couch-8da7e0d122f544e2862b4e592988e183
+tele_plate | « Flat Screen Television » par HippoStance | CC Attribution | https://sketchfab.com/3d-models/flat-screen-television-f90d4fb91dd34b6791e8d66d00f96591
+lit_defait | « Messy bed 2.0 (with wall mounted backboard) » par thethieme | CC Attribution | https://sketchfab.com/3d-models/messy-bed-20-with-wall-mounted-backboard-a2b2645701c94fa49e65661806219c6b
+lit_simple | « Bed » par AtTheSpeedOf | CC Attribution | https://sketchfab.com/3d-models/bed-b8222a0e1e7941248874b6f2bd55aaf4
+frigo | « Old Fridge » par sergeilihandristov | CC Attribution | https://sketchfab.com/3d-models/old-fridge-6b2862c241754f5d81690e8664e41091
+cuisine_b | « Old Kitchen Cabinets » par Coozy | CC Attribution | https://sketchfab.com/3d-models/old-kitchen-cabinets-48b931482fe9489ab222ffbda838b753
+cuisine_c | « Small Kitchen with Oven » par AleixoAlonso | CC Attribution | https://sketchfab.com/3d-models/small-kitchen-with-oven-e783d6d64f8c453ab534bdde715b210d
+poste | « Office - Assets » par Evan Petrov | CC Attribution | https://sketchfab.com/3d-models/office-assets-16c1a779bb0a4055a26367741d39e059
+vieux_pc | « Old PC » par LiliumLetifer | CC Attribution | https://sketchfab.com/3d-models/old-pc-5aa0b296714b4347ac796c0774653cf4
+monstera | « Monstera Deliciosa Potted Mid-Century plant » par Giora | CC Attribution | https://sketchfab.com/3d-models/monstera-deliciosa-potted-mid-century-plant-1ab9bf841df04c07b1819be596327629
+pilea | « [FREE] Pilea Peperomioides Terracotta pot » par AllQuad | CC Attribution | https://sketchfab.com/3d-models/free-pilea-peperomioides-terracotta-pot-891b276aa29b4c42a0e3bc476203cb9b
+rayon_chips | « Supermarket Potato Chips Shelf Asset » par Rendevr | CC Attribution | https://sketchfab.com/3d-models/4e4ccc3074f0474bbfa23611c46a4029
+boissons | « Supermarket Drinks Shelf Asset » par Rendevr | CC Attribution | https://sketchfab.com/3d-models/supermarket-drinks-shelf-asset-4f22309bf38e4941a3ea2237ac886acb
+cont_bleu | « Low Poly Container » par Facubazzano | CC Attribution | https://sketchfab.com/3d-models/dc80a5c8daaf4354bbcfe4f4d5c38cd6
+cont_rouge | « Container » par AMINE | CC Attribution | https://sketchfab.com/3d-models/d0c14a0c581c492ab13d479a9074c4e6
+chariot_outil | « Tool Cart » par Savva Zakharov | CC0 | https://polyhaven.com/a/tool_cart
+caisse_enr | « Cash Register 01 » par Joe Seabuhr | CC0 | https://polyhaven.com/a/CashRegister_01
+tapis_a | « Persian Tabriz Pictorial Carpet » par mfb64 | CC Attribution | https://sketchfab.com/3d-models/persian-tabriz-pictorial-carpet-0ce2fc1e54724cb79cbb08ab2182760a
+tapis_b | « Persian Qashqai Rug » par mfb64 | CC Attribution | https://sketchfab.com/3d-models/persian-qashqai-rug-fa968bf5d57a4265bedb233293870dc2
+lampe | « Drum shade floor lamp » par alpaca. | CC Attribution | https://sketchfab.com/3d-models/drum-shade-floor-lamp-1aa6739d774348efa691340e3a12b870
+lavabo_m | « Bathroom Sink Cabinet » par jimbogies | CC Attribution | https://sketchfab.com/3d-models/bathroom-sink-cabinet-e5cf10304ffb4c11bc7841b584ccd706
+lavabo_c | « Bathroom Sink | Low-Poly | Game-Ready » par kEam | CC Attribution | https://sketchfab.com/3d-models/bathroom-sink-low-poly-game-ready-45a6ab5e5a1a40b8913ab14314734ce8
+baignoire | « Bathtub » par 3ddominator | CC Attribution | https://sketchfab.com/3d-models/bathtub-3350f81025974c53808a2efd2b31d4fd
+livres | « Wooden Bookcases with Books » par Matthew Collings | CC Attribution | https://sketchfab.com/3d-models/wooden-bookcases-with-books-d0618ac16b2a4a87b9b6c7d5e6765626
+patere | « Standing Coat Racks » par Sapizon | CC Attribution | https://sketchfab.com/3d-models/standing-coat-racks-2e167d18d42a4a04b73eb6cb2c9bd509
+vestiaire | « Locker » par neverfollow81 | CC Attribution | https://sketchfab.com/3d-models/locker-41f55ae53fca41c3b861cebe5244b5dd
+tour_met | « Desk Lathe » par Sergey Shavin | CC Attribution | https://sketchfab.com/3d-models/desk-lathe-7b7ef0cdefdf4a0d9e483a026af98fd2
+basse_a | « Modern Coffee Table 01 » par Amin | CC0 | https://polyhaven.com/a/modern_coffee_table_01
+table_r | « Round Wooden Table 01 » par Ulan Cabanilla | CC0 | https://polyhaven.com/a/round_wooden_table_01
+etag_fer | « Steel Frame Shelves 01 » par James Ray Cock | CC0 | https://polyhaven.com/a/steel_frame_shelves_01
+coffre_out | « Metal Tool Chest » par Yann Kervran, John Hutcheson | CC0 | https://polyhaven.com/a/metal_tool_chest
+chevet | « Classic Nightstand 01 » par Kirill Sannikov | CC0 | https://polyhaven.com/a/ClassicNightstand_01
+fauteuil | « Arm Chair 01 » par Kirill Sannikov | CC0 | https://polyhaven.com/a/ArmChair_01
+cadre_a | « Fancy Picture Frame 01 » par Rob Tuytel, Rico Cilliers | CC0 | https://polyhaven.com/a/fancy_picture_frame_01
+cadre_d | « Victorian Framed Painting - PBR Game Ready » par Matthew Collings | CC Attribution | https://sketchfab.com/3d-models/victorian-framed-painting-pbr-game-ready-b2895c1c3b42401a949deac049e0051d
+horloge | « Wall Clock » par PierreB3D | CC0 | https://polyhaven.com/a/wall_clock
+pupitre | « School Desk 01 » par Ethan Place | CC0 | https://polyhaven.com/a/SchoolDesk_01
+chaise_ec | « School Chair 01 » par Ethan Place | CC0 | https://polyhaven.com/a/SchoolChair_01
+console | « Chinese Console Table » par Kirill Sannikov | CC0 | https://polyhaven.com/a/chinese_console_table
+chaise_a | « Painted Wooden Chair 02 » par Kirill Sannikov | CC0 | https://polyhaven.com/a/painted_wooden_chair_02
