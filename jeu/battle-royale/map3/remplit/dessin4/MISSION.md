@@ -1,0 +1,8 @@
+# DESSIN 4 : les images ratées, les faces qui clignotent, ce qui flotte
+Lis d'abord `../chasse3/RAPPORT.md` (partie « Dessin ») et `../chasse3/MEMO.md` (`dessin.py`, `rapport.json` : listes brutes, rien de réparé). La map vient d'être posée à neuf : `final/etat` (lecture seule ; travaille sur une copie en liens comme `../chasse3/essai.sh`).
+**Temps : 35 minutes en tout. Livre par petits morceaux sûrs.**
+1. **Images floues ou étirées** : cargo du port (5 points par mètre !), péniche, éolienne, camions `br_`, cabanons `ca_`, puis les suivantes par surface vue. Si l'image se répète (matières `ind_…`), multiplie ses coordonnées d'image par le bon facteur dans le modèle, à la pose, par un petit script `uv.py <pret> <data>` (table `uv.json` {modèle:{matière:facteur}}), relançable sans multiplier deux fois. Vise 150 points par mètre à hauteur d'homme.
+2. **Faces qui clignotent** : trie les vraies (deux surfaces pleines confondues, pas un marquage ni une affiche voulus) ; décale de 1 cm celle du dessus.
+3. **Flotte ou enfoncé** : `final/flotte.py` autour de chaque lieu ; liste courte, et `a_oter` / correction de hauteur pour les pires.
+4. **Matières sans image** (12 dans la liste) : dis lesquelles manquent vraiment au jeu (`final/etat/data/fichiers.json` et les images du jeu de base) et donne leur une image voisine qui existe.
+Rendu : `uv.py <pret> <data>` + `uv.json` (relançables, le chef les branche juste après `collisions` dans la pose), une liste `a_oter.json` / `hauteurs.json` avec son petit script si besoin, `RAPPORT.md` (25 lignes), `MEMO.md`, compte rendu final de 10 lignes. Les murs invisibles : équipe `chasse4`, pas toi. Règles communes : `remplit/JOUR.md`.

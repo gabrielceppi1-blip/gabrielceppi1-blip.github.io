@@ -1,0 +1,47 @@
+{
+ "facteurs": {
+  "ind_im_pierre": [
+   0.5,
+   2
+  ],
+  "ind_im_gres": [
+   0.5,
+   2
+  ]
+ },
+ "boite": {
+  "ind_peint": 0.588
+ },
+ "boite_mini": 0.004,
+ "teintes": {
+  "entrepot_pr_cargo": "ind_tv_navire",
+  "id_peniche": "ind_idm_peniche",
+  "id_canon": "ind_idm_canon",
+  "pr_remorque": "ind_tv_chassis",
+  "pr_remorque2": "ind_tv_chassis",
+  "tf_citerne": "ind_tv_tf_citerne",
+  "pp_camion": "ind_tv_tf_citerne",
+  "tf_bidons_bleus": "ind_tv_tf_bidons_bleus",
+  "nu_extracteur": "ind_num_extracteur",
+  "id_antenne": "ind_idm_antenne_bas",
+  "nu_algeco_b": "ind_num_algeco_b",
+  "rp_eolienne": "ind_rpm_eolienne"
+ },
+ "tole": {
+  "couleurs": 6,
+  "rep": 0.2,
+  "moyenne": [
+   217,
+   217,
+   215
+  ],
+  "matiere": {
+   "couleur": "ind_peint_col.webp",
+   "relief": "ind_peint_nor.webp",
+   "rugosite_metal": "ind_peint_arm.webp",
+   "rugosite": 0.6,
+   "metal": 0.0,
+   "verre": false
+  }
+ }
+}

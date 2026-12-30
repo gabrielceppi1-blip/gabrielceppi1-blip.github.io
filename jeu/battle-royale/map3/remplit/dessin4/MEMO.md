@@ -1,0 +1,6 @@
+# dessin4 (30 déc., 11 h 15) : images, faces qui clignotent, hauteurs
+1. **À brancher juste après « collisions »** (avant donnees3) : `pose_dessin.sh <pret> <data>` = `uv.py`, `clig.py` near / moyen / far, `hauteurs.py`. 72 s, code 0 sur copie complète.
+2. **Relancer sur copie** : `./essai.sh uv.py` (copie `essai/` + uv deux fois), `./clig.sh`, `python3 hauteurs.py essai/pret essai/data`. Mesures : `./mesure.sh essai` (images), `dessin4.py clignote` avec AIRE=.8 puis `clig_bilan.py` (faces), `flotte_grand.sh` (carrés de `flotte4.py`), `poids.py`.
+3. **uv.json** : `facteurs` (im_pierre, im_gres), `boite` (ind_peint écrasé en trait), `teintes` (12 modèles en aplats de couleur : tôle peinte qui se répète, 6 couleurs au plus, pas en vue de loin). `choix.py` donne les autres candidats.
+4. **Pièges** : hauteurs.json a été retouché à la main après `haut.py` (cm_marches et dt_feuilles ôtés : les lever créait 100 m² de faces confondues ; stations +3 cm ; sf_aile_c ajouté) : ne pas relancer haut.py sans refaire ces retouches. `clig.py near` relancé sur une map déjà faite avance encore environ 78 m² (couches triples).
+5. **Reste** : modèles dépliés entre 15 et 55 points/m (cabanons, station, camions, phare, cuves) : il faut des images plus fines, un facteur n'y peut rien. `douteux.json` : murs et haies enterrés, vus par sondage seulement.
