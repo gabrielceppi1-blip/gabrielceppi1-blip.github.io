@@ -1,0 +1,67 @@
+"""oter.py <pret> <data> : pose les reparations de l'equipe collisions sur une map posee. A lancer AVANT donnees3 (juste apres « remplissage » / « vehicules » dans final/pose_lieux.py) : donnees3 recopie les solides dans les paquets du jeu. Relancable.
+ 1. a_oter.json [modele,x,y,raison] : objet enterre a z=-500 (jamais efface : les rangs servent ailleurs) ; fils_oter.json [x1,y1,x2,y2] : travee otee de PL.fils
+ 2. cols.json (solide remplace : boites, ou version de loin du modele) et ajouts.json (boites en plus) : ecrits a la fin du .bin du kit ; refuse si le modele a change de taille
+ 3. m2_murs.json : les vieux murs en travers des vehicules retournes (TOURNES) sont retires : le jeu prend alors ceux du kit"""
+import sys,os,json,math,numpy as np
+ICI=os.path.dirname(os.path.abspath(__file__))+'/';P=sys.argv[1].rstrip('/')+'/';D=sys.argv[2].rstrip('/')+'/'
+L=lambda f,d=None:json.load(open(f,encoding='utf8')) if os.path.exists(f) else d
+def ecris(f,o):
+    with open(f+'.tmp','w',encoding='utf8') as h: json.dump(o,h,ensure_ascii=False,separators=(',',':'))
+    os.replace(f+'.tmp',f)
+TOURNES=('fourgon','break_bleu','auto2_berline_epave','auto2_citadine_epave')
+F_=np.array([[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]])
+def tris(B): return np.concatenate([np.array([[a,c,e],[b,c,e],[b,d,e],[a,d,e],[a,c,f],[b,c,f],[b,d,f],[a,d,f]],float)[F_] for a,b,c,d,e,f in B]) if B else np.zeros((0,3,3))
+def objets():
+    C=L(P+'m2_carte.json');PL=L(D+'m2_placements.json');A=L(ICI+'a_oter.json',[]);F=L(ICI+'fils_oter.json',[]);vus=set()
+    for i,(m,x,y,*_) in enumerate(A):
+        for I in(C['inst'],PL.get('inst',{})):
+            q=[q for q in I.get(m) or [] if isinstance(q,list) and math.hypot(q[0]-x,q[1]-y)<.3]
+            if not q or any(e[2]<-100 for e in q): vus|={i} if q else set();continue      # deja fait ; deux au meme endroit : un seul part
+            min(q,key=lambda e:math.hypot(e[0]-x,e[1]-y))[2]=-500.;vus.add(i)
+    n=len(PL.get('fils',[]));PL['fils']=[t for t in PL.get('fils',[]) if not any(math.dist(t[0][:2],f[:2])+math.dist(t[1][:2],f[2:4])<1 for f in F)]
+    ecris(P+'m2_carte.json',C);ecris(D+'m2_placements.json',PL);print('objets enterres',len(vus),'sur',len(A),'; travees otees',n-len(PL['fils']))
+def solides():
+    R=L(ICI+'cols.json',{});J_=L(ICI+'ajouts.json',{});ou={};PQ=L(P+'m2_paquets.json',{})
+    for f in sorted(os.listdir(P)):
+        if f.endswith('.json') and os.path.exists(P+f[:-5]+'.bin'):
+            j=L(P+f);B=None
+            if not isinstance(j,dict) or 'assets' not in j: continue
+            for n,a in j['assets'].items():
+                r,p=R.get(n),J_.get(n)
+                if not r and not (p and (p['boites'] or p.get('ote'))) or PQ.get(n,[f[:-5]])[0]!=f[:-5]: continue
+                if (r or p).get('taille')!=a.get('taille'): ou.setdefault('CHANGE, laisse',[]).append(n);continue
+                if B is None: B=bytearray(open(P+f[:-5]+'.bin','rb').read())
+                c0=a.get('col_avant') or a.get('col') or {'n':0,'p':0};a['col_avant']=c0
+                if r and 'lod' in r:
+                    O=[]
+                    for k in a['parts'][r['lod']]:
+                        lg=(k['r']-k['p'])//k['n'];b=bytes(B[k['p']:k['p']+k['n']*lg]);q=np.frombuffer(b,'<f4').reshape(-1,3).astype(float) if lg==12 else np.frombuffer(b,'<u2').reshape(-1,lg//2)[:,:3]/65535.*np.array(k['sz'])+np.array(k['mn'])
+                        i=np.frombuffer(bytes(B[k['x']:k['x']+k['i']*(4 if k['w'] else 2)]),'<u4' if k['w'] else '<u2');O.append(q[i].reshape(-1,3,3))
+                    T=np.concatenate(O);no=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);l=np.linalg.norm(no,axis=1);T=T[l>1e-7];no=no[l>1e-7]/l[l>1e-7][:,None];T=np.concatenate([T,T[no[:,2]<-.55][:,::-1]])      # un plancher tourne vers le bas ne porterait personne
+                elif r: T=tris(r['boites'])
+                else: T=np.frombuffer(bytes(B[c0['p']:c0['p']+c0['n']*36]),'<f4').reshape(-1,3,3);T=np.concatenate([np.delete(T,p['ote'],0) if p.get('ote') and p.get('n0')==len(T) else T,tris(p['boites'])])
+                t=T.astype('<f4').tobytes();c1=a.get('col') or {}
+                if c1.get('n')==len(T) and bytes(B[c1['p']:c1['p']+len(t)])==t: ou.setdefault('deja',[]).append(n);continue
+                while len(B)%8: B.append(0)
+                a['col']={'n':len(T),'p':len(B)};B+=t;ou.setdefault('refait' if r else 'complete',[]).append(n)
+            if B is not None:
+                with open(P+f[:-5]+'.bin.tmp','wb') as h: h.write(B)
+                os.replace(P+f[:-5]+'.bin.tmp',P+f[:-5]+'.bin');ecris(P+f,j)
+    print('solides',{k:len(v) for k,v in ou.items()},'laisses',ou.get('CHANGE, laisse',[])[:8],'introuvables',[n for n in [*R,*J_] if (R.get(n) or J_[n].get('boites')) and not any(n in v for v in ou.values())][:8])
+    f=D+'m2_murs.json';M=L(f)
+    if M: k=[n for n in TOURNES if M.pop(n,None)];ecris(f,M);print('vieux murs retires',k)
+def cables():      # portees de ligne qui passent dans un batiment : leurs triangles sont aplatis (rien ne bouge dans le fichier)
+    import gzip;K=L(ICI+'cables_oter.json',[]);f=P+'m2_voies.bin.gz'
+    if not K or not os.path.exists(f): return
+    B=bytearray(gzip.open(f).read());k=0
+    for v in L(P+'m2_voies.json'):
+        if v['n'].split()[0]!='cable' or not v['nv']: continue
+        q=np.frombuffer(bytes(B[v['p']:v['p']+v['nv']*6]),'<u2').reshape(-1,3)/65535.*np.array(v['sz'])+np.array(v['mn']);i=np.frombuffer(bytes(B[v['x']:v['x']+v['ni']*2]),'<u2').reshape(-1,3).copy();T=np.stack([q[:,0],-q[:,2]],-1)[i];m=np.zeros(len(i),bool)
+        for x0,y0,x1,y1 in K:
+            u=np.array([x1-x0,y1-y0]);n=np.linalg.norm(u);u=u/n;r=T-np.array([x0,y0]);h=r@u;e=np.abs(r[...,0]*u[1]-r[...,1]*u[0]);m|=((h>-.5)&(h<n+.5)&(e<7)).all(1)
+        m&=(i[:,0]!=i[:,1]);i[m]=i[m][:,:1];k+=int(m.sum());B[v['x']:v['x']+v['ni']*2]=i.tobytes()
+    if k:
+        with gzip.GzipFile(f+'.tmp','wb',9,mtime=0) as h: h.write(bytes(B))
+        os.replace(f+'.tmp',f)
+    print('cables : portees',len(K),'triangles aplatis',k)
+if __name__=='__main__': objets();cables();solides()

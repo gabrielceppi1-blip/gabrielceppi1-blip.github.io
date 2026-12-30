@@ -1,0 +1,416 @@
+[
+[
+"nu_antenne",
+192.88,
+-8.86,
+"dans nu_antenne"
+],
+[
+"ml_mb_malle",
+-156.57,
+-53.0,
+"dans sf_m_bureau"
+],
+[
+"sf_m_laveuse",
+527.02,
+49.86,
+"dans er_four"
+],
+[
+"sf_m_bureau",
+-87.69,
+-61.49,
+"dans ml_mb_club"
+],
+[
+"ml_mb_malle",
+110.78,
+766.98,
+"dans ca_tonneau"
+],
+[
+"rp_bac_vert",
+71.1,
+-655.73,
+"dans rp_bac_vert"
+],
+[
+"ba_gueridon",
+81.36,
+-340.13,
+"dans sf_m_bureau"
+],
+[
+"dt_fut_a",
+-70.54,
+-281.74,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+-67.53,
+-277.87,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+-64.51,
+-274.01,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+-58.54,
+-266.37,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+-55.58,
+-262.59,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+-52.56,
+-258.73,
+"dans mo_poubelle"
+],
+[
+"mo_poubelle",
+129.04,
+253.3,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+30.9,
+505.93,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+375.73,
+572.51,
+"dans mo_poubelle"
+],
+[
+"mo_poubelle",
+-455.78,
+305.42,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+-324.25,
+-569.77,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+348.69,
+534.8,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+-156.02,
+-566.02,
+"dans dt_fut_a"
+],
+[
+"dt_fut_a",
+-457.2,
+302.79,
+"dans dt_fut_a"
+],
+[
+"dt_fut_a",
+614.39,
+270.85,
+"dans dt_fut_a"
+],
+[
+"mo_poubelle",
+377.83,
+574.37,
+"dans dt_urne"
+],
+[
+"dt_urne",
+401.6,
+358.02,
+"dans dt_urne"
+],
+[
+"dt_urne",
+75.34,
+-656.02,
+"dans dt_urne"
+],
+[
+"vt_camionnette",
+-460.27,
+42.3,
+"dans dt_mur_w"
+],
+[
+"sf_m_fontaine_eau",
+375.01,
+579.43,
+"dans dt_diable"
+],
+[
+"dt_mur_b",
+688.24,
+481.25,
+"dans fourgon"
+],
+[
+"rp_tracteur",
+661.97,
+204.36,
+"dans bo_remorque"
+],
+[
+"mo_poubelle",
+646.94,
+501.42,
+"dans mo_poubelle"
+],
+[
+"dt_fut_a",
+644.69,
+499.29,
+"dans dt_fut_a"
+],
+[
+"rp_epave_a",
+344.72,
+622.25,
+"dans dt_mur_c"
+],
+[
+"sf_m_fontaine_eau",
+-462.03,
+-365.15,
+"dans cl_etagere"
+],
+[
+"sf_m_bureau",
+104.64,
+-323.4,
+"dans cl_etagere"
+],
+[
+"sf_m_casier",
+630.05,
+-204.95,
+"dans sf_m_casier"
+],
+[
+"sf_m_casier",
+630.46,
+-204.33,
+"dans sf_m_casier"
+],
+[
+"sf_m_casier",
+131.87,
+-338.64,
+"dans sf_m_casier"
+],
+[
+"sf_m_casier",
+132.31,
+-338.05,
+"dans sf_m_casier"
+],
+[
+"sf_m_casier",
+126.67,
+708.84,
+"dans sf_m_casier"
+],
+[
+"sf_m_casier",
+-10.17,
+229.52,
+"dans sf_m_casier"
+],
+[
+"sf_m_casier",
+-9.96,
+228.81,
+"dans sf_m_casier"
+],
+[
+"sf_m_casier",
+131.35,
+752.45,
+"dans sf_m_casier"
+],
+[
+"sf_m_fontaine_eau",
+14.98,
+297.74,
+"dans sf_m_sieges"
+],
+[
+"sf_m_lavabo",
+448.1,
+-591.23,
+"dans ml_mb_lit_b"
+],
+[
+"sf_m_lavabo",
+-242.55,
+391.59,
+"dans ml_mb_lit_b"
+],
+[
+"sf_m_lavabo",
+423.88,
+-582.71,
+"dans ml_mb_lit_b"
+],
+[
+"sf_m_lavabo",
+436.18,
+-555.84,
+"dans ml_mb_lit_b"
+],
+[
+"mo_poubelle",
+614.51,
+268.85,
+"dans mo_poubelle"
+],
+[
+"dt_valise",
+439.53,
+74.19,
+"dans dt_valise"
+],
+[
+"dt_valise",
+438.97,
+74.54,
+"dans dt_valise"
+],
+[
+"dt_valise",
+456.17,
+72.25,
+"dans dt_valise"
+],
+[
+"sf_m_wc",
+-213.4,
+375.18,
+"dans ml_mb_lit_b"
+],
+[
+"sapin_n1",
+759.31,
+530.0,
+"dans un fil electrique"
+],
+[
+"sapin_n2",
+660.65,
+616.0,
+"dans un fil electrique"
+],
+[
+"sapin_pin",
+-102.27,
+659.6,
+"dans un fil electrique"
+],
+[
+"sapin_n1",
+794.49,
+465.11,
+"dans un fil electrique"
+],
+[
+"arbre_hetre",
+648.0,
+634.19,
+"dans un fil electrique"
+],
+[
+"sapin_n1",
+564.29,
+655.24,
+"dans un fil electrique"
+],
+[
+"dt_mur_b_h",
+313.57,
+54.36,
+"bouche un passage"
+],
+[
+"dt_mur_p",
+549.21,
+703.99,
+"bouche un passage"
+],
+[
+"dt_boitier",
+72.69,
+780.0,
+"bouche un passage"
+],
+[
+"dt_mur_p",
+-88.81,
+13.74,
+"bouche un passage"
+],
+[
+"dt_mur_b_h",
+7.73,
+310.62,
+"bouche un passage"
+],
+[
+"tf_muret",
+799.02,
+10.1,
+"bouche un passage"
+],
+[
+"vt_ru_bloc",
+207.51,
+-3.73,
+"bouche un passage"
+],
+[
+"bo_ballots",
+-449.7,
+298.46,
+"bouche un passage"
+],
+[
+"bo_ballots",
+-435.69,
+291.8,
+"bouche un passage"
+],
+[
+"tf_palissade_tole",
+748.86,
+27.73,
+"bouche un passage"
+],
+[
+"cf_grille",
+-487.19,
+150.44,
+"bouche un passage"
+]
+]
