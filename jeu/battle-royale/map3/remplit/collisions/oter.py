@@ -1,6 +1,6 @@
 """oter.py <pret> <data> : pose les reparations de l'equipe collisions sur une map posee. A lancer AVANT donnees3 (juste apres « remplissage » / « vehicules » dans final/pose_lieux.py) : donnees3 recopie les solides dans les paquets du jeu. Relancable.
  1. a_oter.json [modele,x,y,raison] : objet enterre a z=-500 (jamais efface : les rangs servent ailleurs) ; fils_oter.json [x1,y1,x2,y2] : travee otee de PL.fils
- 2. cols.json (solide remplace : boites, ou version de loin du modele) et ajouts.json (boites en plus) : ecrits a la fin du .bin du kit ; refuse si le modele a change de taille
+ 2. cols.json (solide remplace : boites, ou version de loin du modele) et ajouts.json (boites en plus), baies.json (portes ouvertes a percer) : ecrits a la fin du .bin du kit ; refuse si le modele a change de taille
  3. m2_murs.json : les vieux murs en travers des vehicules retournes (TOURNES) sont retires : le jeu prend alors ceux du kit"""
 import sys,os,json,math,numpy as np
 ICI=os.path.dirname(os.path.abspath(__file__))+'/';P=sys.argv[1].rstrip('/')+'/';D=sys.argv[2].rstrip('/')+'/'
@@ -18,18 +18,38 @@ def objets():
             q=[q for q in I.get(m) or [] if isinstance(q,list) and math.hypot(q[0]-x,q[1]-y)<.3]
             if not q or any(e[2]<-100 for e in q): vus|={i} if q else set();continue      # deja fait ; deux au meme endroit : un seul part
             min(q,key=lambda e:math.hypot(e[0]-x,e[1]-y))[2]=-500.;vus.add(i)
+    for m,*q in L(ICI+'a_poser.json',[]):      # objet qui manque la ou son solide est deja
+        for I in(C['inst'],PL.get('inst',{})):
+            if m in I and not any(math.hypot(e[0]-q[0],e[1]-q[1])<.1 for e in I[m]): I[m].append(q)
     n=len(PL.get('fils',[]));PL['fils']=[t for t in PL.get('fils',[]) if not any(math.dist(t[0][:2],f[:2])+math.dist(t[1][:2],f[2:4])<1 for f in F)]
     ecris(P+'m2_carte.json',C);ecris(D+'m2_placements.json',PL);print('objets enterres',len(vus),'sur',len(A),'; travees otees',n-len(PL['fils']))
+def coupe(P,k,s,v):      # garde le cote s*(p[k]-v)>=0 d'un polygone
+    O=[]
+    for a,b in zip(P,P[1:]+P[:1]):
+        da,db=s*(a[k]-v),s*(b[k]-v)
+        if da>=0: O.append(a)
+        if (da>0)!=(db>0) and abs(da-db)>1e-9: O.append(a+(b-a)*(da/(da-db)))
+    return O
+def creuse(T,b):      # retire des triangles ce qui est dans la boite [x0,x1,y0,y1,z0,z1]
+    N=[]
+    for t in T:
+        if any(t[:,k].max()<=b[2*k]+1e-6 or t[:,k].min()>=b[2*k+1]-1e-6 for k in range(3)): N.append(t);continue
+        P=list(t)
+        for k in range(3):
+            for s,v in((1,b[2*k]),(-1,b[2*k+1])):
+                g=coupe(P,k,-s,v);P=coupe(P,k,s,v)
+                N+=[x for x in(np.array([g[0],g[i],g[i+1]]) for i in range(1,len(g)-1)) if np.linalg.norm(np.cross(x[1]-x[0],x[2]-x[0]))>1e-5]
+    return np.array(N)
 def solides():
-    R=L(ICI+'cols.json',{});J_=L(ICI+'ajouts.json',{});ou={};PQ=L(P+'m2_paquets.json',{})
+    BA=L(ICI+'baies.json',{});R=L(ICI+'cols.json',{});J_=L(ICI+'ajouts.json',{});ou={};PQ=L(P+'m2_paquets.json',{})
     for f in sorted(os.listdir(P)):
         if f.endswith('.json') and os.path.exists(P+f[:-5]+'.bin'):
             j=L(P+f);B=None
             if not isinstance(j,dict) or 'assets' not in j: continue
             for n,a in j['assets'].items():
-                r,p=R.get(n),J_.get(n)
-                if not r and not (p and (p['boites'] or p.get('ote'))) or PQ.get(n,[f[:-5]])[0]!=f[:-5]: continue
-                if (r or p).get('taille')!=a.get('taille'): ou.setdefault('CHANGE, laisse',[]).append(n);continue
+                r,p,ba=R.get(n),J_.get(n),BA.get(n)
+                if not r and not ba and not (p and (p['boites'] or p.get('ote'))) or PQ.get(n,[f[:-5]])[0]!=f[:-5]: continue
+                if (r or p or ba).get('taille')!=a.get('taille'): ou.setdefault('CHANGE, laisse',[]).append(n);continue
                 if B is None: B=bytearray(open(P+f[:-5]+'.bin','rb').read())
                 c0=a.get('col_avant') or a.get('col') or {'n':0,'p':0};a['col_avant']=c0
                 if r and 'lod' in r:
@@ -39,7 +59,9 @@ def solides():
                         i=np.frombuffer(bytes(B[k['x']:k['x']+k['i']*(4 if k['w'] else 2)]),'<u4' if k['w'] else '<u2');O.append(q[i].reshape(-1,3,3))
                     T=np.concatenate(O);no=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);l=np.linalg.norm(no,axis=1);T=T[l>1e-7];no=no[l>1e-7]/l[l>1e-7][:,None];T=np.concatenate([T,T[no[:,2]<-.55][:,::-1]])      # un plancher tourne vers le bas ne porterait personne
                 elif r: T=tris(r['boites'])
-                else: T=np.frombuffer(bytes(B[c0['p']:c0['p']+c0['n']*36]),'<f4').reshape(-1,3,3);T=np.concatenate([np.delete(T,p['ote'],0) if p.get('ote') and p.get('n0')==len(T) else T,tris(p['boites'])])
+                else:
+                    p=p or {'boites':[]};T=np.frombuffer(bytes(B[c0['p']:c0['p']+c0['n']*36]),'<f4').reshape(-1,3,3);T=np.concatenate([np.delete(T,p['ote'],0) if p.get('ote') and p.get('n0')==len(T) else T,tris(p['boites'])])
+                for b in (ba or {}).get('boites',[]): T=creuse(T,b)      # grandes portes ouvertes que le solide fermait
                 t=T.astype('<f4').tobytes();c1=a.get('col') or {}
                 if c1.get('n')==len(T) and bytes(B[c1['p']:c1['p']+len(t)])==t: ou.setdefault('deja',[]).append(n);continue
                 while len(B)%8: B.append(0)
@@ -64,4 +86,6 @@ def cables():      # portees de ligne qui passent dans un batiment : leurs trian
         with gzip.GzipFile(f+'.tmp','wb',9,mtime=0) as h: h.write(bytes(B))
         os.replace(f+'.tmp',f)
     print('cables : portees',len(K),'triangles aplatis',k)
-if __name__=='__main__': objets();cables();solides()
+if __name__=='__main__':
+    t=np.array([[0,0,0],[4,0,0],[0,0,4]],float);r=creuse([t],[1,2,-1,1,0,1]);assert abs(sum(np.linalg.norm(np.cross(x[1]-x[0],x[2]-x[0]))/2 for x in r)-7)<1e-6      # un trou de 1 m2 dans un triangle de 8
+    objets();cables();solides()

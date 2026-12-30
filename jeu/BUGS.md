@@ -1,4 +1,6 @@
 # BUGS : à réparer À LA FIN (décision du joueur, 28 décembre). On note ici, on ne répare pas avant.
+- **30 déc., matin, réparés pour la V3.7 (retours du joueur)** : premier lancement « placements.json : pas encore là » (`jeu.js` lisait le fichier sans l'attendre ; essai : `LENT=70`, tout ce qui n'est pas le menu retenu 70 s) ; même cause pour l'établi ; 18 portes ouvertes à l'œil et fermées par un mur invisible à BRAISE-NOIRE et à la gare (`remplit/collisions/baies.json`, chercheur `remplit/collisions/invisibles.py`).
+- **Reste** : une lanterne accrochée devant la porte coulissante ouverte de la halle de BRAISE-NOIRE.
 - **30 déc., nuit : réparés en V3.6** : 1 601 butins et coffres sous le bitume (la terre est 3 à 33 cm sous la chaussée : `remplit/chasse/butin_route.py`), 69 trous d'herbe dans les routes (`rustines.py`), 348 objets mal posés, 7 coffres jamais posés, à-coup pendant le saut (haies, oiseaux et tissus préparés avant : `repete()` dans `moteur/code/jeu.js`, essai `accrocs` avec `DESSIN=1`).
 - **Fête foraine (GRAND-FRISSON)** : fine fente claire dans la toile du chapiteau aux gradins (vue `k15` de `vues34.py`), pots de fleurs sur les gradins à enlever.
 - **Reste à faire (map)** : virages trop serrés à retracer : (455,231) (505,302) (-186,114) (-468,-395) (-479,495) (662,426) (-237,440) (-290,161) (-174,56) (-289,524) ; rue_21 s'arrête à (626,-174) ; voie « tole » qui rétrécit en (837,-70) ; 499 pièces vides ; bâtiments de TÔLE-FROIDE à remplir.
@@ -6,7 +8,6 @@
 | Bug | Ce qu'on sait déjà | Où chercher |
 |---|---|---|
 | ~~La carte graphique lâche pendant l'échauffement~~ **réparé, confirmé par le joueur (3 h 09)** (RTX 4070, V2.7 du 28 déc. 2 h 40, 3 fois sur 3 ; « CONTEXT_LOST », 57 programmes d'un coup) | cause très probable : la fabrication des programmes repoussée dans la partie, jusqu'à 30 à la fois. Réparé : tout sous l'écran de chargement, 8 à la fois, 2 en jeu, moitié moins après une perte (`places()`). Le cadre TÉMOIN écrit ce qui se passait (`cz_perte`). **Ne jamais repousser cette fabrication dans la partie** ; mesure : étape `file` avec `froid.js` + `compte.js` | `menus/code/avant.js`, `en-attente/code/{jeu,ile_m2}.js`, `armes/code/etabli.js` |
-| L'établi d'armes ne finit pas sa préparation si on clique vite (« m2p_objets.bin : pas encore là ») | déjà là avant ; il manque alors la table sous l'arme | `armes/code/etabli.js` (`pret`) |
 | **VIDÉO DU JOUEUR, 28 déc. 3 h 08 (« c'est une bêta, beaucoup de choses ne vont pas »)** | images : `S/joueur/video_0308/{p,p1,p2,r}.jpg` | |
 | Après RELANCER : vie, plaques, armes, munitions, viseur cachés toute la partie | **réparé** (`neuf` retirait « fini », pas « spec »), à vérifier : étape à écrire | `en-attente/code/jeu.js` |
 | Le duel se passe sur l'île, en plein village | il doit être sur un **bateau**, loin en mer, comme une autre map : `PL.duel` pointe un village, le code (`ship`, `deckArea`) attend un pont | `regles.js`, données `duel` |
