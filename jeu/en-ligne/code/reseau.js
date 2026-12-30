@@ -8,7 +8,7 @@
 //   N.lien() the link to send to a friend; N.ui.veto=room=>true keeps the old « Jouer avec des amis » screen closed for that room.
 // THE MATCH
 //   N.on, N.host, N.guest, N.pid (my number), N.others = the bodies of the others {pid,name,up,alive,hp,armor,hue,x,y,z…}; N.other = the first one up, else the first alive, else the first; N.count() players still in, N.away nobody else is left.
-//   N.send(o, to) o={k:'word',…}: to all the others, whoever I am; with a number, to that player alone (0: the host). N.tous(o): the same as N.send(o). N.listen(k, f(o, body)): hears a word of another module during a match, body = who sent it.
+//   N.send(o, to) o={k:'word',…}: to all the others, whoever I am; with a number, to that player alone (0: the host). N.tous(o): the same as N.send(o). N.listen(k, f(o, body), dit): hears a word of another module during a match, body = who sent it; dit() gives the word that tells everything to one who comes in. N.who(body) its name on the line, N.person(name) the body.
 //   N.ech: 1 while everybody waits for the plane on the map (echauffe.js, nothing counts), 2 when they leave for it, else 0. What is said then does not count in the match, and the other way round (word _e).
 //   N.paid(money, text, whom) pays the player whom (a body), N.near(x,z) distance of the closest other player.
 import {glisseur} from './mouvement.js';
@@ -29,7 +29,7 @@ const ALONE=new Set(['s','qui','touche','jette','chien','troupe','passe','gel','
 /** g: what the game lends (read late, it is built after us). */
 import {DUR} from './dur.js';
 export function network(g){
-const N={on:false,host:false,guest:false,mode:'',carte:'',pid:0,others:[],crew:[],ping:0,HUE,roster:false,match:0},EAR={};
+const N={on:false,host:false,guest:false,mode:'',carte:'',pid:0,others:[],crew:[],ping:0,HUE,roster:false,match:0},EAR={},/** What each module tells somebody who comes in: a word of its own, or nothing. */DIT={};
 let t0=0,ids=new Map,told=new Set,R=null,hostLink=0,last='',need=null,asks=new Map,late='',coming=false;
 const body=pid=>N.others.find(a=>a.pid===pid)??null;
 Object.defineProperties(N,{other:{get:()=>{const L=N.others;if(L.length<2)return L[0]??null;return L.find(a=>a.up)??L.find(a=>a.alive)??L[0]}},name:{get:()=>N.other?.name??'Ton ami'},away:{get:()=>!N.others.some(a=>!a.muet)},pending:{get:()=>N.others.some(a=>a.pend)},live:{get:()=>!!R&&(R.host?R.J.length>1:true)}});
@@ -97,7 +97,7 @@ const VT=voitures({g,N,f2,note,lis});
 // ---------- Things on the ground ----------
 const flat=i=>{const{on,l,f,...o}=i;for(const k of['x','y','z'])o[k]=f2(o[k]);o.r=f2(o.r);if(on){o.on=g.TR.cars.indexOf(on);o.l=[f2(l.x),f2(l.y),f2(l.z)]}return o};
 const back=o=>{if(o.on!==undefined){o.on=g.TR.cars[o.on];o.l=v3(...o.l)}return o};
-const world=()=>{const G=g.BR.G;if(N.ech)return{k:'monde',pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),vl:VT.tout()};return{k:'monde',vl:VT.tout(),pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),items:G.items.map(flat),coffres:g.BR.CH.all.map(q=>[f2(q.x),f2(q.y),f2(q.z),q.b?1:0,f2(q.r),q.open?1:0]),avion:g.planeOf(),moi:(s=>[s.x,s.y,s.z])(g.self()),co:G.survie?g.BR.CO.S.src:undefined,el:G.survie&&g.BR.CO.S.on?1:0,pose:g.BR.K.L.map(q=>({t:q.k,p:[f2(q.p.x),f2(q.p.y),f2(q.p.z)],a:f2(q.yaw),d:f2(q.t),l:q.lv??0}))}};
+const world=()=>{const G=g.BR.G;if(N.ech)return{k:'monde',pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),vl:VT.tout()};return{k:'monde',vl:VT.tout(),pt:g.portes?.all.filter(d=>d.open).map(d=>d.id),items:G.items.map(flat),coffres:g.BR.CH.all.filter(q=>!q.verrou).map(q=>[...g.BR.CH.lieu(q),q.b|0,f2(q.r),q.open?1:0,q.pose]),avion:g.planeOf(),moi:(s=>[s.x,s.y,s.z])(g.self()),dr:g.BR.CH.drops.filter(q=>q.nid&&!q.open&&!q.lot).map(q=>[q.nid,f2(q.x),f2(q.z),q.own&&!q.theirs?1:0]),suite:Object.values(DIT).map(f=>f()).filter(Boolean),co:G.survie?g.BR.CO.S.src:undefined,el:G.survie&&g.BR.CO.S.on?1:0,pose:g.BR.K.L.map(q=>({t:q.k,p:[f2(q.p.x),f2(q.p.y),f2(q.p.z)],a:f2(q.yaw),d:f2(q.t),l:q.lv??0}))}};
 // ---------- What comes in ----------
 /** Words of the room: heard at any time. The others only count during the match. */
 const ROOM=new Set(['ping','pong','toc','etat','salut','bienvenue','non','salle','ile','charge','oui','regle','go','pret','fini','parti','encore','vote','voix','elu','arrive','vol']);
@@ -108,7 +108,7 @@ function hear(o,link){const w=asks.get(link);if(w){asks.delete(link);w(o);return
 /** o: the message, a: the body of the one who sent it. */
 function play(o,a,from){const G=g.BR.G;if(EAR[o.k]){if(G.on)EAR[o.k](o,a);return}switch(o.k){
  case'porte':g.portes?.from(o.i,o.o);break;
- case'monde':for(const i of o.pt??[])g.portes?.from(i,1);if(N.guest&&o.vl)VT.lit(o.vl);if(!N.guest||!G.on)break;G.items.length=0;for(const i of o.items)G.items.push(back(i));g.BR.CH.all.length=0;for(const[x,y,z,b,r,op]of o.coffres)g.BR.CH.all.push({x,y,z,b,r,o:op,open:!!op,g:op?9:0});for(const q of o.pose??[])g.BR.K.ghost(q);if(G.arene)break;if(o.avion)g.planeIs(o.avion);else g.near(o.moi,N.pid);if(o.co)g.BR.CO.begin(o.co);if(o.el)g.BR.CO.start(true);break;
+ case'monde':for(const i of o.pt??[])g.portes?.from(i,1);if(N.guest&&o.vl)VT.lit(o.vl);if(!N.guest||!G.on)break;G.items.length=0;for(const i of o.items)G.items.push(back(i));g.BR.CH.all.length=0;for(const[x,y,z,b,r,op,pose]of o.coffres)g.BR.CH.all.push({x,y,z,b,r,o:op,open:!!op,g:op?9:0,pose});for(const[i,x,z,own]of o.dr??[])if(!g.BR.CH.drops.some(q=>q.nid===i))Object.assign(g.BR.CH.parcel(x,z,false),{nid:i,theirs:!!own&&N.mode!=='versus'});for(const m of o.suite??[])EAR[m.k]?.(m,a);for(const q of o.pose??[])g.BR.K.ghost(q);if(G.arene)break;if(o.avion)g.planeIs(o.avion);else g.near(o.moi,N.pid);if(o.co)g.BR.CO.begin(o.co);if(o.el)g.BR.CO.start(true);break;
  case's':{a.dit=performance.now();if(!vif()||!Number.isFinite(o.t))break;const c=clock(from,o.t);if(N.host){a.m=o.m;a.mt=Math.round(o.t+c.off);sauf('ami',()=>theirs(a,o.m,c,o.t));if(o.c){sauf('voitures',()=>VT.entend(o.c,from,c,o.t));a.c=o.c;a.ct=a.mt}break}sauf('hôte',()=>{theirs(a,o.m,c,o.t);for(const[p,m,t]of o.p??[])if(p!==N.pid)theirs(body(p),m,c,t??o.t)});sauf('voitures',()=>{if(o.c)VT.entend(o.c,0,c,o.t);for(const[p,L,t]of o.cg??[])if(p!==N.pid)VT.entend(L,p,c,t??o.t);if(o.vl)VT.lit(o.vl)});if(o.a){N.ici=[c,o.t];sauf('monde',()=>apply(o,c))}break}
  case'qui':if(N.host&&Array.isArray(o.L))for(const i of o.L)told.delete(i);break;
  case'tir':{const s=person(o.i);if(!vif()||!s&&!o.p)break;if(N.salve!==NOW){N.salve=NOW;N.coups=0}if(!s?.remote&&++N.coups>10)break;const p=o.p?v3(...o.p):g.muzzle(s),q=v3(...o.q);if(s)g.tir?.(s,p,q,o.c,o.s,s.peau);g.tracer(p,q,o.c,o.p?'':s?.peau);if(!s){if(o.s)g.sound(o.s,p,1);break}if(o.s&&s.sT!==performance.now())g.sound(o.s,p,.8);s.noise=s.ninja?.45:1.6;s.recul=1;if(s.remote)s.shown=1;break}
@@ -118,7 +118,7 @@ function play(o,a,from){const G=g.BR.G;if(EAR[o.k]){if(G.on)EAR[o.k](o,a);return
  case'objet':if(N.guest&&G.on)g.BR.lay(back(o.o),o.de,o.j);break;
  case'jette':if(N.host&&G.on)g.BR.drop(o.o,o.o.x,o.o.y,o.o.z,o.de,o.j);break;
  case'pris':{const i=G.items.findIndex(i=>i.id===o.i);if(i>=0)G.items.splice(i,1);break}
- case'coffre':{const q=g.BR.CH.all[o.i];if(q){q.open=true;q.h=o.h;q.by=null;if(o.far){q.o=1;q.g=9}else g.sound('pompe',q,.5,.6)}break}
+ case'coffre':{const q=g.BR.CH.a(o.p);if(q&&!q.open){q.open=true;q.h=o.h;q.by=null;if(o.far){q.o=1;q.g=9}else g.sound('pompe',q,.5,.6)}break}
  case'colis':if(G.on){const c=g.BR.CH.parcel(o.x,o.z,false);c.nid=o.i;c.theirs=o.own&&N.mode!=='versus';if(!o.own)g.BR.shout('COLIS EN APPROCHE : suis la fumée rouge',4)}break;
  case'colisouvert':{const c=g.BR.CH.drops.find(c=>c.nid===o.i);if(c)c.open=true;break}
  case'boum':if(vif())g.boomFrom(v3(...o.p),o.r,o.d,person(o.b));break;
@@ -239,7 +239,7 @@ function tick(dt){if(!N.on)return;const G=g.BR.G;clocks(dt);sauf('guet',veille);
  VT.suit(dt);t0-=dt;if(t0>0)return;const n=N.others.length,rate=n<2?.05:n<3?.06:.07;t0=rate;if(N.host&&!n)return;if(N.host?crewLinks().every(hubb.full):hubb.full(hostLink))return;const o=N.host?snapshot():{k:'s',m:mine()},c=VT.dit();if(c.length)o.c=c;if(N.ech)o._e=1;if(N.host){const vl=VT.rappel(rate);if(vl)o.vl=vl;const L=N.others.filter(a=>a.c);if(L.length){if(n>1)o.cg=L.map(a=>[a.pid,a.c,a.ct]);for(const a of L)a.c=null}hubb.send(o,crewLinks(),true)}else{o.t=Math.round(performance.now());hubb.send(o,hostLink,true)}}
 // ---------- What the rest of the game tells us ----------
 const P3=p=>[f2(p.x),f2(p.y),f2(p.z)];
-Object.assign(N,{moi:()=>g.self().mode,tick,over,lache,note:(o,s)=>{if(N.ici)note(o,...N.ici,s)},lis,send,tous,hub:hubb,person,body,creer,rejoindre,chercher,ile,rouvre,pret,regler,lancer,encore,quitterSalon,lien:()=>UI.link(),onRoom(f){ears.add(f);return()=>ears.delete(f)},listen(k,f){EAR[k]=f},
+Object.assign(N,{moi:()=>g.self().mode,tick,over,lache,note:(o,s)=>{if(N.ici)note(o,...N.ici,s)},lis,send,tous,hub:hubb,person,body,creer,rejoindre,chercher,ile,rouvre,pret,regler,lancer,encore,quitterSalon,lien:()=>UI.link(),onRoom(f){ears.add(f);return()=>ears.delete(f)},listen(k,f,dit){EAR[k]=f;if(dit)DIT[k]=dit},who,
  count:()=>!N.on?1:coming?N.crew.length:1+N.others.length,ups:()=>N.others.reduce((n,a)=>n+(a.alive&&a.ally?1:0),0),
  /** Somebody who lives on another computer is hit. True: it is taken care of. */
  damage(a,d,by,head){if(!N.on)return false;if(a.remote){if(!a.gone)send({k:'mal',d:f2(d),i:who(by),q:by?.name},a.pid);return true}if(a.puppet){send({k:'touche',i:a.net,d:f2(d),h:head?1:0,b:g.AI.S.boum?1:0});return true}return false},
@@ -249,7 +249,7 @@ Object.assign(N,{moi:()=>g.self().mode,tick,over,lache,note:(o,s)=>{if(N.ici)not
  dropped(i,from,j){if(N.on&&N.host)send({k:'objet',o:flat(i),de:from?{x:f2(from.x),y:f2(from.y),z:f2(from.z)}:undefined,j})},
  give(o,from,j){send({k:'jette',o:flat(o),de:from?{x:f2(from.x),y:f2(from.y),z:f2(from.z)}:undefined,j})},
  taken(i){if(N.on&&i.id!==undefined)send({k:'pris',i:i.id})},
- chest(q,far){if(N.on)send({k:'coffre',i:g.BR.CH.all.indexOf(q),h:f2(q.h??0),far:far?1:0})},
+ chest(q,far){if(N.on)send({k:'coffre',p:g.BR.CH.lieu(q),h:f2(q.h??0),far:far?1:0})},
  parcel(c,own){if(!N.on)return;c.nid='c'+N.pid+'_'+(N.np=(N.np??0)+1);send({k:'colis',x:f2(c.p.x),z:f2(c.p.z),own:own?1:0,i:c.nid})},
  porte(i,o){if(N.on)send({k:'porte',i,o})},
  parcelOpen(c){if(N.on&&c.nid)send({k:'colisouvert',i:c.nid})},
