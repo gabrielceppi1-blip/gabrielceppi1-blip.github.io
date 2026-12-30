@@ -1,7 +1,7 @@
 // The skin of the factory, the port, the hangars and the bases. It stands on murs2.js (damp, streaks, shade painted on the points); it adds our paints, the light of the lamps kept on each point, the dirty wired glass and the snow of the heights.
 import * as T from 'three';
 import {US} from './murs.js';
-import {mur2} from './murs2.js';
+import {mur2} from './murs2.js';import {interieur} from './dedans27.js';
 /** The number written in the alpha of the points: paint of the sheets, of the machines, colour of the cloths. */
 export const PALETTE=[[1,1,1],[.80,.47,.05],[.10,.19,.13],[.36,.075,.05],[.13,.23,.36],[.50,.52,.50],[.13,.14,.145],[.19,.205,.115],[.76,.69,.53],[.62,.22,.05],[.36,.47,.50],[.30,.42,.34],[.20,.12,.075],[.035,.036,.04],[.50,.39,.23],[.24,.05,.06],[.74,.43,.37],[.86,.68,.33],[.42,.58,.70],[.50,.63,.44],[.90,.88,.82],[.84,.52,.32],[.48,.60,.70],[.72,.60,.44],[.58,.38,.20],[.26,.16,.09],[.92,.95,.99],[.22,.42,.12],[.62,.09,.05],[.05,.11,.26],[.72,.52,.20],[.16,.46,.48],[.17,.22,.25]];
 const uP={value:PALETTE.map(c=>new T.Vector3(...c))};
@@ -48,7 +48,7 @@ export function peau(m,n,neige){
  if(/^ind_im_(enduit|sauge|bleu|ocre|plafond)/.test(n)){m.vertexColors=false;m.envMapIntensity=1;if(!m.roughnessMap)m.roughness=.5;if(!m.metalnessMap)m.metalness=0;m.onBeforeCompile=s=>{s.vertexShader='attribute vec4 eclat;attribute vec4 color;varying vec4 vE;varying float vO;\n'+s.vertexShader.replace('#include <project_vertex>','vE=eclat;vO=color.b;\n#include <project_vertex>');s.fragmentShader='varying vec4 vE;varying float vO;\n'+s.fragmentShader.replace('#include <aomap_fragment>','{float o=1.-.42*vO;reflectedLight.indirectDiffuse*=o*1.25;reflectedLight.indirectSpecular*=o;reflectedLight.indirectDiffuse+=diffuseColor.rgb*vE.rgb*vE.rgb*5.;}')};m.customProgramCacheKey=()=>'ind_mur';return m}
  if(/^ind_tv_/.test(n)){m.vertexColors=false;m.envMapIntensity=1;if(!m.roughnessMap)m.roughness=.5;if(!m.metalnessMap)m.metalness=0;m.onBeforeCompile=s=>{s.vertexShader='attribute vec4 eclat;attribute vec4 color;varying vec4 vE;varying float vO;\n'+s.vertexShader.replace('#include <project_vertex>','vE=eclat;vO=color.b;\n#include <project_vertex>');s.fragmentShader='varying vec4 vE;varying float vO;\n'+s.fragmentShader.replace('#include <aomap_fragment>','{float o=(1.-.62*vO)*(1.-.30*smoothstep(.62,1.,vO));reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=o;reflectedLight.directDiffuse*=1.-.2*vO;reflectedLight.indirectDiffuse+=diffuseColor.rgb*vE.rgb*vE.rgb*4.;}')};m.customProgramCacheKey=()=>'ind_tv';return m}
  if(n==='ind_verre_piece')return vitre(m,0);if(n==='ind_verre_clair')return vitre(m,1);
- if(/^ind_lampe/.test(n)){m.color.setRGB(.05,.045,.04);m.emissive.setRGB(1,.74,.42).multiplyScalar(5.5);return m}
+ if(/^ind_d_/.test(n))return interieur(m,n,uP);if(/^ind_lampe/.test(n)){m.color.setRGB(.05,.045,.04);m.emissive.setRGB(1,.74,.42).multiplyScalar(5.5);return m}
  if(/^ind_braise/.test(n)){m.color.setRGB(.06,.02,.01);m.emissive.setRGB(1,.27,.045).multiplyScalar(4.2);return m}
  if(/^ind_noir/.test(n)){m.color.setRGB(.012,.013,.014);m.roughness=.9;m.metalness=0;return m}
  if(/^ind_verre/.test(n)){Object.assign(m,{color:new T.Color(.10,.13,.12),roughness:.10,metalness:0,transparent:true,depthWrite:false,opacity:.42,envMapIntensity:1.5,side:T.DoubleSide});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{usA:US.a});s.vertexShader='varying vec2 vG;varying vec3 vS;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
