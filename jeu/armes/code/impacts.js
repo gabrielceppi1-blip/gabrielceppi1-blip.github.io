@@ -1,6 +1,6 @@
 // What a bullet of the player does to what it meets: each matter has its own noise, its dust, its splinters, its hole. Two pools (one draw each), nothing drawn while they sleep.
 import * as T from 'three';
-export const MATIERES=['pierre','metal','bois','terre','verre','mou'];
+const MATIERES=['pierre','metal','bois','terre','verre','mou'];
 const M_=[/* the first that speaks wins */
  [/vitr|verre|glass|pare_?brise|miroir|ecran/i,4],
  [/pierre|brique|beton|carrel|carreau|crepi|enduit|platre|plafond|papier|marbre|granit|tuile|ardoise|roche|stone|brick|concrete|plaster|(^|_)rock|faience|moellon|ciment/i,0],

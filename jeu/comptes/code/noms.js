@@ -40,9 +40,9 @@ const lis=()=>memoire??=(()=>{try{const m=JSON.parse(localStorage.getItem(CLE)??
 const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(memoire))}catch{}};
 /** Whole names, as people think of them at midnight. */
 const TOUTFAITS=L(`LeRenard PetitLoup VieuxRenard GrosMatou MamieNova TontonFred PainAuChoco CafeCroissant JeSuisPerdu PasMoi CestPasMoi PetitOurs LeBoulanger LeFacteur LaBricole LaFouine LaMouette LeDahu MonsieurPluie MadameNuit DernierBus TroisCafes DeuxSucres PlusDeBatterie EncoreUne UneDerniere BonneNuit PasDeChance CoupDeVent CoupDeBol PiedDePoule OeilDeLynx VentDuNord VentDuSud SoleilNoir LuneRousse ChatNoir ChienFou LoupBlanc OursBrun RenardRoux CorbeauGris AigleRoyal TigreBlanc PouletRoti FriteMayo SansSucre SansFiltre MauvaiseTete BonnePoire VieilleBranche TeteDure MainFroide GrandFroid PetitMatin RoiDuCanap CanapeTueur LagTotal PingMortel ZeroPing NoobMaster SilentFox SleepyBear LazyCat AngryDuck WildGoose NightOwl ColdCoffee LateAgain LastBullet LostInTown RainyDay BlueMonday BrokenChair OldBoots TwoSocks LoboGris GatoLoco OsoPolar ElVecino LaAbuela SinSueno PocoPoco MalaSuerte BuenaOnda NocheFria CieloAzul TioPaco LupoGrigio GattoNero OrsoBruno NonnoGino PianoPiano SenzaSonno CheFreddo ZioTony MezzaNotte AbuNour ZitouneBled ChouiaSel YallaYalla Labas KhouyaKarim AtayBenaana`);
-export const RACINES=[...new Set([...PRENOMS,...SURNOMS,...TOUTFAITS])];const PN=new Set([...PRENOMS,...TOUTFAITS]);
+const RACINES=[...new Set([...PRENOMS,...SURNOMS,...TOUTFAITS])];const PN=new Set([...PRENOMS,...TOUTFAITS]);
 /** One name written from a root: 3 to 14 characters. */
-export function ecris(r){for(let i=0;i<30;i++){const P=!PN.has(r)&&un(.17)?MOTS:FACONS,t=POIDS(P)(r).replace(/ +/g,' ').trim();if(t.length>=3&&t.length<=14&&!/^\d+$/.test(t))return t}return r.slice(0,14)}
+function ecris(r){for(let i=0;i<30;i++){const P=!PN.has(r)&&un(.17)?MOTS:FACONS,t=POIDS(P)(r).replace(/ +/g,' ').trim();if(t.length>=3&&t.length<=14&&!/^\d+$/.test(t))return t}return r.slice(0,14)}
 /** The real players: no bot takes one of their names, nor the clan of this one. */
 let reels=()=>[],sien=()=>'';export const eviter=(f,g)=>{reels=f;sien=g??sien};
 /** n new names for a match: none twice, none of the last matches, some with a clan. */

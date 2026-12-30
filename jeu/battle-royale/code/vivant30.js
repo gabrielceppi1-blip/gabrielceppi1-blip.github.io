@@ -122,7 +122,7 @@ function sons(t,e,o){if(!o?.audio||!o.sortie||o.audio.state!=='running')return;S
 /** o: {prepare(meshes), K, A, inst (places by model), ouvr(name), G, mou, sol(x,z), carte, etat(), clair(), camera, gl, scene} */
 export function monte(o){D=o.carte?.vie;if(!D)return;O=o;G=new T.Group;G.name='vie';G.matrixAutoUpdate=false;o.G.add(G);D.feux.slice(0,24).forEach(([x,y,g,p],i)=>U.fx.value[i].set(x,-y,g,p));
  for(const n in o.inst)if(o.A[n]?.vie)for(const[x,y,z,d=0]of o.inst[n])TOURS.push({n,x,y,z,d});monteFumee();monteOiseaux();monteTissus();monteLampes()}
-let suiv=0,qui=0,oc=false;export const VIE={U,TOURS,FUMEE,VOL,TIS,HAL,PHA,SON,get ms(){return cout},get G(){return G}};let cout=0;
+let suiv=0,qui=0,oc=false;let cout=0;
 /** t: seconds, dt, e: the eye ; q: {acteurs, audio, sortie}. */
 export function bouge(t,dt,e,q){if(!O||!G.parent)return;const t0=performance.now();U.t.value=t;const E=O.etat();U.nuit.value=E?.lampes??0;U.vent.value=.8+.3*Math.sin(t*.13)+.15*Math.sin(t*.47)+.5*(E?.pluie??0);
  if(t>suiv){suiv=t+.12;/* one list at a time, eight times a second */switch(qui++%5){case 0:fumee(e);break;case 1:oiseaux(e);break;case 2:tissus(e);break;case 3:lampes(e);for(const p of PHA)p.visible=U.nuit.value>.03&&hyp(p.position.x-e.x,p.position.z-e.z)<GRAND;break;case 4:sons(t,e,q)}peur(t,e,q?.acteurs);

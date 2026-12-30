@@ -1,7 +1,7 @@
 // The shooting range: what one does there. Paper that comes and goes on its rail and keeps its holes, steel plates that fall, three dummies hit exactly as an enemy is, the numbers, and the short menu of Escape. Nothing done here is written in the account.
 import * as T from 'three';
 import {Solid} from './solide.js';
-import {salle,recu,SOL,DOS,LARGE,FIN,LIGNES,MANNEQUINS,PLAQUES,AMP,cible,points} from './stand_salle.js';
+import {salle,recu,SOL,LARGE,LIGNES,MANNEQUINS,PLAQUES,AMP,cible,points} from './stand_salle.js';
 import {bytes} from './monde.js';
 import {ARMS} from './fusils.js';
 import {armesDe,mots as acces} from './classes.js';

@@ -18,7 +18,7 @@ const miroir=(a,c)=>{c.armes=[...a.classe];c.atouts=[...a.atouts];for(const n in
 /** Told before each save: what was changed in the menus goes into the class in use. */
 export function range(a){const c=a.classes?.[a.choix];if(c)miroir(a,c)}
 /** With « Surarmement » the second weapon may be a main one, but never twice the same; without it, a small one comes back. */
-export const lourde=(n,L)=>L?.[1]==='surarmement'&&bonne(n)&&!arme(n).small;
+const lourde=(n,L)=>L?.[1]==='surarmement'&&bonne(n)&&!arme(n).small;
 export function repare(c,L){const A=c.armes;if(!A)return c;if(!arme(A[1])?.small&&!(lourde(A[1],L)&&A[1]!==A[0]))A[1]=bonne(c.petite)&&arme(c.petite).small?c.petite:'M9';if(arme(A[1])?.small)c.petite=A[1];return c}
 /** One that came from a file or from an older version: everything it names exists, or is replaced. */
 function saine(a,c,i){const m=MODELES[i%MODELES.length],ok=(n,small)=>bonne(n)&&!!arme(n).small===small,o={nom:propre(c?.nom,i),armes:[ok(c?.armes?.[0],false)?c.armes[0]:m.armes[0],ok(c?.armes?.[1],true)||lourde(c?.armes?.[1],c?.atouts)&&c.armes[1]!==c.armes[0]?c.armes[1]:m.armes[1]],petite:ok(c?.petite,true)?c.petite:'M9',sets:{},camos:{},atouts:reprend(c?.atouts,m.atouts)};

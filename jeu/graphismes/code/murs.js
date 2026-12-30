@@ -30,8 +30,7 @@ const VERT=`#include <project_vertex>
  #else
  vPk=vec4(transformed,-1.);vN0=objectNormal;vBo=vec4(0.);
  #endif`;
-/** Tells the shader the box of a piece of building, once for all its corners. */
-export function boxed(g,p,n){if(/^(maison|etage|residence|immeuble|commerce|garage|mairie|eglise|entrepot|prefa|halle|muret|mur_pierre|pilier|depot|usine|caserne|centre|shop|cabane|conteneur|chapelle|grange|barriere|tombe|monument|kiosque|fontaine|station|baraque|hangar)/.test(n)){const[a,b,c]=p.mn,[u,v,w]=p.sz,q=(k,x)=>g.setAttribute(k,new T.InstancedBufferAttribute(new Float32Array(x),3,false,1e9));q('boxA',[a,c,-b-v]);q('boxB',[a+u,c+w,-b])}return g}
+
 /** Where one is on the surface: w in metres along it, mur 1 on a wall, haut 1 on what looks at the sky. */
 export const PLACE=`vec3 vP=vPk.xyz;vec3 n0=normalize(vN0)*faceDirection,a0=abs(n0);vec2 w;vec3 t0,b0;if(a0.y>.62){w=vP.xz;t0=vec3(1.,0.,0.);b0=vec3(0.,0.,1.);}else if(a0.x>a0.z){w=vP.zy;t0=vec3(0.,0.,1.);b0=vec3(0.,1.,0.);}else{w=vP.xy;t0=vec3(1.,0.,0.);b0=vec3(0.,1.,0.);}
  float mur=1.-smoothstep(.35,.75,a0.y),haut=smoothstep(.35,.9,n0.y),h=max(0.,vLoc.y),loin=length(vViewPosition);vec2 wx=dFdx(w),wy=dFdy(w);`;

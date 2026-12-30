@@ -22,7 +22,7 @@ export const nomBeau=(me,sinon='Joueur')=>{const c=clan(me.clan);return`<span cl
 /** The field of the clan, on the page of the player's card. */
 export const champClan=me=>`<div class="ident champ"><span>Clan</span><input type="text" id="c_clan" maxlength="4" placeholder="CLAN" autocomplete="off" spellcheck="false" value="${clan(me.clan)}"><small>4 lettres au plus, devant ton nom</small></div>`;
 /** X: what the menu lends; PASS: the steps of the pass. */
-export function persos(X){const{me,V,C,root,title,pills,bas,NAV,PASS,left}=X;
+export function persos(X){const{me,V,C,root,title,bas,NAV,PASS}=X;
 {const s=document.createElement('style');s.textContent=RAW.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');document.head.append(s)}
 /** Where he can be won without paying. */
 const gratuit=k=>{const i=PASS.findIndex(p=>p[0]==='t'&&p[1]===k);if(i>=0)return'palier '+(i+1)+' du passe de combat';for(const q of EXPLOITS)for(const[m,r]of q.p)if(r[0]==='t'&&r[1]===k)return{niveau:'niveau '+m,kills:m.toLocaleString('fr-FR').replace(/\u202f/g,' ')+' éliminations',vague:'manche '+m+' en zombies'}[q.id]??'un défi de carrière';return''};

@@ -7,7 +7,7 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `decor_liste.js` (11 Ko) The small things added to the maps, in the axes of the maps (see cartes.js)
 - `deux_cartes.js` (1 Ko) Our two small maps of V2.6
 - `deux_data.js` (520 Ko) Made by outils/cartes.py
-- `deux_pose.js` (33 Ko) Builds Le Moulin and La Fonderie once in the world
+- `deux_pose.js` (3 Ko) Builds Le Moulin and La Fonderie once in the world
 - `dur.js` (1 Ko) Hardcore
 - `g2.js` (11 Ko) The new picture (rendu.js) on the small maps, as they are
 - `lieux_esc.js` (10 Ko) The places made for two against two, once in the world

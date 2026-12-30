@@ -1,6 +1,6 @@
 # Fichiers de « comptes »
 Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
-- `boutique.js` (25 Ko) The shop
+- `boutique.js` (24 Ko) The shop
 - `compte.js` (7 Ko) The player's account
 - `exploits.js` (4 Ko) What a long career gives
 - `noms.js` (14 Ko) The names

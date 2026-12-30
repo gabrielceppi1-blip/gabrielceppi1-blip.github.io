@@ -6,7 +6,7 @@ import {PROF,FONDU} from './image.js';
 import {AIR,LUEUR,AIRS} from './air.js';
 const R=(a,b)=>a+Math.random()*(b-a);
 export function evening({scene,W,phone}){
-const g=new T.Group;g.visible=false;scene.add(g);let on=false,soir=false,lights=[],L=[],F=[],glows=[],flames=null,own=[];const U={t:{value:0},f:{value:scene.fog.color},prof:PROF.t,profP:PROF.px,airZ:{value:AIR}},AR={t:U.t,f:U.f,prof:U.prof,profP:U.profP,airZ:U.airZ},BRUME='uniform float dens;'+FONDU+LUEUR;
+const g=new T.Group;g.visible=false;scene.add(g);let on=false,soir=false,lights=[],F=[],glows=[],flames=null,own=[];const U={t:{value:0},f:{value:scene.fog.color},prof:PROF.t,profP:PROF.px,airZ:{value:AIR}},AR={t:U.t,f:U.f,prof:U.prof,profP:U.profP,airZ:U.airZ},BRUME='uniform float dens;'+FONDU+LUEUR;
 const spot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const p=c.getContext('2d'),q=p.createRadialGradient(32,32,1,32,32,31);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.12,'rgba(255,255,255,.62)');q.addColorStop(.38,'rgba(255,255,255,.16)');q.addColorStop(1,'rgba(255,255,255,0)');p.fillStyle=q;p.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
 let puffs=null;const NOISE='float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}';
 // ---------- Smoke, ash, sparks: everything moves in the graphics card ----------
@@ -32,7 +32,7 @@ function haze(force=.20){const n=phone?8:18,B=84,P=new Float32Array(n*4);for(let
  }`})));o.renderOrder=4;return o}
 const FL=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:U.t},vertexShader:'varying vec2 u;varying float k;void main(){u=uv;k=fract(instanceMatrix[3].x*3.7+instanceMatrix[3].z*1.9)*20.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 u;varying float k;uniform float t;${NOISE}void main(){vec2 p=u-vec2(.5,0.);float a=n(vec2(p.x*5.+k,u.y*3.-t*2.6))*.6+n(vec2(p.x*11.+k,u.y*7.-t*4.6))*.4;float w=.40*(1.-u.y)*(1.25-.5*u.y);float f=smoothstep(w,w*.15,abs(p.x+(a-.5)*.45*(.25+u.y)))*smoothstep(0.,.10,u.y)*smoothstep(1.,.30,u.y+a*.5);gl_FragColor=vec4(mix(vec3(2.1,.36,.03),vec3(3.6,1.8,.42),f*f)*f*.85,f);}`});
 // ---------- In and out ----------
-function clear(){for(const o of own){g.remove(o);o.geometry?.dispose();if(o.material!==FL)o.material?.dispose()}for(const l of lights){l.shadow?.map?.dispose();scene.remove(l);l.target&&scene.remove(l.target)}own=[];lights=[];L=[];F=[];glows=[];flames=null}
+function clear(){for(const o of own){g.remove(o);o.geometry?.dispose();if(o.material!==FL)o.material?.dispose()}for(const l of lights){l.shadow?.map?.dispose();scene.remove(l);l.target&&scene.remove(l.target)}own=[];lights=[];F=[];glows=[];flames=null}
 let veil=null;
 /** Called when a map has just been entered (or null: the island). */
 function place(m){clear();const K=m?.K;soir=!!K?.soir;if(!soir){on=g.visible=false;if(K?.zom&&!phone){/* the mist of the other map drifts too */on=g.visible=true;puffs??=[1,3].map(s=>{const t=cloud(s,false);t.colorSpace=T.NoColorSpace;return t});veil=haze(.34);U.t.value=R(20,60);for(const[x,y,h,c,i,r,k]of AIRS[m.id]?.lampes??[]){const l=new T.PointLight(c,0,r,1.5);l.position.set(x,W.terrain(x,-y)+h,-y);l.userData={k,i,a:R(0,99)};scene.add(l);lights.push(l)}}return}

@@ -11,7 +11,7 @@ const lampT=(()=>{const e=document.createElement('canvas');e.width=e.height=64;c
 const beam=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,vertexShader:'varying vec2 u;varying float f;void main(){u=uv;vec4 p=modelViewMatrix*vec4(position,1.);f=abs(dot(normalize(normalMatrix*normal),normalize(-p.xyz)));gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec2 u;varying float f;void main(){float a=pow(max(u.y,0.),2.2)*pow(max(f,0.),1.6);gl_FragColor=vec4(vec3(1.,.93,.78)*a*.20,1.);}'});
 const burnt=new T.MeshStandardMaterial({color:0x14110f,roughness:.95,metalness:.2});
 /** Where a soldier rides: x, height, z in the vehicle, which way he looks. The first two are in the cab. */
-export const SEATS=[[-.42,.55,-.35,0],[.42,.55,-.35,0],[-.42,.93,.72,.9],[.42,.93,.72,-.9],[0,.93,1.62,3.14]];
+const SEATS=[[-.42,.55,-.35,0],[.42,.55,-.35,0],[-.42,.93,.72,.9],[.42,.93,.72,-.9],[0,.93,1.62,3.14]];
 export function convoi(c){const{W,AI,scene,puff}=c,L=[],pool=[];
 function build(){const o=new T.Group,near=W.single('pickup'),wheels=[];o.rotation.order='YXZ';o.add(near);for(const[x,z]of WHEELS){const g=new T.Group,w=W.single('roue');if(x<0)w.rotation.y=Math.PI;g.add(w);g.position.set(x,.421,z);o.add(g);wheels.push({g,w,x,z})}
  const glow=(h,x,y,z,s)=>{const l=new T.Sprite(new T.SpriteMaterial({map:lampT,color:h,blending:T.AdditiveBlending,transparent:true,depthWrite:false}));l.position.set(x,y,z);l.scale.setScalar(s);o.add(l);return l},lamps=[glow(0xfff0cf,-.62,1.12,-2.12,1.5),glow(0xfff0cf,.62,1.12,-2.12,1.5),glow(0xff2a18,-.80,1.05,2.26,.55),glow(0xff2a18,.80,1.05,2.26,.55)];

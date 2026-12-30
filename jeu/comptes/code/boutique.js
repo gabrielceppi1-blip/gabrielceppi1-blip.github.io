@@ -4,7 +4,7 @@ import {LOTS,IDS,duJour,prixDe} from './packs.js';
 import {MONTRES,MODELES,montre} from './montres.js';
 import {CAMOS,RARE,RARES} from './camos.js';
 import {TENUES} from './vitrine.js';
-import {ARMS,PARTS,PLACES,fits} from './fusils.js';
+import {ARMS,PARTS,PLACES} from './fusils.js';
 import {bytes,picture} from './monde.js';
 import {mien} from './noms.js';
 import {insigneP} from './insignes.js';
@@ -51,7 +51,7 @@ const porte=k=>me.tenue===k&&me.montre===k&&me.embleme===k&&me.fond===k&&LOTS[k]
 function met(k,o){if(o.g==='arme'){const g=C.gun(o.n);g.set={...o.set};g.camo=k;me.classe[arme(o.n).small?1:0]=o.n}else if(o.g==='camo')for(const n of me.classe)C.gun(n).camo=k;else me[o.g]=k}
 function tout(k){const L=LOTS[k];for(const[n,set]of[...L.a].reverse())met(k,{g:'arme',n,set});for(const g of['tenue','montre','embleme','fond'])me[g]=k;X.mine();C.save();X.ding();say(L.t+' : tout est équipé')}
 /** What the page of one thing says. */
-function fiche(k,o){const L=LOTS[k];if(o.g==='arme'){const a=arme(o.n),g=C.gun(o.n);c.fit(a,{});const nu=stats(a);c.fit(a,o.set);const plein=stats(a),B=a.size;c.fit(a,g.set);return`<p>${TEXT[o.n][1]}</p><ul>${PLACES.filter(([q])=>o.set[q]).map(([q,t])=>`<li><span>${t}</span><b>${PARTS[o.set[q]].t}</b></li>`).join('')}</ul>${bars(nu,plein)}<p style="margin:4u 0 0">${B} balles. Les accessoires sont montés, même si ton arme n’a pas encore le niveau.</p>`.replace('4u','calc(4*var(--u))')}
+function fiche(k,o){if(o.g==='arme'){const a=arme(o.n),g=C.gun(o.n);c.fit(a,{});const nu=stats(a);c.fit(a,o.set);const plein=stats(a),B=a.size;c.fit(a,g.set);return`<p>${TEXT[o.n][1]}</p><ul>${PLACES.filter(([q])=>o.set[q]).map(([q,t])=>`<li><span>${t}</span><b>${PARTS[o.set[q]].t}</b></li>`).join('')}</ul>${bars(nu,plein)}<p style="margin:4u 0 0">${B} balles. Les accessoires sont montés, même si ton arme n’a pas encore le niveau.</p>`.replace('4u','calc(4*var(--u))')}
  if(o.g==='camo')return'<p>Peint sur les armes du pack. Il marche aussi sur toutes tes autres armes.</p>';if(o.g==='tenue')return`<p>${TENUES[k].f}. En jeu, tu vois aussi ses couleurs sur ton bras.</p>`;if(o.g==='montre')return`<p>${MONTRES[k].s}</p><ul><li><span>Modèle</span><b>${MODELES[MONTRES[k].m]}</b></li><li><span>En partie</span><b>Le vrai temps de la partie</b></li><li><span>Où</span><b>À ton poignet gauche</b></li></ul>`;if(o.g==='embleme')return'<p>Brodé sur la tenue de ton soldat, et affiché sur ta carte de joueur.</p>';return'<p>L’image derrière ton nom, dans ta caserne.</p>'+carte(k,k)}
 /** One pack, thing by thing, in 3D. */
 function apercu(){const k=pick,L=LOTS[k],I=objets(k),J=duJour(me),own=acquis(k);vue=Math.min(vue,I.length-1);const o=I[vue],on=mis(k,o);return title(L.t,'1',`${RARES[L.r]} · ${I.length} objets`)+`<section class="bql">${I.map((q,i)=>`<button data-vue="${i}" class="${i===vue?'ici':''}">${q.im}<span><b>${q.t}</b><small>${q.s}</small></span></button>`).join('')}</section><section class="bqd" style="--r:${RARE[L.r]}"><small>${o.s}</small><h2>${o.t}</h2>${fiche(k,o)}${own?`<button class="bt ${on?'v':'bleu'}" data-porter1="${vue}" ${on?'disabled':''}>${on?'Équipé':'Équiper'}</button>${porte(k)?'':`<button class="bt" data-toutporter="${k}">Équiper tout le pack</button>`}`:`<hr><button class="bt bleu" data-lot="${k}">${prix(k,J)} · Le pack</button>`}${o.g==='arme'?`<button class="bt" data-essaie="${vue}">Essayer au stand</button>`:''}</section>`+bas([['↵','Choisir'],['Échap','Retour']],'<span class="tourne">Glisse avec la souris pour faire tourner</span>')}
@@ -99,5 +99,4 @@ function clic(d,etat){if(d.rayon){aller('boutique',d.rayon==='packs'?'':d.rayon)
  /* the weapon of the pack in the hands, before buying it; one's own come back with the next match */if(d.essaie!==undefined&&d.part===undefined){const o=objetsNus(pick)[+d.essaie],a=arme(o.n);X.mine();c.fit(a,o.set);c.paint(a,pick);c.porte?.(pick,pick);X.essaie(X.ARMS.indexOf(a));return true}
  if(d.montre){me.montre=d.montre;X.mine();C.save();draw();return true}if(d.fond){me.fond=d.fond;C.save();draw();return true}return false}
 return{porte,mis,lots:LOTS,modele,brode,affiche,page:s=>s==='pack'?apercu():packs(),cachets,scene,clic,vers,fen,col,fond,carte,acquis,prend,tout,objets,get pick(){return pick},set pick(k){pick=k},get vue(){return vue},set vue(v){vue=v}}}
-/** Every pack holds only what can be mounted: the list of what is wrong, for the tests. */
-export const controle=()=>IDS.flatMap(k=>LOTS[k].a.flatMap(([n,s])=>{const a=ARMS.find(a=>a.n===n);return Object.entries(s).filter(([q,v])=>!PARTS[v]||PARTS[v].p!==q||!fits(a,v)).map(([q,v])=>`${k} ${n} ${q}=${v}`)}));
+

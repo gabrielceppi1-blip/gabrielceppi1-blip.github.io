@@ -5,7 +5,7 @@ import {v3} from './monde.js';
 import {vie} from './manches.js';
 import {signe} from './atouts.js';
 import {nomArme} from './noms_armes.js';
-const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=k=>k*k*(3-2*k),ramp=(t,a,b)=>ease(clamp((t-a)/(b-a)));
+const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=k=>k*k*(3-2*k);
 /** What the stand sells: name, words, price in the Battle Royale (never), price against the dead, picture. */
 export const EXPLO={c4:['2 charges de C4','Colle-les au sol, sur un mur ou sur une voiture, quatre à la fois. Une seule touche les fait toutes sauter.',0,700,{n:'charge_c4'}],
  obus40:['6 grenades de 40','Pour le MGL. Elles retombent en cloche et éclatent au premier choc.',0,800,{n:'obus40_lot'}],

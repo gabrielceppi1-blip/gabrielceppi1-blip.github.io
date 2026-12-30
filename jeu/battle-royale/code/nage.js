@@ -4,7 +4,7 @@ import {v3} from './monde.js';import {niveau} from './lac.js';
 import {AIR,PROF} from './air.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),F=window.FICHIERS,PI2=6.28318;
 /** The feet of somebody who swims at the surface: his body lies just above them. */
-export const NIV=-.46;const COURT=.75;
+const NIV=-.46;const COURT=.75;
 /** Two more pictures of movements: swimming, riding. */
 export function bouts(r,D,lit){if(!F['anim_eau.bin'])return glissade(r,D);const E=lit('anim_eau.json'),q=new Uint16Array(lit('anim_eau.bin')),o=new Uint16Array(r.length+q.length);o.set(r);o.set(q,r.length);for(const k in E.clips)D.clips[k]=[E.clips[k][0]+D.images,...E.clips[k].slice(1)];D.images+=E.images;return glissade(o,D)}
 // ---------- The others ----------
@@ -26,7 +26,7 @@ export function epaves(PL,sol,ile){ici=[];for(const[x,y,n,d]of FONDS[ile]??[]){c
 export function coffresDuFond(CH,W){for(const[x,y]of ici)for(let i=0;i<24;i++){const g=i*2.4,r=2.2+i*.22,X=x+Math.cos(g)*r,Z=-y+Math.sin(g)*r,s=W.terrain(X,Z),u=W.under(X,s+2.2,Z,3),c={start:v3(X,s+.5,Z),end:v3(X,s+1.1,Z),radius:.5};if(s>-1.7||u>s+.12||W.touch(c))continue;CH.all.push({x:X,y:s,z:Z,b:2,r:g%PI2,o:0,open:false,eau:1});break}}
 // ---------- The player ----------
 export function nage(c){const{W,scene,camera,body,speed,keys,pad,sun,phone,$}=c,R=.28,N={on:false,sous:false,etat:0,dy:0,roulis:0,souffle:1,ph:0,k:'place'};
-let E=0;/* height of the water here (lac.js) */let t=0,noie=0,dessous=0,choc=0,vu=0,froid=0,dehors=9,rides=0,amorce=0,filtre=null,rideT=0,bulleT=0,k0=0,signeT=0;
+let E=0;/* height of the water here (lac.js) */let t=0,noie=0,dessous=0,choc=0,vu=0,filtre=null,rideT=0,bulleT=0,k0=0,signeT=0;
 const oeil=()=>body.start.y-R+(N.on?COURT:c.tall)-.12;
 /** What the water gives back: rings on it, drops in the air, bubbles in it. */
 const RN=36,rings=(()=>{const g=new T.PlaneGeometry(2,2).rotateX(-Math.PI/2),v=new T.InstancedBufferAttribute(new Float32Array(RN*2),2);v.setUsage(T.DynamicDrawUsage);g.setAttribute('vie',v);const o=new T.InstancedMesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'attribute vec2 vie;varying vec2 u,a;void main(){u=position.xz;a=vie;gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u,a;void main(){float r=length(u),q=0.;for(int i=0;i<3;i++){float R=.92-float(i)*.21*(1.1-a.x*.4);q+=exp(-pow((r-R)*13.,2.))*(1.-float(i)*.28);}q*=(1.-a.x)*(1.-a.x)*a.y*step(r,1.);if(q<.01)discard;gl_FragColor=vec4(vec3(.78,.90,.90),q*.30);}'.replace('pow((r-R)*13.,2.)','((r-R)*13.)*((r-R)*13.)')}),RN);o.frustumCulled=false;o.renderOrder=3;o.count=0;scene.add(o);return{o,v,L:Array.from({length:RN},()=>({t:0,T:1,x:0,z:0,r:1,k:1})),at:0}})();
@@ -75,11 +75,11 @@ function monte(dt){const l=N.ech,low=keys.KeyC||keys.ControlLeft||pad.low;t+=dt;
 // ---------- In and out ----------
 /** The hands are needed: the weapon goes on the back, a grenade or a bandage waits. */
 const REFUS=/^(Key[RGV]|Digit[1-6]|Numpad[1-6])$/;
-function entre(){const p=body.start,e=oeil(),v=-speed.y,fort=choc||v>4.5;N.on=true;N.k='place';c.tall=COURT;c.lache();c.setBody(p.x,e-COURT+.12,p.z);speed.y=clamp(speed.y*.5,-7,2);speed.x*=.7;speed.z*=.7;dehors=0;
+function entre(){const p=body.start,e=oeil(),v=-speed.y,fort=choc||v>4.5;N.on=true;N.k='place';c.tall=COURT;c.lache();c.setBody(p.x,e-COURT+.12,p.z);speed.y=clamp(speed.y*.5,-7,2);speed.x*=.7;speed.z*=.7;
  if(fort){const k=choc||clamp(v/11,.6,1.4);gerbe(p.x,p.z,k);c.play('eau_plouf',.55+.35*k,1);bulles(p.x,E-.6,p.z,phone?16:44,.55,1.6);c.shake(.06*k)}else{gerbe(p.x,p.z,.35);c.play('eau_sort',.35,1.15);bulles(p.x,E-.5,p.z,8,.3,.4)}choc=0;N.ph=0;
  if(essais<3){motT=7;essais++;try{localStorage.cz_nage=essais}catch{}mot.textContent=c.phone?'':c.touche('Space')+' : remonter · '+c.touche('KeyC')+' : plonger'}}
 /** Feet on the ground again, at height g; the eye goes up without a jump. */
-function sort(g,h=c.TALL){const p=body.start,e=oeil();N.on=false;N.etat=0;c.tall=h;c.setBody(p.x,g,p.z);N.dy=e-oeil();c.play('eau_sort',.5,1);rond(p.x,p.z,1.1,.7);dehors=0;motT=0}
+function sort(g,h=c.TALL){const p=body.start,e=oeil();N.on=false;N.etat=0;c.tall=h;c.setBody(p.x,g,p.z);N.dy=e-oeil();c.play('eau_sort',.5,1);rond(p.x,p.z,1.1,.7);motT=0}
 function arrete(){N.ech=null;if(!N.on)return;N.on=false;N.etat=0;N.k='place';if(c.mode==='sol')c.tall=c.TALL}
 const q=c.capsule(),libre=(x,y,z,h)=>{q.start.set(x,y+R+.03,z);q.end.set(x,y+h-R,z);q.radius=R-.03;return!W.touch(q)};
 /** One step of the legs, called before the walk: true when the water has taken care of it. */
@@ -93,12 +93,12 @@ function pas(dt){const p=body.start;E=niveau(p.x,p.z);if(N.ech&&N.on){monte(dt);
  const g=W.under(p.x,p.y-R+.45,p.z,3);
  if(g>E-1.03&&!low){if(libre(p.x,g,p.z,c.TALL)){sort(g);return true}if(libre(p.x,g,p.z,1.15)&&g>E-.75){sort(g,1.15);return true}}
  if(!dans&&saisit(f,jump))return true;
- if(!dans&&f>.2&&(c.bloque||jump||Math.hypot(p.x-x0,p.z-z0)<Math.hypot(wx,wz)*dt*.3)){const l=c.ledge();if(l){N.on=false;N.etat=0;const e1=oeil();c.tall=1.15;N.dy=e+E-(body.start.y-R+1.03);c.grimpe(l);c.play('eau_sort',.6,1);gerbe(p.x,p.z,.35);return true}}
+ if(!dans&&f>.2&&(c.bloque||jump||Math.hypot(p.x-x0,p.z-z0)<Math.hypot(wx,wz)*dt*.3)){const l=c.ledge();if(l){N.on=false;N.etat=0;c.tall=1.15;N.dy=e+E-(body.start.y-R+1.03);c.grimpe(l);c.play('eau_sort',.6,1);gerbe(p.x,p.z,.35);return true}}
  return true}
 /** From the sky into the water. */
 const atterrit=()=>{const p=body.start,E=niveau(p.x,p.z);if(p.y-R>E-.8||W.terrain(p.x,p.z)>E-1.25)return false;choc=1.3;return true};
 // ---------- Every tick ----------
-function tick(dt){if(N.on&&c.mode!=='sol')arrete();dehors+=dt;N.dy*=Math.exp(-dt*7);if(Math.abs(N.dy)<.002)N.dy=0;const p=body.start;E=niveau(p.x,p.z);const e=oeil()-E,sous=N.on&&e<-.05,v=N.on?Math.hypot(speed.x,speed.y,speed.z):0;N.sous=sous;
+function tick(dt){if(N.on&&c.mode!=='sol')arrete();N.dy*=Math.exp(-dt*7);if(Math.abs(N.dy)<.002)N.dy=0;const p=body.start;E=niveau(p.x,p.z);const e=oeil()-E,sous=N.on&&e<-.05,v=N.on?Math.hypot(speed.x,speed.y,speed.z):0;N.sous=sous;
  if(N.on&&N.ech){N.etat=0;N.roulis=0}else if(N.on){const go=Math.hypot(speed.x,speed.z)>.7||v>1&&sous,vite=(keys.ShiftLeft||keys.ShiftRight||pad.run)&&go;N.k=!go?'place':!sous&&vite?'crawl':'brasse';const was=N.ph,r=N.k==='place'?.42:N.k==='crawl'?.92:sous?.60:.66;N.ph=(N.ph+dt*r*(N.k==='place'?1:clamp(v/2.4,.65,1.45)))%1;const passe=x=>was<x&&N.ph>=x||N.ph<was&&(x>was||x<=N.ph);
   N.etat=sous?speed.y<-.7?3:speed.y>.7&&e<-.7?4:2:1;N.roulis=N.k==='crawl'?.055*Math.sin(N.ph*PI2):N.roulis*Math.exp(-dt*4);const s=Math.sin(c.yaw),q=Math.cos(c.yaw);
   if(!sous){const put=(k,a,b)=>{const x=p.x-s*a+q*b,z=p.z-q*a-s*b;rond(x,z,.42*k+.16,.8*k,1.1);if(k>.5&&!phone)c.puff(P.set(x,E+.03,z),V.set(-s*.4,1.1*k,-q*.4),.35,.5*k,0xe4eef2)};if(N.k==='crawl'){if(passe(.10)){put(.9,.8,.18);c.play('eau_bras'+(Math.random()*3|0),.34,1.05)}if(passe(.60)){put(.9,.8,-.18);c.play('eau_bras'+(Math.random()*3|0),.34,.95)}}else if(N.k==='brasse'){if(passe(.30)){put(.6,.5,.4);put(.6,.5,-.4);c.play('eau_bras'+(Math.random()*3|0),.26,.95)}}else if(passe(.5)){rond(p.x,p.z,1.0,.45,1.8);if(Math.random()<.4)c.play('eau_bras'+(Math.random()*3|0),.10,.8)}c.bruit(N.k==='crawl'?.9:.35)}
@@ -111,7 +111,7 @@ function tick(dt){if(N.on&&c.mode!=='sol')arrete();dehors+=dt;N.dy*=Math.exp(-dt
 /** The others leave rings and drops too: the closest ones. */
 function autres(L,dt){for(const a of L){if(!a.nage||!a.alive||a.hidden||a.nage>1)continue;a.rideT=(a.rideT??0)-dt*(.6+a.v*.5);if(a.rideT>0)continue;a.rideT=.62;const d=Math.hypot(a.x-camera.position.x,a.z-camera.position.z);if(d>85)continue;if(a.v>.5)gerbe(a.x-Math.sin(a.yaw)*.75+(Math.random()-.5)*.4,a.z-Math.cos(a.yaw)*.75+(Math.random()-.5)*.4,.32);else rond(a.x,a.z,1.1,.6);if(d<34)c.at('eau_bras'+(Math.random()*3|0),a,.5,1)}}
 // ---------- Every picture: the settings of the air are lent to the water, and given back at once ----------
-const G={},SO=v3(),vert=new T.Color,L0=new T.Color;let rendu=null;
+const SO=v3(),vert=new T.Color,L0=new T.Color;let rendu=null;
 function avant(e,dt,now){if(rendu)apres();E=niveau(e.x,e.z);for(const b of rings.L)b.t-=dt;let n=0;for(const r of rings.L){if(r.t<=0)continue;const a=1-r.t/r.T,z=r.r*(.18+.82*Math.sqrt(a));rings.o.setMatrixAt(n,M.makeScale(z,1,z).setPosition(r.x,r.y+.015+n*.0004,r.z));rings.v.setXY(n++,a,r.k)}rings.o.count=n;rings.o.visible=n>0;if(n){rings.o.instanceMatrix.needsUpdate=true;rings.v.needsUpdate=true}
  const sol=e.y<E+.03?W.terrain(e.x,e.z):1,eau=e.y<E&&sol<e.y;vu+=((eau?1:0)-vu)*Math.min(1,dt*9);let any=false;for(let i=0;i<BN;i++){const b=bul.L[i];if(b.t>0){b.t-=dt;b.vy+=(.42+b.s*22-b.vy)*Math.min(1,dt*3);b.vx*=Math.exp(-dt*2);b.vz*=Math.exp(-dt*2);b.x+=(b.vx+Math.sin(b.w+b.t*7)*.05)*dt;b.z+=(b.vz+Math.cos(b.w+b.t*6)*.05)*dt;b.y+=b.vy*dt;if(b.y>E-.02)b.t=0;any=true}bul.s[i]=b.t>0?b.s:0;bul.p[i*3]=b.x;bul.p[i*3+1]=b.y;bul.p[i*3+2]=b.z}
  bul.o.visible=any&&eau;if(any){bul.o.geometry.attributes.position.needsUpdate=true;bul.o.geometry.attributes.taille.needsUpdate=true}

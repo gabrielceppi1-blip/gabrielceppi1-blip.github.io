@@ -37,7 +37,7 @@ function mesure(g){const P=g.attributes.position.array,o=g.attributes.bord.array
  for(let t=0;t<n;t++){const a=t*9,x=P[a+3]-P[a],y=P[a+4]-P[a+1],z=P[a+5]-P[a+2],u=P[a+6]-P[a],v=P[a+7]-P[a+1],w=P[a+8]-P[a+2];let X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u;const l=Math.hypot(X,Y,Z)||1;N[t*3]=X/l;N[t*3+1]=Y/l;N[t*3+2]=Z/l}
  const E=new Map,cote=new Int32Array(n*3).fill(-1);for(let t=0;t<n;t++)for(let k=0;k<3;k++){const a=id[t*3+(k+1)%3],b=id[t*3+(k+2)%3];if(a===b)continue;const e=a<b?a*4194304+b:b*4194304+a,f=E.get(e);if(f===undefined)E.set(e,t*3+k);else if(f>=0){cote[t*3+k]=f;cote[f]=t*3+k;E.set(e,-1)}}
  const creux=new Float32Array(c),nb=new Float32Array(c);
- for(let t=0;t<n;t++){const a=t*9,lx=[0,1,2].map(k=>{const i=t*9+((k+1)%3)*3,j=t*9+((k+2)%3)*3;return Math.hypot(P[i]-P[j],P[i+1]-P[j+1],P[i+2]-P[j+2])});const s=(lx[0]+lx[1]+lx[2])/2,A=Math.sqrt(Math.max(0,s*(s-lx[0])*(s-lx[1])*(s-lx[2])));
+ for(let t=0;t<n;t++){const lx=[0,1,2].map(k=>{const i=t*9+((k+1)%3)*3,j=t*9+((k+2)%3)*3;return Math.hypot(P[i]-P[j],P[i+1]-P[j+1],P[i+2]-P[j+2])});const s=(lx[0]+lx[1]+lx[2])/2,A=Math.sqrt(Math.max(0,s*(s-lx[0])*(s-lx[1])*(s-lx[2])));
   for(let k=0;k<3;k++){const f=cote[t*3+k];let d=1;if(f>=0){const u=f/3|0,co=N[t*3]*N[u*3]+N[t*3+1]*N[u*3+1]+N[t*3+2]*N[u*3+2];/* the corner of the other triangle, seen from this one: behind the plane, the edge stands out */const j=f*3,i=t*9+((k+1)%3)*3,side=(P[j]-P[i])*N[t*3]+(P[j+1]-P[i+1])*N[t*3+1]+(P[j+2]-P[i+2])*N[t*3+2];if(co<.93&&side<0)d=0;if(side>0&&co<.95){const w=1-co;for(const v of[(k+1)%3,(k+2)%3]){const q=id[t*3+v];creux[q]+=w;nb[q]++}}}
    const h=lx[k]>1e-7?2*A/lx[k]:0;for(let v=0;v<3;v++)o[(t*3+v)*4+k]=d===0?(v===k?Math.min(65535,h/PLEIN*65535):0):65535}}
  for(let i=0;i<n*3;i++){const q=id[i];o[i*4+3]=nb[q]?Math.min(.9,creux[q]/nb[q]*1.1)*65535:0}g.attributes.bord.needsUpdate=true}
@@ -47,8 +47,7 @@ function place(G,cote){const X0=-140,NX=420,Y0=-75,NY=130,D=new Float32Array(NX*
  let best=null;for(const[w,h]of[[64,6],[54,5],[44,4],[34,3]]){for(let y=2;y<NY-h-2;y+=1)for(let z=2;z<NX-w-2;z+=3){let lo=9,hi=-9,ok=true;for(let j=0;j<=h&&ok;j++)for(let i=0;i<=w;i+=2){const k=(y+j)*NX+z+i,d=D[k];if(d<.004||!F[k]){ok=false;break}lo=Math.min(lo,d);hi=Math.max(hi,d);if(hi-lo>.0008){ok=false;break}}if(!ok)continue;const cx=z+w/2+X0,cy=y+h/2+Y0,s=-Math.abs(cx-55)*.5-Math.abs(cy+5)*1.4+hi*900;if(!best||s>best.s)best={s,r:[(z+X0+.5)/1000,(y+Y0+.4)/1000,w/1000,h/1000],x:lo}}if(best)return best}return null}
 function pas(){const t0=performance.now();while(file.length&&performance.now()-t0<7)file.shift()();if(file.length)setTimeout(pas,18);else tourne=false}
 const plusTard=f=>{file.push(f);if(!tourne){tourne=true;setTimeout(pas,30)}};
-/** Everything at once (benches, loading screens). */
-export function finit(){while(file.length)file.shift()()}
+
 // ---------- The material ----------
 const moyennes=new WeakMap;/** How light a picture is on the whole: what is darker or lighter than that is kept as a nuance. */
 function moyenne(t){const i=t?.image;if(!i?.width)return .02;if(moyennes.has(i))return moyennes.get(i);let v=.02;try{const e=document.createElement('canvas');e.width=e.height=48;const p=e.getContext('2d',{willReadFrequently:true});p.drawImage(i,0,0,48,48);const d=p.getImageData(0,0,48,48).data,L=[];for(let k=0;k<d.length;k+=4){const l=(.3*(d[k]/255)**2.2+.59*(d[k+1]/255)**2.2+.11*(d[k+2]/255)**2.2);if(l>.0015)L.push(l)}L.sort((a,b)=>a-b);v=L.length?clamp(L[L.length*.5|0],.004,.35):.02}catch{}moyennes.set(i,v);return v}

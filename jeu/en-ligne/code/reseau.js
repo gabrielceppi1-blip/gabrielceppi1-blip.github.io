@@ -11,7 +11,7 @@
 //   N.send(o, to) o={k:'word',…}: to all the others, whoever I am; with a number, to that player alone (0: the host). N.tous(o): the same as N.send(o). N.listen(k, f(o, body)): hears a word of another module during a match, body = who sent it.
 //   N.ech: 1 while everybody waits for the plane on the map (echauffe.js, nothing counts), 2 when they leave for it, else 0. What is said then does not count in the match, and the other way round (word _e).
 //   N.paid(money, text, whom) pays the player whom (a body), N.near(x,z) distance of the closest other player.
-import {glisseur} from './mouvement.js';import * as T from 'three';
+import {glisseur} from './mouvement.js';
 import {v3} from './monde.js';
 import {G2} from './numero.js';import {hub,WHY} from './lien.js';import {voitures} from './amis_voitures.js';
 import {finder} from './recherche.js';

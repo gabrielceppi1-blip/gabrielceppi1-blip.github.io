@@ -1,10 +1,10 @@
 // Trained soldiers. They hold ground in groups of five: half of them runs to the next cover while the other half kneels and fires, short bursts, never all reloading together. The bots of the Battle Royale know nothing of this.
 import * as T from 'three';
 import {v3} from './monde.js';
-const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),pick=L=>L[Math.random()*L.length|0],ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /** Weapon, figure, life of each place in a group. */
 const ROLE=[{g:0,k:'soldat2'},{g:1,k:'soldat2'},{g:8,k:'raid',hp:1.5,t:[.66,.76,.54]},{g:12,k:'soldat2'},{g:9,k:'soldat2'}],br=new T.Ray,MUR=v3();
-export function troupes(c){const{W,AI,PP,V}=c,L=[],GR=[];
+export function troupes(c){const{W,AI,PP}=c,L=[],GR=[];
 /** One more soldier. where: [x,y,z,yaw]; bord(): his seat while he rides. */
 function add(g,i,name,{hp=460,armor=120,lv=4,bord,cache}={}){const K=ROLE[i%5],[x,y,z,w]=bord?bord():c.where(),a=AI.add(K.k,{x,y,z,yaw:w,look:w,team:0,ally:true,armee:1,name,hp:Math.round(hp*(K.hp??1)),max:Math.round(hp*(K.hp??1)),armor,sure:1.15,lv,brain,size:1,...(K.t?{tint:K.t}:{tint:[.94,.98,.90].map(v=>v*R(.94,1.06))})});AI.arm(a,K.g);a.s={g,i,bord,post:null,arrive:true,cote:i&1,base:w};a.hidden=!!cache;L.push(a);(GR[g]??=groupe(g)).M.push(a);return a}
 const groupe=n=>({n,M:[],x:0,z:0,dir:0,t:R(0,.4),moit:0,mt:0,mode:'camp',set:false});
@@ -41,7 +41,7 @@ function mene(G,dt){const M=G.M.filter(a=>a.alive);if(!M.length)return;if(G.bond
  if((G.t-=dt)>0)return;G.t=R(.45,.7);let sx=0,sz=0,n=0;const cx=M.reduce((s,a)=>s+a.x,0)/M.length,cz=M.reduce((s,a)=>s+a.z,0)/M.length;for(const z of S.F){const d=Math.hypot(z.x-cx,z.z-cz);if(d<55){const k=1/(4+d);sx+=(z.x-cx)*k;sz+=(z.z-cz)*k;n++}}const dir=n?Math.atan2(-sx,-sz):G.dir,turn=Math.abs(ang(dir-G.dir));if(n)G.dir=dir;
  const w=c.but?.(G)??null;if(!w)return;const far=Math.hypot(w[0]-G.x,w[1]-G.z);if(!G.set||far>(w[2]??14)&&!G.bond||turn>1.5&&!G.bond&&(G.tour=(G.tour??0)-1)<0){G.tour=9;avance(G,w[0],w[1])}
  if(!G.bond)for(const a of M)a.s.base=G.dir+(a.s.i-2)*.35}
-let count=0;function tick(dt){if(!L.length)return;if((S.at-=dt)<0){S.at=.2;S.F=foes();for(const z of S.F)z.vise=0;for(const a of L)if(a.alive&&a.target)a.target.vise=(a.target.vise??0)+1}for(const G of GR)if(G)mene(G,dt)}
+function tick(dt){if(!L.length)return;if((S.at-=dt)<0){S.at=.2;S.F=foes();for(const z of S.F)z.vise=0;for(const a of L)if(a.alive&&a.target)a.target.vise=(a.target.vise??0)+1}for(const G of GR)if(G)mene(G,dt)}
 /** Off the vehicle: a small jump to the ground, then he belongs to his group. */
 function descend(a,b,w){a.s.saut={t:0,T:.55,a:[a.x,a.y,a.z],b,w};a.s.bord=null;a.hidden=false}
 /** They leave the world with their groups: a soldier without a group breaks the pictures. */

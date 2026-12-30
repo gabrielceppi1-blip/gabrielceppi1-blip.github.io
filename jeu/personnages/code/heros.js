@@ -49,13 +49,13 @@ const bodies={};
 const body=n=>{const B=bodies[n]??={n:0,p:open(n)};B.n++;return B.p};
 const open=n0=>(async()=>{const n=window.FICHIERS?.[`heros_${REMPLACE[n0]}.json`]?REMPLACE[n0]:n0;/* a body nobody has chosen yet may still be on its way */await la(`heros_${n}.json`);await la(`perso_heros_${J(`heros_${n}.json`).de??n}.bin`);const g=shape(n),d=J(`heros_${n}.json`),L=[];for(const p of'ab')for(const c of'cnr')L.push(image(`heros_${c==='c'?n:d.relief?.[p]??(typeof d.relief==='string'?d.relief:n)}_${p}_${c}.webp`,c==='c'));const t=await Promise.all(L);return{g,d,t,H:d.tete.map(p=>V(...p))}})();
 async function make(tenue='ombre'){moves();const ecu=(m,g)=>{const u=m.material.userData.u,t=S.ec;u.ecu.value=t??vide;u.eq.value.set(...(B?.d.poche??POCHE[g]??POCHE.soldat),t&&m===S.m[B?.d.base==='femme'&&!B.d.poche?1:0]?1:0)};
-const o=new T.Group,S={};let B=null,cur=null,busy=0,gone=false,want='';
+const o=new T.Group,S={};let B=null,cur=null,gone=false,want='';
 const NM=J('heros_soldat.json').os,PAR=J('heros_soldat.json').par,NB=NM.length,I=Object.fromEntries(NM.map((n,i)=>[n,i])),AN=moves().os.map(n=>I[n]);
 const bones=NM.map(n=>{const b=new T.Bone;b.name=n;return b});PAR.forEach((p,i)=>p<0?o.add(bones[i]):bones[p].add(bones[i]));
-const off=NM.map(()=>V()),X=NM.map(()=>V()),R=NM.map(Qn);let H,K={},M=null,gunK=null;
+const off=NM.map(()=>V()),X=NM.map(()=>V()),R=NM.map(Qn);let H,K={},M=null;
 const mk=()=>({q:NM.map(Qn),pel:V(),pied:[V(),V()],gp:V(),gq:Qn(),wr:0,wl:0,tete:V(),L:'garde',R:'tir',mag:0,pente:0,allure:0});
-let A=mk(),Z=mk(),G=mk();const T1=V(),T2=V(),T3=V(),T4=V(),T5=V(),q1=Qn(),q2=Qn(),q3=Qn(),m1=new T.Matrix4;
-const basis=(f,t,out)=>{const F=T1.copy(f).normalize(),U=T2.copy(t).addScaledVector(F,-t.dot(F)).normalize(),P=T3.crossVectors(F,U);return out.setFromRotationMatrix(m1.makeBasis(F,U,P))};
+let A=mk(),Z=mk(),G=mk();const T1=V(),T2=V(),T3=V(),T4=V(),T5=V(),q1=Qn(),q3=Qn(),m1=new T.Matrix4;
+
 /** What depends on the proportions of the body. */
 function measure(){for(let i=0;i<NB;i++){off[i].copy(H[i]);if(PAR[i]>=0)off[i].sub(H[PAR[i]]);bones[i].position.copy(off[i])}
  const u=(a,b)=>H[I[b]].clone().sub(H[I[a]]);for(const s of['Left','Right']){const k=s==='Left'?1:-1,f=u(s+'Hand',s+'HandMiddle1').normalize(),t=u(s+'HandPinky1',s+'HandIndex1');t.addScaledVector(f,-t.dot(f)).normalize();const p=f.clone().cross(t).multiplyScalar(k);
@@ -137,7 +137,7 @@ function finish(P){for(let i=0;i<NB;i++)R[i].copy(P.q[i]);
  bones[0].position.copy(X[0]);for(let i=0;i<NB;i++){const p=PAR[i];if(p<0)bones[i].quaternion.copy(R[i]);else bones[i].quaternion.copy(R[p]).invert().multiply(R[i])}
  if(M){const on=P.wr>.5;M.o.visible=on&&!S.sansArme;if(on){M.o.quaternion.copy(gunQ);M.o.position.copy(gunP)}}}
 const rest=m=>{if(m.userData.h0){m.position.copy(m.userData.h0.p);m.quaternion.copy(m.userData.h0.q)}};
-const gA={w:V(),q:Qn()},MK=(p,q)=>({w:p,q});
+const gA={w:V(),q:Qn()};
 /** The left hand: on the fore-end, or busy with the magazine. Returns the shape of the fingers. */
 function magazine(P,a){const s=P.mag,m=M.mo;if(!(s>0)){if(m)rest(m);held(a.left,wL,qL,'Left');return[a.left.c in MAINS?a.left.c:'garde']}
  if(!m){held(a.left,wL,qL,'Left');return[a.left.c in MAINS?a.left.c:'garde']}

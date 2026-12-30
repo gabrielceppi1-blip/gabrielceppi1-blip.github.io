@@ -1,21 +1,21 @@
 // The airfield at sunset behind the menus and in the loading film: a wet tarmac, a cargo plane with its ramp down, everything that lives around.
 import * as T from 'three';
 import {bytes,json,picture,LEGER} from './monde.js';
-const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),D=Math.PI/180,sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),D=Math.PI/180;
 /** Where the light comes from (the lamp that makes shadows stands a little higher than the sun one sees). */
 export const SOLEIL=v3(-.60,.27,-.75).normalize(),VU=v3(-.545,.03,-.838).normalize();
 /** The big plane: its middle, its heading; the hinge of its ramp in its own axes. */
-export const AVION={x:-1.6,z:-32.5,a:152*D,charniere:[0,1.02,-5.3],bas:-17.2*D};
+const AVION={x:-1.6,z:-32.5,a:152*D,charniere:[0,1.02,-5.3],bas:-17.2*D};
 const HELICES=[[-10.17,4.21,5.3],[-4.94,4.02,5.5],[4.94,4.02,5.5],[10.17,4.21,5.3]];
 const NOISE=`float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}`;
 /** The air between the eye and things: thicker near the ground, golden towards the sun. */
 const AIR=`uniform vec3 uSol;uniform vec4 uAir;vec3 voile(vec3 c,vec3 w,vec3 e){vec3 d=w-e;float l=length(d);d/=max(l,.01);float y=max(.5*(w.y+e.y),0.);float k=1.-exp(-l*uAir.w*exp(-y*.028));float s=max(dot(d,uSol),0.);vec3 h=uAir.rgb*(.80+.35*max(d.y,0.))+vec3(1.25,.60,.27)*pow(s,7.)*.95+vec3(1.9,1.05,.52)*pow(s,42.)*.7;return mix(c,h,k);}`;
-export const AIRU={uSol:{value:VU},uAir:{value:new T.Vector4(.30,.285,.345,.0040)},temps:{value:0}};
+const AIRU={uSol:{value:VU},uAir:{value:new T.Vector4(.30,.285,.345,.0040)},temps:{value:0}};
 /** The lamps of the soldier light only him: the airfield does not see them. */
 const SANS=T.ShaderChunk.lights_fragment_begin.replace('NUM_SPOT_LIGHTS > 0','NUM_SPOT_LIGHTS > 99'),NUES=SANS.replace('NUM_POINT_LIGHTS > 0','NUM_POINT_LIGHTS > 99');
 export async function piste({gl,S,phone,W,fin=1}){
-const J=json('piste.json'),B=bytes('piste.bin').buffer,ON=new Set(Object.keys(window.FICHIERS)),low=phone||LEGER||window.CZ_PRUDENT>0;
+const J=json('piste.json'),B=bytes('piste.bin').buffer,low=phone||LEGER||window.CZ_PRUDENT>0;
 // ---------- Pictures ----------
 const cache={},own=[];const tex=(n,color,o={})=>cache[n]??=(async()=>{const t=new T.Texture(await picture(bytes(n)));t.flipY=false;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=low?2:8;if(color)t.colorSpace=T.SRGBColorSpace;Object.assign(t,o);t.needsUpdate=true;own.push(t);return t})();
 /** Plain pictures go through the press of the game (six times smaller on the graphics card): those can be sent only once, they are never let go. */
@@ -138,7 +138,7 @@ for(const l of[sun,rouge,jaune])l.layers.enable(1);
 /** Where the small shadow map looks. */
 function ombre(x,z){sun.target.position.set(x,0,z);sun.position.copy(SOLEIL).multiplyScalar(90).add(sun.target.position);sun.target.updateMatrixWorld()}ombre(1,-9);
 // ---------- Reflections in the puddles ----------
-const p4=new T.Vector4,pl0=new T.Plane,q4=new T.Vector4,vp=new T.Matrix4;
+
 function miroir(cam,avant){if(phone||!fin){mir.k.value=0;return}const w=Math.min(1024,Math.max(256,innerWidth*gl.getPixelRatio()*.5|0)),h=Math.round(w/cam.aspect);if(!mir.t||mir.t.width!==w||mir.t.height!==h){mir.t?.dispose();mir.t=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});mir.tex.value=mir.t.texture}
  const c=mir.cam;c.matrixAutoUpdate=false;c.projectionMatrix.copy(cam.projectionMatrix);c.projectionMatrix.elements[9]*=-1;c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
  // The eye goes under the ground: same picture, height turned over.
@@ -146,7 +146,7 @@ function miroir(cam,avant){if(phone||!fin){mir.k.value=0;return}const w=Math.min
  mir.m.value.set(.5,0,0,.5,0,.5,0,.5,0,0,1,0,0,0,0,1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
  const o=gl.getRenderTarget(),a=gl.shadowMap.needsUpdate;mir.k.value=0;gl.shadowMap.needsUpdate=false;plaine.visible=false;avant?.(c);gl.setRenderTarget(mir.t);gl.clear();gl.render(S,c);gl.setRenderTarget(o);plaine.visible=true;gl.shadowMap.needsUpdate=a;mir.k.value=1}
 // ---------- Time ----------
-const E={helices:[.9,.55,.75,.5],loin:14,passe:-70};let last=0;
+const E={helices:[.9,.55,.75,.5],loin:14,passe:-70};
 function vit(t,dt){AIRU.temps.value=t;helices.forEach((h,i)=>h.rotation.z+=dt*E.helices[i]);helices2.forEach((h,i)=>h.rotation.z+=dt*(E.loin+i));
  // A lorry goes by on the taxiway, waits out of sight, comes back the other way.
  const P=78,u=(t+22)%P,side=Math.floor((t+22)/P)%2,x=-95+u*7.2;passe.visible=u<27;if(passe.visible){passe.position.set(side?-x:x,0,side?-60.4:-55.6);passe.rotation.y=(side?-90:90)*D;for(const w of passe.roues)w.rotation.x+=dt*7.2/w.rayon}

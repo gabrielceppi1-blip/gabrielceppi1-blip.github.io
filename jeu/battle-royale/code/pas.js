@@ -1,6 +1,6 @@
 // Where one can put one's feet inside a building or on the ship: floors, stairs, doorways, tried with the size of a man.
 // Each place is measured little by little (a few thousandths of a second for each picture) the first time somebody needs it.
-import {v3} from './monde.js';
+
 const F=.5,UP=.44,OFF=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
 export function steps(W,body){
 const all=new Map,todo=[],cap=body.clone();cap.radius=.26;

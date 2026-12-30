@@ -6,22 +6,22 @@ import {insigneP,NOMS_P,MAX} from './insignes.js';
 // ---------- Rules ----------
 const copie=o=>JSON.parse(JSON.stringify(o));
 /** The weapons of the packs he owns: never touched. */
-export const achetees=a=>new Set((a.packs??[]).flatMap(k=>(LOTS[k]?.a??[]).map(w=>w[0])));
+const achetees=a=>new Set((a.packs??[]).flatMap(k=>(LOTS[k]?.a??[]).map(w=>w[0])));
 /** Everything that keeps its level, its accessories and its paint: bought, or chosen at a prestige. */
-export const gardees=a=>new Set([...achetees(a),...(a.gardees??[])]);
+const gardees=a=>new Set([...achetees(a),...(a.gardees??[])]);
 /** The level of so many points, without the wait at 55. */
 const brut=x=>{let n=1;while(x>=500+n*120&&n<1000){x-=500+n*120;n++}return n};
 /** Points won: those that wait since the last prestige come with them, as many each time. */
 export const avance=(a,n)=>{const k=Math.max(0,Math.min(n,a.attente??0));a.attente=(a.attente??0)-k;return n+k};
-export const peut=a=>(a.prestige|0)<MAX&&a.xp>=TOUT;
+const peut=a=>(a.prestige|0)<MAX&&a.xp>=TOUT;
 const nue=s=>{for(const k in s)if(PARTS[s[k]]?.lv>1)delete s[k]};
 /** The account after a prestige taken with the weapon n, made aside; null when it cannot be. wl: the level of a weapon; L: all the weapons (n is empty only when every one of them is already kept). */
-export function apres(a,n,wl,L){const deja=gardees(a);if(!peut(a)||(n?deja.has(n)||!L.includes(n):L.some(m=>!deja.has(m))))return null;const b=copie(a),p=(a.prestige|0)+1;b.prestige=p;b.gardees=[...(a.gardees??[]),...(n?[n]:[])];const G=gardees(b);
+function apres(a,n,wl,L){const deja=gardees(a);if(!peut(a)||(n?deja.has(n)||!L.includes(n):L.some(m=>!deja.has(m))))return null;const b=copie(a),p=(a.prestige|0)+1;b.prestige=p;b.gardees=[...(a.gardees??[]),...(n?[n]:[])];const G=gardees(b);
  /* back to level 1, whatever he had in advance: those points are not lost, they double what he wins (avance) */b.xp=0;b.attente=a.xp-TOUT+(a.attente??0);b.plushaut=Math.max(a.plushaut??0,HAUT*(a.prestige|0)+brut(a.xp));
  b.sommets={...a.sommets};for(const m in b.armes)b.sommets[m]=Math.max(b.sommets[m]??1,wl(m));
  for(const m in b.armes)if(!G.has(m)){const q=b.armes[m];q.xp=0;nue(q.set??={})}for(const c of b.classes??[])for(const m in c.sets)if(!G.has(m))nue(c.sets[m]);return b}
 /** Takes it, in one single save; a copy of the account is put aside just before. '' or what went wrong. */
-export function prendre(C,n,L){const b=apres(C.a,n,m=>C.wlevel(m).n,L);if(!b)return'Tu ne peux pas passer prestige maintenant.';if(!C.copie())return'Ton navigateur bloque la sauvegarde : rien n’a changé. Fais de la place, puis réessaie.';for(const k of['prestige','gardees','xp','attente','plushaut','sommets','armes','classes'])C.a[k]=b[k];C.save();return''}
+function prendre(C,n,L){const b=apres(C.a,n,m=>C.wlevel(m).n,L);if(!b)return'Tu ne peux pas passer prestige maintenant.';if(!C.copie())return'Ton navigateur bloque la sauvegarde : rien n’a changé. Fais de la place, puis réessaie.';for(const k of['prestige','gardees','xp','attente','plushaut','sommets','armes','classes'])C.a[k]=b[k];C.save();return''}
 // ---------- Page ----------
 const RAW=`
 .pzi{display:inline-block;width:1.36em;height:1.36em;vertical-align:-.36em;flex:none;overflow:visible}

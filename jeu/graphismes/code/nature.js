@@ -4,7 +4,7 @@ import * as T from 'three';
 import {uMonts,ILE} from './iles.js';
 import {TA} from './taches.js';
 import {matiere as neuve} from './arbres3.js';
-const f3=(a,n=3)=>a.map(v=>v.toFixed(n)).join(','),so=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const so=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 /** Always the same number for the same place, on every computer. */
 const dice=(x,y,k=0)=>{let h=Math.imul(Math.round(x*64),374761393)+Math.imul(Math.round(y*64),668265263)+Math.imul(k*997+13,1274126177)|0;h=Math.imul(h^h>>>13,1103515245);h^=h>>>16;h=Math.imul(h,1540483477);h^=h>>>15;return(h>>>0)/4294967296};
 const patch=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return(dice(i,j)*(1-u)+dice(i+1,j)*u)*(1-v)+(dice(i,j+1)*(1-u)+dice(i+1,j+1)*u)*v};
@@ -101,8 +101,8 @@ function chute(count,L,eye){const g=new T.InstancedBufferGeometry;g.setAttribute
    vec3 p=position*k;p=vec3(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a),0.);p=vec3(p.x,p.y*cos(b),p.y*sin(b));vec3 transformed=k>0.?p+vec3(w.x,texture2D(haut,u).r+(1.-f)*(6.+3.*h2)+.03,w.y):vec3(0.,-60.,0.);vQ=uv-.5;vC=h1<.4?vec3(.52,.33,.045):h1<.75?vec3(.40,.17,.035):vec3(.25,.12,.045);`);
   s.fragmentShader='varying vec2 vQ;varying vec3 vC;\n'+s.fragmentShader.replace('#include <map_fragment>','{float e=abs(vQ.x)/max(.02,.27*(1.-pow(abs(vQ.y+.04)*2.,1.8)));if(e>1.||abs(vQ.y)>.49)discard;diffuseColor.rgb=vC*(.75+.35*step(.1,abs(vQ.x)*6.));}').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};m.customProgramCacheKey=()=>'chute';m.name='Feuilles qui tombent';
  const M=new T.Mesh(g,m);M.frustumCulled=false;return M}
-let eye={value:new T.Vector3};
-function grass(count,size,e){eye=e;for(const t of tufts){group.remove(t);t.geometry.dispose()}tufts=[];if(!group.parent)scene.add(group);if(!count||!sheet)return group;const d=phone?.6:1;
+
+function grass(count,size,e){for(const t of tufts){group.remove(t);t.geometry.dispose()}tufts=[];if(!group.parent)scene.add(group);if(!count||!sheet)return group;const d=phone?.6:1;
  tufts=[tuft(0,Math.round(count*1.30*d),size*.68,e),tuft(1,Math.round(count*.36*d),size*1.45,e),tuft(2,Math.round(count*.40*d),size*.62,e),chute(phone?60:170,28,e)];group.add(...tufts);return group}
 /** Those who walk bend the grass: the seven nearest, and the player. */
 function marche(L,e){const o=pas.value,p=[];for(const a of L){if(a.dead||a.hidden)continue;const d=(a.x-e.x)**2+(a.z-e.z)**2;if(d<500)p.push([d,a])}p.sort((a,b)=>a[0]-b[0]);o[0].set(e.x,e.y-1.6,e.z,.8);for(let i=1;i<8;i++){const a=p[i-1]?.[1];a?o[i].set(a.x,a.y,a.z,1):o[i].set(0,-99,0,0)}}
@@ -114,7 +114,7 @@ function especes(inst,A){if(!A.sapin_n1||!A.arbre_bouleau)return inst;const out=
   else if(n==='arbre_a')put(r<.05?'arbre_mort':h<.36?'arbre_bouleau':h<.62?'arbre_erable':h<.82?'arbre_hetre':'arbre_peuplier',q);else put(r<.04?'arbre_mort':h<.46?'arbre_chene':h<.74?'arbre_hetre':'arbre_erable',q)}}
  for(const n of['buisson_0','buisson_1','buisson_2','buisson_3','bois_mort']){const L=inst[n];if(!L)continue;delete out[n];for(const q of L){const h=dice(q[0],q[1],1),k=n==='bois_mort'?(h<.42?h<.2?'souche_1':'souche_2':n):h<.36?'buisson_or':h<.68?'buisson_roux':h<.84?'buisson_nu':n;(out[k]??=[]).push(q)}}return out}
 /** The woods of a small map get thicker: outside its edge, and inside far from the roads, the paths and all that serves. */
-function bois(m,terrain,solids){const K=m.K,n={montagne:[70,430],foret:[24,420],champs:[0,170],village:[0,260],ville:[0,40],industrie:[0,60],port:[0,30]}[K.autour];if(!n||!m.inst.sapin&&!m.inst.arbre_a)return m.inst;const out={...m.inst},P=[],G=new Map,key=(x,y)=>Math.floor(x/8)*4096+Math.floor(y/8);let seed=77;const r=()=>dice(seed++,m.id.length,9);
+function bois(m,terrain,solids){const K=m.K,n={montagne:[70,430],foret:[24,420],champs:[0,170],village:[0,260],ville:[0,40],industrie:[0,60],port:[0,30]}[K.autour];if(!n||!m.inst.sapin&&!m.inst.arbre_a)return m.inst;const out={...m.inst},G=new Map,key=(x,y)=>Math.floor(x/8)*4096+Math.floor(y/8);let seed=77;const r=()=>dice(seed++,m.id.length,9);
  const free=(x,y,d)=>{const i=Math.floor(x/8),j=Math.floor(y/8);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const q of G.get((i+a)*4096+j+b)??[])if((q[0]-x)**2+(q[1]-y)**2<d*d)return false;return true},keep=(x,y)=>{(G.get(key(x,y))??G.set(key(x,y),[]).get(key(x,y))).push([x,y])};
  for(const n of['sapin','arbre_a','arbre_b'])for(const q of m.inst[n]??[])keep(q[0],q[1]);
  const S=[],road=(x,y,w)=>(m.routes??[]).some(R=>R.some((p,i)=>i%3===0&&Math.hypot(p[0]-x,p[1]-y)<w)),posts=[...K.depart??[],...K.libre??[],...K.machines??[],...K.tels??[],K.gen,K.avion,K.grenade,K.forge,K.A,K.B,...K.sites??[]].filter(Boolean);

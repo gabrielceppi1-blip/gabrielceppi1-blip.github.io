@@ -1,12 +1,12 @@
 // Soldiers hired for good against the dead: what late money is for. They follow the one who pays, come back at the end of the round when they have fallen, and training makes them better. The same code fills a private match with bots.
 const R=(a,b)=>a+Math.random()*(b-a),pick=L=>L[Math.random()*L.length|0];
 /** Name, figure, weapon, life, armour. */
-export const ROLES={r_fusil:{t:'Fusilier',k:['soldat','soldat2'],g:0,hp:900,ar:200,sure:1.05},r_lourd:{t:'Mitrailleur',k:['raid'],g:8,hp:2400,ar:700,size:1.05,sure:1},r_medic:{t:'Infirmier',k:['soldat2'],g:9,hp:1200,ar:300,sure:1,soin:1},
+const ROLES={r_fusil:{t:'Fusilier',k:['soldat','soldat2'],g:0,hp:900,ar:200,sure:1.05},r_lourd:{t:'Mitrailleur',k:['raid'],g:8,hp:2400,ar:700,size:1.05,sure:1},r_medic:{t:'Infirmier',k:['soldat2'],g:9,hp:1200,ar:300,sure:1,soin:1},
  bot:{t:'Bot',k:['soldat','soldat2','raid'],g:0,hp:650,ar:100,sure:1,soin:1}};
 const NAMES=['Malo','Inès','Sacha','Yanis','Louane','Naël'],TOP=5;
 /** What the armoury sells: name, words, price in the Battle Royale, price against the dead, picture. */
 export const VENTE={r_fusil:['Fusilier','Un soldat à toi jusqu’à la fin de la partie, fusil d’assaut en main. S’il tombe, il revient à la fin de la manche.',0,8000,{bust:'soldat'}],r_lourd:['Mitrailleur','Grosse armure et mitrailleuse : il retient la foule pendant que tu recharges. Il revient lui aussi à chaque manche.',0,15000,{bust:'raid'}],r_medic:['Infirmier','Ta vie remonte plus vite près de lui. Une fois par manche, il te relève si tu tombes.',0,20000,{bust:'soldat2'}],r_niveau:['Entraînement','Tes recrues montent d’un niveau : plus de vie et plus de dégâts. Cinq niveaux.',0,6000,{s:'presse',c:'#8fd377'}]},RANG={r_fusil:8,r_lourd:12,r_medic:15,r_niveau:9};
-export function recruits(c){const{W,AI,G,V}=c,L=[],S={lv:0,used:-1,seen:-1};
+export function recruits(c){const{AI,G,V}=c,L=[],S={lv:0,used:-1,seen:-1};
 const mine=()=>L.filter(r=>!r.at),guest=()=>c.net?.on&&c.net.guest;
 /** Down from the sky next to their chief. */
 function jump(r){const K=ROLES[r.q],p=r.at??AI.player,g=R(0,6.28),x=p.x+Math.cos(g)*4,z=p.z+Math.sin(g)*4,j=AI.nearFree(x,z),n=Math.max(1,V.wave),k=(1+.35*r.lv)*(1+n*.03);if(r.a){const i=AI.actors.indexOf(r.a);if(i>=0&&!r.a.alive)r.a.dead=Math.max(r.a.dead,1)}

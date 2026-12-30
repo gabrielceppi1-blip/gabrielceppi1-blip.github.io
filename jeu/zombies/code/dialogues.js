@@ -1,7 +1,7 @@
 // Every word said in the zombie mode: the commander's calls, the army, the last flight. Made by voix/fabrique.py: change the texts there.
 const N={"cmd": "Commandant Keravel", "pil": "Héron Un", "bas": "Sergent Bastide", "sol": "Soldat", "toi": "Toi"};
 /** id: {qui, dit, d: seconds of the file voix_<id>.mp3, pause: silence after it}. */
-export const DIT=Object.fromEntries(Object.entries({
+const DIT=Object.fromEntries(Object.entries({
  a1_1:["cmd",3.19,"Ici Sémaphore. Qui est sur cette ligne ?",.35],
  a1_2:["toi",2.64,"Le poste avancé. On est encore debout.",.3],
  a1_3:["cmd",3.62,"Commandant Keravel. Où êtes-vous, exactement ?",.3],
@@ -120,13 +120,8 @@ export const DIT=Object.fromEntries(Object.entries({
 // An id that ends with @ changes with the map: a1_4@ is a1_4_ligne or a1_4_valbrune.
 export const APPELS=[['a1_1','a1_2','a1_3','a1_4@','a1_5','a1_6','a1_7','a1_8','a1_9','a1_10'],['a2_1','a2_2','a2_3','a2_4','a2_5','a2_6@','a2_7','a2_8','a2_9'],['a3_1','a3_2','a3_3','a3_4','a3_5','a3_6','a3_7','a3_8'],['a4_1','a4_2','a4_3','a4_4','a4_5','a4_6','a4_7','a4_8@','a4_9'],['a5_1','a5_2','a5_3@','a5_4','a5_5','a5_6','a5_7','a5_8','a5_9']],ARMEE=['ar_1','ar_2','ar_3','ar_4','ar_5','ar_6','ar_7','ar_8','ar_9','ar_10','ar_11','ar_12@','ar_13','ar_14'],FIN=['fi_1','fi_2','fi_3','fi_4','fi_5','fi_6','fi_7@','fi_8','fi_9'];
 export const EXFIL={'cent':['ex_100'],'depart':['ex_1@','ex_2'],'approche':['ex_3','ex_4'],'montez':['ex_5','ex_6','ex_7'],'part':['ex_8']},RADIO={'helico':'r_helico','helico2':'r_helico2','geant':'r_geant','geant2':'r_geant2','m50':'r_m50','m90':'r_m90','seul':'r_seul','gen':'r_gen','chiens':'r_chiens','sonne':'r_sonne','rate':'r_rate','colonne':'r_colonne','perdus':'r_perdus','mort':'r_mort'},SOLDATS={'combat':['s_c1','s_c2','s_c3','s_c4','s_c5','s_c6','s_c7','s_c8','s_c9','s_c10'],'chute':['s_m1','s_m2','s_m3','s_m4','s_m5','s_m6']};
-/** Rounds where the telephone rings: APPELS[MANCHES_APPEL.indexOf(round)]. */
-export const MANCHES_APPEL=[15,30,45,60,75];
+
 /** Loops among the sounds: play from .2 to .2+length (same rule as the beds of jeu.js). */
 export const BOUCLES={'tel_sonne':4.0,'radio_souffle':5.0,'helico_vol':6.0,'bus_moteur':6.0,'vent_brume':12.0,'feu_boucle':8.0,'braises_boucle':8.0};
 /** Ids → what CINE.talk wants. remplace: 'ligne' or 'valbrune' (the map), or {id: other id}. */
 export const suite=(ids,remplace='ligne')=>[ids].flat().map(k=>{const r=typeof remplace==='string'?k.replace('@','_'+(DIT[k.replace('@','_'+remplace)]?remplace:'ligne')):remplace[k]??k.replace('@','_ligne'),w=DIT[r];return{id:r,qui:w.qui,dit:w.dit,voix:r,d:w.d,pause:w.pause}});
-/** Ids → the textes of CINE.play, one after the other from t0. trous: {id: seconds of silence before this one}. */
-export const film=(ids,t0=0,remplace,trous={})=>{let t=t0;return suite(ids,remplace).map((w,i)=>{t+=trous[w.id]??trous[[ids].flat()[i]]??0;const o={...w,t:+t.toFixed(2)};t+=w.d+w.pause;return o})};
-/** Seconds that a sequence lasts. */
-export const duree=(ids,remplace)=>suite(ids,remplace).reduce((n,w)=>n+w.d+w.pause,0);

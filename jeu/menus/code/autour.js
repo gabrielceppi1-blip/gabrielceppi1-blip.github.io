@@ -1,6 +1,6 @@
 // Everything around a match, on the same poster as the menus (affiche.js): options, pause, death, end of a match, the search and the picture of the place, the room of the zombies, the scoreboard.
 // Only words and look: each page keeps the data attributes that its own file listens to. The loading screen is dressed in page.html, it is there before this file.
-import {AFFICHE_CSS,grand,action,lien,mots,ombre,fond} from './affiche.js';
+import {AFFICHE_CSS,grand,action,lien,mots,fond} from './affiche.js';
 const u=t=>t.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))'),esc=t=>String(t??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])),F=window.FICHIERS??{};
 /** The screens that live outside the menu wear the same clothes. */
 const HORS=':is(#ecran,#entree,#cherche,#zs)',A='body.affiche #menu ';
@@ -70,7 +70,7 @@ body.affiche #adieu{background:#150b1a;font-family:Affiche,sans-serif}
 `;
 {const s=document.createElement('style'),q=[AFFICHE_CSS.replace(/#menu\b/g,HORS),u(RAW)];s.textContent=q.join('\n');document.head.append(s)}
 // ---------- Options ----------
-const MOT={touches:'Clavier',ecran:'Interface',image:'Image',compte:'Compte',credits:'Crédits'},cent=(v,a,b)=>((v-a)/(b-a)*100).toFixed(1);
+const cent=(v,a,b)=>((v-a)/(b-a)*100).toFixed(1);
 /** What stands behind the options: a still picture, or the match that waits. */
 export const nuit=live=>(live?'':fond('arsenal'))+'<div class="at-nuit"></div><div class="a-ombre"></div>';
 /** The list of the pages, the enormous word; the rows are still written by menu.js. */
@@ -86,17 +86,14 @@ export function arret(tab,s,q){const br=s.br&&!s.survie&&!s.arene,pl=(n,t)=>n+' 
  return`<div class="at-ombre${s.arene?' large':''}"></div><section class="at-pause"><p class="at-quoi">${esc(doux(s.titre??q.mode))}</p>${mots([['Reprendre','data-go=""',{ici:true}],['Options','data-tab="options"'],['Retour au menu',`data-quit="${v===true||s.spec?1:0}"`,v===true?{note:'Sûr ? Clique encore pour arrêter'}:{}],['Quitter le jeu',`data-ferme="${v===2?1:2}"`,v===2?{note:'Sûr ? Clique encore pour fermer'}:{}]])}${grand(br?'Menu':'Pause',{l:1010,max:380})}<p class="at-dit">${br?'La partie continue sans toi : reviens vite, on peut te tuer pendant ce temps.':'Ta partie est gardée. '+(q.amis?'Tes amis continuent de jouer.':'Rien ne bouge tant que tu es ici.')}</p>${s.arene?`<div class="at-classes"><h4>${q.neuve?`${esc(me.classes[me.choix].nom)} : tu la prends ${quand}`:`Change de classe : tu la prends ${quand}`}</h4>${me.classes.map((c,k)=>`<button data-classe="${k}" class="${k===me.choix?'ici':''}"><span><b class="a-moyen">${esc(c.nom)}</b><small>${esc(c.armes.join(', '))}</small></span><img src="${q.pic({gun:c.armes[0],set:c.sets[c.armes[0]]??{},camo:c.camos[c.armes[0]]??'usine'})}" alt=""></button>`).join('')}</div>`:''}</section>`}
 // ---------- The big screens of a match ----------
 /** o: {im, up, t, p: sentences, n: figures}; sec: how long it stays. The film slips in after the picture (film.js). */
-export function ecran(o,sec){const L=(o.p??[]).map(doux),fin=!!o.n,W=fin||sec?1500:1100;return`<div class="fd" style="background-image:url(${o.im??''})"></div><div class="vo"></div><div class="at-haut a-moyen">${esc(doux(o.up))}</div>${grand(o.t,{s:64,b:345})}<div class="at-dits">${L.map((x,i)=>`<p${i===(fin?0:1)&&L.length>1||fin&&!i?' class="a-moyen"':''}>${esc(x)}</p>`).join('')}</div>${fin?`<div class="at-chi">${o.n.map(([v,k])=>`<div><span>${esc(doux(k))}</span><b class="a-moyen">${esc(v)}</b></div>`).join('')}</div>`:''}${sec?`<div class="bar" style="animation-duration:${sec}s"></div>`:''}`}
+export function ecran(o,sec){const L=(o.p??[]).map(doux),fin=!!o.n;return`<div class="fd" style="background-image:url(${o.im??''})"></div><div class="vo"></div><div class="at-haut a-moyen">${esc(doux(o.up))}</div>${grand(o.t,{s:64,b:345})}<div class="at-dits">${L.map((x,i)=>`<p${i===(fin?0:1)&&L.length>1||fin&&!i?' class="a-moyen"':''}>${esc(x)}</p>`).join('')}</div>${fin?`<div class="at-chi">${o.n.map(([v,k])=>`<div><span>${esc(doux(k))}</span><b class="a-moyen">${esc(v)}</b></div>`).join('')}</div>`:''}${sec?`<div class="bar" style="animation-duration:${sec}s"></div>`:''}`}
 /** What follows the end of a match. */
 export const apres=(phone,encore)=>`<div class="at-suite">${phone?'Touche l’écran':'Clique'} pour continuer</div>${encore?`<div class="a-action a-moyen a-relance"><span>${encore===true?'RELANCER':encore}</span>${phone?'':'<b>N</b>'}</div>`:''}`;
 // ---------- The search of a match, the picture of the place ----------
 /** d: {up, tot, camps, moi, nom, sous (of the map), m (mode), im (its picture when the map is known), phone}. */
-export function recherche(d){const li=(a,b)=>Array.from({length:b-a},(_,i)=>i+a?`<i class="v" data-i="${i+a}"></i>`:`<i class="moi">${esc(d.moi)}${d.niv?`<small><em>niveau </em>${d.niv}</small>`:''}</i>`).join(''),f={conf:'confirme',esc:'escarmouche',tournoi:'escarmouche',inf:'infecte',solo:'royale',duo:'royale',trio:'royale'}[d.m],u0=!d.im&&f?image(f):d.im;
- return`<div class="at-im">${u0?`<i style="background-image:url(${u0})"><b></b></i>`:''}</div><div class="at-haut a-moyen">${esc(doux(d.up))}<em>on cherche des joueurs</em></div><div class="at-ou cca"><b>${esc(d.nom)}</b><span>${esc(d.sous)}</span></div>${grand(d.tot+' sur '+d.tot,{s:46}).replace(`>${d.tot} sur`,'><span class="cno"><span>1</span></span> sur')}<div class="at-trait"></div><div class="at-bas"><p class="cte">Temps<b>0:00</b></p><p class="cpt">Les places libres sont prises par des bots.</p></div>
- <div class="cro">${d.m==='trio'?`<div><h4>Ton équipe</h4><div class="cli gd trois">${li(0,3)}</div></div><div><h4>Les autres équipes</h4><div class="cli n60">${li(3,60)}</div></div>`:d.camps?`<div><h4>Ton équipe</h4><div class="cli gd">${li(0,d.camps[0])}</div></div><div><h4>En face</h4><div class="cli gd">${li(d.camps[0],d.tot)}</div></div>`:`<div><h4>Les joueurs</h4><div class="cli${d.tot<13?' gd':d.tot>25?' n60':''}">${li(0,d.tot)}</div></div>`}</div><button>Quitter la recherche<kbd>${d.phone?'':'Échap'}</kbd></button>`}
+
 export const im={},image=k=>{const n='aff_fond_'+k+'.webp',f=F[n]?.nodeType?window.CZ_B(F[n].textContent,+F[n].dataset.n):F[n];return f instanceof Uint8Array?im[k]??=URL.createObjectURL(new Blob([f],{type:'image/webp'})):''};
-/** Everybody is there: the word changes, the place appears when it had to be drawn. */
-export function trouvee(ch,u1){const h=ch.querySelector('.a-grand');if(h)h.outerHTML=grand('Partie trouvée',{s:46});ch.querySelector('.at-haut em')?.remove();if(u1)ch.querySelector('.at-im').insertAdjacentHTML('beforeend',`<i style="background-image:url(${u1})"><b></b></i>`)}
+
 /** d: {im, t (place), s (its sentence), up, b (goal), p}. */
 export const endroit=d=>`<div class="evu" style="background-image:url(${d.im})"></div><div class="eom"></div><div class="at-haut a-moyen">${esc(doux(d.up))}<em>${esc(d.s)}</em></div>${grand(d.t,{s:64,b:345})}<div class="at-dits">${d.b?`<div class="a-moyen">${esc(d.b)}</div>`:''}<p>${esc(d.p)}</p></div>${d.eq?.length?`<div class="en-eq">${d.eq.map(([n,v,h])=>`<div style="--h:${h}"><b class="a-moyen">${esc(n)}</b><small>${esc(v)}</small></div>`).join('')}</div>`:''}<div class="eba"><i></i></div>`;
 // ---------- The room of the zombies (salon.js) ----------

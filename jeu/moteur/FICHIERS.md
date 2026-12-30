@@ -5,7 +5,7 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `collision_formes.js` (272 Ko) Collision shapes that the drawn thing asks for and the file did not give (V2.6)
 - `dort.js` (2 Ko) What nobody sees sleeps
 - `econome.js` (3 Ko) What the screens and the shadows ask of the graphics card, without a point less in the picture.
-- `economie.js` (6 Ko) Fewer draws
+- `economie.js` (3 Ko) Fewer draws
 - `jeu.js` (176 Ko) The island, playable in a browser
 - `presse.js` (23 Ko) Pictures squeezed for the graphics card while loading, by a few workers
 - `presse_code.js` (40 Ko) Made by outils/presse.sh from outils/presse.c (our own coders)

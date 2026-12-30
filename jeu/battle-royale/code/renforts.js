@@ -6,7 +6,7 @@ const R=(a,b)=>a+Math.random()*(b-a),ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const steel=new T.MeshStandardMaterial({color:0x2b2e2c,roughness:.55,metalness:.6}),olive=new T.MeshStandardMaterial({color:0x4b5038,roughness:.85}),dark=new T.MeshStandardMaterial({color:0x17191a,roughness:.7});
 const bar=(a,b,r,m)=>{const d=v3().subVectors(b,a),o=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),10),m);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(v3(0,1,0),d.normalize());return o};
 export function kit(c){
-const{W,AI,G,scene,phone,puff,play}=c,L=[],HIGH=.98;
+const{W,AI,G,scene,puff}=c,L=[],HIGH=.98;
 /** Three spread legs, a pivot, the ammunition box and the real machine gun of the game. */
 function gunModel(){const o=new T.Group,head=new T.Group;for(let i=0;i<3;i++){const a=Math.PI/2+i*Math.PI*2/3,f=v3(Math.cos(a)*.46,.02,Math.sin(a)*.46);o.add(bar(v3(0,.80,0),f,.017,steel),bar(v3(Math.cos(a)*.20,.47,Math.sin(a)*.20),v3(0,.52,0),.009,steel));const p=new T.Mesh(new T.CylinderGeometry(.05,.055,.018,14),steel);p.position.copy(f);o.add(p)}
  o.add(bar(v3(0,.50,0),v3(0,.90,0),.028,steel));const y=new T.Mesh(new T.CylinderGeometry(.055,.055,.05,18),dark);y.position.y=.88;o.add(y);head.position.y=HIGH;const g=c.weapon('M249');for(const[a,m,x]of g.L){const q=new T.Mesh(a,m);q.matrixAutoUpdate=false;q.matrix.copy(x);q.userData.gun=x;head.add(q)}

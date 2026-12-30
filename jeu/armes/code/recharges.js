@@ -2,7 +2,7 @@
 // Axes of the weapon in metres: x right, y up, z back. « O » is the same frame before the weapon turns: what is fixed to the body (the belt, the elbows) lives there.
 import * as T from 'three';
 import {OUVRE} from './tir_main.js';
-import {PAR,TOUT} from './armes_neuves.js';
+import {PAR} from './armes_neuves.js';
 import {MATIERES,cartouche as ronde,levres,compte,fenetre,coupe as coupe_,calibre,CALIBRES,FENETRES,flanc,COTE} from './munitions.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),ramp=(t,a,b)=>ease(clamp((t-a)/(b-a)));
 /** More shapes of the fingers, same rule as CURL in fusils.js. */
@@ -32,7 +32,6 @@ const FICHE={
  'M1014':{fam:'c',arm:'droite',port:[0,-.042,-.112],pt:[.034,-.004,-.138],objets:{levier:'sa_levier'},long:.075},
  'M249':{bas:-.058,axe:[-.12,-1,.05],pivot:[0,.028,-.150],T1:[-.075,.085,-.17,.06,.16,-.30],fam:'m',arm:'gauche',pt:[-.044,-.010,-.058],cart:'556',objets:{couvercle:'mg_couvercle',levier:'mg_levier'},long:.10},
  'Minigun':{fam:'m',arm:'',axe:[-1,-.55,.1],T1:[-.02,.055,-.16,.12,.10,-.24],pieces:[['boite',-7.8,7.2,-6.1,-.5,-10.8,-5.1]]},...PAR('recharge')};
-const CART={'556':[.0048,.045,.0125],'762':[.0056,.039,.018],'308':[.0060,.051,.020],'9':[.0049,.019,.010],'50':[.0066,.031,.013],'357':[.0059,.041,.007],...TOUT('cartouches')};
 /** Smooth curve through keys [t, …]: no bump beyond a key, a stop where two keys are equal. sec: arrives at full speed (a knock). */
 const pente=(a,b,c,f)=>{if(!a||!c)return 0;const d=(f(b)-f(a))/(b[0]-a[0]),e=(f(c)-f(b))/(c[0]-b[0]);return d*e<=0?0:2*d*e/(d+e)};
 const seg=(K,t)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;return i};
@@ -49,7 +48,7 @@ export function recharges({group,single,grab,own}){
    if(!n)continue;const copy=L=>{const h=new T.BufferGeometry;for(const k in g.attributes)h.setAttribute(k,g.attributes[k]);h.setIndex(L);h.boundingSphere=g.boundingSphere;return h};m.geometry=copy(rest);
    for(const k in out){if(k==='perdu')continue;const p=a.pc[k]??=(()=>{const o=new T.Group;a.o.add(o);return o})();p.add(new T.Mesh(copy(out[k]),m.material))}}}
  
- const brass=new T.MeshStandardMaterial({name:'Laiton',color:0xb08a3c,metalness:.95,roughness:.34}),copper=new T.MeshStandardMaterial({name:'Laiton rouge',color:0x9a5a34,metalness:.9,roughness:.40}),steel=new T.MeshStandardMaterial({color:0x1b1d1f,metalness:.7,roughness:.45}),red=new T.MeshStandardMaterial({color:0x7a1512,roughness:.6}),CG={};
+ const brass=new T.MeshStandardMaterial({name:'Laiton',color:0xb08a3c,metalness:.95,roughness:.34}),copper=new T.MeshStandardMaterial({name:'Laiton rouge',color:0x9a5a34,metalness:.9,roughness:.40}),steel=new T.MeshStandardMaterial({color:0x1b1d1f,metalness:.7,roughness:.45}),red=new T.MeshStandardMaterial({color:0x7a1512,roughness:.6});
  /** One cartridge lying along -z, its base at z=0. */
  function balle(k,vide){return ronde(k,vide)}
  const frais=o=>{group.userData.fresh?.(o);return o};
@@ -86,7 +85,7 @@ export function recharges({group,single,grab,own}){
  const corps=[0,0,0,0,0,0],oeil=[0,0,0];
  function pose(c){Bq.setFromEuler(E.set(c[3],c[4],c[5],'YXZ'));p.copy(PIV).applyQuaternion(Bq);B.compose(p2.set(c[0]+PIV.x-p.x,c[1]+PIV.y-p.y,c[2]+PIV.z-p.z),Bq,un);Bi.copy(B).invert();Biq.copy(Bq).invert()}
  /** Where a hand must be for one key. d: pulled along the magazine well, r: swung around its front lug, dz: slid back. */
- const G0={w:V(),q:new T.Quaternion,c:''};
+ 
  function place(a,K,k,out){const o=k[2]??{},g=typeof k[1]==='string'?K[k[1]]??ceinture(k[1]):k[1];out.w.copy(g.w);out.q.copy(g.q);out.c=o.c??g.c;if(g.O){out.w.applyMatrix4(Bi);out.q.premultiply(Biq);return out}
   if(o.r){const L=V(...K.F.pivot??[0,-.010,-.165]);q.setFromAxisAngle(p.set(1,0,0),o.r);out.w.sub(L).applyQuaternion(q).add(L);out.q.premultiply(q)}
   if(o.t&&!a.droit){const k=V(...K.F.knob),n=k.clone().applyAxisAngle(p.set(0,0,1),o.t);out.w.sub(k);q.setFromAxisAngle(p.set(0,0,1),o.t*.35);out.w.applyQuaternion(q).add(n);out.q.premultiply(q)}if(o.b){const L=V(-.052,-.016,0);q.setFromAxisAngle(p.set(0,0,1),o.b);out.w.sub(L).applyQuaternion(q).add(L)}
@@ -96,15 +95,15 @@ export function recharges({group,single,grab,own}){
  function ceinture(n){return BELT[n]??=Object.assign({bas:grab(-1,V(-.20,-.46,-.02),V(.20,.35,-.92),V(.95,.10,.2),.02,'mag'),basd:grab(1,V(.10,-.50,.02),V(-.1,.35,-.93),V(-.95,.1,.2),.02,'mag'),large:grab(-1,V(-.30,-.40,-.06),V(.30,.30,-.90),V(.80,.55,.1),.02,'mag')}[n]??grab(-1,V(-.20,-.46,-.02),V(.20,.35,-.92),V(.95,.10,.2),.02,'mag'),{O:1})}
  const kP=[0,1,2,3].map(()=>({w:V(),q:new T.Quaternion,c:''}));
  /** The hand along its keys. */
- function suit(a,K,L,t,h){const i=seg(L,t),n=L.length,A=[L[i-1],L[i],L[i+1],L[i+2]],P=A.map((k,j)=>k&&place(a,K,k,kP[j])),D=A.map((k,j)=>k&&Object.assign([k[0],P[j].w.x,P[j].w.y,P[j].w.z,j],k.sec?{sec:1}:0)).filter(Boolean),f=c=>courbe(D,t,k=>k[c]);const k=clamp((t-L[i][0])/(L[i+1][0]-L[i][0])),kk=L[i+1].sec?k*k:ease(k);h.w.set(f(1),f(2),f(3));h.q.copy(P[1].q).slerp(P[2].q,kk);h.a=P[1].c;h.b=P[2].c;h.k=kk;return h}
+ function suit(a,K,L,t,h){const i=seg(L,t),A=[L[i-1],L[i],L[i+1],L[i+2]],P=A.map((k,j)=>k&&place(a,K,k,kP[j])),D=A.map((k,j)=>k&&Object.assign([k[0],P[j].w.x,P[j].w.y,P[j].w.z,j],k.sec?{sec:1}:0)).filter(Boolean),f=c=>courbe(D,t,k=>k[c]);const k=clamp((t-L[i][0])/(L[i+1][0]-L[i][0])),kk=L[i+1].sec?k*k:ease(k);h.w.set(f(1),f(2),f(3));h.q.copy(P[1].q).slerp(P[2].q,kk);h.a=P[1].c;h.b=P[2].c;h.k=kk;return h}
  // ---------- Timelines ----------
  /** B: attitude [t, x, y, z, up, left, lean]. L, R: hands. P: parts. S: sounds. C: knocks [t, x, y, z, up, left, lean]. O: the look. mag: when the old one leaves the hand or falls, when the new one is there. */
  const TL={};
- function ligne(a,vide){const K=prises(a),id=a.n+vide+K.k;if(TL[id])return TL[id];const F=K.F,l=F.fam;let t;
+ function ligne(a,vide){const K=prises(a),id=a.n+vide+K.k;if(TL[id])return TL[id];const F=K.F;let t;
   if(a.mo&&a.n!=='M249'&&!F.pist)t=fusil(a,K,F,vide);else if(F.pist)t=pistolet(a,K,F,vide);else t=a.dr?barillet(a,K,F):a.n==='M249'?bande(a,K,F,vide):a.spin?boite(a,K,F):{B:[rest(0),rest(1)],L:[[0,'left'],[1,'left']],P:{},S:[],C:[]};
   return TL[id]=t}
  const rest=t=>[t,0,0,0,0,0,0];
- function fusil(a,K,F,vide){const h=F.long??.08,l=F.fam,D=.30;const T1=F.T1??[-.085,.098,-.045,.20,.14,-.50],mv=(o,t,...d)=>[t,...o.map((v,i)=>v+(d[i]??0))];
+ function fusil(a,K,F,vide){const h=F.long??.08;const T1=F.T1??[-.085,.098,-.045,.20,.14,-.50],mv=(o,t,...d)=>[t,...o.map((v,i)=>v+(d[i]??0))];
   if(!vide){const o=F.bascule;return{B:[rest(0),mv(T1,.15),mv(T1,.30,.004,-.006,.004,.02,.0,.05),mv(T1,.50,0,.004,0,-.02,.02,.03),mv(T1,.68),mv(T1,.80,.004,.002),rest(1)],
     L:[[0,'left'],[.11,'mag'],[.155,'mag'],...o?[[.21,'mag',{r:.42,d:.004}],[.30,'mag',{r:.55,d:.14,x:-.02}]]:[[.20,'mag',{d:.035}],[.29,'mag',{d:.17,x:-.02}]],[.38,'bas'],[.44,'bas'],[.555,'mag',{d:.115,x:-.012,z:.012,r:o?.50:.10}],...o?[[.62,'mag',{d:.012,r:.46}],[.655,'mag',{d:.004,r:.42}],sec([.70,'mag'])]:[[.62,'mag',{d:.055}],sec([.675,'mag'])],[.74,'mag'],...o?[]:[[.785,'claque',{d:.045}],sec([.82,'claque'])],[.86,o?'mag':'claque'],[1,'left']],
     P:{},S:[[.13,'poignee'],[.165,'sort'],[.40,'etui'],[.60,'touche'],[o?.695:.67,'entre'],...o?[]:[[.815,'claque']],[.95,'garde']],C:[[.16,0,-.002,0,-.010,0,.01],[o?.70:.675,0,.007,.002,.030,.004,-.025],...o?[]:[[.82,0,.009,0,.035,0,.0]]],mag:{main:.14,neuf:.41,fin:o?.70:.675}}}
@@ -197,7 +196,7 @@ export function recharges({group,single,grab,own}){
   else if(M.chute!==undefined&&t>=M.chute){o.visible=false;o2.visible=true;act.f??={p:V().setFromMatrixPosition(B),q:Bq.clone(),v:V(...K.F.axe).normalize().applyQuaternion(Bq).multiplyScalar(.55)};chute(o2,act.f,(t-M.chute)*T_,p2.set(0,(a.forme.y0+a.forme.y1)/2,K.c.z).clone(),V(.8,.1,.5),-1.6)}
   else if(M.main!==undefined&&t>=M.main){tenu(o,K.mag,l);vis(a.garni,true)}else zero()}
  /** The round that goes home when the weapon was empty: seen for a moment in the open port. */
- function chambre(a,t,pousse){const F=FICHE[a.n],M=act?.tl?.mag,v=Math.max(etats.bolt??0,etats.levier??0,etats.slide??0),on=pousse?v>.006:!!(act?.vide&&M&&!a.two&&F.cart&&t>M.fin&&v>.006);if(!on){vis(a.cham,false);return}const k=calibre(a),[r,l]=CALIBRES[k],o=a.cham??=(()=>{const o=balle(k);let x=0;a.core.updateMatrixWorld(true);const p=V(),I=a.core.matrixWorld.clone().invert();a.core.traverse(m=>{if(!m.isMesh)return;const q=m.geometry.attributes.position;for(let i=0;i<q.count;i++){p.fromBufferAttribute(q,i);if(Math.abs(p.z+a.port[0])<.018&&Math.abs(p.y-a.port[1])<.010)x=Math.max(x,p.x)}});o.userData.x=a.hand2||a.small?0:Math.max(0,x-r*1.15);a.o.add(o);return frais(o)})();o.visible=true;const h=F.long??(a.slide?.030:.075),u=1-Math.min(1,v/h);o.position.set(o.userData.x,(a.small||a.hand2?Math.max(a.port[1]-.004,.002):a.port[1])-.004*(1-u),-a.port[0]+l*.5-u*.022);o.rotation.x=.10*(1-u)}
+ function chambre(a,t,pousse){const F=FICHE[a.n],M=act?.tl?.mag,v=Math.max(etats.bolt??0,etats.levier??0,etats.slide??0),on=pousse?v>.006:!!(act?.vide&&M&&!a.two&&F.cart&&t>M.fin&&v>.006);if(!on){vis(a.cham,false);return}const k=calibre(a),[r,l]=CALIBRES[k],o=a.cham??=(()=>{const o=balle(k);let x=0;a.core.updateMatrixWorld(true);const p=V();a.core.traverse(m=>{if(!m.isMesh)return;const q=m.geometry.attributes.position;for(let i=0;i<q.count;i++){p.fromBufferAttribute(q,i);if(Math.abs(p.z+a.port[0])<.018&&Math.abs(p.y-a.port[1])<.010)x=Math.max(x,p.x)}});o.userData.x=a.hand2||a.small?0:Math.max(0,x-r*1.15);a.o.add(o);return frais(o)})();o.visible=true;const h=F.long??(a.slide?.030:.075),u=1-Math.min(1,v/h);o.position.set(o.userData.x,(a.small||a.hand2?Math.max(a.port[1]-.004,.002):a.port[1])-.004*(1-u),-a.port[0]+l*.5-u*.022);o.rotation.x=.10*(1-u)}
  /** The feed cover of the machine gun, with the sight that is on it. */
  function couvercle(a,v){const o=a.pc?.couvercle;if(!o)return;const L=V(...FICHE[a.n].pivot),turn=(x,at)=>{x.quaternion.setFromAxisAngle(p.set(1,0,0),v);x.position.copy(at).sub(L).applyQuaternion(x.quaternion).add(L)};turn(o,V());const s=a.set.optique&&a.fit[a.set.optique];if(s)turn(s,V(0,a.rail[1],-a.rail[0]));a.leve=v<-.01;
   if(!a.belt){const g=a.belt=new T.Group;for(let i=0;i<9;i++){const u=i/8,x=balle('556');/* its link of black steel */for(const z of[-.010,-.028]){const y=new T.Mesh(new T.TorusGeometry(.0053,.0009,6,14),MAILLON);y.position.z=z;y.scale.z=3.2;x.add(y)}x.position.set(2*u*(1-u)*-.016+u*u*.040,2*u*(1-u)*.034+u*u*.052,.022);x.rotation.z=.6*(1-u);g.add(x)}g.position.set(-.040,-.052,-.098);a.mo.add(g);frais(g)}}
@@ -214,7 +213,7 @@ export function recharges({group,single,grab,own}){
  // ---------- Cylinder ----------
  const BR=.012,HA=.036;
  /** The six heads at the back of the cylinder, or six empty holes. */
- const noir=new T.MeshBasicMaterial({name:'Laiton noir',color:0x050505}),tete=new T.CylinderGeometry(.0058,.0058,.0012,14).rotateX(Math.PI/2),amorce=new T.CylinderGeometry(.0021,.0021,.0016,10).rotateX(Math.PI/2);
+ const noir=new T.MeshBasicMaterial({name:'Laiton noir',color:0x050505});
  function culots(a,plein){if(!a.culots){const g=a.culots=new T.Group;for(let i=0;i<6;i++){const k=i*Math.PI/3+Math.PI/6,h=balle('357');h.position.set(Math.cos(k)*.0128,Math.sin(k)*.0128,.0046);g.add(h)}a.dr.add(g);frais(g)}const tires=act?0:Math.max(0,6-(a.ammo??6));a.culots.children.forEach((o,i)=>{o.visible=plein;/* one that has been fired: no bullet, a struck primer */const q=(i*5+7)%6<tires,C=o.children;if(C.length>2)C[1].visible=!q;C[C.length-1].material=q?MATIERES.frappee:MATIERES.amorce})}
  function barre(a){const o=a.ouvert??0,c=V(BR*Math.cos(o)-HA*Math.sin(o),BR*Math.sin(o)+HA*Math.cos(o),0).add(p.set(-BR,a.axis-HA,0));a.dr.position.copy(c);a.dr.rotation.z=(a.tourne??0)+o;const w=a.pc?.potence;if(w){w.rotation.z=o;w.position.set(-BR,a.axis-HA,0).sub(p.set(-BR,a.axis-HA,0).applyAxisAngle(p2.set(0,0,1),o))}return c}
  function revolver(a,M,t,T_,K,l){const c=barre(a);act.nu=t>=M.tombe&&t<M.plein;culots(a,!act.nu);
@@ -241,7 +240,7 @@ export function recharges({group,single,grab,own}){
  /** In the scene from the start, unseen: their materials are made ready with the others, not in the middle of a fight. */
  {const o=new T.Group,g=new T.PlaneGeometry(.001,.001);for(const m of[brass,copper,steel,red,noir])o.add(new T.Mesh(g,m));o.visible=false;group.add(o);frais(o)}
  // ---------- For jeu.js ----------
- const bq=new T.Quaternion;
+ 
  /** Turns the whole weapon, and the look by a hair. */
  function bouge(hands,camera,play){if(corps.some(v=>v)){hands.position.add(p.setFromMatrixPosition(B).applyQuaternion(hands.quaternion));hands.quaternion.multiply(Bq)}camera.rotation.x+=oeil[0];camera.rotation.y+=oeil[1];camera.rotation.z+=oeil[2];
   for(const[n,f,k]of SON.splice(0)){const b=bruit(n,f);if(b)play?.(b[0],b[1],b[2]*(k==='Desert Eagle'?.86:1))}}

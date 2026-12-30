@@ -10,7 +10,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 /** The choices of the player (option « nets »). e: how much of each side is drawn; pts: points per pixel on the edges; piquant: sharpness added. */
 export const NETS=[{t:'Sans',e:1,sans:1},{t:'Vitesse',e:.67,pts:2,piquant:.52},{t:'Équilibré',e:.77,pts:2,piquant:.42},{t:'Qualité',e:1,pts:2,piquant:.12}];
 /** How much finer the pictures of the surfaces are read, for a smaller drawing (read by every material: see finesse()). */
-export const BIAIS=new Float32Array(1);
+const BIAIS=new Float32Array(1);
 /** The surfaces are read as finely as if the picture was whole. Once, before any material is made. */
 export function finesse(){const C=T.ShaderChunk;if(C.map_pars_fragment.includes('biais'))return;C.map_pars_fragment=C.map_pars_fragment.replace('#ifdef USE_MAP','uniform float biais[1];\n#ifdef USE_MAP');C.map_fragment=C.map_fragment.replace('texture2D( map, vMapUv )','texture2D( map, vMapUv, biais[0] )');for(const k in T.ShaderLib)if(T.ShaderLib[k].uniforms?.map)T.ShaderLib[k].uniforms.biais={value:BIAIS}}
 const suite=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=i/b|0}return r},V='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';

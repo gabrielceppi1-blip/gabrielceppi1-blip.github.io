@@ -1,29 +1,27 @@
 # Fichiers de « battle-royale »
 Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
+- `annonces.js` (1 Ko) The big words in the middle of a match
 - `assise.js` (2 Ko) What lies on the ground really lies on it
 - `bornes27.js` (2 Ko) MONTAMBRE 2
 - `coffres.js` (14 Ko) Chests that glow and hum, parcels that fall from the sky, the armour plate one slides into the vest, the drone
 - `coffres_places.js` (24 Ko) Where the chests of the Battle Royale can stand in each building
-- `commun27.js` (2 Ko) What the builder and the page share about the ground of MONTAMBRE 2
+- `commun27.js` (1 Ko) What the builder and the page share about the ground of MONTAMBRE 2
 - `contrats.js` (29 Ko) Contracts of the Battle Royale (dictated by the player, 28 Dec)
 - `contrats_img.js` (113 Ko) The pictures of the contracts
-- `corrige27.js` (389 Ko) MONTAMBRE 2
 - `decors2.js` (15 Ko) The skin of the places of 2.5 (playground, railway, petrol stations, garage, streets)
-- `dedans.js` (3 Ko) The inside of the houses
+- `dedans.js` (1 Ko) The inside of the houses
 - `defile.js` (4 Ko) What runs past the train
 - `echauffe.js` (13 Ko) Before the match of the Battle Royale
 - `evenements.js` (9 Ko) The public events of the Battle Royale (30 Dec.)
-- `repere_joueur.js` (13 Ko) The mark of the player: one key shows an enemy, a thing or a place to the team (30 Dec.)
 - `ferraille.js` (9 Ko) Steel, cables and straps
 - `fins.js` (3 Ko) Where the zone of a Battle Royale ends
 - `fond.js` (4 Ko) The houses of the valley seen from far away
 - `front.js` (8 Ko) The wall of the zone
-- `horizon.js` (6 Ko) The mountains one sees beyond the second map
-- `ile27.js` (28 Ko) MONTAMBRE 2 put together in the page, from the files of pret/: the ground, the ways, the waters, the fields, t
-- `ile_m2.js` (28 Ko) MONTAMBRE 2 in the game
-- `iles.js` (8 Ko) The two great maps of the Battle Royale
+- `ile27.js` (24 Ko) MONTAMBRE 2 put together in the page, from the files of pret/: the ground, the ways, the waters, the fields, t
+- `ile_m2.js` (26 Ko) MONTAMBRE 2 in the game
+- `iles.js` (7 Ko) The two great maps of the Battle Royale
 - `industrie.js` (14 Ko) The skin of the factory, the port, the hangars and the bases
-- `lac.js` (3 Ko) What is left of the lake behind the dam of Malrive, and the thin sheet that runs down its spillway
+- `lac.js` (1 Ko) What is left of the lake behind the dam of Malrive, and the thin sheet that runs down its spillway
 - `largages.js` (30 Ko) Strategic parcels of the Battle Royale (order of 28 Dec)
 - `loot.js` (9 Ko) Things to pick up
 - `m2.js` (8 Ko) The new picture lent to the great map of MONTAMBRE 2
@@ -38,11 +36,11 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `magasin.js` (13 Ko) The shop on the map
 - `magasin2.js` (8 Ko) The skin of the shops
 - `marche.js` (13 Ko) The shop of the Battle Royale (redone on 30 Dec)
-- `monde.js` (81 Ko) The island
-- `nage.js` (29 Ko) Swimming and diving
+- `monde.js` (60 Ko) The island
+- `nage.js` (28 Ko) Swimming and diving
 - `ouvrages27.js` (24 Ko) What is built on the ways of voirie.js
 - `pas.js` (4 Ko) Where one can put one's feet inside a building or on the ship
-- `planchers29.js` (4 Ko) MONTAMBRE 2
+- `planchers29.js` (6 Ko) MONTAMBRE 2
 - `plaques.js` (2 Ko) The plates of the bots of the Battle Royale
 - `portes.js` (6 Ko) The doors of the houses
 - `pose_data.js` (22 Ko) Written by outils/pose.mjs from the tables
@@ -51,22 +49,19 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `ravitaille.js` (5 Ko) The supply stations of the Battle Royale (30 Dec.)
 - `regles.js` (90 Ko) The rules of the Battle Royale
 - `renforts.js` (9 Ko) What a player sets on the ground
+- `repere_joueur.js` (10 Ko) The mark of the player (30 Dec.)
 - `reseau27.js` (4 Ko) The ways of the island as the page knows them
 - `rue.js` (21 Ko) The street of the village
 - `sacre.js` (46 Ko) The last one alive
 - `sol_rue.js` (3 Ko) The ground of the village
-- `sols_monts.js` (16 Ko) The grounds of the valley
+- `sols_monts.js` (10 Ko) The grounds of the valley
 - `soutiens29.js` (15 Ko) MONTAMBRE 2
 - `specialites.js` (9 Ko) Battle Royale
 - `terrain27.js` (10 Ko) The ground of the island
 - `terrains.js` (2 Ko) The duel grounds, found by code on each map (essais/terrains.js)
-- `toits27.js` (15 Ko) What the houses of the island lacked
-- `toits27_data.js` (59 Ko) Made by outil/analyse.py + donnees.mjs
 - `train.js` (9 Ko) The train
-- `trio.js` (27 Ko) The Battle Royale in teams of three
+- `trio.js` (26 Ko) The Battle Royale in teams of three
 - `vie.js` (5 Ko) Small things that make the island live
-- `villages.js` (1 Ko) The places of the second map where people lived
 - `ville25.js` (12 Ko) The new look of a map, from the placements written by the program (pose_data.js)
 - `vivant30.js` (30 Ko) WHAT MOVES on the island (29 Dec.)
 - `voirie27.js` (20 Ko) Roads, paved lanes, tracks and railways laid on a ground
-- `annonces.js` (2 Ko) The big words in the middle of a match: one at a time, the most important first

@@ -22,9 +22,9 @@ const racine=(C,c,t,o)=>{const B=donnees().B,f=clamp(t*30,0,C.n-1),i=f|0,j=Math.
 const CSS=`#exe_h{position:absolute;left:50%;top:69%;transform:translateX(-50%);display:none;padding:9px 18px 11px;background:rgba(8,11,13,.80);border-left:5px solid var(--ac,#e2b04a);font-weight:600;white-space:nowrap;overflow:hidden}#exe_h b{margin-right:6px}#exe_h i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--ac,#e2b04a);transform-origin:0 50%;transform:scaleX(0)}`;
 /** c: what the game lends (jeu.js). */
 export function executions(c){
-const{W,AI,PP,V3,BR,body,camera,scene,phone,$}=c,L=[],J=donnees(),K=J.clips,X={moi:null,L,S:{n:0,rate:0,libres:0}};let serie=0;
+const{W,AI,PP,V3,BR,camera,scene,phone,$}=c,L=[],J=donnees(),K=J.clips,X={moi:null,L,S:{n:0,rate:0,libres:0}};let serie=0;
 {const s=document.createElement('style');s.textContent=CSS;document.head.append(s)}const bulle=document.createElement('div');bulle.id='exe_h';bulle.innerHTML='<span></span><i></i>';$('ath').append(bulle);
-const cap={start:v3(),end:v3(),radius:.1},ray=new T.Ray(v3(),v3()),a1=v3(),a2=v3(),a3=v3(),q1=Q(),q2=Q(),q3=Q(),m1=new T.Matrix4,r4=[0,0,0,0],AY=v3(0,1,0),AX=v3(1,0,0),AZ=v3(0,0,1),UN=v3(1,1,1);
+const cap={start:v3(),end:v3(),radius:.1},ray=new T.Ray(v3(),v3()),a1=v3(),a2=v3(),a3=v3(),q1=Q(),q2=Q(),q3=Q(),m1=new T.Matrix4,r4=[0,0,0,0],AY=v3(0,1,0),AX=v3(1,0,0),AZ=v3(0,0,1);
 const joueur=()=>AI.player,net=()=>c.net?.on?c.net:null,moi=a=>!!a?.player,vivant=a=>moi(a)?BR.G.on&&!BR.G.dead&&a.alive!==false:!!a?.alive,taille=a=>a.size??1;
 // ---------- Who, and where there is room ----------
 const MORTS=/^(zombie\d|toxique|mutant|garde)$/;
@@ -60,7 +60,7 @@ function os(a,R,X_,W_,outils){const E=a.exe,C=E.c,i=a.sans?a.cote:a===E.A?0:1,s=
  if(s.ex||s.ez)pencher(s,R,X_,W_)}
 const qp=Q(),pencher=(s,R,X_,W_)=>{qp.setFromAxisAngle(AX,s.ez).multiply(q1.setFromAxisAngle(AZ,-s.ex));for(let i=0;i<22;i++){R[i].premultiply(qp);X_[i].applyQuaternion(qp)}if(W_&&!W_.non){W_.q.premultiply(qp);W_.o.applyQuaternion(qp)}},sol=(s,W_)=>{if((s.ex||s.ez)&&!W_.non){qp.setFromAxisAngle(AX,s.ez).multiply(q1.setFromAxisAngle(AZ,-s.ex));W_.q.premultiply(qp);W_.o.applyQuaternion(qp)}};
 const versMonde=(s,k,p)=>{const cy=Math.cos(s.YAW),sy=Math.sin(s.YAW),x=p.x*k,z=p.z*k;return p.set(s.X+x*cy+z*sy,s.Y+p.y*k,s.Z-x*sy+z*cy)},versLui=(s,k,p)=>{const cy=Math.cos(s.YAW),sy=Math.sin(s.YAW),x=p.x-s.X,z=p.z-s.Z;return p.set((x*cy-z*sy)/k,(p.y-s.Y)/k,(x*sy+z*cy)/k)};
-function mains(E,i,R,X_,o,s,so,sa,sb){const t=E.t;for(const[q,m,b,t0,t1,t2,t3]of E.c.tient){if((q==='v')!==!!i||t<=t0||t>=t3)continue;const w=ease((t-t0)/(t1-t0))*ease((t3-t)/(t3-t2)),M=o.K[m];pose(E.c,1-i,t,SB.R,SB.X,null,null);if(so.ex||so.ez)pencher(so,SB.R,SB.X);
+function mains(E,i,R,X_,o,s,so,sa,sb){const t=E.t;for(const[q,m,,t0,t1,t2,t3]of E.c.tient){if((q==='v')!==!!i||t<=t0||t>=t3)continue;const w=ease((t-t0)/(t1-t0))*ease((t3-t)/(t3-t2)),M=o.K[m];pose(E.c,1-i,t,SB.R,SB.X,null,null);if(so.ex||so.ez)pencher(so,SB.R,SB.X);
   /* the wrist against the bone it holds, as it was made; then against that bone as it is now */const p=a1.copy(X_[M.h]),l=racine(E.c,1-i,t,r4),h=racine(E.c,i,t,[0,0,0,0]);{const y=h[2],cx=Math.cos(y),sx=Math.sin(y),X0=h[0]+p.x*cx+p.z*sx,Z0=h[1]-p.x*sx+p.z*cx,y2=l[2],c2=Math.cos(y2),s2=Math.sin(y2),u=X0-l[0],v=Z0-l[1];p.x=u*c2-v*s2;p.z=u*s2+v*c2}
   versMonde(so,sb,p);versLui(s,sa,p);const d=p.sub(X_[M.h]);if(d.length()>.45)d.setLength(.45);const e=a2.copy(X_[M.b]).sub(X_[M.a]),but=a3.copy(X_[M.h]).addScaledVector(d,w);q2.copy(R[M.h]);const st=E['j'+i+m]??={};st.neuf=1;o.bras(M,but.clone(),q2.clone(),e.clone(),st,.016)}}
 /** Each foot on its own ground while he stands. */
@@ -125,5 +125,4 @@ c.net?.listen('exe',(o,a)=>{const n=net();if(!n||!K[o.n]||!Array.isArray(o.p)||!
  if(V.exe||A.exe){const E=V.exe??A.exe;/* two at once: the smaller number wins, everywhere the same */if(E.V===V&&moi(E.A)&&(a?.pid??9)<(n.pid??0)&&!E.fait)arrete(E);else return}if(!vivant(V)){if(moi(V))refus();return}if(moi(V)&&(c.mode!=='sol'||BR.G.safe>0||c.film)){refus();return}if(V.remote&&V.hidden)return;commence(A,V,{n:o.n,x:o.p[0],y:o.p[1],z:o.p[2],yaw:o.p[3]},false,false)});
 c.net?.listen('exe0',o=>{const V=quiEst(o.v),E=V?.exe;if(E&&E.n===o.n&&!E.fait)arrete(E)});
 return X}
-/** For the bench of pictures: two people on a plain ground, without a match. */
-export function faux(n,PP,scene,o){const boite={W:{under:()=>0,terrain:()=>0,touch:()=>false,shot:()=>null,sight:()=>true},AI:{actors:[],player:{player:1}},PP,V3:{},BR:{G:{on:true}},body:{},camera:new T.PerspectiveCamera,scene,phone:false,$:()=>document.body,keys:{},pad:{},C:{a:{stats:{}}},ARMS:[],at(){},touche:k=>k},X=executions(boite),mk=(k,s,g)=>Object.assign(PP.make(k,{size:s,x:0,y:0,z:0,yaw:0,team:0,alive:true,tint:[1,1,1]}),{gun:g,sq:null}),A=mk(o.ka,o.size,'M4A1'),V=mk(o.kv,o.sizeV,/zombie|mutant|garde$|toxique/.test(o.kv)?null:'AK-47');for(const a of[A,V])PP.play(a,'vise',1,true),PP.step(a,.01);PP.SQ.exe=X.os;PP.SQ.max=18;const E=X.commence(A,V,{n,x:0,y:0,z:0,yaw:0},false,false);E.a.forEach(s=>{s.x=0;s.z=0});return{E,place(t){E.t=t;X.placer(E,.033);for(const a of[A,V,...E.fig])a.sqdt=0},liste:()=>[A,V,...(X.figures()??[])]}}
+

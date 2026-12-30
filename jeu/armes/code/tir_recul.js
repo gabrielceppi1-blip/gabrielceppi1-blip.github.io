@@ -3,7 +3,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ang=a=>Math.atan2(Math.sin(a),Mat
 /** What stays of one shot once the eye has come back: up, and aside (the numbers of the weapons are written for these). */
 const NET=.58,COTE=.65;
 /** k: how far the eye jumps, for 1 of climb written in the weapon; r: how fast it comes back (1/s); c: the part of a burst given back at rest. */
-export const VIF={
+const VIF={
  fusil:       {k:1.55,r:13,c:.55},
  pm:          {k:1.50,r:16,c:.50},
  mitrailleuse:{k:1.60,r:12,c:.65},

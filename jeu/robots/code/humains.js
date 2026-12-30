@@ -16,7 +16,7 @@ export const NIVEAUX=[
 /** How many of each in a bag of twenty: on the island, for somebody who has just begun, on the small maps. */
 const SAC=[[15,20,11,4],[20,20,8,2],[3,6,8,3],/* the infected: their match was weighed with these */[7,8,4,1]];
 export function humains(o){
-const{S,W,wall,ix,X,Z,free,linked,line,ang,way,flank,shelter,reach,fire,rival,mine,wants,sight,c,actors}=o;let sac=[],now=0,FE=null;const U=ruses({S,c,wall,ix,free,linked,line,way,sight,actors,humain:t=>!!(t.player||t.remote)});
+const{S,wall,ix,X,Z,free,linked,line,ang,way,flank,shelter,reach,fire,rival,mine,wants,sight,c,actors}=o;let sac=[],now=0,FE=null;const U=ruses({S,c,wall,ix,free,linked,line,way,sight,actors,humain:t=>!!(t.player||t.remote)});
 const tire1=()=>{if(!sac.length)for(const[i,n]of SAC[S.arene&&S.skill>1.15?3:S.neuf?1:S.arene?2:0].entries())for(let k=0;k<n;k++)sac.push(i);return sac.splice(Math.random()*sac.length|0,1)[0]};
 /** One more: his level (kept for the whole match on the small maps), and numbers that nobody else has. */
 function naitre(a){if(!S.hu||a.brain||a.puppet||a.remote||a.duel||a.armee||a.team==='z'||a.kind==='chien')return;const n=a.niv??a.rec?.niv??tire1(),h={n,...NIVEAUX[n]};if(a.rec)a.rec.niv=n;for(const k in h)if(typeof h[k]==='number'&&k!=='n')h[k]*=R(.88,1.12);a.hu=h;a.bombs=Math.random()<.6?1:n>1?2:0;a.h_kits=S.arene?1:2;a.h_mal=9;U.naitre(a,n)}

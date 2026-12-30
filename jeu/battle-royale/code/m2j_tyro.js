@@ -5,7 +5,7 @@ import {Tas,AVANT,TAMBOUR,GRIS,SOMBRE,pylone,tete,treuil,tambour,chariot,poignee
 import {M2} from './m2j_base.js';
 const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 /** How far under the cable the feet hang; how much a cable sags (part of its length). */
-export const PEND=2.25,MOU=.014;
+const PEND=2.25,MOU=.014;
 /** L: PL.tyroliennes [{n, de:[x,y,z], a:[x,y,z], sens:'monte'|'descend'}] → lines ready to be taken. Pure sums. */
 export function lignes(L){return L.map((t,i)=>{const A=v3(t.de[0],t.de[2],-t.de[1]),B=v3(t.a[0],t.a[2],-t.a[1]),monte=t.sens==='monte';let long=A.distanceTo(B),pente=(B.y-A.y)/long;
  const l={i,n:t.n,A,B,long,pente,monte,creux:monte?0:Math.min(.5,long*MOU),/** After an end has moved. */refait(){l.long=long=A.distanceTo(B);l.pente=pente=(B.y-A.y)/long;l.creux=monte?0:Math.min(.5,long*MOU)},/** The point of the cable at s metres from its foot. */

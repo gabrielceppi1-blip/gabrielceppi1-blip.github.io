@@ -4,14 +4,14 @@ import {v3} from './monde.js';
 import {convoi,chemin} from './convoi.js';
 import {troupes} from './soldats.js';
 import {ARMEE,RADIO,SOLDATS,suite} from './dialogues.js';
-const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),pick=L=>L[Math.random()*L.length|0],ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),pick=L=>L[Math.random()*L.length|0];
 const NAMES=['Sergent Bastide','Caporal Faure','Soldat Lenoir','Soldat Vidal','Soldat Marchal','Caporal Roussel','Soldat Moreau','Soldat Garnier','Soldat Picard','Soldat Meunier','Caporal Blanc','Soldat Renaud','Soldat Colin','Soldat Perrot','Soldat Hamon'];
-export const AVANT=20,DERNIERE=25;
+const AVANT=20,DERNIERE=25;
 /** How many have fallen at the end of each of their rounds: left alone, and when the player stays with them. */
 const SEULS=[0,4,8,12,15,15],AIDES=[0,2,5,9,12,15];
 /** c: {W, AI, PP, G, V, scene, camera, body, film, say, log, pay, puff, boom, sound, tone, stand(x,y,z,yaw), left() (dead still to come), gift() (what is given besides the money), net, speak}. */
-export function armee(c){const{W,AI,G,V,scene,body}=c,S={done:false,on:false,n:0,morts:0,garde:.4,marge:0,cash:0,camp:null,dire:14},CV=convoi({W,AI,scene,puff:c.puff,boom:c.boom,sound:c.sound,log:c.log,perdu:q=>{if(c.net?.on&&!guest())c.net.send({k:'armee',m:q.i})},get camera(){return c.camera}});
-const TR=troupes({W,AI,PP:c.PP,V,sound:c.sound,where:()=>[0,0,0,0],but});const guest=()=>!!(c.net?.on&&c.net.guest),crates=[];
+export function armee(c){const{W,AI,G,V,scene}=c,S={done:false,on:false,n:0,morts:0,garde:.4,marge:0,cash:0,camp:null,dire:14},CV=convoi({W,AI,scene,puff:c.puff,boom:c.boom,sound:c.sound,log:c.log,perdu:q=>{if(c.net?.on&&!guest())c.net.send({k:'armee',m:q.i})},get camera(){return c.camera}});
+const TR=troupes({W,AI,PP:c.PP,V,sound:c.sound,where:()=>[0,0,0,0],but});const guest=()=>!!(c.net?.on&&c.net.guest);
 /** Where each group goes: the first keeps the vehicles, the second walks with the player, the third with the other player or on the flank. */
 function but(g){const C=S.camp;if(!S.on||c.film.on||!C)return C?[C.x,C.z,14]:null;const p=AI.player,m=c.mate?.();if(g.n===0)return[C.x,C.z,14];const q=g.n===2&&m?m:p.alive?p:m;if(!q)return[C.x,C.z,14];if(g.n===1||q===m)return[q.x,q.z,13];const w=TR.GR[1]?.dir??q.yaw;return[q.x+Math.cos(w)*9,q.z-Math.sin(w)*9,17]}
 /** The ground of the scene: where the leader stops, and the player a few steps in front of him. */
@@ -26,13 +26,13 @@ function film(P){const q=CV.L,L=P.C.L,V0=11,tm=Math.max(2,(L*.5+4)/V0),ti=L/V0+2
  // The words, one after the other; each group of lines has its picture.
  let t=1.2;const put=(a,b)=>{const t0=t;for(let i=a;i<b;i++){w.push({...say[i],d:say[i].d+.15,t});t+=say[i].d+(say[i].pause??.3)}return[t0,t]};put(0,1);t=Math.max(t,ti-1.6);const S2=put(1,2);const S3=put(2,5),S4=[];for(let i=5;i<9;i++)S4.push([...put(i,i+1),i===7]);const S5=put(9,11),S6=put(11,12),S7=put(12,13),S8=put(13,14);
  const px=P.p[0],pz=P.p[1],py=y(px,pz),f=[-Math.sin(P.a),-Math.cos(P.a)],r=[Math.cos(P.a),-Math.sin(P.a)],B=()=>{const a=chef();return a?[a.x,a.y+1.55,a.z]:[px+f[0]*2,py+1.55,pz+f[1]*2]},J=()=>[px,py+1.58,pz],side=(d,h)=>[mx+Math.cos(mw)*d,y(mx,mz)+h,mz-Math.sin(mw)*d],car=(i,b,h,k=0)=>()=>[q[i].p.x+Math.sin(q[i].yaw)*b+Math.cos(q[i].yaw)*k,q[i].p.y+h,q[i].p.z+Math.cos(q[i].yaw)*b-Math.sin(q[i].yaw)*k];
- const cam=(a,b,h,k)=>[px+f[0]*a+r[0]*b,py+h,pz+f[1]*a+r[1]*b],gap=(a,b)=>Math.max(.4,b-a),fl=[];let u=0;const shot=(to,o)=>{const d=to-u;if(d>.05)fl.push({t:d,...o});u=Math.max(u,to)};
+ const cam=(a,b,h,k)=>[px+f[0]*a+r[0]*b,py+h,pz+f[1]*a+r[1]*b],fl=[];let u=0;const shot=(to,o)=>{const d=to-u;if(d>.05)fl.push({t:d,...o});u=Math.max(u,to)};
  shot(Math.min(tm+.5,S2[0]-2.6),{de:side(4.4,1.0),a:side(3.8,1.35),vers:car(0,0,1.1),fov:46,fov2:38,secoue:.012,lieu:['MANCHE 21','LES RENFORTS'],noir:true});
  shot(S2[0]-.2,{de:car(2,8.4,3.5,1.2),a:car(2,6.8,2.7,-.9),vers:car(1,-3,1.2),fov:58,lin:true,secoue:.02});
  shot(S3[0]+.2,{de:cam(1.0,2.4,.75),a:cam(1.6,1.5,.95),vers:car(0,-1.2,1.0),fov:52,secoue:.022});
  shot(S4[0][0]-.3,{de:cam(2.5,8.5,3.2),a:cam(6.5,7.4,5.6),vers:[P.x,y(P.x,P.z)+.9,P.z],vers2:car(1,0,.8),fov:60,f:debarque});
  // He speaks, the other answers: each his own picture.
- for(const[a,b,me]of S4)shot(b,me?{de:()=>{const b=B();return[b[0]-r[0]*.55-f[0]*-.55,b[1]+.12,b[2]-r[1]*.55-f[1]*-.55]},vers:J,fov:30,fov2:27}:{de:cam(-.62,.52,1.72),a:cam(-.50,.44,1.70),vers:()=>{const b=B();return[b[0],b[1]-.05,b[2]]},fov:38,fov2:33});
+ for(const[,b,me]of S4)shot(b,me?{de:()=>{const b=B();return[b[0]-r[0]*.55-f[0]*-.55,b[1]+.12,b[2]-r[1]*.55-f[1]*-.55]},vers:J,fov:30,fov2:27}:{de:cam(-.62,.52,1.72),a:cam(-.50,.44,1.70),vers:()=>{const b=B();return[b[0],b[1]-.05,b[2]]},fov:38,fov2:33});
  shot(S5[1]-.2,{de:()=>caisse(2.9,1.25),a:()=>caisse(2.2,.85),vers:()=>caisse(0,.35),fov:46,lieu:['CADEAU DU COMMANDANT','+'+S.cash.toLocaleString('fr-FR')+' $'],f:cadeaux});
  shot(S6[1],{de:cam(-5,-6,2.2),a:cam(-3,-7.5,2.6),vers:[P.x+(P.x-px)*1.8,y(P.x,P.z)+1.6,P.z+(P.z-pz)*1.8],fov:50,secoue:.015,f:position});
  shot(S7[1],{de:cam(-7,5.5,1.25),a:cam(-4.5,6.5,1.15),vers:car(1,0,1),fov:44});

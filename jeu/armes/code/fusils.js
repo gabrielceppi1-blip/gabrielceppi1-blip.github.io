@@ -88,7 +88,7 @@ export const PARTS={
  tracantes:{t:'Traçantes',p:'balles',lv:2,d:'Tu vois chaque balle partir : facile de corriger ton tir. Les ennemis aussi te voient.',e:{trace:1,wob:.95}}};
 const OPT={opt_point:{z:.0445,at:.036,eye:.15,r:.016},opt_holo:{z:.0465,at:-.012,eye:.13,r:.017,holo:1},opt_x4:{z:.054,at:-.08,eye:.06},opt_x3:{z:.054*.86,at:-.08*.86,eye:.06},opt_mini:{z:.0445*.74,at:.036*.74,eye:.15,r:.016*.74},opt_x2:{z:.0465,at:-.012,eye:.12,r:.017,holo:1},opt_x6:{z:.0445,at:-.139,eye:.06},ksr_lunette:{z:.0090,at:-.0826,eye:.06},bl_lunette:{z:.0170,at:-.1205,eye:.06},...TOUT('optiques')};
 /** Bare barrel in front of each weapon, in metres: what can be made longer or shorter. Measured on the models. */
-const TUBE={};export const tube=a=>TUBE[a.n]??1;
+const TUBE={};const tube=a=>TUBE[a.n]??1;
 /** Submachine guns and shotguns only take the small sights. */
 const COURTES=/^(Vector|MP5|UMP45|MP9|Scorpion EVO|M870|M1014|KS7|SPAS-12|Saiga-12|Thompson)$/;
 export const fits=(a,k)=>{const d=PARTS[k];if((d.scope||k==='opt_x2')&&COURTES.test(a.n))return false;if(d.only)return d.only.includes(a.n);if(a.spin||a.obus||a.calme&&(d.p==='museau'||d.p==='canon'))return false;if(k==='akimbo')return!!a.small;if(d.p==='detente')return!(k==='detente_legere'||k==='detente_lourde')||!a.hand2&&!a.pump;if(k==='etrangleur')return!!a.shot;if(k==='cache_flamme')return!a.six&&!a.small&&!a.shot;if(k==='double_tambour')return!!a.auto&&(a.base?.size??a.size)<70;if(k==='crosse_lourde'||k==='crosse_legere')return!a.small;if(d.p==='dessous')return!!a.under;if(d.p==='canon')return!a.small&&!a.six&&tube(a)>0;if((k==='silencieux_lourd'||k==='frein')&&(a.six||a.small))return false;if(k==='petit')return!a.six&&!a.shell;if(k==='bipied')return!!a.under&&(a.auto||a.hand2);if(d.p==='crosse')return!!a.stock;if(a.six&&(k==='grand'||k==='silencieux'||k==='compensateur'))return false;if(k==='rapide'||k==='grand')return!a.shell||k==='grand';if(a.small&&(k==='opt_x4'||k==='opt_x6'||k==='opt_holo'||k==='opt_x2'||k==='opt_x3'))return false;return true};
@@ -105,7 +105,7 @@ const D=Math.PI/180,CURL={...DOIGTS,
  appui:{f:[[34,66,40],[36,68,40],[38,68,40],[40,68,40]],p:[-14,34,-2,8,6]}};
 function curls(name){const c=CURL[name],q=[],e=new T.Euler;for(const f of c.f)for(const a of f)q.push(new T.Quaternion().setFromEuler(e.set(0,-a*D,0)));const[a,b,z,m,n]=c.p;q.push(new T.Quaternion().setFromEuler(e.set(a*D,b*D,z*D)),new T.Quaternion().setFromEuler(e.set(0,-m*D*.4,-m*D*.6)),new T.Quaternion().setFromEuler(e.set(0,-n*D*.4,-n*D*.6)));return q}
 const mirror=q=>new T.Quaternion(q.x,-q.y,-q.z,q.w);
-export function gloves(info,raw,material){const n=info.n,S=16,mk=side=>{const p=new Float32Array(n*3),q=new Float32Array(n*3),u=new Float32Array(n*2),b=new Uint8Array(n*4),w=new Float32Array(n*4),x=new Uint16Array(info.i),m=side<0?1:-1;
+function gloves(info,raw,material){const n=info.n,S=16,mk=side=>{const p=new Float32Array(n*3),q=new Float32Array(n*3),u=new Float32Array(n*2),b=new Uint8Array(n*4),w=new Float32Array(n*4),x=new Uint16Array(info.i),m=side<0?1:-1;
   for(let i=0;i<n;i++){const o=i*S;for(let k=0;k<3;k++){const s=k?1:m;p[i*3+k]=raw[o+k]*s;q[i*3+k]=raw[o+3+k]*s}u[i*2]=raw[o+6];u[i*2+1]=raw[o+7];for(let k=0;k<4;k++){b[i*4+k]=raw[o+8+k];w[i*4+k]=raw[o+12+k]}}
   for(let i=0;i<info.i;i+=3){x[i]=raw[n*S+i];x[i+1]=raw[n*S+i+(m>0?1:2)];x[i+2]=raw[n*S+i+(m>0?2:1)]}
   const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));g.setAttribute('uv',new T.BufferAttribute(u,2));g.setAttribute('skinIndex',new T.BufferAttribute(b,4));g.setAttribute('skinWeight',new T.BufferAttribute(w,4));g.setIndex(new T.BufferAttribute(x,1));
@@ -119,7 +119,7 @@ function grab(side,p,f,n,off,c){const F=b1.copy(f).normalize(),P=b2.copy(n).addS
 const mix=(a,b,k,o)=>{o.w.copy(a.w).lerp(b.w,k);o.q.copy(a.q).slerp(b.q,k);o.a=a.c;o.b=b.c;o.k=k;return o};
 export function arsenal({single,gants,material,group,reticle=true,arms:ARMS=LIST}){const own=ARMS===LIST;
 const G=gants?gloves(gants.info,gants.raw,material):null;if(G)for(const k in G)group.add(G[k].o);const RC=recharges({group,single,grab,own:own&&!!G});
-const at=(o,p,z=0)=>{o.position.set(0,p[1],-p[0]);return o},parts={};
+const at=(o,p,z=0)=>{o.position.set(0,p[1],-p[0]);return o};
 const ring=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{h:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float h;void main(){float r=length(u),w=fwidth(r)*1.2,d=1.-smoothstep(.035,.035+w,r),c=h*(1.-smoothstep(.022,.022+w,abs(r-.52))),t=h*(1.-smoothstep(.02,.02+w,min(abs(u.x),abs(u.y))))*step(.52,r)*step(r,.68);float k=max(d,max(c,t));gl_FragColor=vec4(vec3(7.,.42,.16)*k,k);}'});
 const glass=new T.MeshBasicMaterial({color:0x7fb0c8,transparent:true,opacity:.055,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});
 const beamM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;void main(){float a=1.-abs(u.x*2.-1.);gl_FragColor=vec4(vec3(2.6,.10,.05)*a*a*(1.-u.y)*.30,1.);}'});
@@ -157,7 +157,7 @@ function fitOut(a,set={}){a.set={optique:a.opt,...set};for(const k in a.set)if(a
 function pair(a,gx,gy,F){if(a.twin){a.o.remove(a.twin);a.twin=null}if(!a.two)return;const g=a.twin=new T.Group,L=a.o.children.slice();a.pairs=L.map(o=>{const c=RC.jumeau(o);g.add(c);return[o,c]});a.o.add(g);if(own)g.position.x=-GAP;else{g.position.set(-.05,.052,-.055);g.rotation.x=.10}
   group.userData.fresh?.(g);a.left=grab(-1,V(-GAP,gy-.016,-gx),V(-F.x,F.y,F.z),V(1,0,0),.030,'tir');a.leftPull={...a.left,c:'tire'}}
 const now={1:{w:V(),q:new T.Quaternion},[-1]:{w:V(),q:new T.Quaternion}},ELBOW={1:V(.19,-.36,.34),[-1]:V(-.24,-.36,.26)},LOW={1:V(.13,-.50,.22),[-1]:V(-.20,-.48,.18)};let low=false;const SIDE={1:V(.52,-.20,.12),[-1]:V(-.55,-.16,.06)};let apart=false;
-const inv=new T.Quaternion,dir=V(),out=V(),z0=V(0,0,1);
+const inv=new T.Quaternion,dir=V(),out=V();
 /** Puts a hand in its place: fingers, wrist, and a forearm that goes down to the elbow. */
 function pose(side){const h=G[side],s=now[side],B=h.bones;h.o.position.copy(s.w);h.o.quaternion.copy(s.q);const A=h.C[s.a],C=h.C[s.b];for(let i=0;i<15;i++)B[i+3].quaternion.copy(A[i]).slerp(C[i],s.k);
   RC.coude(dir.copy((apart?SIDE:low?LOW:ELBOW)[side]),side);group.updateMatrix();out.copy(s.w);dir.sub(out).normalize();inv.copy(s.q).invert();dir.applyQuaternion(inv);b1.fromArray([B[2-1].position.x,B[1].position.y,B[1].position.z]).normalize();B[0].quaternion.identity();
@@ -166,7 +166,7 @@ function pose(side){const h=G[side],s=now[side],B=h.bones;h.o.position.copy(s.w)
 const KEYS=[[0,'left'],[.17,'atMag'],[.24,'atMag'],[.40,'away'],[.50,'away'],[.66,'atMag'],[.74,'atMag'],[.83,'atBolt'],[.90,'atBolt',1],[1,'left']],SHELL=[[0,'left'],[.35,'away'],[.75,'atMag'],[.85,'atMag'],[1,'left']];
 const DRUM=[[0,'left'],[.10,'atMag'],[.22,'atMag'],[.36,'away'],[.52,'away'],[.66,'atMag'],[.86,'atMag'],[1,'left']],tmp=V();
 /** One picture of the weapon in hand. s: {reload 0..1 or -1, kick, bolt 0..1, pull, empty}. */
-function show(a,s){const s0=s;if(a&&!a.obus&&(s.reload>=0||a.hand2&&s.bolt>0))s={...s,reload:-1,kick:s.reload>=0?0:s.kick,bolt:0};for(const b of ARMS)b.o.visible=b===a;if(G)for(const k in G)G[k].o.visible=!!a;if(!a)return;low=!!a.small;apart=!!a.spin;let L=a.two&&s.pullL?a.leftPull:a.left,R=s.pull?a.rightPull:a.right,magK=0;
+function show(a,s){const s0=s;if(a&&!a.obus&&(s.reload>=0||a.hand2&&s.bolt>0))s={...s,reload:-1,kick:s.reload>=0?0:s.kick,bolt:0};for(const b of ARMS)b.o.visible=b===a;if(G)for(const k in G)G[k].o.visible=!!a;if(!a)return;low=!!a.small;apart=!!a.spin;let L=a.two&&s.pullL?a.leftPull:a.left,R=s.pull?a.rightPull:a.right;
   const left=a.two&&a.last<0;if(a.so)a.so.position.z=s.kick>.25&&!left||s.empty&&s.reload<.86?.030:0;if(a.ro)a.ro.rotation.z=a.angle??0;const dip=a.two&&s.reload>=0?ease(clamp(Math.min(s.reload,1-s.reload)*4.5,0,1))*.42:0;a.o.position.y=-dip;
   const l=now[-1],r=now[1];mix(R,R,0,r);mix(L,L,0,l);
   if(a.pump){const k=s.bolt>0?Math.sin(clamp((s.bolt-.28)/.5,0,1)*Math.PI):0;a.po.position.z=k*.085;l.w.z+=k*.085}

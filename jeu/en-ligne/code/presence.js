@@ -4,7 +4,7 @@
 // Limits, said as they are: the count is up to a minute late; it depends on that free relay (nobody promises it is always there); beyond a few hundred games the rounds get longer and the count later.
 const alea=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>(x%36).toString(36)).join(''),ici=()=>performance.now()/1000,R=(a,b)=>a+Math.random()*(b-a),nap=s=>new Promise(r=>setTimeout(r,s*1000));
 /** o: {relais: another relay than the public one (tests), change(state): something new to show, vite: shorter rounds (tests)}. */
-export function presence(o={}){const q=o.relais??{},base=`${q.secure===false?'ws':'wss'}://${q.host??'0.peerjs.com'}:${q.port??443}${q.path??'/'}peerjs?key=${q.key??'peerjs'}`,vite=o.vite??1;
+function presence(o={}){const q=o.relais??{},base=`${q.secure===false?'ws':'wss'}://${q.host??'0.peerjs.com'}:${q.port??443}${q.path??'/'}peerjs?key=${q.key??'peerjs'}`,vite=o.vite??1;
 let ws=null,place=0,n=null,vu=-1e9,fini=true,rate=0,coeur=0,tour=0,vie=0,was='',essais=0;
 const lache=s=>{if(!s)return;s.onmessage=s.onclose=s.onerror=null;s.onopen=()=>s.close();try{s.close()}catch{}};
 /** Tries to sit on the seat i: its thread, 'pris' (somebody is there), '' (the relay does not answer). */
@@ -34,7 +34,7 @@ globalThis.addEventListener?.('pagehide',pars);globalThis.addEventListener?.('pa
 return{etat,pars,get place(){return place},get essais(){return essais}}}
 let P=null;
 /** THE ONE DOOR: the players online, {n, la}. n is null when it is not known: then it is not shown. The day the game is on Steam, its own counter is read here (number of current players), nothing else changes. */
-export const enLigne=()=>P?.etat()??{n:null,la:false};
+const enLigne=()=>P?.etat()??{n:null,la:false};
 const CSS=`#enligne{display:none;position:fixed;right:96u;top:15u;z-index:8;align-items:center;gap:9u;color:#ffd35c;font:600 20u/1.2 Affiche,"Segoe UI",sans-serif;text-shadow:0 0 10u rgba(16,8,20,.95),0 0 3u rgba(16,8,20,.8);pointer-events:none;white-space:nowrap}#enligne.la{display:flex}#enligne i{width:9u;height:9u;border-radius:50%;background:#ffce45;animation:eli_bat 3.2s ease-in-out infinite}#enligne.hors{color:#b3a2ae}#enligne.hors i{background:#8d7c88;animation:none}@keyframes eli_bat{0%,100%{opacity:1;transform:none}50%{opacity:.42;transform:scale(.78)}}@media(max-height:480px){#enligne{right:44u;top:5u;font-size:17u}}`.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');
 /** The small yellow dot, top right of the main menu, of the search and of the lobby. c: {started()}. */
 export function compteur(c){const s=document.createElement('style');s.textContent=CSS;document.head.append(s);const e=document.createElement('div');e.id='enligne';e.innerHTML='<i></i><span></span>';document.body.append(e);const t=e.lastChild,ne=performance.now(),vu=id=>document.getElementById(id);

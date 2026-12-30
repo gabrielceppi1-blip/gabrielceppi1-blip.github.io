@@ -3,7 +3,7 @@ import * as T from 'three';
 import {v3} from './monde.js';
 import {pose} from './reperes.js';
 import {APPELS,RADIO,suite} from './dialogues.js';
-export const TOUTES=15;
+const TOUTES=15;
 const PHONE='<path d="M8 10c4-5 28-5 32 0 2 3 2 7 1 10l-9 1-1-6c-5-1-9-1-14 0l-1 6-9-1c-1-3-1-7 1-10z"/><path d="M16 22h16l6 14v7H10v-7z"/><circle cx="24" cy="32" r="5" fill="#14110a" opacity=".55"/>',PATH=new Path2D('M8 10c4-5 28-5 32 0 2 3 2 7 1 10l-9 1-1-6c-5-1-9-1-14 0l-1 6-9-1c-1-3-1-7 1-10zM16 22h16l6 14v7H10v-7z');
 const CSS=`#tel_ici{display:none;position:absolute;transform:translate(-50%,-100%);font-size:12px;font-weight:700;color:#fff;text-align:center;white-space:nowrap;text-shadow:0 1px 3px #000}#tel_ici span{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 3px;color:#14110a;background:#ffd34d;border-radius:50%;animation:telb .8s infinite}@keyframes telb{0%,60%,100%{transform:none}10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}}body.achat #tel_ici,body.pin #tel_ici,body.film #tel_ici{display:none!important}`;
 /** c: {W, AI, G, V, scene, body, camera, film, say, log, pay, tone, sound, net, event}. */

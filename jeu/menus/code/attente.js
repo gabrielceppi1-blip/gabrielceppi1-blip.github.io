@@ -6,7 +6,7 @@ import {doux,image} from './autour.js';
 const esc=t=>String(t??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 /** How long, in seconds: [least, most]. */
 const DUREE={solo:[15,90],duo:[15,90],trio:[15,90],esc:[8,25],tournoi:[12,35],inf:[12,35]},AUTRES=[12,40],CERCLES=[30,60,90];
-export const royale=m=>/^(solo|duo|trio)$/.test(m);
+
 /** m: the mode, tot: the places (me included), camps: [with me, against me] or null. R: the dice.
  * Gives {D, T (when the lobby is found), ms (its ping), E: [{t, k, …}] in the order of time}: k = 'cercle' (v: under how many ms), 'plein' (a lobby at v ms, no place left), 'salon' (v), 'entre' (i: the place, x: -1 = the one who stays, else the number of a passer-by, v: his ms), 'part' (i), 'fin'. Times in seconds. */
 export function plan(m,tot,camps=null,R=Math.random){const[a,b]=DUREE[m]??AUTRES,D=a+(b-a)*R()**1.2,E=[],u=(p,q)=>p+R()*(q-p),grande=tot>24,T=Math.min(grande?11:7,Math.max(2.4,D*u(.16,.30)));
@@ -41,7 +41,7 @@ export function attente(e,d){if(!mis){mis=true;const s=document.createElement('s
  const P=d.plan,niv=d.tot>24?'niv. ':'niveau ',f={conf:'confirme',esc:'escarmouche',tournoi:'escarmouche',inf:'infecte',solo:'royale',duo:'royale',trio:'royale'}[d.m],u0=!d.im&&f?image(f):d.im,li=(a,b)=>Array.from({length:b-a},(_,i)=>i+a?`<i class="v"></i>`:`<i class="moi"><span>${esc(d.moi)}</span><small>${d.niv?niv+d.niv:''}</small></i>`).join(''),L=(t,a,b,c='')=>`<div><h4>${t}</h4><div class="rl${c}">${li(a,b)}</div></div>`;
  e.style.setProperty('--k',1/d.tot);e.classList.remove('salon');e.innerHTML=`<div class="at-im">${u0?`<i style="background-image:url(${u0})"><b></b></i>`:''}</div><div class="at-haut a-moyen">${esc(doux(d.up))}</div><div class="at-ou cca"><b>${esc(d.nom)}</b><span>${esc(d.sous)}</span></div><div class="rn a-moyen">On cherche une partie</div><div class="rq">${CERCLES.map((v,i)=>`<span>${i?'':'moins de '}${v} ms</span>`).join('')}</div><div class="at-trait"></div><div class="at-bas"><p class="dit"></p><p class="cte">Temps<b>0:00</b></p><p class="cpt">Les places libres sont prises par des bots.</p></div>
  <div class="cro">${d.m==='trio'?L('Ton équipe',0,3,' trois')+L('Les autres équipes',3,60,' n60'):d.camps?L('Ton équipe',0,d.camps[0])+L('En face',d.camps[0],d.tot):L('Les joueurs',0,d.tot,d.tot>24?' n60':'')}</div><button class="qi">Quitter la recherche<kbd>${d.phone?'':'Échap'}</kbd></button><button class="va" tabindex="-1">Lancer maintenant<kbd>${d.phone?'':'Entrée'}</kbd></button>`;
- const q=s=>e.querySelector(s),I=[...e.querySelectorAll('.rl i')],C=[...e.querySelectorAll('.rq span')],B=new Map;/* place → [name, his ms, when it moves] */let k=0,n=1,salon=false,fini=false,vu=0,bip=0,der=0,titre='',pad=null,T=0;
+ const q=s=>e.querySelector(s),I=[...e.querySelectorAll('.rl i')],C=[...e.querySelectorAll('.rq span')],B=new Map;/* place → [name, his ms, when it moves] */let k=0,n=1,salon=false,fini=false,vu=0,bip=0,titre='',pad=null,T=0;
  q('.qi').onclick=()=>d.quitte();q('.va').onclick=()=>presse();
  const relance=(o,c)=>{o.classList.remove(c);void o.offsetWidth;o.classList.add(c)},dit=(t,s=T)=>{const p=q('.dit');vu=s;if(p.textContent===t)return;p.textContent=t;relance(p,'neuf')},grandDit=h=>{if(h===titre)return;const v=!titre.includes('<b>')||!h.includes('<b>');titre=h;const r=q('.rn');r.innerHTML=h;if(v)relance(r,'neuf')},son=(...a)=>{const t=performance.now();if(t-bip<110)return;bip=t;d.ton?.(...a)};
  const moins=()=>d.tot-n,cercle=v=>C.forEach((c,i)=>{c.classList.toggle('ici',CERCLES[i]===v);c.classList.toggle('fait',CERCLES[i]<v)});
@@ -57,7 +57,7 @@ export function attente(e,d){if(!mis){mis=true;const s=document.createElement('s
  /** The gamepad: A to start now, B to leave. */
  function manette(){const g=[...(globalThis.navigator?.getGamepads?.()??[])].find(g=>g?.connected&&g.mapping==='standard');if(!g)return;const b=g.buttons.map(x=>x.pressed);if(!pad){pad=b;return}const a=b[0]&&!pad[0],r=b[1]&&!pad[1];pad=b;if(r)d.quitte();else if(a)presse()}
  return{presse,get n(){return n},get fini(){return fini},plan:P,/** t: the seconds counted, s: those of the clock. True once everybody is there. */
- pas(t,s){T=t;manette();if(!e.className)return false;let der_='',g=0;while(k<P.E.length&&P.E[k].t<=t){const v=P.E[k++],m=fait(v);if(m){der_=m;g++;der=t}}
+ pas(t,s){T=t;manette();if(!e.className)return false;let der_='',g=0;while(k<P.E.length&&P.E[k].t<=t){const v=P.E[k++],m=fait(v);if(m){der_=m;g++;}}
   /* when many come, the line is left time to be read */if(g&&(d.tot<25||t-vu>1)){dit(moins()&&moins()<=(d.tot>24?5:2)&&d.tot>4?`Plus que ${moins()} place${moins()>1?'s':''}`:g>1?`${g} joueurs arrivent`:`${court(der_)} arrive`)}else if(salon&&!fini&&!g&&t-vu>2.6&&moins())dit(`On attend encore ${moins()} joueur${moins()>1?'s':''}`);
   if(!fini)grandDit(salon?`<b>${n}</b> sur ${d.tot}<em>joueurs</em>`:'On cherche une partie');e.style.setProperty('--k',(n/d.tot).toFixed(4));
   const u=`${s/60|0}:${String((s|0)%60).padStart(2,'0')}`,h=q('.cte b');if(h.textContent!==u)h.textContent=u;q('.va').classList.toggle('la',t>=10&&!fini&&(P.E.at(-1).t-t>1.2));

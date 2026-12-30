@@ -3,7 +3,7 @@
 import {grand,action,lien,mots,ligne,objets,p,colonnes,suite as sous} from './affiche.js';
 import {LOTS,IDS,duJour,prixDe} from './packs.js';
 import {MONTRES,MODELES} from './montres.js';
-import {CAMOS,RARES} from './camos.js';
+import {CAMOS} from './camos.js';
 import {TENUES} from './vitrine.js';
 import {PARTS,PLACES} from './fusils.js';
 import {FONDS} from './boutique.js';
@@ -25,7 +25,7 @@ body.affiche #menu:has(.vt-l) .vt-s:not(.vt-q *){bottom:262u}body.affiche #menu 
 #menu .fen.a-page{background:none;border:0;padding:0}#menu .vt-q .vt-im{position:absolute;right:150u;bottom:0;height:78%;-webkit-mask:linear-gradient(#000 70%,transparent 96%);mask:linear-gradient(#000 70%,transparent 96%);pointer-events:none}#menu .vt-q .vt-li{position:absolute;left:96u;top:150u;font-size:24u;line-height:1.5}#menu .vt-q .vt-li .a-moyen{display:block;margin-bottom:10u}
 @media(max-height:480px){#menu .vt-l{bottom:0;padding:6u 44u 2u!important;gap:26u}#menu .vt-hl{display:none}body.affiche #menu:has(.vt-l) .vt-s:not(.vt-q *){bottom:166u}#menu:has(.vt-l) .a-grand{--b:270!important;font-size:calc(min(var(--t),150)*var(--u))}#menu:has(.vt-s) .a-mots{flex-flow:column wrap;max-height:164u;column-gap:70u}#menu .vt-d{right:44u;top:80u}#menu .vt-q .vt-li{left:44u;top:70u}}
 `;
-const esc=t=>String(t??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])),bas1=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const bas1=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const RAYONS=[['','À la une'],['packs','Packs'],['persos','Personnages'],['vives','Peintures'],['emblemes','Emblèmes'],['montres','Montres'],['fonds','Cartes']];
 /** The main action, or a plain word when it is already done. */
 const mets=(on,fait,t,d)=>on?`<span class="a-moyen">${fait}</span>`:action(t,d);

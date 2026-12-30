@@ -37,7 +37,7 @@ export function veille(c){let rendu=0;c.addEventListener('webglcontextrestored',
 export function modeste(gl){let s='';try{const x=gl.getExtension('WEBGL_debug_renderer_info');s=String(gl.getParameter(x?x.UNMASKED_RENDERER_WEBGL:gl.RENDERER))}catch{}C3D.carte=s;return juge(s)}
 /** Firefox does not say the true name: « GeForce GTX 980, or similar » stands for every recent NVIDIA card, an RTX 4070 too, and « Radeon R9 200 Series, or similar » for the AMD ones. */
 const cachee=s=>/or similar/i.test(s)&&/GTX 980|R9 200/i.test(s);
-export const juge=s=>cachee(s)?0:/SwiftShader|llvmpipe|Basic Render|WARP/i.test(s)?navigator.webdriver?0:2:/Intel/i.test(s)&&!/\bArc\b/i.test(s)||/Radeon(\(TM\)|™)? ?(\(TM\) )?(Graphics|HD|R[2-9]\b|(RX )?Vega (3|5|6|7|8|9|10|11)\b|\d{3}M\b)/i.test(s)||/GeForce (GT\b|MX|G?\d{3}M?X?\b|GTX? ?[4-9]\d\d(M|\b)|GTX 1050)|Quadro (K|M|P)\d{3}\b|Adreno|Mali|Apple M1\b(?! (Pro|Max|Ultra))/i.test(s)?1:0;
+const juge=s=>cachee(s)?0:/SwiftShader|llvmpipe|Basic Render|WARP/i.test(s)?navigator.webdriver?0:2:/Intel/i.test(s)&&!/\bArc\b/i.test(s)||/Radeon(\(TM\)|™)? ?(\(TM\) )?(Graphics|HD|R[2-9]\b|(RX )?Vega (3|5|6|7|8|9|10|11)\b|\d{3}M\b)/i.test(s)||/GeForce (GT\b|MX|G?\d{3}M?X?\b|GTX? ?[4-9]\d\d(M|\b)|GTX 1050)|Quadro (K|M|P)\d{3}\b|Adreno|Mali|Apple M1\b(?! (Pro|Max|Ultra))/i.test(s)?1:0;
 /** A strong card is never left in the careful picture (CZ_PRUDENT) because a page was once closed badly, the computer switched off, or two pages were open: only when the card truly let go in the last day, or when this very page has just died. Seen on 28 Dec: an RTX 4070 played with the poorest picture for days. */
 export const forte=s=>/\bRTX\b|GTX 1(06|07|08|66)0|RX ?[679]\d{3}\b|\bArc\b|Apple M[2-9]/i.test(s);
 /** Where the picture begins: 2 a strong card, 1 most of them, 0 a modest one. */
@@ -52,7 +52,7 @@ export function poids(o){const g=o.geometry;if(!g)return[0,0];let b=0;if(!connue
 /** The same, for a picture. */
 export const poidsImage=t=>t.mipmaps?.length?t.mipmaps.reduce((s,m)=>s+(m.data?.byteLength??0),0):(t.image?.width??0)*(t.image?.height??0)*4*(t.source?.data?1:0);
 /** The great shadow, by handfuls, one over the other: the card never gets more than TRI triangles in one go. L: what may cast it; cam: a camera that sees nothing; lights: whose shadows. */
-export const TRI=5e6;
+const TRI=5e6;
 export function tranche(gl,scene,cam,lights,l,premiere){for(const o of l)o.layers.enable(31);for(const o of lights)o.shadow.needsUpdate=true;const c=gl.clear;if(!premiere)gl.clear=()=>{};try{gl.render(scene,cam)}finally{gl.clear=c;for(const o of l)o.layers.disable(31)}}
 export const lots=(L,max=5)=>{const R=[];let l=[],b=0,n=0;for(const o of L){const[x,y]=poids(o);if(l.length&&(l.length>=max||b+x>8e6||n+y>TRI)){R.push({l,b,n});l=[];b=n=0}l.push(o);b+=x;n+=y}if(l.length)R.push({l,b,n});return R};
 const versees=new WeakSet;let quad=null;
@@ -67,7 +67,7 @@ export async function verse(gl,L){const G=[];for(const o of L){const g=o.geometr
 
 // ---------- One line for all the programs, a diary, pictures by bands (28 Dec: the card let go while loading, then the whole computer) ----------
 /** The diary: what was asked of the card in the last seconds, kept in localStorage (cz_journal; the one of the opening before, when it did not end well: cz_journal_avant). fin: 'propre' when the page was closed by somebody, 'en cours' when it stopped dead. */
-export const JOURNAL={L:[],prog:0,hors:0,fait:0,h:0,note(x){this.L.push([Math.round(performance.now()/100)/10,x,String(window.CZ_ETAPE??'')]);if(this.L.length>60)this.L.shift();this.h||=setTimeout(()=>this.ecrit(),700)},
+const JOURNAL={L:[],prog:0,hors:0,fait:0,h:0,note(x){this.L.push([Math.round(performance.now()/100)/10,x,String(window.CZ_ETAPE??'')]);if(this.L.length>60)this.L.shift();this.h||=setTimeout(()=>this.ecrit(),700)},
  ecrit(fini){clearTimeout(this.h);this.h=0;mets('localStorage','cz_journal',JSON.stringify({quand:new Date().toISOString(),fin:fini===true?'carte perdue':fini??'en cours',carte:C3D.carte,prudence:window.CZ_PRUDENT??0,etape:window.CZ_ETAPE??'',mode:window.cz?.mode??'',programmes:this.prog,horsFile:this.hors,enCours:FILE_.vol,attente:FILE_.Q.length,derniers:this.L}))}};
 /** The line: vol: being made now; pic: the most there has been; souffle: the breath (ms) after each packet. */
 export const FILE_={vol:0,Q:[],souffle:30,pic:0,paquet:0,libre:0,/** true while a picture of the screen is drawn (peint): what it lacks is not waited for */image:false,/** drawings passed over because their program was not there yet; late programs that have come */saute:0,venus:0};

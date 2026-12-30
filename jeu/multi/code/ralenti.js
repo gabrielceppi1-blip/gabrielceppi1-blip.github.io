@@ -7,7 +7,7 @@
 import {v3} from './monde.js';
 const N=204,M=22,F=19,PAS=.05,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),mix=(a,b,k)=>a+(b-a)*k,lisse=k=>(k=clamp(k),k*k*(3-2*k));
 /* one line: number, x, y, z, yaw, pitch, movement, where in it, its pace, flags, weapon, speed x, speed z, life, aiming, reload, height of the eye, run, cuts */
-const U=0,X=1,Y=2,Z=3,YAW=4,PIT=5,CLIP=6,OU=7,PACE=8,FL=9,GUN=10,VX=11,VZ=12,PV=13,VISE=14,RECH=15,OEIL=16,COURT=17,COUPE=18,BAS=1,VIF=2,SOL=4,CACHE=8,NADE=16,GRIFFE=32,CIBLE=64,GLISSE=128;
+const U=0,X=1,Y=2,Z=3,YAW=4,PIT=5,CLIP=6,OU=7,PACE=8,FL=9,GUN=10,VX=11,VZ=12,PV=13,VISE=14,RECH=15,OEIL=16,COURT=17,COUPE=18,BAS=1,VIF=2,SOL=4,NADE=16,GRIFFE=32,CIBLE=64,GLISSE=128;
 /** c: {W, PP, AI, ARMS, NONE, opt, phone, scene, moi(), prete(o,f), nades, tracer, son(name, place, v), coup(name, v), poussiere(p), sang(p,d), souffle(p,r), glisse(a), marque()}. */
 export function ralenti(c){const{W,PP,AI,ARMS,NONE,opt,phone}=c,CL=Object.keys(PP.clips),IC=new Map(CL.map((k,i)=>[k,i]));
 const S={on:false,t:0,n:0,vu:'',sourd:false,occupe:false,vise:0,fini:null,d:null};let D=null,TT=null,CT=null,num=0,lu=0,acc=0;

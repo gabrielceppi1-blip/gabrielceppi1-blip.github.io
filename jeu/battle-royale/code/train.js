@@ -16,14 +16,14 @@ for(const[n,h]of CARS){const o=new T.Group,q=models[n]??={near:W.single(n),far:W
   const b=new T.Mesh(new T.PlaneGeometry(4.6,h*2.2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:blob,color:0,transparent:true,opacity:.75,depthWrite:false}));b.position.y=.13;b.renderOrder=1;o.add(b);
   const c={n,h,back,o,near:a,far:f,e,p:v3(),yaw:0,pitch:0,on:false,was:null};e.car=c;cars.push(c);W.movers.push(e);scene.add(o);o.visible=false}
 for(const x of[-.92,.92]){feu(cars[0].o,x,2.02,-6.52,new T.Color(1.6,1.35,.95),1.1);feu(cars.at(-1).o,x*1.35,1.75,cars.at(-1).h-.02,new T.Color(1.5,.12,.06),.34)}
-const LONG=back+13;let s=A+60+Math.random()*(B-A-60),wait=0,tours=0,horned=-1,bells=0;
+const LONG=back+13;let s=A+60+Math.random()*(B-A-60),wait=0,horned=-1,bells=0;
 const S=W.PL.rail.passages.map(p=>({s:near(p[0],p[1]),x:p[0],z:-p[1]})),red=new T.MeshBasicMaterial({color:new T.Color(6,.25,.12),toneMapped:true,side:T.DoubleSide}),round=new T.CircleGeometry(.115,16);
 const signals=(W.PL.inst.feu_passage??[]).map(([x,y,z,d])=>{const g=new T.Group;g.position.set(x,z,-y);g.rotation.y=d*Math.PI/180;const l=[-.46,.46].map(k=>{const m=new T.Mesh(round,red);m.position.set(k,3.04,.30);g.add(m);return m});g.visible=false;scene.add(g);return{g,l,c:S.reduce((a,b)=>Math.hypot(a.x-x,a.z+y)<Math.hypot(b.x-x,b.z+y)?a:b)}});
 function pose(c){const m=s-c.back,on=m>A-c.h&&m<B+c.h;c.on=on;const e=c.e;if(!on){if(e.lo>-800){e.lo=-900;e.hi=-899;e.y=-900}c.o.visible=false;c.was=null;return}
   at(m+c.h*.68,u);at(m-c.h*.68,w);const x=(u.x+w.x)/2,z=(u.z+w.z)/2,y=(u.y+w.y)/2+.02,yaw=Math.atan2(-(u.x-w.x),-(u.z-w.z));
   const q=c.was??={};q.x=c.first?x:c.p.x;q.y=c.first?y:c.p.y;q.z=c.first?z:c.p.z;q.yaw=c.first?yaw:c.yaw;c.first=false;c.p.set(x,y,z);c.yaw=yaw;c.pitch=Math.atan2(u.y-w.y,Math.hypot(u.x-w.x,u.z-w.z));e.x=x;e.y=y;e.z=z;e.c=Math.cos(yaw);e.s=Math.sin(yaw);e.lo=y;e.hi=y+shape[c.n].hi;e.dx=x-q.x;e.dz=z-q.z}
 /** Moves all the wagons; one small step at a time so that nobody goes through a wall. */
-function move(dt){if(wait>0){wait-=dt;if(wait<=0){s=A-6;tours++;for(const c of cars)c.first=true;api.start?.(cars)}return}s+=SPEED*dt;for(const c of cars)pose(c);if(s-LONG>B)wait=GAP}
+function move(dt){if(wait>0){wait-=dt;if(wait<=0){s=A-6;for(const c of cars)c.first=true;api.start?.(cars)}return}s+=SPEED*dt;for(const c of cars)pose(c);if(s-LONG>B)wait=GAP}
 /** Carries a point standing on a wagon to where the wagon has gone. */
 function carry(e,p){const c=e.car,q=c.was;if(!c.on||!q)return null;const x=p.x-q.x,z=p.z-q.z,d=c.yaw-q.yaw,k=Math.cos(d),n=Math.sin(d);return u.set(c.p.x+x*k+z*n-p.x,c.p.y-q.y,c.p.z-x*n+z*k-p.z)}
 /** Inside the tunnel: how far under the hill a wagon's point is. */

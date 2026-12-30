@@ -1,5 +1,6 @@
 # Fichiers de « armes »
 Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
+- `aide_visee.js` (1 Ko) A little help for a thumb or a stick
 - `armes_neuves.js` (2 Ko) The weapons of version 1.9, one list for each workshop
 - `arsenal.js` (67 Ko) The page ARSENAL of version 1.9.1
 - `arsenal_scene.js` (4 Ko) Behind the weapon of the ARSENAL: the picture of the poster and its immense word, drawn in the scene itself, s
@@ -27,4 +28,3 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `tir_main.js` (16 Ko) What the hand feels
 - `tir_marque.js` (5 Ko) The mark in the middle of the screen when a bullet hits, and the short note of an elimination
 - `tir_recul.js` (3 Ko) The climb of the eye when a weapon goes off, and the cross in the middle of the screen
-- `aide_visee.js` (1 Ko) The view turns more slowly near an enemy, with a pad or a finger only

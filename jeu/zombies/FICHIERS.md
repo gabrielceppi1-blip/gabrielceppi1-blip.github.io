@@ -27,7 +27,7 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `finale_plans.js` (2 Ko) The great ending, on paper
 - `finale_scene.js` (13 Ko) What the great ending needs around its objects
 - `finales.js` (1 Ko) The two great endings of round 100, side by side until the player says which one stays (then
-- `forge.js` (17 Ko) Against the dead
+- `forge.js` (16 Ko) Against the dead
 - `manches.js` (3 Ko) What each round is made of
 - `quetes.js` (21 Ko) Small quests all along a match against the dead
 - `recrues.js` (5 Ko) Soldiers hired for good against the dead

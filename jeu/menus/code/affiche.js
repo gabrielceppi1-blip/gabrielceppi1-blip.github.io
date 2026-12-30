@@ -14,8 +14,6 @@
 import {bytes} from './monde.js';
 const F=window.FICHIERS??{};
 /** Width of each letter of the enormous face, in hundredths of its size. */
-const LARG={A:44,B:43,C:42,D:43,E:32,F:31,G:43,H:43,I:20,J:27,K:43,L:33,M:63,N:48,O:44,P:42,Q:44,R:43,S:41,T:38,U:43,V:44,W:67,X:46,Y:45,Z:35,f:28,i:19,j:21,l:19,m:62,r:30,t:26,w:65,c:39,s:39,z:36,'î':19,'ï':19,'œ':64,'É':32,'È':32,' ':15,'-':21,'.':17,',':15,'’':17,'!':19,'?':32,1:24};
-const chasse=t=>{let n=0;for(const c of t)n+=(LARG[c]??41)/100-.012;return n};
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 /** The enormous word (its text is not HTML). */
 export function grand(t,{s=36,b=345,cl='',st=''}={}){t=String(t);const w=78;return`<h1 class="a-grand ${cl}" style="--t:${s};--b:${b};font-stretch:${w.toFixed(0)}%;${st}">${esc(t)}</h1>`}
@@ -41,7 +39,7 @@ export function pose(e,h){const nom=b=>(b.className.replace(/\b(ici|a-tire)\b/g,
  for(const n of[...e.childNodes])if(n!==scene)n.remove();if(scene.parentNode!==e)e.prepend(scene);scene.insertAdjacentHTML('afterend',h);const L=e.querySelectorAll('.ici');for(const b of L)if(!avant.has(nom(b)))b.classList.add('a-tire');
  montre(e.querySelector('.a-fond')?.dataset.afond??'')}
 /** Another still picture (none: the live scene), without drawing the page again. */
-export function montre(k){if(!scene)return;if(k){const q=plan(k,'');if(q.parentNode!==scene)scene.append(q);if(k!==vu){scene.append(q);void q.offsetWidth;q.classList.add('la')}else q.classList.add('la')}
+function montre(k){if(!scene)return;if(k){const q=plan(k,'');if(q.parentNode!==scene)scene.append(q);if(k!==vu){scene.append(q);void q.offsetWidth;q.classList.add('la')}else q.classList.add('la')}
  if(k!==vu){const va=vu;vu=k;opaque=k?performance.now()+500:0;/* the one that was there goes when the new one covers it */setTimeout(()=>{for(const n in plans)if(n!==vu)plans[n].classList.remove('la')},k?420:0);if(!k&&va)plans[va]?.classList.remove('la')}}
 /** True when a still picture covers everything: the scene behind need not be drawn. */
 export const plein=()=>!!vu&&!!opaque&&performance.now()>opaque&&!!plans[vu]?.children[0].complete&&!!plans[vu].children[0].naturalWidth;

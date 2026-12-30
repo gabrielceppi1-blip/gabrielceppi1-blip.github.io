@@ -10,7 +10,7 @@ import {fond} from './fond.js';import {lac,niveau,sansHerbe} from './lac.js';imp
 
 import {outilsDeux} from './deux_pose.js';
 import {nature} from './nature.js';
-import {creuse,campagne,peauQuai} from './sols_monts.js';
+import {creuse,peauQuai} from './sols_monts.js';
 import {US,usure,worn,wear,fires,hard,paned,pane,FOOT} from './murs.js';
 
 import {Capsule} from 'three/examples/jsm/math/Capsule.js';
@@ -102,9 +102,6 @@ const faite=async n=>{const d=all[n],m=new T.MeshStandardMaterial({roughness:d.r
   if(/shrub/.test(n))m.normalMap=null;const c0={'maison_bourg material_001':[2.1,2,1.88],'immeuble_pierre material_001':[1.45,1.4,1.3],'immeuble_angle material':[1.45,1.4,1.3],'Enduit ocre':[.52,.62,.78],Tuiles:[.62,.56,.54],'Conteneur tole':[.50,.42,.36],'Peinture rouge':[.40,.055,.04],'Peinture jaune':[.85,.45,.035],Dalle:[.62,.62,.60]}[n];if(c0)m.color.setRGB(...c0);if(n==='Arme KSR')m.color.setRGB(.36,.40,.33);if(n==='Peinture blanche'){m.map=null;m.color.setRGB(.60,.60,.57)}if(/shrub/.test(n))m.color.setRGB(1.25,1.25,1.05);if(/^rock/.test(n))m.color.setRGB(.86,.96,1.0);
   if(/^(Platelage|Boulons|Fer du rail)/.test(n))Object.assign(m,{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});if(/^train_couvert (DESK|KARKAS|krisha)/.test(n))m.color.setRGB(.52,.34,.27);if(RUES.has(n)){m.side=T.DoubleSide;if(/^Ajour/.test(n))m.alphaTest=.4}
   if(/^Lumiere/.test(n)){m.emissive.setRGB(...d.teinte);m.color.setRGB(.02,.02,.02)}base[n]=m;if(++done%10===0)await step('Murs et matières…',22+38*done/names.length)};const WORN=(n,k)=>worn(n,k,!!all[n]?.verre);
-/** The same house in other clothes: walls, shutters and roof change with the number drawn for each house. */
-const SKIN=(w,v,t)=>({'Crepi creme':w,Volets:v,Tuiles:t}),VILLE=[{},SKIN('Pierre de mur','Volets bruns','Ardoises'),SKIN('Brique rouge','Volets blancs','Vieilles tuiles'),SKIN('Crepi ocre','Volets verts','Tuiles'),SKIN('Crepi clair','Volets gris','Ardoises'),SKIN('Crepi rose','Volets bruns','Vieilles tuiles'),SKIN('Crepi bleu','Volets blancs','Ardoises'),SKIN('Brique brune','Volets verts','Ardoises')];
-const VARIED={maison:VILLE,etage:[VILLE[2],VILLE[0],VILLE[4],VILLE[5],VILLE[1],VILLE[3],VILLE[7]],residence:[VILLE[4],VILLE[2],VILLE[3],VILLE[1],VILLE[5]],immeuble:[SKIN('Crepi clair','Volets gris','Tuiles'),SKIN('Brique brune','Volets','Tuiles'),SKIN('Crepi ocre','Volets bruns','Tuiles'),SKIN('Crepi gris','Volets rouges','Tuiles')],baraque:[{},{'Tole verte':'Tole grise'}],depot:[{},{'Tole depot':'Tole depot bleue'},{'Tole depot':'Tole depot jaune'}],commerce:VILLE,garage:[{},{'Brique brune':'Crepi clair'},{'Brique brune':'Brique rouge'},{'Brique brune':'Crepi ocre'}],cabane:[{},{'Planches grises':'Tole verte'}]};
 /** The streets of the valley (sols_monts.js): what a foot meets there. */let SM=null,QUAI=null;const PEAU=!!F['sol_paves_col.webp'];
 /** The materials worn only by buildings that do not stand in this valley: read when one enters the small map that has them (build). */const TARD=new Set,VIEUX=/^(maison|etage|residence|immeuble|commerce|garage|epicerie|mairie|manoir|villa|chalet|isba|longere|ferme_|vieille|grange|bricole|cabane|cabanon|baraque|caserne|station|controle|depot|entrepot|hangar|usine|prefa|hall_acier|halle|bunker|mirador|guet|poste_radar|silo)/,COMMUN=/^(Dalle|Paves|Planche|Beton|Brique|Pierre|Crepi|Volets|Tuiles|Ardoises|Vieilles|Tole|Enduit|Sol|Bois|Fer)/;
 /** Asked for before its pictures are there: plain for a moment, then as it should be. */
@@ -142,7 +139,7 @@ function geometry(p,bin,baked){if(p.geo)return p.geo;const g=new T.BufferGeometr
   g.setIndex(new T.BufferAttribute((p.w?new Uint32Array(bin,p.x,p.i):new Uint16Array(bin,p.x,p.i)).slice(),1));g.computeBoundingSphere();return g}
 const A=PEAUX.A={},DE={};for(const f of files)for(const n in f.D.assets){A[n]={...f.D.assets[n],get bin(){return f.bin},name:n};DE[n]=f.n}
 /** The files of these objects, open before one builds with them. */const ouvre=async L=>{const N=[...new Set(L.map(n=>n==='?meubles'?'plus_dedans_meubles':DE[n]).filter(Boolean))];await la(N.map(n=>n+'.bin'));return prepare(N)};
-/** What one waits for, said to whoever shows it: suivi(kind, done, all); bouge: the last time something came. */let suivi=null,bouge=0,part=null;const avance=(...a)=>{bouge=performance.now();try{suivi?.(...a)}catch{}};
+/** What one waits for, said to whoever shows it: suivi(kind, done, all); bouge: the last time something came. */let suivi=null,bouge=0;const avance=(...a)=>{bouge=performance.now();try{suivi?.(...a)}catch{}};
 /** These things and the leaves of their doors. */
 const avec=inst=>{const S=new Set;for(const n in inst)if(A[n]){S.add(n);for(const q of A[n].battants??[])if(A[q.m])S.add(q.m)}return S};
 /** The files that these objects need and that are not there yet. */
@@ -189,7 +186,7 @@ function*missing(o,f,out,a,petit=8e-4,pres=.13,haut=1e9){const A=v3(),B=v3(),C=v
   for(let i=0;i<f.length;i+=9){if(i%2700===0)yield;A.fromArray(f,i);B.fromArray(f,i+3);C.fromArray(f,i+6);N.crossVectors(ab.subVectors(B,A),ac.subVectors(C,A));if(N.length()<petit||A.y>haut&&B.y>haut&&C.y>haut||haut<1e9&&Math.abs(N.y)>.7*N.length()||a.battants&&Math.abs(N.y)<.6*N.length()&&devant(a,A,B,C))continue;
     let k=0;for(const[x,y]of SPOTS){P.copy(A).addScaledVector(ab,x).addScaledVector(ac,y);if(!o.near(P,pres)&&++k>2)break}if(k>2)both(f,i,out)}}
 const SPOTS=[[1/3,1/3],[.1,.1],[.8,.1],[.1,.8]];
-const CELL=16;let grid=new Map,solids=[],kinds=[];const m4=new T.Matrix4,q4=new T.Quaternion,UP=v3(0,1,0);
+const CELL=16;let grid=new Map,solids=[],kinds=[];
 
 /** How much the deck of a bridge climbs along a parapet: it leans with the road, no steps. */
 
@@ -224,22 +221,12 @@ function matieres(){const L=[];for(const k of kinds)if(k.count)for(const l of k.
 function everything(){for(const c of chunks)c.levels.forEach((l,i)=>l.object.visible=l.object.castShadow);for(const k of kinds){for(const L of k.layers){L.n=0;if(L.l===(k.tree&&k.has.far?'far':k.house&&k.has.moyen?'moyen':'near'))for(let i=0;i<k.count;i++)add(L,k,i)}flush(k)}}
 // ---------- Roads and bridges ----------
 await step('Routes et ponts…',74);
-let cells=new Map;const fixed=new T.Group;scene.add(fixed);let tarmac;
+let cells=new Map;const fixed=new T.Group;scene.add(fixed);
 {const asphalt=new T.MeshStandardMaterial({map:await tex('route.webp',true),roughness:.93,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});if(!phone&&!LEGER){asphalt.normalMap=await tex('route_relief.webp',0);asphalt.normalScale.set(1,-1)}
  asphalt.onBeforeCompile=s=>{s.uniforms.ombre=uOmbre;s.uniforms.d1={value:terre};s.vertexShader=VW(s.vertexShader).replace('varying vec3 vW;','varying vec3 vW;attribute float bord;varying float vB;').replace('#include <project_vertex>','vB=bord;\n#include <project_vertex>');s.fragmentShader=FR(s.fragmentShader,'uniform sampler2D ombre,d1;varying float vB;','').replace('#include <map_fragment>',`#include <map_fragment>
    {vec3 d=texture2D(d1,vW.xz*.27).rgb;float n=dot(d,vec3(1.3));float e=abs(vB);diffuseColor.rgb*=1.25;if(e<1.5)diffuseColor.a=smoothstep(1.,.88,e+(n-.3)*.26+max(0.,texture2D(d1,vW.xz*.061).g*2.6-.62)*.55);diffuseColor.rgb=mix(diffuseColor.rgb,d*1.1,smoothstep(.72,.98,e+(n-.3)*.3)*.6);}`);NAT.usure(s,'abs(vB)')};
- hard(asphalt,null,phone||LEGER);const edge=(L,k,x,y)=>{let d=9;L.forEach((r,i)=>{if(i!==k)for(let j=1;j<r.length;j++){const a=r[j-1],b=r[j];if(Math.abs(x-a[0])+Math.abs(y-a[1])>14)continue;const u=b[0]-a[0],v=b[1]-a[1],t=Math.min(1,Math.max(0,((x-a[0])*u+(y-a[1])*v)/(u*u+v*v||1)));d=Math.min(d,Math.hypot(x-a[0]-u*t,y-a[1]-v*t))}});return Math.min(1,Math.max(.4,d-2.1))};
- tarmac=async(routes,ponts,to)=>{if(PEAU&&routes.length){const o=await campagne(routes,ponts,petite?null:SM,{tex,terrain,ombre:uOmbre,phone:phone||LEGER});if(o)to.add(o)}routes.forEach((r,ri)=>{const P=[],Q=[],U=[],B=[],X=[],S=[];let dist=0;const f=ponts[ri]??[];
-  r.forEach((p,i)=>{const a=r[Math.max(0,i-1)],b=r[Math.min(r.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/l,dy=(b[1]-a[1])/l;if(i)dist+=Math.hypot(p[0]-r[i-1][0],p[1]-r[i-1][1]);const br=f[i]||f[i-1]||f[i+1];
-   for(const s of[-1,-.33,.33,1]){const X0=p[0]-dy*s*3.3,Y0=p[1]+dx*s*3.3,h=br?p[2]:Math.max(p[2]-.03,terrain(X0,-Y0));P.push(X0,h+.035+ri*.004,-Y0);Q.push(0,1,0);U.push(.5-s*.48,dist/13);B.push(br?0:s*edge(routes,ri,X0,Y0))}
-   if(i<r.length-1)for(let k=0;k<3;k++){const o=i*4+k;X.push(o,o+4,o+1,o+1,o+4,o+5)}
-   if(i<r.length-1){const q=r[i+1],s={x:p[0],z:-p[1],dx:q[0]-p[0],dz:-(q[1]-p[1]),y0:p[2],y1:q[2],w:f[i]||f[i+1]?3.75:3.25,b:f[i]||f[i+1]};s.l2=s.dx**2+s.dz**2;for(let a=Math.floor((Math.min(p[0],q[0])-4)/8);a<=Math.floor((Math.max(p[0],q[0])+4)/8);a++)for(let b=Math.floor((Math.min(-p[1],-q[1])-4)/8);b<=Math.floor((Math.max(-p[1],-q[1])+4)/8);b++){const c=a*4096+b;(cells.get(c)??cells.set(c,[]).get(c)).push(s)}
-     if(s.b)S.push([p,q])}});
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Q,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setAttribute('bord',new T.Float32BufferAttribute(B,1));g.setIndex(X);const o=new T.Mesh(g,asphalt);o.receiveShadow=true;o.renderOrder=1;if(!PEAU)to.add(o);
-  // The slab of the bridges.
-  const V=[],W=[];for(const[p,q]of S){const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nx=-(q[1]-p[1])/l*3.72,ny=(q[0]-p[0])/l*3.72,c=(a,s,y)=>[a[0]+nx*s,a[2]+y,-(a[1]+ny*s)],quad=(a,b,c,d)=>{V.push(...a,...b,...c,...a,...c,...d);const h=l/3;W.push(0,0,h,0,h,1,0,0,h,1,0,1)};
-   quad(c(p,-1,.0),c(q,-1,.0),c(q,1,.0),c(p,1,.0));quad(c(p,1,-.55),c(q,1,-.55),c(q,-1,-.55),c(p,-1,-.55));quad(c(p,-1,-.55),c(q,-1,-.55),c(q,-1,0),c(p,-1,0));quad(c(q,1,-.55),c(p,1,-.55),c(p,1,0),c(q,1,0))}
-  if(V.length){const h=new T.BufferGeometry();h.setAttribute('position',new T.Float32BufferAttribute(V,3));h.setAttribute('uv',new T.Float32BufferAttribute(W,2));h.computeVertexNormals();const m=material('Beton','air','x').clone();m.onBeforeCompile=material('Beton','air','x').onBeforeCompile;const o=new T.Mesh(h,m);o.castShadow=o.receiveShadow=true;o.userData.pont=1;to.add(o)}})}}
+ hard(asphalt,null,phone||LEGER);
+ }
 /** The road under a point: height, or null. */
 function road(x,z){const c=cells.get(Math.floor(x/8)*4096+Math.floor(z/8));if(!c)return null;let best=null,bd=1e9;for(const s of c){const t=Math.min(1,Math.max(0,((x-s.x)*s.dx+(z-s.z)*s.dz)/s.l2)),d=Math.hypot(x-s.x-s.dx*t,z-s.z-s.dz*t);if(d<s.w&&d<bd){bd=d;best=s;best.h=s.y0+(s.y1-s.y0)*t+.03}}return best}
 /** The ground for somebody whose feet are at y: the deck of a bridge, or what is below. */
@@ -287,7 +274,7 @@ const etage=(x,z,y=(here.K.y0??5)+2)=>{dr.origin.set(x,y,z);const h=shot(dr,14,n
 let batie=false,encours=null,ratee=false,vue=true,amorcee=false;const grands=()=>M2?ILE2.avant().filter(n=>F[n]?.attend):[...besoin(PL.inst),...Object.keys(F).filter(n=>F[n]?.tard===2||F[n]?.tard===4&&!/^(esc_|plus_maison_kit)/.test(n)),'horizon_2.bin'].filter(n=>F[n]?.attend);
 /* the page really breathes here, whatever the slice */
 /** Its files only, quietly: somebody will want it soon. */const amorce=()=>{if(batie||encours||amorcee||here)return;amorcee=true;Promise.all(grands().map(n=>la(n))).catch(()=>{}).finally(()=>{amorcee=false})};
-async function vallee(){if(batie)return;return encours??=(async()=>{if(here||petite)throw Error('la grande map : pas d’ici');if(ratee)throw Error('la grande map : page à recharger');await arrive(grands());ratee=true;avance('bati',.06,1);await ILE2.batis({scene,gl,W:{A,toutes:all,nat:NAT,temps,tex:(n,s,o)=>tex(n,s,o)},A,DE,NAT,tex,la,bytes,uSol,uOmbre,uHaut,temps,eye,nail,leaf,PL,octree:octreeDoux,ouvre,avance:k=>avance('bati',k,1),PEAUX,BOITES,peaux});batie=true;ratee=false;avance('bati',1,1);})().finally(()=>{encours=null;part=null})}
+async function vallee(){if(batie)return;return encours??=(async()=>{if(here||petite)throw Error('la grande map : pas d’ici');if(ratee)throw Error('la grande map : page à recharger');await arrive(grands());ratee=true;avance('bati',.06,1);await ILE2.batis({scene,gl,W:{A,toutes:all,nat:NAT,temps,tex:(n,s,o)=>tex(n,s,o)},A,DE,NAT,tex,la,bytes,uSol,uOmbre,uHaut,temps,eye,nail,leaf,PL,octree:octreeDoux,ouvre,avance:k=>avance('bati',k,1),PEAUX,BOITES,peaux});batie=true;ratee=false;avance('bati',1,1);})().finally(()=>{encours=null;})}
 const ISLE={H,chunks,grid,solids,kinds,cells,doors,cranes,inst:PL.inst,shops:PL.shops,sol,ombre,hauteur};let here=null,extra=null;
 const visible=v=>{for(const c of ISLE.chunks)c.visible=v;for(const k of ISLE.kinds)for(const L of k.layers)for(const m of L.ms)m.visible=v&&m.count>0;if(!v)FOND.cache();fixed.visible=v;vue=v};
 /** Leaves the island for a small map, or comes back (null). */

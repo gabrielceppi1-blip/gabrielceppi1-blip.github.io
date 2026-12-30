@@ -2,7 +2,7 @@
 import {N as COTE27} from './commun27.js';
 const F=window.FICHIERS??{},mem=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch{}},tab=(k,v)=>{try{if(v===undefined)return sessionStorage[k];sessionStorage[k]=v}catch{}};
 /** true on the day MONTAMBRE 2 is finished: it takes the place of the first one for everybody, and there is no choice any more (order of 28 Dec). Until then only whoever comes by the address …/#m2 does, for as long as his tab is open. */
-export const OUVERTE=!!window.M2_OUVERTE;/* the page of the link says it (outils/lien.py, --normal) */
+const OUVERTE=!!window.M2_OUVERTE;/* the page of the link says it (outils/lien.py, --normal) */
 if(/^#m2/.test(location.hash)&&!tab('cz_m2')){tab('cz_m2','1');/* he came for it: it is the one in place, until he chooses */mem('cz_ile','3')}
 /** The files of the map are in this link. */
 export const LA=!!F['m2_placements.json'];
@@ -37,6 +37,6 @@ export const DEPART=GRANDE?{x:JEU.x,z:JEU.z,r:JEU.r}:M2?{x:-11,z:55,r:826}:{x:0,
 /** Once the map is read (m2j_zone.js, pose): the first circle is the ground of the match (JEU), the first two closings follow. The first MONTAMBRE 2 keeps its own numbers. */
 export function regle(B,depart){if(depart)SOL2.depart.splice(0,3,depart[0],depart[1],depart[2]??.6);if(!GRANDE||!B?.length)return;Object.assign(DEPART,{x:JEU.x,z:JEU.z,r:JEU.r});const P=PHASES2,borne=(v,a,b)=>Math.round(Math.min(b,Math.max(a,v)));P[0][2]=borne(DEPART.r*.62,420,720);P[1][2]=borne(P[0][2]*.53,230,380);P[0][1]=borne(2*(DEPART.r-P[0][2])/8.2,60,130);P[1][1]=borne(2*(P[0][2]-P[1][2])/8.2,45,85)}
 /** Plain name of a file → its name in the link when this map is on. */
-export const FICHIERS2={'hauteur.bin':'m2_hauteur.bin','placements.json':'m2_placements.json','carte.webp':'m2_plan.webp','ind_signes_col.webp':'m2_signes_col.webp'};
+const FICHIERS2={'hauteur.bin':'m2_hauteur.bin','placements.json':'m2_placements.json','carte.webp':'m2_plan.webp','ind_signes_col.webp':'m2_signes_col.webp'};
 /** Before anybody reads them: the files of MONTAMBRE 2 take the plain names (they are fetched now, and only now). */
 export function prend(){if(!M2)return;for(const n in FICHIERS2){const p=F[FICHIERS2[n]];if(!p)continue;window.CZ_PLEIN?.delete(n);if(!p.attend){F[n]=p;continue}F[n]={n,z:p.z,attend:Promise.resolve(p.attend).then(()=>{F[n]=F[FICHIERS2[n]]})};F[n].attend.catch(()=>{})}}

@@ -8,6 +8,7 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `bitume30.js` (8 Ko) bitume30.js : la matiere des routes (ages du bitume, joints, rustines, tranchees, fissures, traces, caniveau, 
 - `ciel.js` (7 Ko) The sky of an hour and of a weather (heure.js)
 - `clarte.js` (14 Ko) The light that comes back
+- `dedans27.js` (5 Ko) DEDANS27 : l'interieur des maisons de MONTAMBRE 2, clair et propre
 - `eau.js` (6 Ko) A lake or the sea
 - `feu.js` (6 Ko) Explosions
 - `foule.js` (22 Ko) Many of the same thing, at the right weight
@@ -19,9 +20,9 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `lots.js` (13 Ko) Fewer draws, the same picture
 - `monts3.js` (25 Ko) The country around the great map
 - `murs.js` (21 Ko) The wear of everything that is built
-- `murs2.js` (10 Ko) The skin of the new houses
+- `murs2.js` (11 Ko) The skin of the new houses
 - `nature.js` (42 Ko) Nature
-- `nettete.js` (16 Ko) « Netteté et vitesse »: the world is drawn smaller than the screen, and the full picture is built again from i
+- `nettete.js` (13 Ko) « Netteté et vitesse »: the world is drawn smaller than the screen, and the full picture is built again from i
 - `niveaux.js` (2 Ko) The three weights of the picture
 - `nuages.js` (9 Ko) True clouds
 - `pieces.js` (3 Ko) The rooms, at every hour

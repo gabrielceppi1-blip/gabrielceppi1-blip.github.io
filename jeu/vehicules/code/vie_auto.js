@@ -1,6 +1,6 @@
 // What a damaged vehicle can still do, and how it is mended: a plate kept in hand for three seconds beside it, or a stop at a petrol station.
 /** Seconds beside it, part of its life one plate gives back, how far a station reaches (m), under what life the engine suffers. */
-export const POSE=3,PART=.40,PORTEE=15,FAIBLE=.40;
+const POSE=3,PART=.40,PORTEE=15,FAIBLE=.40;
 /** The strength an engine still has: whole above 40 % of life, a little over half at the end; under 20 % it misses now and then. t: seconds. */
 export const force=(k,t=0)=>k>=FAIBLE?1:(.55+.45*Math.max(0,k)/FAIBLE)*(k<.2&&Math.sin(t*5.3)+Math.sin(t*3.1)>1.3?.35:1);
 /** Damage and pain of a fall that ends at v m/s: nothing under 3 m, a car keeps going after 5 m, not after 20. */

@@ -3,7 +3,7 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `anim_auto.js` (1 Ko) The people sitting in the cars
 - `corps.js` (8 Ko) The skeleton that every character shares, the man as well as the woman
 - `corps25.js` (2 Ko) The people of the 2.5
-- `executions.js` (28 Ko) The finishers
+- `executions.js` (27 Ko) The finishers
 - `femme.js` (1 Ko) The woman
 - `femmes.js` (1 Ko) The outfits of the woman, beside those of the man
 - `gestes.js` (15 Ko) What the two hands do besides shooting

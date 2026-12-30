@@ -19,7 +19,7 @@ const F=window.FICHIERS??{},RAW=`
 `;
 const qui=n=>`<svg viewBox="0 0 ${8+n*12} 28" fill="currentColor">${Array.from({length:n},(_,i)=>`<g transform="translate(${i*12} 0)"><circle cx="10" cy="7" r="5"/><path d="M2 27c0-8 3-12 8-12s8 4 8 12z"/></g>`).join('')}</svg>`;
 /** X: what the menu lends to jouer.js. */
-export function liste(X){const{me,C,c,S,esc,fr,root}=X;{const s=document.createElement('style');s.textContent=RAW.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');document.head.append(s)}
+export function liste(X){const{me,C,c,S,esc,root}=X;{const s=document.createElement('style');s.textContent=RAW.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');document.head.append(s)}
 /** What each choice says: [key, name, sentence, last taken]. With friends, only what they can play together. */
 function choix(){const n=X.groupe()?.joueurs.length??1;
  return[['solo','Solo',n>1?'Chacun pour soi, même entre amis':'80 combattants, un seul gagne',S.mode==='solo'],n!==3&&['duo',n>3?'Équipe':'Duo',n>1?`Vous ${n===2?'deux':'quatre'} contre tous les autres`:'Avec un équipier ou un ami',S.mode==='duo'||n>3&&S.mode==='trio'],n<4&&['trio','Trio',n>2?'Vous trois contre 19 équipes':n>1?'Vous deux et un bot, contre 19 équipes':'Avec deux équipiers, 27 équipes',S.mode==='trio'||n===3&&S.mode==='duo']].filter(Boolean)}

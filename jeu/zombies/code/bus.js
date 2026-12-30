@@ -5,7 +5,7 @@ import {v3} from './monde.js';
 import {Solid} from './solide.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),R=(a,b)=>a+Math.random()*(b-a);
 /** How fast, how it brakes, how long it waits, what leaving at once costs. */
-const TOP=8,ACC=1.1,BRAKE=1.5,SIDE=2,WAIT=20,PRICE=250,LANE=1,FRONT=2.88,BACK=-1.94,FLOOR=1.21,ROOF=3.41;
+const TOP=8,ACC=1.1,BRAKE=1.5,SIDE=2,WAIT=20,PRICE=250,LANE=1,FRONT=2.88,BACK=-1.94,ROOF=3.41;
 /** The two doors on the right side, along the bus. */
 const DOORS=[4.04,-3.16];
 export function omnibus({W,AI,G,V,$,scene,body,c,say,log,tone,play}){
@@ -106,7 +106,7 @@ let spin=0,sway=0;function draw(dt){if(!o)return;o.visible=B.on;if(!B.on)return;
  for(const l of beams.children)if(l.userData.stop)l.material.opacity=B.wait>0||B.v<LIM[B.s|0]-2?.95:.4;o.updateMatrixWorld();phare.position.set(0,1.7,-6.6).applyMatrix4(o.matrixWorld);phare.target.position.set(0,-.4,-20).applyMatrix4(o.matrixWorld);phare.target.updateMatrixWorld();phare.intensity=d<70?70:0;beams.visible=d<120;
  sing(dt)}
 // ---------- Its engine ----------
-let src=null,gain=null,out=null,S=null,ac=null;function listen(a,q,s){ac=a;out=q;S=s;if(!B.on){if(gain)gain.gain.setTargetAtTime(0,a.currentTime,.2);return}if(!src&&s.bus_moteur){src=a.createBufferSource();gain=a.createGain();src.buffer=s.bus_moteur;src.loop=true;src.loopStart=.06;src.loopEnd=s.bus_moteur.duration-.08;gain.gain.value=0;src.connect(gain).connect(q);src.start()}}
+let src=null,gain=null,ac=null;function listen(a,q,s){ac=a;if(!B.on){if(gain)gain.gain.setTargetAtTime(0,a.currentTime,.2);return}if(!src&&s.bus_moteur){src=a.createBufferSource();gain=a.createGain();src.buffer=s.bus_moteur;src.loop=true;src.loopStart=.06;src.loopEnd=s.bus_moteur.duration-.08;gain.gain.value=0;src.connect(gain).connect(q);src.start()}}
 function sing(){if(!gain||!ac)return;const d=c.camera.position.distanceTo(car.p),v=ride?.42:.75/(1+(d/9)**1.7);gain.gain.setTargetAtTime(v*(.65+.35*Math.min(1,B.v/5)),ac.currentTime,.15);src.playbackRate.setTargetAtTime(.85+B.v*.085+(B.v%2.7)*.05,ac.currentTime,.25)}
 /** For the network: where on the road (centimetres), speed, seconds left at the stop, next stop. */
 const state=()=>B.on?[Math.round(B.s*100),Math.round(B.v*100),Math.round(B.wait*10),B.at]:null;

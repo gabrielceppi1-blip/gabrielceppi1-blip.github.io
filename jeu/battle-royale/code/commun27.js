@@ -5,4 +5,4 @@ export const grain=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f
 export const lit=(H,x,z)=>{if(x>HORS||x<-HORS||z>HORS||z<-HORS)return -15;const c=borne(x+R,0,N-1.001),r=borne(z+R,0,N-1.001),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(H[k]*(1-b)+H[k+1]*b)*(1-a)+(H[k+N]*(1-b)+H[k+N+1]*b)*a};
 /** Inside a line of points that closes. */
 export const dedans=(P,x,y)=>{let k=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[c,d]=P[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)k=!k}return k};
-export const loinLigne=(P,x,y,ferme=true)=>{let b=1e9;for(let i=ferme?0:1;i<P.length;i++){const p=P[(i||P.length)-1],q=P[i],u=q[0]-p[0],v=q[1]-p[1],t=borne(((x-p[0])*u+(y-p[1])*v)/(u*u+v*v||1),0,1);b=min(b,hyp(x-p[0]-u*t,y-p[1]-v*t))}return b};
+

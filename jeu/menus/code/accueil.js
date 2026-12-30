@@ -25,7 +25,7 @@ const CHEV=s=>`<svg viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke
 /** Modes that have a band of their own: the quick match never draws them. */
 const SEULS=/^(conf|esc|tournoi)$/;
 /** X: what the menu lends (its own state S, its drawing, its small pieces). */
-export function accueil(X){const{me,C,c,V,F,S,bg,url,fr,esc,title}=X,root=document.getElementById('menu');{const s=document.createElement('style');s.textContent=RAW.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');document.head.append(s)}
+export function accueil(X){const{me,C,c,F,S,bg,url,fr,esc}=X,root=document.getElementById('menu');{const s=document.createElement('style');s.textContent=RAW.replace(/(-?\d*\.?\d+)u\b/g,'calc($1*var(--u))');document.head.append(s)}
 const modes=()=>c.modes??[],mode=k=>modes().find(m=>m.id===k),cartes=()=>(c.maps??[]).filter(k=>!k.esc),pick=a=>a[Math.random()*a.length|0],court=m=>m.t.replace(' par équipe','').replace('Recherche et destruction','Recherche, destruction');
 const ordinaires=()=>modes().filter(m=>!SEULS.test(m.id));
 /** The modes that are ticked; at first the four of always. */

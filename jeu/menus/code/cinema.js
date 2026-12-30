@@ -1,5 +1,5 @@
 // Small films played inside the match: black bars, a camera that moves, words at the bottom. Nobody can act or be hurt meanwhile.
-import * as T from 'three';
+
 import {v3} from './monde.js';
 const smooth=k=>{k=Math.min(1,Math.max(0,k));return k*k*(3-2*k)};
 const CSS=`#cine{display:none;position:fixed;inset:0;z-index:6;pointer-events:none;color:#fff;font-family:Inter,Roboto,"Segoe UI",Arial,sans-serif;text-shadow:0 1px 4px #000}#cine:before,#cine:after{content:'';position:absolute;left:0;right:0;height:11.5vh;background:#000;transition:transform .7s cubic-bezier(.2,.8,.2,1)}#cine:before{top:0;transform:translateY(-100%)}#cine:after{bottom:0;transform:translateY(100%)}#cine.la:before,#cine.la:after{transform:none}

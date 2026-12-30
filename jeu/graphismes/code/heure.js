@@ -1,6 +1,6 @@
 // The time of day and the weather: one number from 0 to 24 and five from 0 to 1 give all the light of a place. Nothing here jumps: every value is drawn between two moments, and the sun has gone out before the moon comes on.
 const mix=(a,b,t)=>typeof a==='number'?a+(b-a)*t:a.map((x,i)=>x+(b[i]-x)*t),lisse=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},borne=(x,a,b)=>Math.min(b,Math.max(a,x));
-export const LEVER=6,COUCHER=19.6;
+const LEVER=6,COUCHER=19.6;
 /** h; zen: top of the sky; hor: its foot; halo: around the sun; sol: colour of the light, force; amb: the light of the sky on things; bru: colour of the haze, cha: what the light adds to it; expo, sat: the print; nua: colour of the clouds in the light, omb: in their shade. All in linear light. Never black: the night is blue and clear. */
 const M=[
  {h:0,zen:[.030,.058,.150],hor:[.075,.125,.235],halo:[.05,.07,.12],sol:[.66,.80,1],force:3.6,amb:2.55,bru:[.095,.150,.250],cha:[.05,.07,.12],expo:1.74,sat:1.10,nua:[.17,.22,.34],omb:[.055,.080,.150]},
@@ -16,7 +16,7 @@ const M=[
  {h:21.6,zen:[.034,.066,.170],hor:[.095,.145,.265],halo:[.06,.08,.13],sol:[.66,.80,1],force:3.3,amb:2.5,bru:[.090,.140,.230],cha:[.05,.07,.12],expo:1.62,sat:1.10,nua:[.19,.24,.36],omb:[.060,.088,.160]},
  {h:24}];M[M.length-1]={...M[0],h:24};
 /** Where the sun stands [east, up, south], long as one; the moon does the same half a day later. */
-export function astre(h,nuit){const d=nuit?((h+24-COUCHER-1.1)%24)/(24-(COUCHER-LEVER)-2.2):(h-LEVER)/(COUCHER-LEVER),a=Math.PI*(1-d),e=Math.sin(Math.PI*borne(d,-.15,1.15))*(nuit?.78:.86);const c=-Math.cos(a)/* it rises in the east */,s=.46+.30*Math.sin(Math.PI*borne(d,0,1)),l=Math.hypot(c,e,s);return[c/l,e/l,s/l]}
+function astre(h,nuit){const d=nuit?((h+24-COUCHER-1.1)%24)/(24-(COUCHER-LEVER)-2.2):(h-LEVER)/(COUCHER-LEVER),a=Math.PI*(1-d),e=Math.sin(Math.PI*borne(d,-.15,1.15))*(nuit?.78:.86);const c=-Math.cos(a)/* it rises in the east */,s=.46+.30*Math.sin(Math.PI*borne(d,0,1)),l=Math.hypot(c,e,s);return[c/l,e/l,s/l]}
 export const TEMPS_CLAIR={nuages:.32,brume:0,pluie:0,neige:0,mouille:0,flaques:0};
 /** Everything for an hour h and a weather w. */
 export function etat(h,w=TEMPS_CLAIR){h=((h%24)+24)%24;let i=0;while(i<M.length-2&&M[i+1].h<=h)i++;const a=M[i],b=M[i+1],t=(h-a.h)/(b.h-a.h),E={};for(const k in a)if(k!=='h')E[k]=mix(a[k],b[k],t);
@@ -33,7 +33,7 @@ export function tirage(graine,o={}){const r=de(graine),k=r(),dur=o.duree??900,av
  if(q<.17){const a=dur*(r()*.6-.15),d=dur*(.35+.4*r());L.push({g:'pluie',a,b:a+d,f:.55+.45*r()})}else if(q<.40)L.push({g:'nuages',a:-1e9,b:1e9,f:.62+.25*r()});else if(q<.55)L.push({g:'brume',a:-1e9,b:dur*(.4+.5*r()),f:.35+.4*r()});const nu=.18+.30*r();
  return{graine,h0,v,meteo:L,a(t){const w={...TEMPS_CLAIR,nuages:nu};for(const m of L){const f=m.f*lisse(m.a,m.a+70,t)*(1-lisse(m.b-60,m.b,t));if(m.g==='pluie'){w.nuages=Math.max(w.nuages,.95*lisse(m.a-60,m.a+20,t)*(1-lisse(m.b,m.b+90,t)));w.pluie=f;/* the ground gets wet, then dries slowly */w.mouille=lisse(m.a,m.a+45,t)*(1-lisse(m.b,m.b+240,t));w.flaques=lisse(m.a+30,m.a+170,t)*(1-lisse(m.b+30,m.b+420,t))}else w[m.g]=Math.max(w[m.g]??0,f)}return{h:(h0+v*t)%24,w}}}}
 /** The skies of the great map: one is drawn for each match, the same for all who know the number. part: how often, out of 100; h: the hours it goes from and to in fifteen minutes; w: its weather, from and to. After that the day goes on at the same pace. */
-export const AMBIANCES={matin:{part:44,h:[8.8,11.2],w:[{nuages:.36},{nuages:.32}]},dore:{part:22,h:[16.2,17.7],w:[{nuages:.52},{nuages:.48}]},rose:{part:18,h:[18.2,19.0],w:[{nuages:.45},{nuages:.42}]},brume:{part:10,h:[7.6,9.4],w:[{nuages:.30,brume:.36},{nuages:.34,brume:.14}]},pluie:{part:3,h:[13,15],w:[{nuages:.95,pluie:.75,mouille:1,flaques:.7},{nuages:.55,mouille:.5,flaques:.6}]},nuit:{part:3,h:[21.8,23.6],w:[{nuages:.28},{nuages:.34}]}};
+const AMBIANCES={matin:{part:44,h:[8.8,11.2],w:[{nuages:.36},{nuages:.32}]},dore:{part:22,h:[16.2,17.7],w:[{nuages:.52},{nuages:.48}]},rose:{part:18,h:[18.2,19.0],w:[{nuages:.45},{nuages:.42}]},brume:{part:10,h:[7.6,9.4],w:[{nuages:.30,brume:.36},{nuages:.34,brume:.14}]},pluie:{part:3,h:[13,15],w:[{nuages:.95,pluie:.75,mouille:1,flaques:.7},{nuages:.55,mouille:.5,flaques:.6}]},nuit:{part:3,h:[21.8,23.6],w:[{nuages:.28},{nuages:.34}]}};
 /** Gives {nom, a(t): {h, w}} for t seconds since the match began. */
 export function ambiance(graine){let k=de(graine^0x5bd1e995)()*100,nom='matin';for(const n in AMBIANCES){nom=n;if((k-=AMBIANCES[n].part)<0)break}const A=AMBIANCES[nom],[a,b]=A.w;return{nom,a(t){t=Math.max(0,t);const x=t/900,y=Math.min(1,x),w={...TEMPS_CLAIR};for(const n of new Set([...Object.keys(a),...Object.keys(b)]))w[n]=mix(a[n]??0,b[n]??0,y*y*(3-2*y));return{h:(A.h[0]+(A.h[1]-A.h[0])*x)%24,w}}}}
 /** How far one sees: the bots use the same number as the eye. 1 by a clear day. */

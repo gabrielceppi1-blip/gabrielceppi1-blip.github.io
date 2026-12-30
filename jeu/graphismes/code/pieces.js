@@ -1,7 +1,7 @@
 // The rooms, at every hour: the light that was reckoned once for each wall says how much each corner receives; the hour says of what colour. The sun comes in for true, through the windows, with its shadows; in the evening the lamps are lit, room by room. And the panes.
 import * as T from 'three';import {couleurs27} from './dedans27.js';
 /** jour: light of the sky in the rooms; lampe: light of the lamps. Set by the hour. */
-export const PI={jour:{value:new T.Vector3(1,1,1)},lampe:{value:new T.Vector3}};
+const PI={jour:{value:new T.Vector3(1,1,1)},lampe:{value:new T.Vector3}};
 export function regle(E){const f=E.force/11.2,a=E.amb/1.8;PI.jour.value.set(...E.zen.map((z,i)=>(E.hor[i]*.62+z*.30+E.sol[i]*.42*f)*a*(1-.72*E.nuit)*1.2));PI.lampe.value.set(1.0,.74,.50).multiplyScalar(1.05*E.lampes)}
 const ALLUME=`float allume(vec3 p,float g){float h=fract(sin(dot(vec3(step(.2,p.x),step(3.05,p.y),step(-.2,p.z)),vec3(12.7,78.2,37.7))+g*3.1)*4375.85);return mix(.10,1.,step(.34,h));}`;
 /** m: a copy of the material; genre: 'in' (walls, light in a picture) or 'meuble' (furniture, light on each point). */

@@ -6,7 +6,7 @@ import {horaire} from './m2j_horaire.js';import {CIEL2} from './m2j_base.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 export function boucle({W,scene,blob,horn,bell}){if(!W.PL.rail?.voie?.length){/* a map without rails yet: a ring at the bottom of the open sea, nobody sees it */const V=Array.from({length:601},(_,i)=>[-3600+190*Math.cos(i%600*Math.PI/300),-3600+190*Math.sin(i%600*Math.PI/300),-60]);W.PL.rail={voie:V,gares:[{nom:'',x:V[0][0],y:V[0][1]},{nom:'',x:V[300][0],y:V[300][1]}],passages:[],tunnels:[]}}
 /* One point for each metre, whatever the drawing of the map says (Montambre has one for two metres: the wagons stood twice too far apart). */const L=W.PL.rail.voie.flatMap((p,i,V)=>{const q=V[i+1];if(!q)return[p];const n=Math.max(1,Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])));return Array.from({length:n},(_,k)=>p.map((v,j)=>v+(q[j]-v)*k/n))}),N=L.length-1,SPEED=20,near=(x,y)=>{let b=0,d=1e9;L.forEach((p,i)=>{const e=(p[0]-x)**2+(p[1]-y)**2;if(e<d){d=e;b=i}});return b};
-const H=horaire(L,W.PL.rail.gares.map(g=>near(g.x,g.y)),SPEED),TOUR=N;
+const H=horaire(L,W.PL.rail.gares.map(g=>near(g.x,g.y)),SPEED);
 const at=(s,o)=>{s=((s%N)+N)%N;const i=s|0,k=s-i,p=L[i],q=L[i+1];return o.set(p[0]+(q[0]-p[0])*k,p[2]+(q[2]-p[2])*k,-(p[1]+(q[1]-p[1])*k))};
 const CARS=[['train_loco',6.6],['train_citerne',6.05],['train_couvert',5.4],['train_caisses',6.05],['train_plat',6.05],['train_auto',6.05],['train_plat',6.05],['train_couvert',5.4]],models={},shape={};
 const u=v3(),w=v3(),cars=[];let back=0;
@@ -17,7 +17,7 @@ for(const[n,h]of CARS){const o=new T.Group,q=models[n]??={near:W.single(n),far:W
   const b=new T.Mesh(new T.PlaneGeometry(4.6,h*2.2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:blob,color:0,transparent:true,opacity:.75,depthWrite:false}));b.position.y=.13;b.renderOrder=1;o.add(b);
   const c={n,h,back,o,near:a,far:f,e,p:v3(),yaw:0,pitch:0,on:false,was:null};e.car=c;cars.push(c);W.movers.push(e);scene.add(o);o.visible=false}
 for(const x of[-.92,.92]){feu(cars[0].o,x,2.02,-6.52,new T.Color(1.6,1.35,.95),1.1);feu(cars.at(-1).o,x*1.35,1.75,cars.at(-1).h-.02,new T.Color(1.5,.12,.06),.34)}
-const LONG=back+13;let u0=Math.random()*H.T,s=H.ou(u0),arret=0,dep=0,tours=0,horned=-1,bells=0;
+const LONG=back+13;let u0=Math.random()*H.T,s=H.ou(u0),arret=0,tours=0,horned=-1,bells=0;
 const S=W.PL.rail.passages.map(p=>({s:near(p[0],p[1]),x:p[0],z:-p[1]})),red=new T.MeshBasicMaterial({color:new T.Color(6,.25,.12),toneMapped:true,side:T.DoubleSide}),round=new T.CircleGeometry(.115,16);
 /* metres from the engine to this point of the way, 0 while the train is over it, 9999 when it is not coming */const devant=q=>{const d=((q-s)%N+N)%N;return d<110?d:N-d<LONG+6?0:9999},CRI=[...S.map(q=>q.s),...H.G,...(W.PL.rail.tunnels??[]).map(t=>near(t[0],t[1]))];let gens=0;
 const signals=(W.PL.inst.feu_passage??[]).map(([x,y,z,d])=>{const g=new T.Group;g.position.set(x,z,-y);g.rotation.y=d*Math.PI/180;const l=[-.46,.46].map(k=>{const m=new T.Mesh(round,red);m.position.set(k,3.04,.30);g.add(m);return m});g.visible=false;scene.add(g);return{g,l,c:S.reduce((a,b)=>Math.hypot(a.x-x,a.z+y)<Math.hypot(b.x-x,b.z+y)?a:b)}});
@@ -25,7 +25,7 @@ function pose(c){const m=s-c.back,on=!cache;c.on=on;const e=c.e;if(!on){if(e.lo>
   at(m+c.h*.68,u);at(m-c.h*.68,w);const x=(u.x+w.x)/2,z=(u.z+w.z)/2,y=(u.y+w.y)/2+.02,yaw=Math.atan2(-(u.x-w.x),-(u.z-w.z));
   const q=c.was??={};q.x=c.first?x:c.p.x;q.y=c.first?y:c.p.y;q.z=c.first?z:c.p.z;q.yaw=c.first?yaw:c.yaw;c.first=false;c.p.set(x,y,z);c.yaw=yaw;c.pitch=Math.atan2(u.y-w.y,Math.hypot(u.x-w.x,u.z-w.z));e.x=x;e.y=y;e.z=z;e.c=Math.cos(yaw);e.s=Math.sin(yaw);e.lo=y;e.hi=y+shape[c.n].hi;e.dx=x-q.x;e.dz=z-q.z}
 /** Moves all the wagons; one small step at a time so that nobody goes through a wall. */
-let cache=false,dit=-1,calage=0;function move(dt){if(cache)return;/* a guest catches up with the hour of the host little by little: a jump would throw whoever stands on it */if(calage){const k=Math.sign(calage)*Math.min(Math.abs(calage),dt*.25);u0+=k;calage-=k}const a=H.ou(u0);u0+=dt;if(u0>=H.T){u0-=H.T;tours++;api.start?.(cars)}s=H.ou(u0);arret=H.arret(u0);for(const c of cars)pose(c)}
+let cache=false,calage=0;function move(dt){if(cache)return;/* a guest catches up with the hour of the host little by little: a jump would throw whoever stands on it */if(calage){const k=Math.sign(calage)*Math.min(Math.abs(calage),dt*.25);u0+=k;calage-=k}u0+=dt;if(u0>=H.T){u0-=H.T;tours++;api.start?.(cars)}s=H.ou(u0);arret=H.arret(u0);for(const c of cars)pose(c)}
 /** Carries a point standing on a wagon to where the wagon has gone. */
 function carry(e,p){const c=e.car,q=c.was;if(!c.on||!q)return null;const x=p.x-q.x,z=p.z-q.z,d=c.yaw-q.yaw,k=Math.cos(d),n=Math.sin(d);return u.set(c.p.x+x*k+z*n-p.x,c.p.y-q.y,c.p.z-x*n+z*k-p.z)}
 /** Inside the tunnel: how far under the hill a wagon's point is. */

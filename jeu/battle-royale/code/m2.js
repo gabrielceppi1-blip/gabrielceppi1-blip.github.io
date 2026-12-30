@@ -1,5 +1,5 @@
 // The new picture lent to the great map of MONTAMBRE 2: who makes it, when it is there, what time it is. Nothing here when the page is on another map (RN.on false).
-import * as T from 'three';
+
 import {RN,rendu} from './rendu.js';
 import {moment} from './temps.js';
 import {ambiance,portee} from './heure.js';import {AIR} from './air.js';
@@ -12,7 +12,7 @@ import {HATE} from './horloge.js';
 import {demande} from './avant.js';
 /** A whole day in this many seconds. */
 export const JOUR=720;
-export const M2V=globalThis.window?window.M2={RN,ILE,CIEL2,moment,get R(){return RN.R},fixe:null}:{};
+const M2V=globalThis.window?window.M2={RN,ILE,CIEL2,moment,get R(){return RN.R},fixe:null}:{};
 /** The counter of whoever tests for us: F8 shows it, F9 copies it in one line. On every map. */
 export function compteur({cz,W,gl,heure=()=>RN.ici?RN.R?.E?.h??0:0,modeles=()=>0,souple=()=>0}){let vus=0,mini=null,D=[],tC=0,charge=0,pire=0,tP=0,pireP=0,mode0='';
  const entre=W.enter;W.enter=async(id,m)=>{tC=!W.bati&&demande>0?demande:performance.now();charge=0;return entre(id,m)};

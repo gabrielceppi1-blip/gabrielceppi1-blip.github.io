@@ -1,11 +1,11 @@
 // The skin of all the cars and lorries: one picture for their lamps, dashboards, tyres and undersides, everything else (paint, dust, rust, fire, dents, dirty panes) is made here. Each point carries four bytes: shade, what it is made of, how much it dents, colour of the seats.
 // The colour of a vehicle and its state travel together in the colour of its copy: [r, g, b] + 4 x state (0 clean, 1 dusty, 2 wrecked, 3 burnt). A vehicle that is driven has its own numbers (uTeinte, uBosse, uLampes, uCasse).
 import * as T from 'three';
-export const PROPRE=0,SALE=1,EPAVE=2,BRULE=3;
+
 /** The colours of the valley: worn paints, none black. */
-export const PEINTURES={blanc:[.61,.60,.56],creme:[.60,.47,.25],rouge:[.44,.018,.016],bleu:[.020,.095,.34],ciel:[.10,.33,.52],vert:[.030,.130,.052],sauge:[.165,.27,.125],ocre:[.50,.235,.026],gris:[.23,.26,.29],brun:[.165,.062,.030],bordeaux:[.21,.010,.024],orange:[.72,.150,.008],jaune:[.66,.39,.028],armee:[.115,.150,.060]};
+const PEINTURES={blanc:[.61,.60,.56],creme:[.60,.47,.25],rouge:[.44,.018,.016],bleu:[.020,.095,.34],ciel:[.10,.33,.52],vert:[.030,.130,.052],sauge:[.165,.27,.125],ocre:[.50,.235,.026],gris:[.23,.26,.29],brun:[.165,.062,.030],bordeaux:[.21,.010,.024],orange:[.72,.150,.008],jaune:[.66,.39,.028],armee:[.115,.150,.060]};
 export const teinte=(c,etat=0)=>{const q=typeof c==='string'?PEINTURES[c]:c;return[q[0]+4*etat,q[1]+4*etat,q[2]+4*etat]};
-let grain=null,rug=null,col=null,pret=null;const uC={value:null},uR={value:null},uG={value:null};
+let pret=null;const uC={value:null},uR={value:null},uG={value:null};
 /** The three pictures, once for everybody. tex(name, colour, options) is the one of the world. */
 export const imagesAutos=tex=>pret??=Promise.all([tex('autos2_col.webp',true),tex('autos2_rug.webp',0),tex('autos2_grain.webp',0,{full:1,libre:1})]).then(([a,b,c])=>{uC.value=a;uR.value=b;uG.value=c;return[a,b,c]});
 const TETE_V=`attribute vec4 color;varying vec4 aC;varying vec3 aP,aT,aN;uniform vec3 uTeinte;uniform float uBosse;varying float aB;
