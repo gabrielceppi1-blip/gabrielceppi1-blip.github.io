@@ -1,7 +1,7 @@
 // The raw shapes of the files (460 MB once opened): opened when somebody reads them, and given back when nobody has for a while. The packed file stays in the page, a third of the size:
 // whatever is asked for again is there at once, without the network. In a page that is one big file (no packed copy, CZ_PLIES) they stay open, as before.
 import {unzlibSync} from 'three/examples/jsm/libs/fflate.module.js';
-const F=window.FICHIERS,P=window.CZ_PLIES??new Map,R=new Map;
+const F=window.FICHIERS,P=window.CZ_PLIES??=new Map,R=new Map;
 export const RESERVE={/* opened again in the middle of something, in a hurry (ms), and ahead */hate:[],avance:0,rendus:0,get ouverts(){let s=0;for(const r of R.values())s+=r.b?.byteLength??0;for(const n of P.keys())s+=F[n]?.byteLength??0;return s},get plies(){let s=0;for(const d of P.values())s+=d.byteLength;return s}};
 /** The raw shapes of file n, at once; lit(name): how it is read the first time. */
 export function brut(n,lit){let r=R.get(n);if(!r)R.set(n,r={b:null,t:0,z:0});const t=r.t=performance.now();if(r.b)return r.b;const p=r.z&&P.get(n+'.bin');if(!p){const b=lit(n+'.bin');r.b=b.byteOffset||b.length!==b.buffer.byteLength?b.slice().buffer:b.buffer;r.z=r.b.byteLength;return r.b}

@@ -8,3 +8,4 @@
 - Fluidité (F8, F9 : compteur) : dans `en-attente/`.
 ## Reste
 Environ 3 700 objets recalculés à chaque image dont 2 600 cachés (12 % du travail ; risqué : les tirs se calculent sur les os).
+**Mémoire (30 déc.)** : `reserve.js` rend les formes d'un paquet 15 s après la dernière lecture. Ne marchait plus depuis la nouvelle map (liste `CZ_PLIES` créée avant l'arrivée des fichiers, et noms `m2p_*` absents de la règle du chargeur, réécrite par `publier.py`). Mesuré : 599 → 249 Mo de formes ouvertes en jeu. Reste ouvert exprès : `m2p_objets` (196 Mo, lu sans arrêt ; à couper en morceaux pour le téléphone). Mesurer : étape `memoire` (LIEUX=, DOSSIER=) puis `outils/memoire.py`.
