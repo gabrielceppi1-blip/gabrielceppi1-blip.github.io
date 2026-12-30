@@ -21,7 +21,7 @@
 4. Les bois de LA DOUCE et des GUETTEURS avec camp de bûcherons, bivouac, queue d'avion.
 5. Bêta : note de la map en fin de partie, « Donner mon avis », « Copier mon avis ».
 6. Programme allégé de 43 % (vieux modes et ancienne île sortis du programme, gardés dans le dépôt).
-7. Marquer un endroit pour l'équipe (touche Z) : lieu, ennemi, coffre, voiture.
+7. Marquer un endroit pour l'équipe : lieu, ennemi, coffre, voiture.
 8. Message de bienvenue « bêta », file d'attente des annonces (elles ne se marchent plus dessus), arme et distance de celui qui t'a tué.
 
 ## Bugs trouvés sans que tu les aies vus, et réparés
