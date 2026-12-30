@@ -4,11 +4,14 @@ import * as T from 'three';
 import {solidesSoutiens} from './soutiens29.js';
 const BORD=.10;let CASES=null,VOIES=null;
 /** At load: the outlines by squares of 32 m, the walls among the solids. */
-export function pose(I){VOIES=I.G;const L=I.carte.planchers??[];CASES=new Map;for(const p of L){const r=Math.hypot(Math.max(-p[4],p[6]),Math.max(-p[5],p[7]))+1;for(let a=Math.floor((p[0]-r)/32);a<=(p[0]+r)/32;a++)for(let b=Math.floor((p[1]-r)/32);b<=(p[1]+r)/32;b++){const k=a*4096+b;(CASES.get(k)??CASES.set(k,[]).get(k)).push(p)}}
+export function pose(I){creuse(I);VOIES=I.G;const L=I.carte.planchers??[];CASES=new Map;for(const p of L){const r=Math.hypot(Math.max(-p[4],p[6]),Math.max(-p[5],p[7]))+1;for(let a=Math.floor((p[0]-r)/32);a<=(p[0]+r)/32;a++)for(let b=Math.floor((p[1]-r)/32);b<=(p[1]+r)/32;b++){const k=a*4096+b;(CASES.get(k)??CASES.set(k,[]).get(k)).push(p)}}
  solidesSoutiens(I)}
 const ici=(x,y)=>CASES?.get(Math.floor(x/32)*4096+Math.floor(y/32)),uv=(p,x,y)=>{const X=x-p[0],Y=y-p[1];return[X*p[2]+Y*p[3],-X*p[3]+Y*p[2]]};
 /** The height under the feet h, put right inside a house (x, z of the engine). */
 export function pied(x,z,h){const L=ici(x,-z);if(!L)return h;for(const p of L){if(h<=p[8]+.005||h>p[8]+(p[9]?3.4:1.2))continue;const[u,v]=uv(p,x,-z);if(u>p[4]+BORD&&u<p[6]-BORD&&v>p[5]+BORD&&v<p[7]-BORD){/* never under a road that touches the garden */if(VOIES.pres(x,z).some(m=>!m.w.rail&&m.d<m.w.l/2+.1))return h;h=p[8]}}return h}
+/** Under the ground (the metro): souterrains [x, y, cos, sin, u0, v0, u1, v1, floor, top]. Whoever is lower than `top` inside a box has the box for a ground, not the earth above; null elsewhere. */
+let SOUS=[],SB=[1e9,1e9,-1e9,-1e9];export function creuse(I){SOUS=I.carte.souterrains??[];SB=[1e9,1e9,-1e9,-1e9];for(const p of SOUS){const r=Math.hypot(Math.max(-p[4],p[6]),Math.max(-p[5],p[7]));SB=[Math.min(SB[0],p[0]-r),Math.min(SB[1],p[1]-r),Math.max(SB[2],p[0]+r),Math.max(SB[3],p[1]+r)]}}
+export function sous(x,z,y=1e9){if(x<SB[0]||x>SB[2]||-z<SB[1]||-z>SB[3])return null;let h=null;for(const p of SOUS){if(y>=p[9])continue;const[u,v]=uv(p,x,-z);if(u>p[4]&&u<p[6]&&v>p[5]&&v<p[7]&&(h===null||p[8]<h))h=p[8]}return h}
 /** Heights of the drawn earth: Map(point -> metres). */
 export const dessous=I=>{const M=new Map,L=I.carte.dessous??[];for(let i=0;i<L.length;i+=2)M.set(L[i],L[i+1]);return M};
 /** Paving laid on the ground: the triangles are cut along the outline of the houses, what is inside goes. */
