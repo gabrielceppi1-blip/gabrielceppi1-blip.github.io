@@ -30,7 +30,7 @@ const BLOC=`{float ww=abs(wx.x)+abs(wx.y)+abs(wy.x)+abs(wy.y),fz=fwidth(vB.z),va
  #ifdef ROUTE
  li=max(li,smoothstep(.058+aw*.5,.058-aw*.5,abs(d-.80))*(1.-gv));
  #endif
- li*=1.-.88*us;c=mix(c,vec3(.56,.545,.49)*(.82+.25*m1.r),li*.92);r=mix(r,.7,li);H=mix(H,.6,li*.5);}
+ li*=(1.-.88*us)*smoothstep(2.35,2.6,la+d);/* no lines on a way less than 5 m wide (la+d: half its width) */c=mix(c,vec3(.56,.545,.49)*(.82+.25*m1.r),li*.92);r=mix(r,.7,li);H=mix(H,.6,li*.5);}
  #endif
  mousse*=.35;}`;
 /** The tar of the roads. m: skin made by sol2 (CHAUSSEE, gravier); nom: 'chaussee rue' | 'chaussee route' | another. */

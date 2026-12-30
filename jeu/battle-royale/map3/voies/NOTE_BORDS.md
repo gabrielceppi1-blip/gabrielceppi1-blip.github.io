@@ -1,0 +1,8 @@
+# BORDS DES ROUTES (nuit du 29 au 30 déc.) : BRANCHÉ dans `voies/pose_neuf.py` (partie 5 bis) ; reste au chef : ajouter `bords` à la liste de `remplit/pose.py`
+1. **`voies/bords.py`** (neuf) : `trottoirs(P)` (bordure ou trottoir qui mord : descendu sous la chaussée, comme un bateau ; `RACCORDS` : vieille chaussée d'un lieu ramenée en pente à la voie neuve), `murs(P,HF,W)` (table `MURS`), `pied`, `fini` (remplit `C['soutiens']`, dessin et collisions déjà dans `soutiens29.js`, vide jusqu'ici). `pose_neuf.py` : 4 petits ajouts seulement.
+2. **`nuit/bords/pose_bords.py`** (lien dans `remplit/bords/`) : PLEIN-PHARE 14/14, VERTIGE 7/7, 16 glissières. Les refus venaient de `X.libre` : la station compte comme un disque de 12 m ; ici, vrais triangles.
+3. **Lignes blanches** : dessinées par `jeu/graphismes/code/bitume30.js` (ROUTE) ; coupées sous 5 m de large, une ligne changée dans le dépôt, `node --check` bon, jamais vu en image.
+4. **Mesures (essai sur copie, moins de 900 Mo sauf `essai2.py` 1,36 Go)** : `trottoirs.py [pret/] nom` (MARCHES=1, MODELES=40), `vides_route.py`, `bouts.py`, `coupe.py x,y,demi,pas`, `autour.py x,y,demi`. Toujours `ulimit -v 2500000`.
+5. **Faux défauts** : p49 (76,292) (82,277) = souterrain de l'hôpital ; gare (404,47) = passage sous les voies : un modèle les couvre.
+6. **Reste** : marches de 0,35 à 0,53 m : stade est (-359,92) (-371,44), passage (-182,106), p37 (611,582), tôle parc (757,100), p47 (454,216) ; talus du rail à 41° ; tôle (786,50) 1,2 m ; `entrepot_vd_sol` couvre 19 m2 de rue_21 (625,-183).
+7. **Retour arrière** : `nuit/bords/avant/` (`pose_neuf.py`, `bitume30.js`…).

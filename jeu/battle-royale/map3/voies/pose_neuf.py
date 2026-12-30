@@ -127,8 +127,9 @@ for f in js(V+'o/m2_voies.json'):
     nv=f['nv'];w=4 if nv>65535 else 2;ta=dict(p=nv*6,q=nv*4,u=nv*8,b=nv*(8 if f['m'].startswith('sol_') else 4),x=f['ni']*w);nJ.append({**f,**{k:met(BN[f[k]:f[k]+v]) for k,v in ta.items()}})
 open(P+'m2_voies.bin.gz','wb').write(gzip.compress(b''.join(OUT),7,mtime=0));ecris(P+'m2_voies.json',nJ);dit('formes',len(nJ),'; vieux triangles jetes',dict(jetes))
 # ------------------------------------------------ 5 bis. la terre ne perce plus rien : apres les cours et les formes, avant les objets (NOTE_SOL.md)
-import percees as PC;_F=PC.lis_formes(P);_S=PC.surfaces(_F);_z=np.load(PC.TENU);_r=z['eau'];_l=(z['dr']<5)|((_r>0)&(z['dr']>16.5)&(HF<_r+.1))|(HF<0);_b=np.minimum(PC.murs(P),_z['murs']);_p=PC.ponts(W)
-_D,_L,_a,_c=PC.corrige(HF,_S,_b,_p,_z['pieds'],_l);C['dessous']=[*(C.get('dessous') or []),*_a];C['tranchees']+=_c;_n=PC.nommeur(W);PC.mesure(HF,_S,_b,_p,'POSE',4,nom=_n,D=_D,L=_L);PC.falaises(HF,_S,_b,_p,_n,'POSE',4);del _F,_S,_b,_p,_D,_L
+import percees as PC,bords;bords.trottoirs(P);_M,_gm=bords.murs(P,HF,W)      # bords des routes : trottoirs, raccords, murs (nuit/bords/MEMO.md)
+_F=PC.lis_formes(P);_S=PC.surfaces(_F);_z=np.load(PC.TENU);_r=z['eau'];_l=(z['dr']<5)|((_r>0)&(z['dr']>16.5)&(HF<_r+.1))|(HF<0);_b=bords.pied(_M,np.minimum(PC.murs(P),_z['murs']));_p=PC.ponts(W)
+_D,_L,_a,_c=PC.corrige(HF,_S,_b,_p,_z['pieds']|_gm,_l);C['dessous']=[*(C.get('dessous') or []),*_a];C['tranchees']+=_c;bords.fini(_M,HF,C);_n=PC.nommeur(W);PC.mesure(HF,_S,_b,_p,'POSE',4,nom=_n,D=_D,L=_L);PC.falaises(HF,_S,_b,_p,_n,'POSE',4);del _F,_S,_b,_p,_D,_L
 ecrit_sol(P+'m2_sol.bin.gz',C,HF,K);np.savez_compressed(S+'serre/sol_neuf.npz',H=HF.astype('f4'),H0=H0.astype('f4'));dit('sol ecrit ; dessous',len(_a)//2,'de loin',len(_c)//2)
 # ------------------------------------------------ 3. les objets
 nat=('arbre','sapin','buisson','rocher','herbe','fleur','souche','fougere');xy=lambda q,n=3:[rd(v,n) for v in T(q[0],q[1])]

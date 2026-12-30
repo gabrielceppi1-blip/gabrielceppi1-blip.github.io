@@ -27,7 +27,7 @@ for r in R:
     V.append(v)
 if os.environ.get('REMPLIT'):
     import glob
-    for a in [a for f in sorted(glob.glob(S+'remplit/*/acces.json')) for a in json.load(open(f))]: V.append(dict(genre='route',nom=a['nom'],l=a.get('l',4.5),pts=a['pts'],pente=.13,vide=7.,tunnel=False,hb=a.get('hb') or round(float(at(H,*a['pts'][-1])),2)))
+    for a in [a for f in sorted(glob.glob(S+'remplit/*/acces.json')) for a in json.load(open(f))]: V.append(dict(genre='chemin' if a['nom'].startswith('sentier') else 'route',nom=a['nom'],l=a.get('l',4.5),pts=a['pts'],pente=.13,vide=7.,tunnel=False,hb=a.get('hb') or round(float(at(H,*a['pts'][-1])),2)))
 for v in V:      # les petites liaisons : la grande route passe a une hauteur que la liaison peut rejoindre
     if not(v['nom'][0]=='p' and v['nom'][1:].isdigit()) or 'ha' not in v: continue
     q=np.array(v['pts']);L=float(np.hypot(*np.diff(q,axis=0).T).sum())
