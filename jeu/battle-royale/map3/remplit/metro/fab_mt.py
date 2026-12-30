@@ -109,12 +109,12 @@ def cage(B,b,a,z,m):
     r=fleche(b,0);g=b['lg']
     for l0,l1,h in marches(b):
         if l0>=a-.01 and l0<z-.01: bx(B,r,l0,l1+.02,-g,g,h-.4,h,SC,'xXZ',0,True)
-    def niv(c): d=min(z,c+1.4);H_=[h for l0,l1,h in marches(b) if l1>c-.3 and l0<d+.3] or [b['z0']];return min(H_)-.45,(b['ztop']-.05 if a>=b['lo']-.01 else min(b['ztop']-.45,max(H_)+P.HL_+.1))
+    def niv(c): d=min(z,c+1.4);H_=[h for l0,l1,h in marches(b) if l1>c-.3 and l0<d+.3] or [b['z0']];return min(H_)-.45,(b['ztop']-.05 if a>=b['lo']-.01 else min(b['ztop']-.45-b['en'],max(H_)+P.HL_+.1))
     if abs(a-b['h'])<.01:                                    # dessus de porte vu de l'escalier ; seuil de la sortie de secours
         hp=b['z0']+(2.3 if b['lg']<1 else P.HL_);bx(B,r,a-.06,a,-g-.1,g+.1,hp,niv(a)[1]+.15,m,'X',0,True)
         if b['lg']<1: [bx(B,r,-.03,a+.03,*sorted((s*g,s*(g+.25))),-.1,niv(a)[1],m,'yY',0,True) for s in(1,-1)];bx(B,r,-.03,a,-g-.1,g+.1,hp,hp+.1,m,'z',0,True)
     for c in np.arange(a,z,1.4):
-        d=min(z,c+1.4);lo,hi=niv(c);sup=max(.2,(niv(c+1.4)[1] if c+1.4<z-.01 else b['ztop']-.42)-hi+.03)                      # contremarche du plafond : ferme jusqu'au plafond suivant
+        d=min(z,c+1.4);lo,hi=niv(c);sup=max(.2,(niv(c+1.4)[1] if c+1.4<z-.01 else b['ztop']-.42-b['en'])-hi+.03)                      # contremarche du plafond : ferme jusqu'au plafond suivant
         for s in(1,-1): bx(B,r,c,d,*sorted((s*g,s*(g+.25))),lo,hi,m,'yY',0,True)
         if a<b['lo']-.01: bx(B,r,c,d,-g-.2,g+.2,hi,hi+sup,BT,'xXzZ',0,True)
     if B.pres: [B.tube([tuple(r.p(l0,s*(g-.07),h+.95)) for l0,l1,h in marches(b) if a<=l0<z][::3] or [(0,0,-9),(0,0,-9.1)],.025,PE,6,ACI) for s in(1,-1)]
@@ -127,6 +127,9 @@ def hall(n):
         x=[r.p(l,t,0) for l in(0,lo) for t in(-1.6,1.6)];B.dedans.append((min(q[0] for q in x),min(q[1] for q in x),max(q[0] for q in x),max(q[1] for q in x),-.2,b['ztop']-.4))
         if sec: plat(B,-.95,.95,-.1,.35,0,BT);return
         y0,y1,z0,z1=.0,7.25,QZ,3.9;dalle(B,-4,4,y0,y1,z0,SC,2.7);X=gr(-4,4,2.7);[plafond(B,X[i],X[i+1],y0,y1,z1,BT) for i in range(3)]
+        if n in P.COUL:                                                                     # couloir du quai au hall
+            c=P.COUL[n];dalle(B,-1.6,1.6,-c,.25,z0,SC,2.7);Y=gr(-c,.25,2.7);[plafond(B,-1.6,1.6,Y[i],Y[i+1],3.15,BT) for i in range(len(Y)-1)];mur(B,(1.6,.25),(1.6,-c),z0,3.15,FI);mur(B,(-1.6,-c),(-1.6,.25),z0,3.15,FI)
+            B.dedans.append((-1.9,-c-.1,1.9,.3,z0-.1,3.3));[lampe(B,0,y,3.13,2.,8.,False) for y in(-c*.75,-c*.25)]
         tr=lambda L:(L/2-P.LG,L/2+P.LG,z0,z0+P.HL_);d=P.BOU[n][3];q=lambda k,L:[tr(L)] if d==k else []
         mur(B,(4,.25),(-4,.25),z0,z1,FI,[(2.4,5.6,z0,3.15)]);mur(B,(4,.1+7.4),(4,.0),z0,z1,FI,q('+x',7.5));mur(B,(-4,.0),(-4,7.5),z0,z1,FI,q('-x',7.5));mur(B,(-4,y1),(4,y1),z0,z1,FI,q('+y',8.))
         B.dedans.append((-4.3,-.3,4.3,7.6,z0-.1,z1+.1));[lampe(B,x,y,z1-.02,2.1,10.,False) for x in(-2.2,2.2) for y in(2.,5.5)]
@@ -142,7 +145,7 @@ def mouth(n):
     def f(B):
         r=fleche(b,0);g=b['lg'];l0,l1=b['lo'],b['L'];st=BT
         for s in(1,-1): bx(B,r,l0-.3,l1-.02,*sorted((s*g,s*(g+.3))),zt-.75,zt+.5,st,'xXyYZ',0,True)
-        bx(B,r,l0-.3,l0,-g,g,zt-.5,zt+.5,st,'xXyYzZ',0,True)
+        bx(B,r,l0-.3,l0,-g,g,zt-.5-b['en'],zt+.5,st,'xXyYzZ',0,True)
         for s in(1,-1): bx(B,r,l0-.25,l1-.05,*sorted((s*(g+.12),s*(g+.18))),zt+1.,zt+1.06,PE,'xXyYzZ',VER,True)
         bx(B,r,l0-.18,l0-.12,-g-.15,g+.15,zt+1.,zt+1.06,PE,'xXyYzZ',VER,True)
         for s in(1,-1): B.bloc(r,l0-.25,l1-.05,*sorted((s*(g+.1),s*(g+.2))),zt+.5,zt+1.06)
@@ -154,13 +157,17 @@ def mouth(n):
         cage(B,b,l0,l1,BT if n=='sec' else FI)
         if B.pres: [bx(B,r,l-.02,l+.02,s*(g+.15)-.02,s*(g+.15)+.02,zt+.5,zt+1.,PE,'xXyY',VER) for l in np.arange(l0-.1,l1-.2,.42) for s in(1,-1)];[bx(B,r,l0-.17,l0-.13,t-.02,t+.02,zt+.5,zt+1.,PE,'xXyY',VER) for t in np.arange(-g,g,.42)]
         # dallage autour, pose sur le vrai terrain : couvre les cases retirees
-        m=1.75;q=g+.3
+        m,dz=b['m'];q=g+.3
         for a,c,u,v in((l0-.3-m,l0-.3,-q-m,q+m),(l0-.3,l1,-q-m,-q),(l0-.3,l1,q,q+m),(l1,l1+m,-q-m,q+m)):
-            X=gr(a,c,.9);Y=gr(u,v,.9);Zs=lambda x,y:P.sol(*b['P'](x,y))-P.ZR+.045
+            X=gr(a,c,.9);Y=gr(u,v,.9);Zs=lambda x,y:P.sol(*b['P'](x,y))-P.ZR+dz
             for i in range(len(X)-1):
                 for j in range(len(Y)-1):
                     C=[(X[i],Y[j]),(X[i+1],Y[j]),(X[i+1],Y[j+1]),(X[i],Y[j+1])];V=[r.p(x,y,Zs(x,y)) for x,y in C];fr=R(V[0],tuple(np.array(r.p(1,0,0))-np.array(r.p(0,0,0))),tuple(np.array(r.p(0,1,0))-np.array(r.p(0,0,0))))
                     B.face(fr,[(x-X[i],y-Y[j],Zs(x,y)-Zs(X[i],Y[j])) for x,y in C],SC,0)
+        a,c,u,v=P.tour(b)                                                                   # chant du dallage, dehors et au bord de la derniere marche
+        for A_,B_ in(((a,u),(c,u)),((c,u),(c,v)),((c,v),(a,v)),((a,v),(a,u)),((l1,g+.3),(l1,-g-.3))):
+            k=max(1,round(math.dist(A_,B_)/.9));Q=[(A_[0]+(B_[0]-A_[0])*i/k,A_[1]+(B_[1]-A_[1])*i/k) for i in range(k+1)]
+            for p,w in zip(Q,Q[1:]): h0,h1=Zs(*p),Zs(*w);fr=FA.repere(r.p(*p,0)[:2],r.p(*w,0)[:2])[0];d=math.dist(p,w);B.face(fr,[(0,h0-.35,0),(d,h1-.35,0),(d,h1,0),(0,h0,0)],BT,0)
     return f
 RA=dict(np.load(I+'rame.npz'));FE=json.load(open(I+'rame_fen.json'));PO={v:json.load(open(I+'rame_portes_%s.json'%v)) for v in 'ab'}
 def rame(v):

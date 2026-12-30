@@ -1,4 +1,4 @@
-# METRO : memo (30 dec., relais 2 FINI hors jeu ; la rame neuve n'a pas ete vue dans le jeu)
+# METRO : memo (30 dec., relais 3 FINI hors jeu ; bouche a1 neuve pas encore vue dans le jeu)
 1. Code du jeu : RIEN de change au relais 2 (`code/pose_code.py` du relais 1 reste le seul branchement). Hauteur du sol par `plancher` (ile_m2.js), trous du terrain a moins de 85 m (terrain27.js).
 2. Ligne : SANG-FROID (63.7,186.5) <-> PLEIN-PHARE a 160 m, cap 148.3 ; rails z 10.9, quai +0.9 ; chiffres dans `plan_mt.py` (pas touche). Rame : 2 voitures A QUAI a SANG-FROID (u -16 a 16, quai v>0), plancher 1,06 m.
 3. Ordre : (`prend_mt.py`, `fab_rame.py`, `sieges.py` : seulement pour refaire la rame ou les sieges, telechargements effaces) -> `fab_mt.py` (python de blender/env, 25 s) -> `pose_metro.py` seul -> `kit/ajoute.py <pret> <data>` -> `metro` dans SEULS de `remplit/pose.py`.
@@ -7,4 +7,7 @@
 6. Controles : `trous.py` (vrais triangles, bonne finesse selon la distance, 72 points, 208 800 rayons), `verifie.py` (marche), `croise.py` (objets ; les 2 « caisse / rame » sont le marchepied, normal), `dessus.py` (rien ne sort de terre), `code/essai.mjs`, `voir.py`.
 7. Bots : `nuit/chemins` mesure le metro en jeu avec les vrais solides ; la rame a quai le change : relancer `chemins.py` et `essai_metro.mjs`.
 8. Pieges : `mo_affiche` a son milieu a z=0 (poser a quai+1,31) ; `mt_` et pas `entrepot_` ; les bouches et halls ont encore un « far » minuscule, expres (jamais vus a plus de 154 m sous terre).
-9. Refuses : « Subway Car » (sortie d'un jeu), « R142 » (l'auteur interdit l'usage par une IA), « Ezh3 » (pas d'interieur, photo d'une personne).
+9. **Relais 3, bouches ouvertes** : seule a1 etait bouchee (elle sortait au milieu du carrefour, sous la chaussee et le passage pieton). Elle est 6 m plus loin, sur le trottoir (26,4 ; 189,5), couloir de 6 m entre le quai et le hall (`COUL`, `PAVE`, `ENF` dans plan_mt.py). Les 4 autres n'avaient rien au-dessus.
+10. `ouvre_bouches.py <pret> <data>` : apres remplit/pose.py, juste avant donnees3 ; taille m2_voies au ras du dallage des bouches, relancable. Un arbre sur un dallage est replante ou retire par `pose_metro.py`. Controle : `controle_bouches.py <pret>` (python de blender/env, 45 s ; `VUE=a1` fait une image) doit finir par MAUVAIS 0.
+11. Piege : un triangle vertical (bordure) n'a pas d'emprise vu du dessus, `touche` le traite a part.
+12. Refuses : « Subway Car » (sortie d'un jeu), « R142 » (l'auteur interdit l'usage par une IA), « Ezh3 » (pas d'interieur, photo d'une personne).

@@ -12,6 +12,6 @@ for i,a in enumerate(L):
     for b in L[:i]:
         if min(a[2],b[2])-max(a[1],b[1])>.02 and min(a[4],b[4])-max(a[3],b[3])>.02 and min(a[6],b[6])-max(a[5],b[5])>.03 and not('rame' in a[0]+b[0] and 'coffre' in a[0]+b[0]): n+=1;print('CROISE',a[0],b[0],round(a[1],1),round(a[3],1))
     for c in((0,15,1),(0,-10,-1),(160,-10,1),(160,-15,-1)):
-        if a[1]<c[0]+c[1]+1.7 and a[2]>c[0]+c[1]-1.7 and a[4]*c[2]>3.6 and a[3]*c[2]>-9 and (a[3]+a[4])*c[2]>7 and 'rame' not in a[0]: n+=1;print('PORTE',a[0],round(a[1],1),c)
+        if a[1]<c[0]+c[1]+1.7 and a[2]>c[0]+c[1]-1.7 and a[4]*c[2]>3.6 and min(abs(a[3]),abs(a[4]))<7.4 and a[3]*c[2]>-9 and (a[3]+a[4])*c[2]>7 and 'rame' not in a[0]: n+=1;print('PORTE',a[0],round(a[1],1),c)
     if max(abs(a[3]),abs(a[4]))>7.31 and 0: print('MUR',a)
 print(len(L),'objets,',n,'conflits')

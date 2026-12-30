@@ -14,6 +14,8 @@ def places():
     for k in range(8): p('mt_tunnel_porte' if k==5 else 'mt_tunnel',P.A,27.5+15*k,0,0)
     for n,u in(('mt_rame',-8.05),('mt_rame_b',8.27)): p(n,P.A,u,1.85,0)          # a quai a SANG-FROID, portes ouvertes cote quai
     for n in P.BOU: b=P.bouche(n);[O.append((m+n,*b['o'],P.ZR,b['cap'])) for m in('mt_hall_','mt_bouche_')]
+    for n,c in P.COUL.items():          # deux affiches face a face dans le couloir
+        b=P.bouche(n);[O.append((m,*P.monde(b['o'],b['cap'],s*1.5,-c/2),P.ZR+Q+1.31,(b['cap']-90*s)%360)) for m,s in(('mo_affiche_04',1),('mo_affiche_06',-1))]
     for i,c in enumerate((P.A,P.Bc)):
         for s in(1,-1):
             for n,u,v,z,a in QU[i,s]: p(n,c,u,s*v,Q+z,a+(0 if s>0 else 180))
@@ -27,6 +29,22 @@ def places():
 def pose(X):
     X.DI.update(json.load(open(I+'kit/dims_mt.json')));n=0
     for m,x,y,z,a in places()[0]: n+=bool(X.met(m,x,y,a,0,1,True,z=z))
+    import mesure_bouches as MB,numpy as np;JV,OV=MB.lis(X.P)
+    def rue(x,y):                         # une voie dessinee a moins d'un metre (les rues des lieux ne sont pas dans m2_reseau)
+        for f in JV:
+            if f['mn'][0]-1<x<f['mn'][0]+f['sz'][0]+1 and f['mn'][2]-1<-y<f['mn'][2]+f['sz'][2]+1 and MB.touche(MB.pts(f,OV)[np.frombuffer(OV,'<u2',f['ni'],f['x']).reshape(-1,3)][...,:2],(x-1,x+1,y-1,y+1)).any(): return True
+        return False
+    for m in P.BOU:                       # un arbre sur le dallage d'une bouche : replante a la place libre la plus proche ; la bouche est reservee pour les equipes suivantes
+        b=P.bouche(m);r=P.tour(b);o=b['P'](0,0);cap=b['cap']+b['E'][1];X.neufs.append((*b['P']((r[0]+r[1])/2,0),math.hypot(r[1]-r[0],r[3]-r[2])/2,'mt_bouche'))
+        for a in [a for a in X.C['inst'] if a.startswith(('arbre','sapin'))]:
+            for q in [q for q in X.C['inst'][a] if q[2]>-100]:
+                l,t=P.monde((0,0),-cap,q[0]-o[0],q[1]-o[1])
+                if not(r[0]-.6<l<r[1]+.6 and r[2]-.6<t<r[3]+.6): continue
+                L=next(([(x,y)] for d in range(4,40) for k in range(24) for x,y in [P.monde(q[:2],k*15,d/2,0)] if X.libre(x,y,1.1) and not rue(x,y)),[])
+                for Z in(X.C['inst'],X.PL['inst']):
+                    for w in Z.get(a,[]):
+                        if math.dist(w[:2],q[:2])<.05 and w is not q: w[2]=-500.
+                print('metro : arbre deplace',m,a,[round(v,1) for v in q[:2]],'->',[round(v,1) for v in L[0]] if L else 'retire');L and X.met(a,*L[0],q[3],0,q[4] if len(q)>4 and q[4] else 1,True);q[2]=-500.
     J,T=P.regles();X.C['souterrains']=J;X.C['trous']=T
     B=X.PL.get('butin_m',{})
     for nom,c in(('SANG-FROID',P.A),('PLEIN-PHARE',P.Bc)):
