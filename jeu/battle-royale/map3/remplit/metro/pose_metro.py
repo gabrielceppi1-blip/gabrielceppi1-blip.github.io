@@ -1,29 +1,28 @@
 """pose_metro.py : pose(X) ajoute la ligne de metro (modeles, objets, regles de sol, trous). Coffres : coffres.json (lu par remplit/pose.py)."""
 import sys,json,math,os
 I=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,I);import plan_mt as P
+# les quatre quais : (station, cote) -> [modele, u, distance a l'axe, hauteur, tour en plus]. Portes des halls : A+ 15, A- -10, B+ -10, B- -15 (2,2 m libres de chaque cote).
+AF=lambda k,u:('mo_affiche_%02d'%k,u,7.2,1.31,0);BA=lambda u:('ht_banc',u,6.85,0,0);SI=lambda u:('mt_sieges',u,6.85,0,0);PB=lambda u:('mo_poubelle',u,6.85,0,0);LI=lambda u:('rp_lit_camp',u,6.1,0,0);DB=lambda n,u:('nu_distrib'+n,u,6.65,0,0)
+QU={(0,1):[AF(0,-13.),AF(1,-6.6),AF(2,0.),AF(3,9.3),BA(-16.8),DB('',-11.7),SI(-9.6),PB(-7.9),BA(-2.6),SI(1.5),DB('_b',4.),SI(9.3),PB(11.),('dt_sac_b',-14.1,6.9,0,20)],
+    (0,-1):[LI(-17.),LI(-15.6),LI(-14.2),('dt_sac_a',-16.3,5.6,0,30),('dt_valise',-13.3,6.9,0,0),('ev_lanterne',-14.9,5.3,0,0),LI(-7.),LI(-5.6),('dt_seau',-6.3,6.9,0,0),('nu_caisse_mil',-4.3,6.9,0,0),('cl_table',-2.2,6.2,0,0),('cl_chaise',-2.5,5.4,0,170),('cl_chaise',-1.1,6.2,0,-80),('ev_lanterne',-2.,6.2,.75,0),AF(4,0.),SI(3.4),('vt_kiosque',9.25,6.35,0,0),PB(14.4),SI(16.)],
+    (1,1):[LI(-17.),LI(-15.6),LI(-14.2),('dt_valise',-13.3,6.9,0,0),('ev_lanterne',-16.3,5.6,0,0),('dt_sac_b',-14.9,5.6,0,60),AF(5,-6.6),SI(-5.5),('nu_caisse_mil',-3.3,6.9,0,0),AF(6,0.),BA(.6),DB('',5.2),AF(7,9.3),SI(9.3),PB(11.),BA(17.)],
+    (1,-1):[DB('_b',-11.9),SI(-9.6),PB(-8.),AF(2,-6.6),BA(-5.),AF(3,0.),SI(1.5),AF(0,9.3),SI(9.3),PB(11.),BA(13.)]}
 def places():
     """(modele, x, y, z, tour) de tout, et les coffres"""
     O=[];K=[];W=lambda c,u,v:P.monde(c,P.AX,u,v);p=lambda n,c,u,v,z,a=0:O.append((n,*W(c,u,v),P.ZR+z,(P.AX+a)%360));Q=P.QZ
-    p('mt_station_a',P.A,0,0,0);p('mt_station_b',P.Bc,0,0,0);p('mt_mur_fin',P.A,-20.05,0,0,0);p('mt_mur_fin',P.Bc,20.05,0,0,180)
+    p('mt_station_a',P.A,0,0,0);p('mt_station_b',P.Bc,0,0,0);p('mt_mur_fin',P.A,-19.96,0,0,0);p('mt_mur_fin',P.Bc,19.96,0,0,180)
     for k in range(8): p('mt_tunnel_porte' if k==5 else 'mt_tunnel',P.A,27.5+15*k,0,0)
-    for u in(48.,62.8): p('mt_rame',P.A,u,1.75,0)
+    for n,u in(('mt_rame',-8.05),('mt_rame_b',8.27)): p(n,P.A,u,1.85,0)          # a quai a SANG-FROID, portes ouvertes cote quai
     for n in P.BOU: b=P.bouche(n);[O.append((m+n,*b['o'],P.ZR,b['cap'])) for m in('mt_hall_','mt_bouche_')]
-    for i,(c,po) in enumerate(((P.A,{1:15.,-1:-10.}),(P.Bc,{1:-10.,-1:-15.}))):
+    for i,c in enumerate((P.A,P.Bc)):
         for s in(1,-1):
-            a=0 if s>0 else 180;libre=lambda u,r:abs(u-po[s])>1.8+r and abs(u)<18.2-r
-            L=[('ht_banc',1.1,6.85),('nu_distrib' if (i+(s>0))%2 else 'nu_distrib_b',.7,6.75),('mo_affiche_%02d'%((i*4+(s>0)*2)%8),.8,7.2),('mo_poubelle',.4,6.9),('ht_banc',1.1,6.85),('mo_affiche_%02d'%((i*4+(s>0)*2+1)%8),.8,7.2)]
-            if (i,s) in((0,-1),(1,1)): L=[('rp_lit_camp',.5,6.1),('rp_lit_camp',.5,6.1),('dt_valise',.4,6.9),('rp_lit_camp',.5,6.1),('nu_caisse_mil',.7,6.9)]+L[:1]+L[2:4]
-            u=-17.4
-            for n,r,v in L:
-                while not libre(u+r,r) and u<18: u+=.3
-                if u+r>18: break
-                p(n,c,u+r,s*v,Q+(.35 if 'affiche' in n else 0),a);u+=2*r+1.5
-            (i,s) in((0,1),(1,-1)) and p('pt_sacs',c,-s*(6. if i else 3.),s*4.15,Q,0)
+            for n,u,v,z,a in QU[i,s]: p(n,c,u,s*v,Q+z,a+(0 if s>0 else 180))
+            (i,s) in((0,1),(1,-1)) and p('pt_sacs',c,-s*(6. if i else 4.75),s*4.45,Q,0)
         p('bf_barriere',c,16.5 if i else -16.5,-1.75,0,90)
     for u,v in((33.,-2.6),(108.,2.6),(122.,-2.6)): p('pt_sacs_b',P.A,u,v,0,20)
-    p('nu_caisse_mil',P.A,75.,-2.9,0,0);p('nu_caisse_mil',P.A,40.2,1.75,0,90);p('nu_caisse_mil',P.A,70.6,1.75,0,90)          # marchepieds de la rame
+    p('nu_caisse_mil',P.A,75.,-2.9,0,0);p('nu_caisse_mil',P.A,-10.39,.27,0);p('nu_caisse_mil',P.A,9.66,.27,0)          # marchepieds, sous la porte ouverte cote voie
     # coffres : [x,y,z,cap du mur] ; quais, rame, tunnel, halls
-    for c,u,v,z in((P.A,-15.,6.7,Q),(P.A,12.,-6.7,Q),(P.Bc,14.5,6.7,Q),(P.Bc,5.,-6.7,Q),(P.A,69.,1.75,.94),(P.A,90.5,4.1,.02)): K.append([*[round(q,3) for q in W(c,u,v)],round(P.ZR+z,3),round(P.AX,1),'METRO'])
+    for c,u,v,z in((P.A,-15.,6.7,Q),(P.A,12.,-6.7,Q),(P.Bc,14.5,6.7,Q),(P.Bc,5.,-6.7,Q),(P.A,-3.2,2.75,1.07),(P.A,90.5,4.1,.02)): K.append([*[round(q,3) for q in W(c,u,v)],round(P.ZR+z,3),round(P.AX,1),'METRO'])
     b=P.bouche('a2');K.append([*[round(q,3) for q in P.monde(b['o'],b['cap'],-3.4,6.5)],round(P.ZR+Q,3),round(b['cap'],1),'METRO']);return O,K
 def pose(X):
     X.DI.update(json.load(open(I+'kit/dims_mt.json')));n=0

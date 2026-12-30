@@ -1,9 +1,10 @@
-# METRO : memo (30 dec., FINI hors jeu, rien vu en jeu)
-1. Etape 1 = OUI, petit code. La hauteur du sol passe par UNE fonction (`plancher`, ile_m2.js) : regle « sous terre » ; trou du terrain dessine = triangles retires (terrain27.js, seulement a moins de 85 m, plus loin la terre est pleine).
-2. Ligne : station A (63.7,186.5) SANG-FROID <-> station B a 160 m, cap 148.3, PLEIN-PHARE ; rails z 10.9, quai +0.9 ; 8 troncons de 15 m ; rame de 2 voitures ; 2 sorties par station + 1 de secours. Tous les chiffres dans `plan_mt.py`.
-3. Ordre : `fab_mt.py` (kit) -> `pose_metro.py` seul (ecrit coffres.json, cours.json) -> `kit/ajoute.py <pret> <data>` -> `metro` dans SEULS de `remplit/pose.py` -> `code/pose_code.py <jeu/>`. `cours.json` : a joindre a ceux de scenes et chantiers (enleve l'herbe des bouches).
-4. Carte : `souterrains` [x,y,cos,sin,u0,v0,u1,v1,bas,haut], `trous` [ligne*2561+colonne]. Sans le code, on tombe sur le terrain au-dessus des escaliers : poser la map ET le code ensemble.
-5. Controles : `verifie.py` (marche, balles, terre), `libre.py` (obstacles, route), `code/essai.mjs` (regle et trou avec le vrai texte des modules), `voir.py` (image sans navigateur : vue.jpg).
-6. Bots : ne descendent pas. ia.js n'a qu'un etage par case de 2 m ; il faudrait un 2e etage dans la grille (comme nav_esc.js des petites maps). Les bouches sont des blocs pour eux.
-7. Pas fait : son etouffe. Pas prouve : lumiere, pluie, grenades, accroupi, camera de dos, telephone.
-8. Pieges : modeles `mt_` (pas `entrepot_`) ; hall et bouche separes pour la grille des bots ; le visualiseur batir/vue/photo.cjs ouvre un navigateur : ne pas s'en servir. Si la map change : refaire essai/, raster.py, libre.py.
+# METRO : memo (30 dec., relais 2 FINI hors jeu ; la rame neuve n'a pas ete vue dans le jeu)
+1. Code du jeu : RIEN de change au relais 2 (`code/pose_code.py` du relais 1 reste le seul branchement). Hauteur du sol par `plancher` (ile_m2.js), trous du terrain a moins de 85 m (terrain27.js).
+2. Ligne : SANG-FROID (63.7,186.5) <-> PLEIN-PHARE a 160 m, cap 148.3 ; rails z 10.9, quai +0.9 ; chiffres dans `plan_mt.py` (pas touche). Rame : 2 voitures A QUAI a SANG-FROID (u -16 a 16, quai v>0), plancher 1,06 m.
+3. Ordre : (`prend_mt.py`, `fab_rame.py`, `sieges.py` : seulement pour refaire la rame ou les sieges, telechargements effaces) -> `fab_mt.py` (python de blender/env, 25 s) -> `pose_metro.py` seul -> `kit/ajoute.py <pret> <data>` -> `metro` dans SEULS de `remplit/pose.py`.
+4. **SI LE TERRAIN CHANGE (serre/sol_neuf.npz) : relancer `fab_mt.py` avant `kit/ajoute.py`**, sinon les escaliers n'ont plus le bon nombre de marches (arrive cette nuit : terrain de 01 h 09, kit de 00 h 40, a2 et b2 fausses d'une marche).
+5. Causes trouvees : trou de m1 = mur du fond coupe droit sous une voute ronde ; jour au bout du tunnel = version « far » des pieces = un carreau de 80 cm au-dela de 154 m ; aussi : contremarches de plafond absentes dans les 5 escaliers, bouts de quai ouverts, seuil de la sortie de secours.
+6. Controles : `trous.py` (vrais triangles, bonne finesse selon la distance, 72 points, 208 800 rayons), `verifie.py` (marche), `croise.py` (objets ; les 2 « caisse / rame » sont le marchepied, normal), `dessus.py` (rien ne sort de terre), `code/essai.mjs`, `voir.py`.
+7. Bots : `nuit/chemins` mesure le metro en jeu avec les vrais solides ; la rame a quai le change : relancer `chemins.py` et `essai_metro.mjs`.
+8. Pieges : `mo_affiche` a son milieu a z=0 (poser a quai+1,31) ; `mt_` et pas `entrepot_` ; les bouches et halls ont encore un « far » minuscule, expres (jamais vus a plus de 154 m sous terre).
+9. Refuses : « Subway Car » (sortie d'un jeu), « R142 » (l'auteur interdit l'usage par une IA), « Ezh3 » (pas d'interieur, photo d'une personne).

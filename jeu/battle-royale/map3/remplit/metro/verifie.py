@@ -49,7 +49,9 @@ for n,(c,u,s,d) in P.BOU.items():
     if n=='sec': pts=[b['P'](b['L']+2.2,0),b['P'](.4,0),W(P.A,106.,-2.4)];marche(n+' descend',pts,z);marche(n+' remonte',pts[::-1],P.ZR);continue
     lp=.6 if d=='+y' else 2.45;f=-.27 if d=='+x' else .27 if d=='-x' else .23;e=1 if c is P.A else -1;v_=4.3 if n in('a2','b1') else 5.5;H=lambda x,y:P.monde(b['o'],b['cap'],x,y)
     pts=[b['P'](b['L']+2.2,0),b['P'](b['h']+.4,0),b['P'](lp+.35,f),b['P'](lp-1.5,f),H(0,1.2 if d!='+y' else 2.),H(0,-1.9),W(c,u+.1,s*v_),W(c,e*18.4,s*v_),W(c,e*19.3,s*v_),W(c,e*19.3,s*2.7),W(c,e*23,-1.2)];marche(n+' descend',pts,z);marche(n+' remonte',pts[::-1],P.ZR)
-marche('tunnel A-B',[W(P.A,u,v) for u,v in((22,-1.),(138,-1.))],P.ZR);marche('rame',[W(P.A,u,1.75) for u in(39.,73.)],P.ZR)
+marche('tunnel A-B',[W(P.A,u,v) for u,v in((22,-1.),(138,-1.))],P.ZR)
+for k,a,b in((-8.05,-14.19,-2.81),(8.27,2.13,5.93)): marche('rame, du quai au quai',[W(P.A,*q) for q in((a,5.4),(a,1.85),(b,1.85),(b,5.4))],P.ZR+P.QZ)
+for u in(-10.39,9.66): marche('rame, depuis la voie',[W(P.A,*q) for q in((u,-1.2),(u,1.85))],P.ZR)
 # etancheite : rayons depuis l'interieur
 rng=np.random.default_rng(1);fuite=0;tot=0;ex=[];A3=[(u,v,z) for u in np.arange(-19,180,6.) for v,z in((-3.2,1.7),(3.3,2.))]
 for u,v,z in A3:

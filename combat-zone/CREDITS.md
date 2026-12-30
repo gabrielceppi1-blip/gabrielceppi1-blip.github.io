@@ -962,3 +962,7 @@ Modèles 3D Sketchfab, allégés et recolorés :
 - « School Chair 01 » par Ethan Place, CC0, https://polyhaven.com/a/SchoolChair_01
 - « Chinese Console Table » par Kirill Sannikov, CC0, https://polyhaven.com/a/chinese_console_table
 - « Painted Wooden Chair 02 » par Kirill Sannikov, CC0, https://polyhaven.com/a/painted_wooden_chair_02
+
+## Métro (29 décembre)
+- « Old Metrowagon » par Yni Viar, CC Attribution, https://sketchfab.com/3d-models/old-metrowagon-036900893db94ac2b37395c561602031
+- « Plastic Bench » par cguick, CC Attribution, https://sketchfab.com/3d-models/plastic-bench-af3ba1ecfaa242f3b5eadaa2d5b34932
