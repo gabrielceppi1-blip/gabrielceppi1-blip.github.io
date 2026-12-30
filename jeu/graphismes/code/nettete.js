@@ -7,8 +7,8 @@ import * as T from 'three';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
-/** The choices of the player (option « nets »). e: how much of each side is drawn; pts: points per pixel on the edges; piquant: sharpness added; ao: the corners are shaded (Coins). */
-export const NETS=[{t:'Sans',e:1,sans:1},{t:'Vitesse',e:.67,pts:2,piquant:.52},{t:'Équilibré',e:.77,pts:2,piquant:.42,ao:1},{t:'Qualité',e:1,pts:2,piquant:.12,ao:1}];
+/** The choices of the player (option « nets »). e: how much of each side is drawn; pts: points per pixel on the edges; piquant: sharpness added. */
+export const NETS=[{t:'Sans',e:1,sans:1},{t:'Vitesse',e:.67,pts:2,piquant:.52},{t:'Équilibré',e:.77,pts:2,piquant:.42},{t:'Qualité',e:1,pts:2,piquant:.12}];
 /** How much finer the pictures of the surfaces are read, for a smaller drawing (read by every material: see finesse()). */
 export const BIAIS=new Float32Array(1);
 /** The surfaces are read as finely as if the picture was whole. Once, before any material is made. */
@@ -29,17 +29,6 @@ vec3 bord(vec2 p){p-=.5;vec2 f=fract(p);ivec2 b=ivec2(floor(p));
  #define PT(co,ax,ay) {vec2 r=vec2(ax,ay)-f;r=vec2(dot(r,d)*tr,dot(r,vec2(-d.y,d.x))*lo);float x2=min(dot(r,r),4.),z=1.-.25*x2;z*=z;float k=(1.-x2)*z*z;S+=co*k;W+=k;}
  PT(b0,0.,-1.)PT(c0,1.,-1.)PT(e0,-1.,0.)PT(f0,0.,0.)PT(g0,1.,0.)PT(h0,2.,0.)PT(i0,-1.,1.)PT(j0,0.,1.)PT(k0,1.,1.)PT(l0,2.,1.)PT(n0,0.,2.)PT(o0,1.,2.)
  return clamp(S/W,min(min(f0,g0),min(j0,k0)),max(max(f0,g0),max(j0,k0)));}`;
-/** The shade of the corners (ambient occlusion): under cars, at the foot of walls, between crates. From the depth alone, at half the size, twelve points on a spiral turned from one point to the next; then smoothed over 4 x 4 without crossing an edge, and multiplied over the picture. Nothing on the weapon, nothing beyond 90 m. (Idea: McGuire, Scalable Ambient Obscurance; our own code.) */
-class Coins{constructor(){const Z=`varying vec2 u;uniform sampler2D zz;uniform vec2 nf,vf;float Z(vec2 p){float d=textureLod(zz,p,0.).r;return nf.x*nf.y/(nf.y-d*(nf.y-nf.x));}`,c={zz:v(),nf:v(new T.Vector2),vf:v(new T.Vector2)};this.t=new T.WebGLRenderTarget(4,4,{depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter});
- this.voit=faire(Z+`vec3 P(vec2 p){float z=Z(p);return vec3((p*2.-1.)*vf*z,-z);}
-void main(){vec3 p=P(u);float z=-p.z;if(z<1.2||z>90.){gl_FragColor=vec4(1.);return;}vec2 px=1./vec2(textureSize(zz,0));
- vec3 a=P(u+vec2(px.x,0.))-p,b=p-P(u-vec2(px.x,0.)),c=P(u+vec2(0.,px.y))-p,d=p-P(u-vec2(0.,px.y)),n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(d.z)?c:d));
- const float R=1.1;ivec2 q=ivec2(gl_FragCoord.xy)&3;float t=float((q.x*5+q.y*3+(q.x^q.y)*7)&15)*.3927,k=min(R/(z*vf.y)*.5,.22),s=0.;/* k: the reach, in parts of the screen */
- for(int i=0;i<12;i++){float e=(float(i)+.5)/12.,w=t+float(i)*2.3999;vec3 o=P(u+vec2(cos(w)*vf.y/vf.x,sin(w))*k*e)-p;float l=dot(o,o),f=max(R*R-l,0.);s+=f*f*f*max((dot(o,n)-.012-.0016*z)/(l+.01),0.);}
- gl_FragColor=vec4(mix(clamp(1.-s*5.*.62/(pow(R,6.)*12.),0.,1.),1.,smoothstep(45.,90.,z)));}`,{...c});
- this.pose=faire(Z+`uniform sampler2D im;void main(){float z=Z(u),s=0.,w=0.;vec2 px=1./vec2(textureSize(im,0));for(int y=0;y<4;y++)for(int x=0;x<4;x++){vec2 q=u+(vec2(x,y)-1.5)*px;float k=1./(1e-3+abs(Z(q)-z)/z);k=min(k,60.);s+=textureLod(im,q,0.).r*k;w+=k;}gl_FragColor=vec4(vec3(s/w),1.);}`,{...c,im:v(this.t.texture)});this.pose.blending=T.MultiplyBlending;this.pose.premultipliedAlpha=true;this.pose.transparent=true}
- fais(gl,q,vers,z,near,far,vf){for(const m of[this.voit,this.pose]){m.uniforms.zz.value=z;m.uniforms.nf.value.set(near,far);m.uniforms.vf.value.copy(vf)}const w=z.image.width>>1,h=z.image.height>>1;if(this.t.width!==w||this.t.height!==h)this.t.setSize(w,h);q.material=this.voit;gl.setRenderTarget(this.t);q.render(gl);const a=gl.autoClear;gl.autoClear=false;q.material=this.pose;gl.setRenderTarget(vers);q.render(gl);gl.autoClear=a}
- jette(){this.t.dispose();this.voit.dispose();this.pose.dispose()}}
 class Tenue extends Pass{
 constructor(camera,o,fini){super();this.cam=camera;this.o=o;this.film=fini;this.print=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,depthBuffer:false});this.needsSwap=false;const t=f=>new T.WebGLRenderTarget(4,4,{type:f,depthBuffer:false});this.h=[t(T.HalfFloatType),t(T.HalfFloatType)];this.q=new FullScreenQuad;this.n=0;this.neuf=true;this.dec=new T.Vector2;this.av=new T.Matrix4;this.vp=new T.Matrix4;this.pos=new T.Vector3;this.dir=new T.Vector3;
  this.lie=faire(`varying vec2 u;uniform sampler2D im,zz,av;uniform vec2 ti,ts,dec,nf;uniform mat4 pav,rc;uniform vec3 oeil;uniform vec2 vf;uniform float ok,arme;
@@ -75,9 +64,9 @@ taille(w,h){this.w=w;this.h_=h;this.h.forEach(t=>t.setSize(w,h));this.neuf=true}
 decale(w,h){const n=Math.max(8,Math.round(8/(this.o.e*this.o.e)));this.n=(this.n+1)%n;this.dec.set(suite(this.n+1,2)-.5,suite(this.n+1,3)-.5);this.wi=w;this.hi=h}
 render(gl,ecrit,lu){this.film.renderToScreen=false;this.film.render(gl,this.print,lu);const c=this.cam,U=this.lie.uniforms,z=lu.depthTexture,[a,b]=this.h,q=this.q;c.updateMatrixWorld();const vp=M1.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse),t=Math.tan(c.fov*Math.PI/360);c.getWorldDirection(D1);if(this.pos.distanceToSquared(P1.setFromMatrixPosition(c.matrixWorld))>9||D1.dot(this.dir)<.80||Math.abs((this.fov??c.fov)-c.fov)>18)this.neuf=true;
  U.im.value=this.print.texture;U.zz.value=z;U.av.value=a.texture;U.ti.value.set(this.wi,this.hi);U.ts.value.set(this.w,this.h_);U.nf.value.set(c.near,c.far);U.pav.value.copy(this.av);U.rc.value.copy(c.matrixWorld);U.oeil.value.copy(P1);U.vf.value.set(t*c.aspect,t);U.ok.value=this.neuf?0:1;
- if(this.o.ao&&!window.CZ_TEL&&!window.CZ_SANSAO)(this.coins??=new Coins).fais(gl,q,this.print,z,c.near,c.far,U.vf.value);q.material=this.lie;gl.setRenderTarget(b);q.render(gl);this.h.reverse();this.av.copy(vp);this.pos.copy(P1);this.dir.copy(D1);this.fov=c.fov;this.neuf=false;
+ q.material=this.lie;gl.setRenderTarget(b);q.render(gl);this.h.reverse();this.av.copy(vp);this.pos.copy(P1);this.dir.copy(D1);this.fov=c.fov;this.neuf=false;
  const F=this.fini.uniforms,f=this.o.film;F.im.value=b.texture;F.px.value.set(1/this.w,1/this.h_);F.net.value=Math.min(1,f.net.value+this.o.piquant);F.gra.value=f.gra.value;F.tps.value=(this.tps=(this.tps??0)+.137)%1;q.material=this.fini;gl.setRenderTarget(this.renderToScreen?null:ecrit);q.render(gl)}
-dispose(){this.coins?.jette();this.film.dispose();this.print.dispose();this.h.forEach(t=>t.dispose());this.lie.dispose();this.fini.dispose();this.q.dispose()}}
+dispose(){this.film.dispose();this.print.dispose();this.h.forEach(t=>t.dispose());this.lie.dispose();this.fini.dispose();this.q.dispose()}}
 const M1=new T.Matrix4,P1=new T.Vector3,D1=new T.Vector3;
 /** The drawing of the world, a hair aside. */
 class Dessin extends RenderPass{constructor(s,c,t){super(s,c);this.t=t}render(gl,e,l,...x){const c=this.camera,E=c.projectionMatrix.elements,t=this.t;if(!t)return super.render(gl,e,l,...x);const w=l.width,h=l.height;t.decale(w,h);const x8=E[8],x9=E[9];E[8]-=2*t.dec.x/w;E[9]-=2*t.dec.y/h;c.projectionMatrixInverse.copy(c.projectionMatrix).invert();super.render(gl,e,l,...x);E[8]=x8;E[9]=x9;c.projectionMatrixInverse.copy(c.projectionMatrix).invert()}}
