@@ -1,6 +1,6 @@
 // What goes with a game in beta: the word of welcome (once), « Donner mon avis », the mark of the map at the end of a match, and the result of a match. Everything stays in the browser (localStorage cz_avis); « Copier mon avis » puts it in the clipboard, nothing is sent anywhere.
 /** The news of the version, on the home page: to be written again with each one. */
-export const NOUVEAU=[['Ajouts',['80 combattants, zone de retour','Map remplie, 100 modèles neufs','8 stations-service','Shops et menu refaits']],['Changements',['Bots plus humains','Armes triées, dégâts revus','Routes et bâtiments repris']]];
+export const NOUVEAU=[['Ajouts',['80 combattants, zone de retour','Métro, 8 stations, 143 modèles neufs','Événements en pleine partie, ping','Shops et menu refaits']],['Changements',['Bots plus humains','Armes triées, dégâts revus','Routes et bâtiments repris']]];
 const lis=()=>{try{return JSON.parse(localStorage.cz_avis||'[]')}catch{return[]}},garde=L=>{try{localStorage.cz_avis=JSON.stringify(L.slice(-50))}catch{}};
 /** One opinion in one line, as it is copied. */
 export const enLigne=a=>[new Date(a.d).toLocaleDateString('fr-FR'),a.v,a.o,a.n?`${a.n} étoile${a.n>1?'s':''} sur 5`:'',a.t?`« ${a.t} »`:''].filter(Boolean).join(' · ');
