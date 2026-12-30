@@ -80,7 +80,7 @@ const CIEL=atmosphere({gl,scene,sun,phone});await CIEL.va(null);scene.add(CIEL.d
 const NEAR=phone||PRUDENT>1||QUICK?null:follower(scene,sun,opt.ombres?2048:1024);let baked=[];
 /** Two computers must have the same island. */
 /* the number of the version is written in the page by publier.py (window.CZ_V) */
-/* at a first visit, on a slow line, they are not there yet */await venu(['placements.json','butin.json','portes.json']);const VERSION=[1,2].flatMap(i=>['placements.json','butin.json','portes.json'].map(n=>F[fichier(n,i)]?bytes(fichier(n,i)).length:0)).join('.')+'-16';oublie();
+/* at a first visit, on a slow line, they are not there yet */await venu(['placements.json','portes.json']);const VERSION=[1,2].flatMap(i=>['placements.json','portes.json'].map(n=>F[fichier(n,i)]?bytes(fichier(n,i)).length:0)).join('.')+'-16';oublie();
 // The menu first: its airfield and its soldier, then the world is built behind it, in small slices.
 
 const W=await world(gl,scene,phone,step,opt,Object.assign(async w=>{window.CZ_MARQUE?.('vitrine');V=await AV.vraie(()=>showcase({gl,W:w,scene,phone,opt}));await AV.montre(V)},{noms:noms(ARMS,PARTS)}));if(!phone)scene.traverse(habille);

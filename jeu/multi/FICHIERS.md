@@ -3,7 +3,6 @@ Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep
 - `blasons.js` (8 Ko) Our own drawings around a round
 - `cartes.js` (40 Ko) The small maps of the three modes
 - `cartes_esc.js` (9 Ko) The small maps made for two against two
-- `decor.js` (16 Ko) What people left
 - `decor_liste.js` (11 Ko) The small things added to the maps, in the axes of the maps (see cartes.js)
 - `deux_cartes.js` (1 Ko) Our two small maps of V2.6
 - `deux_data.js` (520 Ko) Made by outils/cartes.py

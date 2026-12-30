@@ -1,7 +1,7 @@
 // The two great maps of the Battle Royale: which one this page has built, and how one goes to the other (the page loads again).
 // Each file of the island has a brother with _2. The one that is chosen takes the plain names, before anybody reads them.
 import {M2,CHOIX,SOL2,prend} from './m2j_base.js';import {STYLE2} from './m2j_choix.js';
-const F=window.FICHIERS,SET=['hauteur.bin','sol.webp','ombre.webp','carte.webp','placements.json','portes.json','butin.json'],two=n=>n.replace('.','_2.'),mem=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch{}};
+const F=window.FICHIERS,SET=['hauteur.bin','sol.webp','ombre.webp','carte.webp','placements.json','portes.json'],two=n=>n.replace('.','_2.'),mem=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch{}};
 /** One map only since the 1.8: the valley. Everything that offered the choice is asleep (true wakes it up again, with the files of the island). */
 const DEUX=false;
 /** « Au hasard »: the map is drawn for each match; a page that has just been opened has already drawn its own. */

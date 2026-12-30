@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {ILE as MER} from './ile_m2.js';
 import {peau} from './eclats.js';
-import {json,v3} from './monde.js';
+import {v3} from './monde.js';
 import {annonces} from './annonces.js';
 import {survival} from './survie.js';
 import {vie} from './manches.js';
@@ -15,7 +15,7 @@ export const LEVELS=['Commune','Peu commune','Rare','Épique','Légendaire','Ult
 const PHASES=M2?PHASES2:[[120,60,260,2],[80,55,165,4],[75,45,95,7],[60,35,46,11],[35,30,15,16],[15,45,1.5,20]];
 import {found,fits,PARTS} from './fusils.js';
 import {loot} from './loot.js';
-import {chests,plate} from './coffres.js';
+import {chests,plate,dores} from './coffres.js';
 import {coffresDuFond} from './nage.js';
 import {omnibus} from './bus.js';
 import {comptoir,largages} from './largages.js';
@@ -29,7 +29,7 @@ import {ILE,SOL} from './iles.js';
 import {kit} from './renforts.js';
 import {speciality} from './specialites.js';
 import {missions} from './defis.js';
-import {presents} from './butinz.js';import {dores,emplacements} from './coffres_places.js';
+import {presents} from './butinz.js';
 import {BOOST} from './fusils.js';
 import {lieux,tire,cercle} from './fins.js';import {M2,PHASES2,DEPART,GRANDE,ECH,loinDuJeu} from './m2j_base.js';import {TERRE,rappel} from './m2j_zone.js';
 import {explosives,EXPLO} from './explosif.js';
@@ -59,9 +59,8 @@ const GOODS={...VENTE,...PLAN,...EXPLO,munitions:['Munitions complètes','Tout e
  ...Object.fromEntries(Object.entries(TOUR).map(([k,[t,d,p,s]])=>[k,[t,d,0,p,s]])),gi_leger:['Groupe léger','Quatre soldats rapides avec des pistolets-mitrailleurs sautent de l’avion et te suivent.',0,3000,{bust:'soldat'}],gi_lourd:['Groupe lourd','Quatre colosses en armure, gros casque et mitrailleuse. Très durs à tuer.',0,5000,{bust:'raid'}],
  infini:['Balles à volonté','Pendant 30 secondes, tu tires sans jamais vider ton chargeur.',0,1200,{n:'munitions_556'}],rage:['Mort instantanée','Pendant 20 secondes, une balle suffit pour chaque zombie, sauf les mastodontes.',0,2000,{s:'sang',c:'#ff5a3c'}],double:['Argent double','Pendant 60 secondes, tout ce que tu gagnes compte deux fois.',0,1000,{n:'argent'}],purge:['Grand nettoyage','Tous les zombies présents tombent d’un coup. Les mastodontes sont gravement touchés. Ces zombies-là ne rapportent rien.',0,3500,{s:'demineur',c:'#e0523c'}]},GUNPRICE={'MP5':850,'UMP45':1000,'L96A1':1500,'SCAR-L':1300,'AUG A3':1100,'M1014':1300,'M4A1':1000,'AK-47':1200,'Vector':900,'M870':1000,'M2010':1600,'M249':2000,'M9':300,'Desert Eagle':600,'Magnum 357':700,'Minigun':5500,'MGL':4550,'RPG':8200,'Saiga-12':1300,'PKM':2000,'RPK-74M':1700,'SVD':1500,'M14':1300,'VSS Vintorez':1400,'VKS':1900,'M1911':400};
 
-const HOW={centre:26,depot:11,garage:4,commerce:6,controle:7,maison_bois:6,cabanon:3,epicerie:5,guet:2,etage:5,caserne:12,maison:3,cabane:2,baraque:5,entrepot:9,hangar:14,mirador:2,cargo:14,grue_haute:4,grue_basse:3,grue_geante:5,usine:14,immeuble:9,residence:6,prefa:1,prefa_double:3,chantier:10,station:4,eglise:4,/* 2.5 */station_corvanne:6,vieille_station_granval:4,garage_trevanne:6,wagon_voyageurs:3,train_couvert:1,tente_accueil:2,serre_jardin:1,/* 2.6: the dam, the mast */digue:11,antenne:9};
 export function rules(c){
-const{W,scene,ARMS,NONE,body,play,tone,puff,phone,$,AI}=c,SPOTS=json('butin.json'),R=.28;
+const{W,scene,ARMS,NONE,body,play,tone,puff,phone,$,AI}=c,R=.28;
 const G={on:false,survie:false,nades:0,missiles:0,kills:0,duo:false,hp:100,armor:0,plates:0,kits:0,cash:0,bag:{556:0,762:0,9:0,12:0},slots:[null,null],cur:0,busy:null,t:0,phase:0,left:0,closing:false,zone:{...DEPART},next:null,items:[],open:new Set,paid:new Set,dead:0,mines:0,tourelles:0,tag:null,duel:null,duelDone:false,calm:0,red:0,shop:null,outside:false,back:0,deaths:0};
 // What was bought against the dead: for the whole match (at) or for some seconds (bonus).
 const GIVES={z_charg:v=>`${Math.round(30*(1+v/15))} balles au lieu de 30`,z_poches:v=>`+${v*30} % de munitions sur toi`,z_sante:v=>`${100+25*v} points de vie`,z_mains:v=>`Recharge ${v*10} % plus courte`,z_cadence:v=>`Tir ${v*7} % plus rapide`,z_tete:v=>`+${v*15} % dans la tête`,z_leger:v=>`Vitesse +${v*4} %`,z_boum:v=>`−${v*15} % de dégâts`,z_prime:v=>`+${v*10} % d’argent`,z_plaque:v=>`${v} plaque${v>1?'s':''} par manche`},STEPS=[1,1.4,2.1,3.3,5.2],TOPS={z_plaque:3},WP=Object.keys(TOUR),SENT={gi_leger:'leger',gi_lourd:'lourd'},top=k=>TOPS[k]??5,lvl=k=>G.survie?G.at?.[k]??0:0,PERKS=Object.keys(GIVES),BULLETS=['feu','gel','foudre'],TIMES={infini:30,rage:20,double:60},has=k=>!!(G.survie&&G.at?.[k]),lasts=k=>G.survie&&(G.bonus?.[k]??0)>0,full=()=>(DUR.on?DUR.vie:100)+25*lvl('z_sante');
@@ -124,16 +123,13 @@ const ODDS=[[.50,.81,.95,1],[.12,.50,.84,1],[0,.14,.62,1]],level=(b=0)=>{const r
 gun=(b=0,sn=.05,lv=level(b))=>{const a=Math.random()<sn?pick(SNIPE):pick(ARMES_SOL),set=dressed(a,lv);return{k:'arme',a,lv,set,n:set.chargeur==='grand'?ARMS[a].big||Math.round(ARMS[a].base.size*1.5):ARMS[a].base.size}},CAL=()=>pick(['556','556','762','762','9','9','12']);
 const plus=()=>{const r=Math.random();return r<.62?{k:'plaque',n:1}:r<.82?{k:'soin',n:1}:{k:'argent',n:150}};
 function thing(b=0){const r=Math.random();if(r<(b?.42:.10))return gun(b,b?.6:.05);if(r<.58)return{k:'munitions',cal:CAL()};if(r<.71)return{k:'plaque',n:1};if(r<.74)return plus();if(r<.77)return{k:'plaque',n:1};if(r<.85)return{k:'soin',n:1};return{k:'argent',n:50*(1+(Math.random()*5|0))}}
-for(const k in SPOTS)if(!(k in HOW)&&SPOTS[k].length>1)HOW[k]=Math.min(8,Math.ceil(SPOTS[k].length/3));
-function scatter(){G.items.length=0;for(const kk in W.PL.inst){const k=W.A[kk]?.vieux??kk;if(HOW[k]===undefined)continue;W.PL.inst[kk].forEach((m,j)=>{if(k==='cargo'&&j===2)return;let L=(SPOTS[kk]??SPOTS[k]??[]).slice();const top=k==='grue_geante'?44:k==='grue_haute'?29:k==='grue_basse'?20:0;if(top)L=L.filter(q=>q[2]>top);const a=m[3]*Math.PI/180,co=Math.cos(a),s=Math.sin(a);for(let n=0;n<HOW[k]&&L.length;n++){const q=L.splice(Math.random()*L.length|0,1)[0];const X=m[0]+q[0]*co-q[1]*s,Z=-(m[1]+q[0]*s+q[1]*co);let Y=m[2]+q[2];if(q[3]){Y=W.under(X,Y+2,Z,6);if(Math.abs(Y-W.terrain(X,Z))>.3||Y<.3)continue}drop(thing(top||k==='cargo'&&q[2]>6||/^(mirador|guet|controle)$/.test(k)&&q[2]>4?1:0),X,Y,Z)}})}CH.start();CH.fill(c.body.clone());if(!W.here)coffresDuFond(CH,W);if(M2&&!W.here)garnis();if(GRANDE&&!W.here){semis();for(let i=CH.all.length;i--;)if(loinDuJeu(CH.all[i].x,CH.all[i].z))CH.all.splice(i,1)/* nothing to find past the edge */}}
-/** The houses of MONTAMBRE 2 for which butin.json knows no place: up to four things at the foot of the walls, where no chest stands this time. */
+function scatter(){G.items.length=0;CH.start();CH.all.length=0;if(!W.here)coffresDuFond(CH,W);if(GRANDE&&!W.here){semis();for(let i=CH.all.length;i--;)if(loinDuJeu(CH.all[i].x,CH.all[i].z))CH.all.splice(i,1)/* nothing to find past the edge */}}
 /** A finished place (butin3.py): group by group, a building or the open ground, a few chests (1 to 3) and things are drawn from more places than needed, so that they are never where they were; two chests of a building stand far from each other. */
 function place(B){const melange=L=>{const l=L.slice();for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l},loin=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])+2*Math.abs(p[2]-q[2]);/* a place never holds more than B.max: every building of the draw has one before any has two */const N=new Map;melange(B.groupes.flatMap(g=>Array.from({length:g.n},(_,i)=>[g,i]))).sort((p,q)=>p[1]-q[1]).slice(0,B.max).forEach(([g])=>N.set(g,(N.get(g)??0)+1));for(const g of B.groupes){const P=[],n0=N.get(g)??0;for(const e of[7,0])for(const i of melange(g.c)){const c=B.coffres[i];if(P.length<n0&&!P.includes(c)&&P.every(q=>loin(q,c)>e)&&!CH.all.some(o=>loin([o.x,-o.z,o.y],c)<4))P.push(c)}for(const[x,y,z,r,b]of P)CH.all.push({x,y:z,z:-y,b,r,o:0,open:false,pose:1});
  let n=g.m;for(const i of[...g.a.filter(i=>B.butin[i][3]),...melange(g.a.filter(i=>!B.butin[i][3]))]){const[x,y,z,k]=B.butin[i];if(n<=0||loinDuJeu(x,-y)||P.some(q=>loin(q,B.butin[i])<.8))continue;n--;/* 's': the sniper on top of a tower */drop(k==='s'?gun(2,1):thing(0),x,z,-y)}}}
 /** The great map: a place whose houses are not there yet gets some chests and arms on flat free ground (12 and 8 for a great one, 5 and 4 for a small one); one that has its own gets nothing. Never more chests for the ground than on the first map. */
 function semis(){const q=c.body.clone(),CAP=Math.round(290*ECH*ECH);q.radius=.5;if(CH.all.length>CAP){CH.all.sort(()=>Math.random()-.5);CH.all.length=CAP}/* the chests set by hand (hiding places, countryside, small places): the good ones are always there, the others three times out of four */for(const[x,y,z,r,b]of W.PL.coffres_fixes??[])if((b===2||Math.random()<.75)&&!CH.all.some(o=>Math.hypot(o.x-x,o.z+y)<(b===2?1.2:4)&&Math.abs(o.y-z)<1))CH.all.push({x,y:z,z:-y,b,r,o:0,open:false,pose:1});const seme=(x,z,n,m,R)=>{let k=CH.all.reduce((s,o)=>s+(Math.hypot(o.x-x,o.z-z)<R+20?1:0),0),a=0;if(k>=n)return;const g0=Math.random()*6.28;for(let i=0;i<150&&(k<n||a<m);i++){const g=g0+i*2.4,r=5+R*Math.sqrt(i/150),X=x+Math.cos(g)*r,Z=z+Math.sin(g)*r,t=W.terrain(X,Z),Y=W.under(X,t+1.6,Z,3);if(loinDuJeu(X,Z,8)||t<1.2||t<W.niveau(X,Z)+.4||Math.abs(Y-t)>.3||Math.abs(W.terrain(X+1,Z)-t)>.3||Math.abs(W.terrain(X,Z+1)-t)>.3)continue;q.start.set(X,Y+.55,Z);q.end.set(X,Y+1.1,Z);if(W.touch(q)||CH.all.some(o=>Math.hypot(o.x-X,o.z-Z)<7))continue;if(k<n&&(i%2===0||a>=m)){k++;CH.all.push({x:X,y:Y,z:Z,b:2,r:g%6.2832,o:0,open:false})}else if(a<m){a++;drop(thing(0),X,Y,Z)}}};const M_=W.PL.butin_m??{};for(const n in M_)place(M_[n]);for(const p of W.PL.quartiers??[])if(!M_[p.nom])seme(p.centre[0],-p.centre[1],4,4,60)}
-function garnis(){const plus=W.PL.coffres_m??{};for(const n in plus){if(!W.PL.inst[n]||SPOTS[n]||SPOTS[W.A[n]?.vieux])continue;for(const g of emplacements({[n]:W.PL.inst[n]},W.A,plus)){let k=0;for(const[x,y,z,r]of g.L){if(k>=4)break;if(CH.all.some(q=>Math.abs(q.x-x)<1.1&&Math.abs(q.z-z)<1.1&&Math.abs(q.y-y)<1.5))continue;const X=x+Math.sin(r)*.3,Z=z+Math.cos(r)*.3,Y=W.under(X,y+.6,Z,1.6);if(!(Math.abs(Y-y)<.35))continue;k++;drop(thing(0),X,Y,Z)}}}}
-/** Two or three chests of each town or great place hold a golden weapon, others at each match, nothing tells which (coffres_places.js: every computer finds the same). */
+/** Two or three chests of each town or great place hold a golden weapon, others at each match, nothing tells which (dores, coffres.js: every computer finds the same). */
 function gilt(q){if(q.or===undefined){const S=dores(CH.all,W.PL.or27??W.PL.noms??W.PL.shops.map(s=>['',s[0],s[1]]),W.PL.or27?170:95);for(const o of CH.all)o.or=S.has(o)}return q.or}
 /** Good things on the flat cars, new ones at each passage. */
 const TM=new T.Matrix4,TP=v3();
