@@ -9,6 +9,8 @@
 // THE MATCH
 //   N.on, N.host, N.guest, N.pid (my number), N.others = the bodies of the others {pid,name,up,alive,hp,armor,hue,x,y,z…}; N.other = the first one up, else the first alive, else the first; N.count() players still in, N.away nobody else is left.
 //   N.send(o, to) o={k:'word',…}: to all the others, whoever I am; with a number, to that player alone (0: the host). N.tous(o): the same as N.send(o). N.listen(k, f(o, body), dit): hears a word of another module during a match, body = who sent it; dit() gives the word that tells everything to one who comes in. N.who(body) its name on the line, N.person(name) the body.
+//   N.veut(q, f) a thing on the ground, a chest or a parcel that I want: true when somebody else is near it too and the host has been asked; f runs if it is mine. False: take it at once.
+//   Checked by node jeu/en-ligne/essai_sync.mjs (three worlds, a false line).
 //   N.ech: 1 while everybody waits for the plane on the map (echauffe.js, nothing counts), 2 when they leave for it, else 0. What is said then does not count in the match, and the other way round (word _e).
 //   N.paid(money, text, whom) pays the player whom (a body), N.near(x,z) distance of the closest other player.
 import {glisseur} from './mouvement.js';
@@ -36,7 +38,7 @@ Object.defineProperties(N,{other:{get:()=>{const L=N.others;if(L.length<2)return
 const hubb=hub({open(){},hand(link){enterBy(link,{}).then(v=>{if(v!=='ok'){R=null;last=TXT[v]}publish()})},message:hear,closed(link,why){const w=asks.get(link);if(w){asks.delete(link);w(null)}if(!R)return;if(R.host){const j=R.J.find(j=>j.link===link);if(j)gone(j,why)}else if(link===hostLink)orphan(why)}});
 const linkOf=pid=>R?.J.find(j=>j.pid===pid)?.link,crewLinks=(but=-1)=>R?R.J.filter(j=>j.link&&j.la&&j.pid!==but).map(j=>j.link):[];
 /** Somebody whose game says nothing any more though the line is there (page frozen, map that never opens, connection lost): the match goes on without him at once, he is back as soon as he speaks. When it is the host, there is no world any more: a clean end. */
-function veille(){const n=performance.now();if(n-(N.guet??0)<500)return;const saute=n-(N.guet??n)>3000;N.guet=n;for(const a of[...N.others]){if(saute||!a.dit)a.dit=n;const d=n-a.dit;if(!a.muet&&d>(a.venu?6000:N.ech?9e9:25000)){a.muet=true;a.up=a.alive=a.pend=false;a.hidden=true;a.dead=9;VT.libre(a.pid);crie(a.name+' ne répond plus : '+(N.guest&&!a.pid?'on attend encore un peu…':'tu continues sans lui'),4)}if(N.guest&&!a.pid&&d>(a.venu?16000:N.ech?150000:60000)){const l=hostLink;orphan('Plus de nouvelles');hubb.close(l);return}}}
+function veille(){const n=performance.now();if(n-(N.guet??0)<500)return;const saute=n-(N.guet??n)>3000;N.guet=n;for(const a of[...N.others]){if(saute||!a.dit)a.dit=n;const d=n-a.dit;if(!a.muet&&d>(a.venu?6000:N.ech?9e9:25000)){a.muet=true;a.up=a.alive=a.pend=false;a.hidden=true;a.dead=9;VT.libre(a.pid);crie(a.name+' ne répond plus : '+(N.guest&&!a.pid?'on attend encore un peu…':'tu continues sans lui'),4)}if(N.guest&&!a.pid&&d>(a.venu?16000:/* he waits up to 150 s for a friend who fetches the map */170000)){const l=hostLink;orphan('Plus de nouvelles');hubb.close(l);return}}}
 /** Said on the screen, in the match or before the plane. */
 const crie=(t,s)=>{if(g.BR.G.on)g.BR.shout(t,s);else if(N.ech)g.ech?.mot(t,s)},vif=()=>g.BR.G.on||!!N.ech&&!!g.ech?.on;
 /** From the host: to all, or to one. From a guest: to the host, or through him to one. */
@@ -84,9 +86,9 @@ function snapshot(){const A=[],fresh=[],G=g.BR.G,V=g.BR.SV.V;tour++;for(const a 
 function apply(o,c){const G=g.BR.G,t=performance.now();for(const[id,kind,name,team,size,tint,type,boss,ally,own]of o.n??[]){const old=ids.get(id);if(old?.alive&&g.AI.actors.includes(old))continue;const a=g.AI.add(kind,{name,team,size,tint,type:type||undefined,boss:!!boss,ally:!!ally,owner:ally?person('P'+(own??0)):undefined,puppet:true,brain:puppet,hidden:true,cry:Math.random()*5,clip0:kind==='chien'?'c_repos':team==='z'?'z_repos':'repos'});ids.set(id,a);a.net=id}
  const here=new Set;for(const[id,x,y,z,yaw,pitch,clip,speed,fl,gun,cuts,hp]of o.a){here.add(id);const a=ids.get(id);if(!a?.alive)continue;aimAt(a,x,y,z,yaw,pitch,c,o.t);const m=CL()[clip];if(m&&(a.clip!==m||a.cuts0!==cuts))g.PP.play(a,m,speed,a.cuts0!==undefined&&a.cuts0!==cuts);a.speed=speed;a.cuts0=cuts;a.hidden=!!(fl&1);a.veil=!!(fl&2);a.low=!!(fl&4);if(fl&32)a.bris=.25;a.state=fl&16?'avion':fl&8?'saut':'libre';a.sol=fl&24?undefined:0;a.eye=a.low?1.05:1.55;a.hp=hp;if(gun>=0){const w=g.ARMS[gun];a.arm=w;a.gun=w.n}}
  // Somebody one has never been told about (the map was still opening): asks who it is.
- if(t-(N.ask??0)>500){const all=new Set(g.AI.actors),L=[...here].filter(id=>{const a=ids.get(id);return!a||a.alive&&!all.has(a)});if(L.length){N.ask=t;send({k:'qui',L})}}
+ if(t-(N.ask??0)>500){const all=new Set(g.AI.actors),L=[...here].filter(id=>{const a=ids.get(id);return!a||a.perdu||a.alive&&!all.has(a)});if(L.length){N.ask=t;send({k:'qui',L})}}
  // Somebody the host no longer speaks of has gone.
- for(const[id,a]of ids)if(!here.has(id)){if((a.miss=(a.miss??0)+1)>6&&a.alive){a.alive=false;a.hidden=true;a.dead=30}else if(a.miss>900)ids.delete(id)}else a.miss=0;
+ for(const[id,a]of ids)if(!here.has(id)){if((a.miss=(a.miss??0)+1)>24/* far away he is told one time in three, and a picture may be lost */&&a.alive){a.alive=false;a.perdu=true;a.hidden=true;a.dead=30}else if(a.miss>900)ids.delete(id)}else a.miss=0;
  N.seen=t;N.roster=N.roster||o.a.length>0;if(o.tr){const[s0,w,...ci]=o.tr;if(ci.length)g.TR.ciel?.(ci);const s=s0+Math.max(0,t-o.t-c.off)*.001*(g.TR.SPEED??0);if(w>0){if(g.TR.wait<=0)g.TR.wait=w}else if(g.TR.wait>0||Math.abs(g.TR.s-s)>2.2)g.TR.s=s}
  if(Array.isArray(o.e)&&N.ech)g.ech.lit(o.e);if(o.z){const[x,z,r,n,ph,left,cl,end]=o.z,was=G.closing,p=G.phase;G.zone={x,z,r};G.next=n?{x:n[0],z:n[1],r:n[2]}:null;G.phase=ph;G.left=left;G.closing=!!cl;G.end=!!end;if(!was&&cl)g.BR.shout('La zone se referme !');else if(ph>p&&n)g.BR.shout('Nouvelle zone sur la carte')}
  if(o.w)g.BR.SV.mirror(o.w);if(o.bu)g.BR.BU.mirror(o.bu);if(o.hc)[g.BR.SV.V.heli,g.BR.SV.V.dogs0]=o.hc;if(o.v&&G.arene)g.BR.AM.mirror(o.v)}
@@ -117,7 +119,7 @@ function play(o,a,from){const G=g.BR.G;if(EAR[o.k]){if(G.on)EAR[o.k](o,a);return
  case'touche':{const z=person(o.i);if(N.host&&z&&!z.remote&&z.alive&&!(G.arene&&g.BR.AM.V.phase!=='jeu')){g.AI.S.boum=o.b?1:0;g.AI.damage(z,o.d,a,o.h);g.AI.S.boum=0}break}
  case'mal':{const s=person(o.i);if(N.ech){if(vif())g.ech.mal(+o.d||0,s);break}if(!G.on)break;g.BR.hurt(o.d,'Éliminé par '+(s?.name??o.q??a.name),false,s&&s!==g.AI.player?s:undefined);break}
  case'mort':{const d=person(o.i),by=person(o.b);if(!d||!vif()||d===g.AI.player)break;if(d.remote){d.pend=!!o.p;d.hidden=false;d.up=false;d.mort_=performance.now();if(d.alive)g.AI.kill(d,by===d?null:by,o.h);break}if(N.guest&&d.alive){g.AI.S.boum=o.x?1:0;g.AI.kill(d,by,o.h);g.AI.S.boum=0}break}
- case'objet':if(N.guest&&G.on&&!G.items.some(i=>i.id===o.o.id))g.BR.lay(back(o.o),o.de,o.j);break;
+ case'objet':if(N.guest&&G.on)g.BR.lay(back(o.o),o.de,o.j);break;
  case'jette':if(N.host&&G.on)g.BR.drop(o.o,o.o.x,o.o.y,o.o.z,o.de,o.j);break;
  case'pris':{const i=G.items.findIndex(i=>i.id===o.i);if(i>=0)G.items.splice(i,1);break}
  case'veut':if(N.host&&G.on){const k=o.i===undefined?-1:G.items.findIndex(i=>i.id===o.i),q=o.p?g.BR.CH.a(o.p):o.c&&g.BR.CH.drops.find(c=>c.nid===o.c);if(k>=0)G.items.splice(k,1);else if(q&&!q.open)q.open=true;else break;send({k:'tien',n:o.n},from)}break;case'tien':{const f=VEUT.get(o.n);VEUT.delete(o.n);if(G.on)f?.()}break;

@@ -3,6 +3,7 @@
 //    Opening rings an alarm heard 200 m away and shows the place on the map for 20 s. Inside: a minigun, two golden weapons with golden tracers.
 // 2. LA CLÉ ROUILLÉE: somewhere in BÉTON-FRAIS; it opens a hidden shelter in the forest.
 // 3. LA CABINE QUI SONNE: once, between the 3rd and the 6th minute, a phone box rings; the voice gives the three figures of the safe of the bank.
+// On line: the host draws the lots and decides everything (ACTES); in one team the finds are for all, each for himself they are for whoever is first.
 // The places are written by quetes/donnees/pose.py (quetes_places.js); the doors are those of the houses (portes.js), kept locked from here.
 import * as T from 'three';
 import {epingle} from './contrats.js';
@@ -47,8 +48,30 @@ function tourne(k,o){const d=porte(k);if(!d||!c.PT)return false;c.PT.arrive();d.
 const range=()=>{for(const k in NOMS){const d=porte(k);if(!d)continue;if(!!d.open!==!!V[k])tourne(k,V[k]?1:0);d.lock=1}};
 // ---------- A match begins, a match ends ----------
 const equipe=()=>G.duo===3?3:G.duo?2:1;
-function begin(){stop();if(c.net?.on)return;/* on line: later, with the other modes */const n=equipe(),L=tire(n);Object.assign(V,{on:true,besoin:n>1?2:1,sac:0,aCle:false,cave:false,abri:false,coffre:false,su:false,cabine:null,fini:false,t:0,code:L.code,sonne:L.sonne,bloque:0});V.cartes=L.cartes.map(i=>({...pt(PLACES.cartes[i].p),ville:PLACES.cartes[i].ville,on:true}));V.cle={...pt(PLACES.cles[L.cle].p),ou:PLACES.cles[L.cle].ou,on:true};S4.begin();range()}
+function begin(){stop();c.net?.listen?.('qt',recu,dit);const n=equipe(),L=tire(n);Object.assign(V,{on:true,besoin:n>1?2:1,sac:0,aCle:false,cave:false,abri:false,coffre:false,su:false,cabine:null,fini:false,t:0,code:L.code,sonne:L.sonne,bloque:0});if(!net()?.guest){/* a guest is told, with the rest of the world */V.cartes=L.cartes.map(i=>({...pt(PLACES.cartes[i].p),ville:PLACES.cartes[i].ville,on:true}));V.cle={...pt(PLACES.cles[L.cle].p),ou:PLACES.cles[L.cle].ou,on:true};S4.begin()}range()}
 function stop(){V.on=false;for(const k in NOMS)V[k]=false;S4.stop();V.tient=null;V.alarme=null;V.cartes=[];V.cle=null;V.sac=0;V.aCle=false;V.cabine=null;ferme();for(const a of AI.actors)a.i_qt=null;for(const o of[...OBJ.cartes,OBJ.cle,...led])o.visible=false;SAC.style.display=BAR.style.display=PIN.style.display='none'}
+// ---------- With friends ----------
+const net=()=>c.net?.on?c.net:null,moi=()=>net()?.pid??0,seul=()=>net()?.mode==='versus',nous=de=>!seul()||de===moi();
+/** Carried by this one: all that the team has found, or each for himself. */
+const aux=de=>q=>!!q&&!q.on&&!q.use&&(!seul()||q.de===de),compte=()=>{V.sac=V.cartes.filter(aux(moi())).length;V.aCle=aux(moi())(V.cle)};
+/** What can be done, once each. ACTES[k](i, de, chef): i what about, de the number of the player who did it, chef: I hold the world, I alone lay the reward and call the bots. false: too late, somebody has done it. What it answers replaces i for the others. */
+const ACTES={
+ carte(i,de){const q=V.cartes[i];if(!q?.on)return false;q.on=false;q.de=de;compte();if(!nous(de))return;[660,990].forEach((f,i)=>setTimeout(()=>c.tone(f,.14,.2),i*90));c.sound('recharge0',body.start,.5,1.5);c.say(V.sac>=V.besoin?`CARTE D’ACCÈS ${V.sac}/${V.besoin} · trouve la porte blindée`:`CARTE D’ACCÈS ${V.sac}/${V.besoin} · il en manque une`,4)},
+ cle(_,de){if(!V.cle?.on)return false;V.cle.on=false;V.cle.de=de;compte();if(!nous(de))return;c.tone(520,.14,.2);c.sound('recharge0',body.start,.5,1.2);c.say('CLÉ ROUILLÉE · elle ouvre quelque chose dans la forêt',4)},
+ cave(_,de,chef){if(V.cave)return false;V.cave=true;V.cartes.filter(aux(de)).slice(0,V.besoin).forEach(q=>q.use=1);compte();if(V.tient?.fin===ouvreCave)V.tient=null;tourne('cave',1);c.sound('porte_fer',PORTE,1,.55);if(chef)pose(tresor(),PLACES.cave.butin);alarme(PORTE,ENTEND,chef);if(de===moi())c.shake?.(.03);c.say('PORTE BLINDÉE OUVERTE · toute la map le sait',4.5)},
+ abri(_,de,chef){if(V.abri||!aux(de)(V.cle))return false;V.abri=true;V.cle.use=1;compte();tourne('abri',1);c.sound('porte_fer',ABRI,.9,.8);if(chef){const g=c.gun(1,.2,Math.random()<.25?4:3);pose([g,{k:'plaque',n:1},{k:'plaque',n:1},{k:'plaque',n:1},{k:'argent',n:600},...bal(g.a)],PLACES.abri.butin)}if(nous(de))c.say('UN ABRI OUBLIÉ',3)},
+ coffre(_,de,chef){if(V.coffre)return false;V.coffre=true;if(V.cadran?.dev===DEV)ferme();tourne('coffre',1);c.sound('porte_fer2',DEV,.9,.8);if(chef){const g=c.gun(2,.3,3);pose([{k:'argent',n:2500},g,{k:'argent',n:1500},...bal(g.a)],PLACES.coffre.butin)}if(!nous(de))return;[523,784,1047].forEach((f,i)=>setTimeout(()=>c.tone(f,.13,.22),i*110));c.say('LE COFFRE EST OUVERT',3)},
+ /* the phone rings (i: which box), then somebody answers */
+ sonne(i,de,chef){V.fini=true;if(chef){const L=cabines(),z=G.zone,D=G.sansZone?L:L.filter(q=>hyp(q.x-z.x,q.z-z.z)<z.r-15),P=D.length?D:L;if(!P.length)return false;i=P[Math.random()*P.length|0]}V.cabine={...i,s:0};return i},
+ repond(_,de){if(!V.cabine)return false;V.cabine=null;if(!nous(de))return;V.su=true;c.tone(420,.10,.06);setTimeout(()=>c.tone(300,.08,.3),160);c.say(`« Le coffre de la banque… ${V.code.join(' … ')} »`,7);c.log('Banque de CENT-MARCHES : '+V.code.join(' '))},
+ /* he falls: what he carried lies there; he has left the match: it is back where he found it */
+ sol(i,de){const L=V.cartes.filter(aux(de)),k=aux(de)(V.cle);if(!L.length&&!k)return false;L.forEach((q,n)=>Object.assign(q,{x:i.x+(n?-.7:.7),y:i.y,z:i.z+.6,ville:'au sol',on:true}));if(k)Object.assign(V.cle,{x:i.x,y:i.y,z:i.z-.8,ou:'au sol',on:true});compte()},
+ rend(_,de){for(const q of[...V.cartes,V.cle])if(aux(de)(q))q.on=true;compte()}};
+/** The host does it and tells it; a guest asks the host. */
+function fait(a,i,de=moi()){const n=net();if(n?.guest){n.send({k:'qt',a,i},0);return}const r=ACTES[a](i,de,true);if(r!==false)n?.send({k:'qt',a,i:r??i,de})}
+function recu(o,b){if(!V.on)return;if(o.T){Object.assign(V,o.T);S4.begin(o.X);compte();range()}else if(!Object.hasOwn(ACTES,o.a))return;else if(net()?.guest)ACTES[o.a](o.i,o.de,false);else fait(o.a,o.i,b.pid)}
+/** Everything, for the one who comes in. */
+const dit=()=>V.on&&{k:'qt',T:{...Object.fromEntries(['cartes','cle','cave','abri','coffre','code','cabine','fini','affiche','station','labo'].map(k=>[k,V[k]])),su:V.su&&!seul()},X:S4.dit()};
 // ---------- The key E ----------
 const pres=(q,r,h=1.5)=>{const p=body.start;return hyp(q.x-p.x,q.z-p.z)<r&&Math.abs(q.y-(p.y-.28))<h},non=()=>c.tone(160,.15,.18);
 function offer(){if(!V.on)return null;if(V.cadran)return{t:'Valider le chiffre',f:()=>chiffre(V.cadran.d[V.cadran.i])};
@@ -61,8 +84,7 @@ function offer(){if(!V.on)return null;if(V.cadran)return{t:'Valider le chiffre',
 /** A key held for TENIR seconds while ok() is true, then fin(). */
 function tenir(mot,ok,fin){V.tient={t:0,main:!!c.agit?.(),mot,ok,fin};c.tone(1250,.10,.09)}
 function cadran(nom,code,dev,ouvre){V.cadran={d:code.map(()=>0),i:0,nom,code,dev,ouvre};c.tone(900,.08,.05)}
-function prend(q){if(!q.on)return;q.on=false;V.sac++;[660,990].forEach((f,i)=>setTimeout(()=>c.tone(f,.14,.2),i*90));c.sound('recharge0',body.start,.5,1.5);c.say(V.sac>=V.besoin?`CARTE D’ACCÈS ${V.sac}/${V.besoin} · trouve la porte blindée`:`CARTE D’ACCÈS ${V.sac}/${V.besoin} · il en manque une`,4)}
-function prendCle(){if(!V.cle?.on)return;V.cle.on=false;V.aCle=true;c.tone(520,.14,.2);c.sound('recharge0',body.start,.5,1.2);c.say('CLÉ ROUILLÉE · elle ouvre quelque chose dans la forêt',4)}
+const prend=q=>fait('carte',V.cartes.indexOf(q)),prendCle=()=>fait('cle');
 // ---------- What lies behind the doors: once in a match ----------
 const pose=(L,P)=>L.forEach((o,i)=>{const q=pt(P[i%P.length]);c.drop(o,q.x,q.y,q.z)}),bal=(a,n=1)=>Array.from({length:n},()=>({k:'munitions',cal:ARMS[a].cal}));
 /** Every attachment a weapon can carry, one for each place on it. */
@@ -71,15 +93,12 @@ function complet(a){const A=ARMS[a],s={};for(const k in PARTS){const p=PARTS[k];
 function doree(a){const s=complet(a),A=ARMS[a];return{k:'arme',a,lv:4,set:s,ca:'or',tr:1,n:s.chargeur==='grand'?A.big||Math.round(A.base.size*1.5):A.base.size}}
 const dors=()=>DOR.map(n=>ARMS.findIndex(a=>a.n===n)).filter(i=>i>=0).sort(()=>Math.random()-.5);
 function tresor(){const L=dors(),a=L[0],b=L[1]??L[0],m=ARMS.findIndex(q=>q.n==='Minigun');return[{k:'arme',a:m,lv:4,set:{},n:300,used:1},doree(a),doree(b),...Array.from({length:6},()=>({k:'plaque',n:1})),{k:'argent',n:3000},{k:'soin',n:1},...bal(a),...bal(b)]}
-function ouvreCave(){if(V.cave)return;V.cave=true;V.sac=Math.max(0,V.sac-V.besoin);V.tient=null;tourne('cave',1);c.sound('porte_fer',PORTE,1,.55);pose(tresor(),PLACES.cave.butin);alarme(PORTE);c.shake?.(.03);c.say('PORTE BLINDÉE OUVERTE · toute la map le sait',4.5)}
+const ouvreCave=()=>fait('cave'),ouvreAbri=()=>fait('abri'),ouvreCoffre=()=>fait('coffre');
 /** Rings at q for 20 s; the bots nearer than r come and look. */
-function alarme(q,r=ENTEND){V.alarme={x:q.x,y:q.y,z:q.z,t:ALARME,s:0,n:0};for(const a of AI.actors)if(a.alive&&!a.hidden&&!a.ally&&!a.duel&&!a.i_ct&&!a.i_lar&&hyp(a.x-q.x,a.z-q.z)<r){a.i_qt={t:50,s:0,p:V.alarme};a.path=null}}
-function ouvreAbri(){if(V.abri||!V.aCle)return;V.abri=true;V.aCle=false;tourne('abri',1);c.sound('porte_fer',ABRI,.9,.8);const g=c.gun(1,.2,Math.random()<.25?4:3);pose([g,{k:'plaque',n:1},{k:'plaque',n:1},{k:'plaque',n:1},{k:'argent',n:600},...bal(g.a)],PLACES.abri.butin);c.say('UN ABRI OUBLIÉ',3)}
-function ouvreCoffre(){if(V.coffre)return;V.coffre=true;ferme();tourne('coffre',1);c.sound('porte_fer2',DEV,.9,.8);[523,784,1047].forEach((f,i)=>setTimeout(()=>c.tone(f,.13,.22),i*110));const g=c.gun(2,.3,3);pose([{k:'argent',n:2500},g,{k:'argent',n:1500},...bal(g.a)],PLACES.coffre.butin);c.say('LE COFFRE EST OUVERT',3)}
+function alarme(q,r,chef){V.alarme={x:q.x,y:q.y,z:q.z,t:ALARME,s:0,n:0};if(chef)for(const a of AI.actors)if(a.alive&&!a.hidden&&!a.ally&&!a.duel&&!a.i_ct&&!a.i_lar&&hyp(a.x-q.x,a.z-q.z)<r){a.i_qt={t:50,s:0,p:V.alarme};a.path=null}}
 // ---------- The phone, the safe ----------
 const cabines=()=>(W.PL.inst?.mo_cabine??[]).map(q=>({x:q[0],y:q[2],z:-q[1]}));
-function appelle(){const L=cabines(),z=G.zone,D=G.sansZone?L:L.filter(q=>hyp(q.x-z.x,q.z-z.z)<z.r-15),P=D.length?D:L;if(!P.length){V.fini=true;return}V.cabine={...P[Math.random()*P.length|0],s:0};V.fini=true}
-function decroche(){V.cabine=null;V.su=true;c.tone(420,.10,.06);setTimeout(()=>c.tone(300,.08,.3),160);c.say(`« Le coffre de la banque… ${V.code.join(' … ')} »`,7);c.log('Banque de CENT-MARCHES : '+V.code.join(' '))}
+const appelle=()=>fait('sonne'),decroche=()=>fait('repond');
 /** The bell of an old phone box, at its place in space. */
 function sonnerie(q){const A=c.son,a=A?.audio,e=c.camera.position,d=hyp(q.x-e.x,(q.y-e.y)*1.5,q.z-e.z),k=1-d/SONNE;if(k<=0)return;if(!a||!A.sortie){c.tone(1050,.12*k,.5);return}const t=a.currentTime,g=a.createGain(),m=a.createGain(),l=a.createOscillator(),lg=a.createGain(),f=a.createBiquadFilter(),p=a.createStereoPanner();v.set(q.x-e.x,q.y+1.6-e.y,q.z-e.z).applyQuaternion(qi.copy(c.camera.quaternion).invert());p.pan.value=Math.max(-.9,Math.min(.9,v.x/Math.max(2,d)));f.type='lowpass';f.frequency.value=900+6500*k*k;m.gain.value=.5;l.type='square';l.frequency.value=23;lg.gain.value=.5;l.connect(lg).connect(m.gain);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.30*k**1.4+.012,t+.02);g.gain.setValueAtTime(.30*k**1.4+.012,t+1.15);g.gain.exponentialRampToValueAtTime(.0005,t+1.5);for(const[h,n]of[[1046,.6],[1318,.5],[2637,.16]]){const o=a.createOscillator(),b=a.createGain();o.type='triangle';o.frequency.value=h;b.gain.value=n;o.connect(b).connect(m);o.start(t);o.stop(t+1.55)}m.connect(f).connect(p).connect(g).connect(A.sortie);l.start(t);l.stop(t+1.55)}
 function ferme(){V.cadran=null;CAD.style.display='none'}
@@ -90,9 +109,9 @@ addEventListener('keydown',e=>{if(!V.cadran)return;const n=/^(?:Digit|Numpad)(\d
 addEventListener('wheel',e=>{if(!V.cadran)return;e.stopImmediatePropagation();molette(e.deltaY>0?-1:1)},{capture:true,passive:true});
 CAD.addEventListener('click',e=>{if(!V.cadran)return;if(e.target.tagName==='BUTTON')chiffre(V.cadran.d[V.cadran.i]);else if(e.target.dataset.n)molette(1)});
 // ---------- The player dies: what he carried lies where he fell ----------
-function mort(){if(!V.on)return;V.tient=null;ferme();const p=body.start,y=Math.max(-.5,W.under(p.x,p.y+.3,p.z,60));for(let i=0;i<V.sac;i++)V.cartes.push({x:p.x+(i?-.7:.7),y,z:p.z+.6,ville:'au sol',on:true});if(V.sac)c.log(V.sac>1?'Tes 2 cartes d’accès sont au sol':'Ta carte d’accès est au sol');V.sac=0;if(V.aCle){V.aCle=false;V.cle={x:p.x,y,z:p.z-.8,ou:'au sol',on:true}}}
+function mort(){if(!V.on)return;V.tient=null;ferme();if(!seul()&&net()?.others.some(o=>o.up&&o.alive))return;/* his friends go on with it */const p=body.start,y=Math.max(-.5,W.under(p.x,p.y+.3,p.z,60));if(V.sac)c.log(V.sac>1?'Tes 2 cartes d’accès sont au sol':'Ta carte d’accès est au sol');if(V.sac||V.aCle)fait('sol',{x:p.x,y,z:p.z})}
 // ---------- Each picture ----------
-function tick(dt){if(!V.on)return;V.t+=dt;S4.tick(dt);range();V.bloque=Math.max(0,V.bloque-dt);if(!V.fini&&G.t>=V.sonne)appelle();
+function tick(dt){if(!V.on)return;V.t+=dt;S4.tick(dt);range();V.bloque=Math.max(0,V.bloque-dt);if(!net()?.guest){if(!V.fini&&G.t>=V.sonne)appelle();if(seul()){const q=[...V.cartes,V.cle].find(q=>q&&!q.on&&!q.use&&q.de!==moi()&&!net().body(q.de));if(q)fait('rend',null,q.de)}}
  if(V.cabine&&(V.cabine.s-=dt)<=0){V.cabine.s=3.4;sonnerie(V.cabine)}
  if(V.cadran&&(G.dead||!pres(V.cadran.dev,2.3)))ferme();
  const q=V.tient;if(q){if(G.dead||!q.ok()||q.main&&!c.agit?.()){V.tient=null;c.tone(240,.10,.15)}else{const a=q.t;q.t+=dt;if((a/.5|0)!==(q.t/.5|0))c.tone(1100+q.t*160,.07,.07);if(q.t>=TENIR){V.tient=null;q.fin()}}}
@@ -114,5 +133,5 @@ function chart(mp,u,big,yaw){if(!V.on)return;const i=W.ic??1,ecrit=(t,x,y,col)=>
  for(const p of V.montre?places():S4.marques()){const x=u(p.x),y=u(p.z);mp.fillStyle=p.k;mp.strokeStyle='#10161a';mp.lineWidth=2.5*i;mp.beginPath();mp.arc(x,y,(big?8:6)*i,0,7);mp.fill();mp.stroke();if(big)ecrit(p.nom,x,y-17*i,p.k)}}
 /** For the test menu (key O): where everything is in this match. */
 function places(){const L=V.cartes.filter(q=>q.on).map(q=>({nom:'Carte '+q.ville,k:OR,...q}));if(V.cle?.on)L.push({nom:'Clé : '+V.cle.ou,k:CU,...V.cle});L.push({nom:'Cave du 6',k:RO,...PORTE,...{x:pt(PLACES.cave.lecteur).x,z:pt(PLACES.cave.lecteur).z}},{nom:'Abri',k:CU,...pt(PLACES.abri.devant??PLACES.abri.porte)},{nom:'Coffre '+V.code.join(''),k:VE,...DEV});for(const q of V.cabine?[V.cabine]:cabines().slice(0,1))L.push({nom:V.cabine?'Cabine qui sonne':'Cabine',k:'#8fd0e8',...q});return L.concat(S4.places())}
-const S4=secrets4(c,V,{pres,non,pose,bal,complet,doree,dors,alarme,cadran,tenir,tourne,toile,lueur});
+const S4=secrets4(c,V,{pres,non,pose,bal,complet,doree,dors,alarme,cadran,ferme,tenir,tourne,toile,lueur,net,moi,seul,nous,fait,ACTES});
 return{V,S4,begin,stop,offer,mort,tick,mission,draw,hud,chart,places,tresor,ouvreCave,ouvreAbri,ouvreCoffre,chiffre,molette,appelle,porte,/** the heavy gun makes one walk slowly (Battle Royale only) */lent:a=>!!a?.spin&&G.on&&!G.survie&&!G.arene}}

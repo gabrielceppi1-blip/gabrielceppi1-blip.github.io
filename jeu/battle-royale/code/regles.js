@@ -96,9 +96,9 @@ const T3=trio({W,G,AI,$,PP:c.PP,ARMS,body,say,log,tone,leaveTag:a=>leaveTag(a),c
 const QT=secretes({W,G,$,AI,body,ARMS,tone,say,log,scene:c.scene,phone,get PT(){return c.PT},get son(){return c.son},agit:()=>c.agit?.(),get net(){return c.net},keyName:k=>c.keyName(k),shake:k=>c.shake(k),sound:(...a)=>c.sound(...a),gun:(...a)=>gun(...a),get camera(){return c.camera},mode:()=>c.mode,drop:(...a)=>drop(...a)});
 const CT=contracts({W,G,$,AI,body,CH,tone,say,log,pay,v3,scene:c.scene,phone,get net(){return c.net},sound:(...a)=>c.sound(...a),puff:(...a)=>c.puff?.(...a),gun:(...a)=>gun(...a),cal:g=>ARMS[g.a].cal,get camera(){return c.camera},mode:()=>c.mode,event:k=>c.event(k),drop:(...a)=>drop(...a),clearing:(...a)=>clearing(...a)});
 /** The supply stations: rows, price of the day, stock, bots, marks. */
-const RV=stations({G,AI,$,say,log,body,epingle,phone,v:v3(),shops:()=>W.PL.shops,prix:k=>GOODS[k][2],nom:s=>ouSuisJe(W.PL,s[0],-s[1])?.n??'',sound:(...a)=>c.sound(...a),camera:()=>c.camera,guest:()=>!!(c.net?.on&&c.net.guest),sol:()=>c.mode==='sol'});
+const RV=stations({G,AI,$,say,log,body,epingle,phone,v:v3(),shops:()=>W.PL.shops,prix:k=>GOODS[k][2],nom:s=>ouSuisJe(W.PL,s[0],-s[1])?.n??'',sound:(...a)=>c.sound(...a),camera:()=>c.camera,guest:()=>!!(c.net?.on&&c.net.guest),get net(){return c.net},sol:()=>c.mode==='sol'});
 /** The marks of the player (repere_joueur.js). */
-const RJ=reperes({G,W,AI,ARMS,CH,CT,T3,MQ,$,v:v3(),ray:new T.Ray,tone,log,epingle,nom:i=>nomArme(ARMS[i.a].n),teinte:i=>shade(i.lv),camera:()=>c.camera,mode:()=>c.mode,where:()=>c.where(),ride:()=>c.ride,cars:()=>c.cars??[],phone});
+const RJ=reperes({get net(){return c.net},G,W,AI,ARMS,CH,CT,T3,MQ,$,v:v3(),ray:new T.Ray,tone,log,epingle,nom:i=>nomArme(ARMS[i.a].n),teinte:i=>shade(i.lv),camera:()=>c.camera,mode:()=>c.mode,where:()=>c.where(),ride:()=>c.ride,cars:()=>c.cars??[],phone});
 /** The public events in the middle of a match (evenements.js). */
 const EV=evenements({G,AI,W,CH,T3,$,body,say,tone,gun:(...a)=>gun(...a),clearing:(...a)=>clearing(...a),comeBack:()=>comeBack(),wake:()=>c.wake(),solde:n=>RV.S.solde=n,brume:v=>RN.brume=v,nom:(x,z)=>ouSuisJe(W.PL,x,z)?.n??'',loin:(x,z)=>loinDuJeu(x,z,20),shops:()=>W.PL.shops,get net(){return c.net},
  /** A crate of gold: the same programs as the green one, other colours. */dore(q){q.o.traverse(m=>{if(!m.isMesh||m===q.v)return;const k=m.material.clone();k.onBeforeCompile=m.material.onBeforeCompile;k.customProgramCacheKey=m.material.customProgramCacheKey;k.color.setRGB(2.4,1.55,.32);k.emissive?.setRGB(.16,.09,.01);m.material=k});q.v.geometry=CH.cloth([.90,.62,.10])}});
@@ -142,11 +142,14 @@ function equip(k){G.cur=k;const s=G.slots[k];if(s){const a=ARMS[s.a];a.lv=s.lv;a
 function store(){for(const s of G.slots)if(s)s.n=ARMS[s.a].ammo}
 function put(k,o){G.slots[k]={a:o.a,lv:o.lv,n:o.n,set:o.set,wp:o.wp,bal:o.bal,fo:o.fo,ca:o.ca,ars:o.ars,tr:o.tr};ARMS[o.a].ammo=o.n;equip(k)}
 function throwAway(k,x,y,z){const s=G.slots[k];if(!s)return;drop({k:'arme',a:s.a,lv:s.lv,set:s.set,wp:s.wp,bal:s.bal,fo:s.fo,ars:s.ars,tr:s.tr,ca:s.ca||peau(ARMS[s.a])||undefined,n:ARMS[s.a].ammo,used:1},x,y,z);G.slots[k]=null}
-function takeGun(i){const same=G.slots.findIndex(s=>s?.a===i.a),free=G.slots.indexOf(null),p=[i.x,i.y,i.z];remove(i);const k=same>=0?same:free>=0?free:G.cur;throwAway(k,...p);put(k,i);if(!i.used){const cal=ARMS[i.a].cal;G.bag[cal]=Math.max(G.bag[cal],Math.min(capB(cal),G.bag[cal]+ARMS[i.a].size))}play('recharge0',.6);log(nomArme(ARMS[i.a].n)+rank(i.lv))}
-function auto(){const p=body.start,y=feet();for(let n_=G.items.length;n_--;){const i=G.items[n_];if(!i||i.k==='arme'||i.f||Math.abs(i.x-p.x)>1.2||Math.abs(i.z-p.z)>1.2||Math.abs(i.y-y)>(i.y<-1.2?1.9:1.1))continue;
-  if(i.k==='munitions'){if(G.bag[i.cal]>=capB(i.cal))continue;const n={556:45,762:30,9:36,12:10}[i.cal];G.bag[i.cal]=Math.min(capB(i.cal),G.bag[i.cal]+n);log('+'+n+' balles '+{556:'5.56',762:'7.62',9:'de pistolet',12:'cartouches'}[i.cal])}
-  else if(i.k==='plaque'){if(G.plates>=capP())continue;G.plates++;log('+1 plaque')}else if(i.k==='soin'){if(G.kits>=capK())continue;G.kits++;log('+1 soin')}else{G.cash+=i.n;log('+'+i.n+' $')}
-  remove(i);play('recharge0',.35,1.35)}}
+/** sur: it is mine, the host has said so (reseau.js, veut). */
+function takeGun(i,sur){if(!sur&&c.net?.veut(i,()=>takeGun(i,1)))return;const same=G.slots.findIndex(s=>s?.a===i.a),free=G.slots.indexOf(null),p=[i.x,i.y,i.z];remove(i);const k=same>=0?same:free>=0?free:G.cur;throwAway(k,...p);put(k,i);if(!i.used){const cal=ARMS[i.a].cal;G.bag[cal]=Math.max(G.bag[cal],Math.min(capB(cal),G.bag[cal]+ARMS[i.a].size))}play('recharge0',.6);log(nomArme(ARMS[i.a].n)+rank(i.lv))}
+function auto(){const p=body.start,y=feet();for(let n_=G.items.length;n_--;){const i=G.items[n_];if(!i||i.k==='arme'||i.f||Math.abs(i.x-p.x)>1.2||Math.abs(i.z-p.z)>1.2||Math.abs(i.y-y)>(i.y<-1.2?1.9:1.1)||(i.k==='munitions'?G.bag[i.cal]>=capB(i.cal):i.k==='plaque'?G.plates>=capP():i.k==='soin'&&G.kits>=capK()))continue;
+  if(!c.net?.veut(i,()=>ramasse(i)))ramasse(i)}}
+/** Into his pockets. */
+function ramasse(i){if(i.k==='munitions'){const n={556:45,762:30,9:36,12:10}[i.cal];G.bag[i.cal]=Math.min(capB(i.cal),G.bag[i.cal]+n);log('+'+n+' balles '+{556:'5.56',762:'7.62',9:'de pistolet',12:'cartouches'}[i.cal])}
+  else if(i.k==='plaque'){G.plates++;log('+1 plaque')}else if(i.k==='soin'){G.kits++;log('+1 soin')}else{G.cash+=i.n;log('+'+i.n+' $')}
+  remove(i);play('recharge0',.35,1.35)}
 /** In front of the counter of a shop, at its height, and nothing solid between one's eyes and it. */
 const auShop=s=>{const p=body.start,y=feet();if(Math.abs(s[2]-y)>1.6||Math.hypot(s[0]-p.x,-s[1]-p.z)>4.6)return false;const a=s[3]*Math.PI/180,k=Math.cos(a),n=Math.sin(a),o=v3(p.x,y+1.6,p.z);return[-1.4,0,1.4].some(u=>{const v=-1.35,X=s[0]+u*k-v*n,Z=-(s[1]+u*n+v*k);return Math.hypot(X-p.x,Z-p.z)<2.5&&W.sight(o,v3(X,s[2]+1.3,Z))})};
 /** Something to do with the key E. */
@@ -157,7 +160,7 @@ function offer(){if(!G.on||G.dead||c.mode!=='sol')return null;if(G.pin)return G.
 /** What a chest gives, thrown in front of the player. */
 function spill(x,y,z,L,p=body.start){const from=v3(x,y+.55,z),dx=p.x-x,dz=p.z-z,l=Math.hypot(dx,dz)||1;L.forEach((o,i)=>{const s=(i-(L.length-1)/2)*.58,q=i%2?.85:1.2,X0=x+dx/l*q-dz/l*s,Z0=z+dz/l*q+dx/l*s;let k=1;while(k>.3&&!W.sight(from,v3(x+(X0-x)*k,y+.5,z+(Z0-z)*k)))k-=.2;const X=x+(X0-x)*k,Z=z+(Z0-z)*k;drop(o,X,W.under(X,y+.7,Z,3),Z,from,i)})}
 const mineOf=a=>{const m=c.mine(ARMS[a].n);return{k:'arme',a,lv:2,set:{...m.set},n:ARMS[a].size,ars:1}};
-function unlock(q){q.open=true;if(q.parcel)c.net?.parcelOpen(q);c.event('caisses');tone(523,.10,.5);tone(784,.10,.7);tone(1175,.08,1.1);play('pompe',.7,.6);if(q.parcel&&q.lot){spill(q.p.x,q.p.y,q.p.z,q.lot());log('Caisse d’or ouverte');return}if(q.parcel){const L=q.own?c.classe().map(mineOf):[gun(2,.3,Math.random()<.35?4:3),gun(2,.2,3)];spill(q.p.x,q.p.y,q.p.z,[L[0],{k:'plaque',n:1},{k:'plaque',n:1},{k:'plaque',n:1},{k:'munitions',cal:ARMS[L[0].a].cal},{k:'soin',n:1},{k:'munitions',cal:ARMS[L[1].a].cal},{k:'plaque',n:1},L[1]]);if(!q.own)pay(500,'Colis');log(q.own?'Tes armes sont là':'Colis ouvert');return}
+function unlock(q,sur){if(!sur&&c.net?.veut(q,()=>unlock(q,1)))return;q.open=true;if(q.parcel)c.net?.parcelOpen(q);c.event('caisses');tone(523,.10,.5);tone(784,.10,.7);tone(1175,.08,1.1);play('pompe',.7,.6);if(q.parcel&&q.lot){spill(q.p.x,q.p.y,q.p.z,q.lot());log('Caisse d’or ouverte');return}if(q.parcel){const L=q.own?c.classe().map(mineOf):[gun(2,.3,Math.random()<.35?4:3),gun(2,.2,3)];spill(q.p.x,q.p.y,q.p.z,[L[0],{k:'plaque',n:1},{k:'plaque',n:1},{k:'plaque',n:1},{k:'munitions',cal:ARMS[L[0].a].cal},{k:'soin',n:1},{k:'munitions',cal:ARMS[L[1].a].cal},{k:'plaque',n:1},L[1]]);if(!q.own)pay(500,'Colis');log(q.own?'Tes armes sont là':'Colis ouvert');return}
   G.chests++;spill(q.x,q.y,q.z,inChest(q,body.start));G.nades=Math.min(6,G.nades+(Math.random()<.5?1:0));log('Coffre ouvert')}
 /** What one finds inside. */
 const LEG=.015,arme=q=>gun(q.b>1?2:1,q.b>1?.75:q.b?.3:.14,gilt(q)||Math.random()<LEG?4:undefined);
