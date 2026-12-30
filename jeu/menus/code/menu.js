@@ -16,7 +16,7 @@ import {vie} from './pages_vie.js';
 import {MONTRES} from './montres.js';
 import {etal,FONDS} from './boutique.js';
 import {prend,propre,rangee} from './classes.js';
-import {NEUVES,FAMILLES,PAR} from './armes_neuves.js';
+import {NEUVES,FAMILLES,PAR,enService} from './armes_neuves.js';
 import {prestige,avance} from './prestige.js';
 import {accueil as jouer} from './accueil.js';
 import {pages} from './pages.js';
@@ -33,7 +33,7 @@ import './tenues25.js';
 polices();
 const DAILY={contrats:['Remplir des contrats au téléphone',2],caisses:['Ouvrir des caisses',5],kills:['Éliminer des joueurs',5],tetes:['Tirs à la tête mortels',3],duel:['Gagner un duel',1],top10:['Finir dans les 10 premiers',2],achats:['Acheter au shop',3],plaques:['Poser des plaques',6],vehicule:['Détruire un véhicule',1]};
 const TEXT={'M4A1':['Fusil d’assaut','Précis et facile à contrôler, avec son viseur point rouge. L’arme pour tout faire.'],'AK-47':['Fusil d’assaut','Frappe plus fort, secoue plus fort. Terrible de près si tu tires par petites rafales.'],'M2010':['Fusil de précision','Lunette longue distance et un tir à la fois. Fait pour les grues et les collines.'],'M9':['Pistolet','Léger et rapide à dégainer. Il te sauve quand tu atterris sans rien.'],'Desert Eagle':['Pistolet lourd','Sept balles énormes. Deux dans le torse suffisent, mais il se cabre à chaque tir.'],'Magnum 357':['Revolver','Six coups, jamais plus. Le plus puissant des petits calibres et le plus lent à recharger.'],'Vector':['Pistolet mitrailleur','Une pluie de balles à courte distance. Très mobile, faible de loin.'],'M870':['Fusil à pompe','Dévastateur dans une pièce, inutile à trente mètres. Se recharge cartouche par cartouche.'],'M249':['Mitrailleuse','Cent balles dans la boîte. Lourde, lente, impossible à ignorer.'],'MP5':['Pistolet mitrailleur','Compact et nerveux, la cadence la plus folle du jeu. Fait pour courir et vider des pièces.'],'UMP45':['Pistolet mitrailleur','Plus lent mais chaque balle compte. Il reste précis là où les autres arrosent.'],'L96A1':['Fusil de précision','Verrou rapide, crosse évidée, très maniable. Une balle dans le haut du corps et c’est fini.'],'SCAR-L':['Fusil d’assaut','Vingt balles lourdes. Quatre touches suffisent, à n’importe quelle distance.'],'AUG A3':['Fusil d’assaut','Chargeur derrière la main : court comme un pistolet mitrailleur, précis comme un fusil.'],'Minigun':['Minigun','Six canons qui tournent, quatre cents balles. Contre les zombies seulement.'],'M1014':['Fusil à pompe','Semi-automatique : huit cartouches aussi vite que tu appuies.'],...PAR('texte')};
-const NEES=k=>NEUVES.filter(q=>q.fam===k).map(q=>q.arme.n),ANCIENNES={assaut:['M4A1','AK-47','SCAR-L','AUG A3'],pm:['MP5','Vector','UMP45'],pompe:['M1014','M870'],precision:['L96A1','M2010'],lourde:['M249'],poing:['M9','Desert Eagle','Magnum 357']};
+const NEES=k=>NEUVES.filter(q=>q.fam===k&&enService(q.arme.n)).map(q=>q.arme.n),ANCIENNES={assaut:['M4A1','AK-47','SCAR-L','AUG A3'],pm:['MP5','Vector','UMP45'],pompe:['M1014','M870'],precision:['L96A1','M2010'],lourde:['M249'],poing:['M9','Desert Eagle','Magnum 357']};
 /** The families of weapons, in order: [key, name, weapons]. */
 const SORTS=FAMILLES.map(([k,t])=>[k,t,[...ANCIENNES[k],...NEES(k)]]);
 /** What each key does: the code the game knows, its usual key, its name. */

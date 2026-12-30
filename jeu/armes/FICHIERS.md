@@ -1,6 +1,7 @@
 # Fichiers de « armes »
 Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
 - `armes_neuves.js` (1 Ko) The weapons of version 1.9, one list for each workshop
+- `degats.js` (2 Ko) Dégâts, tête, niveaux, distance : le joueur, les bots et `essai_degats.mjs` le lisent
 - `arsenal.js` (67 Ko) The page ARSENAL of version 1.9.1
 - `arsenal_scene.js` (4 Ko) Behind the weapon of the ARSENAL: the picture of the poster and its immense word, drawn in the scene itself, s
 - `atouts.js` (16 Ko) Perks

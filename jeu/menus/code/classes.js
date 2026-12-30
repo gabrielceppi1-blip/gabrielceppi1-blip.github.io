@@ -1,6 +1,7 @@
 // Up to ten classes (five at the beginning): two weapons each, with their own accessories and paint, and three perks. The one in use is also written where the rest of the game has always read it (a.classe, the set and the paint of each weapon, a.atouts): it is the truth, the class only follows it.
 import {ARMS,PARTS,fits} from './fusils.js';
 import {CAMOS} from './camos.js';
+import {VOISINE} from './armes_neuves.js';
 import {ATOUTS,signe,reprend} from './atouts.js';
 import {nomArme} from './noms_armes.js';
 export const NB=5,MAX=10,LONG=14;
@@ -23,7 +24,8 @@ export function repare(c,L){const A=c.armes;if(!A)return c;if(!arme(A[1])?.small
 function saine(a,c,i){const m=MODELES[i%MODELES.length],ok=(n,small)=>bonne(n)&&!!arme(n).small===small,o={nom:propre(c?.nom,i),armes:[ok(c?.armes?.[0],false)?c.armes[0]:m.armes[0],ok(c?.armes?.[1],true)||lourde(c?.armes?.[1],c?.atouts)&&c.armes[1]!==c.armes[0]?c.armes[1]:m.armes[1]],petite:ok(c?.petite,true)?c.petite:'M9',sets:{},camos:{},atouts:reprend(c?.atouts,m.atouts)};
  for(const n of ARMS.map(a=>a.n)){const s=c?.sets?.[n];if(s&&typeof s==='object'){o.sets[n]={};for(const k in s)if(PARTS[s[k]]?.p===k)o.sets[n][k]=s[k]}if(CAMOS[c?.camos?.[n]])o.camos[n]=c.camos[n]}for(const n of o.armes){o.sets[n]??=monte(a,n,m.p);o.camos[n]??=a.armes?.[n]?.camo??'usine'}return o}
 /** The five classes of an account. An older one keeps what it had, untouched, as the first; the four others are made of weapons he has, with what is unlocked. */
-export function complete(a){const had=Array.isArray(a.classes)&&a.classes.length>0;a.choix=had&&a.choix>=0&&a.choix<Math.min(MAX,a.classes.length)?a.choix|0:0;
+export function complete(a){/* a weapon out of service: its neighbour takes its place */const v=n=>VOISINE[n]??n;if(Array.isArray(a.classe))a.classe=a.classe.map(v);if(Array.isArray(a.classes))for(const c of a.classes)if(c&&typeof c==='object'){if(Array.isArray(c.armes))c.armes=c.armes.map(v);if(c.petite)c.petite=v(c.petite)}
+ const had=Array.isArray(a.classes)&&a.classes.length>0;a.choix=had&&a.choix>=0&&a.choix<Math.min(MAX,a.classes.length)?a.choix|0:0;
  if(!had){const L=MODELES.filter(m=>m.armes[0]!==a.classe?.[0]).slice(0,NB-1);a.classes=[{nom:'Classe 1',armes:[],sets:{},camos:{},atouts:[]},...L.map(m=>vide(a,m))]}
  else a.classes=a.classes.slice(0,MAX).map((c,i)=>i===a.choix&&c&&typeof c==='object'?{...c,nom:propre(c.nom,i),sets:{...c.sets},camos:{...c.camos}}:saine(a,c,i));
  a.atouts=reprend(a.atouts);if(Array.isArray(a.classe)){const q=repare({armes:a.classe,petite:a.classes[a.choix]?.petite},a.atouts);a.classe=q.armes}range(a);return a}

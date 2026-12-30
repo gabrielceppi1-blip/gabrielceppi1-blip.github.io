@@ -10,7 +10,7 @@ import {PARTS,fits} from './fusils.js';
 import {PLACES} from './quetes_places.js';
 const OR='#e8b34a',RO='#ff5140',CU='#c98a55',VE='#7fd35a',hyp=Math.hypot,TENIR=3,ALARME=20,ENTEND=200,SONNE=120,BLOQUE=10;
 const pt=([x,y,z])=>({x,y:z,z:-y});/* metres of the map -> metres of the game */
-const DOR=['M4A1','AK-47','SCAR-H','M249','Vector','MP5'];
+const DOR=['M4A1','AK-47','SCAR-L','M249','Vector','MP5'];
 /** The lots of one match: where the cards are (0, 1, 2: three towns), where the key is, the figures of the safe, when the phone rings. */
 export function tire(equipe,r=Math.random){const L=[0,1,2];for(let i=2;i>0;i--){const j=r()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}return{cartes:L.slice(0,equipe>1?2:1),cle:r()*PLACES.cles.length|0,code:[0,0,0].map(()=>r()*10|0),sonne:180+r()*180}}
 const U=/(-?\d*\.?\d+)u\b/g,CSS=`

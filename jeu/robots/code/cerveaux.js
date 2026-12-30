@@ -1,8 +1,8 @@
 // What each one of the Battle Royale wants: the places of the map, a plan of the landings drawn again for each match, eight characters, the next goal chosen by a small score, his own corner of the next circle. The eyes, the hands and the fights are elsewhere (humains.js, ia.js).
-import {NEUVES,PREMIER} from './armes_neuves.js';
+import {NEUVES,PREMIER,enService} from './armes_neuves.js';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],hyp=(a,b)=>Math.sqrt(a*a+b*b),melange=L=>{for(let i=L.length;i>1;){const j=Math.random()*i--|0;[L[i],L[j]]=[L[j],L[i]]}return L};
 /** The weapons by family, those of the 1.9 included. */
-const FAM={assaut:[0,1,12,13],pm:[6,9,10],pompe:[7,14],precision:[2,11],lourde:[8],poing:[3,4,5]},DE={};NEUVES.forEach((q,i)=>FAM[q.fam]?.push(PREMIER+i));for(const k in FAM)for(const i of FAM[k])DE[i]=k;
+const FAM={assaut:[0,1,12,13],pm:[6,9,10],pompe:[7,14],precision:[2,11],lourde:[8],poing:[3,4,5]},DE={};NEUVES.forEach((q,i)=>enService(q.arme.n)&&FAM[q.fam]?.push(PREMIER+i));for(const k in FAM)for(const i of FAM[k])DE[i]=k;
 /** part: how many of them among beginners, average, good, experts; ville: likes the towns (+) or the lone houses (-) to land; pas: metres a second when nothing presses; pieces, reste: rooms he looks into, seconds in each; pause: seconds in a house nobody sees; lasse: how soon he has had enough of houses; tot: seconds of margin before he leaves for the circle; bord: where he settles in it (0 the middle, 1 the edge); bruit, loin: shots draw him (+) or push him away (-), and from how far; maison, poste, marche: what he feels like doing; brave: the heart (ia.js); tenir: seconds at the same post; detour: share of his ways that are not the shortest; soin: heals and hides earlier (+) or later; arme: what he likes to hold; jeu: how far chance goes. */
 export const GENRES={
  fouilleur:{part:[6,5,3,1],ville:-.15,pas:4.6,pieces:5,pause:[9,15],reste:[.8,2.2],lasse:3,tot:[4,18],bord:[.2,.85],bruit:-.5,loin:95,maison:30,poste:-20,marche:0,brave:[.36,.64],tenir:[4,9],detour:.25,soin:1,arme:['assaut','pm','pompe','assaut'],jeu:26},

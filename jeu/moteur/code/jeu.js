@@ -32,7 +32,7 @@ import {nage} from './nage.js';import {mouvement,glisseur} from './mouvement.js'
 import {quads,parc,garage,monteQuad,VIE_QUAD} from './quad.js';
 import {force as elan_,chute as chuteAuto,atelier} from './vie_auto.js';import {fils} from './ferraille.js';import {construis,parcAuto,modele,peinsQuad} from './conduite2.js';
 import {hud as ecranDeMatch} from './hud.js';
-import {rules,DAMAGE} from './regles.js';
+import {rules,DAMAGE} from './regles.js';import {balle} from './degats.js';
 import {menus} from './menu.js';
 import {CARTES} from './cartes.js';
 const ALL=CARTES.filter(k=>!k.zom),ZOM=CARTES.filter(k=>k.zom);
@@ -99,7 +99,7 @@ const CORPS=Object.fromEntries(ARMS.map(a=>[a.m,{nom:a.n,cal:a.cal}]));hands.use
 await souffle();let busyHands=false;const GE=gestures({GUNS,W,hands,ready,play:(...a)=>play(...a)});
 for(const a of ARMS)a.ammo=a.size;
 /** The others use the bare weapon: what the player fits on his own does not change theirs. */
-const BOTS=ARMS.map((a,i)=>({i,n:a.n,m:a.m,cal:a.cal,size:a.size,wait:a.wait,snd:a.snd,load:a.shell?2.6:a.load,scope:!!a.hand2,bolt:!!(a.hand2||a.pump),shot:a.shot}));
+const BOTS=ARMS.map((a,i)=>({i,n:a.n,m:a.m,cal:a.cal,size:a.size,wait:a.wait,snd:a.snd,load:a.shell?2.6:a.load,scope:!!a.hand2,loin:!!(a.hand2||a.loin),bolt:!!(a.hand2||a.pump),shot:a.shot}));
 const flash=new T.Mesh(new T.PlaneGeometry(.24,.24),new T.ShaderMaterial({uniforms:{c:{value:new T.Color(6,3,.9)}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,vertexShader:'varying vec2 u;void main(){u=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform vec3 c;void main(){float r=length(u)*2.,a=atan(u.y,u.x),s=max(0.,1.-r/(.45+.5*pow(abs(cos(a*2.5)),6.)));gl_FragColor=vec4(c*s*s+vec3(3.)*max(0.,1.-r*4.),s);}'}));flash.visible=false;hands.add(flash);
 const glow=new T.PointLight(0xffb060,0,15,1.8);scene.add(glow);
 // ---------- Cases thrown out, bullets one can see ----------
@@ -443,18 +443,18 @@ const RE=recul(back),CX=reticule($('viseur')),ecart=()=>(1-aim)*arm.wide+Math.hy
   const wide=(1-aim)*a.wide+Math.hypot(speed.x,speed.z)*.0016*(1-.6*aim)*(BR.G.survie?1:BR.EF.marche(MV.on||!ground,aim)),N=a.obus?(BR.X.fire(a,wide),0):a.shot??1;if(!a.quiet)AI.player.noise=EN.ninja?.45:1.5;hands.updateWorldMatrix(true,false);TI.coup(a,side,aim,up*vif_,sway*vif_);/* how far the shot throws somebody who falls */AI.player.elan=a.hand2||a.loin?1.55:a.shot?1.5:a.six||a.big?1.25:1;
   for(let i=0;i<N;i++){const w=wide+(a.spread??0)*(1-.35*aim),q=Math.random()*6.283,m=N>1?w*Math.sqrt((i+Math.random())/N):0;ray.origin.copy(camera.position);if(N>1)ray.direction.set(Math.cos(q)*m,Math.sin(q)*m,-1);else ray.direction.set((Math.random()-.5)*w*2,(Math.random()-.5)*w*2,-1);ray.direction.normalize().applyQuaternion(camera.quaternion);bullet(a,i,N)}V3.vise(0)}
 /** Damage at a distance: full up to a point, then less and less. */
-const reach=(a,d)=>{const near=(a.shot?8:a.cal==='9'?18:a.hand2||a.loin?200:38)*a.range,long=(a.shot?22:a.cal==='9'?55:160)*a.range;return 1-clamp((d-near)/long,0,a.shot?.88:a.cal==='9'?.6:.45)};
+
 function bullet(a,i,N){
   const hit=W.shot(ray,900),far=(hit?hit.distance:900)+(hit?.wet?2:0);caster.ray.copy(ray);caster.far=far;
   if(i%3===0){const s=shots[shotAt++%shots.length];s.a.set(a.two&&a.last<0?-gap:0,a.tip[1],-a.tip[0]).applyMatrix4(hands.matrixWorld);t1.copy(ray.origin).addScaledVector(ray.direction,Math.min(far,400));s.d.copy(t1).sub(s.a);s.L=s.d.length();s.d.normalize();s.s=2;s.t=2;s.c=a.cal;i||RL?.tir(AI.player,s.a,t1,a.cal,a.quiet?'':a.snd);s.w=a.trace?2.4:a.quiet?.45:a.hand2||a.loin?1.7:1;if(s.k=i?feu_:feu_=EC.balle(a)){s.w*=1.6;EC.tire(s.a,t1,s.k,hit&&far<390,a.quiet?.5:N>1?.7:1)}}
   if(!i&&NET.on){t1.copy(ray.origin).addScaledVector(ray.direction,Math.min(far,300));NET.shot(null,t1,a.cal,a.quiet?null:a.snd)}
   const mark=(c,o=1)=>TI.marque(c,o);
   if(GAL.on&&GAL.balle(ray,far,a,i,N,mark))return;const who=AI.hit(ray,far);if(who){t1.copy(ray.origin).addScaledVector(ray.direction,who.d);const plaques_=who.a.armor??0;GAL.on?GAL.eclat(t1,ray.direction):plaques_>0||blood(t1,ray.direction);const sniper=a.hand2,high=who.a.touche=who.haut,chest=high>.56&&aim>.75,man=who.a.team!=='z';
-    // Head: twice the damage. Sniper: head or well aimed chest kills a man, anywhere else takes 80 % of a life.
-    const dz=who.a.team==='z'&&!who.a.boss&&BR.lasts('rage')?1e5:who.head?1+.15*BR.lvl('z_tete'):1,dm=(hit?.wet&&who.d>far-2?clamp((far-who.d)/2,.05,1):1)*dz*(sniper?who.head?man?9999:460:chest?man?9999:230:man?80:130:DAMAGE[a.n]*(who.head?a.shot?1.3:2:who.poids)*reach(a,who.d)*(who.a.armor>0?BR.wp('w_perce')?Math.max(1,a.pierce):a.pierce:a.flesh))*(BR.wp('w_perce')?1.25:1)*(BR.CO.has('double')?2:1)*BR.FO.dmg(a);if(!i)hits++;AI.damage(who.a,dm*BR.power(a.lv),AI.player,who.head);BR.hitZ(who.a,Math.min(dm*BR.power(a.lv),400*BR.FO.dmg(a)));if(!i&&!GAL.on)C.a.stats.touches++;if(!touched&&BR.G.survie){touched=true;BR.Z.S.hits++}if(opt.degats)number(t1,Math.min(dm*BR.power(a.lv),BR.G.survie?99999:999),who.head);GAL.on?TI.touche(!who.a.alive?who.head?'elimtete':'elim':who.head?'tete':'corps'):TI.balle(who,plaques_,t1.copy(ray.origin).addScaledVector(ray.direction,who.d),ray.direction,i%3===0);return}
+    // What one bullet takes: degats.js. Sniper: the head kills, the body takes two bullets when the plates are full.
+    const dz=who.a.team==='z'&&!who.a.boss&&BR.lasts('rage')?1e5:who.head?1+.15*BR.lvl('z_tete'):1,dm=(hit?.wet&&who.d>far-2?clamp((far-who.d)/2,.05,1):1)*dz*(sniper&&!man?who.head?460:chest?230:130:balle(a,who.d,who.head,who.poids)*(who.a.armor>0?BR.wp('w_perce')?Math.max(1,a.pierce):a.pierce:a.flesh))*(BR.wp('w_perce')?1.25:1)*(BR.CO.has('double')?2:1)*BR.FO.dmg(a);if(!i)hits++;AI.damage(who.a,dm*BR.power(a.lv),AI.player,who.head);BR.hitZ(who.a,Math.min(dm*BR.power(a.lv),400*BR.FO.dmg(a)));if(!i&&!GAL.on)C.a.stats.touches++;if(!touched&&BR.G.survie){touched=true;BR.Z.S.hits++}if(opt.degats)number(t1,Math.min(dm*BR.power(a.lv),BR.G.survie?99999:999),who.head);GAL.on?TI.touche(!who.a.alive?who.head?'elimtete':'elim':who.head?'tete':'corps'):TI.balle(who,plaques_,t1.copy(ray.origin).addScaledVector(ray.direction,who.d),ray.direction,i%3===0);return}
   const sk=BR.G.survie&&BR.SV.shot(ray,far);if(sk){BR.SV.hurtHeli(sk.h,DAMAGE[a.n]*a.pierce*BR.power(a.lv)*(BR.CO.has('double')?2:1)*BR.FO.dmg(a));hits++;ping();mark('#fff');t1.copy(ray.origin).addScaledVector(ray.direction,sk.d);puff(t1,v3(0,1,0),.3,.8,0xffc060,1);return}
   for(const t of targets){if(t.down>0)continue;if(t.o.visible&&t.o.position.distanceTo(ray.origin)<far+2&&caster.intersectObject(t.plate).length){t.down=4;hits++;BR.target(t);ping();mark('#fff');return}}
-  if(!hit)return;{const c=hitCar(hit.e);if(c&&!c.dead){wreck(c,(a.hand2?130:DAMAGE[a.n])*a.pierce*BR.power(a.lv),AI.player);if(!i)hits++;tone(520+Math.random()*90,.09,.07);mark('plaque')}}const n=hit.normal;if(n.dot(ray.direction)>0)n.negate();const p=v3().copy(ray.origin).addScaledVector(ray.direction,far).addScaledVector(n,.012);
+  if(!hit)return;{const c=hitCar(hit.e);if(c&&!c.dead){wreck(c,(a.hand2?130:DAMAGE[a.n]*1.3)*a.pierce*BR.power(a.lv),AI.player);if(!i)hits++;tone(520+Math.random()*90,.09,.07);mark('plaque')}}const n=hit.normal;if(n.dot(ray.direction)>0)n.negate();const p=v3().copy(ray.origin).addScaledVector(ray.direction,far).addScaledVector(n,.012);
   if(BR.EF.balle(p))return;if(hit.wet){NAGE.impact(p.addScaledVector(ray.direction,-2));return}
   /* noise, dust, splinters and sparks of what it has met (impacts.js); the hole takes its colour */const trou_=TI.impact(p,n,ray.direction,hit,i,N);
   if(!hit.ground&&hit.e&&trou_[0]&&!W.movers.includes(hit.e)){holes.setMatrixAt(holeAt,M.compose(p,q1.setFromUnitVectors(t2.set(0,0,1),n),t3.setScalar((N>1?.6:a.hand2||a.loin?1.35:1)*trou_[0])));holes.setColorAt(holeAt,trouC.setRGB(trou_[1],trou_[2],trou_[3]));holes.instanceColor.needsUpdate=true;holeAt=(holeAt+1)%140;holes.count=Math.max(holes.count,holeAt);holes.instanceMatrix.needsUpdate=true}}

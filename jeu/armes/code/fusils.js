@@ -79,7 +79,7 @@ export const PARTS={
  detente_legere:{t:'Détente légère',p:'detente',lv:5,vu:'',d:'L’arme tire plus vite, mais elle est plus difficile à tenir.',e:{wait:.91,up:1.08,wob:1.06}},
  detente_lourde:{t:'Détente lourde',p:'detente',lv:7,vu:'',d:'Chaque balle frappe plus fort, à un rythme plus lent.',e:{wait:1.12,flesh:1.12,pierce:1.12}},
  rapide:{t:'Recharge rapide',p:'chargeur',lv:4,d:'Chargeur avec tirette : recharge un tiers plus vite.',e:{load:.68}},
- perforantes:{t:'Perforantes',p:'balles',lv:7,d:'Traversent les plaques et blessent les véhicules.',e:{pierce:1.35,up:1.06}},
+ perforantes:{t:'Perforantes',p:'balles',lv:7,d:'Traversent les plaques et blessent les véhicules.',e:{pierce:1.2,up:1.06}},
  expansives:{t:'Expansives',p:'balles',lv:5,d:'Plus de dégâts sur la chair, moins sur les plaques.',e:{flesh:1.18,pierce:.8}},
  haute_vitesse:{t:'Haute vitesse',p:'balles',lv:4,d:'Balles plus rapides : elles frappent plus fort de loin.',e:{range:1.24,up:1.07}},
  subsoniques:{t:'Subsoniques',p:'balles',lv:6,d:'Un tir étouffé, même sans silencieux. Moins de portée.',e:{quiet:1,range:.78,up:.9}},
