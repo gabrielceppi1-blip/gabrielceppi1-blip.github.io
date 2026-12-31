@@ -6,3 +6,4 @@
 - **V3.6 (30 déc., 5 h 52 UTC, md5 552c693f, 9f09ed9a5)** : 1 601 butins sortis du bitume, 69 trous de route, 348 objets mal posés, 7 coffres, code allégé, saut sans à-coup.
 - **V3.6 (30 déc., 5 h 52 UTC, md5 552c693f, 9f09ed9a5)** : butin sorti du bitume, routes rebouchées, code allégé.
 - **V3.7 (30 déc., 18 h 49 UTC, md5 d423e619, 86f1d6fa8)** : train et 8 gares, 5 secrets, pièces meublées, choses qui bougent, bots, caisses par bâtiment, largages, synchronisation entre amis, 350 Mo de mémoire en moins. 792 Mo sur le site.
+- **V3.8 (31 déc., 9 h 43 UTC, md5 dd38f737, 8aad63506)** : restes des vieux modes ôtés (411 fichiers, 13 monstres chargés pour rien, 12 modules). 747 Mo sur le site, 304 Mo au lancement au lieu de 335.

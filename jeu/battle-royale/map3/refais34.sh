@@ -5,4 +5,4 @@ exec 7>>$E/../v16/calcul2.lock 8>>$E/../v16/calcul3.lock 9>>$E/../v16/calcul1.lo
 python3 $E/train/fait_neuf.py | tail -2 | cut -c1-300 && (cd $E/remplit/metro && $P fab_mt.py | tail -1 | cut -c1-200) || { echo RATE train; exit 1; }
 $P prep.py | tail -1 | cut -c1-300 && node --max-old-space-size=9000 voies_neuf.mjs | tail -1 | cut -c1-300 || { echo RATE voies; exit 1; }
 $P passage.py | tail -4 | cut -c1-300; flock -u 7; flock -u 8; flock -u 9; exec 7>&- 8>&- 9>&-; date -u +%T
-cd $E/final && SUITE=1 bash prepare29.sh v34 3.8 "$(cat lieux_poses.txt)" ${*:-br59}; tail -3 jeu/sortie/v34.prep | cut -c1-300; echo TERMINE $(date -u +%T)
+cd $E/final && SUITE=1 bash prepare29.sh v34 3.9 "$(cat lieux_poses.txt)" ${*:-br59}; tail -3 jeu/sortie/v34.prep | cut -c1-300; echo TERMINE $(date -u +%T)
