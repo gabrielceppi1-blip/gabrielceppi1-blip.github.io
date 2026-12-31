@@ -9,3 +9,4 @@ Deux maps : Ligne 13 (`carte_bus.js`, bus qui roule) et Valbrune (`carte_ville.j
 - Garder l'ancienne lumière ici (ligne dans `../multi/code/lieux_g2.js`).
 ## Reste (quand il le dira)
 Nouveaux graphismes ; monument de Valbrune presque noir ; sapins de Ligne 13 à grosses palmes.
+**31 déc.** : monstres, voix, vignettes et musiques ôtés du jeu en ligne (dès la V3.8) ; pour les remettre : `map3/ETAT.md`, « ALLÈGEMENT ».
