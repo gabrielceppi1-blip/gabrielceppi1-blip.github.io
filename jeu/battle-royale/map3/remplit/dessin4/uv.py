@@ -61,7 +61,7 @@ def kit(f):
 _I={}
 def image(q):
     from PIL import Image
-    if q not in _I: _I[q]=np.asarray(Image.open(P+q).convert('RGB'))/255.
+    if q not in _I: _I[q]=np.asarray(Image.open(P+q if os.path.exists(P+q) else '/home/user/gabrielceppi1-blip.github.io/fichiers/photos/batiments/'+q).convert('RGB'))/255.
     return _I[q]
 if __name__=='__main__':
     T=np.zeros(4,int);F=0;cherche=[('"%s"'%m).encode() for m in [*R['facteurs'],*R['boite'],*R['teintes'].values()]]
