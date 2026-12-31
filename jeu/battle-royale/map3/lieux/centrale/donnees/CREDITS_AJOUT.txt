@@ -1,0 +1,2 @@
+HAUTE-TENSION : tous les modeles, enseignes, ecrans et dessins sont faits par nous, par script. Rien de telecharge.
+Images ht_* : dessinees par script ou tirees de bf_banche (chantier BETON-FRAIS), deja au jeu et deja creditee. Images pr_*, vt_*, tf_*, bf_* : celles des equipes PORT-ROUILLE, VERTIGE, TOLE-FROIDE, BETON-FRAIS. Pas de nouvel auteur a ajouter.

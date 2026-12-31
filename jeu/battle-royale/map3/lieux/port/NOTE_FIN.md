@@ -1,0 +1,16 @@
+# PORT-ROUILLE (28 déc., 2e équipe) : fini sur une copie, vu en jeu (19 vues), essayé 3 fois avec 24 bots. Pas en ligne. Budget : environ 52 étapes
+1. **Poser** (`D/donnees`, python de Blender) : `pose.py <pret> <data> [<fichiers.json>]`. Il complète lui-même `fichiers.json` (images ; les modèles y entrent par `donnees3.py`, comme les autres lieux). Tout refaire sur une copie neuve : `monte.sh neuf` ; photos : `vues.sh` ; bots : `bots.sh`. Garder `D/pylib`, `D/pret`, `vertige/pret`, `beton/pret`, `temoin/pret`.
+2. **Sol** : quai en dalles, cour en asphalte, pavés devant la criée et la capitainerie, en modèle avec l'outil de Vertige. Vu en jeu : plus de sol sombre.
+3. **Conteneurs** : 163 en 26 vraies piles avec allées, contre environ 260 semés (estimation). Les barres violettes n'existent pas en jeu : elles sont grises.
+4. **Lignes de tir (calcul 3D)** : 8,2 % des places voient à plus de 45 m (20,8 % avant), pire 110 m, dans l'axe de la cale. Route au nord coupée par 13 camions, wagons, remorques et murs ; passage de 4 m prévu au plan, jamais essayé en voiture.
+5. **Phare réparé** (calcul) : la porte était masquée par l'escalier et la montée trop basse ; la galerie à 13 m est atteinte, le coffre est dessus. Vu en jeu depuis la galerie.
+6. **Les 2 murs gênants** sont partis ; le calcul ne pose plus rien dans la cale ni devant la criée, la capitainerie et le hangar.
+7. **Couleurs** : rouille plus rare, deux images pour le turquoise et pour le blanc ; cargo turquoise, blanc, rouge, orange et bleu, pont vert, sol carrelé dans le château. Nouvelle remorque bâchée (2 modèles).
+8. **Mesuré en jeu** (1280 x 720, « Belle ») : 0,62 à 1,42 million de triangles, 201 à 440 dessins, 0 erreur, 0 programme raté. Poids : 5,3 Mo compressés + 0,45 Mo de sol.
+9. **Essai bots** : 3 bugs trouvés (3 bots coincés), cause réparée : liens de bots à travers les objets, poche derrière les portes de conteneurs, 20 points isolés sur deux toits. 3e essai : 0 bug, 60 endroits sur 60 bons pour le joueur, 0 erreur.
+10. **Reste, dans le programme (`regles.js`, `semis`), pas chez moi** : 30 coffres sur 477 autour du port ne se prennent pas ; ceux que j'ai regardés sont semés par le jeu, souvent en haut d'un mur, d'un bateau ou d'une pile. Sans doute pareil dans les autres lieux.
+11. **PAS prouvé** : aucun bot vu en hauteur pendant l'essai ; combats dans les étages, nage et sortie de l'eau avec un joueur, voitures dans les chicanes, nuit, pluie, vrai PC. Aucune porte battante. Plate-forme de la grue bleue : 13 m² atteints seulement.
+12. **Jamais regardé** : intérieurs de la capitainerie, des filets, de la douane et du phare ; jetée de près. `vu_en_jeu.jpg` date d'avant les dernières retouches (toit du hangar moins bleu, casiers déplacés, 6 objets échangés pour ne pas se répéter).
+13. **Bittes en double** : aucune autre bitte trouvée dans les données ni dans le programme, aucune en double sur mes vues.
+14. **Reste laid** : du ciel, camions, bateaux et murs font encore un peu semé ; petits panneaux flous de près ; toiles et tôles un peu lisses de tout près ; beaucoup de casiers verts vers la criée.
+15. **Centrale HAUTE-TENSION** : plan coté dans `S/equipes/centrale/PLAN.md` et `donnees/plan_ht.py`. 14 bâtiments ; 11,6 % des places voient encore à plus de 45 m sur le plan : l'objectif de 10 % n'est PAS atteint.

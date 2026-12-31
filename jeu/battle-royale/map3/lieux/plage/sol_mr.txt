@@ -1,0 +1,22 @@
+def sol(B):
+    sys.path.insert(0,D+'../aerodrome/pylib');import shapely as sh;from shapely import affinity as AF
+    Z_=PL.surfaces(sh,AF);ru,da,bat=Z_['ru'],Z_['da'],Z_['bat'];pe=lambda c:float(PL.pente(*c[:2]));p=4. if B.pres else 8. if B.moyen else 40.
+    def pose_(G,m,z,t=0,bute=True,pas=None):
+        pas=pas or p
+        for g0 in sh.get_parts(G):
+            x0,y0,x1,y1=g0.bounds
+            for u in np.arange(math.floor(x0/pas)*pas,x1,pas):
+                for v in np.arange(math.floor(y0/pas)*pas,y1,pas):
+                    for g in sh.get_parts(g0.intersection(sh.box(u,v,u+pas,v+pas))):
+                        if g.geom_type!='Polygon' or g.area<.0004: continue
+                        for q in([g] if len(g.exterior.coords)==5 and not g.interiors and g.equals(g.convex_hull) else sh.get_parts(sh.constrained_delaunay_triangles(g))): q=sh.geometry.polygon.orient(q);quad(B,[(*c[:2],z+pe(c)) for c in list(q.exterior.coords)[:-1]],Z3,m,t,bute=bute)
+    def bord(G,z,m):
+        if B.loin: return
+        for g in sh.get_parts(G):
+            c=list(sh.geometry.polygon.orient(g).exterior.coords)
+            for a,b_ in zip(c,c[1:]): l=math.dist(a,b_);l>.05 and quad(B,[(*a[:2],z-1.0+pe(a)),(*b_[:2],z-1.0+pe(b_)),(*b_[:2],z+pe(b_)),(*a[:2],z+pe(a))],((b_[1]-a[1])/l,-(b_[0]-a[0])/l,0),m)
+    pose_(ru,COU,0.,pas=3. if B.pres else 6.);bord(ru.segmentize(3.),0.,COU);pose_(da.difference(bat.buffer(-.4)),DL,.05);bord(da,.05,PIE)
+    for q in PL.MURETS: muret(B,*q)
+    for x in(57.,65.): pilier_(B,x,10.35)
+    if B.loin: return
+    li=da.difference(da.buffer(-.3,join_style='mitre')).difference(bat.buffer(.2)).difference(ru.buffer(.1));pose_(li,PIE,.062,0,False,20.);pose_(sh.box(-65.,5.85,64.,6.15),PIE,.06,0,False,20.)

@@ -1,0 +1,7 @@
+# GARES 5 : les 8 gares, les tunnels et la voie morte, vus dans le vrai jeu
+Le chef a vu trois quais et un tunnel : très beaux. Reste tout le reste. Regarder et réparer dans `remplit/gares4/` et `remplit/train/` (lire leurs MEMO).
+1. Photos en jeu, REDUIT=2, par ton propre créneau : `cd final; env PORT=8791 CHEF=1 REDUIT=2 LARGE=960 HAUT=540 PHOTO=<ton dossier> HASH= MAXS=560 GARES=1,4,5 TUNNELS= bash jeu2/outils/essai.sh g5_a train` (journal `jeu2/sortie/g5_a.log` ; étape `outils/etapes/train.cjs` ; environ 60 s par vue). Vues libres : étape `vues` avec `VUES="nom|11|clair|x,y|vers x,y,dz|z des pieds"`, et `python final/vues38.py g` en donne pour les cours. 2 images fortes par gare au plus, 12 en tout. Jamais plus d'un navigateur à la fois de ton côté.
+2. Chercher : objet qui flotte ou enterré, arbre ou rocher dans une gare ou sur le quai (l'ancien `a_oter.json` dépend des rangs : seulement 53 sur 132 ont été ôtés), chemin trop raide (36 %), escalier dans le vide, panneau de nom à l'envers, lampadaire dans un mur, sol qui perce, talus en dents de scie derrière les murs, meuble tourné vers le mur, taxi de travers.
+3. GARE-MINUIT est sous terre ou en surface selon le cas : vérifier que l'arrêt a un quai.
+4. Vue de l'extérieur, une bouche de tunnel paraît bouchée par la terre au-delà de 85 m : si c'est vrai en jeu, trouver la plus petite parade.
+Réparer dans la source, refaire le contrôle `controle_g4.py`.

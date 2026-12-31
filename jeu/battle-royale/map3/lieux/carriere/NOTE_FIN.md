@@ -1,0 +1,12 @@
+# PIERRE-FENDUE, la carriere : NOTE DE FIN (29 dec.) : fini, pret a poser
+1. BATI : front de taille en demi-cercle (3 gradins de 4 m, blocs tailles, herbe au pied), bassin turquoise a -2 m, galerie boisee (fond -> gradin 1), 3 rampes en zigzag (gradin 1 a l'ouest, gradin 2 a l'est, haut a l'ouest) ; concasseur (3 niveaux, 4 horloges, grande roue, escaliers) et tapis couvert de 20 m ou l'on marche, jusqu'au tas de pierres ; bureau de pierre a etage et forge ouverte ; 8 blocs en 2 lignes, voie et 3 wagonnets, camion-benne, bulldozer.
+2. SENS : le soleil vient de l'ouest (u negatif) ; la carriere est au sud-est, adossee a la pente, ouverte vers la cour. Piste a l'est jusqu'a la vraie route (dernier bout peint sur le terrain). z = 0 local = 41,75 m.
+3. TERRAIN : une colline de 10 m est montee derriere le front de taille et rejoint le vrai terrain en 27 m. Sous les gradins et la galerie le terrain reste 40 cm sous le fond (lieu_pf.py, refait).
+4. UN SEUL SOL : gravier gris d'un morceau, coupe au pied des murs, bord qui plonge sous l'herbe.
+5. MARCHE : tous les endroits atteints, aussi avec marche de 0,25 m ; depuis le fond on ressort toujours (SORTIR DU FOND True, 0 endroit ou l'on reste coince). Bots : un seul groupe.
+6. POSE : 2 fois sur une copie, 6 sommes identiques ; flotte.py 0 ligne a nous. Environ 78 000 triangles de pres, 29 000 au milieu, 4 500 de loin.
+7. PIEGES : pose.py ote aussi les vieux objets de chantier dans les 62 m du centre de la carriere (hors contour) et nos arbres d'une pose precedente. Le camion et le bulldozer viennent de beton/pret/bf_kit (transport/pret n'a pas de camion-benne).
+8. PAS PROUVE : rien essaye dans le jeu. Arbres, buissons et bout de piste peint pas vus dans la visionneuse. Un peu d'herbe remodelee depasse le cercle de jeu, aucun batiment.
+9. RESTE LAID : haut du front de taille tres droit sur le ciel ; roche un peu tachetee de loin ; arriere du bureau et de la forge nu vu de la piste ; bas de la tour vide a part la machine.
+10. POSER : « carriere » dans les arguments de final/pose_lieux.py, avant « transport » (deja dans la liste PYB).
+11. REFAIRE (donnees/) : python3 images_pf.py ; bash py.sh terrain_pf.py ; bash py.sh bat_pf.py [carriere tour bureau sol kit herbe] ; bash tout_pf.sh && bash py.sh controle_pf.py ; bash py.sh ../essai/strict.py ../essai/etat/pret ; python3 vue_pf.py NOM "vues" ; puis effacer essai/etat et donnees/avant_pf.npz.

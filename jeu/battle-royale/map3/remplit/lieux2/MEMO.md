@@ -1,0 +1,9 @@
+# LIEUX PAUVRES 2 : mémo final (29 déc., arrêté par le chef : limite de consommation)
+1. **Fait** : 256 objets neufs, six lieux : FORT-SILENCE 48, LE GRAND ÉCRAN 43, BOTTE-D'OR 47, PLEIN-PHARE 41, LES TUYAUX 37, LE KIOSQUE 40. Anciens objets intacts, mêmes places à chaque lancement, 10 s.
+2. **Fichiers** : `tables_lieux2.py` (les scènes, en données), `pose_lieux2.py` (`pose(X)` : chaque scène glisse vers la place libre la plus proche, tout passe ou rien), `murs.npz` (murs et dalles des bâtiments ; refaire par `./r.sh cuire.py avant/pret avant/data` si un bâtiment de ces lieux bouge), `plan_lieux2.py` (centres `LX` et plan dessiné).
+3. **Moteur** : `X.libre` compte des ronds et refuse toutes les cours ; remplacé par un contrôle exact des boîtes (murs, objets, portes, coffres, voies, eau, pente, points de bots), puis `X.met(force)`.
+4. **Bots** : aucun point couvert, sauf permis sous la tente ouverte (`n:1`) ; environ 108 liens coupés, que le jeu contourne en principe au chargement (`vise` dans `m2j_chemins.js`).
+5. **Contrôlé par les chiffres** : `flotte.py` sur les six lieux, aucun de nos objets signalé ; points à plus de 10 m d'un abri : 24 → 8 % (cinéma), 30 → 13 % (ferme), 35 → 25 % (station), 17 → 9 % (tuyaux), 16 → 3 % (kiosque).
+6. **Pas prouvé** : `lieux2.jpg` (avant / après) jamais regardée ; rien vu en jeu ; le devant des modèles sans `rp_` (canons, camion à pizzas, étals, voitures) déduit des formes ; pose jamais essayée avec les autres équipes.
+7. **Reste** : `dortoir` (grande tente fermée du fort) sans place ; PLEIN-PHARE encore vide à 26 m d'un abri au pire ; scènes qui ont beaucoup glissé : char, batterie_b, fourgon des tuyaux, voitures du kiosque.
+8. **Relancer** : `./essai.sh` (map d'avant + pose + refus), puis `./r.sh verif.py`. shapely vient de `port29/pylib` : ne pas effacer ce dossier.

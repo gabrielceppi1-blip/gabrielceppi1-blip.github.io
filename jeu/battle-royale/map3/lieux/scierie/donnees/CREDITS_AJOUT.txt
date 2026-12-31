@@ -1,0 +1,3 @@
+BOIS-DEBOUT (scierie) : batiments, scie, chariot, troncs, planches, enseignes : faits par nous.
+Matieres : Poly Haven (CC0) : raw_plank_wall, wood_planks_dirt, brown_planks_08, wood_planks, rough_wood, old_stone_wall, roof_slates_02, pine_bark, gravelly_sand. Bout de tronc, sciure et enseignes dessines par nous.
+Vehicules (br_camion_b, break_bleu, pr_fenwick) : kit du transport, auteurs deja notes dans equipes/transport. Meubles (ml_mb_*) : kit du manoir, auteurs deja notes dans equipes/manoir.

@@ -1,0 +1,8 @@
+# LIGNE 4 : mémo (30 déc.) : tout le monde voit et partage la même chose
+1. **Essai** : `node jeu/en-ligne/essai_sync.mjs [mot] [graine]` (15 s, 333 contrôles, 26 essais ; sans argument : tout, graine 7). Vrais modules, fausse ligne (20 à 300 ms, mots en double, images perdues) ; les gestes (prendre, ouvrir, poser) sont lus dans le texte de `regles.js`. `calme` par défaut : événements et contrats des bots appelés à la main ; « partie au hasard » les laisse venir.
+2. **Quêtes et secrets** : tout acte passe par `fait(k,i)` → `ACTES[k](i,de,chef)` (`quetes_secretes.js`, suite dans `secrets4.js`). L'invité demande, l'hôte fait et le redit : une récompense tombe une fois. Une carte garde `de` (qui l'a) et `use` ; `V.sac` et `V.aCle` sont recalculés (`compte`). Ajouter un secret = une ligne dans ACTES.
+3. **Un objet, deux mains** : `N.veut(q,f)` (`reseau.js`, mots `veut` et `tien`) : un invité ne demande à l'hôte que si quelqu'un est à moins de 6 m ; appelé par `takeGun`, `auto`, `unlock`. Seul ou loin des autres : rien ne change.
+4. **Aussi partagés** : stock et promotion des shops (mot `shop`), dernier repère de chaque ami (mot `rep`, `ami` dans `repere_joueur.js`).
+5. **Vieux défaut trouvé** : un bot loin, si deux images se perdaient, devenait mort pour toujours chez l'invité (invisible, il tirait encore) : `perdu` dans `apply`.
+6. **Pièges** : `{...c}` lit `net` trop tôt, il faut un getter ; un mot reçu deux fois ne doit rien changer ; `S.promo` se tire sur un cercle arrondi comme la ligne le dit.
+7. **Pas prouvé** : vrai navigateur, vraie ligne, sons, écran, vrais bots, véhicules (relus seulement), dernier missile d'un shop acheté au même instant par deux amis (les deux l'ont).

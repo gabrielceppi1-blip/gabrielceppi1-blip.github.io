@@ -1,0 +1,3 @@
+LE VIEUX MOULIN, LA BERGERIE, LE KIOSQUE : batiments, ailes, meule, murets, bancs, lanternes, sacs, auge, tonneau, enseignes : faits par nous.
+Matieres : celles de la scierie et du hameau (Poly Haven, CC0), recopiees sous pt_* ; toile, haie, enseignes dessinees par nous ; bois creme : ferme.
+Charrette (cm_charrette) : kit de place_cm ; bottes (bo_*) : kit de la ferme ; meubles (ml_mb_*) : kit du manoir ; auteurs deja notes dans ces dossiers.

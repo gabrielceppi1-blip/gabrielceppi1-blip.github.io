@@ -1,0 +1,27 @@
+199 objets 5.4 s
+entree (7, 7, [])
+pied (13, 16, ['tv_depanneuse', 'gu_bagages'])
+muret (57, [(386, -109), (380, -101), (379, -99), (364, -80), (348, -60), (347, -58), (346
+plus grand groupe de bots (25880, 25875)
+liens coupes (107, 5)
+nappes (8, 3833)
+refus []
+98248311
+199 objets
+ordre 0 []
+flotte 0 []
+enfonce 0 []
+mur 0 []
+voie 0 []
+porte 0 []
+objet 0 []
+entre_nous 0 []
+inconnu 0 []
+bots_perdus 0 []
+bots_isoles 0 []
+groupes de bots 47 -> 51 | chaussee moins reseau 134 [-0.059  0.03   0.074  0.116]
+objets a moins de 70 m 40 -> 185
+fleches [[139, 182], [-26, 307], [28, 167], [-146, 227]]
+a1 [25, 190] totem a 14.2 m ; a2 [97, 179] totem a 4.4 m ; b1 [-56, 247] totem a 4.4 m ; b2 [-46, 285] totem a 4.4 m ; sec [-17, 258] totem a 4.8 m ; 
+
+FINI

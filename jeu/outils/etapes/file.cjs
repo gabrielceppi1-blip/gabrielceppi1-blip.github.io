@@ -1,0 +1,4 @@
+// How many programs the card has in hand at once, on an imitated Windows (AVANT=froid.js): behind the loading screen, then during the warm-up and the plane. DUREE seconds.
+module.exports=async({p,say,attend,pause,E_})=>{const t0=Date.now();await p.evaluate(()=>{const menuF={...window.CZ_FILE};Object.assign(window.CZ_FILE,{charge:0,jeu:0,faitsJeu:0,menuF});cz.manual=false;cz.begin('solo')});
+ const la=await attend(()=>(cz.ECH?.on||cz.BR?.G?.on)&&document.getElementById('charge').style.display==='none',400000);say(la?'parti':'PAS PARTI',Math.round((Date.now()-t0)/1000)+' s',JSON.stringify(await p.evaluate(()=>window.CZ_FILE)));
+ for(let i=0;i<(+E_.DUREE||60)/10;i++){await pause(10000);say('file',JSON.stringify(await p.evaluate(()=>({...window.CZ_FILE,mode:cz.mode,etape:window.CZ_ETAPE,prog:cz.gl?.info.programs.length??cz.composer?.renderer?.info.programs.length,lache:localStorage.cz_perte}))))}};

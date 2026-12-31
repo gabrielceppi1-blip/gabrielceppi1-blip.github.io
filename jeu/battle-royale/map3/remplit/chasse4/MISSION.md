@@ -1,0 +1,7 @@
+# CHASSE 4 (relais de chasse3) : finir les solides
+Lis d'abord `../chasse3/RAPPORT.md` et `../chasse3/MEMO.md` (outils `marche.py`, `va.sh`, `repare.py`, `dessin.py`, réutilise-les tels quels). La map vient d'être posée à neuf (`final/etat`, avec 2 061 objets de plus et les réparations de chasse3 déjà dedans) : refais d'abord la mesure dessus.
+**Temps : 35 minutes en tout. Livre par petits morceaux sûrs : tout ce qui est écrit dans les crochets doit être prouvé sur copie.**
+1. **Objets dont le solide dépasse** (murs invisibles) : nu_poste, nu_solaire, nu_eau_toit, nu_caisses_vertes, mo_velos, gm_plat, pr_casiers, pr_fenwick, rp_bacs_rang, id_bombe_plantee, id_sousmarin_echoue, id_peniche… : pour chaque modèle, solide = version simple du dessin (`cols.json` « lod ») ou 1 à 6 boîtes justes ; pieds fins et câbles : rien. Un seul travail par modèle règle toutes ses copies.
+2. **Murs de bâtiments qu'on traverse** (entrepot_cl_bois*, cl_brique1, er_gymnase, er_cantine, gt_cadette, gt_ainee, pp_station, bo_*, bf_mairie…) : trie d'abord ce qui est voulu (rideau, porte ouverte, haie, meuble bas), ajoute le solide manquant pour le reste.
+3. **Points sans sortie** (123) et places « sous le vide » (18) : trie, répare ceux où un joueur peut vraiment tomber ou rester coincé.
+Rendu : réparations dans `nuit/collisions/*.json` (sauvegarde d'abord), `RAPPORT.md` (avant → après, 25 lignes), `MEMO.md`, compte rendu final de 10 lignes. Les images et les objets qui flottent : équipe `dessin4`, pas toi. Règles communes : `remplit/JOUR.md`.

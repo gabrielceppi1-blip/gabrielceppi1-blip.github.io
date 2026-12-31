@@ -1,0 +1,13 @@
+# ARBRES (28 déc.) : 8 arbres et 4 buissons neufs posés, vus dans le jeu avant la dernière teinte
+1. **Poser** : `python3 D/donnees/pose_code.py <dossier jeu>` (essayé sur une copie du R/jeu du moment, il se pose et le programme se fabrique ; relançable). Neuf : `graphismes/code/arbres3.js`. Retouchés : `nature.js` (2 lignes), `en-attente/code/ile_m2.js` (9 endroits).
+2. **Fichiers** : `donnees/FICHIERS.md` : 13 photos à publier (4,72 Mo), à enlever et à garder. Noms pour le terrain : `donnees/ESPECES.md`. Auteurs : `donnees/CREDITS_AJOUT.txt` (Poly Haven, ambientCG, tout CC0).
+3. **Principe** : formes calculées sous l'écran de chargement (0,2 à 0,5 s ici), aucun fichier de modèles. Les anciens noms sont changés à la pose (`ALIAS`), mêmes places.
+4. **Poids** : de près 5 100 à 8 700 triangles (arbre mort 2 400), puis 450 à 2 800, puis 130 à 1 000, puis une image de 2. Le tout fondu.
+5. **Forêt, par calcul, sans les ombres** : île actuelle, Belle : 211 000 triangles au pire, 49 dessins au pire (au-dessus des 40 demandés). Nouvelle map : 65 000 et 25. Ultra sur l'île actuelle : 504 000 et 55, trop ; sur la nouvelle map : 135 000 et 35.
+6. **Prouvé dans le jeu** (essai arb2) : 7 vues sans erreur, 442 programmes dont 0 raté, image entière 0,8 à 1,29 million de triangles, 138 à 392 dessins.
+7. **PAS vu dans le jeu, changé après arb2** : verts refaits (dans arb2 les sapins étaient kaki, 88,91,75), buissons moins jaunes, branches de sapin plus courtes et effacées à moins de 1,5 m, trait sombre au-dessus des arbres lointains.
+8. **Teinte vérifiée sur la planche seulement** (`tmp/vert.jpg`, autre lumière que le jeu) : sapins et pins verts de près et de loin, écart de 4 points sur 255 au plus entre l'image de loin et les versions d'avant. Prévu par calcul dans le jeu pour un sapin : environ (71,106,70).
+9. **PAS prouvé** : images par seconde (pas de carte ici), vent en mouvement, choc contre les troncs, pluie, nuit, téléphone, nouveaux noms écrits directement dans la carte.
+10. **Reste laid** : sur la planche, feuillus et bouleau tirent sur le kaki (je n'y ai pas touché au dernier tour) ; l'image de loin est floue à la lunette et vue d'avion ; la fougère ressemble à un petit palmier ; feuilles mortes orange au sol et dans l'air (pas à nous).
+11. **Réglages** : `GAIN` et `SAT` (couleur par feuillage), `ALIAS` (qui pousse où), `ESPECES` (taille, densité). Après un changement de couleur ou de forme, refaire l'image de loin : `bash D/tmp/ap.sh` deux fois, puis recopier arbres3.js dans donnees/code.
+12. **Prochaine étape** : une photo sur le PC (sapin, pin, feuillu, 13 h) ; si les feuillus sont kaki, baisser le premier nombre de `GAIN.f1` et `f2` (1,24 vers 1,10).

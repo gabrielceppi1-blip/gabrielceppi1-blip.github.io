@@ -1,0 +1,16 @@
+# COUP-FRANC (stade), copie stade29 : REFAIT le 29 dec. Rien n'est en ligne, jamais vu en jeu. L'ancien lieu reste dans equipes/stade
+1. **Poser** : ajouter `'stade':'stade29'` au dictionnaire `DOS` de `final/pose_lieux.py`, ou `cd /tmp/claude-0/s/676820219990/scratchpad/equipes/stade29/donnees && bash py.sh pose.py <dossier pret> <dossier data>`. Ensuite `transport` et `final/butin_lieux.py` comme d'habitude. La pose ote les anciens batiments (`entrepot_cf_*`), copie les images `im_*` et `tv_kit`, et n'appelle plus `range_lieux.py`.
+2. **Style** : brique, pierre creme, bleu passe ; pointe de jaune sur les sieges ; les deux toits de tribune sont bleu passe ; seule la bande autour de la pelouse est rouge brique.
+3. **Bati** : grande tribune de 60 m (arcades, fronton a horloge, nom, toit de tole bleue sur colonnes de fonte ; dessous couloir, 2 vestiaires, 2 reserves ; a l'etage promenade et salon) ; tribune nord en bois peint ; 2 virages de pierre ; club-house a galerie ; gymnase cintre ; maison d'angle a tourelle avec bar. Une seule rue fait le tour, 3 raccords gardes (ouest, sud, est), parvis au sud.
+4. **UN SEUL SOL (29 dec., regle 11, methode de batir/UN_SOL.md)** : rue avec ses places de stationnement, trottoir, parvis et 3 pelouses bordees partagent le terrain (recouvrement 0, trous 0,1 m2). Sol a 4 ou 5 cm sous les 18 seuils. Les marches rapportees devant les portes sont remplacees par un seuil a fleur. Le bout de rue ouest qui finissait dans l'herbe est enleve ; le gymnase recule de 4 m vers le stade (il mordait sur la vraie route) ; les 3 voitures d'a cote sont plus au sud. Parvis : 2 rangees de 3 arbres dans des grilles au sol.
+5. **Triangles des batiments** : 130636 de pres (avant 286 688), 33586 au milieu, 9534 de loin.
+6. **A pied et bots** : 13345 m2 au sol, 99 % du sol libre atteint ; 401 points de bots, 784 liens, un seul groupe.
+7. **Deux poses de suite sur une copie : fichiers identiques** (les vehicules etaient doubles a chaque pose : repare dans pose.py). Lancer pose.py avec `donnees/avant29_cf.npz` garde entre deux poses.
+8. **flotte.py** : seulement tf_benne et bf_panneau, pas a nous.
+9. **Portes** : PORTES 0 bouchees 0. Toutes les entrees sont ouvertes, sans battant.
+10. **Butin** (essai sur la copie) : 60 places de coffres joignables, 190 de butin.
+11. **A decouvert** : abri a 6,3 m en moyenne, 26,5 m au pire. Ajouter une ligne dans `MAIN` de `lieu_cf.py` si ca se joue mal.
+12. **NORDAL** : absent des scripts et des modeles ; la feuille `cf_signes` a ete redessinee depuis son texte, sans ce mot. Les images communes `tf_*` et `vt_*` viennent d'autres equipes et n'ont pas ete relues.
+13. **Fichiers** : `plan_cf.py` (places, rues), `lieu_cf.py` (`formes` = zones, `refait` = hauteurs, `baies` = places de voitures), `un_sol.py`, `bat29.py`. Refaire : `bash py.sh fais_sol.py plan vue`, `bash py.sh bat29.py <noms>`, `bash py.sh dessous.py`, `bash ../../place.sh bash controle30.sh`, `vue_sol.py`. Etat d'avant : `donnees/avant/`.
+14. **Pas prouve** : rien vu en jeu (fluidite, bots, pluie, nuit) ; la visionneuse ne montre ni les arbres ni les vraies routes ; pose essayee sur `final/pret3`.
+15. **Reste laid** : ballon et tondeuse faits a la main ; le parvis reste grand ; pente jusqu'a 39 % sur quelques metres au bout sud-est de la rue (le terrain y tombe de 2 m).

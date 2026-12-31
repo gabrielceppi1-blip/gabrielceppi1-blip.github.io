@@ -1,0 +1,7 @@
+# virages (31 déc., 10 h 50 UTC) : FINI, essayé hors jeu seulement
+1. **Les dix virages ne sont pas dans `neuf.json`** : ce sont les vieilles rues des lieux (`serre/etat_31`, gardées par `pose_neuf.py`). Corrigés comme `voies/seuils.py` : le coude est coupé (`coupes.json`) et la route neuve voisine (ou une voie `virage_10, _12, _21, _23`) rejoint la rue par une seule courbe.
+2. **Chaîne** : `arrondi.py` juste après `train/fait_neuf.py`, avant `prep.py`. Il relit `choix.json`, repart de `avant/coupes.json`, retouche `prep.py` et `neuf/voirie27.js` (largeur qui s'affine : `evase`). `--cherche` recalcule les courbes contre les objets de `final/etat`.
+3. **Masques** `rues/cuit`, `rues3/cuit`, `geantes3/cuit` : ils portent la chaussée ; neufs dans `cuit/`, anciens dans `avant/`. À copier EN MÊME TEMPS que les routes. Refaire : `cuit.py <pret>`.
+4. **Talus** : la trame (1 m) passe du pied au sommet sur 1,41 m de part et d'autre du seuil, la dalle n'en couvrait que 1,35. `train/terrain.py` : dalle de 2,6 m (1,35 contre un bâtiment ou une route), dessus en pente douce, bandeau devant, terre à niveau dessous, colonne de terre du mètre 2650 ôtée.
+5. **Pièges** : le numéro des points de « tole » n'est pas celui de l'ancienne map (l'essai 3 avait p2 faux, remis comme à l'essai 2) ; `raccord.py` et `seuils.py` écrivent dès qu'on les importe.
+6. **Reste** : 20 m de creux contre les ponts (mètres 2493 à 2504, 2640) ; coudes hors liste : rue_11 (473,-543) 4,9 m, p68 (355,189) et p77 (-550,514) à leur carrefour ; entree_8_1 sans issue.

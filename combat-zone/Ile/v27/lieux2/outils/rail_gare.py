@@ -1,0 +1,4 @@
+"""python rail_gare.py x y z tour : writes rail_gare.json, the line of the rail of the CURRENT plan seen from a station placed there (its hall in the middle, the track must pass some 24 m in front of its back, y = 23.5 to 28 between x = -35 and 29). Then build gare_quais and gare_verriere again."""
+import json, math, os, sys
+O = os.path.dirname(os.path.abspath(__file__)); x0, y0, z0, t = map(float, sys.argv[1:5]); c, s = math.cos(math.radians(t)), math.sin(math.radians(t)); P = json.load(open(O + "/../../plan/plan27.json"))["rail"]["pts"]
+L = sorted((round((p[0] - x0) * c + (p[1] - y0) * s, 2), round(-(p[0] - x0) * s + (p[1] - y0) * c, 2), round(p[2] - z0, 3)) for p in P); L = [q for q in L if -48 < q[0] < 42 and 15 < q[1] < 35]; json.dump(dict(pose=[x0, y0, z0, t], ligne=L), open(O + "/rail_gare.json", "w")); print(len(L), "points", L[::5])

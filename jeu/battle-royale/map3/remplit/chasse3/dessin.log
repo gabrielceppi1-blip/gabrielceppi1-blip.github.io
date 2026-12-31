@@ -1,0 +1,15 @@
+0 127 pieces 1 images absentes
+images 2 s 456 Mo
+1 130 pieces 0 images absentes
+images 1 s 459 Mo
+2 120 pieces 9 images absentes
+images 1 s 454 Mo
+3 134 pieces 2 images absentes
+images 1 s 444 Mo
+2814866 grandes faces ; couples 4383 de plus de 0,5 m2 3651 ; cachables 12430 dans 302 modeles
+clignote 29 s 1419 Mo
+  File "/tmp/claude-0/s/676820219990/scratchpad/equipes/remplit/chasse3/marche.py", line 17
+    ;V=[]
+         ^
+IndentationError: unindent does not match any outer indentation level
+RATE pose x

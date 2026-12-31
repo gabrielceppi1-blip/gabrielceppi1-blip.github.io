@@ -1,0 +1,15 @@
+# HAUTE-TENSION, la centrale : plan coté (28 déc.). PLAN SEULEMENT : aucun modèle, rien posé, rien vu en jeu
+1. **Fichier** : `donnees/plan_ht.py` (repère u, v du lieu ; centre, tour et contour lus dans `plan3.json`). `BAT` = emprises, niveaux, hauteur et contenu de chaque bâtiment (champ `quoi`) ; `FIXES`, `ROUTE`, `POSTE`, `PORTES` ; `ecrans.json` = objets hauts trouvés par le calcul ; image `essai/plan.png` (jaune = place qui voit à plus de 45 m).
+2. **Relancer** : `$S/blender/env/bin/python plan_ht.py [place]` (`place` refait `ecrans.json`, 2 min).
+3. **Le site** : presque plat (z 31 à 36), 245 x 190 m. Une route en fait le tour à l'ouest, au nord et au sud ; rivière à l'ouest, 25 m plus loin et 12 à 15 m plus bas. Entrées : ouest (pont), sud, nord-est.
+4. **Trois tours de refroidissement** : A ouverte et jouable (84, -56 ; rayon 18, haute de 50 m, 4 arches, bassin vide, anneau à 4,5 m, brèche à 18 m) ; B en eau, sur pieds, on la traverse (99, -9 ; rayon 15,5) ; C en démolition, coupée en biais, échafaudage (39, -63 ; rayon 12,5).
+5. **Cœur** : salle des turbines 56 x 23 m (mezzanine 5 m, pont roulant 10 m, toit) collée au bloc chaudière en gradins de 30 m, charpente orange, passerelle à chaque niveau.
+6. **Autour** : salle de contrôle à vitre arrondie avec passerelle vers les turbines, bureaux en T (3 niveaux), atelier à toit en dents de scie, cantine à terrasse, château d'eau de 27 m, 2 citernes, poste de garde, prise d'eau au bord de la rivière. 14 bâtiments, tous différents.
+7. **Poste électrique** (-68, -30 ; 30 x 26 m) : 5 transformateurs entre murs pare-feu, 3 portiques de 13 m. Des pylônes existent déjà dans la map : vérifier où passent leurs câbles.
+8. **Gros tuyaux** au sol (2,2 m) des tours vers les turbines : ils coupent les vues ; passage dessus ou dessous tous les 12 m.
+9. **Lignes de tir (plan, sans le relief)** : 98 % des places voyaient trop loin avec les bâtiments seuls ; avec 129 objets hauts, 11,6 % des places et 0,20 % des directions dépassent 45 m, pire 158 m. **Objectif de 10 % PAS atteint sur le plan** ; ce qui reste longe surtout la route et le bord du lieu.
+10. **Abri haut** : 2,5 m en moyenne, 11,8 m au pire ; 1 % du sol à plus de 8 m (les petits objets viendront en plus).
+11. **À surveiller** : 88 % du sol d'un seul tenant sur le plan (le reste est l'autre bord de la route, exclue du calcul, et des poches) : à revérifier en 3D ; la prise d'eau sort du contour exprès ; la route garde 4 m libres entre les chicanes.
+12. **Trop d'objets longs et fins** (murs, palissades, haies : 87 sur 129) : l'équipe des modèles en remplacera une part par des annexes, tas, camions, et refera le calcul.
+13. **Couleurs** : tours claires à bande rouge et blanche, turbines bleu et crème, charpente orange, bureaux crème et menthe, citernes rouge et blanche, herbe et arbres entre les bâtiments.
+14. **Outils à copier** : ceux du port (`port/donnees` : `verifie_pr.py` avec ses grands puis petits écrans, `pose.py`, `rues_pr.py`, `monte.sh`, `vues.sh`, `bots.sh`).

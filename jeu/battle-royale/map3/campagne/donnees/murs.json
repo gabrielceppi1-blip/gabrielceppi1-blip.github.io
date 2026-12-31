@@ -1,0 +1,32 @@
+[
+{
+"objet": "ca_affiche_mur_2",
+"affiche": 15,
+"x": 443.645,
+"y": 87.23,
+"z": 21.901,
+"tour": 69.0,
+"lieu": "GARE-MINUIT",
+"batiment": "entrepot_gm_hall"
+},
+{
+"objet": "ca_affiche_mur_3",
+"affiche": 35,
+"x": 332.189,
+"y": 114.755,
+"z": 20.789,
+"tour": 355.8,
+"lieu": "GARE-MINUIT",
+"batiment": "entrepot_gm_rotonde"
+},
+{
+"objet": "ca_affiche_mur_5",
+"affiche": 49,
+"x": 78.626,
+"y": 285.228,
+"z": 18.364,
+"tour": 197.0,
+"lieu": "SANG-FROID",
+"batiment": "entrepot_sf_ancienne"
+}
+]

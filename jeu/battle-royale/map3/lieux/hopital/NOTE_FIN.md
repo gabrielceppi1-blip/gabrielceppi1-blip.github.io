@@ -1,0 +1,12 @@
+# SANG-FROID (hopital) : FACADES ET TOITS FAITS, 29 dec., 7 h 10. Rien n'est en ligne.
+1. FAIT ET VU (planche.jpg, essai/f4.jpg, visionneuse, sol plat) : les 17 batiments et la passerelle refaits avec le kit du chef. Brique blanche, pierre creme, vert bouteille ; rouge pour les croix, les urgences, le garage. Brique rouge : aile ancienne, ecole, centrale, garage, bas du parking.
+2. TOITS : ardoise en pente partout, terrasse gardee la ou l'escalier arrive ; lucarnes, frontons, cheminees, bow-windows, galeries vertes, tour de l'horloge sur le corps central (le repere), auvent des urgences a croix rouge et lanternes.
+3. CONTROLES (donnees/suite2.sh v) : 100 % du sol libre atteint a pied, tous les etages et tous les toits atteints, 8 coffres accessibles, 946 points de bots relies, deux poses de suite = meme compte, FLOTTE 0. VIDE garde labo, centrale (cave dessous) et pont (passerelle), comme avant.
+4. PEINTURE : la matiere sf_enduit ne prend pas sa teinte dans le programme (tout sortait blanc) ; dans bat_sf tout passe par ind_peint. Dedans : enduits ind_im_*.
+5. TALUS devant les urgences : les places des ambulances etaient 1,4 m au-dessus de la cour ; mises a +0,7 m. Pente la plus forte devant la cour : 26 % au lieu de 43 % (au milieu). Il reste 51 % tout au fond a gauche, vers le mur d'enceinte (y = -34 du batiment). Mesure : donnees/talus.py.
+6. FICHIERS : donnees/neuf_sf.py (murs, fenetres, portes, toits ; tout se regle la), donnees/patch_bat.py (refait bat_sf.py depuis avant/bat_sf_avant_facades.py : NE PAS corriger bat_sf.py a la main), donnees/images_sf2.py (brique blanche, enseignes), donnees/vue_lieu.py (vues).
+7. REFAIRE : `python3 patch_bat.py && bash py.sh bat_sf.py [noms]` (2 min), puis `bash ../../place.sh bash suite2.sh v` (4 min).
+8. VOIR : `NOMS=rien MEUB=coeur bash tout_vue.sh ../essai/x.jpg "u,v,z>u,v,z,champ" "coeur@x,y,z>x,y,z,champ"`.
+9. POSER : `cd donnees && bash py.sh pose.py <dossier pret> <dossier data>`, puis `bash py.sh ../../final/flotte.py <dossier pret> SANG-FROID`.
+10. PAS PROUVE : jamais vu sur son vrai terrain avec ses rues, ses haies et ses vehicules (la visionneuse pose tout a plat) ; aucun essai en jeu ; fluidite non mesuree (aile_b 60 000 triangles de pres).
+11. RESTE LAID : traces sombres au-dessus des portes des urgences ; brique blanche un peu grise a l'ombre ; terrasses et dessus du parking grands et nus ; faux cadres de fenetres sur le mur de la cage d'escalier ; grand hall encore vide ; encadrements de portes orange dans le hall.

@@ -1,0 +1,29 @@
+"""copie de final/pose_lieux.py qui travaille dans aerodrome/essai (etat/pret, etat/data, fichiers.json)"""
+"""pose_lieux.py equipe1 [equipe2 …] : repart de la map nue (avant_lieux/), pose chaque lieu fini avec le pose.py de son équipe, refait les fichiers du site et fichiers.json. Le dernier état est dans lieux_poses.txt."""
+import json,shutil,subprocess,sys,os,glob,time
+S='/tmp/claude-0/s/676820219990/scratchpad/';Q=S+'equipes/';F=Q+'aerodrome/essai/';D=F+'etat/data/';P=F+'etat/pret/';PYB=S+'blender/env/bin/python';T0=time.time()
+lis=lambda f:json.load(open(f))
+def ecris(f,o):json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'))
+shutil.rmtree(F+'etat',ignore_errors=True);os.makedirs(F+'etat')
+for a,b in(('pret3','pret'),('data3','data')):shutil.copytree(Q+'final/avant_lieux/'+a,F+'etat/'+b)
+avant=lis(D+'m2_placements.json');sh=avant['shops'];et=avant['inst'].get('shop_etal')
+for e in sys.argv[1:]:
+    r=subprocess.run([PYB if e in('port','braise','aerodrome') else sys.executable,Q+e+'/donnees/pose.py',P,D],capture_output=True,text=True,cwd=Q+e+'/donnees');print('==',e,r.returncode,(r.stdout[-500:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s',flush=True)
+    if r.returncode:sys.exit('RATÉ '+e)
+r=subprocess.run([PYB,Q+'final/flotte.py',P,'0,0','1275'],capture_output=True,text=True,env={**os.environ,'ASSEOIR':'1','MAX':'0'});print('== rien ne flotte',r.returncode,(r.stdout[-700:]+r.stderr[-500:]).strip(),round(time.time()-T0),'s')
+if r.returncode:sys.exit('RATÉ flotte')
+V={**os.environ,'CZ_PRET':P,'CZ_DATA':D}
+r=subprocess.run([sys.executable,Q+'beton/essai/donnees/donnees3.py'],capture_output=True,text=True,env=V,cwd=Q+'beton/essai/donnees');print('== données',r.returncode,(r.stdout[-400:]+r.stderr[-900:]).strip(),round(time.time()-T0),'s')
+if r.returncode:sys.exit('RATÉ données')
+p=lis(D+'m2_placements.json');sh=p.get('shops') or sh;et=p['inst'].get('shop_etal',et)
+subprocess.run([sys.executable,Q+'duel/donnees/applique.py',D],check=True,stdout=subprocess.DEVNULL);p=lis(D+'m2_placements.json');p['shops']=sh
+if et is not None:p['inst']['shop_etal']=et
+ecris(D+'m2_placements.json',p)
+r=subprocess.run([PYB,Q+'final/butin_lieux.py',P,D],capture_output=True,text=True);print('== butin',r.returncode,(r.stdout[-900:]+r.stderr[-600:]).strip())
+if r.returncode:sys.exit('RATÉ butin')
+c=lis(D+'m2_carte.json');c['horizon']=0;ecris(D+'m2_carte.json',c)
+ph={n:Q+'herbe3/donnees/photos/'+n for n in('nat_sol0.webp','nat_rel0.webp','nat_sol5.webp','nat_rel5.webp')};ph.update({n.split('/')[-1]:n for n in glob.glob(Q+'arbres3/donnees/photos/arb3_*.webp')});ph['m2_monts.bin.gz']=Q+'final/monts/m2_monts.bin.gz'
+o=[[n,f,os.path.getsize(f)] for n,f,_ in lis(D+'fichiers.json') if n not in ph]+[[n,f,os.path.getsize(f)] for n,f in ph.items()]
+hors=[f for _,f,_ in o if not f.startswith((D,P,Q+'herbe3/',Q+'arbres3/',Q+'final/monts/'))];av=lis(Q+'final/avant_lieux/fichiers.json');N={x[0] for x in o}
+ecris(F+'fichiers.json',o);open(F+'lieux_poses.txt','w').write(' '.join(sys.argv[1:])+'\n')
+print(len(o),'fichiers',round(sum(x[2] for x in o)/1e6,1),'Mo ; avant',len(av),'; perdus',[x[0] for x in av if x[0] not in N],'; neufs',[x[0] for x in o if x[0] not in {y[0] for y in av}][:40],'; ailleurs',hors[:6],'; shops',len(sh),'duel',p.get('duel'))

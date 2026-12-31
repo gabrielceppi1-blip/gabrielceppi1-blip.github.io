@@ -1,0 +1,3 @@
+#!/bin/bash
+# v.sh <nom> : les 10 vues de controle (ciel, 5 dehors, 2 dedans) dans essai/<nom>.jpg
+S=/tmp/claude-0/s/676820219990/scratchpad; cd $S/equipes/temoin29/donnees; L=${L:-800} H=${H:-480} $S/blender/env/bin/python vue_tf.py ../essai/$1.jpg "6,-72,54>-1,2,6,58" "-11,15,8.9>6,24.5,13.2,84" "-22.5,3.2,9.9>-37,15,13.2,74" "27.5,44.2,9>13,32.5,11.8,84" "-51,-37,16>-28,-19,10,70" "17.5,-10.6,8.8>32,-8.8,9.7,78" "entrepot_tf_a@7,-2.6,1.8>-9,4.6,4.8,84" "entrepot_tf_b@8,-3.7,1.8>-9,3.4,4.1,84" "entrepot_tf_atelier@6.8,2.6,5.1>-6,-3,4.8,84" "entrepot_tf_atelier@-7.4,3.6,8.5>9,-7,8.6,84" 2>&1 | grep -v "rror load" | cut -c1-700

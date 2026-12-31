@@ -1,0 +1,11 @@
+# murs6 (31 déc., livré à 11 h 20 UTC) : ce qu'on traversait
+1. **Trouvé** (`plan.py`, plans coupés) : au manoir, au TRANSFO, à MARÉE-BASSE les murs étaient DÉJÀ solides. On traversait les **battants dessinés grands ouverts** ; pareil dans presque toute la map (581 m²). Il restait aussi des parapets, un wagon couvert, des panneaux.
+2. **Tranché** : battant = solide (comme `leaf` de monde.js), ouverture à côté = libre. Les « chemins barrés » qui avaient fait refuser 82 modèles (chasse4, chasse5) étaient des points de bots collés à un battant : `nuit/chemins/chemins.py`, lancé après dans la pose, les refait.
+3. **Livré** : 76 modèles dans `nuit/collisions/retailles.json` (128 -> 181). Retour : `nuit/collisions/sauve_avant_murs6/` ou `avant/`. Rien changé dans baies.json ni murs_fantomes.json.
+4. **2 battants laissés traversables exprès** (`plus.py`) : `gm_hall` au pied de l'escalier (il le fermait), `ml_remise` derrière la calèche (il enfermait 5 m²).
+5. **Mesuré, même carte (pose de 10 h 55), 229 000 marcheurs, `marche_gel` -> `marche_p2`** : m² traversés 581 -> 26 ; contacts invisibles 449 -> 366 ; chemins barrés 164 -> 159 ; sans sortie 119 -> 121. Un des 4 points neufs était la remise, réparée après (vérifiée seule, `fin.py`, pas remarchée) ; les autres : intérieur d'une caisse fermée de br_halle, d'un bac de l'orangerie.
+6. **Portes** : `scelle.py`, 5 777 départs dans 66 bâtiments : aucun ne se ferme (mr_phare signalé à tort : pas de 25 cm trop gros, `fin.py` à 10 cm sort).
+7. **Bots** : points servis 15 208 -> 15 395, aucun lieu coupé, points reliés dans nos bâtiments 3 113 -> 3 221.
+8. **Reste 26 m²** : fleurs de cm_halle 12,6, ballons 6,6, plantes 1,3 (pas des murs, laissés) ; le reste sous 1,1 m² pièce.
+9. **À BRANCHER** : `butin_clos.py <pret> <data>` après « butin hors du bitume » dans pose_lieux.py : 41 places closes sorties des groupes (13 coffres, 28 armes ou caisses). PIÈGE : `butin_m.groupes` cite des RANGS, ne jamais effacer une ligne des listes.
+10. Outils : `rep.py` (corrigé : fiche vide dans ajouts.json = repartir de col_avant ; vider tmp_rep quand on change de marche), `p1.sh NOM`, `p2.sh`, `livre6.sh`, `preuve.py` -> `plans.png`. `essai.sh` part de `gel/`, copie figée de final/etat, EFFACÉE : la refaire avant de relancer. Rien vu en jeu.

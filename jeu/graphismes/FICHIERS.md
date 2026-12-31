@@ -1,0 +1,37 @@
+# Fichiers de « graphismes »
+Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
+- `air.js` (21 Ko) The air of a place
+- `arbres3.js` (26 Ko) The trees and the bushes of the island, grown here under the loading screen from a seed
+- `averse.js` (3 Ko) Rain and snow around the eye
+- `beaute_air.js` (2 Ko) The air between the planes, for every map
+- `beaute_image.js` (4 Ko) The beauty of 2.6, for every place at once
+- `bitume30.js` (8 Ko) bitume30.js : la matiere des routes (ages du bitume, joints, rustines, tranchees, fissures, traces, caniveau, 
+- `ciel.js` (7 Ko) The sky of an hour and of a weather (heure.js)
+- `clarte.js` (14 Ko) The light that comes back
+- `dedans27.js` (5 Ko) DEDANS27 : l'interieur des maisons de MONTAMBRE 2, clair et propre
+- `eau.js` (6 Ko) A lake or the sea
+- `feu.js` (6 Ko) Explosions
+- `foule.js` (22 Ko) Many of the same thing, at the right weight
+- `haies.js` (12 Ko) The hedges of the gardens
+- `heure.js` (9 Ko) The time of day and the weather
+- `horloge.js` (3 Ko) The hour that goes by
+- `image.js` (16 Ko) The finish of the picture
+- `kit.js` (7 Ko) Things of the game made ready for the new picture
+- `lots.js` (13 Ko) Fewer draws, the same picture
+- `monts3.js` (25 Ko) The country around the great map
+- `murs.js` (21 Ko) The wear of everything that is built
+- `murs2.js` (11 Ko) The skin of the new houses
+- `nature.js` (42 Ko) Nature
+- `nettete.js` (13 Ko) « Netteté et vitesse »: the world is drawn smaller than the screen, and the full picture is built again from i
+- `niveaux.js` (2 Ko) The three weights of the picture
+- `nuages.js` (9 Ko) True clouds
+- `pieces.js` (3 Ko) The rooms, at every hour
+- `prairie.js` (7 Ko) Grass made of true blades
+- `rendu.js` (18 Ko) The new picture, for any place
+- `sols2.js` (38 Ko) The ground of the streets
+- `sols2_points.js` (6 Ko) Lowest points of the joints of the pavings, in parts of the picture (made by outils/details.py).
+- `taches.js` (6 Ko) The ground is never one matter
+- `temoin.js` (4 Ko) The witness of the hidden address
+- `temps.js` (2 Ko) The one command for the hour and the weather
+- `veille_image.js` (4 Ko) The picture of the match is looked at while it begins
+- `vitres.js` (14 Ko) The panes of the rooms where nobody goes (kit_vitre)

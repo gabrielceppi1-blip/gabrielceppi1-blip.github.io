@@ -1,0 +1,135 @@
+MODELES NEUFS (nu_) : a recopier dans combat-zone/CREDITS.md et jeu/menus/code/credits.js
+wc | « Porta Potty | Porta Loo » par Sean Thomas | CC Attribution | https://sketchfab.com/3d-models/b970702ea74a456e89673e73cfb6d873
+wc_vieux | « Abandoned Toilet Cabin (Low Poly) » par Berk Gedik | CC Attribution | https://sketchfab.com/3d-models/8083b3d2134f4e98a34d891fa7915dcc
+algeco | « Building | Container | Metal » par YadroGames | CC Attribution | https://sketchfab.com/3d-models/36380c606bae46848237e9bbe073fa3b
+algeco_b | « FMB_Building_001 » par FreeMeshBase | CC Attribution | https://sketchfab.com/3d-models/1cc1906791c64df5816cede54cae8499
+pelle | « Excavator Animation » par tori1243 | CC Attribution | https://sketchfab.com/3d-models/940258497f9f4eba9710bb359a9e777e
+rouleau | « Road roller truck » par Sidra | CC Attribution | https://sketchfab.com/3d-models/744cd75cc35444c6bd7015b6a9db3e6f
+nacelle_haute | « Electric Scissor Lift 1 » par CloudHubOmniTeam | CC Attribution | https://sketchfab.com/3d-models/4823e73dd2f94cbd9291b5d55df7f226
+tour_lum | « Mobile construction light tower » par cfigueroaq | CC Attribution | https://sketchfab.com/3d-models/6921097f700b49038f2a9d61c76703ff
+echaf | « Scaffold Stairs Steel construction » par dchant design | CC Attribution | https://sketchfab.com/3d-models/d2230c5644234b3781cd7b2a6cec9638
+tuyaux | « Construction Site Asset Pack » par vmatthew | CC Attribution | https://sketchfab.com/3d-models/a6cccf5af6514f2f9289beeead38fe1b
+tubes | « Concrete Pipes_12_MB » par Mehdi Shahsavan | CC Attribution | https://sketchfab.com/3d-models/7b156401a8aa4f01880618c938a219f9
+ibc | « IBC Water Tank » par Mystyc | CC Attribution | https://sketchfab.com/3d-models/41cb527dd5b340878799559d5ed3abd7
+pave | « Pile of paving stones on a wooden pallet » par Оrрндп ЯТG | CC Attribution | https://sketchfab.com/3d-models/0bfb0a34680f489ebcf1f605ed49cf69
+briques | « pile bricks in pallet » par vicente betoret ferrero | CC Attribution | https://sketchfab.com/3d-models/6826feddb3b3421ca0e4c31fecc333d6
+terre | « Optimized Rubble Photoscan » par shash | CC Attribution | https://sketchfab.com/3d-models/4b1e5269b3554ceda313b7302d0ddd67
+mur_casse | « Destroyed brick walls » par David Flores | CC Attribution | https://sketchfab.com/3d-models/1e69010a8091477186fac5615365d70e
+guerite | « Security/Parking Booth - Game Asset » par AspectStudios | CC Attribution | https://sketchfab.com/3d-models/4f557163e6ad4a63ad12c9182ceba0be
+guerite_b | « Small Guard Booth » par Arsen Ismailov | CC Attribution | https://sketchfab.com/3d-models/422ec83e0bd64687a0026c67abb6bc07
+benne_vrac | « Skip Bin (Scaniverse) » par JFN | CC Attribution | https://sketchfab.com/3d-models/f3cf49ea7ad54573a6f5526de75a13d6
+chargeuse | « JCB Loader 2k » par rollthebryce | CC Attribution | https://sketchfab.com/3d-models/7c1b41c38b3747aeb3d12298aec42376
+betonniere | « Concrete Mixer » par gorzi | CC Attribution | https://sketchfab.com/3d-models/7e282605bdc74e15bcd02edd4b84637c
+morris | « Morris Column sketch style (Alphonse Mucha) » par Roberto Domínguez | CC Attribution | https://sketchfab.com/3d-models/b97948b67ace4cc6a93b86a183bdf238
+cabine | « Public Phone Booth » par tribhuvantechnoart | CC Attribution | https://sketchfab.com/3d-models/d86b8632da384514965b9d920815334e
+atm | « ATM Machine » par oscarherry3d | CC Attribution | https://sketchfab.com/3d-models/22ca75eb5e0d4ee0a02c5b5100a55006
+parcm | « Parking Meter » par Archer Sterling | CC Attribution | https://sketchfab.com/3d-models/a1932b57521c4aa1b0148d1e6ad6b7aa
+lettres | « European Locking Mailbox » par manic_panic | CC Attribution | https://sketchfab.com/3d-models/bc6a7ec15fef4397b6bb505dca4db15e
+rack_velo | « CC0 - Bicycle Stand 4 » par plaggy | CC Attribution | https://sketchfab.com/3d-models/597656d383f94bca8fa098905a126ee1
+vespa | « Old Scooter » par Nadia Ribitis | CC Attribution | https://sketchfab.com/3d-models/5e9b5072b2224ba982366490ad5f31d9
+trott | « Electric Scooter (Low-poly, game-ready) » par Delandi | CC Attribution | https://sketchfab.com/3d-models/e22bffc784b04a93acc83599fa7a81c0
+clim | « Exterior Aircon Unit » par Monsta3D | CC0 | https://polyhaven.com/a/exterior_aircon_unit
+armoire | « Utility Box 01 » par James Ray Cock | CC0 | https://polyhaven.com/a/utility_box_01
+armoire_b | « Utility Box 02 » par James Ray Cock | CC0 | https://polyhaven.com/a/utility_box_02
+jard_a | « Planter Box 01 » par James Ray Cock | CC0 | https://polyhaven.com/a/planter_box_01
+jard_b | « Planter Box 02 » par James Ray Cock | CC0 | https://polyhaven.com/a/planter_box_02
+jard_c | « Planter Box 03 » par James Ray Cock | CC0 | https://polyhaven.com/a/planter_box_03
+plante_b | « Potted Plant 02 » par Rico Cilliers | CC0 | https://polyhaven.com/a/potted_plant_02
+plante_c | « Potted Plant 04 » par James Ray Cock | CC0 | https://polyhaven.com/a/potted_plant_04
+table_ext | « Outdoor Table Chair Set 01 » par James Ray Cock | CC0 | https://polyhaven.com/a/outdoor_table_chair_set_01
+chaise_plast | « Plastic Monobloc Chair 01 » par Kuutti Siitonen | CC0 | https://polyhaven.com/a/plastic_monobloc_chair_01
+bennes | « Skips / Dumpsters » par Bucks | CC Attribution | https://sketchfab.com/3d-models/f3a0bf4b91994a95980a238b7512847a
+kiosque | « Soviet Kiosk – 3D Model » par dimmeyster | CC Attribution | https://sketchfab.com/3d-models/3b85ae768ecd43f394991a1f0027c72c
+kiosque_vieux | « Rusty Kiosk 01 » par randombug | CC Attribution | https://sketchfab.com/3d-models/882bfc1b677f48eb82d6dc9f7516c299
+grue_port | « Port crane "Sokol" » par Vitaliy Kovalchuk | CC Attribution | https://sketchfab.com/3d-models/4964eaa7634e47c9bac4c2a74fa91c20
+ventil | « Rooftop Ventilations, Air Conditioning Units » par Oskar3D_ | CC Attribution | https://sketchfab.com/3d-models/6dfa32e7ec614362a29fd950b87212ca
+eau_toit | « Overhead Water tank » par Nodeaxis Interactive | CC Attribution | https://sketchfab.com/3d-models/1745c92e50b441c6bf6588e11cdba538
+antenne | « CC0 - Antenna » par plaggy | CC Attribution | https://sketchfab.com/3d-models/6bc0ff4565db46ab8f7d229a5d272c12
+rateau | « Antenna_Roof_TV - 5MB » par Mehdi Shahsavan | CC Attribution | https://sketchfab.com/3d-models/2bcae1a760d641339eb1ad63e1f7cf89
+parabole | « Rusty House Satellite Dish » par TomasKiniulis | CC Attribution | https://sketchfab.com/3d-models/929f056abe02416da19d7b1aa805d235
+clim_toit | « Industrial Air Conditioning Unit - 2048px² » par Mark Peters | CC Attribution | https://sketchfab.com/3d-models/b287991d98b84af1999a0d5ce1f9c5b2
+extracteur | « Low poly exhaust fan with motor » par anDDDres | CC Attribution | https://sketchfab.com/3d-models/dc2468a471164a618cee7d4f3f7db5dd
+solaire | « Solar Panel » par rivetech | CC Attribution | https://sketchfab.com/3d-models/83483a66f8974d7e8f2e7bbde518d606
+linge | « Laundry Clothesline » par Khoa Nguyen | CC Attribution | https://sketchfab.com/3d-models/6f13cc3c463f43888fb5db634cc603aa
+store_vieux | « Old Awning » par 3x1S7 | CC Attribution | https://sketchfab.com/3d-models/eb9c400becca4690af9b720ce8209765
+store_tole | « Shop Awning » par Nodeaxis Interactive | CC Attribution | https://sketchfab.com/3d-models/e8720eef53cc4202a44657e28dfbda96
+jard_balcon | « Flowers-X-02 » par -X-ScornGames | CC Attribution | https://sketchfab.com/3d-models/e07e3452144a4338a73d5941a2e06171
+pot_fleurs | « Flower Pot » par Francesco Coldesina | CC Attribution | https://sketchfab.com/3d-models/e114ab027906482abe7daa04eef60e95
+plante_d | « Potted Plant, Mediterranean med leaf, low poly » par dudecon | CC Attribution | https://sketchfab.com/3d-models/bc7f26baef2a45d18dbd9a5d6d2ec565
+plante_e | « Potted Plant, Mediterranean flowering, low poly » par dudecon | CC Attribution | https://sketchfab.com/3d-models/b8950690664342a497154a8ad2787566
+cheminee | « Chimney - Game ready » par Retopologic | CC Attribution | https://sketchfab.com/3d-models/7bbe99b4ba664863b3dcaa40619d3cef
+plateau | « Flatbed Baked » par 3DE_Study | CC Attribution | https://sketchfab.com/3d-models/49e8e6d0fd27465392c687380759f171
+citerne | « Gas Tanker » par Unknown Canadian | CC Attribution | https://sketchfab.com/3d-models/055c6431cdaa440f85e2ac588c4a5ea8
+tracteur_r | « MAN TGX 2010 V8 – High-Detail Semi-Truck » par DevPoly3D | CC Attribution | https://sketchfab.com/3d-models/34ce748d9a4b4de7b035cfe5cb97f5d1
+porteur | « LCT 3000 '95 - Low poly model » par Daniel Zhabotinsky | CC Attribution | https://sketchfab.com/3d-models/663a0953c038434a918cb85725c88ffa
+remorque | « Truck Trailer » par cmitche1 | CC Attribution | https://sketchfab.com/3d-models/cd9a5677626f4b648a4a3b1e0d9ca5b9
+benne_camion | « Dump Truck » par ElectroNick | CC Attribution | https://sketchfab.com/3d-models/781c616da8f44982a59cb3fc3fa67f98
+transpal | « pallet truck » par Kwon_Hyuk | CC Attribution | https://sketchfab.com/3d-models/0419ee072fa4427aaadc2afbcae2894d
+touret | « Wooden Cable Drum » par Aparicio Silva 3D | CC Attribution | https://sketchfab.com/3d-models/90120b2f0348407b8071577e85766827
+bitte | « Rising Main 5 - The Quay Penzance » par CISMAS | CC Attribution | https://sketchfab.com/3d-models/9843584cd8dc4515ab7b5121ced0ae8c
+crochet | « Crane Hook » par Robert Wojciechowski | CC Attribution | https://sketchfab.com/3d-models/c23de791ddab490e86c0a27cc2ef79a9
+pylone | « Ski lift pole from Poly by Google » par IronEqual | CC Attribution | https://sketchfab.com/3d-models/884ea0706c264699a59f651e090b7edd
+treuil | « Ships winch » par bobyoilrig | CC Attribution | https://sketchfab.com/3d-models/b101890948a2485385aa90754bcb45b6
+gonfle_vieux | « Old Tire Inflator » par gorzi | CC Attribution | https://sketchfab.com/3d-models/3ab1bef1829b44a0857f0287a670c5f0
+rayon | « Steel Frame Shelves 03 » par Ulan Cabanilla | CC0 | https://polyhaven.com/a/steel_frame_shelves_03
+btr | « BTR 80 » par Brout | CC Attribution | https://sketchfab.com/3d-models/004c8509eb1e4aad8093eba9b4707e79
+caisse_sout | « Military_SupportBox » par Haider Al_Asady | CC Attribution | https://sketchfab.com/3d-models/64e9c7bcc4cf4d13ad01f1e8b49172cf
+caisse_mil | « Wooden Military Crate » par Prabhjinder Singh | CC0 | https://polyhaven.com/a/wooden_military_crate
+radio_mil | « Field Radio | Military Barracks » par Jayst Games | CC Attribution | https://sketchfab.com/3d-models/c9d6cd4285ed4726b7a8362414ad7ab3
+groupe_port | « Portable Generator » par James Ray Cock | CC0 | https://polyhaven.com/a/portable_generator
+distrib | « Vending Machine » par RackRibs | CC Attribution | https://sketchfab.com/3d-models/d62a741a00e04d84bc45b6ccb039cf8a
+distrib_b | « USSR Soda Machine First Low » par Milionna | CC Attribution | https://sketchfab.com/3d-models/76677d5ac8af46a78f4db494a84ba280
+laveuse | « Washing Machine » par Zlat | CC Attribution | https://sketchfab.com/3d-models/a27aa928a6664473a0ebfbe2c7f72b23
+bureau_pc | « Low Poly Computer Desk » par Nyangire | CC Attribution | https://sketchfab.com/3d-models/646ed84ecd9d40089c31d94f79334ca5
+canape | « Sofa 03 » par Fran Calvente | CC0 | https://polyhaven.com/a/sofa_03
+tele | « Television 01 » par Gabriel Radić | CC0 | https://polyhaven.com/a/Television_01
+lit_jour | « Vintage Day Bed » par Aron Łyczek | CC0 | https://polyhaven.com/a/vintage_day_bed
+bureau | « Metal Office Desk » par Ulan Cabanilla | CC0 | https://polyhaven.com/a/metal_office_desk
+cuisiniere | « Electric Stove » par Kuutti Siitonen | CC0 | https://polyhaven.com/a/electric_stove
+rack | « Worn Metal Rack » par Luca B | CC0 | https://polyhaven.com/a/worn_metal_rack
+ardoise | « Standing Chalkboard 01 » par ParzivalCG | CC0 | https://polyhaven.com/a/standing_chalkboard_01
+auto_bachee | « Covered Car » par MP | CC0 | https://polyhaven.com/a/covered_car
+sable | « A pile of sand » par 3dhdscan | CC Attribution | https://sketchfab.com/3d-models/107f6a1f6aa74449bcd32ef136311d86
+volet | « Rollershutter Window 01 » par MP | CC0 | https://polyhaven.com/a/rollershutter_window_01
+vitrine | « Food shop showcase » par bretzel44 | CC Attribution | https://sketchfab.com/3d-models/food-shop-showcase-9079bf17aacf4570a0c2b2587104c5ab
+caisses_vertes | « Military Crates » par LuddePudde | CC Attribution | https://sketchfab.com/3d-models/military-crates-4c9619e4336f4cbe9390d4c679e04fc2
+canape_use | « Old Couch » par Oliver Triplett | CC Attribution | https://sketchfab.com/3d-models/old-couch-8da7e0d122f544e2862b4e592988e183
+tele_plate | « Flat Screen Television » par HippoStance | CC Attribution | https://sketchfab.com/3d-models/flat-screen-television-f90d4fb91dd34b6791e8d66d00f96591
+lit_defait | « Messy bed 2.0 (with wall mounted backboard) » par thethieme | CC Attribution | https://sketchfab.com/3d-models/messy-bed-20-with-wall-mounted-backboard-a2b2645701c94fa49e65661806219c6b
+lit_simple | « Bed » par AtTheSpeedOf | CC Attribution | https://sketchfab.com/3d-models/bed-b8222a0e1e7941248874b6f2bd55aaf4
+frigo | « Old Fridge » par sergeilihandristov | CC Attribution | https://sketchfab.com/3d-models/old-fridge-6b2862c241754f5d81690e8664e41091
+cuisine_b | « Old Kitchen Cabinets » par Coozy | CC Attribution | https://sketchfab.com/3d-models/old-kitchen-cabinets-48b931482fe9489ab222ffbda838b753
+cuisine_c | « Small Kitchen with Oven » par AleixoAlonso | CC Attribution | https://sketchfab.com/3d-models/small-kitchen-with-oven-e783d6d64f8c453ab534bdde715b210d
+poste | « Office - Assets » par Evan Petrov | CC Attribution | https://sketchfab.com/3d-models/office-assets-16c1a779bb0a4055a26367741d39e059
+vieux_pc | « Old PC » par LiliumLetifer | CC Attribution | https://sketchfab.com/3d-models/old-pc-5aa0b296714b4347ac796c0774653cf4
+monstera | « Monstera Deliciosa Potted Mid-Century plant » par Giora | CC Attribution | https://sketchfab.com/3d-models/monstera-deliciosa-potted-mid-century-plant-1ab9bf841df04c07b1819be596327629
+pilea | « [FREE] Pilea Peperomioides Terracotta pot » par AllQuad | CC Attribution | https://sketchfab.com/3d-models/free-pilea-peperomioides-terracotta-pot-891b276aa29b4c42a0e3bc476203cb9b
+rayon_chips | « Supermarket Potato Chips Shelf Asset » par Rendevr | CC Attribution | https://sketchfab.com/3d-models/4e4ccc3074f0474bbfa23611c46a4029
+boissons | « Supermarket Drinks Shelf Asset » par Rendevr | CC Attribution | https://sketchfab.com/3d-models/supermarket-drinks-shelf-asset-4f22309bf38e4941a3ea2237ac886acb
+cont_bleu | « Low Poly Container » par Facubazzano | CC Attribution | https://sketchfab.com/3d-models/dc80a5c8daaf4354bbcfe4f4d5c38cd6
+cont_rouge | « Container » par AMINE | CC Attribution | https://sketchfab.com/3d-models/d0c14a0c581c492ab13d479a9074c4e6
+chariot_outil | « Tool Cart » par Savva Zakharov | CC0 | https://polyhaven.com/a/tool_cart
+caisse_enr | « Cash Register 01 » par Joe Seabuhr | CC0 | https://polyhaven.com/a/CashRegister_01
+tapis_a | « Persian Tabriz Pictorial Carpet » par mfb64 | CC Attribution | https://sketchfab.com/3d-models/persian-tabriz-pictorial-carpet-0ce2fc1e54724cb79cbb08ab2182760a
+tapis_b | « Persian Qashqai Rug » par mfb64 | CC Attribution | https://sketchfab.com/3d-models/persian-qashqai-rug-fa968bf5d57a4265bedb233293870dc2
+lampe | « Drum shade floor lamp » par alpaca. | CC Attribution | https://sketchfab.com/3d-models/drum-shade-floor-lamp-1aa6739d774348efa691340e3a12b870
+lavabo_m | « Bathroom Sink Cabinet » par jimbogies | CC Attribution | https://sketchfab.com/3d-models/bathroom-sink-cabinet-e5cf10304ffb4c11bc7841b584ccd706
+lavabo_c | « Bathroom Sink | Low-Poly | Game-Ready » par kEam | CC Attribution | https://sketchfab.com/3d-models/bathroom-sink-low-poly-game-ready-45a6ab5e5a1a40b8913ab14314734ce8
+baignoire | « Bathtub » par 3ddominator | CC Attribution | https://sketchfab.com/3d-models/bathtub-3350f81025974c53808a2efd2b31d4fd
+livres | « Wooden Bookcases with Books » par Matthew Collings | CC Attribution | https://sketchfab.com/3d-models/wooden-bookcases-with-books-d0618ac16b2a4a87b9b6c7d5e6765626
+patere | « Standing Coat Racks » par Sapizon | CC Attribution | https://sketchfab.com/3d-models/standing-coat-racks-2e167d18d42a4a04b73eb6cb2c9bd509
+vestiaire | « Locker » par neverfollow81 | CC Attribution | https://sketchfab.com/3d-models/locker-41f55ae53fca41c3b861cebe5244b5dd
+tour_met | « Desk Lathe » par Sergey Shavin | CC Attribution | https://sketchfab.com/3d-models/desk-lathe-7b7ef0cdefdf4a0d9e483a026af98fd2
+basse_a | « Modern Coffee Table 01 » par Amin | CC0 | https://polyhaven.com/a/modern_coffee_table_01
+table_r | « Round Wooden Table 01 » par Ulan Cabanilla | CC0 | https://polyhaven.com/a/round_wooden_table_01
+etag_fer | « Steel Frame Shelves 01 » par James Ray Cock | CC0 | https://polyhaven.com/a/steel_frame_shelves_01
+coffre_out | « Metal Tool Chest » par Yann Kervran, John Hutcheson | CC0 | https://polyhaven.com/a/metal_tool_chest
+chevet | « Classic Nightstand 01 » par Kirill Sannikov | CC0 | https://polyhaven.com/a/ClassicNightstand_01
+fauteuil | « Arm Chair 01 » par Kirill Sannikov | CC0 | https://polyhaven.com/a/ArmChair_01
+cadre_a | « Fancy Picture Frame 01 » par Rob Tuytel, Rico Cilliers | CC0 | https://polyhaven.com/a/fancy_picture_frame_01
+cadre_d | « Victorian Framed Painting - PBR Game Ready » par Matthew Collings | CC Attribution | https://sketchfab.com/3d-models/victorian-framed-painting-pbr-game-ready-b2895c1c3b42401a949deac049e0051d
+horloge | « Wall Clock » par PierreB3D | CC0 | https://polyhaven.com/a/wall_clock
+pupitre | « School Desk 01 » par Ethan Place | CC0 | https://polyhaven.com/a/SchoolDesk_01
+chaise_ec | « School Chair 01 » par Ethan Place | CC0 | https://polyhaven.com/a/SchoolChair_01
+console | « Chinese Console Table » par Kirill Sannikov | CC0 | https://polyhaven.com/a/chinese_console_table
+chaise_a | « Painted Wooden Chair 02 » par Kirill Sannikov | CC0 | https://polyhaven.com/a/painted_wooden_chair_02

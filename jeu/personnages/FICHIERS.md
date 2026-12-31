@@ -1,0 +1,22 @@
+# Fichiers de « personnages »
+Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
+- `anim_auto.js` (1 Ko) The people sitting in the cars
+- `corps.js` (8 Ko) The skeleton that every character shares, the man as well as the woman
+- `corps25.js` (2 Ko) The people of the 2.5
+- `executions.js` (27 Ko) The finishers
+- `femme.js` (1 Ko) The woman
+- `femmes.js` (1 Ko) The outfits of the woman, beside those of the man
+- `gestes.js` (15 Ko) What the two hands do besides shooting
+- `heros.js` (30 Ko) The soldier of the menus
+- `mains25.js` (13 Ko) The hands of the 2.5
+- `montre3.js` (1 Ko) The watch of somebody on a whole body
+- `montres.js` (23 Ko) The watches
+- `mouvement.js` (14 Ko) How the player moves
+- `peaux25.js` (2 Ko) The surfaces of 2.5 in one table
+- `perso.js` (26 Ko) People
+- `sang.js` (8 Ko) Blood
+- `skins25.js` (2 Ko) Three characters of our own, a man and a woman each
+- `squelette.js` (39 Ko) The bodies near the eye
+- `tenues25.js` (2 Ko) The three characters in the page « Opérateurs », in the shop and on the menus
+- `touche.js` (12 Ko) What one hits is what one sees
+- `vue3.js` (45 Ko) The third person, by choice

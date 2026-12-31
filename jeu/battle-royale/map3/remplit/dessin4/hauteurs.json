@@ -1,0 +1,386 @@
+[
+[
+"pr_barque",
+-370.673,
+-500.445,
+2.639,
+-0.365,
+"flotte"
+],
+[
+"g3_boules",
+423.41,
+-60.013,
+20.091,
+0.31,
+"enterre dans la pente"
+],
+[
+"entrepot_er_sol",
+119.4,
+-374.8,
+22.4,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"dt_tapis_b",
+149.755,
+-29.836,
+12.733,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_sf_aile_a",
+30.566,
+239.214,
+18.565,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"dt_tapis_b",
+-362.975,
+118.432,
+22.036,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_sf_tunnel",
+66.449,
+295.845,
+17.28,
+0.01,
+"faces confondues avec entrepot_sf_centrale"
+],
+[
+"entrepot_pp_station",
+-388.588,
+-504.28,
+2.477,
+0.03,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_tv_station",
+-215.418,
+747.674,
+46.697,
+0.03,
+"faces confondues avec ROUTE"
+],
+[
+"tf_conteneur_vert_ouvert",
+-293.313,
+-232.236,
+2.906,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_gm_aile_o",
+422.354,
+74.824,
+20.96,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_pp_motel",
+-177.036,
+170.33,
+25.25,
+0.01,
+"faces confondues avec entrepot_pp_sol"
+],
+[
+"tf_conteneur_vert_ouvert",
+-353.233,
+-273.857,
+2.7,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_pp_garage",
+-236.531,
+144.151,
+25.25,
+0.01,
+"faces confondues avec entrepot_pp_sol"
+],
+[
+"rp_tente_b",
+118.381,
+847.83,
+54.022,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_gm_aile_e",
+464.365,
+58.698,
+20.96,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"br_mur_brique",
+326.181,
+-296.627,
+16.191,
+0.01,
+"faces confondues avec br_mur_brique"
+],
+[
+"bo_botte",
+-457.547,
+285.414,
+34.6,
+0.01,
+"faces confondues avec entrepot_pt_sol_bergerie"
+],
+[
+"bo_botte",
+-458.142,
+290.26,
+34.6,
+0.01,
+"faces confondues avec entrepot_pt_sol_bergerie"
+],
+[
+"nu_tapis_a",
+-455.318,
+67.055,
+21.88,
+0.01,
+"faces confondues avec entrepot_cf_honneur"
+],
+[
+"entrepot_ba_halle",
+-53.28,
+-276.694,
+6.05,
+0.01,
+"faces confondues avec entrepot_ba_sol"
+],
+[
+"nu_tapis_a",
+97.089,
+-106.257,
+16.5,
+0.01,
+"faces confondues avec entrepot_vt_hotel"
+],
+[
+"nu_tapis_a",
+342.286,
+48.627,
+20.01,
+0.01,
+"faces confondues avec entrepot_gm_maison"
+],
+[
+"nu_tapis_a",
+192.972,
+-31.714,
+13.06,
+0.01,
+"faces confondues avec entrepot_vt_r5"
+],
+[
+"nu_tapis_a",
+172.352,
+-46.158,
+12.78,
+0.01,
+"faces confondues avec entrepot_vt_r3"
+],
+[
+"tf_conteneur_vert",
+-426.23,
+-356.07,
+2.873,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_gm_hall",
+445.26,
+70.316,
+20.96,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"tf_conteneur_vert_ouvert",
+-324.43,
+-300.004,
+2.94,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_tf_sol_b",
+788.192,
+71.962,
+28.9,
+0.01,
+"faces confondues avec entrepot_tf_sol_a"
+],
+[
+"tf_conteneur_creme",
+-426.23,
+-356.07,
+5.463,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"tf_conteneur_orange_ouvert",
+-444.351,
+-356.083,
+3.039,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"entrepot_gt_ainee",
+388.14,
+-38.584,
+20.3,
+0.01,
+"faces confondues avec entrepot_gt_sol"
+],
+[
+"gm_quai",
+455.467,
+52.259,
+20.96,
+0.01,
+"faces confondues avec entrepot_gm_aile_e"
+],
+[
+"vt_bac",
+90.861,
+-47.948,
+13.623,
+0.01,
+"faces confondues avec entrepot_vt_barre"
+],
+[
+"entrepot_ht_chaudiere",
+401.916,
+613.121,
+33.3,
+0.01,
+"faces confondues avec entrepot_ht_turbines"
+],
+[
+"bo_botte",
+567.04,
+277.954,
+39.45,
+0.01,
+"faces confondues avec entrepot_bo_sol"
+],
+[
+"entrepot_fs_couloir_o",
+98.0,
+768.0,
+57.179,
+0.01,
+"faces confondues avec entrepot_fs_ronde"
+],
+[
+"mo_grille",
+276.769,
+-58.732,
+12.801,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"pp_pompe",
+-203.378,
+-268.691,
+3.614,
+0.01,
+"faces confondues avec entrepot_pp_station"
+],
+[
+"entrepot_fs_couloir_n",
+146.0,
+794.0,
+57.179,
+0.01,
+"faces confondues avec entrepot_fs_ronde"
+],
+[
+"rp_gonfle",
+-206.566,
+733.845,
+46.233,
+0.01,
+"faces confondues avec ROUTE"
+],
+[
+"gm_quai",
+425.592,
+63.727,
+20.96,
+0.01,
+"faces confondues avec entrepot_gm_aile_o"
+],
+[
+"bo_botte",
+595.827,
+282.948,
+39.57,
+0.01,
+"faces confondues avec entrepot_bo_grange"
+],
+[
+"gm_quai",
+470.404,
+46.525,
+20.96,
+0.01,
+"faces confondues avec entrepot_gm_aile_e"
+],
+[
+"bo_botte",
+600.314,
+285.408,
+39.57,
+0.01,
+"faces confondues avec entrepot_bo_grange"
+],
+[
+"entrepot_gm_tour",
+459.159,
+71.086,
+20.96,
+0.01,
+"faces confondues avec entrepot_gm_aile_e"
+],
+[
+"entrepot_rp_tour",
+-128.331,
+-464.1,
+19.0,
+0.01,
+"faces confondues avec entrepot_rp_aqueduc"
+],
+[
+"entrepot_sf_aile_c",
+48.893,
+245.885,
+18.561,
+0.01,
+"faces confondues avec ROUTE"
+]
+]

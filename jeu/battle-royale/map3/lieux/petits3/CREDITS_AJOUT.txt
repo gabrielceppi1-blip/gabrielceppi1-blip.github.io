@@ -1,0 +1,4 @@
+LE PONT CASSE, LE POTAGER, LES TUYAUX : pont, peage, serre, cabane, murs, legumes, puits, tuyaux, tranchee, baraque, enseignes : faits par nous.
+Matieres : celles de petits1 (Poly Haven, CC0), recopiees sous pv_* et assombries ; beton, choux, tournesols, enseignes dessines par nous ; tomates, salades et terre : ferme.
+Pelle mecanique (bf_pelle, kit de beton) : « Excavator » par RhymOne, https://sketchfab.com/3d-models/excavator-84cd8adb9d104010b10f3fa89e5f6a70 (deja notee dans beton).
+Charrette (cm_charrette) : kit de place_cm ; meubles (ml_mb_*) : kit du manoir ; auteurs deja notes dans ces dossiers.

@@ -1,0 +1,13 @@
+Images de l'ecole : lettres, horloge, damier, terre battue faites par nous (lettres_er.py, polices OFL de batir/polices). er_mur, er_taille, er_acajou : copies de manoir/pret (ml_mur, ml_pierre, ml_taille, ml_acajou2) ; er_tole_verte : copie de aerodrome/pret (vd_tole_verte). Auteurs : manoir/donnees/CREDITS_AJOUT.txt et aerodrome/donnees/CREDITS_AJOUT.txt.
+== Vrais modeles neufs de l ecole (Sketchfab ; alleges et remis a l echelle par nous)
+pupitres : « School Desk », barism09, CC Attribution, https://sketchfab.com/3d-models/school-desk-a74180ee97bb4917b24cd48580663b44
+paniers de la cour : « Basketball Hoop Panel », Nimrod Assaf, CC Attribution, https://sketchfab.com/3d-models/basketball-hoop-panel-a30a5de53a6748c39cbd2923946b5993
+paniers du gymnase : « Basketball Hoop », Umut Calim, CC Attribution, https://sketchfab.com/3d-models/basketball-hoop-758f9c854fde422d8efa3b7f99858660
+tapis et barres : « Gym Props. Mat and push-up equipment », draakon_4d, CC Attribution, https://sketchfab.com/3d-models/gym-props-mat-and-push-up-equipment-4bd89c4f43374912b9421b2b127108b4
+buts (filet refait par nous) : « Gary Fixter Football Goal », Gary Fixter - Physical Training in Soccer, CC Attribution, https://sketchfab.com/3d-models/gary-fixter-football-goal-3001e42d65d3486ba56da3a36d6e5219
+rack a velos : « CC0 - Bicycle Stand 4 », plaggy, CC Attribution, https://sketchfab.com/3d-models/cc0-bicycle-stand-4-597656d383f94bca8fa098905a126ee1
+velos : « Classic Bicycle | LowPoly | Game ready », by__Rx, CC Attribution, https://sketchfab.com/3d-models/classic-bicycle-lowpoly-game-ready-da6507928c0c4a5c8776008cdb9f747e
+fourneaux : « Big Old Rusted Oven », Sousinho, CC Attribution, https://sketchfab.com/3d-models/big-old-rusted-oven-dd490f0219074655a8b08a97452b8b28
+tables de cantine : « School Cafeteria Table », Avot, CC Attribution, https://sketchfab.com/3d-models/school-cafeteria-table-e0a0be3011da4e19963467d20daeaf61
+bancs de bois : « 1800s Simple Wooden Benches », Mad_Lobster_Workshop, CC Attribution, https://sketchfab.com/3d-models/1800s-simple-wooden-benches-078f3701a4e041c4bf968cc78bf82eb6
+Meubles repris du manoir (ml_kit_meubles), de l hopital (sf_meubles) et du kit transport (tv_kit) : auteurs dans manoir/donnees/CREDITS_AJOUT.txt, hopital/donnees/CREDITS_AJOUT.txt et la liste de transport.

@@ -1,0 +1,53 @@
+[
+{
+"nom": "station des champs",
+"x": -217,
+"y": 744,
+"cap": 336.7,
+"vieux": 1,
+"L": 34,
+"P": 28
+},
+{
+"nom": "station du port",
+"x": -389,
+"y": -500,
+"cap": 185.5,
+"vieux": 1,
+"L": 34,
+"P": 28
+},
+{
+"nom": "station de la grande route",
+"x": 875,
+"y": -268,
+"cap": 69.2,
+"vieux": 1,
+"L": 34,
+"P": 28
+},
+{
+"nom": "station de l ecran",
+"x": 143,
+"y": -557,
+"cap": 58.5,
+"L": 32,
+"P": 24
+},
+{
+"nom": "station du garagiste",
+"x": -187,
+"y": -262,
+"cap": 11.8,
+"L": 38,
+"P": 28
+},
+{
+"nom": "station brulee",
+"x": 128,
+"y": -217,
+"cap": 334.5,
+"L": 32,
+"P": 24
+}
+]

@@ -1,0 +1,69 @@
+   rp_camion_citerne near 11 morceaux 6071 triangles 125 m2
+   rp_camion_citerne moyen 11 morceaux 1920 triangles 121 m2
+   rp_camion_citerne far 1 morceaux 1920 triangles 121 m2
+   rp_camion_bache near 10 morceaux 6033 triangles 167 m2
+   rp_camion_bache moyen 10 morceaux 1917 triangles 162 m2
+   rp_camion_bache far 1 morceaux 1917 triangles 162 m2
+   rp_camion_fret near 8 morceaux 5987 triangles 130 m2
+   rp_camion_fret moyen 8 morceaux 1883 triangles 127 m2
+   rp_camion_fret far 1 morceaux 1883 triangles 127 m2
+   gu_camion near 11 morceaux 5668 triangles 192 m2
+   gu_camion moyen 11 morceaux 2699 triangles 175 m2
+   gu_camion far 1 morceaux 2699 triangles 175 m2
+   gu_camion_b near 10 morceaux 3940 triangles 187 m2
+   gu_camion_b moyen 10 morceaux 1538 triangles 170 m2
+   gu_camion_b far 1 morceaux 1538 triangles 170 m2
+   rp_cuve_gaz near 6 morceaux 1146 triangles 91 m2
+   rp_cuve_gaz moyen 6 morceaux 707 triangles 91 m2
+   rp_cuve_gaz far 1 morceaux 707 triangles 91 m2
+   nu_distrib near 4 morceaux 1309 triangles 13 m2
+   nu_distrib moyen 4 morceaux 431 triangles 13 m2
+   nu_distrib far 1 morceaux 431 triangles 13 m2
+   vd_citerne near 9 morceaux 6553 triangles 236 m2
+   vd_citerne moyen 9 morceaux 2752 triangles 231 m2
+   vd_citerne far 1 morceaux 2752 triangles 231 m2
+   tf_conteneur_creme near 4 morceaux 2906 triangles 95 m2
+   tf_conteneur_creme moyen 2 morceaux 18 triangles 64 m2
+   tf_conteneur_creme far 2 morceaux 18 triangles 64 m2
+   tf_conteneur_creme_b near 4 morceaux 2906 triangles 95 m2
+   tf_conteneur_creme_b moyen 2 morceaux 18 triangles 64 m2
+   tf_conteneur_creme_b far 2 morceaux 18 triangles 64 m2
+   tf_conteneur_bleu near 4 morceaux 2906 triangles 95 m2
+   tf_conteneur_bleu moyen 2 morceaux 18 triangles 64 m2
+   tf_conteneur_bleu far 2 morceaux 18 triangles 64 m2
+   tf_conteneur_bleu_b near 4 morceaux 2906 triangles 95 m2
+   tf_conteneur_bleu_b moyen 2 morceaux 18 triangles 64 m2
+   tf_conteneur_bleu_b far 2 morceaux 18 triangles 64 m2
+   tf_conteneur_orange near 4 morceaux 2906 triangles 95 m2
+   tf_conteneur_orange moyen 2 morceaux 18 triangles 64 m2
+   tf_conteneur_orange far 2 morceaux 18 triangles 64 m2
+   tf_conteneur_orange_b near 4 morceaux 2906 triangles 95 m2
+   tf_conteneur_orange_b moyen 2 morceaux 18 triangles 64 m2
+   tf_conteneur_orange_b far 2 morceaux 18 triangles 64 m2
+   tf_conteneur_vert near 4 morceaux 2906 triangles 95 m2
+   tf_conteneur_vert moyen 2 morceaux 18 triangles 64 m2
+   tf_conteneur_vert far 2 morceaux 18 triangles 64 m2
+   tf_conteneur_vert_b near 4 morceaux 2906 triangles 95 m2
+   tf_conteneur_vert_b moyen 2 morceaux 18 triangles 64 m2
+   tf_conteneur_vert_b far 2 morceaux 18 triangles 64 m2
+   ecart de couleur pres / loin rp_camion_citerne avant 8 apres 2
+   ecart de couleur pres / loin rp_camion_bache avant 4 apres 1
+   ecart de couleur pres / loin rp_camion_fret avant 5 apres 2
+   ecart de couleur pres / loin gu_camion avant 46 apres 2
+   ecart de couleur pres / loin gu_camion_b avant 40 apres 1
+   ecart de couleur pres / loin rp_cuve_gaz avant 19 apres 1
+   ecart de couleur pres / loin nu_distrib avant 29 apres 2
+   ecart de couleur pres / loin vd_citerne avant 6 apres 1
+   ecart de couleur pres / loin tf_conteneur_creme avant 4 apres 6
+   ecart de couleur pres / loin tf_conteneur_creme_b avant 4 apres 6
+   ecart de couleur pres / loin tf_conteneur_bleu avant 5 apres 11
+   ecart de couleur pres / loin tf_conteneur_bleu_b avant 5 apres 11
+   ecart de couleur pres / loin tf_conteneur_orange avant 6 apres 10
+   ecart de couleur pres / loin tf_conteneur_orange_b avant 6 apres 10
+   ecart de couleur pres / loin tf_conteneur_vert avant 4 apres 13
+   ecart de couleur pres / loin tf_conteneur_vert_b avant 4 apres 13
+OK normale puis relancee | REFUS : 0 | deja : 0
+OK formes du camion bache changees | REFUS : 1 | deja : 0
+OK distributeur absent | REFUS : 1 | deja : 0
+OK voisin retire du paquet | REFUS : 0 | deja : 0
+images ajoutees : 834 Ko

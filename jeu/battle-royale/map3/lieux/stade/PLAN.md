@@ -1,0 +1,16 @@
+# PLAN COTÉ DU STADE COUP-FRANC (préparé par l'équipe vertige, 28 déc. ; aucun modèle fait)
+1. **Fichiers** : `S/equipes/stade/donnees/plan_cf.py` (tout est lu dans plan3.json et m2_jeu.json), `hauts_cf.json` (écrans calculés), dessin `S/equipes/stade/plan.png`. Mêmes noms de fonctions que `vertige/donnees/plan_vt.py` : `lieu_vt.py`, `verifie_vt.py`, `rues_vt.py`, `pose.py` se copient presque tels quels.
+2. **Repère** : local (u, v), centre et tour du plan3. La route passe au sud et à l'est ; le nord et l'ouest n'ont pas de route.
+3. **Pelouse** 72 x 46 m dans une piste de 82 x 56 m : plus petite qu'une vraie, sinon les vues ne tiennent pas. Coupée par la scène de concert en montage (24 x 12 m, fond de 8 m), la tour de régie, les camions de scène, et à l'ouest la réfection du gazon (rouleaux, tas de terre).
+4. **4 tribunes irrégulières** : honneur à l'ouest (21 à 24 x 58 m, vestiaires et tunnel des joueurs au sol, coursive à 4,2, loges à 7,6, toit à 11,4) ; kop au nord (52 x 19 m, bout est en chantier) ; visiteurs à l'est (17 x 39 m, basse) ; populaire au sud (38 x 18 m, bois et acier). 9 passages traversants de 2,4 à 3,4 m, dont le tunnel.
+5. **11 bâtiments autour** : gymnase (30 x 22), maison du club, halle technique, centre de soins à bassin vide, internat, foot à cinq couvert, gardien et buvette, dojo, serre à gazon, chaufferie, guinguette, poste. Hauteurs, niveaux et contenu dans `BAT`. Plus 2 mâts d'éclairage avec un nid à 14 m.
+6. **Parvis** au sud-est devant le club : guichets, cars de supporters, étals. 7 rues, 2,8 à 3,4 m de demi-largeur.
+7. **27 murs d'enceinte et de cour** avec portillons (`MURS`) : ils font la plus grosse part du travail sur les vues.
+8. **Lignes de tir, à plat, sans relief ni arbres, zone de 25 000 m² à moins de 13 m d'un mur** (places qui voient à plus de 45 m) : 100 % sans murs ni écrans calculés ; 25 % avec les murs et 134 écrans ; **8,5 % avec 253 écrans** (pelouse 1,2 %, pire vue 114 m, abri moyen 2,8 m, pire 13,2 m).
+9. **Franchement** : ces 253 écrans prouvent que le but est tenable, mais posés tels quels ils feraient « objets semés au hasard ». Ne pas les modeler un par un.
+10. **À faire à la place** : les regrouper en vraies choses. Au nord, une contre-allée de tilleuls taillés et un parking de cars le long de la rue v = 62 (c'est la grande tache rouge du dessin). À l'est, plier la rue de v = -14 à 34 en deux coudes. Sur la pelouse, 3 grands ensembles (scène, village technique, chantier de gazon) au lieu de 60 petits. Puis relancer `python3 plan_cf.py`.
+11. `python3 plan_cf.py` mesure ; `place` recalcule les écrans depuis zéro ; `place plus` continue ceux du fichier (4 min).
+12. **Voitures** : les 7 rues restent ouvertes d'un bout à l'autre (3,2 m libres) avec les écrans. 59 m² se trouvent coupés du reste à pied : à rouvrir.
+13. **Défauts connus du plan** : un car et la fresque du sud touchent la guinguette ; la rue nord coupe deux murs (portail ouvert) ; la chaufferie touche le bord du lieu.
+14. **Pas calculé** : le relief (le terrain est à 21,8 m, à aplanir sous la pelouse), les vues depuis les gradins et les toits, les escaliers, la place des 6 coffres.
+15. **Pièges déjà payés par vertige** : lire `S/equipes/vertige/SOL.md` (rues en modèle, taille obligatoire des bâtiments, milieu de porte `d`), et poser les étagères face vers l'allée.

@@ -1,0 +1,4 @@
+BRAISE-NOIRE (zone industrielle)
+Modèles : tous faits par nous (scripts kit_br.py et bat_br.py). Aucun modèle téléchargé.
+Textures (CC0, Poly Haven) : celles déjà prises pour TÔLE-FROIDE et BÉTON-FRAIS, reteintes : rouille (br_jaune, br_ciel, br_rouge, br_blanc), tôle (br_tole), gravier (br_charbon). Eau (br_eau) et pochoirs (br_signes) : dessinés par nous, noms inventés (OSTRAL, FONDERIE OSTRAL).
+Objets repris du kit de TÔLE-FROIDE (tf_kit) : faits par nous.

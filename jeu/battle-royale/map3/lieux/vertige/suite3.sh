@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/676820219990/scratchpad/equipes/vertige/donnees; bash py.sh bat_vt.py barre > ../bat3.log 2>&1; bash py.sh planche_vt.py planche.jpg "-16,-10,1.75>2,24,9,74" '20,-3,1.75>27,40,8,75' '-62,-75,16>-20,0,6,62' '118,-88,9>78,-55,5,58' '-94,-44,1.75>-76,-16,8,70' '40,88,30>10,10,4,60' > ../planche.log 2>&1; echo FINI >> ../planche.log

@@ -1,0 +1,351 @@
+[
+{
+"n": "VERTIGE",
+"q": "Centre-ville",
+"x": 107,
+"y": -95,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"vertige_V3-1_1",
+"vertige_V3-1_2",
+"vertige_V3-1_3"
+]
+},
+{
+"n": "FORT-SILENCE",
+"q": "Forteresse",
+"x": 10,
+"y": 820,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"fort-silence_V2-8-1_1",
+"fort-silence_V2-8-1_2",
+"fort-silence_V2-8-1_3",
+"fort-silence_V2-8-1_4"
+]
+},
+{
+"n": "BÉTON-FRAIS",
+"q": "Chantier",
+"x": -16,
+"y": 489,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"bton-frais_V2-8-1_1",
+"bton-frais_V2-8-1_2",
+"bton-frais_V2-8-1_3",
+"bton-frais_V2-8-1_4"
+]
+},
+{
+"n": "PORT-ROUILLE",
+"q": "Port",
+"x": -466,
+"y": -515,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"port-rouille_V3_1"
+]
+},
+{
+"n": "BRAISE-NOIRE",
+"q": "Usine",
+"x": 444,
+"y": -316,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"braise-noire_V3_1",
+"braise-noire_V3_2"
+]
+},
+{
+"n": "TÔLE-FROIDE",
+"q": "Entrepôts",
+"x": 811,
+"y": 30,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"tle-froide_V3_1"
+]
+},
+{
+"n": "GARE-MINUIT",
+"q": "Gare",
+"x": 434,
+"y": 88,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"gare-minuit_V3-1_1"
+]
+},
+{
+"n": "STATION ESSENCE",
+"q": "Pompes et boutique",
+"x": 228,
+"y": -63,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"station-essence_V2-8-9-7_1"
+]
+},
+{
+"n": "HAUTE-TENSION",
+"q": "Centrale",
+"x": 329,
+"y": 637,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"haute-tension_V2-8-9-7_1",
+"haute-tension_V2-8-9-7_2"
+]
+},
+{
+"n": "COUP-FRANC",
+"q": "Stade",
+"x": -576,
+"y": 126,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"coup-franc_V2-8-9-7_1",
+"coup-franc_V2-8-9-7_2",
+"coup-franc_V2-8-9-7_3"
+]
+},
+{
+"n": "MORTE-LUNE",
+"q": "Manoir",
+"x": -356,
+"y": 506,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"morte-lune_V2-8-9-9_1"
+]
+},
+{
+"n": "SANG-FROID",
+"q": "Hôpital",
+"x": 90,
+"y": 218,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"sang-froid_V3-1_1",
+"sang-froid_V3-1_2"
+]
+},
+{
+"n": "DERNIER-RANG",
+"q": "École",
+"x": 115,
+"y": -443,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"dernier-rang_V3-1_1"
+]
+},
+{
+"n": "GRAND-FRISSON",
+"q": "Fête foraine",
+"x": -225,
+"y": -717,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"grand-frisson_V2-8-9-9-4_1"
+]
+},
+{
+"n": "CENT-MARCHES",
+"q": "Grande place",
+"x": -250,
+"y": -63,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"cent-marches_V2-8-9-9_1",
+"cent-marches_V2-8-9-9_2"
+]
+},
+{
+"n": "VENT-DEBOUT",
+"q": "Aérodrome",
+"x": 819,
+"y": -495,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"vent-debout_V2-8-9-9_1"
+]
+},
+{
+"n": "BOIS-DEBOUT",
+"q": "Scierie",
+"x": 690,
+"y": 690,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"bois-debout_V3_1"
+]
+},
+{
+"n": "BOTTE-D'OR",
+"q": "Ferme",
+"x": 650,
+"y": 340,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"botte-dor_V3_1"
+]
+},
+{
+"n": "LES GÉANTES",
+"q": "Les deux grandes tours",
+"x": 394,
+"y": -78,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"les-gantes_V3-1_1",
+"les-gantes_V3-1_2",
+"les-gantes_V3-1_3"
+]
+},
+{
+"n": "LE LAC",
+"q": "Le lac et son île",
+"x": 290,
+"y": 330,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-lac_V3-1_1",
+"le-lac_V3-1_2"
+]
+},
+{
+"n": "LE VIEIL AQUEDUC",
+"q": "Un aqueduc en ruine",
+"x": -140,
+"y": -496,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-vieil-aqueduc_V3-1_1"
+]
+},
+{
+"n": "L'OBSERVATOIRE",
+"q": "Coupole et télescope",
+"x": 456,
+"y": 416,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"lobservatoire_V3-1_1"
+]
+},
+{
+"n": "LE GRAND ÉCRAN",
+"q": "Cinéma en plein air",
+"x": 330,
+"y": -540,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-grand-cran_V3-1_1",
+"le-grand-cran_V3-1_2"
+]
+},
+{
+"n": "LE BATEAU ÉCHOUÉ",
+"q": "Surprise",
+"x": -528,
+"y": -160,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-bateau-chou_V3-1_1"
+]
+},
+{
+"n": "LA CABANE DANS LES ARBRES",
+"q": "Surprise",
+"x": 685,
+"y": -273,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"la-cabane-dans-les-arbres_V3-1_1"
+]
+},
+{
+"n": "LE CAMPEMENT",
+"q": "Surprise",
+"x": -298,
+"y": -284,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"le-campement_V3-1_1"
+]
+},
+{
+"n": "LA MONTGOLFIÈRE",
+"q": "Surprise",
+"x": 634,
+"y": 164,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"la-montgolfire_V3-1_1"
+]
+},
+{
+"n": "CLAIR-ALLÉE",
+"q": "Lotissement, et sa cave secrète",
+"x": 465,
+"y": -730,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"clair-alle_V3-1_1",
+"clair-alle_V3-1_2"
+]
+},
+{
+"n": "MARÉE-BASSE",
+"q": "La plage",
+"x": 117,
+"y": -806,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"mare-basse_V3-1_1"
+]
+},
+{
+"n": "PIERRE-FENDUE",
+"q": "La carrière",
+"x": -440,
+"y": 830,
+"e": 3,
+"t": "Posé sur la map, tu peux y aller.",
+"p": [
+"pierre-fendue_V3-1_1"
+]
+}
+]

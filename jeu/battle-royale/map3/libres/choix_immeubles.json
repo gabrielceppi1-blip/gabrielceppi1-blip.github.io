@@ -1,0 +1,538 @@
+{
+"immeuble": [
+{
+"uid": "1f50f0d6ec5a493d8e91d7db1106b324",
+"nom": "City",
+"auteur": "SpatialNeglect",
+"licence": "CC Attribution",
+"faces": 80408,
+"likes": 3132
+},
+{
+"uid": "9f0343aff4814b758dc6e905aba5b5e0",
+"nom": "Asian Themed Low Poly Night City Buildings",
+"auteur": "99.Miles",
+"licence": "CC Attribution",
+"faces": 6435,
+"likes": 2083
+},
+{
+"uid": "b407c0f316b94b1cbcf0bf254c3c2442",
+"nom": "Building Hallway",
+"auteur": "jimbogies",
+"licence": "CC Attribution",
+"faces": 52540,
+"likes": 1299
+},
+{
+"uid": "05229ac1d1f94e6c8cacaad91110c602",
+"nom": "LOW POLY - SOVIET  APARTMENT BUILDING 8K",
+"auteur": "Colin.Greenall",
+"licence": "CC Attribution",
+"faces": 10392,
+"likes": 1136
+},
+{
+"uid": "694adf5094fa41f99a245ed822293f47",
+"nom": "LOW POLY - ASIAN TOWER BLOCK",
+"auteur": "Colin.Greenall",
+"licence": "CC Attribution",
+"faces": 3148,
+"likes": 961
+},
+{
+"uid": "b8088f23f2064eb6a929014032eff6f1",
+"nom": "Building Hallway",
+"auteur": "jimbogies",
+"licence": "CC Attribution",
+"faces": 15884,
+"likes": 880
+}
+],
+"eu": [
+{
+"uid": "b4fe252345214a3ea1abc834af42944d",
+"nom": "European Buildings Asset Pack 3",
+"auteur": "3DBuilder",
+"licence": "CC Attribution",
+"faces": 15677,
+"likes": 903
+},
+{
+"uid": "b35bb99dac624919b40fb3fdf59b438a",
+"nom": "European Buildings Asset Pack 1",
+"auteur": "3DBuilder",
+"licence": "CC Attribution",
+"faces": 19331,
+"likes": 775
+},
+{
+"uid": "43bcba64950045d586fd571b46b573f5",
+"nom": "European Buildings Asset Pack 2",
+"auteur": "3DBuilder",
+"licence": "CC Attribution",
+"faces": 9830,
+"likes": 497
+},
+{
+"uid": "527d2af97314413d96f80f0f9c2ee49c",
+"nom": "European Buildings Asset Pack 4",
+"auteur": "3DBuilder",
+"licence": "CC Attribution",
+"faces": 8160,
+"likes": 370
+},
+{
+"uid": "ae11104237314463a61251fd46ded4b4",
+"nom": "Residential Window",
+"auteur": "AleixoAlonso",
+"licence": "CC Attribution",
+"faces": 2760,
+"likes": 348
+},
+{
+"uid": "4d16a815c650402a9ecdc4a270f48ec5",
+"nom": "European building facades",
+"auteur": "bean(alwayshasbean)",
+"licence": "CC Attribution",
+"faces": 34202,
+"likes": 271
+}
+],
+"sov": [
+{
+"uid": "1f50f0d6ec5a493d8e91d7db1106b324",
+"nom": "City",
+"auteur": "SpatialNeglect",
+"licence": "CC Attribution",
+"faces": 80408,
+"likes": 3132
+},
+{
+"uid": "05229ac1d1f94e6c8cacaad91110c602",
+"nom": "LOW POLY - SOVIET  APARTMENT BUILDING 8K",
+"auteur": "Colin.Greenall",
+"licence": "CC Attribution",
+"faces": 10392,
+"likes": 1136
+},
+{
+"uid": "5747a012d6df466ca0e93665d67f5ac3",
+"nom": "Old Glass Ceilling Lamp",
+"auteur": "TomasKiniulis",
+"licence": "CC Attribution",
+"faces": 4004,
+"likes": 106
+},
+{
+"uid": "f33d988dbfd84bbf9b610f3848203058",
+"nom": "Soviet Block Apartment",
+"auteur": "Reinaw13",
+"licence": "CC Attribution",
+"faces": 4532,
+"likes": 34
+},
+{
+"uid": "dcb907f2986b4b0c80a5f6606eaed576",
+"nom": "Soviet Panel Apartment Block",
+"auteur": "Blenderust",
+"licence": "CC Attribution",
+"faces": 83460,
+"likes": 12
+},
+{
+"uid": "a546c0af8c184b1da4de1b547097f7a3",
+"nom": "Old Soviet Apartment Building",
+"auteur": "dimmeyster",
+"licence": "CC Attribution",
+"faces": 22027,
+"likes": 11
+}
+],
+"facade": [
+{
+"uid": "75876ad5f6bf4a30baa71673c303213d",
+"nom": "Buildings Front",
+"auteur": "Zambur",
+"licence": "CC Attribution",
+"faces": 8322,
+"likes": 1346
+},
+{
+"uid": "b15e6344acd844eabc823e1cc8332574",
+"nom": "Brownstone Building Set - Low poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 68393,
+"likes": 1328
+},
+{
+"uid": "d5cbc471d20c4c9da31c3df656648916",
+"nom": "Midcity Buildings Set - Low Poly model",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 4933,
+"likes": 741
+},
+{
+"uid": "8ef9555171c44ba1872a17558f589630",
+"nom": "Modern NYC Dwellings",
+"auteur": "99.Miles",
+"licence": "CC Attribution",
+"faces": 7042,
+"likes": 679
+},
+{
+"uid": "6550e37439814c348e2c884aa740ca3c",
+"nom": "City pack 7",
+"auteur": "Pasha",
+"licence": "CC Attribution",
+"faces": 31124,
+"likes": 647
+},
+{
+"uid": "ce7ff457a9d649d886feec1ba955dd48",
+"nom": "Buildings | PS1 Asset Pack",
+"auteur": "McPato",
+"licence": "CC Attribution",
+"faces": 17044,
+"likes": 430
+}
+],
+"abime": [
+{
+"uid": "0ed14367314946b298d9a58db66da040",
+"nom": "Abandoned | Building | Shop | Old | House",
+"auteur": "YadroGames",
+"licence": "CC Attribution",
+"faces": 12792,
+"likes": 1830
+},
+{
+"uid": "672f1db750594c7dba905805b203fc75",
+"nom": "Privacy Fence Pack (with damaged sections)",
+"auteur": "TampaJoey",
+"licence": "CC Attribution",
+"faces": 22296,
+"likes": 510
+},
+{
+"uid": "dcd2b91f54014e95bd488e12f0d54d61",
+"nom": "Filthy Metal Sink - 4096px²",
+"auteur": "Mark Peters",
+"licence": "CC Attribution",
+"faces": 18610,
+"likes": 268
+},
+{
+"uid": "f958febb5d004358a0bf7144733c645e",
+"nom": "Abandoned Room Interior (Style 5)",
+"auteur": "jimbogies",
+"licence": "CC Attribution",
+"faces": 5120,
+"likes": 240
+},
+{
+"uid": "af81933914b14dcbbb39bd8a0bbafaaf",
+"nom": "Residences of Rothenburg ob der Tauber",
+"auteur": "Shotkey",
+"licence": "CC Attribution",
+"faces": 38948,
+"likes": 229
+},
+{
+"uid": "deb2133873534b8ebec4c97e5c7f6c3b",
+"nom": "Soviet Panel Brutal building (Baked)",
+"auteur": "Blenderust",
+"licence": "CC Attribution",
+"faces": 37024,
+"likes": 198
+}
+],
+"ruine": [
+{
+"uid": "20595bb2a0ab4572bbe398514d55a39e",
+"nom": "Church",
+"auteur": "local.yany",
+"licence": "CC Attribution",
+"faces": 56618,
+"likes": 237
+},
+{
+"uid": "b79fc74625354c2c8b693ae3b5645cf0",
+"nom": "French House WW2",
+"auteur": "Thomas Visonà",
+"licence": "CC Attribution",
+"faces": 50413,
+"likes": 135
+},
+{
+"uid": "a624f8c74f2b4774b4436aaf093c1e01",
+"nom": "Fire Escape",
+"auteur": "local.yany",
+"licence": "CC Attribution",
+"faces": 24572,
+"likes": 105
+},
+{
+"uid": "2f2d2056af104813aac73a4c753d9c2f",
+"nom": "Altstädtische Kirche",
+"auteur": "Kisielev Mikhail",
+"licence": "CC Attribution",
+"faces": 73812,
+"likes": 103
+},
+{
+"uid": "9fdc8d1f23a249768c377db0dfcaf42c",
+"nom": "ruined house low poly",
+"auteur": "ribot02",
+"licence": "CC Attribution",
+"faces": 1776,
+"likes": 79
+},
+{
+"uid": "86fbfb9886274e078993edb548377bb8",
+"nom": "School in Myrne, Mykolaiv oblast, Ukraine",
+"auteur": "yaro.pro",
+"licence": "CC Attribution",
+"faces": 50000,
+"likes": 77
+}
+],
+"ville": [
+{
+"uid": "b0035b8713b048bb8ddf311ee67c28c8",
+"nom": "Low Poly Night City Building Skyline",
+"auteur": "99.Miles",
+"licence": "CC Attribution",
+"faces": 6078,
+"likes": 4699
+},
+{
+"uid": "9f0343aff4814b758dc6e905aba5b5e0",
+"nom": "Asian Themed Low Poly Night City Buildings",
+"auteur": "99.Miles",
+"licence": "CC Attribution",
+"faces": 6435,
+"likes": 2083
+},
+{
+"uid": "b5a2140fa2264bac8a4b6de3693272b6",
+"nom": "Tattoine Buildings Kitbash",
+"auteur": "chuckcg",
+"licence": "CC Attribution",
+"faces": 65850,
+"likes": 1432
+},
+{
+"uid": "75876ad5f6bf4a30baa71673c303213d",
+"nom": "Buildings Front",
+"auteur": "Zambur",
+"licence": "CC Attribution",
+"faces": 8322,
+"likes": 1346
+},
+{
+"uid": "1f304c6e56324c19955a18aa79b15b9f",
+"nom": "Old Building | Lowpoly",
+"auteur": "Frid.blend",
+"licence": "CC Attribution",
+"faces": 2872,
+"likes": 1119
+},
+{
+"uid": "34141fb0cf2442ca97caa616a13b792b",
+"nom": "BUILDINGS PACK 1",
+"auteur": "G.",
+"licence": "CC Attribution",
+"faces": 55911,
+"likes": 1069
+}
+],
+"usine": [
+{
+"uid": "e0b0d0342be24e6c923319991a2a4d3d",
+"nom": "Industrial Buildings Set - Low poly models",
+"auteur": "Daniel Zhabotinsky",
+"licence": "CC Attribution",
+"faces": 30627,
+"likes": 1331
+},
+{
+"uid": "0dafa7aaadfd4666bb4a32776c84b14e",
+"nom": "Old Industrial Building",
+"auteur": "Hrvoje Wächter",
+"licence": "CC Attribution",
+"faces": 67127,
+"likes": 995
+},
+{
+"uid": "c6a0b51f52934a739fae43d734d099ec",
+"nom": "Random Factory Assets HD",
+"auteur": "lumoize",
+"licence": "CC Attribution",
+"faces": 3956,
+"likes": 547
+},
+{
+"uid": "775ab5d65ef64690a521e8138584a37f",
+"nom": "Sci-Fi Room or Industrial Space",
+"auteur": "jimbogies",
+"licence": "CC Attribution",
+"faces": 14924,
+"likes": 544
+},
+{
+"uid": "770acf6b0da74af397f748d95141f8be",
+"nom": "industrial building",
+"auteur": "spicybamer",
+"licence": "CC Attribution",
+"faces": 2494,
+"likes": 510
+},
+{
+"uid": "7d3bc4d7ce6d48d9986a664d48f3cca1",
+"nom": "Factory Low-Poly",
+"auteur": "KIFIR",
+"licence": "CC Attribution",
+"faces": 6790,
+"likes": 495
+}
+],
+"maison": [
+{
+"uid": "d5e5035dda434b8d9beaa7271f1c85fc",
+"nom": "The Bathroom (Free)",
+"auteur": "Evan",
+"licence": "CC Attribution",
+"faces": 62140,
+"likes": 4776
+},
+{
+"uid": "a0c01ce35a474545b805c0739806aace",
+"nom": "Abandoned House",
+"auteur": "Sengchor",
+"licence": "CC Attribution",
+"faces": 12234,
+"likes": 2226
+},
+{
+"uid": "7f496b3002d24341a618408cb8221e8c",
+"nom": "Old | House | Wooden | Enterable | Rusty",
+"auteur": "YadroGames",
+"licence": "CC Attribution",
+"faces": 24246,
+"likes": 2009
+},
+{
+"uid": "0ed14367314946b298d9a58db66da040",
+"nom": "Abandoned | Building | Shop | Old | House",
+"auteur": "YadroGames",
+"licence": "CC Attribution",
+"faces": 12792,
+"likes": 1830
+},
+{
+"uid": "0cbf546419cf499cbabfee3af0916215",
+"nom": "Fences | Concretes | Metal | Desert | Old | Pack",
+"auteur": "YadroGames",
+"licence": "CC Attribution",
+"faces": 2476,
+"likes": 1216
+},
+{
+"uid": "1aa481727ca54c59834a4f311b43e0cd",
+"nom": "Abandoned building",
+"auteur": "Federico Paredes",
+"licence": "CC Attribution",
+"faces": 9122,
+"likes": 1001
+}
+],
+"modul": [
+{
+"uid": "0b8188107ef040149f2f71eb08e9ce16",
+"nom": "Sci-Fi Machinery: Pipes Modular Asset Pack",
+"auteur": "somni",
+"licence": "CC Attribution",
+"faces": 7978,
+"likes": 824
+},
+{
+"uid": "711bedfcfaf945afb7138da65ad0d6df",
+"nom": "modular kit (City development)",
+"auteur": "Pieter Ferreira",
+"licence": "CC Attribution",
+"faces": 5638,
+"likes": 793
+},
+{
+"uid": "3a5e681123c04617b4f1a1d721f948e9",
+"nom": "ᯓ★ [FREE DOWNLOAD] Fantasy Interior Modular Kit",
+"auteur": "lalune",
+"licence": "CC Attribution",
+"faces": 83556,
+"likes": 733
+},
+{
+"uid": "49638018cf5e414a995bd8559ab3d8a4",
+"nom": "Military Buildings, Modular Kit Low poly",
+"auteur": "Free Models.",
+"licence": "CC Attribution",
+"faces": 13546,
+"likes": 426
+},
+{
+"uid": "95ff4d6976954485bc1b2add71eecdeb",
+"nom": "Modular Kit (Horror House)V2 Update",
+"auteur": "Pieter Ferreira",
+"licence": "CC Attribution",
+"faces": 22464,
+"likes": 338
+},
+{
+"uid": "376aead6cd3d41bda715cbab99c440fa",
+"nom": "Abandoned Building – Modular Environment Kit",
+"auteur": "olegolegperepelica",
+"licence": "CC Attribution",
+"faces": 1874,
+"likes": 181
+}
+],
+"guerre": [
+{
+"uid": "dcd0ade8c80e46d982a54fe4619f1c87",
+"nom": "Battlefield Pack",
+"auteur": "Blenderust",
+"licence": "CC Attribution",
+"faces": 27965,
+"likes": 61
+},
+{
+"uid": "3e814da0420b4ccf941e405edb104778",
+"nom": "Sandbags Pro",
+"auteur": "00amza",
+"licence": "CC Attribution",
+"faces": 6204,
+"likes": 22
+}
+],
+"barrage": [
+{
+"uid": "3e039dcb7664462790079542b8206f3f",
+"nom": "military obstacle",
+"auteur": "_SeF_",
+"licence": "CC Attribution",
+"faces": 3548,
+"likes": 114
+},
+{
+"uid": "291877d8a41949e690ccc13e620117d3",
+"nom": "Concrete Road Barrier",
+"auteur": "Alpha",
+"licence": "CC Attribution",
+"faces": 2662,
+"likes": 7
+}
+]
+}

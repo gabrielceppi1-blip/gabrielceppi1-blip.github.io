@@ -1,0 +1,8 @@
+L'ÉVASION (ev_) : l'épave, la cabane, les 4 tentes, le canoë, le feu, la montgolfière, la remorque et le ventilateur sont faits par nous.
+Modèles gratuits repris dans le kit ev_ (déjà dans le jeu par l'équipe guerre, auteurs déjà notés dans guerre/CREDITS_AJOUT.txt) :
+valise : « Old Suitcase » par Amarveer, CC Attribution, https://sketchfab.com/3d-models/old-suitcase-e5a6bbb4b916430e9440c571d3ab1f93
+valise : « Suitcase » par sergeilihandristov, CC Attribution, https://sketchfab.com/3d-models/suitcase-73505b69be8f4be09194deafdd96c684
+caisse : « Old Ammo Crate » par SuperMopsek, CC Attribution, https://sketchfab.com/3d-models/old-ammo-crate-6a834e917e4f4194a29e9f66e6915d8a
+caisse : « Cargo Crate » par boysichterman, CC Attribution, https://sketchfab.com/3d-models/cargo-crate-19a32159a3d6443e95105f4f7cb51c39
+caisse : « Rifle Box (Low Poly) » par Berk Gedik, CC Attribution, https://sketchfab.com/3d-models/rifle-box-low-poly-aaa6d521741944359a6b5a6b67a0bee7
+Feuillage des deux arbres et mobilier (lit, chaise, table de pique-nique, corde à linge, bûches, tonneaux, caisses de pêche, filets, ancre, barque, camionnette) : modèles déjà posés par les équipes campagne, manoir, port, lac et transport ; auteurs dans leurs propres listes. Aucun modèle nouveau téléchargé.

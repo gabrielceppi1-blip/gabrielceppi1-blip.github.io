@@ -1,0 +1,6 @@
+# LA MAP RÉDUITE (joueur, 29 déc., 8 h 30 : « descendre à 15 grands lieux et 18 petits », « comme ça la map on enlève 800 mètres environ »)
+0. **29 déc., 20 h : la map est encore serrée (`serre/NOTE.md`)** : cercle de centre x = 165, y = 70, rayon 822 m. Le point 1 donne l'ancien cercle.
+1. **Zone de jeu** : un cercle de centre x = 120, y = 50 (repère de la carte : x est, y nord ; dans le programme z = -y) et de rayon 1 000 m. Tout ce qui est joué est dedans ; au-delà, le terrain, la forêt et les montagnes RESTENT comme décor (il les trouve « géniaux », on n'y touche pas). Largeur utile : environ 1,7 km de lieux au lieu de 2,4.
+2. **15 grands lieux** : VERTIGE, CENT-MARCHES, MORTE-LUNE, VENT-DEBOUT, SANG-FROID, DERNIER-RANG, GRAND-FRISSON, BÉTON-FRAIS, PORT-ROUILLE, FORT-SILENCE, BRAISE-NOIRE, GARE-MINUIT, COUP-FRANC, HAUTE-TENSION, TÔLE-FROIDE.
+3. **18 petits lieux** (choix du chef) : BOIS-DEBOUT, BOTTE-D'OR, CLAIR-ALLÉE, BONNE-AFFAIRE, MARÉE-BASSE, PLEIN-PHARE, PIERRE-FENDUE, LA BERGERIE, LA CITERNE, LE PONT CASSÉ, LE VIEUX MOULIN, L'ANTENNE, LE TERRAIN VAGUE, LA CASSE, LE KIOSQUE, LE POTAGER, LE TRANSFO, LES TUYAUX.
+4. **Supprimés** : COUDE-À-COUDE, GARDE-À-VOUS et les autres petits. Ni nom sur la carte, ni bot, ni butin ; leurs plateaux redeviennent de la nature.

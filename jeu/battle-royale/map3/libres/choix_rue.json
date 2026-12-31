@@ -1,0 +1,513 @@
+{
+"bateau": [
+{
+"uid": "01098ad7973647a9b558f41d2ebc5193",
+"nom": "Gislinge Viking Boat",
+"auteur": "Opus Poly",
+"licence": "CC Attribution",
+"faces": 29035,
+"likes": 1260
+},
+{
+"uid": "ce4d6915e1d041459e08f2d8da521e86",
+"nom": "\"Venus\", a Shetland fourareen",
+"auteur": "Scottish Maritime Museum",
+"licence": "CC0 Public Domain",
+"faces": 49996,
+"likes": 469
+},
+{
+"uid": "385b039e95754dca8d8c045ed0c515cf",
+"nom": "Fisher boat",
+"auteur": "Batuhan13",
+"licence": "CC Attribution",
+"faces": 9138,
+"likes": 456
+},
+{
+"uid": "f4b38ccf5ffb46018aa7931c0e106654",
+"nom": "Fishing boat",
+"auteur": "Pabooklas",
+"licence": "CC Attribution",
+"faces": 7244,
+"likes": 324
+},
+{
+"uid": "6e33005fba3542a2aa61e187321d465e",
+"nom": "Fishing Boat",
+"auteur": "Rafael Rodrigues",
+"licence": "CC Attribution",
+"faces": 26682,
+"likes": 279
+},
+{
+"uid": "0f7adae523634a0c81fe43f65786ae45",
+"nom": "DAE - 5 Props - Fishing Set",
+"auteur": "AntijnvanderGun",
+"licence": "CC Attribution",
+"faces": 5900,
+"likes": 263
+}
+],
+"chalutier": [
+{
+"uid": "866c91f06c394b1189d42bb479378cd6",
+"nom": "Container",
+"auteur": "Víctor Hernández",
+"licence": "CC Attribution",
+"faces": 31598,
+"likes": 277
+},
+{
+"uid": "f791868a8b5f4996a49a3c8cd99336f6",
+"nom": "Fishing Ship game-ready asset",
+"auteur": "Dominik Biały",
+"licence": "CC Attribution",
+"faces": 22506,
+"likes": 233
+},
+{
+"uid": "1cc1906791c64df5816cede54cae8499",
+"nom": "FMB_Building_001",
+"auteur": "FreeMeshBase",
+"licence": "CC Attribution",
+"faces": 5197,
+"likes": 80
+},
+{
+"uid": "421f3239115c44539686fcb62835f115",
+"nom": "Trawler",
+"auteur": "JasperTobias",
+"licence": "CC Attribution",
+"faces": 5253,
+"likes": 74
+},
+{
+"uid": "781f9e3b0fb84d31986c81e68a7b4407",
+"nom": "Sotong Class 50ft Coastal Research Vessel",
+"auteur": "pandoraskitten",
+"licence": "CC Attribution",
+"faces": 38474,
+"likes": 29
+},
+{
+"uid": "206c1b24c7844179b2c780f7a87ac16c",
+"nom": "CSC SERENIA, free lowpoly capital ship model",
+"auteur": "Gallex Industries",
+"licence": "CC Attribution",
+"faces": 13860,
+"likes": 20
+}
+],
+"barque": [
+{
+"uid": "3e9093b6f0ce474da4d8cfea7e01f420",
+"nom": "Victorian Row Boat",
+"auteur": "Ashley Aslett",
+"licence": "CC Attribution",
+"faces": 7046,
+"likes": 795
+},
+{
+"uid": "a9ce4ca0cac14f448c72bb94ad193437",
+"nom": "Old Boat",
+"auteur": "donnichols",
+"licence": "CC Attribution",
+"faces": 8358,
+"likes": 143
+},
+{
+"uid": "627ba38e06aa4536b90706a8626c74d4",
+"nom": "Wooden Boat",
+"auteur": "donnichols",
+"licence": "CC Attribution",
+"faces": 8770,
+"likes": 131
+},
+{
+"uid": "1152ce68ca0e4e78bbd93a10c47056e5",
+"nom": "Row Boat",
+"auteur": "Sk1ttle",
+"licence": "CC Attribution",
+"faces": 14490,
+"likes": 131
+},
+{
+"uid": "02d7bae80b45475892eea0ad0278a1b0",
+"nom": "Sea house",
+"auteur": "IrinaLu",
+"licence": "CC Attribution",
+"faces": 11002,
+"likes": 25
+},
+{
+"uid": "c0103212d0a7479d85a6fd430ba85ba8",
+"nom": "Rowboat – Handcrafted Wooden Canoe",
+"auteur": "Davetheconqueror",
+"licence": "CC Attribution",
+"faces": 29374,
+"likes": 14
+}
+],
+"abribus": [
+{
+"uid": "8c984e73fa274c49a444f9991444d542",
+"nom": "Bus Station",
+"auteur": "turtlesomber",
+"licence": "CC Attribution",
+"faces": 8396,
+"likes": 245
+},
+{
+"uid": "1cc322c7d98f4f7794a326fa65809fb8",
+"nom": "Outdated Soviet Bus Stop",
+"auteur": "Ottto3d",
+"licence": "CC Attribution",
+"faces": 3531,
+"likes": 126
+},
+{
+"uid": "2904d92a65b947e7bed44319bc320e84",
+"nom": "Modern Bus Stop Shelter",
+"auteur": "Ottto3d",
+"licence": "CC Attribution",
+"faces": 4840,
+"likes": 31
+},
+{
+"uid": "cfdb4751ca884832bdc82977a9d4822f",
+"nom": "Floating Garden Bus Shelter",
+"auteur": "kruchu",
+"licence": "CC Attribution",
+"faces": 2752,
+"likes": 25
+},
+{
+"uid": "2286fddbe24d45d482f9b94a406eca49",
+"nom": "Small Bus Stop Shelter",
+"auteur": "Ottto3d",
+"licence": "CC Attribution",
+"faces": 1038,
+"likes": 16
+},
+{
+"uid": "f7cf780d94d84ca190008f371abd7bb1",
+"nom": "Post-Apocalyptic Road Props Pack – Rusty Assets",
+"auteur": "PolyNeast",
+"licence": "CC Attribution",
+"faces": 27800,
+"likes": 10
+}
+],
+"banc": [
+{
+"uid": "741e544242a9481fa54c1f7bca6e92b2",
+"nom": "Street Props",
+"auteur": "syedraza",
+"licence": "CC Attribution",
+"faces": 32453,
+"likes": 718
+},
+{
+"uid": "07fb4d364c0c4555a14c86e915542378",
+"nom": "Bench",
+"auteur": "Spark",
+"licence": "CC Attribution",
+"faces": 8348,
+"likes": 491
+},
+{
+"uid": "2f52ea53c58e455f9b69d11f58763c96",
+"nom": "City Props Collection (volume 2)",
+"auteur": "TampaJoey",
+"licence": "CC Attribution",
+"faces": 52212,
+"likes": 423
+},
+{
+"uid": "074e11d7adb9420a83bc862e81579a9f",
+"nom": "Old Russian bus stop",
+"auteur": "halkiridze",
+"licence": "CC Attribution",
+"faces": 2582,
+"likes": 205
+},
+{
+"uid": "424c3679dcdd44d380da36a82f5dc382",
+"nom": "Granite Bench",
+"auteur": "YouniqueĪdeaStudio",
+"licence": "CC Attribution",
+"faces": 3352,
+"likes": 201
+},
+{
+"uid": "d9014318124c4013a3bd49cfd69e8b77",
+"nom": "Park Bech Low-poly",
+"auteur": "MaX3Dd",
+"licence": "CC Attribution",
+"faces": 1640,
+"likes": 200
+}
+],
+"poubelle": [
+{
+"uid": "741e544242a9481fa54c1f7bca6e92b2",
+"nom": "Street Props",
+"auteur": "syedraza",
+"licence": "CC Attribution",
+"faces": 32453,
+"likes": 718
+},
+{
+"uid": "f61aeec14ff441abb0f6add5485a2e90",
+"nom": "Trash Can",
+"auteur": "Lyskilde",
+"licence": "CC Attribution",
+"faces": 3920,
+"likes": 476
+},
+{
+"uid": "2f52ea53c58e455f9b69d11f58763c96",
+"nom": "City Props Collection (volume 2)",
+"auteur": "TampaJoey",
+"licence": "CC Attribution",
+"faces": 52212,
+"likes": 423
+},
+{
+"uid": "c680e2ed95a04ec092d00fa30b96dc1b",
+"nom": "Rainy night on the streets of 1930s New York",
+"auteur": "Orzechu",
+"licence": "CC Attribution",
+"faces": 4447,
+"likes": 254
+},
+{
+"uid": "9044ac8d545747e3959278fbe36fce8b",
+"nom": "Garbage Bin",
+"auteur": "Daniil Kulinich",
+"licence": "CC Attribution",
+"faces": 85632,
+"likes": 232
+},
+{
+"uid": "ccaee8c3cf8a4ad5be2ed4bb65b688a8",
+"nom": "Bin liners / refuse sack",
+"auteur": "Sousinho",
+"licence": "CC Attribution",
+"faces": 6792,
+"likes": 186
+}
+],
+"kiosque": [
+{
+"uid": "a0b201691d5e4d639cf51ec1b1e114b8",
+"nom": "Kiosk",
+"auteur": "JakacBatko",
+"licence": "CC Attribution",
+"faces": 760,
+"likes": 16
+}
+],
+"lampadaire": [
+{
+"uid": "5849c107ecb7472bb1eef028f5b97f0d",
+"nom": "Game Ready Japanese Small Vertical Neon Sign",
+"auteur": "Alex Bes",
+"licence": "CC Attribution",
+"faces": 7094,
+"likes": 1168
+},
+{
+"uid": "b3534b9033a24f0aad2e1f9527bd4ca8",
+"nom": "Street light Lamp spotlight - 10MB",
+"auteur": "Mehdi Shahsavan",
+"licence": "CC Attribution",
+"faces": 14120,
+"likes": 583
+},
+{
+"uid": "1b99e093f1194aea921d4de4ca654800",
+"nom": "Park facility asset",
+"auteur": "Solarliu",
+"licence": "CC Attribution",
+"faces": 63639,
+"likes": 568
+},
+{
+"uid": "6881aa1e84b047d79860fa9297e05e22",
+"nom": "Street Lamp",
+"auteur": "bez_glaza",
+"licence": "CC Attribution",
+"faces": 7810,
+"likes": 553
+},
+{
+"uid": "d4006d2762ab434cb262d46d69433f1f",
+"nom": "Victorian Street Lamp",
+"auteur": "Luca Giardina",
+"licence": "CC Attribution",
+"faces": 39698,
+"likes": 498
+},
+{
+"uid": "b820496c29b94bf3986fe6223d44fc8c",
+"nom": "Parking Lot UF",
+"auteur": "hkang2",
+"licence": "CC Attribution",
+"faces": 51897,
+"likes": 496
+}
+],
+"pompe": [
+{
+"uid": "add0f902b9164718bd0540e88bf9927e",
+"nom": "gas pump",
+"auteur": "kunkun",
+"licence": "CC Attribution",
+"faces": 13413,
+"likes": 464
+},
+{
+"uid": "e1d067211c8a4226b2393de0db8dad36",
+"nom": "Old Gas Station",
+"auteur": "CGMeller",
+"licence": "CC Attribution",
+"faces": 27625,
+"likes": 281
+},
+{
+"uid": "cdf84d8617434c4db0c8cdf46e7983d1",
+"nom": "Gas Station Noir",
+"auteur": "Natalie Crabtree",
+"licence": "CC Attribution",
+"faces": 37910,
+"likes": 219
+},
+{
+"uid": "0096f206ce1a4381bea58f9f94fc6b1c",
+"nom": "Vintage Gas Pump",
+"auteur": "Rescue3D Assets",
+"licence": "CC Attribution",
+"faces": 7613,
+"likes": 197
+},
+{
+"uid": "b5a77ed450b64dac9141da87fc7d4c64",
+"nom": "Gasoline pump",
+"auteur": "Artem Goyko",
+"licence": "CC Attribution",
+"faces": 6858,
+"likes": 189
+},
+{
+"uid": "4354327e7c52491f9dda58bb2fc0b375",
+"nom": "Gas Pump",
+"auteur": "xrooshka",
+"licence": "CC Attribution",
+"faces": 1092,
+"likes": 183
+}
+],
+"distributeur": [
+{
+"uid": "1a4833770ace4df6aecfdabb76e36d60",
+"nom": "Japanese Traffic Assets",
+"auteur": "Erik Kinč",
+"licence": "CC Attribution",
+"faces": 29480,
+"likes": 1028
+},
+{
+"uid": "29cca5a8e99e438c8fb644d1aea3587e",
+"nom": "Rusty Old Newspaper Vending Machine",
+"auteur": "chrisg4919",
+"licence": "CC Attribution",
+"faces": 872,
+"likes": 528
+},
+{
+"uid": "a8a6874f62da478f8572554959d3c62e",
+"nom": "Red Japanese Vending Machine",
+"auteur": "Watanuki_San",
+"licence": "CC Attribution",
+"faces": 39653,
+"likes": 522
+},
+{
+"uid": "7602bef4b19742ddabb68a1231414ce1",
+"nom": "6k subscriptors: \"Starvending\" - Tokyo",
+"auteur": "Raiz",
+"licence": "CC Attribution",
+"faces": 20066,
+"likes": 501
+},
+{
+"uid": "d0b81fdb4e514859bfcc95165144e8c7",
+"nom": "Outdoor Vending Machines",
+"auteur": "Caboose3d",
+"licence": "CC Attribution",
+"faces": 1260,
+"likes": 467
+},
+{
+"uid": "eb605bea59574e43a6abc4109798d36d",
+"nom": "Old Caffee Vending Machine",
+"auteur": "gorzi",
+"licence": "CC Attribution",
+"faces": 7617,
+"likes": 463
+}
+],
+"foodtruck": [
+{
+"uid": "d363905ab6db442789acf06e031e2b21",
+"nom": "New York Hot Dog Cart",
+"auteur": "Outlier Spa",
+"licence": "CC Attribution",
+"faces": 6042,
+"likes": 806
+},
+{
+"uid": "289f4e2cfa3f4722b0476b1fc37681d8",
+"nom": "Airport Catering Truck",
+"auteur": "rwy00",
+"licence": "CC Attribution",
+"faces": 58251,
+"likes": 502
+},
+{
+"uid": "1a97f872c1ac4a83a0132cd749d0b2a8",
+"nom": "Coffee Cart",
+"auteur": "Outlier Spa",
+"licence": "CC Attribution",
+"faces": 27013,
+"likes": 501
+},
+{
+"uid": "55b44e8257c742819204c3a880563526",
+"nom": "DAE Villages — Chinese Food Truck",
+"auteur": "Cleuza Costa",
+"licence": "CC Attribution",
+"faces": 24650,
+"likes": 306
+},
+{
+"uid": "57ba94f1def5409d8588a15d497e1368",
+"nom": "Ice Cream Truck",
+"auteur": "Pooi Woon Hoh",
+"licence": "CC Attribution",
+"faces": 28020,
+"likes": 305
+},
+{
+"uid": "3fc12b9392af4cffb9faf2546b73c369",
+"nom": "Food Truck Textured",
+"auteur": "Arrangemonk",
+"licence": "CC Attribution",
+"faces": 2815,
+"likes": 171
+}
+],
+"avion": []
+}

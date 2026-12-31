@@ -1,0 +1,17 @@
+combat/
+fichiers/
+combat-zone/
+**/pret/
+**/data/
+**/*.json
+**/*.md
+**/*.txt
+**/*.jpg
+**/*.png
+**/*.webp
+jeu/multi/
+jeu/zombies/
+jeu/en-attente/
+jeu/battle-royale/map3/*/essai/
+jeu/battle-royale/map3/reduit/
+jeu/battle-royale/map3/lieux/

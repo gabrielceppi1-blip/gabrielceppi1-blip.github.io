@@ -1,0 +1,12 @@
+# TRACES DE GUERRE ET CACHETTES (29 déc.) : posé sur une copie, pas en ligne, pas essayé dans le jeu
+1. **Poser** : ajouter `guerre` dans `final/pose_lieux.py`, après tous les lieux, `details`, `campagne` et `quetes`, juste avant `transport`, et aux noms lancés avec le python de Blender. Seul, depuis `guerre/donnees` : `bash py.sh pose.py <pret> <data>`. Relançable (`gu_marque.json` ; `donnees/avant_gu.npz` est à effacer si l'on repart d'une map neuve).
+2. **Places** : `donnees/places.json` (12 scènes + 3 cachettes creusées) et `donnees/fixes.json` (5 cachettes dans l'existant), calculés sur `vite/tout31`. Si la map change : `bash suite.sh <map>` ; une place encore bonne reste, les autres sont cherchées de nouveau. Vues sur `carte.jpg`.
+3. **12 scènes** : 3 barrages (VERTIGE, CENT-MARCHES, GARE-MINUIT), 5 voitures (sortie de CLAIR-ALLÉE), tente et hélicoptère (SANG-FROID), avion cassé en deux où l'on entre par la porte ou par l'arrière, char sur socle (BONNE-AFFAIRE), camion capot ouvert, poste radio, tranchée couverte, caisse parachutée.
+4. **8 cachettes** : cave près de la grange, bunker, passage à deux entrées à l'ouest de VERTIGE (tous trois creusés, deux escaliers), bibliothèque du manoir, haut du moulin, canot sous la jetée, plate-forme de la grue, galerie de la carrière. Indice commun : un chiffon rouge sur un piquet (une flèche blanche pour le passage).
+5. **Creuser** : seulement à un angle multiple de 90° et sur un point entier de la grille (terrain à 1 m) ; la dalle cache la marche du terrain. Fonction `souterrain` de `fab_gu.py`.
+6. **Contrôles hors jeu** : 10 endroits marchés, coffres atteints ; bots 23 groupes avant et après ; 2 poses identiques ; aucun objet d'une autre équipe dessous.
+7. **flotte.py n'est pas à zéro** : 2 voitures de la file en pente (jusqu'à 34 cm sous une roue), avion enfoncé exprès, trappes et entrées au-dessus de leur trou (normal). La galerie fait planter flotte.py (aucun objet au sol).
+8. **Poids** : 5,1 Mo compressés. 108 000 triangles de modèles, 137 000 une fois posés : au-dessus des 100 000 demandés.
+9. **Écartés** : deux modèles (camion, groupe électrogène) dont les images portaient des noms de fichiers sortis d'un jeu.
+10. **Refaire les modèles** (sk/ effacé) : `python3 -I prend_gu.py`, `python3 images_gu.py`, `bash py.sh -I conv_gu.py`, `bash py.sh fab_gu.py`. Photos : `vue_gu.py` (vues dans `vues.txt`).
+11. **Jamais vu** : sol en planches de la cave (changé après la dernière photo), arbres autour (la visionneuse ne les a pas), coffre de la galerie, tout en jeu.

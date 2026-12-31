@@ -1,0 +1,2 @@
+PORT-ROUILLE : tous les modeles, noms, panneaux et dessins (coques, grues, filets, casiers, ecritures) sont faits par nous, par script. Rien de telecharge.
+Images pr_* : recolorees et redessinees a partir des matieres deja au jeu et deja creditees (tf_* du quartier TOLE-FROIDE, bf_banche du chantier BETON-FRAIS). Images vt_* : celles de l'equipe VERTIGE. Pas de nouvel auteur a ajouter.

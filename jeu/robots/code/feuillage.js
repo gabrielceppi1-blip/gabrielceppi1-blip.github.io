@@ -1,0 +1,13 @@
+// What leaves hide: bushes, hedges, reeds and trees of the map, in squares of 8 m on the ground. Asked only by a bot who looks at a person (humains.js): how many metres of leaves lie between his eye and him.
+/** [name, radius, foot, top, shape (0 ball or hedge, 1 cone), how thick] for a size of 1; a hedge is a row of balls along its length. */
+const PLANTES=[[/^sapin_(n|e)|^sapin$/,2.4,.8,13,1,.6],[/^(sapin_pin|arbre_p\d)/,3.4,7,16,0,.6],[/^arbre_(mort|m1)/,0,0,0,0,0],[/^arbre_/,3.3,2.3,11,0,.6],[/^ca_buisson_a/,.88,-.2,1.1,0,1],[/^ca_buisson_b/,1.07,-.2,1.4,0,1],[/^ca_buisson_c/,1.05,-.2,.96,0,1],[/^ca_buisson_d/,.72,-.2,.8,0,1],[/^buisson_(3|a)/,1.15,-.2,2,0,1],[/^buisson_(0|f)/,.95,-.2,1.5,0,1],[/^buisson_(or|roux|r)/,1.2,-.2,1.05,0,1],[/roseau/,1.15,-.2,2.1,0,1],[/buisson|bush|shrub|fougere/,1,-.2,1.2,0,1]],C=8;
+const cle=(i,j)=>(i+2048)*4096+j+2048;
+/** inst: {name: [[x, y, z, turn, size]…]…}, as the map gives it. */
+export function feuillage(inst){const V=[],G=new Map;let tour=0;
+ const pose=(x,z,r,lo,hi,f,k)=>{const n=V.length;V.push(x,z,r,lo,hi,f,k,0);for(let i=Math.floor((x-r)/C);i<=Math.floor((x+r)/C);i++)for(let j=Math.floor((z-r)/C);j<=Math.floor((z+r)/C);j++){const c=cle(i,j);let L=G.get(c);if(!L)G.set(c,L=[]);L.push(n)}};
+ for(const n in inst){const haie=/(^|_)haie/.test(n),P=haie?null:PLANTES.find(p=>p[0].test(n));if(!haie&&!P?.[1])continue;const long=haie?+(n.match(/_haie_(\d\d)$/)?.[1]??0)/10||(/haie3/.test(n)?11:/haie2/.test(n)?7.7:2):0;
+  for(const[x,y,z,g=0,s=1]of inst[n]){if(!(z>-100))continue;if(haie){const a=g*Math.PI/180,m=Math.max(1,Math.round(long/.9));for(let i=0;i<m;i++){const u=((i+.5)/m-.5)*long*s;pose(x+Math.cos(a)*u,-y-Math.sin(a)*u,.65*s,z-.6,z+2.3*s,0,1)}}else pose(x,-y,P[1]*s,z+P[2]*s,z+P[3]*s,P[4],P[5])}}
+ /** Metres of leaves on the way, counted no further than max. The leaves against the eye of the one who looks do not blind him. */
+ function epais(ax,ay,az,bx,by,bz,max=.8){const X=bx-ax,Y=by-ay,Z=bz-az,L=Math.hypot(X,Y,Z);if(L<2.5)return 0;const ux=X/L,uy=Y/L,uz=Z/L,h2=ux*ux+uz*uz;if(h2<.02)return 0;let S=0,q=-1;tour++;
+  for(let t=1.2;;t+=C/2){const e=t<L?t:L,c=cle(Math.floor((ax+ux*e)/C),Math.floor((az+uz*e)/C));if(c!==q){q=c;const l=G.get(c);if(l)for(const n of l){if(V[n+7]===tour)continue;V[n+7]=tour;const dx=V[n]-ax,dz=V[n+1]-az,m=(dx*ux+dz*uz)/h2,p=Math.min(L,Math.max(1.2,m)),y=ay+uy*p,lo=V[n+3],hi=V[n+4];if(y<lo||y>hi)continue;const u=(y-lo)/(hi-lo),r=V[n+2]*(V[n+5]?1-u:Math.sqrt(1-u*u*.9)),ex=dx-ux*m,ez=dz-uz*m,w=r*r-ex*ex-ez*ez;if(w<=0)continue;const k=Math.sqrt(w/h2),d=Math.min(L,m+k)-Math.max(1.2,m-k);if(d>0&&(S+=d*V[n+6])>=max)return S}}if(t>=L)return S}}
+ return{epais,n:V.length/8}}

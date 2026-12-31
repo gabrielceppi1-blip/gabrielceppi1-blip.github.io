@@ -1,0 +1,11 @@
+"""table_mo.py : quel vrai modele, quelle partie, quelle taille, quel sens (l'avant de chaque objet regarde -y). h = hauteur en metres, axe = l'origine est au pied du poteau, n = triangles de pres, au milieu, de loin."""
+R='/tmp/claude-0/s/676820219990/scratchpad/equipes/';K=R+'mobilier/sk/';L=R+'libres/sk/';s=lambda b,**k:dict(src=K+'stop1',boite=b,cote=1024,tex='stop1',tour=0,**k)
+M={'feu':s(((-2.45,-.95,0),(-1.68,-.3,4)),h=3.3,axe=1,n=(1300,420,90)),'potence':s(((-3.2,.15,0),(1.,.8,6)),h=5.6,axe=1,n=(1400,460,110)),'lampe':s(((-3.32,-1.62,0),(-2.68,-.3,4.2)),h=4.8,axe=1,n=(900,360,70)),
+ 'stop':s(((-1.05,-.8,0),(-.15,-.3,4)),h=3.55,axe=1,n=(470,260,60)),'rue':s(((.75,-1.5,0),(2.,-.3,4)),h=3.55,axe=1,n=(698,300,60)),'corbeille':s(((-.9,-2.25,0),(-.12,-1.42,1.2)),h=.95,n=(1100,380,70)),'poubelle':s(((.2,-2.12,0),(.9,-1.42,1.1)),h=.85,n=(388,200,50)),
+ 'benne':s(((-3.2,-2.32,0),(-1.2,-1.32,1.4)),h=1.35,n=(1500,500,90)),'borne':s(((-.82,-3.25,0),(-.33,-2.7,.95)),h=.82,n=(1000,360,60)),'borne_j':s(((-.3,-3.25,0),(.2,-2.7,.95)),h=.82,n=(1000,360,60)),
+ 'bois':dict(src=K+'borne1',garde='^Bin',h=1.08,tour=0,n=(1300,460,90),cote=512),'cone':dict(src=K+'borne1',garde='^Cone',h=.52,tour=0,n=(500,180,50),cote=256),
+ 'globes':dict(src=K+'reverbere3',h=4.6,tour=0,axe=1,n=(1500,500,110),cote=512),'reverbere':dict(src=K+'reverbere6',h=4.5,tour=0,axe=1,n=(1500,520,110),cote=1024),'horloge':dict(src=K+'horloge3',h=5.,tour=0,axe=1,n=(2600,900,200),cote=1024),
+ 'cabine':dict(src=K+'cabine2',h=2.4,tour=0,n=(1100,400,60),cote=512,vu=0,verre='Material.002'),'lettres':dict(src=K+'lettres4',h=1.25,tour=0,n=(1300,420,70),cote=512),'parcmetre':dict(src=K+'parcmetre2',h=1.4,tour=0,n=(1000,320,50),cote=512),
+ 'velos':dict(src=K+'velos1',L=2.2,tour=0,n=(1500,500,100),cote=512,vu=0),'velo':dict(src=L+'velo_a',h=1.07,tour=0,n=(1800,600,110),cote=512,vu=0),'journaux':dict(src=K+'journaux5',h=1.2,tour=0,n=(1000,360,60),cote=512),
+ 'bloc':dict(src=K+'potelet4',garde='Object_4$',L=2.,tour=90,n=(450,220,40),cote=512),'jardiniere':dict(src=L+'jardiniere3',h=1.25,tour=0,n=(2200,700,130),cote=512,vu=0),'terrasse':dict(src=L+'tablepique2',h=.92,tour=0,n=(2400,800,160),cote=256,vu=0),
+ 'poteau':dict(src=L+'lampadaire2',h=6.6,tour=0,axe=1,n=(1100,360,80),cote=512)}

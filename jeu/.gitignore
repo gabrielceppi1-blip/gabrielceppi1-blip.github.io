@@ -1,0 +1,4 @@
+node_modules/
+sortie/
+__pycache__/
+package-lock.json

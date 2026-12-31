@@ -1,0 +1,7 @@
+// The shapes of the places of two against two travel three times lighter: each column by itself, only what changes from one point to the next, then squeezed (prends.sh packs them). A file that is not packed goes through as it is.
+/** b: the file, J: its sheet. Gives back the bytes as the builder wrote them. */
+export async function ouvre(b,J){if(!(b[0]===69&&b[1]===83&&b[2]===67&&b[3]===49))return b;const s=new Uint8Array(await new Response(new Blob([b.subarray(4)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+ let end=J.col.p+J.col.n*18;for(const p of J.parts)end=Math.max(end,p.x+p.i*(p.w?4:2),p.p+p.n*8,p.r+p.n*4,p.u+p.n*4,p.l!==undefined?p.l+p.n*4:0,p.k!==undefined?p.k+p.n*4:0);const o=new ArrayBuffer(end+7&~7);let k=0;
+ const seize=(at,n,c)=>{const v=new Uint16Array(o,at,n*c),N=n*c,h=k+N;let q=k;for(let j=0;j<c;j++){let a=0;for(let i=j;i<N;i+=c,q++){const z=s[q]|s[q+N]<<8;a=a+(z>>>1^-(z&1))&65535;v[i]=a}}k=h+N},huit=(at,n)=>{const v=new Uint8Array(o,at,n*4);for(let j=0;j<4;j++)for(let i=j;i<n*4;i+=4)v[i]=s[k++]};
+ for(const p of J.parts){seize(p.p,p.n,4);huit(p.r,p.n);seize(p.u,p.n,2);if(p.l!==undefined)seize(p.l,p.n,2);if(p.k!==undefined)huit(p.k,p.n);const v=p.w?new Uint32Array(o,p.x,p.i):new Uint16Array(o,p.x,p.i),n=p.i;let a=0;for(let i=0;i<n;i++){const z=s[k+i]|s[k+n+i]<<8|s[k+2*n+i]<<16;a+=z&1?-(z+1>>>1):z>>>1;v[i]=a}k+=3*n}
+ seize(J.col.p,J.col.n,9);return new Uint8Array(o)}

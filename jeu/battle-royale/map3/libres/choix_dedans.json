@@ -1,0 +1,570 @@
+{
+"canape": [
+{
+"uid": "e192841259554d1cabb08c7a8180be9f",
+"nom": "TinyLivingPack",
+"auteur": "Vlad",
+"licence": "CC Attribution",
+"faces": 16142,
+"likes": 1567
+},
+{
+"uid": "36fa1b9c7b954f5895ec0123a3a1681b",
+"nom": "Table Sofa",
+"auteur": "Igor_K.",
+"licence": "CC Attribution",
+"faces": 4006,
+"likes": 711
+},
+{
+"uid": "400c9069181a4342a7142433dfa3466e",
+"nom": "Modern apartment interior",
+"auteur": "Katydid",
+"licence": "CC Attribution",
+"faces": 60084,
+"likes": 675
+},
+{
+"uid": "64c9a2ecb01f46c2bd39133955d753b5",
+"nom": "Old Sofa's",
+"auteur": "Pieter Ferreira",
+"licence": "CC Attribution",
+"faces": 1816,
+"likes": 520
+},
+{
+"uid": "c073133769734de0a16afbea06346899",
+"nom": "3D PBR Curved Sofa",
+"auteur": "Mustafa Özgen",
+"licence": "CC Attribution",
+"faces": 25584,
+"likes": 504
+},
+{
+"uid": "d2b7e1dcfcc94f9bb015d01aad7e6ee8",
+"nom": "Wooden Table/Chair | Low-Poly | Game-ready",
+"auteur": "kEam",
+"licence": "CC Attribution",
+"faces": 44886,
+"likes": 444
+}
+],
+"fauteuil": [
+{
+"uid": "fcce92a09de84456a071ea6117b57cbc",
+"nom": "Leather armchair/ Coffee table/ Floorlamp",
+"auteur": "YJ_",
+"licence": "CC Attribution",
+"faces": 7821,
+"likes": 1305
+},
+{
+"uid": "9405ab67fe28470bb324c1f7ca9e233c",
+"nom": "Antique chair",
+"auteur": "Darya-web",
+"licence": "CC Attribution",
+"faces": 31391,
+"likes": 990
+},
+{
+"uid": "ba6315fe80d34b5ba7ff912f5ec71b19",
+"nom": "Fire Animation",
+"auteur": "3DHaupt",
+"licence": "CC Attribution",
+"faces": 3200,
+"likes": 701
+},
+{
+"uid": "1bc27584241b4078975b31dd4610d6e0",
+"nom": "free Loft 17 interior floors, view of the city.",
+"auteur": "dasy444",
+"licence": "CC Attribution",
+"faces": 45420,
+"likes": 554
+},
+{
+"uid": "8ab8caf90a0b4d47ac2dc7911febfa66",
+"nom": "Victorian Armchair",
+"auteur": "Graham",
+"licence": "CC Attribution",
+"faces": 1056,
+"likes": 479
+},
+{
+"uid": "ae47fb3d061045569f1089aaabd840ca",
+"nom": "old_leather_armchair",
+"auteur": "VoGAn",
+"licence": "CC Attribution",
+"faces": 1928,
+"likes": 469
+}
+],
+"tablechaises": [
+{
+"uid": "f16281407afc45ceb189b5d870afb849",
+"nom": "Mercury Chair Regency Period",
+"auteur": "Ant Gregory",
+"licence": "CC Attribution",
+"faces": 4929,
+"likes": 554
+},
+{
+"uid": "0c4d6d98c48c46e6b71f2914fd049c8e",
+"nom": "Small Cafe",
+"auteur": "dylanheyes",
+"licence": "CC Attribution",
+"faces": 62260,
+"likes": 257
+},
+{
+"uid": "eca1dcae26e94bdca36ff4be9f7503a9",
+"nom": "Mid Century Dining Room - Game-Ready",
+"auteur": "MediaCity Games",
+"licence": "CC Attribution",
+"faces": 10128,
+"likes": 162
+},
+{
+"uid": "61275205fe084208887d74876919aac6",
+"nom": "[Free] Dining Set Scandinavian Style",
+"auteur": "AllQuad",
+"licence": "CC Attribution",
+"faces": 66694,
+"likes": 131
+},
+{
+"uid": "9c900f21473b4217b0c564fd940edfc9",
+"nom": "Prison table",
+"auteur": "Ivan Mudriakov",
+"licence": "CC Attribution",
+"faces": 1176,
+"likes": 48
+},
+{
+"uid": "fc73e8d591ba45f8a3b369596593dcf5",
+"nom": "Modern Dining Room Table Set",
+"auteur": "Akshat",
+"licence": "CC Attribution",
+"faces": 2832,
+"likes": 47
+}
+],
+"bureau": [
+{
+"uid": "16c1a779bb0a4055a26367741d39e059",
+"nom": "Office - Assets",
+"auteur": "Evan Petrov",
+"licence": "CC Attribution",
+"faces": 30368,
+"likes": 2277
+},
+{
+"uid": "dadca97505214b9481d35e22c48e18df",
+"nom": "90s Retro Office Pack",
+"auteur": "MadeByYeshe",
+"licence": "CC Attribution",
+"faces": 44155,
+"likes": 1195
+},
+{
+"uid": "a149d5bfcef6496c9a0606b5ce5ebf27",
+"nom": "Sci-Fi Computer Room",
+"auteur": "Michael V",
+"licence": "CC Attribution",
+"faces": 28378,
+"likes": 876
+},
+{
+"uid": "c491f647da5947978ba8113951ee2efc",
+"nom": "Antique Desk",
+"auteur": "Matthew Collings",
+"licence": "CC Attribution",
+"faces": 9298,
+"likes": 845
+},
+{
+"uid": "675f34f7304e4d92812a41e9750539aa",
+"nom": "Office Chair Modern",
+"auteur": "thethieme",
+"licence": "CC Attribution",
+"faces": 1234,
+"likes": 649
+},
+{
+"uid": "536ee7c5cfb94775ae3eff608bd9fecf",
+"nom": "Antique Office Desk",
+"auteur": "Mkky",
+"licence": "CC Attribution",
+"faces": 18546,
+"likes": 602
+}
+],
+"chaisebureau": [
+{
+"uid": "16c1a779bb0a4055a26367741d39e059",
+"nom": "Office - Assets",
+"auteur": "Evan Petrov",
+"licence": "CC Attribution",
+"faces": 30368,
+"likes": 2277
+},
+{
+"uid": "dadca97505214b9481d35e22c48e18df",
+"nom": "90s Retro Office Pack",
+"auteur": "MadeByYeshe",
+"licence": "CC Attribution",
+"faces": 44155,
+"likes": 1195
+},
+{
+"uid": "a12b3c2a6f9c4b99ad618242e86e12fe",
+"nom": "Victorian Chairs",
+"auteur": "Matthew Collings",
+"licence": "CC Attribution",
+"faces": 19772,
+"likes": 733
+},
+{
+"uid": "675f34f7304e4d92812a41e9750539aa",
+"nom": "Office Chair Modern",
+"auteur": "thethieme",
+"licence": "CC Attribution",
+"faces": 1234,
+"likes": 649
+},
+{
+"uid": "3977a108b2304b85a698f3dda1777015",
+"nom": "office is old abandoned FREE",
+"auteur": "dasy444",
+"licence": "CC Attribution",
+"faces": 59782,
+"likes": 586
+},
+{
+"uid": "e57096564d9c411dabb3184bb3fef325",
+"nom": "Art Drafting Desk",
+"auteur": "Raphael Escamilla",
+"licence": "CC Attribution",
+"faces": 52194,
+"likes": 526
+}
+],
+"biblio": [
+{
+"uid": "6ffb8a5f2da24be2942a95351abf2883",
+"nom": "Silent Hill 2 Baldwin Study Room Normal",
+"auteur": "Rehman_Is_Here",
+"licence": "CC Attribution",
+"faces": 33002,
+"likes": 1188
+},
+{
+"uid": "3c0b862c7032474ab35f90546cb797d1",
+"nom": "Train",
+"auteur": "abhayexe",
+"licence": "CC Attribution",
+"faces": 25880,
+"likes": 1036
+},
+{
+"uid": "d0618ac16b2a4a87b9b6c7d5e6765626",
+"nom": "Wooden Bookcases with Books",
+"auteur": "Matthew Collings",
+"licence": "CC Attribution",
+"faces": 7076,
+"likes": 1034
+},
+{
+"uid": "75aa9519195647d99cf1e2d4863dbe87",
+"nom": "Antique wooden bookcase - Game model",
+"auteur": "Lorenzo Drago",
+"licence": "CC Attribution",
+"faces": 2962,
+"likes": 954
+},
+{
+"uid": "8df6adc634bd4004894a5e70565dc52a",
+"nom": "Bookshelf",
+"auteur": "Idmenthal",
+"licence": "CC Attribution",
+"faces": 29784,
+"likes": 665
+},
+{
+"uid": "9ecd80af3b7e4cd59efb4c141511a55b",
+"nom": "Variety of Books",
+"auteur": "Spookyghostboo",
+"licence": "CC Attribution",
+"faces": 780,
+"likes": 523
+}
+],
+"lithopital": [
+{
+"uid": "39d5f1555a26402ab1a54ffbaa8afec1",
+"nom": "Hospital Room",
+"auteur": "Uğur Yakışık",
+"licence": "CC Attribution",
+"faces": 25105,
+"likes": 1205
+},
+{
+"uid": "f8c13a19e84343e7b644c19f7b9488d3",
+"nom": "Hospital Bed",
+"auteur": "loxfear",
+"licence": "CC Attribution",
+"faces": 3988,
+"likes": 708
+},
+{
+"uid": "3b2ccb0cc5fc4dda8c929300ccd3d49c",
+"nom": "Old hospital bed (PBR|GR)",
+"auteur": "tris.blend",
+"licence": "CC Attribution",
+"faces": 15922,
+"likes": 513
+},
+{
+"uid": "0e974ea6eb9a4c069c56f152ae5162a4",
+"nom": "Hospital Bed",
+"auteur": "Ansh_Singla",
+"licence": "CC Attribution",
+"faces": 28279,
+"likes": 441
+},
+{
+"uid": "295ed50eeaa249e8bbeed7b305d3da71",
+"nom": "Bed Curtain and Vital Signs Monitor",
+"auteur": "Ethan Cragun",
+"licence": "CC Attribution",
+"faces": 8812,
+"likes": 393
+},
+{
+"uid": "41c14888e60b4910bd5edddf5d0d16c6",
+"nom": "Post apocalyptic examination table",
+"auteur": "Sousinho",
+"licence": "CC Attribution",
+"faces": 7260,
+"likes": 259
+}
+],
+"rayon": [
+{
+"uid": "bb33ff49ced440778ebc2a567fab1fc7",
+"nom": "Snack Aisle Shelf 3D Model",
+"auteur": "qanitaarif0207",
+"licence": "CC Attribution",
+"faces": 14784,
+"likes": 11
+},
+{
+"uid": "3c5ec087909140c2a9483bb9bb838a25",
+"nom": "Low Poly Store Shelves and Supermarket Rack Pack",
+"auteur": "Ankitimation",
+"licence": "CC Attribution",
+"faces": 35554,
+"likes": 9
+},
+{
+"uid": "d260c54d187c4cf7b891d7376656e14f",
+"nom": "Supermarket Chaos Free Download",
+"auteur": "FrozenButter1755",
+"licence": "CC Attribution",
+"faces": 24615,
+"likes": 0
+}
+],
+"frigo": [
+{
+"uid": "87a7f07bf1414543a073060388294f59",
+"nom": "[FREE] Store Props [Asset pack]",
+"auteur": "SimplePolygon",
+"licence": "CC Attribution",
+"faces": 6534,
+"likes": 58
+},
+{
+"uid": "c57d169e7fe947a19215636da64d5140",
+"nom": "Water Fridge",
+"auteur": "Luis Carlos CG",
+"licence": "CC Attribution",
+"faces": 34906,
+"likes": 57
+},
+{
+"uid": "3c5ec087909140c2a9483bb9bb838a25",
+"nom": "Low Poly Store Shelves and Supermarket Rack Pack",
+"auteur": "Ankitimation",
+"licence": "CC Attribution",
+"faces": 35554,
+"likes": 9
+},
+{
+"uid": "e4d45854b7e3431197df56a4cbf56cbe",
+"nom": "Sci-Fi Mini Refrigerator",
+"auteur": "Lyran_liyin",
+"licence": "CC Attribution",
+"faces": 6344,
+"likes": 4
+},
+{
+"uid": "f7d43b9e673b4784946fbd7fe53d8077",
+"nom": "Cold Drink vending Machine",
+"auteur": "Riyan",
+"licence": "CC Attribution",
+"faces": 5802,
+"likes": 1
+}
+],
+"comptoir": [
+{
+"uid": "e3fe5390541649a0bb4dee299e3b07e7",
+"nom": "Pub counter",
+"auteur": "chris_models",
+"licence": "CC Attribution",
+"faces": 10886,
+"likes": 738
+},
+{
+"uid": "e4d0a82b0d6e47e09697276f3e62a246",
+"nom": "Beer_Bar",
+"auteur": "Viktor_",
+"licence": "CC Attribution",
+"faces": 10522,
+"likes": 424
+},
+{
+"uid": "38e46e2adbab4542a4af0bd922a2bd83",
+"nom": "Restaurant Pub wardrobe",
+"auteur": "chris_models",
+"licence": "CC Attribution",
+"faces": 1512,
+"likes": 414
+},
+{
+"uid": "78c700db0d9f4d7c800fb789dfa2e057",
+"nom": "bar counter",
+"auteur": "Gnossiennes",
+"licence": "CC Attribution",
+"faces": 14256,
+"likes": 198
+},
+{
+"uid": "2ba27702aabe4d37822956a2b7bf43d8",
+"nom": "Bar Ceiling Light - 2048px²",
+"auteur": "Mark Peters",
+"licence": "CC Attribution",
+"faces": 8296,
+"likes": 167
+},
+{
+"uid": "f156fc7c28a1455e87b4b8fe70275c99",
+"nom": "nanachi plushie",
+"auteur": "Lizzy Koopa",
+"licence": "CC Attribution",
+"faces": 26486,
+"likes": 127
+}
+],
+"piano": [
+{
+"uid": "be22fbe1ef0044f3bedc6e3edf459593",
+"nom": "Keyboard (Casio VL-Tone)",
+"auteur": "AleixoAlonso",
+"licence": "CC Attribution",
+"faces": 6896,
+"likes": 931
+},
+{
+"uid": "036d3d0f15a14cff8e1c122072ef87d2",
+"nom": "Small Antique Table Asset",
+"auteur": "Paris",
+"licence": "CC Attribution",
+"faces": 15214,
+"likes": 580
+},
+{
+"uid": "abdb095ac525489a92236227f72631c4",
+"nom": "Dusty old piano",
+"auteur": "Fredrik Johansen",
+"licence": "CC Attribution",
+"faces": 50268,
+"likes": 569
+},
+{
+"uid": "907847ce13a54415a4647a5adeeb5842",
+"nom": "Music Band Low Poly",
+"auteur": "Kagelok",
+"licence": "CC Attribution",
+"faces": 11884,
+"likes": 404
+},
+{
+"uid": "3f3b3d0ebbd94cc2a4978001962a9006",
+"nom": "My Sweet Piano Hoodie (With Bones)",
+"auteur": "zHairezt",
+"licence": "CC Attribution",
+"faces": 10650,
+"likes": 399
+},
+{
+"uid": "441eeba793ad43e6ae8c6ebebfc15498",
+"nom": "Kleeblatt Quest Home Environment",
+"auteur": "fangzhangmnm",
+"licence": "CC Attribution",
+"faces": 45019,
+"likes": 372
+}
+],
+"cuisine": [
+{
+"uid": "d53af0ad289a403598ee2cb41d84608b",
+"nom": "Low Poly Isometric Rooms",
+"auteur": "Brynn",
+"licence": "CC Attribution",
+"faces": 21040,
+"likes": 1089
+},
+{
+"uid": "d008ddb342914eddb760712cec0c7194",
+"nom": "Kitchen set_03",
+"auteur": "Yury Misiyuk",
+"licence": "CC Attribution",
+"faces": 2573,
+"likes": 662
+},
+{
+"uid": "0c517d55434140f6ba2b0c14f18a6e9d",
+"nom": "Kitchen set_01",
+"auteur": "Yury Misiyuk",
+"licence": "CC Attribution",
+"faces": 1468,
+"likes": 356
+},
+{
+"uid": "d743187f39d14827aac2cbd04260e1b5",
+"nom": "Kitchen set_02",
+"auteur": "Yury Misiyuk",
+"licence": "CC Attribution",
+"faces": 2208,
+"likes": 342
+},
+{
+"uid": "c55d34d4f1974b16a8a8cb6cd4ee49f3",
+"nom": "Kitchen Knife Set - Asset Pack",
+"auteur": "Falxxx",
+"licence": "CC Attribution",
+"faces": 9276,
+"likes": 191
+},
+{
+"uid": "65c61cd8b9be4d7eb66c201833cb7765",
+"nom": "Garlic (Game Ready / 2K PBR)",
+"auteur": "Meerschaum Digital",
+"licence": "CC Attribution",
+"faces": 2048,
+"likes": 181
+}
+]
+}

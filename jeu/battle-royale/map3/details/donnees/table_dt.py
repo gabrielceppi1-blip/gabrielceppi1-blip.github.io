@@ -1,0 +1,10 @@
+"""table_dt.py : quel vrai modele, quelle partie, quelle taille, quel tour (l'avant regarde -y). n = triangles de pres, au milieu, de loin."""
+R='/tmp/claude-0/s/676820219990/scratchpad/equipes/';K=R+'details/sk/';L=R+'libres/sk/'
+k=lambda s,**q:dict(dict(src=s,tour=0,cote=512,n=(900,260,40)),**q)
+M={'brouette':k(K+'brouette',h=.68,n=(1300,360,60)),'roulant':k(K+'roulant',h=.95,n=(1500,460,80),vu=0),'diable':k(K+'diable',h=1.2,n=(1100,320,50),vu=0),'bouteille':k(K+'bouteille',h=1.35,n=(700,220,40)),
+ 'sac_a':k(K+'sac_a',h=.45,n=(600,180,30),cote=256),'sac_b':k(K+'sac_b',h=.36,n=(700,200,30),cote=256),'escabeau':k(K+'escabeau',h=1.9,n=(900,260,50),garde='Object_2',cote=512),'buches':k(K+'buches',garde='Stacked',L=1.35,n=(1500,420,60)),
+ 'outils':k(K+'outils',L=.5,n=(420,160,30),cote=256),'etabli':k(K+'etabli',L=2.3,n=(1500,480,80)),'valise':k(K+'valise',L=.62,n=(420,160,30),cote=256),'clim':k(K+'clim',L=.85,n=(700,200,30),cote=256),
+ 'arrosoir':k(K+'arrosoir',h=.38,n=(420,140,24),cote=256),'pelle':k(K+'manches',garde='shovel',L=1.5,n=(256,120,20),cote=256),'fourche':k(K+'manches',garde='pitchfork',L=1.6,n=(322,120,20),cote=256),'seau':k(K+'manches',garde='bucked',h=.34,n=(336,120,20),cote=256),
+ 'urne':k(K+'urne',h=1.05,n=(1300,360,50)),'plante':k(K+'plante',h=.62,n=(1500,420,50),vu=0),'oiseau':k(K+'oiseau',h=1.1,n=(1400,400,50)),'tapis_a':k(K+'tapis_a',L=2.3,n=(120,60,12)),'tapis_b':k(K+'tapis_b',L=2.1,n=(120,60,12)),
+ 'lampadaire':k(K+'lampadaire',h=1.65,n=(900,260,40)),'cadre':k(K+'cadre',h=.6,n=(420,140,20),cote=256),'ciment':k(K+'ciment',L=1.5,n=(1300,360,50)),'fut_a':k(K+'futs',garde='^Cylinder_',h=.88,n=(380,140,24),cote=256),'fut_b':k(K+'futs',garde='^Cylinder.002',h=.88,n=(380,140,24),cote=256),
+ 'vaisselle':k(K+'vaisselle',garde='Fork|Knife|Dish|Glass',L=.42,n=(500,160,20),cote=256,vu=0), 'cagettes':k(L+'etal3',L=2.0,n=(900,300,50)),'farine':k(L+'palette2',L=1.2,n=(1300,380,50)),'caisse_v':k(L+'conteneur2',garde='box1_',L=.8,n=(799,240,30)),'sacpoub':k(L+'poubelle6',L=1.0,n=(900,260,40))}

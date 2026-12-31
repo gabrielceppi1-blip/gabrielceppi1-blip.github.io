@@ -1,0 +1,40 @@
+# Fichiers de « zombies »
+Refait par `jeu/outils/index.py`. Les gros fichiers se lisent par morceaux (grep, sed -n).
+- `armee.js` (11 Ko) Round 21
+- `behemoth.js` (13 Ko) Round 50
+- `betes.js` (10 Ko) The dogs of the dead, the ones who hide behind a shield, the armour of the heavy squad
+- `bus.js` (20 Ko) The line bus of the zombie map
+- `butinz.js` (7 Ko) What makes one stay for one more wave against the dead
+- `carte_bus.js` (21 Ko) Zombies, map 1
+- `carte_ville.js` (11 Ko) Zombies, map 2
+- `cendres.js` (13 Ko) The end of a day over a burning town
+- `convoi.js` (8 Ko) Army pick-ups that drive in along a road, one behind the other, soldiers in the back
+- `courant.js` (20 Ko) Against the dead
+- `defis.js` (10 Ko) Against the dead
+- `dialogues.js` (11 Ko) Every word said in the zombie mode
+- `exfil.js` (21 Ko) The way out
+- `explosif.js` (27 Ko) Against the dead
+- `finale.js` (69 Ko) Round 100 is won
+- `finale2.js` (178 Ko) Round 100, the second great ending
+- `finale2_foule.js` (49 Ko) The crowds of the second great ending
+- `finale2_mots.js` (2 Ko) Lines of the second great ending
+- `finale2_objets.js` (13 Ko) The objects of the second great ending, beside those of finale_objets.js
+- `finale2_plans.js` (1 Ko) The second great ending, on paper
+- `finale2_scene.js` (14 Ko) What the second great ending needs around its objects, beside finale_scene.js
+- `finale2_vallee.js` (30 Ko) The valley of the last act
+- `finale3_objets.js` (7 Ko) The three vehicles added to the second great ending
+- `finale_objets.js` (9 Ko) The objects of the great ending
+- `finale_plans.js` (2 Ko) The great ending, on paper
+- `finale_scene.js` (13 Ko) What the great ending needs around its objects
+- `finales.js` (1 Ko) The two great endings of round 100, side by side until the player says which one stays (then
+- `forge.js` (16 Ko) Against the dead
+- `manches.js` (3 Ko) What each round is made of
+- `quetes.js` (21 Ko) Small quests all along a match against the dead
+- `recrues.js` (5 Ko) Soldiers hired for good against the dead
+- `reperes.js` (1 Ko) Marks that follow the look (generator, stands, quests, telephone…)
+- `salon.js` (17 Ko) The way into a match against the dead
+- `sauve.js` (3 Ko) A match against the dead played alone is kept every five rounds, one for each map, in the player's account
+- `soldats.js` (8 Ko) Trained soldiers
+- `survie.js` (36 Ko) Survival against the dead
+- `telephone.js` (8 Ko) The commander's telephone
+- `triche.js` (12 Ko) The test menu, key O: choose the round, the money, freeze the dead… to try everything without playing fifty ro

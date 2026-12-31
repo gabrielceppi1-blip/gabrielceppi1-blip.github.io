@@ -1,0 +1,49 @@
+MATL['ind_gt_eau']=dict(couleur='ba_eau_col.webp',rugosite=.12,metal=0.,verre=False);COTE['ind_gt_eau']=1.6
+def muret(B,x0,x1,y0,y1): bx(B,SOL,x0,x1,y0,y1,-1.2,.52,PIB,'xXyY',0,True);bx(B,SOL,x0-.06,x1+.06,y0-.06,y1+.06,.52,.64,PIE,'xXyYzZ',0,True)
+def sol(B):
+    sys.path.insert(0,D+'../../aerodrome/pylib');import shapely as sh;from shapely import affinity as AF
+    Z_=PL.surfaces(sh,AF);EAU_='ind_gt_eau';ru,da,bat=Z_['ru'],Z_['da'],Z_['bat'];pe=lambda c:float(PL.pente(*c[:2]));p=4. if B.pres else 8. if B.moyen else 40.
+    def pose_(G,m,z,t=0,bute=True,pas=None):
+        pas=pas or p
+        for g0 in sh.get_parts(G):
+            x0,y0,x1,y1=g0.bounds
+            for u in np.arange(math.floor(x0/pas)*pas,x1,pas):
+                for v in np.arange(math.floor(y0/pas)*pas,y1,pas):
+                    for g in sh.get_parts(g0.intersection(sh.box(u,v,u+pas,v+pas))):
+                        if g.geom_type!='Polygon' or g.area<.0004: continue
+                        for q in([g] if len(g.exterior.coords)==5 and not g.interiors and g.equals(g.convex_hull) else sh.get_parts(sh.constrained_delaunay_triangles(g))): q=sh.geometry.polygon.orient(q);quad(B,[(*c[:2],z+pe(c)) for c in list(q.exterior.coords)[:-1]],Z3,m,t,bute=bute)
+    def bord(G,z,m):
+        if B.loin: return
+        for g in sh.get_parts(G):
+            c=list(sh.geometry.polygon.orient(g).exterior.coords)
+            for a,b_ in zip(c,c[1:]): l=math.dist(a,b_);l>.05 and quad(B,[(*a[:2],z-1.2+pe(a)),(*b_[:2],z-1.2+pe(b_)),(*b_[:2],z+pe(b_)),(*a[:2],z+pe(a))],((b_[1]-a[1])/l,-(b_[0]-a[0])/l,0),m)
+    pose_(ru,BIT,0.,pas=2. if B.pres else 5.);bord(ru.segmentize(3.),0.,PIE);trous=bat.buffer(-.24,join_style='mitre');pose_(da.difference(trous.union(sh.box(11.,-8.3,20.4,8.3))),DL,.05);bord(da,.05,PIE)
+    for q in PL.MURETS: muret(B,*q)
+    # large escalier de quatre marches et estrade entre les deux tours
+    HP=PL.HP
+    for k in(1,2,3): bx(B,SOL,9.5+.45*(k-1),11.,-8.4,8.4,.05+.18*(k-1),.05+.18*k,PIE,'xyYZ',0,True)
+    bx(B,SOL,10.85,20.5,-8.4,8.4,.0,HP,PIE,'xXyY',0,True);bx(B,SOL,11.25,20.1,-8.,8.,HP-.01,HP,DL,'Z');[bx(B,SOL,*q,HP-.01,HP,PIE,'Z') for q in((10.85,11.25,-8.4,8.4),(20.1,20.5,-8.4,8.4),(11.25,20.1,-8.4,-8.),(11.25,20.1,8.,8.4))]
+    for s in(-1,1): a,b_=sorted((s*8.4,s*8.85));bx(B,SOL,9.3,11.6,a,b_,-.1,1.02,PIE,'xXyYZ',0,True)
+    # LES DEUX SOEURS : deux lames, l une doree, l autre d acier, sur un socle de granit
+    bx(B,SOL,14.6,17.4,-1.4,1.4,HP,HP+.42,GRA,'xXyYZ',0,True);bx(B,SOL,15.55,16.05,-.95,-.05,HP+.42,HP+5.6,PE,'xXyYZ',DORE,True);bx(B,SOL,15.95,16.45,.1,.9,HP+.42,HP+4.5,PE,'xXyYZ',ACI,True);bx(B,SOL,15.75,16.25,-.95,.9,HP+2.7,HP+2.95,PE,'xXyYzZ',DORE)
+    # bacs de pierre plantes, au bord de l estrade
+    for s in(-1,1):
+        for u in(12.2,16.7):
+            a,b_=sorted((s*6.9,s*7.8));bx(B,SOL,u,u+2.6,a,b_,HP,HP+.5,PIE,'xXyYZ',0,True);B.loin or bx(B,SOL,u+.09,u+2.51,a+.09,b_-.09,HP+.5,HP+.51,TER,'Z');B.loin or [touffe(B,u+.4+.6*i,(a+b_)/2+.12*(-1)**i,HP+.5,.75+.2*(i%2)) for i in range(4)]
+    # la fontaine : margelle a douze pans, eau, vasque
+    F_=(3.,0.,.05);B.tour(F_,[(2.75,0),(2.75,.42),(2.8,.42),(2.8,.52),(2.35,.52),(2.35,.3)],PIE,12 if B.loin else 24);B.tour(F_,[(2.36,.36),(0,.37)],EAU_,12 if B.loin else 24);B.tour(F_,[(.5,.3),(.32,.7),(.26,1.25),(1.05,1.5),(1.1,1.62),(0,1.56)],PIE,16)
+    B.pres and (B.tour((3.,0,1.6),[(.16,0),(.1,.35),(.2,.55),(0,.62)],PE,10,DORE),[B.tube([(3+1.02*math.cos(g),1.02*math.sin(g),1.66),(3+1.35*math.cos(g),1.35*math.sin(g),1.45),(3+1.6*math.cos(g),1.6*math.sin(g),.42)],.022,EAU_,5) for g in np.arange(12)*math.pi/6])
+    for k in range(12): g=math.pi*(k+.5)/6;r_=2.58*math.cos(math.pi/12);c,s=math.cos(g),math.sin(g);B.bloc(R((3+r_*c,r_*s,.05),(-s,c,0),(c,s,0)),-.72,.72,0,.52,-.22,.22)
+    B.bloc(SOL,2.6,3.4,-.4,.4,.05,1.7)
+    if B.loin: return
+    # voie de depose : bordure claire, places de taxi, passage pieton vers la fontaine ; bandes de granit dans les dalles ; carres de terre des arbres
+    [trait(B,-5.25,-5.15,v,v+1.,.012,BLA) for v in np.arange(-8.2,8.,2.)];[trait(B,-5.2,-3.15,v-.05,v+.05,.012,BLA) for v in(-8.2,-2.8,2.9)];[trait(B,-7.9,-5.5,v,v+.5,.012,BLA) for v in np.arange(-2.6,2.7,1.)]
+    [bx(B,SOL,*q,.05,.056,GRA,'Z') for q in((-2.3,-1.95,-12.4,12.4),(8.9,9.25,-12.4,12.4),(9.25,17.2,-13.3,-12.95),(9.25,17.2,12.95,13.3),(-1.95,.1,-.18,.18),(5.95,8.9,-.18,.18))]
+    for u,v,_ in PL.ARBRES_P: bx(B,SOL,u-.75,u+.75,v-.75,v+.75,.05,.075,GRA,'xXyYZ');bx(B,SOL,u-.6,u+.6,v-.6,v+.6,.075,.082,TER,'Z')
+    # la borne TAXIS
+    bx(B,SOL,-2.35,-2.1,-8.75,-7.35,.05,2.5,PE,'xXyYZ',SOMBRE,True);[lettre(B,R((-2.35 if s<0 else -2.1,-8.05,1.95),(0,s,0),(s,0,0)),'taxi',0,0,1.25) for s in(-1,1)]
+    pose_(da.difference(da.buffer(-.35,join_style='mitre')).difference(bat.buffer(.02)),PIE,.058,0,False,20.)
+def herbe(B):
+    z=np.load(D+'essai/terrain.npz');u,v,h=z['u'],z['v'],z['z']
+    for i in range(u.shape[0]-1):
+        for j in range(u.shape[1]-1): I_=((i,j),(i+1,j),(i+1,j+1),(i,j+1));quad(B,[(u[k],v[k],h[k]) for k in I_],Z3,BIT if u[i,j]<-17 and abs(v[i,j]+1.2)<2.6 else 'ind_herbe2')

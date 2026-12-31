@@ -1,0 +1,13 @@
+# REPRISE, CENT-MARCHES (29 déc., 2e équipe, 33 étapes). Code d'avant : essai/avant29b/
+1. FAIT ET VU (planche.jpg, vraies matières du jeu) : toutes les façades refaites avec le kit batir : donnees/neuf_cm.py (style par bâtiment STY, 4 boutiques BOUT, grands noms LETTRES). Contours, étages, portes, escaliers, intérieurs : inchangés ; vitrines en trop devenues des fenêtres. Volets, jardinières, affiches et saleté collée : ôtés.
+2. FAIT ET VU : hôtel de ville, beffroi, banque, bibliothèque, gare, garage, arcades et murs de terrasse en pierre de taille (cm_taille) ; coupoles en cuivre vert ; tuiles moins orange.
+3. FAIT ET VU : dalles de pierre claire en modèle sur 5 675 des 6 646 m² (dalles_cm.py -> dalles.json, dans « marches »), bandes brunes vers la fontaine et les marches. Le reste (bords, pentes) garde les pavés gris du jeu : raccord NON VU en jeu.
+4. MESURÉ sur une copie (essai/pret), pose lancée deux fois : FLOTTE 0, VIDE 0, ENFONCE 0 ; 769 points de bots d'un seul tenant (755 avant).
+5. PAS PROUVÉ : rien en jeu ; arbres absents de la visionneuse ; vus dedans : seulement le café (avant la dernière correction) ; théâtre, bibliothèque, halle, toits-terrasses jamais regardés de près. Les fenêtres laissent maintenant passer balles et joueurs (avant : fermées sur deux tiers).
+6. RESTE LAID : tables et chaises, billard, étals, parasols, vases de feuillage (gros plis flous), funiculaire : faits main. Lampadaires cm_lampe à nous aussi : aucun vrai dans tv_kit (idée : lampadaire5, essai/tailles_sk.txt, à convertir avec transport/outils).
+7. RESTE : toits encore vifs vus du ciel ; grandes marches en pierre lisse, sans dessin ; façades blanches (bains, luthier, boulangerie) qui tirent sur le beige.
+8. PROCHAINE COMMANDE : cd /tmp/claude-0/s/676820219990/scratchpad/equipes/place_cm/donnees && python3 prises.py (6 vues, 40 s, -> ../planche.jpg) ; mettre dedans théâtre et bibliothèque (exemples dans planche_cm.py, VUES 6 et 7).
+9. REFAIRE : python3 mat_cm2.py (images) ; bash py.sh bat_cm.py [noms] (1 min) ; bash py.sh terr_cm.py ; bash deux.sh (2 poses + contrôle, 2 min).
+10. PIÈGES : dalles_cm.py se lance APRÈS une pose et AVANT terr_cm.py ; tout_cm.sh efface essai/pret ; scene.py lit les places dans essai/pret ; gm_voiture est un wagon de 17 m, pas une voiture ; la visionneuse agrandie (ombres sur toute la place) est dans essai/vue, pas dans batir.
+11. POUR POSER : /tmp/claude-0/s/676820219990/scratchpad/blender/env/bin/python /tmp/claude-0/s/676820219990/scratchpad/equipes/place_cm/donnees/pose.py <pret> <data>, avant « transport ». Le programme doit contenir les vitres du kit (ind_verre_piece / ind_verre_clair dans industrie.js de final/jeu).
+12. Le lieu n'est pas déclaré fini : pas de NOTE_FIN.md.

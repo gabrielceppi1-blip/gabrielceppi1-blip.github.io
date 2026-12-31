@@ -1,0 +1,1647 @@
+{
+"supprimer": [
+"charge_liste.js",
+"corrige27.js",
+"garnir27.js",
+"haies.js",
+"horizon.js",
+"m2j_choix.js",
+"meubles27.js",
+"planchers29.js",
+"soutiens29.js",
+"toits27.js",
+"toits27_data.js",
+"train.js",
+"villages.js"
+],
+"blocs": {
+"affiche.js": [
+[
+"/** Width of each letter of the enormous face, in hundredths of its size. */\nconst LARG={A:44,B:43,C:42,D:43,E:32,F:31,G:43,H:43,I:20,J:27,K:43,L:33,M:63,N:48,O:44,P:42,Q:44,R:43,S:41,T:38,U:43,V:44,W:67,X:46,Y:45,Z:35,f:28,i:19,j:21,l:19,m:62,r:30,t:26,w:65,c:39,s:39,z:36,'î':19,'ï':19,'œ':64,'É':32,'È':32,' ':15,'-':21,'.':17,',':15,'’':17,'!':19,'?':32,1:24};\nconst chasse=t=>{let n=0;for(const c of t)n+=(LARG[c]??41)/100-.012;return n};\n",
+""
+]
+],
+"air.js": [
+[
+"RS;\nimport {ILE,AIR2} from '",
+"RS;\nimport {AIR2} from '"
+],
+[
+"[1].film}};\nif(ILE===2)AIRS.ile={..",
+"[1].film}};\nAIRS.ile={.."
+]
+],
+"arbres3.js": [
+[
+"4));let l=0,d0=null,X=null,av=null;const ",
+"4));let l=0,X=null;const "
+]
+],
+"armee.js": [
+[
+",ang=a=>Math.atan2(Math.sin(a),Math.cos(a))",
+""
+],
+[
+"c.net.guest),crates=[];\n/** Where ",
+"c.net.guest);\n/** Where "
+],
+[
+"1]*a+r[1]*b],gap=(a,b)=>Math.max(.4,b-a),fl=[];let u",
+"1]*a+r[1]*b],fl=[];let u"
+]
+],
+"attente.js": [
+[
+"export const royale=m=>/^(solo|duo|trio)$/.test(m);\n",
+""
+]
+],
+"autos2.js": [
+[
+"export const PROPRE=0,SALE=1,EPAVE=2,BRULE=3;\n",
+""
+],
+[
+"etat]};\nlet grain=null,rug=null,col=null,pret=null;co",
+"etat]};\nlet pret=null;co"
+]
+],
+"autour.js": [
+[
+"on,lien,mots,ombre,fond} from ",
+"on,lien,mots,fond} from "
+],
+[
+"MOT={touches:'Clavier',ecran:'Interface',image:'Image',compte:'Compte',credits:'Crédits'},",
+""
+],
+[
+"x),fin=!!o.n,W=fin||sec?1500:1100;return`<div",
+"x),fin=!!o.n;return`<div"
+],
+[
+"/** d: {up, tot, camps, moi, nom, sous (of the map), m (mode), im (its picture when the map is known), phone}. */\nexport function recherche(d){const li=(a,b)=>Array.from({length:b-a},(_,i)=>i+a?`<i class=\"v\" data-i=\"${i+a}\"></i>`:`<i class=\"moi\">${esc(d.moi)}${d.niv?`<small><em>niveau </em>${d.niv}</small>`:''}</i>`).join(''),f={conf:'confirme',esc:'escarmouche',tournoi:'escarmouche',inf:'infecte',solo:'royale',duo:'royale',trio:'royale'}[d.m],u0=!d.im&&f?image(f):d.im;\n return`<div class=\"at-im\">${u0?`<i style=\"background-image:url(${u0})\"><b></b></i>`:''}</div><div class=\"at-haut a-moyen\">${esc(doux(d.up))}<em>on cherche des joueurs</em></div><div class=\"at-ou cca\"><b>${esc(d.nom)}</b><span>${esc(d.sous)}</span></div>${grand(d.tot+' sur '+d.tot,{s:46}).replace(`>${d.tot} sur`,'><span class=\"cno\"><span>1</span></span> sur')}<div class=\"at-trait\"></div><div class=\"at-bas\"><p class=\"cte\">Temps<b>0:00</b></p><p class=\"cpt\">Les places libres sont prises par des bots.</p></div>\n <div class=\"cro\">${d.m==='trio'?`<div><h4>Ton équipe</h4><div class=\"cli gd trois\">${li(0,3)}</div></div><div><h4>Les autres équipes</h4><div class=\"cli n60\">${li(3,60)}</div></div>`:d.camps?`<div><h4>Ton équipe</h4><div class=\"cli gd\">${li(0,d.camps[0])}</div></div><div><h4>En face</h4><div class=\"cli gd\">${li(d.camps[0],d.tot)}</div></div>`:`<div><h4>Les joueurs</h4><div class=\"cli${d.tot<13?' gd':d.tot>25?' n60':''}\">${li(0,d.tot)}</div></div>`}</div><button>Quitter la recherche<kbd>${d.phone?'':'Échap'}</kbd></button>`}\n",
+""
+],
+[
+"/** Everybody is there: the word changes, the place appears when it had to be drawn. */\nexport function trouvee(ch,u1){const h=ch.querySelector('.a-grand');if(h)h.outerHTML=grand('Partie trouvée',{s:46});ch.querySelector('.at-haut em')?.remove();if(u1)ch.querySelector('.at-im').insertAdjacentHTML('beforeend',`<i style=\"background-image:url(${u1})\"><b></b></i>`)}\n",
+""
+]
+],
+"boutique.js": [
+[
+"PARTS,PLACES,fits} from './fu",
+"PARTS,PLACES} from './fu"
+],
+[
+" fiche(k,o){const L=LOTS[k];if(o.g==='ar",
+" fiche(k,o){if(o.g==='ar"
+],
+[
+"/** Every pack holds only what can be mounted: the list of what is wrong, for the tests. */\nexport const controle=()=>IDS.flatMap(k=>LOTS[k].a.flatMap(([n,s])=>{const a=ARMS.find(a=>a.n===n);return Object.entries(s).filter(([q,v])=>!PARTS[v]||PARTS[v].p!==q||!fits(a,v)).map(([q,v])=>`${k} ${n} ${q}=${v}`)}));\n",
+""
+]
+],
+"bus.js": [
+[
+",BACK=-1.94,FLOOR=1.21,ROOF=3.41;\n/",
+",BACK=-1.94,ROOF=3.41;\n/"
+]
+],
+"carte_bus.js": [
+[
+"/** The furniture of the two big houses, in their own axes. */\nfunction furnish(k){const[X,Y,d,t]=k==='sana'?[0,94,0,`\n lit_fer -16.800 -5.400 180 .15;lit_fer -16.800 -2.300 180 .15;table_nuit -17.500 -3.800 0 .15;armoire -12.100 -5.900 0 .15;brancard -13.500 -3.300 70 .15;fauteuil_roulant -14.600 -5.600 40 .15;\n caisse_b -6 -2.200 90 .15;armoire -9 -1.750 180 .15;chaise_bois -7.500 -4 20 .15;table_pique -9 -4.300 0 .15;lit_fer -15.500 5.300 90 .15;lit_fer -13.300 5.300 90 .15;lit_fer -16.800 2.300 180 .15;table_nuit -14.400 6.100 0 .15;\n armoire -10.900 5 90 .15;cartons -7 4.900 30 .15;caisse -10 2.100 0 .15;lit_fer 6.700 5.300 90 .15;lit_fer 9.300 5.300 90 .15;chaise_bois 8 5.900 0 .15;fauteuil_roulant 6 2.200 120 .15;brancard 9.700 -5 10 .15;armoire 5.500 -4.700 270 .15;table_nuit 6.200 -5.900 0 .15;lit_fer 16.800 -5.300 0 .15;\n fauteuil_roulant -2.700 .9 70 .15;brancard -10 .75 4 .15;brancard 12.200 -.8 178 .15;chaise_bois -4 -6 10 .15;chaise_bois 3.900 -5.900 90 .15;banc_bois 3.300 -3.500 90 .15;\n lit_fer -16.300 -5.300 270 3.6;lit_fer -13.200 -5.300 270 3.6;lit_fer -11.200 -5.300 270 3.6;lit_fer -5.900 -5.300 270 3.6;lit_fer -16.800 -2.200 180 3.6;lit_fer -12.900 -2.500 90 3.6;lit_fer -10.700 -2.500 90 3.6;table_nuit -12.200 -6.100 0 3.6;table_nuit -14.700 -6.100 0 3.6;fauteuil_roulant -8.900 -4.300 200 3.6;\n lit_fer -16.800 5.500 180 3.6;lit_fer -12.700 2.300 0 3.6;armoire -16 1.750 180 3.6;chaise_bois -12 5.500 40 3.6;lit_fer -10.300 5.500 180 3.6;lit_fer -6.200 5.300 90 3.6;brancard -9 -.7 176 3.6;fauteuil_roulant -3.400 -4 300 3.6;chaise_bois 2 -5.500 0 3.6;banc_bois -4.200 -1 90 3.6;lit_fer 6.100 -5.300 270 3.6;lit_fer 10.300 -5.500 0 3.6;lit_fer 6.200 5.500 180 3.6;armoire 17.300 3 270 3.6;brancard 16.300 -4 60 3.6;\n banc_bois -11 -7.300 0 .15;brancard -7 -8 85 .15;fauteuil_roulant 9.800 -7.700 20 .15;fauteuil_roulant -4.800 -8.300 200 3.6;banc_bois 11.500 -7.300 0 3.6`]\n:[113,-30,270,`\n lit_fer -11.900 .8 0 .15;table_nuit -11.200 2.600 0 .15;armoire -15.400 2.500 90 .15;chaise_bois -12.300 -2.300 40 .15;lit_fer -6.900 2.300 0 .15;armoire -10.300 2.700 0 .15;caisse -8 -2.300 10 .15;sac -7 -.6 0 .15;\n lit_fer -4.400 .9 180 .15;table_nuit -5.200 2.600 0 .15;chaise_bois -2.600 -2.400 200 .15;cartons -1.800 1.900 0 .15;lit_fer .8 2.300 180 .15;armoire 2.500 -2.500 180 .15;sacs_noirs 4.100 -2.300 0 .15;\n lit_fer 8.800 .2 0 .15;table_nuit 9.500 1.500 0 .15;armoire 5.300 1.600 90 .15;chaise_bois 6.900 -2 80 .15;banc_bois 15.500 -1.700 90 .15;distributeur 10.500 1.700 90 .15;caisse_b 13 2.600 90 .15;chaise_bois 13.400 .7 180 .15`],\n a=d*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return t.split(';').map(l=>{const[n,x,y,r,z]=l.trim().split(/\\s+/);return`${n} ${(X+x*c-y*s).toFixed(2)} ${(Y+x*s+y*c).toFixed(2)} ${+r+d} ${z}`}).join(';')}\n",
+""
+]
+],
+"cerveaux.js": [
+[
+"}};\nimport {M2,ECH} from '.",
+"}};\nimport {ECH} from '."
+],
+[
+"();const VA=M2?vol2({p,d}):{a:-392,b:388};const off=-",
+"();const VA=vol2({p,d});const off=-"
+],
+[
+"f(C.length<(M2?Math.round(9*ECH*ECH):6)&&C.every(o",
+"f(C.length<(Math.round(9*ECH*ECH))&&C.every(o"
+],
+[
+".V,...M,...E],pl=[],suiv=[];wh",
+".V,...M,...E],suiv=[];wh"
+],
+[
+"a.h0)}));if(M2&&BOTS)BOTS.sa",
+"a.h0)}));if(BOTS)BOTS.sa"
+],
+[
+"as})})}\n if(M2&&BOTS&&k.post",
+"as})})}\n if(BOTS&&k.post"
+]
+],
+"cinema.js": [
+[
+" meanwhile.\nimport * as T from 'three';\nimport {v3} ",
+" meanwhile.\nimport {v3} "
+]
+],
+"collision_formes.js": [
+[
+"import {Solid} from './solide.js';\n",
+""
+]
+],
+"corps.js": [
+[
+"export const fermee=()=>FERMEE;\n",
+""
+]
+],
+"dedans27.js": [
+[
+"import {PAL} from './meubles27.js'",
+"const PAL=[[0,0,0],[0.5732,0.3297,0.1332],[0.4205,0.1768,0.0582],[0.8434,0.7667,0.586],[0.3112,0.4423,0.259],[0.2674,0.4647,0.586],[0.0869,0.2428,0.3112],[0.6388,0.3787,0.0963],[0.1835,0.3021,0.139],[0.586,0.1975,0.1113],[0.7372,0.6388,0.4647],[0.4995,0.5234,0.4995],[0.68,0.4647,0.2271],[0.5234,0.4205,0.3112],[0.6253,0.4098,0.1166],[0,0,0]]"
+]
+],
+"dialogues.js": [
+[
+"/** Rounds where the telephone rings: APPELS[MANCHES_APPEL.indexOf(round)]. */\nexport const MANCHES_APPEL=[15,30,45,60,75];\n",
+""
+],
+[
+"/** Ids → the textes of CINE.play, one after the other from t0. trous: {id: seconds of silence before this one}. */\nexport const film=(ids,t0=0,remplace,trous={})=>{let t=t0;return suite(ids,remplace).map((w,i)=>{t+=trous[w.id]??trous[[ids].flat()[i]]??0;const o={...w,t:+t.toFixed(2)};t+=w.d+w.pause;return o})};\n/** Seconds that a sequence lasts. */\nexport const duree=(ids,remplace)=>suite(ids,remplace).reduce((n,w)=>n+w.d+w.pause,0);\n",
+""
+]
+],
+"eau.js": [
+[
+"import {M2} from './m2j_base.js';",
+""
+],
+[
+"agment>',`${M2?'vec2 uE=(vW",
+"agment>',`${'vec2 uE=(vW"
+],
+[
+"':'float so=texture2D(haut,(vW.xz+448.5)/897.).r;",
+""
+]
+],
+"economie.js": [
+[
+"/** Meshes of a group made of the same matter become one: all the roads, all the bridges, all the cables. */\nexport function fusion(group){const by=new Map,plain=m=>!m.map&&!m.name&&!m.transparent&&m.color?[m.type,m.color.getHexString(),m.roughness,m.metalness,m.side].join():m.uuid;\n for(const o of group.children)if(o.isMesh&&!o.isInstancedMesh&&!Array.isArray(o.material)&&!o.children.length){const k=o.userData.pont?'pont':plain(o.material)+o.castShadow+o.receiveShadow+o.renderOrder+Object.keys(o.geometry.attributes);(by.get(k)??by.set(k,[]).get(k)).push(o)}\n for(const L of by.values())if(L.length>1){const m=unis(L.map(o=>{o.updateMatrix();return o.matrix.equals(ID)?o.geometry:o.geometry.clone().applyMatrix4(o.matrix)}),L[0]);if(m){for(const o of L){group.remove(o);o.geometry.dispose()}group.add(m)}}}\nconst ID=new T.Matrix4;\nfunction unis(L,like){const names=Object.keys(L[0].attributes);if(L.some(g=>names.some(n=>!g.attributes[n])))return null;const g=new T.BufferGeometry,X=[];let n=0;for(const q of L){const c=q.attributes.position.count;if(q.index)for(const i of q.index.array)X.push(i+n);else for(let i=0;i<c;i++)X.push(i+n);n+=c}\n for(const a of names){const s=L[0].attributes[a],A=new s.array.constructor(n*s.itemSize);let p=0;for(const q of L){A.set(q.attributes[a].array,p);p+=q.attributes[a].array.length}g.setAttribute(a,new T.BufferAttribute(A,s.itemSize,s.normalized))}g.setIndex(X);g.computeBoundingSphere();\n const m=new T.Mesh(g,like.material);m.name=like.name;m.renderOrder=like.renderOrder;m.receiveShadow=like.receiveShadow;m.castShadow=like.castShadow;Object.assign(m.userData,like.userData);return m}\n/** The ground far away: four squares in one draw. The function that is returned must be called after each choice of the squares. */\nexport function carreaux(chunks,into){const at=new Map,G=[],id=(a,b)=>a*64+b;for(const c of chunks)at.set(id(Math.round((c.userData.c.x+416)/64),Math.round((c.userData.c.z+416)/64)),c);\n for(let a=0;a<14;a+=2)for(let b=0;b<14;b+=2){const L=[[0,0],[1,0],[0,1],[1,1]].map(([i,j])=>at.get(id(a+i,b+j))).filter(Boolean);if(L.length<2)continue;const F=L.map(c=>c.levels.at(-1).object),m=unis(F.map(o=>o.geometry),F[0]);if(!m)continue;m.castShadow=false;m.visible=false;into.add(m);G.push([F,m])}\n return()=>{for(const[F,m]of G){m.visible=F.every(o=>o.visible);if(m.visible)for(const o of F)o.visible=false}}}\n",
+""
+]
+],
+"ecussons.js": [
+[
+"/** The same as the address of a picture (for a canvas, for the cloth of a bag). */\nexport const imageEcusson=(k,s=512)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ecusson(k,s));\n/** Its colour, for what goes with it. */\nexport const couleurDe=k=>ATOUTS[k]?FIL[ATOUTS[k].r][2]:SPE[k]?.c??'#f3e7dc';\n",
+""
+]
+],
+"entree.js": [
+[
+"ile===2&&c.F['entree_1.webp']?c.url(tour?'entree_2.webp':'entree_1.webp'):c.",
+""
+],
+[
+"arte.webp');let tour=Math.random()<.5;\n/** What th",
+"arte.webp');\n/** What th"
+],
+[
+"+camps[1]:n;tour=!tour;const im=ima",
+"+camps[1]:n;const im=ima"
+]
+],
+"etabli.js": [
+[
+"l,zoneC=null,pretS=false;\n/** What a",
+"l,zoneC=null;\n/** What a"
+],
+[
+"t badges=[];let plaqueS=null;\n/** The bad",
+"t badges=[];\n/** The bad"
+]
+],
+"executions.js": [
+[
+"/** For the bench of pictures: two people on a plain ground, without a match. */\nexport function faux(n,PP,scene,o){const boite={W:{under:()=>0,terrain:()=>0,touch:()=>false,shot:()=>null,sight:()=>true},AI:{actors:[],player:{player:1}},PP,V3:{},BR:{G:{on:true}},body:{},camera:new T.PerspectiveCamera,scene,phone:false,$:()=>document.body,keys:{},pad:{},C:{a:{stats:{}}},ARMS:[],at(){},touche:k=>k},X=executions(boite),mk=(k,s,g)=>Object.assign(PP.make(k,{size:s,x:0,y:0,z:0,yaw:0,team:0,alive:true,tint:[1,1,1]}),{gun:g,sq:null}),A=mk(o.ka,o.size,'M4A1'),V=mk(o.kv,o.sizeV,/zombie|mutant|garde$|toxique/.test(o.kv)?null:'AK-47');for(const a of[A,V])PP.play(a,'vise',1,true),PP.step(a,.01);PP.SQ.exe=X.os;PP.SQ.max=18;const E=X.commence(A,V,{n,x:0,y:0,z:0,yaw:0},false,false);E.a.forEach(s=>{s.x=0;s.z=0});return{E,place(t){E.t=t;X.placer(E,.033);for(const a of[A,V,...E.fig])a.sqdt=0},liste:()=>[A,V,...(X.figures()??[])]}}\n",
+""
+]
+],
+"exfil.js": [
+[
+"const p=body.start,L=S.lieu,d=Math.hypot(p.x-L.x,p.z-L.z);",
+""
+],
+[
+"alse);const L=S.lieu,say=suite(FI",
+"alse);const say=suite(FI"
+]
+],
+"explosif.js": [
+[
+",ramp=(t,a,b)=>ease(clamp((t-a)/(b-a)))",
+""
+]
+],
+"finale.js": [
+[
+"NEUF=!!PP.chute,/* the new bodies have another picture */CASQUE=NEUF?[.5,0,.75,.5]:[.5,0,.75,.25],LUNETTES=NEUF?[.875,.75,1,1]:[.5,.5,.625,.625],",
+""
+],
+[
+"face=(a,x,z,k=1)=>{a.yaw+=ang(Math.atan2(-(x-a.x),-(z-a.z))-a.yaw)*k},",
+""
+],
+[
+",anime=(L,dt)=>{for(const a of L)if(!a.hidden)PP.step(a,dt)}",
+""
+],
+[
+"const P_=()=>St.P,ROT=(u,w)=>St.at(u,w);\n",
+""
+],
+[
+"/** A camera in the open: the first of the wished places from which one sees the point. */\nfunction oeil(L,x,y,z){for(const[X,Z,h]of L){const Y=W.terrain(X,Z);if(Math.abs(W.floor(X,Z,Y+3)-Y)<.4&&AI.sight({x:X,y:Y,z:Z,eye:h},{x,y,z,eye:0}))return[X,Y+h,Z]}const[X,Z,h]=L[0];return[X,W.terrain(X,Z)+h,Z]}\n",
+""
+],
+[
+"){const s=St,P=s.P;return{de:(",
+"){const s=St;return{de:("
+]
+],
+"finale2.js": [
+[
+"port {vallee,CIELS} from './fi",
+"port {vallee} from './fi"
+],
+[
+"/** All of them on their way at v metres a second; nobody drives into the one before him. fin: metres kept before their place. */\nfunction colonne(v0,fin,dt){const L=St.vehicules;for(const v of L){if(!v.q.o.visible){passagers(v);continue}let ds=v0*dt;const[x,z]=sur(v.w,v.s),[a,b]=sur(v.w,v.s+4),l=Math.hypot(a-x,b-z)||1;for(const o of L){if(o===v||!o.q.o.visible)continue;const p=o.q.o.position,dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz);if(d<9.5&&(dx*(a-x)+dz*(b-z))/l/(d||1)>.35)ds*=d<7.4?0:(d-7.4)/2.1}roule(v,Math.min(v.arret-fin,Math.max(v.s,v.s+ds)),dt)}}\n/** Puts them on their ways, about n metres before their places, never two at the same spot. */\nfunction depart(n){const L=[];for(const v of St.vehicules){let s=Math.max(0,v.w.L-n-R(0,14)),k=0;while(s>0&&L.some(o=>Math.hypot(o[0]-sur(v.w,s)[0],o[1]-sur(v.w,s)[1])<9.6)&&k++<40)s=Math.max(0,s-3);const p=sur(v.w,s);v.yaw=undefined;v.q.o.visible=!L.some(o=>Math.hypot(o[0]-p[0],o[1]-p[1])<9);if(v.q.o.visible){L.push(p);roule(v,s,0)}else passagers(v)}}\n",
+""
+],
+[
+"NEUF=!!PP.chute,/* the new bodies have another picture */CASQUE=NEUF?[.5,0,.75,.5]:[.5,0,.75,.25],LUNETTES=NEUF?[.875,.75,1,1]:[.5,.5,.625,.625],",
+""
+],
+[
+"face=(a,x,z,k=1)=>{a.yaw+=ang(Math.atan2(-(x-a.x),-(z-a.z))-a.yaw)*k},",
+""
+],
+[
+",anime=(L,dt)=>{for(const a of L)if(!a.hidden)PP.step(a,dt)}",
+""
+],
+[
+"n.t=0}const g=PP.clips[n.clip],u=n.t;if(CL(",
+"n.t=0}const u=n.t;if(CL("
+],
+[
+"){const s=St,P=s.P,lent=k<2.7?",
+"){const s=St,lent=k<2.7?"
+],
+[
+"on','buggy'],T_={};s.vrais=[..",
+"on','buggy'];s.vrais=[.."
+],
+[
+"){const s=St,P=s.P;vide();s.lg",
+"){const s=St;vide();s.lg"
+],
+[
+"eturn;const q=i%2?1:-1,[x,z]=s.fron",
+"eturn;const [x,z]=s.fron"
+],
+[
+"){const s=St,P=s.P;s.scene_=1;",
+"){const s=St;s.scene_=1;"
+],
+[
+".85?lent:1);const b=k<1.85?s.kb:k;\n   s.J.forE",
+".85?lent:1);\n   s.J.forE"
+],
+[
+" planes.\n   let nb_=0;s.bombes.for",
+" planes.\n   s.bombes.for"
+],
+[
+"){const s=St,P=s.P,q=c.camera.",
+"){const s=St,q=c.camera."
+],
+[
+"rde')},plan(){const s=St,P=s.P;return{de:()=>H_(...s.a",
+"rde')},plan(){const s=St;return{de:()=>H_(...s.a"
+],
+[
+";const V0=15,z0=s.zr-14+k*0;\n   // The ",
+";const V0=15;\n   // The "
+],
+[
+"/** The palm of the right hand, from the matrix of its bone. */\nfunction main_(M,o){return o.setFromMatrixPosition(M).length()&&PP.osLoin?o:o}\nconst k_=q=>!!q.t.dit;\n",
+""
+],
+[
+"){const s=St,P=s.P,F_=s.G+Math",
+"){const s=St,F_=s.G+Math"
+],
+[
+"oursuite:{f(){const s=St,V=s.val;vide();vallon('orage','",
+"oursuite:{f(){const s=St;vide();vallon('orage','"
+],
+[
+"{const k=s.k,z=s.hz??-200;if(k<1.75){",
+"{const k=s.k;if(k<1.75){"
+],
+[
+"const b=s.kb,tb=Math.max(0,b-.72);LAMPES.pris",
+"const b=s.kb;LAMPES.pris"
+],
+[
+"[2]+w[1]*u*5;const au=A.y;A.y=d;if(d>",
+"[2]+w[1]*u*5;A.y=d;if(d>"
+],
+[
+"lle,n=k>=2.7,a=n?s.nous:s.colonel,i=n?clamp((",
+"lle,n=k>=2.7,i=n?clamp(("
+],
+[
+"function voileT(a,u){const w=ease(u/1.35),s=1-.25*w;E1.set(-1.42*w,a.pw+Math.PI,0,'YXZ');m4.compose(e1.set(a.px,solY(a.px,a.pz)+.15-w*.35,a.pz),q1.setFromEuler(E1),e2.set(s*(1+.10*w),s*(1-.05*w),Math.max(.06,1-w*.95)*(u>1.2?Math.max(.05,1-(u-1.2)/.5):1)));St.toiles.setMatrixAt(St.toiles.count++,m4)}\n",
+""
+]
+],
+"finale2_foule.js": [
+[
+"2Array(1024),fe=[0,0,0],pasG=[...PA",
+"2Array(1024),pasG=[...PA"
+],
+[
+"e2};\n const F_={},hf=T.DataUti",
+"e2};\n const hf=T.DataUti"
+]
+],
+"finale2_mots.js": [
+[
+"export const GARDE2=[\"g2_1\", \"g2_2\", \"g2_5\", \"g2_7\", \"g2_13\", \"g2_15\", \"g2_18\", \"g2_21\", \"g2_22\", \"g2_26\", \"g2_27\", \"g2_29\", \"g2_30\", \"g2_31\", \"g2_32\", \"g2_33\"];\n",
+""
+]
+],
+"finale2_objets.js": [
+[
+"import {ARMS,pieces} from './fusils.js';\n",
+""
+],
+[
+"=new T.Matrix4,A=new T.Matrix4,B",
+""
+],
+[
+"/** Where the body is while it jumps down (« saute_benne »): i picture (a.t*48), a and b [x,y,z] of the soles before and after. */\nexport const saut=(i,a,b)=>{const{pousse:p,touche:t}=TEMPS2.saute,k=Math.min(1,Math.max(0,(i-p)/(t-p))),h=.28+Math.max(0,b[1]-a[1]);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k*k+4*h*.55*k*(1-k),a[2]+(b[2]-a[2])*k]};\n/** Hanging outside (accroche_gauche on the left side of the vehicle, right hand on the bar; accroche_droite on the right side): the bar runs along the vehicle, this far inwards and above the step. */\nexport const BARRE_DEHORS={dedans:.43,haut:1.50};\n",
+""
+],
+[
+"/** A weapon as the hand of somebody holds it, alone: to be put where PP.hold(a, M) says. */\nexport function arme(W,nom='M4A1'){const o=new T.Group,a=ARMS.find(b=>b.n===nom);for(const[p,x=0,y=0,z=0]of pieces(a)){const g=W.single(p,'far');g.position.set(x,y-.055-a.grip[1],z+.083+a.grip[0]);o.add(g)}ombres(o);return o}\n/** The empty rifle that hangs in front of him once he has drawn his pistol. suis() after each movement; shown from picture « change » on. */\nexport function pendu(W,PP,a,nom='M4A1'){const o=new T.Group,K=mat4([[0.90878,0.05199,0.41403,-0.07707],[-0.41714,0.08675,0.90469,0.90588],[0.01111,-0.99487,0.10052,-0.24836],[0.0,0.0,0.0,1.0]]);o.add(arme(W,nom));o.matrixAutoUpdate=false;return{o,suis(v=true){PP.hold(a,o.matrix,3);o.matrix.multiply(K);o.matrixWorldNeedsUpdate=true;o.visible=v&&!a.hidden}}}\n",
+""
+],
+[
+"/** The metal case, open: capot(k) turns the cover of the switch up (0 shut, 1 open), presse(k) pushes the red button in. tient(PP,a,lui) puts it in the hands of the one who plays « appuie » (lui true: the thumb falls on the switch at picture 38) or « presente » (the commander: the cover goes up between 22 and 27). */\nexport function mallette(W){const q=objet(W,'mallette'),d=OBJETS2.mallette,g=new T.Group;g.add(W.single('mallette_capot'));g.position.set(...d.capot.place);ombres(g);q.o.add(g);q.capot=k=>{g.rotation.x=d.capot.ouvert*k};q.capot(0);const t=TEMPS2.mallette;q.tient=a=>{const p=a.clip==='presente'?t.place_presente:t.place,s=Math.sin(a.yaw),c=Math.cos(a.yaw);q.o.position.set(a.x+p[0]*c+p[2]*s,a.y+p[1]-.02,a.z-p[0]*s+p[2]*c);q.o.rotation.set(0,a.yaw,0)};return q}\n",
+""
+]
+],
+"finale_objets.js": [
+[
+"/** The big bag on the back of somebody: suis() after each movement. PP: the people (perso.js), a: the actor. */\nexport function dos(W,PP,a,loin=false){const q=new T.Group,m=W.single('sac_geant',loin?'far':'near'),d=OBJETS.sac_geant.pose;m.position.set(0,d.y,PP.box(d.os,a.kind)[5]-.03);q.add(m);q.matrixAutoUpdate=false;q.traverse(e=>{if(e.isMesh){e.castShadow=true;e.frustumCulled=false;e.userData.vif=true}});return{o:q,a,suis(){PP.hold(a,q.matrix,d.os);q.matrixWorldNeedsUpdate=true;q.visible=!a.hidden}}}\n",
+""
+]
+],
+"fins.js": [
+[
+"export const COMBIEN=120;\nimport {SOL} from './iles.js';import {M2} from './m2j_base.js';import {TERRE,",
+"import {"
+],
+[
+"function lieux(W,AI,R=520,n=COMBIEN,step=17){if(M2&&TERRE)return fins2(W,AI);const C=[];for(let x=-R;x<=R;x+=step)for(let z=-R;z<=R;z+=step){if(Math.hypot(x,z)>R-12)continue;const j=AI.nearFree(x,z);if(j<0||!AI.linked(j))continue;const X=AI.X(j),Z=AI.Z(j);if(Math.hypot(X-x,Z-z)>step*.7)continue;const y=W.terrain(X,Z);if(y<1.8||SOL.bord&&Math.max(Math.abs(X),Math.abs(Z))>SOL.bord-34)continue;let s=0;for(let i=0;i<8;i++){const a=i*Math.PI/4;s=Math.max(s,Math.abs(W.terrain(X+Math.cos(a)*9,Z+Math.sin(a)*9)-y))}if(s<3.4)C.push([X,Z,1e9])}\n if(!C.length)return[];const O=[];let k=C.reduce((b,c,i)=>Math.hypot(c[0],c[1])<Math.hypot(C[b][0],C[b][1])?i:b,0);while(O.length<n){const[x,z]=C[k];O.push([Math.round(x),Math.round(z)]);let f=-1;C.forEach((c,i)=>{c[2]=Math.min(c[2],Math.hypot(c[0]-x,c[1]-z));if(f<0||c[2]>C[f][2])f=i});if(C[f][2]<12)break;k=f}/* 2.6: the big places are among the ends */for(const[x,y]of W.PL.fins??[]){const j=AI.nearFree(x,-y);if(j>=0&&AI.linked(j))O.push([Math.round(AI.X(j)),Math.round(AI.Z(j))])}return O}",
+"const lieux=(W,AI)=>fins2(W,AI);"
+]
+],
+"forge.js": [
+[
+",b=(k,s)=>{const w=N/k;return wave(x/w,y/w,s)}",
+""
+],
+[
+",.755,.825],OUT=.90,DUR=5.6;\n/**",
+",.755,.825],DUR=5.6;\n/**"
+],
+[
+"w=t<HITS[0]?0:t<HITS[1]?1:t<HITS[2]?2:t<HITS[3]?3:4,",
+""
+]
+],
+"foule.js": [
+[
+"w T.Frustum,M=new T.Matrix4,PV=new T.Mat",
+"w T.Frustum,PV=new T.Mat"
+]
+],
+"fusils.js": [
+[
+"]);return o},parts={};\nconst ring",
+"]);return o};\nconst ring"
+],
+[
+"Pull:a.right,magK=0;\n  const le",
+"Pull:a.right;\n  const le"
+]
+],
+"heros.js": [
+[
+"ll,cur=null,busy=0,gone=false,w",
+"ll,cur=null,gone=false,w"
+],
+[
+",K={},M=null,gunK=null;\nconst mk=(",
+",K={},M=null;\nconst mk=("
+],
+[
+"const basis=(f,t,out)=>{const F=T1.copy(f).normalize(),U=T2.copy(t).addScaledVector(F,-t.dot(F)).normalize(),P=T3.crossVectors(F,U);return out.setFromRotationMatrix(m1.makeBasis(F,U,P))};\n",
+""
+],
+[
+":V(),q:Qn()},MK=(p,q)=>({w:p,q});\n/** The le",
+":V(),q:Qn()};\n/** The le"
+]
+],
+"ia.js": [
+[
+"s';\nimport {ILE,sentiers} fr",
+"s';\nimport {sentiers} fr"
+],
+[
+"js';import {M2,DEMI,GRANDE} from './m2",
+"js';import {DEMI} from './m2"
+],
+[
+"p */else if(ILE===2&&Math.hypot(W",
+"p */else if(Math.hypot(W"
+],
+[
+"et(barIle);\nif(ILE===2){main=whole=s",
+"et(barIle);\nmain=whole=s"
+],
+[
+"sh(j)}}L=M}}}await G2?.il",
+"sh(j)}}L=M}}await G2?.il"
+],
+[
+".json'),...(M2?PL.portes_m:null)},HOMES=[];",
+".json'),...(PL.portes_m)},HOMES=[];"
+],
+[
+" the same */if(GRANDE)for(const q ",
+" the same */for(const q "
+],
+[
+"8:1),.03,.8),_=0;let hit=Mat",
+"8:1),.03,.8);let hit=Mat"
+]
+],
+"ile27.js": [
+[
+"import {coupe} from './planchers29.js';\nimport {soutiens} from './soutiens29.js';\n",
+""
+],
+[
+",s,g);const F=s.fragmentShader,un=(a,b)=>{c",
+",s,g);const un=(a,b)=>{c"
+],
+[
+"if(/^dalle/.test(f.n))coupe(G);",
+""
+],
+[
+" /* the stone works under the gardens (soutiens29.js) */{const G=soutiens(I);if(G){const pose=(n,g_,m,d)=>{const o=new T.Mesh(g_,m);o.name=n;o.receiveShadow=true;o.castShadow=n!=='socle vert';L.push({o,d});g.add(o)};pose('socle',G.moellon,await peau('socle','kit_moellon'),LOIN.socle);pose('socle taille',G.taille,await peau('socle','kit_pierre_taille'),450);const m=new T.MeshStandardMaterial({map:await tex('nat_herbes_feuilles.webp',1,{clamp:1}),vertexColors:true,roughness:.85,side:T.DoubleSide,alphaTest:.4,envMapIntensity:.55});m.name='Lierre';pose('socle vert',G.plantes,m,190)}}\n",
+""
+],
+[
+",temps,pluie},m={value:0};const mer=",
+",temps,pluie};const mer="
+],
+[
+"/** The big metal signs say the names of this island. img: the picture ind_signes_col (ImageBitmap, image or canvas); gives a canvas to use in its place. Lines of 192 points in 2048: [column, line, name, words under, colour of the plate, colour of the letters]. */\nexport function signes27(img){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d'),k=img.width/2048;x.drawImage(img,0,0);for(const[a,b,n,s,f,e]of[[0,0,'ACIÉRIE BRAISE-NOIRE','fonderie · laminage · forge','#2b4a5c','#ece5d2'],[1,0,'PORT-ROUILLE','capitainerie · bureau des quais','#24505a','#ece5d2'],[1,2,'TRANSIT DU PORT','quais 1 à 3','#d9d3c1','#24324a'],[1,3,'FORT-SILENCE','3e bataillon de montagne','#39482c','#e4dcc2']]){const X=(a*1024+190)*k,Y=(b*192+26)*k,L=790*k,Hh=140*k;x.globalAlpha=.94;x.fillStyle=f;x.fillRect(X,Y,L,Hh);x.globalAlpha=.10;for(let i=0;i<90;i++){x.fillStyle=i&1?'#000':'#fff';const r=(i*7919%97)/97,q=(i*104729%89)/89;x.fillRect(X+r*L*.97,Y+q*Hh*.96,(4+i%17)*k,(2+i%5)*k)}x.globalAlpha=1;x.fillStyle=e;x.textAlign='center';x.textBaseline='middle';let t=86;do{x.font=`800 ${t*k}px \"DejaVu Sans\",\"Arial Black\",Arial,sans-serif`;t-=3}while(x.measureText(n).width>L*.96);x.fillText(n,X+L/2,Y+Hh*.40);x.font=`700 ${32*k}px \"DejaVu Sans\",Arial,sans-serif`;x.fillText(s,X+L/2,Y+Hh*.84);x.fillStyle='#5b3218';for(let i=0;i<26;i++){x.globalAlpha=.35;x.beginPath();x.arc(X+((i*7919+31)%101)/101*L,Y+((i*6151+7)%83)/83*Hh,(1.5+i%5)*k,0,7);x.fill()}x.globalAlpha=1}return c}\n",
+""
+]
+],
+"ile_m2.js": [
+[
+"import {corrige} from './corrige27.js';\nimport * as PLA from './planchers29.js';\n",
+""
+],
+[
+"garnir27 as garnir,seuils27} from './garnir27",
+"garnir} from './dedans"
+],
+[
+"import * as HA from './haies.js';\nimport {US} from './murs.js';\n",
+""
+],
+[
+"import * as TO from './toits27.js';",
+""
+],
+[
+"(r,0));\nlet HZ=null,I=null,IM=nu",
+"(r,0));\nlet I=null,IM=nu"
+],
+[
+"n cadre(gl){if(!M2)return;const c=gl.g",
+"n cadre(gl){const c=gl.g"
+],
+[
+"L.images(I);PLA.pose(I);eaux2();retu",
+"L.images(I);eaux2();retu"
+],
+[
+"PLA.pied(x,z,I.G.debout(x,z,y??1e9)",
+"I.G.debout(x,z,y??1e9"
+],
+[
+"argit(m){if(!M2||m.H.length==",
+"argit(m){if(m.H.length=="
+],
+[
+",mat:ground,dessous:PLA.dessous(I),tranchees:I.",
+",mat:ground,tranchees:I."
+],
+[
+"{const o=I.carte.horizon===0?null:IL.horizon({H:I.H,mat:ground});if(o){G0.add(o);HZ=o}}",
+""
+],
+[
+"{if(c)c=await murDe(c);c=corrige(n,c)}",
+" if(c)c=await murDe(c);"
+],
+[
+"\n /* the machines, chimneys and dormers of toits27.js */for(const b of I.carte.bat)for(const[u,v,z0,z1,w,d]of TO.blocs(b.n)){const t=b.tour*Math.PI/180,C=Math.cos(t),S=Math.sin(t),H=(z1-z0)/2,r=Math.hypot(w,d),y=b.z+(z0+z1)/2,e={o:new Solid(new Float32Array(new T.BoxGeometry(2*w,2*H,2*d).toNonIndexed().attributes.position.array),true),x:b.x+u*C-v*S,y,z:-(b.y+u*S+v*C),c:C,s:S,k:1,r,lo:y-H,hi:y+H,n:'m2_mur',b:new T.Box3(new T.Vector3(-w,-H,-d),new T.Vector3(w,H,d))};e.R=Math.hypot(r,H);nail(e,true)}",
+""
+],
+[
+"if(p.m==='ind_herbe2'&&/^jardin_/.test(n)){/* smooth green boxes: true hedges in their place */O.push({geo:HA.haie(K.geometry(p,A[n].bin),l,n),mat:HA.peauHaie(US),col:false,ombre:true});continue}",
+""
+],
+[
+"]);const ETAGES={};for(const e of I.carte.etages)(ETAGES[e.n]??=[]).push([e.x,e.y,e.z,e.tour",
+""
+],
+[
+"[k])]}}const[P,M,Q]=await(async()=>{const P=await lot",
+"[k])]}}const P=await lot"
+],
+[
+";/* windows, roofs, gutters: toits27.js */return TO.ajoute(T,n,[P,M,Q],[a.parts.near,a.parts.moyen??a.parts.near,a.parts.far??a.parts.moyen??a.parts.near],async m=>({mat:await K.skin(m,'air',n),col:/enduit|crepi|platre/.test(m),ombre:true}))})()",
+""
+],
+[
+");else if(p.loin)J2.push({...q,geo:p.loin}",
+""
+],
+[
+"2:J],seuils:seuils27(V.meubles[0]),ombres:[J2.",
+"2:J],seuils:[Math.min(19,V.meubles[0]*.62),Math.min(39,V.meubles[0]*1.5)],ombres:[J2."
+],
+[
+"\n /* les meubles du jeu dans les etages des tours : ils arretaient les gens sans etre dessines */const garnis=async(a,n)=>{if(!a.garni?.l?.length)return[[],[]];const P=[...new Set(a.garni.l.map(i=>i[0]))].filter(k=>A[k]);await la([...new Set(P.map(k=>DE[k]+'.bin'))]);await ouvre(P);const U=[],W=[];for(const p of garnir(a,k=>A[k])){const q={geo:p.geo,garde:1,mat:await K.skin(p.m,'meuble',n),ombre:true};U.push(q);if(p.loin)W.push({...q,geo:p.loin})}return[U,W]};\n const etage=async n=>{await ouvr(n);const a=A[n],B0=[...await lot(n,'near'),...await lot(n,'meuble')],[G0,G1]=await garnis(a,n),J=[...B0,...G0],J2=[...B0,...G1],l=a.parts.near?.length?'near':'meuble',sd=NIV_().dedans[0];return[R.FOULE.ajoute({nom:n,niv:[J,J2],seuils:[sd*.34,sd*.62],ombres:[J2],pres:9,L:rang(n,ETAGES[n]),...K.taille(n,l)})]};",
+""
+],
+[
+"needsUpdate],p=o.parent;SC.children",
+"needsUpdate];SC.children"
+],
+[
+"er(n=>!POSES[n]&&!ETAGES[n]);let k=0",
+"er(n=>!POSES[n]);let k=0"
+],
+[
+"r(const n in{...POSES,...ETAGES})for(const[x",
+"r(const n in POSES)for(const[x"
+],
+[
+"z,d]of POSES[n]??ETAGES[n]){const a",
+"z,d]of POSES[n]){const a"
+],
+[
+"if(HZ){const e=cam.matrixWorld.elements;HZ.visible=Math.abs(e[12])<DEMI+700&&Math.abs(e[14])<DEMI+700/* not from the ship of the duels: open sea all around */}",
+""
+],
+[
+",...Object.keys(ETAGES).filter(n=>A[n]).map(n=>({n,L:ETAGES[n],f:etage,r:70}))",
+""
+]
+],
+"iles.js": [
+[
+"two great maps of the Battle Royale: which one this page has built, and how one goes to the other (the page loads again).\n// Each file of the island has a brother with _2. The one that is chosen takes the plain names",
+"great map of the Battle Royale: its name, its measures, its air. The files of the map take their plain names here"
+],
+[
+"em.\nimport {M2,CHOIX,ICI,SOL2,prend} ",
+"em.\nimport {SOL2,prend} "
+],
+[
+"import {STYLE2} from './m2j_choix.js';",
+"\n/* on the site these still carry the name of the second map (portes_2.json, butin_2.json): they take the plain one here */"
+],
+[
+"hauteur.bin','sol.webp','ombre.webp','carte.webp','placements.json",
+"carte.webp"
+],
+[
+",mem=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch{}};\n/** One map only since the 1.8: the valley. Everything that offered the choice is asleep (true wakes it up again, with the files of the island). */\nexport const DEUX=false;\n/** « Au hasard »: the map is drawn for each match; a page that has just been opened has already drawn its own. */\nexport const hasard=v=>{if(v!==undefined){mem('cz_hasard',v?'1':'0');if(v)deja=1}return DEUX&&mem('cz_hasard')==='1'};\nif(hasard()&&!(()=>{try{return sessionStorage.cz_retour}catch{}})())mem('cz_ile',Math.random()<.5?'1':'2');\nlet deja=0;\n/** Before a match: the other map if the dice say so, else 0. */\nexport const autre=()=>hasard()&&deja++&&Math.random()<.5?3-ILE:0;\n/** 1: the island, 2: the valley. */\nexport const ILE=M2||F[two('hauteur.bin')]?2:1;\nif(ILE===2)",
+";\n/** regles.js still asks for it. */\nexport const ILE=2;\n"
+],
+[
+"export const ILES={1:{t:'L’Île',s:'La mer tout autour, dix villages, un train',im:'ile_1.webp'},3:{t:'Montambre 2',s:'Quinze",
+"/** What the menus and the loading screen say of it. */\nexport const MAP={t:'La grande map',s:'Vingt-quatre"
+],
+[
+",2:{t:'Montambre',s:'Montagnes enneigées, lac, barrage et port',im:'ile_2.webp'}};\n/** The name, in the files, of what belongs to an island. */\nexport const fichier=(n,i)=>i===ILE?n:two(n);\n",
+";\n"
+],
+[
+"M2?SOL2:ILE===2?{bas:-16,haut:144,pente:1.32,bord:434,ciel:196,mur:178,cime:140,depart:[147,-84,.6],biais:.16,ombre:{left:-462,right:462,top:452,bottom:-352}}:{bas:-9,haut:45,pente:4,bord:0,ciel:165,mur:95,cime:60,depart:[30,-61,3.1],biais:.09,ombre:{left:-462,right:462,top:345,bottom:-345}}",
+"SOL2"
+],
+[
+"ILE===2?1:0};\n/** The files of the other one are not needed any more",
+"1};\n/** The old names go once everything is read"
+],
+[
+"const $=i=>document.getElementById(i);\n/** Loads the page again on the other map, behind the film, and comes back to the same place: ou = a page of the menu, code = a room of friends, lance = the match that must start by itself. */\nexport function va(i,{ou='br',code='',hote='',lance=''}={}){if(!DEUX&&!CHOIX&&i!==3)return;mem('cz_ile',String(i));if(i===3)try{sessionStorage.cz_m2='1'}catch{}try{sessionStorage.cz_retour=JSON.stringify({ou,hote,code,lance})}catch{}const e=$('charge');if(e){$('texte').textContent=ILES[i].t+' : on charge la carte…';$('barre').style.width='4%';e.style.background='';e.style.display='flex'}\n // The mark of a crash: this time the page goes away on purpose.\n try{delete localStorage.cz_ouvert}catch{}setTimeout(()=>{if(window.cz)window.cz.free=true;if(code)location.hash='ami='+code;else if(/ami=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);location.reload()},420)}\n/** What the page had promised before it loaded again: {ou, hote, code, lance}, once. */\nexport function retour(){try{const r=JSON.parse(sessionStorage.cz_retour??'null');delete sessionStorage.cz_retour;if(r?.lance)deja=1;return r}catch{return null}}\n/** The two big pictures of the page « Battle Royale », and the die. */\nexport const choix=(url,salle)=>{if(!DEUX)return'';const h=hasard();return`<div class=\"iles${h?' de':''}\"><h4>${salle?'La map de l’hôte compte pour tous':h?'Tirée au sort à chaque partie':'Choisis ta map'}</h4><button class=\"sort${h?' ici':''}\" data-ile=\"0\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/>${[[8,8],[16,8],[12,12],[8,16],[16,16]].map(([x,y])=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"1.7\" fill=\"currentColor\"/>`).join('')}</svg>Au hasard</button>${[1,2].map(i=>`<button data-ile=\"${i}\" class=\"${i===ILE&&!h?'ici':''}\" style=\"background-image:url(${url(F[ILES[i].im]?ILES[i].im:fichier('carte.webp',i))})\"><span><b>${ILES[i].t}</b><small>${ILES[i].s}</small></span>${i===ILE&&!h?'<em>EN PLACE</em>':''}</button>`).join('')}</div>`};\nexport const STYLE=STYLE2+`#menu .iles{position:absolute;left:var(--m);bottom:262u;display:flex;flex-wrap:wrap;gap:10u;width:800u}#menu .iles h4{width:100%;margin:0 0 2u}#menu .iles button{position:relative;width:390u;height:212u;border:1px solid var(--li);background:center/cover}#menu .iles button:after{content:\"\";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,9,.92),rgba(6,8,9,0) 62%)}#menu .iles button:hover{border-color:#fff}#menu .iles .ici{box-shadow:0 6u var(--ac)}#menu .iles span{position:absolute;z-index:1;left:18u;right:14u;bottom:12u;text-align:left}#menu .iles b{display:block;font-weight:700;font-size:42u;line-height:1;text-transform:uppercase}#menu .iles .sort{position:absolute;right:10u;top:-9u;display:flex;align-items:center;gap:8u;width:auto;height:33u;padding:0 14u;background:rgba(10,13,15,.72);font:700 18u/1 var(--titre,inherit);text-transform:uppercase;letter-spacing:.03em;color:#e8ecec}#menu .iles .sort:after{display:none}#menu .iles .sort svg{width:21u;height:21u}#menu .iles .sort.ici{background:var(--ac);color:var(--acn);box-shadow:none;border-color:var(--ac)}#menu .iles small{display:block;margin-top:5u;font:500 17u/1.25 var(--texte);color:#d3d9d9}#menu .iles em{position:absolute;z-index:1;right:0;top:0;padding:4u 12u;background:var(--ac);color:var(--acn);font-style:normal;font-weight:700;font-size:16u;letter-spacing:.05em}\n@media(max-height:480px){#menu .iles{bottom:136u;width:520u}#menu .iles h4{display:none}#menu .iles .sort{top:-38u;right:auto;left:0}#menu .iles button{width:252u;height:112u}#menu .iles b{font-size:29u}#menu .iles small{display:none}}`;\n",
+""
+]
+],
+"industrie.js": [
+[
+"/** Materials without a picture of their own. */\nexport const SANS_IMAGE=/^ind_(verre|lampe|noir|braise)/;\n",
+""
+],
+[
+"/** What the maker of the world gives in his list of materials: three pictures by name (some are those of the houses, already on the card). */\nexport const IMAGES={ind_enduit:'kit_crepi',ind_bois:'kit_bois_peint',ind_fer:'kit_fer',ind_zinc:'kit_zinc',ind_brique:'kit_brique',ind_brique_claire:'kit_brique_claire',ind_planches:'kit_planches',ind_poutre:'kit_poutre',ind_flaque:'ind_signes'};\n",
+""
+]
+],
+"insignes.js": [
+[
+")):'')],\n ['Montambre',{a:'or',b:",
+")):'')],\n ['Le Sommet',{a:'or',b:"
+]
+],
+"jeu.js": [
+[
+"railway} from './train.js';import {M2,",
+""
+],
+[
+"import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';\nimport {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';\n",
+""
+],
+[
+"ILE,ILES,SOL,fichier,oublie,retour,va,hasard,autre",
+"MAP,SOL,oublie"
+],
+[
+"Case()]:br?[ILES[ICI].t,'BATTLE R",
+"Case()]:br?[MAP.t,'BATTLE R"
+],
+[
+"M2&&DEMI>768?DEMI*3.4:ILE===2?2600:1600",
+"DEMI*3.4"
+],
+[
+"st VERSION=[1,2].flatMap(i=>['placements",
+"st VERSION=[0,0,0,...['placements"
+],
+[
+"fichier(n,i)]?bytes(fichier(n,i)).length:0))",
+"n]?bytes(n).length:0)]"
+],
+[
+"ap=0,bolt=0,turnX=0,turnY=0,dist=7,wet=f",
+"ap=0,bolt=0,dist=7,wet=f"
+],
+[
+" des morts':ILES[ICI].t,p:[k?.s,h",
+" des morts':MAP.t,p:[k?.s,h"
+],
+[
+"const i=autre();if(i)va(i,{lance:m});else ",
+""
+],
+[
+"row e}):q};\nif(M2)viseur({mc:$",
+"row e}):q};\nviseur({mc:$"
+],
+[
+"lane.d.x*o);if(M2)decolle(plan",
+"lane.d.x*o);decolle(plan"
+],
+[
+");const TR=(M2?boucle:railway)({W,scene,b",
+");const TR=(boucle)({W,scene,b"
+],
+[
+".move(d);if(M2&&mode==='sol'",
+".move(d);if(mode==='sol'"
+],
+[
+".id===id).t:ILES[ICI].t;if(!doux)",
+".id===id).t:MAP.t;if(!doux)"
+],
+[
+"SION,ile:ICI,va,finir:()=>S",
+"SION,ile:ICI,finir:()=>S"
+],
+[
+"ile(i){const r=NET.room,s=r&&r.etat!=='rien';if(s&&!r.hote){MENU.dit?.('C’est l’hôte de ta salle qui choisit la map');return}hasard(i===0);if(!i||i===ICI){MENU.draw();return}s?NET.ile(i):va(i)},tirage(m){const r=NET.room,s=r&&r.etat!=='rien',i=s&&!r.hote?0:autre();if(i)s?NET.ile(i):va(i,{lance:m});return!!i},",
+""
+],
+[
+"=body.start;if(M2){const q=TY.",
+"=body.start;{const q=TY."
+],
+[
+"1024/897:big||!M2?PX:1024/153",
+"1024/897:big?PX:1024/153"
+],
+[
+"m?2.3:3.600:M2?1.7135:1;W.ic=1/f;mp",
+"m?2.3:3.600:1.7135;W.ic=1/f;mp"
+],
+[
+"else{W.ic=1;M2?mp.drawImage",
+"else{W.ic=1;mp.drawImage"
+],
+[
+"*kx,COTE*kx):mp.drawImage(map,0,0)}BR.chart(mp",
+"*kx,COTE*kx)}BR.chart(mp"
+],
+[
+"\n  if(!small&&M2&&BR.G.on&&!",
+"\n  if(!small&&BR.G.on&&!"
+],
+[
+"(!small&&big&&M2)noms2(mp,u,",
+"(!small&&big)noms2(mp,u,"
+],
+[
+".draw(dt,e);if(M2){TY.draw(dt,e",
+".draw(dt,e);TY.draw(dt,e"
+],
+[
+"lane:null,W)}BR.BU.draw(d",
+"lane:null,W);BR.BU.draw(d"
+],
+[
+"SOL.bord,l2=M2?limite(q):0,X=l2?l2[0]:",
+"SOL.bord,l2=limite(q),X=l2?l2[0]:"
+],
+[
+"le:ICI,lieu:ILES[ICI],phone,url:n",
+"le:ICI,lieu:MAP,phone,url:n"
+],
+[
+",phone,lieu:ILES[ICI],travelTo,co",
+",phone,lieu:MAP,travelTo,co"
+],
+[
+"{const r=retour();if(r?.ou&&!C.isNew)MENU.go(r.ou);if(r?.lance&&!C.isNew)setTimeout(()=>{if(started||BR.G.on)return;begin(r.lance);if(!phone)resume()},Math.max(1300,4300-performance.now()));if(r?.hote)NET.rouvre(r.hote);if(r?.code)NET.patient=performance.now()+9e4}",
+""
+]
+],
+"jouer.js": [
+[
+",mots,ligne,colonnes,suite,ombre,fond,p} from './",
+",mots,ligne,suite,p} from './"
+],
+[
+"import {nomArme} from './noms_armes.js';\n",
+""
+],
+[
+"function page(){const v=voie(),r=X.groupe(),hors=k=>!!r&&mode(k)&&!mode(k).net,k=me.classes?.[me.choix];\n return`<div class=\"a-jouer\">${v[4]?fond(v[4],v[1],{l:v[5]}):''}${v[4]?ombre():''}${v[4]?'':grand(v[1],{l:v[5]})}`+mots(VOIES().map(w=>[w[1],`data-voie=\"${w[0]}\"`,{ici:w===v||w[0]===v[0],note:w[2],hors:hors(w[0])}]))\n +suite(action('Lancer la partie','data-partir=\"1\"')+(v[6]?v[6]():'')+`<span class=\"a-voix\">${hors(v[0])?'Pas encore possible avec des amis':v[3]}</span>`)\n +colonnes([[`Défis du jour, encore ${X.left()}`,defis()],leger(),['Classe en main',`<p><b>${esc(k?.nom??'Ma classe')}</b><i>${me.classe.map(nomArme).join(', ')}</i></p><p>${lien('Changer de classe','data-tab=\"arsenal\"')}</p>`,'cla'],escouade()])\n +`</div>`+X.bas([['Entrée','Lancer'],['F','Filtre'],['I','Inviter'],['A','Onglet d’avant'],['E','Onglet d’après']],'<div class=\"petits\"><button data-go=\"sol\">Entraînement libre</button></div>')}\n/** Starts what is chosen on the page. */\nfunction lance(){const k=voie()[0];if(k==='zombies'){X.zombies(lieu());return}X.lance(k==='esc'&&me.vu.tournoi&&mode('tournoi')?'tournoi':k)}\n/** The clicks of the page and of its windows; true when nothing else has to be done. */\nfunction clic(d){if(d.voie){if(d.voie===voie()[0])lance();else{me.vu.voie=d.voie;C.save();X.draw()}return true}if(d.partir){lance();return true}if(d.tournoi!==undefined){me.vu.tournoi=+d.tournoi;C.save();X.draw();return true}if(d.zlieu){me.vu.zlieu=d.zlieu;C.save();X.draw();return true}return false}\n",
+""
+]
+],
+"kit.js": [
+[
+"]=o};\nconst MX=new T.Matrix4,MQ=new T.Qua",
+"]=o};\nconst MQ=new T.Qua"
+]
+],
+"lac.js": [
+[
+"What is left of the lake behind the dam of Malrive, and the thin sheet that runs down its spillway. Everywhere else the water stays at height 0.\nimport * as T from 'three';\nlet L=null,",
+"The waters of the great map: height of the water at a point; 0 (the sea) everywhere else.\nlet "
+],
+[
+"q (PL.lac): {x, y: the middle (east, north), z: height of the water, tour: degrees, b: [u0, v0, u1, v1] the box in its own axes, filet: rows [x0, x1, y, z] in the axes of the dam, base: [x, y, z, turn] of the dam}. */\nexport function lac(q){if(!q){L=null;return}const a=q.tour*Math.PI/180;L={...q,c:Math.cos(a),s:Math.sin(a)}}\n/** ",
+""
+],
+[
+"The small maps lie far from this box. ",
+""
+],
+[
+"{if(NIV2&&!NIV2.non)return NIV2(x,z);if(!L)return 0;const X=x-L.x,Y=-z-L.y,u=X*L.c+Y*L.s,v=-X*L.s+Y*L.c;return u>L.b[0]&&u<L.b[2]&&v>L.b[1]&&v<L.b[3]?L.z:0};\n/** No grass under the water: M is the picture of nature.js, four numbers a metre. */\nexport const sansHerbe=(f,terre)=>(M,N)=>{f?.(M,N);if(!L)return;const r=Math.hypot(Math.max(-L.b[0],L.b[2]),Math.max(-L.b[1],L.b[3]))|0;for(let i=Math.max(0,448-L.y-r|0);i<Math.min(N,448-L.y+r|0);i++)for(let j=Math.max(0,L.x+448-r|0);j<Math.min(N,L.x+448+r|0);j++){const x=j-448,z=i-448,e=niveau(x,z);if(e&&terre(x,z)<e+.12)M[(i*N+j)*4]=0}};\n/** The two sheets of water. eau: the matter of the river, which reads its depth from its own height. */\nexport function nappes({eau,ondes,temps,ombre}){const g=new T.Group;if(!L)return g;const[a,b,c,d]=L.b,o=new T.Mesh(new T.PlaneGeometry(c-a,d-b).rotateX(-Math.PI/2).translate((a+c)/2,0,-(b+d)/2),eau);o.rotation.y=L.tour*Math.PI/180;o.position.set(L.x,L.z,-L.y);o.receiveShadow=ombre;o.renderOrder=2;o.name='Lac';g.add(o);\n const F=L.filet;if(F){const P=[],U=[],X=[];let l=0;F.forEach(([x0,x1,y,z],i)=>{if(i)l+=Math.hypot(y-F[i-1][2],z-F[i-1][3]);for(let k=0;k<=4;k++){const x=x0+(x1-x0)*k/4;P.push(x,z+.05,-y);U.push(x-x0,l);if(k<4&&i<F.length-1){const n=i*5+k;X.push(n,n+5,n+1,n+1,n+5,n+6)}}});\n  const q=new T.BufferGeometry;q.setAttribute('position',new T.Float32BufferAttribute(P,3));q.setAttribute('uv',new T.Float32BufferAttribute(U,2));q.setIndex(X);q.computeVertexNormals();\n  const m=new T.MeshStandardMaterial({color:0xffffff,roughness:.16,metalness:0,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:T.DoubleSide});m.name='Filet';m.defines={USE_UV:''};\n  m.onBeforeCompile=s=>{s.uniforms.on={value:ondes};s.uniforms.temps=temps;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\\nuniform sampler2D on;uniform float temps;').replace('#include <map_fragment>',`{vec2 p=vUv;float a=texture2D(on,vec2(p.x*.17,p.y*.021-temps*.11)).x,b=texture2D(on,vec2(p.x*.43+.3,p.y*.05-temps*.21)).y,f=smoothstep(.50,.72,a*.6+b*.45),e=smoothstep(0.,.9,p.x)*smoothstep(${(F[0][1]-F[0][0]).toFixed(2)},${(F[0][1]-F[0][0]-.9).toFixed(2)},p.x);diffuseColor=vec4(mix(vec3(.10,.17,.16),vec3(.62,.68,.68),f),e*(.42+.45*f));}`)};\n  const w=new T.Mesh(q,m);w.position.set(L.base[0],L.base[2],-L.base[1]);w.rotation.y=L.base[3]*Math.PI/180;w.receiveShadow=ombre;w.renderOrder=3;w.name='Filet';g.add(w)}\n return g}\n",
+"NIV2&&!NIV2.non?NIV2(x,z):0;\n"
+]
+],
+"largages.js": [
+[
+"on choix(a){const z=G.next??G.zone;let b=null,s",
+"on choix(a){let b=null,s"
+]
+],
+"lieux_g2.js": [
+[
+"}}return L}\nexport const DIT=()=>BULBES;\n",
+"}}return L}\n"
+]
+],
+"liste.js": [
+[
+"import {cartes2} from './m2j_choix.js';",
+""
+],
+[
+"${k==='br'?cartes2(ligne,!X.salle?.()||X.salle().hote!==false):''}",
+""
+]
+],
+"loot.js": [
+[
+"keep=new Map,shown=[];const box=n",
+"keep=new Map;const box=n"
+]
+],
+"m2.js": [
+[
+".on false).\nimport * as T from 'three';\nimport {RN,r",
+".on false).\nimport {RN,r"
+],
+[
+"/** A whole day in this many seconds. */\nexport const JOUR=720;\n",
+""
+],
+[
+"d??(RN.ile?'Montambre 2':'')} ${RN.",
+"d??(RN.ile?'grande map':'')} ${RN."
+]
+],
+"m2j_base.js": [
+[
+",mem=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch{}},tab=(k,v)=>{try{if(v===undefined)return sessionStorage[k];sessionStorage[k]=v}catch{}};\n/** true on the day MONTAMBRE 2 is finished: it takes the place of the first one for everybody, and there is no choice any more (order of 28 Dec). Until then only whoever comes by the address …/#m2 does, for as long as his tab is open. */\nexport const OUVERTE=!!window.M2_OUVERTE;/* the page of the link says it (outils/lien.py, --normal) */\nif(/^#m2/.test(location.hash)&&!tab('cz_m2')){tab('cz_m2','1');/* he came for it: it is the one in place, until he chooses */mem('cz_ile','3')}\n/** The files of the map are in this link. */\nexport const LA=!!F['m2_placements.json'];\n/** May the choice be shown? */\nexport const CHOIX=LA&&!OUVERTE&&tab('cz_m2')==='1';\n",
+";\n"
+],
+[
+"LA&&OUVERTE||CHOIX&&mem('cz_ile')==='3';\n/** 1: the island, 2: Montambre, 3: Montambre 2",
+"true;\n/** 3: the great map (1 and 2 were the old ones)"
+],
+[
+"t const ICI=M2?3:F['hauteur_2.bin']?2:1;\n/** The sk",
+"t const ICI=3;\n/** The sk"
+],
+[
+" const DEMI=M2?(COTE27-1)/2:448,COTE=DEMI*2",
+" const DEMI=(COTE27-1)/2,COTE=DEMI*2"
+],
+[
+"t const ECH=M2?DEMI/768:1,GRANDE=ECH>",
+"t const ECH=DEMI/768,GRANDE=ECH>"
+],
+[
+"e:1.32,bord:M2?DEMI:768,ciel:GRANDE?Math.round(3",
+"e:1.32,bord:DEMI,ciel:Math.round(3"
+],
+[
+"0*DEMI/1024):236,mur:GRANDE?280:200,cime:176,de",
+"0*DEMI/1024),mur:280,cime:176,de"
+],
+[
+"GRANDE?45*DEMI/1024:M2?60:48,LARGAGE=GRANDE?1100*DEMI/1024:M2?820:430",
+"45*DEMI/1024,LARGAGE=1100*DEMI/1024"
+],
+[
+"nst PHASES2=GRANDE?[[65,100,640",
+"nst PHASES2=[[65,100,640"
+],
+[
+":[[120,80,500,2],[85,80,300,4],[70,70,165,7],[55,50,75,11],[35,40,20,16],[15,45,1.5,20]]",
+""
+],
+[
+"GRANDE?{x:0,z:0,r:1040}:M2?{x:-11,z:55,r:826}:{x:0,z:0,r:530}",
+"{x:0,z:0,r:1040}"
+],
+[
+"[2]??.6);if(!GRANDE||!B?.length)r",
+"[2]??.6);if(!B?.length)r"
+],
+[
+"ion prend(){if(!M2)return;for(const n ",
+"ion prend(){for(const n "
+]
+],
+"m2j_carte.js": [
+[
+"mp.\nimport {M2,PX,DEMI,VOL}",
+"mp.\nimport {PX,DEMI,VOL}"
+],
+[
+"ance.now()){if(!M2)return;if(!on){if(e",
+"ance.now()){if(!on){if(e"
+]
+],
+"m2j_chemins.js": [
+[
+"import {M2} from './m2j_base.js';\n",
+""
+],
+[
+"on guide(o){if(!M2)return null;const{W,PL}=",
+"on guide(o){const{W,PL}="
+],
+[
+"if(l){const P=l.B,f=TYRO.pied(",
+"if(l){const f=TYRO.pied("
+]
+],
+"m2j_train.js": [
+[
+"g.y)),SPEED),TOUR=N;\nconst at=(",
+"g.y)),SPEED);\nconst at=("
+],
+[
+"u0),arret=0,dep=0,tours=0,horn",
+"u0),arret=0,tours=0,horn"
+],
+[
+" cache=false,dit=-1,calage=0;fu",
+" cache=false,calage=0;fu"
+]
+],
+"m2j_tyro.js": [
+[
+"import {M2} from './m2j_base.js';\n",
+""
+],
+[
+" tyro(c){if(!M2||!c.W.PL.tyro",
+" tyro(c){if(!c.W.PL.tyro"
+]
+],
+"m2j_zone.js": [
+[
+"e).\nimport {M2,DEPART,ECH,GRANDE,DEMI,regle}",
+"e).\nimport {DEPART,ECH,DEMI,regle}"
+],
+[
+"GRANDE?Math.ceil(DEMI*.146)*10:1100",
+"Math.ceil(DEMI*.146)*10"
+],
+[
+"e */const w=GRANDE?h+r*5*max(0,",
+"e */const w=h+r*5*max(0,"
+],
+[
+"part(x,y,r)):h;if(w<d){d=w",
+"part(x,y,r));if(w<d){d=w"
+],
+[
+"c};if(c.m>=(GRANDE?1150:900)*ECH)break}",
+"c};if(c.m>=(1150)*ECH)break}"
+],
+[
+" pose(PL,W){if(M2)regle(PL.zon",
+" pose(PL,W){regle(PL.zon"
+],
+[
+".depart);if(M2&&PL.zone)TERR",
+".depart);if(PL.zone)TERR"
+],
+[
+"-DEPART.z)>(GRANDE?DEPART.r*.82:680)||!TERRE.fi",
+"-DEPART.z)>(DEPART.r*.82)||!TERRE.fi"
+]
+],
+"mains25.js": [
+[
+"Q(),Q(),Q()],n=COTES[f.c].p0,q=Q(),a=V()",
+"Q(),Q(),Q()],q=Q(),a=V()"
+]
+],
+"matiere_armes.js": [
+[
+",'ARMURERIE DE MONTAMBRE','MANUFACTU",
+",'ARMURERIE DU PORT','MANUFACTU"
+],
+[
+";t++){const a=t*9,lx=[0,1,2].m",
+";t++){const lx=[0,1,2].m"
+],
+[
+"/** Everything at once (benches, loading screens). */\nexport function finit(){while(file.length)file.shift()()}\n",
+""
+]
+],
+"matieres_g2.js": [
+[
+"x0=X[0]-.12,y0=X[1],z0=X[2]-.12,",
+"x0=X[0]-.12,z0=X[2]-.12,"
+]
+],
+"menu.js": [
+[
+"{persos,euro,EUROS,nomBeau,cha",
+"{persos,euro,nomBeau,cha"
+],
+[
+"keyNames={},filtre=false,venu='jouer'",
+"keyNames={},venu='jouer'"
+],
+[
+"aw()}\nconst net=()=>c.net,salle=()=>{c",
+"aw()}\nconst salle=()=>{c"
+],
+[
+";if(ou==='br'&&c.tirage(m))return",
+""
+],
+[
+"if(d.ile){c.ile(+d.ile);return}",
+""
+]
+],
+"modes.js": [
+[
+",H=(x,y)=>v3(x,W.terrain(x,-y),-y)",
+""
+],
+[
+"3,400,null);const q=V.plant;V.plant=null",
+"3,400,null);V.plant=null"
+]
+],
+"modes_plus.js": [
+[
+"import {v3} from './monde.js';\n",
+""
+]
+],
+"monde.js": [
+[
+"s';\nimport {ILE,SOL,uMonts} ",
+"s';\nimport {SOL,uMonts} "
+],
+[
+"t {DEMI,COTE,M2} from './m2",
+"t {DEMI,COTE} from './m2"
+],
+[
+"lointain} from './horizon.js';\nimport {fusion,carreaux,",
+""
+],
+[
+"js';import {lac,niveau,nappes,sansHerbe} from './la",
+"js';import {niveau} from './la"
+],
+[
+"import {villages} from './villages.js';\n",
+""
+],
+[
+"s';\nimport {creuse,poseVilles,campagne,dal",
+"s';\nimport {campagne,dal"
+],
+[
+"import {matiereMag} from './magasin2.js';\n",
+""
+],
+[
+"import {POSES} from './charge_liste.js';",
+""
+],
+[
+"Hq=M2?null:new Uint16Array(bytes('hauteur.bin').buffer),",
+""
+],
+[
+"for(let i=0;i<H.length&&!M2;i++)H[i]=Hq[i]/65535*(SOL.haut-SOL.bas)+SOL.bas;",
+""
+],
+[
+"n=(x,z)=>{if(M2&&(x>DEMI+400|",
+"n=(x,z)=>{if(x>DEMI+400|"
+],
+[
+"|z<-DEMI-400))return -15;",
+"|z<-DEMI-400)return -15;"
+],
+[
+"const garde=M2&&!o.libre&&pr",
+"const garde=!o.libre&&pr"
+],
+[
+")();\nlet sol,ombre,terre,roche",
+")();\nlet sol=null,ombre=null,terre,roche"
+],
+[
+"=async()=>{[sol,ombre,terre,roche]",
+"=async()=>{[terre,roche]"
+],
+[
+"M2?null:tex('sol.webp',0,{clamp:1,full:1}),M2?null:tex('ombre.webp',0,{clamp:1,full:1}),",
+""
+],
+[
+";if(!M2){uSol.value=sol;uOmbre.value=ombre}",
+""
+],
+[
+";if(top<-6&&ILE<2)continue;\n ",
+";if(top<-6&&false)continue;\n "
+],
+[
+" ----------\nif(M2)await la(['m",
+" ----------\nawait la(['m"
+],
+[
+"nts.json');\nlac(ILE===2?PL.lac:null);const base={",
+"nts.json');\nconst base={"
+],
+[
+"VIEUX=/^(maison|etage|residence|immeuble|commerce|garage|epicerie|mairie|manoir|villa|chalet|isba|longere|ferme_|vieille|grange|bricole|cabane|cabanon|baraque|caserne|station|controle|depot|entrepot|hangar|usine|prefa|hall_acier|halle|bunker|mirador|guet|poste_radar|silo)/,",
+""
+],
+[
+";}`}\n    if(ILE===2&&kind!=='in'&",
+";}`}\n    if(kind!=='in'&"
+],
+[
+"n)?'w':'')+(ILE===2&&n==='Beton'?",
+"n)?'w':'')+(n==='Beton'?"
+],
+[
+"temps,neige:ILE===2?{blanc:uOmbr",
+"temps,neige:{blanc:uOmbr"
+],
+[
+"onts:uMonts}:null};\n// ------",
+"onts:uMonts}};\n// ------"
+],
+[
+"if(!M2&&ILE===2&&F['sol_paves_col.webp']){SM=creuse(PL,H,N,A);for(let i=0;i<half.length;i++)half[i]=T.DataUtils.toHalfFloat(H[i]);hauteur.needsUpdate=true;NAT.masque.dans=sansHerbe(SM.masque,terrain)}",
+""
+],
+[
+">0);await Q;if(M2){const q=awa",
+">0);await Q;{const q=awa"
+],
+[
+"&&q[m].every(n=>M2||POSES.has(n)||!PL.inst[n]&&VIEUX.test(n))",
+""
+],
+[
+" walls */if(M2&&!petite&&!wi",
+" walls */if(!petite&&!wi"
+],
+[
+"ILE===2?portee(p,a.bin):undefined",
+"portee(p,a.bin)"
+],
+[
+"atrix=im;if(ILE===2&&k.tree?/^Feu",
+"atrix=im;if(k.tree?/^Feu"
+],
+[
+"Color=ic;if(ILE===2&&/^(far|loin)",
+"Color=ic;if(/^(far|loin)"
+],
+[
+"??1);if(PEAU&&ILE===2)QUAI=await ",
+"??1);if(PEAU)QUAI=await "
+],
+[
+"uit(cam);if(M2&&!here){VIE.t",
+"uit(cam);if(!here){VIE.t"
+],
+[
+"r(x,z,y){if(M2&&!petite)retu",
+"r(x,z,y){if(!petite)retu"
+],
+[
+"oad(X,Z)&&!(M2&&!petite&&flo",
+"oad(X,Z)&&!(!petite&&flo"
+],
+[
+"M2?ILE2.avant().filter(n=>F[n]?.attend):[...besoin(PL.inst),...Object.keys(F).filter(n=>F[n]?.tard===2||F[n]?.tard===4&&!/^(esc_|plus_maison_kit)/.test(n)),'horizon_2.bin']",
+"ILE2.avant()"
+],
+[
+"const coupe=()=>new Promise(r=>setTimeout(r,0));",
+""
+],
+[
+"recharger');if(M2){await arrive",
+"recharger');await arrive"
+],
+[
+";return}\nconst p=(a,b)=>x=>avance('bati',a+(b-a)*Math.min(1,x),1);/* the ground needs none of the files: it is made while they come (once, whatever the line does) */const tel=arrive(grands());tel.catch(()=>{});const sol0=vallee.sol??=relief(0,14);try{await tel}catch(e){await sol0;throw e}ratee=true;avance('bati',0,1);await sol0;window.CZ_MARQUE?.('br fichiers');\nif(ILE===2&&!phone){await ouvre(Object.keys(PL.inst).filter(n=>A[n]?.pied));await souffle();accroche({inst:PL.inst},A,terrain,1e9);await coupe()}part=p(.06,.62);window.CZ_MARQUE?.('br façades');await build(PL.inst);window.CZ_MARQUE?.('br maisons');part=null;avance('bati',.62,1);await coupe();NAT.masque(H,PL.inst,A,PL.routes,HOUSE,null);await coupe();\nawait tarmac(PL.routes,PL.ponts,fixed);avance('bati',.66,1);await coupe();if(SM)await poseVilles(SM,{tex,phone:phone||LEGER,to:fixed,ombre:uOmbre});avance('bati',.70,1);await coupe();\nwindow.CZ_MARQUE?.('br routes');for(const[i,d]of(PL.dalles??[]).entries()){if(SM?.paves.has(i))continue;await slab(d,fixed,i);fixed.children.at(-1).renderOrder=.5}avance('bati',.72,1);await coupe();\nif(ILE===2){part=()=>avance('bati',.8,1);await villages({A,skinOf,terrain,road,build,tex,material,extra:fixed,shot},PL,phone);part=null;await coupe();fusion(fixed);await coupe();C4=carreaux(chunks,fixed);await coupe()}if(ILE===2&&PL.lac)fixed.add(nappes({eau:water,ondes:waves,temps,ombre:!phone}));if(ILE===2)fixed.add(lointain(bytes,{uC:NAT.uC,uR:NAT.uR,sol:uSol,ombre:uOmbre,phone}));\n/* the ground, the streets and the far mountains of the island: once on the card, nobody in the page reads them again (one walks on H, on the roads and on the solids) */if(ILE===2){const rends=o=>{const g=o.geometry;if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!g)return;if(!g.boundingSphere)g.computeBoundingSphere();for(const b of[...Object.values(g.attributes),g.index])if(b&&!b.isInstancedBufferAttribute&&!b.isInterleavedBufferAttribute&&b.usage===T.StaticDrawUsage)b.onUpload(rend)};for(const c of chunks)c.levels.forEach(l=>rends(l.object));for(const o of fixed.children)if(/^(rues |Lointain)/.test(o.name)||/^(rues |Lointain)/.test(o.material?.name??''))o.traverse(rends)}\nbatie=true;ratee=false;avance('bati',1,1);setTimeout(()=>peaux().catch(e=>console.warn('peaux',e)),1200)",
+""
+],
+[
+"Monts.value=ILE===2?1:0;NAT.ile();v",
+"Monts.value=1;NAT.ile();v"
+]
+],
+"nage.js": [
+[
+"froid=0,dehors=9,rides=0,amorce=0",
+"dehors=9"
+],
+[
+"-----\nconst G={},SO=v3(),vert",
+"-----\nconst SO=v3(),vert"
+]
+],
+"nature.js": [
+[
+"port {uMonts,ILE} from './il",
+"port {uMonts} from './il"
+],
+[
+"f3=(a,n=3)=>a.map(v=>v.toFixed(n)).join(','),",
+""
+],
+[
+"f(ro>.01){${ILE===2?'vec3 tn=pow",
+"f(ro>.01){${'vec3 tn=pow"
+],
+[
+":'vec2 g=vec2(w.x*.8+w.y*.6,vW.y*1.25)*.17;vec3 r1=mix(texture(mc,vec3(g,6.)).rgb,texture(mc,vec3(w*.13,6.)).rgb,.35);vec3 r2=texture(mr,vec3(g,6.)).xyz;'",
+""
+],
+[
+"5*fz);${NEUF&&ILE===2?'{float li=",
+"5*fz);${NEUF?'{float li="
+],
+[
+"{...m.inst},P=[],G=new Map,ke",
+"{...m.inst},G=new Map,ke"
+],
+[
+"oFixed(2)}${ILE===2?'*(1.-smooth",
+"oFixed(2)}${'*(1.-smooth"
+],
+[
+"5)/897.).b))':''};diffuseCo",
+"5)/897.).b))'};diffuseCo"
+]
+],
+"nav_esc.js": [
+[
+"nt32Array(T),plus=new Float32Array(T);let gen=0,h",
+"nt32Array(T);let gen=0,h"
+]
+],
+"nuages.js": [
+[
+"0,0],[0,0]],E=null,dep=0,dette=",
+"0,0],[0,0]],dep=0,dette="
+]
+],
+"pages.js": [
+[
+"mport {CAMOS,RARES} from './ca",
+"mport {CAMOS} from './ca"
+],
+[
+"esc=t=>String(t??'').replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m])),",
+""
+]
+],
+"pages_vie.js": [
+[
+"on,lien,mots,ligne,colonnes,su",
+"on,lien,mots,colonnes,su"
+],
+[
+"ort {MONTRES,MODELES} from './mo",
+"ort {MONTRES} from './mo"
+],
+[
+"*var(--u))`,s=(n,t,q=t+'s')=>n>1?q:t,pl=n=>n>1?'s",
+"*var(--u))`,pl=n=>n>1?'s"
+]
+],
+"pas.js": [
+[
+"import {v3} from './monde.js';\n",
+""
+]
+],
+"piste.js": [
+[
+",sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}",
+""
+],
+[
+"const p4=new T.Vector4,pl0=new T.Plane,q4=new T.Vector4,vp=new T.Matrix4;\n",
+""
+],
+[
+",passe:-70};let last=0;\nfunction vi",
+",passe:-70};\nfunction vi"
+]
+],
+"portes.js": [
+[
+"w Set,wait=0,hint='';\n/** One se",
+"w Set,wait=0;\n/** One se"
+]
+],
+"quad.js": [
+[
+"quad'});let near2=null,tour=0;AI.S.",
+"quad'});let tour=0;AI.S."
+],
+[
+"h.cos(q.yaw),z=t1;for(const[x",
+"h.cos(q.yaw);for(const[x"
+]
+],
+"ralenti.js": [
+[
+"VIF=2,SOL=4,CACHE=8,NADE=16,GRIF",
+"VIF=2,SOL=4,NADE=16,GRIF"
+]
+],
+"recharges.js": [
+[
+"ughness:.6}),CG={};\n /** One c",
+"ughness:.6});\n /** One c"
+],
+[
+"t i=seg(L,t),n=L.length,A=[L[i-1],L",
+"t i=seg(L,t),A=[L[i-1],L"
+],
+[
+";const F=K.F,l=F.fam;let t;\n  if",
+";const F=K.F;let t;\n  if"
+],
+[
+"=F.long??.08,l=F.fam,D=.30;const T1=F.",
+"=F.long??.08;const T1=F."
+],
+[
+" ----------\n const bq=new T.Quaternion;\n /** Turns t",
+" ----------\n \n /** Turns t"
+]
+],
+"regles.js": [
+[
+"';import {M2,PX,PHASES2,DEP",
+"';import {M2,PHASES2,DEP"
+]
+],
+"rendu.js": [
+[
+"ort {M2,ECH,GRANDE,DEMI} from '",
+"ort {M2,ECH,DEMI} from '"
+],
+[
+"l maps */on:M2||!window.CZ_TEL,/** the gre",
+"l maps */on:true,/** the gre"
+],
+[
+"GRANDE?630-1500*DEMI/1024:60:300,far:h?GRANDE?630+1500*DEMI/1024:2600",
+"630-1500*DEMI/1024:300,far:h?630+1500*DEMI/1024"
+],
+[
+"();s.bias=h?GRANDE?-1.33/DEMI:-.0016:-.0006;s.no",
+"();s.bias=h?-1.33/DEMI:-.0006;s.no"
+]
+],
+"reseau.js": [
+[
+"uvement.js';import * as T from 'three';\nimport {v3}",
+"uvement.js';\nimport {v3}"
+],
+[
+"'non','salle','ile','charge','oui','reg",
+"'non','salle','oui','reg"
+],
+[
+"if(/^(duo|trio|versus)$/.test(r.m)&&r.i&&r.i!==(g.ile??1)&&r.k&&r.e!=='partie'&&!(N.seul&&g.BR.G.on)){if(hostLink)hubb.send({k:'charge'},hostLink);g.va(r.i,{code:r.k});return}if(/^(duo|trio|versus)$/.test(r.m)&&r.i&&r.i!==(g.ile??1)){quitterSalon('Cette salle joue sur l’autre map.');return}",
+""
+],
+[
+"/** The host goes to the other map: the guests load it too, and everybody meets again in the same room. */\nfunction ile(i){const c=R?.host&&R.prive?R.code:'';const L=c?R.J.filter(j=>j.link):[];if(L.length)hubb.send({k:'ile',i,c},L.map(j=>j.link));setTimeout(()=>g.va(i,{hote:c&&[c,...L.map(j=>j.nom)]}),c?300:0)}\n",
+""
+],
+[
+",absent=nom=>{const r=R;(r.absents??=new Set).add(nom);attend();setTimeout(()=>{if(R===r&&r.absents?.delete(nom)&&r.etat==='salon'){attend()||(r.message='');count();publish()}},9e4)};\n/** h: the code, then the names of those who were there. */\nconst rouvre=h=>{const[code,...L]=[h].flat(),p=creer({mode:'',ami:true,code});L.forEach(absent);UI.open();return p};\n",
+";\n"
+],
+[
+"  case'charge':absent(j.nom);break;\n",
+"  \n"
+],
+[
+"case'ile':if(N.seul&&g.BR.G.on)quitterSalon();else g.va(o.i,{code:o.c});break;",
+""
+],
+[
+"re,chercher,ile,rouvre,pret,regler,",
+"re,chercher,pret,regler,"
+],
+[
+"while(!await rejoindre(c)&&performance.now()<(N.patient??0)&&!R){say('Ton ami charge la map, on réessaie…');await new Promise(r=>setTimeout(r,3000))}",
+"await rejoindre(c)"
+]
+],
+"rue.js": [
+[
+"e';\nimport {vitre,miroirDeRue,",
+"e';\nimport {miroirDeRue,"
+],
+[
+"),u=new Float32Array(bin,p.u,p.n*2",
+""
+]
+],
+"sacre.js": [
+[
+"const LIEUX=[['LA GRAND-PLACE',20,22],['L’USINE',-246,240],['LE QUAI NORD',44,350],['LE QUAI DES CALES',335,-170],['LE LAC',-116,104],['LE PHARE',300,300],['LA BASE',312,2],['LE MANOIR',149,-121],['LA CHAPELLE',-306,193],['LA MINOTERIE',-150,196],['LES ÉOLIENNES',-158,-47],['LA HALLE',292,204],['LES FERMES',-289,-88],['L’ÉGLISE EN RUINE',181,-306],['LA POINTE SUD',-240,-300],['LE CHANTIER',246,254]];\n",
+""
+],
+[
+"oup,extra=[],sh=()=>S.shot;let St=null",
+"oup,extra=[];let St=null"
+],
+[
+")=>W.PL.noms??LIEUX,esc=t=>Stri",
+")=>W.PL.noms,esc=t=>Stri"
+],
+[
+",X=x+Math.sin(a),Z=z+Math.cos(a)",
+""
+],
+[
+"=new T.Group,q=[];for(const[g",
+"=new T.Group;for(const[g"
+],
+[
+"){const s=St,P=s.P;return{de:(",
+"){const s=St;return{de:("
+],
+[
+".P,q=PORTE(),g=P.yaw-q*-Math.PI/2;fumigene(k+",
+".P,q=PORTE();fumigene(k+"
+],
+[
+"],vers:()=>{const p=s.h.o.position;return bord(",
+"],vers:()=>{return bord("
+]
+],
+"sol_rue.js": [
+[
+"of the map.\nimport * as T from 'three';import {imag",
+"of the map.\nimport {imag"
+]
+],
+"soldats.js": [
+[
+"pick=L=>L[Math.random()*L.length|0],",
+""
+],
+[
+"s.i-2)*.35}\nlet count=0;function tic",
+"s.i-2)*.35}\nfunction tic"
+]
+],
+"sols2.js": [
+[
+"/** The same skins for a ground whose shape was made elsewhere: it keeps its own uv (metres/COTE) and tells with its colours (4 numbers): red wet earth and gutter, green where the wheels go, blue shade. */\nexport async function matiereRue(nom,tex,o={}){const[m,b]=await Promise.all([images(nom,tex),images('sol_boue',tex)]);if(/asphalte/.test(nom))o={mousse:.3,...o};const g=/trottoir/.test(nom)?'TROTTOIR':/bordure/.test(nom)?'PIERRE':'CHAUSSEE';return sol2(m,nom,g,{prof:PROF2[nom]??0,boueT:b.map,...o,libre:1})}\n",
+""
+],
+[
+"PVd=(x,z)=>PV.some(f=>f(x,z)>0),",
+""
+]
+],
+"sols_monts.js": [
+[
+"e';\nimport {dessin,trame,rue,sol2} from '",
+"e';\nimport {sol2} from '"
+],
+[
+"/** The villages: circles [x, y, radius] where the roads become streets; l: width between the kerbs; t: widest pavement; sol, places: [number of the slab in PL.dalles] paved as a square. */\nexport const VILLES={\n CLERVALLON:{r:[[160,80,72],[214,82,40]],l:4.7,t:1.55,sol:'sol_paves',parvis:[5],eau:.42,mousse:.6,feuilles:.7,herbe:.45,graine:11},\n RIVEVERTE:{r:[[-184,84,46]],l:4.6,t:1.35,sol:'sol_paves',parvis:[],eau:.46,mousse:.85,feuilles:.7,herbe:.6,graine:23},\n BLANCHECOMBE:{r:[[-26,342,66]],l:4.7,t:1.45,sol:'sol_paves',parvis:[11],eau:.34,mousse:.3,feuilles:.12,herbe:.15,graine:31},\n 'PORT-MÉRAL':{r:[[158,-262,66]],l:5.0,t:1.4,sol:'sol_asphalte',parvis:[],eau:.5,mousse:.4,feuilles:.25,herbe:.3,graine:41},\n 'L’ANSE-GRISE':{r:[[-74,-292,44]],l:4.4,t:1.15,sol:'sol_paves',parvis:[],eau:.48,mousse:.7,feuilles:.4,herbe:.7,graine:53}};\nconst BATI=/^(hall_acier|poste_radar|citerne|gare_[hb]|chalet|isba|manoir|villa|ferme_|longere|mairie|grange|auvent|bricole|chapelle|serre|kiosque|shop|centre|depot|garage|commerce|controle|cabanon|epicerie|guet|manufacture|halle|minoterie|vieille|immeuble|residence|prefa|station|eglise|usine|silo|cabane|maison|etage|baraque|caserne|entrepot|hangar|tour|atelier)/;\nconst PROF=.135,JEU=.22;",
+""
+],
+[
+"/** Rectangles on the ground of what is built, to keep the pavements out of the walls: {near(x,y,r)}. */\nfunction pieds(PL,A,HOUSE){const G=new Map,k=(x,y)=>Math.floor(x/12)*4096+Math.floor(y/12);for(const n in PL.inst){const a=A[n];if(!a||!HOUSE.test(n)||/^(pont|digue|viaduc|tunnel|quai)/.test(n))continue;let b=a.pied;if(!b){const P=a.parts.near??a.parts.far;if(!P)continue;b=[1e9,1e9,-1e9,-1e9];for(const p of P){b[0]=Math.min(b[0],p.mn[0]);b[1]=Math.min(b[1],p.mn[1]);b[2]=Math.max(b[2],p.mn[0]+p.sz[0]);b[3]=Math.max(b[3],p.mn[1]+p.sz[1])}/* the roofs stand out */const m=.45;b=[b[0]+m,b[1]+m,b[2]-m,b[3]-m]}\n  for(const[x,y,,d=0,s=1]of PL.inst[n]){const g=d*Math.PI/180,e={x,y,c:Math.cos(g),s:Math.sin(g),b:b.map(v=>v*s)},r=Math.hypot(Math.max(-e.b[0],e.b[2]),Math.max(-e.b[1],e.b[3]));for(let i=Math.floor((x-r-3)/12);i<=Math.floor((x+r+3)/12);i++)for(let j=Math.floor((y-r-3)/12);j<=Math.floor((y+r+3)/12);j++){const q=i*4096+j;(G.get(q)??G.set(q,[]).get(q)).push(e)}}}\n return(x,y)=>{let m=9;for(const e of G.get(k(x,y))??[]){const X=x-e.x,Y=y-e.y,u=X*e.c+Y*e.s,v=-X*e.s+Y*e.c,dx=Math.max(e.b[0]-u,u-e.b[2],0),dy=Math.max(e.b[1]-v,v-e.b[3],0);m=Math.min(m,Math.hypot(dx,dy))}return m}}\n/**\n * First part, before the ground is made. PL: placements, H: heights (changed here), N: points a side, A: the objects. Gives the villages, ready to be laid, and hauteur(x,z).\n */\nexport function creuse(PL,H,N,A,HOUSE=BATI){const O=Float32Array.from(H),h0=(x,z)=>{const c=Math.min(Math.max(x+448,0),895.99),r=Math.min(Math.max(z+448,0),895.99),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(O[k]*(1-b)+O[k+1]*b)*(1-a)+(O[k+N]*(1-b)+O[k+N+1]*b)*a},libre=pieds(PL,A,HOUSE),rail=PL.rail?.voie??[],L=[],pris=PL.routes.map(r=>new Uint8Array(r.length));\n for(const n in VILLES){const V=VILLES[n],voies=[];PL.routes.forEach((r,ri)=>{const f=PL.ponts?.[ri]??[];let run=null;const fin=()=>{if(run&&run.length>5)voies.push(run);run=null};\n   r.forEach((p,i)=>{const ok=V.r.some(([x,y,R])=>Math.hypot(p[0]-x,p[1]-y)<R)&&![f[i-2],f[i-1],f[i],f[i+1],f[i+2]].some(Boolean)&&!rail.some(q=>Math.abs(q[0]-p[0])<11&&Math.abs(q[1]-p[1])<11);if(!ok)return fin();(run??=[]).push([p[0],p[1],p[2],ri,i])});fin()});\n  if(!voies.length)continue;for(const v of voies)for(const p of v)pris[p[3]][p[4]]=1;\n  // How wide the pavement can be, on each side, at each point: the bank, the walls.\n  const W=voies.map(v=>[-1,1].map(s=>{const w=v.map((p,i)=>{const a=v[Math.max(0,i-1)],b=v[Math.min(v.length-1,i+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/m*s,ny=-(b[0]-a[0])/m*s;let t=.25;for(let o=.4;o<=V.t+.01;o+=.15){const x=p[0]+nx*(V.l/2+.18+o),y=p[1]+ny*(V.l/2+.18+o);if(libre(x,y)<.10||Math.abs(h0(x,-y)-p[2]+.06)>.24)break;t=o}return t}),q=w.map((_,i)=>Math.min(...w.slice(Math.max(0,i-1),i+2)));return q.map((_,i)=>{let a=0,n=0;for(let j=Math.max(0,i-2);j<=Math.min(q.length-1,i+2);j++){a+=q[j];n++}return Math.max(.42,Math.min(a/n,q[i]+.12))})}));\n  const D=dessin({voies:voies.map((v,i)=>({pts:v,l:V.l,brut:1,t:[1,1],tg:W[i][0],td:W[i][1]})),rayon:V.rayon??2.4}),TR=trame(D,.5),{vl}=TR,B=D.boite;\n  const creux=(x,z)=>lisse(.2,4.6,vl(x,z).fin),niv=(x,z)=>vl(x,z).h,parvis=V.parvis.map(i=>{const[,x,y,w,h,d=0]=PL.dalles[i],a=d*Math.PI/180;return{i,f:(X,Z)=>{const u=X-x,v=-Z-y;return Math.min(w/2-Math.abs(u*Math.cos(a)+v*Math.sin(a)),h/2-Math.abs(-u*Math.sin(a)+v*Math.cos(a)))}}});\n  // The earth goes down under the street and the pavement; it comes back to its place in a metre and a half.\n  for(let i=Math.max(0,B[1]+448|0);i<=Math.min(N-1,B[3]+449|0);i++)for(let j=Math.max(0,B[0]+448|0);j<=Math.min(N-1,B[2]+449|0);j++){const r=vl(j-448,i-448);if(r.e<-1.7||!r.h)continue;const k=i*N+j,c=lisse(.0,3.6,r.fin);if(!c)continue;const m=r.e>-.12?1:lisse(-1.7,-.12,r.e);H[k]+=(r.h-JEU-O[k])*m*c}\n  L.push({n,V,D,TR,creux,niv,parvis,voies,B})}\n const terre=(x,z)=>{const c=Math.min(Math.max(x+448,0),895.99),r=Math.min(Math.max(z+448,0),895.99),i=r|0,j=c|0,a=r-i,b=c-j,k=i*N+j;return(H[k]*(1-b)+H[k+1]*b)*(1-a)+(H[k+N]*(1-b)+H[k+N+1]*b)*a};\n for(const v of L){const{vl}=v.TR;v.fond=(x,z)=>v.niv(x,z)+.035-.165*v.creux(x,z);\n  /* a pavement: level with the old road, a little higher towards the walls */v.dessus=(x,z,d)=>{const r=vl(x,z),y=r.h+.035*(1-v.creux(x,z))+.004*v.creux(x,z)+Math.min(.03,Math.max(0,-d-.18)*.016);let k=0,p=0;for(const q of v.parvis){const f=q.f(x,z);if(f>-.3){k=lisse(.2,2.4,-r.e);p=h0(x,z)+.045}}return k?y+(p-y)*k:y};\n  v.haut=(x,z,d)=>v.fond(x,z)+.055*lisse(0,1.6,d);\n  /* what one stands on, every 25 cm */const g=.25,[x0,z0,x1,z1]=v.B,w=Math.ceil((x1-x0)/g)+1,h=Math.ceil((z1-z0)/g)+1,F=new Float32Array(w*h).fill(NaN);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=x0+i*g,z=z0+j*g,r=vl(x,z);if(r.fin<=.02||!r.h)continue;let y;if(r.d>0)y=v.haut(x,z,r.d);else{const b=v.haut(x,z,0),t=v.dessus(x,z,r.d);if(r.d>-.2)y=b+(t-b)*lisse(.02,-.18,r.d);else if(r.e>0||v.parvis.some(q=>q.f(x,z)>0))y=t;else if(r.e>-1.7)y=t+(terre(x,z)-t)*lisse(0,-1.7,r.e);else continue}F[j*w+i]=Math.max(y,terre(x,z))}\n  Object.assign(v,{F,g,w,h})}\n /** What a foot meets in a village, or null: read by everybody, so nothing is computed here. */\n const hauteur=(x,z)=>{for(const v of L){const[x0,z0,x1,z1]=v.B;if(x<x0||x>=x1||z<z0||z>=z1)continue;const u=(x-x0)/v.g,q=(z-z0)/v.g,i=u|0,j=q|0,a=u-i,b=q-j,k=j*v.w+i,F=v.F,y=(F[k]*(1-a)+F[k+1]*a)*(1-b)+(F[k+v.w]*(1-a)+F[k+v.w+1]*a)*b;if(y===y)return y}return null};\n const dans=(x,z,m=0)=>{for(const v of L){const[x0,z0,x1,z1]=v.B;if(x<x0||x>=x1||z<z0||z>=z1)continue;const r=v.TR.vl(x,z);if(r.fin>.6&&(r.d>m||r.e>m||v.parvis.some(q=>q.f(x,z)>m)))return true}return false};\n /** Lamps, benches, bins, parked cars: they go up or down with the ground under them. Poles stay where their wires are. */\n let bouge=0;for(const n in PL.inst){if(BATI.test(n)||/^(poteau|pylone|pont|voie|passage|viaduc|digue|sapin|arbre|quai|parapet|rail|train)/.test(n))continue;for(const q of PL.inst[n]){const y=hauteur(q[0],-q[1]);if(y===null)continue;const a=h0(q[0],-q[1]),r=PL.routes.some(R=>R.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<2.6))?.09:0;if(Math.abs(q[2]-a)>.5)continue;q[2]+=y-a-r;bouge++}}\n /** No grass in the streets; the earth is trodden along them. M: the picture of nature.js, four numbers a metre. */\n const cour=[];for(const n in PL.inst)if(/^(grange|ferme|vieille_ferme|longere|silo|tracteur|halle_scierie|abreuvoir)/.test(n))for(const q of PL.inst[n])cour.push([q[0],-q[1],/tracteur|silo|abreuvoir/.test(n)?7:13]);\n const masque=(M,N)=>{/* farmyards: the grass is worn away by hooves and wheels, water stays in the hollows */for(const[x,z,R]of cour)for(let i=Math.max(0,z-R+448|0);i<=Math.min(N-1,z+R+449|0);i++)for(let j=Math.max(0,x-R+448|0);j<=Math.min(N-1,x+R+449|0);j++){const d=Math.hypot(j-448-x,i-448-z)/R+.28*Math.sin(j*.71+1.7*Math.sin(i*.37))*Math.cos(i*.59);if(d>1)continue;const k=(i*N+j)*4,f=lisse(1,.45,d);M[k]*=1-.75*f;M[k+1]=Math.max(M[k+1],215*f);M[k+3]=Math.max(M[k+3],120*f)}\n  for(const v of L){const B=v.B;for(let i=Math.max(0,B[1]+448|0);i<=Math.min(N-1,B[3]+449|0);i++)for(let j=Math.max(0,B[0]+448|0);j<=Math.min(N-1,B[2]+449|0);j++){const x=j-448,z=i-448,r=v.TR.vl(x,z);if(r.fin<.3)continue;const e=Math.max(r.e,r.d,...v.parvis.map(q=>q.f(x,z)));if(e>-.9){const k=(i*N+j)*4;M[k]=Math.min(M[k],255*lisse(-.1,-.9,e));M[k+3]=Math.min(M[k+3],90)}}}};\n return{bouge,L,pris,hauteur,dans,terre,h0,masque,paves:new Set(L.flatMap(v=>v.V.parvis))}}\n/** Pieces of 48 m, each with its own draw: what is behind is not drawn; what is fine is only drawn near. */\nfunction pieces(o,cote,loin,to){const g=o.geometry,P=g.attributes.position,X=g.index.array,C=new Map;for(let i=0;i<X.length;i+=3){const k=Math.floor(P.getX(X[i])/cote)*4096+Math.floor(P.getZ(X[i])/cote);(C.get(k)??C.set(k,[]).get(k)).push(X[i],X[i+1],X[i+2])}\n for(const L of C.values()){const m=new Map,I=L.map(i=>{let k=m.get(i);if(k===undefined)m.set(i,k=m.size);return k}),q=new T.BufferGeometry;for(const n in g.attributes){const a=g.attributes[n],s=a.itemSize,F=new a.array.constructor(m.size*s);for(const[i,k]of m)for(let j=0;j<s;j++)F[k*s+j]=a.array[i*s+j];q.setAttribute(n,new T.BufferAttribute(F,s,a.normalized))}q.setIndex(I);q.computeBoundingSphere();const e=new T.Mesh(q,o.material);e.name=o.name;e.receiveShadow=o.receiveShadow;e.renderOrder=o.renderOrder;e.matrixAutoUpdate=false;\n  if(loin){const l=new T.LOD,c=q.boundingSphere.center.clone();e.position.copy(c).negate();e.updateMatrix();l.position.copy(c);l.addLevel(e,0);l.addLevel(new T.Object3D,loin+q.boundingSphere.radius*.6);l.updateMatrix();l.matrixAutoUpdate=false;to.add(l)}else to.add(e)}g.dispose()}\n/** Second part: the meshes. c: {tex, phone, to: where to put them, ombre: uniform of the picture of shade and snow}. */\nexport async function poseVilles(M,c){const mats=[];for(const v of M.L){/* one town at a time, the page breathes between two */await new Promise(r=>setTimeout(r,0));const{V}=v,R=await rue({terrain:M.terre,tex:c.tex,phone:c.phone,fond:v.fond,dessus:v.dessus,creux:v.creux},{trame:v.TR,sol:V.sol,solTrottoir:'sol_trottoir',eau:V.eau,boue:.35,mousse:V.mousse,feuilles:V.feuilles,herbe:V.herbe,grilles:22,graine:V.graine,monts:c.ombre,sansSolide:1,parvis:v.parvis.map(q=>q.f),solParvis:'sol_paves_place',angle:0}),G=new T.Group;G.name='rues '+v.n;\n  for(const o of R.groupe.children.slice()){const fin=/PIERRE|feuilles|herbe|fontes/.test(o.name);pieces(o,fin?24:48,/PIERRE/.test(o.name)?95:/feuilles/.test(o.name)?46:/herbe/.test(o.name)?34:/fontes/.test(o.name)?70:0,G)}\n  G.traverse(o=>{if(o.isMesh)mats.push(o.material)});c.to.add(G)}return mats}\n",
+""
+]
+],
+"stand.js": [
+[
+"le,recu,SOL,DOS,LARGE,FIN,LIGNES,MANN",
+"le,recu,SOL,LARGE,LIGNES,MANN"
+]
+],
+"stand_salle.js": [
+[
+"w Map,dur=[],corps=[];\n// -------",
+"w Map,dur=[];\n// -------"
+],
+[
+",.21,.14,.76],OS=[.90,.86,.78,.72],NOIR=[.17,",
+",.21,.14,.76],NOIR=[.17,"
+],
+[
+"50,.18,.70],SOMBRE=[.28,.28,.28,0],bande=()=>[.",
+"50,.18,.70],bande=()=>[."
+],
+[
+"st n=40,m=14,e=0;for(let j=0",
+"st n=40,m=14;for(let j=0"
+],
+[
+"OSS='#e9e2d2',N='#17191a',R='#b23a26",
+"OSS='#e9e2d2',R='#b23a26"
+],
+[
+"30,12);mot('TERRAIN DE',w/2,350,54",
+"30,12);mot('STAND',w/2,350,54"
+],
+[
+"3338');mot('MONTAMBRE',w/2,402,74",
+"3338');mot('DE TIR',w/2,402,74"
+]
+],
+"style.js": [
+[
+"import {STYLE} from './iles.js';\n",
+""
+],
+[
+"nst CSS=(RAW+STYLE+STYLE_CL).r",
+"nst CSS=(RAW+STYLE_CL).r"
+]
+],
+"terrain27.js": [
+[
+"rrain({H,mat,dessous=new Map,tranchees=[",
+"rrain({H,mat,tranchees=["
+],
+[
+"et(k)??H[k]:dessous.get(k)??H[k],B=[],GI",
+"et(k)??H[k]:H[k],B=[],GI"
+]
+],
+"tir_sons.js": [
+[
+"){const B={},faits=[];let A=null,",
+"){const B={};let A=null,"
+]
+],
+"trio.js": [
+[
+",pick=a=>a[Math.random()*a.length|0]",
+""
+],
+[
+"/** The level a bot shows: always the same for the same name (as in entree.js). */\nexport const niveauDe=n=>{let h=7;for(const q of String(n))h=h*31+q.charCodeAt(0)>>>0;return 1+h%54};\n",
+""
+]
+],
+"vitrine.js": [
+[
+"tor3(x,y,z),D=Math.PI/180,VIDE='data:i",
+"tor3(x,y,z),VIDE='data:i"
+],
+[
+"='',arm=null,part='',loinDe=0;\n/** What t",
+"='',arm=null;\n/** What t"
+]
+],
+"vue3.js": [
+[
+"i*4+k]/255]),x=A.uv.array[i*2]/65535;for(let j=0",
+"i*4+k]/255]);for(let j=0"
+]
+]
+}
+}

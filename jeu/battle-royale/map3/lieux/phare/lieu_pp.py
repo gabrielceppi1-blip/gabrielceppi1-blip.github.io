@@ -1,0 +1,23 @@
+"""lieu_pp.py : terrain, matieres du sol et objets de PLEIN-PHARE. z = 0 : le sol du lieu ; le terrain passe 7 cm dessous, l herbe vient au ras du bord."""
+import json
+_t=open('/tmp/claude-0/s/676820219990/scratchpad/equipes/aerodrome/donnees/lieu_vd.py',encoding='utf8').read();exec(_t.split('def formes(G)')[0].replace('import plan_vd as PB','import plan_pp29 as PB').replace('from plan_vd import W','from plan_pp29 import W').replace("D+'pylib'","SC+'equipes/aerodrome/pylib'").replace("'VENT-DEBOUT'",'"BOTTE-D\'OR"'))
+from shapely import affinity as AF
+P9=PB.P9;contour=PB.contour_l;dedans=PB.dedans;FO={};NIV={};BATS=[];ZB={n:b['z'] for n,b in PB.BAT.items()};I=[];ARB=[];BUI=[];SHOP=[-20.,2.,None,0]
+def droutes(G,x,y):
+    u,v=L(np.asarray(x,float),np.asarray(y,float));d=np.full(np.shape(u),1e9)
+    for P in PB.routes(G,175):
+        for a,b in zip(P,P[1:]): d=np.minimum(d,PB.dseg(u,v,a,b))
+    return d
+Z_=P9.surfaces(sh,AF);BIT_=Z_['ru'];AIRE_=Z_['da'];PAV=sh.union_all([BIT_,AIRE_]);BAT_=Z_['bat'];TOT_=Z_['tot'];_p=sh.points(U,V);dPA=sh.distance(TOT_,_p);dBI=sh.distance(BIT_,_p);dBA=sh.distance(BAT_,_p);dED=sh.distance(TOT_.boundary,_p);_g=PB.P9.BAT['garage'];_x0,_x1,_y0,_y1=PB.P9.FOSSE;dFO=sh.distance(sh.box(_g['u']+_x0,_g['v']+_y0,_g['u']+_x1,_g['v']+_y1),_p)
+def refait(H,S,G):
+    h0=H[I0:I1,J0:J1].copy();ZL=P9.ZL;h=h0-ZL;dr=droutes(G,_x,_y);pe=PB.pente(U,V);n1=bruit(5.,1)
+    w=s01(1.-(dPA-1.5)/15.);cible=(pe-.03+.05*n1*s01((dPA-1.5)/5.))*w+h*(1-w)
+    cible=np.where(dPA<.05,np.where(dED>.75,-.07,-.05)+pe,cible);cible=np.where((dBA<.05)&(dED>.75),-.12,cible);cible=np.where(dFO<1.15,-1.2,cible)
+    m=s01((dr-2.4)/1.4);HB=h*(1-m)+cible*m+ZL;q=(dBI<.5)&(dr>2.6);HB[q]=np.minimum(HB[q],(ZL+pe-.05)[q]);H[I0:I1,J0:J1]=HB
+    FO.clear();FO.update(rue=BIT_,trot=sh.Polygon(),place=AIRE_,routes=None);NIV.clear();NIV.update(base=H.copy(),creux=np.zeros_like(H));BATS[:]=[['entrepot_pp_'+n,b['u'],b['v'],b['z'],b['a']] for n,b in PB.BAT.items()]+[['entrepot_pp_sol',0.,0.,0.,0.]]
+    K=S[:,I0:I1,J0:J1];t=lambda l,g,a,b:s01((bruit(l,g)-a)/(b-a));z=(dPA<9.)&(dr>3.4);mm=nd.gaussian_filter(z.astype(float),1.2)*(dr>3.4);voie=1-s01((dPA-.1)/.7);nu=1-voie;n2=bruit(2.2,2)
+    te=t(3.,24,1.3,2.2);ga=t(2.4,25,1.5,2.3);ha=t(2.6,23,.9,1.6);use=np.exp(-((dPA-.6)/.7)**2)*t(1.8,31,-.2,.9);te=np.maximum(te,use*.6);ga=np.maximum(ga,use*.5)
+    for k_,v in {0:nu*(20+150*te),1:0*nu,2:0*nu,5:0*nu,7:255*np.clip(voie,0,1),8:nu*np.where(ha>.5,150+55*ha,112+16*n2)*(1-.75*te),11:nu*190*ga*(1-ha)}.items(): K[k_][:]=np.clip(K[k_]*(1-mm)+v*mm,0,255).astype('u1')
+    ton=np.where(dBI<.5,236,51);K[3][mm>.4]=ton[mm>.4].astype('u1');K[10][mm>.5]=0;objets(G);return ZL
+def objets(G):
+    I.clear();ARB.clear();BUI.clear();q=random.Random(12);I.extend([list(o) for o in PB.OBJ]);ARB.extend([P9.ARBRE[n],float(u),float(v),round(q.uniform(0,360))] for u,v,n in P9.ARBRES)

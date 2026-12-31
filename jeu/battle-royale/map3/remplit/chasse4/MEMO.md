@@ -1,0 +1,7 @@
+# chasse4 (30 déc., 10 h 40 UTC) : solides, suite de chasse3
+- `mesure.sh nom [dossier]` : toute la marche (7 min) -> marche_nom.json. `lods.py i/n` : objets dont le solide dépasse -> dessin simple qui colle (lods_i.json). `reunit_lods.py` -> col/cols.json. `essai.sh nom` : copie en liens + réparations de col/.
+- Suite prévue : trie_lods (garder ce qui sert), repare.py (bâtiments, part de base/pret = solides sans retailles), essai p1, filtre, livraison dans nuit/collisions.
+- **Trouvé** : 301 « solides » de `m2_reseau.json` (688 m, 1,2 à 8 m de haut) n'ont plus ni route ni pont à côté : vrais murs invisibles en pleine nature. `fantomes.py` -> `murs_fantomes.json`, `reseau.py <pret>` les retire (à brancher dans la pose, `oter.py` ne touche pas m2_reseau).
+- **Trouvé** : le pavé autour des 5 entrées de métro n'a pas de solide au-dessus des trous du terrain. `bouches.py` l'ajoute (retailles).
+- `passe.sh p1` : tout réunir, copie `essai/`, marche dessus ; `filtre4.py` : garde modèle par modèle -> `livre/`. Avant : 1840 contacts invisibles (846 endroits), 953 m² traversés, 127 sans sortie, 29 vide, 164 chemins barrés.
+- `scelle.py` : BFS depuis l'intérieur des 98 bâtiments changés, avant / après : seuls gm_hall et sf_centrale (étage) se ferment -> écartés par filtre4. `livre.sh` : essai deux fois sur copie, sauvegarde `nuit/collisions/sauve_avant_chasse4/`, copie. `points_enfermes.json` : 44 bots / butins dans un endroit sans sortie.

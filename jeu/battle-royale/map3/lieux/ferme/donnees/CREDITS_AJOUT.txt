@@ -1,0 +1,5 @@
+BOTTE-D'OR (ferme) : les 5 batiments, champ, bottes, plantes, murets, enseignes : faits par nous. Ble, tomates, salades, citronnier, paille et tole des silos : images dessinees par nous.
+Tracteur : « Tractor Low Poly » par bhagathgoud, CC Attribution, https://sketchfab.com/3d-models/tractor-low-poly-6a585922ed344639824958d82d15d0f5 (allege, nom de la marque efface).
+Remorque : « Autosan D46 farming trailer Pack » par Armored Wave, CC Attribution, https://sketchfab.com/3d-models/autosan-d46-farming-trailer-pack-0b033f7a2e904aca940dfba0230e29d9 (une des trois remorques, allegee, bottes ajoutees).
+Matieres : Poly Haven (CC0) : red_slate_roof_tiles_01, thatch_roof_angled, farm_soil, et celles de la scierie (raw_plank_wall, wood_planks_dirt, brown_planks_08, wood_planks, rough_wood, old_stone_wall, roof_slates_02, pine_bark, gravelly_sand), reteintees.
+Camion (ht_camion) : kit du transport ; meubles (ml_mb_*) : kit du manoir ; auteurs deja notes chez eux.

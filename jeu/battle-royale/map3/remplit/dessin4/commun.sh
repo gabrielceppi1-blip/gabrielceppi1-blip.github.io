@@ -1,0 +1,1 @@
+E=/tmp/claude-0/s/676820219990/scratchpad/equipes; F=${F:-$E/final/etat}; export DATA=$F/data PRET=$F/pret CARTE=$F/pret IMG=$E/batir/vue/img NUMBA_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 PY=$E/../blender/env/bin/python; L="flock $E/calcul.lock timeout 58"

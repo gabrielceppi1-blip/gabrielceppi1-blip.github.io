@@ -1,0 +1,10 @@
+# FORÊT : mémo de reprise (29 déc., arrêté par le chef pour consommation ; RIEN VU EN JEU)
+1. **Fait** : `pose_foret.py` (`pose(X)`, 5 s, ajoute seulement) : forêt, 3 clairières (coupe de bois 679,668 ; cabane 742,614 ; ruches et affût 486,748), 3 sentiers, ruisseau de pierres (736,694 vers le moulin), 7 bosquets et 4 haies (vides 1 et 6), 3 coffres.
+2. **Comptes** : arbres de toute la map 10 468 avant, environ 13 500 après (forêt seule), 10 550 -> 13 266 si l'équipe routes passe avant. Limite du chef : +40 %.
+3. **Commandes** : `bash essai.sh` (copie propre), puis avec `flock $E/calcul.lock $E/../blender/env/bin/python` : `controle.py` (règles, visibilité, densité), `sol.py`, `vue.py` (`foret.jpg`).
+4. **Branchement du sol** : `sol.seme(K,HF,bs)` lit `plan.json` et `masque.npz`, réécrits à CHAQUE `pose`. Les sentiers bougent si une autre équipe passe avant (159 m au lieu de 105 pour le 2e) : lancer toute la chaîne une fois, puis refaire le sol avec le plan obtenu, sinon la terre n'est pas sous le sentier.
+5. **Coffres** : `coffres.json` (nom « LA FORÊT »), PAS ajoutés à `C['coffres']` : le chef le fait, et vérifie que `coffres_fixes.py` accepte ce nom.
+6. **Il faut** `modeles/ajoute.py` avant (un `rp_tracteur` dans la coupe de bois).
+7. **Pas fait** : le mirador (aucun modèle ; à la place une échelle contre un chêne et une caisse vers 486,748 ; une « vigie » est téléchargée, pas convertie, chez modeles). Vide 16 : seulement ce qui est dans le cercle.
+8. **Pas prouvé** : le jeu, la fluidité (jusqu'à 193 arbres par carré de 64 m au lieu de 58 ; environ 1 650 à moins de 150 m d'un joueur au coeur, au lieu de 319), les bots, le sol peint (calculé, jamais regardé), l'essai avec les montagnes. `foret.jpg` date d'avant les dernières retouches (sentier 3, bois à l'ouest de la scierie).
+9. **Pièges** : `flotte.py` a besoin de tout le dossier pret (`essai/fl` = liens vers final/etat, lecture seule : ne jamais y lancer `ajoute.py`). Vide 2 est plein de liens de bots : c'est pour ça qu'il est moins dense.

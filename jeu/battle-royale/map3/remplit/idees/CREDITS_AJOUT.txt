@@ -1,0 +1,12 @@
+MODELES NEUFS (id_) : a recopier dans combat-zone/CREDITS.md et jeu/menus/code/credits.js
+antenne | « Radio tower » par Gunnar Correa | CC Attribution | https://sketchfab.com/3d-models/radio-tower-4b3c733d8bfd4ee2b91dcbcd02670686
+phare_b | « Old Lighthouse » par Nirved Kamble | CC Attribution | https://sketchfab.com/3d-models/old-lighthouse-19e1ff049db74dc8b6173976417c1048
+canon | « Railway Gun Howitzer » par trolosqlfod | CC Attribution | https://sketchfab.com/3d-models/railway-gun-howitzer-73c19fe0cc4943948da076762682b4da
+sousmarin | « Beached Old Submarine PBR Scan » par Pers Scans | CC Attribution | https://sketchfab.com/3d-models/beached-old-submarine-pbr-scan-702b2386ddce4b71ab283095b4cbd52b
+chateau | « Medieval Castle Ruins » par Stuffin3D.com | CC0 Public Domain | https://sketchfab.com/3d-models/medieval-castle-ruins-46823a4f35a14733afb4f6ecfa70a539
+tours | « Pack of old towers in ruins » par JB3D | CC Attribution | https://sketchfab.com/3d-models/pack-of-old-towers-in-ruins-f213359c6cbb4c29bf8880764faa0fb8
+ange | « Angel (old marble version) » par SebastianSosnowski | CC Attribution | https://sketchfab.com/3d-models/angel-old-marble-version-2c879fc654b44f5e8d12527948535b51
+bombe | « Fort Amherst Bomb » par artfletch | CC Attribution | https://sketchfab.com/3d-models/fort-amherst-bomb-80ae085311c1407594ee6fcd71f4ea03
+wagon | « Railway Boxcar Freight Wagon | Detailed 3D Model » par saadthedesigner314 | CC Attribution | https://sketchfab.com/3d-models/railway-boxcar-freight-wagon-detailed-3d-model-6cede42e50cc4042addfbedac1311551
+wagon_b | « Train_boxcar_small » par zairiq zairiq | CC Attribution | https://sketchfab.com/3d-models/train-boxcar-small-b5c4c69585a64c269343bd337f8c187f
+peniche | « River Barge Amar » par martyn169 | CC Attribution | https://sketchfab.com/3d-models/river-barge-amar-8d56ba310e654b8da3413c27ff0e4ed1

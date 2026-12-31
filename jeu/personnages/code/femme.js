@@ -1,0 +1,6 @@
+// The woman: the skeleton and the movements of the man, a body and a face of her own. One shape for the menus, one for the matches, in her own files; each outfit has its pictures of colours, relief and shine are the same for all.
+/** Her outfits: the body (its pictures p_<g>.webp, heros_<g>_a_c.webp…), the name, the unit, how rare, the price in euros (none: she is there for everybody). */
+export const ELLES={louve:{g:'femme',t:'Louve',f:'Éclaireuses de montagne',r:0},banquise:{g:'banquise',t:'Banquise',f:'Troupes du grand froid',r:2,e:2.99},eclipse:{g:'eclipse',t:'Éclipse',f:'Unité de nuit',r:3,e:3.99}};
+export const FEMMES=Object.values(ELLES).map(e=>e.g);
+/** Her bodies for the matches (perso.js): the same shapes for all; the pictures of the first one are always there, the others come when somebody wears them. */
+export const corpsFemmes=(json,bytes)=>{const d=json('perso_femme.json'),bin=bytes('perso_femme.bin');/* far away the colour is in the points: each outfit has its own two last levels */const lods=g=>d.autres?.[g]?[d.lod[0],d.lod[1],...d.autres[g]]:d.lod;for(const g of FEMMES)for(const r of lods(g))r.bin=bin;return Object.fromEntries(FEMMES.map((g,i)=>[g,{...d,lod:lods(g),base:'femme',relief:'femme',...(i?{tard:1,comme:'femme'}:{})}]))};
