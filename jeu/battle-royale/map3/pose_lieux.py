@@ -59,6 +59,8 @@ r=subprocess.run([PYB,Q+'butin3/butin3.py',P,D],capture_output=True,text=True);p
 if r.returncode:sys.exit('RATÉ butin')
 r=subprocess.run([PYB,Q+'nuit/chasse/butin_route.py',P,D],capture_output=True,text=True);print('== butin hors du bitume',r.returncode,(r.stdout[-600:]+r.stderr[-600:]).strip())
 if r.returncode:sys.exit('RATÉ butin route')
+r=subprocess.run([PYB,Q+'remplit/murs6/butin_clos.py',P,D],capture_output=True,text=True);print('== butin clos',r.returncode,(r.stdout[-600:]+r.stderr[-600:]).strip())
+if r.returncode:sys.exit('RATÉ butin clos')
 subprocess.run([sys.executable,Q+'remplit/secrets4/code_places.py',os.environ.get('CZ_DEPOT','/home/user/gabrielceppi1-blip.github.io')+'/jeu/battle-royale/code/quetes_places.js'],check=True)      # les places des secrets
 c=lis(D+'m2_carte.json');c['horizon']=0;ecris(D+'m2_carte.json',c)
 ph={n:Q+'herbe3/donnees/photos/'+n for n in('nat_sol0.webp','nat_rel0.webp','nat_sol5.webp','nat_rel5.webp')};ph.update({n.split('/')[-1]:n for n in glob.glob(Q+'arbres3/donnees/photos/arb3_*.webp')});ph['m2_monts.bin.gz']=F+'monts/m2_monts.bin.gz';ph.update({n.split('/')[-1]:n for n in glob.glob(P+'sol_bitume_*.webp')+glob.glob(P+'rt_marques_*.webp')})   # images demandees par le programme seulement (bitume30.js)
