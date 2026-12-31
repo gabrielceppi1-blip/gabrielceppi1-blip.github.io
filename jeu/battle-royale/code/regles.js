@@ -245,7 +245,7 @@ function friend(){const p=c.where(),a=AI.add('soldat2',{team:0,ally:true,slot:1,
 function startDuel(){/* never on a ship that is not there yet */if(MER.large&&!MER.large.pret()&&(G.attend=(G.attend??0)+1)<40){G.dead=.25;return}G.attend=0;G.duelDone=true;G.retour??=lieuRetour();MER.large?.(true,G.retour.x,G.retour.z);G.dead=0;G.hp=100;G.armor=50;G.duel={t:75,ready:3.2,calm:0,nerve:1.6,flag:0};G.slots=[null,null];G.bag={556:0,762:0,9:0,12:0};deckArea();
   // The same weapon for both, drawn each time.
   const w=pick([0,1,6,7,5]),lv=1,set=dressed(w,2);G.bag[ARMS[w].cal]+=ARMS[w].base.size*3;put(0,{a:w,lv,set,n:ARMS[w].base.size});const p=ship(...PLACE_D);c.stand(p.x,p.y,p.z,W.PL.duel[3]*Math.PI/180);
-  {const p=ship(-PLACE_D[0],-PLACE_D[1]),a=AI.add('raid',{x:p.x,y:p.y,z:p.z,yaw:W.PL.duel[3]*Math.PI/180+Math.PI,team:'d',duel:true,brain:foeBrain,name:'Ton adversaire',hp:100,armor:50,sure:.62});a.look=a.yaw;AI.arm(a,w);G.foe=a}say('DUEL · même arme pour vous deux',3,2);tone(520,.2,.5)}
+  {const p=ship(-PLACE_D[0],-PLACE_D[1]),a=AI.add('raid',{x:p.x,y:p.y,z:p.z,yaw:W.PL.duel[3]*Math.PI/180+Math.PI,team:'d',duel:true,brain:foeBrain,name:'Ton adversaire',hp:100,armor:50,sure:.62});a.look=a.yaw;AI.arm(a,w);G.foe=a}say('DUEL : gagne et tu reviens · même arme pour vous deux',4,2);tone(520,.2,.5)}
 function endDuel(){G.duel=null;MER.large?.(false);if(G.foe){const i=AI.actors.indexOf(G.foe);if(i>=0&&G.foe.alive)AI.actors.splice(i,1);G.foe=null}G.bag={556:0,762:0,9:0,12:0}}
 function lose(t){endDuel();G.why=G.why||t;out()}
 /** Out for good: the match goes on without you, until the last one. */
