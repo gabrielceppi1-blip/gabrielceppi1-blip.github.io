@@ -27,6 +27,7 @@ T_=dict(re.findall(r"(?:^|[,{\s])([a-z_]\w*):\[(\[\[.*?\]\]),",open(D+'code/auto
 for n in set(T_)&inst: VOIT|={'auto2_'+k+s for k in re.findall(r"\['(\w+)'",T_[n]) for s in('','_epave','_brule')}
 viv={n for n in A if n in VOIT or n in inst or DE[n].startswith('m2') or TOUJOURS.search(DE[n]) or n in FORT or n in J1}
 viv|={n for n in A if n not in viv and tenu(n,('autos2.js',))}
+viv|={n for n in A if any(n[:i] in viv for i,c in enumerate(n) if c=='_')}  # les pièces d'un modèle gardé : pickup_porte_g est fabriqué par `${objet}_${k}${n}`, aucun motif ne le voit (31 déc.)
 pile=list(viv)
 while pile:
     n=pile.pop();X=set();mots({k:v for k,v in A[n].items() if k not in('parts','col')},X)
@@ -68,6 +69,10 @@ img=[];autres=[]
 for n in sorted(E):
     if n in fich or n in g or n in MODELE or n.startswith('lum_'): continue
     if not preuve(n): (img if n.endswith('.webp') else autres).append(n)
+# tranché à la main le 31 déc. (doute.py) : gardés seulement par un motif trop large (carte_+, voix_+, p_${}…) ; plus aucun lieu, voix, monstre ni mode de ce nom dans le programme. carte_2 = la vraie carte ; voix_sb_* = la fin de partie (sacre.js)
+EN_PLUS=re.compile(r'carte_(?!2\.)\w+\.webp|voix_(?!sb_)\w+\.mp3|p_(zombie\d|toxique|mutant|garde|gonfle|colosse|behemoth|chien)(_n)?\.webp|aff_(fond|figure)_(escarmouche|infecte|confirme|zombies)\.webp|menu_zombies\.webp|musique_(boss|depart|finale)\.mp3|mots\.json')
+for n in E:
+    if EN_PLUS.fullmatch(n): fich[n]='vieux modes : vignettes des petites maps, voix, monstres et affiches'
 for n in autres: fich[n]='demandé seulement par les petites maps, le deux contre deux ou les grandes fins'
 json.dump({'fichiers':fich,'modeles':mod,'recoupe':rec,'images':img,'garde_mats':sorted(toutes-mm),'mats_morts':mats_morts},open(D+'plus/a_retirer.json','w'),ensure_ascii=False,indent=0)
 pickle.dump((sorted(viv),sorted(FORT)),open(D+'viv.pkl','wb'))

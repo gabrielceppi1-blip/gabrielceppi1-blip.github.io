@@ -31,7 +31,7 @@ def mots(o,S):
 SRC={q:open(K+q).read() for q in sorted(os.listdir(K)) if q not in TAB}
 if __name__=='__main__':
     A,DE,M,dbl=monde();print('modèles',len(A),'matières',len(M),'noms refaits ailleurs',len(dbl))
-    r=plans(A,E,D+'plans_avant.json');U=collections.defaultdict(set);print('petites maps',len(r['R']),'erreurs',[(k,v['err'][:120]) for k,v in r['R'].items() if 'err' in v],'avert',r['w'][:3])
+    r=plans(A,E,D+'plans_avant.json') if any(n.startswith('plus_esc_') for n in E) else {'R':{},'w':[]};U=collections.defaultdict(set);print('petites maps',len(r['R']),'erreurs',[(k,v['err'][:120]) for k,v in r['R'].items() if 'err' in v],'avert',r['w'][:3])
     for k,v in r['R'].items():
         for n in v.get('inst',{}): U[n].add('carte:'+k)
     lits=collections.defaultdict(set)

@@ -1,0 +1,7 @@
+// Tous les corps du jeu côte à côte devant le joueur, au sol : un corps manquant, cassé ou sans tissu se voit. PHOTO=dossier, sans VIDE.
+module.exports=async({p,say,attend,pause,photo})=>{await p.evaluate(()=>cz.begin('solo'));if(!await attend(()=>cz.BR.G.on&&document.getElementById('charge').style.display==='none'&&/avion|chute|voile|sol/.test(cz.mode),600000))return say('PAS DE PARTIE');
+ for(let i=0;i<60&&await p.evaluate(()=>cz.mode)!=='avion';i++){if(i===3)await p.evaluate(()=>{cz.board();cz.BR.begin(false)});await pause(2000)}
+ const n=await p.evaluate(async()=>{const G=cz.BR.G,AI=cz.AI,P=AI.player,K=cz.composer??cz.gl,r0=K.render;cz.manual=true;K.render=()=>{};for(let i=0;i<300;i++){G.hp=100;cz.tick(1/30)}cz.leap?.();for(let k=0;k<4000&&cz.mode!=='sol';k++){G.hp=100;G.safe=1;cz.tick(1/30)}K.render=r0;return cz.PP.kinds.length});
+ for(let d=0;d<n;d+=8){const L=await p.evaluate(async d=>{const AI=cz.AI,P=AI.player,W=cz.W,y=cz.yaw??0,f=[-Math.sin(y),-Math.cos(y)],L=cz.PP.kinds.slice(d,d+8),B=AI.actors.filter(a=>a.alive&&a!==P&&a.arm).slice(0,L.length);
+  B.forEach((a,i)=>{a.kind=L[i];a.brain=()=>{};a.inside=a.chute=null;a.x=P.x+f[0]*5.5-f[1]*(i-3.5)*.95;a.z=P.z+f[1]*5.5+f[0]*(i-3.5)*.95;a.y=W.floor(a.x,a.z,P.y+1.5);a.yaw=y+Math.PI;a.vx=a.vz=0;a.hidden=false});for(let i=0;i<20;i++){cz.BR.G.hp=100;cz.tick(1/60)}return L},d);
+  await pause(3000);await p.evaluate(()=>{for(let i=0;i<3;i++)cz.draw?.(1/60)});say('CORPS',d,L.join(' '));await photo('corps_'+d)}};

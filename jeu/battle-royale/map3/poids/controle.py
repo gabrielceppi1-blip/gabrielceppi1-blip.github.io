@@ -118,6 +118,7 @@ for n in E2:
         if al>0 and not n.endswith('_arm.webp'): mal['transparence touchée'].append(n)
         pire=[max(pire[0],max(rgb)),max(pire[1],al),max(pire[2],int(d[...,3].max()))];c['pareilles au point près']+=not d.any()
 print('5.',dict(c),'pire écart moyen relief',round(pire[0],2),'hauteur',round(pire[1],2),'(au plus',pire[2],')')
+print('ÉCARTS',{k:(len(v),v[:6]) for k,v in mal.items()} if mal else 'aucun : TOUT EST BON')  # la partie 6 (qui nomme encore un ôté) est longue : à lancer sans limite de temps
 tot=lambda j:0
 S=__import__('retire').sert(J2);import retire
 gd=sum(int(l.split()[3]) for l in subprocess.run(['git','-C',R,'ls-tree','-r','-l',C],capture_output=True,text=True).stdout.splitlines() if 'combat/f/' in l and l.split('/')[-1] in S and l.split('/')[-1] not in ici and l.split('/')[-1]!='liste.json')
