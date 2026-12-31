@@ -1,0 +1,66 @@
+[
+{
+"ou": "inst",
+"modele": "entrepot_vd_sol",
+"x": 719.4,
+"y": -285.4,
+"voie": "virage_21",
+"axe": 1.76
+},
+{
+"ou": "inst",
+"modele": "ht_lampe",
+"x": 865.96,
+"y": -98.46,
+"voie": "p2",
+"axe": 2.75
+},
+{
+"ou": "inst",
+"modele": "ev_cabane",
+"x": 613.99,
+"y": -140.27,
+"voie": "virage_21",
+"axe": 2.03
+},
+{
+"ou": "inst",
+"modele": "mo_reverbere",
+"x": -245.92,
+"y": 443.73,
+"voie": "p9",
+"axe": 2.85
+},
+{
+"ou": "inst",
+"modele": "rp_incendie",
+"x": -242.72,
+"y": 443.09,
+"voie": "p9",
+"axe": 0.98
+},
+{
+"ou": "inst",
+"modele": "ru_cedez",
+"x": -277.43,
+"y": 524.14,
+"voie": "p19",
+"axe": 2.42
+},
+{
+"ou": "inst",
+"modele": "ru_cedez",
+"x": -240.09,
+"y": 449.25,
+"voie": "p9",
+"axe": 2.21
+},
+{
+"ou": "carte/bat",
+"modele": "entrepot_pr_quai_d",
+"x": -441.61,
+"y": -371.11,
+"voie": "port",
+"axe": 1.69
+}
+]

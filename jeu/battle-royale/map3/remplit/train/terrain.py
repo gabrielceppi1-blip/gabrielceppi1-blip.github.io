@@ -1,7 +1,7 @@
 """terrain.py : taille(HF,W,H1,...) : deblai, remblai, tetes de tunnel et abords des gares de la ligne RAIL, sur le terrain fini (apres montagnes et foret). Talus 1,5 pour 1. Ecrit trous.json (cases ouvertes aux tetes)."""
 import json,numpy as np
 from scipy.spatial import cKDTree
-from scipy.ndimage import gaussian_filter,map_coordinates
+from scipy.ndimage import gaussian_filter,map_coordinates,uniform_filter1d,minimum_filter1d
 T='/tmp/claude-0/s/676820219990/scratchpad/equipes/train/';R_,N=1280,2561;P_=.667;PLAT=3.9
 def proj(P,q,dmax=60):
     """pour chaque point : distance laterale, metre le long (au dela des bouts : distance au bout)"""
@@ -22,22 +22,25 @@ def taille(HF,W,eau,pieds,parle=print):
         o,d,t,_=proj(Q,q,30);d=np.abs(d);t=np.round(t).astype(int);o&=fv[t]=='0';er=d-(v['l']/2+1.7);z=np.array(v['h'])[t]-.05;ban|=o&(er<=0);rl=np.where(o,np.maximum(rl,np.where(er<=0,z,z-P_*er*er/(np.maximum(er,0)+.8))),rl)
     lo=bed-P_*e**2/(np.maximum(e,0)+.8);hi=np.where(e<1.7,bed-.3*np.sin(np.pi*np.clip(e/1.7,0,1)),bed+P_*(e-1.7));sale=(eau[I,J]>H+.05)
     # un batiment ou une route trop pres pour le talus : mur de soutenement au pied, talus au-dessus
-    D=np.gradient(P,axis=0);D/=np.hypot(*D.T)[:,None];M=np.c_[-D[:,1],D[:,0]];murs=[];hw2=np.zeros(len(u));lis=lambda Q:map_coordinates(HF,[R_-Q[:,1],Q[:,0]+R_],order=1)
+    D=np.gradient(P,axis=0);D/=np.hypot(*D.T)[:,None];M=np.c_[-D[:,1],D[:,0]];murs=[];hw2=np.zeros(len(u));hl=np.full(len(u),1.35);hb=np.zeros(len(u));lis=lambda Q:map_coordinates(HF,[R_-Q[:,1],Q[:,0]+R_],order=1)
     for c in(1,-1):
         g=ou&(cote==(c>0))&(e>.9)&(u<32)&(ban|pieds[I,J]);w1=np.zeros(n);np.maximum.at(w1,k[g],(H-(bed+P_*(e-1.5)))[g]);w1[w1<.5]=0;w1=np.max([np.r_[w1[j:],np.zeros(j)]-max(0,j-2)*.25 for j in range(30)]+[np.r_[np.zeros(j),w1[:n-j]]-max(0,j-2)*.25 for j in range(1,30)],0)
         w1=np.minimum(w1,lis(P+M*(c*(pl+1.5))[:,None])-(h-.33)).clip(0);w1[f!='0']=0
         for g in GA.values():      # le cote du quai : la cour de la gare (terrasses4.py) remplace le mur
             if g[0]==c: w1[g[1]-13:g[2]+14]=0
+        # la dalle couvre toute la bande ou la trame (1 m) passe du pied au sommet, sinon dents de scie : 1,41 m de part et d'autre du seuil ; etroite la ou un batiment ou une route touche
+        bl=np.zeros(n,bool);bl[k[ou&(cote==(c>0))&(e>1)&(e<3.2)&(ban|pieds[I,J])]]=1;lr=np.where(np.convolve(bl,np.ones(7),'same')>0,1.35,2.6)
         v=w1>=.5;ed=np.flatnonzero(np.diff(np.r_[0,v.astype(int),0]))
         w1[~v]=0
         for a,b in zip(ed[::2],ed[1::2]):
             if b-a<5: w1[a:b]=0;continue
-            for x in range(a,b,2): y=min(b,x+2);w1[x:y]=np.mean(w1[x:y]+h[x:y])-h[x:y]
-            murs.append(dict(c=c,a=int(a),b=int(b),u=[round(float(x),2) for x in pl[a:b]],z=[round(float(x),2) for x in w1[a:b]+h[a:b]-.33]))
-        m=cote==(c>0);hw2[m]=w1[k[m]]
+            t_=uniform_filter1d(w1[a:b]+h[a:b],7,mode='nearest');w1[a:b]=t_-h[a:b];pi_=t_-.33;pi_=np.repeat([pi_[x:x+3].min() for x in range(0,b-a,2)],2)[:b-a]      # le dessus monte en pente douce ; la pierre, par blocs de 2 m, reste dessous
+            murs.append(dict(c=c,a=int(a),b=int(b),u=[round(float(x),2) for x in pl[a:b]],z=[round(float(x),2) for x in w1[a:b]+h[a:b]-.33],p=[round(float(x),2) for x in pi_],l=lr[a:b].tolist()))
+        m=cote==(c>0);hw2[m]=w1[k[m]];wb=minimum_filter1d(np.where(w1>0,w1,99),3);hb[m]=wb[k[m]];hl[m]=lr[k[m]]
     json.dump(murs,open(T+'murs.json','w'));parle('   train : murs de soutenement',[(m['a'],m['b'],round(float(max(z-h[m['a']+i]+.33 for i,z in enumerate(m['z']))),1)) for m in murs])
     # ligne ouverte
-    m=ou&(e>0)&~ban&~pieds[I,J]&~sale;hi=np.where(hw2>0,bed+np.where(e>.9,hw2+P_*np.maximum(0,e-1.2),0),np.maximum(hi,rl));H[m]=np.clip(H[m],lo[m],hi[m]);p=ou&(e<=0)&~ban&~(pieds[I,J]&(H<bed-1.2));H[p]=bed[p]      # une fosse batie sous la voie (GARE-MINUIT) reste ouverte
+    haut_=rl-bed>3      # une route qui passe par-dessus : sa bande ne retient pas la terre entre les murs
+    m=ou&(e>0)&(~ban|(e<=.9)&haut_)&~pieds[I,J]&~sale;hi=np.where(hw2>0,bed+np.where(e>np.where(hl>2,1.15,.9),np.where(e<2.2,hb-.08,hw2)+np.where(hl>2,np.clip(np.minimum(P_*(e-1.2),e-2.9),0,None),P_*np.maximum(0,e-1.2)),0),np.maximum(hi,rl));hi=np.where((hw2>0)&(e>2.4),np.maximum(hi,rl),hi);H[m]=np.clip(H[m],lo[m],hi[m]);der=m&(hw2>0)&(e>np.where(hl>2,1.15,.9))&(e<8);H[der]=np.maximum(H[der],(bed+np.where(e<2.2,hb-.08,hw2-P_*np.maximum(0,e-2.9)))[der]);p=ou&(e<=0)&(~ban|haut_)&~(pieds[I,J]&(H<bed-1.2));H[p]=bed[p]      # une fosse batie sous la voie (GARE-MINUIT) reste ouverte
     # tunnels : le sol reste, sauf la tete (mur + ailes de 1 pour 1,5) et 6,9 m de terre au moins sur les rails
     trous=[];tetes=[]
     for a,b in w['tunnels']:
@@ -62,10 +65,12 @@ def murs(P,C,W):
     for m in json.load(open(T+'murs.json')):
         K=np.arange(m['a'],m['b']);z=np.array(m['z'])+.05;o=np.array(m['u']);LI.append(dict(li=np.concatenate([A[K]+M[K]*(m['c']*(o-.5))[:,None],A[K]+D[K]*.5+M[K]*(m['c']*(o-.5))[:,None]])))      # percees.py : ce bord n'est pas « en l'air »
         for i in range(len(K)-1):
-            a,b=(i,i+1) if m['c']>0 else (i+1,i);p,q=[A[K[j]]+M[K[j]]*m['c']*(o[j]-.4) for j in(a,b)];S.append([*p.round(3).tolist(),*q.round(3).tolist(),round(float(z[i]),2),round(float(h[K[a]]-.8),2),round(float(h[K[b]]-.8),2)])
-        V=np.concatenate([np.c_[A[K]+M[K]*(m['c']*(o+d))[:,None],z+.02] for d in(-.5,1.35)]);L=len(K);I=[]
+            a,b=(i,i+1) if m['c']>0 else (i+1,i);p,q=[A[K[j]]+M[K[j]]*m['c']*(o[j]-.4) for j in(a,b)];S.append([*p.round(3).tolist(),*q.round(3).tolist(),round(m['p'][i]+.05,2),round(float(h[K[a]]-.8),2),round(float(h[K[b]]-.8),2)])
+        V=np.concatenate([np.c_[A[K]+M[K]*(m['c']*(o+d))[:,None],z+.02] for d in(-.5,np.array(m['l']))]);L=len(K);I=[]
         for i in range(L-1): I+=[(i,L+i,L+i+1),(i,L+i+1,i+1)] if m['c']<0 else [(i,L+i+1,L+i),(i,i+1,L+i+1)]
-        X=np.zeros((len(V),10));X[:,1]=127;X[:,4]=V[:,0]*.5;X[:,5]=V[:,1]*.5;X[:,6:9]=[900,100,9900];f={'n':'dalle paves','m':'sol_trottoir','lieu':'BORDS'};f['k']=int(math.floor((V[:,0].mean()+R_)/128)*100+math.floor((-V[:,1].mean()+R_)/128));J.append(bords.ferme(f,B,V,np.array(I),X))
+        X=np.zeros((len(V),10));X[:,1]=127;X[:,4]=V[:,0]*.5;X[:,5]=V[:,1]*.5;X[:,6:9]=[900,100,9900]
+        s=np.r_[m['p'][0],np.minimum(m['p'][:-1],m['p'][1:])]-.05;V=np.concatenate([V,V[:L],np.c_[V[:L,:2],s]]);X=np.concatenate([X,X[:L],X[:L]]);X[2*L:,:3]=np.tile(np.c_[M[K][:,0],0*o,-M[K][:,1]]*-127*m['c'],(2,1));X[2*L:,4]=np.tile(K*.5,2);X[2*L:,5]=V[2*L:,2]*.5;I+=[t_ for i in range(L-1) for a,b,c,d in[(2*L+i,2*L+i+1,3*L+i+1,3*L+i)] for t_ in([(a,c,b),(a,d,c)] if m['c']>0 else [(a,b,c),(a,c,d)])]      # un bandeau devant la dalle, jusqu'a la pierre
+        f={'n':'dalle paves','m':'sol_trottoir','lieu':'BORDS'};f['k']=int(math.floor((V[:,0].mean()+R_)/128)*100+math.floor((-V[:,1].mean()+R_)/128));J.append(bords.ferme(f,B,V,np.array(I),X))
         for i in range(4,L-4,9):
             if 1640<K[i]<1765: continue      # GARE-MINUIT : ses quais couvrent ces murs, le garde-corps sortait du quai
             x,y=A[K[i]]+M[K[i]]*m['c']*(o[i]+.9);G.append(['rp_glissiere',round(float(x),2),round(float(y),2),round(float(z[i]),2),round(math.degrees(math.atan2(*D[K[i]][::-1])),1)])

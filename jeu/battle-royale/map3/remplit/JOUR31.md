@@ -1,0 +1,10 @@
+# CONSIGNE DU 31 DÉC. (équipes de la V3.9). Lire ce fichier en entier, puis SEULEMENT ta MISSION.md et les mémos qu'elle cite.
+- **Heure limite : tout rendu à 11 h 40 UTC** (`date -u`). À 11 h 30 tu gardes ce qui est bon, tu écris ton mémo, tu rends. Un morceau fini et sûr vaut mieux que deux à moitié.
+- **Ponytail à 100 %** : réutiliser l'outil qui existe, le plus petit changement complet, un petit contrôle pour toute logique neuve, rien « pour plus tard ». **Graphify à 100 %** avant d'ouvrir du code : `cd /home/user/gabrielceppi1-blip.github.io; ~/.local/bin/graphify def NOM | callers NOM | outline FICHIER`, puis lire seulement ces lignes. Sorties courtes (`| tail`, `| cut -c1-300`).
+- 40 étapes au plus. Mémoire : écris `MEMO.md` dès l'étape 12 ; à 200 000, mémo et arrêt, une équipe neuve reprend.
+- Un seul sujet : le tien. Aucun navigateur, aucun essai en jeu, aucune mise en ligne, aucun commit, aucun appel à ElevenLabs. N'arrête aucun programme que tu n'as pas lancé.
+- **Jamais écrire dans `final/etat`, `final/jeu`, ni dans le dépôt.** Tu travailles dans ton dossier, sur des copies (`cp -L`). Pour un fichier partagé que ta mission te dit de changer : copie d'abord l'ancien dans `TONDOSSIER/avant/`, change-le UNE fois, à la fin, quand c'est mesuré bon, et dis-le.
+- Calculs : `flock $E/calcul.lock <commande>`, moins de 900 Mo (sauf si ta mission dit autre chose). Python : `$S/blender/env/bin/python` (numba, PIL, scipy). Disque : 7 Go libres pour tous, efface tes copies d'essai (chemin écrit en entier, jamais de variable vide).
+- S=/tmp/claude-0/s/676820219990/scratchpad ; E=$S/equipes. Mètres du jeu : x est, y nord, z hauteur.
+- Goût du joueur : ni sombre, ni violet, ni désert, ni néon, ni futuriste ; aucune vraie marque ; rien qui flotte, rien de semé au hasard. Modèles et images : CC0 ou CC Attribution seulement (jamais NonCommercial, NoDerivs, ShareAlike), auteur noté.
+- **Compte rendu (10 lignes)** : ce qui est livré (fichiers), mesuré avant / après, PAS prouvé, ce que le chef doit brancher et la commande exacte. Dis franchement ce qui n'est pas fait.
